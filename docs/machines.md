@@ -40,6 +40,8 @@ Each machine:
 | `year` | The year it came out, or `null` where no sure year is known. A year nobody confirmed is left out here, though its row may still give a `decade` tag |
 | `status` | `built` when a mesh and drawings draw it, `planned` when it has a name and no shape yet |
 | `mesh` | The `key` of the device that draws it: its own for a drawn device, another for a model that device covers, `null` when `planned` |
+| `revision` | Which drawing of its `mesh` this is: 1 for the first, one more each time a release redraws it. `null` when `planned`. [`revisions.json`](#revisions) lists every revision |
+| `revisedIn` | The package version that revision first shipped in. `null` when `planned` |
 | `size` | Width, depth and height in millimetres, as `[w, d, h]`, for a drawn device whose size is published. `null` otherwise |
 | `ports` | A drawn device's ports as `{ "kind", "count" }`. Empty when it has none or is not drawn |
 | `tags` | What the machine is, as lists of values by facet: `maker`, `type`, `decade`, `discontinued`, `cpuMaker`, `cpu`, `cores`, `ram`, `os`, `screen`, `ports`, `wireless`, `weight`, `colour`, `generation`, `parts`. A fact with no source is absent, never guessed. See [tags](#tags) |
@@ -101,7 +103,12 @@ Adding or changing a machine means regenerating this file and publishing it with
 
 ```sh
 pnpm wishlist   # writes src/wishlist.ts, src/tag-data.ts and docs/wishlist.md
+pnpm revisions  # counts each device's revision from its drawings, into scripts/revisions.json
 pnpm machines   # writes data/machines.json
 ```
 
 Commit `data/machines.json` with the change. `pnpm check` fails, with the message "run `pnpm machines`", when the file is not what the model gives, so a machine cannot be added without it. The build copies the file into the package as `dist/machines.json`, and every push to `main` puts it on the demo site. A release regenerates it too, because `version` is part of it.
+
+## Revisions
+
+`@johnmorrisdotca/hako-devices/revisions.json` lists, for every device and for every part (as `parts/<id>`), the revision it is at now, the version that revision first shipped in, and every revision it has had, each with a fingerprint of its drawings. `RevisionsFile` and `DeviceRevision` type it. A device's `revision` goes up only in a minor version, and the changelog names the device. `RENAMED_IDS` lists the keys that were renamed: an old key still works, and is not a machine of its own.

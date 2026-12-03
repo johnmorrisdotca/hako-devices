@@ -44,6 +44,22 @@ pnpm test:readme    # run every example of the README and the docs
 pnpm dev            # the demo on http://127.0.0.1:7800/hako-devices/
 pnpm assets         # make dist/assets again
 pnpm wishlist       # write src/wishlist.ts from data/wishlist.json
+pnpm revisions      # count each device's revision from its drawings, into scripts/revisions.json (run it before pnpm machines)
+pnpm revisions --release  # at a release only: as pnpm revisions, and stamps the revisions marked next with package.json's new version
 pnpm machines       # write data/machines.json, the machine list as JSON, from the model (run it whenever machines are added)
 pnpm screenshots    # the pictures in docs/images
 ```
+
+## Versions, revisions and keys
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+- **Patch**: fixes that do not change any drawing.
+- **Minor**: new devices, devices redrawn (always listed in `CHANGELOG.md` and in `revisions.json`), and new options.
+- **Major**: removing a key or an export, or a breaking change to the API.
+
+Anyone who needs a frozen look pins an exact version. Old versions stay on npm and on the CDN, and old drawings are not kept inside the package.
+
+- **A device key is permanent.** Never remove one or rename one away. To rename a device, change its key and add the old key and the new one to `RENAMED_IDS` in `src/renamed.ts`. `deviceByKey`, `findMachine`, `buildDevice`, the element and `embed` then find the device by the old key, and `pnpm build` writes `assets/<old>.svg`, `assets/<old>.glb` and the other styles beside the new files. `pnpm revisions` moves the ledger entry to the new key and refuses a released key that is neither a device nor in that map. `aliases` are search names and are not the same. A part id is permanent too; a renamed part would need the same care in `build`, which does not take a map yet.
+- **Revisions are counted, not typed.** `scripts/revisions.json` is the ledger: for each device key, and each part as `parts/<id>`, a list of `{ revision, version, hash }`, where the hash is a fingerprint of its SVG in every style (and the small one a client has). `pnpm revisions` adds a revision when a hash changes, marked `next`, and a drawing changed again before the release is still the one revision. Run `pnpm revisions` and then `pnpm machines`, and commit both files with the redraw. Never edit them by hand, and list the redrawn device in the changelog. A change that leaves the SVGs as they were (a doc, a word, a 3D mesh alone) changes no revision; name it in the changelog all the same.
+- **At a release**, after the version is bumped and *Unreleased* is moved in `CHANGELOG.md`, run `pnpm revisions --release` and then `pnpm machines`: the first stamps each revision marked `next` with the new version, and a test fails until it is done; the second writes the new version into `data/machines.json`. `pnpm build` writes the ledger into the package as `revisions.json`, with each device's current revision, the version it first shipped in, and its history.

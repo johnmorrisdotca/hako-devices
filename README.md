@@ -211,6 +211,29 @@ coloursOf("a-machine-nobody-has").length; // 0
 colouredKeys().length > 300; // true
 ```
 
+## Versions
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+| Version | What changes in it |
+| --- | --- |
+| Patch (1.0.**1**) | Fixes that do not change any drawing. |
+| Minor (1.**1**.0) | New devices, devices redrawn, and new options. A redrawn device is always named in the [changelog](./CHANGELOG.md), and its `revision` goes up in `revisions.json`. |
+| Major (**2**.0.0) | Removing a key or an export, or a breaking change to the API. |
+
+A device key is a promise: it is never removed, and never renamed so that it stops working. If a device is renamed, the old key still gives the same device, and `RENAMED_IDS` lists it. A part id (`parts/<id>` in the files) is permanent too.
+
+Each device has a `revision` (1, 2, 3 and on) and `revisedIn`, the version where its current drawings first shipped. Both are on every built machine in `machines.json`, and `@johnmorrisdotca/hako-devices/revisions.json` holds the whole history, for every device and for every part under `parts/<id>`. A revision follows the drawings, the SVG in every style. A change to a 3D mesh alone is named in the changelog, but is not counted as a revision.
+
+```js
+import list from "@johnmorrisdotca/hako-devices/machines.json" with { type: "json" };
+
+const pi4 = list.machines.find((machine) => machine.key === "pi4");
+console.log(pi4.revision, pi4.revisedIn); // 1 0.1.0
+```
+
+If your pages need a device to look exactly as it does today, pin an exact version (`"@johnmorrisdotca/hako-devices": "1.0.0"`, or `hako-devices@1.0.0` in a CDN address) rather than a range or `@1`. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
+
 ## Coming soon
 
 The catalogue also lists machines with no mesh yet (`status: "planned"`). They have a name and no shape: the gallery and `<hako-device key="...">` show the one "Coming soon" picture for each, and `catalogue()`, `statusOf(key)` and `catalogueCounts()` say which is which. [docs/wishlist.md](docs/wishlist.md) is the list.

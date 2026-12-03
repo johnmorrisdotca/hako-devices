@@ -6,6 +6,16 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **A revision for each device.** Every built machine in `machines.json` now has `revision` (1, 2, 3 and on) and `revisedIn`, the package version where its current drawings first shipped; a planned machine has `null` for both. `pnpm revisions` counts them from a fingerprint of each device's and part's SVG in every style, kept in `scripts/revisions.json`: a redrawn device takes the next revision, and nothing else changes one. All 393 devices and 27 parts start at revision 1, and `revisedIn` is the release where today's drawings first shipped, read from the release tags. A change to a 3D mesh alone is not part of a revision.
+- **`revisions.json`.** The package ships `@johnmorrisdotca/hako-devices/revisions.json`: for every device, and every part as `parts/<id>`, its current revision, the version that revision first shipped in, and its history. `DeviceRevision` and `RevisionsFile` type it.
+- **Keys that never go.** A device key is never removed or renamed so that it stops working. A renamed device keeps its old key: `deviceByKey`, `findMachine`, `buildDevice`, the element and `embed` find it, the files `assets/<old>.svg` and `assets/<old>.glb` are written beside the new ones, and `RENAMED_IDS` lists them. No device is renamed yet, so the list is empty. `pnpm revisions` stops if a released key is neither a device nor renamed.
+
+### Changed
+
+- **Versions.** The package now follows semantic versioning, as set out in the README's *Versions*, in `CONTRIBUTING.md` and in the CDN guide (English and Japanese).
+
 ## [0.20.1] - 2026-11-05
 
 ### Fixed
