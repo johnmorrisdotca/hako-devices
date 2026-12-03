@@ -2,13 +2,14 @@
 // picture. The same input always gives the same bytes.
 //
 //   node scripts/make-assets.ts [--out <dir>] [key ...]
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { DEVICES } from "../src/catalogue.ts";
 import { COMING_SOON_SVG } from "../src/placeholder.ts";
 import { PARTS } from "../src/parts.ts";
+import { RENAMED_IDS } from "../src/renamed.ts";
 import { drawingFile, STYLE_NAMES, STYLES, withHeavierLine } from "../src/styles.ts";
 import { buildDevice, buildPart, type Built } from "../src/build/index.ts";
 
@@ -49,6 +50,12 @@ for (const id of Object.keys(PARTS)) {
   const line = write(join(out, "parts"), id, buildPart(id));
   total++;
   if (process.env.HAKO_ASSETS_LOG) console.log(line);
+}
+// a renamed device keeps its old key working: its files are also written under the old key
+for (const [old, now] of Object.entries(RENAMED_IDS)) {
+  if (wanted.length && !wanted.includes(now)) continue;
+  const files = [`${now}.glb`, ...STYLE_NAMES.map((name) => drawingFile(now, name)), ...(now.startsWith("client-") ? STYLE_NAMES.filter((name) => STYLES[name].small).map(() => `${now}-small.svg`) : [])];
+  for (const file of files) copyFileSync(join(out, file), join(out, old + file.slice(now.length)));
 }
 writeFileSync(join(out, "coming-soon.svg"), COMING_SOON_SVG);
 console.log(`assets: ${total} devices and parts in ${out}`);

@@ -5,6 +5,7 @@ import { FACETS, tagsOf, yearOf, type FacetId } from "../src/tags.ts";
 import { meshOf } from "../src/status.ts";
 import { aliasesOf } from "../src/find.ts";
 import { coloursOf, type MachineColour } from "../src/colours.ts";
+import { currentOf, readLedger } from "./revisions.mjs";
 
 export interface Machine {
   key: string;
@@ -15,6 +16,10 @@ export interface Machine {
   year: number | null;
   status: "built" | "planned";
   mesh: string | null;
+  /** Which drawing of its mesh this is: 1 for the first, one more each time a release redraws it. `null` when `planned`. */
+  revision: number | null;
+  /** The package version that revision first shipped in. `null` when `planned`. */
+  revisedIn: string | null;
   size: readonly [number, number, number] | null;
   ports: readonly { kind: string; count: number }[];
   tags: Partial<Record<FacetId, readonly string[]>>;
@@ -34,11 +39,13 @@ export interface MachineList {
 /** `rows` is data/wishlist.json, read only for the family of a built device (the catalogue's own `family` is a gallery group, not the maker's product family). */
 export function machineList(rows: readonly { key: string; family: string }[], pkg: { name: string; version: string }): MachineList {
   const familyOf = new Map(rows.map((row) => [row.key, row.family]));
+  const ledger = readLedger();
   const machines = catalogue().map((entry): Machine => {
     const family = "shelf" in entry ? entry.family : familyOf.get(entry.key);
     if (family === undefined) throw new Error(`${entry.key} is a built device and is not in data/wishlist.json`);
     const tags = tagsOf(entry.key);
     const device: Device | undefined = "parts" in entry ? entry : undefined;
+    const mesh = meshOf(entry.key);
     return {
       key: entry.key,
       name: entry.name,
@@ -47,7 +54,9 @@ export function machineList(rows: readonly { key: string; family: string }[], pk
       family,
       year: yearOf(entry.key),
       status: entry.status,
-      mesh: meshOf(entry.key),
+      mesh,
+      revision: mesh === null ? null : currentOf(ledger[mesh]).revision,
+      revisedIn: mesh === null ? null : currentOf(ledger[mesh]).revisedIn,
       size: device?.size ?? null,
       ports: device?.ports.map(({ kind, count }) => ({ kind, count })) ?? [],
       tags: Object.fromEntries(FACETS.filter(({ id }) => tags[id]?.length).map(({ id }) => [id, tags[id]])),

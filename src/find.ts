@@ -1,5 +1,6 @@
 // Finding a machine by its key or by an alias: "trash-can" and "mac-pro-late-2013" are the same Mac Pro. An alias belongs to one machine and is never another machine's key.
 import { ALIAS_DATA } from "./alias-data.ts";
+import { RENAMED_IDS } from "./renamed.ts";
 import { catalogue, type CatalogueEntry } from "./status.ts";
 
 let byName: Map<string, CatalogueEntry> | undefined;
@@ -14,6 +15,7 @@ export function findMachine(keyOrAlias: string): CatalogueEntry | undefined {
     const entries = catalogue();
     for (const entry of entries) byName.set(entry.key, entry);
     for (const entry of entries) for (const alias of aliasesOf(entry.key)) byName.set(alias, entry);
+    for (const [old, now] of Object.entries(RENAMED_IDS)) byName.set(old, byName.get(now)!);
   }
   return byName.get(keyOrAlias.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""));
 }

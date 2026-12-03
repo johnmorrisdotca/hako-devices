@@ -3,6 +3,7 @@
 import { DESK_ROWS } from "./desk-rows.ts";
 import { type BaseInfo, checkWith, type Description, type FitReport } from "./fit.ts";
 import type { Size } from "./parts.ts";
+import { RENAMED_IDS } from "./renamed.ts";
 import { SLAB_ROWS } from "./slab-rows.ts";
 
 export type FamilyId = "pi-boards" | "pi-dressed" | "desktops" | "next" | "classic-macs" | "laptops" | "tablets-phones" | "pcs" | "nas" | "classics" | "other" | "clients";
@@ -314,6 +315,7 @@ export const FINISHES: Readonly<Record<string, readonly { key: string; finish: s
 };
 
 const BY_KEY = new Map(DEVICES.map((entry) => [entry.key, entry]));
+for (const [old, now] of Object.entries(RENAMED_IDS)) BY_KEY.set(old, BY_KEY.get(now)!);
 
 /** A built device by its key. */
 export const deviceByKey = (key: string): Device | undefined => BY_KEY.get(key);

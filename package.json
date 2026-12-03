@@ -127,6 +127,7 @@
       "default": "./dist/react.js"
     },
     "./machines.json": "./dist/machines.json",
+    "./revisions.json": "./dist/revisions.json",
     "./assets/*": "./dist/assets/*",
     "./package.json": "./package.json"
   },
@@ -142,7 +143,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node scripts/make-assets.ts && node -e \"require('node:fs').copyFileSync('data/machines.json', 'dist/machines.json')\"",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node scripts/make-assets.ts && node -e \"require('node:fs').copyFileSync('data/machines.json', 'dist/machines.json')\" && node scripts/write-revisions.mjs",
     "assets": "node scripts/make-assets.ts",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json && tsc -p tsconfig.demo.json",
@@ -160,6 +161,7 @@
     "wishlist": "node scripts/make-wishlist.ts",
     "family:readme": "node scripts/family-readme.mjs",
     "machines": "node scripts/make-machines.ts",
+    "revisions": "node scripts/build-revisions.ts",
     "docs:site": "pnpm build && node scripts/docs-site.mjs build",
     "docs:check": "pnpm build && node scripts/docs-site.mjs check",
     "size": "node scripts/docs-site.mjs size"

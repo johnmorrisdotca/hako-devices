@@ -56,6 +56,7 @@ for (const id of Object.keys(PARTS)) {
   for (const style of STYLE_NAMES) if (!inTarball.has(`dist/assets/parts/${drawingFile(id, style)}`)) fail(`no part ${drawingFile(id, style)}`);
 }
 if (!inTarball.has("dist/assets/coming-soon.svg")) fail("no coming-soon.svg");
+if (!inTarball.has("dist/revisions.json")) fail("dist/revisions.json is not in the tarball");
 console.log(`ok   every device and part has its mesh and a drawing in every style (${DEVICES.length} devices, ${Object.keys(PARTS).length} parts)`);
 
 // 4. Install it into an empty project, with its peers.
@@ -90,6 +91,9 @@ const asset = require.resolve(${JSON.stringify(`${pkg.name}/assets/pi4.glb`)});
 if (!asset.endsWith("pi4.glb")) throw new Error("the asset's address");
 const listed = JSON.parse(readFileSync(require.resolve(${JSON.stringify(`${pkg.name}/machines.json`)}), "utf8"));
 if (listed.version !== ${JSON.stringify(pkg.version)} || listed.machines.length !== ${catalogue().length}) throw new Error("the installed machine list");
+const revisions = JSON.parse(readFileSync(require.resolve(${JSON.stringify(`${pkg.name}/revisions.json`)}), "utf8"));
+if (revisions.version !== ${JSON.stringify(pkg.version)} || Object.keys(revisions.devices).length !== ${Object.keys(PARTS).length + DEVICES.length} || revisions.devices.pi4.revision !== 1) throw new Error("the installed revisions");
+for (const machine of listed.machines) if (machine.mesh !== null && machine.revision !== revisions.devices[machine.mesh].revision) throw new Error("the revision of " + machine.key);
 console.log("ok");
 `,
 );
