@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-03
+
+This is the first stable version. From here the package follows semantic versioning: a patch fixes without changing any drawing, a minor adds devices, redraws devices (always listed here and in `revisions.json`) and adds options, and a major removes a key or an export or breaks the API. A device key is never removed. To keep a device looking exactly as it does, pin an exact version: old versions stay on npm and on the CDN.
+
 ### Added
 
 - **A revision for each device.** Every built machine in `machines.json` now has `revision` (1, 2, 3 and on) and `revisedIn`, the package version where its current drawings first shipped; a planned machine has `null` for both. `pnpm revisions` counts them from a fingerprint of each device's and part's SVG in every style, kept in `scripts/revisions.json`: a redrawn device takes the next revision, and nothing else changes one. All 393 devices and 27 parts start at revision 1, and `revisedIn` is the release where today's drawings first shipped, read from the release tags. A change to a 3D mesh alone is not part of a revision.
@@ -15,6 +19,7 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - **Versions.** The package now follows semantic versioning, as set out in the README's *Versions*, in `CONTRIBUTING.md` and in the CDN guide (English and Japanese).
+- **`@1` on the CDN.** `embed`'s default address, the CDN guide and the two example pages now name `@1`, the newest 1.x release, in place of `@0`.
 
 ## [0.20.1] - 2026-11-05
 

@@ -18,7 +18,7 @@ export interface EmbedSettings {
 }
 
 export const SITE = "https://johnmorrisdotca.github.io/hako-devices/";
-export const CDN = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hako-devices@0";
+export const CDN = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hako-devices@1";
 
 const esc = (value: string): string => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
