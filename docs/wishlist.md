@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2547 machines. 1030 distinct shapes still to build. 1190 entries are already built: the 393 devices in this package, plus the real models those meshes cover. 1523 entries have a sourced size; the other 1024 are `null` on purpose.**
+**2547 machines. 1030 distinct shapes still to build. 1190 entries are already built: the 393 devices in this package, plus the real models those meshes cover. 1524 entries have a sourced size; the other 1023 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,13 +30,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **239** | **143** | **70** |
+| **2** | **Game consoles** | **239** | **143** | **71** |
 |  | Nintendo | 111 | 43 | 30 |
 |  | Sony | 27 | 19 | 24 |
 |  | Sega | 22 | 17 | 6 |
 |  | Atari | 14 | 8 | 1 |
 |  | NEC | 13 | 9 | 1 |
-|  | Microsoft | 9 | 6 | 3 |
+|  | Microsoft | 9 | 6 | 4 |
 |  | SNK | 6 | 6 | 3 |
 |  | Magnavox | 4 | 4 | 0 |
 |  | Bandai | 3 | 3 | 2 |
@@ -288,7 +288,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2547** | **1030** | **1523** |
+|  | **Total** | **2547** | **1030** | **1524** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 

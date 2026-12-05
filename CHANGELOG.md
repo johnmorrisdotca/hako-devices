@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - **Sizes for seventeen Apple machines that had none:** the Apple Watch (1st generation), Series 5, SE, Series 8, Series 9 and Series 11 in both case sizes, the iMac DV and DV Special Edition (1999 and 2000) and the eMac (2005). Each is from Apple's own technical specifications page for that model, and each page is named in the row.
+- **A size for the Xbox Series S,** from Microsoft's console page. The page gives three numbers and no axes, so they are placed by the shape of the drawn body, and the row says so.
 
 ## [1.1.0] - 2026-12-06
 
