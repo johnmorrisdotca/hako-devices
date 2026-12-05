@@ -34,10 +34,11 @@ test("a machine must have one of the values picked in each facet", () => {
   assert.ok(!matchesPicks("pi4", { maker: ["Apple"] }));
 });
 
-test("a plain Pi Zero is on the list with its decade, and no CPU until a page about the Zero gives it", () => {
+test("a plain Pi Zero is on the list with its decade, its memory and cores, and no CPU until a page names the chip", () => {
   assert.ok(keys.includes("rpi-zero"));
   assert.equal(tagsOf("rpi-zero").cpu, undefined);
-  assert.equal(tagsOf("rpi-zero").cores, undefined);
+  assert.deepEqual(tagsOf("rpi-zero").cores, ["1"]);
+  assert.deepEqual(tagsOf("rpi-zero").ram, ["512 MB"]);
   assert.deepEqual(tagsOf("rpi-zero").decade, ["2010s"]);
   assert.deepEqual(tagsOf("pi4").cpu, ["Cortex-A72"]);
   assert.deepEqual(tagsOf("pi4").cores, ["4"]);

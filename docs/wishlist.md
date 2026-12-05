@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2544 machines. 1027 distinct shapes still to build. 1189 entries are already built: the 393 devices in this package, plus the real models those meshes cover. 1505 entries have a sourced size; the other 1039 are `null` on purpose.**
+**2547 machines. 1030 distinct shapes still to build. 1190 entries are already built: the 393 devices in this package, plus the real models those meshes cover. 1506 entries have a sourced size; the other 1041 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **237** | **141** | **70** |
+| **2** | **Game consoles** | **239** | **143** | **70** |
 |  | Nintendo | 111 | 43 | 30 |
 |  | Sony | 27 | 19 | 24 |
 |  | Sega | 22 | 17 | 6 |
@@ -54,6 +54,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | iQue | 1 | 1 | 0 |
 |  | Fairchild | 1 | 1 | 0 |
+|  | Lenovo | 1 | 1 | 0 |
+|  | MSI | 1 | 1 | 0 |
 |  | Bally | 1 | 1 | 0 |
 |  | Panic | 1 | 1 | 0 |
 |  | Analogue | 1 | 1 | 0 |
@@ -276,8 +278,8 @@ The shape count is the real work: a group of machines that share a body is one m
 | **17** | **Other gadgets** | **2** | **2** | **0** |
 |  | Tamagotchi | 1 | 1 | 0 |
 |  | Echo | 1 | 1 | 0 |
-| **18** | **E-readers** | **6** | **6** | **2** |
-|  | Kindle | 3 | 3 | 0 |
+| **18** | **E-readers** | **7** | **7** | **3** |
+|  | Kindle | 4 | 4 | 1 |
 |  | Nook | 2 | 2 | 2 |
 |  | eReader | 1 | 1 | 0 |
 | **19** | **NAS** | **54** | **54** | **25** |
@@ -286,7 +288,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2544** | **1027** | **1505** |
+|  | **Total** | **2547** | **1030** | **1506** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -342,7 +344,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 **Apple Newton** (8 machines, 3 shapes)
 
-MessagePad (Original Model) (1993) *built*, MessagePad 100 (1994), MessagePad 110 (1994), MessagePad 120 (1995), MessagePad 130 (1996), MessagePad 2000 (1997), MessagePad 2100 (1997), eMate 300 (1997).
+MessagePad (Original Model) (1993) *built*, MessagePad 100 (1994) *built*, MessagePad 110 (1994), MessagePad 120 (1995), MessagePad 130 (1996), MessagePad 2000 (1997), MessagePad 2100 (1997), eMate 300 (1997).
 
 **Atari Portfolio** (1 machines, 1 shapes)
 
@@ -664,7 +666,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (237 machines, 141 shapes to build)
+### Phase 2: Game consoles (239 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -741,6 +743,14 @@ Vectrex (1982).
 **INTV Intellivision** (1 machines, 1 shapes)
 
 INTV Super Pro System (Intellivision III) (1985).
+
+**Lenovo Legion Go** (1 machines, 1 shapes)
+
+Legion Go (2023).
+
+**MSI Claw** (1 machines, 1 shapes)
+
+Claw (2024).
 
 **Magnavox Odyssey** (4 machines, 4 shapes)
 
@@ -1856,11 +1866,11 @@ Amazon Echo (1st generation) (2014).
 
 Tamagotchi (1996).
 
-### Phase 18: E-readers (6 machines, 6 shapes to build)
+### Phase 18: E-readers (7 machines, 7 shapes to build)
 
-**Amazon Kindle** (3 machines, 3 shapes)
+**Amazon Kindle** (4 machines, 4 shapes)
 
-Kindle (1st generation) (2007), Kindle Paperwhite (2012), Kindle Oasis (2017).
+Kindle (1st generation) (2007), Kindle Paperwhite (2012), Kindle Oasis (2017), Kindle Scribe (1st generation) (2022).
 
 **Barnes & Noble Nook** (2 machines, 2 shapes)
 

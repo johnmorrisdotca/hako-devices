@@ -22,6 +22,7 @@ export interface CoveredDevice {
 }
 
 export const COVERED: readonly CoveredDevice[] = [
+  {"key":"messagepad-100","name":"MessagePad 100","family":"Newton","shelf":"phones","maker":"Apple","mesh":"messagepad-original-model","status":"built"},
   {"key":"nextcube-turbo","name":"NeXTcube Turbo","family":"NeXT","shelf":"next","maker":"NeXT","mesh":"nextcube","status":"built"},
   {"key":"next-computer","name":"NeXT Computer","family":"NeXT","shelf":"next","maker":"NeXT","mesh":"nextcube","status":"built"},
   {"key":"nextstation-color","name":"NeXTstation Color","family":"NeXT","shelf":"next","maker":"NeXT","mesh":"nextstation","status":"built"},
@@ -821,7 +822,6 @@ export const COVERED: readonly CoveredDevice[] = [
 ];
 
 export const PLANNED: readonly PlannedDevice[] = [
-  {"key":"messagepad-100","name":"MessagePad 100","family":"Newton","shelf":"phones","maker":"Apple","status":"planned"},
   {"key":"messagepad-110","name":"MessagePad 110","family":"Newton","shelf":"phones","maker":"Apple","status":"planned"},
   {"key":"messagepad-120","name":"MessagePad 120","family":"Newton","shelf":"phones","maker":"Apple","status":"planned"},
   {"key":"messagepad-130","name":"MessagePad 130","family":"Newton","shelf":"phones","maker":"Apple","status":"planned"},
@@ -2075,6 +2075,8 @@ export const PLANNED: readonly PlannedDevice[] = [
   {"key":"fairchild-channel-f","name":"Fairchild Channel F","family":"Channel F","shelf":"consoles","maker":"Fairchild","status":"planned"},
   {"key":"asus-rog-ally","name":"ROG Ally","family":"ROG Ally","shelf":"consoles","maker":"ASUS","status":"planned"},
   {"key":"asus-rog-ally-x","name":"ROG Ally X","family":"ROG Ally","shelf":"consoles","maker":"ASUS","status":"planned"},
+  {"key":"lenovo-legion-go","name":"Legion Go","family":"Legion Go","shelf":"consoles","maker":"Lenovo","status":"planned"},
+  {"key":"msi-claw","name":"Claw","family":"Claw","shelf":"consoles","maker":"MSI","status":"planned"},
   {"key":"bally-astrocade","name":"Bally Astrocade","family":"Astrocade","shelf":"consoles","maker":"Bally","status":"planned"},
   {"key":"panic-playdate","name":"Playdate","family":"Playdate","shelf":"consoles","maker":"Panic","status":"planned"},
   {"key":"analogue-pocket","name":"Analogue Pocket","family":"Pocket","shelf":"consoles","maker":"Analogue","status":"planned"},
@@ -2102,6 +2104,7 @@ export const PLANNED: readonly PlannedDevice[] = [
   {"key":"amazon-kindle","name":"Kindle (1st generation)","family":"Kindle","shelf":"readers","maker":"Amazon","status":"planned"},
   {"key":"amazon-kindle-paperwhite","name":"Kindle Paperwhite (2012)","family":"Kindle","shelf":"readers","maker":"Amazon","status":"planned"},
   {"key":"amazon-kindle-oasis-2017","name":"Kindle Oasis (2017)","family":"Kindle","shelf":"readers","maker":"Amazon","status":"planned"},
+  {"key":"amazon-kindle-scribe","name":"Kindle Scribe (1st generation)","family":"Kindle","shelf":"readers","maker":"Amazon","status":"planned"},
   {"key":"kobo-ereader","name":"Kobo eReader","family":"eReader","shelf":"readers","maker":"Kobo","status":"planned"},
   {"key":"meta-quest-2","name":"Quest 2","family":"Quest","shelf":"headsets","maker":"Oculus","status":"planned"},
   {"key":"meta-quest-3","name":"Quest 3","family":"Quest","shelf":"headsets","maker":"Meta","status":"planned"},
