@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Case colours for five more Apple Watch models:** Series 4, Series 6, SE (2nd generation), SE (3rd generation) and Ultra 2, each from Apple's technical specifications page for that model, with the same rule as before (material names left out, a finish keeps its colour word).
+- **The colour (Silver) of seventeen more Apple machines:** the Mac Pro (2023) and its rack, the Mac Studio (2022, 2023, 2025 and M5 models) and the Mac mini (M1, 2023, 2024 and M6 models), each from the "Colors" or "Finish" line of Apple's tech specs page for that model.
+
 ## [1.3.0] - 2026-12-06
 
 ### Added
