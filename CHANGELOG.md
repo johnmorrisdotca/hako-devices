@@ -6,6 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Eight machines on the list.** Galaxy S26, S26+ and S26 Ultra, Galaxy S25 Edge and S25 FE, Galaxy Z Fold7, Quest 3 and Quest 3S, each with the year and, where its article gives one, its size. They are names for now: no shape is drawn.
+- **Four more real models covered by a mesh that is already built.** The Apple Watch SE (2nd generation) in 40 and 44 mm, the Apple TV HD and the iPod nano (7th generation, Mid 2015) now draw as the devices whose bodies Apple's own pages show are the same size. No drawing changes.
+- **Release years for twelve Raspberry Pi boards** (Pi 1 B+ to Pi 5, the Zero W and Zero 2 W, Pi 400, Pi 500, Compute Module 4 on its IO board), from the release table of the Raspberry Pi article.
+- **Processor, memory and radio tags for the Pi 500, Pi 3 B and Zero W, and memory and cores for the Pi 2 B,** each from the maker's page for that board. The Pi 2 B has no processor tag: its page lists two chips for its revisions.
+
 ## [1.0.0] - 2026-12-03
 
 This is the first stable version. From here the package follows semantic versioning: a patch fixes without changing any drawing, a minor adds devices, redraws devices (always listed here and in `revisions.json`) and adds options, and a major removes a key or an export or breaks the API. A device key is never removed. To keep a device looking exactly as it does, pin an exact version: old versions stay on npm and on the CDN.

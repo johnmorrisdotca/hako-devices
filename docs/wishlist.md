@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2536 machines. 1019 distinct shapes still to build. 1185 entries are already built: the 393 devices in this package, plus the real models those meshes cover. 1497 entries have a sourced size; the other 1039 are `null` on purpose.**
+**2544 machines. 1027 distinct shapes still to build. 1189 entries are already built: the 393 devices in this package, plus the real models those meshes cover. 1505 entries have a sourced size; the other 1039 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -80,7 +80,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **889** | **165** | **716** |
+| **4** | **Apple** | **889** | **165** | **719** |
 |  | Power Mac | 92 | 0 | 90 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 13 | 64 |
@@ -90,7 +90,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPad | 46 | 2 | 46 |
 |  | Display | 38 | 37 | 28 |
 |  | iPod | 37 | 6 | 27 |
-|  | Apple Watch | 36 | 0 | 21 |
+|  | Apple Watch | 36 | 0 | 23 |
 |  | MacBook Air | 28 | 5 | 12 |
 |  | Printer | 26 | 16 | 25 |
 |  | Keyboard | 25 | 23 | 2 |
@@ -108,7 +108,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Xserve | 11 | 2 | 0 |
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
-|  | Apple TV | 7 | 3 | 5 |
+|  | Apple TV | 7 | 3 | 6 |
 |  | Time Capsule | 5 | 2 | 1 |
 |  | Camera | 5 | 3 | 0 |
 |  | eMac | 4 | 0 | 3 |
@@ -159,16 +159,16 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Fire TV | 12 | 12 | 0 |
 |  | Chromecast | 7 | 7 | 0 |
 |  | Shield TV | 5 | 5 | 0 |
-| **9** | **Android phones and tablets** | **184** | **178** | **107** |
+| **9** | **Android phones and tablets** | **190** | **184** | **112** |
 |  | Pixel | 39 | 39 | 7 |
 |  | Galaxy Tab S | 33 | 33 | 33 |
+|  | Galaxy S | 25 | 22 | 11 |
 |  | Galaxy Tab A | 21 | 21 | 19 |
-|  | Galaxy S | 20 | 17 | 6 |
 |  | Galaxy Tab | 19 | 19 | 17 |
 |  | Nexus | 12 | 12 | 1 |
 |  | Galaxy Tab Active | 7 | 7 | 5 |
+|  | Galaxy Z | 6 | 6 | 0 |
 |  | Galaxy Note | 5 | 5 | 0 |
-|  | Galaxy Z | 5 | 5 | 0 |
 |  | Galaxy Tab Pro | 4 | 4 | 4 |
 |  | Galaxy Tab E | 4 | 4 | 1 |
 |  | G series | 4 | 4 | 4 |
@@ -270,9 +270,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | XPS | 1 | 1 | 0 |
 |  | Pixelbook | 1 | 1 | 0 |
 |  | Chromebook Pixel | 1 | 1 | 0 |
-| **16** | **Headsets** | **2** | **2** | **0** |
+| **16** | **Headsets** | **4** | **4** | **0** |
+|  | Quest | 3 | 3 | 0 |
 |  | Rift | 1 | 1 | 0 |
-|  | Quest | 1 | 1 | 0 |
 | **17** | **Other gadgets** | **2** | **2** | **0** |
 |  | Tamagotchi | 1 | 1 | 0 |
 |  | Echo | 1 | 1 | 0 |
@@ -286,7 +286,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2536** | **1019** | **1497** |
+|  | **Total** | **2544** | **1027** | **1505** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1092,11 +1092,11 @@ AirTag (1st generation) (2021), AirTag (2nd generation) (2026).
 
 **Apple TV** (7 machines, 3 shapes)
 
-Apple TV (1st generation) (2007), Apple TV (2nd generation) (2010), Apple TV (3rd generation) (2012), Apple TV HD (2015), Apple TV 4K (1st generation) (2017) *built*, Apple TV 4K (2nd generation) (2021) *built*, Apple TV 4K (3rd generation) (2022).
+Apple TV (1st generation) (2007), Apple TV (2nd generation) (2010), Apple TV (3rd generation) (2012), Apple TV HD (2015) *built*, Apple TV 4K (1st generation) (2017) *built*, Apple TV 4K (2nd generation) (2021) *built*, Apple TV 4K (3rd generation) (2022).
 
 **Apple Watch** (36 machines, 0 shapes)
 
-Apple Watch (1st generation) (38 mm) (2015) *built*, Apple Watch (1st generation) (42 mm) (2015) *built*, Apple Watch Series 1 (38 mm) (2016) *built*, Apple Watch Series 1 (42 mm) (2016) *built*, Apple Watch Series 2 (38 mm) (2016) *built*, Apple Watch Series 2 (42 mm) (2016) *built*, Apple Watch Series 3 (38 mm) (2017) *built*, Apple Watch Series 3 (42 mm) (2017) *built*, Apple Watch Series 4 (40 mm) (2018) *built*, Apple Watch Series 4 (44 mm) (2018) *built*, Apple Watch Series 5 (40 mm) (2019) *built*, Apple Watch Series 5 (44 mm) (2019) *built*, Apple Watch SE (40 mm) (2020) *built*, Apple Watch SE (44 mm) (2020) *built*, Apple Watch Series 6 (40 mm) (2020) *built*, Apple Watch Series 6 (44 mm) (2020) *built*, Apple Watch Series 7 (41 mm) (2021) *built*, Apple Watch Series 7 (45 mm) (2021) *built*, Apple Watch SE 2 (40 mm) (2022), Apple Watch SE 2 (44 mm) (2022), Apple Watch Series 8 (41 mm) (2022) *built*, Apple Watch Series 8 (45 mm) (2022) *built*, Apple Watch Ultra (49 mm) (2022) *built*, Apple Watch Series 9 (41 mm) (2023) *built*, Apple Watch Series 9 (45 mm) (2023) *built*, Apple Watch Ultra 2 (49 mm) (2023) *built*, Apple Watch Series 10 (42 mm) (2024) *built*, Apple Watch Series 10 (46 mm) (2024) *built*, Apple Watch SE 3 (40 mm) (2025) *built*, Apple Watch SE 3 (44 mm) (2025) *built*, Apple Watch Series 11 (42 mm) (2025) *built*, Apple Watch Series 11 (46 mm) (2025) *built*, Apple Watch Ultra 3 (49 mm) (2025) *built*, Apple Watch Series 12 (42 mm) (2026) *built*, Apple Watch Series 12 (46 mm) (2026) *built*, Apple Watch Ultra 4 (49 mm) (2026) *built*.
+Apple Watch (1st generation) (38 mm) (2015) *built*, Apple Watch (1st generation) (42 mm) (2015) *built*, Apple Watch Series 1 (38 mm) (2016) *built*, Apple Watch Series 1 (42 mm) (2016) *built*, Apple Watch Series 2 (38 mm) (2016) *built*, Apple Watch Series 2 (42 mm) (2016) *built*, Apple Watch Series 3 (38 mm) (2017) *built*, Apple Watch Series 3 (42 mm) (2017) *built*, Apple Watch Series 4 (40 mm) (2018) *built*, Apple Watch Series 4 (44 mm) (2018) *built*, Apple Watch Series 5 (40 mm) (2019) *built*, Apple Watch Series 5 (44 mm) (2019) *built*, Apple Watch SE (40 mm) (2020) *built*, Apple Watch SE (44 mm) (2020) *built*, Apple Watch Series 6 (40 mm) (2020) *built*, Apple Watch Series 6 (44 mm) (2020) *built*, Apple Watch Series 7 (41 mm) (2021) *built*, Apple Watch Series 7 (45 mm) (2021) *built*, Apple Watch SE 2 (40 mm) (2022) *built*, Apple Watch SE 2 (44 mm) (2022) *built*, Apple Watch Series 8 (41 mm) (2022) *built*, Apple Watch Series 8 (45 mm) (2022) *built*, Apple Watch Ultra (49 mm) (2022) *built*, Apple Watch Series 9 (41 mm) (2023) *built*, Apple Watch Series 9 (45 mm) (2023) *built*, Apple Watch Ultra 2 (49 mm) (2023) *built*, Apple Watch Series 10 (42 mm) (2024) *built*, Apple Watch Series 10 (46 mm) (2024) *built*, Apple Watch SE 3 (40 mm) (2025) *built*, Apple Watch SE 3 (44 mm) (2025) *built*, Apple Watch Series 11 (42 mm) (2025) *built*, Apple Watch Series 11 (46 mm) (2025) *built*, Apple Watch Ultra 3 (49 mm) (2025) *built*, Apple Watch Series 12 (42 mm) (2026) *built*, Apple Watch Series 12 (46 mm) (2026) *built*, Apple Watch Ultra 4 (49 mm) (2026) *built*.
 
 **Camera** (5 machines, 3 shapes)
 
@@ -1240,7 +1240,7 @@ iPhone (1st generation) (2007) *built*, iPhone 3G (2008) *built*, iPhone 3GS (20
 
 **iPod** (37 machines, 6 shapes)
 
-iPod (Scroll Wheel) (2001), iPod (Touch Wheel) (2002), iPod (Dock Connector) (2003) *built*, iPod (Click Wheel) (2004) *built*, iPod Special Edition U2 (2004) *built*, iPod mini (1st generation) (2004) *built*, iPod photo (2004) *built*, iPod (5th generation) (2005), iPod mini (2nd generation) (2005) *built*, iPod nano (1st generation) (2005) *built*, iPod shuffle (1st generation) (2005), iPod with color display (2005) *built*, iPod (5th generation, Late 2006), iPod nano (2nd generation) (2006) *built*, iPod shuffle (2nd generation) (2006), iPod classic (2007) *built*, iPod nano (3rd generation) (2007) *built*, iPod touch (1st generation) (2007) *built*, iPod classic (120 GB) (2008) *built*, iPod nano (4th generation) (2008) *built*, iPod touch (2nd generation) (2008) *built*, iPod classic 160 GB (Late 2009) *built*, iPod nano (5th generation) (2009) *built*, iPod shuffle (3rd generation Late 2009), iPod shuffle (3rd generation) (2009), iPod touch (3rd generation) (2009) *built*, iPod nano (6th generation) (2010) *built*, iPod shuffle (4th generation) (2010), iPod touch (4th generation) (2010) *built*, iPod nano (7th generation) (2012) *built*, iPod shuffle (4th generation Late 2012), iPod touch (5th generation) (2012) *built*, iPod touch (5th generation 16 GB, Mid 2013), iPod nano (7th generation Mid 2015), iPod shuffle (4th generation Mid 2015), iPod touch (6th generation) (2015) *built*, iPod touch (7th generation) (2019) *built*.
+iPod (Scroll Wheel) (2001), iPod (Touch Wheel) (2002), iPod (Dock Connector) (2003) *built*, iPod (Click Wheel) (2004) *built*, iPod Special Edition U2 (2004) *built*, iPod mini (1st generation) (2004) *built*, iPod photo (2004) *built*, iPod (5th generation) (2005), iPod mini (2nd generation) (2005) *built*, iPod nano (1st generation) (2005) *built*, iPod shuffle (1st generation) (2005), iPod with color display (2005) *built*, iPod (5th generation, Late 2006), iPod nano (2nd generation) (2006) *built*, iPod shuffle (2nd generation) (2006), iPod classic (2007) *built*, iPod nano (3rd generation) (2007) *built*, iPod touch (1st generation) (2007) *built*, iPod classic (120 GB) (2008) *built*, iPod nano (4th generation) (2008) *built*, iPod touch (2nd generation) (2008) *built*, iPod classic 160 GB (Late 2009) *built*, iPod nano (5th generation) (2009) *built*, iPod shuffle (3rd generation Late 2009), iPod shuffle (3rd generation) (2009), iPod touch (3rd generation) (2009) *built*, iPod nano (6th generation) (2010) *built*, iPod shuffle (4th generation) (2010), iPod touch (4th generation) (2010) *built*, iPod nano (7th generation) (2012) *built*, iPod shuffle (4th generation Late 2012), iPod touch (5th generation) (2012) *built*, iPod touch (5th generation 16 GB, Mid 2013), iPod nano (7th generation Mid 2015) *built*, iPod shuffle (4th generation Mid 2015), iPod touch (6th generation) (2015) *built*, iPod touch (7th generation) (2019) *built*.
 
 ### Phase 5: Microsoft (73 machines, 39 shapes to build)
 
@@ -1340,11 +1340,11 @@ Intel NUC 12 Pro (slim) (2022) *built*, Intel NUC 12 Pro (tall) (2022) *built*.
 
 **Compute Module** (1 machines, 0 shapes)
 
-Compute Module 4 on its IO board *built*.
+Compute Module 4 on its IO board (2020) *built*.
 
 **Raspberry Pi** (20 machines, 0 shapes)
 
-Raspberry Pi 1 B+ *built*, Raspberry Pi 2 B *built*, Raspberry Pi 3 *built*, Raspberry Pi 3 A+ *built*, Raspberry Pi 3 B+ *built*, Raspberry Pi 4 *built*, Raspberry Pi 400 *built*, Raspberry Pi 5 *built*, Raspberry Pi 500 *built*, Raspberry Pi Zero 2 W *built*, Raspberry Pi Zero W *built*, Raspberry Pi Zero in its case *built*, Raspberry Pi in an Argon ONE case *built*, Raspberry Pi in the Armor case *built*, Raspberry Pi on the 7-inch Touch Display *built*, Raspberry Pi with the 2.13-inch e-paper hat *built*, Raspberry Pi with the 2.8-inch touch screen *built*, Raspberry Pi with the 3.5-inch PiTFT *built*, Raspberry Pi with the OLED bonnet *built*, Raspberry Pi with the PoE+ hat *built*.
+Raspberry Pi 1 B+ (2014) *built*, Raspberry Pi 2 B (2015) *built*, Raspberry Pi 3 (2016) *built*, Raspberry Pi Zero W (2017) *built*, Raspberry Pi 3 A+ (2018) *built*, Raspberry Pi 3 B+ (2018) *built*, Raspberry Pi 4 (2019) *built*, Raspberry Pi 400 (2020) *built*, Raspberry Pi Zero 2 W (2021) *built*, Raspberry Pi 5 (2023) *built*, Raspberry Pi 500 (2024) *built*, Raspberry Pi Zero in its case *built*, Raspberry Pi in an Argon ONE case *built*, Raspberry Pi in the Armor case *built*, Raspberry Pi on the 7-inch Touch Display *built*, Raspberry Pi with the 2.13-inch e-paper hat *built*, Raspberry Pi with the 2.8-inch touch screen *built*, Raspberry Pi with the 3.5-inch PiTFT *built*, Raspberry Pi with the OLED bonnet *built*, Raspberry Pi with the PoE+ hat *built*.
 
 **NAS** (5 machines, 0 shapes)
 
@@ -1390,7 +1390,7 @@ Shield TV (2015), Shield TV Pro (2015), Shield TV (2017), Shield TV (2019), Shie
 
 Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010), Roku XD (2050) (2010), Roku XDS (2100) (2010), Roku 2 HD (3000) (2011), Roku 2 XD (3050) (2011), Roku 2 XS (3100) (2011), Roku LT (2400) (2011), Roku HD (2500) (2012), Roku LT (2450) (2012), Roku Streaming Stick, MHL (3400, 3420) (2012), Roku 1, SE (2710) (2013), Roku 2 (2720) (2013), Roku 3 (4200) (2013), Roku LT (2700) (2013), Roku Streaming Stick, HDMI (3500) (2014), Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016), Roku Express+ (3710) (2016), Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016), Roku Ultra (4640) (2016), Roku Express (3900) (2017), Roku Express+ (3910) (2017), Roku Streaming Stick (3800) (2017), Roku Streaming Stick+ (3810) (2017), Roku Ultra (4660) (2017), Roku Premiere (3920) (2018), Roku Premiere+ (3921) (2018), Roku Ultra (4661) (2018), Roku Express+ (3931) (2019), Roku Express, SE, LE (3930) (2019), Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020), Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021), Roku Express 4K+ (3941) (2021), Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021), Roku Streaming Stick 4K+ (3821) (2021), Roku Ultra LT (4801) (2021), Roku Express (3960) (2022), Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025), Roku Streaming Stick Plus (3830) (2025).
 
-### Phase 9: Android phones and tablets (184 machines, 178 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 184 shapes to build)
 
 **Google Nexus** (12 machines, 12 shapes)
 
@@ -1436,9 +1436,9 @@ Nokia XR20, Nokia XR21 *built*.
 
 Galaxy Note (2011), Galaxy Note II (2012), Galaxy Note 4 (2014), Galaxy Note7 (2016), Galaxy Note20 (2020).
 
-**Samsung Galaxy S** (20 machines, 17 shapes)
+**Samsung Galaxy S** (25 machines, 22 shapes)
 
-Galaxy S II (2011), Galaxy S III (2012), Galaxy S4 (2013), Galaxy S5 (2014), Galaxy S6 (2015), Galaxy S7 (2016), Galaxy S8 (2017), Galaxy S9 (2018), Galaxy S10 (2019), Galaxy S20 (2020), Galaxy S21 (2021), Galaxy S22 (2022), Galaxy S23 (2023), Galaxy S24 (2024), Galaxy S24 Ultra (2024), Galaxy S24+ (2024), Galaxy S25 (2025) *built*, Galaxy S25 Ultra (2025) *built*, Galaxy S25+ (2025) *built*, Galaxy S.
+Galaxy S II (2011), Galaxy S III (2012), Galaxy S4 (2013), Galaxy S5 (2014), Galaxy S6 (2015), Galaxy S7 (2016), Galaxy S8 (2017), Galaxy S9 (2018), Galaxy S10 (2019), Galaxy S20 (2020), Galaxy S21 (2021), Galaxy S22 (2022), Galaxy S23 (2023), Galaxy S24 (2024), Galaxy S24 Ultra (2024), Galaxy S24+ (2024), Galaxy S25 (2025) *built*, Galaxy S25 Edge (2025), Galaxy S25 FE (2025), Galaxy S25 Ultra (2025) *built*, Galaxy S25+ (2025) *built*, Galaxy S26 (2026), Galaxy S26 Ultra (2026), Galaxy S26+ (2026), Galaxy S.
 
 **Samsung Galaxy Tab** (19 machines, 19 shapes)
 
@@ -1464,9 +1464,9 @@ Galaxy Tab Pro 10.1 (2014), Galaxy Tab Pro 12.2 (2014), Galaxy Tab Pro 8.4 (2014
 
 Galaxy Tab S 10.5 (2014), Galaxy Tab S 8.4 (2014), Galaxy Tab S2 8.0 (2015), Galaxy Tab S2 9.7 (2015), Galaxy Tab S2 8.0 (2016), Galaxy Tab S2 9.7 (2016), Galaxy Tab S3 (2017), Galaxy Tab S4 (2018), Galaxy Tab S5e (2019), Galaxy Tab S6 (2019), Galaxy Tab S6 Lite (2020), Galaxy Tab S7 (2020), Galaxy Tab S7+ (2020), Galaxy Tab S7 FE (2021), Galaxy Tab S6 Lite (2022), Galaxy Tab S8 (2022), Galaxy Tab S8 Ultra (2022), Galaxy Tab S8+ (2022), Galaxy Tab S9 (2023), Galaxy Tab S9 FE (2023), Galaxy Tab S9 FE+ (2023), Galaxy Tab S9 Ultra (2023), Galaxy Tab S9+ (2023), Galaxy Tab S10 Ultra (2024), Galaxy Tab S10+ (2024), Galaxy Tab S6 Lite (2024), Galaxy Tab S10 FE (2025), Galaxy Tab S10 FE+ (2025), Galaxy Tab S10 Lite (2025), Galaxy Tab S11 (2025), Galaxy Tab S11 Ultra (2025), Galaxy Tab S12 Ultra (2026), Galaxy Tab S12+ (2026).
 
-**Samsung Galaxy Z** (5 machines, 5 shapes)
+**Samsung Galaxy Z** (6 machines, 6 shapes)
 
-Galaxy Fold (2019), Galaxy Z Flip (2020), Galaxy Z Fold2 (2020), Galaxy Z Flip4 (2022), Galaxy Z Fold4 (2022).
+Galaxy Fold (2019), Galaxy Z Flip (2020), Galaxy Z Fold2 (2020), Galaxy Z Flip4 (2022), Galaxy Z Fold4 (2022), Galaxy Z Fold7 (2025).
 
 ### Phase 10: Other small boards (58 machines, 58 shapes to build)
 
@@ -1832,7 +1832,11 @@ Sony VAIO PCG-505 (1997).
 
 Toshiba T1100 (1985).
 
-### Phase 16: Headsets (2 machines, 2 shapes to build)
+### Phase 16: Headsets (4 machines, 4 shapes to build)
+
+**Meta Quest** (2 machines, 2 shapes)
+
+Quest 3 (2023), Quest 3S (2024).
 
 **Oculus VR Rift** (1 machines, 1 shapes)
 
