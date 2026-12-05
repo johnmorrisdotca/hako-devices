@@ -10,6 +10,7 @@ All notable changes to this project are written here. The format follows
 
 - **Sizes for seventeen Apple machines that had none:** the Apple Watch (1st generation), Series 5, SE, Series 8, Series 9 and Series 11 in both case sizes, the iMac DV and DV Special Edition (1999 and 2000) and the eMac (2005). Each is from Apple's own technical specifications page for that model, and each page is named in the row.
 - **A size for the Xbox Series S,** from Microsoft's console page. The page gives three numbers and no axes, so they are placed by the shape of the drawn body, and the row says so.
+- **Case colours for the Apple Watch SE, Series 5, Series 7, Series 8, Series 9, Series 10 and Series 11** in both sizes, as Apple's technical specifications page for each names them (material names such as stainless steel and titanium are left out; a finish keeps its colour word, so "Gold (PVD)" reads Gold).
 
 ## [1.1.0] - 2026-12-06
 
