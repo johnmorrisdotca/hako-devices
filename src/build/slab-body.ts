@@ -7,8 +7,8 @@ import type { SlabAdd, SlabOptions } from "./tablets.ts";
 /** A round thing: across, down and its radius. On the back, across runs from the left as seen from behind, with the slab upright. */
 export type Spot = readonly [x: number, y: number, r: number];
 
-/** A plateau on the back: from the left as seen from behind, from the top, its width and height, its corner radius, how far it rises, and its material when it is not the shell's. */
-export type Plateau = readonly [x: number, y: number, w: number, h: number, r: number, rise: number, material?: Material];
+/** A plateau on the back: from the left as seen from behind, from the top, its width and height, its corner radius, how far it rises, its material when it is not the shell's, and the black glass on its top when it has one: from the left as seen from behind, from the top, its width and its height, with round ends. */
+export type Plateau = readonly [x: number, y: number, w: number, h: number, r: number, rise: number, material?: Material, glass?: readonly [x: number, y: number, w: number, h: number]];
 
 /** A band of another material across the back: from the top, its height, its material, how far in from the sides it stops and its corner radius. */
 export type BackPanel = readonly [y: number, h: number, material: Material, inset?: number, r?: number];
@@ -152,13 +152,19 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     const [pw, ph] = across(w, h);
     face = -t - up;
     add(material, slab(roundedSquare(pw, ph, Math.min(r, pw / 2 - 0.01, ph / 2 - 0.01), 8), up + 0.05, Math.min(0.5, up / 2), { curve: 8, bevelSeg: 2 }), [cx, cy, -t + 0.05], upright);
+    const glass = plateau[7];
+    if (glass) {
+      const [gx, gy] = fromBehind(glass[0] + glass[2] / 2, glass[1] + glass[3] / 2);
+      const [gw, gh] = across(glass[2], glass[3]);
+      add("black-glass", roundedFace(gw, gh, Math.min(glass[2], glass[3]) / 2, 12), [gx, gy, face - 0.01], [0, 180, 0]);
+    }
   }
   const onPlateau = (x: number, y: number) => !plateau || (x >= plateau[0] && x <= plateau[0] + plateau[2] && y >= plateau[1] && y <= plateau[1] + plateau[3]);
   const surface = (x: number, y: number) => (onPlateau(x, y) ? face : -t);
   const stand = rise === undefined ? 0.45 : rise - (plateau ? plateau[5] : 0);
   for (const [x, y, r] of lenses) {
     const [cx, cy] = fromBehind(x, y);
-    drawLens(add, cx, cy, face, r, stand, plateau?.[6] ?? (plateau ? "alu-dark" : "steel"));
+    drawLens(add, cx, cy, face, r, stand, plateau?.[7] ? "alu-dark" : (plateau?.[6] ?? (plateau ? "alu-dark" : "steel")));
   }
   for (const [x, y, r] of flash ?? []) {
     const [cx, cy] = fromBehind(x, y);

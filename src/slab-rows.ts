@@ -109,4 +109,10 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["motorola-edge-2025", "motorola edge, 2025", [73.06, 161.19, 7.99], {}],
 ["nokia-x30", "Nokia X30 5G", [73.9, 158.9, 7.99], {}],
 ["nokia-xr21", "Nokia XR21", [78.58, 168, 10.45], {}],
+  ["google-pixel-11", "Pixel 11, 2026", [72, 152.8, 8.6], { "usb-c": 1 }],
+  ["google-pixel-11-pro", "Pixel 11 Pro, 2026", [71.9, 152.7, 8.4], { "usb-c": 1 }],
+  ["google-pixel-11-pro-xl", "Pixel 11 Pro XL, 2026", [76.5, 162.7, 8.5], { "usb-c": 1 }],
+  ["google-pixel-10", "Pixel 10, 2025", [72, 152.8, 8.6], { "usb-c": 1 }],
+  ["google-pixel-10-pro", "Pixel 10 Pro, 2025", [72, 152.8, 8.6], { "usb-c": 1 }],
+  ["google-pixel-10-pro-xl", "Pixel 10 Pro XL, 2025", [76.6, 162.8, 8.5], { "usb-c": 1 }],
 ];
