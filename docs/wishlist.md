@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2547 machines. 1024 distinct shapes still to build. 1196 entries are already built: the 399 devices in this package, plus the real models those meshes cover. 1512 entries have a sourced size; the other 1035 are `null` on purpose.**
+**2547 machines. 1024 distinct shapes still to build. 1196 entries are already built: the 399 devices in this package, plus the real models those meshes cover. 1530 entries have a sourced size; the other 1017 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,13 +30,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **239** | **143** | **70** |
+| **2** | **Game consoles** | **239** | **143** | **71** |
 |  | Nintendo | 111 | 43 | 30 |
 |  | Sony | 27 | 19 | 24 |
 |  | Sega | 22 | 17 | 6 |
 |  | Atari | 14 | 8 | 1 |
 |  | NEC | 13 | 9 | 1 |
-|  | Microsoft | 9 | 6 | 3 |
+|  | Microsoft | 9 | 6 | 4 |
 |  | SNK | 6 | 6 | 3 |
 |  | Magnavox | 4 | 4 | 0 |
 |  | Bandai | 3 | 3 | 2 |
@@ -82,17 +82,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **889** | **165** | **719** |
+| **4** | **Apple** | **889** | **165** | **736** |
 |  | Power Mac | 92 | 0 | 90 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 13 | 64 |
-|  | iMac | 68 | 0 | 62 |
+|  | iMac | 68 | 0 | 66 |
 |  | PowerBook | 61 | 15 | 60 |
 |  | iPhone | 55 | 0 | 55 |
 |  | iPad | 46 | 2 | 46 |
 |  | Display | 38 | 37 | 28 |
 |  | iPod | 37 | 6 | 27 |
-|  | Apple Watch | 36 | 0 | 23 |
+|  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 5 | 12 |
 |  | Printer | 26 | 16 | 25 |
 |  | Keyboard | 25 | 23 | 2 |
@@ -113,7 +113,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Apple TV | 7 | 3 | 6 |
 |  | Time Capsule | 5 | 2 | 1 |
 |  | Camera | 5 | 3 | 0 |
-|  | eMac | 4 | 0 | 3 |
+|  | eMac | 4 | 0 | 4 |
 |  | Pencil | 4 | 4 | 3 |
 |  | Centris | 3 | 0 | 3 |
 |  | HomePod | 3 | 2 | 0 |
@@ -288,7 +288,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2547** | **1024** | **1512** |
+|  | **Total** | **2547** | **1024** | **1530** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
