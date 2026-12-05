@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-06
+
 ### Added
 
 - **Three more Google Pixel phones drawn: Pixel 6, 6 Pro and 6a.** The outer size is Google's own, from its Pixel tech specs page. Everything else is measured from Google's hardware diagram of each phone, scaled to the published height: the black camera bar across the back, its lenses, the flash, the small sensor and microphones on it, the punch hole, the screen, the buttons, the SIM tray and the openings on the edges. The diagrams are small (about 2.6 pixels to the millimetre), so the positions are good to about half a millimetre. They have no side view, so how far the bar stands from the back is a stand-in. The Pixel 6 Pro's tall telephoto window is drawn as a round lens of its width.
