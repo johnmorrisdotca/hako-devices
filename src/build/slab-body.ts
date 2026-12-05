@@ -164,7 +164,7 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
   const stand = rise === undefined ? 0.45 : rise - (plateau ? plateau[5] : 0);
   for (const [x, y, r] of lenses) {
     const [cx, cy] = fromBehind(x, y);
-    drawLens(add, cx, cy, face, r, stand, plateau?.[7] ? "alu-dark" : (plateau?.[6] ?? (plateau ? "alu-dark" : "steel")));
+    drawLens(add, cx, cy, surface(x, y), r, stand, plateau?.[7] && onPlateau(x, y) ? "alu-dark" : (plateau?.[6] ?? (plateau ? "alu-dark" : "steel")));
   }
   for (const [x, y, r] of flash ?? []) {
     const [cx, cy] = fromBehind(x, y);

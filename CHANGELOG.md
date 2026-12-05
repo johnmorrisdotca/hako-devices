@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Five Samsung Galaxy phones drawn: Galaxy S26, S26+ and S26 Ultra, and Galaxy S25 Edge and S25 FE.** The outer size is Samsung's own, from its pages. Everything else is measured from Samsung's accessory drawing of each phone on developer.samsung.com, scaled to the published height: the camera island, the lenses and the flash, the punch hole, the screen, the buttons, the SIM tray, the openings on the top and bottom edges, and, from the drawing's side and top views, how far the island and the lens rings stand from the back. On the S26 Ultra the two lenses beside the island stand 1.85 mm from the back, as high as the island's lenses stand above the island; the top view shows about 1.5 mm.
+- A lens beside a camera island now stands on the back of the phone instead of floating at the island's height.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added
