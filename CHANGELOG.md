@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The words an element says itself in Japanese (a ruler's spoken name, a machine still to be drawn, an assembled machine's label, the tilt button), by the element's own `lang`, the nearest above it or the page's. `HAKO_STRINGS`, `hakoLanguageOf` and `hakoSay` are exported; `docs/strings-ja.md` lists every line beside its English.
+
 ## [1.6.0] - 2026-12-06
 
 ### Added

@@ -32,3 +32,5 @@ export type { DeviceRevision, RevisionsFile } from "./renamed.ts";
 export type { CatalogueEntry } from "./status.ts";
 export { OPTION_ATTRIBUTES, attributesFromOptions, deviceFromParams, deviceToParams, optionsFromAttributes } from "./attrs.ts";
 export type { DeviceOptions } from "./attrs.ts";
+export { HAKO_STRINGS, hakoLanguageOf, hakoSay } from "./strings.ts";
+export type { HakoLanguage, HakoStrings } from "./strings.ts";

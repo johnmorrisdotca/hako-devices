@@ -13,6 +13,11 @@ import { cleanStyle, drawingFile, STYLE_NAMES, STYLES, type StyleName } from "./
 import { type Reading, tiltMode, tiltTurn } from "./tilt.ts";
 import type { ViewChoice } from "./framing.ts";
 import type { DeviceViewer, Painter, Spin } from "./element/scene.ts";
+import { type HakoLanguage, hakoLanguageOf, hakoSay } from "./strings.ts";
+
+/** The language an element speaks: its own `lang`, the nearest one above it, or the page's. */
+const languageOf = (node: Element): HakoLanguage =>
+  hakoLanguageOf(node.closest("[lang]")?.getAttribute("lang") ?? node.ownerDocument.documentElement.lang);
 
 export type { Painter };
 export type HakoView = "picture" | "loading" | "3d" | "fallback" | "planned";
@@ -102,7 +107,7 @@ function whyNot(mode: string): string {
 type OrientationCtor = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<string> };
 
 /** A ruler in millimetres at `unit` pixels a millimetre, a tick every 10 mm and a number at every 50 mm or more. */
-function rulerSvg(mm: number, unit: number): SVGSVGElement {
+function rulerSvg(mm: number, unit: number, language: HakoLanguage): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   const width = mm * unit;
@@ -112,7 +117,7 @@ function rulerSvg(mm: number, unit: number): SVGSVGElement {
   svg.setAttribute("height", "26");
   svg.setAttribute("viewBox", `0 0 ${width} 26`);
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `A ruler ${mm} millimetres long`);
+  svg.setAttribute("aria-label", hakoSay(language, "ruler", { mm }));
   const add = (name: string, attrs: Record<string, string | number>, text?: string) => {
     const node = document.createElementNS(ns, name);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
@@ -375,7 +380,7 @@ export class HakoDevice extends HTMLBase {
     const real = this.getAttribute("scale") === "real";
     const style = this.drawingStyle();
     const base = `${this.getAttribute("assets") ? `${(this.getAttribute("assets") as string).replace(/\/$/, "")}/` : defaultBase()}${part ? "parts/" : ""}`;
-    const label = this.getAttribute("label") ?? ownName ?? entry?.name ?? (description ? "An assembled machine" : key);
+    const label = this.getAttribute("label") ?? ownName ?? entry?.name ?? (description ? hakoSay(languageOf(this), "assembled") : key);
 
     if (!description && !entry) {
       await this.showPlanned(picture, key, generation);
@@ -544,7 +549,7 @@ export class HakoDevice extends HTMLBase {
     if (this.hasAttribute("ruler") && this.shadowRoot) {
       const asked = Number(this.getAttribute("ruler"));
       const mm = asked > 0 ? asked : Math.max(10, Math.round(place.width / unit / 10) * 10);
-      this.shadowRoot.appendChild(rulerSvg(mm, unit));
+      this.shadowRoot.appendChild(rulerSvg(mm, unit, languageOf(this)));
     }
   }
 
@@ -557,7 +562,7 @@ export class HakoDevice extends HTMLBase {
     const planned = PLANNED.find((entry) => entry.key === key);
     if (!planned) this.dataset.why = "unknown-key";
     const svg = picture.querySelector("svg");
-    svg?.setAttribute("aria-label", `${planned?.name ?? key}: coming soon`);
+    svg?.setAttribute("aria-label", hakoSay(languageOf(this), "comingSoon", { name: planned?.name ?? key }));
     if (planned) this.dataset.name = planned.name;
     this.emit("hako-planned", { key, name: planned?.name ?? null, known: Boolean(planned) });
   }
@@ -587,7 +592,7 @@ export class HakoDevice extends HTMLBase {
       button.type = "button";
       button.className = "tilt";
       button.setAttribute("part", "tilt");
-      button.textContent = "Tilt to turn";
+      button.textContent = hakoSay(languageOf(this), "tiltToTurn");
       button.addEventListener("click", async () => {
         button.remove();
         try {
@@ -683,7 +688,7 @@ export class HakoLineup extends HTMLBase {
     if (this.hasAttribute("ruler")) {
       const raw = this.getAttribute("ruler");
       const mm = raw && Number(raw) > 0 ? Number(raw) : 200;
-      root.appendChild(rulerSvg(mm, unit));
+      root.appendChild(rulerSvg(mm, unit, languageOf(this)));
     }
   }
 }

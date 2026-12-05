@@ -234,6 +234,13 @@ console.log(pi4.revision, pi4.revisedIn); // 1 0.1.0
 
 If your pages need a device to look exactly as it does today, pin an exact version (`"@johnmorrisdotca/hako-devices": "1.0.0"`, or `hako-devices@1.0.0` in a CDN address) rather than a range or `@1`. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
 
+## Languages
+
+The few words an element says itself (a ruler's spoken name, a machine still to be drawn, the tilt button) are English
+or Japanese: the element's own `lang`, the nearest one above it, or the page's. A machine's name is a product name and
+stays as it is. `HAKO_STRINGS`, `hakoLanguageOf` and `hakoSay` are exported, and every line is listed beside its English
+in [docs/strings-ja.md](docs/strings-ja.md). The guides are in Japanese too.
+
 ## Coming soon
 
 The catalogue also lists machines with no mesh yet (`status: "planned"`). They have a name and no shape: the gallery and `<hako-device key="...">` show the one "Coming soon" picture for each, and `catalogue()`, `statusOf(key)` and `catalogueCounts()` say which is which. [docs/wishlist.md](docs/wishlist.md) is the list.
