@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-06
+
 ### Added
 
 - **Six Google Pixel phones drawn: Pixel 11, 11 Pro and 11 Pro XL, and Pixel 10, 10 Pro and 10 Pro XL.** The outer size is Google's own, from each phone's spec page. The camera bar, its black glass, the lenses and the flash, the punch hole, the screen, the power and volume buttons and the openings on the top and bottom edges are measured from Google's hardware diagram of that phone (a straight-on front and back), scaled to the published height. Google draws each Pro XL with its Pro's picture, so an XL is its Pro's arrangement at the XL's size. The diagram has no side view, so how far the camera bar stands from the back is a stand-in, and the edge openings' lengths are not given. A camera bar on the back of a phone can now carry a black glass top.
