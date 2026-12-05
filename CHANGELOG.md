@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-06
+
 ### Added
 
 - **Case colours for five more Apple Watch models:** Series 4, Series 6, SE (2nd generation), SE (3rd generation) and Ultra 2, each from Apple's technical specifications page for that model, with the same rule as before (material names left out, a finish keeps its colour word).
