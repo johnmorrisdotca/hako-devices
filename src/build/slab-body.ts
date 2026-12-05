@@ -151,7 +151,7 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
     const [pw, ph] = across(w, h);
     face = -t - up;
-    add(material, slab(roundedSquare(pw, ph, Math.min(r, pw / 2 - 0.01, ph / 2 - 0.01), 8), up + 0.05, Math.min(0.5, up / 2), { curve: 8, bevelSeg: 2 }), [cx, cy, -t + 0.05], upright);
+    add(material, slab(roundedSquare(pw, ph, Math.min(r, pw / 2 - 0.01, ph / 2 - 0.01), 8), up + 0.05, Math.min(0.5, up / 2), { curve: 8, bevelSeg: 2 }), [cx, cy, -t - up], upright);
     const glass = plateau[7];
     if (glass) {
       const [gx, gy] = fromBehind(glass[0] + glass[2] / 2, glass[1] + glass[3] / 2);
