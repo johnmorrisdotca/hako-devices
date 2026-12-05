@@ -6,6 +6,14 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Five more Google Pixel phones drawn: Pixel 10a and 9a, and Pixel 7, 7 Pro and 7a.** The outer size is Google's own: the 10a and 9a from each phone's spec page on store.google.com, the Pixel 7 phones from Google's Pixel tech specs page. Everything else is measured from Google's hardware diagram of each phone, scaled to the published height: the camera island or band, its black glass, the lenses, the flash, the punch hole, the screen, the buttons, the SIM tray and the openings on the edges. The diagrams have no side view, so how far an island or band stands from the back is a stand-in, and the edge openings' lengths are not given unless the diagram draws them. The Pixel 7a diagram is 0.6 mm narrower than the published width, so its positions across are scaled to that width.
+
+### Fixed
+
+- **A camera plateau on the back of a phone now stands out of the back, as its numbers say,** instead of sinking into the body where it could not be seen. The iPhones with a raised square camera and the Pixels' camera bars show it.
+
 ## [1.3.0] - 2026-12-06
 
 ### Added

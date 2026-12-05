@@ -173,4 +173,147 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     ],
     bottomHoles: [[19.7], 0.5],
   },
+  // 153.9 × 73 × 9 mm. A small island of black glass at the top left, nearly flush (its rise a stand-in, 0.2 mm): two lenses; the flash on the back beside it. Power above volume on the right, a SIM tray
+  // on the left.
+  {
+    key: "google-pixel-10a",
+    shell: "shell-violet",
+    r: 10.4,
+    screen: [65.1, 146.1, 3.94, 7.6],
+    front: { camera: [36.5, 9.3, 2.2] },
+    back: {
+      plateau: [7.35, 12.25, 30.15, 19, 9.3, 0.2, undefined, [7.55, 12.45, 29.75, 18.6]],
+      lenses: [
+        [15.8, 21.75, 1.3],
+        [29.1, 21.75, 2.4],
+      ],
+      flash: [[46.15, 21.7, 3.1]],
+    },
+    left: [["tray", 48.7]],
+    right: [
+      ["button", 49.2, 11.9],
+      ["button", 72.65, 20.9],
+    ],
+    topHoles: [[55.3], 0.5],
+    bottom: [
+      ["usb-c", 36.5],
+      ["grille", 53],
+    ],
+    bottomHoles: [[20.1], 0.5],
+  },
+  // 154.7 × 73.3 × 8.9 mm. The same island in a metal ring, lower down, nearly flush (rise a stand-in, 0.2 mm). A SIM tray on the bottom. The diagram's USB-C label lands 2.3 mm from the middle; the
+  // socket is drawn in the middle.
+  {
+    key: "google-pixel-9a",
+    shell: "shell-sand",
+    r: 8.5,
+    screen: [65.3, 145.2, 4.8, 7],
+    front: { camera: [36.65, 9.2, 2.2] },
+    back: {
+      plateau: [7.2, 14.9, 31.3, 16.7, 8.35, 0.2, undefined, [7.9, 15.6, 29.9, 15.3]],
+      lenses: [
+        [16.3, 23.85, 1.4],
+        [29.7, 23.85, 2.3],
+      ],
+      flash: [[47.6, 23.5, 2.8]],
+    },
+    right: [
+      ["button", 47.8, 10.6],
+      ["button", 70.1, 19.9],
+    ],
+    topHoles: [[52.9], 0.5],
+    bottom: [
+      ["tray", 22.2],
+      ["usb-c", 36.65],
+      ["grille", 57.6],
+    ],
+    bottomHoles: [[29], 0.5],
+  },
+  // 155.6 × 73.2 × 8.7 mm. A metal band across the whole back with a black glass pill: two lenses and a small dark sensor between them; the flash and a microphone on the band. Power above volume on the
+  // right, a SIM tray on the left.
+  {
+    key: "google-pixel-7",
+    shell: "shell-graphite",
+    r: 6,
+    screen: [65.75, 146.2, 3.84, 2.7],
+    front: { camera: [36.6, 7.95, 2.1] },
+    back: {
+      plateau: [0, 14.7, 73.2, 20.7, 0.5, 1.5, "shell-silver", [10.75, 18.45, 29.15, 13.5]],
+      lenses: [
+        [17.3, 25.2, 4],
+        [33.2, 25.2, 3.2],
+      ],
+      flash: [[61.24, 25.2, 2.65]],
+      lidar: [25.58, 25.2, 1.1],
+      mics: [[54.88, 25.2, 0.5]],
+    },
+    left: [["tray", 101, 15.9]],
+    right: [
+      ["button", 50.89, 10.07],
+      ["button", 75.94, 19.88],
+    ],
+    topHoles: [[14.31], 0.5],
+    bottom: [
+      ["usb-c", 36.6],
+      ["grille", 50.67],
+    ],
+    bottomHoles: [[23.89], 0.5],
+  },
+  // 162.9 × 76.6 × 8.9 mm. The same band, wider: the pill with two lenses and the sensor, then the round 5x telephoto window on its own (drawn as a round lens), a microphone and the flash.
+  {
+    key: "google-pixel-7-pro",
+    shell: "shell-graphite",
+    r: 6,
+    screen: [71.26, 154.57, 3.71, 3],
+    front: { camera: [38.4, 7.42, 2.1] },
+    back: {
+      plateau: [0, 16.3, 76.6, 20.9, 0.5, 1.5, "shell-sand", [9.5, 20.4, 29.2, 13.2]],
+      lenses: [
+        [16.2, 27, 4.4],
+        [32, 27, 5.2],
+        [46.9, 27, 6.7],
+      ],
+      flash: [[64.24, 27, 2.6]],
+      lidar: [23.7, 27, 1],
+      mics: [[57.62, 27, 0.5]],
+    },
+    left: [["tray", 111.13, 15.6]],
+    right: [
+      ["button", 58.14, 9.8],
+      ["button", 83.04, 19.86],
+    ],
+    topHoles: [[15.89], 0.5],
+    bottom: [
+      ["usb-c", 38.3],
+      ["grille", 52.23],
+    ],
+    bottomHoles: [[25.21], 0.5],
+  },
+  // 152 × 72.9 × 9 mm. A narrower band with a black glass pill: two lenses; the flash on the band. The diagram's outline is 0.6 mm narrower than the published width, so across is scaled to that width.
+  {
+    key: "google-pixel-7a",
+    shell: "shell-dark-blue",
+    r: 4,
+    screen: [64.75, 142.75, 4.1, 2.6],
+    front: { camera: [36.45, 8.08, 2.2] },
+    back: {
+      plateau: [0, 13.7, 72.9, 16.1, 0.5, 1.5, "shell-silver", [11.1, 16.1, 25.4, 11.7]],
+      lenses: [
+        [17.2, 21.8, 3.4],
+        [30.7, 21.8, 3.45],
+      ],
+      flash: [[57, 21.8, 2.8]],
+    },
+    left: [["tray", 100.77, 15.6]],
+    right: [
+      ["button", 47.27, 9.27],
+      ["button", 72.29, 19.6],
+    ],
+    topHoles: [[16.56], 0.5],
+    bottom: [
+      ["usb-c", 36.45],
+      ["grille", 56.1],
+    ],
+    bottomHoles: [[17.4], 0.5],
+  },
 ];
