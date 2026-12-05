@@ -125,4 +125,7 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["google-pixel-7", "Pixel 7, 2022", [73.2, 155.6, 8.7], { "usb-c": 1 }],
   ["google-pixel-7-pro", "Pixel 7 Pro, 2022", [76.6, 162.9, 8.9], { "usb-c": 1 }],
   ["google-pixel-7a", "Pixel 7a, 2023", [72.9, 152, 9], { "usb-c": 1 }],
+  ["google-pixel-6", "Pixel 6, 2021", [74.8, 158.6, 8.9], { "usb-c": 1 }],
+  ["google-pixel-6-pro", "Pixel 6 Pro, 2021", [75.9, 163.9, 8.9], { "usb-c": 1 }],
+  ["google-pixel-6a", "Pixel 6a, 2022", [71.8, 152.2, 8.9], { "usb-c": 1 }],
 ];

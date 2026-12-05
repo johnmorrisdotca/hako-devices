@@ -316,4 +316,94 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     ],
     bottomHoles: [[17.4], 0.5],
   },
+  // 158.6 × 74.8 × 8.9 mm. A camera bar of black glass across the whole back: two lenses, a small dark sensor, a microphone and the flash. Power above volume on the right, a SIM tray on the left.
+  {
+    key: "google-pixel-6",
+    shell: "shell-orange",
+    r: 4.5,
+    screen: [66.6, 149.5, 3.95, 3],
+    front: { camera: [37.3, 8.1, 2] },
+    back: {
+      plateau: [0, 10.1, 74.8, 21, 0.5, 1.5, "black-glass"],
+      lenses: [
+        [17.58, 20.8, 3.8],
+        [32.29, 20.8, 3.25],
+      ],
+      flash: [[59.8, 20.44, 2.85]],
+      lidar: [51.39, 20.63, 0.4],
+      mics: [[59.99, 14.52, 0.4]],
+    },
+    left: [["tray", 117.9, 15.2]],
+    right: [
+      ["button", 44.4, 8.2],
+      ["button", 67.7, 18.6],
+    ],
+    topHoles: [[16.69], 0.5],
+    bottom: [
+      ["usb-c", 37.35],
+      ["grille", 50.9],
+    ],
+    bottomHoles: [[24], 0.5],
+  },
+  // 163.9 × 75.9 × 8.9 mm. The same bar, a little lower: two lenses, the telephoto's tall window (a round lens of its width here), a small dark sensor, two microphones and the flash. The front
+  // view's outline is 0.6 mm narrower than the published width, so its positions across are scaled to that width.
+  {
+    key: "google-pixel-6-pro",
+    shell: "shell-sand",
+    r: 4.5,
+    screen: [71.8, 155.5, 4, 3],
+    front: { camera: [37.84, 7.24, 2] },
+    back: {
+      plateau: [0, 17.4, 75.9, 20.4, 0.5, 1.5, "black-glass"],
+      lenses: [
+        [17.38, 27.7, 3.6],
+        [32.09, 27.7, 3.15],
+        [42.6, 27.5, 2.1],
+      ],
+      flash: [[59.41, 27.51, 2.8]],
+      lidar: [51.19, 27.89, 0.75],
+      mics: [
+        [23.3, 20.82, 0.4],
+        [26.36, 20.82, 0.4],
+      ],
+    },
+    left: [["tray", 111.3, 15.25]],
+    right: [
+      ["button", 51.4, 9.1],
+      ["button", 74.4, 18.65],
+    ],
+    topHoles: [[13.4], 0.5],
+    bottom: [
+      ["usb-c", 38.08],
+      ["grille", 51.83],
+    ],
+    bottomHoles: [[24.32], 0.5],
+  },
+  // 152.2 × 71.8 × 8.9 mm. A black bar across the back, nearly flush (rise a stand-in, 0.5 mm), with a pill around the two lenses and the flash on its own.
+  {
+    key: "google-pixel-6a",
+    shell: "shell-graphite",
+    r: 4,
+    screen: [65, 144, 3.83, 3],
+    front: { camera: [35.95, 7.85, 2] },
+    back: {
+      plateau: [0, 10.4, 71.8, 16.8, 0.5, 0.5, "black-glass"],
+      lenses: [
+        [12.41, 18.61, 3.6],
+        [25, 18.61, 3.6],
+      ],
+      flash: [[57.12, 18.43, 3.1]],
+    },
+    left: [["tray", 100.73, 14.6]],
+    right: [
+      ["button", 42.1, 8.6],
+      ["button", 64.7, 17.7],
+    ],
+    topHoles: [[15.29], 0.5],
+    bottom: [
+      ["usb-c", 35.85],
+      ["grille", 48.8],
+    ],
+    bottomHoles: [[23.1], 0.5],
+  },
 ];
