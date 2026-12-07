@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The revision scripts now run as type-checked TypeScript using Node.js's built-in type stripping. / リビジョン用スクリプトを型検査対象の TypeScript に移行し、Node.js 標準の型除去で実行するようにしました。
+
 ## [1.8.0] - 2026-12-06
 
 ### Added

@@ -3,7 +3,7 @@ import { DEVICES } from "../src/catalogue.ts";
 import { PARTS } from "../src/parts.ts";
 import { STYLE_NAMES, STYLES, withHeavierLine } from "../src/styles.ts";
 import { buildDevice, buildPart, type Built } from "../src/build/index.ts";
-import { hashOf } from "./revisions.mjs";
+import { hashOf } from "./revisions.ts";
 
 /** The drawings a device is shipped with, as make-assets writes them: its SVG in every style, and the small one a client has. A part is `parts/<id>`. */
 function drawingsOf(key: string, built: Built): string {

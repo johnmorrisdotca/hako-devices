@@ -5,7 +5,7 @@ import { FACETS, tagsOf, yearOf, type FacetId } from "../src/tags.ts";
 import { meshOf } from "../src/status.ts";
 import { aliasesOf } from "../src/find.ts";
 import { coloursOf, type MachineColour } from "../src/colours.ts";
-import { currentOf, readLedger } from "./revisions.mjs";
+import { currentOf, readLedger } from "./revisions.ts";
 
 export interface Machine {
   key: string;
