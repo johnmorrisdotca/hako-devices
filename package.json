@@ -143,7 +143,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node scripts/make-assets.ts && node -e \"require('node:fs').copyFileSync('data/machines.json', 'dist/machines.json')\" && node scripts/write-revisions.mjs",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node scripts/make-assets.ts && node -e \"require('node:fs').copyFileSync('data/machines.json', 'dist/machines.json')\" && node scripts/write-revisions.ts",
     "assets": "node scripts/make-assets.ts",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json && tsc -p tsconfig.demo.json",

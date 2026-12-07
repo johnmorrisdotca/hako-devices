@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 import { RENAMED_IDS } from "../src/renamed.ts";
 import { drawingHashes } from "./revision-drawings.ts";
-import { readLedger, updateLedger, writeLedger } from "./revisions.mjs";
+import { readLedger, updateLedger, writeLedger } from "./revisions.ts";
 
 const release = process.argv.includes("--release");
 const version = (JSON.parse(readFileSync("package.json", "utf8")) as { version: string }).version;
