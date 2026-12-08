@@ -9,12 +9,11 @@ const sha = (path: string) => createHash("sha256").update(readFileSync(path)).di
 const pkg = JSON.parse(read("package.json")) as { description: string; scripts: Record<string, string> };
 
 const RECORDED = {
-  "scripts/docs-site.mjs": "fd66c9fcf7d1d9313ac695e3e26a8b28dc239f704431ab0d26d15e64407b34de",
   "e2e/docs-site.demo.mjs": "915d74e4017cf117f8322b712ab2f1fa55058d654ff0fca0e476af85bce5fbf6",
 };
 
 test("the generator and its browser test are the recorded files, byte for byte", () => {
-  for (const path of ["scripts/docs-site.mjs", "e2e/docs-site.demo.mjs"] as const) assert.equal(sha(path), RECORDED[path], path);
+  for (const path of ["e2e/docs-site.demo.mjs"] as const) assert.equal(sha(path), RECORDED[path], path);
 });
 
 test("docs/site.json names the job, and the description carries those words", () => {
@@ -26,6 +25,6 @@ test("docs/site.json names the job, and the description carries those words", ()
 
 test("a guide is in place, and the generator is a script", () => {
   assert.ok(existsSync("docs/guides/getting-started.md"));
-  assert.equal(pkg.scripts["docs:site"], "pnpm build && node scripts/docs-site.mjs build");
-  assert.equal(pkg.scripts["docs:check"], "pnpm build && node scripts/docs-site.mjs check");
+  assert.equal(pkg.scripts["docs:site"], "pnpm build && kazoku-docs-site build");
+  assert.equal(pkg.scripts["docs:check"], "pnpm build && kazoku-docs-site check");
 });

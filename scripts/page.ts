@@ -2,7 +2,7 @@
 // into site/, and the dev server serves the same files, so the tests play the page that is published.
 import { readFileSync } from "node:fs";
 import { WORDS } from "./page-words.ts";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 const id = "hako-devices";
 const TITLE = "Hako Devices 箱: computers drawn from published sizes";
