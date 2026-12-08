@@ -153,7 +153,7 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && node scripts/check-package.ts",
     "verify": "pnpm check && node scripts/check-readme-examples.ts && pnpm test:demo",
     "prepublishOnly": "pnpm check",
-    "site": "pnpm build && node scripts/site.ts && kazoku-family-css site",
+    "site": "pnpm build && node scripts/site.ts && kazoku-family-css site && kazoku-parts site",
     "dev": "pnpm site && node scripts/dev.ts",
     "test:demo": "pnpm site && playwright test",
     "test:usage": "pnpm site && node scripts/check-usage.ts",
