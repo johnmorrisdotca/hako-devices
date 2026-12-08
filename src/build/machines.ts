@@ -751,7 +751,7 @@ export const MACHINES: Readonly<Record<string, MachineSpec>> = {
       front("key", 0, 4.7, 5, 2.4, { cols: 3, rows: 1, gap: 1.2, material: "plastic-grey", out: 0.45 }),
     ],
   },
-  // The article gives 53 x 98 x 13 mm and names no axes, so the list size stays blank. The 53 mm is read as the width and the thickness as about 14 mm closed, so each half is about 7 mm. The open phone is about 160 mm tall, from the photograph's width-to-height once the width is 53 mm. Two thin silver halves, the lid leaned back 15 degrees. A thin earpiece slot, a screen with an even border, one etched keypad plate, a round nav ring, and a chin. No mark.
+  // The article gives 53 x 98 x 13 mm and names no axes, so the list size stays blank. John reads the 53 mm as the width and the thickness as about 14 mm closed, so each half is about 7 mm. The open phone is about 160 mm tall, from the photograph's width-to-height once the width is 53 mm. Two thin silver halves, the lid leaned back 15 degrees. A thin earpiece slot, a screen with an even border, one etched keypad plate, a round nav ring, and a chin. No mark.
   "razr-v3": {
     size: [53, 13.9, 160],
     body: "brushed-silver",
