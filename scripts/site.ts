@@ -20,7 +20,6 @@ writeFileSync(join(site, "family-boot.js"), familyBoot());
 publishThumbnails(root, site);
 cpSync(join(root, "demo", "embed.html"), join(site, "embed.html"));
 cpSync(join(root, "demo", "demo.css"), join(site, "demo.css"));
-cpSync(join(root, "demo", "family.css"), join(site, "family.css"));
 cpSync(join(root, "dist", "assets"), join(site, "assets"), { recursive: true });
 cpSync(join(root, "dist", "machines.json"), join(site, "machines.json"));
 await build({
