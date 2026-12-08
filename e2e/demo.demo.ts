@@ -535,12 +535,16 @@ test("the bar shows one true zoom number, and More holds tilt, Front and moving 
   await expect(tilt).toBeHidden();
   await expect(front).toBeHidden();
   await bar.locator('[data-b="more"]').click();
-  await expect(tilt).toBeVisible();
+  await bar.locator('[data-b="axis-tilt"]').click();
+  // the one slider now stands for tilt, which turns less than the angle does
+  await expect(angle).toHaveAttribute("max", "30");
   await expect(front).toBeVisible();
   // the buttons that move it come once there is room to move it
   await bar.evaluate((node) => (node as Bar).set({ zoom: 2 }));
   await expect(bar.locator('[data-b="left"]')).toBeVisible();
+  await bar.locator('[data-b="axis-angle"]').click();
   await bar.locator('[data-b="more"]').click();
+  await expect(angle).toHaveAttribute("max", "180");
   await expect(tilt).toBeHidden();
   expect(problems).toEqual([]);
 });
