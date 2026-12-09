@@ -1,10 +1,11 @@
 // The demo's own tests: a real browser, real taps. `pnpm test:demo` builds the site and runs them.
 // The server is scripts/dev.ts on port 7801, at the site's real address /hako-devices/: this package's block of ports is 7800 to 7899, and tests use 7801 and up.
+import { SOFTWARE_GL_ARGS } from "@johnmorrisdotca/kazoku-ui/testing";
 import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.TEST_PORT ?? 7801);
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
-const gl = { launchOptions: { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] } };
+const gl = { launchOptions: { args: [...SOFTWARE_GL_ARGS] } };
 
 export default defineConfig({
   testDir: "e2e",
