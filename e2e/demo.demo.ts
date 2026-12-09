@@ -535,12 +535,16 @@ test("the bar shows one true zoom number, and More holds tilt, Front and moving 
   await expect(tilt).toBeHidden();
   await expect(front).toBeHidden();
   await bar.locator('[data-b="more"]').click();
-  await expect(tilt).toBeVisible();
+  await bar.locator('[data-b="axis-tilt"]').click();
+  // the one slider now stands for tilt, which turns less than the angle does
+  await expect(angle).toHaveAttribute("max", "30");
   await expect(front).toBeVisible();
   // the buttons that move it come once there is room to move it
   await bar.evaluate((node) => (node as Bar).set({ zoom: 2 }));
   await expect(bar.locator('[data-b="left"]')).toBeVisible();
+  await bar.locator('[data-b="axis-angle"]').click();
   await bar.locator('[data-b="more"]').click();
+  await expect(angle).toHaveAttribute("max", "180");
   await expect(tilt).toBeHidden();
   expect(problems).toEqual([]);
 });
@@ -568,6 +572,8 @@ test("the flat drawing, with no WebGL, still zooms and moves", async ({ page }) 
 test("a device opened by its old address still opens, and the view in the address is read beside it", async ({ page, browserName }, info) => {
   test.skip(!is3d(browserName) || info.project.name !== "chromium-desk");
   test.setTimeout(240_000);
+  // the bar turns by itself unless motion is reduced, and a slow run would read it already turned from the address's angle
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const problems = watch(page);
   const hero = page.locator("hako-device#hero");
   for (const [address, attribute, value] of [
