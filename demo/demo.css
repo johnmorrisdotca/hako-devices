@@ -194,7 +194,6 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
   .tiles { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
   .tiles[data-both="true"] { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
   .side { overflow: hidden auto; }
-  .hero-view hako-device { max-width: 30rem; margin-inline: auto; }
   .view-builder, .view-lineup, .view-screen { overflow: auto; }
   .view-builder { display: grid; grid-template-rows: auto minmax(0, 1fr); }
   .builder { grid-template-columns: minmax(30rem, 37fr) minmax(0, 40fr) minmax(16rem, 23fr); height: 100%; min-height: 0; }
@@ -205,6 +204,10 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
   .part-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); overflow: visible; }
   .part-chip { width: auto; }
   .part-pair { display: grid; grid-template-columns: 3fr 2fr; gap: 0.5rem; }
+}
+/* The bar under the device is tall, so on an ordinary desk the device takes less width and the code panel keeps its room. */
+@media (min-width: 1180px) and (min-height: 620px) and (max-height: 1100px) {
+  .hero-view hako-device { max-width: 24rem; margin-inline: auto; }
 }
 .colours { display: grid; gap: 0.25rem; min-width: 0; }
 .colours .chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
