@@ -19,9 +19,7 @@ const NOT_COUNTED = [
   /(^|\/)__snapshots__\//,
 ];
 // File path -> its line count when it was listed. Why each is listed is in the board ticket named beside it.
-const KNOWN_OVER = {
-  "src/element.ts": 710,
-};
+const KNOWN_OVER = {};
 
 const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
   .split("\0")

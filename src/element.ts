@@ -2,31 +2,30 @@
 // keyboard, tilt on phones, reduced motion, and the drawing stays on no WebGL, Save-Data or any failure. `<hako-lineup keys="...">` draws machines at their true relative size.
 // Importing this file defines both elements. three.js is loaded only when a 3D view is wanted.
 import { deviceByKey } from "./catalogue.ts";
+import { descriptionOf, drawingStyleOf, keyNameOf, languageOf, spinOf, styleName } from "./element/attributes.ts";
 import { bodyColourValue } from "./element/body.ts";
+import { adopt, CSS } from "./element/css.ts";
+import { HakoLineup } from "./element/lineup.ts";
+import { startTilt } from "./element/orientation.ts";
+import { applyReal, placeInline } from "./element/picture.ts";
+import type { DeviceViewer, Painter } from "./element/scene.ts";
+import { HTMLBase, media, whyNot } from "./element/support.ts";
 import { PARTS } from "./parts.ts";
 import { CROSSFADE_MS, REDUCED_FADE_MS, revealDelay } from "./crossfade.ts";
 import type { Description } from "./fit.ts";
 import { COMING_SOON_SVG } from "./placeholder.ts";
-import { type ArtMetrics, parseUnit, readMetrics, realPlacement, realScaleSvg } from "./scale.ts";
+import { type ArtMetrics, parseUnit, readMetrics, realScaleSvg } from "./scale.ts";
 import type { ScreenContent } from "./screen/picture.ts";
-import { cleanStyle, drawingFile, STYLE_NAMES, STYLES, type StyleName } from "./styles.ts";
-import { type Reading, tiltMode, tiltTurn } from "./tilt.ts";
+import { drawingFile, STYLES } from "./styles.ts";
 import type { ViewChoice } from "./framing.ts";
-import type { DeviceViewer, Painter, Spin } from "./element/scene.ts";
-import { type HakoLanguage, hakoLanguageOf, hakoSay } from "./strings.ts";
-
-/** The language an element speaks: its own `lang`, the nearest one above it, or the page's. */
-const languageOf = (node: Element): HakoLanguage =>
-  hakoLanguageOf(node.closest("[lang]")?.getAttribute("lang") ?? node.ownerDocument.documentElement.lang);
+import { hakoSay } from "./strings.ts";
 
 export type { Painter };
+export { HakoLineup };
 export type HakoView = "picture" | "loading" | "3d" | "fallback" | "planned";
-
-const HTMLBase: typeof HTMLElement = typeof HTMLElement === "undefined" ? (class {} as unknown as typeof HTMLElement) : HTMLElement;
 
 /** Seconds a view out of sight keeps its WebGL canvas before letting it go (a browser allows only a few at a time). */
 const RELEASE_MS = 30_000;
-const DEFAULT_SPIN: Spin = { seconds: 180, way: "cw" };
 
 let assetBase: string | null = null;
 /** Where the shipped .glb and .svg files are, for every element with no `assets` attribute of its own. Left unset: beside this module, in ./assets/. */
@@ -34,109 +33,6 @@ export function setAssetBase(url: string): void {
   assetBase = url.endsWith("/") ? url : `${url}/`;
 }
 const defaultBase = () => assetBase ?? new URL("./assets/", import.meta.url).href;
-
-const CSS = `
-:host { display: block; position: relative; color: inherit; }
-:host([hidden]) { display: none; }
-.frame { position: relative; margin: 0; }
-.picture { position: relative; width: 100%; aspect-ratio: 320 / 220; margin: 0; }
-.drawing, .drawing svg, img.drawing { display: block; width: 100%; height: 100%; }
-.drawing, .canvas { transition: opacity var(--hako-fade, 1500ms) ease-in-out, transform var(--hako-fade, 1500ms) ease-in-out, filter var(--hako-fade, 1500ms) ease-in-out; }
-:host([data-driven]) .picture { overflow: hidden; }
-:host([data-driven]) .drawing { transition: opacity var(--hako-fade, 1500ms) ease-in-out, filter var(--hako-fade, 1500ms) ease-in-out; }
-.stage { position: absolute; inset: 0; }
-.canvas { display: block; width: 100%; height: 100%; opacity: 0; transform: scale(0.97); filter: blur(3px); cursor: grab; border-radius: inherit; }
-.canvas:active { cursor: grabbing; }
-.canvas:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-.picture[data-view="3d"] .drawing { opacity: 0; transform: scale(1.03); filter: blur(2px); }
-.picture[data-view="3d"] .canvas { opacity: 1; transform: none; filter: none; }
-.picture[data-flipped] .drawing { rotate: 180deg; }
-.tilt { position: absolute; right: 0.5rem; bottom: 0.5rem; min-height: 2rem; padding: 0.25rem 0.75rem; border: 1px solid currentColor; border-radius: 1rem; background: transparent; color: inherit; font: inherit; font-size: 0.8rem; cursor: pointer; }
-:host([scale="real"]) { display: inline-block; vertical-align: bottom; }
-:host([scale="real"]) .picture { position: absolute; aspect-ratio: auto; }
-.drawing svg { overflow: visible; }
-.ruler { display: block; margin-top: 0.5rem; overflow: visible; color: inherit; }
-.ruler line { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.7; }
-.ruler text { fill: currentColor; font: 11px system-ui, sans-serif; opacity: 0.8; }
-@media (prefers-reduced-motion: reduce) {
-  .drawing, .canvas { transform: none !important; filter: none !important; transition: opacity var(--hako-fade, 400ms) ease; }
-}
-`;
-
-let sheet: CSSStyleSheet | null = null;
-function adopt(root: ShadowRoot, css: string): void {
-  try {
-    if (!sheet) {
-      sheet = new CSSStyleSheet();
-      sheet.replaceSync(css);
-    }
-    root.adoptedStyleSheets = [sheet];
-  } catch {
-    const style = document.createElement("style");
-    style.textContent = css;
-    root.appendChild(style);
-  }
-}
-
-const media = (query: string): boolean => typeof matchMedia === "function" && matchMedia(query).matches;
-
-let webgl: boolean | null = null;
-/** Whether this browser draws WebGL at all, asked once per page on a canvas that is let go at once. */
-function webglWorks(): boolean {
-  if (webgl !== null) return webgl;
-  try {
-    const probe = document.createElement("canvas");
-    const gl = probe.getContext("webgl2") ?? probe.getContext("webgl");
-    webgl = Boolean(gl);
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-  } catch {
-    webgl = false;
-  }
-  return webgl;
-}
-
-/** Why the 3D view is not shown, or "" when it may be. */
-function whyNot(mode: string): string {
-  if (mode === "drawing") return "off";
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (connection?.saveData || media("(prefers-reduced-data: reduce)")) return "reduced-data";
-  if (!webglWorks()) return "no-webgl";
-  return "";
-}
-
-type OrientationCtor = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<string> };
-
-/** A ruler in millimetres at `unit` pixels a millimetre, a tick every 10 mm and a number at every 50 mm or more. */
-function rulerSvg(mm: number, unit: number, language: HakoLanguage): SVGSVGElement {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  const width = mm * unit;
-  svg.setAttribute("class", "ruler");
-  svg.setAttribute("part", "ruler");
-  svg.setAttribute("width", String(width));
-  svg.setAttribute("height", "26");
-  svg.setAttribute("viewBox", `0 0 ${width} 26`);
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", hakoSay(language, "ruler", { mm }));
-  const add = (name: string, attrs: Record<string, string | number>, text?: string) => {
-    const node = document.createElementNS(ns, name);
-    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
-    if (text) node.textContent = text;
-    svg.appendChild(node);
-  };
-  add("line", { x1: 0, y1: 1, x2: width, y2: 1 });
-  const step = mm <= 200 ? 10 : mm <= 600 ? 50 : 100;
-  // a number needs about 36 pixels of room
-  const label = [50, 100, 200, 500, 1000].find((value) => value % step === 0 && value * unit >= 36) ?? 1000;
-  for (let at = 0; at <= mm; at += step) {
-    const big = at % label === 0;
-    add("line", { x1: at * unit, y1: 1, x2: at * unit, y2: big ? 9 : 5 });
-    if (big && at < mm) add("text", { x: at * unit, y: 22, "text-anchor": at === 0 ? "start" : "middle" }, String(at));
-  }
-  add("line", { x1: width, y1: 1, x2: width, y2: 9 });
-  add("text", { x: width + 6, y: 12 }, `${mm} mm`);
-  return svg;
-}
 
 export class HakoDevice extends HTMLBase {
   static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour"];
@@ -238,7 +134,7 @@ export class HakoDevice extends HTMLBase {
   attributeChangedCallback(name: string, before: string | null, after: string | null): void {
     if (before === after) return;
     if (name === "spin" || name === "way") {
-      this.viewer?.setSpin(this.spin());
+      this.viewer?.setSpin(spinOf(this));
       return;
     }
     if (name === "flipped") {
@@ -250,51 +146,11 @@ export class HakoDevice extends HTMLBase {
       this.viewer?.setBodyColour(bodyColourValue(after));
       return;
     }
-    if (name === "style" && !this.styleName(after)) return;
+    if (name === "style" && !styleName(after)) return;
     this.queue();
   }
 
   // ---------------------------------------------------------------------------------------------------------------------------------
-
-  private styleName(raw: string | null): StyleName | null {
-    return raw !== null && (STYLE_NAMES as string[]).includes(raw) ? (raw as StyleName) : null;
-  }
-
-  /** `drawing-style`, or `style` when it names one (the global attribute, so `drawing-style` is the one that never meets a page's content security policy). */
-  private drawingStyle(): StyleName {
-    return this.styleName(this.getAttribute("drawing-style")) ?? this.styleName(this.getAttribute("style")) ?? cleanStyle(null);
-  }
-
-  private keyName(): string {
-    return this.getAttribute("key") ?? this.getAttribute("device") ?? "";
-  }
-
-  private spin(): Spin {
-    const raw = this.getAttribute("spin");
-    const named: Record<string, number> = { off: 0, slow: 180, medium: 67, fast: 20 };
-    const seconds = raw === null ? DEFAULT_SPIN.seconds : (named[raw] ?? (Number.isFinite(Number(raw)) ? Math.max(0, Number(raw)) : DEFAULT_SPIN.seconds));
-    return { seconds, way: this.getAttribute("way") === "ccw" ? "ccw" : "cw" };
-  }
-
-  private descriptionNow(): Description | null {
-    if (this.descriptionValue) return this.withPrint(this.descriptionValue);
-    const raw = this.getAttribute("build");
-    if (raw) {
-      try {
-        return this.withPrint(JSON.parse(raw) as Description);
-      } catch {
-        return null;
-      }
-    }
-    const print = this.getAttribute("print");
-    const entry = deviceByKey(this.keyName());
-    return print && entry ? { ...entry.parts, print } : null;
-  }
-
-  private withPrint(description: Description): Description {
-    const print = this.getAttribute("print");
-    return print ? { ...description, print } : description;
-  }
 
   private queue(): void {
     if (this.renderQueued) return;
@@ -362,8 +218,8 @@ export class HakoDevice extends HTMLBase {
 
     const partId = this.getAttribute("part");
     const part = partId !== null && Object.hasOwn(PARTS, partId) ? PARTS[partId] : undefined;
-    let key = part ? part.id : this.keyName();
-    const description = part ? null : this.descriptionNow();
+    let key = part ? part.id : keyNameOf(this);
+    const description = part ? null : descriptionOf(this, this.descriptionValue);
     let entry = part ?? deviceByKey(key);
     // a real machine a built mesh covers draws that mesh, under its own name
     let ownName: string | undefined;
@@ -378,7 +234,7 @@ export class HakoDevice extends HTMLBase {
       }
     }
     const real = this.getAttribute("scale") === "real";
-    const style = this.drawingStyle();
+    const style = drawingStyleOf(this);
     const base = `${this.getAttribute("assets") ? `${(this.getAttribute("assets") as string).replace(/\/$/, "")}/` : defaultBase()}${part ? "parts/" : ""}`;
     const label = this.getAttribute("label") ?? ownName ?? entry?.name ?? (description ? hakoSay(languageOf(this), "assembled") : key);
 
@@ -396,14 +252,14 @@ export class HakoDevice extends HTMLBase {
         if (generation !== this.generation) return;
         const svg = built.svg(style);
         metrics = readMetrics(svg);
-        this.placeInline(picture, real ? realScaleSvg(svg, this.unit(), STYLES[style]) : svg, label);
+        placeInline(picture, real ? realScaleSvg(svg, this.unit(), STYLES[style]) : svg, label);
       } else if (real) {
         const response = await fetch(`${base}${drawingFile(key, style)}`);
         if (!response.ok) throw new Error(`no drawing for ${key}`);
         const svg = await response.text();
         if (generation !== this.generation) return;
         metrics = readMetrics(svg);
-        this.placeInline(picture, realScaleSvg(svg, this.unit(), STYLES[style]), label);
+        placeInline(picture, realScaleSvg(svg, this.unit(), STYLES[style]), label);
       } else {
         const img = document.createElement("img");
         img.className = "drawing";
@@ -422,7 +278,7 @@ export class HakoDevice extends HTMLBase {
       return;
     }
     picture.appendChild(holder);
-    if (real && metrics) this.applyReal(frame, picture, metrics);
+    if (real && metrics) applyReal(this, frame, picture, metrics, this.unit());
     if (this.driven) this.place();
 
     // the 3D view: made when it first comes near the screen, paused out of it, let go after a while away
@@ -456,7 +312,7 @@ export class HakoDevice extends HTMLBase {
         this.viewer = made;
         if (this.driven) made.drive(this.driven);
         if (this.screenValue) made.paintScreen(this.screenValue);
-        made.setSpin(this.spin());
+        made.setSpin(spinOf(this));
         made.setVisible(true);
         if (description) {
           const built = await this.buildNow(description);
@@ -473,7 +329,7 @@ export class HakoDevice extends HTMLBase {
           if (generation === this.generation && this.viewer === made) {
             this.setView("3d");
             this.emit("hako-ready", { frames: made.frames });
-            this.startTilt();
+            startTilt(this, this.picture, (azimuth, polar) => this.viewer?.setTilt(azimuth, polar), this.cleanups);
           }
         }, wait);
       } catch (error) {
@@ -518,44 +374,9 @@ export class HakoDevice extends HTMLBase {
     this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
   }
 
-  private placeInline(picture: HTMLElement, svg: string, label: string): void {
-    // the HTML parser: an XML one may answer with a viewer's own styled page, which a strict policy refuses
-    const template = document.createElement("template");
-    template.innerHTML = svg;
-    const node = template.content.firstElementChild;
-    if (!node) return;
-    node.setAttribute("role", "img");
-    node.setAttribute("aria-label", label);
-    const wrap = document.createElement("div");
-    wrap.className = "drawing";
-    wrap.setAttribute("part", "drawing");
-    wrap.appendChild(node);
-    picture.appendChild(wrap);
-  }
-
-  /** At real scale the host is the device's own box, and the whole picture hangs from it, so machines side by side share a baseline. */
-  private applyReal(frame: HTMLElement, picture: HTMLElement, metrics: ArtMetrics): void {
-    const unit = this.unit();
-    const place = realPlacement(metrics, unit);
-    frame.style.width = `${place.width}px`;
-    frame.style.height = `${place.height}px`;
-    picture.style.left = `${place.left}px`;
-    picture.style.top = `${place.top}px`;
-    picture.style.width = `${place.pictureWidth}px`;
-    picture.style.height = `${place.pictureHeight}px`;
-    this.dataset.mmPerUnit = String(metrics.mmPerUnit);
-    this.dataset.widthPx = place.width.toFixed(1);
-    this.dataset.heightPx = place.height.toFixed(1);
-    if (this.hasAttribute("ruler") && this.shadowRoot) {
-      const asked = Number(this.getAttribute("ruler"));
-      const mm = asked > 0 ? asked : Math.max(10, Math.round(place.width / unit / 10) * 10);
-      this.shadowRoot.appendChild(rulerSvg(mm, unit, languageOf(this)));
-    }
-  }
-
   /** A machine with no mesh yet shows the one "Coming soon" picture, with its name when the list knows it. */
   private async showPlanned(picture: HTMLElement, key: string, generation: number): Promise<void> {
-    this.placeInline(picture, COMING_SOON_SVG, key);
+    placeInline(picture, COMING_SOON_SVG, key);
     this.setView("planned", "planned");
     const { PLANNED } = await import("./wishlist.ts");
     if (generation !== this.generation) return;
@@ -565,131 +386,6 @@ export class HakoDevice extends HTMLBase {
     svg?.setAttribute("aria-label", hakoSay(languageOf(this), "comingSoon", { name: planned?.name ?? key }));
     if (planned) this.dataset.name = planned.name;
     this.emit("hako-planned", { key, name: planned?.name ?? null, known: Boolean(planned) });
-  }
-
-  private startTilt(): void {
-    const Orientation = (typeof DeviceOrientationEvent === "undefined" ? undefined : DeviceOrientationEvent) as OrientationCtor | undefined;
-    const mode = tiltMode({
-      reducedMotion: media("(prefers-reduced-motion: reduce)"),
-      coarsePointer: media("(pointer: coarse)"),
-      hasOrientation: Orientation !== undefined,
-      needsPermission: typeof Orientation?.requestPermission === "function",
-    });
-    const listen = () => {
-      let rest: Reading | null = null;
-      const onTilt = (event: DeviceOrientationEvent) => {
-        const reading = { beta: event.beta, gamma: event.gamma };
-        rest ??= reading;
-        const turn = tiltTurn(reading, rest, window.screen.orientation?.angle ?? 0);
-        if (turn) this.viewer?.setTilt(turn.azimuth, turn.polar);
-      };
-      window.addEventListener("deviceorientation", onTilt);
-      this.cleanups.push(() => window.removeEventListener("deviceorientation", onTilt));
-    };
-    if (mode === "on") listen();
-    if (mode === "ask" && this.picture) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "tilt";
-      button.setAttribute("part", "tilt");
-      button.textContent = hakoSay(languageOf(this), "tiltToTurn");
-      button.addEventListener("click", async () => {
-        button.remove();
-        try {
-          if ((await Orientation?.requestPermission?.()) === "granted") listen();
-        } catch {
-          // no tilt, then: the view still turns by finger
-        }
-      });
-      this.picture.appendChild(button);
-      this.cleanups.push(() => button.remove());
-    }
-  }
-}
-
-const LINEUP_CSS = `
-:host { display: block; }
-.row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hako-lineup-gap, 28px 24px); padding: 12px 2px; overflow: clip; }
-.item { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 100%; }
-.name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 0.8rem; line-height: 1.2; height: 2.4em; opacity: 0.85; width: 9rem; overflow: hidden; }
-.item hako-device { max-width: 100%; }
-.ruler { display: block; margin-top: 0.75rem; overflow: visible; }
-.ruler line { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.7; }
-.ruler text { fill: currentColor; font: 11px system-ui, sans-serif; opacity: 0.8; }
-`;
-
-let lineupSheet: CSSStyleSheet | null = null;
-
-/** Machines side by side at true relative size on one shared baseline: `<hako-lineup keys="pi-zero,pi5,nas-2bay" unit="1.5px/mm" ruler labels>`. What does not fit wraps onto
- * another row on the same scale, so nothing is ever out of sight. */
-export class HakoLineup extends HTMLBase {
-  static readonly observedAttributes = ["keys", "unit", "style", "drawing-style", "assets", "mode", "ruler", "labels"];
-
-  connectedCallback(): void {
-    if (!this.shadowRoot) {
-      const root = this.attachShadow({ mode: "open" });
-      try {
-        if (!lineupSheet) {
-          lineupSheet = new CSSStyleSheet();
-          lineupSheet.replaceSync(LINEUP_CSS);
-        }
-        root.adoptedStyleSheets = [lineupSheet];
-      } catch {
-        const style = document.createElement("style");
-        style.textContent = LINEUP_CSS;
-        root.appendChild(style);
-      }
-    }
-    this.render();
-  }
-
-  attributeChangedCallback(name: string, before: string | null, after: string | null): void {
-    if (before !== after && this.shadowRoot) this.render();
-  }
-
-  private render(): void {
-    const root = this.shadowRoot;
-    if (!root) return;
-    for (const child of [...root.childNodes]) child.remove();
-    const row = document.createElement("div");
-    row.className = "row";
-    row.setAttribute("part", "row");
-    const unit = parseUnit(this.getAttribute("unit"));
-    const keys = (this.getAttribute("keys") ?? "")
-      .split(",")
-      .map((key) => key.trim())
-      .filter(Boolean);
-    for (const key of keys) {
-      const item = document.createElement("div");
-      item.className = "item";
-      const device = document.createElement("hako-device");
-      device.setAttribute("key", key);
-      device.setAttribute("scale", "real");
-      device.setAttribute("unit", String(unit));
-      device.setAttribute("mode", this.getAttribute("mode") ?? "drawing");
-      for (const name of ["assets", "drawing-style"]) {
-        const value = this.getAttribute(name);
-        if (value) device.setAttribute(name, value);
-      }
-      const style = this.getAttribute("style");
-      if (style && (STYLE_NAMES as string[]).includes(style)) device.setAttribute("drawing-style", style);
-      item.appendChild(device);
-      if (this.hasAttribute("labels")) {
-        const name = document.createElement("div");
-        name.className = "name";
-        name.setAttribute("part", "name");
-        name.textContent = deviceByKey(key)?.name ?? key;
-        name.title = name.textContent;
-        item.appendChild(name);
-      }
-      row.appendChild(item);
-    }
-    root.appendChild(row);
-    if (this.hasAttribute("ruler")) {
-      const raw = this.getAttribute("ruler");
-      const mm = raw && Number(raw) > 0 ? Number(raw) : 200;
-      root.appendChild(rulerSvg(mm, unit, languageOf(this)));
-    }
   }
 }
 
