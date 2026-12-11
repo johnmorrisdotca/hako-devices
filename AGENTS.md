@@ -50,6 +50,7 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 
 Line drawings and 3D views of devices, as a web component. `CONTRIBUTING.md` holds the rules of the code and `docs/building-machines.md` how to add a machine.
 
+- **Tooling.** `pnpm lint` runs Biome with the shared kazoku-ui rules. `pnpm check` runs lint, strict TypeScript, the build, Vitest with V8 coverage, and the packed-package check. The floors in `vitest.config.ts` may only rise. `pnpm test:demo` runs the Playwright interaction tests, Linux Chromium screenshots and axe scans. `pnpm verify` also runs the docs' examples.
 - **A blank is fine, a wrong fact is worse.** A fact names the page it came from, and for CPU, cores and memory that page must be about the machine itself, never a series, a list or a family (`scripts/tag-rules.ts`, `test/tags.test.ts`).
 - **No logos, marks or printed names** on any mesh or drawing; drawn here from plain geometry and published sizes, never copied.
 - **Work in progress** is noted by the owner in the newest file of a `handoffs` folder outside this repo. Read it first when you have it.

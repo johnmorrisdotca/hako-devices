@@ -8,8 +8,13 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- Use Biome, Vitest with enforced coverage, Playwright screenshots and axe scans, and pnpm dependency safeguards. / Biome、カバレッジ下限を確認する Vitest、画面比較と axe 検査を行う Playwright、pnpm の依存関係保護を導入しました。
 - No hand-written source file is over 500 lines now, and `pnpm check` keeps it so (`scripts/check-max-lines.mjs`). The generated tables are written as `src/*.data.ts`, and the machine table, the NUC, iPhone and classic Mac bodies, the element, its scene and the demo's browser test are split by what they do; nothing a person sees or imports changed.
 - The revision scripts now run as type-checked TypeScript using Node.js's built-in type stripping. / リビジョン用スクリプトを型検査対象の TypeScript に移行し、Node.js 標準の型除去で実行するようにしました。
+
+### Fixed
+
+- Improve contrast for the active demo link, let the keyboard reach the builder's scrollable code, and add landmarks for assistive technology. / デモの現在のリンクのコントラストを改善し、組み立て画面のコード欄をキーボードでスクロールできるようにし、支援技術向けのランドマークを追加しました。
 
 ## [1.8.0] - 2026-12-06
 

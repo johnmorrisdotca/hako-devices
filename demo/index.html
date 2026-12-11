@@ -101,7 +101,8 @@
             <h3>Machines people have built</h3>
             <div class="presets" id="builder-presets" role="group" aria-label="Machines people have built"></div>
             <div class="tabs" role="tablist" aria-label="Code to copy" id="code-tabs"></div>
-            <pre class="code"><code id="builder-code" data-testid="builder-code"></code></pre>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The code scrolls and needs keyboard focus. -->
+            <pre class="code" tabindex="0"><code id="builder-code" data-testid="builder-code"></code></pre>
             <button type="button" class="btn" id="builder-copy">Copy</button>
           </div>
         </div>

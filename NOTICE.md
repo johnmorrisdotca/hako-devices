@@ -26,7 +26,9 @@ The published package has no runtime dependency of its own. These are peer depen
 | typescript | 5.9 | Apache-2.0 | The build |
 | esbuild | 0.25 | MIT | Bundling the demo |
 | @playwright/test | 1.64.0 | Apache-2.0 | The browser tests |
-| eslint, @eslint/js, typescript-eslint | 9, 9, 8 | MIT | Lint |
+| @axe-core/playwright | 4.14 | MPL-2.0 | Accessibility scans in the browser tests |
+| @biomejs/biome | 2.6 | MIT or Apache-2.0 | Lint |
+| vitest, @vitest/coverage-v8 | 5.1 | MIT | Unit tests and coverage |
 | @types/node, @types/react, @types/react-dom, @types/three | 24, 19, 19, 0.186 | MIT | Types |
 
 The demo site bundles three and, on its check page, react and react-dom, each under the MIT licence.

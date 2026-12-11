@@ -258,6 +258,12 @@ A blank is always fine. A guess never is: every fact names the page it came from
 
 **Want to draw machines?** [Building machines](docs/building-machines.md) has the steps, the mistakes to avoid and ready prompts for directing a coding agent to the same standard.
 
+## Development / 開発
+
+`pnpm lint` runs Biome. `pnpm check` also checks strict TypeScript, builds and checks the packed package, and runs Vitest with a coverage floor. `pnpm verify` adds the docs' examples and Playwright, including desktop screenshots on Linux and axe accessibility scans. [Contributing](CONTRIBUTING.md#commands) has the commands.
+
+`pnpm lint` は Biome を実行します。`pnpm check` は TypeScript の厳密な型検査、ビルド、配布パッケージの検査、Vitest のカバレッジ下限の確認も行います。`pnpm verify` では、ドキュメントの使用例と、Linux でのデスクトップ画面の比較および axe のアクセシビリティ検査を含む Playwright テストも実行します。コマンドは [Contributing](CONTRIBUTING.md#commands) を参照してください。
+
 ## The name
 
 Hako is the Japanese word 箱 for a box.
