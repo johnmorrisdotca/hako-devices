@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- No hand-written source file is over 500 lines now, and `pnpm check` keeps it so (`scripts/check-max-lines.mjs`). The generated tables are written as `src/*.data.ts`, and the machine table, the NUC, iPhone and classic Mac bodies, the element, its scene and the demo's browser test are split by what they do; nothing a person sees or imports changed.
 - The revision scripts now run as type-checked TypeScript using Node.js's built-in type stripping. / リビジョン用スクリプトを型検査対象の TypeScript に移行し、Node.js 標準の型除去で実行するようにしました。
 
 ## [1.8.0] - 2026-12-06
