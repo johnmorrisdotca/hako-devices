@@ -1,0 +1,352 @@
+// The demo's gallery in a real browser: it loads clean, the kinds and families, the address, the keyboard and a phone's width.
+import { expect, test } from "@playwright/test";
+import { allItems, drawingKey, itemById } from "../demo/gallery-model.ts";
+import { catalogueCounts, PLANNED } from "../src/index.ts";
+import { count, kindRow, sideways, tileOf, URL, watch } from "./demo-support.ts";
+
+/** A small PC, and the family it sits in. */
+const PC = allItems().filter((item) => item.kind === "mini-pcs" && item.status === "built" && item.family !== null)[3] as { key: string; family: string };
+
+test("the page loads clean, every address under the site's own path", async ({ page }) => {
+  const problems = watch(page);
+  const addresses: string[] = [];
+  page.on("request", (request) => addresses.push(request.url()));
+  await page.goto(URL);
+  await expect(page.locator('[data-testid="gallery-card"]').first()).toBeVisible();
+  await page.waitForTimeout(800);
+  expect(problems).toEqual([]);
+  expect(addresses.length).toBeGreaterThan(5);
+  for (const address of addresses) expect(new globalThis.URL(address).pathname.startsWith("/hako-devices/")).toBe(true);
+});
+
+
+test("the gallery opens on a few machines beside the kinds, one click from any kind's machines", async ({ page }) => {
+  const problems = watch(page);
+  await page.goto(URL);
+  const counts = catalogueCounts();
+  expect(counts.total).toBeGreaterThan(1000);
+  await expect(count(page)).toHaveText(`${counts.built} of ${counts.total} built`);
+  await expect(page.locator('[data-testid="tile"]')).toHaveCount(10);
+  for (const family of ["sbc", "mini-pcs", "desktops", "laptops", "tablets", "phones", "wearables", "audio", "tv", "consoles", "nas", "peripherals", "parts"]) await expect(kindRow(page, family)).toBeAttached();
+  expect(await kindRow(page, "sbc").locator("img").count()).toBeGreaterThan(1);
+  await kindRow(page, "sbc").click();
+  // every Raspberry Pi is a single-board computer: the list has no kind of its own for them, nor for a maker
+  await expect(kindRow(page, "raspberry-pi")).toHaveCount(0);
+  await expect(kindRow(page, "apple")).toHaveCount(0);
+  await page.locator('[data-testid="gallery-family"][data-family="Zero"]').click();
+  await expect(tileOf(page, "rpi-zero-v13")).toContainText("Raspberry Pi Zero v1.3");
+  await page.locator('[data-testid="gallery-family"][data-family="Model A and B"]').click();
+  await expect(tileOf(page, "rpi-2-model-b-v12")).toContainText("Raspberry Pi 2 Model B v1.2");
+  await expect(tileOf(page, "nas-rack")).toHaveCount(0);
+  await kindRow(page, "parts").click();
+  await expect(page.locator('[data-testid="part-tile"]').first()).toBeVisible();
+  // every machine still to come is in a kind, and the kinds' counts add up to them
+  await page.locator('[data-testid="filter-planned"]').click();
+  const planned = await page.locator('[data-testid="gallery-card"]:not([data-group="start"])').evaluateAll((nodes) => nodes.filter((node) => !(node as HTMLElement).hidden).map((node) => Number((node as HTMLElement).dataset.count)));
+  expect(planned.reduce((sum, one) => sum + one, 0)).toBe(counts.planned);
+  const first = PLANNED.find((entry) => entry.shelf === "consoles" && entry.family === "DS") ?? PLANNED[0];
+  const item = itemById(first.key);
+  await kindRow(page, item?.kind ?? "").click();
+  await page.locator(`[data-testid="gallery-family"][data-family="${item?.family}"]`).click();
+  await expect(tileOf(page, first.key)).toContainText(first.name);
+  await expect(tileOf(page, first.key)).toContainText("Coming soon");
+  // one picture for every machine still to come
+  const sources = await page.evaluate(() => new Set([...document.querySelectorAll<HTMLImageElement>('[data-status="planned"] img')].map((image) => image.getAttribute("src"))).size);
+  expect(sources).toBe(1);
+  // and a machine with no shape yet still opens, as that one picture under its own name
+  await tileOf(page, first.key).click();
+  await expect(page.locator("hako-device#hero")).toHaveAttribute("data-view", "planned");
+  await expect(page.locator('[data-testid="device-name"]')).toHaveText(first.name);
+  await expect(page.locator('[data-testid="device-status"]')).toHaveText("Coming soon");
+  await page.locator('[data-testid="filter-built"]').click();
+  // the search looks through everything, under its other names too
+  await page.locator('[data-testid="gallery-search"]').fill("rack nas");
+  await expect(tileOf(page, "nas-rack")).toBeVisible();
+  await page.locator('[data-testid="gallery-search"]').fill("trash-can");
+  await expect(tileOf(page, "mac-pro-late-2013")).toBeVisible();
+  await page.locator('[data-testid="gallery-search"]').fill("nothing has this name");
+  await expect(page.locator('[data-testid="tile"]')).toHaveCount(0);
+  await expect(page.locator('[data-testid="gallery-models"]')).toContainText("Nothing matches.");
+  expect(problems).toEqual([]);
+});
+
+test("every machine and part can be reached: a kind, a family, a machine", async ({ page }, info) => {
+  test.skip(info.project.name !== "chromium-desk", "one browser is enough for this long walk");
+  test.setTimeout(240_000);
+  const problems = watch(page);
+  await page.goto(`${URL}?show=all`);
+  // walked in the page itself, because there are hundreds of families: real clicks on the real buttons, and a real scroll for the machines drawn only when scrolled to
+  const reached = await page.evaluate(async () => {
+    const all = <T extends HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
+    const seen: { key: string; part: boolean; kind: string; family: string }[] = [];
+    const collect = async (kind: string, family: string) => {
+      const scroller = document.querySelector('[data-testid="gallery-models"]') as HTMLElement;
+      const total = Number(scroller.dataset.total);
+      for (let round = 0; round < 200 && all("#gallery-tiles button").length < total; round++) {
+        scroller.scrollTo(0, scroller.scrollHeight);
+        await new Promise((done) => setTimeout(done, 30));
+      }
+      for (const tile of all("#gallery-tiles button")) seen.push({ key: tile.dataset.key ?? "", part: tile.dataset.testid === "part-tile", kind, family });
+    };
+    for (const row of all('[data-testid="gallery-card"]')) {
+      const kind = row.dataset.group ?? "";
+      if (kind === "start") continue;
+      row.click();
+      const families = all('[data-testid="gallery-family"]').map((chip) => chip.dataset.family ?? "");
+      if (families.length === 0) await collect(kind, "");
+      for (const family of families) {
+        document.querySelector<HTMLElement>(`[data-testid="gallery-family"][data-family="${CSS.escape(family)}"]`)?.click();
+        await collect(kind, family);
+      }
+    }
+    return seen;
+  });
+  const key = (one: { key: string; part: boolean }) => `${one.part ? "part:" : ""}${one.key}`;
+  // each exactly once, under the kind and family it belongs to
+  expect(reached.map(key).sort()).toEqual(allItems().map((item) => item.id).sort());
+  for (const one of reached) {
+    const item = itemById(key(one));
+    expect(one.family, item?.id).toBe(item?.family ?? "");
+  }
+  expect(problems).toEqual([]);
+});
+
+test("an address from before the kinds were kinds of device opens on the first row", async ({ page }) => {
+  const problems = watch(page);
+  await page.goto(`${URL}?kind=apple&family=iMac`);
+  await expect(kindRow(page, "start")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-testid="tile"]')).toHaveCount(10);
+  expect(problems).toEqual([]);
+});
+
+test("a PC takes three clicks, and it and its options are on the screen together", async ({ page }) => {
+  const problems = watch(page);
+  await page.goto(URL);
+  await kindRow(page, "mini-pcs").click();
+  await page.locator(`[data-testid="gallery-family"][data-family="${PC.family}"]`).click();
+  const tower = page.locator(`[data-testid="tile"][data-key="${PC.key}"]`);
+  const key = PC.key;
+  await tower.click();
+  await expect(page.locator("hako-device#hero")).toHaveAttribute("key", key);
+  await expect(page.locator('[data-testid="device-facts"]')).toContainText(key);
+  await expect(page.locator('#embed-panel [part="code"]')).toContainText(`key="${key}"`);
+  expect(problems).toEqual([]);
+});
+
+test("every drawing the gallery can ask for loads, in thin and in thick, and the tiles change with the choice", async ({ page }) => {
+  const problems = watch(page);
+  await page.goto(URL);
+  // each drawing once: a tile is drawn only when it is scrolled to, so asking for them is the whole check
+  const files = [...new Set(allItems().flatMap((item) => (drawingKey(item) ? [`assets/${item.part ? "parts/" : ""}${drawingKey(item)}.svg`, `assets/${item.part ? "parts/" : ""}${drawingKey(item)}.thick.svg`] : [])))];
+  expect(files.length).toBeGreaterThan(300);
+  const bad = await page.evaluate(async (list) => {
+    const failed: string[] = [];
+    for (let at = 0; at < list.length; at += 40) {
+      await Promise.all(
+        list.slice(at, at + 40).map(async (file) => {
+          if (!(await fetch(file)).ok) failed.push(file);
+        }),
+      );
+    }
+    return failed;
+  }, files);
+  expect(bad).toEqual([]);
+  const loaded = async () =>
+    page.evaluate(async () => {
+      const images = [...document.querySelectorAll<HTMLImageElement>("#gallery-tiles img")];
+      for (const image of images) image.loading = "eager";
+      await Promise.all(images.map((image) => image.decode().catch(() => null)));
+      return { total: images.length, bad: images.filter((image) => image.naturalWidth === 0).map((image) => image.src), thick: images.filter((image) => image.src.endsWith(".thick.svg")).length };
+    });
+  await kindRow(page, "desktops").click();
+  const thin = await loaded();
+  expect(thin.bad).toEqual([]);
+  expect(thin.total).toBeGreaterThan(5);
+  expect(thin.thick).toBe(0);
+  await page.locator('[data-testid="style-thick"]').click();
+  const thick = await loaded();
+  expect(thick.bad).toEqual([]);
+  expect(thick.thick).toBe(thin.total);
+  await page.locator('[data-testid="style-both"]').click();
+  const both = await loaded();
+  expect(both.bad).toEqual([]);
+  expect(both.total).toBe(thin.total * 2);
+  expect(problems).toEqual([]);
+});
+
+test.describe("on a desk", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("the page stays inside the window, whatever is open, and nothing folds", async ({ page }, info) => {
+    test.skip(info.project.name !== "chromium-desk");
+    const problems = watch(page);
+    await page.goto(URL);
+    const fits = async (where: string) => {
+      const sizes = await page.evaluate(() => ({ page: document.documentElement.scrollHeight, window: innerHeight, sideways: document.documentElement.scrollWidth - innerWidth, folds: document.querySelectorAll("details, summary").length }));
+      expect(sizes.page, where).toBeLessThanOrEqual(sizes.window);
+      expect(sizes.sideways, where).toBeLessThanOrEqual(0);
+      expect(sizes.folds, where).toBe(0);
+    };
+    const onScreen = async (selector: string, where: string) => {
+      const box = await page.locator(selector).boundingBox();
+      expect(box, where).not.toBeNull();
+      if (box) expect(box.y + box.height, `${where}: ${selector}`).toBeLessThanOrEqual(900);
+    };
+    await fits("the first screen");
+    // the longest lists there are: the longest kind, every machine, and each filter
+    await kindRow(page, "mini-pcs").click();
+    await fits("the longest kind");
+    await page.locator('[data-testid="filter-all"]').click();
+    await kindRow(page, "phones").click();
+    await fits("the most families");
+    await page.locator('[data-testid="tile"]').first().click();
+    await fits("a machine chosen");
+    await page.locator('[data-testid="filter-built"]').click();
+    await kindRow(page, "laptops").click();
+    await tileOf(page, "macbook-pro-14").click();
+    for (const part of ["hako-device#hero", '[data-testid="view-bar"]', '[data-testid="device-options"]', '[data-testid="device-facts"]', '#embed-panel [part="copy"]', '[data-testid="tile"][aria-pressed="true"]']) await onScreen(part, "a machine and its options");
+    await page.locator('[data-testid="gallery-filters"]').click();
+    await fits("the filters");
+    for (const box of ["year-from", "year-to"]) await onScreen(`[data-testid="${box}"]`, "the filters");
+    for (const facet of ["maker", "cpu", "ram", "generation"]) {
+      await page.locator(`[data-testid="gallery-facet"][data-facet="${facet}"]`).click();
+      await fits(`the filter ${facet}`);
+    }
+    await page.locator('[data-testid="gallery-kinds"]').click();
+    for (const view of ["builder", "lineup", "screen"]) {
+      await page.locator(`.links a[data-view="${view}"]`).click();
+      await expect(page.locator(`#${view}`)).toBeVisible();
+      await fits(`the view ${view}`);
+    }
+    expect(problems).toEqual([]);
+  });
+});
+
+test("only the one device on show is a live view: tiles and rows are drawings", async ({ page }) => {
+  const problems = watch(page);
+  await page.goto(URL);
+  await kindRow(page, "tablets").click();
+  const live = () => page.evaluate(() => ({ devices: document.querySelectorAll("hako-device").length, canvases: document.querySelectorAll("canvas").length, hero: document.getElementById("hero")?.shadowRoot?.querySelectorAll("canvas").length ?? 0 }));
+  expect(await live()).toMatchObject({ devices: 1, canvases: 0 });
+  // leaving the gallery gives the other views' devices a place, and coming back takes them away
+  await page.locator('.links a[data-view="builder"]').click();
+  await expect(page.locator('[data-testid="builder-device"]')).toBeAttached();
+  await page.locator('.links a[data-view="screen"]').click();
+  await expect(page.locator('[data-testid="builder-device"]')).toHaveCount(0);
+  await expect(page.locator('[data-testid="screen-device"]')).toBeAttached();
+  await page.locator('.links a[data-view="gallery"]').click();
+  expect(await live()).toMatchObject({ devices: 1, canvases: 0 });
+  expect(problems).toEqual([]);
+});
+
+test("the address keeps the choice: reload and Back do what you expect", async ({ page }) => {
+  const problems = watch(page);
+  await page.goto(URL);
+  await kindRow(page, "mini-pcs").click();
+  await page.locator(`[data-testid="gallery-family"][data-family="${PC.family}"]`).click();
+  const key = PC.key;
+  await page.locator(`[data-testid="tile"][data-key="${key}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`kind=mini-pcs.*family=.*#${key}$`));
+  const pressed = (node: string) => expect(page.locator(node)).toHaveAttribute("aria-pressed", "true");
+  const hero = page.locator("hako-device#hero");
+  await page.reload();
+  await expect(hero).toHaveAttribute("key", key);
+  await pressed(`[data-testid="tile"][data-key="${key}"]`);
+  await pressed('[data-testid="gallery-card"][data-group="mini-pcs"]');
+  await pressed(`[data-testid="gallery-family"][data-family="${PC.family}"]`);
+  // a step along the row is a step back
+  await page.goBack();
+  await expect(hero).not.toHaveAttribute("key", key);
+  await pressed(`[data-testid="gallery-family"][data-family="${PC.family}"]`);
+  await page.goBack();
+  await pressed('[data-testid="gallery-family-all"]');
+  await page.goBack();
+  await pressed('[data-testid="gallery-card"][data-group="start"]');
+  await page.goForward();
+  await pressed('[data-testid="gallery-card"][data-group="mini-pcs"]');
+  // a machine's own address finds its kind and family by itself
+  await page.goto(`${URL}#macbook-pro-14`);
+  await pressed('[data-testid="gallery-card"][data-group="laptops"]');
+  await pressed('[data-testid="tile"][data-key="macbook-pro-14"]');
+  // a search, the filters and the styles stay too, without an entry for each: the address is written a moment after the last change
+  await page.goto(URL);
+  await page.locator('[data-testid="filter-all"]').click();
+  await page.locator('[data-testid="style-thick"]').click();
+  await page.locator('[data-testid="gallery-search"]').fill("nintendo");
+  await page.locator('[data-testid="gallery-filters"]').click();
+  await page.locator('[data-testid="gallery-facet"][data-facet="type"]').click();
+  await page.locator('[data-testid="facet-chip"][data-value="Home console"]').click();
+  await expect(page).toHaveURL(/show=all/);
+  await expect(page).toHaveURL(/style=thick/);
+  await expect(page).toHaveURL(/q=nintendo/);
+  await expect(page).toHaveURL(/f-type=Home/);
+  const before = await count(page).textContent();
+  await page.reload();
+  await expect(page.locator('[data-testid="gallery-search"]')).toHaveValue("nintendo");
+  await expect(count(page)).toHaveText(before ?? "");
+  await pressed('[data-testid="facet-chip"][data-value="Home console"]');
+  await pressed('[data-testid="style-thick"]');
+  // the sections have addresses of their own
+  await page.goto(`${URL}#lineup`);
+  await expect(page.locator('[data-testid="lineup"]')).toBeVisible();
+  await expect(page.locator("#gallery")).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test("the keyboard walks each row with the arrows, and each row is one Tab stop", async ({ page }, info) => {
+  test.skip(info.project.name !== "chromium-desk");
+  const problems = watch(page);
+  await page.goto(URL);
+  const active = () => page.evaluate(() => { const node = document.activeElement as HTMLElement; return { group: node.dataset.group, key: node.dataset.key, family: node.dataset.family, testid: node.dataset.testid }; });
+  await kindRow(page, "start").focus();
+  await page.keyboard.press("ArrowDown");
+  expect((await active()).group).toBe("sbc");
+  await page.keyboard.press("End");
+  expect((await active()).group).toBe("parts");
+  await page.keyboard.press("Home");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  expect((await active()).group).toBe("desktops");
+  await page.keyboard.press("Enter");
+  await expect(kindRow(page, "desktops")).toHaveAttribute("aria-pressed", "true");
+  // one Tab from the row of kinds lands in the families, and one more in the machines
+  await page.keyboard.press("Tab");
+  expect((await active()).testid).toMatch(/^gallery-family/);
+  await page.keyboard.press("Tab");
+  const first = await active();
+  expect(first.testid).toBe("tile");
+  const firstKey = first.key;
+  await page.keyboard.press("ArrowRight");
+  expect((await active()).key).not.toBe(firstKey);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press(" ");
+  const shown = (await active()).key ?? "";
+  await expect(page.locator("hako-device#hero")).toHaveAttribute("key", shown);
+  expect(problems).toEqual([]);
+});
+
+
+test("a finger reaches a machine, and nothing scrolls the page sideways", async ({ page }, info) => {
+  test.skip(info.project.name === "chromium-desk");
+  const problems = watch(page);
+  await page.goto(URL);
+  // on a phone each row scrolls sideways inside itself
+  const row = kindRow(page, "laptops");
+  await row.scrollIntoViewIfNeeded();
+  await row.tap();
+  await tileOf(page, "macbook-pro-14").tap();
+  await expect(page.locator("hako-device#hero")).toHaveAttribute("key", "macbook-pro-14");
+  await expect(page.locator("hako-device#hero")).toBeInViewport();
+  // the longest rows there are, each in turn
+  for (const address of ["", "?kind=phones&show=all", "?kind=apple", "?pane=filters&facet=cpu", "#macbook-pro-14", "#builder", "#lineup", "#screen"]) {
+    await page.goto(`${URL}${address}`);
+    await expect(page.locator(".links")).toBeVisible();
+    await page.waitForTimeout(300);
+    expect(await sideways(page), address).toEqual({ layout: 0, page: 0 });
+  }
+  // the first screen holds the device, the search, the kinds and the first machines
+  await page.goto(URL);
+  for (const part of ['[data-testid="hero-device"]', '[data-testid="gallery-search"]', '[data-testid="gallery-card"][data-group="start"]', '[data-testid="tile"]']) await expect(page.locator(part).first()).toBeInViewport();
+  expect(problems).toEqual([]);
+});
