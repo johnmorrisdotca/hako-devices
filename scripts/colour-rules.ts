@@ -40,7 +40,7 @@ export interface ColourEntry {
 
 const isPage = (value: unknown) => typeof value === "string" && /^https?:\/\/\S+$/.test(value);
 const HEX = /^#[0-9a-f]{6}$/;
-const valueOf = (colour: string | ColourValue): ColourValue => (typeof colour === "string" ? { name: colour } : colour);
+const colourValue = (colour: string | ColourValue): ColourValue => (typeof colour === "string" ? { name: colour } : colour);
 
 /** What is wrong with the colours of the list, one line each. Empty when every colour is a word on a known machine with its page. */
 export function colourProblems(rows: readonly ColourRow[], list: readonly ColourListRow[], devices: ReadonlySet<string>): string[] {
@@ -63,7 +63,7 @@ export function colourProblems(rows: readonly ColourRow[], list: readonly Colour
     }
     const names = new Set<string>();
     for (const colour of row.colours) {
-      const { name: word, source, swatch, swatchSource, drawing } = valueOf(colour);
+      const { name: word, source, swatch, swatchSource, drawing } = colourValue(colour);
       const say = (text: string) => problems.push(`${name}: ${word} ${text}`);
       if (typeof word !== "string" || !word.trim()) {
         problems.push(`${name}: a colour has no name`);
@@ -91,7 +91,7 @@ export function readColours(rows: readonly ColourRow[], list: readonly ColourLis
   }
   for (const row of rows) {
     const entries = row.colours.map((colour): ColourEntry => {
-      const { name, source, swatch, swatchSource, drawing } = valueOf(colour);
+      const { name, source, swatch, swatchSource, drawing } = colourValue(colour);
       return { name, sources: [source ?? row.source], ...(swatch ? { swatch } : {}), ...(swatchSource ? { swatchSource } : {}), ...(drawing ? { drawing } : {}) };
     });
     for (const key of row.keys) colours[key] = entries;

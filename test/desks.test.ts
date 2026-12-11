@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { deviceByKey, deviceKeyOf, macKey } from "../src/index.ts";
 import { buildDevice } from "../src/build/index.ts";
 import { DESKS } from "../src/build/desks/index.ts";

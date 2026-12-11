@@ -1,7 +1,7 @@
 // Every device and part has a revision, counted by `pnpm revisions` from the fingerprint of its drawings: it moves when a drawing does, and for nothing else.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { describe, test } from "node:test";
+import { describe, test } from "vitest";
 import { drawingHashes } from "../scripts/revision-drawings.ts";
 import { LEDGER, NEXT, currentOf, hashOf, readLedger, shippedText, updateLedger } from "../scripts/revisions.ts";
 import { DEVICES, findMachine, RENAMED_IDS, deviceByKey, type RevisionsFile } from "../src/index.ts";

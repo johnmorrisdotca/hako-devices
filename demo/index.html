@@ -46,8 +46,9 @@
             </div>
           </div>
         </div>
-        <div class="hero panel" aria-labelledby="device-name">
+        <section class="hero panel" aria-labelledby="device-name">
           <div class="device-head">
+            <!-- biome-ignore lint/a11y/useHeadingContent: The stage sets the heading to the selected device name. -->
             <h2 id="device-name" data-testid="device-name"></h2>
             <span class="tag" id="device-status" data-testid="device-status" hidden></span>
           </div>
@@ -55,17 +56,17 @@
             <hako-device id="hero" key="pi4-pitft" fireflies data-testid="hero-device"></hako-device>
             <kazoku-view-controls id="view-bar" data-testid="view-bar" for="hero" address autoplay autoplay-for="60" speed="2" theme="dark"></kazoku-view-controls>
           </div>
-        </div>
+        </section>
         <aside class="side panel" aria-label="This device's options" data-testid="device-panel">
           <div id="device-colours" data-testid="device-colours" hidden></div>
           <div class="options" id="device-options" data-testid="device-options"></div>
           <dl class="facts" id="device-facts" data-testid="device-facts"></dl>
           <p class="note view-note" id="view-note">It starts as its drawing and becomes the 3D view without a jump. Drag to turn it, or use the arrow keys. The controls under it turn and zoom it, and show the zoom; More adds tilt, Front and moving it. Ctrl or Command with the wheel zooms, and Home puts it back.</p>
         </aside>
-        <div class="embed panel" aria-labelledby="embed-title">
+        <section class="embed panel" aria-labelledby="embed-title">
           <h3 id="embed-title">Put this on your site</h3>
           <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="element iframe module svg data" no-size no-preview open-href="embed.html" docs-href="docs/" theme="dark"></kazoku-embed-panel>
-        </div>
+        </section>
       </section>
 
       <section class="view view-builder panel" id="builder" aria-labelledby="builder-title" hidden>

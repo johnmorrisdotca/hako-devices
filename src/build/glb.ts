@@ -59,7 +59,7 @@ export function toGlb(model: Box): Glb {
 
   const materialIndex = new Map<Material, number>();
   const materials: Record<string, unknown>[] = [];
-  const useMaterial = (name: Material): number => {
+  const indexMaterial = (name: Material): number => {
     const known = materialIndex.get(name);
     if (known !== undefined) return known;
     const spec: { color: string; metal: number; rough: number; glow?: string; strength?: number; alpha?: number; brush?: "line" } = MATERIALS[name];
@@ -143,7 +143,7 @@ export function toGlb(model: Box): Glb {
       const list = wide ? Uint32Array.from(index.array) : Uint16Array.from(index.array);
       triangles += list.length / 3;
       const indices = accessor({ bufferView: put(new Uint8Array(list.buffer), ELEMENT_BUFFER), componentType: wide ? UINT : USHORT, count: list.length, type: "SCALAR" });
-      primitives.push({ attributes, indices, material: useMaterial(matName) });
+      primitives.push({ attributes, indices, material: indexMaterial(matName) });
     }
     meshes.push({ name: nodeName, primitives });
     const at = body ? [0, 0, 0] : node.at;

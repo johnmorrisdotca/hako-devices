@@ -84,7 +84,9 @@ async function shots() {
     await page.screenshot({ path: join(out, name), type: "jpeg", quality: 82, fullPage: true, clip: { x: box.x, y: box.y + (await page.evaluate(() => scrollY)), width: box.width, height: Math.min(box.height, tallest) } });
   };
   await page.locator('.links a[data-view="builder"]').click();
-  await page.locator('hako-device[data-testid="builder-device"][data-view="3d"]').waitFor({ timeout: 60_000 }).catch(() => {});
+  await page.locator('hako-device[data-testid="builder-device"][data-view="3d"]').waitFor({ timeout: 60_000 }).catch(() => {
+    // The drawing is still usable when the browser cannot open the 3D view.
+  });
   await page.waitForTimeout(1800);
   await shoot("#builder", "builder.jpg");
   await page.locator('.links a[data-view="lineup"]').click();

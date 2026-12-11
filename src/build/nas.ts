@@ -88,7 +88,9 @@ export function nas(m: Box, bays: number, drives: readonly (DriveId | null)[] | 
   // the back: one fan for two bays, two for more, then the ports
   const b = -F;
   const fans = small ? [0] : [-W / 4 + 4, W / 4 - 4];
-  fans.forEach((x, i) => fan(m, b, x, bays === 1 ? 124 : 112, bays === 1 ? 30 : 44, i));
+  fans.forEach((x, i) => {
+    fan(m, b, x, bays === 1 ? 124 : 112, bays === 1 ? 30 : 44, i);
+  });
   const seen = (x: number) => -x;
   const left = bays === 1 ? -22 : bays === 2 ? -36 : -W / 2 + 22;
   // two network sockets with their lights (one on a one-bay)

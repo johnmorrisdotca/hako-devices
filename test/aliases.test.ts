@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { aliasProblems, readAliases } from "../scripts/wishlist-read.ts";
 import { aliasesOf, catalogue, findMachine } from "../src/index.ts";
 import { ALIAS_DATA } from "../src/aliases.data.ts";

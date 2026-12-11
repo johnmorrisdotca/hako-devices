@@ -99,7 +99,9 @@ export const clientBrowser = (d: Drawing, model: Box) => {
   d.flat(roundedOn(plain, W, H, 9, 0, y0), Z, { fill: "url(#face)", stroke: "#8fa1b8", sw: 2 }, 2);
   const p = (x: number, y: number): Vec3 => [x, y0 + y, 0.2];
   const mid = H - bar / 2;
-  ["#f87171", "#fbbf24", "#4ade80"].forEach((fill, i) => d.dot(p(-W / 2 + 15 + i * 12, mid), 3, { fill }, 3));
+  ["#f87171", "#fbbf24", "#4ade80"].forEach((fill, i) => {
+    d.dot(p(-W / 2 + 15 + i * 12, mid), 3, { fill }, 3);
+  });
   d.flat([p(-W / 2 + 52, mid - 5.5), p(W / 2 - 4, mid - 5.5), p(W / 2 - 4, mid + 5.5), p(-W / 2 + 52, mid + 5.5)], Z, DETAIL, 3);
   const pw = W - 8;
   const ph = H - bar - 8;

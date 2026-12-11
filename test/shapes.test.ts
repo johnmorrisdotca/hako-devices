@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as THREE from "three";
 import { toGlb } from "../src/build/glb.ts";
 import { Box, box, lathe, plate } from "../src/build/kit.ts";

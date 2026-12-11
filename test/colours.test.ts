@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { type ColourListRow, colourProblems, type ColourRow, colourTable, readColours } from "../scripts/colour-rules.ts";
 import { readTags } from "../scripts/wishlist-read.ts";
 import { MATERIALS } from "../src/build/kit.ts";

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": ["**", "!**/*.data.ts", "!data/*.json", "!scripts/revisions.json"]
+  },
+  "linter": {
+    "domains": { "react": "recommended" },
+    "rules": {
+      "suspicious": { "noEmptyInterface": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["demo/index.html"],
+      "linter": { "rules": { "a11y": { "useSemanticElements": "off" } } }
+    },
+    {
+      "includes": ["examples/svelte/DeviceView.svelte"],
+      "linter": { "rules": { "correctness": { "noUnusedVariables": "off" } } }
+    }
+  ]
+}

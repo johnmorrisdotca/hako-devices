@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { catalogue, DEVICES } from "../src/index.ts";
 import { TAG_DATA } from "../src/tags.data.ts";
 import { isModelPage, MODEL_KINDS, nameStates, tagProblems, type TagRow } from "../scripts/tag-rules.ts";

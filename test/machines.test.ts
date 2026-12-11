@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
-import { test } from "node:test";
+import { test } from "vitest";
 import { machineList, machineText } from "../scripts/machines-read.ts";
 import { catalogue, catalogueCounts, DEVICES, meshOf, statusOf } from "../src/index.ts";
 import { FACETS } from "../src/tags.ts";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { DEVICES } from "../src/catalogue.ts";
 import { buildDevice } from "../src/build/index.ts";
 import { SLAB_BODIES } from "../src/build/bodies.ts";

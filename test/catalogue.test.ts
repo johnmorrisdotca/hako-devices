@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { catalogue, catalogueCounts, check, DEVICES, deviceByKey, FAMILIES, FINISHES, groupLayout, groupSample, PLANNED, PRESETS, statusOf } from "../src/index.ts";
 import { buildDevice } from "../src/build/index.ts";
 

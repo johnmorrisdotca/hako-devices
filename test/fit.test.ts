@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { check, type Description, type FitCode } from "../src/index.ts";
 
 const codes = (d: Description) => check(d).issues.map((issue) => issue.code);

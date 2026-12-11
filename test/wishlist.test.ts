@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { readWishlist } from "../scripts/wishlist-read.ts";
 import { catalogue, catalogueCounts, COMING_SOON_SVG, COVERED, DEVICES, deviceByKey, headingOf, meshOf, PLANNED, SHELVES, statusOf } from "../src/index.ts";
 

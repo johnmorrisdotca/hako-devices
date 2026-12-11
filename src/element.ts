@@ -40,9 +40,7 @@ export class HakoDevice extends HTMLBase {
   /** A machine built from parts, as a property: the same as the `build` attribute's JSON. */
   private descriptionValue: Description | null = null;
   private screenValue: Painter | null = null;
-  private frameNode: HTMLElement | null = null;
   private picture: HTMLElement | null = null;
-  private holder: HTMLElement | null = null;
   private viewer: DeviceViewer | null = null;
   private watch: IntersectionObserver | null = null;
   private cleanups: (() => void)[] = [];
@@ -211,9 +209,7 @@ export class HakoDevice extends HTMLBase {
     holder.className = "stage";
     frame.appendChild(picture);
     root.appendChild(frame);
-    this.frameNode = frame;
     this.picture = picture;
-    this.holder = holder;
     this.syncFlipped();
 
     const partId = this.getAttribute("part");

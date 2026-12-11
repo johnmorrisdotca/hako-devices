@@ -1,6 +1,6 @@
 // What fits, and the nearest set that works: every board, case, hat, module and cooler, walked as a person would, can never end in an error.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BOARDS, CASES, check, CHOICE_SLOTS, type ChoiceSlot, COOLERS, type Description, fillNeeded, HATS, nearestWorking, PRESETS, SCREENS, stillWorks, whatFits } from "../src/index.ts";
 
 const noError = (d: Description) => {

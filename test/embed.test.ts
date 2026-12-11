@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { attributesFromOptions, deviceFromParams, deviceToParams, optionsFromAttributes } from "../src/index.ts";
 import { buildDevice } from "../src/build/index.ts";

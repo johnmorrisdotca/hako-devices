@@ -65,7 +65,7 @@ test("the drawing stays when there is no WebGL", async ({ page }) => {
   await expect(hero).toHaveAttribute("data-view", "fallback");
   await expect(hero).toHaveAttribute("data-why", "no-webgl");
   expect(await page.evaluate(() => document.getElementById("hero")?.shadowRoot?.querySelector("canvas") ?? null)).toBeNull();
-  const width = await page.evaluate(() => (document.getElementById("hero")?.shadowRoot?.querySelector("img") as HTMLImageElement).naturalWidth);
+  const width = await page.evaluate(() => (document.getElementById("hero")?.shadowRoot?.querySelector("img") as HTMLImageElement | null)?.naturalWidth ?? 0);
   expect(width).toBeGreaterThan(0);
   expect(problems).toEqual([]);
 });

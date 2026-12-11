@@ -269,7 +269,10 @@ function creased(g: THREE.BufferGeometry, smooth = Infinity): THREE.BufferGeomet
 /** A side outline ([z, y], seen from the right) pushed across x, `w` wide, centred on `x`. */
 function sideGeometry(points: readonly (readonly [number, number])[], w: number, edge: number): THREE.BufferGeometry {
   const shape = new THREE.Shape();
-  points.forEach(([z, y], i) => (i === 0 ? shape.moveTo(z, y) : shape.lineTo(z, y)));
+  points.forEach(([z, y], i) => {
+    if (i === 0) shape.moveTo(z, y);
+    else shape.lineTo(z, y);
+  });
   shape.closePath();
   const g = new THREE.ExtrudeGeometry(shape, { depth: w - 2 * edge, bevelEnabled: edge > 0, bevelThickness: edge, bevelSize: edge, bevelOffset: -edge, bevelSegments: 1, curveSegments: 1 });
   // the outline's first axis is z and its second y, and its own depth runs across x

@@ -173,7 +173,7 @@ export function createBuilder() {
   byId("builder-copy").addEventListener("click", () => {
     void navigator.clipboard?.writeText(codeNode.textContent ?? "");
   });
-  function usePreset(d: Description) {
+  function applyPreset(d: Description) {
     ticked = d.solderHeader === true;
     settle(fillNeeded(d).description, undefined);
     changedNode.textContent = "";
@@ -181,7 +181,7 @@ export function createBuilder() {
   const presetRow = byId("builder-presets");
   for (const preset of PRESETS.filter((entry) => entry.description.board)) {
     const chip = el("button", { type: "button", className: "chip", textContent: preset.name });
-    chip.addEventListener("click", () => usePreset(preset.description));
+    chip.addEventListener("click", () => applyPreset(preset.description));
     presetRow.append(chip);
   }
   byId<HTMLFormElement>("builder-form").addEventListener("submit", (event) => event.preventDefault());
@@ -191,7 +191,7 @@ export function createBuilder() {
     ticked = saved.ticked;
     settle(saved.d, undefined);
     changedNode.textContent = "";
-  } else usePreset(PRESETS[0].description);
+  } else applyPreset(PRESETS[0].description);
   byId("builder-way-note").textContent = wayNote();
 
   return {

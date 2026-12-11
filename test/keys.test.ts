@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { keyPlacements, layoutProblems, parseLayout } from "../src/build/keys.ts";
 import { curve8300Layout } from "../src/build/layouts/curve-8300.ts";
 

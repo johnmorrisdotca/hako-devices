@@ -1,6 +1,6 @@
 // The demo's picker, with no page: every machine has one place, the kinds are the list's own and a search finds what the old one found.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { allItems, countByKind, familiesOf, FEATURED, filtersOn, isNarrowed, itemById, kindOf, KINDS, offeredItems, PARTS_KIND, pickedItems, readPicks, readYear, readYears, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "../demo/gallery-model.ts";
 import { catalogue, PARTS } from "../src/index.ts";
 import { inYears, tagsOf, yearOf, yearSpan } from "../src/tags.ts";

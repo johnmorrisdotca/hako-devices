@@ -1,6 +1,6 @@
 // A kind is a kind of device. The gallery's kinds list is a partition of the machines by what they are (the `type` tag), so no machine is in two kinds, no kind is a part of another, and a maker or a product line never stands for a kind.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { allItems, KINDS, PARTS_KIND } from "../demo/gallery-model.ts";
 import { tagsOf } from "../src/tags.ts";
 

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { desktopPicture, OLED_H, OLED_W, oledPicture, panelPicture, paperPicture, phonePicture } from "../src/index.ts";
 
 const words = (steps: ReturnType<typeof panelPicture>) => steps.flatMap((step) => (step.kind === "text" ? [step.text] : []));

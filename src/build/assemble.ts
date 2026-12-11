@@ -374,7 +374,9 @@ export function buildPart(id: string): Built {
     }
     case "screen": {
       if (id === "touch-7") {
-        hats.touch7(model, () => {});
+        hats.touch7(model, () => {
+          // A display on its own has no machine to attach.
+        });
         paint = (d) => drawHats.touch7(d, model);
       } else {
         hats.oledModule(model);

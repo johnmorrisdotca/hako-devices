@@ -1,7 +1,7 @@
 // The CDN pages in the guide are the files in examples/, word for word, so a reader copies what is kept.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n").trim();
 

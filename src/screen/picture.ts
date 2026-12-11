@@ -49,7 +49,11 @@ export class Bitmap {
     let cx = x;
     for (const ch of s) {
       const rows = glyph(ch);
-      rows.forEach((row, ry) => [...row].forEach((bit, rx) => bit === "#" && this.fill(cx + rx * scale, y + ry * scale, scale, scale, on)));
+      rows.forEach((row, ry) => {
+        for (let rx = 0; rx < row.length; rx++) {
+          if (row[rx] === "#") this.fill(cx + rx * scale, y + ry * scale, scale, scale, on);
+        }
+      });
       cx += rows[0].length * scale + (gap || scale);
     }
     return textWidth(s, scale, gap);
@@ -100,7 +104,9 @@ export function oledPicture(c: ScreenContent): Bitmap {
     if (textWidth(c.title, 2) <= OLED_W) b.centre(13, c.title, 2);
     else b.centre(17, c.title);
   }
-  (c.lines ?? []).slice(0, 2).forEach((line, i) => b.centre(30 + i * 11, line));
+  (c.lines ?? []).slice(0, 2).forEach((line, i) => {
+    b.centre(30 + i * 11, line);
+  });
   let x = 0;
   for (const label of (c.buttons ?? []).slice(0, 2)) {
     x += b.keycap(x, HINT_Y, PRESS) + 2;
@@ -182,12 +188,16 @@ export function desktopPicture(c: ScreenContent, w = 1600, h = 1000): DrawStep[]
   const tw = heroW - pictureW - 80 * u;
   if (c.subtitle) steps.push({ kind: "text", box: [tx, 150 * u, tw, 50 * u], text: c.subtitle, size: 40 * u, min: 14 * u, colour: accent, bold: true });
   if (c.title) steps.push({ kind: "text", box: [tx, 220 * u, tw, 90 * u], text: c.title, size: 72 * u, min: 26 * u, colour: "#eef2f8", bold: true });
-  (c.lines ?? []).slice(0, 2).forEach((text, i) => steps.push({ kind: "text", box: [tx, (330 + i * 50) * u, tw, 50 * u], text, size: 36 * u, min: 14 * u, colour: "#9aa6b8" }));
+  (c.lines ?? []).slice(0, 2).forEach((text, i) => {
+    steps.push({ kind: "text", box: [tx, (330 + i * 50) * u, tw, 50 * u], text, size: 36 * u, min: 14 * u, colour: "#9aa6b8" });
+  });
   if (c.badge) {
     steps.push({ kind: "rect", box: [tx, 450 * u, 260 * u, 80 * u], fill: accent, radius: 40 * u });
     steps.push({ kind: "text", box: [tx, 450 * u, 260 * u, 80 * u], text: c.badge, size: 34 * u, min: 12 * u, colour: "#04202e", bold: true, align: "center" });
   }
-  TINTS.forEach((tint, i) => steps.push({ kind: "rect", box: [x0 + i * 272 * u, 640 * u, 248 * u, 220 * u], fill: tint, radius: 18 * u }));
+  TINTS.forEach((tint, i) => {
+    steps.push({ kind: "rect", box: [x0 + i * 272 * u, 640 * u, 248 * u, 220 * u], fill: tint, radius: 18 * u });
+  });
   return steps;
 }
 
@@ -203,7 +213,9 @@ export function phonePicture(c: ScreenContent, w = 390, h = 844): DrawStep[] {
   steps.push({ kind: "rect", box: [24 * u, 170 * u, w - 48 * u, 120 * u], fill: "#1d3550", radius: 22 * u });
   const first = c.lines?.[0];
   if (first) steps.push({ kind: "text", box: [44 * u, 300 * u, w - 88 * u, 44 * u], text: first, size: 22 * u, min: 14 * u, colour: "#9aa6b8" });
-  TINTS.slice(0, 4).forEach((tint, i) => steps.push({ kind: "rect", box: [(24 + (i % 2) * 154) * u, (384 + Math.floor(i / 2) * 124) * u, 144 * u, 112 * u], fill: tint, radius: 16 * u }));
+  TINTS.slice(0, 4).forEach((tint, i) => {
+    steps.push({ kind: "rect", box: [(24 + (i % 2) * 154) * u, (384 + Math.floor(i / 2) * 124) * u, 144 * u, 112 * u], fill: tint, radius: 16 * u });
+  });
   for (let i = 0; i < 4; i++) steps.push({ kind: "dot", x: (64 + i * 73) * u, y: 672 * u, r: (i === 0 ? 15 : 12) * u, fill: i === 0 ? accent : "#1f2a3c" });
   return steps;
 }
@@ -217,6 +229,8 @@ export function paperPicture(c: ScreenContent, w = 500, h = 244): DrawStep[] {
   if (c.subtitle) steps.push({ kind: "text", box: [18, 0, w - 150, 52], text: c.subtitle, size: 34, min: 18, colour: paper, bold: true });
   if (c.badge) steps.push({ kind: "text", box: [w - 132, 0, 114, 52], text: c.badge, size: 30, min: 16, colour: paper, bold: true, align: "right" });
   if (c.title) steps.push({ kind: "text", box: [18, 62, w - 36, 76], text: c.title, size: 62, min: 30, colour: ink, bold: true });
-  (c.lines ?? []).slice(0, 2).forEach((text, i) => steps.push({ kind: "text", box: [18, 146 + i * 44, w - 36, 42], text, size: 30, min: 20, colour: ink }));
+  (c.lines ?? []).slice(0, 2).forEach((text, i) => {
+    steps.push({ kind: "text", box: [18, 146 + i * 44, w - 36, 42], text, size: 30, min: 20, colour: ink });
+  });
   return steps;
 }

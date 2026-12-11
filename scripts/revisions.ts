@@ -42,7 +42,8 @@ export function updateLedger(
   const gone = Object.keys(next).filter((id) => hashes[id] === undefined);
   if (gone.length > 0) throw new Error(`a released id was removed: ${gone.join(", ")}. An id is never removed; rename it in RENAMED_IDS (src/renamed.ts), or release a major version`);
   for (const [id, hash] of Object.entries(hashes)) {
-    const entries = (next[id] ??= []);
+    next[id] ??= [];
+    const entries = next[id];
     const last = entries.at(-1);
     if (last === undefined) entries.push({ revision: 1, version: NEXT, hash });
     else if (last.hash !== hash) {

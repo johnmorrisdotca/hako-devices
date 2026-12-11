@@ -112,7 +112,10 @@ export function smileOutline(w: number, h: number, dip: number): [number, number
 /** The silver cover: the smile outline, extruded a little and centred. */
 function smileCover(w: number, h: number, d: number, dip: number): THREE.BufferGeometry {
   const s = new THREE.Shape();
-  smileOutline(w, h, dip).forEach(([x, y], i) => (i === 0 ? s.moveTo(x, y) : s.lineTo(x, y)));
+  smileOutline(w, h, dip).forEach(([x, y], i) => {
+    if (i === 0) s.moveTo(x, y);
+    else s.lineTo(x, y);
+  });
   s.closePath();
   const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 4 });
   g.computeBoundingBox();

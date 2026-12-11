@@ -141,7 +141,9 @@ function nucBox(m: Box, b: NucBox) {
     const frame = faceFrame(face, W, D, top, y0);
     m.within(frame, () => {
       for (const p of b.plates?.[face] ?? []) plate(m, p);
-      (b.vents?.[face] ?? []).forEach((v, i) => vent(m, v, `${face}-${i}`));
+      (b.vents?.[face] ?? []).forEach((v, i) => {
+        vent(m, v, `${face}-${i}`);
+      });
       for (const s of b.sockets[face] ?? []) socket(m, s);
     });
   }

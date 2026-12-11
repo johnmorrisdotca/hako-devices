@@ -1,7 +1,7 @@
 // The NUC line: one table of bodies, one mesh and one drawing for each, and every real model on the list pointing at one.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { COVERED, deviceByKey, DEVICES, meshOf, pcKey } from "../src/index.ts";
 import { buildDevice } from "../src/build/index.ts";
 import { type FaceId, NUC_BODIES, SOCKET_SIZE, type Socket } from "../src/build/nuc-bodies.ts";

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { cleanPanelFace, cleanStyle, CROSSFADE_MS, DEFAULT_STYLE, deviceKeyOf, DEVICES, deviceByKey, drawingFile, DRAWING_HOLD_MS, frameFor, inStyle, macKey, MAX_PIXELS, MAX_SIDE, nasKey, pcKey, piBoard, piKey, pixelRatioFor, REDUCED_FADE_MS, revealDelay, STYLE_NAMES, STYLES, tiltMode, tiltTurn, withHeavierLine } from "../src/index.ts";
 import { buildDevice } from "../src/build/index.ts";
 

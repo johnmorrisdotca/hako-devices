@@ -1,7 +1,7 @@
 // The iframe guide holds the example page word for word.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n").trim();
 
