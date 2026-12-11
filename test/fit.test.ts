@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { check, type Description, type FitCode } from "../src/index.ts";
+import { check, checkWith, type Description, type FitCode } from "../src/index.ts";
 
 const codes = (d: Description) => check(d).issues.map((issue) => issue.code);
 const fails = (d: Description, code: FitCode) => {
@@ -31,6 +31,8 @@ test("an unknown part is said by name, even a hostile one", () => {
   fails({ board: "__proto__" as never }, "unknown-part");
   fails({ board: "pi4", case: "constructor" as never }, "unknown-part");
   fails({ board: "pi4", hat: "nope" as never }, "unknown-part");
+  fails({ board: "pi4", screen: "nope" as never }, "unknown-part");
+  fails({ board: "pi4", cooler: "nope" as never }, "unknown-part");
   fails({ base: "nope" }, "unknown-part");
 });
 
@@ -84,6 +86,7 @@ test("a riser has sane limits", () => {
   fails({ board: "pi4", hat: "pitft-28", riser: 31 }, "riser-too-tall");
   fails({ board: "pi4", hat: "pitft-28", riser: -1 }, "riser-too-tall");
   fails({ board: "pi4", riser: 3 }, "riser-without-hat");
+  fails({ base: "mac-mini", riser: 3 }, "riser-without-hat");
 });
 
 test("the cooler lifts a hat, and only goes where it fits", () => {
@@ -112,6 +115,22 @@ test("a stand goes under a slab of the right width", () => {
   assert.ok(check({ base: "ipad", stand: null }).ok);
   fails({ base: "mac-studio", stand: "desk-stand" }, "stand-wrong-base");
   fails({ base: "mac-studio", stand: null }, "stand-wrong-base");
+  fails({ base: "ipad", stand: "nope" as never }, "unknown-part");
+});
+
+test("a caller's own base dimensions and bay format govern the fit", () => {
+  const smallPhone = () => ({ size: null, slabWidth: 50 });
+  const stand = checkWith({ base: "small-phone", stand: "desk-stand" }, smallPhone);
+  assert.equal(stand.ok, false);
+  assert.deepEqual(stand.issues.map(({ code }) => code), ["stand-wrong-size"]);
+
+  const thinBay = () => ({ size: [100, 120, 25] as const, bays: { count: 1, type: "bay-25" as const } });
+  const hardDrive = checkWith({ base: "thin-bay", drives: ["hdd-35"] }, thinBay);
+  assert.equal(hardDrive.ok, false);
+  assert.deepEqual(hardDrive.issues.map(({ code }) => code), ["drive-wrong-bay"]);
+  const solidState = checkWith({ base: "thin-bay", drives: ["ssd-25"] }, thinBay);
+  assert.equal(solidState.ok, true);
+  assert.deepEqual(solidState.size, [100, 120, 25]);
 });
 
 test("drives go in bays, no more than there are", () => {
