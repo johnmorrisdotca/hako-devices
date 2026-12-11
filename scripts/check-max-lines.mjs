@@ -21,7 +21,6 @@ const NOT_COUNTED = [
 // File path -> its line count when it was listed. Why each is listed is in the board ticket named beside it.
 const KNOWN_OVER = {
   "e2e/demo.demo.ts": 1152,
-  "src/build/desks/classics.ts": 860,
   "src/build/machines.ts": 1168,
   "src/element.ts": 710,
   "src/element/scene.ts": 669,

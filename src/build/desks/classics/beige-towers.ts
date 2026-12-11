@@ -1,0 +1,136 @@
+// The beige towers: the Quadras, the 9500 and 9600, the 6400 and the beige G3 tower.
+import { type DeskSpec, block, onFace, type Piece } from "../../desk.ts";
+import type { Material } from "../../kit.ts";
+import { cdDoor, type Face, plainBack, PLATINUM, power, slot35 } from "./shared.ts";
+
+interface Upright {
+  W: number;
+  D: number;
+  H: number;
+  mat?: Material;
+  plinth?: number;
+  front: (f: Face, base: number) => Piece[];
+  back: (b: Face) => Piece[];
+  sideVent?: boolean;
+}
+
+/** A beige tower: bays over a plain door, a strip beside them, on a plinth. */
+function tower({ W, D, H, mat = PLATINUM, plinth = 12, front, back, sideVent }: Upright): DeskSpec {
+  const F = D / 2;
+  const f = onFace("front", F);
+  const b = onFace("back", -F);
+  const right = onFace("right", W / 2);
+  return {
+    pieces: [
+      block(mat, 0, 0, W - 6, D - 8, 0, plinth + 1),
+      block(mat, 0, 0, W, D, plinth, H, { r: 3, edge: 1.5 }),
+      ...(sideVent ? [right.mark("dark", -D * 0.2, plinth + 30, D * 0.45, 2, { rows: 6, gapY: 5 })] : []),
+      ...front(f, plinth),
+      ...back(b),
+    ],
+    prints: [{ id: "side", at: [W / 2 + 0.1, H / 2, 0], turn: [0, 90, 0], w: D * 0.5, h: 40 }],
+  };
+}
+
+/** A row of bays above a door with a grille, and a strip on the right with the power button, from photographs of an 8600 and a beige G3 mini tower. */
+const bayTower = (f: Face, W: number, H: number, plinth: number): Piece[] => {
+  const main = W * 0.79;
+  const x = -W / 2 + main / 2;
+  const span = H - plinth;
+  const y = (share: number) => plinth + span * share;
+  return [
+    f.mark("dark", -W / 2 + main, y(0.5), 1.4, span),
+    ...[0.77, 0.61, 0.45, 0.3].map((share) => f.mark("dark", x, y(share), main, 1.2)),
+    f.mark("slot", x, y(0.87), main * 0.6, 4, { r: 1 }),
+    f.mark("shell", x, y(0.7), main * 0.78, y(0.05), { r: 2 }),
+    f.round("key", x + main * 0.32, y(0.65), 5, { over: 1 }),
+    f.mark("slot", x, y(0.54), main * 0.55, 3, { r: 1 }),
+    f.round("dark", x, y(0.1), 2.2, { cols: 14, rows: 5, gap: 3.6 }),
+    f.round("key", -W / 2 + main + (W - main) / 2, y(0.2), 9),
+  ];
+};
+
+export const MAC_QUADRA_800 = tower({
+  W: 195.6,
+  D: 400,
+  H: 355.6,
+  plinth: 10,
+  // no photograph of it was opened: its front follows the 9500's order of bays
+  front: (f) => [...cdDoor(f, -6, 318, 150), f.mark("dark", 0, 298, 186, 1.2), ...slot35(f, -6, 276), f.mark("dark", 0, 254, 186, 1.2), ...power(f, 84, 24)],
+  back: plainBack,
+});
+
+export const MAC_9500 = tower({
+  W: 195.6,
+  D: 400,
+  H: 429.3,
+  plinth: 10,
+  sideVent: true,
+  front: (f) => [...cdDoor(f, -10, 392, 150), f.mark("dark", -10, 372, 164, 1.2), ...slot35(f, -10, 348), f.mark("dark", -10, 322, 164, 1.2), f.mark("dark", -10, 278, 164, 1.2), f.mark("dark", 74, 216, 1.2, 412), ...power(f, 84, 34), f.round("light", 84, 56, 2)],
+  // measured off a photograph of the back: the sockets in a column on the left, two power sockets over the vent, the cards below
+  back: (b) => [
+    b.port(-73, 341, 12, 50, 2),
+    b.port(-73, 297, 12, 14, 1),
+    b.port(-73, 270, 13, 12, 1),
+    b.jack(-73, 241, 9),
+    b.jack(-58, 241, 9),
+    b.mark("slot", -73, 209, 10, 40),
+    b.jack(-73, 179, 9),
+    b.jack(-73, 164, 7),
+    b.jack(-60, 164, 7),
+    b.port(14, 338, 22, 28, 2),
+    b.port(51, 338, 22, 28, 2),
+    b.mark("dark", 8.5, 260, 127, 2, { rows: 16, gapY: 4.7 }),
+    b.mark("shell", 2, 180, 85, 40, { mat: PLATINUM }),
+    b.mark("dark", -23, 76, 91, 3, { rows: 6, gapY: 17 }),
+    b.mark("shell", 62, 81, 65, 155, { mat: PLATINUM }),
+  ],
+});
+
+export const MAC_9600 = tower({
+  W: 246.4,
+  D: 439.4,
+  H: 439.4,
+  plinth: 12,
+  sideVent: true,
+  front: (f, base) => bayTower(f, 246.4, 439.4, base),
+  back: plainBack,
+});
+
+export const MAC_6400 = tower({
+  W: 198.1,
+  D: 429.3,
+  H: 406.4,
+  plinth: 18,
+  // from a photograph of a 6500: a slot high up, the disc door, the floppy slot, the button, a band of slits and the foot
+  front: (f) => [f.mark("slot", 0, 372, 110, 5, { r: 1 }), f.mark("dark", 0, 350, 188, 1.2), ...cdDoor(f, 0, 320, 150), f.mark("slot", 0, 276, 92, 4, { r: 1 }), f.round("key", 0, 238, 9), f.mark("dark", 0, 110, 120, 2, { rows: 5, gapY: 2 })],
+  back: plainBack,
+});
+
+export const MAC_G3_TOWER = tower({
+  W: 243.8,
+  D: 452.1,
+  H: 386.1,
+  plinth: 14,
+  front: (f, base) => bayTower(f, 243.8, 386.1, base),
+  back: plainBack,
+});
+
+/** The Quadra 900 and 950, from a photograph: a tall case, the key and two buttons in a strip beside the door, the drive high up and a grille at its foot. */
+export const MAC_QUADRA_900 = tower({
+  W: 226.1,
+  D: 523.2,
+  H: 472.4,
+  plinth: 8,
+  front: (f) => [
+    f.mark("dark", -74, 240, 1.4, 460),
+    f.mark("dark", 20, 362, 180, 1.4),
+    ...slot35(f, 26, 410),
+    f.mark("dark", 20, 388, 180, 1.4),
+    f.round("key", -92, 384, 18),
+    f.round("key", -92, 310, 10),
+    f.round("key", -92, 284, 10),
+    f.mark("dark", 20, 60, 176, 2, { rows: 17, gapY: 3.4 }),
+  ],
+  back: plainBack,
+});
