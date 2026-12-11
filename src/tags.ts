@@ -1,7 +1,7 @@
 // Every machine's tags, and the filters they make: `@johnmorrisdotca/hako-devices/tags`. Within one facet a machine needs any of the values picked; across facets, all of them. The table is its own
 // entry point because it is large, and a page that only draws a device never loads it.
 import { deviceByKey } from "./catalogue.ts";
-import { LINE_DATA, TAG_DATA, YEAR_DATA } from "./tag-data.ts";
+import { LINE_DATA, TAG_DATA, YEAR_DATA } from "./tags.data.ts";
 
 export const FACETS = [
   { id: "maker", title: "Brand" },

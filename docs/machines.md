@@ -102,7 +102,7 @@ The names, tags and sizes are plain facts read from public pages: the makers' ow
 Adding or changing a machine means regenerating this file and publishing it with the machine. After editing `data/wishlist.json` or `src/catalogue.ts`:
 
 ```sh
-pnpm wishlist   # writes src/wishlist.ts, src/tag-data.ts and docs/wishlist.md
+pnpm wishlist   # writes src/wishlist.data.ts, src/tags.data.ts and docs/wishlist.md
 pnpm revisions  # counts each device's revision from its drawings, into scripts/revisions.json
 pnpm machines   # writes data/machines.json
 ```

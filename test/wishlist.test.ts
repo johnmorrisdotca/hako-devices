@@ -6,7 +6,7 @@ import { catalogue, catalogueCounts, COMING_SOON_SVG, COVERED, DEVICES, deviceBy
 
 const raw = (): { key: string; status: string; dimensionsMm: number[] | null; dimensionsSource: string | null }[] => JSON.parse(readFileSync("data/wishlist.json", "utf8"));
 
-test("src/wishlist.ts is made from data/wishlist.json (run pnpm wishlist)", () => {
+test("src/wishlist.data.ts is made from data/wishlist.json (run pnpm wishlist)", () => {
   const { planned, covered } = readWishlist(raw(), new Set(DEVICES.map((device) => device.key)));
   assert.deepEqual(PLANNED, planned);
   assert.deepEqual(COVERED, covered);
@@ -39,7 +39,7 @@ test("a size in the list always names where it came from", () => {
 
 test("the published package carries names only, none of the list's sizes", () => {
   assert.ok(!existsSync("src/wishlist.json"));
-  assert.ok(!/dimensions|wikipedia/i.test(readFileSync("src/wishlist.ts", "utf8")));
+  assert.ok(!/dimensions|wikipedia/i.test(readFileSync("src/wishlist.data.ts", "utf8")));
   const files = JSON.parse(readFileSync("package.json", "utf8")).files as string[];
   assert.ok(!files.includes("data"));
 });

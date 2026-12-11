@@ -1,6 +1,6 @@
 // The colours a machine came in: `@johnmorrisdotca/hako-devices/colours`. Each is the maker's own word with the page that says so; the table is its own entry point because it is large, and a page
 // that only draws a device never loads it. A machine with no colours here is one nobody has checked yet, never one with no colours.
-import { COLOUR_DATA, COLOUR_PAGES } from "./colour-data.ts";
+import { COLOUR_DATA, COLOUR_PAGES } from "./colours.data.ts";
 
 export interface Swatch {
   /** "#rrggbb". */

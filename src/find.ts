@@ -1,5 +1,5 @@
 // Finding a machine by its key or by an alias: "trash-can" and "mac-pro-late-2013" are the same Mac Pro. An alias belongs to one machine and is never another machine's key.
-import { ALIAS_DATA } from "./alias-data.ts";
+import { ALIAS_DATA } from "./aliases.data.ts";
 import { RENAMED_IDS } from "./renamed.ts";
 import { catalogue, type CatalogueEntry } from "./status.ts";
 

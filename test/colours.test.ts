@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { type ColourListRow, colourProblems, type ColourRow, colourTable, readColours } from "../scripts/colour-rules.ts";
 import { readTags } from "../scripts/wishlist-read.ts";
 import { MATERIALS } from "../src/build/kit.ts";
-import { COLOUR_DATA, COLOUR_PAGES } from "../src/colour-data.ts";
+import { COLOUR_DATA, COLOUR_PAGES } from "../src/colours.data.ts";
 import { colouredKeys, coloursOf, wordSwatch } from "../src/colours.ts";
 import { catalogue, deviceByKey, DEVICES, FINISHES } from "../src/index.ts";
 import { bodyColourValue, bodyMaterial } from "../src/element/body.ts";
@@ -17,7 +17,7 @@ const page = "https://example.org/a";
 const one = (colours: ColourRow["colours"], extra: Partial<ColourRow> = {}): ColourRow => ({ keys: ["x"], source: page, colours, ...extra });
 const known: ColourListRow[] = [{ key: "x", tags: {} }];
 
-test("src/colour-data.ts is made from data/colours.json and the list (run pnpm wishlist)", () => {
+test("src/colours.data.ts is made from data/colours.json and the list (run pnpm wishlist)", () => {
   const { pages, data } = colourTable(readColours(rows, list));
   assert.deepEqual(COLOUR_PAGES, pages);
   assert.deepEqual(COLOUR_DATA, data);

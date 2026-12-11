@@ -12,7 +12,7 @@ Thank you for helping. Bug reports, ideas and pull requests are all welcome. Bug
 - **The core has no dependency.** The root entry imports neither three.js nor the DOM. `build` needs three.js; the element loads it only for a 3D view.
 - **Anything from outside is treated as text.** A new option that reaches markup has a test with a hostile value.
 - **Test what you change.** Tests sit in `test/` and `e2e/`. A rule you change has a test that would have caught it.
-- **The wishlist is names only.** `data/wishlist.json` lists machines with no mesh yet; `pnpm wishlist` writes `src/wishlist.ts` from it. A planned machine gets no shape until it is built for real.
+- **The wishlist is names only.** `data/wishlist.json` lists machines with no mesh yet; `pnpm wishlist` writes `src/wishlist.data.ts` from it. A planned machine gets no shape until it is built for real.
 - **The machine list is published as JSON, and regenerated with every machine.** `data/machines.json` is made from the catalogue, the wishlist and the tags by `pnpm machines` (after `pnpm wishlist`), ships as `@johnmorrisdotca/hako-devices/machines.json` and sits on the demo site. Add or change a machine and you commit the regenerated file with it; `pnpm check` fails otherwise. [docs/machines.md](docs/machines.md) has its fields.
 - **Needs Node 22 or later** to use the package, and **22.18 or later** to work on it: the tests and scripts run TypeScript directly with Node's own type stripping. So the TypeScript uses only syntax that can be erased (`erasableSyntaxOnly`), `import type` for types and a `.ts` extension on every relative import.
 - **Ports.** This package owns local ports 8025 to 8049 and nothing outside them. The demo's server is on 8025 (`scripts/dev.ts`), the tests' on 8026 (`playwright.config.ts`; `TEST_PORT` names another), the picture script's on 8027, and any other server or worktree takes 8028 and up. Check with `lsof -iTCP:<port> -sTCP:LISTEN` first, and stop a server by its process id, never by name.
@@ -43,7 +43,7 @@ pnpm test:package   # pack it as npm does, install it in an empty project, impor
 pnpm test:readme    # run every example of the README and the docs
 pnpm dev            # the demo on http://127.0.0.1:8025/hako-devices/
 pnpm assets         # make dist/assets again
-pnpm wishlist       # write src/wishlist.ts from data/wishlist.json
+pnpm wishlist       # write src/wishlist.data.ts from data/wishlist.json
 pnpm revisions      # count each device's revision from its drawings, into scripts/revisions.json (run it before pnpm machines)
 pnpm revisions --release  # at a release only: as pnpm revisions, and stamps the revisions marked next with package.json's new version
 pnpm machines       # write data/machines.json, the machine list as JSON, from the model (run it whenever machines are added)

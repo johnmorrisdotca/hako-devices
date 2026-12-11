@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { aliasProblems, readAliases } from "../scripts/wishlist-read.ts";
 import { aliasesOf, catalogue, findMachine } from "../src/index.ts";
-import { ALIAS_DATA } from "../src/alias-data.ts";
+import { ALIAS_DATA } from "../src/aliases.data.ts";
 
 const raw = (): { key: string; aliases: string[] }[] => JSON.parse(readFileSync("data/wishlist.json", "utf8"));
 
@@ -26,7 +26,7 @@ test("a clash and a malformed alias are caught", () => {
   assert.deepEqual(aliasProblems([{ key: "a", aliases: ["fine-1", "b2"] }, { key: "b" }]), []);
 });
 
-test("src/alias-data.ts is made from data/wishlist.json (run pnpm wishlist)", () => {
+test("src/aliases.data.ts is made from data/wishlist.json (run pnpm wishlist)", () => {
   assert.deepEqual(ALIAS_DATA, readAliases(raw()));
 });
 

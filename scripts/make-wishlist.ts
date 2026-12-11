@@ -1,4 +1,4 @@
-// Writes src/wishlist.ts from data/wishlist.json. Run it when the list changes (`pnpm wishlist`); a test keeps the two equal. The JSON is read, never edited here.
+// Writes src/wishlist.data.ts and the other src/*.data.ts tables from data/wishlist.json. Run it when the list changes (`pnpm wishlist`); a test keeps the two equal. The JSON is read, never edited here.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,29 +34,10 @@ const drawnKeys = new Set(DEVICES.map((device) => device.key));
 const { planned, covered } = readWishlist(data, drawnKeys);
 const lines = (list: readonly unknown[]) => list.map((entry) => `  ${JSON.stringify(entry)},`).join("\n");
 writeFileSync(
-  join(root, "src", "wishlist.ts"),
+  join(root, "src", "wishlist.data.ts"),
   `// The list of machines, from data/wishlist.json by scripts/make-wishlist.ts: names only. Those with no mesh yet show under one "Coming soon" picture; a real machine a built mesh
 // covers shows that mesh. Do not edit: run \`pnpm wishlist\`.
-export interface PlannedDevice {
-  key: string;
-  name: string;
-  family: string;
-  /** Which shelf of the gallery it sits on: \`SHELVES\`. */
-  shelf: string;
-  maker: string;
-  status: "planned";
-}
-
-export interface CoveredDevice {
-  key: string;
-  name: string;
-  family: string;
-  shelf: string;
-  maker: string;
-  /** The catalogue key of the mesh that draws it. */
-  mesh: string;
-  status: "built";
-}
+import type { CoveredDevice, PlannedDevice } from "./wishlist.ts";
 
 export const COVERED: readonly CoveredDevice[] = [
 ${lines(covered)}
@@ -68,7 +49,7 @@ ${lines(planned)}
 `,
 );
 writeFileSync(
-  join(root, "src", "tag-data.ts"),
+  join(root, "src", "tags.data.ts"),
   `// Every machine's tags, from data/wishlist.json by scripts/make-wishlist.ts. Do not edit: run \`pnpm wishlist\`.
 export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, readonly string[]>>>>> = {
 ${Object.entries(readTags(data, colours)).map(([key, tags]) => `  ${JSON.stringify(key)}: ${JSON.stringify(tags)},`).join("\n")}
@@ -79,7 +60,7 @@ export const YEAR_DATA: Readonly<Record<string, number>> = {
 ${Object.entries(readYears(data)).map(([key, year]) => `  ${JSON.stringify(key)}: ${year},`).join("\n")}
 };
 
-/** The product line of each drawn device ("Power Mac", "iPhone"), as the list gives it. A machine the list only covers or plans has its line on its row in wishlist.ts. */
+/** The product line of each drawn device ("Power Mac", "iPhone"), as the list gives it. A machine the list only covers or plans has its line on its row in wishlist.data.ts. */
 export const LINE_DATA: Readonly<Record<string, string>> = {
 ${data.filter((entry) => drawnKeys.has(entry.key)).map((entry) => `  ${JSON.stringify(entry.key)}: ${JSON.stringify(entry.family)},`).join("\n")}
 };
@@ -88,7 +69,7 @@ ${data.filter((entry) => drawnKeys.has(entry.key)).map((entry) => `  ${JSON.stri
 
 const colourData = colourTable(colours);
 writeFileSync(
-  join(root, "src", "colour-data.ts"),
+  join(root, "src", "colours.data.ts"),
   `// Every machine's colours and the pages that say so, from data/colours.json and data/wishlist.json by scripts/make-wishlist.ts. Do not edit: run \`pnpm wishlist\`.
 export const COLOUR_PAGES: readonly string[] = [
 ${colourData.pages.map((page) => `  ${JSON.stringify(page)},`).join("\n")}
@@ -101,7 +82,7 @@ ${Object.entries(colourData.data).map(([key, entries]) => `  ${JSON.stringify(ke
 );
 
 writeFileSync(
-  join(root, "src", "alias-data.ts"),
+  join(root, "src", "aliases.data.ts"),
   `// Every machine's aliases, from data/wishlist.json by scripts/make-wishlist.ts. Do not edit: run \`pnpm wishlist\`.
 export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
 ${Object.entries(readAliases(data)).map(([key, aliases]) => `  ${JSON.stringify(key)}: ${JSON.stringify(aliases)},`).join("\n")}

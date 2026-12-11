@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { catalogue, DEVICES } from "../src/index.ts";
-import { TAG_DATA } from "../src/tag-data.ts";
+import { TAG_DATA } from "../src/tags.data.ts";
 import { isModelPage, MODEL_KINDS, nameStates, tagProblems, type TagRow } from "../scripts/tag-rules.ts";
 import { facetCounts, facetOrder, FACETS, inYears, matchesPicks, tagsOf, yearOf, yearSpan } from "../src/tags.ts";
 import { readYears } from "../scripts/wishlist-read.ts";
