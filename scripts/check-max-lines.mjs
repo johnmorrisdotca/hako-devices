@@ -22,7 +22,6 @@ const NOT_COUNTED = [
 const KNOWN_OVER = {
   "e2e/demo.demo.ts": 1152,
   "src/build/desks/classics.ts": 860,
-  "src/build/iphone-bodies.ts": 852,
   "src/build/machines.ts": 1168,
   "src/element.ts": 710,
   "src/element/scene.ts": 669,
