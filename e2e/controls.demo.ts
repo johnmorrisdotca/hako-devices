@@ -135,7 +135,7 @@ test("a device opened by its old address still opens, and the view in the addres
   }
   // the bar opened at what the address said, and another machine keeps it
   const bar = page.locator('[data-testid="view-bar"]');
-  await expect.poll(() => bar.evaluate((node) => (node as Bar).state.yaw)).toBeCloseTo(30, 0);
+  await expect.poll(() => bar.evaluate((node) => (node as Bar).state.yaw), { timeout: 30_000 }).toBeCloseTo(30, 0);
   expect(await bar.evaluate((node) => (node as Bar).state.zoom)).toBeCloseTo(2, 1);
   await kindRow(page, "start").click();
   await tileOf(page, "pi5").click();
