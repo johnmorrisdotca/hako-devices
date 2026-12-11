@@ -1,9 +1,9 @@
 // The demo's own tests: a real browser, real taps. `pnpm test:demo` builds the site and runs them.
-// The server is scripts/dev.ts on port 7801, at the site's real address /hako-devices/: this package's block of ports is 7800 to 7899, and tests use 7801 and up.
+// The server is scripts/dev.ts on port 8026, at the site's real address /hako-devices/: this package's block of ports is 8025 to 8049, and tests use 8026 and up.
 import { SOFTWARE_GL_ARGS } from "@johnmorrisdotca/kazoku-ui/testing";
 import { defineConfig, devices } from "@playwright/test";
 
-const port = Number(process.env.TEST_PORT ?? 7801);
+const port = Number(process.env.TEST_PORT ?? 8026);
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 const gl = { launchOptions: { args: [...SOFTWARE_GL_ARGS] } };
 

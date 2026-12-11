@@ -41,7 +41,7 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Repo | `johnmorrisdotca/hako-devices` |
 | Board | `hako-devices` (its own board; tickets are `HAKO-DEVICES-<n>`; see the one-home table in spx-stats `docs/package-work.md`) |
 | Title prefix and `--area` | `hako-devices` |
-| Ports | 7800 to 7899: 7800 the demo, 7801 the tests, 7802 the picture script, 7803 and up anything else |
+| Ports | 8025 to 8049: 8025 the demo, 8026 the tests, 8027 the picture script, 8028 and up anything else |
 | Checks before a push | `pnpm check`, `pnpm test:readme`, `pnpm test:demo` (`pnpm verify` runs all three) |
 | Release | `release.yml` → `reusable-release.yml` (trusted publisher entry: `release.yml`) |
 | Hand-off project | `hako-devices` |

@@ -1,4 +1,4 @@
-// Pictures of the demo, in a real headless browser: `pnpm screenshots [folder]`. It starts the site's own server on 7802, takes the shots and stops it.
+// Pictures of the demo, in a real headless browser: `pnpm screenshots [folder]`. It starts the site's own server on 8027, takes the shots and stops it.
 // `pnpm screenshots --thumbnail` takes only the family's thumbnail, dark thumbnail and icon (scripts/family-thumbnail.mjs).
 // Chromium draws in software only (SwiftShader), never on the graphics card.
 import { spawn } from "node:child_process";
@@ -11,7 +11,7 @@ import { captureDrawing, composeThumbnails } from "./family-thumbnail.mjs";
 const onlyThumbnail = process.argv.includes("--thumbnail");
 const out = process.argv.slice(2).find((arg) => !arg.startsWith("--")) ?? "docs/images";
 mkdirSync(out, { recursive: true });
-const port = Number(process.env.SHOTS_PORT ?? 7802);
+const port = Number(process.env.SHOTS_PORT ?? 8027);
 const server = spawn("node", ["scripts/dev.ts"], { env: { ...process.env, PORT: String(port) }, stdio: "ignore" });
 await new Promise((resolve) => setTimeout(resolve, 600));
 const browser = await chromium.launch({ args: ["--headless=new", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-gpu-compositing", "--ignore-gpu-blocklist"] });

@@ -1,5 +1,5 @@
-// A tiny static server for the built site, at the same address it has on GitHub Pages: /hako-devices/. Port 7800 is this package's own (7800 to 7899); PORT overrides it, and the tests'
-// server is on 7801. `pnpm dev` builds first. `/` redirects to the site.
+// A tiny static server for the built site, at the same address it has on GitHub Pages: /hako-devices/. Port 8025 is this package's own (8025 to 8049); PORT overrides it, and the tests'
+// server is on 8026. `pnpm dev` builds first. `/` redirects to the site.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..", "site");
 const base = "/hako-devices/";
-const port = Number(process.env.PORT ?? 7800);
+const port = Number(process.env.PORT ?? 8025);
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
