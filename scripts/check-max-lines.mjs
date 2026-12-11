@@ -24,7 +24,6 @@ const KNOWN_OVER = {
   "src/build/desks/classics.ts": 860,
   "src/build/iphone-bodies.ts": 852,
   "src/build/machines.ts": 1168,
-  "src/build/nuc-bodies.ts": 1211,
   "src/element.ts": 710,
   "src/element/scene.ts": 669,
 };
