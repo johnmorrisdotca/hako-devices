@@ -236,10 +236,10 @@ If your pages need a device to look exactly as it does today, pin an exact versi
 
 ## Languages
 
-The few words an element says itself (a ruler's spoken name, a machine still to be drawn, the tilt button) are English
-or Japanese: the element's own `lang`, the nearest one above it, or the page's. A machine's name is a product name and
+The few words an element says itself (a ruler's spoken name, a machine still to be drawn, the tilt button) are English,
+Japanese or French: the element's own `lang`, the nearest one above it, or the page's. A machine's name is a product name and
 stays as it is. `HAKO_STRINGS`, `hakoLanguageOf` and `hakoSay` are exported, and every line is listed beside its English
-in [docs/strings-ja.md](docs/strings-ja.md). The guides are in Japanese too.
+in [docs/strings-ja.md](docs/strings-ja.md) and [docs/strings-fr.md](docs/strings-fr.md). The guides are in Japanese too.
 
 ## Coming soon
 

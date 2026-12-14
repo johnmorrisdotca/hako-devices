@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The words an element says itself in French, by the same `lang` rule: any `fr` tag, such as `fr-CA`, gives French. `HakoLanguage` is now `"en" | "ja" | "fr"`, and `docs/strings-fr.md` lists every line beside its English.
+
 ### Changed
 
 - Use Biome, Vitest with enforced coverage, Playwright screenshots and axe scans, and pnpm dependency safeguards. / Biome、カバレッジ下限を確認する Vitest、画面比較と axe 検査を行う Playwright、pnpm の依存関係保護を導入しました。
