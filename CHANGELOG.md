@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-15
+
 ### Added
 
 - The words an element says itself in French, by the same `lang` rule: any `fr` tag, such as `fr-CA`, gives French. `HakoLanguage` is now `"en" | "ja" | "fr"`, and `docs/strings-fr.md` lists every line beside its English.
