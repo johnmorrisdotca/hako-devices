@@ -17,12 +17,12 @@ export function machineSearchText(name: string, key: string, tagIds: readonly Ma
     tagHay = tagIds.map((id) => TAG_SEARCH_TERMS.get(id)).join(" ");
     tagHayByIds.set(tagKey, tagHay);
   }
-  return { hay: normalText([name, key, ...aliasesOf(key)].join(" ")), tagHay };
+  return { hay: normalText([name, key, ...aliasesOf(key)].join(" ")), nameText: normalText(name), tagHay };
 }
 
 interface SearchRow {
   key: string;
-  name: string;
+  nameText: string;
   family: string | null;
   hay: string;
   tagHay: string;
@@ -40,7 +40,7 @@ export function searchRows<Row extends SearchRow>(rows: readonly Row[], text: st
   const tagged: { row: Row; position: number }[] = [];
   const familySizes = new Map<string, number>();
   for (const row of rows) {
-    if (row.key === exactKey || row.key === query || normalText(row.name) === query) exact.push(row);
+    if (row.key === exactKey || row.key === query || row.nameText === query) exact.push(row);
     else if (words.every((word) => row.hay.includes(word))) named.push(row);
     else if (words.every((word) => row.hay.includes(word) || row.tagHay.includes(word))) {
       const family = row.family ?? row.key;
