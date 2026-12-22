@@ -333,8 +333,8 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 - **Not listed from Apple:** docks and adapters, and Apple's other scanners. Sizes are still missing for keyboards, printers and most accessories.
 - **Consoles:** body variants are listed where they are well known, not exhaustively: Genesis has three models here, but regional and third-party ones (Aiwa, Pioneer, Hi-Saturn, V-Saturn), PlayStation 2 slim revisions, Xbox and Wii U revisions, and the mini Famicom are left out or folded into their parent. Colour variants and special editions are not separate.
 - **Other makers:** started, not finished. TV sticks and boxes, Android phones and tablets, small boards and Intel NUCs come from Wikipedia's tables; NUC years are mostly empty, and only 21 NUCs were read. NAS makers are not listed: no reusable list was found. Fire TV years are checked only against the article as a whole.
-- **Phones:** "the famous ones" is a judgement. Nokia, Motorola, Sony Ericsson, Siemens and Ericsson are selections, not complete lines. Palm and Handspring are close to complete, Sidekick is complete per its article's table.
-- **Home computers:** a selection, as asked. MSX is a standard with many makers; six machines stand in for it.
+- **Phones:** The list selects well-known models from Nokia, Motorola, Sony Ericsson, Siemens and Ericsson. Palm and Handspring are close to complete, Sidekick is complete per its article's table.
+- **Home computers:** The list includes a selection. MSX is a standard with many makers; six machines stand in for it.
 - **Very new machines** (iPhone Duo, iPhone 18 Pro, Mac mini M6, Surface Laptop Ultra, MacBook Pro with PROLED, and others) come from live pages on the check date. Some were announced and not yet shipping.
 - **Surface:** Sizes come from Wikipedia's model tables; Microsoft's own figures were not read. Surface Laptop 6 and 7, the 15-inch Laptops and the 15-inch Books have no size here: those table cells hold two sizes and were not split. Surface Pro 12-inch and Laptop 13-inch are named on Microsoft Learn but not in Wikipedia's table. Surface Neo was announced and never sold.
 
