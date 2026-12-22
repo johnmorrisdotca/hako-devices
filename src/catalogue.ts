@@ -2,9 +2,11 @@
 // their owners, and this project is not affiliated with any of them. Pure data.
 import { DESK_ROWS } from "./desk-rows.ts";
 import { type BaseInfo, checkWith, type Description, type FitReport } from "./fit.ts";
+import type { MachineTagId } from "./machine-tags.ts";
 import type { Size } from "./parts.ts";
 import { RENAMED_IDS } from "./renamed.ts";
 import { SLAB_ROWS } from "./slab-rows.ts";
+import { DRAWN_TAG_IDS } from "./wishlist.data.ts";
 
 export type FamilyId = "pi-boards" | "pi-dressed" | "desktops" | "next" | "classic-macs" | "laptops" | "tablets-phones" | "pcs" | "nas" | "classics" | "other" | "clients";
 
@@ -59,6 +61,7 @@ export interface Device {
   /** What it is assembled from; `build` takes this. */
   parts: Description;
   status: "built";
+  readonly tagIds: readonly MachineTagId[];
 }
 
 const ports = (spec: Partial<Record<PortKind, number>>): Port[] => Object.entries(spec).map(([kind, count]) => ({ kind: kind as PortKind, count: count as number }));
@@ -67,7 +70,7 @@ const FULL_USBC = ports({ "usb-a": 4, ethernet: 1, "hdmi-micro": 2, "usb-c": 1, 
 const CLASSIC = ports({ "usb-a": 4, ethernet: 1, hdmi: 1, "usb-micro": 1, audio: 1, "gpio-40": 1, "sd-card": 1 });
 const ZERO = ports({ "hdmi-mini": 1, "usb-micro": 2, "sd-card": 1 });
 
-const device = (key: string, name: string, family: FamilyId, size: Size | null, portList: readonly Port[], parts: Description): Device => ({ key, name, family, size, ports: portList, parts, status: "built" });
+const device = (key: string, name: string, family: FamilyId, size: Size | null, portList: readonly Port[], parts: Description): Device => ({ key, name, family, size, ports: portList, parts, status: "built", tagIds: DRAWN_TAG_IDS[key] ?? [] });
 const whole = (key: string, name: string, family: FamilyId, size: Size | null, portList: readonly Port[]): Device => device(key, name, family, size, portList, { base: key });
 
 export const DEVICES: readonly Device[] = [

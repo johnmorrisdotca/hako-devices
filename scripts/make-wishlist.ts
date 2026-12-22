@@ -4,17 +4,16 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEVICES } from "../src/catalogue.ts";
 import { colourProblems, type ColourListRow, type ColourRow, colourTable, readColours } from "./colour-rules.ts";
+import { type MachineTagRow, readMachineTagIds } from "./machine-tag-rules.ts";
 import { tagProblems, type TagRow } from "./tag-rules.ts";
 import { aliasProblems, readAliases, readTags, readWishlist, readYears } from "./wishlist-read.ts";
 
-interface Raw {
-  key: string;
+interface Raw extends MachineTagRow {
   name: string;
   brand: string;
   family: string;
   year: number | null;
   dimensionsMm: number[] | null;
-  formFactorGroup: string;
   phase: number;
   status: string;
 }
@@ -37,7 +36,12 @@ writeFileSync(
   join(root, "src", "wishlist.data.ts"),
   `// The list of machines, from data/wishlist.json by scripts/make-wishlist.ts: names only. Those with no mesh yet show under one "Coming soon" picture; a real machine a built mesh
 // covers shows that mesh. Do not edit: run \`pnpm wishlist\`.
+import type { MachineTagId } from "./machine-tags.ts";
 import type { CoveredDevice, PlannedDevice } from "./wishlist.ts";
+
+export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = {
+${data.filter((row) => drawnKeys.has(row.key)).map((row) => `  ${JSON.stringify(row.key)}: ${JSON.stringify(readMachineTagIds(row))},`).join("\n")}
+};
 
 export const COVERED: readonly CoveredDevice[] = [
 ${lines(covered)}
