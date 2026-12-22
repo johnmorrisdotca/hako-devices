@@ -106,6 +106,8 @@ report.issues[0].message; // "Faceted metal case (Argon ONE style) closes over t
 
 A description names a base and what goes on it. Parts attach by mount: a hat on a 40-pin header, a case around a board's sockets, a screen module on a hat's display header, a board on a display's back, a drive in a bay, a stand under a tablet. Each is checked by real millimetres and mount type, and one description makes the mesh and the drawing, so they never disagree.
 
+組み立ての記述には、土台と、そこに取り付ける部品を指定します。部品にはそれぞれ取り付け先があります。HAT は40ピンヘッダーに、ケースは基板の端子を囲むように、画面モジュールは HAT の画面用ヘッダーに、基板はディスプレイの背面に、ドライブはベイに、スタンドはタブレットの下に取り付けます。どの部品もミリメートル単位の実寸と取り付け方式で確認します。同じ記述からメッシュと線画を作るので、両者に食い違いはありません。
+
 ```ts
 import { build } from "@johnmorrisdotca/hako-devices/build";
 
@@ -119,9 +121,13 @@ build({ base: "ipad", stand: null });
 
 [docs/parts.md](docs/parts.md) has every part and every rule.
 
+すべての部品と組み立てのルールは [docs/parts.md](docs/parts.md) に載っています。
+
 ## Styles / スタイル
 
 A drawing style is one small table of settings: line weight, colours, fills. `thin` is the default and `thick` the other, and every device and part is made in each, so another style is one entry. See [docs/styles.md](docs/styles.md).
+
+線画のスタイルは、線の太さ、色、塗りつぶしをまとめた小さな設定表で決まります。標準は `thin` で、もう一つは `thick` です。どの機器や部品も各スタイルで作られるので、新しいスタイルは表に1項目足すだけです。[docs/styles.md](docs/styles.md) をご覧ください。
 
 ```html
 <hako-device key="pi4" drawing-style="thick"></hako-device>
@@ -129,9 +135,13 @@ A drawing style is one small table of settings: line weight, colours, fills. `th
 
 `style="thick"` works too, but `style` is HTML's global attribute and a strict content security policy reports it, so `drawing-style` is the one to use.
 
+`style="thick"` も動きますが、`style` は HTML のグローバル属性で、厳しいコンテンツセキュリティポリシーでは違反として報告されるため、`drawing-style` を使います。
+
 ## To scale / 実寸スケール
 
 By default each drawing fills its own picture, so a small board looks as big as a tower. With `scale="real"` it has its true size, and `<hako-lineup>` stands machines side by side on one baseline. Lines keep the width their style sets at any size. See [docs/scale.md](docs/scale.md).
+
+標準では、どの線画もそれぞれの画像いっぱいに表示されるので、小さな基板もタワー型の機器と同じ大きさに見えます。`scale="real"` では実寸に沿った大きさになり、`<hako-lineup>` は機器の底を同じ線にそろえて横に並べます。表示サイズにかかわらず、線の太さはスタイルの設定どおりです。[docs/scale.md](docs/scale.md) をご覧ください。
 
 ```html
 <hako-device key="pi-zero" scale="real" unit="2px/mm"></hako-device>
@@ -142,6 +152,8 @@ By default each drawing fills its own picture, so a small board looks as big as 
 
 Paint a device's screen with your own words or your own canvas. See [docs/element.md](docs/element.md).
 
+機器の画面に好きな文字を表示したり、自分のキャンバスで絵を描いたりできます。[docs/element.md](docs/element.md) をご覧ください。
+
 ```js
 const device = document.querySelector("hako-device");
 device.paintScreen({ title: "Kitchen", lines: ["3 screens are on"], status: "good" });
@@ -151,6 +163,8 @@ device.paintScreen((ctx, width, height) => ctx.fillRect(0, 0, width, height));
 ## React
 
 React keeps `key` for itself, so the wrapper's prop is `device`:
+
+React では `key` は予約されているため、ラッパーのプロパティには `device` を使います。
 
 ```jsx
 import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
@@ -163,15 +177,21 @@ import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
 
 **No mesh or drawing carries a logo, a mark or brand printing.** There is a neutral `print` option, so you can paint your own words on a device at your own risk:
 
+**メッシュにも線画にも、ロゴ、マーク、ブランド表記は入っていません。** 特定のブランドに結びつかない `print` オプションで、自己責任で機器に好きな文字を入れられます。
+
 ```html
 <hako-device key="mac-studio" print="Studio One"></hako-device>
 ```
 
 Product names appear only as plain descriptive words in the catalogue and the docs. All trademarks belong to their owners, and this project is not affiliated with, sponsored by or endorsed by any of them. The drawings and meshes are original work drawn from plain geometry and published sizes.
 
+製品名は、カタログとドキュメントで説明のためにだけ、普通の文字で記載しています。商標はすべて各権利者のもので、このプロジェクトはどの権利者とも提携しておらず、協賛や推奨も受けていません。線画とメッシュは、単純な図形と公開されている寸法をもとに独自に作ったものです。
+
 ## Filter by what a machine is / 機器の特徴で絞り込む
 
 Every machine on the list has a brand and a type, and most a decade. Where a page gives them, it also has the year it was discontinued, its CPU and CPU maker, cores, memory, operating system, screen, ports, wireless (Wi-Fi, Bluetooth, cellular), weight, colour, generation and parts. Every tag names the page it came from, and a test fails on one that does not. A fact with no source is left out, never guessed, so a filter by operating system or colour leaves out machines nobody has sourced yet, and a page about a family is never applied to its models. [docs/machines.md](docs/machines.md#tags) has the kinds and the rules.
+
+一覧のすべての機器にブランドと種類があり、ほとんどの機器に年代もあります。出典のページに情報があれば、販売終了年、CPU とそのメーカー、コア数、メモリ、OS、画面、ポート、無線通信（Wi-Fi、Bluetooth、モバイル通信）、重さ、色、世代、部品も載せています。すべてのタグに出典のページを記録し、出典がないタグがあればテストは失敗します。出典がない情報は推測で埋めずに省きます。そのため、OS や色で絞り込むと、該当する情報の出典がまだない機器は結果に入りません。製品系列全体を扱うページを、個別のモデルの出典にすることもありません。タグの種類とルールは [docs/machines.md](docs/machines.md#tags) に載っています。
 
 ```ts
 import { catalogue } from "@johnmorrisdotca/hako-devices";
@@ -182,6 +202,8 @@ const wifiMacsOfThe2000s = catalogue().filter(({ key }) => matchesPicks(key, { m
 ```
 
 To filter by date, `yearOf(key)` gives the year a machine came out, or `null` where no sure year is known, and `inYears(key, { from, to })` keeps a span, both ends included. With a limit set, a machine of unknown year is left out. `yearSpan(keys)` gives the first and last year of a list.
+
+年で絞り込むには、`yearOf(key)` で機器の発売年を調べられます。年がはっきりしない場合は `null` が返ります。`inYears(key, { from, to })` は、指定した範囲の機器だけを残し、始まりの年と終わりの年も含みます。どちらかの境界を指定すると、年がわからない機器は結果に入りません。`yearSpan(keys)` は一覧の中で最も早い年と最も遅い年を返します。
 
 ```ts
 import { catalogue } from "@johnmorrisdotca/hako-devices";
@@ -194,6 +216,8 @@ const upTo2010 = catalogue().filter(({ key }) => inYears(key, { to: 2010 }));
 
 The gallery search and `findMachines` match names, keys, aliases and device kinds in English, Japanese and French. In the gallery, open **Filters** and choose **Device kind** to browse by tag. The tags come from the catalogue's device types and include broader kinds. For example, a laptop also carries `computer`.
 
+ギャラリーの検索と `findMachines` では、英語、日本語、フランス語で、名前、キー、通称、機器の種類を探せます。ギャラリーでタグから探すには、**Filters（絞り込み）** を開き、**機器の種類**を選びます。タグはカタログにある機器の種類をもとにしており、より広い種類も含みます。たとえば、ノートパソコンには `computer` のタグも付きます。
+
 ```ts
 import { findMachines } from "@johnmorrisdotca/hako-devices/tags";
 
@@ -204,9 +228,13 @@ findMachines("single-board computer", { tag: "single-board-computer" }).some(({ 
 
 Each catalogue entry and JSON machine has sorted `tagIds`. Use `TAGS` for the labels and parent IDs, `tagIdsOf(key)` for one machine, and `facetCounts(keys, picks).tag` for counts by kind. The `tag` pick combines with facets such as `maker`. An array of tags accepts any of its IDs.
 
+カタログと JSON の各機器には、並べ替え済みの `tagIds` があります。タグの表示名と親の ID には `TAGS`、1台分のタグ ID には `tagIdsOf(key)`、種類ごとの件数には `facetCounts(keys, picks).tag` を使います。`tag` は `maker` などの絞り込み条件と組み合わせられます。タグを配列で指定すると、その中のどれか一つの ID に合う機器が見つかります。
+
 ## Find a machine by a nickname / 通称で機器を探す
 
 Every machine has a key and can have aliases: other names it goes by. `findMachine` takes either.
+
+すべての機器にはキーがあり、通称が付いていることもあります。`findMachine` にはキーと通称のどちらも渡せます。
 
 ```ts
 import { findMachine } from "@johnmorrisdotca/hako-devices";
@@ -217,17 +245,27 @@ findMachine("raspberry-pi-zero")?.key; // "rpi-zero"
 
 [docs/machines.md](docs/machines.md#aliases) has the rules. The aliases are in the machine list as JSON, below, and the demo's search matches them.
 
+通称のルールは [docs/machines.md](docs/machines.md#aliases) に載っています。通称は下で紹介する機器一覧の JSON に含まれ、デモでも通称で検索できます。
+
 ## The machine list as JSON / 機器の一覧（JSON）
 
 Every machine is also one static file, for a page or a script that wants the list and no code: `@johnmorrisdotca/hako-devices/machines.json`, and https://johnmorrisdotca.github.io/hako-devices/machines.json on the demo site (it allows other sites to read it). Each machine has its `key`, `name`, `aliases`, `maker`, `family`, `status`, `mesh`, `tags`, `tagIds` and, for a drawn device, `size` in millimetres and `ports`. [docs/machines.md](docs/machines.md) has every field, and what is left out and why.
 
+パッケージのコードを読み込まずに、ページやスクリプトで一覧だけを使えるよう、全機器を一つの静的ファイルにまとめています。`@johnmorrisdotca/hako-devices/machines.json` と、デモサイトの https://johnmorrisdotca.github.io/hako-devices/machines.json から取得できます。デモサイトのファイルはほかのサイトからも読み込めます。各機器に `key`、`name`、`aliases`、`maker`、`family`、`status`、`mesh`、`tags`、`tagIds` があり、線画のある機器にはミリメートル単位の `size` と `ports` もあります。[docs/machines.md](docs/machines.md) に、すべての項目と、省かれる情報やその理由が載っています。
+
 **When machines are added, the list is regenerated and published with them.** Run `pnpm wishlist` and then `pnpm machines`, and commit `data/machines.json` with the machine. `pnpm check` fails when the file is out of date, so a machine cannot go in without it; the build ships the file in the package and every push to `main` puts it on the demo site.
+
+**機器を追加するときは、一覧を作り直し、追加した機器と一緒に公開します。** `pnpm wishlist`、`pnpm machines` の順に実行し、機器の追加と一緒に `data/machines.json` をコミットしてください。ファイルが古いと `pnpm check` が失敗するので、一覧を更新せずに機器を追加することはできません。ビルド時にファイルが配布パッケージに入り、`main` にプッシュするたびにデモサイトにも載ります。
 
 ## Groups and colours / グループと色
 
 `groupLayout` and `groupSample` lay out a group's picture, a few of its machines in a bunch. `FINISHES` lists a machine's other colours that have a drawing, each a device of its own. See [docs/assets.md](docs/assets.md).
 
+`groupLayout` と `groupSample` は、グループから数台を選んで一枚の画像に並べます。`FINISHES` には、線画がある別の色が載っていて、色ごとに別の機器として扱います。[docs/assets.md](docs/assets.md) をご覧ください。
+
 **What colours a machine came in** is in its own entry point, because the table is large: `coloursOf(key)` from `@johnmorrisdotca/hako-devices/colours` gives each colour's name in the maker's word, the pages that say so, a swatch that says how it is known, and the key of its drawing, or null when it has none. An empty list means nobody has checked that machine yet, not that it has no colours; a colour with no drawing is still listed. `<hako-device body-colour="#e8a0b4">` shows the colour on the body of the mesh, in the 3D view.
+
+**機器にどんな色があったか**をまとめた表は大きいため、別のエントリーポイントにしています。`@johnmorrisdotca/hako-devices/colours` の `coloursOf(key)` は、メーカーが使う色の名前、その色があったことを示すページ、色見本とその根拠、その色の線画のキーを返します。線画がなければ、そのキーは `null` です。一覧が空なのは、その機器の色がまだ確認されていないという意味で、色がなかったという意味ではありません。線画がない色も一覧に載ります。`<hako-device body-colour="#e8a0b4">` を指定すると、3Dビューでメッシュの本体にその色が付きます。
 
 ```ts
 import { coloursOf, colouredKeys } from "@johnmorrisdotca/hako-devices/colours";
@@ -244,15 +282,21 @@ colouredKeys().length > 300; // true
 
 From 1.0.0 the package follows [semantic versioning](https://semver.org/):
 
-| Version | What changes in it |
+1.0.0 以降、このパッケージは[セマンティック バージョニング](https://semver.org/)に従います。
+
+| Version / バージョン | What changes in it / 変更内容 |
 | --- | --- |
-| Patch (1.0.**1**) | Fixes that do not change any drawing. |
-| Minor (1.**1**.0) | New devices, devices redrawn, and new options. A redrawn device is always named in the [changelog](./CHANGELOG.md), and its `revision` goes up in `revisions.json`. |
-| Major (**2**.0.0) | Removing a key or an export, or a breaking change to the API. |
+| Patch (1.0.**1**) | Fixes that do not change any drawing.<br>線画が変わらない修正です。 |
+| Minor (1.**1**.0) | New devices, devices redrawn, and new options. A redrawn device is always named in the [changelog](./CHANGELOG.md), and its `revision` goes up in `revisions.json`.<br>新しい機器、描き直した機器、新しいオプションが入ります。描き直した機器は必ず[変更履歴](./CHANGELOG.md)に記載し、`revisions.json` の `revision` を増やします。 |
+| Major (**2**.0.0) | Removing a key or an export, or a breaking change to the API.<br>キーやエクスポートの削除、または互換性がなくなる API の変更です。 |
 
 A device key is a promise: it is never removed, and never renamed so that it stops working. If a device is renamed, the old key still gives the same device, and `RENAMED_IDS` lists it. A part id (`parts/<id>` in the files) is permanent too.
 
+機器のキーは、今後も使えるようにします。キーを削除したり、名前を変えて使えなくしたりすることはありません。機器の名前が変わっても、以前のキーで同じ機器を取得でき、そのキーは `RENAMED_IDS` に載ります。部品の ID（ファイル内では `parts/<id>`）も変わりません。
+
 Each device has a `revision` (1, 2, 3 and on) and `revisedIn`, the version where its current drawings first shipped. Both are on every built machine in `machines.json`, and `@johnmorrisdotca/hako-devices/revisions.json` holds the whole history, for every device and for every part under `parts/<id>`. A revision follows the drawings, the SVG in every style. A change to a 3D mesh alone is named in the changelog, but is not counted as a revision.
+
+各機器には `revision`（1、2、3 と続く改訂番号）と、現在の線画を初めて配布したバージョンを示す `revisedIn` があります。`machines.json` では作成済みのすべての機器にこの2項目があり、`@johnmorrisdotca/hako-devices/revisions.json` には各機器と `parts/<id>` 以下の各部品の履歴がすべて載っています。改訂番号は、各スタイルの SVG 線画の変更に合わせて増えます。3Dメッシュだけの変更は変更履歴に記載しますが、改訂番号は増えません。
 
 ```js
 import list from "@johnmorrisdotca/hako-devices/machines.json" with { type: "json" };
@@ -263,6 +307,8 @@ console.log(pi4.revision, pi4.revisedIn); // 1 0.1.0
 
 If your pages need a device to look exactly as it does today, pin an exact version (`"@johnmorrisdotca/hako-devices": "1.0.0"`, or `hako-devices@1.0.0` in a CDN address) rather than a range or `@1`. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
 
+ページ上で機器の見た目を今とまったく同じに保つ必要がある場合は、バージョン範囲や `@1` ではなく、特定のバージョンに固定してください（`"@johnmorrisdotca/hako-devices": "1.0.0"`、または CDN のアドレスに `hako-devices@1.0.0`）。古いバージョンは npm と CDN に残ります。パッケージ自体には古い線画を残しません。
+
 ## Languages / 言語
 
 The few words an element says itself (a ruler's spoken name, a machine still to be drawn, the tilt button) are English,
@@ -270,22 +316,36 @@ Japanese or French: the element's own `lang`, the nearest one above it, or the p
 stays as it is. `HAKO_STRINGS`, `hakoLanguageOf` and `hakoSay` are exported, and every line is listed beside its English
 in [docs/strings-ja.md](docs/strings-ja.md) and [docs/strings-fr.md](docs/strings-fr.md). The guides are in Japanese too.
 
+要素自体が出す短い文言（読み上げ用の定規の名前、まだ線画がない機器の表示、傾けて回すボタンのラベル）は、英語、日本語、フランス語のいずれかになります。要素自身の `lang`、言語を指定した最も近い祖先要素、ページの順に言語を決めます。機器の名前は製品名なので、そのまま表示します。`HAKO_STRINGS`、`hakoLanguageOf`、`hakoSay` をエクスポートしており、すべての文言が英語と並べて [docs/strings-ja.md](docs/strings-ja.md) と [docs/strings-fr.md](docs/strings-fr.md) に載っています。ガイドも日本語で読めます。
+
 ## Coming soon / 準備中
 
 The catalogue also lists machines with no mesh yet (`status: "planned"`). They have a name and no shape: the gallery and `<hako-device key="...">` show the one "Coming soon" picture for each, and `catalogue()`, `statusOf(key)` and `catalogueCounts()` say which is which. [docs/wishlist.md](docs/wishlist.md) is the list.
+
+カタログには、まだメッシュがない機器（`status: "planned"`）も載っています。名前だけで形はないので、ギャラリーでも `<hako-device key="...">` でも、どの機器にも同じ「準備中」の画像が表示されます。`catalogue()`、`statusOf(key)`、`catalogueCounts()` で作成済みか準備中かを確認できます。一覧は [docs/wishlist.md](docs/wishlist.md) にあります。
 
 ## Help fill it in / 一覧を充実させるには
 
 **This list has gaps, and you can help close them.** Thousands of machines are listed, and many are missing a size, a CPU, a year or a date. Most are still waiting for a drawing, and some drawings are missing details a real owner would spot at once. If you know a machine, or have one on your desk, you can make this better:
 
+**この一覧にはまだ空欄があり、情報を補うお手伝いをお願いしています。** 数千台の機器を載せていますが、寸法、CPU、年、日付の情報がない機器も多くあります。ほとんどはまだ線画がなく、線画があっても、実物を持っていればすぐに気づくような細部が抜けていることがあります。よく知っている機器や手元にある機器があれば、次のような形で協力できます。
+
 - **Add a fact you can source:** a size, a CPU, a release or end-of-support date, or where a button or camera really sits.
+  <br>**出典を示せる情報を追加してください。** 寸法、CPU、発売日やサポート終了日、ボタンやカメラの実際の位置などです。
 - **Correct something wrong:** a wrong fact matters more than a missing one, so these come first.
+  <br>**間違いを直してください。** 情報がないことよりも誤った情報のほうが問題なので、修正を優先します。
 - **Add a machine that is missing,** or a whole product line nobody has listed yet.
+  <br>**一覧にない機器を追加してください。** まだ何も載っていない製品系列をまとめて追加することもできます。
 - **Look at a drawing beside the real thing** and tell us what is off.
+  <br>**実物と線画を見比べて**、違うところを教えてください。
 
 A blank is always fine. A guess never is: every fact names the page it came from, so please link yours. [Open an issue](https://github.com/johnmorrisdotca/hako-devices/issues) with the machine, the fact and the link, or send a pull request following [CONTRIBUTING.md](CONTRIBUTING.md#add-or-correct-a-fact).
 
+わからない情報は空欄のままでかまいません。推測では埋めません。どの情報にも出典のページを添えているので、リンクを付けてください。機器、情報、出典へのリンクを添えて [Issue を作成](https://github.com/johnmorrisdotca/hako-devices/issues)するか、[CONTRIBUTING.md](CONTRIBUTING.md#add-or-correct-a-fact) に沿ってプルリクエストを送ってください。
+
 **Want to draw machines?** [Building machines](docs/building-machines.md) has the steps, the mistakes to avoid and ready prompts for directing a coding agent to the same standard.
+
+**機器を描いてみたいですか？** [機器の作り方](docs/building-machines.md)には、手順、避けたい間違い、コーディングエージェントに同じ基準で作業を頼むための、そのまま使える指示文が載っています。
 
 ## Development / 開発
 
@@ -296,6 +356,8 @@ A blank is always fine. A guess never is: every fact names the page it came from
 ## The name / 名前
 
 Hako is the Japanese word 箱 for a box.
+
+Hako（箱）は、日本語で「箱」を意味します。
 
 ## The family / ファミリー
 
@@ -383,3 +445,5 @@ Hako Devices is one of forty-three packages, each made for the same site, each a
 ## The rest / その他
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [NOTICE.md](NOTICE.md) · MIT licence
+
+[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [NOTICE.md](NOTICE.md) · MITライセンス
