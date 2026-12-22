@@ -49,4 +49,4 @@ import "@johnmorrisdotca/hako-devices/element";
 <hako-device key="mac-studio" mode="drawing" style="max-width: 360px"></hako-device>
 ```
 
-`mode="drawing"` を指定すると線画のままです。`mode` を省略すると、ブラウザーが対応していれば、その場で3Dビューに切り替わります。
+`mode="drawing"` を指定すると線画のままです。`mode` を省略すると、ブラウザーが描画できる場合は、その場で回せる3Dビューになります。

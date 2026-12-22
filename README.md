@@ -17,7 +17,7 @@ Boards, hats, cases, NAS boxes, desktops, laptops, tablets, game consoles, old p
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/hako-devices/"><strong>Open the demo →</strong></a> · <a href="./docs/parts.md">Build from parts</a> · <a href="./docs/element.md">The element</a> · <a href="./docs/embed.md">Use one on your site</a> · <a href="./docs/scale.md">To scale</a> · <a href="./docs/styles.md">Styles</a></p>
 
-<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/hako-devices/"><strong>デモを開く →</strong></a> · <a href="./docs/parts.md">部品から組み立てる</a> · <a href="./docs/element.md">要素</a> · <a href="./docs/embed.md">自分のサイトに埋め込む</a> · <a href="./docs/scale.md">実寸スケール</a> · <a href="./docs/styles.md">スタイル</a></p>
+<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/hako-devices/"><strong>デモを開く →</strong></a> · <a href="./docs/parts.md">部品から組み立てる</a> · <a href="./docs/element.md">カスタム要素</a> · <a href="./docs/embed.md">自分のサイトに埋め込む</a> · <a href="./docs/scale.md">実寸表示</a> · <a href="./docs/styles.md">スタイル</a></p>
 
 <p align="center"><img alt="The gallery on a night-blue page: a list of kinds beside line drawings of machines, and one machine large in 3D with its options, its facts and the code to copy." src="https://raw.githubusercontent.com/johnmorrisdotca/hako-devices/main/docs/images/gallery.jpg" width="820"></p>
 
@@ -91,15 +91,15 @@ report.issues[0].message; // "Faceted metal case (Argon ONE style) closes over t
 
 ## What is in it / パッケージの内容
 
-| Entry / エントリーポイント | What / 内容 | Needs / 依存先 |
+| Entry / エントリーポイント | What / 内容 | Needs / 必要なもの |
 | --- | --- | --- |
 | `@johnmorrisdotca/hako-devices` | The catalogue (`DEVICES`, `catalogue()`, `statusOf`), the parts (`PARTS`), the fit check (`check`), what fits a set of choices and the nearest set that works (`whatFits`, `nearestWorking`, `fillNeeded`), the camera rule (`frameFor`), `findMachine(keyOrAlias)`, mapping helpers (`piKey`, `macKey`, `nasKey`, `pcKey`, `deviceKeyOf`), styles, scale helpers, screen pictures<br>カタログ（`DEVICES`、`catalogue()`、`statusOf`）、部品（`PARTS`）、部品が合うかの確認（`check`）、選んだ部品と組み合わせられるものや、元の選択に最も近い組み立て可能な組み合わせ（`whatFits`、`nearestWorking`、`fillNeeded`）、カメラの構図を決める `frameFor`、`findMachine(keyOrAlias)`、キーの対応を調べる関数（`piKey`、`macKey`、`nasKey`、`pcKey`、`deviceKeyOf`）、スタイル、縮尺を扱う関数、画面用の画像 | Nothing<br>なし |
 | `.../tags` | `TAGS`, `findMachines(text, picks)`, `tagIdsOf(key)`, `FACETS`, `tagsOf(key)`, `matchesPicks(key, picks)`, `facetCounts(keys, picks)`, `yearOf(key)`, `inYears(key, { from, to })`, `yearSpan(keys)`: filter machines by what they are (brand, type, decade, discontinued year, CPU, memory, operating system, wireless, weight, colour...). Its own entry because the table is large<br>上の定数と関数で、機器をブランド、種類、年代、販売終了年、CPU、メモリ、OS、無線通信、重さ、色などで絞り込めます。データの表が大きいため、エントリーポイントを分けています。 | Nothing<br>なし |
 | `.../build` | `build(description)`, `buildDevice(key)`, `buildPart(id)`: one mesh and one drawing. `toGlb`, `Drawing`, `Box`<br>`build(description)`、`buildDevice(key)`、`buildPart(id)` は、メッシュと線画を1つずつ作ります。`toGlb`、`Drawing`、`Box` もあります。 | `three` |
 | `.../element` | `<hako-device>` and `<hako-lineup>`: load `three` only when a 3D view is wanted<br>`<hako-device>` と `<hako-lineup>` は、3Dビューが必要な場合にだけ `three` を読み込みます。 | `three` for 3D<br>3Dには `three` |
 | `.../embed` | `embedCode`: the element, an iframe, a module, the SVG or a data address<br>`embedCode` は、要素、iframe、モジュール、SVG、データ URL のいずれかを返します。 | `three` for the SVG<br>SVG には `three` |
-| `.../react` | A thin `<HakoDevice>` wrapper<br>最小限の処理を加える `<HakoDevice>` ラッパーです。 | `react` |
-| `.../machines.json` | The machine list as static JSON: key, name, maker, family, year, status, tags, kind IDs and, for drawn devices, size and ports<br>機器の一覧を収めた静的な JSON です。キー、名前、メーカー、製品系列、年、状態、タグ、機器の種類の ID があり、線画のある機器には寸法とポートもあります。 | Nothing<br>なし |
+| `.../react` | A thin `<HakoDevice>` wrapper<br>シンプルな `<HakoDevice>` ラッパーです。 | `react` |
+| `.../machines.json` | The machine list as static JSON: key, name, maker, family, year, status, tags, kind IDs and, for drawn devices, size and ports<br>機器の一覧を収めた静的な JSON です。キー、名前、メーカー、シリーズ、年、状態、タグ、機器の種類の ID があり、線画のある機器には寸法とポートもあります。 | Nothing<br>なし |
 | `.../assets/*` | Ready files: `pi4.glb`, `pi4.svg`, `pi4.thick.svg`, `parts/armor.glb`, `coming-soon.svg`<br>すぐに使えるファイルです。 | Nothing<br>なし |
 
 ## Build computers from parts / 部品からコンピューターを組み立てる
@@ -137,7 +137,7 @@ A drawing style is one small table of settings: line weight, colours, fills. `th
 
 `style="thick"` も動きますが、`style` は HTML のグローバル属性で、厳しいコンテンツセキュリティポリシーでは違反として報告されるため、`drawing-style` を使います。
 
-## To scale / 実寸スケール
+## To scale / 実寸で表示
 
 By default each drawing fills its own picture, so a small board looks as big as a tower. With `scale="real"` it has its true size, and `<hako-lineup>` stands machines side by side on one baseline. Lines keep the width their style sets at any size. See [docs/scale.md](docs/scale.md).
 
@@ -191,7 +191,7 @@ Product names appear only as plain descriptive words in the catalogue and the do
 
 Every machine on the list has a brand and a type, and most a decade. Where a page gives them, it also has the year it was discontinued, its CPU and CPU maker, cores, memory, operating system, screen, ports, wireless (Wi-Fi, Bluetooth, cellular), weight, colour, generation and parts. Every tag names the page it came from, and a test fails on one that does not. A fact with no source is left out, never guessed, so a filter by operating system or colour leaves out machines nobody has sourced yet, and a page about a family is never applied to its models. [docs/machines.md](docs/machines.md#tags) has the kinds and the rules.
 
-一覧のすべての機器にブランドと種類があり、ほとんどの機器に年代もあります。出典のページに情報があれば、販売終了年、CPU とそのメーカー、コア数、メモリ、OS、画面、ポート、無線通信（Wi-Fi、Bluetooth、モバイル通信）、重さ、色、世代、部品も載せています。すべてのタグに出典のページを記録し、出典がないタグがあればテストは失敗します。出典がない情報は推測で埋めずに省きます。そのため、OS や色で絞り込むと、該当する情報の出典がまだない機器は結果に入りません。製品系列全体を扱うページを、個別のモデルの出典にすることもありません。タグの種類とルールは [docs/machines.md](docs/machines.md#tags) に載っています。
+一覧のすべての機器にブランドと種類があり、ほとんどの機器に年代もあります。出典のページに情報があれば、販売終了年、CPU とそのメーカー、コア数、メモリ、OS、画面、ポート、無線通信（Wi-Fi、Bluetooth、モバイル通信）、重さ、色、世代、部品も載せています。すべてのタグに出典のページを記録し、出典がないタグがあればテストは失敗します。出典がない情報は推測で埋めずに省きます。そのため、OS や色で絞り込むと、該当する情報の出典がまだない機器は結果に入りません。シリーズ全体を扱うページを、個々のモデルの出典にすることもありません。タグの種類とルールは [docs/machines.md](docs/machines.md#tags) に載っています。
 
 ```ts
 import { catalogue } from "@johnmorrisdotca/hako-devices";
@@ -265,7 +265,7 @@ Every machine is also one static file, for a page or a script that wants the lis
 
 **What colours a machine came in** is in its own entry point, because the table is large: `coloursOf(key)` from `@johnmorrisdotca/hako-devices/colours` gives each colour's name in the maker's word, the pages that say so, a swatch that says how it is known, and the key of its drawing, or null when it has none. An empty list means nobody has checked that machine yet, not that it has no colours; a colour with no drawing is still listed. `<hako-device body-colour="#e8a0b4">` shows the colour on the body of the mesh, in the 3D view.
 
-**機器にどんな色があったか**をまとめた表は大きいため、別のエントリーポイントにしています。`@johnmorrisdotca/hako-devices/colours` の `coloursOf(key)` は、メーカーが使う色の名前、その色があったことを示すページ、色見本とその根拠、その色の線画のキーを返します。線画がなければ、そのキーは `null` です。一覧が空なのは、その機器の色がまだ確認されていないという意味で、色がなかったという意味ではありません。線画がない色も一覧に載ります。`<hako-device body-colour="#e8a0b4">` を指定すると、3Dビューでメッシュの本体にその色が付きます。
+**機器にどんな色があったか**をまとめた表は大きいため、別のエントリーポイントにしています。`@johnmorrisdotca/hako-devices/colours` の `coloursOf(key)` は、メーカーが使う色の名前、その色があったことを示すページ、色見本（どうやって色を確認したかも分かります）、その色の線画のキーを返します。線画がなければ、そのキーは `null` です。一覧が空なのは、その機器の色がまだ確認されていないという意味で、色がなかったという意味ではありません。線画がない色も一覧に載ります。`<hako-device body-colour="#e8a0b4">` を指定すると、3Dビューでメッシュの本体にその色が付きます。
 
 ```ts
 import { coloursOf, colouredKeys } from "@johnmorrisdotca/hako-devices/colours";
@@ -335,7 +335,7 @@ The catalogue also lists machines with no mesh yet (`status: "planned"`). They h
 - **Correct something wrong:** a wrong fact matters more than a missing one, so these come first.
   <br>**間違いを直してください。** 情報がないことよりも誤った情報のほうが問題なので、修正を優先します。
 - **Add a machine that is missing,** or a whole product line nobody has listed yet.
-  <br>**一覧にない機器を追加してください。** まだ何も載っていない製品系列をまとめて追加することもできます。
+  <br>**一覧にない機器を追加してください。** まだ何も載っていないシリーズをまとめて追加することもできます。
 - **Look at a drawing beside the real thing** and tell us what is off.
   <br>**実物と線画を見比べて**、違うところを教えてください。
 
@@ -357,7 +357,7 @@ A blank is always fine. A guess never is: every fact names the page it came from
 
 Hako is the Japanese word 箱 for a box.
 
-Hako（箱）は、日本語で「箱」を意味します。
+Hako は、日本語の「箱」のことです。
 
 ## The family / ファミリー
 
