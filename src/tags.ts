@@ -1,7 +1,13 @@
 // Every machine's tags, and the filters they make: `@johnmorrisdotca/hako-devices/tags`. Within one facet a machine needs any of the values picked; across facets, all of them. The table is its own
 // entry point because it is large, and a page that only draws a device never loads it.
 import { deviceByKey } from "./catalogue.ts";
+import { findMachine } from "./find.ts";
+import { machineSearchText, searchRows } from "./machine-search.ts";
+import type { MachineTagId } from "./machine-tags.ts";
+import { catalogue, type CatalogueEntry } from "./status.ts";
 import { LINE_DATA, TAG_DATA, YEAR_DATA } from "./tags.data.ts";
+
+export { type MachineTag, type MachineTagId, TAGS } from "./machine-tags.ts";
 
 export const FACETS = [
   { id: "maker", title: "Brand" },
@@ -24,7 +30,13 @@ export const FACETS = [
 
 export type FacetId = (typeof FACETS)[number]["id"];
 export type Tags = Partial<Record<FacetId, readonly string[]>>;
-export type Picks = Partial<Record<FacetId, readonly string[]>>;
+/** The sourced facets and the derived machine kinds available in the picker. */
+export const FILTER_FACETS = [...FACETS, { id: "tag", title: "Device kind" }] as const;
+
+export type FilterFacetId = (typeof FILTER_FACETS)[number]["id"];
+export type Picks = Partial<Record<FilterFacetId, readonly string[]>>;
+
+export type MachineSearchPicks = Tags & { tag?: MachineTagId | readonly MachineTagId[] };
 
 const PART_WORDS: readonly [keyof NonNullable<ReturnType<typeof deviceByKey>>["parts"], string][] = [
   ["case", "Case"],
@@ -43,27 +55,56 @@ export function tagsOf(key: string): Tags {
   return { ...tags, ...(ports.length ? { ports } : {}), ...(parts.length ? { parts } : {}) };
 }
 
-const passes = (tags: Tags, picks: Picks, skip?: FacetId): boolean =>
-  FACETS.every(({ id }) => {
+/** The machine-kind IDs for a key or alias, with broader tags included. */
+export const tagIdsOf = (key: string): readonly MachineTagId[] => findMachine(key)?.tagIds ?? [];
+
+function filterValues(key: string): Picks {
+  return { ...tagsOf(key), tag: tagIdsOf(key) };
+}
+
+const passes = (values: Picks, picks: Picks, skip?: FilterFacetId): boolean =>
+  FILTER_FACETS.every(({ id }) => {
     const wanted = picks[id];
     if (id === skip || !wanted?.length) return true;
-    return wanted.some((value) => tags[id]?.includes(value));
+    return wanted.some((value) => values[id]?.includes(value));
   });
 
 /** Whether a machine has what was picked. */
-export const matchesPicks = (key: string, picks: Picks): boolean => passes(tagsOf(key), picks);
+export const matchesPicks = (key: string, picks: Picks): boolean => passes(filterValues(key), picks);
 
 /** How many of these machines each value would show, given what is picked in the other facets, so a facet's own choices stay on offer. */
-export function facetCounts(keys: readonly string[], picks: Picks): Record<FacetId, Map<string, number>> {
-  const counts = Object.fromEntries(FACETS.map(({ id }) => [id, new Map<string, number>()])) as Record<FacetId, Map<string, number>>;
-  for (const key of keys) {
-    const tags = tagsOf(key);
-    for (const { id } of FACETS) {
-      if (!passes(tags, picks, id)) continue;
-      for (const value of tags[id] ?? []) counts[id].set(value, (counts[id].get(value) ?? 0) + 1);
+export function facetCounts(keys: readonly string[], picks: Picks): Record<FilterFacetId, Map<string, number>> {
+  const counts = Object.fromEntries(FILTER_FACETS.map(({ id }) => [id, new Map<string, number>()])) as Record<FilterFacetId, Map<string, number>>;
+  for (const key of new Set(keys)) {
+    const values = filterValues(key);
+    for (const { id } of FILTER_FACETS) {
+      if (!passes(values, picks, id)) continue;
+      for (const value of values[id] ?? []) counts[id].set(value, (counts[id].get(value) ?? 0) + 1);
     }
   }
   return counts;
+}
+
+function searchIndex() {
+  return catalogue().map((entry) => ({
+    entry,
+    key: entry.key,
+    family: `${TAG_DATA[entry.key]?.maker?.[0] ?? ""}/${"shelf" in entry ? entry.family : lineOf(entry.key) ?? entry.key}`,
+    ...machineSearchText(entry.name, entry.key, entry.tagIds),
+  }));
+}
+let machineIndex: ReturnType<typeof searchIndex> | undefined;
+
+/** Find built and planned machines by name, key, alias or a kind in any of the
+ * catalogue's languages. A blank query browses the catalogue. Picks match any
+ * value within a facet and all picked facets. */
+export function findMachines(text = "", { tag, ...facts }: MachineSearchPicks = {}): CatalogueEntry[] {
+  const picks: Picks = typeof tag === "string" ? { ...facts, tag: [tag] } : { ...facts, tag };
+  machineIndex ??= searchIndex();
+  const rows = Object.values(picks).some((values) => values?.length)
+    ? machineIndex.filter(({ key }) => matchesPicks(key, picks))
+    : machineIndex;
+  return searchRows(rows, text).map(({ entry }) => entry);
 }
 
 /** The product line of a drawn device, such as "Power Mac" or "iPhone", or null for a key that is not a drawn device. The other machines carry theirs on their row of the list (`headingOf`). */
@@ -103,7 +144,7 @@ const sizeOf = (value: string): number => {
 };
 
 /** A facet's values in the order a reader expects: sizes and years as numbers, the rest with the commonest first. */
-export function facetOrder(facet: FacetId, counts: ReadonlyMap<string, number>): string[] {
+export function facetOrder(facet: FilterFacetId, counts: ReadonlyMap<string, number>): string[] {
   const values = [...counts.keys()];
   if (facet === "ram") return values.sort((a, b) => sizeOf(a) - sizeOf(b));
   if (facet === "weight") return values.sort((a, b) => WEIGHTS.indexOf(a) - WEIGHTS.indexOf(b));

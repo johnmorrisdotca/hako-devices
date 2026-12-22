@@ -1,6 +1,7 @@
 // The gallery's list, with no page: every machine and loose part as one row, the kinds and families they sit in, and what a search and the filters leave. Pure, and tested by test/gallery-model.test.ts.
-import { aliasesOf, catalogue, type CatalogueEntry, deviceByKey, headingOf, meshOf, PARTS, type Part } from "../src/index.ts";
-import { FACETS, inYears, lineOf, matchesPicks, type FacetId, type Picks, tagsOf, type YearRange, yearSpan } from "../src/tags.ts";
+import { catalogue, type CatalogueEntry, deviceByKey, headingOf, meshOf, PARTS, type Part } from "../src/index.ts";
+import { machineSearchText, searchRows } from "../src/machine-search.ts";
+import { FILTER_FACETS, inYears, lineOf, matchesPicks, type FilterFacetId, type Picks, tagsOf, type YearRange, yearSpan } from "../src/tags.ts";
 
 export type Show = "built" | "planned" | "all";
 
@@ -17,6 +18,8 @@ export interface Item {
   part: Part | null;
   /** Its name, key and other names, in lower case. */
   hay: string;
+  nameText: string;
+  tagHay: string;
 }
 
 export interface Kind {
@@ -77,7 +80,6 @@ function lineHeading(entry: CatalogueEntry): string {
   return headingOf({ shelf: OWN_NAMES[maker] ?? "", maker, family: line });
 }
 
-const hayOf = (name: string, key: string) => `${name} ${key} ${aliasesOf(key).join(" ")}`.toLowerCase();
 const partWord = (part: Part) => `${part.kind[0].toUpperCase()}${part.kind.slice(1)}s`;
 
 function listItems(): readonly Item[] {
@@ -89,8 +91,8 @@ function listItems(): readonly Item[] {
   for (const { kind, line } of rows) lines.set(kind, (lines.get(kind) ?? new Set()).add(line));
   const parts = Object.values(PARTS).filter((part) => part.kind !== "board");
   return [
-    ...rows.map(({ entry, kind, line }): Item => ({ id: entry.key, key: entry.key, name: entry.name, status: "shelf" in entry ? entry.status : "built", kind, family: lines.get(kind)?.size === 1 ? null : line, entry, part: null, hay: hayOf(entry.name, entry.key) })),
-    ...parts.map((part): Item => ({ id: `part:${part.id}`, key: part.id, name: part.name, status: "built", kind: PARTS_KIND, family: partWord(part), entry: null, part, hay: hayOf(part.name, part.id) })),
+    ...rows.map(({ entry, kind, line }): Item => ({ id: entry.key, key: entry.key, name: entry.name, status: "shelf" in entry ? entry.status : "built", kind, family: lines.get(kind)?.size === 1 ? null : line, entry, part: null, ...machineSearchText(entry.name, entry.key, entry.tagIds) })),
+    ...parts.map((part): Item => ({ id: `part:${part.id}`, key: part.id, name: part.name, status: "built", kind: PARTS_KIND, family: partWord(part), entry: null, part, ...machineSearchText(part.name, part.id) })),
   ];
 }
 
@@ -112,8 +114,7 @@ export const filtersOn = (picks: Picks, years: YearRange): number => Object.valu
 
 /** What the Built, Coming soon and All choice and the search leave. Filters come after, because their own counts are of this. */
 export function offeredItems(items: readonly Item[], show: Show, text: string): Item[] {
-  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-  return items.filter((item) => (show === "all" || item.status === show) && words.every((word) => item.hay.includes(word)));
+  return searchRows(show === "all" ? items : items.filter((item) => item.status === show), text);
 }
 
 /** What a from and to year leave of those. Like the facets' own counts, what the filters offer is of this. A loose part has no year, and a machine of unknown year goes too, as `inYears` says. */
@@ -136,10 +137,10 @@ export function familiesOf(items: readonly Item[]): readonly [string, number][] 
 }
 
 /** The address keeps a filter as `f-maker=Apple|Sony`. */
-export const facetParam = (facet: FacetId): string => `f-${facet}`;
+export const facetParam = (facet: FilterFacetId): string => `f-${facet}`;
 export const readPicks = (read: (name: string) => string | null): Picks => {
-  const picks: Partial<Record<FacetId, string[]>> = {};
-  for (const { id } of FACETS) {
+  const picks: Partial<Record<FilterFacetId, string[]>> = {};
+  for (const { id } of FILTER_FACETS) {
     const value = read(facetParam(id));
     if (value) picks[id] = value.split("|");
   }

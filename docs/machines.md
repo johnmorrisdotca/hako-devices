@@ -45,6 +45,7 @@ Each machine:
 | `size` | Width, depth and height in millimetres, as `[w, d, h]`, for a drawn device whose size is published. `null` otherwise |
 | `ports` | A drawn device's ports as `{ "kind", "count" }`. Empty when it has none or is not drawn |
 | `tags` | What the machine is, as lists of values by facet: `maker`, `type`, `decade`, `discontinued`, `cpuMaker`, `cpu`, `cores`, `ram`, `os`, `screen`, `ports`, `wireless`, `weight`, `colour`, `generation`, `parts`. A fact with no source is absent, never guessed. See [tags](#tags) |
+| `tagIds` | Sorted device-kind IDs, including broader kinds. `TAGS` from the `/tags` entry gives the labels and parents. |
 | `colours` | The colours it came in, as `{ "name", "swatch", "drawing" }`: the maker's word, a chip as `{ "value", "from" }` or `null`, and the key of its drawing or `null`. Empty means nobody has checked. The pages are `coloursOf`'s, in [the colours entry](assets.md#what-colours-a-machine-came-in) |
 
 ## Tags

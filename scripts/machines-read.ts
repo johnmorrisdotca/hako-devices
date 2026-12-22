@@ -4,6 +4,7 @@ import { catalogue, type Device } from "../src/index.ts";
 import { FACETS, tagsOf, yearOf, type FacetId } from "../src/tags.ts";
 import { meshOf } from "../src/status.ts";
 import { aliasesOf } from "../src/find.ts";
+import type { MachineTagId } from "../src/machine-tags.ts";
 import { coloursOf, type MachineColour } from "../src/colours.ts";
 import { currentOf, readLedger } from "./revisions.ts";
 
@@ -23,6 +24,7 @@ export interface Machine {
   size: readonly [number, number, number] | null;
   ports: readonly { kind: string; count: number }[];
   tags: Partial<Record<FacetId, readonly string[]>>;
+  tagIds: readonly MachineTagId[];
   /** Each colour without its pages: like every other fact's, they are not in this file. `coloursOf` has them. */
   colours: readonly (Pick<MachineColour, "name" | "drawing"> & { swatch: { value: string; from: string } | null })[];
 }
@@ -60,6 +62,7 @@ export function machineList(rows: readonly { key: string; family: string }[], pk
       size: device?.size ?? null,
       ports: device?.ports.map(({ kind, count }) => ({ kind, count })) ?? [],
       tags: Object.fromEntries(FACETS.filter(({ id }) => tags[id]?.length).map(({ id }) => [id, tags[id]])),
+      tagIds: entry.tagIds,
       colours: coloursOf(entry.key).map(({ name, swatch, drawing }) => ({ name, swatch: swatch && { value: swatch.value, from: swatch.from }, drawing })),
     };
   });

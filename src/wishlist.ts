@@ -1,5 +1,7 @@
-// The list of machines: names only. Those with no mesh yet show under one "Coming soon" picture; a real machine a built mesh
+// The list of machines and their kind tags. Those with no mesh yet show under one "Coming soon" picture; a real machine a built mesh
 // covers shows that mesh. The rows are in wishlist.data.ts, written by `pnpm wishlist`.
+import type { MachineTagId } from "./machine-tags.ts";
+
 export interface PlannedDevice {
   key: string;
   name: string;
@@ -7,6 +9,7 @@ export interface PlannedDevice {
   /** Which shelf of the gallery it sits on: `SHELVES`. */
   shelf: string;
   maker: string;
+  readonly tagIds: readonly MachineTagId[];
   status: "planned";
 }
 
@@ -16,6 +19,7 @@ export interface CoveredDevice {
   family: string;
   shelf: string;
   maker: string;
+  readonly tagIds: readonly MachineTagId[];
   /** The catalogue key of the mesh that draws it. */
   mesh: string;
   status: "built";

@@ -1697,7 +1697,7 @@ export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, r
   "samsung-galaxy-tab-pro-8-4": {"maker":["Samsung"],"type":["Tablet"],"decade":["2010s"],"os":["Android"],"screen":["8.4-inch"],"wireless":["Wi-Fi","Bluetooth","Cellular"],"weight":["Under 1 kg"]},
   "samsung-galaxy-tab-pro-10-1": {"maker":["Samsung"],"type":["Tablet"],"decade":["2010s"],"os":["Android"],"screen":["10.1-inch"],"wireless":["Wi-Fi","Bluetooth","Cellular"],"weight":["Under 1 kg"]},
   "samsung-galaxy-tab-pro-12-2": {"maker":["Samsung"],"type":["Tablet"],"decade":["2010s"],"os":["Android"],"screen":["12.2-inch"],"wireless":["Wi-Fi","Bluetooth","Cellular"],"weight":["Under 1 kg"],"colour":["Black","White"]},
-  "samsung-galaxy-tabpro-s": {"maker":["Samsung"],"cpu":["Intel Core m3-6Y30"],"type":["Phone"],"decade":["2010s"],"os":["Windows"],"cpuMaker":["Intel"],"ram":["4 GB"],"screen":["12-inch"],"wireless":["Wi-Fi","Bluetooth"],"weight":["Under 1 kg"],"colour":["Black"]},
+  "samsung-galaxy-tabpro-s": {"maker":["Samsung"],"cpu":["Intel Core m3-6Y30"],"type":["Tablet"],"decade":["2010s"],"os":["Windows"],"cpuMaker":["Intel"],"ram":["4 GB"],"screen":["12-inch"],"wireless":["Wi-Fi","Bluetooth"],"weight":["Under 1 kg"],"colour":["Black"]},
   "samsung-galaxy-tab-10-1n": {"maker":["Samsung"],"type":["Tablet"],"decade":["2010s"]},
   "samsung-galaxy-tab-10-1v": {"maker":["Samsung"],"type":["Tablet"],"decade":["2010s"],"screen":["10.1-inch"],"weight":["Under 1 kg"]},
   "samsung-galaxy-tab-active": {"maker":["Samsung"],"type":["Tablet"],"decade":["2010s"],"os":["Android"],"screen":["8-inch"],"wireless":["Wi-Fi","Cellular"],"colour":["Black"]},
