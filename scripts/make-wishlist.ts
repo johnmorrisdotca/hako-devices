@@ -4,17 +4,17 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEVICES } from "../src/catalogue.ts";
 import { colourProblems, type ColourListRow, type ColourRow, colourTable, readColours } from "./colour-rules.ts";
+import type { MachineTagId } from "../src/machine-tags.ts";
+import { type MachineTagRow, readMachineTagIds } from "./machine-tag-rules.ts";
 import { tagProblems, type TagRow } from "./tag-rules.ts";
 import { aliasProblems, readAliases, readTags, readWishlist, readYears } from "./wishlist-read.ts";
 
-interface Raw {
-  key: string;
+interface Raw extends MachineTagRow {
   name: string;
   brand: string;
   family: string;
   year: number | null;
   dimensionsMm: number[] | null;
-  formFactorGroup: string;
   phase: number;
   status: string;
 }
@@ -32,19 +32,39 @@ if (colourIssues.length) throw new Error(`colours in data/colours.json:\n${colou
 const colours = readColours(colourRows, colourList);
 const drawnKeys = new Set(DEVICES.map((device) => device.key));
 const { planned, covered } = readWishlist(data, drawnKeys);
-const lines = (list: readonly unknown[]) => list.map((entry) => `  ${JSON.stringify(entry)},`).join("\n");
+// Share each distinct tag list. Typed references keep the large row arrays simple to type-check.
+const tagSets = new Map<string, number>();
+function tagSet(ids: readonly MachineTagId[]): string {
+  const json = JSON.stringify(ids);
+  if (!tagSets.has(json)) tagSets.set(json, tagSets.size);
+  return `TAG_SETS[${tagSets.get(json)}]`;
+}
+const entryLines = (list: readonly { tagIds: readonly MachineTagId[] }[]) =>
+  list.map(({ tagIds, ...entry }) => `  ${JSON.stringify(entry).slice(0, -1)},"tagIds":${tagSet(tagIds)}},`).join("\n");
+const drawnLines = data.filter((row) => drawnKeys.has(row.key)).map((row) => `  ${JSON.stringify(row.key)}: ${tagSet(readMachineTagIds(row))},`).join("\n");
+const coveredLines = entryLines(covered);
+const plannedLines = entryLines(planned);
 writeFileSync(
   join(root, "src", "wishlist.data.ts"),
-  `// The list of machines, from data/wishlist.json by scripts/make-wishlist.ts: names only. Those with no mesh yet show under one "Coming soon" picture; a real machine a built mesh
+  `// The list of machines, from data/wishlist.json by scripts/make-wishlist.ts: names and kind tags. Those with no mesh yet show under one "Coming soon" picture; a real machine a built mesh
 // covers shows that mesh. Do not edit: run \`pnpm wishlist\`.
+import type { MachineTagId } from "./machine-tags.ts";
 import type { CoveredDevice, PlannedDevice } from "./wishlist.ts";
 
+const TAG_SETS: readonly (readonly MachineTagId[])[] = [
+${[...tagSets.keys()].map((json) => `  ${json},`).join("\n")}
+];
+
+export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = {
+${drawnLines}
+};
+
 export const COVERED: readonly CoveredDevice[] = [
-${lines(covered)}
+${coveredLines}
 ];
 
 export const PLANNED: readonly PlannedDevice[] = [
-${lines(planned)}
+${plannedLines}
 ];
 `,
 );

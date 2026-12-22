@@ -51,7 +51,7 @@ test("a planned machine has a key, a name and its place on a shelf, and no shape
     assert.ok(!keys.has(entry.key), `twice: ${entry.key}`);
     keys.add(entry.key);
     assert.equal(entry.status, "planned");
-    assert.deepEqual(Object.keys(entry).sort(), ["family", "key", "maker", "name", "shelf", "status"]);
+    assert.deepEqual(Object.keys(entry).sort(), ["family", "key", "maker", "name", "shelf", "status", "tagIds"]);
     assert.equal(deviceByKey(entry.key), undefined);
   }
 });

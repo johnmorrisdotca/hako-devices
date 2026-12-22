@@ -1,6 +1,6 @@
 // The picker: clicks in a row. A kind on the left, a family above the machines, a machine: nothing folds, and each list scrolls inside itself so the page never does.
-import { catalogueCounts, deviceByKey, groupLayout, groupSample, meshOf, STYLE_NAMES, type StyleName } from "../src/index.ts";
-import { FACETS, facetCounts, facetOrder, type FacetId, type Picks } from "../src/tags.ts";
+import { catalogueCounts, deviceByKey, groupLayout, groupSample, hakoLanguageOf, meshOf, STYLE_NAMES, type StyleName } from "../src/index.ts";
+import { FILTER_FACETS, facetCounts, facetOrder, type FilterFacetId, type Picks, TAGS } from "../src/tags.ts";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { byId, el, rove, scrollWithin } from "./dom.ts";
 import { allItems, countByKind, drawingKey, facetParam, familiesOf, featuredItems, filtersOn, type Item, isNarrowed, itemById, type Kind, KINDS, offeredItems, pickedItems, readPicks, readYears, realSize, type Show, START, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "./gallery-model.ts";
@@ -15,6 +15,9 @@ export interface GalleryHooks {
   onChoose(): void;
   onStyle(style: GalleryStyle): void;
 }
+
+const tagLabels = new Map<string, (typeof TAGS)[number]>(TAGS.map((tag) => [tag.id, tag]));
+const tagTitle = { en: "Device kind", ja: "機器の種類", fr: "Type d’appareil" };
 
 const address = createAddressState({ defaults: { show: "built", style: "thin", pane: "kinds", facet: "maker" } });
 
@@ -54,7 +57,7 @@ export function createGallery(hooks: GalleryHooks) {
   const style = () => address.get("style") as GalleryStyle;
   const artStyle = (): StyleName => (style() === "both" ? "thin" : (style() as StyleName));
   const pane = () => address.get("pane") as "kinds" | "filters";
-  const facet = () => address.get("facet") as FacetId;
+  const facet = () => address.get("facet") as FilterFacetId;
   const text = () => address.get("q") ?? "";
   const picks = (): Picks => readPicks((name) => address.get(name));
   const yearsNow = () => readYears((name) => address.get(name));
@@ -143,14 +146,18 @@ export function createGallery(hooks: GalleryHooks) {
   }
 
   // ----------------------------------------------------------- the filters: a fact on the left, its values above the machines
+  const galleryLanguage = () => hakoLanguageOf(document.documentElement.lang);
+  const facetLabel = (id: FilterFacetId, value: string) => id === "tag" ? (tagLabels.get(value)?.[galleryLanguage()] ?? value) : value;
+
   function renderFacetRows(counts: ReturnType<typeof facetCounts>) {
     const chosen = picks();
     railBox.replaceChildren();
-    for (const { id, title } of FACETS) {
+    for (const { id, title } of FILTER_FACETS) {
+      const label = id === "tag" ? tagTitle[galleryLanguage()] : title;
       const values = facetOrder(id, counts[id]);
       if (values.length === 0) continue;
       const on = chosen[id] ?? [];
-      const node = el("button", { type: "button", className: "group-card facet-row" }, el("span", { className: "group-words" }, el("span", { className: "tile-name", textContent: title }), el("span", { className: "tile-size", textContent: on.length ? on.join(", ") : `${values.length} to choose from` })));
+      const node = el("button", { type: "button", className: "group-card facet-row" }, el("span", { className: "group-words" }, el("span", { className: "tile-name", textContent: label }), el("span", { className: "tile-size", textContent: on.length ? on.map((value) => facetLabel(id, value)).join(", ") : `${values.length} to choose from` })));
       node.dataset.testid = "gallery-facet";
       node.dataset.facet = id;
       node.setAttribute("aria-pressed", String(id === facet()));
@@ -163,7 +170,7 @@ export function createGallery(hooks: GalleryHooks) {
     rowsStyle = "";
     refreshRail();
   }
-  function togglePick(id: FacetId, value: string) {
+  function togglePick(id: FilterFacetId, value: string) {
     const now = picks()[id] ?? [];
     const next = now.includes(value) ? now.filter((other) => other !== value) : [...now, value];
     address.setMany({ [facetParam(id)]: next.length ? next.join("|") : null, kind: null, family: null });
@@ -178,13 +185,13 @@ export function createGallery(hooks: GalleryHooks) {
       const clear = el("button", { type: "button", className: "facet-clear", textContent: "Clear filters" });
       clear.dataset.testid = "facet-clear";
       clear.addEventListener("click", () => {
-        address.setMany({ ...Object.fromEntries(FACETS.map((one) => [facetParam(one.id), null])), [YEAR_FROM]: null, [YEAR_TO]: null });
+        address.setMany({ ...Object.fromEntries(FILTER_FACETS.map((one) => [facetParam(one.id), null])), [YEAR_FROM]: null, [YEAR_TO]: null });
         render();
       });
       box.append(clear);
     }
     for (const value of facetOrder(id, counts[id])) {
-      const chip = el("button", { type: "button", className: "facet-chip" }, el("span", { textContent: id === "cores" ? `${value} ${value === "1" ? "core" : "cores"}` : value }), el("span", { className: "fold-count", textContent: String(counts[id].get(value)) }));
+      const chip = el("button", { type: "button", className: "facet-chip" }, el("span", { textContent: id === "cores" ? `${value} ${value === "1" ? "core" : "cores"}` : facetLabel(id, value) }), el("span", { className: "fold-count", textContent: String(counts[id].get(value)) }));
       chip.dataset.testid = "facet-chip";
       chip.dataset.facet = id;
       chip.dataset.value = value;

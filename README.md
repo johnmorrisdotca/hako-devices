@@ -79,12 +79,12 @@ report.issues[0].message; // "Faceted metal case (Argon ONE style) closes over t
 | Entry | What | Needs |
 | --- | --- | --- |
 | `@johnmorrisdotca/hako-devices` | The catalogue (`DEVICES`, `catalogue()`, `statusOf`), the parts (`PARTS`), the fit check (`check`), what fits a set of choices and the nearest set that works (`whatFits`, `nearestWorking`, `fillNeeded`), the camera rule (`frameFor`), `findMachine(keyOrAlias)`, mapping helpers (`piKey`, `macKey`, `nasKey`, `pcKey`, `deviceKeyOf`), styles, scale helpers, screen pictures | Nothing |
-| `.../tags` | `FACETS`, `tagsOf(key)`, `matchesPicks(key, picks)`, `facetCounts(keys, picks)`, `yearOf(key)`, `inYears(key, { from, to })`, `yearSpan(keys)`: filter machines by what they are (brand, type, decade, discontinued year, CPU, memory, operating system, wireless, weight, colour...). Its own entry because the table is large | Nothing |
+| `.../tags` | `TAGS`, `findMachines(text, picks)`, `tagIdsOf(key)`, `FACETS`, `tagsOf(key)`, `matchesPicks(key, picks)`, `facetCounts(keys, picks)`, `yearOf(key)`, `inYears(key, { from, to })`, `yearSpan(keys)`: filter machines by what they are (brand, type, decade, discontinued year, CPU, memory, operating system, wireless, weight, colour...). Its own entry because the table is large | Nothing |
 | `.../build` | `build(description)`, `buildDevice(key)`, `buildPart(id)`: one mesh and one drawing. `toGlb`, `Drawing`, `Box` | `three` |
 | `.../element` | `<hako-device>` and `<hako-lineup>`: load `three` only when a 3D view is wanted | `three` for 3D |
 | `.../embed` | `embedCode`: the element, an iframe, a module, the SVG or a data address | `three` for the SVG |
 | `.../react` | A thin `<HakoDevice>` wrapper | `react` |
-| `.../machines.json` | The machine list as static JSON: key, name, maker, family, year, status, tags and, for drawn devices, size and ports | Nothing |
+| `.../machines.json` | The machine list as static JSON: key, name, maker, family, year, status, tags, kind IDs and, for drawn devices, size and ports | Nothing |
 | `.../assets/*` | Ready files: `pi4.glb`, `pi4.svg`, `pi4.thick.svg`, `parts/armor.glb`, `coming-soon.svg` | Nothing |
 
 ## Build computers from parts
@@ -175,6 +175,20 @@ import { inYears } from "@johnmorrisdotca/hako-devices/tags";
 const upTo2010 = catalogue().filter(({ key }) => inYears(key, { to: 2010 }));
 ```
 
+## Search by device kind
+
+The gallery search and `findMachines` match names, keys, aliases and device kinds in English, Japanese and French. In the gallery, open **Filters** and choose **Device kind** to browse by tag. The tags come from the catalogue's device types and include broader kinds. For example, a laptop also carries `computer`.
+
+```ts
+import { findMachines } from "@johnmorrisdotca/hako-devices/tags";
+
+findMachines("ノートパソコン").some(({ key }) => key === "macbook"); // true
+findMachines("handheld console").some(({ key }) => key === "game-gear"); // true
+findMachines("single-board computer", { tag: "single-board-computer" }).some(({ key }) => key === "pi4"); // true
+```
+
+Each catalogue entry and JSON machine has sorted `tagIds`. Use `TAGS` for the labels and parent IDs, `tagIdsOf(key)` for one machine, and `facetCounts(keys, picks).tag` for counts by kind. The `tag` pick combines with facets such as `maker`. An array of tags accepts any of its IDs.
+
 ## Find a machine by a nickname
 
 Every machine has a key and can have aliases: other names it goes by. `findMachine` takes either.
@@ -190,7 +204,7 @@ findMachine("raspberry-pi-zero")?.key; // "rpi-zero"
 
 ## The machine list as JSON
 
-Every machine is also one static file, for a page or a script that wants the list and no code: `@johnmorrisdotca/hako-devices/machines.json`, and https://johnmorrisdotca.github.io/hako-devices/machines.json on the demo site (it allows other sites to read it). Each machine has its `key`, `name`, `aliases`, `maker`, `family`, `status`, `mesh`, `tags` and, for a drawn device, `size` in millimetres and `ports`. [docs/machines.md](docs/machines.md) has every field, and what is left out and why.
+Every machine is also one static file, for a page or a script that wants the list and no code: `@johnmorrisdotca/hako-devices/machines.json`, and https://johnmorrisdotca.github.io/hako-devices/machines.json on the demo site (it allows other sites to read it). Each machine has its `key`, `name`, `aliases`, `maker`, `family`, `status`, `mesh`, `tags`, `tagIds` and, for a drawn device, `size` in millimetres and `ports`. [docs/machines.md](docs/machines.md) has every field, and what is left out and why.
 
 **When machines are added, the list is regenerated and published with them.** Run `pnpm wishlist` and then `pnpm machines`, and commit `data/machines.json` with the machine. `pnpm check` fails when the file is out of date, so a machine cannot go in without it; the build ships the file in the package and every push to `main` puts it on the demo site.
 

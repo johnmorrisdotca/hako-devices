@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Search the catalogue and gallery by device kind in English, Japanese and French. Each machine carries kind IDs, which also work in filters. / カタログとギャラリーで、英語、日本語、フランス語で機器の種類を検索できます。各機器の種類 ID は絞り込みにも使えます。
+
 ## [1.9.0] - 2026-12-15
 
 ### Added

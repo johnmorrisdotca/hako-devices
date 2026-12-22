@@ -26,6 +26,17 @@ import { findMachine } from "@johnmorrisdotca/hako-devices";
 console.log(findMachine("trash-can")?.key);
 ```
 
+## Search by device kind
+
+Use `findMachines` from the `/tags` entry to look up a kind in English, Japanese or French. Each result has `tagIds` with IDs for its kinds and their broader kinds.
+
+```ts no-run
+import { findMachines } from "@johnmorrisdotca/hako-devices/tags";
+
+const laptops = findMachines("laptop");
+console.log(laptops[0]?.tagIds);
+```
+
 ## Put it on a page
 
 Import the element once. That defines the `<hako-device>` tag. three.js is a peer dependency, and a page that only shows the line drawing never loads it.

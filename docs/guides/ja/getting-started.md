@@ -26,6 +26,17 @@ import { findMachine } from "@johnmorrisdotca/hako-devices";
 console.log(findMachine("trash-can")?.key);
 ```
 
+## 機器の種類で探す
+
+`/tags` の `findMachines` を使うと、英語、日本語、フランス語で機器の種類を探せます。検索結果の `tagIds` には、その機器の種類と、より広い種類の ID が入っています。
+
+```ts no-run
+import { findMachines } from "@johnmorrisdotca/hako-devices/tags";
+
+const laptops = findMachines("ノートパソコン");
+console.log(laptops[0]?.tagIds);
+```
+
 ## ページに置く
 
 要素を一度インポートすると、`<hako-device>` タグが定義されます。three.js はピア依存のパッケージで、線画だけを表示するページでは読み込まれません。
