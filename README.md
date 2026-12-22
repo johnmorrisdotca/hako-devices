@@ -6,7 +6,7 @@
 Boards, hats, cases, NAS boxes, desktops, laptops, tablets, game consoles, old phones and more: a <code>.svg</code> and a <code>.glb</code> for each, a web component that shows the drawing first and crossfades to 3D, and a typed model that checks whether a machine really goes together.</p>
 
 <p align="center" lang="ja"><strong>ページに置いたり、部品から組み立てたりできるコンピューターの線画と3Dビューです。</strong><br>
-基板、HAT、ケース、NAS、デスクトップパソコン、ノートパソコン、タブレット、ゲーム機、昔の携帯電話など、それぞれに <code>.svg</code> と <code>.glb</code> があります。ウェブコンポーネントは線画を先に表示し、徐々に3Dビューに切り替えます。型のあるモデルで、機器が実際に組み立てられるかも確認できます。</p>
+基板、HAT、ケース、NAS、デスクトップパソコン、ノートパソコン、タブレット、ゲーム機、昔の携帯電話など、それぞれに <code>.svg</code> と <code>.glb</code> があります。ウェブコンポーネントは線画を先に表示し、徐々に3Dビューに切り替えます。型付きモデルで、機器が実際に組み立てられるかも確認できます。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/hako-devices/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/hako-devices/actions/workflows/ci.yml/badge.svg"></a>
@@ -173,7 +173,7 @@ import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
 <HakoDevice build={{ board: "pi4", case: "armor", hat: "pitft-28" }} />;
 ```
 
-## No logos, and a word on trademarks / ロゴと商標について
+## No logos, and a word on trademarks / ロゴなし・商標について
 
 **No mesh or drawing carries a logo, a mark or brand printing.** There is a neutral `print` option, so you can paint your own words on a device at your own risk:
 
