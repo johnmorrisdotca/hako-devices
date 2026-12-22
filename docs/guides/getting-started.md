@@ -37,6 +37,8 @@ const laptops = findMachines("laptop");
 console.log(laptops[0]?.tagIds);
 ```
 
+The Japanese word `ノートパソコン` (laptop) works the same way.
+
 ## Put it on a page
 
 Import the element once. That defines the `<hako-device>` tag. three.js is a peer dependency, and a page that only shows the line drawing never loads it.

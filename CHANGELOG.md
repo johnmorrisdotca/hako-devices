@@ -6,9 +6,19 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-22
+
 ### Added
 
 - Search the catalogue and gallery by device kind in English, Japanese and French. Each machine carries kind IDs, which also work in filters. / カタログとギャラリーで、英語、日本語、フランス語で機器の種類を検索できます。各機器の種類 ID は絞り込みにも使えます。
+
+### Changed
+
+- The README is in English and Japanese, and the longer sections moved to guides in both languages. The keyword list is narrowed to forty. / README を英語と日本語の併記にし、長い節は両方の言語のガイドに移しました。キーワードは40個にしぼりました。
+
+### Fixed
+
+- The Galaxy TabPro S is listed as a tablet, not a phone. / Galaxy TabPro S の種類を、携帯電話ではなくタブレットに直しました。
 
 ## [1.9.0] - 2026-12-15
 

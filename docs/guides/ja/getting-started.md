@@ -33,9 +33,11 @@ console.log(findMachine("trash-can")?.key);
 ```ts no-run
 import { findMachines } from "@johnmorrisdotca/hako-devices/tags";
 
-const laptops = findMachines("ノートパソコン");
+const laptops = findMachines("laptop");
 console.log(laptops[0]?.tagIds);
 ```
+
+日本語の `ノートパソコン` でも、同じように探せます。
 
 ## ページに置く
 
