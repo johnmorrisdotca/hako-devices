@@ -11,7 +11,7 @@ type TagWords = Readonly<Record<HakoLanguage, string>> & {
 /** The names, readings and search words for the machine-kind tags. */
 export const TAGS = [
   { id: "computer", en: "Computer", ja: "コンピューター", fr: "Ordinateur", reading: "こんぴゅーたー",
-    search: { en: ["computers"], ja: ["コンピュータ"], fr: ["ordinateurs"] } },
+    search: { en: ["computers"], ja: ["コンピュータ", "パソコン"], fr: ["ordinateurs"] } },
   { id: "desktop", en: "Desktop", ja: "デスクトップ", fr: "Ordinateur de bureau", reading: "ですくとっぷ", parent: "computer",
     search: { en: ["desktops", "desktop computers"], ja: ["デスクトップパソコン"], fr: ["ordinateurs de bureau"] } },
   { id: "laptop", en: "Laptop", ja: "ノートパソコン", fr: "Ordinateur portable", reading: "のーとぱそこん", parent: "computer",

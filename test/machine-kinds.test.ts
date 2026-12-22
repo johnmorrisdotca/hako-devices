@@ -67,6 +67,8 @@ test("classification follows the record's form where a family contains several k
   assert.ok(tagIdsOf("pi4-pitft").includes("single-board-computer"));
   assert.ok(!tagIdsOf("nintendo-switch-lite").includes("home-console"));
   assert.ok(tagIdsOf("nintendo-switch").includes("home-console"));
+  assert.deepEqual(tagIdsOf("entex-adventure-vision"), ["game-console", "tabletop"]);
+  assert.deepEqual(tagIdsOf("samsung-galaxy-tabpro-s"), ["tablet"]);
   const badRow = { key: "future-device", formFactorGroup: "future", tags: { type: ["Future device"] } };
   assert.throws(() => readMachineTagIds(badRow), /no kind tag for type/);
   assert.throws(() => readMachineTagIds({ ...badRow, tags: {} }), /missing machine type/);
@@ -98,6 +100,8 @@ test("public and gallery search find kind names, readings and synonyms across br
     const makers = new Set(found.map(({ key }) => makerOf.get(key)));
     assert.ok(makers.size > 1, query);
   }
+  assert.ok(findMachines("パソコン").some(({ key }) => key === "mac-studio"));
+  assert.ok(findMachines("mac").every(({ tagIds }) => !tagIds.includes("calculator")));
   assert.equal(findMachines("xylomuffin-9000").length, 0);
   assert.equal(offeredItems(items, "all", "xylomuffin-9000").length, 0);
   assert.equal(findMachines("   ").length, catalogue().length);

@@ -74,6 +74,8 @@ export function readMachineTagIds({ key, formFactorGroup, tags }: MachineTagRow)
     if (type === "Mini PC" && Object.hasOwn(nucElements, formFactorGroup)) return nucElements[formFactorGroup];
     // The Switch Lite is handheld-only according to the Switch page on its row.
     if (type === "Hybrid console" && key === "nintendo-switch-lite") return ["handheld-console"] as const;
+    // The Adventure Vision is a game console that sits on a table.
+    if (key === "entex-adventure-vision") return ["tabletop", "game-console"] as const;
     return byType[type];
   });
   const expanded = new Set<MachineTagId>();
