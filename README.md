@@ -5,6 +5,9 @@
 <p align="center"><strong>Line drawings and 3D views of computers, that you drop into a page and assemble from parts.</strong><br>
 Boards, hats, cases, NAS boxes, desktops, laptops, tablets, game consoles, old phones and more: a <code>.svg</code> and a <code>.glb</code> for each, a web component that shows the drawing first and crossfades to 3D, and a typed model that checks whether a machine really goes together.</p>
 
+<p align="center" lang="ja"><strong>ページに置いたり、部品から組み立てたりできるコンピューターの線画と3Dビューです。</strong><br>
+基板、HAT、ケース、NAS、デスクトップパソコン、ノートパソコン、タブレット、ゲーム機、昔の携帯電話など、それぞれに <code>.svg</code> と <code>.glb</code> があります。ウェブコンポーネントは線画を先に表示し、徐々に3Dビューに切り替えます。型のあるモデルで、機器が実際に組み立てられるかも確認できます。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/hako-devices/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/hako-devices/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/hako-devices"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/hako-devices?color=2f5d4a"></a>
@@ -14,11 +17,13 @@ Boards, hats, cases, NAS boxes, desktops, laptops, tablets, game consoles, old p
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/hako-devices/"><strong>Open the demo →</strong></a> · <a href="./docs/parts.md">Build from parts</a> · <a href="./docs/element.md">The element</a> · <a href="./docs/embed.md">Use one on your site</a> · <a href="./docs/scale.md">To scale</a> · <a href="./docs/styles.md">Styles</a></p>
 
+<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/hako-devices/"><strong>デモを開く →</strong></a> · <a href="./docs/parts.md">部品から組み立てる</a> · <a href="./docs/element.md">要素</a> · <a href="./docs/embed.md">自分のサイトに埋め込む</a> · <a href="./docs/scale.md">実寸スケール</a> · <a href="./docs/styles.md">スタイル</a></p>
+
 <p align="center"><img alt="The gallery on a night-blue page: a list of kinds beside line drawings of machines, and one machine large in 3D with its options, its facts and the code to copy." src="https://raw.githubusercontent.com/johnmorrisdotca/hako-devices/main/docs/images/gallery.jpg" width="820"></p>
 
 <p align="center"><img alt="The part builder: a small computer in a finned case with a touch screen hat, in 3D, beside its choices and the code to copy." src="https://raw.githubusercontent.com/johnmorrisdotca/hako-devices/main/docs/images/builder.jpg" width="820"></p>
 
-## One minute
+## One minute / 1分で試す
 
 ```sh
 npm install @johnmorrisdotca/hako-devices three
@@ -35,11 +40,17 @@ npm install @johnmorrisdotca/hako-devices three
 
 That is all a page needs with a bundler. The drawing shows at once; when the element comes on screen and the browser can draw WebGL, the 3D view takes over without a jump. Drag to turn it, or use the arrow keys; [the family's view controls](docs/element.md#the-familys-view-controls) add tilt, zoom and move. With no WebGL, under Save-Data, or on any failure, the drawing stays.
 
-## Put one on your own site
+バンドラーを使うなら、ページに必要なのはこれだけです。線画はすぐに表示されます。要素が画面に入り、ブラウザーが WebGL で描画できる場合は、なめらかに3Dビューに切り替わります。ドラッグするか矢印キーを押すと回せます。[ファミリー共通の表示操作](docs/element.md#the-familys-view-controls)を使うと、傾けたり、拡大・縮小したり、表示位置を動かしたりできます。WebGL が使えない場合、Save-Data が有効な場合、または処理に失敗した場合は、線画がそのまま残ります。
+
+## Put one on your own site / 自分のサイトに埋め込む
 
 These drawings are yours to use on a page of your own. The demo copies the code for the machine on the screen: the element, an iframe of the embed page when a site cannot run script, a module, the SVG, and a data address for an image. [docs/embed.md](docs/embed.md) has each one.
 
+これらの線画は自分のページで使えます。デモでは、表示中の機器を埋め込むコードをコピーできます。要素、スクリプトを実行できないサイト向けの埋め込みページの iframe、モジュール、SVG、画像用のデータ URL が選べます。それぞれの使い方は [docs/embed.md](docs/embed.md) に載っています。
+
 `embedCode` lives on `@johnmorrisdotca/hako-devices/embed`, because the SVG is made with three.js. Reading the attributes does not need it.
+
+SVG の生成に three.js を使うため、`embedCode` は `@johnmorrisdotca/hako-devices/embed` から読み込みます。属性を読むだけなら three.js は必要ありません。
 
 ```ts
 import { attributesFromOptions, deviceFromParams, deviceToParams, embedCode } from "@johnmorrisdotca/hako-devices/embed";
@@ -55,6 +66,8 @@ embedCode(options, "element").includes("fireflies"); // true
 
 Build one from a script, in Node or a browser:
 
+Node やブラウザーで、スクリプトから組み立てられます。
+
 ```ts
 import { build } from "@johnmorrisdotca/hako-devices/build";
 
@@ -66,6 +79,8 @@ machine.svg("thin"); // the drawing
 
 Ask whether it fits without building, with no three.js at all:
 
+実際に組み立てなくても、部品が合うか確認できます。three.js は一切必要ありません。
+
 ```ts
 import { check } from "@johnmorrisdotca/hako-devices";
 
@@ -74,20 +89,20 @@ report.ok; // false
 report.issues[0].message; // "Faceted metal case (Argon ONE style) closes over the header, so a hat cannot reach it."
 ```
 
-## What is in it
+## What is in it / パッケージの内容
 
-| Entry | What | Needs |
+| Entry / エントリーポイント | What / 内容 | Needs / 依存先 |
 | --- | --- | --- |
-| `@johnmorrisdotca/hako-devices` | The catalogue (`DEVICES`, `catalogue()`, `statusOf`), the parts (`PARTS`), the fit check (`check`), what fits a set of choices and the nearest set that works (`whatFits`, `nearestWorking`, `fillNeeded`), the camera rule (`frameFor`), `findMachine(keyOrAlias)`, mapping helpers (`piKey`, `macKey`, `nasKey`, `pcKey`, `deviceKeyOf`), styles, scale helpers, screen pictures | Nothing |
-| `.../tags` | `TAGS`, `findMachines(text, picks)`, `tagIdsOf(key)`, `FACETS`, `tagsOf(key)`, `matchesPicks(key, picks)`, `facetCounts(keys, picks)`, `yearOf(key)`, `inYears(key, { from, to })`, `yearSpan(keys)`: filter machines by what they are (brand, type, decade, discontinued year, CPU, memory, operating system, wireless, weight, colour...). Its own entry because the table is large | Nothing |
-| `.../build` | `build(description)`, `buildDevice(key)`, `buildPart(id)`: one mesh and one drawing. `toGlb`, `Drawing`, `Box` | `three` |
-| `.../element` | `<hako-device>` and `<hako-lineup>`: load `three` only when a 3D view is wanted | `three` for 3D |
-| `.../embed` | `embedCode`: the element, an iframe, a module, the SVG or a data address | `three` for the SVG |
-| `.../react` | A thin `<HakoDevice>` wrapper | `react` |
-| `.../machines.json` | The machine list as static JSON: key, name, maker, family, year, status, tags, kind IDs and, for drawn devices, size and ports | Nothing |
-| `.../assets/*` | Ready files: `pi4.glb`, `pi4.svg`, `pi4.thick.svg`, `parts/armor.glb`, `coming-soon.svg` | Nothing |
+| `@johnmorrisdotca/hako-devices` | The catalogue (`DEVICES`, `catalogue()`, `statusOf`), the parts (`PARTS`), the fit check (`check`), what fits a set of choices and the nearest set that works (`whatFits`, `nearestWorking`, `fillNeeded`), the camera rule (`frameFor`), `findMachine(keyOrAlias)`, mapping helpers (`piKey`, `macKey`, `nasKey`, `pcKey`, `deviceKeyOf`), styles, scale helpers, screen pictures<br>カタログ（`DEVICES`、`catalogue()`、`statusOf`）、部品（`PARTS`）、部品が合うかの確認（`check`）、選んだ部品と組み合わせられるものや、元の選択に最も近い組み立て可能な組み合わせ（`whatFits`、`nearestWorking`、`fillNeeded`）、カメラの構図を決める `frameFor`、`findMachine(keyOrAlias)`、キーの対応を調べる関数（`piKey`、`macKey`、`nasKey`、`pcKey`、`deviceKeyOf`）、スタイル、縮尺を扱う関数、画面用の画像 | Nothing<br>なし |
+| `.../tags` | `TAGS`, `findMachines(text, picks)`, `tagIdsOf(key)`, `FACETS`, `tagsOf(key)`, `matchesPicks(key, picks)`, `facetCounts(keys, picks)`, `yearOf(key)`, `inYears(key, { from, to })`, `yearSpan(keys)`: filter machines by what they are (brand, type, decade, discontinued year, CPU, memory, operating system, wireless, weight, colour...). Its own entry because the table is large<br>上の定数と関数で、機器をブランド、種類、年代、販売終了年、CPU、メモリ、OS、無線通信、重さ、色などで絞り込めます。データの表が大きいため、エントリーポイントを分けています。 | Nothing<br>なし |
+| `.../build` | `build(description)`, `buildDevice(key)`, `buildPart(id)`: one mesh and one drawing. `toGlb`, `Drawing`, `Box`<br>`build(description)`、`buildDevice(key)`、`buildPart(id)` は、メッシュと線画を1つずつ作ります。`toGlb`、`Drawing`、`Box` もあります。 | `three` |
+| `.../element` | `<hako-device>` and `<hako-lineup>`: load `three` only when a 3D view is wanted<br>`<hako-device>` と `<hako-lineup>` は、3Dビューが必要な場合にだけ `three` を読み込みます。 | `three` for 3D<br>3Dには `three` |
+| `.../embed` | `embedCode`: the element, an iframe, a module, the SVG or a data address<br>`embedCode` は、要素、iframe、モジュール、SVG、データ URL のいずれかを返します。 | `three` for the SVG<br>SVG には `three` |
+| `.../react` | A thin `<HakoDevice>` wrapper<br>最小限の処理を加える `<HakoDevice>` ラッパーです。 | `react` |
+| `.../machines.json` | The machine list as static JSON: key, name, maker, family, year, status, tags, kind IDs and, for drawn devices, size and ports<br>機器の一覧を収めた静的な JSON です。キー、名前、メーカー、製品系列、年、状態、タグ、機器の種類の ID があり、線画のある機器には寸法とポートもあります。 | Nothing<br>なし |
+| `.../assets/*` | Ready files: `pi4.glb`, `pi4.svg`, `pi4.thick.svg`, `parts/armor.glb`, `coming-soon.svg`<br>すぐに使えるファイルです。 | Nothing<br>なし |
 
-## Build computers from parts
+## Build computers from parts / 部品からコンピューターを組み立てる
 
 A description names a base and what goes on it. Parts attach by mount: a hat on a 40-pin header, a case around a board's sockets, a screen module on a hat's display header, a board on a display's back, a drive in a bay, a stand under a tablet. Each is checked by real millimetres and mount type, and one description makes the mesh and the drawing, so they never disagree.
 
@@ -104,7 +119,7 @@ build({ base: "ipad", stand: null });
 
 [docs/parts.md](docs/parts.md) has every part and every rule.
 
-## Styles
+## Styles / スタイル
 
 A drawing style is one small table of settings: line weight, colours, fills. `thin` is the default and `thick` the other, and every device and part is made in each, so another style is one entry. See [docs/styles.md](docs/styles.md).
 
@@ -114,7 +129,7 @@ A drawing style is one small table of settings: line weight, colours, fills. `th
 
 `style="thick"` works too, but `style` is HTML's global attribute and a strict content security policy reports it, so `drawing-style` is the one to use.
 
-## To scale
+## To scale / 実寸スケール
 
 By default each drawing fills its own picture, so a small board looks as big as a tower. With `scale="real"` it has its true size, and `<hako-lineup>` stands machines side by side on one baseline. Lines keep the width their style sets at any size. See [docs/scale.md](docs/scale.md).
 
@@ -123,7 +138,7 @@ By default each drawing fills its own picture, so a small board looks as big as 
 <hako-lineup keys="pi-zero,pi5,nas-2bay" unit="1px/mm" ruler labels></hako-lineup>
 ```
 
-## A live screen
+## A live screen / 画面に描く
 
 Paint a device's screen with your own words or your own canvas. See [docs/element.md](docs/element.md).
 
@@ -144,7 +159,7 @@ import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
 <HakoDevice build={{ board: "pi4", case: "armor", hat: "pitft-28" }} />;
 ```
 
-## No logos, and a word on trademarks
+## No logos, and a word on trademarks / ロゴと商標について
 
 **No mesh or drawing carries a logo, a mark or brand printing.** There is a neutral `print` option, so you can paint your own words on a device at your own risk:
 
@@ -154,7 +169,7 @@ import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
 
 Product names appear only as plain descriptive words in the catalogue and the docs. All trademarks belong to their owners, and this project is not affiliated with, sponsored by or endorsed by any of them. The drawings and meshes are original work drawn from plain geometry and published sizes.
 
-## Filter by what a machine is
+## Filter by what a machine is / 機器の特徴で絞り込む
 
 Every machine on the list has a brand and a type, and most a decade. Where a page gives them, it also has the year it was discontinued, its CPU and CPU maker, cores, memory, operating system, screen, ports, wireless (Wi-Fi, Bluetooth, cellular), weight, colour, generation and parts. Every tag names the page it came from, and a test fails on one that does not. A fact with no source is left out, never guessed, so a filter by operating system or colour leaves out machines nobody has sourced yet, and a page about a family is never applied to its models. [docs/machines.md](docs/machines.md#tags) has the kinds and the rules.
 
@@ -175,7 +190,7 @@ import { inYears } from "@johnmorrisdotca/hako-devices/tags";
 const upTo2010 = catalogue().filter(({ key }) => inYears(key, { to: 2010 }));
 ```
 
-## Search by device kind
+## Search by device kind / 機器の種類で探す
 
 The gallery search and `findMachines` match names, keys, aliases and device kinds in English, Japanese and French. In the gallery, open **Filters** and choose **Device kind** to browse by tag. The tags come from the catalogue's device types and include broader kinds. For example, a laptop also carries `computer`.
 
@@ -189,7 +204,7 @@ findMachines("single-board computer", { tag: "single-board-computer" }).some(({ 
 
 Each catalogue entry and JSON machine has sorted `tagIds`. Use `TAGS` for the labels and parent IDs, `tagIdsOf(key)` for one machine, and `facetCounts(keys, picks).tag` for counts by kind. The `tag` pick combines with facets such as `maker`. An array of tags accepts any of its IDs.
 
-## Find a machine by a nickname
+## Find a machine by a nickname / 通称で機器を探す
 
 Every machine has a key and can have aliases: other names it goes by. `findMachine` takes either.
 
@@ -202,13 +217,13 @@ findMachine("raspberry-pi-zero")?.key; // "rpi-zero"
 
 [docs/machines.md](docs/machines.md#aliases) has the rules. The aliases are in the machine list as JSON, below, and the demo's search matches them.
 
-## The machine list as JSON
+## The machine list as JSON / 機器の一覧（JSON）
 
 Every machine is also one static file, for a page or a script that wants the list and no code: `@johnmorrisdotca/hako-devices/machines.json`, and https://johnmorrisdotca.github.io/hako-devices/machines.json on the demo site (it allows other sites to read it). Each machine has its `key`, `name`, `aliases`, `maker`, `family`, `status`, `mesh`, `tags`, `tagIds` and, for a drawn device, `size` in millimetres and `ports`. [docs/machines.md](docs/machines.md) has every field, and what is left out and why.
 
 **When machines are added, the list is regenerated and published with them.** Run `pnpm wishlist` and then `pnpm machines`, and commit `data/machines.json` with the machine. `pnpm check` fails when the file is out of date, so a machine cannot go in without it; the build ships the file in the package and every push to `main` puts it on the demo site.
 
-## Groups and colours
+## Groups and colours / グループと色
 
 `groupLayout` and `groupSample` lay out a group's picture, a few of its machines in a bunch. `FINISHES` lists a machine's other colours that have a drawing, each a device of its own. See [docs/assets.md](docs/assets.md).
 
@@ -225,7 +240,7 @@ coloursOf("a-machine-nobody-has").length; // 0
 colouredKeys().length > 300; // true
 ```
 
-## Versions
+## Versions / バージョン
 
 From 1.0.0 the package follows [semantic versioning](https://semver.org/):
 
@@ -248,18 +263,18 @@ console.log(pi4.revision, pi4.revisedIn); // 1 0.1.0
 
 If your pages need a device to look exactly as it does today, pin an exact version (`"@johnmorrisdotca/hako-devices": "1.0.0"`, or `hako-devices@1.0.0` in a CDN address) rather than a range or `@1`. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
 
-## Languages
+## Languages / 言語
 
 The few words an element says itself (a ruler's spoken name, a machine still to be drawn, the tilt button) are English,
 Japanese or French: the element's own `lang`, the nearest one above it, or the page's. A machine's name is a product name and
 stays as it is. `HAKO_STRINGS`, `hakoLanguageOf` and `hakoSay` are exported, and every line is listed beside its English
 in [docs/strings-ja.md](docs/strings-ja.md) and [docs/strings-fr.md](docs/strings-fr.md). The guides are in Japanese too.
 
-## Coming soon
+## Coming soon / 準備中
 
 The catalogue also lists machines with no mesh yet (`status: "planned"`). They have a name and no shape: the gallery and `<hako-device key="...">` show the one "Coming soon" picture for each, and `catalogue()`, `statusOf(key)` and `catalogueCounts()` say which is which. [docs/wishlist.md](docs/wishlist.md) is the list.
 
-## Help fill it in
+## Help fill it in / 一覧を充実させるには
 
 **This list has gaps, and you can help close them.** Thousands of machines are listed, and many are missing a size, a CPU, a year or a date. Most are still waiting for a drawing, and some drawings are missing details a real owner would spot at once. If you know a machine, or have one on your desk, you can make this better:
 
@@ -278,11 +293,11 @@ A blank is always fine. A guess never is: every fact names the page it came from
 
 `pnpm lint` は Biome を実行します。`pnpm check` は TypeScript の厳密な型検査、ビルド、配布パッケージの検査、Vitest のカバレッジ下限の確認も行います。`pnpm verify` では、ドキュメントの使用例と、Linux でのデスクトップ画面の比較および axe のアクセシビリティ検査を含む Playwright テストも実行します。コマンドは [Contributing](CONTRIBUTING.md#commands) を参照してください。
 
-## The name
+## The name / 名前
 
 Hako is the Japanese word 箱 for a box.
 
-## The family
+## The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Hako Devices is one of forty-three packages, each made for the same site, each at
@@ -365,6 +380,6 @@ Hako Devices is one of forty-three packages, each made for the same site, each a
 **This package is Hako Devices.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## The rest
+## The rest / その他
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [NOTICE.md](NOTICE.md) · MIT licence
