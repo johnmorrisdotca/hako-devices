@@ -36,7 +36,7 @@ test("the catalogue and generated JSON carry every machine kind and its ancestor
   const entries = catalogue();
   const used = new Set<MachineTagId>();
   assert.equal(published.machines.length, entries.length);
-  assert.equal(committed, machineText(machineList(rows, published)));
+  assert.ok(committed === machineText(machineList(rows, { name: published.package, version: published.version })), "Regenerate data/machines.json with pnpm machines");
   for (const [index, entry] of entries.entries()) {
     const { key, tagIds } = entry;
     const row = source.get(key);
