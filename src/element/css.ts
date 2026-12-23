@@ -25,6 +25,7 @@ export const CSS = `
 @media (prefers-reduced-motion: reduce) {
   .drawing, .canvas { transform: none !important; filter: none !important; transition: opacity var(--hako-fade, 400ms) ease; }
 }
+:where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;
 
 let sheet: CSSStyleSheet | null = null;
