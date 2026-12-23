@@ -1,4 +1,5 @@
 // The embed page: it draws what its address says, for a site that cannot run script of its own. The address is read as text.
+import "@johnmorrisdotca/kazoku-ui/page-frame/define";
 import { attributesFromOptions, deviceFromParams, type DeviceOptions } from "../src/attrs.ts";
 import { setAssetBase, type HakoDevice } from "../src/element.ts";
 

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { renderDocs } from "./docs-site.ts";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
-import { familyBoot, renderIndex } from "./page.ts";
+import { familyBoot, renderEmbed, renderIndex } from "./page.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");
@@ -18,7 +18,7 @@ const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 writeFileSync(join(site, "index.html"), renderIndex().replace("  </head>", `    ${thumbnailHead(pkg, { alt: ALT })}\n  </head>`));
 writeFileSync(join(site, "family-boot.js"), familyBoot());
 publishThumbnails(root, site);
-cpSync(join(root, "demo", "embed.html"), join(site, "embed.html"));
+writeFileSync(join(site, "embed.html"), renderEmbed());
 cpSync(join(root, "demo", "demo.css"), join(site, "demo.css"));
 cpSync(join(root, "dist", "assets"), join(site, "assets"), { recursive: true });
 cpSync(join(root, "dist", "machines.json"), join(site, "machines.json"));
@@ -36,7 +36,7 @@ await build({
   define: { "process.env.NODE_ENV": '"production"' },
   logLevel: "warning",
 });
-writeFileSync(join(site, "kazoku-parts.src.js"), `import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\n`);
+writeFileSync(join(site, "kazoku-parts.src.js"), `import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n`);
 await build({ entryPoints: [join(site, "kazoku-parts.src.js")], outfile: join(site, "kazoku-parts.js"), bundle: true, format: "esm", minify: true, logLevel: "warning", absWorkingDir: root });
 rmSync(join(site, "kazoku-parts.src.js"));
 cpSync(join(root, "demo", "react-check.html"), join(site, "react-check.html"));
