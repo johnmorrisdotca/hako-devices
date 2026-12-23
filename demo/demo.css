@@ -37,6 +37,7 @@ body > header .intro p,
 body > header .cloth,
 body > header [data-help-switch] { display: none !important; }
 body > header nav a { display: none; }
+body > header kazoku-page-header { flex-basis: 100%; }
 body > nav.links { padding: 0 0.75rem; }
 a { color: var(--accent); }
 h1, h2, h3 { margin: 0; line-height: 1.2; }
@@ -178,11 +179,12 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
 }
 /* A desk: the page is the window, and each list scrolls inside itself. */
 @media (min-width: 1180px) and (min-height: 620px) {
-  body { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  body { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
   body > header { grid-row: 1; }
   body > nav { grid-row: 2; }
   body > main { grid-row: 3; }
-  body > footer { grid-row: 4; max-height: 3.25rem; margin-top: 0; overflow: auto; }
+  body > kazoku-page-credits { grid-row: 4; }
+  body > footer { grid-row: 5; max-height: 3.25rem; margin-top: 0; overflow: auto; }
   main { min-height: 0; }
   .view { height: 100%; min-height: 0; }
   .view-gallery { grid-template-columns: minmax(31rem, 37fr) minmax(0, 40fr) minmax(16rem, 19fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "browser stage side" "browser embed side"; }

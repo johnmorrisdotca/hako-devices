@@ -8,7 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
-- The demo says at the top what the page is, with a way home, and shows its credits above the footer; the embed page shows a small credit line. / デモの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには小さな出典の行を表示します。
+- The demo says at the top what the page is, with a way home, and shows its credits above the footer; the embed page shows a small credit line. / デモの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。
 
 ## [1.10.1] - 2026-12-23
 

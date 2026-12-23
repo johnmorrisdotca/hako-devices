@@ -10,7 +10,7 @@ const NOTICE = "https://github.com/johnmorrisdotca/hako-devices/blob/main/NOTICE
 // What the page says it is (kazoku-ui's page-frame): the header line, the title and the description are these same words.
 const FRAME_TEXTS = {
   en: { name: "Hako Devices 箱", what: "computers drawn from published sizes", description: "Line drawings and 3D views of computers, boards, hats, NAS boxes, tablets and more, as a web component, with a typed way to assemble machines from parts." },
-  ja: { name: "箱 Hako Devices", what: "公表されている寸法で描いたコンピューター", description: "コンピューター、基板、HAT、NAS、タブレットなどを線画と3Dで表示するWebコンポーネントです。型の付いた方法で、部品から機器を組み立てることもできます。" },
+  ja: { name: "箱 Hako Devices", what: "公開されている寸法で描いたコンピューター", description: "コンピューター、基板、HAT、NAS、タブレットなどを線画と3Dで表示するウェブコンポーネントです。型定義のあるAPIで、部品から機器を組み立てることもできます。" },
 };
 const LINKS = [
   { href: "docs/index.html", say: "pageDocs" },
@@ -23,14 +23,14 @@ export function renderIndex(): string {
   const html = readFileSync(new URL("../demo/index.html", import.meta.url), "utf8");
   return html
     .replace("<!--family:head-->", familyHead({ id, title: pageTitle(FRAME_TEXTS.en), description: FRAME_TEXTS.en.description }))
-    .replace("<!--family:header-->", familyHeader({ id, links: LINKS }))
-    .replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS, { meta: true }))
+    .replace("<!--family:header-->", familyHeader({ id, links: LINKS }).replace("</header>", `${pageHeaderHtml(FRAME_TEXTS, { meta: true })}\n</header>`))
+    .replace("<!--frame:header-->", "")
     .replace(
       "<!--frame:credits-->",
       pageCreditsHtml(
         {
           en: "The 3D models and drawings are this package's own (MIT). Sizes, specifications and colour names of real machines are from their makers' pages, Wikipedia (CC BY-SA 4.0) and other pages.",
-          ja: "3Dモデルと図はこのパッケージが描いたものです（MIT）。実際の機器の寸法、仕様、色の名前は、メーカーのページ、Wikipedia（CC BY-SA 4.0）などによります。",
+          ja: "3Dモデルと線画はこのパッケージ独自のものです（MIT）。実際の機器の寸法、仕様、色の名前は、メーカーのページ、Wikipedia（CC BY-SA 4.0）などによります。",
         },
         { href: NOTICE },
       ),
