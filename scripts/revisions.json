@@ -391,7 +391,7 @@
   "pi5": [{"revision":1,"version":"0.1.0","hash":"0c5a14835c6f37b7"}],
   "pi500": [{"revision":1,"version":"0.1.0","hash":"b6eddee9a275eeb6"}],
   "pilot-1000": [{"revision":1,"version":"0.20.1","hash":"ac04b449ad861861"}],
-  "playstation-2-fat": [{"revision":1,"version":"0.1.0","hash":"73e46e4a36afd03c"}],
+  "playstation-2-fat": [{"revision":1,"version":"0.1.0","hash":"73e46e4a36afd03c"},{"revision":2,"version":"next","hash":"2203d1c73b297167"}],
   "playstation-3-original": [{"revision":1,"version":"0.16.0","hash":"9d8ce315d722bcb2"}],
   "playstation-4-original": [{"revision":1,"version":"0.1.0","hash":"90793157aaf8b269"}],
   "playstation-5": [{"revision":1,"version":"0.1.0","hash":"041dd40d504f0bea"}],
