@@ -67,6 +67,8 @@ export const MATERIALS = {
   // a charcoal console and the shade of its hollows
   "plastic-charcoal": { color: "#2b2b2d", metal: 0, rough: 0.72 },
   "charcoal-shade": { color: "#171719", metal: 0, rough: 0.8 },
+  "slider-purple": { color: "#5646a8", metal: 0, rough: 0.5 },
+  "slider-purple-dark": { color: "#3d3182", metal: 0, rough: 0.55 },
   // a keyboard computer's pale deck
   "deck-white": { color: "#ebe9e4", metal: 0, rough: 0.5 },
   "deck-well": { color: "#c9c7c1", metal: 0, rough: 0.6 },
