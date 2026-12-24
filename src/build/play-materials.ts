@@ -1,5 +1,5 @@
 // The plastics of controllers and of the things that go into a console, for the kit's table of materials.
-import type { MaterialSpec } from "./kit.ts";
+import type { MaterialSpec } from "./materials.ts";
 
 export const PLAY_MATERIALS = {
   "button-scarlet": { color: "#a3100c", metal: 0, rough: 0.28 },
