@@ -25,20 +25,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       top("key", 110, -55, 8, 16, { cols: 2, rows: 1, gap: 16 }),
     ],
   },
-  // Wikipedia gives 13 by 15 by 4.25 in and names no axes. The mesh uses 381 mm across the silver band, 330 mm front to back and 108 mm tall after the photograph. The silver band is not drawn. Places are not measured.
-  "atari-5200-four-port": {
-    size: [381, 330, 108],
-    body: "plastic-char",
-    corner: 6,
-    marks: [
-      top("slot", 0, -70, 130, 28),
-      top("dark", -150, -30, 40, 70),
-      top("dark", 150, -30, 40, 70),
-      top("key", 145, 80, 32, 14),
-      front("slot", 20, 28, 36, 12),
-      back("dark", 0, 32, 200, 40),
-    ],
-  },
   // One collector names 11.75 in wide, 9 in deep and 3.5 in tall. The list stays blank. The mesh uses 298 by 229 by 89 mm as that stand-in. The coloured stripe is not drawn. Places are not measured.
   "atari-7800": {
     size: [298, 229, 89],

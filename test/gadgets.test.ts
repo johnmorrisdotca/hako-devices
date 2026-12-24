@@ -11,7 +11,7 @@ import { Drawing } from "../src/draw/drawing.ts";
 import { gadgetDrawing } from "../src/draw/solid.ts";
 import { DEVICES } from "../src/index.ts";
 import { gadgetMesh, place } from "../src/build/solid.ts";
-import { GADGET_PLACES, GADGET_PLUGS, GADGET_ROWS } from "../src/gadget-rows.ts";
+import { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS, GADGET_ROWS } from "../src/gadget-rows.ts";
 
 /** The size each machine is listed with. */
 const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
@@ -126,5 +126,16 @@ test("a part that comes off and the place it goes into are both on the list, and
     assert.equal(Math.hypot(...into), 1);
     assert.equal(Math.hypot(...up), 1);
     assert.equal(into[0] * up[0] + into[1] * up[1] + into[2] * up[2], 0);
+  }
+});
+
+test("a lid that opens is a group of its machine's own solids, and its hinge has a direction and an angle", () => {
+  for (const [key, lids] of Object.entries(GADGET_LIDS)) {
+    const groups = new Set(GADGETS[key]().pieces.map((piece) => ("group" in piece ? piece.group : undefined)));
+    for (const [name, { axis, turn }] of Object.entries(lids)) {
+      assert.ok(groups.has(name), `${key} ${name}`);
+      assert.equal(Math.hypot(...axis), 1);
+      assert.ok(Math.abs(turn) > 0 && Math.abs(turn) <= 180);
+    }
   }
 });
