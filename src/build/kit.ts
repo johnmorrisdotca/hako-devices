@@ -124,6 +124,7 @@ export const MATERIALS = {
   "console-white": { color: "#b5b4b1", metal: 0, rough: 0.55 },
   "console-cream": { color: "#b9b4a6", metal: 0, rough: 0.55 },
   "console-red": { color: "#580a13", metal: 0, rough: 0.3 },
+  "lcd-dark": { color: "#2a2b29", metal: 0, rough: 0.4 },
   "lcd-pale": { color: "#66746a", metal: 0, rough: 0.35 },
   "case-grape": { color: "#40346b", metal: 0, rough: 0.45 },
   "case-silver": { color: "#7f8183", metal: 0.1, rough: 0.5 },

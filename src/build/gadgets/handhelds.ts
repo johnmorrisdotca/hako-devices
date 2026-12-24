@@ -5,7 +5,7 @@ import { crossOf } from "./consoles-early.ts";
 import { seam } from "./parts.ts";
 
 /** An outline between two corners with a radius for each: right-top, left-top, left-bottom, right-bottom. Anticlockwise. */
-function corners(x0: number, x1: number, y0: number, y1: number, r: readonly [number, number, number, number], seg = 5): Point[] {
+export function corners(x0: number, x1: number, y0: number, y1: number, r: readonly [number, number, number, number], seg = 5): Point[] {
   const middles: Point[] = [[x1 - r[0], y1 - r[0]], [x0 + r[1], y1 - r[1]], [x0 + r[2], y0 + r[2]], [x1 - r[3], y0 + r[3]]];
   return middles.flatMap(([x, y], c) =>
     Array.from({ length: seg + 1 }, (_, i): Point => {
@@ -23,15 +23,15 @@ const slab = (mat: Material, outline: readonly Point[], back: number, front: num
   });
 
 /** A cross pad and round keys, standing on the face. */
-const pad = (mat: Material, wide: number, arm: number, at: ReturnType<typeof place>, high = 1.6): Piece[] => [
+export const pad = (mat: Material, wide: number, arm: number, at: ReturnType<typeof place>, high = 1.6): Piece[] => [
   sheet("hole", crossOf(wide + 1.6, arm + 1.6), at, { weight: 0.4 }),
   pushed(mat, crossOf(wide, arm), high, 0.7, at, { weight: 0.7 }),
   sheet("hole", circle(arm * 0.28, 16), at.clone().multiply(place(0, 0, high)), { weight: 0, lift: 0.05, only: "mesh" }),
 ];
-const key = (mat: Material, r: number, at: ReturnType<typeof place>, high = 1.2): Piece[] => [sheet("hole", circle(r + 0.5, 28), at, { weight: 0, only: "mesh" }), stud(mat, r, high, 0.6, at, { weight: 0.7 }, 28)];
+export const key = (mat: Material, r: number, at: ReturnType<typeof place>, high = 1.2): Piece[] => [sheet("hole", circle(r + 0.5, 28), at, { weight: 0, only: "mesh" }), stud(mat, r, high, 0.6, at, { weight: 0.7 }, 28)];
 
 /** Holes sorted into the rows they stand in, which is how a drawing sets them. */
-const rowsOf = (points: readonly Point[]): Point[][] => [...new Set(points.map(([, y]) => y))].map((y) => points.filter((p) => p[1] === y));
+export const rowsOf = (points: readonly Point[]): Point[][] => [...new Set(points.map(([, y]) => y))].map((y) => points.filter((p) => p[1] === y));
 
 /** The hump of the back: the bay of the batteries and the cartridge, its foot wider than its top, sloping at its lower end. */
 const hump = (mat: Material, x: number, y0: number, y1: number, from: number, to: number, slope: number, r: number, more: SolidOptions = {}) => {

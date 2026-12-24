@@ -153,12 +153,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 12,
     marks: [front("panel", 0, 44, 76, 56), front("lcd", 0, 44, 61, 41), front("key", -55, 48, 18, 6), front("key", -55, 48, 6, 18), front("key", 57, 53, 11, 11, { round: true }), front("key", 46, 41, 11, 11, { round: true }), front("dark", -56, 18, 6, 2, { cols: 2, rows: 1, gap: 8 })],
   },
-  "nintendo-ds-ntr-001": {
-    size: [148.7, 28.9, 84.7],
-    body: "plastic-grey",
-    corner: 6,
-    marks: [front("lcd", 0, 42, 62, 46), front("key", -50, 44, 16, 5), front("key", -50, 44, 5, 16), front("key", 50, 44, 7, 7, { round: true, cols: 2, rows: 2, gap: 4 }), front("dark", -50, 18, 8, 2, { cols: 2, rows: 1, gap: 4 })],
-  },
   "nintendo-switch": {
     size: [238, 14, 102],
     body: "plastic-black",
