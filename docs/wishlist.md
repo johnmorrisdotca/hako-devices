@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2551 machines. 1007 distinct shapes still to build. 1217 entries are already built: the 420 devices in this package, plus the real models those meshes cover. 1544 entries have a sourced size; the other 1007 are `null` on purpose.**
+**2552 machines. 1007 distinct shapes still to build. 1218 entries are already built: the 421 devices in this package, plus the real models those meshes cover. 1545 entries have a sourced size; the other 1007 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,8 +30,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **243** | **143** | **73** |
-|  | Nintendo | 115 | 43 | 32 |
+| **2** | **Game consoles** | **244** | **143** | **74** |
+|  | Nintendo | 116 | 43 | 33 |
 |  | Sony | 27 | 19 | 24 |
 |  | Sega | 22 | 17 | 6 |
 |  | Atari | 14 | 8 | 1 |
@@ -288,7 +288,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2551** | **1007** | **1544** |
+|  | **Total** | **2552** | **1007** | **1545** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -666,7 +666,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (243 machines, 143 shapes to build)
+### Phase 2: Game consoles (244 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -832,9 +832,9 @@ Nintendo 64 (1996) *built*, Nintendo 64DD (1999).
 
 Pokémon Mini (2001).
 
-**Nintendo SNES and Super Famicom** (6 machines, 2 shapes)
+**Nintendo SNES and Super Famicom** (7 machines, 2 shapes)
 
-Super Famicom (1990) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995), Super NES (SNS-101) (1997), Super Famicom Jr. (SHVC-101) (1998).
+Super Famicom (1990) *built*, Super Famicom controller (1990) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995), Super NES (SNS-101) (1997), Super Famicom Jr. (SHVC-101) (1998).
 
 **Nintendo Switch** (3 machines, 2 shapes)
 

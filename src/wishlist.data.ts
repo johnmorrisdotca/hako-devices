@@ -82,6 +82,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "famicom-controller-1": TAG_SETS[4],
   "famicom-controller-2": TAG_SETS[4],
   "snes-controller": TAG_SETS[4],
+  "super-famicom-controller": TAG_SETS[4],
   "nintendo-64": TAG_SETS[2],
   "super-famicom": TAG_SETS[2],
   "super-nintendo-entertainment-system-sns-001": TAG_SETS[2],

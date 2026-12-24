@@ -253,6 +253,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "famicom-controller-1": ["famicom-pad-1"],
   "famicom-controller-2": ["famicom-pad-2"],
   "snes-controller": ["sns-005","super-nintendo-controller"],
+  "super-famicom-controller": ["shvc-005","sfc-controller"],
   "nintendo-64": ["n64"],
   "nintendo-64dd": ["n64dd","64dd"],
   "pokemon-mini": ["nintendo-pokemon-mini"],
