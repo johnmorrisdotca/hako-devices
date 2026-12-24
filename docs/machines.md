@@ -42,6 +42,7 @@ Each machine:
 | `mesh` | The `key` of the device that draws it: its own for a drawn device, another for a model that device covers, `null` when `planned` |
 | `revision` | Which drawing of its `mesh` this is: 1 for the first, one more each time a release redraws it. `null` when `planned`. [`revisions.json`](#revisions) lists every revision |
 | `revisedIn` | The package version that revision first shipped in. `null` when `planned` |
+| `drawnFrom` | What its `mesh` was drawn from. `traced`: at least one view follows a photograph of the device. `measured`: positions were read off photographs or the maker's drawings. `looked-at`: photographs were looked at only. `no-picture`: published sizes and a description alone. `not-recorded`: drawn before this was kept, none of them traced. `null` when `planned`. The pages are in `data/drawn-from.json` |
 | `size` | Width, depth and height in millimetres, as `[w, d, h]`, for a drawn device whose size is published. `null` otherwise |
 | `ports` | A drawn device's ports as `{ "kind", "count" }`. Empty when it has none or is not drawn |
 | `tags` | What the machine is, as lists of values by facet: `maker`, `type`, `decade`, `discontinued`, `cpuMaker`, `cpu`, `cores`, `ram`, `os`, `screen`, `ports`, `wireless`, `weight`, `colour`, `generation`, `parts`. A fact with no source is absent, never guessed. See [tags](#tags) |

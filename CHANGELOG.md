@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Every drawn machine in `machines.json` says what its shape was drawn from, in `drawnFrom`: traced over a photograph, measured, looked at, or no picture at all. / `machines.json` の描いてある機器すべてに、形を何から描いたかを示す `drawnFrom` を追加しました（写真をなぞった、写真から測った、写真を見ただけ、写真なし）。
+
 ### Changed
 
 - The demo says at the top what the page is, with a way home, and shows its credits above the footer; the embed page shows a small credit line. / デモの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。
