@@ -11,7 +11,7 @@ test("every shaped machine has a row, and its mesh is the size of the row", () =
     assert.ok(row?.size, key);
     const built = buildDevice(key);
     const listed = row.size;
-    built.size.forEach((side, i) => assert.ok(Math.abs(side - listed[i]) <= Math.max(3, listed[i] * 0.03), `${key}: mesh ${built.size.join(" x ")}, listed ${listed.join(" x ")}`));
+    for (const i of [0, 1, 2]) assert.ok(Math.abs(built.size[i] - listed[i]) <= Math.max(3, listed[i] * 0.03), `${key}: mesh ${built.size.join(" x ")}, listed ${listed.join(" x ")}`);
   }
 });
 
