@@ -39,10 +39,10 @@ export function superFamicom(): Gadget {
     ];
   };
   const vent = (x: number) => {
-    const ts = [0.34, 0.5, 0.62, 0.72, 0.8, 0.88, 0.94, 0.985];
-    return surface([x - 1.5, x + 1.5].map((u) => ts.map((t): Vec3 => [u, low(-121) + t * (lid(-121) - low(-121)) + 0.12, -121 + inAt(t) - 0.12])), 60);
+    const ts = [0.34, 0.42, 0.62, 0.8, 0.93, 0.985];
+    return surface([x - 1.5, x + 1.5].map((u) => ts.map((t): Vec3 => [u, low(-121) + t * (lid(-121) - low(-121)) + 0.15, -121 + inAt(t) - 0.2])), 60);
   };
-  const back = (x: number, y: number, out = 0) => facing.back(x, y, -118.4 - out);
+  const back = (x: number, y: number, out = 0) => facing.back(x, y, -120.8 - out);
   return {
     pieces: [
       solid("console-mist", skin([atHeight(roundRect(176, 222, 16, 4), 0), atHeight(roundRect(178, 224, 16, 4), 18)], 30), place(), { weight: 1 }),
@@ -69,12 +69,12 @@ export function superFamicom(): Gadget {
       ...socket(1),
       // the back: vents that run over the edge, and the bay with the sockets
       ...Array.from({ length: 20 }, (_, i) => solid("hole", vent((i - 9.5) * 6.7), place(), { weight: 0, group: "vents" })),
-      sheet("console-stone", roundRect(82, 13, 1, 1), back(-38, 14), { weight: 0.6 }),
-      sheet("hole", roundRect(21, 5.4, 0.6, 1), back(-12, 15), { weight: 0.5, lift: 0.12 }),
-      sheet("hole", circle(3.4, 20), back(-40, 15), { weight: 0.5, lift: 0.12 }),
-      sheet("steel", circle(1.4, 12), back(-40, 15), { weight: 0, lift: 0.2 }),
-      sheet("hole", roundRect(9, 3.4, 0.4, 1), back(-55, 15), { weight: 0.5, lift: 0.12 }),
-      sheet("hole", circle(4, 20), back(-70, 14), { weight: 0.5, lift: 0.12 }),
+      sheet("console-stone", roundRect(82, 10, 1, 1), back(-38, 19), { weight: 0.6 }),
+      sheet("hole", roundRect(21, 5.4, 0.6, 1), back(-12, 19), { weight: 0.5, lift: 0.12 }),
+      sheet("hole", circle(3.4, 20), back(-40, 19), { weight: 0.5, lift: 0.12 }),
+      sheet("steel", circle(1.4, 12), back(-40, 19), { weight: 0, lift: 0.2 }),
+      sheet("hole", roundRect(9, 3.4, 0.4, 1), back(-55, 19), { weight: 0.5, lift: 0.12 }),
+      sheet("hole", circle(4, 20), back(-70, 19), { weight: 0.5, lift: 0.12 }),
       ...[[-74, 96], [74, 96], [-74, -96], [74, -96]].map(([x, z]) => sheet("rubber", circle(7, 18), facing.bottom(x, 0, z), { only: "mesh" })),
       // the underside: the door of the expansion socket
       sheet("hole", roundRect(92, 24, 2, 2), facing.bottom(0, 0, -30), { weight: 0, only: "mesh" }),
