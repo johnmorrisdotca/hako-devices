@@ -488,7 +488,7 @@ Hako Devices は、同じサイトのために作られた 49 個のパッケー
   日本の家紋を収録したフォント。npm ではまだ公開していません。
 - [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ), [demo](https://johnmorrisdotca.github.io/michroma-jp/): a wide Latin and kana display font.
   横長の欧文・かな書体。
-- [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター), [demo](https://johnmorrisdotca.github.io/moji-editor/): an open-source glyph editor.
+- [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター): an open-source glyph editor.
   オープンソースの文字エディター。
 
 **Developer tools / 開発ツール**

@@ -23,7 +23,7 @@ export function renderIndex(): string {
   const html = readFileSync(new URL("../demo/index.html", import.meta.url), "utf8");
   return html
     .replace("<!--family:head-->", familyHead({ id, title: pageTitle(FRAME_TEXTS.en), description: FRAME_TEXTS.en.description }))
-    .replace("<!--family:header-->", familyHeader({ id, links: LINKS }).replace("</header>", `${pageHeaderHtml(FRAME_TEXTS, { meta: true })}\n</header>`))
+    .replace("<!--family:header-->", familyHeader({ id, links: LINKS }).replace("</header>", `${pageHeaderHtml(FRAME_TEXTS, { meta: true }).replace("<kazoku-page-header", '<kazoku-page-header theme="dark"')}\n</header>`))
     .replace("<!--frame:header-->", "")
     .replace(
       "<!--frame:credits-->",
@@ -33,7 +33,7 @@ export function renderIndex(): string {
           ja: "3Dモデルと線画はこのパッケージ独自のものです（MIT）。実際の機器の寸法、仕様、色の名前は、メーカーのページ、Wikipedia（CC BY-SA 4.0）などによります。",
         },
         { href: NOTICE },
-      ),
+      ).replace("<kazoku-page-credits", '<kazoku-page-credits theme="dark"'),
     )
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--family:footer-->", familyFooter({ id }))
@@ -44,7 +44,7 @@ export function renderIndex(): string {
 export function renderEmbed(): string {
   return readFileSync(new URL("../demo/embed.html", import.meta.url), "utf8").replace(
     "<!--frame:credits-->",
-    pageCreditsHtml({ en: "Drawn by Hako Devices (MIT)", ja: "描画：Hako Devices（MIT）" }, { embed: true, href: NOTICE }),
+    pageCreditsHtml({ en: "Drawn by Hako Devices (MIT)", ja: "描画：Hako Devices（MIT）" }, { embed: true, href: NOTICE }).replace("<kazoku-page-credits", '<kazoku-page-credits theme="dark"'),
   );
 }
 
