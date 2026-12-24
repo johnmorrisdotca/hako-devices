@@ -83,19 +83,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
     corner: 4,
     marks: [top("slot", 60, -10, 140, 14), front("slot", 80, 22, 40, 10), back("dark", -20, 36, 180, 14), back("slot", 120, 22, 8, 8, { cols: 4, rows: 1, gap: 6 })],
   },
-  // Sega names 280 mm wide, 212 mm deep and 70 mm tall. A round lid, a vent, a power switch and a reset button, from a photograph. Places are not measured.
-  "mega-drive-genesis-model-1": {
-    size: [280, 212, 70],
-    body: "plastic-char",
-    corner: 6,
-    marks: [
-      top("dark", 40, -16, 130, 130, { round: true }),
-      top("dark", -100, -30, 36, 40),
-      top("key", -80, 16, 8, 22),
-      top("key", -40, 28, 18, 8),
-      front("slot", 20, 20, 22, 10),
-    ],
-  },
   // Wikipedia names 210 mm wide, 113 mm high and 38 mm deep. A screen, a pad, two buttons and a start button, from a photograph. Places are not measured. No back photograph was opened.
   "game-gear": {
     size: [210, 38, 113],
