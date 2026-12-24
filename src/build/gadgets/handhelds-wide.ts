@@ -11,15 +11,15 @@ const dense = (points: readonly Point[], gap: number): Point[] =>
     const parts = Math.max(1, Math.round(Math.hypot(u - x, v - y) / gap));
     return Array.from({ length: parts }, (_, k): Point => [x + ((u - x) * k) / parts, y + ((v - y) * k) / parts]);
   });
-const ease = (t: number) => {
+export const ease = (t: number) => {
   const q = Math.min(1, Math.max(0, t));
   return q * q * (3 - 2 * q);
 };
 /** A right half, from the bottom up, made whole. */
-const both = (half: readonly Point[]): Point[] => [...half, ...half.filter(([x]) => x > 0).map(([x, y]): Point => [-x, y]).reverse()];
+export const both = (half: readonly Point[]): Point[] => [...half, ...half.filter(([x]) => x > 0).map(([x, y]): Point => [-x, y]).reverse()];
 
 /** Every corner cut once, so that a line of few points turns softly. */
-const eased = (points: readonly Point[]): Point[] =>
+export const eased = (points: readonly Point[]): Point[] =>
   points.flatMap(([x, y], i): Point[] => {
     const [u, v] = points[(i + 1) % points.length];
     return [[x * 0.75 + u * 0.25, y * 0.75 + v * 0.25], [x * 0.25 + u * 0.75, y * 0.25 + v * 0.75]];

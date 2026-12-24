@@ -38,13 +38,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("slot", 20, 20, 22, 10),
     ],
   },
-  // The manual names width 260 mm, length 230 mm and height 83 mm. A disc lid, two buttons and a front slot, from a photograph. Places are not measured. The side vents are not drawn.
-  "saturn-model-1": {
-    size: [260, 230, 83],
-    body: "plastic-char",
-    corner: 8,
-    marks: [top("dark", 0, -20, 150, 100), top("key", -70, 40, 24, 8), top("key", -30, 40, 24, 8), front("slot", 0, 24, 48, 10)],
-  },
   // A collector's measurement of a four-switch says about 13 5/8 in wide, 9 1/8 in deep and 3 1/2 in tall, rounded up. The list stays blank. The mesh uses 346 by 232 by 89 mm as that stand-in. The wood band has no wood tone, so it is a dark stripe. Places are not measured. No back photograph was opened.
   "atari-2600-four-switch": {
     size: [346, 232, 89],
