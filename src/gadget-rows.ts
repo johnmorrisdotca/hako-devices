@@ -51,6 +51,17 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["compactflash-card", "CompactFlash card", "classics", [42.8, 3.3, 36.4], {}],
   ["smartmedia-card", "SmartMedia card", "classics", [37, 0.76, 45], {}],
   ["memory-stick", "Memory Stick", "classics", [21.5, 2.8, 50], {}],
+  ["usb-flash-drive", "USB flash drive", "classics", [66.5, 20, 9], {}],
+  ["usb-flash-drive-cap", "USB flash drive cap", "classics", [19.5, 20, 9], {}],
+  ["usb-stick-swivel", "USB stick with a swivel cover", "classics", [56.7, 19, 10.6], {}],
+  ["usb-wifi-dongle", "USB Wi-Fi adapter", "classics", [81.5, 23.6, 29.5], {}],
+  ["usb-bluetooth-dongle", "USB Bluetooth adapter", "classics", [19.2, 14, 6.4], {}],
+  ["usb-mouse-receiver", "USB receiver for a wireless mouse", "classics", [18.7, 14.4, 6.1], {}],
+  ["usb-ethernet-adapter", "USB Ethernet adapter", "classics", [74, 26, 16.2], {}],
+  ["usb-c-hdmi-adapter", "USB-C to HDMI adapter", "classics", [67, 56, 13], {}],
+  ["usb-c-hub", "USB-C hub", "classics", [118.5, 42, 13], {}],
+  ["usb-card-reader", "USB memory card reader", "classics", [100, 60, 20], {}],
+  ["parallel-port-dongle", "Software key for the parallel port", "classics", [55, 55, 17], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

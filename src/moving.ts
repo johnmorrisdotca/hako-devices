@@ -4,7 +4,7 @@ import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
-export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player"];
+export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
 export const HELD_KEYS: readonly string[] = ["apple-usb-mouse"];
 
@@ -28,13 +28,17 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
   // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
   "super-famicom-controller": { length: 900, lengthFrom: null, thick: 4.4, thickFrom: null },
+  // the short cables of adapters, judged from photographs against their plugs
+  "usb-ethernet-adapter": { length: 75, lengthFrom: null, thick: 2.4, thickFrom: null },
+  "usb-c-hdmi-adapter": { length: 110, lengthFrom: null, thick: 3.6, thickFrom: null },
+  "usb-c-hub": { length: 150, lengthFrom: null, thick: 4, thickFrom: null },
 };
 
 /** The ways a label can be shown. */
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -167,6 +171,18 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "dreamcast-vmu": {
     cap: { at: [0, 68.15, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["dreamcast-vmu-cap"], own: true, sound: "plug" },
   },
+  "usb-flash-drive": {
+    cap: { at: [13.75, 4.5, 0], into: [-1, 0, 0], up: [0, 1, 0], takes: ["usb-flash-drive-cap"], own: true, sound: "plug" },
+  },
+  // cards lie in the slots with their label up
+  "usb-c-hub": {
+    "sd-card": { at: [3, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "cartridge" },
+    "microsd-card": { at: [29, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, sound: "cartridge" },
+  },
+  "usb-card-reader": {
+    "compactflash-card": { at: [-26, 11.6, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], depth: 24, sound: "cartridge" },
+    "sd-card": { at: [23.5, 11.8, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "cartridge" },
+  },
   "vinyl-single-7-inch": {
     adapter: { at: [0, 87.3, 0], into: [0, 0, -1], up: [0, 1, 0], takes: ["record-adapter-45-rpm"], sound: "plug" },
   },
@@ -198,6 +214,8 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "super-famicom": { door: { hinge: { at: [0, 60.6, -28.4], axis: [1, 0, 0] }, angle: 82, angleFrom: null, sound: "lid" } },
   "super-nintendo-entertainment-system-sns-001": { door: { hinge: { at: [0, 70.8, -19.4], axis: [-1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" } },
   "nintendo-entertainment-system-nes-001": { door: { hinge: { at: [0, 85, 69.5], axis: [-1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" } },
+  // the cover goes half way round its pin, as in photographs of such sticks
+  "usb-stick-swivel": { cover: { hinge: { at: [-13, 0, 0], axis: [0, 1, 0] }, angle: 180, angleFrom: null, sound: "lid" } },
 };
 
 const PLUGS: Readonly<Record<string, Plug>> = {
@@ -219,6 +237,10 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   // its upper end goes in as far as the label
   "playstation-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "playstation-2-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "sd-card": { at: [0, 8, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "microsd-card": { at: [0, 4, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "compactflash-card": { at: [0, 12.4, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "usb-flash-drive-cap": { at: [-9.75, 4.5, 0], into: [-1, 0, 0], up: [0, 1, 0] },
   "dreamcast-vmu-cap": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "record-adapter-45-rpm": { at: [0, 19, 0], into: [0, 0, -1], up: [0, 1, 0] },
 };

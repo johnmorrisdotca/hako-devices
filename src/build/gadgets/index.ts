@@ -25,6 +25,8 @@ import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { RECORDS } from "./records.ts";
 import { chromecast } from "./streaming.ts";
+import { USB_ADAPTERS } from "./usb-adapters.ts";
+import { USB_STICKS } from "./usb-sticks.ts";
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
@@ -73,6 +75,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...RECORDS,
   ...FLOPPIES,
   ...MEMORY_CARDS,
+  ...USB_STICKS,
+  ...USB_ADAPTERS,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */

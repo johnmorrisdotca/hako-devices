@@ -56,6 +56,9 @@ test("a cartridge in its console keeps its label", () => {
   assert.ok(!nodesOf("game-boy-advance-agb-001", { with: { cartridge: "game-boy-advance-cartridge" } }).includes("sticker"));
 });
 
+/** Hosts whose slots take most of a card, its label with it. */
+const WHOLE: readonly string[] = ["usb-c-hub", "usb-card-reader"];
+
 test("a label in its console lies in front of its cartridge's face, and nothing of it is under the edge of the slot", () => {
   const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) => place.takes.filter((key) => hasSticker(key) && GADGETS[key]({ sunk: place.depth }).sticker).map((key) => ({ host, name, place, key }))));
   assert.ok(places.length >= 12);
@@ -82,7 +85,7 @@ test("a label in its console lies in front of its cartridge's face, and nothing 
       for (let i = 0; i < p.count; i += 3 * Math.max(1, Math.floor(p.count / 36))) {
         for (const [k, corner] of [a, b, c].entries()) {
           corner.fromBufferAttribute(p, i + k).applyMatrix4(mesh.matrixWorld);
-          if (place.depth) assert.ok(corner.clone().sub(at).dot(into) < 0.01, `${say}: a piece of the label is under the slot's edge`);
+          if (place.depth && !WHOLE.includes(host)) assert.ok(corner.clone().sub(at).dot(into) < 0.01, `${say}: a piece of the label is under the slot's edge`);
         }
         const middle = a.clone().add(b).add(c).divideScalar(3);
         // a label lies on the front, or on the end that stands out of the slot
@@ -99,7 +102,7 @@ test("a label in its console lies in front of its cartridge's face, and nothing 
     }
     assert.ok(seen > 5, say);
     const { depth } = place;
-    if (!depth) continue;
+    if (!depth || WHOLE.includes(host)) continue;
     // how far each point is from the end that goes in, whichever way up the object stands on its own
     const inwards = new THREE.Vector3(...(plugOf(key) ?? place).into);
     const reach = (pieces: readonly Piece[]) => pieces.flatMap((piece) => {

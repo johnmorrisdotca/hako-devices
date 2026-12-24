@@ -447,6 +447,8 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
   };
 }
 
+const SPARE_INKS = Array.from({ length: 16 }, (_, k) => `ink-spare-${k + 1}` as Material);
+
 /** One machine's mesh from its solids. In a device built to move, what is pressed is one node, `press`, and beside it is written which of its triangles are which key and how each goes down. */
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
   const trail = gadget.pieces.some((piece) => piece.is !== "lit" && piece.trails) ? m.node("trail", [0, 0, 0]) : "body";
@@ -471,10 +473,11 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
       continue;
     }
     if (piece.is === "solid" && piece.sticker) {
-      // a material has one colour in a mesh, so a second one would repaint the first
-      if (piece.colour && (m.tints.get(piece.mat) ?? piece.colour) !== piece.colour) throw new Error(`Two colours for ${piece.mat} on one label: ${m.tints.get(piece.mat)} and ${piece.colour}.`);
-      if (piece.colour) m.tints.set(piece.mat, piece.colour);
-      m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], { node: label, frame: piece.at });
+      // a material has one colour in a mesh, so the second label in a picture takes a spare ink where the first has the same one in another colour
+      const ink = piece.colour ? [piece.mat, ...SPARE_INKS].find((mat) => (m.tints.get(mat) ?? piece.colour) === piece.colour) : piece.mat;
+      if (!ink) throw new Error(`No ink left for ${piece.mat} in ${piece.colour}.`);
+      if (piece.colour) m.tints.set(ink, piece.colour);
+      m.add(ink, piece.mesh, [0, 0, 0], [0, 0, 0], { node: label, frame: piece.at });
       continue;
     }
     if (piece.is !== "lit" && piece.trails) {

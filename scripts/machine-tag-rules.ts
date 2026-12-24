@@ -29,6 +29,8 @@ const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
   Record: ["record"],
   "Floppy disk": ["floppy-disk"],
   "Memory card": ["memory-card"],
+  "USB stick": ["usb-stick"],
+  "USB adapter": ["usb-adapter"],
   "Microcontroller board": ["microcontroller-board"],
   "Mini PC": ["mini-pc"],
   Mouse: ["peripheral"],
