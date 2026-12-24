@@ -2,23 +2,6 @@
 import { front, top, type MachineSpec } from "./spec.ts";
 
 export const EARLY: Readonly<Record<string, MachineSpec>> = {
-  "game-boy-dmg-01": {
-    size: [90, 32, 148],
-    body: "plastic-grey",
-    corner: 6,
-    marks: [
-      front("panel", 0, 106, 76, 62),
-      front("lcd", 0, 108, 47, 43),
-      front("light", -31, 110, 3, 3, { round: true }),
-      front("key", -22, 54, 24, 8),
-      front("key", -22, 54, 8, 24),
-      front("key", 30, 62, 11, 11, { round: true }),
-      front("key", 13, 54, 11, 11, { round: true }),
-      front("dark", -9, 28, 12, 3),
-      front("dark", 9, 28, 12, 3),
-      front("dark", 29, 15, 2.4, 16, { cols: 6, rows: 1, gap: 2.2 }),
-    ],
-  },
   "nokia-3310": {
     size: [48, 22, 113],
     body: "plastic-char",
@@ -166,12 +149,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
   },
   "airpods-max": { size: [168.6, 83.4, 187.3], body: "alu", corner: 16, marks: [], shape: "headphones" },
   "apple-vision-pro": { size: [190, 120, 110], body: "alu", corner: 26, marks: [], shape: "headset" },
-  "nintendo-64": {
-    size: [260, 190, 73],
-    body: "plastic-char",
-    corner: 18,
-    marks: [top("panel", 0, -30, 110, 34), top("slot", 0, -30, 84, 8), front("dark", 0, 22, 24, 14, { cols: 4, rows: 1, gap: 14 }), top("key", -96, 52, 16, 9), top("key", 96, 52, 16, 9)],
-  },
   "game-boy-advance-agb-001": {
     size: [144.5, 24.5, 82],
     body: "plastic-grey",

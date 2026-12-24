@@ -6,8 +6,17 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The Commodore 64 (1982) is drawn: its rounded case with the grooved slope at the back, 66 sculpted keys in their wells, and the sockets on its right side and back. / コモドール64（1982年）を描きました。後ろに溝のある丸い本体、くぼみに並ぶ66個のキー、右側と後ろの端子があります。
+- Machines can be described with a curved side outline, corners with their own radius, tall key caps on a sloping deck and outline marks, or as a body drawn from above with a height at every place (`src/build/shaped/`). / 曲線の横顔、角ごとの丸み、傾いた面に立つ背の高いキー、輪郭だけの印で、または上から見た輪郭と場所ごとの高さで、機器を記述できます（`src/build/shaped/`）。
+- Every drawn machine in `machines.json` says what its shape was drawn from, in `drawnFrom`: traced over a photograph, measured, looked at, or no picture at all. / `machines.json` の描いてある機器すべてに、形を何から描いたかを示す `drawnFrom` を追加しました（写真をなぞった、写真から測った、写真を見ただけ、写真なし）。
+
 ### Changed
 
+- The Game Boy (DMG-01) is drawn again from photographs: light grey, with its one large round corner, the window and screen, raised buttons and cross pad, the leaning speaker slots, the cartridge bay and battery door on the back, and the wheels and sockets on its sides. / ゲームボーイ（DMG-01）を写真から描き直しました。明るい灰色の本体、一つだけ大きく丸い角、窓と画面、出っ張ったボタンと十字キー、斜めのスピーカーの穴、後ろのカートリッジ入れと電池のふた、横のダイヤルと端子があります。
+- The Nintendo 64 is drawn again from photographs: charcoal, with its two front feet, the wavy front with four sockets, the raised middle with the slot and its pale flap, the half-round grille, and the two keys and the small door on the deck. / NINTENDO64を写真から描き直しました。濃い灰色の本体、前の二つの足、四つの端子が並ぶ波形の前面、差し込み口と明るいふたのある高い中央、半円形の通気口、上面の二つのボタンと小さなふたがあります。
+- The Super Nintendo Entertainment System (SNS-001) is drawn again from photographs, at 200 by 242 by 72 mm in place of a stand-in size: the low front with its two raised decks and purple slides, the grey eject panel between them, the rounded ridge across the middle with the cartridge door on it, the flat back, the ribbed bottom edge, the two controller sockets, and the vents and sockets on the back. / スーパーニンテンドーエンターテインメントシステム（SNS-001）を写真から描き直しました。仮の大きさをやめて200×242×72 mmにしました。低い前側と二つの高い台、紫のスライドスイッチ、その間の灰色の取り出しパネル、真ん中を横切る丸い山とその上のカートリッジのふた、平らな後ろ側、ぎざぎざの下のふち、コントローラーの端子二つ、後ろの通気口と端子があります。
 - The demo says at the top what the page is, with a way home, and shows its credits above the footer; the embed page shows a small credit line. / デモの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。
 
 ## [1.10.1] - 2026-12-23

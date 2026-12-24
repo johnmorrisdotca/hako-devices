@@ -26,6 +26,23 @@ const n = (v: number) => (Math.round(v * 10) / 10).toString();
 type Point = [number, number];
 const path = (pts: Point[]) => `M${pts.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}Z`;
 
+/** A closed shape as short as it can be written: the first point, then each step from the one before, a tenth of a pixel fine. */
+function tight(pts: Point[]): string {
+  let x = Math.round(pts[0][0] * 10);
+  let y = Math.round(pts[0][1] * 10);
+  let d = `M${x / 10} ${y / 10}l`;
+  for (let i = 1; i < pts.length; i++) {
+    const nx = Math.round(pts[i][0] * 10);
+    const ny = Math.round(pts[i][1] * 10);
+    const dx = `${(nx - x) / 10}`.replace(/^(-?)0\./, "$1.");
+    const dy = `${(ny - y) / 10}`.replace(/^(-?)0\./, "$1.");
+    d += `${i > 1 && !dx.startsWith("-") ? " " : ""}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
+    x = nx;
+    y = ny;
+  }
+  return `${d}z`;
+}
+
 /** The convex hull of points on the picture (Andrew's monotone chain). */
 function hull(points: Point[]): Point[] {
   const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -257,6 +274,23 @@ export class Drawing {
       [fills.side ?? "#0b111c", [-1, 0, 0], [pt(x0, y0, z0), pt(x0, y1, z0), pt(x0, y1, z1), pt(x0, y0, z1)]],
     ];
     for (const [fill, normal, points] of faces) this.flat(points, way(...normal), { fill, stroke, sw }, layer);
+    return this;
+  }
+
+  /** Many flat shapes as one path, which costs far fewer bytes than one path each: a keyboard's key tops. `hulled` draws each group of points as its outline on the picture instead, for a small solid such as a key. */
+  shapes(groups: Vec3[][], style: ShapeStyle, layer = 1, hulled = false): this {
+    if (groups.length === 0) return this;
+    const all = groups.flat();
+    const centre = all.reduce((s, p) => s.map((v, i) => v + p[i] / all.length) as Vec3, [0, 0, 0] as Vec3);
+    const far = (group: Vec3[]) => Math.max(...group.map((p) => this.depth(p)));
+    const d = [...groups]
+      .sort((a, b) => far(b) - far(a))
+      .map((group) => {
+        const pts = group.map((p) => this.at(p));
+        return tight(hulled ? hull(pts) : pts);
+      })
+      .join("");
+    this.push(layer, centre, `<path d="${d}" ${attrs(style)}/>`);
     return this;
   }
 

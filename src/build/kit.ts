@@ -51,6 +51,26 @@ export const MATERIALS = {
   "usb-amber": { color: "#d9a21f", metal: 0, rough: 0.42 },
   "lid-red": { color: "#9d2428", metal: 0, rough: 0.4 },
   key: { color: "#131417", metal: 0, rough: 0.55 },
+  // the caps of the early home computers, and the shade of a groove in a beige case
+  "key-brown": { color: "#241f1b", metal: 0, rough: 0.55 },
+  "key-tan": { color: "#575042", metal: 0, rough: 0.55 },
+  "beige-shade": { color: "#5c543f", metal: 0, rough: 0.7 },
+  "plastic-tan": { color: "#8f8466", metal: 0, rough: 0.6 },
+  // a light grey handheld: its case, the shade of its grooves, the window over its screen, the screen, and its buttons
+  "plastic-light-grey": { color: "#8d8a86", metal: 0, rough: 0.6 },
+  "grey-shade": { color: "#5c5a57", metal: 0, rough: 0.7 },
+  "lens-grey": { color: "#4a4954", metal: 0, rough: 0.3 },
+  "lcd-olive": { color: "#5f6a1c", metal: 0, rough: 0.3 },
+  "button-magenta": { color: "#8e1648", metal: 0, rough: 0.35 },
+  "stripe-blue": { color: "#232a7a", metal: 0, rough: 0.5 },
+  "rubber-grey": { color: "#444348", metal: 0, rough: 0.85 },
+  // a charcoal console and the shade of its hollows
+  "plastic-charcoal": { color: "#2b2b2d", metal: 0, rough: 0.72 },
+  "charcoal-shade": { color: "#171719", metal: 0, rough: 0.8 },
+  "slider-purple": { color: "#4a2e7b", metal: 0, rough: 0.5 },
+  "slider-purple-dark": { color: "#3a2463", metal: 0, rough: 0.55 },
+  "slider-purple-light": { color: "#5f3e96", metal: 0, rough: 0.5 },
+  "plastic-mid-grey": { color: "#767471", metal: 0, rough: 0.62 },
   // a keyboard computer's pale deck
   "deck-white": { color: "#ebe9e4", metal: 0, rough: 0.5 },
   "deck-well": { color: "#c9c7c1", metal: 0, rough: 0.6 },

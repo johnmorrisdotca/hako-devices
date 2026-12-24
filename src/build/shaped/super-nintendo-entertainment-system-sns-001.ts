@@ -1,0 +1,96 @@
+// The Super Nintendo Entertainment System of 1991, the North American case (SNS-001): about 200 by 242 by 72 mm (wiki.retrotechcollection.com, "Super Famicom"). Its side outline and the places
+// of its parts were measured on public-domain photographs (Wikimedia Commons, Nintendo-Super-NES-Console-FL, -FR, -BL and -BR, by Evan-Amos) against that size. No name and no word on any side.
+import * as THREE from "three";
+import { type DeskSpec, onFace, type Piece } from "../desk.ts";
+import { filleted } from "../forms.ts";
+
+const W = 200;
+const FRONT = 121;
+const BACK = -121;
+/** The ribbed skirt the case stands on, the low deck at the front, the two raised decks that run back over it, and the flat back third. */
+const SKIRT = 10;
+const DECK = 50;
+const RAIL = 55;
+const REAR = 68;
+/** The ridge across the middle: it starts at a short step up from the deck, arches to the top of the machine and ends in a small step down to the back. */
+const RIDGE = { front: 6, peak: -22, back: -62, top: 72, start: 62, end: 70 };
+const arch = (z: number) => RIDGE.top - (z > RIDGE.peak ? (RIDGE.top - RIDGE.start) * ((z - RIDGE.peak) / (RIDGE.front - RIDGE.peak)) ** 2 : (RIDGE.top - RIDGE.end) * ((z - RIDGE.peak) / (RIDGE.back - RIDGE.peak)) ** 2);
+const over = Array.from({ length: 11 }, (_, k): [number, number] => {
+  const z = RIDGE.front + ((RIDGE.back - RIDGE.front) * k) / 10;
+  return [z, arch(z)];
+});
+
+/** The case from the side. */
+const body: [number, number][] = [...filleted([[BACK, SKIRT], [FRONT, SKIRT], [FRONT, DECK, 4], [12, DECK, 2]], 4).slice(0, -1), ...over, ...filleted([[RIDGE.back, RIDGE.end], [RIDGE.back, REAR], [BACK, REAR, 6], [BACK, SKIRT]], 4).slice(1, -1)];
+const rail = filleted(
+  [
+    [FRONT + 3, SKIRT + 1],
+    [FRONT + 3, RAIL, 4],
+    [9, RAIL],
+    [9, SKIRT + 1],
+  ],
+  4,
+);
+/** A thin line over the ridge: one side of the door a cartridge goes through. */
+const seam: [number, number][] = [...over.map(([z, y]): [number, number] => [z, y + 0.15]), [RIDGE.back, RIDGE.end - 1], [RIDGE.front, RIDGE.start - 1]];
+/** The frame of a line lying across the ridge at `z`. */
+const onRidge = (z: number) => {
+  const dz = 0.5;
+  return onFace("top", 0, new THREE.Matrix4().makeTranslation(0, arch(z), z).multiply(new THREE.Matrix4().makeRotationX(Math.atan((arch(z - dz) - arch(z + dz)) / (2 * dz)))));
+};
+
+const deck = onFace("top", DECK);
+const front = onFace("front", FRONT);
+const nose = onFace("front", FRONT + 3);
+const back = onFace("back", BACK);
+/** The gaps between the small ribs of the bottom edge. */
+const ribs = (face: "front" | "back" | "left" | "right", at: number, cols: number): Piece => onFace(face, at).mark("dark", 0, 4.8, 4.2, 9, { cols, gap: 9.8, mat: "plastic-mid-grey" });
+
+/** One raised deck: the purple slide against the step, with its lip in front and the dish a thumb sits in, and at the front the socket a controller plugs into, under the seam. */
+const side = (x: number): Piece[] => [
+  { is: "side", mat: "plastic-light-grey", points: rail, x, w: 53, edge: 2.5, round: 3, smooth: true, fine: true },
+  { is: "block", mat: "slider-purple", x, z: 22.5, w: 53, d: 21, r: 2, y0: RAIL - 0.5, y1: RAIL + 4.4, fine: true },
+  { is: "block", mat: "slider-purple-light", x, z: 32, w: 53, d: 3, r: 1, y0: RAIL, y1: RAIL + 5.4, fine: true },
+  onFace("top", RAIL + 4.4).mark("dark", x, 20.5, 41, 9, { r: 4.5, mat: "slider-purple-dark" }),
+  nose.mark("dark", x, 32, 52, 0.6, { mat: "grey-shade" }),
+  nose.mark("shell", x, 22, 44, 14, { r: 7, mat: "plastic-mid-grey" }),
+  nose.mark("slot", x - 7, 22, 19, 6, { r: 1.2, over: 1 }),
+  nose.mark("slot", x + 11.5, 22, 12, 6, { r: 3, over: 1 }),
+];
+
+export const SUPER_NINTENDO_SNS_001: DeskSpec = {
+  pieces: [
+    // the skirt, ribbed all the way round
+    { is: "block", mat: "plastic-light-grey", x: 0, z: 0, w: W - 6, d: FRONT - BACK - 6, r: 5, y0: 0, y1: SKIRT + 1 },
+    ribs("right", W / 2 - 3, 17),
+    ribs("left", -W / 2 + 3, 17),
+    ribs("front", FRONT - 3, 13),
+    ribs("back", BACK + 3, 13),
+    { is: "side", mat: "plastic-light-grey", points: body, w: W, edge: 5, round: 3, smooth: true },
+    ...side(-42.5),
+    ...side(42.5),
+    // between the raised decks: the grey eject panel, flush with the deck, from the step forward
+    deck.mark("panel", 0, 38, 31, 52, { mat: "plastic-mid-grey" }),
+    // the front of the case itself: the seam, and the lamp at the left
+    front.mark("dark", -84.5, 32, 29, 0.6, { mat: "grey-shade" }),
+    front.mark("dark", 0, 32, 30, 0.6, { mat: "grey-shade" }),
+    front.mark("dark", 84.5, 32, 29, 0.6, { mat: "grey-shade" }),
+    front.mark("light", -86, 39, 2.6, 2.6, { mat: "led-red" }),
+    onFace("right", W / 2).mark("dark", 0, 32, FRONT - BACK - 12, 0.6, { mat: "grey-shade" }),
+    onFace("left", -W / 2).mark("dark", 0, 32, FRONT - BACK - 12, 0.6, { mat: "grey-shade" }),
+    // the door on the ridge, curved with it: its two sides, the line across its front, and the slot a cartridge stands in
+    { is: "side", mat: "grey-shade", points: seam, x: -68, w: 0.6, smooth: true, fine: true },
+    { is: "side", mat: "grey-shade", points: seam, x: 68, w: 0.6, smooth: true, fine: true },
+    onRidge(-2).mark("dark", 0, 0, 136, 0.6, { mat: "grey-shade" }),
+    onRidge(-30).mark("slot", 0, 0, 122, 1.4),
+    // the back, as seen from behind: the row of vents, and the bay with the picture socket, the aerial socket, its channel switch and power
+    back.mark("slot", 0, 47, 3, 20, { cols: 15, gap: 5.5 }),
+    back.mark("dark", -52, 32, 90, 0.6, { mat: "grey-shade" }),
+    back.mark("panel", 47, 21.5, 100, 20, { r: 1.5, mat: "grey-shade" }),
+    back.mark("slot", 14, 22, 26, 9, { r: 1.5 }),
+    back.round("metal", 42, 20, 8),
+    back.round("slot", 42, 20, 3.6, { over: 1 }),
+    back.mark("slot", 56, 19, 6, 3),
+    back.round("slot", 80, 19, 8),
+  ],
+};

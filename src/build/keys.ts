@@ -1,5 +1,7 @@
 // One key builder. A layout is data: rows of unit widths, a gap, and an optional smile, in the spirit of a keyboard-layout file. The cap shape is built once per profile and scaled onto each key. No letters.
+// A keypad's caps are a millimetre high (placeKeys). A keyboard's stand tall, taper to their tops and lean row by row (placeCaps).
 import * as THREE from "three";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { type Box, box, type Material } from "./kit.ts";
 
 export type CapProfile = "flat" | "domed" | "dished" | "sculpted";
@@ -20,6 +22,25 @@ export interface KeyRow {
   smile?: number;
   profile?: CapProfile;
   stuff?: CapStuff;
+  /** How far the whole row sits to the right of the middle, in millimetres. */
+  x?: number;
+  /** A tall cap's top leans this many degrees towards the front of the keyboard, so the rows are sculpted. */
+  lean?: number;
+  /** How much taller this row's tall caps stand. */
+  rise?: number;
+  /** A tall cap's own material. */
+  material?: Material;
+}
+
+/** A tall keyboard cap: its height, and how far its top sits inside its foot at the sides, at the front (the layout's lower edge) and at the back. */
+export interface CapShape {
+  height: number;
+  inset: readonly [number, number, number];
+  /** The foot's corner radius. */
+  round?: number;
+  /** How deep the middle of the top is dished. */
+  dish?: number;
+  material: Material;
 }
 
 export interface KeyLayout {
@@ -36,6 +57,9 @@ export interface PlacedKey {
   h: number;
   profile: CapProfile;
   stuff: CapStuff;
+  lean?: number;
+  rise?: number;
+  material?: Material;
 }
 
 const PROFILES: readonly CapProfile[] = ["flat", "domed", "dished", "sculpted"];
@@ -113,7 +137,8 @@ export function parseLayout(raw: unknown): KeyLayout {
     if (!Array.isArray(item.keys) || item.keys.length === 0 || item.keys.some((key) => typeof key !== "number" || key <= 0)) throw new Error(`row ${index} needs widths`);
     if (item.profile !== undefined && !isProfile(item.profile)) throw new Error(`row ${index} has a bad profile`);
     if (item.stuff !== undefined && !isStuff(item.stuff)) throw new Error(`row ${index} has a bad material`);
-    return { y: item.y, h: item.h, gap: item.gap, keys: item.keys, smile: item.smile, profile: item.profile, stuff: item.stuff };
+    const tall = { ...(typeof item.x === "number" ? { x: item.x } : {}), ...(typeof item.lean === "number" ? { lean: item.lean } : {}), ...(typeof item.rise === "number" ? { rise: item.rise } : {}), ...(typeof item.material === "string" ? { material: item.material } : {}) };
+    return { y: item.y, h: item.h, gap: item.gap, keys: item.keys, smile: item.smile, profile: item.profile, stuff: item.stuff, ...tall };
   });
   return { u: body.u, rows, frets: Array.isArray(body.frets) ? (body.frets as KeyFret[]) : undefined };
 }
@@ -125,11 +150,12 @@ export function keyPlacements(layout: KeyLayout): PlacedKey[] {
     const widths = row.keys.map((key) => key * layout.u);
     const span = widths.reduce((sum, width) => sum + width, 0) + row.gap * (widths.length - 1);
     let x = -span / 2;
+    const tall = { ...(row.lean !== undefined ? { lean: row.lean } : {}), ...(row.rise !== undefined ? { rise: row.rise } : {}), ...(row.material !== undefined ? { material: row.material } : {}) };
     for (const width of widths) {
       const center = x + width / 2;
       const along = span > 0 ? center / (span / 2) : 0;
       const smile = (row.smile ?? 0) * (1 - Math.min(1, along * along));
-      placed.push({ x: center, y: row.y - smile, w: width, h: row.h, profile: row.profile ?? "domed", stuff: row.stuff ?? "plastic" });
+      placed.push({ x: center + (row.x ?? 0), y: row.y - smile, w: width, h: row.h, profile: row.profile ?? "domed", stuff: row.stuff ?? "plastic", ...tall });
       x += width + row.gap;
     }
   }
@@ -162,4 +188,76 @@ export function placeKeys(target: Box, layout: KeyLayout, z: number): void {
     target.add(STUFF[key.stuff], unitCap(key.profile), [key.x, key.y, z], [0, 0, 0], { scale: [key.w, key.h, 1.6] });
   }
   for (const fret of layout.frets ?? []) target.add("alu", box(fret.w, fret.h, 0.3), [0, fret.y, z + 0.15]);
+}
+
+/** The four corners of a tall cap's top, from its front left round to its back left, around the key's own middle: the mesh and the drawing both read it. */
+export function capTop(key: PlacedKey, shape: CapShape): [number, number, number][] {
+  const [side, front, back] = shape.inset;
+  const height = shape.height + (key.rise ?? 0);
+  const slope = Math.tan(((key.lean ?? 0) * Math.PI) / 180);
+  const x = key.w / 2 - side;
+  const y0 = -key.h / 2 + front;
+  const y1 = key.h / 2 - back;
+  const middle = (y0 + y1) / 2;
+  const z = (y: number) => height + slope * (y - middle);
+  return [[-x, y0, z(y0)], [x, y0, z(y0)], [x, y1, z(y1)], [-x, y1, z(y1)]];
+}
+
+const tallCaps = new Map<string, THREE.BufferGeometry>();
+
+/** A rounded rectangle from (x0, y0) to (x1, y1), `seg` steps a corner, at a height that follows the lean. */
+function capRing(x0: number, y0: number, x1: number, y1: number, r: number, seg: number, z: (y: number) => number): [number, number, number][] {
+  const radius = Math.max(0.01, Math.min(r, (x1 - x0) / 2 - 0.01, (y1 - y0) / 2 - 0.01));
+  const pts: [number, number, number][] = [];
+  for (const [cx, cy, a0] of [[x1 - radius, y1 - radius, 0], [x0 + radius, y1 - radius, 90], [x0 + radius, y0 + radius, 180], [x1 - radius, y0 + radius, 270]])
+    for (let k = 0; k <= seg; k++) {
+      const a = ((a0 + (90 * k) / seg) * Math.PI) / 180;
+      const y = cy + radius * Math.sin(a);
+      pts.push([cx + radius * Math.cos(a), y, z(y)]);
+    }
+  return pts;
+}
+
+/** One tall cap standing on z = 0 and facing +Z: a foot, a shoulder a little under the top, and the top, dished when the shape says so. */
+function tallCap(key: PlacedKey, shape: CapShape): THREE.BufferGeometry {
+  const id = [key.w, key.h, key.lean ?? 0, key.rise ?? 0, shape.height, ...shape.inset, shape.round ?? 1.2, shape.dish ?? 0].join(",");
+  const kept = tallCaps.get(id);
+  if (kept) return kept;
+  const top = capTop(key, shape);
+  const r = shape.round ?? 1.2;
+  const seg = 2;
+  const edge = Math.min(0.7, shape.height / 4);
+  const slope = Math.tan(((key.lean ?? 0) * Math.PI) / 180);
+  const middle = (top[0][1] + top[2][1]) / 2;
+  const height = top[0][2] - slope * (top[0][1] - middle);
+  const lid = (drop: number) => (y: number) => height - drop + slope * (y - middle);
+  const rings = [
+    capRing(-key.w / 2, -key.h / 2, key.w / 2, key.h / 2, r, seg, () => 0),
+    capRing(top[0][0] - edge, top[0][1] - edge, top[1][0] + edge, top[2][1] + edge, r, seg, lid(edge)),
+    capRing(top[0][0], top[0][1], top[1][0], top[2][1], Math.max(0.3, r - edge * 0.5), seg, lid(0)),
+  ];
+  const n = rings[0].length;
+  const pos: number[] = [];
+  for (let i = 0; i + 1 < rings.length; i++)
+    for (let k = 0; k < n; k++) {
+      const a = rings[i][k];
+      const b = rings[i][(k + 1) % n];
+      const c = rings[i + 1][(k + 1) % n];
+      const d = rings[i + 1][k];
+      pos.push(...a, ...b, ...c, ...a, ...c, ...d);
+    }
+  const last = rings[rings.length - 1];
+  // a long bar has no dish
+  const centre = [0, middle, height - (key.w > key.h * 2.6 ? 0 : (shape.dish ?? 0))];
+  for (let k = 0; k < n; k++) pos.push(...centre, ...last[k], ...last[(k + 1) % n]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  const made = toCreasedNormals(g, (40 * Math.PI) / 180);
+  tallCaps.set(id, made);
+  return made;
+}
+
+/** Puts a keyboard's tall caps on the plane the caller's frame gives: x across, y towards the back row, the caps rising along +Z. */
+export function placeCaps(target: Box, layout: KeyLayout, shape: CapShape): void {
+  for (const key of keyPlacements(layout)) target.add(key.material ?? shape.material, tallCap(key, shape), [key.x, key.y, 0]);
 }

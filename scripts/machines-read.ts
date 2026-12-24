@@ -6,6 +6,7 @@ import { meshOf } from "../src/status.ts";
 import { aliasesOf } from "../src/find.ts";
 import type { MachineTagId } from "../src/machine-tags.ts";
 import { coloursOf, type MachineColour } from "../src/colours.ts";
+import { type DrawnFrom, readDrawnFrom } from "./drawn-from.ts";
 import { currentOf, readLedger } from "./revisions.ts";
 
 export interface Machine {
@@ -21,6 +22,8 @@ export interface Machine {
   revision: number | null;
   /** The package version that revision first shipped in. `null` when `planned`. */
   revisedIn: string | null;
+  /** What its mesh was drawn from: `traced` over a photograph, `measured`, `looked-at`, `no-picture`, or `not-recorded` for one drawn before this was kept. `null` when `planned`. */
+  drawnFrom: DrawnFrom | null;
   size: readonly [number, number, number] | null;
   ports: readonly { kind: string; count: number }[];
   tags: Partial<Record<FacetId, readonly string[]>>;
@@ -42,6 +45,7 @@ export interface MachineList {
 export function machineList(rows: readonly { key: string; family: string }[], pkg: { name: string; version: string }): MachineList {
   const familyOf = new Map(rows.map((row) => [row.key, row.family]));
   const ledger = readLedger();
+  const drawn = readDrawnFrom();
   const machines = catalogue().map((entry): Machine => {
     const family = "shelf" in entry ? entry.family : familyOf.get(entry.key);
     if (family === undefined) throw new Error(`${entry.key} is a built device and is not in data/wishlist.json`);
@@ -59,6 +63,7 @@ export function machineList(rows: readonly { key: string; family: string }[], pk
       mesh,
       revision: mesh === null ? null : currentOf(ledger[mesh]).revision,
       revisedIn: mesh === null ? null : currentOf(ledger[mesh]).revisedIn,
+      drawnFrom: mesh === null ? null : (drawn[mesh]?.method ?? "not-recorded"),
       size: device?.size ?? null,
       ports: device?.ports.map(({ kind, count }) => ({ kind, count })) ?? [],
       tags: Object.fromEntries(FACETS.filter(({ id }) => tags[id]?.length).map(({ id }) => [id, tags[id]])),

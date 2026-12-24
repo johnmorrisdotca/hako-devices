@@ -27,7 +27,7 @@ A reader who owned the machine would recognise it, from the front and from behin
 | Source | Use it for |
 |---|---|
 | Sizes, dates and specifications | Plain facts, with the page named |
-| Photographs and the maker's technical drawings | Looking at, to see where parts sit and to measure them. Nothing traced and no picture shipped |
+| Photographs and the maker's technical drawings | Looking at, measuring, and following the device's own outline and parts. Say which in `data/drawn-from.json`, with the page of each photograph. No picture, or part of one, is shipped or turned into a drawing by a program |
 | Someone else's 3D model, icon or texture | Not in this package. Everything here is drawn by its own code |
 
 Be careful with other sites' files even for reference. "Creative Commons" comes in kinds with very different terms: read the licence, not just the badge. Check for a separate notice restricting the file, such as Sketchfab's NoAI tag. A repository with no licence means all rights reserved. Some uploads are copies of another person's work under a new name.
@@ -39,6 +39,17 @@ These helpers are in `src/build/kit.ts`. Run `pnpm machines` after a machine sta
 - `lathe(profile, segments)` revolves pairs of `[radius, height]` round the upright axis. A domed key, a round earpiece, an antenna or a nav ring. Turn it if the dome should face the front.
 - `plate(width, height, depth, edge, rise)` is a plate facing the front. `edge` drops the rim. `rise` domes the middle.
 - `brushed-silver` is silver with a fine brush. The .glb only says `brush: line` on the material; the viewer makes the normal map in code as a DataTexture, so the .glb holds no picture and a strict page loads nothing from a blob. `matte-plastic` is a flat plastic. `screen-glass` is a dark glossy glass. A machine that does not use `brushed-silver` is written exactly as before.
+
+A machine whose side view is a curve is a description in `src/build/shaped/`, one file to a machine, made of the desk pieces of `src/build/desk.ts`:
+
+- `filleted(corners, steps)` in `src/build/forms.ts` turns a short list of corners, each with its own radius, into an outline. Give it the side view as `[front-to-back, height, radius]`.
+- A `side` piece with `smooth: true` sweeps that outline across the width and rounds both ends by `edge` (`sweptSide` in `src/build/shell.ts`). `sharp` is the height below which the ends stay square, for a case that meets its tray at a seam. The drawing shows the same curve: one fill for each run of faces, a line at each sharp bend.
+- A `keys` piece stands tall sculpted caps on any face (`placeCaps` in `src/build/keys.ts`). The layout is data: rows of key widths in key units, each row with its own start, lean and colour. The cap is data too: height, how far the top is in from each side, the dish. Never a grid of flat squares.
+- A mark with `line` is an outline only: a step or a seam moulded into a face.
+- `onFace(face, at, frame)` puts marks on a sloping face; give it the slope's frame.
+- `onFront(x, y, z, turn)` is the frame of a part lying on an upright front face, a round key or a leaning slot.
+- A `side` piece's `ends` gives its left and right end their own rounding, for a case with one large corner. `fine: true` draws a small part that sits on a body with the thin line, so the thick drawing does not fill up.
+- A `relief` piece is a body drawn from above: its outline as `[x, z]` points, all in sight of its middle, and a function giving its height at every place, so the whole top is one surface (`reliefLoops` and `reliefGeometry` in `src/build/shell.ts`). The last `round` of the way to the rim rolls down to an upright wall. `onRelief(top, x, z)` is the frame of a part lying on that surface.
 
 ## The steps
 
@@ -82,7 +93,7 @@ Then build:
 ```text
 Build a product line in the hako-devices library. Read AGENTS.md, CONTRIBUTING.md, NOTICE.md and docs/building-machines.md first, and follow the last one's steps and rules exactly.
 Line: <the product line>. Research: <the file, if there is one; check at least 15 of its facts against their sources before trusting it>.
-Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model: nothing traced, no logos, no third-party models. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
+Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model, or follow the device's outline on them, and record which in data/drawn-from.json: no photograph shipped, no logos, no third-party models. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
 ```
 
 ## Not sure where to start?
