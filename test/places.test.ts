@@ -8,6 +8,7 @@ import { guestsOf, seated } from "../src/build/placing.ts";
 import { wireLength } from "../src/build/wire.ts";
 import { paintOrder } from "../src/draw/solid.ts";
 import { stateFrom } from "../src/element/attributes.ts";
+import { movesBetween } from "../src/element/moves.ts";
 import { GADGET_PLACES } from "../src/gadget-rows.ts";
 import { deviceByKey } from "../src/index.ts";
 import { HOSTS, placesOf, plugOf, stateOf, WIRES } from "../src/moving.ts";
@@ -140,12 +141,14 @@ test("pieces that stand behind each other in a ring are painted before the piece
 test("an object in a place takes no part away from the drawing of its host", () => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
-  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d", "#232f44"] };
+  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d"] };
   for (const host of HOSTS)
     for (const [name, place] of Object.entries(placesOf(host)))
       for (const object of place.takes) {
+        // what is the device's own there gives way
+        const alone = buildDevice(host, { wire: "none", ...(place.own ? { with: { [name]: "none" } } : {}) });
         const now = fills(buildDevice(host, { with: { [name]: object }, wire: "none", ...(place.under ? { open: 1 } : {}) }).svg());
-        assert.deepEqual([...fills(buildDevice(host).svg())].filter((fill) => !now.has(fill)), hidden[`${host} ${name}`] ?? [], `${host} ${name}`);
+        assert.deepEqual([...fills(alone.svg())].filter((fill) => !now.has(fill)), hidden[`${host} ${name}`] ?? [], `${host} ${name}`);
       }
 });
 
@@ -153,4 +156,33 @@ test("what is on a device's back is painted first, and the device over it", () =
   const [alone, full] = [buildDevice("game-boy-dmg-01"), buildDevice("game-boy-dmg-01", { with: { cartridge: "game-boy-cartridge" } })].map((each) => each.svg());
   assert.ok(full.length > alone.length);
   assert.equal(full.slice(-300), alone.slice(-300));
+});
+
+test("the Famicom's own controllers give way to what is named for their places", () => {
+  const FAMICOM = "family-computer-famicom";
+  const [own, none, other] = [undefined, "none", "famicom-controller-1"].map((what) => buildDevice(FAMICOM, what ? { with: { "controller-1": what } } : undefined));
+  const left = ({ model }: typeof own) => new THREE.Box3().setFromObject(new THREE.Group().add(...[...model.nodes.values()].flatMap(({ parts }) => [...(parts.get("plate-gold") ?? [])].map((geometry) => new THREE.Mesh(geometry))))).min.x;
+  assert.ok(left(own) < -75 && left(none) > -70, "the gold plate at the left goes with the controller");
+  assert.ok(none.glb().triangles < own.glb().triangles && none.svg().length < own.svg().length);
+  // the object stands where the console's own stood, and there is one of them
+  for (const i of [0, 1, 2]) assert.ok(Math.abs(other.size[i] - own.size[i]) < 1.5, `${other.size} ${own.size}`);
+  const count = (built: typeof own) => built.svg().length;
+  assert.ok(count(other) > count(none));
+  assert.deepEqual(movesBetween(FAMICOM, undefined, { with: { "controller-1": "none" } }), [{ kind: "out", name: "controller-1", sound: "plug" }]);
+  assert.deepEqual(movesBetween(FAMICOM, { with: { "controller-1": "none" } }, undefined), [{ kind: "in", name: "controller-1", sound: "plug" }]);
+  assert.deepEqual(movesBetween(SNES, undefined, { with: { cartridge: "none" } }), []);
+});
+
+test("the cord of a controller that is taken out goes with it, on its own side, and both go without a wire", () => {
+  const FAMICOM = "family-computer-famicom";
+  const cords = (state?: Parameters<typeof buildDevice>[1]) => {
+    const boxes = [...buildDevice(FAMICOM, state).model.nodes.values()].flatMap(({ parts }) => (parts.get("rubber") ?? []).map((geometry) => new THREE.Box3().setFromBufferAttribute(geometry.getAttribute("position") as THREE.BufferAttribute)));
+    // the feet are rubber too, and lie flat on the ground
+    return boxes.filter((box) => box.max.y > 20).map((box) => Math.sign(box.min.x)).sort();
+  };
+  assert.deepEqual(cords(), [-1, 1]);
+  assert.deepEqual(cords({ with: { "controller-1": "none" } }), [1]);
+  assert.deepEqual(cords({ with: { "controller-2": "none" } }), [-1]);
+  assert.deepEqual(cords({ with: { "controller-1": "famicom-controller-1" } }), [-1, 1]);
+  assert.deepEqual(cords({ wire: "none" }), []);
 });

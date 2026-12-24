@@ -1,12 +1,13 @@
 // The two controllers of the Japanese console of 1983, traced from photographs from three corners and one from underneath. They are wired to the console and stand in the bays at its sides.
 import type { Vec3 } from "../kit.ts";
 import { filleted } from "../forms.ts";
+import type { Lay } from "../placing.ts";
 import { atHeight, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, trailing } from "../solid.ts";
 import { arms, button, cord, dpad, letter, roundCross } from "./controllers.ts";
 import { seam } from "./parts.ts";
 
 /** One of the pair, 124 by 51.4 mm and 13 mm thick: a red shell with a lip round it, a gold plate, the cross at the left and two black buttons at the right. The first has select and start; the second a microphone and its volume slide, and its cord on the other end. */
-function famicomPad(second: boolean): Gadget {
+function famicomPad(second: boolean, lay?: Lay): Gadget {
   const H = 13;
   const end = second ? 1 : -1;
   // the lip, open at one end where the cord leaves
@@ -50,7 +51,8 @@ function famicomPad(second: boolean): Gadget {
   ];
   const away = (x: number, y: number, z: number): Vec3 => [x * end, y, z];
   const pieces: Piece[] = [
-    ...trailing([cord("rubber", [away(57.5, 5, -9.8), away(66, 4.6, -9.8), away(76, 3.6, -11.5), away(88, 2.8, -16)], 2.6)]),
+    // in its bay the cord is the console's, which has it round its back
+    ...(lay ? [] : trailing([cord("rubber", [away(57.5, 5, -9.8), away(66, 4.6, -9.8), away(76, 3.6, -11.5), away(88, 2.8, -16)], 2.6)])),
     // the lower shell with its lip, then the upper one
     solid("famicom-red", skin([[0, 0.8], [0.5, 0], [2.8, 0]].map(at(foot)), 45), place(), { weight: 0.8, line: skin([at(foot)([0, 0.4]), at(foot)([2.8, 0.4])]) }),
     solid("famicom-red", skin([[2.3, 1.2], [2.7, 0.3], [3.4, 0], [4.4, 0.2], [5.1, 1], [5.4, 2.2]].map(at(turned(lip))), 50), place(), { weight: 1.2, line: skin([[2.4, 0], [5, 0.4]].map(at(turned(lip)))) }),
@@ -84,5 +86,5 @@ function famicomPad(second: boolean): Gadget {
   return { pieces, prints: [{ id: "front", at: [23, H + 0.2, second ? -12.6 : -12.2], turn: [-90, 0, 0], w: second ? 20 : 62, h: 11 }] };
 }
 
-export const famicomControllerOne = (): Gadget => famicomPad(false);
-export const famicomControllerTwo = (): Gadget => famicomPad(true);
+export const famicomControllerOne = (lay?: Lay): Gadget => famicomPad(false, lay);
+export const famicomControllerTwo = (lay?: Lay): Gadget => famicomPad(true, lay);

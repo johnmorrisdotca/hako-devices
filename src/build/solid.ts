@@ -35,6 +35,10 @@ export interface Solid {
   trails?: boolean;
   /** A part of the label (build/sticker.ts): in a node of its own in the mesh. */
   sticker?: boolean;
+  /** A part of what the device has in one of its places from the start: left out when the place is asked for something else. */
+  gives?: string;
+  /** A cord round the device itself, of what is in the place it names: left out when that is taken out, and in a device shown without its wire. */
+  cordOf?: string;
   /** Printed: one flat shape in its material's own colour in the drawing. */
   tint?: boolean;
   /** A colour in place of the material's own, as #rrggbb. */
@@ -69,6 +73,7 @@ export interface Dots {
   seg: number;
   only?: "mesh" | "drawing";
   trails?: boolean;
+  gives?: string;
 }
 
 /** A lit face the viewer paints. */
@@ -121,7 +126,7 @@ export const facing = {
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
 
-export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split" | "tint" | "colour">>;
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split" | "tint" | "colour" | "cordOf">>;
 
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
 

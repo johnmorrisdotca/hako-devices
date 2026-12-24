@@ -167,8 +167,8 @@ export function famicom(): Gadget {
       solid("famicom-red", skin([[33.4, 6], [35, 6], [39, 2]].map(([y, half]): [number, number, number][] => [[-49.4, y, 60 + half], [-32.6, y, 60 + half], [-32.6, y, 60 - half], [-49.4, y, 60 - half]]), 24), place(), { weight: 0.8 }),
       seam([[-15, -9.4], [15, -9.4], [15, 9.4], [-15, 9.4], [-15, -9.4]], 0.4, onDeck(41, 62), { only: "mesh" }),
       bar("famicom-red", 16.4, 14, 5, 0.8, onDeck(37, 62.6, 0.2), { weight: 0.8 }),
-      ...controller(1),
-      ...controller(-1),
+      ...controller(1).map((piece) => ({ ...piece, gives: "controller-2" })),
+      ...controller(-1).map((piece) => ({ ...piece, gives: "controller-1" })),
       // the cover of the expansion socket
       pushed("famicom-red", roundRect(36, 13, 3.4, 3), 4, 1, facing.front(19, 9.6, 109), { weight: 0.9 }),
       // the back: a dark strip, the sockets and the two cords
@@ -178,7 +178,7 @@ export function famicom(): Gadget {
       ...pinJack("steel", 4.4, 5, facing.back(-32, 7.4, -109.6)),
       ...mirrored((s) => [
         solid("rubber-ash", skin([atDepth(circle(7, 20), 0), atDepth(circle(5.4, 20), 5)], 30), facing.back(s * 60, 17, -108), { weight: 0.7, plain: true }),
-        wire("rubber", [[s * 70, 27, -78], [s * 70, 29, -92], [s * 70, 30, -108], [s * 69, 27, -124], [s * 65, 20, -124], [s * 60, 17, -110]], 2.4, { weight: 0.9 }),
+        wire("rubber", [[s * 70, 27, -78], [s * 70, 29, -92], [s * 70, 30, -108], [s * 69, 27, -124], [s * 65, 20, -124], [s * 60, 17, -110]], 2.4, { weight: 0.9, cordOf: s > 0 ? "controller-2" : "controller-1" }),
       ]),
       ...[[-60, 94], [60, 94], [-60, -94], [60, -94]].map(([x, z]) => sheet("rubber", circle(6, 18), facing.bottom(x, 0, z), { only: "mesh" })),
     ],

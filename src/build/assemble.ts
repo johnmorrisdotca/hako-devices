@@ -127,10 +127,12 @@ const deskArt = (plain: DeskSpec, live?: (state: DeviceState) => DeskSpec): Base
   };
   return { seen: plain.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
 };
-/** A device of solids, made as it is laid, with its label as it is asked for; shown without its wire, it leaves out what trails off it; built to move or with something pressed, its keys are parts of their own. */
+/** A device of solids, made as it is laid, with its label as it is asked for and without what gives way to the things in its places; shown without its wire, it leaves out what trails off it; built to move or with something pressed, its keys are parts of their own. */
 const gadgetArt = (make: (lay?: Lay) => Gadget): BaseArt => {
   const shown = ({ state, lay }: BaseContext): Gadget => {
-    const made = stuck(make(lay), state);
+    const own = stuck(make(lay), state);
+    const places = state?.with ?? {};
+    const made = { ...own, pieces: own.pieces.filter((piece) => !("gives" in piece && piece.gives && piece.gives in places) && !("cordOf" in piece && piece.cordOf && (places[piece.cordOf] === "none" || state?.wire === "none"))) };
     const gadget = state?.live || state?.pressed ? moving(made, state.pressed) : made;
     return state?.wire === "none" ? { ...gadget, pieces: gadget.pieces.filter((piece) => piece.is === "lit" || !piece.trails) } : gadget;
   };

@@ -59,6 +59,7 @@ A device with named places can be shown with objects in them. `with` is a list o
 | `nintendo-64` | `cartridge` | `nintendo-64-cartridge`, its label to the front |
 | `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front |
 | `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front |
+| | `controller-1`, `controller-2` | `famicom-controller-1`, `famicom-controller-2`. The console has its own two in their bays from the start: `controller-1: none` takes one out, and the object of that name takes its place |
 | `game-boy-dmg-01`, `game-boy-pocket-mgb-001`, `game-boy-color-cgb-001` | `cartridge` | `game-boy-cartridge`: it goes into the back with its label outwards, so a drawing, which looks at the front, shows only its top edge |
 
 A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.

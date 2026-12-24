@@ -43,7 +43,7 @@ export interface DeviceState {
   open?: number | Readonly<Record<string, number>>;
   /** The keys, buttons and switches that are held down, by name. */
   pressed?: readonly string[];
-  /** What is in the device's places: a place's name and the key of the object in it. */
+  /** What is in the device's places: a place's name and the key of the object in it, or "none" to leave it empty also of what the device has there from the start. */
   with?: Readonly<Record<string, string>>;
   /** The cord of a wired device: "full", or "none" to show it clean, with only the sleeve where its wire begins. */
   wire?: "full" | "none";
@@ -95,7 +95,9 @@ export interface Place extends Join {
   rest?: { at: readonly [number, number]; turn: number; coil: readonly [number, number] };
   /** How much of the object is inside the device once it is in, in millimetres along the way in. */
   depth?: number;
-  /** On the device's back: the drawing, which looks at its front, paints what is in the place first, and the device over it. */
+  /** The device has an object of its own there from the start, which is left out when something else, or "none", is named for the place. */
+  own?: boolean;
+  /** On the device's back, or on the side away from the eye of the drawing, which looks at its front and its right: the drawing paints what is in the place first, and the device over it. */
   behind?: boolean;
   /** The part that covers the place while it is shut: what is in the place is then out of sight. */
   under?: string;
@@ -167,9 +169,9 @@ const PLUGS: Readonly<Record<string, Plug>> = {
 
 /** The places of a device, by name: none for most. */
 export function placesOf(key: string): Readonly<Record<string, Place>> {
-  // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, and the others take nothing until their objects are drawn
+  // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, which stands in its bay from the start, and the others take nothing until their objects are drawn
   const own = key === "family-computer-famicom" ? "famicom-" : null;
-  const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [] }]));
+  const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
   return { ...docks, ...PLACES[key] };
 }
 
