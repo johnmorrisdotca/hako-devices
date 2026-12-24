@@ -353,6 +353,8 @@ A blank is always fine. A guess never is: every fact names the page it came from
 
 `pnpm lint` は Biome を実行します。`pnpm check` は TypeScript の厳密な型検査、ビルド、配布パッケージの検査、Vitest のカバレッジ下限の確認も行います。`pnpm verify` では、ドキュメントの使用例と、Linux でのデスクトップ画面の比較および axe のアクセシビリティ検査を含む Playwright テストも実行します。コマンドは [Contributing](CONTRIBUTING.md#commands) を参照してください。
 
+<a name="the-name"></a>
+
 ## The name / 名前
 
 Hako is the Japanese word 箱 for a box.
