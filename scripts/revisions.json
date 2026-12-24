@@ -48,6 +48,7 @@
   "commodore-64-ultimate": [{"revision":1,"version":"next","hash":"23fec1d86684e6a9"}],
   "commodore-64c": [{"revision":1,"version":"next","hash":"7af7198bd67c9446"}],
   "commodore-64c-ultimate": [{"revision":1,"version":"next","hash":"acad6bcf2d19d1ea"}],
+  "commodore-vic-20": [{"revision":1,"version":"next","hash":"caa733a372fdec97"}],
   "curta-type-i": [{"revision":1,"version":"0.16.0","hash":"ec39324e64eac171"}],
   "curve-8300": [{"revision":1,"version":"0.20.1","hash":"f5c440a62778c162"}],
   "curve-8520": [{"revision":1,"version":"0.20.1","hash":"e6e88feac2bae555"}],
