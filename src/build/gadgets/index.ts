@@ -9,7 +9,7 @@ import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
-import { nesController, snesController } from "./controllers-nintendo.ts";
+import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
@@ -42,6 +42,7 @@ export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   intellivision,
   "nes-controller": nesController,
   "snes-controller": snesController,
+  "super-famicom-controller": superFamicomController,
   "famicom-controller-1": famicomControllerOne,
   "famicom-controller-2": famicomControllerTwo,
 };

@@ -9,7 +9,11 @@ export const PLAY_MATERIALS = {
   "plate-ink": { color: "#0f1213", metal: 0, rough: 0.6 },
   "pad-grey": { color: "#8f8f8c", metal: 0, rough: 0.6 },
   "pad-dove": { color: "#6d6c70", metal: 0, rough: 0.6 },
+  "pad-ash": { color: "#606260", metal: 0, rough: 0.6 },
   "plug-grey": { color: "#3a3a3b", metal: 0, rough: 0.7 },
+  "pad-blue": { color: "#0e2f8c", metal: 0, rough: 0.35 },
+  "pad-green": { color: "#0f6a34", metal: 0, rough: 0.35 },
+  "pad-yellow": { color: "#dd9a00", metal: 0, rough: 0.35 },
   "button-lavender": { color: "#8379c4", metal: 0, rough: 0.35 },
   "button-violet": { color: "#38207a", metal: 0, rough: 0.35 },
 } as const satisfies Record<string, MaterialSpec>;

@@ -8,7 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- Game controllers, each an object of its own with its cord and plug: the NES controller, the SNES controller, the two Famicom controllers. / ゲームのコントローラー（それぞれ単独の品で、コードとプラグつき）：NES のコントローラー、SNES のコントローラー、ファミリーコンピュータのコントローラー I と II。
+- Game controllers, each an object of its own with its cord and plug: the NES controller, the SNES controller, the two Famicom controllers, the Super Famicom controller. / ゲームのコントローラー（それぞれ単独の品で、コードとプラグつき）：NES のコントローラー、SNES のコントローラー、ファミリーコンピュータのコントローラー I と II、スーパーファミコンのコントローラー。
 - Machines drawn in a new way, where one description gives both the model and the drawings: the first Chromecast, the first Macintosh's keyboard, the round Apple USB Mouse, the first Kindle. / 一つの記述からモデルと線画の両方を作る新しい方法で描いた機器：初代 Chromecast、初代 Macintosh のキーボード、丸い Apple USB Mouse、初代 Kindle。
 - Every drawn machine in `machines.json` says what its shape was drawn from, in `drawnFrom`: traced over a photograph, measured, looked at, or no picture at all. / `machines.json` の描いてある機器すべてに、形を何から描いたかを示す `drawnFrom` を追加しました（写真をなぞった、写真から測った、写真を見ただけ、写真なし）。
 

@@ -6,6 +6,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["amazon-kindle", "Kindle (1st generation)", "tablets-phones", [135, 191, 18], { audio: 1, power: 1 }],
   ["nes-controller", "NES controller", "classics", [123.4, 53.2, 17.5], {}],
   ["snes-controller", "SNES controller", "classics", [144, 61.4, 15], {}],
+  ["super-famicom-controller", "Super Famicom controller", "classics", [144, 61.4, 15], {}],
   ["famicom-controller-1", "Famicom controller I", "classics", [124, 51.4, 13], {}],
   ["famicom-controller-2", "Famicom controller II", "classics", [124, 51.4, 13], {}],
 ];
@@ -14,6 +15,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
 export const GADGET_PLUGS: Readonly<Record<string, { at: readonly [number, number, number]; into: readonly [number, number, number]; up: readonly [number, number, number] }>> = {
   "nes-controller": { at: [-24, 11, -76], into: [0, 0, -1], up: [0, 1, 0] },
   "snes-controller": { at: [0, 8, -76], into: [0, 0, -1], up: [0, 1, 0] },
+  "super-famicom-controller": { at: [0, 8, -76], into: [0, 0, -1], up: [0, 1, 0] },
   "famicom-controller-1": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, -1] },
   "famicom-controller-2": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, -1] },
 };
