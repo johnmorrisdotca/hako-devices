@@ -182,7 +182,7 @@ function drawCurvedSide(d: Drawing, piece: Extract<Piece, { is: "side" }>, look:
     if (edge || (seen[i] && bend < 0.82)) edges.push([point(i, -1), point(i, 1)]);
   }
   // a thin plate is a part of a face, not a body: a lighter line
-  const sw = piece.w < 3 ? 1 : 1.6;
+  const sw = piece.fine ? 0.7 : piece.w < 3 ? 1 : 1.6;
   d.lines(edges, { stroke: LINE, sw }, layer + 0.02);
   d.flat(pts.map((_, i) => point(i, 1)), [1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
   d.flat(pts.map((_, i) => point(i, -1)), [-1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
