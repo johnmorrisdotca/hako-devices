@@ -143,6 +143,7 @@ const JA: Readonly<Record<string, string>> = {
   Ground: "地面",
   "Turned round": "裏向き",
   Wire: "ケーブル",
+  Sound: "音",
   On: "オン",
   Off: "オフ",
   Yes: "はい",

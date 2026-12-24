@@ -2,7 +2,7 @@
 import { deviceByKey, meshOf, PARTS, type StyleName } from "../src/index.ts";
 import { deviceToParams, EMBED_KINDS, embedCode, type DeviceOptions, type EmbedKind } from "../src/embed.ts";
 import { HakoDevice } from "../src/element.ts";
-import { WIRES } from "../src/moving.ts";
+import { openingsOf, pressingOf, WIRES } from "../src/moving.ts";
 import { FACETS, tagsOf } from "../src/tags.ts";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
@@ -35,6 +35,11 @@ export function createStage(startStyle: () => string) {
   const flag = (name: string) => address.get(name) === "on";
   /** Whether the machine on show has a wire that can be left out. */
   const wired = () => current?.status === "built" && Object.hasOwn(WIRES, current.key);
+  /** What the reader can press on the machine on show: its keys, and its lid. */
+  const keyed = () => current?.status === "built" && !current.part && pressingOf(current.key) !== undefined;
+  const lidded = () => current?.status === "built" && !current.part && Object.keys(openingsOf(current.key)).length > 0;
+  /** Sound is on until the reader turns it off, and that is remembered from visit to visit. */
+  const sound = () => (localStorage.getItem("hako-sound") === "off" ? "off" : "on");
   const drawingStyle = (): StyleName | null => {
     const style = startStyle();
     return style === "thick" ? "thick" : null;
@@ -89,6 +94,10 @@ export function createStage(startStyle: () => string) {
     set("no-ground", !flag("ground"));
     set("flipped", flag("turned"));
     set("wire", wired() && !flag("wire"), "none");
+    // what can be pressed is built to move; a lid the reader has opened, or a key that is down, is left as it is
+    if (!keyed() || !hero.hasAttribute("pressed")) set("pressed", keyed());
+    if (!lidded() || !hero.hasAttribute("open")) set("open", lidded(), "0");
+    set("sound", (keyed() || lidded()) && sound() === "on");
     if (look() === "drawing") flat();
   }
 
@@ -146,6 +155,14 @@ export function createStage(startStyle: () => string) {
       ),
     );
     if (wired()) optionsBox.append(choiceRow("Wire", onOff, address.get("wire") as string, "option-wire", (value) => change("wire", value)));
+    if (keyed() || lidded())
+      optionsBox.append(
+        choiceRow("Sound", onOff, sound(), "option-sound", (value) => {
+          localStorage.setItem("hako-sound", value);
+          applyAttributes();
+          drawOptions();
+        }),
+      );
   }
   /** A colour changes the machine on the screen, so it is a step for Back, and the address keeps it for a reload. */
   function pickColour(name: string) {

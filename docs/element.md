@@ -32,6 +32,9 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 | `flipped` | Turned half a turn, its screen's picture too |
 | `with` | What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge` (see [Things in its places](#things-in-its-places-and-its-wire)) |
 | `wire` | `none` shows a wired device without its wire; `full` is the default |
+| `open` | How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name (see [What opens](#what-opens)) |
+| `pressed` | The keys and buttons that are held down, by name: `shift, a` (see [What is pressed](#what-is-pressed)) |
+| `sound` | The small sounds of its moving parts, made in the browser; silent without it (see [Sound](#sound)) |
 | `body-colour` | `#rrggbb`: the body of the mesh in this colour, in the 3D view. A tint, not a drawing of that colour: [what colours a machine came in](assets.md#what-colours-a-machine-came-in) |
 
 ## What it says
@@ -96,6 +99,16 @@ With `pressed` set, even to nothing, the device is built in the page with its ke
 `hako-move` (below) says `press` and `release` with the key's name, and `detail.sound` is the kind of sound the device's keys make: `click-key`, `mouse-button` or `pad-button`.
 
 Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press` or `release`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
+
+## Sound
+
+The package is silent. With `sound`, the element plays a small sound for each `hako-move` that has one: a key going down and, lighter, coming up, a mouse button, a controller button, a lid, a thing going into a place.
+
+```html
+<hako-device key="macintosh-keyboard" pressed sound></hako-device>
+```
+
+The sounds are made in the browser with Web Audio by the package's own code: a short burst of noise through a filter and a short tone under it, different for each kind of part, and a little different every time. There are no recordings, so there is nothing to download and no licence to check. They are short (the longest, a disc tray, is under a fifth of a second) and quiet. The file that makes them is fetched only by an element with `sound`, when its first part moves. Nothing sounds before the reader has pressed something on the page, and a device that only turns never sounds. A page that wants its own sounds leaves `sound` off and listens to `hako-move`.
 
 Without the attribute nothing changes: the device is its shipped drawing and mesh, shut. In code: `buildDevice("playstation-scph-1000", { open: 1, with: { disc: "compact-disc" } })`, and `{ live: true }` for the shut device with its moving parts.
 

@@ -1,6 +1,6 @@
 // A device's options as text: the attributes of `<hako-device>` and the query of `embed.html` are the same words, read by one function and written by another.
 
-export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "with", "wire", "open", "pressed"] as const;
+export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "with", "wire", "open", "pressed", "sound"] as const;
 
 export interface DeviceOptions {
   key?: string;
@@ -24,6 +24,8 @@ export interface DeviceOptions {
   open?: string;
   /** The keys and buttons that are down, by name: `shift, a`. */
   pressed?: string;
+  /** The small sounds of its moving parts, made in the browser: silent unless this is set. */
+  sound?: boolean;
   fireflies?: boolean;
   noGround?: boolean;
   flipped?: boolean;
@@ -41,6 +43,7 @@ export function attributesFromOptions(options: DeviceOptions): Record<string, st
   }
   if (options.fireflies) out.fireflies = "";
   if (options.noGround) out["no-ground"] = "";
+  if (options.sound) out.sound = "";
   if (options.flipped) out.flipped = "";
   return out;
 }
@@ -61,6 +64,7 @@ export function optionsFromAttributes(read: (name: string) => string | null): De
   for (const name of ["mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "wire", "open", "pressed"] as const) take(name, name);
   if (flag(read("fireflies"))) options.fireflies = true;
   if (flag(read("no-ground"))) options.noGround = true;
+  if (flag(read("sound"))) options.sound = true;
   if (flag(read("flipped"))) options.flipped = true;
   return options;
 }

@@ -187,9 +187,14 @@ export class HakoDevice extends HTMLBase {
     this.built = null;
   }
 
-  /** Says what has started to move since the device was last shown: `hako-move`, once for each part. */
+  /** Says what has started to move since the device was last shown: `hako-move`, once for each part, and its sound where the page asked for sound. */
   private tell(key: string, state: DeviceState | undefined): void {
-    if (this.told?.key === key) for (const detail of movesBetween(key, this.told.state, state)) this.emit("hako-move", detail);
+    if (this.told?.key === key)
+      for (const detail of movesBetween(key, this.told.state, state)) {
+        this.emit("hako-move", detail);
+        // its sound, only where the page asked for sound: the file that makes it is fetched then
+        if (detail.sound && this.hasAttribute("sound")) void import("./element/sound.ts").then(({ play }) => play(detail));
+      }
     this.told = { key, state };
   }
 
