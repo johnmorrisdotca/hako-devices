@@ -437,7 +437,7 @@
   "twentieth-anniversary-macintosh": [{"revision":1,"version":"0.4.0","hash":"57f99ecbc310b194"}],
   "unknown": [{"revision":1,"version":"0.1.0","hash":"d75bda7fbf96eb45"}],
   "visor-deluxe": [{"revision":1,"version":"0.20.1","hash":"3bd7e635e3288aeb"}],
-  "wii-rvl-001": [{"revision":1,"version":"0.1.0","hash":"3e8d5bae3e41d575"},{"revision":2,"version":"next","hash":"dae740aad41a2c2b"}],
+  "wii-rvl-001": [{"revision":1,"version":"0.1.0","hash":"3e8d5bae3e41d575"},{"revision":2,"version":"next","hash":"e5c237377b2b6afd"}],
   "xbox-one": [{"revision":1,"version":"0.16.0","hash":"65d885efeb9bd1ed"},{"revision":2,"version":"next","hash":"c60ec59613ba6b45"}],
   "xbox-series-s": [{"revision":1,"version":"0.16.0","hash":"980bd1249fbc4886"},{"revision":2,"version":"next","hash":"d0ac659df511f548"}],
   "xbox-series-x": [{"revision":1,"version":"0.1.0","hash":"985afbe4d39006aa"},{"revision":2,"version":"next","hash":"aea2e21f599bf6d1"}],
