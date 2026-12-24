@@ -129,7 +129,7 @@ export function xboxSlab(): Gadget {
   const pads = [-1, 1].flatMap((x) => [14.5, H - 9].map((y) => pushed("console-silver", roundRect(11, 3.6, 1.8, 3), 1, 0.3, under(x * 59, y), { weight: 0.4, plain: true })));
   return {
     pieces: [
-      solid("console-pale", skin([atDepth(roundRect(151, H, 0.8, 2), -d + 0.4), atDepth(roundRect(151, H, 0.8, 2), d - 0.4), atDepth(roundRect(150, H - 1, 0.6, 2), d)], 30), place(0, H / 2, 0), {
+      solid("console-white", skin([atDepth(roundRect(151, H, 0.8, 2), -d + 0.4), atDepth(roundRect(151, H, 0.8, 2), d - 0.4), atDepth(roundRect(150, H - 1, 0.6, 2), d)], 30), place(0, H / 2, 0), {
         weight: 1.8,
         line: skin([atDepth(roundRect(151, H, 0), -d), atDepth(roundRect(151, H, 0), d)]),
       }),
