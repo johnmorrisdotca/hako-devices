@@ -5,6 +5,7 @@ import { COMMODORE_64C } from "./commodore-64c.ts";
 import { COMMODORE_64_ULTIMATE } from "./commodore-64-ultimate.ts";
 import { COMMODORE_64C_ULTIMATE } from "./commodore-64c-ultimate.ts";
 import { COMMODORE_128 } from "./commodore-128.ts";
+import { COMMODORE_SX_64, COMMODORE_SX_64_KEYBOARD } from "./commodore-sx-64.ts";
 import { COMMODORE_VIC_20 } from "./commodore-vic-20.ts";
 import { GAME_BOY_DMG_01 } from "./game-boy-dmg-01.ts";
 import { MEGA_DRIVE_MODEL_1 } from "./mega-drive-genesis-model-1.ts";
@@ -17,6 +18,8 @@ export const SHAPED: Readonly<Record<string, DeskSpec>> = {
   "commodore-64": COMMODORE_64,
   "commodore-64c": COMMODORE_64C,
   "commodore-128": COMMODORE_128,
+  "commodore-sx-64": COMMODORE_SX_64,
+  "commodore-sx-64-keyboard": COMMODORE_SX_64_KEYBOARD,
   "commodore-vic-20": COMMODORE_VIC_20,
   "commodore-64c-ultimate": COMMODORE_64C_ULTIMATE,
   "commodore-64-ultimate": COMMODORE_64_ULTIMATE,
