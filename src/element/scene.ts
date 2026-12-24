@@ -25,10 +25,12 @@ import {
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { FOV_DEG, frameFor, trailing, type ViewChoice } from "../framing.ts";
+import { FOV_DEG, frameFor, type ViewChoice } from "../framing.ts";
+import { lowestView } from "../moving.ts";
 import { pixelRatioFor } from "../pixels.ts";
 import { addGlow, type Firefly, lightScene } from "./lights.ts";
 import { type LitScreen, type Painter, paintScreens } from "./screens.ts";
+import { framedBounds, hideFromBelow } from "./stage.ts";
 import { bodyParts, brushTexture, perforate, printOn } from "./surfaces.ts";
 
 export type { Painter };
@@ -41,6 +43,8 @@ export interface ViewerOptions {
   ground: boolean;
   /** Three little lights drifting round it. */
   fireflies: boolean;
+  /** Held in the hand: the camera may go nearly right round it, to see underneath. */
+  held?: boolean;
 }
 
 export interface Spin {
@@ -69,6 +73,8 @@ export class DeviceViewer {
   private spinners: { node: Object3D; axis: "y" | "z" }[] = [];
   private leds: { material: MeshStandardMaterial; base: number; kind: string }[] = [];
   private flies: Firefly[] = [];
+  /** The pools of light on the ground, which are not there for a camera under it. */
+  private pools: Object3D[] = [];
   private screens: LitScreen[] = [];
   private prints = new Map<string, Mesh>();
   private printWords: string | Readonly<Record<string, string>> | undefined;
@@ -123,7 +129,7 @@ export class DeviceViewer {
     this.controls.rotateSpeed = 0.7;
     this.controls.zoomSpeed = 0.6;
     this.controls.minPolarAngle = 0.12;
-    this.controls.maxPolarAngle = Math.PI * 0.6;
+    this.controls.maxPolarAngle = MathUtils.degToRad(lowestView(options.held ?? false));
     // a finger turns the device sideways and still scrolls the page up and down; two fingers pinch
     this.canvas.style.touchAction = "pan-y";
     this.controls.addEventListener("start", () => this.touched());
@@ -167,7 +173,9 @@ export class DeviceViewer {
     });
     this.root.add(device);
     this.frameDevice();
+    const before = this.root.children.length;
     const glow = addGlow(device, this.root, this.options);
+    this.pools = this.root.children.slice(before).filter((child) => child instanceof Mesh);
     this.textures.push(...glow.textures);
     this.flies.push(...glow.flies);
     this.paintAll();
@@ -314,16 +322,7 @@ export class DeviceViewer {
   /** The camera where the device is seen best: a front three-quarter view, from higher up for a flat board. The same rule the drawing is made from. */
   private frameDevice(): void {
     if (!this.device) return;
-    const all = new Box3().setFromObject(this.device);
-    const core = all.clone();
-    const trail = this.device.getObjectByName("trail");
-    const from = trail?.parent;
-    if (trail && from) {
-      trail.removeFromParent();
-      core.setFromObject(this.device);
-      from.add(trail);
-    }
-    const bounds = trailing(core.min.toArray(), core.max.toArray(), all.min.toArray(), all.max.toArray());
+    const bounds = framedBounds(this.device);
     const screen = this.screens.length ? new Box3().setFromObject(this.screens[0].mesh).getCenter(new Vector3()).toArray() : null;
     const { target, position, distance } = frameFor(bounds.min, bounds.max, screen, this.camera.aspect);
     this.camera.position.set(...position);
@@ -430,6 +429,7 @@ export class DeviceViewer {
     if (ambient) this.animate(dt, now);
     const due = now - this.lastDraw >= 1000 / AMBIENT_FPS - 2;
     if (this.needsDraw || changed || this.tween || (ambient && due)) {
+      hideFromBelow(this.pools, this.camera);
       this.renderer.render(this.scene, this.camera);
       this.lastDraw = now;
       this.needsDraw = false;
