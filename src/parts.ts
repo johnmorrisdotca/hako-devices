@@ -3,14 +3,51 @@
 // this table, and so does the builder in build/. Board coordinates: bx along the long edge from the corner by the power socket, bz in from the edge with the
 // video sockets, y up from the underside of the board. Names are plain descriptive words: all trademarks belong to their owners.
 
-/** A rectangle on a board: bx0, bz0, bx1, bz1. */
+/**
+ * A rectangle on a board: bx0, bz0, bx1, bz1.
+ *
+ * @example
+ * ```ts
+ * import type { Rect } from "@johnmorrisdotca/hako-devices";
+ * const hat: Rect = [0, 0, 85, 56];
+ * console.log(hat[2] - hat[0]); // 85
+ * ```
+ */
 export type Rect = readonly [number, number, number, number];
-/** Width, depth, height in millimetres. */
+/**
+ * Width, depth, height in millimetres.
+ *
+ * @example
+ * ```ts
+ * import type { Size } from "@johnmorrisdotca/hako-devices";
+ * const board: Size = [85, 56, 17];
+ * console.log(board.join(" x ")); // 85 x 56 x 17
+ * ```
+ */
 export type Size = readonly [number, number, number];
 
+/**
+ * The outline and socket layout of a board. A case, a cooler and a display say which shapes they go with.
+ *
+ * @example
+ * ```ts
+ * import { BOARDS, type BoardShape } from "@johnmorrisdotca/hako-devices";
+ * const shape: BoardShape = BOARDS.pi4.shape;
+ * console.log(shape); // b-usbc
+ * ```
+ */
 export type BoardShape = "b-classic" | "b-usbc" | "b-pi5" | "a-plus" | "zero" | "cm4-io";
 
-/** Something tall on a board that a hat over it would meet. */
+/**
+ * Something tall on a board that a hat over it would meet.
+ *
+ * @example
+ * ```ts
+ * import { BOARDS, type TallZone } from "@johnmorrisdotca/hako-devices";
+ * const zone: TallZone = BOARDS.pi4.tall[0];
+ * console.log(zone.what, zone.top); // the network socket 14.9
+ * ```
+ */
 export interface TallZone {
   what: string;
   rect: Rect;
@@ -25,6 +62,16 @@ export interface HeaderMount {
   bz: number;
 }
 
+/**
+ * A single-board computer as a part: its size, header, screw holes and tall parts, in millimetres.
+ *
+ * @example
+ * ```ts
+ * import { BOARDS, type BoardPart } from "@johnmorrisdotca/hako-devices";
+ * const board: BoardPart = BOARDS["pi-zero-w"];
+ * console.log(board.header.kind); // pads
+ * ```
+ */
 export interface BoardPart {
   id: string;
   kind: "board";
@@ -40,6 +87,16 @@ export interface BoardPart {
   tall: readonly TallZone[];
 }
 
+/**
+ * A case as a part: which boards it takes, whether a hat can still reach the header, and how much room it needs.
+ *
+ * @example
+ * ```ts
+ * import { CASES, type CasePart } from "@johnmorrisdotca/hako-devices";
+ * const closed: CasePart = CASES.argon;
+ * console.log(closed.headerTop); // null
+ * ```
+ */
 export interface CasePart {
   id: string;
   kind: "case";
@@ -62,12 +119,32 @@ export interface CasePart {
   covers: Rect | null;
 }
 
+/**
+ * The picture a screen shows: which layout is painted on it and its size in pixels.
+ *
+ * @example
+ * ```ts
+ * import { HATS, type ScreenInfo } from "@johnmorrisdotca/hako-devices";
+ * const screen: ScreenInfo = HATS["pitft-28"].screen;
+ * console.log(screen.kind, screen.pixels.join("x")); // panel 320x240
+ * ```
+ */
 export interface ScreenInfo {
   /** Which picture the viewer paints: its own layout for each. */
   kind: "panel" | "oled" | "paper" | "desktop";
   pixels: readonly [number, number];
 }
 
+/**
+ * A hat as a part: what it needs from the board, where it reaches and its screen, if it has one.
+ *
+ * @example
+ * ```ts
+ * import { HATS, type HatPart } from "@johnmorrisdotca/hako-devices";
+ * const hat: HatPart = HATS["poe-plus"];
+ * console.log(hat.needs.join(" and ")); // gpio-40 and poe-pins
+ * ```
+ */
 export interface HatPart {
   id: string;
   kind: "hat";
@@ -86,6 +163,16 @@ export interface HatPart {
   displayHeader: boolean;
 }
 
+/**
+ * A screen that is a part of its own: a module on a hat's display header, or a display with the board on its back.
+ *
+ * @example
+ * ```ts
+ * import { SCREENS, type ScreenPart } from "@johnmorrisdotca/hako-devices";
+ * const screen: ScreenPart = SCREENS["touch-7"];
+ * console.log(screen.on); // board-back
+ * ```
+ */
 export interface ScreenPart {
   id: string;
   kind: "screen";
@@ -98,6 +185,16 @@ export interface ScreenPart {
   screen: ScreenInfo;
 }
 
+/**
+ * A cooler as a part: the boards it fits and the height a hat must clear.
+ *
+ * @example
+ * ```ts
+ * import { COOLERS, type CoolerPart } from "@johnmorrisdotca/hako-devices";
+ * const cooler: CoolerPart = COOLERS["active-cooler"];
+ * console.log(cooler.fits.join(), cooler.top); // b-pi5 14.6
+ * ```
+ */
 export interface CoolerPart {
   id: string;
   kind: "cooler";
@@ -109,6 +206,16 @@ export interface CoolerPart {
   rect: Rect;
 }
 
+/**
+ * A drive as a part: its size and the NAS bays it goes in.
+ *
+ * @example
+ * ```ts
+ * import { DRIVES, type DrivePart } from "@johnmorrisdotca/hako-devices";
+ * const drive: DrivePart = DRIVES["ssd-25"];
+ * console.log(drive.fits.join()); // bay-35,bay-25
+ * ```
+ */
 export interface DrivePart {
   id: string;
   kind: "drive";
@@ -118,6 +225,16 @@ export interface DrivePart {
   fits: readonly ("bay-35" | "bay-25")[];
 }
 
+/**
+ * A stand for a tablet or a phone, with the range of widths it holds.
+ *
+ * @example
+ * ```ts
+ * import { STANDS, type StandPart } from "@johnmorrisdotca/hako-devices";
+ * const stand: StandPart = STANDS["desk-stand"];
+ * console.log(stand.holds.join(" to ")); // 60 to 300
+ * ```
+ */
 export interface StandPart {
   id: string;
   kind: "stand";
@@ -127,6 +244,16 @@ export interface StandPart {
   holds: readonly [number, number];
 }
 
+/**
+ * Any part a machine is assembled from. Its `kind` says which.
+ *
+ * @example
+ * ```ts
+ * import { PARTS, type Part } from "@johnmorrisdotca/hako-devices";
+ * const part: Part = PARTS.argon;
+ * console.log(part.kind); // case
+ * ```
+ */
 export type Part = BoardPart | CasePart | HatPart | ScreenPart | CoolerPart | DrivePart | StandPart;
 
 const HOLES_B: readonly (readonly [number, number])[] = [
@@ -150,6 +277,15 @@ const sockets = (ethernet: number, usb: readonly [number, number]): TallZone[] =
   { what: "the USB sockets", rect: [70, usb[1] - 6.6, 87.5, usb[1] + 6.6], top: 17.1 },
 ];
 
+/**
+ * The boards a machine can be built on, by id.
+ *
+ * @example
+ * ```ts
+ * import { BOARDS } from "@johnmorrisdotca/hako-devices";
+ * console.log(BOARDS.pi5.name); // Raspberry Pi 5
+ * ```
+ */
 export const BOARDS = {
   "pi1b-plus": { id: "pi1b-plus", kind: "board", name: "Raspberry Pi 1 Model B+", size: [85, 56, 17], shape: "b-classic", header: HEADER_B, poePins: false, holes: HOLES_B, tall: sockets(10.25, [29, 47]) },
   pi2b: { id: "pi2b", kind: "board", name: "Raspberry Pi 2 Model B", size: [85, 56, 17], shape: "b-classic", header: HEADER_B, poePins: false, holes: HOLES_B, tall: sockets(10.25, [29, 47]) },
@@ -193,6 +329,15 @@ export const BOARDS = {
   },
 } as const satisfies Record<string, BoardPart>;
 
+/**
+ * The cases, by id.
+ *
+ * @example
+ * ```ts
+ * import { CASES } from "@johnmorrisdotca/hako-devices";
+ * console.log(Object.keys(CASES).join()); // armor,argon,unipi,plate
+ * ```
+ */
 export const CASES = {
   armor: {
     id: "armor",
@@ -248,6 +393,15 @@ export const CASES = {
   },
 } as const satisfies Record<string, CasePart>;
 
+/**
+ * The hats, by id.
+ *
+ * @example
+ * ```ts
+ * import { HATS } from "@johnmorrisdotca/hako-devices";
+ * console.log(Object.keys(HATS).length); // 6
+ * ```
+ */
 export const HATS = {
   "pitft-28": {
     id: "pitft-28",
@@ -323,6 +477,15 @@ export const HATS = {
   },
 } as const satisfies Record<string, HatPart>;
 
+/**
+ * The screens that are parts of their own, by id.
+ *
+ * @example
+ * ```ts
+ * import { SCREENS } from "@johnmorrisdotca/hako-devices";
+ * console.log(Object.keys(SCREENS).join()); // oled-module,touch-7
+ * ```
+ */
 export const SCREENS = {
   "oled-module": {
     id: "oled-module",
@@ -344,38 +507,177 @@ export const SCREENS = {
   },
 } as const satisfies Record<string, ScreenPart>;
 
+/**
+ * The coolers, by id.
+ *
+ * @example
+ * ```ts
+ * import { COOLERS } from "@johnmorrisdotca/hako-devices";
+ * console.log(Object.keys(COOLERS).join()); // active-cooler
+ * ```
+ */
 export const COOLERS = {
   "active-cooler": { id: "active-cooler", kind: "cooler", name: "Fan and fins cooler", size: [54, 34, 11], fits: ["b-pi5"], top: 14.6, rect: [5, 13, 59, 47] },
 } as const satisfies Record<string, CoolerPart>;
 
+/**
+ * The NAS drives, by id.
+ *
+ * @example
+ * ```ts
+ * import { DRIVES } from "@johnmorrisdotca/hako-devices";
+ * console.log(Object.keys(DRIVES).join()); // hdd-35,ssd-25
+ * ```
+ */
 export const DRIVES = {
   "hdd-35": { id: "hdd-35", kind: "drive", name: "3.5-inch hard drive", size: [101.6, 147, 26.1], fits: ["bay-35"] },
   "ssd-25": { id: "ssd-25", kind: "drive", name: "2.5-inch solid state drive", size: [69.9, 100, 7], fits: ["bay-35", "bay-25"] },
 } as const satisfies Record<string, DrivePart>;
 
+/**
+ * The stands, by id.
+ *
+ * @example
+ * ```ts
+ * import { STANDS } from "@johnmorrisdotca/hako-devices";
+ * console.log(Object.keys(STANDS).join()); // desk-stand
+ * ```
+ */
 export const STANDS = {
   "desk-stand": { id: "desk-stand", kind: "stand", name: "Low desk stand with a leg", size: [120, 60, 60], holds: [60, 300] },
 } as const satisfies Record<string, StandPart>;
 
+/**
+ * The id of a board in `BOARDS`.
+ *
+ * @example
+ * ```ts
+ * import type { BoardId } from "@johnmorrisdotca/hako-devices";
+ * const id: BoardId = "pi4";
+ * console.log(id); // pi4
+ * ```
+ */
 export type BoardId = keyof typeof BOARDS;
+/**
+ * The id of a case in `CASES`.
+ *
+ * @example
+ * ```ts
+ * import type { CaseId } from "@johnmorrisdotca/hako-devices";
+ * const id: CaseId = "armor";
+ * console.log(id); // armor
+ * ```
+ */
 export type CaseId = keyof typeof CASES;
+/**
+ * The id of a hat in `HATS`.
+ *
+ * @example
+ * ```ts
+ * import type { HatId } from "@johnmorrisdotca/hako-devices";
+ * const id: HatId = "oled-bonnet";
+ * console.log(id); // oled-bonnet
+ * ```
+ */
 export type HatId = keyof typeof HATS;
+/**
+ * The id of a screen in `SCREENS`.
+ *
+ * @example
+ * ```ts
+ * import type { ScreenId } from "@johnmorrisdotca/hako-devices";
+ * const id: ScreenId = "touch-7";
+ * console.log(id); // touch-7
+ * ```
+ */
 export type ScreenId = keyof typeof SCREENS;
+/**
+ * The id of a cooler in `COOLERS`.
+ *
+ * @example
+ * ```ts
+ * import type { CoolerId } from "@johnmorrisdotca/hako-devices";
+ * const id: CoolerId = "active-cooler";
+ * console.log(id); // active-cooler
+ * ```
+ */
 export type CoolerId = keyof typeof COOLERS;
+/**
+ * The id of a drive in `DRIVES`.
+ *
+ * @example
+ * ```ts
+ * import type { DriveId } from "@johnmorrisdotca/hako-devices";
+ * const bays: (DriveId | null)[] = ["hdd-35", null];
+ * console.log(bays.length); // 2
+ * ```
+ */
 export type DriveId = keyof typeof DRIVES;
+/**
+ * The id of a stand in `STANDS`.
+ *
+ * @example
+ * ```ts
+ * import type { StandId } from "@johnmorrisdotca/hako-devices";
+ * const id: StandId = "desk-stand";
+ * console.log(id); // desk-stand
+ * ```
+ */
 export type StandId = keyof typeof STANDS;
 
-/** Every part by its id. */
+/**
+ * Every part by its id.
+ *
+ * @example
+ * ```ts
+ * import { PARTS } from "@johnmorrisdotca/hako-devices";
+ * console.log(PARTS["hdd-35"].name); // 3.5-inch hard drive
+ * ```
+ */
 export const PARTS: Readonly<Record<string, Part>> = { ...BOARDS, ...CASES, ...HATS, ...SCREENS, ...COOLERS, ...DRIVES, ...STANDS };
 
-/** The parts of one kind, in the table's order. */
+/**
+ * The parts of one kind, in the table's order.
+ *
+ * @param kind `"board"`, `"case"`, `"hat"`, `"screen"`, `"cooler"`, `"drive"` or `"stand"`.
+ * @returns The parts of that kind.
+ * @example
+ * ```ts
+ * import { partsOfKind } from "@johnmorrisdotca/hako-devices";
+ * console.log(partsOfKind("cooler").map((part) => part.id).join()); // active-cooler
+ * ```
+ */
 export function partsOfKind<K extends Part["kind"]>(kind: K): Extract<Part, { kind: K }>[] {
   return Object.values(PARTS).filter((part): part is Extract<Part, { kind: K }> => part.kind === kind);
 }
 
-/** A hat's underside above the board's underside when it stands straight on the header's pins: board, header plastic, pins, the hat's own socket. */
+/**
+ * A hat's underside above the board's underside when it stands straight on the header's pins: board, header plastic, pins, the hat's own socket.
+ *
+ * @example
+ * ```ts
+ * import { HAT_STACK } from "@johnmorrisdotca/hako-devices";
+ * console.log(HAT_STACK); // 10.4
+ * ```
+ */
 export const HAT_STACK = 10.4;
-/** A hat may touch a part this much: two parts drawn to within half a millimetre are a fit, not a collision. */
+/**
+ * A hat may touch a part this much: two parts drawn to within half a millimetre are a fit, not a collision.
+ *
+ * @example
+ * ```ts
+ * import { FIT_TOLERANCE } from "@johnmorrisdotca/hako-devices";
+ * console.log(FIT_TOLERANCE); // 0.5
+ * ```
+ */
 export const FIT_TOLERANCE = 0.5;
-/** The tallest stacking header anyone sells. */
+/**
+ * The tallest stacking header anyone sells.
+ *
+ * @example
+ * ```ts
+ * import { MAX_RISER } from "@johnmorrisdotca/hako-devices";
+ * console.log(MAX_RISER); // 30
+ * ```
+ */
 export const MAX_RISER = 30;
