@@ -65,6 +65,11 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["usb-stick-slider", "USB stick with a sliding plug", "classics", [57, 20, 9.9], {}],
   ["minidisc", "MiniDisc", "classics", [72, 5, 68], {}],
   ["umd", "Universal Media Disc (UMD)", "classics", [64, 4.2, 65.2], {}],
+  ["hucard", "HuCard", "classics", [54, 2, 84], {}],
+  ["nintendo-ds-game-card", "Nintendo DS game card", "classics", [33, 3.8, 35], {}],
+  ["nintendo-3ds-game-card", "Nintendo 3DS game card", "classics", [35, 3.8, 35], {}],
+  ["nintendo-switch-game-card", "Nintendo Switch game card", "classics", [21.5, 3.3, 31], {}],
+  ["game-boy-color-cartridge", "Game Boy Color cartridge", "classics", [57.8, 9.2, 65.5], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

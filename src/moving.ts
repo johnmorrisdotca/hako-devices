@@ -38,7 +38,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -198,13 +198,23 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     cartridge: { at: [0, 82, -6], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-advance-cartridge"], depth: 28.4, behind: true, sound: "cartridge" },
   },
   "game-boy-dmg-01": {
-    cartridge: { at: [0, 127, -11.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+    cartridge: { at: [0, 127, -11.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge", "game-boy-color-cartridge"], behind: true, sound: "cartridge" },
   },
   "game-boy-pocket-mgb-001": {
-    cartridge: { at: [0, 107.1, -6.25], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+    cartridge: { at: [0, 107.1, -6.25], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge", "game-boy-color-cartridge"], behind: true, sound: "cartridge" },
   },
   "game-boy-color-cgb-001": {
-    cartridge: { at: [0, 114, -6.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+    cartridge: { at: [0, 114, -6.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge", "game-boy-color-cartridge"], behind: true, sound: "cartridge" },
+  },
+  // the thin card slides in over the floor of the bay, label up, as far as its picture; the two handhelds take theirs whole, from behind
+  "pc-engine": {
+    card: { at: [0, 26.3, 12.6], into: [0, 0, -1], up: [0, 1, 0], takes: ["hucard"], depth: 33, sound: "cartridge" },
+  },
+  "nintendo-ds-ntr-001": {
+    card: { at: [-0.7, 3.7, -10], into: [0, 0, 1], up: [0, 1, 0], takes: ["nintendo-ds-game-card"], depth: 34, behind: true, sound: "cartridge" },
+  },
+  "nintendo-3ds-ctr-001": {
+    card: { at: [0, 4.6, -9.2], into: [0, 0, 1], up: [0, 1, 0], takes: ["nintendo-3ds-game-card", "nintendo-ds-game-card"], depth: 34, behind: true, sound: "cartridge" },
   },
 };
 
@@ -240,6 +250,10 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "game-boy-advance-cartridge": { at: [0, 28.4, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "game-boy-color-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  hucard: { at: [0, 51, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "nintendo-ds-game-card": { at: [0, 34, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "nintendo-3ds-game-card": { at: [0, 34, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
   // its upper end goes in as far as the label
   "playstation-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },

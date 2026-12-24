@@ -60,6 +60,8 @@ export const TAGS = [
     search: { en: ["game controllers", "gamepad", "joypad"], ja: ["コントローラー", "ゲームパッド"], fr: ["manettes de jeu", "manette"] } },
   { id: "game-cartridge", en: "Game cartridge", ja: "ゲームカートリッジ", fr: "Cartouche de jeu", reading: "げーむかーとりっじ", parent: "game-accessory",
     search: { en: ["game cartridges", "game pak", "cart"], ja: ["カセット", "ロムカセット"], fr: ["cartouches de jeu", "cassette de jeu"] } },
+  { id: "game-card", en: "Game card", ja: "ゲームカード", fr: "Carte de jeu", reading: "げーむかーど", parent: "game-accessory",
+    search: { en: ["game cards", "cartridge card"], ja: ["カード型ソフト"], fr: ["cartes de jeu", "carte Nintendo Switch"] } },
   { id: "recording-media", en: "Recording media", ja: "記録メディア", fr: "Support d’enregistrement", reading: "きろくめでぃあ",
     search: { en: ["storage media", "removable media"], ja: ["記録媒体"], fr: ["supports d’enregistrement", "support d'enregistrement", "support amovible"] } },
   { id: "disc", en: "Disc", ja: "ディスク", fr: "Disque optique", reading: "でぃすく", parent: "recording-media",

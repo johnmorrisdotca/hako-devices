@@ -1,5 +1,6 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Making } from "../doors.ts";
+import { GAME_CARDS } from "./game-cards.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { atari2600Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
 import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./cartridges-sega.ts";
@@ -73,6 +74,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "atari-2600-cartridge": atari2600Cartridge,
   "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
   ...DISCS,
+  ...GAME_CARDS,
   ...DISC_SHELLS,
   ...RECORDS,
   ...FLOPPIES,

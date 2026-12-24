@@ -154,6 +154,11 @@ export const PLAY_MATERIALS = {
   "key-green-shade": { color: "#083529", metal: 0, rough: 0.7 },
   // the clear blue shell of a small disc
   "md-blue": { color: "#0f1f6e", metal: 0, rough: 0.2, alpha: 0.56 },
+  // game cards: white, and the clear smoky shell with the board inside
+  "game-white": { color: "#cfcdc6", metal: 0, rough: 0.6 },
+  "game-white-shade": { color: "#a5a39c", metal: 0, rough: 0.6 },
+  "game-smoke": { color: "#4a4658", metal: 0, rough: 0.25, alpha: 0.42 },
+  "game-smoke-shade": { color: "#2b2934", metal: 0, rough: 0.4 },
   // the paper of a label and its printing inks: each label gives them its own colours (`colour` of a solid)
   "ink-paper": { color: "#b9b9b4", metal: 0, rough: 0.55 },
   "ink-1": { color: "#808080", metal: 0, rough: 0.55 },

@@ -56,8 +56,8 @@ test("a cartridge in its console keeps its label", () => {
   assert.ok(!nodesOf("game-boy-advance-agb-001", { with: { cartridge: "game-boy-advance-cartridge" } }).includes("sticker"));
 });
 
-/** Hosts whose slots take most of a card, its label with it. */
-const WHOLE: readonly string[] = ["usb-c-hub", "usb-card-reader"];
+/** Hosts whose slots take a card whole or nearly so, its label with it. */
+const WHOLE: readonly string[] = ["usb-c-hub", "usb-card-reader", "nintendo-ds-ntr-001", "nintendo-3ds-ctr-001"];
 
 test("a label in its console lies in front of its cartridge's face, and nothing of it is under the edge of the slot", () => {
   const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) => place.takes.filter((key) => hasSticker(key) && GADGETS[key]({ sunk: place.depth }).sticker).map((key) => ({ host, name, place, key }))));

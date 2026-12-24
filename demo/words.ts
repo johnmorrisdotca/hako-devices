@@ -120,6 +120,7 @@ const JA: Readonly<Record<string, string>> = {
   Disc: "ディスク",
   Record: "レコード",
   "Floppy disk": "フロッピーディスク",
+  "Game card": "ゲームカード",
   "Memory card": "メモリーカード",
   "USB stick": "USBメモリ",
   "USB adapter": "USBアダプター",
