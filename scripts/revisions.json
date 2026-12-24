@@ -252,7 +252,7 @@
   "nintendo-3ds-ctr-001": [{"revision":1,"version":"0.16.0","hash":"b4981a5b46c85197"}],
   "nintendo-64": [{"revision":1,"version":"0.1.0","hash":"d9a6ef207ed6689e"}],
   "nintendo-ds-ntr-001": [{"revision":1,"version":"0.1.0","hash":"75e5fa397bbb7593"}],
-  "nintendo-entertainment-system-nes-001": [{"revision":1,"version":"0.16.0","hash":"f8257569de8fb66c"}],
+  "nintendo-entertainment-system-nes-001": [{"revision":1,"version":"0.16.0","hash":"f8257569de8fb66c"},{"revision":2,"version":"next","hash":"ad70b5836e812634"}],
   "nintendo-gamecube": [{"revision":1,"version":"0.16.0","hash":"860bd36d90066123"}],
   "nintendo-switch": [{"revision":1,"version":"0.1.0","hash":"79efe2deeb81efdf"}],
   "nokia-3210": [{"revision":1,"version":"0.20.1","hash":"dc18077e66fdb12d"}],
