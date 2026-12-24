@@ -57,6 +57,7 @@ Controllers, cartridges, cards, discs, tapes, memory cards, removable drives, ba
 
 - A wired controller has its real wire: real length and thickness, from the strain relief to the real plug. No short stubs.
 - On its own it lies in a loose coil beside the controller, and the picture stays framed on the controller. Plugged in, the same wire runs to its socket with the rest left slack: never stretched, never cut to fit.
+- The option is `wire`: `full` (the default) or `none`, which shows the controller clean, with only the strain relief where the wire begins.
 - The length is data with its source. One that no source states is marked as an estimate. A test compares it with the wire that is drawn.
 
 ### What opens, opens

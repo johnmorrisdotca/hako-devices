@@ -63,7 +63,7 @@ Line drawings and 3D views of devices, as a web component. `CONTRIBUTING.md` hol
   - what opens (lid, tray, door, flap, shutter, clamshell) opens about its real hinge, with the inside drawn;
   - what is pressed (key, mouse button, controller button, switch) goes down by its real travel.
   - what moves makes its own small sound, made by our code, and only when the page asks for `sound`.
-  - `sticker`, `open`, `pressed` and `sound` are shared options, the same on every device. Never write a private version.
+  - `sticker`, `wire`, `open`, `pressed` and `sound` are shared options, the same on every device. Never write a private version.
 - **List what goes with a device too:** its controllers, media, memory cards and parts, in every common size.
 - **Look before you say it is done.** Photographs above, ours below at the same angles, both line drawings. Two rounds of fixing at most, then it passes or goes on the list of devices that need a better photograph.
 - **Work in progress** is noted by the owner in the newest file of a `handoffs` folder outside this repo. Read it first when you have it.
