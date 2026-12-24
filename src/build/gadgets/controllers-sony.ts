@@ -25,27 +25,42 @@ const flatPlug = (mat: Material, at: Frame): Piece[] => {
   ]);
 };
 
-/** A closed curve between an oval and a square, `n` points round: the smaller `soft`, the squarer. */
-const oval = (n: number, soft: number): Point[] =>
-  Array.from({ length: n }, (_, k): Point => {
-    const [c, s] = [Math.cos((2 * Math.PI * k) / n), Math.sin((2 * Math.PI * k) / n)];
-    return [Math.sign(c) * Math.abs(c) ** soft, Math.sign(s) * Math.abs(s) ** soft];
-  });
-
-/** A lobe's body and the grip it runs out into, cut across at steps along the grip's own way, which is splayed 20 degrees out from straight towards the player: how far along from the lobe's middle, half its width, its top and its bottom under the face,
- * and how soft its corners are. Behind the middle the cuts are the chords of the lobe's circle; the end of the grip is round. */
-const grip = (side: 1 | -1, lobe: number, r: number, cuts: readonly (readonly number[])[], fine = true): THREE.BufferGeometry => {
-  const n = fine ? 30 : 12;
-  const [sx, sz] = [Math.sin(Math.PI / 9), Math.cos(Math.PI / 9)];
-  const [, , over, under] = cuts[0];
-  const back = (fine ? [-0.988, -0.94, -0.82, -0.6, -0.3] : [-0.97, -0.75, -0.4]).map((k) => [k * r, r * Math.sqrt(1 - k * k), over, under - 4 * k * k, 0.3]);
-  const [far, wide, top, bottom, soft] = cuts[cuts.length - 1];
-  const end = (fine ? [12, 24, 36, 48, 60, 72, 82, 88] : [30, 58, 82]).map((a) => {
-    const [out, in_] = [Math.sin((a * Math.PI) / 180), Math.cos((a * Math.PI) / 180)];
-    const middle = (top + bottom) / 2 - wide * out * 0.25;
-    return [far + wide * out, wide * in_, middle + ((top - bottom) / 2) * in_, middle - ((top - bottom) / 2) * in_, soft];
-  });
-  return skin([...back, ...cuts, ...end].map(([s, w, y1, y0, by]) => oval(n, by).map(([u, v]): Vec3 => [side * (lobe + s * sx + u * w * sz), (y1 + y0) / 2 + (v * (y1 - y0)) / 2, s * sz - u * w * sx])), 60);
+/** A lobe's body and the grip it runs out into, as one tube cut across at steps along the grip's own way, which is splayed `splay` degrees out from straight towards the player. Seen from above, its sides are the lobe's circle, then straight lines, then the circle of
+ * its round end (`nose` its radius, `tip` how far it reaches from the lobe's middle). Seen from the side, its top is the face as far as the lobe's rim and then a straight line down to the round of the end (`thick` its radius, `low` its middle under the
+ * face); its underside is `belly` under the lobe and then a straight line down to that round, sinking by `rise` for each millimetre. Outside the rim the top falls away round, and `round` is how high the round of the top and of the underside may be. */
+const grip = (side: 1 | -1, lobe: number, r: number, [splay, tip, nose, thick, low, rise, belly, round]: readonly number[], fine = true): THREE.BufferGeometry => {
+  const [m, sx, sz, across, down] = [fine ? 6 : 5, Math.sin((splay * Math.PI) / 180), Math.cos((splay * Math.PI) / 180), tip - nose, tip - thick];
+  const lean = Math.asin((r - nose) / across);
+  const fall = Math.atan2(-low - 1.3, down - r) - Math.asin(thick / Math.hypot(down - r, low + 1.3));
+  const [sideEnd, topEnd, underEnd] = [across + nose * Math.sin(lean), down + thick * Math.sin(fall), down - thick * Math.sin(Math.atan(rise))];
+  const cutAt = (s: number): number[] => {
+    const chord = Math.sqrt(Math.max(0, r * r - s * s));
+    const w = s < r * Math.sin(lean) ? chord : s < sideEnd ? r / Math.cos(lean) - Math.tan(lean) * s : Math.sqrt(Math.max(0, nose * nose - (s - across) ** 2));
+    const arc = Math.sqrt(Math.max(0, thick * thick - (s - down) ** 2));
+    const y1 = s < topEnd ? -1.3 - Math.tan(fall) * Math.max(0, s - r) : low + arc;
+    const y0 = s < underEnd ? Math.min(belly, low - thick * Math.cos(Math.atan(rise)) + rise * (underEnd - s)) : low - arc;
+    return [s, w, y1, y0, Math.asin(Math.min(1, chord / Math.max(w, 0.001))), Math.min(round, (y1 - y0) / 2)];
+  };
+  const from = Math.min(sideEnd, topEnd, underEnd);
+  const steps = Math.ceil((from - r) / 6);
+  const cuts = [
+    ...(fine ? [-0.988, -0.94, -0.82, -0.6, -0.3, 0, 0.3, 0.52, 0.7, 0.85, 0.95, 1] : [-0.98, -0.8, -0.5, -0.2, 0.24, 1]).map((k) => k * r),
+    ...Array.from({ length: steps }, (_, i) => r + ((from - r) * (i + 1)) / steps),
+    ...(fine ? [12, 24, 36, 48, 60, 72, 82, 88] : [15, 30, 45, 60, 75, 87]).map((a) => from + (tip - from) * Math.sin((a * Math.PI) / 180)),
+  ];
+  return skin(
+    cuts.map(cutAt).map(([s, w, y1, y0, start, high]) => {
+      const half = [
+        ...Array.from({ length: m + 1 }, (_, i): Point => [w * (0.15 + 0.85 * Math.sin((i * Math.PI) / 2 / m)), y0 + high * (1 - Math.cos((i * Math.PI) / 2 / m))]),
+        ...Array.from({ length: m + 1 }, (_, i): Point => {
+          const t = Math.PI / 2 - (i / m) * (Math.PI / 2 - start);
+          return [w * Math.sin(t), y1 - high * (Math.cos(start) - Math.cos(t))];
+        }),
+      ];
+      return [...half, ...half.map(([u, v]): Point => [-u, v]).reverse()].map(([u, v]): Vec3 => [side * (lobe + s * sx + u * sz), v, s * sz - u * sx]);
+    }),
+    60,
+  );
 };
 
 /** The four keys of a direction pad that is not one piece: each a block with a point towards the middle, standing in its own opening. */
@@ -61,12 +76,12 @@ const shapeKeys = (mat: Material, at: Frame, away: number, r: number, high: numb
   const marks: Readonly<Record<string, readonly [Material, readonly (readonly Point[])[]]>> = {
     triangle: ["sign-teal", [[[0, 3.5], [-3.2, -2], [3.2, -2], [0, 3.5]]]],
     circle: ["sign-coral", [[...circle(3.1, 16), [3.1, 0]]]],
-    cross: ["sign-sky", [[[-2.7, -2.7], [2.7, 2.7]], [[-2.7, 2.7], [2.7, -2.7]]]],
+    cross: ["sign-sky", [[[-2.7, -2.7], [2.7, 2.7]], [[-2.7, 2.7], [-0.21, 0.21]], [[0.21, -0.21], [2.7, -2.7]]]],
     square: ["sign-pink", [[[-2.7, -2.7], [2.7, -2.7], [2.7, 2.7], [-2.7, 2.7], [-2.7, -2.7]]]],
   };
   return Object.entries(marks).flatMap(([name, [colour, lines]], i) => {
     const frame = at.clone().multiply(place(away * Math.sin((i * Math.PI) / 2), away * Math.cos((i * Math.PI) / 2), 0));
-    return [...button(name, 1.5, mat, r, high, frame, { dome: 0.5, edge: 0.8 }), ...lines.map((line) => seam(line, 0.6, frame.clone().multiply(place(0, 0, high + 0.42)), { mat: colour, weight: 0, tint: true, press: { names: [name], travel: 1.5 } }))];
+    return [...button(name, 1.5, mat, r, high, frame, { dome: 0.3, edge: 0.8 }), ...lines.map((line) => seam(line, 0.6, frame.clone().multiply(place(0, 0, high + 0.32)), { mat: colour, weight: 0, tint: true, press: { names: [name], travel: 1.5 } }))];
   });
 };
 
@@ -80,7 +95,7 @@ export function playstationController(lay?: Lay): Gadget {
   // the pad is described with its face level at height 0 and the player towards +z, and then leant as it lies on a table
   const lean = place(0, 42, 0, -8.5, 0, 0);
   const top = (x: number, z: number, out = 0) => facing.top(x, out, z);
-  const cuts = [[0, R, -2, -28, 0.3], [8, 24.3, -2, -32, 0.35], [16, 23.5, -2, -37, 0.45], [24, 22, -5, -42, 0.6], [30, 20.5, -10, -45.5, 0.7], [35, 19, -15, -47.5, 0.78]];
+  const cuts = [23, 54, 16, 13.5, -34.4, 0.4, -31, 18];
   const housing = (w: number, by: number, z: number, seg = 4) => atDepth(inset(roundRect(w, 36.5, 7, seg), by), z).map(([x, y, at]): Vec3 => [x, y - 19.75, at]);
   const start = filleted([[-4.3, 2.65, 0.8], [-4.3, -2.65, 0.8], [4.3, 0, 0.8]], 3);
   const pad: Piece[] = [
@@ -88,7 +103,7 @@ export function playstationController(lay?: Lay): Gadget {
     bar(body, 2 * LOBE - 10, 25.5, 36.5, 4, place(0, MID - 12.75, 2.25), { weight: 1.5 }, 3),
     seam([[-LOBE + 14, 0], [LOBE - 14, 0]], 0.4, facing.back(0, MID - 12.5, -16), { mat: "stone-shade", weight: 0, only: "mesh" }),
     stud(body, 4.6, 1.2, 0.3, facing.back(0, MID - 12.5, -16), { weight: 0.3 }, 20),
-    stud("rubber-grey", 2.9, 5, 0.6, facing.back(0, MID - 12.5, -17), { weight: 0.3 }, 14),
+    stud("rubber", 2.9, 5, 0.6, facing.back(0, MID - 12.5, -17), { weight: 0.3 }, 14),
     ...([-1, 1] as const).flatMap((side): Piece[] => [
       // a housing behind the lobe, a little narrower at the back, with its two keys
       solid(body, skin([housing(26, 1.2, -28.5), housing(27, 0, -27.3), housing(31, 0, -6)], 40), place(side * 40, 0, 0), { weight: 1.5, line: skin([housing(27, 0, -28.5, 2), housing(31, 0, -6, 2)]) }),
@@ -99,7 +114,7 @@ export function playstationController(lay?: Lay): Gadget {
       { ...letter("stone-shade", side < 0 ? "L" : "R", 2.6, 0.45, top(side * 40, -19, -1.5)), only: "mesh" },
       // the lobe's body with its grip, and the lobe's face with its sharp rim
       solid(body, grip(side, LOBE, R, cuts), place(), { weight: 1.5, crease: 180, line: grip(side, LOBE, R, cuts, false) }),
-      turned(body, [[R, -4], [R, -1.7], [R - 0.6, -0.6], [R - 1.7, 0]], place(side * LOBE, 0, 0), { only: "mesh" }, 44),
+      turned(body, [[R, -1.3], [R - 0.3, -0.45], [R - 1.2, 0]], place(side * LOBE, 0, 0), { only: "mesh" }, 44),
       sheet(body, circle(R - 0.8, 28), top(side * LOBE, 0), { weight: 0.9, lift: 0, only: "drawing" }),
       sheet(body, roundCross(37, 13, 1.4), top(side * LOBE, 0), { weight: 0.3, lift: 0.05, line: sheet(body, roundCross(37, 13, 1.4, 1), place()).mesh }),
       seam([...roundCross(37, 13, 1.4), roundCross(37, 13, 1.4)[0]], 0.35, top(side * LOBE, 0, 0.03), { mat: "stone-shade", weight: 0, only: "mesh" }),
@@ -118,7 +133,7 @@ export function playstationController(lay?: Lay): Gadget {
   const from = new THREE.Vector3(0, MID - 12.5, -22).applyMatrix4(lean);
   return {
     pieces: [
-      cable("rubber-grey", layWire({ from: from.toArray(), out: [0, -1], to: new THREE.Vector3(0, 0, -33).applyMatrix4(plugAt).toArray(), into: [nose.x, nose.z], length: run.length, thick: run.thick, coil: lay?.coil ?? [-30, -120] }), run.thick),
+      cable("rubber", layWire({ from: from.toArray(), out: [0, -1], to: new THREE.Vector3(0, 0, -33).applyMatrix4(plugAt).toArray(), into: [nose.x, nose.z], length: run.length, thick: run.thick, coil: lay?.coil ?? [-30, -120] }), run.thick),
       ...trailing(flatPlug(body, plugAt)),
       ...moveAll(lean, pad),
     ],
