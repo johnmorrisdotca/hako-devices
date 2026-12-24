@@ -1,0 +1,33 @@
+// The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
+import type { Gadget } from "../solid.ts";
+import { nintendo3ds, nintendoDs } from "./clamshells.ts";
+import { famicom, nes } from "./consoles-early.ts";
+import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
+import { superFamicom, wii } from "./consoles-nintendo.ts";
+import { ps2, ps4 } from "./consoles-sony.ts";
+import { gameGear } from "./handhelds-wide.ts";
+import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
+import { macKeyboard, roundMouse } from "./pointing.ts";
+import { kindle } from "./readers.ts";
+import { chromecast } from "./streaming.ts";
+
+export const GADGETS: Readonly<Record<string, () => Gadget>> = {
+  "google-chromecast-1st-generation": chromecast,
+  "macintosh-keyboard": macKeyboard,
+  "apple-usb-mouse": roundMouse,
+  "amazon-kindle": kindle,
+  "nintendo-entertainment-system-nes-001": nes,
+  "family-computer-famicom": famicom,
+  "super-famicom": superFamicom,
+  "xbox-one": xboxOne,
+  "xbox-series-x": xboxTower,
+  "xbox-series-s": xboxSlab,
+  "wii-rvl-001": wii,
+  "playstation-2-fat": ps2,
+  "playstation-4-original": ps4,
+  "game-boy-pocket-mgb-001": gameBoyPocket,
+  "game-boy-color-cgb-001": gameBoyColor,
+  "nintendo-ds-ntr-001": nintendoDs,
+  "nintendo-3ds-ctr-001": nintendo3ds,
+  "game-gear": gameGear,
+};

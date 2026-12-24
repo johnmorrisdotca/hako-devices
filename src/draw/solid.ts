@@ -1,0 +1,232 @@
+// The drawings of the machines described as solids (build/solid.ts), worked out from the solids themselves. Each solid gives its outline as the drawing's camera sees it, its faces in three tones by
+// how they catch the light, and a line along each sharp edge. A small depth picture says which solid stands in front of which and which are hidden, so a hidden part costs no bytes.
+import * as THREE from "three";
+import { MATERIALS, type Material, type Vec3 } from "../build/kit.ts";
+import type { Dots, Gadget, Lit, Piece, Solid } from "../build/solid.ts";
+import { type Drawing, H, W } from "./drawing.ts";
+import { areaOf, type Cover, coverOf, type Flat, inFront, outlineOf, PH, PW, type Seen, thinned, thinnedLoop, type Tone } from "./outline.ts";
+import { homePicture, phonePicture } from "./pictures.ts";
+
+const LINE = "#8fa1b8";
+const TONES: readonly Tone[] = ["side", "front", "top"];
+/** The drawings' own dark blues, which a material's colour is stirred into. */
+const NIGHT: Readonly<Record<Tone, readonly [number, number, number]>> = { top: [0x22, 0x2f, 0x45], front: [0x14, 0x1d, 0x2f], side: [0x0b, 0x11, 0x1c] };
+const SHARE: Readonly<Record<Tone, number>> = { top: 0.32, front: 0.25, side: 0.17 };
+
+const hex = (v: number) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0");
+
+/** A material's three tones in a drawing: its own colour gone deep, and the darker it is the more of the drawings' blue in it. A light keeps its colour. */
+function tonesOf(mat: Material): Record<Tone, string> {
+  const spec = MATERIALS[mat] as { color: string; glow?: string };
+  const colour = [1, 3, 5].map((i) => Number.parseInt((spec.glow ?? spec.color).slice(i, i + 2), 16));
+  const bright = (0.3 * colour[0] + 0.59 * colour[1] + 0.11 * colour[2]) / 255;
+  const mix = (tone: Tone) => `#${NIGHT[tone].map((night, i) => hex(spec.glow ? colour[i] : night * (0.95 - 0.75 * bright) + colour[i] * SHARE[tone])).join("")}`;
+  return { top: mix("top"), front: mix("front"), side: mix("side") };
+}
+
+/** How much a clear material covers. One that is merely milky is drawn as if nothing showed through. */
+function clearness(mat: Material): number | undefined {
+  const { alpha } = MATERIALS[mat] as { alpha?: number };
+  return alpha !== undefined && alpha < 0.7 ? alpha : undefined;
+}
+
+// ------------------------------------------------------------------------------------------------------------------- writing
+
+/** Runs of points as one path, each step from the last in tenths of a pixel. */
+function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2): string {
+  const short = (tenths: number) => (tenths / 10).toString().replace(/^(-?)0\./, "$1.");
+  let out = "";
+  for (const run of runs) {
+    const thin = closed ? thinnedLoop(run, slack) : thinned(run, slack);
+    if (closed && Math.abs(areaOf(thin)) < 0.25) continue;
+    let [px, py] = [Math.round(thin[0][0] * 10), Math.round(thin[0][1] * 10)];
+    let steps = "";
+    for (const [x, y] of thin.slice(1)) {
+      const [qx, qy] = [Math.round(x * 10), Math.round(y * 10)];
+      if (qx === px && qy === py) continue;
+      const [dx, dy] = [short(qx - px), short(qy - py)];
+      steps += `${steps && !dx.startsWith("-") ? " " : ""}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
+      [px, py] = [qx, qy];
+    }
+    if (steps) out += `M${short(Math.round(thin[0][0] * 10))} ${short(Math.round(thin[0][1] * 10))}l${steps}${closed ? "z" : ""}`;
+  }
+  return out;
+}
+
+interface Unit {
+  cover: Cover | null;
+  draw: (layer: number) => void;
+}
+
+/** The solids of one group, or one solid alone, as one set of paths. */
+function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
+  const outlines = solids.map((solid) => outlineOf(d, solid));
+  const [{ mat, weight, inner, tops, plain }] = solids;
+  return {
+    cover: coverOf(outlines.flatMap((o) => o.triangles)),
+    draw: (layer) => {
+      const tones = tonesOf(mat);
+      const alpha = clearness(mat);
+      const area = (tone: Tone) => outlines.reduce((sum, o) => sum + o.areas[tone], 0);
+      const main = TONES.reduce((best, tone) => (area(tone) > area(best) ? tone : best));
+      const whole = pathOf(outlines.flatMap((o) => o.whole), true);
+      if (!whole) return;
+      const parts: string[] = [];
+      // a small part's outline goes with its fill, which saves writing it twice
+      const fine = weight > 0 && weight < 1.4 ? ` stroke="${LINE}" stroke-width="${weight}"` : "";
+      const see = alpha !== undefined ? ` fill-opacity="${Math.min(0.6, alpha + 0.12)}"` : "";
+      parts.push(`<path d="${whole}" fill="${tones[main]}"${see}${fine}/>`);
+      if (alpha === undefined && !plain)
+        for (const tone of TONES) {
+          // a sliver of another tone costs more than it shows
+          if (tone === main || area(tone) < 5) continue;
+          const path = pathOf(outlines.flatMap((o) => o.tones[tone]), true);
+          if (path) parts.push(`<path d="${path}" fill="${tones[tone]}"${tone === "top" && tops ? ` stroke="${LINE}" stroke-width="${tops}"` : ""}/>`);
+        }
+      const creases = pathOf(outlines.flatMap((o) => o.creases), false);
+      if (creases && weight > 0 && !plain) parts.push(`<path d="${creases}" stroke="${LINE}" stroke-width="${inner ?? (weight >= 1.6 ? 1 : 0.5)}"/>`);
+      if (weight > 0 && !fine) parts.push(`<path d="${whole}" stroke="${LINE}" stroke-width="${weight}"/>`);
+      d.ink(parts.join(""), layer);
+    },
+  };
+}
+
+/** A field of holes: one dotted line a row. */
+function dotsUnit(d: Drawing, dots: Dots): Unit {
+  const world = d.placement().multiply(dots.at);
+  const see = ([x, y]: readonly [number, number], out = 0.1): Seen => {
+    const p = new THREE.Vector3(x, y, out).applyMatrix4(world);
+    const view = p.clone().applyMatrix4(d.camera.matrixWorldInverse);
+    const q = p.project(d.camera);
+    return [((q.x + 1) / 2) * W, ((1 - q.y) / 2) * H, 1 / -view.z];
+  };
+  const normal = new THREE.Vector3(0, 0, 1).transformDirection(world);
+  const middle = new THREE.Vector3().applyMatrix4(world);
+  if (normal.dot(d.eye.clone().sub(middle)) <= 0) return { cover: null, draw: () => undefined };
+  const { r } = dots;
+  const triangles = dots.rows.flat().flatMap(([x, y]): [Seen, Seen, Seen][] => {
+    const [a, b, c, e] = [see([x - r, y - r]), see([x + r, y - r]), see([x + r, y + r]), see([x - r, y + r])];
+    return [
+      [a, b, c],
+      [a, c, e],
+    ];
+  });
+  return {
+    cover: coverOf(triangles),
+    draw: (layer) => {
+      const [a, b, c] = [see([0, 0]), see([r, 0]), see([0, r])];
+      const across = Math.sqrt(Math.max(0.01, Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))));
+      const fill = tonesOf(dots.mat).front;
+      const width = Math.max(0.5, Math.round(across * 20) / 10);
+      const n = (v: number) => (Math.round(v * 10) / 10).toString();
+      const runs = dots.rows
+        .map((row) => {
+          const [from, to] = [see(row[0]), see(row[row.length - 1])];
+          return { from, to, gap: row.length > 1 ? Math.hypot(to[0] - from[0], to[1] - from[1]) / (row.length - 1) : 0 };
+        });
+      const byGap = new Map<string, string>();
+      for (const { from, to, gap } of runs) {
+        const key = gap === 0 ? "" : (Math.round(gap * 100) / 100).toString();
+        byGap.set(key, `${byGap.get(key) ?? ""}M${n(from[0])} ${n(from[1])}L${n(to[0])} ${n(gap === 0 ? to[1] + 0.1 : to[1])}`);
+      }
+      d.ink([...byGap].map(([gap, path]) => `<path d="${path}" stroke="${fill}" stroke-width="${width}"${gap ? ` stroke-dasharray="0 ${gap}"` : ""}/>`).join(""), layer);
+    },
+  };
+}
+
+function litUnit(d: Drawing, piece: Lit): Unit {
+  const { w, h } = piece;
+  const world = d.placement().multiply(piece.at);
+  const point = (x: number, y: number): Vec3 => new THREE.Vector3(x, y, 0.1).applyMatrix4(piece.at).toArray();
+  const see = (x: number, y: number): Seen => {
+    const p = new THREE.Vector3(x, y, 0.1).applyMatrix4(world);
+    const view = p.clone().applyMatrix4(d.camera.matrixWorldInverse);
+    const q = p.project(d.camera);
+    return [((q.x + 1) / 2) * W, ((1 - q.y) / 2) * H, 1 / -view.z];
+  };
+  const [a, b, c, e] = [see(-w / 2, -h / 2), see(w / 2, -h / 2), see(w / 2, h / 2), see(-w / 2, h / 2)];
+  const normal = new THREE.Vector3(0, 0, 1).transformDirection(piece.at).toArray() as Vec3;
+  return {
+    cover: coverOf([
+      [a, b, c],
+      [a, c, e],
+    ]),
+    draw: (layer) => {
+      if (piece.kind === "paper") {
+        // a page of plain lines, on the grey of the paper
+        const run = (points: readonly Seen[]) => pathOf([points.map(([x, y]): Flat => [x, y])], true);
+        const line = (v: number, long: number) => run([see(-w * 0.42, h / 2 - h * v), see(-w * 0.42 + w * 0.84 * long, h / 2 - h * v), see(-w * 0.42 + w * 0.84 * long, h / 2 - h * (v + 0.022)), see(-w * 0.42, h / 2 - h * (v + 0.022))]);
+        const lines = Array.from({ length: 14 }, (_, i) => line(0.1 + i * 0.058, i % 5 === 4 ? 0.55 : 0.94 + (i % 3) * 0.03)).join("");
+        d.ink(`<path d="${run([a, b, c, e])}" fill="#7c8580"/><path d="${lines}" fill="#3b4341"/>`, layer);
+        return;
+      }
+      const picture = piece.kind === "phone" ? phonePicture : homePicture;
+      picture(d, (u, v) => point(-w / 2 + u * w, h / 2 - v * h), normal, layer);
+    },
+  };
+}
+
+/** One machine's drawing from its solids. */
+export function gadgetDrawing(d: Drawing, gadget: Gadget): Drawing {
+  const units: Unit[] = [];
+  const groups = new Map<string, Solid[]>();
+  const drawn: (Piece | Solid[])[] = [];
+  for (const piece of gadget.pieces) {
+    if (piece.is !== "lit" && piece.only === "mesh") continue;
+    if (piece.is === "solid" && piece.group) {
+      const group = groups.get(piece.group);
+      if (group) group.push(piece);
+      else {
+        const list = [piece];
+        groups.set(piece.group, list);
+        drawn.push(list);
+      }
+    } else drawn.push(piece);
+  }
+  for (const piece of drawn) units.push(Array.isArray(piece) ? solidUnit(d, piece) : piece.is === "solid" ? solidUnit(d, [piece]) : piece.is === "dots" ? dotsUnit(d, piece) : litUnit(d, piece));
+
+  // what stands behind what, then the pieces from the farthest to the nearest, in the order they are listed where nothing decides
+  const size = d.bounds.getSize(new THREE.Vector3()).length();
+  const behind: Set<number>[] = units.map(() => new Set());
+  for (let j = 0; j < units.length; j++)
+    for (let i = 0; i < j; i++) {
+      const [a, b] = [units[i].cover, units[j].cover];
+      if (!a || !b) continue;
+      const order = inFront(a, b, size * 0.002);
+      if (order > 0) behind[j].add(i);
+      else if (order < 0) behind[i].add(j);
+    }
+  const left = new Set(units.map((_, i) => i));
+  const order: number[] = [];
+  while (left.size) {
+    let next = -1;
+    let fewest = Infinity;
+    for (const i of left) {
+      const waiting = [...behind[i]].filter((j) => left.has(j)).length;
+      if (waiting < fewest) [next, fewest] = [i, waiting];
+      if (waiting === 0) break;
+    }
+    left.delete(next);
+    order.push(next);
+  }
+
+  // a piece no part of which is left to see is not written
+  const owner = new Int32Array(PW * PH).fill(-1);
+  for (const i of order) {
+    const cover = units[i].cover;
+    if (!cover) continue;
+    const through = isSeeThrough(drawn[i]);
+    for (let y = 0; y < cover.h; y++) for (let x = 0; x < cover.w; x++) if (cover.near[y * cover.w + x] > 0 && !through) owner[(cover.y0 + y) * PW + cover.x0 + x] = i;
+  }
+  const shown = new Map<number, number>();
+  for (const i of owner) if (i >= 0) shown.set(i, (shown.get(i) ?? 0) + 1);
+  order.forEach((i, at) => {
+    if (units[i].cover && ((shown.get(i) ?? 0) > 1 || isSeeThrough(drawn[i]))) units[i].draw(at);
+  });
+  return d;
+}
+
+function isSeeThrough(piece: Piece | Solid[]): boolean {
+  const mat = Array.isArray(piece) ? piece[0].mat : piece.is === "lit" ? null : piece.mat;
+  return mat !== null && clearness(mat) !== undefined;
+}

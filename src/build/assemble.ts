@@ -12,6 +12,7 @@ import * as drawNas from "../draw/nas.ts";
 import { nucBody as drawNucBody } from "../draw/nuc.ts";
 import * as drawPc from "../draw/pc.ts";
 import { drawSlabBody } from "../draw/slab-body.ts";
+import { gadgetDrawing } from "../draw/solid.ts";
 import * as drawTablets from "../draw/tablets.ts";
 import { SLAB_ROWS } from "../slab-rows.ts";
 import { SLAB_BODIES } from "./bodies.ts";
@@ -24,10 +25,12 @@ import { hdd35, ssd25 } from "./parts-extra.ts";
 import * as clients from "./clients.ts";
 import { deskMesh } from "./desk.ts";
 import { DESKS } from "./desks/index.ts";
+import { GADGETS } from "./gadgets/index.ts";
 import { type Glb, toGlb } from "./glb.ts";
 import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
 import * as laptops from "./laptops.ts";
 import { MACHINES, machine } from "./machines.ts";
+import { gadgetMesh } from "./solid.ts";
 import * as macs from "./macs.ts";
 import * as nas from "./nas.ts";
 import { nucBody } from "./nuc.ts";
@@ -165,6 +168,7 @@ const BASE_ART: Record<string, BaseArt> = {
   ...Object.fromEntries(Object.entries(MACHINES).map(([key, spec]) => [key, plain((m) => machine(m, spec), (d) => drawMachines.machine(d, spec))])),
   ...Object.fromEntries(Object.entries(DESKS).map(([key, spec]) => [key, plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
   ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
+  ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, plain((m) => gadgetMesh(m, make()), (d) => gadgetDrawing(d, make()))])),
 };
 
 /** The keys a whole-device base can be. */

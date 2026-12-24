@@ -93,31 +93,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
       front("key", 44, 72, 4, 64, { material: "plastic-char", out: 0.2 }),
     ],
   },
-  "wii-rvl-001": {
-    size: [157, 197, 60],
-    body: "plastic-white",
-    corner: 5,
-    marks: [front("slot", 0, 34, 124, 3), front("key", -68, 34, 6, 6, { round: true }), front("light", 70, 34, 3, 3, { round: true })],
-  },
-  "xbox-series-x": {
-    size: [151, 151, 301],
-    body: "plastic-black",
-    corner: 5,
-    marks: [top("dark", 0, 0, 130, 130, { round: true }), front("slot", -4, 250, 104, 3), front("key", 54, 272, 12, 12, { round: true }), front("dark", 56, 232, 10, 4)],
-  },
-  "playstation-2-fat": {
-    size: [302.3, 182.9, 78.7],
-    body: "matte-black",
-    corner: 3,
-    marks: [
-      front("dark", 0, 40, 296, 2),
-      front("slot", -40, 58, 180, 3),
-      front("dark", -122, 20, 20, 9, { cols: 2, rows: 1, gap: 6 }),
-      front("dark", -60, 20, 11, 6, { cols: 2, rows: 1, gap: 4 }),
-      front("key", 132, 22, 9, 9, { round: true }),
-      front("light", 118, 22, 3, 3, { round: true }),
-    ],
-  },
   "amiga-500": {
     size: [474, 330, 62],
     body: "plastic-white",
@@ -155,23 +130,11 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 12,
     marks: [front("panel", 0, 44, 76, 56), front("lcd", 0, 44, 61, 41), front("key", -55, 48, 18, 6), front("key", -55, 48, 6, 18), front("key", 57, 53, 11, 11, { round: true }), front("key", 46, 41, 11, 11, { round: true }), front("dark", -56, 18, 6, 2, { cols: 2, rows: 1, gap: 8 })],
   },
-  "nintendo-ds-ntr-001": {
-    size: [148.7, 28.9, 84.7],
-    body: "plastic-grey",
-    corner: 6,
-    marks: [front("lcd", 0, 42, 62, 46), front("key", -50, 44, 16, 5), front("key", -50, 44, 5, 16), front("key", 50, 44, 7, 7, { round: true, cols: 2, rows: 2, gap: 4 }), front("dark", -50, 18, 8, 2, { cols: 2, rows: 1, gap: 4 })],
-  },
   "nintendo-switch": {
     size: [238, 14, 102],
     body: "plastic-black",
     corner: 6,
     marks: [front("screen", 0, 51, 150, 90), front("key", -100, 72, 16, 16, { round: true }), front("key", 100, 42, 16, 16, { round: true }), front("key", -100, 38, 7, 7, { round: true, cols: 2, rows: 2, gap: 3 }), front("key", 100, 72, 7, 7, { round: true, cols: 2, rows: 2, gap: 3 })],
-  },
-  "playstation-4-original": {
-    size: [304.8, 274.3, 53.1],
-    body: "matte-black",
-    corner: 2,
-    marks: [front("dark", 0, 26, 300, 4), front("slot", -30, 40, 150, 2), front("dark", -120, 14, 11, 5, { cols: 2, rows: 1, gap: 6 }), top("dark", 0, -20, 304, 1.4), top("light", 0, 110, 3, 3, { round: true })],
   },
   "playstation-5": {
     size: [104, 260, 390],

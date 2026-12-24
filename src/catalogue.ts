@@ -2,6 +2,7 @@
 // their owners, and this project is not affiliated with any of them. Pure data.
 import { DESK_ROWS } from "./desk-rows.ts";
 import { type BaseInfo, checkWith, type Description, type FitReport } from "./fit.ts";
+import { GADGET_ROWS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import type { Size } from "./parts.ts";
 import { RENAMED_IDS } from "./renamed.ts";
@@ -231,7 +232,7 @@ export const DEVICES: readonly Device[] = [
   whole("bold-9900", "BlackBerry Bold 9900", "classics", [66, 10.5, 115], []),
   whole("curve-8520", "BlackBerry Curve 8520", "classics", [60, 13.9, 109], []),
   whole("curve-8300", "BlackBerry Curve 8300", "classics", [60, 15.5, 107], []),
-  whole("wii-rvl-001", "Wii (RVL-001)", "classics", [157, 197, 60], ports({ "usb-a": 2, power: 1 })),
+  whole("wii-rvl-001", "Wii (RVL-001)", "classics", [60, 197, 157], ports({ "usb-a": 2, power: 1 })),
   whole("xbox-series-x", "Xbox Series X", "classics", [151, 151, 301], ports({ "usb-a": 3, hdmi: 1, ethernet: 1, power: 1 })),
   whole("playstation-2-fat", "PlayStation 2 (fat)", "classics", [302.3, 182.9, 78.7], ports({ "usb-a": 2, power: 1 })),
   whole("amiga-500", "Amiga 500", "classics", [474, 330, 62], ports({ power: 1 })),
@@ -249,7 +250,7 @@ export const DEVICES: readonly Device[] = [
   whole("game-boy-pocket-mgb-001", "Game Boy Pocket (MGB-001)", "classics", [77.6, 25.3, 127.6], []),
   whole("game-boy-color-cgb-001", "Game Boy Color (CGB-001)", "classics", [80, 28, 132], []),
   whole("nintendo-gamecube", "Nintendo GameCube", "classics", [150, 161, 110], []),
-  whole("nintendo-3ds-ctr-001", "Nintendo 3DS (CTR-001)", "classics", [134, 22, 74], []),
+  whole("nintendo-3ds-ctr-001", "Nintendo 3DS (CTR-001)", "classics", [134, 74, 22], []),
   whole("family-computer-famicom", "Family Computer (Famicom)", "classics", [150, 220, 60], []),
   whole("nintendo-entertainment-system-nes-001", "Nintendo Entertainment System (NES-001)", "classics", [255, 202, 85], []),
   whole("super-famicom", "Super Famicom", "classics", [200, 242, 72], []),
@@ -277,7 +278,7 @@ export const DEVICES: readonly Device[] = [
 
   whole("nintendo-64", "Nintendo 64", "classics", [260, 190, 73], ports({ power: 1 })),
   whole("game-boy-advance-agb-001", "Game Boy Advance (AGB-001)", "classics", [144.5, 24.5, 82], ports({ audio: 1 })),
-  whole("nintendo-ds-ntr-001", "Nintendo DS (NTR-001)", "classics", [148.7, 28.9, 84.7], ports({ audio: 1 })),
+  whole("nintendo-ds-ntr-001", "Nintendo DS (NTR-001)", "classics", [148.7, 84.7, 28.9], ports({ audio: 1 })),
   whole("nintendo-switch", "Nintendo Switch", "classics", [238, 14, 102], ports({ "usb-c": 1, audio: 1 })),
   whole("playstation-4-original", "PlayStation 4 (original)", "classics", [304.8, 274.3, 53.1], ports({ "usb-a": 2, hdmi: 1, ethernet: 1, power: 1 })),
   whole("playstation-5", "PlayStation 5", "classics", [104, 260, 390], ports({ "usb-c": 1, "usb-a": 3, hdmi: 1, ethernet: 1, power: 1 })),
@@ -289,6 +290,8 @@ export const DEVICES: readonly Device[] = [
   whole("apple-vision-pro", "Apple Vision Pro", "classics", null, []),
 
   ...DESK_ROWS.map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
+
+  ...GADGET_ROWS.map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
 
   whole("unknown", "A computer", "other", null, ports({ "usb-a": 2, power: 1 })),
 

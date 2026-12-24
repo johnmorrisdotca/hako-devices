@@ -125,6 +125,37 @@ export const MATERIALS = {
   "matte-plastic": { color: "#2a2c31", metal: 0, rough: 0.86 },
   /** A dark glass screen. */
   "screen-glass": { color: "#07080b", metal: 0, rough: 0.04 },
+  /** Milky plastic the inside shows through, and the same in sea green. */
+  frosted: { color: "#a3b6bc", metal: 0, rough: 0.34, alpha: 0.85 },
+  "frosted-teal": { color: "#04606e", metal: 0, rough: 0.2, alpha: 0.92 },
+  /** The key caps of the early Macs, greyer and darker than their cases. */
+  "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
+  /** The warm beige of their first cases. */
+  "case-beige": { color: "#a6966b", metal: 0, rough: 0.62 },
+  /** The two greys of the first home consoles, and the warmer white of their neighbours. */
+  "console-pale": { color: "#8f8d86", metal: 0, rough: 0.62 },
+  "console-grey": { color: "#4f4a49", metal: 0, rough: 0.62 },
+  "console-silver": { color: "#a3a3a2", metal: 0, rough: 0.5 },
+  "console-mist": { color: "#70706f", metal: 0, rough: 0.5 },
+  "console-stone": { color: "#636362", metal: 0, rough: 0.55 },
+  "console-slate": { color: "#4f4f4f", metal: 0, rough: 0.55 },
+  "console-lead": { color: "#626261", metal: 0, rough: 0.45 },
+  "console-key": { color: "#4b4b4b", metal: 0, rough: 0.5 },
+  "console-white": { color: "#b5b4b1", metal: 0, rough: 0.55 },
+  "console-cream": { color: "#b9b4a6", metal: 0, rough: 0.55 },
+  "console-red": { color: "#580a13", metal: 0, rough: 0.3 },
+  "lcd-dark": { color: "#2a2b29", metal: 0, rough: 0.4 },
+  "lcd-pale": { color: "#66746a", metal: 0, rough: 0.35 },
+  "case-grape": { color: "#40346b", metal: 0, rough: 0.45 },
+  "case-silver": { color: "#7f8183", metal: 0.1, rough: 0.5 },
+  "case-ink": { color: "#1f212b", metal: 0, rough: 0.45 },
+  "case-dusk": { color: "#191b20", metal: 0, rough: 0.62 },
+  "console-coal": { color: "#131313", metal: 0, rough: 0.8 },
+  "console-blue": { color: "#0b3a8c", metal: 0, rough: 0.5 },
+  "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
+  "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
+  "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
+  "rubber-ash": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 
 export type Material = keyof typeof MATERIALS;

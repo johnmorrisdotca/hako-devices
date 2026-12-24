@@ -5132,9 +5132,12 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "airpods-1": "AirPods",
   "airpods-pro-1": "AirPods",
   "airpods-max": "AirPods",
+  "macintosh-keyboard": "Keyboard",
   "rpi-zero": "Zero",
   "rpi-zero-wh": "Zero",
   "rpi-zero-2-wh": "Zero",
+  "apple-usb-mouse": "Mouse",
+  "google-chromecast-1st-generation": "Chromecast",
   "google-pixel-6": "Pixel",
   "google-pixel-6-pro": "Pixel",
   "google-pixel-6a": "Pixel",
@@ -5249,4 +5252,5 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "motorola-edge-2025": "edge",
   "nokia-x30": "X series",
   "nokia-xr21": "XR series",
+  "amazon-kindle": "Kindle",
 };
