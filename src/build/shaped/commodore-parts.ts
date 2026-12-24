@@ -66,3 +66,17 @@ export function backSide(at: number) {
   ];
   return { back, din };
 }
+
+/** The new sockets of the machines made again, in the opening where the user port was, 78 mm wide with its middle at `x` and its top edge at `y`: HDMI, network, and two USB. Each has its standard size, and they stand evenly. */
+export const newSockets = (face: ReturnType<typeof onFace>, x: number, y: number): Piece[] => {
+  const framed = (at: number, w: number, h: number, r = 0.6): Piece[] => [face.mark("metal", x + at, y - h / 2, w, h, { r, over: 2 }), face.mark("slot", x + at, y - h / 2, w - 1.6, h - 1.6, { r: r * 0.7, over: 3 })];
+  return [...framed(-27.9, 15, 5.5, 1.4), ...framed(-8.8, 16, 9.4), face.mark("light", x - 14.3, y - 0.7, 2.6, 1, { mat: "led-green", over: 3 }), ...framed(10.1, 14.5, 6), ...framed(28.2, 14.5, 6)];
+};
+/** What the machines made again have on their right side beside the joystick sockets: a square switch and a barrel socket. */
+export const newPower = (right: ReturnType<typeof onFace>, x: number, y: number): Piece[] => [
+  right.mark("shell", x, y, 12.5, 13, { mat: "plastic-grey", over: 1 }),
+  right.mark("slot", x, y, 10.5, 11, { over: 2 }),
+  right.mark("dark", x, y + 2.4, 9.4, 5, { mat: "plastic-char", over: 3 }),
+  right.mark("shell", x + 16.5, y, 9, 11, { mat: "plastic-grey", over: 1 }),
+  right.round("slot", x + 16.5, y + 0.6, 6.6, { over: 2 }),
+];

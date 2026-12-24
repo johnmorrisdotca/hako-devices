@@ -71,7 +71,7 @@ export const wedge = ({ plastic, shade, keys, functions, plate }: WedgeColours):
   flat.mark("dark", 0, -68, W - 1, 3, { rows: 9, gapY: 3, mat: shade }),
   // the lamp behind the keys at the left, and its plain plate
   top.mark("slot", -174, 6, 7, 3.6, { mat: shade }),
-  top.mark("light", -174, 6, 5, 2.4, { mat: "led-power", over: 2 }),
+  top.mark("light", -174, 6, 5, 2.4, { mat: "led-green", over: 2 }),
   // the two creases the keyboard stands between
   top.mark("dark", 0, ROWS - 1.4, W - 6, 0.7, { mat: shade }),
   top.mark("dark", 0, ROWS + 4 * PITCH + 0.6, W - 6, 0.5, { mat: shade }),

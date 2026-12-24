@@ -88,7 +88,7 @@ function markPoints(mark: Mark, x: number, y: number, lift: number): Vec3[] {
 function drawMark(d: Drawing, mark: Mark, layer: number) {
   const { n } = faceAxes(mark.face);
   if (mark.kind === "light") {
-    d.light(facePoint(mark.face, mark.at, mark.x, mark.y, 0.2), mark.mat === "led-red" ? "#ff6b6b" : "#f4f7ff", Math.max(1, mark.w / 2), layer + 0.2, n);
+    d.light(facePoint(mark.face, mark.at, mark.x, mark.y, 0.2), mark.mat === "led-red" ? "#ff6b6b" : mark.mat === "led-green" ? "#3ee07a" : "#f4f7ff", Math.max(1, mark.w / 2), layer + 0.2, n);
     return;
   }
   if (mark.kind === "louvre" || mark.kind === "perf") {

@@ -3,6 +3,7 @@ import type { DeskSpec } from "../desk.ts";
 import { COMMODORE_64 } from "./commodore-64.ts";
 import { COMMODORE_64C } from "./commodore-64c.ts";
 import { COMMODORE_64_ULTIMATE } from "./commodore-64-ultimate.ts";
+import { COMMODORE_64C_ULTIMATE } from "./commodore-64c-ultimate.ts";
 import { GAME_BOY_DMG_01 } from "./game-boy-dmg-01.ts";
 import { MEGA_DRIVE_MODEL_1 } from "./mega-drive-genesis-model-1.ts";
 import { NINTENDO_64 } from "./nintendo-64.ts";
@@ -13,6 +14,7 @@ import { SUPER_NINTENDO_SNS_001 } from "./super-nintendo-entertainment-system-sn
 export const SHAPED: Readonly<Record<string, DeskSpec>> = {
   "commodore-64": COMMODORE_64,
   "commodore-64c": COMMODORE_64C,
+  "commodore-64c-ultimate": COMMODORE_64C_ULTIMATE,
   "commodore-64-ultimate": COMMODORE_64_ULTIMATE,
   "game-boy-dmg-01": GAME_BOY_DMG_01,
   "mega-drive-genesis-model-1": MEGA_DRIVE_MODEL_1,
