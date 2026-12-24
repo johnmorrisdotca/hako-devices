@@ -42,6 +42,7 @@
   "client-ipad": [{"revision":1,"version":"0.1.0","hash":"5b9fdf3a6613c70b"}],
   "client-iphone": [{"revision":1,"version":"0.1.0","hash":"829a23c96b8bfa9a"}],
   "cm4-io": [{"revision":1,"version":"0.1.0","hash":"f9b3c647eab7fc46"}],
+  "commodore-64": [{"revision":1,"version":"next","hash":"30ee33143ab0a733"}],
   "curta-type-i": [{"revision":1,"version":"0.16.0","hash":"ec39324e64eac171"}],
   "curve-8300": [{"revision":1,"version":"0.20.1","hash":"f5c440a62778c162"}],
   "curve-8520": [{"revision":1,"version":"0.20.1","hash":"e6e88feac2bae555"}],
