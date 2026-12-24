@@ -1,8 +1,8 @@
 // The Nintendo 64's controller (NUS-005, 1996): 160 mm across, 152.6 mm from the cord to the tip of the middle grip and 66.7 mm tall lying on a desk (dimensions.com, Nintendo 64 Controller).
 // Its outline and the places of its keys were traced on a photograph from straight above (Wikimedia Commons, Nintendo-64-Controller-Gray-Flat, by Evan-Amos), in that photograph's pixels;
-// the underside follows a photograph of the back (N64-Controller-Gray-Back, by the same author), and the heights are judged by eye. No name, no word and no letter on any side.
+// the underside follows a photograph of the back (N64-Controller-Gray-Back, by the same author), and the heights are judged by eye. No name on any side: only the word, the two letters and the arrows that say which key is which, in plain strokes of our own.
 import * as THREE from "three";
-import { cordEnd, directionPad, roundButton, thumbStick } from "../controls.ts";
+import { arrowLines, buttonTop, cordEnd, directionPad, roundButton, thumbStick, wordLines } from "../controls.ts";
 import { type DeskSpec, onFace } from "../desk.ts";
 import { type Inside, reach, swell } from "../shell.ts";
 
@@ -45,6 +45,10 @@ const beneath = (x: number, z: number) => onFace("top", -under(x, z, reach(plan,
 const shoulder = (side: number): [number, number][] =>
   ([[1340, 198], [1392, 204], [1503, 224], [1599, 246], [1681, 283], [1710, 310], [1710, 350], [1660, 330], [1560, 292], [1450, 268], [1340, 256]] as const).map(mm).map(([x, z]) => [side * x, z]);
 
+/** The four yellow keys, each with the way its arrow points, and the four arms of the direction pad. */
+const YELLOW = [[53.3, -45.2, 0, -1], [44.2, -36.3, -1, 0], [62.8, -35.8, 1, 0], [53.6, -27.3, 0, 1]] as const;
+const ARMS = [[0, -1], [-1, 0], [1, 0], [0, 1]] as const;
+
 export const NINTENDO_64_CONTROLLER: DeskSpec = {
   pieces: [
     // under the body: the open bay for a memory pack, its back wall cut away, the trigger behind the middle grip, and the two shoulder keys
@@ -72,7 +76,19 @@ export const NINTENDO_64_CONTROLLER: DeskSpec = {
     roundButton("button-green", 30.6, -27, FACE, 6),
     roundButton("button-blue", 41.7, -15.9, FACE, 6),
     face.round("dark", 53.5, -36.2, 21, { line: 0.6, mat: "grey-shade" }),
-    ...([[53.3, -45.2], [44.2, -36.3], [62.8, -35.8], [53.6, -27.3]] as const).map(([x, z]) => roundButton("button-yellow", x, z, FACE, 4.6)),
+    ...YELLOW.map(([x, z]) => roundButton("button-yellow", x, z, FACE, 4.6)),
+    // what the keys say: the word on the red one, the letters on the green and the blue, an arrow on each yellow one and on each arm of the direction pad
+    {
+      is: "signs",
+      thick: 0.45,
+      marks: [
+        { mat: "band-red", lines: wordLines("START", 0, -26, 3.7, { step: 1.85, wide: 0.55 }), y: buttonTop(0, -26, FACE, 6) },
+        { mat: "button-green-shade", lines: wordLines("B", 30.6, -27, 5, { wide: 0.8 }), y: buttonTop(30.6, -27, FACE, 6) },
+        { mat: "button-blue-shade", lines: wordLines("A", 41.7, -15.9, 5, { wide: 0.8 }), y: buttonTop(41.7, -15.9, FACE, 6) },
+        ...YELLOW.map(([x, z, dx, dz]) => ({ mat: "button-yellow-shade" as const, lines: arrowLines(x, z, dx, dz, 3.6, 4.2), y: buttonTop(x, z, FACE, 4.6) })),
+        { mat: "plastic-mid-grey", lines: ARMS.flatMap(([dx, dz]) => arrowLines(-48.4 + dx * 8.9, -31 + dz * 8.9, dx, dz, 3.4, 4)), y: FACE + 4 },
+      ],
+    },
     // the cord, out of the back of the bay
     ...cordEnd([0, 34, -72], [18, 30, -128]),
   ],

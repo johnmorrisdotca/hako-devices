@@ -34,3 +34,22 @@ test("the Commodore 64 has its 66 keys, four of them the wide function keys in t
   assert.equal(keys.filter((key) => key.material === "key-tan").length, 4);
   assert.equal(keys.filter((key) => key.w > 100).length, 1);
 });
+
+test("the Nintendo 64 controller's keys say which they are: a word, two letters and eight arrows, as one path in the drawing", () => {
+  const signs = SHAPED["nintendo-64-controller"].pieces.filter((piece) => piece.is === "signs");
+  assert.equal(signs.length, 1);
+  const marks = signs[0].marks;
+  assert.deepEqual(marks.map((mark) => mark.mat), ["band-red", "button-green-shade", "button-blue-shade", "button-yellow-shade", "button-yellow-shade", "button-yellow-shade", "button-yellow-shade", "plastic-mid-grey"]);
+  // an arrow is a closed triangle: the four of the direction pad are in one mark
+  assert.deepEqual(marks.slice(3).map((mark) => mark.lines.map((line) => line.length)), [[4], [4], [4], [4], [4, 4, 4, 4]]);
+  for (const mark of marks) for (const line of mark.lines) for (const [x, z] of line) assert.ok(Math.abs(x) < 70 && z > -52 && z < -8, `${mark.mat}: ${x}, ${z}`);
+  const built = buildDevice("nintendo-64-controller");
+  const { bytes } = built.glb();
+  const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true)))) as { materials: { name: string }[] };
+  for (const mark of marks) assert.ok(json.materials.some((material) => material.name === mark.mat), mark.mat);
+  const strokes = marks.reduce((sum, mark) => sum + mark.lines.length, 0);
+  for (const style of ["thin", "thick"] as const) {
+    const paths = built.svg(style).match(/<path d="[^"]*"/g) ?? [];
+    assert.equal(paths.filter((path) => !path.includes("z") && (path.match(/M/g) ?? []).length === strokes).length, 1, style);
+  }
+});
