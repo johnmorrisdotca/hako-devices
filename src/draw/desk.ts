@@ -275,6 +275,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
   else if (piece.is === "pad") drawPad(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "plate") drawPlate(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "keys") drawCaps(d, piece.layout, piece.cap, layer);
+  else if (piece.is === "signs") d.strokes(piece.marks.flatMap((sign) => sign.lines.map((line) => line.map(([x, z]) => [x, typeof sign.y === "number" ? sign.y : sign.y(x, z), z] as Vec3))), { stroke: LINE, sw: 0.6 }, layer);
   else if (piece.is === "side" && piece.smooth) drawCurvedSide(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "side") {
     const look = lookOf(piece.mat);

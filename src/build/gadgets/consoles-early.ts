@@ -177,7 +177,7 @@ export function famicom(): Gadget {
       ...[8, -12].map((x) => sheet("hole", roundRect(7, 3.6, 0.4, 1), facing.back(x, 6.6, -109.6), { weight: 0.4, lift: 0.14 })),
       ...pinJack("steel", 4.4, 5, facing.back(-32, 7.4, -109.6)),
       ...mirrored((s) => [
-        solid("rubber-slate", skin([atDepth(circle(7, 20), 0), atDepth(circle(5.4, 20), 5)], 30), facing.back(s * 60, 17, -108), { weight: 0.7, plain: true }),
+        solid("rubber-ash", skin([atDepth(circle(7, 20), 0), atDepth(circle(5.4, 20), 5)], 30), facing.back(s * 60, 17, -108), { weight: 0.7, plain: true }),
         wire("rubber", [[s * 70, 27, -78], [s * 70, 29, -92], [s * 70, 30, -108], [s * 69, 27, -124], [s * 65, 20, -124], [s * 60, 17, -110]], 2.4, { weight: 0.9 }),
       ]),
       ...[[-60, 94], [60, 94], [-60, -94], [60, -94]].map(([x, z]) => sheet("rubber", circle(6, 18), facing.bottom(x, 0, z), { only: "mesh" })),

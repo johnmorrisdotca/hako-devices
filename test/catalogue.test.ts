@@ -40,7 +40,7 @@ test("every preset goes together and builds", () => {
 });
 
 test("each mesh is near the device's published width and height or depth", () => {
-  // the stick's entry is the stick; its mesh has the remote beside it
+  // the stick's entry is the stick; its mesh has the remote beside it. The Wii's is the console; its mesh stands on the clear round plate.
   const notTheSame = new Set(["client-firetv", "wii-rvl-001"]);
   for (const device of DEVICES) {
     if (!device.size || notTheSame.has(device.key)) continue;
