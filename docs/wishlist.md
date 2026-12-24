@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2614 machines. 999 distinct shapes still to build. 1288 entries are already built: the 491 devices in this package, plus the real models those meshes cover. 1612 entries have a sourced size; the other 1002 are `null` on purpose.**
+**2619 machines. 999 distinct shapes still to build. 1293 entries are already built: the 496 devices in this package, plus the real models those meshes cover. 1617 entries have a sourced size; the other 1002 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,13 +30,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **306** | **143** | **135** |
-|  | Nintendo | 128 | 43 | 45 |
+| **2** | **Game consoles** | **311** | **143** | **140** |
+|  | Nintendo | 132 | 43 | 49 |
 |  | Generic | 32 | 0 | 32 |
 |  | Sony | 32 | 19 | 29 |
 |  | Sega | 28 | 17 | 12 |
 |  | Atari | 15 | 8 | 2 |
-|  | NEC | 13 | 9 | 1 |
+|  | NEC | 14 | 9 | 2 |
 |  | Microsoft | 9 | 6 | 4 |
 |  | SNK | 6 | 6 | 3 |
 |  | Magnavox | 4 | 4 | 0 |
@@ -292,7 +292,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2614** | **999** | **1612** |
+|  | **Total** | **2619** | **999** | **1617** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -670,7 +670,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (306 machines, 143 shapes to build)
+### Phase 2: Game consoles (311 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -816,6 +816,10 @@ Xbox Series S (2020) *built*, Xbox Series X (2020) *built*.
 
 Microvision (1979).
 
+**NEC Game cards** (1 machines, 0 shapes)
+
+HuCard (1987) *built*.
+
 **NEC PC Engine** (12 machines, 8 shapes)
 
 PC Engine (1987) *built*, PC Engine CD-ROM² unit (1988), PC Engine CoreGrafx (1989), PC Engine Shuttle (1989), PC Engine SuperGrafx (1989), TurboGrafx-16 (1989) *built*, PC Engine GT / TurboExpress (1990), PC Engine CoreGrafx II (1991), PC Engine Duo / TurboDuo (1991), PC Engine LT (1991), PC Engine Duo-R (1993), PC Engine Duo-RX (1994).
@@ -827,6 +831,10 @@ PC-FX (1994).
 **Nintendo 3DS** (6 machines, 5 shapes)
 
 Nintendo 3DS (CTR-001) (2011) *built*, Nintendo 3DS XL (SPR-001) (2012), Nintendo 2DS (FTR-001) (2013), New Nintendo 3DS (KTR-001) (2014), New Nintendo 3DS XL (RED-001) (2014), New Nintendo 2DS XL (JAN-001) (2017).
+
+**Nintendo Cartridges** (1 machines, 0 shapes)
+
+Game Boy Color cartridge (1998) *built*.
 
 **Nintendo Classic Edition** (2 machines, 2 shapes)
 
@@ -855,6 +863,10 @@ Game Boy (DMG-01) (1989) *built*, Game Boy cartridge (1989) *built*, Game Boy Po
 **Nintendo Game Boy Advance** (5 machines, 2 shapes)
 
 Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003), Game Boy Advance SP (AGS-101) (2005), Game Boy Micro (OXY-001) (2005).
+
+**Nintendo Game cards** (3 machines, 0 shapes)
+
+Nintendo DS game card (2004) *built*, Nintendo 3DS game card (2011) *built*, Nintendo Switch game card (2017) *built*.
 
 **Nintendo GameCube** (2 machines, 0 shapes)
 
