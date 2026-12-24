@@ -256,6 +256,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
   } else if (piece.is === "loft") {
     const look = lookOf(piece.mat);
     const loops = piece.rings.map((ring) => ringPoints(ring));
+    if (piece.plain) return void d.hullOf(loops.flat(), { fill: look.front, stroke: LINE, sw: 0.7 }, layer);
     d.hullOf(loops.flat(), { fill: look.side, stroke: LINE, sw: piece.fine ? 0.7 : 1.6 }, layer);
     const first = piece.rings[0];
     const last = piece.rings[piece.rings.length - 1];
@@ -321,7 +322,8 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     const points = [...piece.points] as Vec3[];
     d.line(points, { stroke: LINE, sw: piece.drawn ?? Math.max(2.6, px + 1) }, layer);
     d.line(points, { stroke: look.front === "url(#metal)" ? "#3a475c" : "#1b2433", sw: piece.drawn ? piece.drawn * 0.5 : Math.max(2.6, px) }, layer + 0.05);
-  } else if (piece.is === "screen") {
+  } else if (piece.is === "wire") d.cord([...piece.points] as Vec3[], piece.r, "#1b2433", layer, piece.coil);
+  else if (piece.is === "screen") {
     const [cx, cy, z] = piece.at;
     const { w, h } = piece;
     homePicture(d, (u, v) => [cx - w / 2 + u * w, cy + h / 2 - v * h, z + 0.05], [0, 0, 1], layer);
@@ -330,8 +332,10 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
 
 /** One machine's drawing from its pieces. */
 export function deskDrawing(d: Drawing, spec: DeskSpec) {
-  spec.pieces.forEach((piece, i) => {
-    const layer = i * 0.2;
+  const trail = spec.trail ?? [];
+  [...trail, ...spec.pieces].forEach((piece, at) => {
+    if (piece.only === "mesh") return;
+    const layer = (at - trail.length) * 0.2;
     if (piece.frame) d.within(piece.frame, () => drawPiece(d, piece, layer));
     else drawPiece(d, piece, layer);
   });

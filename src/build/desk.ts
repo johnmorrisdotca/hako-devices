@@ -5,9 +5,10 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { seam } from "./gadgets/parts.ts";
 import { perforation } from "./macs.ts";
 import { type CapShape, type KeyLayout, placeCaps } from "./keys.ts";
-import { type Box, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
+import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
 import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, seamGeometry, sweptSide } from "./shell.ts";
+import { type Laid, wireGeometry } from "./wire.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -57,9 +58,15 @@ export interface Mark {
   deep?: number;
 }
 
-export type Piece =
+export type Piece = Shape & {
+  /** In the mesh only, when it is too fine for a drawing. */
+  only?: "mesh";
+};
+
+type Shape =
   | { is: "block"; mat: Material; x?: number; z?: number; w: number; d: number; r?: number; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
-  | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; frame?: THREE.Matrix4 }
+  /** `plain`: in the drawing one outline and one tone, for a part too small for more. */
+  | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; plain?: boolean; frame?: THREE.Matrix4 }
   /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. */
   | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; fine?: boolean; frame?: THREE.Matrix4 }
   /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */
@@ -73,6 +80,8 @@ export type Piece =
   /** A shape turned round an upright axis: its outline [radius, height]. `rims` are heights the drawing marks with a circle; `sides` is how many points the drawing gives a circle (20; 64 for a large one), `fine` its thin line. */
   | { is: "turned"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; z?: number; seg?: number; rims?: readonly number[]; sides?: number; fine?: boolean; frame?: THREE.Matrix4 }
   | { is: "tube"; mat: Material; points: readonly Vec3[]; r: number; drawn?: number; frame?: THREE.Matrix4 }
+  /** A cord lying on the table, through the points of build/wire.ts, `r` thick: one small tube in the mesh and one line in the drawing. */
+  | { is: "wire"; mat: Material; points: readonly Vec3[]; coil?: Laid["coil"]; r: number; frame?: THREE.Matrix4 }
   /** A strip of colour following a rounded plan's back side, wrapping its corners, `half` either side of the middle. */
   | { is: "wrap"; mat: Material; w: number; d: number; r: number; half: number; y0: number; y1: number; frame?: THREE.Matrix4 }
   /** A band of perforations round a foot, the viewer's to paint: [across, down, dot %]. */
@@ -90,6 +99,8 @@ export interface Sign {
 
 export interface DeskSpec {
   pieces: readonly Piece[];
+  /** The cord and its plug, which trail off the device: in a node of their own, behind everything in the drawing, and left out of the size and of the view. A device shown without its wire leaves them out. */
+  trail?: readonly Piece[];
   /** Where the caller's own words can go: its first is the main one. */
   prints?: readonly { id: string; at: Vec3; turn: Vec3; w: number; h: number; frame?: THREE.Matrix4 }[];
 }
@@ -406,9 +417,20 @@ function markMesh(m: Box, mark: Mark) {
 /** One machine's mesh from its pieces. */
 export function deskMesh(m: Box, spec: DeskSpec) {
   const flat = new THREE.Matrix4();
+  if (spec.trail?.length) {
+    // a node of its own keeps no frame: each piece is placed by hand
+    const trail = new KitBox("trail");
+    deskMesh(trail, { pieces: spec.trail });
+    const node = m.node("trail", [0, 0, 0]);
+    for (const [mat, list] of trail.nodes.get("body")?.parts ?? []) for (const g of list) m.add(mat, g, [0, 0, 0], [0, 0, 0], { node });
+    for (const wire of trail.wires) m.cord(wire);
+  }
   for (const piece of spec.pieces) {
     m.within(piece.frame ?? flat, () => {
-      if (piece.is === "block") {
+      if (piece.is === "wire") {
+        m.add(piece.mat, wireGeometry(piece.points, piece.r));
+        m.cord(piece.points);
+      } else if (piece.is === "block") {
         const { w, d, r = 0, y0, y1, x = 0, z = 0, edge = 0 } = piece;
         if (r > 0) m.add(piece.mat, slab(roundedSquare(w, d, Math.min(r, Math.min(w, d) / 2 - 0.01), r > 8 ? 8 : 4), y1 - y0, Math.min(edge || 0.8, (y1 - y0) / 2 - 0.01), { curve: r > 8 ? 8 : 4, bevelSeg: edge > 2 ? 3 : 1 }), [x, y0, z]);
         else m.add(piece.mat, new THREE.BoxGeometry(w, y1 - y0, d), [x, (y0 + y1) / 2, z]);

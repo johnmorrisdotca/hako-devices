@@ -39,6 +39,8 @@ export class Box {
   readonly name: string;
   readonly nodes = new Map<string, BoxNode>();
   readonly prints: PrintFace[] = [];
+  /** The middle line of each cord drawn into it, in the device's millimetres, as it was laid. */
+  readonly wires: Vec3[][] = [];
   /** What a device's drawing reads for the same numbers as its mesh. */
   lidFrame?: THREE.Matrix4;
   lidLength?: number;
@@ -96,6 +98,12 @@ export class Box {
     const list = bucket.get(material);
     if (list) list.push(g);
     else bucket.set(material, [g]);
+    return this;
+  }
+
+  /** Notes the middle line of a cord as the frame in force places it. */
+  cord(points: readonly Vec3[]): this {
+    this.wires.push(points.map((p) => new THREE.Vector3(...p).applyMatrix4(this.frame).toArray()));
     return this;
   }
 

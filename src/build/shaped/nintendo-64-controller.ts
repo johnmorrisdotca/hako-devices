@@ -2,9 +2,11 @@
 // Its outline and the places of its keys were traced on a photograph from straight above (Wikimedia Commons, Nintendo-64-Controller-Gray-Flat, by Evan-Amos), in that photograph's pixels;
 // the underside follows a photograph of the back (N64-Controller-Gray-Back, by the same author), and the heights are judged by eye. No name on any side: only the word, the two letters and the arrows that say which key is which, in plain strokes of our own.
 import * as THREE from "three";
-import { arrowLines, buttonTop, cordEnd, directionPad, roundButton, thumbStick, wordLines } from "../controls.ts";
-import { type DeskSpec, onFace } from "../desk.ts";
+import { WIRES } from "../../moving.ts";
+import { arrowLines, buttonTop, directionPad, roundButton, thumbStick, wordLines } from "../controls.ts";
+import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { type Inside, reach, swell } from "../shell.ts";
+import { layWire } from "../wire.ts";
 
 /** The photograph: its pixels to a millimetre, and the pixel that is the middle of the controller. */
 const PX = 11.68;
@@ -49,6 +51,18 @@ const shoulder = (side: number): [number, number][] =>
 const YELLOW = [[53.3, -45.2, 0, -1], [44.2, -36.3, -1, 0], [62.8, -35.8, 1, 0], [53.6, -27.3, 0, 1]] as const;
 const ARMS = [[0, -1], [-1, 0], [1, 0], [0, 1]] as const;
 
+/** The cord, 1880 mm of it as an owner measured it (its thickness is judged from the photographs): out of the sleeve, down to the table, round a loose coil behind the left grip and into the plug, which lies behind the right one. */
+const CORD = WIRES["nintendo-64-controller"];
+/** Where the back of the plug lies, and the way its nose points. */
+const PLUG = { x: 58, z: -112, turn: (58 * Math.PI) / 180 };
+const plugFrame = new THREE.Matrix4().makeTranslation(PLUG.x, 0, PLUG.z).multiply(new THREE.Matrix4().makeRotationY(PLUG.turn));
+/** The plug (Wikimedia Commons, Nintendo-64-Controller-Plug, by Evan-Amos): a grey shell, flat underneath and round on top, and a black nose with three round sockets. Nobody states its size: it is judged by eye against the cord. */
+const plug: Piece[] = [
+  { is: "loft", mat: "plastic-dove-grey", rings: [{ z: 0, w: 12, h: 10, y: 6, r: 5, rb: 2 }, { z: 5, w: 21, h: 15, y: 7.5, r: 7, rb: 2 }, { z: 32, w: 21, h: 15, y: 7.5, r: 7, rb: 2 }], plain: true, frame: plugFrame },
+  { is: "loft", mat: "matt-black", rings: [{ z: 32, w: 16.5, h: 11, y: 7.5, r: 5, rb: 1.5 }, { z: 44, w: 16.5, h: 11, y: 7.5, r: 5, rb: 1.5 }], plain: true, frame: plugFrame },
+  ...[-4.6, 0, 4.6].map((x): Piece => ({ ...onFace("front", 44, plugFrame).round("slot", x, 6.6, 3.2), only: "mesh" })),
+];
+
 export const NINTENDO_64_CONTROLLER: DeskSpec = {
   pieces: [
     // under the body: the open bay for a memory pack, its back wall cut away, the trigger behind the middle grip, and the two shoulder keys
@@ -89,7 +103,8 @@ export const NINTENDO_64_CONTROLLER: DeskSpec = {
         { mat: "plastic-mid-grey", lines: ARMS.flatMap(([dx, dz]) => arrowLines(-48.4 + dx * 8.9, -31 + dz * 8.9, dx, dz, 3.4, 4)), y: FACE + 4 },
       ],
     },
-    // the cord, out of the back of the bay
-    ...cordEnd([0, 34, -72], [18, 30, -128]),
+    // the sleeve the cord leaves through, at the back of the bay
+    { is: "tube", mat: "wire-black", points: [[0, 34, -72], [0, 34, -84]], r: 3.7 },
   ],
+  trail: [{ is: "wire", mat: "wire-black", r: CORD.thick / 2, ...layWire({ from: [0, 34, -83], out: [0, -1], to: [PLUG.x, 6, PLUG.z], into: [Math.sin(PLUG.turn), Math.cos(PLUG.turn)], length: CORD.length, thick: CORD.thick, coil: [-56, -128] }) }, ...plug],
 };
