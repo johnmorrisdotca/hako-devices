@@ -5,6 +5,7 @@ import { buildDevice } from "../src/build/index.ts";
 import { capGeometry, capsOf } from "../src/build/caps.ts";
 import { GADGETS } from "../src/build/gadgets/index.ts";
 import { atHeight, circle, inset, type Point, pushed, roundRect, skin, solid, surface } from "../src/build/solid.ts";
+import { crossPad, roundButton } from "../src/build/buttons.ts";
 import { Box } from "../src/build/kit.ts";
 import { Drawing } from "../src/draw/drawing.ts";
 import { gadgetDrawing } from "../src/draw/solid.ts";
@@ -16,7 +17,7 @@ import { GADGET_ROWS } from "../src/gadget-rows.ts";
 const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
 
 /** Listed without what the drawing also shows: a cord, an aerial, a lid or a stand standing open. The number is the side that differs: width, depth or height. */
-const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2] };
+const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2] };
 
 const volume = (g: THREE.BufferGeometry) => {
   const p = g.getAttribute("position");
@@ -73,6 +74,27 @@ test("a cap is as wide as its key and as high as its shape, and rows leave gaps 
   assert.ok(Math.abs(size.x - 18) < 0.01 && Math.abs(size.y - 18) < 0.01 && Math.abs(size.z - 10) < 0.01, size.toArray().join());
   const placed = capsOf({ unit: 10, gap: 1, across: 4, mat: "key", shape: { high: 1, side: 0, front: 0, back: 0 }, rows: [] }, { y: 0, keys: [1, -1, 2] });
   assert.deepEqual(placed.map(({ x, w }) => [x, w]), [[-15, 9], [10, 19]]);
+});
+
+test("a direction pad and a round button stand on their face, right side out, as wide as asked", () => {
+  for (const [g, w, high] of [[crossPad(20, 7, 3, { rise: 0.5 }), 20, 3.5], [roundButton(5, 3, { dome: -0.4 }), 10, 3], [roundButton(5, 3, { dome: 0.4 }), 10, 3.4]] as const) {
+    g.computeBoundingBox();
+    const { min, max } = g.boundingBox ?? new THREE.Box3();
+    assert.ok(Math.abs(max.x - min.x - w) < 0.01 && Math.abs(min.z) < 0.01 && Math.abs(max.z - high) < 0.06, `${max.toArray()}`);
+    assert.ok(volume(g) > 0);
+  }
+});
+
+test("a controller names every button once, and each goes down by less than it stands out", () => {
+  const presses = new Map<string, number>();
+  for (const piece of GADGETS["nes-controller"]().pieces) if (piece.is === "solid" && piece.press) for (const name of piece.press.names) presses.set(name, piece.press.travel);
+  assert.deepEqual([...presses.keys()].sort(), ["a", "b", "down", "left", "right", "select", "start", "up"]);
+  assert.ok([...presses.values()].every((travel) => travel > 0 && travel < 3));
+});
+
+test("a cord that trails off a device is in its mesh and left out of its size and its view", () => {
+  const { size, glb } = buildDevice("nes-controller");
+  assert.ok(size[1] < 54 && glb().size[1] > 100, `${size} ${glb().size}`);
 });
 
 test("in a drawing a hidden solid is left out and a nearer one is drawn over a farther one", () => {
