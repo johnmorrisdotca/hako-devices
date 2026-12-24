@@ -75,6 +75,11 @@ export const MATERIALS = {
   "plastic-mid-grey": { color: "#767471", metal: 0, rough: 0.62 },
   "plastic-stone-grey": { color: "#646462", metal: 0, rough: 0.62 },
   "stone-shade": { color: "#575755", metal: 0, rough: 0.62 },
+  "plastic-dove-grey": { color: "#696b70", metal: 0, rough: 0.6 },
+  "button-red": { color: "#a3141a", metal: 0, rough: 0.35 },
+  "button-green": { color: "#0e5e30", metal: 0, rough: 0.35 },
+  "button-blue": { color: "#1a3a9e", metal: 0, rough: 0.35 },
+  "button-yellow": { color: "#c9930a", metal: 0, rough: 0.35 },
   // a keyboard computer's pale deck
   "deck-white": { color: "#ebe9e4", metal: 0, rough: 0.5 },
   "deck-well": { color: "#c9c7c1", metal: 0, rough: 0.6 },

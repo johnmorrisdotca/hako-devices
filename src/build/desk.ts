@@ -5,7 +5,7 @@ import { perforation } from "./macs.ts";
 import { type CapShape, type KeyLayout, placeCaps } from "./keys.ts";
 import { type Box, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
-import { type Height, reliefGeometry, reliefLoops, sweptSide } from "./shell.ts";
+import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, seamGeometry, sweptSide } from "./shell.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -62,6 +62,8 @@ export type Piece =
   | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; fine?: boolean; frame?: THREE.Matrix4 }
   /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */
   | { is: "relief"; mat: Material; plan: readonly (readonly [number, number])[]; top: Height; y0: number; round: number; rings?: number; frame?: THREE.Matrix4 }
+  /** A hand-held body drawn from above: its outline [x, z], of any shape, and its height over and under every place, given how far in from the outline that place is (`swell` rounds the edge). `top` and `bottom` agree at the outline. `inset` is where the drawing ends the rounded edge, and `seam` the colour of a thin ridge round the rim. */
+  | { is: "pad"; mat: Material; plan: readonly (readonly [number, number])[]; top: Inside; bottom: Inside; inset: number; cell?: number; seam?: Material; fine?: boolean; frame?: THREE.Matrix4 }
   /** An upright solid with any outline from above: `plan` is its [x, z] points, hollows and all, and `edge` rounds its top and bottom edges. */
   | { is: "plate"; mat: Material; plan: readonly (readonly [number, number])[]; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
   /** A keyboard's tall caps on the plane of `frame`: x across, y towards the back row, the caps rising along +Z. */
@@ -379,6 +381,10 @@ export function deskMesh(m: Box, spec: DeskSpec) {
         else m.add(piece.mat, new THREE.BoxGeometry(w, y1 - y0, d), [x, (y0 + y1) / 2, z]);
       } else if (piece.is === "loft") m.add(piece.mat, ringGeometry(piece.rings));
       else if (piece.is === "relief") m.add(piece.mat, reliefGeometry(reliefLoops(piece.plan, piece.top, piece.round, piece.rings, 8), piece.top, piece.y0));
+      else if (piece.is === "pad") {
+        m.add(piece.mat, padGeometry(piece.plan, piece.top, piece.bottom, piece.cell));
+        if (piece.seam) m.add(piece.seam, seamGeometry(piece.plan, piece.top));
+      }
       else if (piece.is === "plate") m.add(piece.mat, slab(new THREE.Shape(piece.plan.map(([x, z]) => new THREE.Vector2(x, -z))), piece.y1 - piece.y0, piece.edge ?? 0, { curve: 1, bevelSeg: 3 }), [0, piece.y0, 0]);
       else if (piece.is === "side") m.add(piece.mat, piece.smooth ? sweptSide(piece.points, piece.w, piece.edge ?? 0, piece.round, piece.sharp, piece.ends) : sideGeometry(piece.points, piece.w, piece.edge ?? 0), [piece.x ?? 0, 0, 0]);
       else if (piece.is === "keys") placeCaps(m, piece.layout, piece.cap);

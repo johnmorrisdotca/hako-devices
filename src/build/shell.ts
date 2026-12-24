@@ -159,3 +159,153 @@ export function onRelief(top: Height, x: number, z: number, turn = 0): THREE.Mat
   const along = new THREE.Vector3().crossVectors(across, normal);
   return new THREE.Matrix4().makeBasis(across, normal, along).setPosition(x, top(x, z), z).multiply(new THREE.Matrix4().makeRotationY((turn * Math.PI) / 180));
 }
+
+/** The height over or under a place of a hand-held body: `d` is how far in from its outline that place is. */
+export type Inside = (x: number, z: number, d: number) => number;
+
+/** A rise from 0 at the rim to 1 at `r` in from it, a quarter circle: the rounded edge of a hand-held body. */
+export const swell = (d: number, r: number): number => Math.sqrt(1 - (1 - Math.min(Math.max(d, 0), r) / r) ** 2);
+
+/** How far inside an outline [x, z] a place is; negative outside. */
+export function reach(outline: readonly Point[], x: number, z: number): number {
+  let near = Number.POSITIVE_INFINITY;
+  let inside = false;
+  for (let i = 0; i < outline.length; i++) {
+    const [ax, az] = outline[i];
+    const [bx, bz] = outline[(i + 1) % outline.length];
+    const t = Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2 || 1)));
+    near = Math.min(near, Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az)));
+    if (az > z !== bz > z && x < ax + ((z - az) * (bx - ax)) / (bz - az)) inside = !inside;
+  }
+  return inside ? near : -near;
+}
+
+/** An outline moved in by `by` at every corner, for the line where a rounded edge ends. Its curves must be wider than `by`. */
+export function inset(outline: readonly Point[], by: number): Point[] {
+  const n = outline.length;
+  let area = 0;
+  for (let i = 0; i < n; i++) area += outline[i][0] * outline[(i + 1) % n][1] - outline[(i + 1) % n][0] * outline[i][1];
+  const turn = area > 0 ? 1 : -1;
+  const inward = (a: Point, b: Point): Point => {
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(-(b[1] - a[1]) * turn) / length, ((b[0] - a[0]) * turn) / length];
+  };
+  return outline.map((p, i) => {
+    const a = inward(outline[(i - 1 + n) % n], p);
+    const b = inward(p, outline[(i + 1) % n]);
+    const far = by / Math.max(0.4, Math.sqrt((1 + a[0] * b[0] + a[1] * b[1]) / 2));
+    const length = Math.hypot(a[0] + b[0], a[1] + b[1]) || 1;
+    return [p[0] + ((a[0] + b[0]) / length) * far, p[1] + ((a[1] + b[1]) / length) * far];
+  });
+}
+
+/**
+ * A hand-held body drawn from above: `outline` is its outline [x, z], of any shape, and `top` and `bottom` its height over and under every place. The two must agree at the outline (d = 0),
+ * where they meet in one rim. It is cut from a grid of `cell` millimetres, so its edge follows the outline to within a part of a cell.
+ */
+export function padGeometry(outline: readonly Point[], top: Inside, bottom: Inside, cell = 4): THREE.BufferGeometry {
+  const xs = outline.map((p) => p[0]);
+  const zs = outline.map((p) => p[1]);
+  const x0 = (Math.floor(Math.min(...xs) / cell) - 1) * cell;
+  const z0 = (Math.floor(Math.min(...zs) / cell) - 1) * cell;
+  const nx = Math.ceil((Math.max(...xs) - x0) / cell) + 1;
+  const nz = Math.ceil((Math.max(...zs) - z0) / cell) + 1;
+  const d: number[][] = Array.from({ length: nx + 1 }, (_, i) => Array.from({ length: nz + 1 }, (_, j) => reach(outline, x0 + i * cell, z0 + j * cell) || 1e-6));
+  const positions: number[] = [];
+  const normals: number[] = [];
+  // each point's normal comes from the two height functions themselves, not from the triangles round it, so the rounded edge shades evenly however the grid falls on it
+  const e = 0.25;
+  const point = (x: number, z: number, at: number, f: Inside, up: number) => {
+    const gx = (reach(outline, x + e, z) - reach(outline, x - e, z)) / (2 * e);
+    const gz = (reach(outline, x, z + e) - reach(outline, x, z - e)) / (2 * e);
+    const n = new THREE.Vector3(-gx, 0, -gz);
+    if (up !== 0) {
+      const dm = Math.max(at, 0.3);
+      const rise = (f(x, z, dm + e) - f(x, z, dm - e)) / (2 * e);
+      n.set(-(rise * gx + (f(x + e, z, dm) - f(x - e, z, dm)) / (2 * e)) * up, up, -(rise * gz + (f(x, z + e, dm) - f(x, z - e, dm)) / (2 * e)) * up);
+    }
+    n.normalize();
+    normals.push(n.x, n.y, n.z);
+    return positions.push(x, f(x, z, at), z) / 3 - 1;
+  };
+  const nodes = new Map<string, [number, number]>();
+  const rims = new Map<string, number>();
+  /** A grid point inside the outline: its point on the top and its point on the bottom. */
+  const node = (i: number, j: number): [number, number] => {
+    const key = `${i},${j}`;
+    let at = nodes.get(key);
+    if (!at) {
+      const x = x0 + i * cell;
+      const z = z0 + j * cell;
+      at = [point(x, z, d[i][j], top, 1), point(x, z, d[i][j], bottom, -1)];
+      nodes.set(key, at);
+    }
+    return at;
+  };
+  /** Where the outline crosses a grid line between two grid points: one point, shared by the top and the bottom. */
+  const rim = (i: number, j: number, k: number, l: number): number => {
+    const key = i < k || j < l ? `${i},${j},${k},${l}` : `${k},${l},${i},${j}`;
+    let at = rims.get(key);
+    if (at === undefined) {
+      const t = d[i][j] / (d[i][j] - d[k][l]);
+      const x = x0 + (i + (k - i) * t) * cell;
+      const z = z0 + (j + (l - j) * t) * cell;
+      at = point(x, z, 0, top, 0);
+      rims.set(key, at);
+    }
+    return at;
+  };
+  const index: number[] = [];
+  for (let i = 0; i < nx; i++)
+    for (let j = 0; j < nz; j++) {
+      const corners = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
+      const over: number[] = [];
+      const under: number[] = [];
+      corners.forEach(([a, b], k) => {
+        const [c, e] = corners[(k + 1) % 4];
+        if (d[a][b] > 0) {
+          const at = node(a, b);
+          over.push(at[0]);
+          under.push(at[1]);
+        }
+        if (d[a][b] > 0 !== d[c][e] > 0) {
+          const at = rim(a, b, c, e);
+          over.push(at);
+          under.push(at);
+        }
+      });
+      for (let k = 1; k + 1 < over.length; k++) {
+        index.push(over[0], over[k + 1], over[k]);
+        index.push(under[0], under[k], under[k + 1]);
+      }
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  g.setIndex(index);
+  return g;
+}
+
+/** The seam round a hand-held body: a thin ridge along its outline at the height of the rim, `out` proud of it. */
+export function seamGeometry(outline: readonly Point[], rim: Inside, out = 0.4): THREE.BufferGeometry {
+  const outer = inset(outline, -out);
+  const at: number[] = [];
+  outline.forEach((p, i) => {
+    const j = (i + 1) % outline.length;
+    const q = outline[j];
+    const a = [p[0], rim(p[0], p[1], 0), p[1]];
+    const b = [q[0], rim(q[0], q[1], 0), q[1]];
+    const c = [outer[i][0], a[1], outer[i][1]];
+    const f = [outer[j][0], b[1], outer[j][1]];
+    for (const lift of [out, -out]) {
+      const a1 = [a[0], a[1] + lift, a[2]];
+      const b1 = [b[0], b[1] + lift, b[2]];
+      // both ways round, so it shows whichever way the outline was drawn
+      at.push(...a1, ...c, ...f, ...a1, ...f, ...b1, ...a1, ...f, ...c, ...a1, ...b1, ...f);
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(at, 3));
+  g.computeVertexNormals();
+  return g;
+}

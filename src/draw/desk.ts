@@ -3,7 +3,7 @@ import { type DeskSpec, eachOfMark, facePoint, faceAxes, type Mark, type MarkKin
 import type { Material, Vec3 } from "../build/kit.ts";
 import { HOLE } from "./common.ts";
 import { type Drawing, type ShapeStyle, type SolidStyle } from "./drawing.ts";
-import { reliefLoops } from "../build/shell.ts";
+import { inset, reliefLoops } from "../build/shell.ts";
 import { drawCaps } from "./keys.ts";
 import { homePicture } from "./pictures.ts";
 
@@ -23,6 +23,7 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "plastic-light-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
   "plastic-stone-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
   "stone-shade": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
+  "plastic-dove-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
   "button-magenta": { top: "#8a2a55", front: "#6d1f43", side: "#521731" },
   "plastic-bondi": { top: "#1d4f59", front: "#173f48", side: "#113139" },
   "plastic-blue": { top: "#274a78", front: "#1f3d64", side: "#18304f" },
@@ -214,6 +215,16 @@ function drawRelief(d: Drawing, piece: Extract<Piece, { is: "relief" }>, look: S
   d.shapes([shoulder], { fill: look.top, stroke: LINE, sw: 0.7 }, layer + 0.04);
 }
 
+/** A hand-held body: its underside, its rim and its top, each as the outline at that height, the top and the underside in from the rim by the rounded edge. */
+function drawPad(d: Drawing, piece: Extract<Piece, { is: "pad" }>, look: SolidStyle, layer: number) {
+  // the two inner lines are soft: every other corner is enough for them
+  const inner = inset(piece.plan, piece.inset).filter((_, i) => i % 2 === 0);
+  const sw = piece.fine ? 0.7 : 1.6;
+  d.shapes([inner.map(([x, z]) => [x, piece.bottom(x, z, piece.inset), z] as Vec3)], { fill: look.side, stroke: LINE, sw }, layer);
+  d.shapes([piece.plan.map(([x, z]) => [x, piece.top(x, z, 0), z] as Vec3)], { fill: look.front, stroke: LINE, sw }, layer + 0.02);
+  d.shapes([inner.map(([x, z]) => [x, piece.top(x, z, piece.inset), z] as Vec3)], { fill: look.top, stroke: LINE, sw: 0.7 }, layer + 0.04);
+}
+
 /** An upright solid with any outline: the runs of its wall that look at the viewer, and its top. */
 function drawPlate(d: Drawing, piece: Extract<Piece, { is: "plate" }>, look: SolidStyle, layer: number) {
   const n = piece.plan.length;
@@ -261,6 +272,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     d.flat([fa, fb, bb, ba], normalUp, { fill: look.top }, layer + 0.05);
     d.flat(ringPoints(front), [0, 0, 1], { fill: look.front, stroke: LINE, sw: piece.fine ? 0.7 : 1.2 }, layer + 0.1);
   } else if (piece.is === "relief") drawRelief(d, piece, lookOf(piece.mat), layer);
+  else if (piece.is === "pad") drawPad(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "plate") drawPlate(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "keys") drawCaps(d, piece.layout, piece.cap, layer);
   else if (piece.is === "side" && piece.smooth) drawCurvedSide(d, piece, lookOf(piece.mat), layer);
