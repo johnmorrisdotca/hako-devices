@@ -40,6 +40,23 @@ These helpers are in `src/build/kit.ts`. Run `pnpm machines` after a machine sta
 - `plate(width, height, depth, edge, rise)` is a plate facing the front. `edge` drops the rim. `rise` domes the middle.
 - `brushed-silver` is silver with a fine brush. The .glb only says `brush: line` on the material; the viewer makes the normal map in code as a DataTexture, so the .glb holds no picture and a strict page loads nothing from a blob. `matte-plastic` is a flat plastic. `screen-glass` is a dark glossy glass. A machine that does not use `brushed-silver` is written exactly as before.
 
+A machine whose side view is a curve is a description in `src/build/shaped/`, one file to a machine, made of the desk pieces of `src/build/desk.ts`:
+
+- `filleted(corners, steps)` in `src/build/forms.ts` turns a short list of corners, each with its own radius, into an outline. Give it the side view as `[front-to-back, height, radius]`.
+- A `side` piece with `smooth: true` sweeps that outline across the width and rounds both ends by `edge` (`sweptSide` in `src/build/shell.ts`). `sharp` is the height below which the ends stay square, for a case that meets its tray at a seam. The drawing shows the same curve: one fill for each run of faces, a line at each sharp bend.
+- A `keys` piece stands tall sculpted caps on any face (`placeCaps` in `src/build/keys.ts`). The layout is data: rows of key widths in key units, each row with its own start, lean and colour. The cap is data too: height, how far the top is in from each side, the dish. Never a grid of flat squares.
+- A mark with `line` is an outline only: a step or a seam moulded into a face.
+- `onFace(face, at, frame)` puts marks on a sloping face; give it the slope's frame.
+- `onFront(x, y, z, turn)` is the frame of a part lying on an upright front face, a round key or a leaning slot.
+- A `side` piece's `ends` gives its left and right end their own rounding, for a case with one large corner. `fine: true` draws a small part that sits on a body with the thin line, so the thick drawing does not fill up.
+- A `turned` piece with a large circle gives `sides: 64`, so the drawing shows a round and not a polygon; `fine: true` draws it with the thin line when it sits on a body.
+- A `pad` piece is a hand-held body drawn from above, for a controller or anything with grips: its outline as `[x, z]` points, of any shape, and two functions `top(x, z, d)` and `bottom(x, z, d)` giving its height over and under every place, where `d` is how far in from the outline that place is. `swell(d, r)` rises from 0 at the rim to 1 at `r` in from it, a rounded edge; add a fall towards the tips of the grips. The two functions must agree at the rim. Trace the outline on a photograph from straight above. `cell` is the grid the mesh is cut from (3 mm is smooth, about 150 KB for a large controller), and `inset` is where the drawing ends the rounded edge.
+- `src/build/controls.ts` has the parts controllers share, each standing on the height of its face: `roundButton` (a dome, or a dish with a negative `dome`), `directionPad`, `thumbStick` and `cordEnd` (a short clean piece of cord and its sleeve).
+- A new device also needs the compiled package for its sheet: `npx tsc -p tsconfig.json` once before `one.sh`. A new type needs a kind in `demo/gallery-model.ts`, or the demo page stops.
+- A `plate` piece is an upright solid with any outline from above, hollows and all: its `[x, z]` points, two heights, and `edge` to round its top and bottom edges. Use it where a rounded rectangle will not do, such as a block with a round bite taken out of it.
+- A mark with `deep` is a plain rectangle that stands that far out of its face: a row of them is a row of ribs in the mesh, and thin lines in the drawing.
+- A `relief` piece is a body drawn from above: its outline as `[x, z]` points, all in sight of its middle, and a function giving its height at every place, so the whole top is one surface (`reliefLoops` and `reliefGeometry` in `src/build/shell.ts`). The last `round` of the way to the rim rolls down to an upright wall. `onRelief(top, x, z)` is the frame of a part lying on that surface.
+
 ## The steps
 
 1. **Pick one line.** Find its rows in `data/wishlist.json`, one machine per line. Add any model that is missing.

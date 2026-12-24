@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2552 machines. 1007 distinct shapes still to build. 1218 entries are already built: the 421 devices in this package, plus the real models those meshes cover. 1545 entries have a sourced size; the other 1007 are `null` on purpose.**
+**2553 machines. 1006 distinct shapes still to build. 1220 entries are already built: the 423 devices in this package, plus the real models those meshes cover. 1547 entries have a sourced size; the other 1006 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,8 +30,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **244** | **143** | **74** |
-|  | Nintendo | 116 | 43 | 33 |
+| **2** | **Game consoles** | **245** | **143** | **75** |
+|  | Nintendo | 117 | 43 | 34 |
 |  | Sony | 27 | 19 | 24 |
 |  | Sega | 22 | 17 | 6 |
 |  | Atari | 14 | 8 | 1 |
@@ -61,8 +61,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Analogue | 1 | 1 | 0 |
 |  | Entex | 1 | 1 | 0 |
 |  | Tapwave | 1 | 1 | 0 |
-| **3** | **Retro home computers** | **70** | **63** | **12** |
-|  | Commodore | 19 | 17 | 8 |
+| **3** | **Retro home computers** | **70** | **62** | **13** |
+|  | Commodore | 19 | 16 | 9 |
 |  | Apple | 8 | 6 | 1 |
 |  | Acorn | 6 | 4 | 1 |
 |  | Atari | 6 | 6 | 0 |
@@ -288,7 +288,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2552** | **1007** | **1545** |
+|  | **Total** | **2553** | **1006** | **1547** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -666,7 +666,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (244 machines, 143 shapes to build)
+### Phase 2: Game consoles (245 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -824,9 +824,9 @@ Nintendo GameCube (2001) *built*.
 
 Famicom controller I (1983) *built*, Famicom controller II (1983) *built*, Family Computer (Famicom) (1983) *built*, NES controller (1985) *built*, Nintendo Entertainment System (NES-001) (1985) *built*, Famicom Disk System (1986), AV Famicom (HVC-101) (1993), NES-101 (top loader) (1993).
 
-**Nintendo 64** (2 machines, 1 shapes)
+**Nintendo 64** (3 machines, 1 shapes)
 
-Nintendo 64 (1996) *built*, Nintendo 64DD (1999).
+Nintendo 64 (1996) *built*, Nintendo 64 controller (1996) *built*, Nintendo 64DD (1999).
 
 **Nintendo Other handheld** (1 machines, 1 shapes)
 
@@ -964,7 +964,7 @@ Steam Deck (LCD) (2022), Steam Deck (OLED) (2023).
 
 iQue Player (2003).
 
-### Phase 3: Retro home computers (70 machines, 63 shapes to build)
+### Phase 3: Retro home computers (70 machines, 62 shapes to build)
 
 **Acorn Archimedes** (1 machines, 1 shapes)
 
@@ -1006,9 +1006,9 @@ Atari 400 (1979), Atari 800 (1979), Atari 800XL (1983).
 
 Atari 520ST (1985), Atari 1040ST (1986), Atari Falcon030 (1992).
 
-**Commodore 8-bit** (8 machines, 8 shapes)
+**Commodore 8-bit** (8 machines, 7 shapes)
 
-Commodore VIC-20 (1980), Commodore 64 (1982), Commodore 16 (1984), Commodore Plus/4 (1984), Commodore SX-64 (1984), Commodore 128 (1985), Commodore 64C (1986), Commodore 65 (prototype) (1990).
+Commodore VIC-20 (1980), Commodore 64 (1982) *built*, Commodore 16 (1984), Commodore Plus/4 (1984), Commodore SX-64 (1984), Commodore 128 (1985), Commodore 64C (1986), Commodore 65 (prototype) (1990).
 
 **Commodore Amiga** (10 machines, 8 shapes)
 

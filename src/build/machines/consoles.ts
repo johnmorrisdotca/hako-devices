@@ -12,32 +12,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("slot", 0, 48, 12, 12, { round: true, cols: 4, rows: 1, gap: 6 }),
     ],
   },
-  // No page opened names this body's size. 190 by 180 by 70 mm is a stand-in, not a measurement. The cartridge slot, two buttons and two front ports follow the photograph. Places are not measured. The side ribs are not drawn.
-  "super-nintendo-entertainment-system-sns-001": {
-    size: [190, 180, 70],
-    body: "plastic-grey",
-    corner: 10,
-    marks: [
-      top("slot", 0, -20, 120, 16),
-      top("key", -50, 24, 18, 14, { round: true }),
-      top("key", -50, 6, 16, 12, { round: true }),
-      front("slot", -28, 22, 32, 10),
-      front("slot", 28, 22, 32, 10),
-    ],
-  },
-  // Sega names 280 mm wide, 212 mm deep and 70 mm tall. A round lid, a vent, a power switch and a reset button, from a photograph. Places are not measured.
-  "mega-drive-genesis-model-1": {
-    size: [280, 212, 70],
-    body: "plastic-char",
-    corner: 6,
-    marks: [
-      top("dark", 40, -16, 130, 130, { round: true }),
-      top("dark", -100, -30, 36, 40),
-      top("key", -80, 16, 8, 22),
-      top("key", -40, 28, 18, 8),
-      front("slot", 20, 20, 22, 10),
-    ],
-  },
   // A collector's measurement of a four-switch says about 13 5/8 in wide, 9 1/8 in deep and 3 1/2 in tall, rounded up. The list stays blank. The mesh uses 346 by 232 by 89 mm as that stand-in. The wood band has no wood tone, so it is a dark stripe. Places are not measured. No back photograph was opened.
   "atari-2600-four-switch": {
     size: [346, 232, 89],
@@ -116,20 +90,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       back("slot", -10, 18, 64, 14),
       back("slot", 78, 18, 12, 10),
       back("slot", 100, 18, 8, 8, { round: true }),
-    ],
-  },
-  // Two pages give 270 by 60 by 188 mm. One calls them length, height and width. The list stays blank. The mesh uses 270 mm across the front, 188 mm deep and 60 mm tall after the photograph. Places are not measured. The controller is not part of the body.
-  "playstation-scph-1000": {
-    size: [270, 188, 60],
-    body: "plastic-grey",
-    corner: 6,
-    marks: [
-      top("dark", 16, -8, 110, 110, { round: true }),
-      top("key", -90, 10, 22, 22, { round: true }),
-      top("key", -90, 40, 12, 12, { round: true }),
-      top("key", 100, 20, 22, 22, { round: true }),
-      front("slot", -40, 18, 28, 10),
-      front("slot", 40, 18, 28, 10),
     ],
   },
   // Wikipedia names width 325 mm, height 98 mm and depth 274 mm for the original. The curved shell is a box here. The disc slot, the front band and a row of rear ports follow the photographs. Places are not measured.

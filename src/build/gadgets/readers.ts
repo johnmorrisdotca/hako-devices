@@ -127,7 +127,7 @@ export function kindle(): Gadget {
       sheet("hole", roundRect(4.6, 4.6, 2.3, 5), foot(41), { weight: 0.5, lift: 0.1 }),
       pushed("plastic-platinum", plate([[63, 190.9], [73.6, 193.2], [75, 192.2], [76.4, 193.2], [87, 190.9]]), 4.4, 0, place(0, 0, -9), { weight: 0.6 }),
       // its back: the lid, the groove the cover clips into, two switches and the speaker
-      solid("rubber-grey", lid(1.6, 113.5, 28.5, 176.5, 5, 0.35), place(), { weight: 0.8, crease: 60 }),
+      solid("rubber-slate", lid(1.6, 113.5, 28.5, 176.5, 5, 0.35), place(), { weight: 0.8, crease: 60 }),
       sheet("band-grey", roundRect(3.6, 42, 1.8, 4), back(120, 75), { weight: 0.5 }),
       ...[109, 97.4].flatMap((x) => [sheet("hole", roundRect(3.6, 8.4, 1.7, 4), back(x, 15.6), { weight: 0.5 }), sheet("plastic-platinum", roundRect(2.8, 2, 0.6, 1), back(x, 18), { weight: 0, lift: 0.14 })]),
       ...[-5, 0, 5].flatMap((dx) => [-4.2, -1.4, 1.4, 4.2].map((dt) => sheet("hole", roundRect(4.4, 1, 0.5, 2), back(78 + dx, 15 + dt).multiply(place(0, 0, 0, 0, 0, 36)), { weight: 0 }))),
