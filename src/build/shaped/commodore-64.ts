@@ -69,7 +69,7 @@ const KEYS: KeyLayout = {
     ...[9, 5, 0, -6].map((lean, index) => row(index, 0, lean, [1.5], { x: 158.1, material: "key-tan", rise: index === 0 ? 1.5 : 0.5 })),
   ],
 };
-const CAP: CapShape = { height: 9.6, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: "key-brown" };
+const CAP: CapShape = { height: 11, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: "key-brown" };
 
 const top = onFace("top", 0, deck);
 const band = onFace("top", 0, ribs);
@@ -98,17 +98,17 @@ const edge = (x: number, w: number, y0: number, fingers: number, pitch: number):
 export const COMMODORE_64: DeskSpec = {
   pieces: [
     ...[-1, 1].flatMap((sx) => [-1, 1].map((sz): Piece => ({ is: "turned", mat: "rubber", x: sx * 170, z: sz * 78, points: [[0, 0], [6, 0], [6, 2.4], [0, 2.4]], seg: 14 }))),
-    { is: "side", mat: "plastic-beige", points: tray, w: W - 3, edge: 2.5, round: 2, smooth: true },
+    { is: "side", mat: "plastic-tan", points: tray, w: W - 3, edge: 2.5, round: 2, smooth: true },
     { is: "side", mat: "beige-shade", points: [[BACK + 0.7, SEAM - 0.8], [FRONT - 0.7, SEAM - 0.8], [FRONT - 0.7, SEAM + 0.1], [BACK + 0.7, SEAM + 0.1]], w: W - 1.6 },
-    { is: "side", mat: "plastic-beige", points: shell, w: W, edge: 6, round: 4, smooth: true, sharp: SEAM },
+    { is: "side", mat: "plastic-tan", points: shell, w: W, edge: 6, round: 4, smooth: true, sharp: SEAM },
     // the five grooves of the back slope, and the slots cut in four of them over the power end
-    band.mark("dark", 0, 36.6, W - 9, 2.2, { rows: 5, gapY: 3.9, mat: "beige-shade" }),
-    band.mark("slot", 118, 39.65, 50, 1, { rows: 4, gapY: 5.1, over: 1 }),
-    band.mark("slot", 58, 39.65, 54, 1, { rows: 4, gapY: 5.1, over: 1 }),
+    band.mark("dark", 0, 36.6, W - 9, 1.4, { rows: 5, gapY: 4.7, mat: "beige-shade" }),
+    band.mark("slot", 118, 39.3, 50, 0.7, { rows: 4, gapY: 5.4, over: 1 }),
+    band.mark("slot", 58, 39.3, 54, 0.7, { rows: 4, gapY: 5.4, over: 1 }),
     // the lamp, in the middle of the grooves at the right
-    band.mark("shell", 150, 36.6, 23, 9.6, { r: 4.8, mat: "plastic-beige", over: 2 }),
-    band.round("panel", 156, 36.6, 8.4, { over: 3 }),
-    { is: "turned", mat: "led-red", points: [[0, 0], [2.7, 0], [2.6, 1.1], [1.7, 2.2], [0, 2.6]], seg: 12, frame: ribs.clone().multiply(new THREE.Matrix4().makeTranslation(156, 0.3, 36.6)) },
+    band.mark("shell", 150, 36.6, 23, 9.6, { r: 4.8, mat: "band-grey", over: 2 }),
+    band.round("slot", 156, 36.6, 7.6, { mat: "plastic-black", over: 3 }),
+    band.round("light", 156, 36.6, 5.2, { mat: "led-red", over: 4 }),
     // the line round the keys, and the wells they stand in
     top.mark("dark", -0.5, down(65.5) / 2, 379, down(65.5), { r: 5, line: 0.9, mat: "beige-shade" }),
     well(LEFT - 1, LEFT + 16 * PITCH, -41.5, -2.4),

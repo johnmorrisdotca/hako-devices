@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- The Commodore 64 (1982) is drawn: its rounded case with the grooved slope at the back, 66 sculpted keys in their wells, and the sockets on its right side and back. / コモドール64（1982年）を描きました。後ろに溝のある丸い本体、くぼみに並ぶ66個のキー、右側と後ろの端子があります。
+- Machines can be described with a curved side outline, corners with their own radius, tall key caps on a sloping deck and outline marks (`src/build/shaped/`). / 曲線の横顔、角ごとの丸み、傾いた面に立つ背の高いキー、輪郭だけの印で機器を記述できます（`src/build/shaped/`）。
 - Every drawn machine in `machines.json` says what its shape was drawn from, in `drawnFrom`: traced over a photograph, measured, looked at, or no picture at all. / `machines.json` の描いてある機器すべてに、形を何から描いたかを示す `drawnFrom` を追加しました（写真をなぞった、写真から測った、写真を見ただけ、写真なし）。
 
 ### Changed
