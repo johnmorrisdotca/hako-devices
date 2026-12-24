@@ -291,8 +291,8 @@ export interface Built {
 
 function finish(description: Description, report: FitReport, art: Art): Built {
   const { model, paint } = art;
-  const { bounds } = extent(model);
-  const size = bounds.getSize(new THREE.Vector3());
+  const { core } = extent(model);
+  const size = core.getSize(new THREE.Vector3());
   const prints = (): [THREE.Matrix4, number, number, string][] => {
     const print = description.print;
     if (print === undefined) return [];
@@ -319,8 +319,8 @@ function finish(description: Description, report: FitReport, art: Art): Built {
 
 /** How a device's drawing relates to its millimetres: the camera's scale on the plane it looks at, and the device's box on the picture. */
 export function measure(model: Box): ArtMetrics {
-  const { bounds, screen } = extent(model);
-  const f = frameFor(bounds.min.toArray(), bounds.max.toArray(), screen ? screen.toArray() : null, PICTURE_W / PICTURE_H);
+  const { core: bounds, view, screen } = extent(model);
+  const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, PICTURE_W / PICTURE_H);
   const camera = new THREE.PerspectiveCamera(FOV_DEG, PICTURE_W / PICTURE_H, 1, 1e6);
   camera.position.set(...f.position);
   camera.lookAt(new THREE.Vector3(...f.target));

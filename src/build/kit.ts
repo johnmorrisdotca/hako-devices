@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import type { Vec3 } from "../framing.ts";
+import { trailing, type Vec3 } from "../framing.ts";
 
 export type { Vec3 };
 
@@ -148,6 +148,9 @@ export const MATERIALS = {
   "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
   "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
+  /** Controllers: the red of their round buttons, their dark face plates and the grey of their stripes. */
+  "button-red": { color: "#a3100c", metal: 0, rough: 0.28 },
+  "plate-ink": { color: "#0f1213", metal: 0, rough: 0.6 },
   "rubber-grey": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 
@@ -461,6 +464,10 @@ export function seeded(seed: number): () => number {
 
 export interface Extent {
   bounds: THREE.Box3;
+  /** The same without a cord that trails off it: the device itself. */
+  core: THREE.Box3;
+  /** What the view is framed on. */
+  view: { min: Vec3; max: Vec3 };
   /** The point the mesh is centred on: the middle of its footprint, on the ground. */
   centre: THREE.Vector3;
   /** The screen's middle when it has one. */
@@ -483,8 +490,9 @@ export function extent(model: Box): Extent {
     return bounds;
   };
   const bounds = boundsOf(() => true);
-  const centre = new THREE.Vector3((bounds.min.x + bounds.max.x) / 2, bounds.min.y, (bounds.min.z + bounds.max.z) / 2);
+  const core = model.nodes.has("trail") ? boundsOf((name) => name !== "trail") : bounds;
+  const centre = new THREE.Vector3((core.min.x + core.max.x) / 2, bounds.min.y, (core.min.z + core.max.z) / 2);
   const hasScreen = [...model.nodes.keys()].some((name) => name.startsWith("screen-"));
   const screen = hasScreen ? boundsOf((name) => name.startsWith("screen-")).getCenter(new THREE.Vector3()) : null;
-  return { bounds, centre, screen };
+  return { bounds, core, view: trailing(core.min.toArray(), core.max.toArray(), bounds.min.toArray(), bounds.max.toArray()), centre, screen };
 }

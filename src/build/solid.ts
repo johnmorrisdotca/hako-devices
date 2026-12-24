@@ -27,6 +27,16 @@ export interface Solid {
   plain?: boolean;
   /** In the mesh only, when it is too fine for a drawing, or in the drawing only. */
   only?: "mesh" | "drawing";
+  /** The key, button or pad it is a part of. */
+  press?: Press;
+  /** A cord or its plug, trailing off the device: drawn, but the view is framed on what is left without it. */
+  trails?: boolean;
+}
+
+/** What goes down when it is pressed: its name and its travel in millimetres, back along its own +Z. Solids of one name move together. A direction pad has the names of its four arms and tilts towards one. */
+export interface Press {
+  names: readonly string[];
+  travel: number;
 }
 
 /** A field of small round holes or studs on a face: rows of points in the face's own plane, facing +Z before `at`. */
@@ -38,6 +48,7 @@ export interface Dots {
   at: THREE.Matrix4;
   seg: number;
   only?: "mesh" | "drawing";
+  trails?: boolean;
 }
 
 /** A lit face the viewer paints. */
@@ -76,9 +87,12 @@ export const facing = {
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
 
-export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line">>;
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails">>;
 
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
+
+/** The cord and the plug of a device: they trail off it. */
+export const trailing = (pieces: readonly Piece[]): Piece[] => pieces.map((piece) => (piece.is === "lit" ? piece : { ...piece, trails: true }));
 
 /** Every piece placed again by `frame`, for a part that leans or turns as one. */
 export const moveAll = (frame: THREE.Matrix4, pieces: readonly Piece[]): Piece[] => pieces.map((piece) => ({ ...piece, at: frame.clone().multiply(piece.at) }));
@@ -343,8 +357,15 @@ export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind 
 
 /** One machine's mesh from its solids. */
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
+  const trail = gadget.pieces.some((piece) => piece.is !== "lit" && piece.trails) ? m.node("trail", [0, 0, 0]) : "body";
   for (const piece of gadget.pieces) {
     if (piece.is !== "lit" && piece.only === "drawing") continue;
+    if (piece.is !== "lit" && piece.trails) {
+      const to = { node: trail, frame: piece.at };
+      if (piece.is === "solid") m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], to);
+      else for (const row of piece.rows) for (const [x, y] of row) m.add(piece.mat, disc(piece.r, piece.seg), [x, y, 0.06], [0, 0, 0], to);
+      continue;
+    }
     m.within(piece.at, () => {
       if (piece.is === "solid") m.add(piece.mat, piece.mesh);
       else if (piece.is === "lit") litScreen(m, [0, 0, 0], [0, 0, 0], piece.w, piece.h, { radius: piece.radius, kind: piece.kind, pixels: piece.pixels });

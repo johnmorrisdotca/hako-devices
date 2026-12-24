@@ -25,7 +25,7 @@ import {
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { FOV_DEG, frameFor, type ViewChoice } from "../framing.ts";
+import { FOV_DEG, frameFor, trailing, type ViewChoice } from "../framing.ts";
 import { pixelRatioFor } from "../pixels.ts";
 import { addGlow, type Firefly, lightScene } from "./lights.ts";
 import { type LitScreen, type Painter, paintScreens } from "./screens.ts";
@@ -314,9 +314,18 @@ export class DeviceViewer {
   /** The camera where the device is seen best: a front three-quarter view, from higher up for a flat board. The same rule the drawing is made from. */
   private frameDevice(): void {
     if (!this.device) return;
-    const bounds = new Box3().setFromObject(this.device);
+    const all = new Box3().setFromObject(this.device);
+    const core = all.clone();
+    const trail = this.device.getObjectByName("trail");
+    const from = trail?.parent;
+    if (trail && from) {
+      trail.removeFromParent();
+      core.setFromObject(this.device);
+      from.add(trail);
+    }
+    const bounds = trailing(core.min.toArray(), core.max.toArray(), all.min.toArray(), all.max.toArray());
     const screen = this.screens.length ? new Box3().setFromObject(this.screens[0].mesh).getCenter(new Vector3()).toArray() : null;
-    const { target, position, distance } = frameFor(bounds.min.toArray(), bounds.max.toArray(), screen, this.camera.aspect);
+    const { target, position, distance } = frameFor(bounds.min, bounds.max, screen, this.camera.aspect);
     this.camera.position.set(...position);
     this.camera.near = distance / 50;
     this.camera.far = distance * 10;

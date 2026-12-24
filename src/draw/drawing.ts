@@ -76,15 +76,15 @@ export class Drawing {
   /** A drawing of `model`, seen from the camera its 3D view starts from, in a style. */
   constructor(model: Box, style: DrawingStyle = STYLES.thin) {
     this.style = style;
-    const { bounds, screen } = extent(model);
-    const f = frameFor(bounds.min.toArray(), bounds.max.toArray(), screen ? screen.toArray() : null, W / H);
+    const { core, view, screen } = extent(model);
+    const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, W / H);
     this.camera = new THREE.PerspectiveCamera(FOV_DEG, W / H, 1, 1e6);
     this.camera.position.set(...f.position);
     this.camera.lookAt(new THREE.Vector3(...f.target));
     this.camera.updateMatrixWorld();
     this.camera.updateProjectionMatrix();
     this.eye = this.camera.position.clone();
-    this.bounds = bounds;
+    this.bounds = core;
   }
 
   /** Everything `draw` adds is placed by `frame` (a turn round the upright axis and a move, for the solids), inside any frame already in force. */
