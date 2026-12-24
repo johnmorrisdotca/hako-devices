@@ -1,3 +1,4 @@
 {
-  "commodore-64": {"method":"traced","traced":["front","side","top","back"],"photos":["https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-FL.jpg","https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-FR.jpg","https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-BL.jpg","https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-BR.jpg"]}
+  "commodore-64": {"method":"traced","traced":["front","side","top","back"],"photos":["https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-FL.jpg","https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-FR.jpg","https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-BL.jpg","https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-BR.jpg"]},
+  "game-boy-dmg-01": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Game-Boy-Original.jpg","https://commons.wikimedia.org/wiki/File:Game-Boy-FR.jpg","https://commons.wikimedia.org/wiki/File:Game-Boy-BL.jpg","https://commons.wikimedia.org/wiki/File:Game-Boy-BR.jpg"]}
 }

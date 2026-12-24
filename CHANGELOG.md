@@ -14,6 +14,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The Game Boy (DMG-01) is drawn again from photographs: light grey, with its one large round corner, the window and screen, raised buttons and cross pad, the leaning speaker slots, the cartridge bay and battery door on the back, and the wheels and sockets on its sides. / ゲームボーイ（DMG-01）を写真から描き直しました。明るい灰色の本体、一つだけ大きく丸い角、窓と画面、出っ張ったボタンと十字キー、斜めのスピーカーの穴、後ろのカートリッジ入れと電池のふた、横のダイヤルと端子があります。
 - The demo says at the top what the page is, with a way home, and shows its credits above the footer; the embed page shows a small credit line. / デモの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。
 
 ## [1.10.1] - 2026-12-23
