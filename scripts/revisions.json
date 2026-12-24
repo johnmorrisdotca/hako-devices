@@ -428,7 +428,7 @@
   "sony-tps-l2": [{"revision":1,"version":"0.18.0","hash":"c663369bf04620e2"}],
   "sony-wm-2": [{"revision":1,"version":"0.18.0","hash":"96a6ad50a2a27888"}],
   "startac": [{"revision":1,"version":"0.20.1","hash":"3723de38e3105a19"}],
-  "super-famicom": [{"revision":1,"version":"0.16.0","hash":"ae47eed9e49c8036"},{"revision":2,"version":"next","hash":"4ab66da5a2120aa6"}],
+  "super-famicom": [{"revision":1,"version":"0.16.0","hash":"ae47eed9e49c8036"},{"revision":2,"version":"next","hash":"d67987491eebe21f"}],
   "super-nintendo-entertainment-system-sns-001": [{"revision":1,"version":"0.16.0","hash":"de9cfd26ed319ec5"}],
   "ti-30": [{"revision":1,"version":"0.16.0","hash":"38ed520ca779db97"}],
   "ti-83": [{"revision":1,"version":"0.16.0","hash":"5f25fd73a146dfd1"}],
