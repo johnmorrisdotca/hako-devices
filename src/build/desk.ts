@@ -53,6 +53,8 @@ export interface Mark {
   over?: number;
   /** Only its outline, this wide: a groove or a step round a panel. */
   line?: number;
+  /** Its drawing is painted in its own colour: a stripe. */
+  tint?: boolean;
   /** A plain rectangle that stands this far out of its face: a rib or a bar. Its drawing is the flat mark's. */
   deep?: number;
 }
@@ -60,8 +62,8 @@ export interface Mark {
 export type Piece =
   | { is: "block"; mat: Material; x?: number; z?: number; w: number; d: number; r?: number; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
   | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; frame?: THREE.Matrix4 }
-  /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. */
-  | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; fine?: boolean; frame?: THREE.Matrix4 }
+  /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. `tray` says it is the shallow lower half of a case: list it after the upper half, and its drawing leaves out its covered top and takes a lighter line, so that a heavy style does not fill it. */
+  | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; tray?: boolean; fine?: boolean; frame?: THREE.Matrix4 }
   /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */
   | { is: "relief"; mat: Material; plan: readonly (readonly [number, number])[]; top: Height; y0: number; round: number; rings?: number; frame?: THREE.Matrix4 }
   /** A hand-held body drawn from above: its outline [x, z], of any shape, and its height over and under every place, given how far in from the outline that place is (`swell` rounds the edge). `top` and `bottom` agree at the outline. `inset` is where the drawing ends the rounded edge, and `seam` the colour of a thin ridge round the rim. */

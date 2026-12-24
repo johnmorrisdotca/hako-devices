@@ -1,6 +1,7 @@
 // The drawings of the machines described as data (build/desk.ts): the same pieces as the mesh, each drawn over the one before it, so a spec lists its pieces from the back to the front.
 import { type DeskSpec, eachOfMark, facePoint, faceAxes, type Mark, type MarkKind, type Piece, type Ring } from "../build/desk.ts";
 import type { Material, Vec3 } from "../build/kit.ts";
+import { MATERIALS } from "../build/materials.ts";
 import { HOLE } from "./common.ts";
 import { type Drawing, type ShapeStyle, type SolidStyle } from "./drawing.ts";
 import { inset, reliefLoops } from "../build/shell.ts";
@@ -19,6 +20,7 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "plastic-white": { top: "#2c3a50", front: "#243042", side: "#1b2433" },
   "plastic-beige": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-tan": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
+  putty: { top: "#33322c", front: "#292823", side: "#1f1f1b" },
   "plastic-platinum": { top: "#383a38", front: "#2d2f2e", side: "#222424" },
   "plastic-light-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
   "plastic-stone-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
@@ -145,7 +147,7 @@ function drawMark(d: Drawing, mark: Mark, layer: number) {
     return;
   }
   // too thin to carry a line of its own
-  const style: ShapeStyle = Math.min(mark.w, mark.h) < 4 ? { fill: MARK_STYLE[mark.kind].fill } : MARK_STYLE[mark.kind];
+  const style: ShapeStyle = mark.tint && mark.mat ? { fill: MATERIALS[mark.mat].color } : Math.min(mark.w, mark.h) < 4 ? { fill: MARK_STYLE[mark.kind].fill } : MARK_STYLE[mark.kind];
   eachOfMark(mark, (x, y) => void d.flat(markPoints(mark, x, y, 0.1), n, style, layer));
 }
 
@@ -164,7 +166,7 @@ function drawCurvedSide(d: Drawing, piece: Extract<Piece, { is: "side" }>, look:
     const a = point(i, 0);
     const b = point(i + 1, 0);
     const normal = normalOf(i);
-    if (!d.facing([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], normal)) return null;
+    if ((piece.tray && normal[1] > Math.abs(normal[2])) || !d.facing([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], normal)) return null;
     return Math.abs(normal[1]) > Math.abs(normal[2]) ? look.top : look.front;
   });
   for (let i = 0; i < n; i++) {
@@ -185,7 +187,7 @@ function drawCurvedSide(d: Drawing, piece: Extract<Piece, { is: "side" }>, look:
     if (edge || (seen[i] && bend < 0.82)) edges.push([point(i, -1), point(i, 1)]);
   }
   // a thin plate is a part of a face, not a body: a lighter line
-  const sw = piece.fine ? 0.7 : piece.w < 3 ? 1 : 1.6;
+  const sw = piece.fine ? 0.7 : piece.tray || piece.w < 3 ? 1 : 1.6;
   d.lines(edges, { stroke: LINE, sw }, layer + 0.02);
   d.flat(pts.map((_, i) => point(i, 1)), [1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
   d.flat(pts.map((_, i) => point(i, -1)), [-1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
@@ -238,7 +240,8 @@ function drawPlate(d: Drawing, piece: Extract<Piece, { is: "plate" }>, look: Sol
   });
   const sw = piece.fine ? 0.7 : 1.6;
   for (let i = 0; i < n; i++) {
-    if (!seen[i] || seen[(i - 1 + n) % n]) continue;
+    // a plate thinner than its own line has no wall to show
+    if (piece.y1 - piece.y0 < 1 || !seen[i] || seen[(i - 1 + n) % n]) continue;
     const run: number[] = [i];
     let j = i;
     while (seen[j % n] && j < i + n) run.push(++j);

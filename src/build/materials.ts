@@ -46,7 +46,7 @@ export const MATERIALS = {
   "lid-red": { color: "#9d2428", metal: 0, rough: 0.4 },
   key: { color: "#131417", metal: 0, rough: 0.55 },
   // the caps of the early home computers, and the shade of a groove in a beige case
-  "key-brown": { color: "#241f1b", metal: 0, rough: 0.55 },
+  "key-brown": { color: "#120e0b", metal: 0, rough: 0.8 },
   "key-tan": { color: "#575042", metal: 0, rough: 0.55 },
   "beige-shade": { color: "#5c543f", metal: 0, rough: 0.7 },
   "plastic-tan": { color: "#8f8466", metal: 0, rough: 0.6 },

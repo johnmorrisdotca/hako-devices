@@ -7,6 +7,7 @@ import type { Drawing, ShapeStyle } from "./drawing.ts";
 const CAP_LOOK: Readonly<Record<string, readonly [string, string]>> = {
   "key-brown": ["#17130f", "#352b21"],
   "key-tan": ["#2a2823", "#5a554a"],
+  "key-camel": ["#2b261c", "#6b5a3d"],
   "key-grey": ["#1f242c", "#4a515c"],
   "key-light": ["#3a3d40", "#8a8e92"],
   "deck-white": ["#2c3a50", "#56657c"],
