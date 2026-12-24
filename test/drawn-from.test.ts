@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
-import { DRAWN_FROM, METHODS, readDrawnFrom } from "../scripts/drawn-from.ts";
+import { DRAWN_FROM, METHODS, PHOTO_LICENCES, readDrawnFrom, readPhotoLicences } from "../scripts/drawn-from.ts";
 import { currentOf, NEXT, readLedger } from "../scripts/revisions.ts";
 import { DEVICES } from "../src/index.ts";
 
@@ -28,4 +28,11 @@ test("the file has one device to a line, in key order, so two people can add to 
   const keys = Object.keys(drawn).sort();
   const text = `{\n${keys.map((key) => `  ${JSON.stringify(key)}: ${JSON.stringify(drawn[key])}`).join(",\n")}${keys.length > 0 ? "\n" : ""}}\n`;
   assert.equal(readFileSync(DRAWN_FROM, "utf8"), text);
+});
+
+test("the licence of every photograph is named, one page to a line, in order", () => {
+  const licences = readPhotoLicences();
+  const pages = [...new Set(Object.values(drawn).flatMap((record) => record.photos))].sort();
+  assert.deepEqual(pages.filter((page) => !licences[page]), [], "add its licence to data/photo-licences.json");
+  assert.equal(readFileSync(PHOTO_LICENCES, "utf8"), `{\n${Object.keys(licences).sort().map((page) => `  ${JSON.stringify(page)}: ${JSON.stringify(licences[page])}`).join(",\n")}\n}\n`);
 });
