@@ -3,6 +3,7 @@ import type { Gadget } from "../solid.ts";
 import { famicom, nes } from "./consoles-early.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
+import { ps2 } from "./consoles-sony.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { chromecast } from "./streaming.ts";
@@ -19,4 +20,5 @@ export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   "xbox-series-x": xboxTower,
   "xbox-series-s": xboxSlab,
   "wii-rvl-001": wii,
+  "playstation-2-fat": ps2,
 };
