@@ -5,7 +5,7 @@ import { perforation } from "./macs.ts";
 import { type CapShape, type KeyLayout, placeCaps } from "./keys.ts";
 import { type Box, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
-import { sweptSide } from "./shell.ts";
+import { type Height, reliefGeometry, reliefLoops, sweptSide } from "./shell.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -58,6 +58,8 @@ export type Piece =
   | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; frame?: THREE.Matrix4 }
   /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. */
   | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; frame?: THREE.Matrix4 }
+  /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */
+  | { is: "relief"; mat: Material; plan: readonly (readonly [number, number])[]; top: Height; y0: number; round: number; rings?: number; frame?: THREE.Matrix4 }
   /** A keyboard's tall caps on the plane of `frame`: x across, y towards the back row, the caps rising along +Z. */
   | { is: "keys"; layout: KeyLayout; cap: CapShape; frame: THREE.Matrix4 }
   | { is: "turned"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; z?: number; seg?: number; rims?: readonly number[]; frame?: THREE.Matrix4 }
@@ -370,6 +372,7 @@ export function deskMesh(m: Box, spec: DeskSpec) {
         if (r > 0) m.add(piece.mat, slab(roundedSquare(w, d, Math.min(r, Math.min(w, d) / 2 - 0.01), r > 8 ? 8 : 4), y1 - y0, Math.min(edge || 0.8, (y1 - y0) / 2 - 0.01), { curve: r > 8 ? 8 : 4, bevelSeg: edge > 2 ? 3 : 1 }), [x, y0, z]);
         else m.add(piece.mat, new THREE.BoxGeometry(w, y1 - y0, d), [x, (y0 + y1) / 2, z]);
       } else if (piece.is === "loft") m.add(piece.mat, ringGeometry(piece.rings));
+      else if (piece.is === "relief") m.add(piece.mat, reliefGeometry(reliefLoops(piece.plan, piece.top, piece.round, piece.rings, 8), piece.top, piece.y0));
       else if (piece.is === "side") m.add(piece.mat, piece.smooth ? sweptSide(piece.points, piece.w, piece.edge ?? 0, piece.round, piece.sharp, piece.ends) : sideGeometry(piece.points, piece.w, piece.edge ?? 0), [piece.x ?? 0, 0, 0]);
       else if (piece.is === "keys") placeCaps(m, piece.layout, piece.cap);
       else if (piece.is === "turned") {

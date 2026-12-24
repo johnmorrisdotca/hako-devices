@@ -47,6 +47,9 @@ A machine whose side view is a curve is a description in `src/build/shaped/`, on
 - A `keys` piece stands tall sculpted caps on any face (`placeCaps` in `src/build/keys.ts`). The layout is data: rows of key widths in key units, each row with its own start, lean and colour. The cap is data too: height, how far the top is in from each side, the dish. Never a grid of flat squares.
 - A mark with `line` is an outline only: a step or a seam moulded into a face.
 - `onFace(face, at, frame)` puts marks on a sloping face; give it the slope's frame.
+- `onFront(x, y, z, turn)` is the frame of a part lying on an upright front face, a round key or a leaning slot.
+- A `side` piece's `ends` gives its left and right end their own rounding, for a case with one large corner.
+- A `relief` piece is a body drawn from above: its outline as `[x, z]` points, all in sight of its middle, and a function giving its height at every place, so the whole top is one surface (`reliefLoops` and `reliefGeometry` in `src/build/shell.ts`). The last `round` of the way to the rim rolls down to an upright wall. `onRelief(top, x, z)` is the frame of a part lying on that surface.
 
 ## The steps
 

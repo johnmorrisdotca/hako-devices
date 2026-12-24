@@ -3,6 +3,7 @@ import { type DeskSpec, eachOfMark, facePoint, faceAxes, type Mark, type MarkKin
 import type { Material, Vec3 } from "../build/kit.ts";
 import { HOLE } from "./common.ts";
 import { type Drawing, type ShapeStyle, type SolidStyle } from "./drawing.ts";
+import { reliefLoops } from "../build/shell.ts";
 import { drawCaps } from "./keys.ts";
 import { homePicture } from "./pictures.ts";
 
@@ -187,6 +188,30 @@ function drawCurvedSide(d: Drawing, piece: Extract<Piece, { is: "side" }>, look:
   d.flat(pts.map((_, i) => point(i, -1)), [-1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
 }
 
+/** A body drawn from above: the runs of its wall that look at the viewer, its top out to the wall, and the line where the top starts to fall to it. */
+function drawRelief(d: Drawing, piece: Extract<Piece, { is: "relief" }>, look: SolidStyle, layer: number) {
+  const loops = reliefLoops(piece.plan, piece.top, piece.round, piece.rings);
+  const rim = loops[loops.length - 1].map((p) => [p.x, p.y, p.z] as Vec3);
+  const shoulder = loops[loops.length - 5].map((p) => [p.x, p.y, p.z] as Vec3);
+  const n = rim.length;
+  let area = 0;
+  for (let i = 0; i < n; i++) area += rim[i][0] * rim[(i + 1) % n][2] - rim[(i + 1) % n][0] * rim[i][2];
+  const turn = area > 0 ? 1 : -1;
+  const seen = rim.map((a, i) => {
+    const b = rim[(i + 1) % n];
+    return d.facing([(a[0] + b[0]) / 2, (a[1] + piece.y0) / 2, (a[2] + b[2]) / 2], [(b[2] - a[2]) * turn, 0, -(b[0] - a[0]) * turn]);
+  });
+  for (let i = 0; i < n; i++) {
+    if (!seen[i] || seen[(i - 1 + n) % n]) continue;
+    const run: Vec3[] = [rim[i]];
+    let j = i;
+    while (seen[j % n] && j < i + n) run.push(rim[++j % n]);
+    d.shapes([[...run, ...run.reverse().map((p) => [p[0], piece.y0, p[2]] as Vec3)]], { fill: look.front, stroke: LINE, sw: 1.6 }, layer);
+  }
+  d.shapes([rim], { fill: look.top, stroke: LINE, sw: 1.6 }, layer + 0.02);
+  d.shapes([shoulder], { fill: look.top, stroke: LINE, sw: 0.7 }, layer + 0.04);
+}
+
 function drawPiece(d: Drawing, piece: Piece, layer: number) {
   if (piece.is === "block") {
     const { x = 0, z = 0, w, d: depth, r = 0, y0, y1, mat } = piece;
@@ -211,7 +236,8 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     const normalUp: Vec3 = [0, front.z - back.z, -(front.y + front.h / 2 - back.y - back.h / 2)];
     d.flat([fa, fb, bb, ba], normalUp, { fill: look.top }, layer + 0.05);
     d.flat(ringPoints(front), [0, 0, 1], { fill: look.front, stroke: LINE, sw: piece.fine ? 0.7 : 1.2 }, layer + 0.1);
-  } else if (piece.is === "keys") drawCaps(d, piece.layout, piece.cap, layer);
+  } else if (piece.is === "relief") drawRelief(d, piece, lookOf(piece.mat), layer);
+  else if (piece.is === "keys") drawCaps(d, piece.layout, piece.cap, layer);
   else if (piece.is === "side" && piece.smooth) drawCurvedSide(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "side") {
     const look = lookOf(piece.mat);

@@ -64,6 +64,9 @@ export const MATERIALS = {
   "button-magenta": { color: "#8e1648", metal: 0, rough: 0.35 },
   "stripe-blue": { color: "#232a7a", metal: 0, rough: 0.5 },
   "rubber-grey": { color: "#444348", metal: 0, rough: 0.85 },
+  // a charcoal console and the shade of its hollows
+  "plastic-charcoal": { color: "#2b2b2d", metal: 0, rough: 0.72 },
+  "charcoal-shade": { color: "#171719", metal: 0, rough: 0.8 },
   // a keyboard computer's pale deck
   "deck-white": { color: "#ebe9e4", metal: 0, rough: 0.5 },
   "deck-well": { color: "#c9c7c1", metal: 0, rough: 0.6 },
