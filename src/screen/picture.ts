@@ -2,7 +2,16 @@
 // the rest. Pure: the drawing is in the viewer. No device or product name of its own: every word comes from the caller.
 import { ELLIPSIS, glyph, PRESS, textWidth } from "./font.ts";
 
-/** A screen's words. Everything is optional; a screen with none shows only its shapes. */
+/**
+ * A screen's words. Everything is optional; a screen with none shows only its shapes.
+ *
+ * @example
+ * ```ts
+ * import type { ScreenContent } from "@johnmorrisdotca/hako-devices";
+ * const words: ScreenContent = { title: "Kitchen", lines: ["3 screens are on"], status: "good" };
+ * console.log(words.title); // Kitchen
+ * ```
+ */
 export interface ScreenContent {
   /** The big line. */
   title?: string;
@@ -23,10 +32,41 @@ export interface ScreenContent {
 // ---------------------------------------------------------------------------------------------------------------------------------
 // A small OLED: one-bit pixels.
 
+/**
+ * The width of the small OLED's picture, in pixels.
+ *
+ * @example
+ * ```ts
+ * import { OLED_W } from "@johnmorrisdotca/hako-devices";
+ * console.log(OLED_W); // 128
+ * ```
+ */
 export const OLED_W = 128;
+/**
+ * The height of the small OLED's picture, in pixels.
+ *
+ * @example
+ * ```ts
+ * import { OLED_H } from "@johnmorrisdotca/hako-devices";
+ * console.log(OLED_H); // 64
+ * ```
+ */
 export const OLED_H = 64;
 const HINT_Y = OLED_H - 9;
 
+/**
+ * A one-bit picture for a small OLED: `px` holds 0 or 1 for each pixel, row by row.
+ *
+ * @param width The width in pixels.
+ * @param height The height in pixels.
+ * @example
+ * ```ts
+ * import { Bitmap } from "@johnmorrisdotca/hako-devices";
+ * const picture = new Bitmap(16, 8);
+ * picture.fill(0, 0, 2, 2);
+ * console.log(picture.lit(1, 1), picture.lit(3, 3)); // true false
+ * ```
+ */
 export class Bitmap {
   readonly width: number;
   readonly height: number;
@@ -90,7 +130,17 @@ export class Bitmap {
   }
 }
 
-/** A small OLED's picture: the subtitle and a badge along the top, the title big, two lines, the hints along the bottom. */
+/**
+ * A small OLED's picture: the subtitle and a badge along the top, the title big, two lines, the hints along the bottom.
+ *
+ * @param c The words to show. Two lines and two buttons at most are used.
+ * @returns A 128 by 64 bitmap.
+ * @example
+ * ```ts
+ * import { oledPicture } from "@johnmorrisdotca/hako-devices";
+ * console.log(oledPicture({ title: "Kitchen" }).texts[0][2]); // Kitchen
+ * ```
+ */
 export function oledPicture(c: ScreenContent): Bitmap {
   const b = new Bitmap();
   let nameW = OLED_W;
@@ -119,7 +169,27 @@ export function oledPicture(c: ScreenContent): Bitmap {
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Everything else: drawing steps for a canvas (sizes in the screen's own pixels; the viewer scales them up to stay sharp).
 
+/**
+ * A box on a screen: left, top, width, height.
+ *
+ * @example
+ * ```ts
+ * import type { Box4 } from "@johnmorrisdotca/hako-devices";
+ * const header: Box4 = [0, 0, 320, 28];
+ * console.log(header[3]); // 28
+ * ```
+ */
 export type Box4 = [number, number, number, number];
+/**
+ * One thing to draw on a canvas: a rectangle, a dot or a line of text.
+ *
+ * @example
+ * ```ts
+ * import { panelPicture, type DrawStep } from "@johnmorrisdotca/hako-devices";
+ * const [ground]: DrawStep[] = panelPicture({});
+ * console.log(ground.kind); // rect
+ * ```
+ */
 export type DrawStep =
   | { kind: "rect"; box: Box4; fill?: string; outline?: string; radius?: number }
   | { kind: "dot"; x: number; y: number; r: number; fill: string }
@@ -139,7 +209,20 @@ const C = {
 };
 const toneOf = (status: ScreenContent["status"]) => (status === "bad" ? C.BAD : status === "warn" ? C.WARN : C.GOOD);
 
-/** A small touch panel's picture, by default 320 by 240: a header, the big line, status lines, and a rail of buttons on the right when there are any. */
+/**
+ * A small touch panel's picture, by default 320 by 240: a header, the big line, status lines, and a rail of buttons on the right when there are any.
+ *
+ * @param c The words to show. Six lines and four buttons at most are used.
+ * @param w The screen's width in pixels.
+ * @param h The screen's height in pixels.
+ * @returns The steps to draw, the background first.
+ * @example
+ * ```ts
+ * import { panelPicture } from "@johnmorrisdotca/hako-devices";
+ * const steps = panelPicture({ title: "Kitchen", buttons: ["Menu"] });
+ * console.log(steps.map((step) => step.kind).join()); // rect,rect,text,rect,text
+ * ```
+ */
 export function panelPicture(c: ScreenContent, w = 320, h = 240): DrawStep[] {
   const GAP = 8;
   const RAIL_W = 80;
@@ -168,7 +251,20 @@ export function panelPicture(c: ScreenContent, w = 320, h = 240): DrawStep[] {
 
 const TINTS = ["#2a4a7a", "#5a2a4a", "#2a5a4a", "#5a4a2a", "#3a2a6a"];
 
-/** A wide screen's picture, any size: a rail, a hero card with the words, and a row of cards in the night colours. A narrower screen simply shows fewer cards. */
+/**
+ * A wide screen's picture, any size: a rail, a hero card with the words, and a row of cards in the night colours. A narrower screen simply shows fewer cards.
+ *
+ * @param c The words to show. The title, subtitle, badge and two lines are used.
+ * @param w The screen's width in pixels.
+ * @param h The screen's height in pixels.
+ * @returns The steps to draw, the background first.
+ * @example
+ * ```ts
+ * import { desktopPicture } from "@johnmorrisdotca/hako-devices";
+ * const steps = desktopPicture({ title: "Kitchen" });
+ * console.log(steps.some((step) => step.kind === "text" && step.text === "Kitchen")); // true
+ * ```
+ */
 export function desktopPicture(c: ScreenContent, w = 1600, h = 1000): DrawStep[] {
   const u = h / 1000;
   const ground = "#070b13";
@@ -201,7 +297,19 @@ export function desktopPicture(c: ScreenContent, w = 1600, h = 1000): DrawStep[]
   return steps;
 }
 
-/** A phone's picture, upright: the words, a card, four tiles and a row of dots. */
+/**
+ * A phone's picture, upright: the words, a card, four tiles and a row of dots.
+ *
+ * @param c The words to show. The title, subtitle and first line are used.
+ * @param w The screen's width in pixels.
+ * @param h The screen's height in pixels.
+ * @returns The steps to draw, the background first.
+ * @example
+ * ```ts
+ * import { phonePicture } from "@johnmorrisdotca/hako-devices";
+ * console.log(phonePicture({ title: "Kitchen" })[0].kind); // rect
+ * ```
+ */
 export function phonePicture(c: ScreenContent, w = 390, h = 844): DrawStep[] {
   const ground = "#070b13";
   const accent = "#6cd0ff";
@@ -220,7 +328,19 @@ export function phonePicture(c: ScreenContent, w = 390, h = 844): DrawStep[] {
   return steps;
 }
 
-/** An e-paper panel's picture: black on paper, as a two-colour panel shows it. */
+/**
+ * An e-paper panel's picture: black on paper, as a two-colour panel shows it.
+ *
+ * @param c The words to show. The title, subtitle, badge and two lines are used.
+ * @param w The screen's width in pixels.
+ * @param h The screen's height in pixels.
+ * @returns The steps to draw, the background first.
+ * @example
+ * ```ts
+ * import { paperPicture } from "@johnmorrisdotca/hako-devices";
+ * console.log(paperPicture({ title: "Kitchen", badge: "OK" }).filter((step) => step.kind === "text").length); // 2
+ * ```
+ */
 export function paperPicture(c: ScreenContent, w = 500, h = 244): DrawStep[] {
   const paper = "#eeeee6";
   const ink = "#16171a";
