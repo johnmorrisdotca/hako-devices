@@ -30,6 +30,11 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 | `fireflies` | Three little lights drifting round it |
 | `no-ground` | No pool of light under it |
 | `flipped` | Turned half a turn, its screen's picture too |
+| `with` | What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge` (see [Things in its places](#things-in-its-places-and-its-wire)) |
+| `wire` | `none` shows a wired device without its wire; `full` is the default |
+| `open` | How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name (see [What opens](#what-opens)) |
+| `pressed` | The keys and buttons that are held down, by name: `shift, a` (see [What is pressed](#what-is-pressed)) |
+| `sound` | The small sounds of its moving parts, made in the browser; silent without it (see [Sound](#sound)) |
 | `body-colour` | `#rrggbb`: the body of the mesh in this colour, in the 3D view. A tint, not a drawing of that colour: [what colours a machine came in](assets.md#what-colours-a-machine-came-in) |
 
 ## What it says
@@ -37,6 +42,75 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 `data-view` on the element is `picture`, `loading`, `3d`, `fallback` or `planned`; `data-why` says why it stayed a drawing: `off`, `no-webgl`, `reduced-data`, `context-lost`, `error`, `planned` or `unknown-key`. Events, which bubble: `hako-ready`, `hako-fallback` (`detail.reason`), `hako-planned` (`detail.key`, `detail.name`, `detail.known`) and `hako-error` (`detail.error`).
 
 The parts you can style are `frame`, `figure`, `drawing`, `canvas`, `tilt` and `ruler`, with `::part()`. The element has no background of its own.
+
+## Things in its places, and its wire
+
+A device with named places can be shown with objects in them. `with` is a list of `place: object` pairs, separated by commas:
+
+```html
+<hako-device key="super-nintendo-entertainment-system-sns-001" with="controller-1: snes-controller, cartridge: snes-cartridge"></hako-device>
+```
+
+| Device | Places | What goes in |
+| --- | --- | --- |
+| `super-nintendo-entertainment-system-sns-001` | `controller-1`, `controller-2` | `snes-controller`: it lies on the table in front of the console, its plug in the socket and its whole cord between them, the slack in a coil |
+| | `cartridge` | `snes-cartridge`: for now a plain cartridge of the right size with a blank label, which stands in the slot |
+
+A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.
+
+```html
+<hako-device key="snes-controller" wire="none"></hako-device>
+```
+
+With neither attribute nothing changes and nothing more is loaded: the device is its shipped drawing and mesh. With one of them the element loads the builder (the same chunk a `build` description uses, with three.js) and makes the drawing and the mesh of that state in the page; no file is shipped for a state. A place the device does not have, or an object that does not fit it, is an error the element reports with `hako-error`, and it says which places there are. In code: `buildDevice(key, { with: { "controller-1": "snes-controller" }, wire: "none" })` from `@johnmorrisdotca/hako-devices/build`.
+
+The picture is framed on the device and the objects in its places, not on their wires, and a wire never changes the side a device is seen from: it only moves the camera back a little.
+
+## What opens
+
+A part that opens on the real device opens here, with its inside drawn. `open` says how far, from 0 (shut) to 1 (fully open); the attribute alone means fully open, and a device with several such parts names them (`open="lid: 1, tray: 0"`).
+
+```html
+<hako-device key="playstation-scph-1000" open="1" with="disc: compact-disc"></hako-device>
+```
+
+| Device | Opens | Its inside | Places under it |
+| --- | --- | --- | --- |
+| `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, for now a plain silver disc with its hole and clear ring |
+
+With `open` set, even to 0, the device is built in the page with its lid as a part of its own, so in the 3D view a press on the lid opens it and a second press shuts it. The lid moves for a little under half a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. The element changes its own `open` attribute when the reader presses, so a page can read it. What lies in a place under a shut lid is in the 3D model and is left out of the drawing. The direction the device is seen from is the same shut, half open and open, and the same as with nothing set: the view is framed once, on the device with its lid shut and fully open, so nothing turns or jumps while the lid moves.
+
+## What is pressed
+
+A key, a button or a direction pad goes down when it is pressed. `pressed` names the ones that are held down, with commas between them; the attribute alone, with no name, builds the device ready to be pressed.
+
+```html
+<hako-device key="macintosh-keyboard" pressed="shift, a"></hako-device>
+```
+
+| Device | Names | How far |
+| --- | --- | --- |
+| `macintosh-keyboard` | every key: a letter is its letter (`a`), a digit its digit (`1`), and the others are `backquote`, `minus`, `equal`, `backspace`, `tab`, `bracket-left`, `bracket-right`, `backslash`, `caps-lock`, `semicolon`, `quote`, `return`, `shift`, `comma`, `period`, `slash`, `shift-right`, `option`, `command`, `space`, `enter`, `option-right` | 3.5 mm (an estimate: nobody states it) |
+| `apple-usb-mouse` | `left`, its one button: the far end of its top | it tips down 1 mm at the far end (an estimate) |
+| `snes-controller` | `a`, `b`, `x`, `y`, `l`, `r`, `start`, `select`; `up`, `down`, `left`, `right` lean the cross towards that arm | 1 to 1.5 mm |
+
+With `pressed` set, even to nothing, the device is built in the page with its keys as parts that move. In the 3D view a key is down for as long as the reader holds it with the pointer, and the device does not turn under that press. A keyboard's keys also go down with the reader's own keys while it is in view (typing A presses A), though not while the reader writes in a field of the page. The element changes its own `pressed` attribute, so a page can read it. A key goes down in a twentieth of a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. All keys of one material are one mesh, and a key is a run of its triangles, so a keyboard is drawn in one call however many keys it has. In the drawing a pressed key is lower by its travel and its foot stays in the well. The direction the device is seen from and the box it is framed on are the same whatever is down.
+
+`hako-move` (below) says `press` and `release` with the key's name, and `detail.sound` is the kind of sound the device's keys make: `click-key`, `mouse-button` or `pad-button`.
+
+Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press` or `release`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
+
+## Sound
+
+The package is silent. With `sound`, the element plays a small sound for each `hako-move` that has one: a key going down and, lighter, coming up, a mouse button, a controller button, a lid, a thing going into a place.
+
+```html
+<hako-device key="macintosh-keyboard" pressed sound></hako-device>
+```
+
+The sounds are made in the browser with Web Audio by the package's own code: a short burst of noise through a filter and a short tone under it, different for each kind of part, and a little different every time. There are no recordings, so there is nothing to download and no licence to check. They are short (the longest, a disc tray, is under a fifth of a second) and quiet. The file that makes them is fetched only by an element with `sound`, when its first part moves. Nothing sounds before the reader has pressed something on the page, and a device that only turns never sounds. A page that wants its own sounds leaves `sound` off and listens to `hako-move`.
+
+Without the attribute nothing changes: the device is its shipped drawing and mesh, shut. In code: `buildDevice("playstation-scph-1000", { open: 1, with: { disc: "compact-disc" } })`, and `{ live: true }` for the shut device with its moving parts.
 
 ## Keys and touch
 

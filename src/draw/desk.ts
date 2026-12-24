@@ -1,5 +1,5 @@
 // The drawings of the machines described as data (build/desk.ts): the same pieces as the mesh, each drawn over the one before it, so a spec lists its pieces from the back to the front.
-import { type DeskSpec, eachOfMark, facePoint, faceAxes, type Mark, type MarkKind, type Piece, type Ring } from "../build/desk.ts";
+import { COVER, type DeskSpec, eachOfMark, facePoint, faceAxes, type Mark, type MarkKind, type Piece, type Ring } from "../build/desk.ts";
 import type { Material, Vec3 } from "../build/kit.ts";
 import { MATERIALS } from "../build/materials.ts";
 import { HOLE } from "./common.ts";
@@ -267,6 +267,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
   } else if (piece.is === "loft") {
     const look = lookOf(piece.mat);
     const loops = piece.rings.map((ring) => ringPoints(ring));
+    if (piece.plain) return void d.hullOf(loops.flat(), { fill: look.front, stroke: LINE, sw: 0.7 }, layer);
     d.hullOf(loops.flat(), { fill: look.side, stroke: LINE, sw: piece.fine ? 0.7 : 1.6 }, layer);
     const first = piece.rings[0];
     const last = piece.rings[piece.rings.length - 1];
@@ -314,6 +315,20 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     const x = piece.x ?? 0;
     const z = piece.z ?? 0;
     const ring = (r: number, y: number, seg = piece.sides ?? 20): Vec3[] => Array.from({ length: seg }, (_, k) => [x + r * Math.cos((k * 2 * Math.PI) / seg), y, z + r * Math.sin((k * 2 * Math.PI) / seg)] as Vec3);
+    if (piece.hollow) {
+      // a well: the half of its wall that looks at the viewer, and the floor as far as the near rim lets it be seen
+      const seg = piece.sides ?? 20;
+      const [r, y0, y1] = [Math.max(...piece.points.map((p) => p[0])), Math.min(...piece.points.map((p) => p[1])), Math.max(...piece.points.map((p) => p[1]))];
+      const on = (k: number, y: number): Vec3 => [x + r * Math.cos((k * 2 * Math.PI) / seg), y, z + r * Math.sin((k * 2 * Math.PI) / seg)];
+      const far = Array.from({ length: seg }, (_, k) => d.facing(on(k + 0.5, y0), [-Math.cos(((k + 0.5) * 2 * Math.PI) / seg), 0, -Math.sin(((k + 0.5) * 2 * Math.PI) / seg)]));
+      const from = far.findIndex((f, k) => f && !far[(k + seg - 1) % seg]);
+      const count = far.filter(Boolean).length;
+      const arc = (y: number, start: number, n: number): Vec3[] => Array.from({ length: n + 1 }, (_, i) => on(start + i, y));
+      if (from < 0) return;
+      d.flat([...arc(y1, from, count), ...arc(y0, from, count).reverse()], [0, 1, 0], { fill: look.side, stroke: LINE, sw: 0.7 }, layer);
+      d.flat([...arc(y0, from, count), ...arc(y1, from + count, seg - count)], [0, 1, 0], { fill: look.front, stroke: LINE, sw: 0.7 }, layer + 0.05);
+      return;
+    }
     d.hullOf(piece.points.flatMap(([r, y]) => (r > 0.01 ? ring(r, y) : [[x, y, z] as Vec3])), { fill: look.front, stroke: LINE, sw: piece.fine ? 0.7 : 1.6 }, layer);
     for (const y of piece.rims ?? []) {
       const at = piece.points.reduce((best, p) => (Math.abs(p[1] - y) < Math.abs(best[1] - y) ? p : best));
@@ -332,7 +347,8 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     const points = [...piece.points] as Vec3[];
     d.line(points, { stroke: LINE, sw: piece.drawn ?? Math.max(2.6, px + 1) }, layer);
     d.line(points, { stroke: look.front === "url(#metal)" ? "#3a475c" : "#1b2433", sw: piece.drawn ? piece.drawn * 0.5 : Math.max(2.6, px) }, layer + 0.05);
-  } else if (piece.is === "screen") {
+  } else if (piece.is === "wire") d.cord([...piece.points] as Vec3[], piece.r, "#1b2433", layer, piece.coil);
+  else if (piece.is === "screen") {
     const [cx, cy, z] = piece.at;
     const { w, h } = piece;
     homePicture(d, (u, v) => [cx - w / 2 + u * w, cy + h / 2 - v * h, z + 0.05], [0, 0, 1], layer);
@@ -342,11 +358,16 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
 /** One machine's drawing from its pieces. */
 export function deskDrawing(d: Drawing, spec: DeskSpec) {
   if (spec.packed) d.packed = true;
-  spec.pieces.forEach((piece, i) => {
+  const trail = spec.trail ?? [];
+  const draw = (piece: Piece, layer: number) => {
     if (piece.only === "mesh") return;
-    const layer = i * 0.2;
     if (piece.frame) d.within(piece.frame, () => drawPiece(d, piece, layer));
     else drawPiece(d, piece, layer);
+  };
+  for (const [at, piece] of [...trail, ...spec.pieces].entries()) draw(piece, (at - trail.length) * 0.2);
+  // a part that moves is painted after everything it can cover: the device, and what lies in a place under it (build/assemble.ts)
+  d.over(COVER, () => {
+    for (const [at, piece] of (spec.parts ?? []).flatMap((part) => part.pieces).entries()) draw(piece, at * 0.2);
   });
   return d;
 }

@@ -3,10 +3,12 @@ import { test } from "vitest";
 import { keyPlacements } from "../src/build/keys.ts";
 import { buildDevice } from "../src/build/index.ts";
 import { SHAPED } from "../src/build/shaped/index.ts";
+import { wireLength } from "../src/build/wire.ts";
 import { deviceByKey } from "../src/index.ts";
+import { WIRES } from "../src/moving.ts";
 
-/** The end of a controller's cord reaches out behind its body: this much of the mesh's depth is not part of the listed size. */
-const CORD: Readonly<Record<string, number>> = { "nintendo-64-controller": 54 };
+/** The sleeve a controller's cord leaves through stands out behind its body: this much of the mesh's depth is not part of the listed size. */
+const SLEEVE: Readonly<Record<string, number>> = { "nintendo-64-controller": 7 };
 
 test("every shaped machine has a row, and its mesh is the size of the row", () => {
   for (const key of Object.keys(SHAPED)) {
@@ -14,7 +16,7 @@ test("every shaped machine has a row, and its mesh is the size of the row", () =
     assert.ok(row?.size, key);
     const built = buildDevice(key);
     const listed = row.size;
-    for (const i of [0, 1, 2]) assert.ok(Math.abs(built.size[i] - (i === 1 ? (CORD[key] ?? 0) : 0) - listed[i]) <= Math.max(4, listed[i] * 0.03), `${key}: mesh ${built.size.join(" x ")}, listed ${listed.join(" x ")}`);
+    for (const i of [0, 1, 2]) assert.ok(Math.abs(built.size[i] - (i === 1 ? (SLEEVE[key] ?? 0) : 0) - listed[i]) <= Math.max(4, listed[i] * 0.03), `${key}: mesh ${built.size.join(" x ")}, listed ${listed.join(" x ")}`);
   }
 });
 
@@ -52,4 +54,14 @@ test("the Nintendo 64 controller's keys say which they are: a word, two letters 
     const paths = built.svg(style).match(/<path d="[^"]*"/g) ?? [];
     assert.equal(paths.filter((path) => !path.includes("z") && (path.match(/M/g) ?? []).length === strokes).length, 1, style);
   }
+});
+
+test("the Nintendo 64 controller has its whole wire, as long as its data says within 2 per cent, in a part of its own with its plug", () => {
+  const { model, glb } = buildDevice("nintendo-64-controller");
+  const facts = WIRES["nintendo-64-controller"];
+  assert.equal(model.wires.length, 1);
+  assert.ok(Math.abs(wireLength(model.wires[0]) - facts.length) <= facts.length * 0.02, `${wireLength(model.wires[0])}`);
+  const { bytes } = glb();
+  const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true)))) as { nodes: { name: string }[] };
+  assert.ok(json.nodes.some((node) => node.name === "trail"));
 });

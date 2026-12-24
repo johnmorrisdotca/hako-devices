@@ -1,6 +1,6 @@
 // A device's options as text: the attributes of `<hako-device>` and the query of `embed.html` are the same words, read by one function and written by another.
 
-export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped"] as const;
+export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "with", "wire", "open", "pressed", "sound"] as const;
 
 export interface DeviceOptions {
   key?: string;
@@ -16,12 +16,22 @@ export interface DeviceOptions {
   scale?: string;
   unit?: string;
   ruler?: string;
+  /** What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge`. */
+  with?: string;
+  /** `none` shows a wired device without its wire. */
+  wire?: string;
+  /** How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name. */
+  open?: string;
+  /** The keys and buttons that are down, by name: `shift, a`. */
+  pressed?: string;
+  /** The small sounds of its moving parts, made in the browser: silent unless this is set. */
+  sound?: boolean;
   fireflies?: boolean;
   noGround?: boolean;
   flipped?: boolean;
 }
 
-const TEXT: readonly (keyof DeviceOptions)[] = ["key", "part", "build", "drawingStyle", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler"];
+const TEXT: readonly (keyof DeviceOptions)[] = ["key", "part", "build", "drawingStyle", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "wire", "open", "pressed"];
 const ATTR: Readonly<Record<string, string>> = { drawingStyle: "drawing-style", noGround: "no-ground" };
 
 /** The attributes that draw these options. A flag is present or absent. */
@@ -33,6 +43,7 @@ export function attributesFromOptions(options: DeviceOptions): Record<string, st
   }
   if (options.fireflies) out.fireflies = "";
   if (options.noGround) out["no-ground"] = "";
+  if (options.sound) out.sound = "";
   if (options.flipped) out.flipped = "";
   return out;
 }
@@ -50,9 +61,10 @@ export function optionsFromAttributes(read: (name: string) => string | null): De
   take("part", "part");
   take("build", "build");
   take("drawing-style", "drawingStyle");
-  for (const name of ["mode", "spin", "way", "label", "print", "scale", "unit", "ruler"] as const) take(name, name);
+  for (const name of ["mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "wire", "open", "pressed"] as const) take(name, name);
   if (flag(read("fireflies"))) options.fireflies = true;
   if (flag(read("no-ground"))) options.noGround = true;
+  if (flag(read("sound"))) options.sound = true;
   if (flag(read("flipped"))) options.flipped = true;
   return options;
 }

@@ -11,6 +11,16 @@ export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "styl
   build?: Description;
   drawingStyle?: StyleName;
   mode?: "auto" | "drawing";
+  /** What is in the device's places: `controller-1: snes-controller`. */
+  with?: string;
+  /** `none` shows a wired device without its wire. */
+  wire?: "full" | "none";
+  /** How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name. */
+  open?: string | number;
+  /** The keys and buttons that are down, by name: `shift, a`. */
+  pressed?: string;
+  /** The small sounds of its moving parts, made in the browser: silent unless this is set. */
+  sound?: boolean;
   assets?: string;
   spin?: string | number;
   way?: "cw" | "ccw";
@@ -29,7 +39,7 @@ export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "styl
 
 type ElementWithScreen = HTMLElement & { screen: Painter | null };
 
-export function HakoDevice({ device, build, drawingStyle, mode, assets, spin, way, label, print, scale, unit, ruler, fireflies, noGround, flipped, screen, ref, ...rest }: HakoDeviceProps) {
+export function HakoDevice({ device, build, drawingStyle, mode, assets, spin, way, label, print, scale, unit, ruler, fireflies, noGround, flipped, sound, screen, ref, ...rest }: HakoDeviceProps) {
   const own = useRef<ElementWithScreen | null>(null);
   useEffect(() => {
     void import("./element.ts");
@@ -59,6 +69,7 @@ export function HakoDevice({ device, build, drawingStyle, mode, assets, spin, wa
     ruler: on(ruler),
     fireflies: on(fireflies),
     "no-ground": on(noGround),
+    sound: on(sound),
     flipped: on(flipped),
   });
 }

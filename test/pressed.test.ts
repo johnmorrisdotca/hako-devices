@@ -1,0 +1,146 @@
+import assert from "node:assert/strict";
+import { test } from "vitest";
+import { buildDevice } from "../src/build/index.ts";
+import { extent } from "../src/build/kit.ts";
+import { stateFrom } from "../src/element/attributes.ts";
+import { movesBetween, pressedWords } from "../src/element/moves.ts";
+import { pressingOf, stateOf } from "../src/moving.ts";
+
+const [KEYBOARD, MOUSE, PAD] = ["macintosh-keyboard", "apple-usb-mouse", "snes-controller"];
+const node = (attributes: Record<string, string>) => ({ getAttribute: (name: string) => attributes[name] ?? null }) as unknown as Element;
+
+interface Key {
+  names: string[];
+  travel: number;
+  mat: string;
+  tris: number;
+  dir: number[];
+  lean?: { at: number[]; arms: number[][]; reach: number; bends?: true };
+  down?: string[];
+}
+
+/** A built file as a view reads it: its words, and the corners of each key in millimetres about the node's own point. */
+function fileOf(bytes: Uint8Array) {
+  const data = new DataView(bytes.buffer, bytes.byteOffset);
+  const length = data.getUint32(12, true);
+  const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + length)));
+  const bin = bytes.byteOffset + 20 + length + 8;
+  const press = json.nodes.find((each: { name: string }) => each.name === "press");
+  const keys: Key[] = press?.extras.press ?? [];
+  const used = new Map<string, number>();
+  const corners = keys.map((key) => {
+    const primitive = json.meshes[press.mesh].primitives.find((each: { material: number }) => json.materials[each.material].name === key.mat);
+    const [index, position] = [json.accessors[primitive.indices], json.accessors[primitive.attributes.POSITION]];
+    const [indexView, positionView] = [json.bufferViews[index.bufferView], json.bufferViews[position.bufferView]];
+    const from = used.get(key.mat) ?? 0;
+    used.set(key.mat, from + key.tris);
+    const ids = new Set<number>();
+    for (let i = from * 3; i < (from + key.tris) * 3; i++) ids.add(index.componentType === 5125 ? data.getUint32(20 + length + 8 + indexView.byteOffset + i * 4, true) : data.getUint16(20 + length + 8 + indexView.byteOffset + i * 2, true));
+    const packed = new Int16Array(bytes.buffer.slice(bin + positionView.byteOffset, bin + positionView.byteOffset + positionView.byteLength));
+    return [...ids].map((id) => [0, 1, 2].map((c) => (packed[id * 4 + c] / 32767) * press.scale[0] * 1000));
+  });
+  const counts = new Map<string, number>();
+  for (const primitive of press ? json.meshes[press.mesh].primitives : []) counts.set(json.materials[primitive.material].name, json.accessors[primitive.indices].count / 3);
+  return { json, keys, corners, counts };
+}
+
+const middle = (points: number[][]) => [0, 1, 2].map((c) => points.reduce((sum, p) => sum + p[c], 0) / points.length);
+
+test("the pressed attribute: names with commas between them, and present, even empty, the device is built to move", () => {
+  assert.deepEqual(stateFrom(node({ pressed: "shift, a" })), { pressed: ["shift", "a"], live: true });
+  assert.deepEqual(stateFrom(node({ pressed: "" })), { live: true });
+  assert.equal(stateFrom(node({})), undefined);
+  assert.equal(stateOf({ pressed: [] }), undefined);
+  assert.equal(pressedWords({ pressed: ["shift"] }, "a", true), "shift, a");
+  assert.equal(pressedWords({ pressed: ["shift", "a"] }, "shift", false), "a");
+  assert.equal(pressedWords({ pressed: ["a"] }, "a", true), "a");
+  assert.equal(pressedWords(undefined, "a", false), "");
+});
+
+test("a keyboard built to move has every key by its own name in one node, and is the same picture as before while nothing is down", () => {
+  const [plain, live] = [buildDevice(KEYBOARD), buildDevice(KEYBOARD, { live: true })];
+  assert.ok(!plain.model.nodes.has("press"));
+  const { keys, counts, json } = fileOf(live.glb().bytes);
+  assert.equal(keys.length, 58);
+  assert.equal(new Set(keys.map((key) => key.names[0])).size, 58);
+  for (const name of ["a", "z", "1", "0", "shift", "shift-right", "space", "return", "enter", "option", "command", "caps-lock", "backquote", "backslash"]) assert.ok(keys.some((key) => key.names[0] === name), name);
+  for (const key of keys) assert.equal(key.travel, 3.5);
+  // the keys' triangles are the whole of the node's mesh, in the order they are written: that is how a view finds a key
+  assert.equal(json.meshes[json.nodes.find((each: { name: string }) => each.name === "press").mesh].primitives.length, 1);
+  for (const [mat, count] of counts) assert.equal(keys.filter((key) => key.mat === mat).reduce((sum, key) => sum + key.tris, 0), count, mat);
+  assert.equal(live.svg(), plain.svg());
+  assert.deepEqual(live.size, plain.size);
+  assert.ok(live.glb().bytes.length < plain.glb().bytes.length + 8 * 1024, `${live.glb().bytes.length}`);
+});
+
+test("a key that is pressed is down by its travel along its own way, the others stay, and the picture is framed as before", () => {
+  // in the drawing its top is lower by as much, and its foot stays in the well
+  const [up, down] = [fileOf(buildDevice(KEYBOARD, { live: true }).glb().bytes), fileOf(buildDevice(KEYBOARD, { pressed: ["shift", "a"] }).glb().bytes)];
+  for (const [i, key] of down.keys.entries()) {
+    const [was, is] = [middle(up.corners[i]), middle(down.corners[i])];
+    const gone = [0, 1, 2].map((c) => is[c] - was[c]);
+    const held = key.names[0] === "shift" || key.names[0] === "a";
+    assert.deepEqual(key.down, held ? key.names : undefined);
+    for (let c = 0; c < 3; c++) assert.ok(Math.abs(gone[c] - (held ? -key.dir[c] * key.travel : 0)) < 0.02, `${key.names} ${gone}`);
+  }
+  // the keys go down into the tilted case, not straight down
+  assert.ok(down.keys[0].dir[1] > 0.95 && down.keys[0].dir[1] < 1 && Math.abs(Math.hypot(...down.keys[0].dir) - 1) < 0.001);
+  const [plain, pressed] = [buildDevice(KEYBOARD), buildDevice(KEYBOARD, { pressed: ["backspace", "backquote", "space"] })];
+  const [was, is] = [extent(plain.model), extent(pressed.model)];
+  for (let i = 0; i < 3; i++) assert.ok(Math.abs(was.view.min[i] - is.view.min[i]) < 0.01 && Math.abs(was.view.max[i] - is.view.max[i]) < 0.01 && Math.abs(was.centre.getComponent(i) - is.centre.getComponent(i)) < 0.01);
+  assert.notEqual(pressed.svg(), plain.svg());
+  assert.ok(pressed.svg().length < plain.svg().length + 2048, `${pressed.svg().length}`);
+});
+
+test("the round mouse's one button is the far end of its top, which bends down from the middle of the button's edge", () => {
+  const [plain, live, held] = [buildDevice(MOUSE), buildDevice(MOUSE, { live: true }), buildDevice(MOUSE, { pressed: ["left"] })];
+  const [up, down] = [fileOf(live.glb().bytes), fileOf(held.glb().bytes)];
+  assert.deepEqual(up.keys.map((key) => key.names), [["left"]]);
+  const [{ dir, lean, travel }] = up.keys;
+  assert.deepEqual(dir, [0, 1, 0]);
+  assert.deepEqual(lean?.arms, [[0, 0, -1]]);
+  assert.equal(lean?.bends, true);
+  // its far end is down by the whole travel, and nothing has moved on the near side of the line: the top stays one shell, with no gap and no step in its outline
+  const gone = up.corners[0].map((was, k) => ({ out: -(was[2] - (lean?.at[2] ?? 0)), by: was[1] - down.corners[0][k][1], across: Math.hypot(was[0] - down.corners[0][k][0], was[2] - down.corners[0][k][2]) }));
+  for (const each of gone) assert.ok(Math.abs(each.by - (travel * Math.max(0, each.out)) / (lean?.reach ?? 1)) < 0.02 && each.across < 0.01, JSON.stringify(each));
+  assert.ok(Math.abs(Math.max(...gone.map((each) => each.by)) - travel) < 0.05);
+  assert.ok(gone.some((each) => each.out < -30 && each.by === 0));
+  assert.equal(live.svg(), plain.svg());
+  assert.deepEqual(live.size, plain.size);
+  assert.deepEqual(held.size, plain.size);
+  assert.notEqual(held.svg(), live.svg());
+});
+
+test("a controller's buttons go down by name, and its direction pad leans towards the arm that is pressed, its marks with it", () => {
+  const [up, down] = [fileOf(buildDevice(PAD, { live: true }).glb().bytes), fileOf(buildDevice(PAD, { pressed: ["a", "up"] }).glb().bytes)];
+  const names = new Set(up.keys.flatMap((key) => key.names));
+  for (const name of ["a", "b", "x", "y", "l", "r", "start", "select", "up", "down", "left", "right"]) assert.ok(names.has(name), name);
+  for (const [mat, count] of up.counts) assert.equal(up.keys.filter((key) => key.mat === mat).reduce((sum, key) => sum + key.tris, 0), count, mat);
+  const pads = up.keys.flatMap((key, i) => (key.lean ? [i] : []));
+  assert.ok(pads.length > 1);
+  for (const i of pads) {
+    const { lean, dir, travel } = up.keys[i];
+    if (!lean) continue;
+    assert.deepEqual(lean, up.keys[pads[0]].lean);
+    // every corner has gone down by its share of the way out along the arm: the far end by the whole travel, the near end up by as much
+    for (const [k, was] of up.corners[i].entries()) {
+      const share = [0, 1, 2].reduce((sum, c) => sum + lean.arms[0][c] * (was[c] - lean.at[c]), 0) / lean.reach;
+      for (let c = 0; c < 3; c++) assert.ok(Math.abs(down.corners[i][k][c] - (was[c] - dir[c] * travel * share)) < 0.03, `${up.keys[i].names} ${k}`);
+    }
+  }
+  const a = up.keys.findIndex((key) => key.names[0] === "a");
+  assert.ok(Math.abs(middle(up.corners[a])[1] - middle(down.corners[a])[1] - up.keys[a].travel * up.keys[a].dir[1]) < 0.03);
+  const b = up.keys.findIndex((key) => key.names[0] === "b");
+  assert.ok(Math.abs(middle(up.corners[b])[1] - middle(down.corners[b])[1]) < 0.01);
+  // the controller plugged into its console is not built to move: only the device itself is
+  assert.ok(!buildDevice("super-nintendo-entertainment-system-sns-001", { live: true, with: { "controller-1": PAD } }).model.nodes.has("press"));
+});
+
+test("the page hears each key go down and come up, with the kind of sound the device's keys make", () => {
+  assert.deepEqual(movesBetween(KEYBOARD, { live: true }, { live: true, pressed: ["a"] }), [{ kind: "press", name: "a", sound: "click-key" }]);
+  assert.deepEqual(movesBetween(KEYBOARD, { pressed: ["shift", "a"] }, { pressed: ["shift"] }), [{ kind: "release", name: "a", sound: "click-key" }]);
+  assert.deepEqual(movesBetween(MOUSE, undefined, { pressed: ["left"] }), [{ kind: "press", name: "left", sound: "mouse-button" }]);
+  assert.deepEqual(movesBetween(PAD, undefined, { pressed: ["a"] }), [{ kind: "press", name: "a", sound: "pad-button" }]);
+  assert.equal(pressingOf("pi4"), undefined);
+  assert.equal(pressingOf(KEYBOARD)?.typed?.Enter, "return");
+});

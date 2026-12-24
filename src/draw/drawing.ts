@@ -92,12 +92,13 @@ export class Drawing {
   packed = false;
   private items: { layer: number; depth: number; svg: string }[] = [];
   private frame = new THREE.Matrix4();
+  private lift = 0;
 
   /** A drawing of `model`, seen from the camera its 3D view starts from, in a style. */
   constructor(model: Box, style: DrawingStyle = STYLES.thin) {
     this.style = style;
     const { core, view, screen } = extent(model);
-    const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, W / H);
+    const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, W / H, view.flat);
     this.camera = new THREE.PerspectiveCamera(FOV_DEG, W / H, 1, 1e6);
     this.camera.position.set(...f.position);
     this.camera.lookAt(new THREE.Vector3(...f.target));
@@ -118,6 +119,17 @@ export class Drawing {
     }
   }
 
+  /** Everything `draw` adds lies `by` layers over what it would: an object put into a device is drawn over the device. */
+  over<T>(by: number, draw: () => T): T {
+    const before = this.lift;
+    this.lift = before + by;
+    try {
+      return draw();
+    } finally {
+      this.lift = before;
+    }
+  }
+
   /** The frame in force, for a part that works out its own outline. */
   placement(): THREE.Matrix4 {
     return this.frame.clone();
@@ -125,7 +137,7 @@ export class Drawing {
 
   /** Markup already in the picture's own pixels, at a layer. */
   ink(svg: string, layer: number): this {
-    this.items.push({ layer, depth: 0, svg });
+    this.items.push({ layer: layer + this.lift, depth: 0, svg });
     return this;
   }
 
@@ -148,7 +160,7 @@ export class Drawing {
   }
 
   private push(layer: number, ref: Vec3, svg: string): void {
-    this.items.push({ layer, depth: this.depth(ref), svg });
+    this.items.push({ layer: layer + this.lift, depth: this.depth(ref), svg });
   }
 
   /** An upright solid: `outline` is its plan ([x, z] points, convex) from y0 to y1. The faces towards the viewer are filled, its outline drawn. */
@@ -342,6 +354,55 @@ export class Drawing {
     return this;
   }
 
+  /** A cord through points, `r` thick in millimetres: a dark line with a light edge and a fine light line along its middle, which tells the turns of a coil apart; written once and used for all three. Its coil is written as curves, half a turn each: `coil` says which points go round it, how many make half a turn and the angle from one to the next. */
+  cord(points: Vec3[], r: number, dark: string, layer = 1, coil: { from: number; to: number; per: number; step: number } | null = null): this {
+    const [a, b] = [this.at(points[0]), this.at([points[0][0] + 1, points[0][1], points[0][2]])];
+    const px = Math.max(2.6, 2 * r * Math.hypot(a[0] - b[0], a[1] - b[1]));
+    const seen = points.map((p) => this.at(p));
+    const tenths = (i: number, by: Point = [0, 0]): Point => [Math.round((seen[i][0] + by[0]) * 10), Math.round((seen[i][1] + by[1]) * 10)];
+    // how far a curve's handle reaches along the cord at a point, for the part of a turn it spans
+    const reach = coil ? ((4 / 3) * Math.tan((coil.per * coil.step) / 4)) / (2 * Math.sin(coil.step)) : 0;
+    const handle = (i: number, way: number): Point => [(seen[i + 1][0] - seen[i - 1][0]) * reach * way, (seen[i + 1][1] - seen[i - 1][1]) * reach * way];
+    let at = tenths(0);
+    let d = `M${at[0] / 10} ${at[1] / 10}`;
+    let last = "";
+    const step = (kind: string, to: Point[]) => {
+      to.forEach(([x, y], k) => {
+        const [dx, dy] = [`${(x - at[0]) / 10}`.replace(/^(-?)0\./, "$1."), `${(y - at[1]) / 10}`.replace(/^(-?)0\./, "$1.")];
+        d += `${k === 0 && kind !== last ? kind : dx.startsWith("-") ? "" : " "}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
+      });
+      at = to[to.length - 1];
+      last = kind === "c" ? "" : kind;
+    };
+    // a point of a straight or gently bent run is written only where leaving it out would move the line by a third of a pixel
+    const needed = (from: number, i: number, to: number) => {
+      const [p, q, o] = [seen[from], seen[to], seen[i]];
+      const long = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      return long < 1e-6 || Math.abs((q[0] - p[0]) * (p[1] - o[1]) - (p[0] - o[0]) * (q[1] - p[1])) / long > 0.3;
+    };
+    let kept = 0;
+    for (let i = 1; i < seen.length; ) {
+      if (coil && i > coil.from && i <= coil.to) {
+        const end = i + coil.per - 1;
+        step(i === coil.from + 1 ? "c" : "s", [...(i === coil.from + 1 ? [tenths(i - 1, handle(i - 1, 1))] : []), tenths(end, handle(end, -1)), tenths(end)]);
+        i = end + 1;
+        kept = end;
+      } else {
+        const fixed = i === seen.length - 1 || i === coil?.from;
+        if (fixed || Array.from({ length: i - kept }, (_, k) => kept + 1 + k).some((between) => needed(kept, between, i + 1))) {
+          step("l", [tenths(i)]);
+          kept = i;
+        }
+        i++;
+      }
+    }
+    let hash = 0;
+    for (let i = 0; i < d.length; i++) hash = (Math.imul(hash, 31) + d.charCodeAt(i)) >>> 0;
+    const id = `w${(hash % 46656).toString(36)}`;
+    this.push(layer, points[0], `<path id="${id}" d="${d}"/><use href="#${id}" stroke="${LINE}" stroke-width="${n(px + 1)}"/><use href="#${id}" stroke="${dark}" stroke-width="${n(px)}"/><use href="#${id}" stroke="${LINE}" stroke-width=".5"/>`);
+    return this;
+  }
+
   /** Many separate lines as one path, which costs far fewer bytes: `segments` is a list of [from, to]. */
   lines(segments: [Vec3, Vec3][], style: ShapeStyle, layer = 1, normal: Vec3 | null = null): this {
     const ends = segments.flat();
@@ -374,7 +435,7 @@ export class Drawing {
     const [bx, by] = ch(0, -1);
     const f = (v: number) => (Math.round(v * 1000) / 1000).toString();
     this.items.push({
-      layer,
+      layer: layer + this.lift,
       depth: this.eye.distanceTo(centre),
       svg: `<text transform="matrix(${f(ax - ox)} ${f(ay - oy)} ${f(bx - ox)} ${f(by - oy)} ${f(ox)} ${f(oy)})" font-family="system-ui,sans-serif" font-size="${f(size)}" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#dfe6f0" opacity=".85">${xmlText(words)}</text>`,
     });

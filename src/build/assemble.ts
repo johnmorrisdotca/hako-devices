@@ -20,23 +20,25 @@ import { slabOptions, type SlabBody } from "./slab-body.ts";
 import { check } from "../catalogue.ts";
 import type { Description, FitReport } from "../fit.ts";
 import { BOARDS, CASES, HATS, HAT_STACK, PARTS, type BoardId, type DriveId, type CaseId, type HatId, type Part, type ScreenId } from "../parts.ts";
+import { type DeviceState, stateOf } from "../moving.ts";
 import { DEFAULT_STYLE, STYLES, type StyleName } from "../styles.ts";
 import { hdd35, ssd25 } from "./parts-extra.ts";
 import * as clients from "./clients.ts";
-import { deskMesh } from "./desk.ts";
+import { COVER, deskMesh, type DeskSpec } from "./desk.ts";
 import { DESKS } from "./desks/index.ts";
-import { GADGETS } from "./gadgets/index.ts";
+import { GADGETS, OBJECTS } from "./gadgets/index.ts";
 import { type Glb, toGlb } from "./glb.ts";
 import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
 import * as laptops from "./laptops.ts";
 import { MACHINES, machine } from "./machines.ts";
-import { gadgetMesh } from "./solid.ts";
+import { type Gadget, gadgetMesh, moving } from "./solid.ts";
 import * as macs from "./macs.ts";
 import * as nas from "./nas.ts";
 import { nucBody } from "./nuc.ts";
 import { NUC_BODIES } from "./nuc-bodies.ts";
+import { guestsOf, type Lay } from "./placing.ts";
 import * as pc from "./pc.ts";
-import { SHAPED } from "./shaped/index.ts";
+import { SHAPED, SHAPED_LIVE } from "./shaped/index.ts";
 import * as boards from "./pi/boards.ts";
 import type { BoardContext } from "./pi/boards.ts";
 import * as cases from "./pi/cases.ts";
@@ -79,8 +81,14 @@ const HAT_ART: Record<HatId, { mesh: (m: Box, ctx: hats.HatContext) => void; dra
 export interface BaseContext {
   drives?: readonly (DriveId | null)[];
   stand: boolean;
+  /** What the device is doing, when it is not just standing there. */
+  state?: DeviceState;
+  /** How it is laid, when it is in a place of another device. */
+  lay?: Lay;
 }
 interface BaseArt {
+  /** How the device is looked at, where it says so. */
+  seen?: "above";
   mesh: (m: Box, ctx: BaseContext) => void;
   draw: (d: Drawing, m: Box, ctx: BaseContext) => void;
 }
@@ -109,6 +117,23 @@ const nasArt = (bays: number): BaseArt => ({
     drawNas.nas(d, bays, drives);
   },
 });
+
+/** A device of desk pieces: shown without its wire, it leaves out what trails off it; doing something, it is its live form where it has one. */
+const deskArt = (plain: DeskSpec, live?: (state: DeviceState) => DeskSpec): BaseArt => {
+  const shown = ({ state }: BaseContext) => {
+    const spec = state && live ? live(state) : plain;
+    return state?.wire === "none" && spec.trail ? { ...spec, trail: undefined } : spec;
+  };
+  return { seen: plain.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
+};
+/** A device of solids, made as it is laid; shown without its wire, it leaves out what trails off it; built to move or with something pressed, its keys are parts of their own. */
+const gadgetArt = (make: (lay?: Lay) => Gadget): BaseArt => {
+  const shown = ({ state, lay }: BaseContext): Gadget => {
+    const gadget = state?.live || state?.pressed ? moving(make(lay), state.pressed) : make(lay);
+    return state?.wire === "none" ? { ...gadget, pieces: gadget.pieces.filter((piece) => piece.is === "lit" || !piece.trails) } : gadget;
+  };
+  return { mesh: (m, ctx) => void gadgetMesh(m, shown(ctx)), draw: (d, _m, ctx) => void gadgetDrawing(d, shown(ctx)) };
+};
 
 /** A phone or tablet that is a row of numbers: its size from the catalogue, its mesh and drawing from the row. */
 const bodyArt = (body: SlabBody): BaseArt => {
@@ -167,9 +192,11 @@ const BASE_ART: Record<string, BaseArt> = {
   ...Object.fromEntries(Object.entries(NUC_BODIES).map(([key, body]) => [key, plain((m) => nucBody(m, body), (d, m) => drawNucBody(d, m, body))])),
   ...Object.fromEntries(Object.entries(MACHINES).map(([key, spec]) => [key, plain((m) => machine(m, spec), (d) => drawMachines.machine(d, spec))])),
   ...Object.fromEntries(Object.entries(DESKS).map(([key, spec]) => [key, plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
-  ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
-  ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, plain((m) => gadgetMesh(m, make()), (d) => gadgetDrawing(d, make()))])),
+  ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, deskArt(spec, SHAPED_LIVE[key])])),
+  ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, gadgetArt(make)])),
 };
+/** What goes into a place and is not a device of the catalogue yet. */
+const OBJECT_ART: Record<string, BaseArt> = Object.fromEntries(Object.entries(OBJECTS).map(([key, make]) => [key, gadgetArt(make)]));
 
 /** The keys a whole-device base can be. */
 export const BASE_KEYS = Object.keys(BASE_ART);
@@ -260,16 +287,30 @@ function assembleBoard(description: Description, report: FitReport): Art {
   };
 }
 
-function assembleBase(description: Description, report: FitReport): Art {
+function assembleBase(description: Description, report: FitReport, state?: DeviceState): Art {
   const key = description.base as string;
   const art = BASE_ART[key];
-  const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null };
+  const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null, state };
   const model = new Box("device");
   const place = report.turn ? turnY(report.turn) : new THREE.Matrix4();
   model.within(place, () => art.mesh(model, ctx));
+  model.seen = art.seen;
+  // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
+  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, under: guest.under, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: state?.wire ? { wire: state.wire } : undefined } }));
+  for (const guest of guests) {
+    const before = new Set(model.nodes.keys());
+    const prints = model.prints.length;
+    model.within(guest.frame, () => guest.art.mesh(model, guest.ctx));
+    model.prints.length = prints;
+    for (const name of [...model.nodes.keys()]) if (!before.has(name) && name.startsWith("print-")) model.nodes.delete(name);
+  }
   return {
     model,
-    paint: (d) => d.within(place, () => art.draw(d, model, ctx)),
+    paint: (d) => {
+      d.within(place, () => art.draw(d, model, ctx));
+      // what lies under a shut lid is in the mesh, and not in the drawing; under an open one it is painted before the lid, which may reach over it
+      for (const [i, guest] of guests.entries()) if (!guest.covered) d.over(guest.under ? COVER / 2 + i : 1000 * (i + 1), () => d.within(guest.frame, () => guest.art.draw(d, model, guest.ctx)));
+    },
   };
 }
 
@@ -322,7 +363,7 @@ function finish(description: Description, report: FitReport, art: Art): Built {
 /** How a device's drawing relates to its millimetres: the camera's scale on the plane it looks at, and the device's box on the picture. */
 export function measure(model: Box): ArtMetrics {
   const { core: bounds, view, screen } = extent(model);
-  const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, PICTURE_W / PICTURE_H);
+  const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, PICTURE_W / PICTURE_H, view.flat);
   const camera = new THREE.PerspectiveCamera(FOV_DEG, PICTURE_W / PICTURE_H, 1, 1e6);
   camera.position.set(...f.position);
   camera.lookAt(new THREE.Vector3(...f.target));
@@ -337,11 +378,11 @@ export function measure(model: Box): ArtMetrics {
   return artMetrics(f.distance, FOV_DEG, PICTURE_H, [Math.min(...seen.map((s) => s[0])), Math.min(...seen.map((s) => s[1])), Math.max(...seen.map((s) => s[0])), Math.max(...seen.map((s) => s[1]))]);
 }
 
-/** Puts a machine together: throws a FitError when it does not fit. `build({ board: "pi4", case: "armor", hat: "pitft-28" })`. */
-export function build(description: Description): Built {
+/** Puts a machine together: throws a FitError when it does not fit. `build({ board: "pi4", case: "armor", hat: "pitft-28" })`. A `state` says what a whole device is doing: what is in its places, whether its wire is shown. */
+export function build(description: Description, state?: DeviceState): Built {
   const report = check(description);
   if (!report.ok) throw new FitError(report);
-  const art = description.board !== undefined ? assembleBoard(description, report) : assembleBase(description, report);
+  const art = description.board !== undefined ? assembleBoard(description, report) : assembleBase(description, report, stateOf(state));
   return finish(description, report, art);
 }
 
