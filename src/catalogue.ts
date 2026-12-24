@@ -265,7 +265,7 @@ export const DEVICES: readonly Device[] = [
   whole("atari-jaguar", "Atari Jaguar", "classics", [241.3, 254, 57.2], []),
   whole("intellivision", "Intellivision", "classics", [406, 229, 76], []),
   whole("pc-engine", "PC Engine", "classics", [140, 135, 40.4], []),
-  whole("turbografx-16", "TurboGrafx-16", "classics", [305, 178, 76], []),
+  whole("turbografx-16", "TurboGrafx-16", "classics", [305, 178, 45], []),
   whole("playstation-scph-1000", "PlayStation (SCPH-1000)", "classics", [270, 188, 60], []),
   whole("playstation-3-original", "PlayStation 3 (original)", "classics", [325, 274, 98], []),
   whole("psp-psp-1000", "PSP (PSP-1000)", "classics", [170, 23, 74], []),

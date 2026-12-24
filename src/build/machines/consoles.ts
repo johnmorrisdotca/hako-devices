@@ -134,13 +134,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       back("slot", 60, 14, 6, 6),
     ],
   },
-  // A fan page lists 304.8 by 177.8 by 76.2 mm and names no axes. Those figures are 12 by 7 by 3 inches. The list stays blank. The mesh uses 305 mm across, 178 mm deep and 76 mm tall after the photograph of a long low unit. Places are not measured.
-  "turbografx-16": {
-    size: [305, 178, 76],
-    body: "plastic-char",
-    corner: 6,
-    marks: [top("slot", 70, -8, 80, 26), front("slot", 80, 22, 16, 12), back("slot", -16, 24, 78, 18)],
-  },
   // Two pages give 270 by 60 by 188 mm. One calls them length, height and width. The list stays blank. The mesh uses 270 mm across the front, 188 mm deep and 60 mm tall after the photograph. Places are not measured. The controller is not part of the body.
   "playstation-scph-1000": {
     size: [270, 188, 60],
