@@ -3,6 +3,9 @@ import type { MaterialSpec } from "./kit.ts";
 
 export const PLAY_MATERIALS = {
   "button-scarlet": { color: "#a3100c", metal: 0, rough: 0.28 },
+  "famicom-red": { color: "#680807", metal: 0, rough: 0.3 },
+  "red-shade": { color: "#33050a", metal: 0, rough: 0.5 },
+  "pad-gold": { color: "#ab935f", metal: 0.3, rough: 0.42 },
   "plate-ink": { color: "#0f1213", metal: 0, rough: 0.6 },
   "pad-grey": { color: "#8f8f8c", metal: 0, rough: 0.6 },
   "pad-dove": { color: "#6d6c70", metal: 0, rough: 0.6 },

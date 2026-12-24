@@ -11,13 +11,13 @@ import { Drawing } from "../src/draw/drawing.ts";
 import { gadgetDrawing } from "../src/draw/solid.ts";
 import { DEVICES } from "../src/index.ts";
 import { gadgetMesh, place } from "../src/build/solid.ts";
-import { GADGET_ROWS } from "../src/gadget-rows.ts";
+import { GADGET_PLACES, GADGET_PLUGS, GADGET_ROWS } from "../src/gadget-rows.ts";
 
 /** The size each machine is listed with. */
 const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
 
 /** Listed without what the drawing also shows: a cord, an aerial, a lid or a stand standing open. The number is the side that differs: width, depth or height. */
-const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2], "snes-controller": [2] };
+const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2], "snes-controller": [2], "famicom-controller-1": [2], "famicom-controller-2": [2] };
 
 const volume = (g: THREE.BufferGeometry) => {
   const p = g.getAttribute("position");
@@ -116,4 +116,15 @@ test("a surface looks one way, and a solid's defaults are a detail's", () => {
   const g = surface([[[0, 0, 0], [1, 0, 0]], [[0, 1, 0], [1, 1, 0]]]);
   assert.ok(g.getAttribute("normal").getZ(0) > 0.99);
   assert.equal(solid("steel", g).weight, 0.8);
+});
+
+test("a part that comes off and the place it goes into are both on the list, and each says a way in and a way up at right angles", () => {
+  const known = new Set(GADGET_ROWS.map(([key]) => key));
+  for (const key of Object.keys(GADGET_PLUGS)) assert.ok(known.has(key), key);
+  for (const key of Object.keys(GADGET_PLACES)) assert.ok(DEVICES.some((device) => device.key === key), key);
+  for (const { into, up } of [...Object.values(GADGET_PLUGS), ...Object.values(GADGET_PLACES).flatMap((places) => Object.values(places))]) {
+    assert.equal(Math.hypot(...into), 1);
+    assert.equal(Math.hypot(...up), 1);
+    assert.equal(into[0] * up[0] + into[1] * up[1] + into[2] * up[2], 0);
+  }
 });

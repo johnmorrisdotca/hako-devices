@@ -97,25 +97,25 @@ export function famicom(): Gadget {
   // a controller in its bay: two shells, a gold plate, the cross towards its left, two round buttons
   const controller = (side: 1 | -1) => {
     const at = (out: number, x = 0, y = 0) => (side > 0 ? facing.right(62 + out, 34, -19) : facing.left(-62 - out, 34, -19)).multiply(place(x, y, 0));
-    const pad = (x: number) => [sheet("console-red", circle(7.4, 24), at(13.7, x, -4), { weight: 0.4, lift: 0.1 }), solid("bezel", skin([atDepth(circle(5.4, 24), 0), atDepth(circle(5.4, 24), 2.4), atDepth(circle(4.6, 24), 3)], 30), at(13.7, x, -4), { weight: 0.7, plain: true })];
+    const pad = (x: number) => [sheet("famicom-red", circle(7.4, 24), at(13.7, x, -4), { weight: 0.4, lift: 0.1 }), solid("bezel", skin([atDepth(circle(5.4, 24), 0), atDepth(circle(5.4, 24), 2.4), atDepth(circle(4.6, 24), 3)], 30), at(13.7, x, -4), { weight: 0.7, plain: true })];
     return [
-      pushed("console-red", roundRect(121, 51, 4.5, 3), 6.4, 1.4, at(0), { weight: 1, plain: true }),
-      pushed("console-red", roundRect(122, 52.4, 5, 3), 7, 1.8, at(6.6), { weight: 1.2 }),
+      pushed("famicom-red", roundRect(121, 51, 4.5, 3), 6.4, 1.4, at(0), { weight: 1, plain: true }),
+      pushed("famicom-red", roundRect(122, 52.4, 5, 3), 7, 1.8, at(6.6), { weight: 1.2 }),
       sheet("plate-gold", side > 0 ? [[-54, -20], [54, -20], [54, 9], [12, 9], [12, 4], [-7, 4], [-7, 9], [-54, 9]] : [[-54, -20], [54, -20], [54, 9], [12, 9], [12, 18], [-54, 18]], at(13.6), { weight: 0.6 }),
       seam([[-54, -11.6], [54, -11.6]], 0.8, at(13.7)),
       seam([[-54, -14], [54, -14]], 0.8, at(13.7), { only: "mesh" }),
-      sheet("console-red", crossOf(23, 9.4), at(13.7, -37, -4), { weight: 0.4, lift: 0.08 }),
+      sheet("famicom-red", crossOf(23, 9.4), at(13.7, -37, -4), { weight: 0.4, lift: 0.08 }),
       pushed("bezel", crossOf(20, 6.8), 3, 0.8, at(13.7, -37, -4), { weight: 0.7, inner: 0.4 }),
       ...pad(24),
       ...pad(41),
       ...(side > 0
         ? [
-            pushed("console-red", roundRect(15, 19, 1, 1), 1, 0.3, at(13.6, 2.5, 12), { weight: 0.6 }),
+            pushed("famicom-red", roundRect(15, 19, 1, 1), 1, 0.3, at(13.6, 2.5, 12), { weight: 0.6 }),
             dots("hole", 0.75, [-6.4, -3.2, 0, 3.2, 6.4].map((y, j): Point[] => (j % 2 ? [-4, -0.6, 2.8] : [-5.4, -2, 1.4, 4.8]).map((x): Point => [x + 0.4, y])), at(14.6, 2.5, 12), { seg: 8 }),
             sheet("hole", roundRect(15, 2.6, 0.4, 1), at(13.6, -20, 14), { weight: 0.5, lift: 0.1 }),
             bar("bezel", 6, 4.4, 2.4, 0.4, at(14.4, -24, 13.6), { weight: 0.5 }),
           ]
-        : [-14, -1].flatMap((x) => [sheet("console-red", roundRect(10.6, 6, 3, 4), at(13.6, x, -5), { weight: 0.4, lift: 0.1 }), pushed("bezel", roundRect(8.4, 3.4, 1.7, 3), 1.6, 0.4, at(13.7, x, -5), { weight: 0.6 })])),
+        : [-14, -1].flatMap((x) => [sheet("famicom-red", roundRect(10.6, 6, 3, 4), at(13.6, x, -5), { weight: 0.4, lift: 0.1 }), pushed("bezel", roundRect(8.4, 3.4, 1.7, 3), 1.6, 0.4, at(13.7, x, -5), { weight: 0.6 })])),
     ] as ReturnType<typeof solid>[];
   };
   return {
@@ -152,25 +152,25 @@ export function famicom(): Gadget {
       sheet("hole", roundRect(84, 38, 0.4, 1), place(0, 28.6, -81.5, -90 - 16.4, 0, 0), { weight: 0.5 }),
       ...Array.from({ length: 13 }, (_, i) => solid("console-cream", skin([-1.6, 1.6].map((dx) => across([[-61, 34], [-61, 38.4], [-84, 37.4], [-101, 27], [-104, 21.4]], (i - 6) * 7 + dx)), 20), place(), { weight: 0.5, group: "fins", plain: true })),
       // the band over the cartridge door, the strip at the front
-      solid("console-red", skin([[-62.6, 0], [-61.4, 0.8], [61.4, 0.8], [62.6, 0]].map(([x, up]) => across([[-13.4, 37.6], [-15, 44 + up], [-40.6, 44.6 + up], [-42.4, 37.6]], x)), 30), place(), { weight: 1.2 }),
-      sheet("console-red", roundRect(134, 13.4, 0.5, 1), place(0, 25.9, 91.6, -90 + SLOPE, 0, 0), { weight: 0.8 }),
+      solid("famicom-red", skin([[-62.6, 0], [-61.4, 0.8], [61.4, 0.8], [62.6, 0]].map(([x, up]) => across([[-13.4, 37.6], [-15, 44 + up], [-40.6, 44.6 + up], [-42.4, 37.6]], x)), 30), place(), { weight: 1.2 }),
+      sheet("famicom-red", roundRect(134, 13.4, 0.5, 1), place(0, 25.9, 91.6, -90 + SLOPE, 0, 0), { weight: 0.8 }),
       seam([[-64, 5.2], [64, 5.2]], 0.5, place(0, 26, 91.6, -90 + SLOPE, 0, 0), { mat: "plate-gold", weight: 0 }),
       seam([[-64, -5], [64, -5]], 0.5, place(0, 26, 91.6, -90 + SLOPE, 0, 0), { mat: "plate-gold", weight: 0 }),
       // the lever that throws the cartridge out, in its track
       seam([[-23, -26], [-23, 20], [23, 20], [23, -26], [-23, -26]], 0.5, onDeck(0, 38)),
       sheet("hole", roundRect(2, 26, 0.4, 1), onDeck(-17, 34), { weight: 0.4 }),
       ...[-1.4, 2.6].map((x) => bar("console-cream", 1.3, 25, 1.6, 0.3, onDeck(x, 34, 0.6), { weight: 0.4, plain: true }, 1)),
-      solid("console-red", skin([[33.4, 22.6, 60.4, 46], [35, 22, 60, 46.4], [48.6, 18.2, 52.6, 46], [49.6, 17.4, 51.4, 47]].map(([y, half, front, behind]): [number, number, number][] => [[-half, y, front], [half, y, front], [half, y, behind], [-half, y, behind]]), 24), place(), { weight: 1.2 }),
+      solid("famicom-red", skin([[33.4, 22.6, 60.4, 46], [35, 22, 60, 46.4], [48.6, 18.2, 52.6, 46], [49.6, 17.4, 51.4, 47]].map(([y, half, front, behind]): [number, number, number][] => [[-half, y, front], [half, y, front], [half, y, behind], [-half, y, behind]]), 24), place(), { weight: 1.2 }),
       // the power switch in its well and the square reset key
       seam([[-13, -9.4], [13, -9.4], [13, 9.4], [-13, 9.4], [-13, -9.4]], 0.4, onDeck(-43, 61), { only: "mesh" }),
       sheet("hole", roundRect(17.6, 13, 0.6, 1), onDeck(-41, 61), { weight: 0.6 }),
-      solid("console-red", skin([[33.4, 6], [35, 6], [39, 2]].map(([y, half]): [number, number, number][] => [[-49.4, y, 60 + half], [-32.6, y, 60 + half], [-32.6, y, 60 - half], [-49.4, y, 60 - half]]), 24), place(), { weight: 0.8 }),
+      solid("famicom-red", skin([[33.4, 6], [35, 6], [39, 2]].map(([y, half]): [number, number, number][] => [[-49.4, y, 60 + half], [-32.6, y, 60 + half], [-32.6, y, 60 - half], [-49.4, y, 60 - half]]), 24), place(), { weight: 0.8 }),
       seam([[-15, -9.4], [15, -9.4], [15, 9.4], [-15, 9.4], [-15, -9.4]], 0.4, onDeck(41, 62), { only: "mesh" }),
-      bar("console-red", 16.4, 14, 5, 0.8, onDeck(37, 62.6, 0.2), { weight: 0.8 }),
+      bar("famicom-red", 16.4, 14, 5, 0.8, onDeck(37, 62.6, 0.2), { weight: 0.8 }),
       ...controller(1),
       ...controller(-1),
       // the cover of the expansion socket
-      pushed("console-red", roundRect(36, 13, 3.4, 3), 4, 1, facing.front(19, 9.6, 109), { weight: 0.9 }),
+      pushed("famicom-red", roundRect(36, 13, 3.4, 3), 4, 1, facing.front(19, 9.6, 109), { weight: 0.9 }),
       // the back: a dark strip, the sockets and the two cords
       sheet("bezel", roundRect(86, 7, 0.4, 1), facing.back(0, 15, -109.6), { weight: 0.5 }),
       sheet("hole", roundRect(9, 9, 0.5, 1), facing.back(33, 7.4, -109.6), { weight: 0.5, lift: 0.14 }),
@@ -186,4 +186,4 @@ export function famicom(): Gadget {
   };
 }
 
-const stoodRed = (plan: Point[], height: number) => solid("console-red", skin([atHeight(inset(plan, 1), 0), atHeight(plan, 1.4), atHeight(plan, height)], 24), place(), { weight: 1.4 });
+const stoodRed = (plan: Point[], height: number) => solid("famicom-red", skin([atHeight(inset(plan, 1), 0), atHeight(plan, 1.4), atHeight(plan, height)], 24), place(), { weight: 1.4 });

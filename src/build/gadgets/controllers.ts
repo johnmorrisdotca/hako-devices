@@ -5,24 +5,10 @@ import { filleted } from "../forms.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, circle, type Piece, place, type Point, type Press, sheet, skin, solid, type Solid, type SolidOptions, wire } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
+import { STROKES } from "./letters.ts";
 import { seam } from "./parts.ts";
 
 type Frame = ReturnType<typeof place>;
-
-/** The strokes of the letters and digits on buttons, in a box one high about its middle. */
-const STROKES: Readonly<Record<string, readonly (readonly Point[])[]>> = {
-  A: [[[-0.36, -0.5], [0, 0.5], [0.36, -0.5]], [[-0.23, -0.18], [0.23, -0.18]]],
-  B: [[[0, 0], [0.2, 0.04], [0.29, 0.25], [0.2, 0.46], [0, 0.5], [-0.3, 0.5], [-0.3, -0.5], [0.04, -0.5], [0.26, -0.45], [0.34, -0.25], [0.26, -0.04], [0, 0], [-0.3, 0]]],
-  C: [[[0.32, 0.3], [0.18, 0.46], [-0.06, 0.5], [-0.28, 0.36], [-0.36, 0], [-0.28, -0.36], [-0.06, -0.5], [0.18, -0.46], [0.32, -0.3]]],
-  E: [[[0.3, 0.5], [-0.28, 0.5], [-0.28, -0.5], [0.3, -0.5]], [[-0.28, 0.02], [0.2, 0.02]]],
-  L: [[[-0.26, 0.5], [-0.26, -0.5], [0.3, -0.5]]],
-  R: [[[-0.3, -0.5], [-0.3, 0.5], [0.08, 0.5], [0.28, 0.42], [0.32, 0.24], [0.28, 0.06], [0.08, -0.02], [-0.3, -0.02]], [[0.04, -0.02], [0.36, -0.5]]],
-  S: [[[0.3, 0.34], [0.16, 0.49], [-0.14, 0.49], [-0.3, 0.34], [-0.28, 0.14], [0.26, -0.12], [0.3, -0.34], [0.14, -0.49], [-0.16, -0.49], [-0.31, -0.34]]],
-  T: [[[-0.36, 0.5], [0.36, 0.5]], [[0, 0.5], [0, -0.5]]],
-  X: [[[-0.34, 0.5], [0.34, -0.5]], [[0.34, 0.5], [-0.34, -0.5]]],
-  Y: [[[-0.36, 0.5], [0, 0], [0.36, 0.5]], [[0, 0], [0, -0.5]]],
-  Z: [[[-0.32, 0.5], [0.32, 0.5], [-0.32, -0.5], [0.32, -0.5]]],
-};
 
 /** A letter, or a plain word that names a button, `high` tall and its strokes `thick`, lying on a face about its middle. */
 export function letter(mat: Material, word: string, high: number, thick: number, at: Frame, more: SolidOptions & { step?: number } = {}): Solid {

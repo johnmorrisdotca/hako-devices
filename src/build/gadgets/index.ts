@@ -8,6 +8,7 @@ import { pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
+import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { nesController, snesController } from "./controllers-nintendo.ts";
 import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
@@ -41,4 +42,6 @@ export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   intellivision,
   "nes-controller": nesController,
   "snes-controller": snesController,
+  "famicom-controller-1": famicomControllerOne,
+  "famicom-controller-2": famicomControllerTwo,
 };
