@@ -164,3 +164,10 @@ test("the first PlayStation controller has fourteen keys by name, four of them t
   assert.notEqual(buildDevice("playstation-controller", { pressed: ["cross"] }).svg(), buildDevice("playstation-controller").svg());
   assert.equal(pressingOf("playstation-controller")?.sound, "pad-button");
 });
+
+test("the pad with two sticks has the same fourteen keys, and its sticks and the key between them go down too", () => {
+  const names = (key: string) => [...new Set(fileOf(buildDevice(key, { live: true, wire: "none" }).glb().bytes).keys.map((each) => `${each.names.join()} ${each.travel}`))].sort();
+  assert.deepEqual(names("dualshock"), [...names("playstation-controller"), "analog 1", "l3 1", "r3 1"].sort());
+  assert.notEqual(buildDevice("dualshock", { pressed: ["l3"] }).svg(), buildDevice("dualshock").svg());
+  assert.equal(pressingOf("dualshock")?.sound, "pad-button");
+});

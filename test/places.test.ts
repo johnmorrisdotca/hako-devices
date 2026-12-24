@@ -238,3 +238,19 @@ test("the PlayStation takes a controller in each socket, with its whole cord, wh
   // the console alone is the same as before
   assert.equal(buildDevice(CONSOLE, {}).svg(), buildDevice(CONSOLE).svg());
 });
+
+test("the PlayStation takes the pad with two sticks in each socket too, with its longer cord, whose length a museum states", () => {
+  const [CONSOLE, PAD] = ["playstation-scph-1000", "dualshock"];
+  const near = (points: readonly Vec3[]) => assert.ok(Math.abs(wireLength(points) - WIRES[PAD].length) <= WIRES[PAD].length * 0.02, `${wireLength(points)}`);
+  assert.notEqual(WIRES[PAD].lengthFrom, null);
+  const alone = buildDevice(PAD);
+  assert.equal(alone.model.wires.length, 1);
+  near(alone.model.wires[0]);
+  assert.equal(buildDevice(PAD, { wire: "none" }).model.wires.length, 0);
+  const both = buildDevice(CONSOLE, { with: { "controller-1": "playstation-controller", "controller-2": PAD } });
+  assert.equal(both.model.wires.length, 2);
+  near(both.model.wires[1]);
+  near(buildDevice(CONSOLE, { with: { "controller-1": PAD } }).model.wires[0]);
+  // it is looked at from above, as the flat pads are, though its sticks make it taller
+  assert.equal(alone.model.seen, "above");
+});

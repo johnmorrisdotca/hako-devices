@@ -27,7 +27,7 @@ import { hdd35, ssd25 } from "./parts-extra.ts";
 import * as clients from "./clients.ts";
 import { COVER, deskMesh, type DeskSpec } from "./desk.ts";
 import { DESKS } from "./desks/index.ts";
-import { GADGETS, OBJECTS } from "./gadgets/index.ts";
+import { FROM_ABOVE, GADGETS, OBJECTS } from "./gadgets/index.ts";
 import { type Glb, toGlb } from "./glb.ts";
 import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
 import * as laptops from "./laptops.ts";
@@ -211,7 +211,7 @@ const BASE_ART: Record<string, BaseArt> = {
   ...Object.fromEntries(Object.entries(MACHINES).map(([key, spec]) => [key, plain((m) => machine(m, spec), (d) => drawMachines.machine(d, spec))])),
   ...Object.fromEntries(Object.entries(DESKS).map(([key, spec]) => [key, plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
   ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, deskArt(spec, SHAPED_LIVE[key])])),
-  ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, gadgetArt(make)])),
+  ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, { ...gadgetArt(make), seen: FROM_ABOVE.has(key) ? ("above" as const) : undefined }])),
 };
 /** What goes into a place and is not a device of the catalogue yet. */
 const OBJECT_ART: Record<string, BaseArt> = Object.fromEntries(Object.entries(OBJECTS).map(([key, make]) => [key, gadgetArt(make)]));

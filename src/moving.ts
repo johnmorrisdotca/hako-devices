@@ -34,6 +34,8 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   "amiga-1000-mouse": { length: 1140, lengthFrom: "https://www.computerhistory.org/collections/catalog/102735326", thick: 3.8, thickFrom: null },
   // nobody who made it, sold it or keeps one in a museum states the first pad's: owners and shops say from 0.9 to 2 m, so this is an estimate
   "playstation-controller": { length: 1200, lengthFrom: null, thick: 5, thickFrom: null },
+  // 1.98 m, in a museum's record of the console and its pad with two sticks
+  dualshock: { length: 1980, lengthFrom: "https://collections.vam.ac.uk/item/O231535/playstation-video-games-console-sony-computer-entertainment/", thick: 5, thickFrom: null },
 };
 
 /** The ways a label can be shown. */
@@ -138,8 +140,8 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   // a disc lies on the hub in the middle of the well, its printed side up, under the lid
   "playstation-scph-1000": {
     disc: { at: [0, 50.6, 4.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
-    "controller-1": { at: [-33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller"], rest: { at: [-84, 236], turn: 8, coil: [-178, 150] }, sound: "plug" },
-    "controller-2": { at: [33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller"], rest: { at: [84, 236], turn: -8, coil: [178, 150] }, sound: "plug" },
+    "controller-1": { at: [-33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [-84, 236], turn: 8, coil: [-178, 150] }, sound: "plug" },
+    "controller-2": { at: [33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [84, 236], turn: -8, coil: [178, 150] }, sound: "plug" },
   },
 
   // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
@@ -209,6 +211,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "amiga-1000-keyboard": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "amiga-1000-mouse": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "playstation-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  dualshock: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "super-famicom-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "nes-cartridge": { at: [0, 114, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -257,6 +260,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "amiga-1000-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" } },
   "amiga-1000-mouse": { sound: "mouse-button" },
   "playstation-controller": { sound: "pad-button" },
+  dualshock: { sound: "pad-button" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

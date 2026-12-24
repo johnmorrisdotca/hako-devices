@@ -17,13 +17,16 @@ import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
-import { playstationController } from "./controllers-sony.ts";
+import { dualshock, playstationController } from "./controllers-sony.ts";
 import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { plainDisc } from "./media.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { chromecast } from "./streaming.ts";
+
+/** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
+export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock"]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
@@ -56,6 +59,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "amiga-1000-keyboard": amigaKeyboard,
   "amiga-1000-mouse": amigaMouse,
   "playstation-controller": playstationController,
+  dualshock,
   "nes-controller": nesController,
   "snes-controller": snesController,
   "super-famicom-controller": superFamicomController,

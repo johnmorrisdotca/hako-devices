@@ -57,7 +57,7 @@ A device with named places can be shown with objects in them. `with` is a list o
 | `super-nintendo-entertainment-system-sns-001` | `controller-1`, `controller-2` | `snes-controller`: it lies on the table in front of the console, its plug in the socket and its whole cord between them, the slack in a coil |
 | | `cartridge` | `snes-cartridge`, its label to the front. The door over the slot is down while it stands there |
 | `nintendo-64` | `cartridge` | `nintendo-64-cartridge`, its label to the front |
-| `playstation-scph-1000` | `controller-1`, `controller-2` | `playstation-controller`: it lies on the table in front of the console, its plug in the socket under the memory card's slot, the slack of its cord in a coil |
+| `playstation-scph-1000` | `controller-1`, `controller-2` | `playstation-controller` or `dualshock`: it lies on the table in front of the console, its plug in the socket under the memory card's slot, the slack of its cord in a coil |
 | | `disc` | `compact-disc`, on the hub under the lid: it shows with `open` |
 | `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front. The door over the slot is down while it stands there |
 | `nintendo-entertainment-system-nes-001` | `cartridge` | `nes-cartridge`, lying in the bay with its label up. The flap shuts over it, so it shows with `open="1"` |
@@ -130,6 +130,7 @@ A key, a button or a direction pad goes down when it is pressed. `pressed` names
 | `apple-usb-mouse` | `left`, its one button: the far end of its top | it tips down 1 mm at the far end (an estimate) |
 | `snes-controller` | `a`, `b`, `x`, `y`, `l`, `r`, `start`, `select`; `up`, `down`, `left`, `right` lean the cross towards that arm | 1 to 1.5 mm |
 | `playstation-controller` | `up`, `down`, `left`, `right`, four keys of their own; `triangle`, `circle`, `cross`, `square`; `l1`, `l2`, `r1`, `r2`; `start`, `select` | 1 to 1.5 mm (estimates) |
+| `dualshock` | the fourteen of `playstation-controller`; `l3`, `r3`, a stick pushed down (it does not lean); `analog`, the key between the sticks | 1 to 1.5 mm (estimates) |
 | `amiga-1000-keyboard` | every key, named as on the Macintosh Keyboard, and also `escape`, `f1` to `f10`, `delete`, `help`, `control`, `alt`, `alt-right`, `amiga`, `amiga-right`, `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, and on the pad `numpad0` to `numpad9`, `numpad-decimal`, `numpad-subtract`, `numpad-enter` | 4 mm (the keyboard's own drawing, quoted by the Deskthority wiki) |
 | `amiga-1000-mouse` | `left`, `right` | 1 mm (an estimate) |
 | `amiga-1000` | `eject`, the key of the disk drive | 3 mm (an estimate) |

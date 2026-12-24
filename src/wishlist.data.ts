@@ -109,6 +109,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "psp-psp-1000": TAG_SETS[4],
   "playstation-scph-1000": TAG_SETS[2],
   "playstation-controller": TAG_SETS[5],
+  "dualshock": TAG_SETS[5],
   "playstation-2-fat": TAG_SETS[2],
   "playstation-3-original": TAG_SETS[2],
   "playstation-4-original": TAG_SETS[2],
