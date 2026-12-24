@@ -68,6 +68,8 @@ export const TAGS = [
     search: { en: ["records", "vinyl", "gramophone record"], ja: ["レコード盤", "アナログ盤"], fr: ["disques phonographiques", "vinyle"] } },
   { id: "floppy-disk", en: "Floppy disk", ja: "フロッピーディスク", fr: "Disquette", reading: "ふろっぴーでぃすく", parent: "recording-media",
     search: { en: ["floppy", "diskette", "floppy disks"], ja: ["フロッピー", "磁気ディスク"], fr: ["disquettes", "disque souple"] } },
+  { id: "memory-card", en: "Memory card", ja: "メモリーカード", fr: "Carte mémoire", reading: "めもりーかーど", parent: "recording-media",
+    search: { en: ["memory cards", "flash card", "save card"], ja: ["メモリカード", "SDカード"], fr: ["cartes mémoire", "carte de sauvegarde"] } },
   { id: "peripheral", en: "Peripheral", ja: "周辺機器", fr: "Périphérique", reading: "しゅうへんきき",
     search: { en: ["peripherals", "computer accessory"], ja: ["パソコン周辺機器"], fr: ["périphériques", "accessoire informatique"] } },
   { id: "display", en: "Display", ja: "ディスプレイ", fr: "Écran", reading: "でぃすぷれい", parent: "peripheral",

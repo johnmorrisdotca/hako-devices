@@ -28,6 +28,7 @@ const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
   "Media player": ["media-player"],
   Record: ["record"],
   "Floppy disk": ["floppy-disk"],
+  "Memory card": ["memory-card"],
   "Microcontroller board": ["microcontroller-board"],
   "Mini PC": ["mini-pc"],
   Mouse: ["peripheral"],

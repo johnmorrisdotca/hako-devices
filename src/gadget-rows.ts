@@ -41,6 +41,16 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["famicom-disk-card", "Famicom Disk Card", "classics", [71, 3, 76], {}],
   ["zip-disk", "Zip disk (100 MB)", "classics", [97, 6, 98], {}],
   ["compact-floppy-3-inch", "3-inch Compact Floppy Disc", "classics", [80, 5, 100], {}],
+  ["playstation-memory-card", "PlayStation Memory Card", "classics", [42, 6.4, 55.2], {}],
+  ["playstation-2-memory-card", "PlayStation 2 Memory Card", "classics", [42, 6.4, 55.2], {}],
+  ["gamecube-memory-card", "GameCube Memory Card", "classics", [36, 6, 40.1], {}],
+  ["dreamcast-vmu", "Dreamcast Visual Memory Unit", "classics", [47, 16, 80], {}],
+  ["dreamcast-vmu-cap", "Dreamcast Visual Memory Unit cap", "classics", [46.6, 14.4, 11.9], {}],
+  ["sd-card", "SD card", "classics", [24, 2.1, 32], {}],
+  ["microsd-card", "microSD card", "classics", [11, 1, 15], {}],
+  ["compactflash-card", "CompactFlash card", "classics", [42.8, 3.3, 36.4], {}],
+  ["smartmedia-card", "SmartMedia card", "classics", [37, 0.76, 45], {}],
+  ["memory-stick", "Memory Stick", "classics", [21.5, 2.8, 50], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

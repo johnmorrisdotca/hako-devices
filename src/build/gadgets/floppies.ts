@@ -1,17 +1,12 @@
 // Floppy disks of every size, standing on the edge a hand holds, with the label to the front: flat cases (flat-shell.ts) with the disk itself inside, seen through the windows.
 import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { circle, type Gadget, type Piece, type Point, place, type Solid, sheet, solid } from "../solid.ts";
-import { flatCase, layer, mirrored, onSide, plate, slot } from "./flat-shell.ts";
+import { circle, type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
+import { flatCase, laid, layer, mirrored, onSide, plate, SKIN, slot } from "./flat-shell.ts";
 import type { Laying } from "./label-art.ts";
 import * as art from "./label-art-floppies.ts";
 
-/** How thick the skin of a case is that its recesses are cut out of. */
-const SKIN = 0.35;
 const round = (x: number, y: number, r: number, seg = 32): Point[] => circle(r, seg, x, y);
-/** Lays a label with its middle at (x, y) from the lower left corner on the floor of its recess, `low` under the face, its inks as much closer together as `thin` says. In a drawing the face has no recess, and the label lies on it. */
-const laid = (wide: number, x: number, y: number, face: number, low = SKIN, thin = 0.5): Laying => (pieces) =>
-  pieces.map((piece: Solid) => ({ ...piece, mesh: piece.mesh.clone().scale(1, 1, thin).translate(0, 0, 0.06 - low), line: (piece.line ?? piece.mesh).clone().translate(0, 0, 0.08), at: place(x - wide / 2, y, face) }));
 /** The disk inside, seen through the windows of the case: in a drawing, what shows of it in each window of the front. */
 const inside = (wide: number, thick: number, x: number, y: number, r: number, hole: number, windows: readonly (readonly Point[])[], cut: readonly Point[] | undefined, mat: Material = "magnetic-brown"): Piece[] => [
   solid(mat, layer(round(x, y, r, 72), -0.05, 0.05, [round(x, y, hole, 48)]), place(-wide / 2, 0, 0), { only: "mesh", weight: 0 }),

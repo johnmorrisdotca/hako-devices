@@ -34,7 +34,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -130,6 +130,9 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   // a disc lies on the hub in the middle of the well, its printed side up, under the lid
   "playstation-scph-1000": {
     disc: { at: [0, 50.6, 4.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
+    // a memory card lies in the slot over each controller's socket, its label up; how far in it goes is judged from photographs
+    "memory-card-1": { at: [-33, 34.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-memory-card"], depth: 26.5, sound: "cartridge" },
+    "memory-card-2": { at: [33, 34.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-memory-card"], depth: 26.5, sound: "cartridge" },
   },
 
   // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
@@ -155,6 +158,14 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   // the old cartridge turns its picture away from the player, and the strip on its end is read from the front
   "atari-2600-four-switch": {
     cartridge: { at: [0, 89, -70], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-2600-cartridge"], depth: 43, sound: "cartridge" },
+  },
+  "playstation-2-fat": {
+    "memory-card-1": { at: [-108.4, 61.6, 88.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-2-memory-card", "playstation-memory-card"], depth: 26.5, sound: "cartridge" },
+    "memory-card-2": { at: [-56, 61.6, 88.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-2-memory-card", "playstation-memory-card"], depth: 26.5, sound: "cartridge" },
+  },
+  // the cap over the plug of the card that is a small console
+  "dreamcast-vmu": {
+    cap: { at: [0, 68.15, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["dreamcast-vmu-cap"], own: true, sound: "plug" },
   },
   "vinyl-single-7-inch": {
     adapter: { at: [0, 87.3, 0], into: [0, 0, -1], up: [0, 1, 0], takes: ["record-adapter-45-rpm"], sound: "plug" },
@@ -205,6 +216,10 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
+  // its upper end goes in as far as the label
+  "playstation-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "playstation-2-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "dreamcast-vmu-cap": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "record-adapter-45-rpm": { at: [0, 19, 0], into: [0, 0, -1], up: [0, 1, 0] },
 };
 
@@ -237,6 +252,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
   "apple-usb-mouse": { sound: "mouse-button" },
   "snes-controller": { sound: "pad-button" },
+  "dreamcast-vmu": { sound: "pad-button" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

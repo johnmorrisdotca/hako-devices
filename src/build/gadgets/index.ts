@@ -20,6 +20,7 @@ import { DISCS } from "./discs.ts";
 import { FLOPPIES } from "./floppies.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { gameGear } from "./handhelds-wide.ts";
+import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { RECORDS } from "./records.ts";
@@ -71,6 +72,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...DISCS,
   ...RECORDS,
   ...FLOPPIES,
+  ...MEMORY_CARDS,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */

@@ -5,7 +5,7 @@ import { disc, type Laying, label, oval, under, within } from "./label-art.ts";
 import { box, line, times, turn } from "./label-art-discs.ts";
 
 /** A band between two circles about (x, y), from one angle to another in degrees. */
-const arch = (x: number, y: number, r0: number, r1: number, from: number, to: number, count = 24): Point[] => {
+export const arch = (x: number, y: number, r0: number, r1: number, from: number, to: number, count = 24): Point[] => {
   const at = (q: number, k: number): Point => {
     const t = ((from + ((to - from) * k) / count) * Math.PI) / 180;
     return [x + q * Math.cos(t), y + q * Math.sin(t)];
@@ -13,7 +13,7 @@ const arch = (x: number, y: number, r0: number, r1: number, from: number, to: nu
   return [...times(count + 1, (k) => at(r1, k)), ...times(count + 1, (k) => at(r0, count - k))];
 };
 /** Blades of grass standing on `y`: where each is, how tall, and how far it leans. */
-const blades = (y: number, all: readonly (readonly [number, number, number])[], half = 0.6): Point[][] => all.map(([x, tall, lean]) => [[x - half, y], [x + half, y], [x + lean * 0.55 + half * 0.5, y + tall * 0.6], [x + lean, y + tall], [x + lean * 0.4 - half * 0.5, y + tall * 0.6]]);
+export const blades = (y: number, all: readonly (readonly [number, number, number])[], half = 0.6): Point[][] => all.map(([x, tall, lean]) => [[x - half, y], [x + half, y], [x + lean * 0.55 + half * 0.5, y + tall * 0.6], [x + lean, y + tall], [x + lean * 0.4 - half * 0.5, y + tall * 0.6]]);
 
 /** A snail on a mossy stone, over two lines to write on: the 3.5-inch disk. */
 export function snail(w: number, h: number, r: number, lay: Laying): Label {
