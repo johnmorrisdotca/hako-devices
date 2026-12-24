@@ -1,6 +1,10 @@
 // The controllers of the Japanese and American consoles of the eighties and the early nineties. Faces are traced from photographs taken straight from above, heights measured from slanted ones.
+import * as THREE from "three";
+import { WIRES } from "../../moving.ts";
 import type { Material, Vec3 } from "../kit.ts";
-import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, trailing, turned } from "../solid.ts";
+import type { Lay } from "../placing.ts";
+import { atDepth, atHeight, bar, cable, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, trailing, turned } from "../solid.ts";
+import { layWire } from "../wire.ts";
 import { arms, button, cord, dpad, facingOut, letter, roundCross } from "./controllers.ts";
 import { seam } from "./parts.ts";
 
@@ -82,7 +86,7 @@ const superPlug = (at: ReturnType<typeof place>): Piece[] => {
   const pins = [-13.4, -9.2, -5, 1.8, 6, 10.2, 14.4];
   const plan = (y: number, by: number) => atHeight(inset([...roundRect(43, 24, 4.4, 4).map(([x, z]): Point => [x, z + 12])].map(([x, z]): Point => (z < 5 ? [Math.sign(x) * (z < 0.01 ? 21 : 21.5), Math.max(0, z)] : [x, z])), by), y);
   return moveAll(at, [
-    turned("plug-grey", [[5.6, 0], [6.2, 0.4], [6.2, 2.4], [5.7, 2.8], [5.7, 5], [6.2, 5.4], [7.2, 9.4]], place(0, 0, -33, 90, 0, 0), { weight: 0.6 }, 24, 16),
+    turned("plug-grey", [[5.6, 0], [6.2, 0.4], [6.2, 2.4], [5.7, 2.8], [5.7, 5], [6.2, 5.4], [7.2, 9.4]], place(0, 0, -33, 90, 0, 0), { weight: 0.6, line: skin([[5.6, 0], [6.2, 2.6], [5.7, 5.2], [7.2, 9.4]].map(([r, y]) => circle(r, 10).map(([x, z]): Vec3 => [x, y, z]))) }, 24),
     // the grip, seen from its nose: lying on its broad side
     solid("plug-grey", skin([plan(-7.8, 1), plan(-7, 0), plan(7, 0), plan(7.8, 1)], 45), place(0, 0, -24, 0, 180, 0).multiply(place(0, 0, 0, 0, 180, 0)).multiply(place(0, 0, 24)), { weight: 0.9, line: skin([plan(-7.8, 0), plan(7.8, 0)]) }),
     pushed("plug-grey", roundRect(22, 2.4, 1.2, 4), 0.8, 0.4, facing.top(0, 7.8, -18.4), { weight: 0.4 }, 1),
@@ -91,8 +95,8 @@ const superPlug = (at: ReturnType<typeof place>): Piece[] => {
     pushed("plug-grey", nose, 12, 0.4, place(), { weight: 0.8 }, 1),
     sheet("hole", inset(nose, 1.1), place(0, 0, 12), { weight: 0 }),
     bar("plug-grey", 1, h - 1.6, 0.6, 0, place(-1.6, 0, 12), { weight: 0 }),
-    ...pins.map((x) => stud("plug-grey", 1.7, 0.5, 0.15, place(x, 0, 12), { weight: 0, group: "pins" }, 14)),
-    dots("hole", 0.85, [pins.map((x): Point => [x, 0])], place(0, 0, 12.55), { seg: 10 }),
+    ...pins.map((x) => stud("plug-grey", 1.7, 0.5, 0.15, place(x, 0, 12), { weight: 0, group: "pins", only: "mesh" }, 14)),
+    dots("hole", 0.85, [pins.map((x): Point => [x, 0])], place(0, 0, 12.55), { seg: 6 }),
   ]);
 };
 
@@ -120,8 +124,12 @@ function dogbone(seg = 22): Point[] {
   ];
 }
 
-/** The pad of 1990 and 1991, one body in two sets of colours: 144 by 61.4 mm, 15 mm thick, the cross at the left, four round buttons on a disc at the right and two long buttons on its back edge. */
-function superPad(colours: PadColours): Gadget {
+/** The pad of 1990 and 1991, one body in two sets of colours: 144 by 61.4 mm, 15 mm thick, the cross at the left, four round buttons on a disc at the right and two long buttons on its back edge. Its whole cord lies behind it in a coil with the plug
+ * beside it, or runs to where `lay` says the plug is. */
+function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): Gadget {
+  const run = WIRES[cordOf];
+  const plugAt = lay?.plug ?? place(64, 7.8, -90, 0, 62, 0);
+  const nose = new THREE.Vector3(0, 0, 1).transformDirection(plugAt);
   const [H, PART] = [15, 5.6];
   const body: Material = "pad-grey";
   const plan = dogbone();
@@ -152,7 +160,8 @@ function superPad(colours: PadColours): Gadget {
   const spots = { y: [27.5, 0], x: [41.3, 10.5], b: [41.3, -10.8], a: [55.1, 0] } as const;
   const names = { y: [19.1, -6.1], x: [50.4, 17.4], b: [32.9, -17], a: [64, 6.3] } as const;
   const pieces: Piece[] = [
-    ...trailing([...superPlug(place(0, 8, -76, 0, 180, 0)), cord("rubber", [[-0.5, 6.8, -28], [-0.4, 6.8, -34], [-0.1, 7.5, -39], [0, 8, -45]], 2.2)]),
+    cable("rubber", layWire({ from: [-0.5, 6.8, -33.2], out: [0, -1], to: new THREE.Vector3(0, 0, -33).applyMatrix4(plugAt).toArray(), into: [nose.x, nose.z], length: run.length, thick: run.thick, coil: lay?.coil ?? [-42, -106] }), run.thick),
+    ...trailing(superPlug(plugAt)),
     shoulder(-1),
     shoulder(1),
     solid(body, skin([[0, 3], [0.3, 1.7], [1.1, 0.6], [2.6, 0], [PART - 0.15, 0]].map(ring), 50), place(), { weight: 1.4, line: drawn([0, 0], [PART - 0.15, 0]) }),
@@ -180,6 +189,7 @@ function superPad(colours: PadColours): Gadget {
     // the notch over the cord and the ring it comes out of
     seam([[-2.4, 0.3], [-2.4, -1.4], [2.4, -1.4], [2.4, 0.3]], 0.3, top(-0.5, 30.7 - 1.1), { mat: "pad-dove", weight: 0.2, only: "mesh" }),
     stud(body, 4.4, 0.3, 0.1, facing.back(-0.5, 6.8, -30.7), { weight: 0.3 }, 24),
+    stud("rubber", 2.9, 3, 0.5, facing.back(-0.5, 6.8, -30.7), { weight: 0.3 }, 14),
     sheet("hole", circle(2.9, 20), facing.back(-0.5, 6.8, -31), { weight: 0, only: "mesh" }),
     // underneath: five screws, a sunk field and a round mark
     ...[[-31.4, -19.6], [31.4, -19.6], [-63.5, 6.6], [63.5, 6.6], [0, 17]].flatMap(([x, z]) => [sheet("hole", circle(2.6, 20), under(x, z), { weight: 0, only: "mesh" }), sheet("steel", circle(1.5, 12), under(x, z), { weight: 0, lift: 0.1, only: "mesh" })]),
@@ -190,5 +200,5 @@ function superPad(colours: PadColours): Gadget {
 }
 
 /** The American pad of 1991: two hollowed buttons in lavender and two domed ones in violet. */
-export const snesController = (): Gadget =>
-  superPad({ disc: "pad-dove", buttons: { x: "button-lavender", y: "button-lavender", a: "button-violet", b: "button-violet" }, hollow: ["x", "y"], letters: "console-white", words: "pad-dove" });
+export const snesController = (lay?: Lay): Gadget =>
+  superPad({ disc: "pad-dove", buttons: { x: "button-lavender", y: "button-lavender", a: "button-violet", b: "button-violet" }, hollow: ["x", "y"], letters: "console-white", words: "pad-dove" }, "snes-controller", lay);

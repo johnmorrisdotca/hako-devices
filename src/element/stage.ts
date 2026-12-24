@@ -2,16 +2,18 @@
 import { Box3, type Camera, type Object3D, Vector3 } from "three";
 import { trailing, type Vec3 } from "../framing.ts";
 
-/** The box to frame: the device without the cord that trails off it, and a third of the way to the cord's end. */
-export function framedBounds(device: Object3D): { min: Vec3; max: Vec3 } {
+/** The box to frame: the device without the cords that trail off it and off what is plugged into it, and part of the way to their ends. */
+export function framedBounds(device: Object3D): { min: Vec3; max: Vec3; flat: boolean } {
   const all = new Box3().setFromObject(device);
   const core = all.clone();
-  const trail = device.getObjectByName("trail");
-  const from = trail?.parent;
-  if (trail && from) {
-    trail.removeFromParent();
+  const trails: [Object3D, Object3D][] = [];
+  device.traverse((part) => {
+    if (/^trail(-\d+)?$/.test(part.name) && part.parent) trails.push([part, part.parent]);
+  });
+  if (trails.length) {
+    for (const [trail] of trails) trail.removeFromParent();
     core.setFromObject(device);
-    from.add(trail);
+    for (const [trail, from] of trails) from.add(trail);
   }
   return trailing(core.min.toArray(), core.max.toArray(), all.min.toArray(), all.max.toArray());
 }

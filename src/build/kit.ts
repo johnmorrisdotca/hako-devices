@@ -328,7 +328,7 @@ export interface Extent {
   /** The same without a cord that trails off it: the device itself. */
   core: THREE.Box3;
   /** What the view is framed on. */
-  view: { min: Vec3; max: Vec3 };
+  view: { min: Vec3; max: Vec3; flat: boolean };
   /** The point the mesh is centred on: the middle of its footprint, on the ground. */
   centre: THREE.Vector3;
   /** The screen's middle when it has one. */
@@ -351,7 +351,7 @@ export function extent(model: Box): Extent {
     return bounds;
   };
   const bounds = boundsOf(() => true);
-  const core = model.nodes.has("trail") ? boundsOf((name) => name !== "trail") : bounds;
+  const core = model.nodes.has("trail") ? boundsOf((name) => !/^trail(-\d+)?$/.test(name)) : bounds;
   const centre = new THREE.Vector3((core.min.x + core.max.x) / 2, bounds.min.y, (core.min.z + core.max.z) / 2);
   const hasScreen = [...model.nodes.keys()].some((name) => name.startsWith("screen-"));
   const screen = hasScreen ? boundsOf((name) => name.startsWith("screen-")).getCenter(new THREE.Vector3()) : null;

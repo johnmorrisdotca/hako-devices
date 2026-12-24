@@ -89,12 +89,13 @@ export class Drawing {
   readonly style: DrawingStyle;
   private items: { layer: number; depth: number; svg: string }[] = [];
   private frame = new THREE.Matrix4();
+  private lift = 0;
 
   /** A drawing of `model`, seen from the camera its 3D view starts from, in a style. */
   constructor(model: Box, style: DrawingStyle = STYLES.thin) {
     this.style = style;
     const { core, view, screen } = extent(model);
-    const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, W / H);
+    const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, W / H, view.flat);
     this.camera = new THREE.PerspectiveCamera(FOV_DEG, W / H, 1, 1e6);
     this.camera.position.set(...f.position);
     this.camera.lookAt(new THREE.Vector3(...f.target));
@@ -115,6 +116,17 @@ export class Drawing {
     }
   }
 
+  /** Everything `draw` adds lies `by` layers over what it would: an object put into a device is drawn over the device. */
+  over<T>(by: number, draw: () => T): T {
+    const before = this.lift;
+    this.lift = before + by;
+    try {
+      return draw();
+    } finally {
+      this.lift = before;
+    }
+  }
+
   /** The frame in force, for a part that works out its own outline. */
   placement(): THREE.Matrix4 {
     return this.frame.clone();
@@ -122,7 +134,7 @@ export class Drawing {
 
   /** Markup already in the picture's own pixels, at a layer. */
   ink(svg: string, layer: number): this {
-    this.items.push({ layer, depth: 0, svg });
+    this.items.push({ layer: layer + this.lift, depth: 0, svg });
     return this;
   }
 
@@ -145,7 +157,7 @@ export class Drawing {
   }
 
   private push(layer: number, ref: Vec3, svg: string): void {
-    this.items.push({ layer, depth: this.depth(ref), svg });
+    this.items.push({ layer: layer + this.lift, depth: this.depth(ref), svg });
   }
 
   /** An upright solid: `outline` is its plan ([x, z] points, convex) from y0 to y1. The faces towards the viewer are filled, its outline drawn. */
@@ -420,7 +432,7 @@ export class Drawing {
     const [bx, by] = ch(0, -1);
     const f = (v: number) => (Math.round(v * 1000) / 1000).toString();
     this.items.push({
-      layer,
+      layer: layer + this.lift,
       depth: this.eye.distanceTo(centre),
       svg: `<text transform="matrix(${f(ax - ox)} ${f(ay - oy)} ${f(bx - ox)} ${f(by - oy)} ${f(ox)} ${f(oy)})" font-family="system-ui,sans-serif" font-size="${f(size)}" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#dfe6f0" opacity=".85">${xmlText(words)}</text>`,
     });

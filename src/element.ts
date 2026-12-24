@@ -2,7 +2,7 @@
 // keyboard, tilt on phones, reduced motion, and the drawing stays on no WebGL, Save-Data or any failure. `<hako-lineup keys="...">` draws machines at their true relative size.
 // Importing this file defines both elements. three.js is loaded only when a 3D view is wanted.
 import { deviceByKey } from "./catalogue.ts";
-import { descriptionOf, drawingStyleOf, keyNameOf, languageOf, spinOf, styleName } from "./element/attributes.ts";
+import { descriptionOf, drawingStyleOf, keyNameOf, languageOf, spinOf, stateFrom, styleName } from "./element/attributes.ts";
 import { bodyColourValue } from "./element/body.ts";
 import { adopt, CSS } from "./element/css.ts";
 import { HakoLineup } from "./element/lineup.ts";
@@ -36,7 +36,7 @@ export function setAssetBase(url: string): void {
 const defaultBase = () => assetBase ?? new URL("./assets/", import.meta.url).href;
 
 export class HakoDevice extends HTMLBase {
-  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour"];
+  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "wire"];
 
   /** A machine built from parts, as a property: the same as the `build` attribute's JSON. */
   private descriptionValue: Description | null = null;
@@ -188,7 +188,7 @@ export class HakoDevice extends HTMLBase {
   }
 
   private buildNow(description: Description) {
-    this.built ??= import("./build/index.ts").then(({ build }) => build(description));
+    this.built ??= import("./build/index.ts").then(({ build }) => build(description, stateFrom(this)));
     return this.built;
   }
 
@@ -305,7 +305,7 @@ export class HakoDevice extends HTMLBase {
           onLost: () => fallBack("context-lost"),
           ground: !this.hasAttribute("no-ground") && !real,
           fireflies: this.hasAttribute("fireflies"),
-          held: !description && !part && isHeld(key),
+          held: (!description || description === deviceByKey(key)?.parts) && !part && isHeld(key),
         });
         this.viewer = made;
         if (this.driven) made.drive(this.driven);

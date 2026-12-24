@@ -13,18 +13,21 @@ export interface Framing {
   distance: number;
 }
 
-/** The box to frame for a device with a cord trailing off it: the device itself (`min` to `max`), and a third of the way to the end of its cord (`farMin` to `farMax`), so that the cord does not make it small and stays in the picture as it turns. */
-export function trailing(min: Vec3, max: Vec3, farMin: Vec3, farMax: Vec3): { min: Vec3; max: Vec3 } {
+/** Whether a box is low for its footprint: such a device is looked at from higher up. */
+export const isFlat = (min: Vec3, max: Vec3): boolean => max[1] - min[1] < 0.35 * Math.max(max[0] - min[0], max[2] - min[2]);
+
+/** The box to frame for a device with a cord trailing off it: the device itself (`min` to `max`), and a third of the way to the end of its cord (`farMin` to `farMax`), so that the cord does not make it small and stays in the picture as it turns.
+ * `flat` is the device's own, so that its cord moves the camera back and never changes the side it is seen from. */
+export function trailing(min: Vec3, max: Vec3, farMin: Vec3, farMax: Vec3): { min: Vec3; max: Vec3; flat: boolean } {
   const part = (a: Vec3, b: Vec3) => a.map((v, i) => v + (b[i] - v) * 0.42) as Vec3;
-  return { min: part(min, farMin), max: part(max, farMax) };
+  return { min: part(min, farMin), max: part(max, farMax), flat: isFlat(min, max) };
 }
 
-/** The camera for a device whose bounds are `min` to `max`, its screen (if it has one) centred at `screen`, on a picture `aspect` wide for 1 tall. */
-export function frameFor(min: Vec3, max: Vec3, screen: Vec3 | null, aspect: number): Framing {
+/** The camera for a device whose bounds are `min` to `max`, its screen (if it has one) centred at `screen`, on a picture `aspect` wide for 1 tall. `flat` says how it is looked at when the box holds more than the device itself. */
+export function frameFor(min: Vec3, max: Vec3, screen: Vec3 | null, aspect: number, flat = isFlat(min, max)): Framing {
   const size: Vec3 = [max[0] - min[0], max[1] - min[1], max[2] - min[2]];
   const centre: Vec3 = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
   const radius = Math.hypot(...size) / 2;
-  const flat = size[1] < 0.35 * Math.max(size[0], size[2]);
   let target: Vec3 = [centre[0], flat ? min[1] + size[1] * 0.35 : centre[1], centre[2]];
   if (screen && flat) target = target.map((v, i) => v + (screen[i] - v) * 0.25) as Vec3;
   const fov = (FOV_DEG * Math.PI) / 180;

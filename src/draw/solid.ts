@@ -2,7 +2,7 @@
 // how they catch the light, and a line along each sharp edge. A small depth picture says which solid stands in front of which and which are hidden, so a hidden part costs no bytes.
 import * as THREE from "three";
 import { MATERIALS, type Material, type Vec3 } from "../build/kit.ts";
-import type { Dots, Gadget, Lit, Piece, Solid } from "../build/solid.ts";
+import type { Cable, Dots, Gadget, Lit, Piece, Solid } from "../build/solid.ts";
 import { type Drawing, H, W } from "./drawing.ts";
 import { areaOf, type Cover, coverOf, type Flat, inFront, outlineOf, PH, PW, type Seen, thinned, thinnedLoop, type Tone } from "./outline.ts";
 import { homePicture, phonePicture } from "./pictures.ts";
@@ -170,9 +170,14 @@ function litUnit(d: Drawing, piece: Lit): Unit {
 export function gadgetDrawing(d: Drawing, gadget: Gadget): Drawing {
   const units: Unit[] = [];
   const groups = new Map<string, Solid[]>();
-  const drawn: (Piece | Solid[])[] = [];
+  const drawn: (Exclude<Piece, Cable> | Solid[])[] = [];
   for (const piece of gadget.pieces) {
     if (piece.is !== "lit" && piece.only === "mesh") continue;
+    if (piece.is === "cable") {
+      // it lies on the table behind the device: under everything
+      d.within(piece.at, () => d.cord([...piece.points] as Vec3[], piece.r, "#1b2433", -1, piece.coil));
+      continue;
+    }
     if (piece.is === "solid" && piece.group) {
       const group = groups.get(piece.group);
       if (group) group.push(piece);
@@ -226,7 +231,7 @@ export function gadgetDrawing(d: Drawing, gadget: Gadget): Drawing {
   return d;
 }
 
-function isSeeThrough(piece: Piece | Solid[]): boolean {
+function isSeeThrough(piece: Exclude<Piece, Cable> | Solid[]): boolean {
   const mat = Array.isArray(piece) ? piece[0].mat : piece.is === "lit" ? null : piece.mat;
   return mat !== null && clearness(mat) !== undefined;
 }

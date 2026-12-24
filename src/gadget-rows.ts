@@ -13,7 +13,6 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
 export const GADGET_PLUGS: Readonly<Record<string, { at: readonly [number, number, number]; into: readonly [number, number, number]; up: readonly [number, number, number] }>> = {
   "nes-controller": { at: [-24, 11, -76], into: [0, 0, -1], up: [0, 1, 0] },
-  "snes-controller": { at: [0, 8, -76], into: [0, 0, -1], up: [0, 1, 0] },
   "famicom-controller-1": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, -1] },
   "famicom-controller-2": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, -1] },
 };

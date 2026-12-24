@@ -30,6 +30,8 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 | `fireflies` | Three little lights drifting round it |
 | `no-ground` | No pool of light under it |
 | `flipped` | Turned half a turn, its screen's picture too |
+| `with` | What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge` (see [Things in its places](#things-in-its-places-and-its-wire)) |
+| `wire` | `none` shows a wired device without its wire; `full` is the default |
 | `body-colour` | `#rrggbb`: the body of the mesh in this colour, in the 3D view. A tint, not a drawing of that colour: [what colours a machine came in](assets.md#what-colours-a-machine-came-in) |
 
 ## What it says
@@ -37,6 +39,29 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 `data-view` on the element is `picture`, `loading`, `3d`, `fallback` or `planned`; `data-why` says why it stayed a drawing: `off`, `no-webgl`, `reduced-data`, `context-lost`, `error`, `planned` or `unknown-key`. Events, which bubble: `hako-ready`, `hako-fallback` (`detail.reason`), `hako-planned` (`detail.key`, `detail.name`, `detail.known`) and `hako-error` (`detail.error`).
 
 The parts you can style are `frame`, `figure`, `drawing`, `canvas`, `tilt` and `ruler`, with `::part()`. The element has no background of its own.
+
+## Things in its places, and its wire
+
+A device with named places can be shown with objects in them. `with` is a list of `place: object` pairs, separated by commas:
+
+```html
+<hako-device key="super-nintendo-entertainment-system-sns-001" with="controller-1: snes-controller, cartridge: snes-cartridge"></hako-device>
+```
+
+| Device | Places | What goes in |
+| --- | --- | --- |
+| `super-nintendo-entertainment-system-sns-001` | `controller-1`, `controller-2` | `snes-controller`: it lies on the table in front of the console, its plug in the socket and its whole cord between them, the slack in a coil |
+| | `cartridge` | `snes-cartridge`: for now a plain cartridge of the right size with a blank label, which stands in the slot |
+
+A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.
+
+```html
+<hako-device key="snes-controller" wire="none"></hako-device>
+```
+
+With neither attribute nothing changes and nothing more is loaded: the device is its shipped drawing and mesh. With one of them the element loads the builder (the same chunk a `build` description uses, with three.js) and makes the drawing and the mesh of that state in the page; no file is shipped for a state. A place the device does not have, or an object that does not fit it, is an error the element reports with `hako-error`, and it says which places there are. In code: `buildDevice(key, { with: { "controller-1": "snes-controller" }, wire: "none" })` from `@johnmorrisdotca/hako-devices/build`.
+
+The picture is framed on the device and the objects in its places, not on their wires, and a wire never changes the side a device is seen from: it only moves the camera back a little.
 
 ## Keys and touch
 

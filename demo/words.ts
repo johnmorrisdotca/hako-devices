@@ -142,6 +142,7 @@ const JA: Readonly<Record<string, string>> = {
   Fireflies: "ホタル",
   Ground: "地面",
   "Turned round": "裏向き",
+  Wire: "ケーブル",
   On: "オン",
   Off: "オフ",
   Yes: "はい",

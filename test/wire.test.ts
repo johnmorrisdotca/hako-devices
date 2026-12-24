@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { buildDevice } from "../src/build/index.ts";
 import { layWire, type WireRun, wireGeometry, wireLength } from "../src/build/wire.ts";
 import { deviceByKey } from "../src/index.ts";
 import { WIRES } from "../src/moving.ts";

@@ -324,7 +324,7 @@ export class DeviceViewer {
     if (!this.device) return;
     const bounds = framedBounds(this.device);
     const screen = this.screens.length ? new Box3().setFromObject(this.screens[0].mesh).getCenter(new Vector3()).toArray() : null;
-    const { target, position, distance } = frameFor(bounds.min, bounds.max, screen, this.camera.aspect);
+    const { target, position, distance } = frameFor(bounds.min, bounds.max, screen, this.camera.aspect, bounds.flat);
     this.camera.position.set(...position);
     this.camera.near = distance / 50;
     this.camera.far = distance * 10;

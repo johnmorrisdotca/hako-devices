@@ -54,7 +54,7 @@ const ARMS = [[0, -1], [-1, 0], [1, 0], [0, 1]] as const;
 /** The cord, 1880 mm of it as an owner measured it (its thickness is judged from the photographs): out of the sleeve, down to the table, round a loose coil behind the left grip and into the plug, which lies behind the right one. */
 const CORD = WIRES["nintendo-64-controller"];
 /** Where the back of the plug lies, and the way its nose points. */
-const PLUG = { x: 58, z: -112, turn: (58 * Math.PI) / 180 };
+const PLUG = { x: 152, z: -34, turn: (24 * Math.PI) / 180 };
 const plugFrame = new THREE.Matrix4().makeTranslation(PLUG.x, 0, PLUG.z).multiply(new THREE.Matrix4().makeRotationY(PLUG.turn));
 /** The plug (Wikimedia Commons, Nintendo-64-Controller-Plug, by Evan-Amos): a grey shell, flat underneath and round on top, and a black nose with three round sockets. Nobody states its size: it is judged by eye against the cord. */
 const plug: Piece[] = [
@@ -106,5 +106,5 @@ export const NINTENDO_64_CONTROLLER: DeskSpec = {
     // the sleeve the cord leaves through, at the back of the bay
     { is: "tube", mat: "wire-black", points: [[0, 34, -72], [0, 34, -84]], r: 3.7 },
   ],
-  trail: [{ is: "wire", mat: "wire-black", r: CORD.thick / 2, ...layWire({ from: [0, 34, -83], out: [0, -1], to: [PLUG.x, 6, PLUG.z], into: [Math.sin(PLUG.turn), Math.cos(PLUG.turn)], length: CORD.length, thick: CORD.thick, coil: [-56, -128] }) }, ...plug],
+  trail: [{ is: "wire", mat: "wire-black", r: CORD.thick / 2, ...layWire({ from: [0, 34, -83], out: [0, -1], to: [PLUG.x, 6, PLUG.z], into: [Math.sin(PLUG.turn), Math.cos(PLUG.turn)], length: CORD.length, thick: CORD.thick, coil: [118, -118] }) }, ...plug],
 };

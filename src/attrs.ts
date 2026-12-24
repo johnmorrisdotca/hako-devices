@@ -1,6 +1,6 @@
 // A device's options as text: the attributes of `<hako-device>` and the query of `embed.html` are the same words, read by one function and written by another.
 
-export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped"] as const;
+export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "with", "wire"] as const;
 
 export interface DeviceOptions {
   key?: string;
@@ -16,12 +16,16 @@ export interface DeviceOptions {
   scale?: string;
   unit?: string;
   ruler?: string;
+  /** What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge`. */
+  with?: string;
+  /** `none` shows a wired device without its wire. */
+  wire?: string;
   fireflies?: boolean;
   noGround?: boolean;
   flipped?: boolean;
 }
 
-const TEXT: readonly (keyof DeviceOptions)[] = ["key", "part", "build", "drawingStyle", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler"];
+const TEXT: readonly (keyof DeviceOptions)[] = ["key", "part", "build", "drawingStyle", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "wire"];
 const ATTR: Readonly<Record<string, string>> = { drawingStyle: "drawing-style", noGround: "no-ground" };
 
 /** The attributes that draw these options. A flag is present or absent. */
@@ -50,7 +54,7 @@ export function optionsFromAttributes(read: (name: string) => string | null): De
   take("part", "part");
   take("build", "build");
   take("drawing-style", "drawingStyle");
-  for (const name of ["mode", "spin", "way", "label", "print", "scale", "unit", "ruler"] as const) take(name, name);
+  for (const name of ["mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "wire"] as const) take(name, name);
   if (flag(read("fireflies"))) options.fireflies = true;
   if (flag(read("no-ground"))) options.noGround = true;
   if (flag(read("flipped"))) options.flipped = true;

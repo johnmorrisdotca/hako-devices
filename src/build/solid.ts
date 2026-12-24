@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { type Box, cyl, disc, type Material, rbox, torus, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
+import { type Laid, wireGeometry } from "./wire.ts";
 
 export type Point = readonly [number, number];
 
@@ -63,7 +64,19 @@ export interface Lit {
   at: THREE.Matrix4;
 }
 
-export type Piece = Solid | Dots | Lit;
+/** A device's whole cord, lying on the table as build/wire.ts laid it: a small tube in the mesh and one line in the drawing, behind everything else. It trails off the device. */
+export interface Cable {
+  is: "cable";
+  mat: Material;
+  points: readonly Vec3[];
+  coil: Laid["coil"];
+  r: number;
+  at: THREE.Matrix4;
+  only?: "mesh" | "drawing";
+  trails: true;
+}
+
+export type Piece = Solid | Dots | Lit | Cable;
 
 export interface Gadget {
   pieces: readonly Piece[];
@@ -93,6 +106,9 @@ export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matri
 
 /** The cord and the plug of a device: they trail off it. */
 export const trailing = (pieces: readonly Piece[]): Piece[] => pieces.map((piece) => (piece.is === "lit" ? piece : { ...piece, trails: true }));
+
+/** A laid wire as a piece, `thick` across. */
+export const cable = (mat: Material, wire: Laid, thick: number): Cable => ({ is: "cable", mat, points: wire.points, coil: wire.coil, r: thick / 2, at: place(), trails: true });
 
 /** Every piece placed again by `frame`, for a part that leans or turns as one. */
 export const moveAll = (frame: THREE.Matrix4, pieces: readonly Piece[]): Piece[] => pieces.map((piece) => ({ ...piece, at: frame.clone().multiply(piece.at) }));
@@ -362,7 +378,10 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
     if (piece.is !== "lit" && piece.only === "drawing") continue;
     if (piece.is !== "lit" && piece.trails) {
       const to = { node: trail, frame: piece.at };
-      if (piece.is === "solid") m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], to);
+      if (piece.is === "cable") {
+        m.add(piece.mat, wireGeometry(piece.points, piece.r), [0, 0, 0], [0, 0, 0], to);
+        m.within(piece.at, () => m.cord(piece.points));
+      } else if (piece.is === "solid") m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], to);
       else for (const row of piece.rows) for (const [x, y] of row) m.add(piece.mat, disc(piece.r, piece.seg), [x, y, 0.06], [0, 0, 0], to);
       continue;
     }

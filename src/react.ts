@@ -11,6 +11,10 @@ export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "styl
   build?: Description;
   drawingStyle?: StyleName;
   mode?: "auto" | "drawing";
+  /** What is in the device's places: `controller-1: snes-controller`. */
+  with?: string;
+  /** `none` shows a wired device without its wire. */
+  wire?: "full" | "none";
   assets?: string;
   spin?: string | number;
   way?: "cw" | "ccw";

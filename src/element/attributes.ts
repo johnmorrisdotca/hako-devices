@@ -1,6 +1,7 @@
 // What a device element's attributes say, read from the element.
 import { deviceByKey } from "../catalogue.ts";
 import type { Description } from "../fit.ts";
+import { type DeviceState, stateOf } from "../moving.ts";
 import { cleanStyle, STYLE_NAMES, type StyleName } from "../styles.ts";
 import { type HakoLanguage, hakoLanguageOf } from "../strings.ts";
 import type { Spin } from "./scene.ts";
@@ -31,7 +32,13 @@ export function spinOf(node: Element): Spin {
   return { seconds, way: node.getAttribute("way") === "ccw" ? "ccw" : "cw" };
 }
 
-/** The machine the element is asked to show: its `description` property, else its `build` attribute, else the `print` of a catalogue device. */
+/** What the element's device is doing: `with` names what is in its places ("controller-1: snes-controller, cartridge: snes-cartridge") and `wire="none"` takes its wire off. Undefined when it just stands there. */
+export function stateFrom(node: Element): DeviceState | undefined {
+  const pairs = (node.getAttribute("with") ?? "").split(",").map((pair) => pair.split(":").map((word) => word.trim()));
+  return stateOf({ with: Object.fromEntries(pairs.filter(([place, object]) => place && object)), wire: node.getAttribute("wire") === "none" ? "none" : undefined });
+}
+
+/** The machine the element is asked to show: its `description` property, else its `build` attribute, else a catalogue device with a `print` or in a state of its own, which is built for it. */
 export function descriptionOf(node: Element, value: Description | null): Description | null {
   const withPrint = (description: Description): Description => {
     const print = node.getAttribute("print");
@@ -48,5 +55,6 @@ export function descriptionOf(node: Element, value: Description | null): Descrip
   }
   const print = node.getAttribute("print");
   const entry = deviceByKey(keyNameOf(node));
-  return print && entry ? { ...entry.parts, print } : null;
+  if (print && entry) return { ...entry.parts, print };
+  return entry && stateFrom(node) ? entry.parts : null;
 }

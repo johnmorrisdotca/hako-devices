@@ -2,6 +2,7 @@
 import { deviceByKey, meshOf, PARTS, type StyleName } from "../src/index.ts";
 import { deviceToParams, EMBED_KINDS, embedCode, type DeviceOptions, type EmbedKind } from "../src/embed.ts";
 import { HakoDevice } from "../src/element.ts";
+import { WIRES } from "../src/moving.ts";
 import { FACETS, tagsOf } from "../src/tags.ts";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
@@ -12,7 +13,7 @@ import { byId, el } from "./dom.ts";
 import { japanese, t } from "./words.ts";
 import type { Item } from "./gallery-model.ts";
 
-const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off" } });
+const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off", wire: "on" } });
 /** The tags already said by the size, ports and parts rows. */
 const SAID = new Set<string>(["ports", "parts"]);
 
@@ -32,6 +33,8 @@ export function createStage(startStyle: () => string) {
 
   const look = () => address.get("look") as "3d" | "drawing";
   const flag = (name: string) => address.get(name) === "on";
+  /** Whether the machine on show has a wire that can be left out. */
+  const wired = () => current?.status === "built" && Object.hasOwn(WIRES, current.key);
   const drawingStyle = (): StyleName | null => {
     const style = startStyle();
     return style === "thick" ? "thick" : null;
@@ -50,6 +53,7 @@ export function createStage(startStyle: () => string) {
     if (flag("fireflies")) options.fireflies = true;
     if (!flag("ground")) options.noGround = true;
     if (flag("turned")) options.flipped = true;
+    if (wired() && !flag("wire")) options.wire = "none";
     return options;
   }
   const asKind = (kind: string): EmbedKind => ((EMBED_KINDS as readonly string[]).includes(kind) ? (kind as EmbedKind) : "element");
@@ -84,6 +88,7 @@ export function createStage(startStyle: () => string) {
     set("fireflies", flag("fireflies"));
     set("no-ground", !flag("ground"));
     set("flipped", flag("turned"));
+    set("wire", wired() && !flag("wire"), "none");
     if (look() === "drawing") flat();
   }
 
@@ -140,6 +145,7 @@ export function createStage(startStyle: () => string) {
         (value) => change("turned", value),
       ),
     );
+    if (wired()) optionsBox.append(choiceRow("Wire", onOff, address.get("wire") as string, "option-wire", (value) => change("wire", value)));
   }
   /** A colour changes the machine on the screen, so it is a step for Back, and the address keeps it for a reload. */
   function pickColour(name: string) {
