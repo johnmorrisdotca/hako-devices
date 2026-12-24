@@ -5,7 +5,7 @@ order: 3
 description: Bundle the element with Vite or with webpack, with no CDN.
 ---
 
-Install the package and three.js (`npm install @johnmorrisdotca/hako-devices three`). Import the element once. A page that only shows the line drawing never loads three.js. Each file below is in `examples/`, word for word.
+Install the package and three.js (`npm install @johnmorrisdotca/hako-devices three`). Import the element once. A page that only shows the line drawing never loads three.js. Each file below is in `examples/`, word for word. A bundler does not copy the drawings and models: [copy them yourself and say where they are](troubleshooting.md).
 
 ## Vite
 
