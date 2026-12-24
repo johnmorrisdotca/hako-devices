@@ -1,0 +1,7 @@
+// The machines whose form is their own: a wedge, a hump, a keyboard of real keys. Each is described as data, by its catalogue key, and drawn by the pieces of build/desk.ts.
+import type { DeskSpec } from "../desk.ts";
+import { COMMODORE_64 } from "./commodore-64.ts";
+
+export const SHAPED: Readonly<Record<string, DeskSpec>> = {
+  "commodore-64": COMMODORE_64,
+};

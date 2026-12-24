@@ -236,6 +236,7 @@ export const DEVICES: readonly Device[] = [
   whole("playstation-2-fat", "PlayStation 2 (fat)", "classics", [302.3, 182.9, 78.7], ports({ "usb-a": 2, power: 1 })),
   whole("amiga-500", "Amiga 500", "classics", [474, 330, 62], ports({ power: 1 })),
   whole("zx-spectrum-16k-48k", "ZX Spectrum 16K/48K", "classics", [233, 144, 30], ports({ audio: 2, power: 1 })),
+  whole("commodore-64", "Commodore 64", "classics", [402, 205, 74], ports({ power: 1 })),
   whole("dreamcast", "Dreamcast", "classics", [190, 195.8, 75.5], ports({ audio: 1, power: 1 })),
   whole("hp-12c", "HP-12C", "classics", [128, 79, 15], []),
   whole("hp-15c", "HP-15C", "classics", [128, 79, 15], []),
