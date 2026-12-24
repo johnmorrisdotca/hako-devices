@@ -122,7 +122,7 @@ export function gameBoyColor(): Gadget {
       ...key("case-ink", 4.7, face(13.8, 41.4), 1.4),
       ...[5.9, -5.7].flatMap((x) => [seam([...roundRect(11, 7, 3.2, 3), [5.5, -0.3]], 0.4, face(x, 22.3), { weight: 0.4 }), pushed("case-ink", roundRect(7.4, 3.4, 1.6, 4), 1, 0.4, face(x, 22.3), { weight: 0.6 })]),
       dots("hole", 0.62, [rings], face(25.7, 16, 0.05), { seg: 10, only: "mesh" }),
-      dots("hole", 0.7, [-2, -1, 0, 1, 2].map((j) => [-2, -1, 0, 1, 2].map((i): Point => [i * 4.2, j * 4.2]).filter(([x, y]) => Math.hypot(x, y) < 10.4)), face(25.7, 16, 0.05), { only: "drawing" }),
+      dots("hole", 0.45, [-1.5, -0.5, 0.5, 1.5].map((j) => [-1.5, -0.5, 0.5, 1.5].map((i): Point => [i * 5.4, j * 5.4]).filter(([x, y]) => Math.hypot(x, y) < 10)), face(25.7, 16, 0.05), { only: "drawing" }),
       // the dark window of the light link on top, the switch on the right, the link socket and the wheel on the left
       sheet("bezel", roundRect(13.4, 6, 0.6, 1), facing.top(-23, H, 5), { weight: 0.5 }),
       sheet("hole", roundRect(5, 18, 0.8, 1), facing.right(w, 96, 5), { weight: 0.5 }),
