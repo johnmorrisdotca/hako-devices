@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-24
+
 ### Added
 
 - The Commodore 64 (1982) is drawn: its rounded case with the grooved slope at the back, 66 sculpted keys in their wells, and the sockets on its right side and back. / コモドール64（1982年）を描きました。後ろに溝のある丸い本体、くぼみに並ぶ66個のキー、右側と後ろの端子があります。
