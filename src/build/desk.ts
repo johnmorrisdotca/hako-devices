@@ -62,7 +62,8 @@ export type Piece =
   | { is: "relief"; mat: Material; plan: readonly (readonly [number, number])[]; top: Height; y0: number; round: number; rings?: number; frame?: THREE.Matrix4 }
   /** A keyboard's tall caps on the plane of `frame`: x across, y towards the back row, the caps rising along +Z. */
   | { is: "keys"; layout: KeyLayout; cap: CapShape; frame: THREE.Matrix4 }
-  | { is: "turned"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; z?: number; seg?: number; rims?: readonly number[]; frame?: THREE.Matrix4 }
+  /** A shape turned round an upright axis: its outline [radius, height]. `rims` are heights the drawing marks with a circle; `sides` is how many points the drawing gives a circle (20; 64 for a large one), `fine` its thin line. */
+  | { is: "turned"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; z?: number; seg?: number; rims?: readonly number[]; sides?: number; fine?: boolean; frame?: THREE.Matrix4 }
   | { is: "tube"; mat: Material; points: readonly Vec3[]; r: number; drawn?: number; frame?: THREE.Matrix4 }
   /** A strip of colour following a rounded plan's back side, wrapping its corners, `half` either side of the middle. */
   | { is: "wrap"; mat: Material; w: number; d: number; r: number; half: number; y0: number; y1: number; frame?: THREE.Matrix4 }

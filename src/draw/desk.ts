@@ -264,11 +264,11 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     const look = lookOf(piece.mat);
     const x = piece.x ?? 0;
     const z = piece.z ?? 0;
-    const ring = (r: number, y: number, seg = 20): Vec3[] => Array.from({ length: seg }, (_, k) => [x + r * Math.cos((k * 2 * Math.PI) / seg), y, z + r * Math.sin((k * 2 * Math.PI) / seg)] as Vec3);
-    d.hullOf(piece.points.flatMap(([r, y]) => (r > 0.01 ? ring(r, y) : [[x, y, z] as Vec3])), { fill: look.front, stroke: LINE, sw: 1.6 }, layer);
+    const ring = (r: number, y: number, seg = piece.sides ?? 20): Vec3[] => Array.from({ length: seg }, (_, k) => [x + r * Math.cos((k * 2 * Math.PI) / seg), y, z + r * Math.sin((k * 2 * Math.PI) / seg)] as Vec3);
+    d.hullOf(piece.points.flatMap(([r, y]) => (r > 0.01 ? ring(r, y) : [[x, y, z] as Vec3])), { fill: look.front, stroke: LINE, sw: piece.fine ? 0.7 : 1.6 }, layer);
     for (const y of piece.rims ?? []) {
       const at = piece.points.reduce((best, p) => (Math.abs(p[1] - y) < Math.abs(best[1] - y) ? p : best));
-      d.flat(ring(at[0], y).reverse(), [0, 1, 0], { fill: look.top, stroke: LINE, sw: 1 }, layer + 0.05);
+      d.flat(ring(at[0], y).reverse(), [0, 1, 0], { fill: look.top, stroke: LINE, sw: piece.fine ? 0.7 : 1 }, layer + 0.05);
     }
   } else if (piece.is === "wrap") {
     // it lies on the back: the drawing looks at the front
