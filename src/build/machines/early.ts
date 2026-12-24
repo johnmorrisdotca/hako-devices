@@ -93,17 +93,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
       front("key", 44, 72, 4, 64, { material: "plastic-char", out: 0.2 }),
     ],
   },
-  "amiga-500": {
-    size: [474, 330, 62],
-    body: "plastic-white",
-    corner: 6,
-    marks: [
-      top("key", -52, -80, 20, 14, { cols: 10, rows: 1, gap: 4 }),
-      top("key", -52, 10, 20, 20, { cols: 14, rows: 5, gap: 3 }),
-      top("key", 178, 10, 20, 20, { cols: 4, rows: 5, gap: 3 }),
-      top("dark", 150, -110, 96, 8),
-    ],
-  },
   "zx-spectrum-16k-48k": {
     size: [233, 144, 30],
     body: "plastic-black",
