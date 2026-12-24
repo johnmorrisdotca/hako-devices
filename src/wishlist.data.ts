@@ -461,6 +461,15 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "amazon-kindle": TAG_SETS[25],
 };
 
+/**
+ * The real machines that a built mesh draws.
+ *
+ * @example
+ * ```ts
+ * import { COVERED } from "@johnmorrisdotca/hako-devices";
+ * console.log(COVERED.every((machine) => machine.status === "built")); // true
+ * ```
+ */
 export const COVERED: readonly CoveredDevice[] = [
   {"key":"messagepad-100","name":"MessagePad 100","family":"Newton","shelf":"phones","maker":"Apple","mesh":"messagepad-original-model","status":"built","tagIds":TAG_SETS[0]},
   {"key":"nextcube-turbo","name":"NeXTcube Turbo","family":"NeXT","shelf":"next","maker":"NeXT","mesh":"nextcube","status":"built","tagIds":TAG_SETS[6]},
@@ -1261,6 +1270,15 @@ export const COVERED: readonly CoveredDevice[] = [
   {"key":"intel-nuc9vxqnx","name":"NUC 9 Pro Kit NUC9VXQNX","family":"NUC 9","shelf":"mini-pcs","maker":"Intel","mesh":"nuc-ghost-canyon","status":"built","tagIds":TAG_SETS[17]},
 ];
 
+/**
+ * The machines still to be drawn. Each has a name and a family, and no shape.
+ *
+ * @example
+ * ```ts
+ * import { PLANNED } from "@johnmorrisdotca/hako-devices";
+ * console.log(PLANNED.every((machine) => machine.status === "planned")); // true
+ * ```
+ */
 export const PLANNED: readonly PlannedDevice[] = [
   {"key":"messagepad-110","name":"MessagePad 110","family":"Newton","shelf":"phones","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
   {"key":"messagepad-120","name":"MessagePad 120","family":"Newton","shelf":"phones","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
