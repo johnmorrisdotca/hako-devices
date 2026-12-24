@@ -8,13 +8,13 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- Every export has a description and an example in the reference pages, and there are three new guides: how a model and a drawing are made, troubleshooting, and upgrading. / リファレンスのすべてのエクスポートに、説明と使用例を付けました。モデルと線画ができるまで、問題が起きたとき、バージョンアップの三つのガイドも追加しました。
+- Every export has a description and an example in the reference pages, and there are three new guides: how a model and a drawing are made, troubleshooting, and upgrading. / リファレンスのすべてのエクスポートに、説明と使用例を付けました。また、「一つの記述からモデルと線画ができるまで」「問題が起きたとき」「バージョンアップ」の三つのガイドを追加しました。
 
 ### Fixed
 
-- The demo's module code works for a machine drawn by another machine's mesh. It stopped with an error when it was run. / 別の機器のモデルで表示する機器でも、デモの「module」のコードが動くようになりました。以前は、実行するとエラーで止まっていました。
+- The demo's module code works for a machine drawn by another machine's mesh. It stopped with an error when it was run. / 別の機器のモデルで表示する機器でも、デモの「ESモジュール」のコードが動くようになりました。以前は、実行するとエラーで止まっていました。
 - `groupSample` with a count of 1 gives the first item, where it gave `undefined`. / `groupSample` の個数に1を指定すると、`undefined` ではなく最初の項目を返すようになりました。
-- `aliasesOf`, `lineOf`, `yearOf` and `tagsOf` give their empty answer for a key such as `constructor`, where they gave a function. / `aliasesOf`、`lineOf`、`yearOf`、`tagsOf` に `constructor` のようなキーを渡しても、関数ではなく「該当なし」の値を返すようになりました。
+- `aliasesOf`, `lineOf`, `yearOf` and `tagsOf` give their empty answer for a key such as `constructor`, where they gave a function. / `aliasesOf`、`lineOf`、`yearOf`、`tagsOf` に `constructor` のようなキーを渡しても、関数ではなく、データがないときと同じ値を返すようになりました。
 
 ## [1.11.0] - 2026-12-24
 
