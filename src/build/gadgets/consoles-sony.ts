@@ -24,9 +24,11 @@ export function ps2(): Gadget {
   const plate = (i: number, cuts: readonly Point[]) => {
     const ends = [-w, ...cuts.flat(), w];
     const runs = Array.from({ length: ends.length / 2 }, (_, k) => [ends[2 * k], ends[2 * k + 1]] as const);
-    return runs.map(([a, b]) => {
+    return runs.flatMap(([a, b]) => {
       const outline: Point[] = b === w ? [[a, -F], [w, -F], [w, F], [141, F], [141, -WALL], [a, -WALL]] : [[a, -F], [b, -F], [b, -WALL], [a, -WALL]];
-      return solid("console-soot", slab(outline, top(i) - THICK, top(i)), place(), { weight: 0.5, group: `plate ${i} ${a}` });
+      // the gap over it is dark up to a narrow lit edge
+      const shade: Point[] = outline.map(([x, z]) => [Math.min(x, w - 0.9), Math.max(z, 0.9 - F)]);
+      return [solid("console-rib", slab(outline, top(i) - THICK, top(i)), place(), { weight: 0.5, group: `plate ${i} ${a}` }), solid("hole", slab(shade, top(i), top(i) + 0.1), place(), { weight: 0, only: "mesh" })];
     });
   };
   const card = (x: number) => [
@@ -41,7 +43,7 @@ export function ps2(): Gadget {
   return {
     pieces: [
       // the box under the slab, its left side flush
-      solid("console-soot", slab(rect(-w, 122.2, BACK, WALL), 0, 39), place(), { weight: 1.4 }),
+      solid("console-cinder", slab(rect(-w, 122.2, BACK, WALL), 0, 39), place(), { weight: 1.4 }),
       sheet("console-blue", roundRect(38, 24, 0.8, 1), low(-127, 15.4), { weight: 0.7 }),
       ...[23.4, 14].flatMap((y) => [
         sheet("steel", roundRect(14, 5.8, 0.5, 1), low(-135, y), { weight: 0.5, lift: 0.1 }),
@@ -50,7 +52,7 @@ export function ps2(): Gadget {
       sheet("hole", roundRect(7.4, 5, 0.6, 1), low(-118.4, 21.4), { weight: 0.5, lift: 0.1 }),
       ...Array.from({ length: 4 }, (_, j) => slats("hole", 14, 13.7, 12.6, 2.6, 0, low(1, 8 + j * 4.1), { group: "grille", weight: 0 })),
       // the slab: its core, then its plates from the lowest up
-      solid("console-soot", slab([[-w, -WALL], [-145, -WALL], [-145, -84], [143, -84], [143, F], [-w, F]], 38.6, H - 2), place(), { weight: 0.8, only: "mesh" }),
+      solid("hole", slab([[-w, -WALL], [-145, -WALL], [-145, -84], [143, -84], [143, F], [-w, F]], 38.6, H - 2), place(), { weight: 0.8, only: "mesh" }),
       solid("console-cinder", slab(rect(-w, 143, BACK, WALL), 38.6, H - 2), place(), { weight: 0.8, only: "drawing", plain: true }),
       ...plate(5, []),
       ...pads(-107.8),
@@ -65,7 +67,7 @@ export function ps2(): Gadget {
         pushed("console-soot", roundRect(10.6, 10.4, 0.4, 1), 10, 0.3, front(134.8, y, -8.6), { weight: 0.6, plain: true }),
         sheet(ink, circle(1.5, 14), front(134.8, y, 1.5), { weight: 0 }),
       ]),
-      solid("console-soot", skin([atHeight(roundRect(2 * w, 2 * F, 0.5, 1), H - THICK), atHeight(roundRect(2 * w, 2 * F, 0.5, 1), H - 0.5), atHeight(roundRect(2 * w - 1, 2 * F - 1, 0.4, 1), H)], 20), place(), { weight: 1.4, line: slab(rect(-w, w, BACK, F), H - THICK, H) }),
+      solid("console-slab", skin([atHeight(roundRect(2 * w, 2 * F, 0.5, 1), H - THICK), atHeight(roundRect(2 * w, 2 * F, 0.5, 1), H - 0.5), atHeight(roundRect(2 * w - 1, 2 * F - 1, 0.4, 1), H)], 20), place(), { weight: 1.4, line: slab(rect(-w, w, BACK, F), H - THICK, H) }),
       // four pads to stand it on its left side, and the line between the two halves
       ...[-74, 57.6].flatMap((z) => [9, 64].map((y) => pushed("rubber", roundRect(7, 11.4, 2.4, 3), 1.6, 0.4, facing.left(-w, y, z), { weight: 0.5 }))),
       seam([[-F, 37.4], [WALL, 37.4]], 0.5, facing.left(-w, 0, 0), { weight: 0.4 }),
@@ -75,7 +77,7 @@ export function ps2(): Gadget {
       sheet("hole", roundRect(129.6, 38.6, 1.4, 2), back(54, 22.2), { weight: 0 }),
       pushed("console-cinder", roundRect(128, 37, 1, 2), 0.8, 0.3, back(54, 22.2), { weight: 0.7 }),
       sheet("hole", roundRect(65, 57, 0.6, 1), back(-49.8, 41.6), { weight: 0.6 }),
-      ...Array.from({ length: 10 }, (_, i) => bar("console-cinder", 65, 2.5, 1, 0.2, back(-49.8, 16.4 + i * 5.6), { weight: 0.3, group: "fan" })),
+      ...Array.from({ length: 10 }, (_, i) => bar("console-rib", 65, 2.5, 1, 0.2, back(-49.8, 16.4 + i * 5.6), { weight: 0.3, group: "fan" })),
       sheet("steel", roundRect(29.6, 33, 1, 2), back(-113, 57), { weight: 0.5, lift: 0.08 }),
       sheet("console-soot", roundRect(28.4, 31.8, 0.8, 2), back(-113, 57), { weight: 0, lift: 0.14 }),
       sheet("hole", roundRect(21, 14.6, 0.8, 2), back(-114, 63.6), { weight: 0.4, lift: 0.2 }),

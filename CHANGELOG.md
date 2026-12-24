@@ -20,7 +20,7 @@ All notable changes to this project are written here. The format follows
 - The Mega Drive / Genesis (model 1) is drawn again from photographs: the black slab with its leaning right side, the glossy round lid with its raised rim and the cartridge slot across it, the red band on the rim, the round step that runs out in a point at the right, the ribbed vent, the volume slide, power switch and pale reset key in their hollow, and the sockets on the front. The back is plain: no free photograph of it was found. / メガドライブ／Genesis（初代）を写真から描き直しました。右側面が斜めになった黒い本体、ふちが盛り上がった光沢のある丸いふたと、その上を横切るカートリッジ差し込み口、ふちの赤い帯、右の端がとがった丸い段差、筋状の通気口、くぼみに収まった音量のスライドつまみ・電源スイッチ・薄い色のリセットボタン、前面の端子を再現しています。背面は、自由に使える写真が見つからなかったため、何も描いていません。
 - Also drawn again from photographs, in the place of plain boxes: the Master System, the Saturn, the PC Engine, the TurboGrafx-16, the Intellivision, the Atari 5200. / これまで単純な箱の形だった次の機器も、写真をもとに描き直しました：マスターシステム、セガサターン、PCエンジン、TurboGrafx-16、Intellivision、Atari 5200。
 - The Family Computer's red is warmer and lighter, as in the photographs. / ファミリーコンピュータの赤を、写真に合わせて明るく暖かい色にしました。
-- The PlayStation 2's black is matt, so its top stays black when it is seen from behind. / PlayStation 2 の黒をつや消しにしました。後ろから見ても、上の面が黒く見えます。
+- The PlayStation 2 is matt, with dark gaps between its ribs, so the ribs and the fan grille can be seen from every side. / PlayStation 2 をつや消しにして、筋の間を暗くしました。どこから見ても、横の筋とファンの格子が見えます。
 
 ## [1.11.0] - 2026-12-24
 
