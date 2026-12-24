@@ -48,13 +48,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
     corner: 6,
     marks: [front("slot", 0, 37, 120, 2)],
   },
-  // A collector page names 150 mm across, 220 mm deep and 60 mm tall. The red band has no red in the palette, so it is a dark stripe. Controllers are not part of the body.
-  "family-computer-famicom": {
-    size: [150, 220, 60],
-    body: "plastic-white",
-    corner: 4,
-    marks: [front("dark", 0, 28, 130, 10), top("slot", 0, -40, 90, 28)],
-  },
   // Nintendo of Europe lists 200 by 72 by 242 mm and names no axes. The mesh uses 200 across, 242 deep and 72 tall after the photograph. A quoted 74 mm height was not used. The cartridge slot, three switches and the front ports follow the photograph. Places are not measured.
   "super-famicom": {
     size: [200, 242, 72],

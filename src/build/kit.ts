@@ -115,6 +115,9 @@ export const MATERIALS = {
   /** The two greys of the first home consoles, and the warmer white of their neighbours. */
   "console-pale": { color: "#8f8d86", metal: 0, rough: 0.62 },
   "console-grey": { color: "#4f4a49", metal: 0, rough: 0.62 },
+  "console-cream": { color: "#b9b4a6", metal: 0, rough: 0.55 },
+  "console-red": { color: "#580a13", metal: 0, rough: 0.3 },
+  "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
   "rubber-grey": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 

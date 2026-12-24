@@ -1,8 +1,8 @@
 // Key caps with height, sloped sides and a hollowed top, laid out from rows of data: one solid a row, so a whole keyboard stays small in the mesh and in the drawing. No letters.
 import * as THREE from "three";
-import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "./kit.ts";
-import { solid, type Solid, type SolidOptions } from "./solid.ts";
+import { type Solid, type SolidOptions, softNormals, solid } from "./solid.ts";
 
 export interface CapShape {
   /** How high the cap stands. */
@@ -72,7 +72,7 @@ export function capGeometry(w: number, d: number, shape: CapShape, plain = false
   for (let i = 0; i + 1 < n; i++) quad(top[i], top[i + 1], top[2 * n - 2 - i], top[2 * n - 1 - i]);
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
-  return toCreasedNormals(g, (plain ? 20 : 34) * (Math.PI / 180));
+  return softNormals(g, (plain ? 20 : 34) * (Math.PI / 180));
 }
 
 export interface PlacedCap {

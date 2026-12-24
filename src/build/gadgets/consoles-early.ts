@@ -1,5 +1,5 @@
 // The first home consoles with cartridges. Places are read off photographs of all four corners, set against each machine's own published size.
-import { across, atHeight, bar, circle, dots, facing, type Gadget, inset, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
+import { across, atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, place, type Point, pushed, roundRect, sheet, skin, solid, wire } from "../solid.ts";
 import { leftSlope, pinJack, rightSlope, seam } from "./parts.ts";
 
 /**
@@ -40,7 +40,7 @@ export function nes(): Gadget {
       ...[75.5, 50.5, 40, 10].map((y) => seam([[b0, y], [b1, y]], 0.8, front(0, 0, 1))),
       ...[75.5, 51].map((y) => seam([[-b1, y], [-b0, y]], 0.8, back(0, 0, 0.8))),
       sheet("console-grey", roundRect(b1 - b0, 131, 0, 1), top(76, 5.5), { weight: 0 }),
-      ...Array.from({ length: 20 }, (_, i) => bar("console-pale", b1 - b0, 2, 4.7, 0.5, place(76, H - 0.2, 67 - i * 6.5), { weight: 0.5, group: "ribs", crease: 180 }, 1)),
+      ...Array.from({ length: 20 }, (_, i) => bar("console-pale", b1 - b0, 2, 4.7, 0.5, place(76, H - 0.2, 67 - i * 6.5), { weight: 0.5, group: "ribs", plain: true }, 1)),
       // the flap over the cartridge
       seam([[-94, -d], [-94, -69], [b0, -69]], 0.7, top()),
       seam([[-94, H], [-95.5, 53.6], [b0, 53.6]], 0.7, front()),
@@ -74,3 +74,116 @@ export function nes(): Gadget {
     prints: [{ id: "front", at: [-58, 65, d + 0.2], turn: [0, 0, 0], w: 62, h: 12 }],
   };
 }
+
+/** A cross-shaped pad: its outline, `w` over all with arms `a` wide. */
+const crossOf = (w: number, a: number): Point[] => {
+  const [h, q] = [w / 2, a / 2];
+  return [[q, -h], [q, -q], [h, -q], [h, q], [q, q], [q, h], [-q, h], [-q, q], [-h, q], [-h, -q], [-q, -q], [-q, -h]];
+};
+
+/**
+ * The red and white console the Japanese had first: 150 by 220 by 60 mm. A cream case on a red foot, a red strip and a red band over the cartridge door, an eject lever, and its two controllers, wired
+ * on for good, standing in bays along the sides.
+ */
+export function famicom(): Gadget {
+  const FOOT = 4;
+  const corner = 9;
+  const foot: Point[] = [[73, -110], [73, 110 - corner], [73 - corner, 110], [-73 + corner, 110], [-73, 110 - corner], [-73, -110]];
+  const cream = (sections: readonly (readonly [number, readonly Point[]])[], weight = 1.4) => solid("console-cream", skin(sections.map(([x, side]) => across(side, x)), 24), place(), { weight, crease: 24 });
+  const deck = (z: number) => 33.5 + ((74 - z) * 4.5) / 88;
+  const onDeck = (x: number, z: number, out = 0) => place(x, deck(z) + out, z, -90 + 2.9, 0, 0);
+  const SLOPE = (Math.atan(15.5 / 36) * 180) / Math.PI;
+  const mirrored = (make: (side: 1 | -1) => ReturnType<typeof solid>[]) => [...make(1), ...make(-1)];
+  // a controller in its bay: two shells, a gold plate, the cross towards its left, two round buttons
+  const controller = (side: 1 | -1) => {
+    const at = (out: number, x = 0, y = 0) => (side > 0 ? facing.right(62 + out, 34, -19) : facing.left(-62 - out, 34, -19)).multiply(place(x, y, 0));
+    const pad = (x: number) => [sheet("console-red", circle(7.4, 24), at(13.7, x, -4), { weight: 0.4, lift: 0.1 }), solid("bezel", skin([atDepth(circle(5.4, 24), 0), atDepth(circle(5.4, 24), 2.4), atDepth(circle(4.6, 24), 3)], 30), at(13.7, x, -4), { weight: 0.7, plain: true })];
+    return [
+      pushed("console-red", roundRect(121, 51, 4.5, 3), 6.4, 1.4, at(0), { weight: 1, plain: true }),
+      pushed("console-red", roundRect(122, 52.4, 5, 3), 7, 1.8, at(6.6), { weight: 1.2 }),
+      sheet("plate-gold", side > 0 ? [[-54, -20], [54, -20], [54, 9], [12, 9], [12, 4], [-7, 4], [-7, 9], [-54, 9]] : [[-54, -20], [54, -20], [54, 9], [12, 9], [12, 18], [-54, 18]], at(13.6), { weight: 0.6 }),
+      seam([[-54, -11.6], [54, -11.6]], 0.8, at(13.7)),
+      seam([[-54, -14], [54, -14]], 0.8, at(13.7), { only: "mesh" }),
+      sheet("console-red", crossOf(23, 9.4), at(13.7, -37, -4), { weight: 0.4, lift: 0.08 }),
+      pushed("bezel", crossOf(20, 6.8), 3, 0.8, at(13.7, -37, -4), { weight: 0.7, inner: 0.4 }),
+      ...pad(24),
+      ...pad(41),
+      ...(side > 0
+        ? [
+            pushed("console-red", roundRect(15, 19, 1, 1), 1, 0.3, at(13.6, 2.5, 12), { weight: 0.6 }),
+            dots("hole", 0.75, [-6.4, -3.2, 0, 3.2, 6.4].map((y, j): Point[] => (j % 2 ? [-4, -0.6, 2.8] : [-5.4, -2, 1.4, 4.8]).map((x): Point => [x + 0.4, y])), at(14.6, 2.5, 12), { seg: 8 }),
+            sheet("hole", roundRect(15, 2.6, 0.4, 1), at(13.6, -20, 14), { weight: 0.5, lift: 0.1 }),
+            bar("bezel", 6, 4.4, 2.4, 0.4, at(14.4, -24, 13.6), { weight: 0.5 }),
+          ]
+        : [-14, -1].flatMap((x) => [sheet("console-red", roundRect(10.6, 6, 3, 4), at(13.6, x, -5), { weight: 0.4, lift: 0.1 }), pushed("bezel", roundRect(8.4, 3.4, 1.7, 3), 1.6, 0.4, at(13.7, x, -5), { weight: 0.6 })])),
+    ] as ReturnType<typeof solid>[];
+  };
+  return {
+    pieces: [
+      stoodRed(foot, FOOT),
+      // the front with its slope, wider at the foot; the middle; the back with a lower field for the vents
+      cream([
+        [-74.4, [[109.4, FOOT], [109.4, 15.6], [88, 21], [42, 23.5], [42, FOOT]]],
+        [-68, [[110, FOOT], [110, 18], [74, 33.5], [42, deck(42)], [42, FOOT]]],
+        [68, [[110, FOOT], [110, 18], [74, 33.5], [42, deck(42)], [42, FOOT]]],
+        [74.4, [[109.4, FOOT], [109.4, 15.6], [88, 21], [42, 23.5], [42, FOOT]]],
+      ]),
+      cream([
+        [-61.8, [[42.4, FOOT], [42.4, deck(42.4)], [-14, 38], [-62, 38.6], [-62, FOOT]]],
+        [61.8, [[42.4, FOOT], [42.4, deck(42.4)], [-14, 38], [-62, 38.6], [-62, FOOT]]],
+      ]),
+      cream([
+        [-46, [[-61, FOOT], [-61, 34.6], [-107, 21], [-109.6, 18], [-109.6, FOOT]]],
+        [46, [[-61, FOOT], [-61, 34.6], [-107, 21], [-109.6, 18], [-109.6, FOOT]]],
+      ], 1),
+      ...mirrored((s) => [
+        cream([
+          [s * 45.8, [[-61.6, FOOT], [-61.6, 39.6], [-94, 39.6], [-110, 28], [-110, FOOT]]],
+          [s * 61.8, [[-61.6, FOOT], [-61.6, 39.6], [-94, 39.6], [-110, 28], [-110, FOOT]]],
+        ], 1),
+        cream([
+          [s * 61.8, [[-81, FOOT], [-81, 39.6], [-94, 39.6], [-110, 28], [-110, FOOT]]],
+          [s * 71, [[-81, FOOT], [-81, 34], [-92, 34], [-106, 25], [-106, FOOT]]],
+          [s * 74.4, [[-81, FOOT], [-81, 24], [-90, 24], [-101, 20], [-101, FOOT]]],
+        ], 1),
+        bar("console-cream", 11.4, 6, 124, 0.6, place(s * 68.7, FOOT + 3, -19.6), { weight: 0.8 }),
+      ]),
+      // the fins over the vents
+      sheet("hole", roundRect(84, 38, 0.4, 1), place(0, 28.6, -81.5, -90 - 16.4, 0, 0), { weight: 0.5 }),
+      ...Array.from({ length: 13 }, (_, i) => solid("console-cream", skin([-1.6, 1.6].map((dx) => across([[-61, 34], [-61, 38.4], [-84, 37.4], [-101, 27], [-104, 21.4]], (i - 6) * 7 + dx)), 20), place(), { weight: 0.5, group: "fins", plain: true })),
+      // the band over the cartridge door, the strip at the front
+      solid("console-red", skin([[-62.6, 0], [-61.4, 0.8], [61.4, 0.8], [62.6, 0]].map(([x, up]) => across([[-13.4, 37.6], [-15, 44 + up], [-40.6, 44.6 + up], [-42.4, 37.6]], x)), 30), place(), { weight: 1.2 }),
+      sheet("console-red", roundRect(134, 13.4, 0.5, 1), place(0, 25.9, 91.6, -90 + SLOPE, 0, 0), { weight: 0.8 }),
+      seam([[-64, 5.2], [64, 5.2]], 0.5, place(0, 26, 91.6, -90 + SLOPE, 0, 0), { mat: "plate-gold", weight: 0 }),
+      seam([[-64, -5], [64, -5]], 0.5, place(0, 26, 91.6, -90 + SLOPE, 0, 0), { mat: "plate-gold", weight: 0 }),
+      // the lever that throws the cartridge out, in its track
+      seam([[-23, -26], [-23, 20], [23, 20], [23, -26], [-23, -26]], 0.5, onDeck(0, 38)),
+      sheet("hole", roundRect(2, 26, 0.4, 1), onDeck(-17, 34), { weight: 0.4 }),
+      ...[-1.4, 2.6].map((x) => bar("console-cream", 1.3, 25, 1.6, 0.3, onDeck(x, 34, 0.6), { weight: 0.4, plain: true }, 1)),
+      solid("console-red", skin([[33.4, 22.6, 60.4, 46], [35, 22, 60, 46.4], [48.6, 18.2, 52.6, 46], [49.6, 17.4, 51.4, 47]].map(([y, half, front, behind]): [number, number, number][] => [[-half, y, front], [half, y, front], [half, y, behind], [-half, y, behind]]), 24), place(), { weight: 1.2 }),
+      // the power switch in its well and the square reset key
+      seam([[-13, -9.4], [13, -9.4], [13, 9.4], [-13, 9.4], [-13, -9.4]], 0.4, onDeck(-43, 61), { only: "mesh" }),
+      sheet("hole", roundRect(17.6, 13, 0.6, 1), onDeck(-41, 61), { weight: 0.6 }),
+      solid("console-red", skin([[33.4, 6], [35, 6], [39, 2]].map(([y, half]): [number, number, number][] => [[-49.4, y, 60 + half], [-32.6, y, 60 + half], [-32.6, y, 60 - half], [-49.4, y, 60 - half]]), 24), place(), { weight: 0.8 }),
+      seam([[-15, -9.4], [15, -9.4], [15, 9.4], [-15, 9.4], [-15, -9.4]], 0.4, onDeck(41, 62), { only: "mesh" }),
+      bar("console-red", 16.4, 14, 5, 0.8, onDeck(37, 62.6, 0.2), { weight: 0.8 }),
+      ...controller(1),
+      ...controller(-1),
+      // the cover of the expansion socket
+      pushed("console-red", roundRect(36, 13, 3.4, 3), 4, 1, facing.front(19, 9.6, 109), { weight: 0.9 }),
+      // the back: a dark strip, the sockets and the two cords
+      sheet("bezel", roundRect(86, 7, 0.4, 1), facing.back(0, 15, -109.6), { weight: 0.5 }),
+      sheet("hole", roundRect(9, 9, 0.5, 1), facing.back(33, 7.4, -109.6), { weight: 0.5, lift: 0.14 }),
+      ...[8, -12].map((x) => sheet("hole", roundRect(7, 3.6, 0.4, 1), facing.back(x, 6.6, -109.6), { weight: 0.4, lift: 0.14 })),
+      ...pinJack("steel", 4.4, 5, facing.back(-32, 7.4, -109.6)),
+      ...mirrored((s) => [
+        solid("rubber-grey", skin([atDepth(circle(7, 20), 0), atDepth(circle(5.4, 20), 5)], 30), facing.back(s * 60, 17, -108), { weight: 0.7, plain: true }),
+        wire("rubber", [[s * 70, 27, -78], [s * 70, 29, -92], [s * 70, 30, -108], [s * 69, 27, -124], [s * 65, 20, -124], [s * 60, 17, -110]], 2.4, { weight: 0.9 }),
+      ]),
+      ...[[-60, 94], [60, 94], [-60, -94], [60, -94]].map(([x, z]) => sheet("rubber", circle(6, 18), facing.bottom(x, 0, z), { only: "mesh" })),
+    ],
+    prints: [{ id: "front", at: [0, 26.2, 91.6], turn: [-90 + SLOPE, 0, 0], w: 120, h: 8 }],
+  };
+}
+
+const stoodRed = (plan: Point[], height: number) => solid("console-red", skin([atHeight(inset(plan, 1), 0), atHeight(plan, 1.4), atHeight(plan, height)], 24), place(), { weight: 1.4 });

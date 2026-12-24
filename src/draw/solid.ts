@@ -33,12 +33,12 @@ function clearness(mat: Material): number | undefined {
 // ------------------------------------------------------------------------------------------------------------------- writing
 
 /** Runs of points as one path, each step from the last in tenths of a pixel. */
-function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.12): string {
+function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2): string {
   const short = (tenths: number) => (tenths / 10).toString().replace(/^(-?)0\./, "$1.");
   let out = "";
   for (const run of runs) {
     const thin = closed ? thinnedLoop(run, slack) : thinned(run, slack);
-    if (closed && Math.abs(areaOf(thin)) < 0.06) continue;
+    if (closed && Math.abs(areaOf(thin)) < 0.25) continue;
     let [px, py] = [Math.round(thin[0][0] * 10), Math.round(thin[0][1] * 10)];
     let steps = "";
     for (const [x, y] of thin.slice(1)) {
@@ -61,7 +61,7 @@ interface Unit {
 /** The solids of one group, or one solid alone, as one set of paths. */
 function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
   const outlines = solids.map((solid) => outlineOf(d, solid));
-  const [{ mat, weight, inner, tops }] = solids;
+  const [{ mat, weight, inner, tops, plain }] = solids;
   return {
     cover: coverOf(outlines.flatMap((o) => o.triangles)),
     draw: (layer) => {
@@ -76,14 +76,15 @@ function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
       const fine = weight > 0 && weight < 1.4 ? ` stroke="${LINE}" stroke-width="${weight}"` : "";
       const see = alpha !== undefined ? ` fill-opacity="${Math.min(0.6, alpha + 0.12)}"` : "";
       parts.push(`<path d="${whole}" fill="${tones[main]}"${see}${fine}/>`);
-      if (alpha === undefined)
+      if (alpha === undefined && !plain)
         for (const tone of TONES) {
-          if (tone === main) continue;
+          // a sliver of another tone costs more than it shows
+          if (tone === main || area(tone) < 5) continue;
           const path = pathOf(outlines.flatMap((o) => o.tones[tone]), true);
           if (path) parts.push(`<path d="${path}" fill="${tones[tone]}"${tone === "top" && tops ? ` stroke="${LINE}" stroke-width="${tops}"` : ""}/>`);
         }
       const creases = pathOf(outlines.flatMap((o) => o.creases), false);
-      if (creases && weight > 0) parts.push(`<path d="${creases}" stroke="${LINE}" stroke-width="${inner ?? (weight >= 1.6 ? 1 : 0.5)}"/>`);
+      if (creases && weight > 0 && !plain) parts.push(`<path d="${creases}" stroke="${LINE}" stroke-width="${inner ?? (weight >= 1.6 ? 1 : 0.5)}"/>`);
       if (weight > 0 && !fine) parts.push(`<path d="${whole}" stroke="${LINE}" stroke-width="${weight}"/>`);
       d.ink(parts.join(""), layer);
     },

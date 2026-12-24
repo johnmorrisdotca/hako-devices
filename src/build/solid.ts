@@ -1,7 +1,6 @@
 // Small machines described as a list of solids. The mesh adds each solid as it is, and the drawing (draw/solid.ts) is worked out from the same solids seen from the drawing's camera, so the two can
 // never disagree and no part is described twice. Millimetres: x across, y up from the desk, z towards the viewer. Plain geometry: no mark, no logo, no printed word.
 import * as THREE from "three";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { type Box, cyl, disc, type Material, rbox, torus, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
 
@@ -24,6 +23,8 @@ export interface Solid {
   inner?: number;
   /** A line round the faces that catch the light, in place of one along each edge: the top of a key. */
   tops?: number;
+  /** Drawn as one flat shape with an outline, without its shades and edges: a cord, a small stud. */
+  plain?: boolean;
   /** In the mesh only, when it is too fine for a drawing, or in the drawing only. */
   only?: "mesh" | "drawing";
 }
@@ -75,7 +76,7 @@ export const facing = {
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
 
-export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "only" | "line">>;
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line">>;
 
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
 
@@ -132,6 +133,32 @@ export function shapeOf(points: readonly Point[], holes: readonly (readonly Poin
 
 // ------------------------------------------------------------------------------------------------------------------- solids
 
+/** Normals smoothed over edges softer than `angle`, each face counting by its size: a large flat face next to a thin bevel stays one even colour, and the bevel takes the whole turn. */
+export function softNormals(g: THREE.BufferGeometry, angle: number): THREE.BufferGeometry {
+  const p = g.getAttribute("position");
+  const least = Math.cos(angle);
+  const at = new Map<string, number[]>();
+  const big: THREE.Vector3[] = [];
+  const unit: THREE.Vector3[] = [];
+  const keyOf = (i: number) => `${Math.round(p.getX(i) * 500)},${Math.round(p.getY(i) * 500)},${Math.round(p.getZ(i) * 500)}`;
+  for (let i = 0; i < p.count; i += 3) {
+    const [a, b, c] = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(p, i + k));
+    const n = b.sub(a).cross(c.sub(a));
+    big.push(n);
+    unit.push(n.clone().normalize());
+    for (let k = 0; k < 3; k++) at.set(keyOf(i + k), [...(at.get(keyOf(i + k)) ?? []), i / 3]);
+  }
+  const out = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const own = unit[Math.floor(i / 3)];
+    const sum = new THREE.Vector3();
+    for (const f of at.get(keyOf(i)) ?? []) if (unit[f].dot(own) >= least) sum.add(big[f]);
+    (sum.lengthSq() > 0 ? sum.normalize() : sum.copy(own)).toArray(out, i * 3);
+  }
+  g.setAttribute("normal", new THREE.BufferAttribute(out, 3));
+  return g;
+}
+
 /** A solid skinned over outlines of the same number of 3D points, each closed, the ends capped. Smooth where it bends less than `smooth` degrees. `flat` ends are fans from their middle. */
 export function skin(sections: readonly (readonly Vec3[])[], smooth = 35, ends: readonly [boolean, boolean] = [true, true]): THREE.BufferGeometry {
   const out: number[] = [];
@@ -163,7 +190,7 @@ export function skin(sections: readonly (readonly Vec3[])[], smooth = 35, ends: 
   if (ends[1]) cap(sections[sections.length - 1], false);
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
-  return toCreasedNormals(outward(g), rad(smooth));
+  return softNormals(outward(g), rad(smooth));
 }
 
 /** Two directions across the plane of a closed outline. */
@@ -265,7 +292,7 @@ export function patch(mat: Material, w: number, h: number, r: number, round: num
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
-  return solid(mat, toCreasedNormals(g, rad(40)), at, { weight: 0.7, ...more });
+  return solid(mat, softNormals(g, rad(40)), at, { weight: 0.7, ...more });
 }
 
 /** A surface through a grid of points, each row as long as the others, seen from the side its rows turn anticlockwise about. */
@@ -283,7 +310,7 @@ export function surface(rows: readonly (readonly Vec3[])[], smooth = 40): THREE.
     }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
-  return toCreasedNormals(g, rad(smooth));
+  return softNormals(g, rad(smooth));
 }
 
 /** An upright turned body from its profile of [radius, height], from the bottom up. */
@@ -303,7 +330,7 @@ export const rod = (mat: Material, r: number, length: number, at: THREE.Matrix4 
 
 /** A wire through points, `r` thick. */
 export const wire = (mat: Material, points: readonly Vec3[], r: number, more: SolidOptions = {}, seg = points.length * 5, sides = 8): Solid =>
-  solid(mat, tube([...points] as Vec3[], r, seg, sides), place(), { line: tube([...points] as Vec3[], r, Math.min(seg, 24), 5), crease: 80, ...more });
+  solid(mat, tube([...points] as Vec3[], r, seg, sides), place(), { line: tube([...points] as Vec3[], r, Math.min(seg, 24), 5), crease: 80, plain: true, ...more });
 
 export const dots = (mat: Material, r: number, rows: Dots["rows"], at: THREE.Matrix4, more: { seg?: number; only?: "mesh" | "drawing" } = {}): Dots => ({ is: "dots", mat, r, rows, at, seg: 10, ...more });
 
