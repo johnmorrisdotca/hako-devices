@@ -324,6 +324,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "playstation-scph-1000": ["ps1","playstation-1","original-playstation","scph-1000","playstation","sony-playstation-scph-1000","sony-playstation"],
   "pocketstation": ["sony-pocketstation"],
   "ps-one-scph-100": ["psone","ps1-slim","scph-100","ps-one","sony-ps-one-scph-100","sony-ps-one"],
+  "playstation-controller": ["scph-1010","ps1-controller","playstation-digital-controller"],
   "playstation-classic": ["ps-classic","sony-playstation-classic"],
   "playstation-2-fat": ["ps2","playstation-2","original-ps2","sony-playstation-2-fat","ps2-fat"],
   "psx-desr": ["sony-psx-desr"],
