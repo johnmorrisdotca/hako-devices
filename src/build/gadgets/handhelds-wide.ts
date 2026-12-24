@@ -27,18 +27,18 @@ const eased = (points: readonly Point[]): Point[] =>
 
 /** The black one of 1990: 210 by 113 by 38 mm, its face a thick roll that sinks round the pad and the two keys. */
 export function gameGear(): Gadget {
-  const shell: Material = "matte-black";
+  const shell: Material = "case-dusk";
   const [F, B, MID] = [17.4, -18.4, -1];
   const face = (x: number, y: number, out = 0) => facing.front(x, y, F + out);
-  const bowed = ([x, y]: Point): Point => [x * (1 - 0.055 * ease((y - 40) / 66)), y > 60 ? y - 2.2 * (x / 95) ** 2 : y < 40 ? y + 2.4 * (x / 85) ** 2 : y];
-  const outline = dense(corners(-105, 105, 0, 113, [9, 9, 24, 24], 6), 14).map(bowed);
-  // the two hollows under the thumbs
-  const hollow = (x: number, y: number) => 3.4 * ease((1 - Math.hypot((Math.abs(x) - 94) / 40, (y - 84) / 48)) * 3.2);
-  const level = (x: number, y: number) => F - hollow(x, y);
+  const bowed = ([x, y]: Point): Point => [x * (1 - 0.068 * Math.max(0, (y - 35) / 78) ** 2), y > 60 ? y - 2.2 * (x / 95) ** 2 : y < 40 ? y + 2.4 * (x / 85) ** 2 : y];
+  const outline = dense(corners(-105, 105, 0, 113, [10, 10, 26, 26], 7), 9).map(bowed);
+  // the two dishes under the thumbs
+  const hollow = (x: number, y: number) => 3 * ease((1 - Math.hypot((Math.abs(x) - 80) / 27, (y - 73) / 37)) * 3);
+  const level = (x: number, y: number, from = 13) => F - hollow(x, y) * ease((from - 3) / 10);
   const rounded = (deep: number, radius: number) => (deep >= radius ? 0 : radius - Math.sqrt(radius ** 2 - (radius - deep) ** 2));
-  const front = [0, 0.6, 1.8, 3.6, 6, 9, 13].map((by) => inset(outline, by).map(([x, y]): Vec3 => [x, y, level(x, y) - rounded(by, 13 - 7 * ease((y - 80) / 26))]));
+  const front = [0, 0.6, 1.8, 3.6, 6, 9, 13].map((by) => inset(outline, by).map(([x, y]): Vec3 => [x, y, level(x, y, by) - rounded(by, 13 - 7 * ease((y - 80) / 26))]));
   const core = inset(outline, 13);
-  const inside = [0.86, 0.72, 0.58, 0.44, 0.3, 0.15].map((s) => core.map(([x, y]): Vec3 => [x * s, 58 + (y - 58) * s, level(x * s, 58 + (y - 58) * s)]));
+  const inside = [0.94, 0.88, 0.82, 0.76, 0.7, 0.64, 0.58, 0.44, 0.2].map((s) => core.map(([x, y]): Vec3 => [x * s, 58 + (y - 58) * s, level(x * s, 58 + (y - 58) * s)]));
   const plate = both([[0, 31.4], [30, 31.4], [38, 32.4], [44.5, 35.4], [49.8, 39.9], [53.6, 45], [56.4, 51], [71.3, 98], [73.6, 107.6]]);
   const window = eased(both([[0, 34], [30, 34.2], [37, 35.4], [43.5, 38.8], [48.2, 43.8], [52, 52], [63.6, 88], [65, 94.5], [63.4, 100.5], [58, 104.4], [40, 105.4], [0, 105.6]]));
   const frame = (by: number, z: number, r: number) => atDepth(roundRect(78.6 - 2 * by, 61.4 - 2 * by, r, 2).map(([x, y]): Point => [x, y + 72.6]), F + 0.8 + z);
@@ -61,18 +61,18 @@ export function gameGear(): Gadget {
     solid(shell, skin([[0, -7], [1, -10.6], [4, -13.2], [8, -14]].map(([by, z]) => atDepth(inset(corners(-47, 47, 0.8, 88, [0.5, 0.5, 0.5, 0.5], 1), (p) => (p[1] < 40 ? by : 0.1)), z)), 45), place(), { weight: 0.5 }),
     solid(shell, skin([atDepth(inset(outline, 0.6), -9), atDepth(inset(outline, 0.2), -7), atDepth(inset(outline, 0.2), MID - 0.3), atDepth(inset(outline, 0.9), MID - 0.3), atDepth(inset(outline, 0.9), MID + 0.3), ...front.map((ring, i) => (i ? ring : outline.map(([x, y]): Vec3 => [x, y, MID + 0.3]))), ...inside], 50), place(), { weight: 1.6, line: skin([atDepth(outline, -9), atDepth(outline, 8), atDepth(inset(outline, 5), F - 0.5)], 30) }),
     // the plate, the window in it and the grey frame that slopes to the picture
-    pushed(shell, plate, 0.8, 0.4, face(0, 0), { weight: 0.7 }),
+    pushed(shell, plate, 4.4, 0.4, face(0, 0, -3.6), { weight: 0.7 }),
     ...[-1, 1].map((s) => seam([[0, -6], [0, 0.6]], 0.5, facing.top(s * 74.2, 111.4, 0), { weight: 0.5 })),
     sheet("bezel", window, face(0, 0, 0.8), { weight: 0.8 }),
     solid("plastic-char", skin([frame(0, 0, 1.6), frame(0, 1.5, 1.6), frame(0.6, 1.9, 1.3), frame(5.4, 0.3, 0.6)], 25), place(), { weight: 0.7 }),
     sheet("lcd-dark", roundRect(66.8, 49.6, 0.5, 2), face(0, 72.6, 1.1), { weight: 0.6 }),
     sheet("lid-red", circle(1.1, 14), face(-49, 80.4, 0.8), { weight: 0.3 }),
     // the round pad with its four arms, the blue key half under the plate, the two black keys, the speaker
-    sheet("hole", circle(12.8, 36), sunk(-81, 69), { weight: 0, lift: 0.3, only: "mesh" }),
-    stud("plastic-gloss", 12, 3, 1.2, sunk(-81, 69), { weight: 0.8 }, 36),
-    ...[0, 90, 180, 270].map((a) => pushed("plastic-gloss", [[-3.4, 5.6], [0, 2], [3.4, 5.6], [3.4, 10.4], [-3.4, 10.4]], 0.7, 0.3, sunk(-81, 69).multiply(place(0, 0, 3, 0, 0, a)), { weight: 0.5 })),
-    ...key("plastic-gloss", 6.2, sunk(71.6, 62), 2.6),
-    ...key("plastic-gloss", 6.2, sunk(87.4, 74), 2.6),
+    sheet("hole", circle(13.9, 36), sunk(-78.5, 69), { weight: 0, lift: 0.3, only: "mesh" }),
+    stud("plastic-gloss", 13.1, 3, 1.2, sunk(-78.5, 69), { weight: 0.8 }, 36),
+    ...[0, 90, 180, 270].map((a) => pushed("plastic-gloss", [[-3.8, 6.2], [0, 2.2], [3.8, 6.2], [3.8, 11.4], [-3.8, 11.4]], 0.7, 0.3, sunk(-78.5, 69).multiply(place(0, 0, 3, 0, 0, a)), { weight: 0.5 })),
+    ...key("plastic-gloss", 6.8, sunk(70.8, 61.4), 2.8),
+    ...key("plastic-gloss", 6.8, sunk(86, 73.6), 2.8),
     pushed("console-blue", Array.from({ length: 15 }, (_, i): Point => [6.4 * Math.sin((Math.PI * (i + 0.5)) / 15) - 0.6, -6.4 * Math.cos((Math.PI * (i + 0.5)) / 15)]).concat([[0.6, 6.2], [-3.4, -6]]), 2.6, 0.8, sunk(71.6, 91), { weight: 0.7 }),
     dots("hole", 0.95, holes, sunk(-72, 26.4).multiply(place(0, 0, 0.06)), { seg: 10, only: "mesh" }),
     dots("hole", 0.7, [6, 0, -6].map((y) => [-8.4, -2.8, 2.8, 8.4].map((x): Point => [x, y])), sunk(-72, 26.4).multiply(place(0, 0, 0.06)), { only: "drawing" }),

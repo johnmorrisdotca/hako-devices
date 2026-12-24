@@ -129,6 +129,7 @@ export const MATERIALS = {
   "case-grape": { color: "#40346b", metal: 0, rough: 0.45 },
   "case-silver": { color: "#7f8183", metal: 0.1, rough: 0.5 },
   "case-ink": { color: "#1f212b", metal: 0, rough: 0.45 },
+  "case-dusk": { color: "#191b20", metal: 0, rough: 0.62 },
   "console-coal": { color: "#131313", metal: 0, rough: 0.8 },
   "console-blue": { color: "#0b3a8c", metal: 0, rough: 0.5 },
   "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
