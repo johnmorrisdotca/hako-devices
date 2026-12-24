@@ -3,15 +3,15 @@ import { circle, type Point } from "../solid.ts";
 import type { Label } from "../sticker.ts";
 import { disc, type Laying, label, oval } from "./label-art.ts";
 
-const box = (x0: number, y0: number, x1: number, y1: number): Point[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-const turn = (points: readonly Point[], degrees: number, x = 0, y = 0): Point[] => {
+export const box = (x0: number, y0: number, x1: number, y1: number): Point[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+export const turn = (points: readonly Point[], degrees: number, x = 0, y = 0): Point[] => {
   const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
   return points.map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]);
 };
 const sized = (points: readonly Point[], by: number): Point[] => points.map(([x, y]) => [x * by, y * by]);
-const times = <T>(count: number, make: (i: number) => T): T[] => Array.from({ length: count }, (_, i) => make(i));
+export const times = <T>(count: number, make: (i: number) => T): T[] => Array.from({ length: count }, (_, i) => make(i));
 /** A line of a width through points, drawn as one box for each of its parts. */
-const line = (points: readonly Point[], wide: number): Point[][] =>
+export const line = (points: readonly Point[], wide: number): Point[][] =>
   points.slice(1).map(([x1, y1], i) => {
     const [x0, y0] = points[i];
     const long = Math.hypot(x1 - x0, y1 - y0);
@@ -20,7 +20,7 @@ const line = (points: readonly Point[], wide: number): Point[][] =>
   });
 const paper = (r: number) => circle(r, 72);
 /** What of a disc is under a line across it, given from right to left. */
-const below = (r: number, top: readonly Point[]): Point[] => [[-r, -r], [r, -r], ...top];
+export const below = (r: number, top: readonly Point[]): Point[] => [[-r, -r], [r, -r], ...top];
 const cloud = (x: number, y: number, size: number): Point[][] => [oval(x, y, 7 * size, 1.7 * size, 0, 18), disc(x - 1.6 * size, y + 1.4 * size, 2.6 * size, 18), disc(x + 2 * size, y + 0.9 * size, 2 * size, 18)];
 
 /** A slice of an orange: the compact disc, whose middle is the orange's own. */

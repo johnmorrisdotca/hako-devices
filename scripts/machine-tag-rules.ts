@@ -26,6 +26,7 @@ const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
   "Keyboard computer": ["desktop"],
   Laptop: ["laptop"],
   "Media player": ["media-player"],
+  Record: ["record"],
   "Microcontroller board": ["microcontroller-board"],
   "Mini PC": ["mini-pc"],
   Mouse: ["peripheral"],

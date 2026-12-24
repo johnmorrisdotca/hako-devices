@@ -94,6 +94,13 @@ export const PLAY_MATERIALS = {
   "sheen-mint": { color: "#7fa389", metal: 0.45, rough: 0.3 },
   "sheen-sky": { color: "#7596a8", metal: 0.45, rough: 0.3 },
   "sheen-violet": { color: "#827ca3", metal: 0.45, rough: 0.3 },
+  vinyl: { color: "#17171a", metal: 0, rough: 0.5 },
+  "vinyl-smooth": { color: "#0c0c0e", metal: 0, rough: 0.3 },
+  "vinyl-dim": { color: "#232328", metal: 0, rough: 0.45 },
+  "vinyl-gleam": { color: "#3a3a40", metal: 0, rough: 0.4 },
+  shellac: { color: "#1b1715", metal: 0, rough: 0.6 },
+  "plastic-buttercup": { color: "#c9a21a", metal: 0, rough: 0.45 },
+  "buttercup-shade": { color: "#8c6f10", metal: 0, rough: 0.5 },
   // the paper of a label and its printing inks: each label gives them its own colours (`colour` of a solid)
   "ink-paper": { color: "#b9b9b4", metal: 0, rough: 0.55 },
   "ink-1": { color: "#808080", metal: 0, rough: 0.55 },

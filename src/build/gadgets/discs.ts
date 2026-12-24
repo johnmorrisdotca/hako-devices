@@ -10,9 +10,9 @@ import * as art from "./label-art-discs.ts";
 const RIM = 72;
 const HOLE = 36;
 /** A ray of colour on the side that is read: the direction of its middle in degrees, half its width in degrees, and its colours from one edge to the other. */
-type Ray = readonly [number, number, readonly Material[]];
+export type Ray = readonly [number, number, readonly Material[]];
 
-interface Disc {
+export interface Disc {
   /** Radii in millimetres: the rim, the hole, and how thick it is. */
   r: number;
   hole: number;
@@ -32,7 +32,7 @@ interface Disc {
 }
 
 /** A ring turned about the upright axis from its outline, [out from the axis, up], anticlockwise. */
-const ring = (outline: readonly Point[], seg: number): THREE.BufferGeometry => skin([...outline, outline[0]].map(([r, y]) => circle(r, seg).map(([x, z]): Vec3 => [x, y, z])), 32, [false, false]);
+export const ring = (outline: readonly Point[], seg: number): THREE.BufferGeometry => skin([...outline, outline[0]].map(([r, y]) => circle(r, seg).map(([x, z]): Vec3 => [x, y, z])), 32, [false, false]);
 
 /** What of flat pieces lies between two circles about the middle: the hole is cut out of whatever is drawn over it, and nothing goes past the edge. */
 export function ringed(pieces: readonly Solid[], r0: number, r1: number): Solid[] {
@@ -76,7 +76,7 @@ export function ringed(pieces: readonly Solid[], r0: number, r1: number): Solid[
   return pieces.map((piece) => (piece.mat === "ink-paper" ? { ...piece, mesh: paper(HOLE, RIM), line: paper(32, 48) } : { ...piece, mesh: cut(piece.mesh), line: piece.line && cut(piece.line) }));
 }
 
-function disc({ r, hole, thick, rings, print, picture, rays, shine, round = false, both = false }: Disc): Gadget {
+export function disc({ r, hole, thick, rings, print, picture, rays, shine, round = false, both = false }: Disc): Gadget {
   // turned about its axis, which points to the front
   const lying = place(0, r, 0, 90, 0, 0);
   const half = thick / 2;
@@ -94,14 +94,14 @@ function disc({ r, hole, thick, rings, print, picture, rays, shine, round = fals
   const turned = (mat: Material, outline: readonly Point[], seg: number, more: SolidOptions = {}) => solid(mat, ring(outline, seg), lying, more);
   const glass: Point[] = [[hole, 0], [hub, 0], [hub, thick], [hole, thick]];
   const pieces: Piece[] = [
-    turned(clear, glass, HOLE, { weight: 0.6, line: ring(glass, 32) }),
+    turned(clear, glass, RIM, { weight: 0.6, line: ring(glass, 32) }),
     turned(both ? read[read.length - 1][1] : "disc-silver", rim(hub, true), RIM, { weight: 1.2, line: ring(whole, 48) }),
   ];
   let from = hub;
   for (const [i, [to, mat]] of read.entries()) {
     const last = i === read.length - 1;
     pieces.push(turned(mat, last ? rim(from, false) : [[from, 0], [to, 0], [to, half], [from, half]], RIM, only));
-    if (both && !last) pieces.push(sheet(mat, circle(to, RIM), front, { holes: [circle(from, RIM)], weight: 0.5, lift: 0.05 }));
+    if (both && !last) pieces.push({ ...sheet(mat, circle(to, RIM), front, { holes: [circle(from, RIM)], weight: to - from < 2 ? 0 : 0.5, lift: 0.05 }), line: sheet(mat, circle(to, 32), front, { holes: [circle(from, 32)], lift: 0.05 }).mesh });
     from = to;
   }
   // the raised ring that keeps a stack of them apart, on the clear plastic of the side that is read, with its groove on the front
@@ -123,7 +123,7 @@ function disc({ r, hole, thick, rings, print, picture, rays, shine, round = fals
     }
   }
   // the inks lie closer together than a paper label's: a disc is thin
-  const thin = (g: THREE.BufferGeometry) => g.clone().scale(1, 1, both ? 0.25 : 0.4).translate(0, 0, 0.06);
+  const thin = (g: THREE.BufferGeometry) => g.clone().scale(1, 1, both ? 0.2 : 0.4).translate(0, 0, both ? 0.03 : 0.06);
   const printed = (at: THREE.Matrix4, more: Partial<Solid> = {}) =>
     picture(print[1], (all) => ringed(all, ...print).map((piece) => ({ ...piece, mesh: thin(piece.mesh), line: piece.line && thin(piece.line), at, ...more })));
   const label = printed(front);

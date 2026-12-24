@@ -31,6 +31,10 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["gd-rom", "GD-ROM", "classics", [120, 1.2, 120], {}],
   ["gamecube-game-disc", "GameCube game disc", "classics", [80, 1.2, 80], {}],
   ["wii-u-optical-disc", "Wii U disc", "classics", [120, 1.2, 120], {}],
+  ["vinyl-lp", "LP record (12-inch)", "classics", [301.6, 1.9, 301.6], {}],
+  ["vinyl-single-7-inch", "Single record (7-inch)", "classics", [174.6, 1.9, 174.6], {}],
+  ["shellac-78-rpm", "78 rpm record (10-inch)", "classics", [250.8, 2, 250.8], {}],
+  ["record-adapter-45-rpm", "Record adapter (45 rpm)", "classics", [38, 1.9, 38], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

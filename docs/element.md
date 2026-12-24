@@ -66,6 +66,7 @@ A device with named places can be shown with objects in them. `with` is a list o
 | `mega-drive-genesis-model-1` | `cartridge` | `mega-drive-cartridge`, its label to the front |
 | `master-system-original` | `cartridge` | `master-system-cartridge`: the strip on its top end is read from the front |
 | `atari-2600-four-switch`, `atari-7800` | `cartridge` | `atari-2600-cartridge`: its picture faces the back, and the strip on its end is read from the front |
+| `vinyl-single-7-inch` | `adapter` | `record-adapter-45-rpm`, in the large hole of the record |
 
 A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.
 

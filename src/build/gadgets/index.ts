@@ -21,6 +21,7 @@ import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
+import { RECORDS } from "./records.ts";
 import { chromecast } from "./streaming.ts";
 
 export const GADGETS: Readonly<Record<string, Making>> = {
@@ -67,6 +68,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "atari-2600-cartridge": atari2600Cartridge,
   "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
   ...DISCS,
+  ...RECORDS,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
