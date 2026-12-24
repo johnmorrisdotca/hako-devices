@@ -8,7 +8,7 @@ import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { backSide, cap, keyboard, PITCH, rightSide, slope } from "./commodore-parts.ts";
 
-const W = 402;
+export const W = 402;
 const BACK = -102.5;
 const FRONT = 102.5;
 /** Where the lower tray meets the upper shell. */
@@ -56,7 +56,7 @@ const deck = slope(DECK);
 const down = (z: number) => (z - DECK.z) / Math.cos((DECK.fall * Math.PI) / 180);
 
 /** The middle groove, on the band. */
-const GROOVE = -71 - BACK;
+export const GROOVE = -71 - BACK;
 
 export const top = onFace("top", 0, deck);
 export const band = onFace("top", 0, slope(BAND));
@@ -96,10 +96,12 @@ export interface BreadbinLook {
   functions: Material;
   badge: Material;
   grooves: Piece[];
+  /** Where the lamp stands across the case, if not where the first machines have it. */
+  lamp?: number;
 }
 
 /** The case with its keys: the VIC-20 of 1980, the 64 of 1982, and the ones made again in their shape. */
-export const breadbin = ({ plastic, shade, keys, functions, badge, grooves }: BreadbinLook): Piece[] => [
+export const breadbin = ({ plastic, shade, keys, functions, badge, grooves, lamp = 154 }: BreadbinLook): Piece[] => [
   ...[-1, 1].flatMap((sx) => [-72, 67.7].map((z): Piece => ({ is: "turned", mat: "rubber", x: sx * 166, z, points: [[0, 0], [5.6, 0], [6.4, 6], [0, 6]], seg: 14, sides: 6, fine: true }))),
   { is: "side", mat: shade, points: [[BACK + 0.7, SEAM - 0.8], [FRONT - 0.7, SEAM - 0.8], [FRONT - 0.7, SEAM + 0.1], [BACK + 0.7, SEAM + 0.1]], w: W - 1.6 },
   { is: "side", mat: plastic, points: shell, w: W, edge: 5, round: 4, smooth: true, sharp: SEAM },
@@ -109,9 +111,9 @@ export const breadbin = ({ plastic, shade, keys, functions, badge, grooves }: Br
   ...(["left", "right"] as const).map((side) => onFace(side, side === "left" ? -W / 2 : W / 2).mark("dark", side === "left" ? -71 : 71, DECK.y - 5.6, 1.6, 4, { cols: 5, gap: 3.4, mat: shade, ribs: true })),
   ...grooves,
   // the lamp in the grooves at the right: a red dome
-  band.mark("shell", 146.5, GROOVE, 26, 10.4, { r: 5.2, mat: badge, over: 2 }),
-  { is: "turned", mat: "led-ruby", x: 154, z: BACK + GROOVE, points: [[0, DECK.y], [3, DECK.y], [2.8, DECK.y + 1.6], [1.7, DECK.y + 2.8], [0, DECK.y + 3.2]], seg: 20, sides: 6, fine: true },
-  band.round("light", 154, GROOVE, 6, { mat: "led-ruby", over: 3 }),
+  band.mark("shell", lamp - 7.5, GROOVE, 26, 10.4, { r: 5.2, mat: badge, over: 2 }),
+  { is: "turned", mat: "led-ruby", x: lamp, z: BACK + GROOVE, points: [[0, DECK.y], [3, DECK.y], [2.8, DECK.y + 1.6], [1.7, DECK.y + 2.8], [0, DECK.y + 3.2]], seg: 20, sides: 6, fine: true },
+  band.round("light", lamp, GROOVE, 6, { mat: "led-ruby", over: 3 }),
   // the line round the keys, and the wells they stand in
   top.mark("dark", 0, (down(-27.5) + down(85)) / 2, 387.4, down(85) - down(-27.5), { r: 5, line: 0.9, mat: shade }),
   well(LEFT - 1, LEFT + 16 * PITCH, -19.6, 19.2),

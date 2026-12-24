@@ -16,12 +16,14 @@ import { NINTENDO_64_CONTROLLER } from "./nintendo-64-controller.ts";
 import { PLAYSTATION_SCPH_1000 } from "./playstation-scph-1000.ts";
 import { SUPER_NINTENDO_SNS_001 } from "./super-nintendo-entertainment-system-sns-001.ts";
 import { THEA1200 } from "./thea1200.ts";
+import { THEC64 } from "./thec64.ts";
 
 export const SHAPED: Readonly<Record<string, DeskSpec>> = {
   "amiga-1200": AMIGA_1200,
   thea1200: THEA1200,
   "amiga-600": AMIGA_600,
   "commodore-64": COMMODORE_64,
+  thec64: THEC64,
   "commodore-64c": COMMODORE_64C,
   "commodore-128": COMMODORE_128,
   "commodore-sx-64": COMMODORE_SX_64,
