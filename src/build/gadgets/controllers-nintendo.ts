@@ -44,8 +44,8 @@ export function nesController(): Gadget {
     strip(4.4, 10.2, [1.2, 1.2]),
     strip(-3.2, 2.6, [1.2, 1.2]),
     strip(-22.9, -19.6, [1.2, 0.01]),
-    letter("button-red", "SELECT", 1.9, 0.42, top(-12.4, -0.3, 0.1), { step: 2.5 }),
-    letter("button-red", "START", 1.9, 0.42, top(4.8, -0.3, 0.1), { step: 2.6 }),
+    letter("button-scarlet", "SELECT", 1.9, 0.42, top(-12.4, -0.3, 0.1), { step: 2.5 }),
+    letter("button-scarlet", "START", 1.9, 0.42, top(4.8, -0.3, 0.1), { step: 2.6 }),
     // the cross
     pushed("console-silver", roundCross(24.6, 10.7, 1.3), 0.6, 0.25, top(px, py), { weight: 0.5 }, 1),
     ...dpad("bezel", 20.2, 6.9, 2.9, top(px, py, 0.6), { dimple: 2.3, dip: 1 }),
@@ -60,8 +60,8 @@ export function nesController(): Gadget {
     // the two round buttons and their letters
     ...[24.95, 41.05].flatMap((x, i) => [
       pushed("console-silver", roundRect(13.7, 13.7, 1.1, 3), 0.6, 0.25, top(x + 0.1, -10.95), { weight: 0.5 }, 1),
-      ...button(i ? "a" : "b", 1.6, "button-red", 5.35, 3.2, top(x, -11.1, 0.6), { dome: -0.4, edge: 0.6 }),
-      letter("button-red", i ? "A" : "B", 2.5, 0.62, top(i ? 46.6 : 30.7, -20.75, 0.12), { weight: 0.35 }),
+      ...button(i ? "a" : "b", 1.6, "button-scarlet", 5.35, 3.2, top(x, -11.1, 0.6), { dome: -0.4, edge: 0.6 }),
+      letter("button-scarlet", i ? "A" : "B", 2.5, 0.62, top(i ? 46.6 : 30.7, -20.75, 0.12), { weight: 0.35 }),
     ]),
     // behind: the ring the cord comes out of, and the notch over it
     stud("console-silver", 4.6, 0.3, 0.1, facing.back(-26.2, 9.4, -D / 2), { weight: 0.4 }, 24),
