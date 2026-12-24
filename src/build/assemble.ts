@@ -31,7 +31,7 @@ import { type Glb, toGlb } from "./glb.ts";
 import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
 import * as laptops from "./laptops.ts";
 import { MACHINES, machine } from "./machines.ts";
-import { type Gadget, gadgetMesh } from "./solid.ts";
+import { type Gadget, gadgetMesh, moving } from "./solid.ts";
 import * as macs from "./macs.ts";
 import * as nas from "./nas.ts";
 import { nucBody } from "./nuc.ts";
@@ -126,10 +126,10 @@ const deskArt = (plain: DeskSpec, live?: (state: DeviceState) => DeskSpec): Base
   };
   return { seen: plain.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
 };
-/** A device of solids, made as it is laid; shown without its wire, it leaves out what trails off it. */
+/** A device of solids, made as it is laid; shown without its wire, it leaves out what trails off it; built to move or with something pressed, its keys are parts of their own. */
 const gadgetArt = (make: (lay?: Lay) => Gadget): BaseArt => {
   const shown = ({ state, lay }: BaseContext): Gadget => {
-    const gadget = make(lay);
+    const gadget = state?.live || state?.pressed ? moving(make(lay), state.pressed) : make(lay);
     return state?.wire === "none" ? { ...gadget, pieces: gadget.pieces.filter((piece) => piece.is === "lit" || !piece.trails) } : gadget;
   };
   return { mesh: (m, ctx) => void gadgetMesh(m, shown(ctx)), draw: (d, _m, ctx) => void gadgetDrawing(d, shown(ctx)) };

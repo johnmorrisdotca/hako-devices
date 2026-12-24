@@ -6,12 +6,12 @@ import { descriptionOf, drawingStyleOf, keyNameOf, languageOf, spinOf, stateFrom
 import { bodyColourValue } from "./element/body.ts";
 import { adopt, CSS } from "./element/css.ts";
 import { HakoLineup } from "./element/lineup.ts";
-import { type MoveDetail, movesBetween, openWords } from "./element/moves.ts";
+import { type MoveDetail, movesBetween, openWords, pressedWords } from "./element/moves.ts";
 import { startTilt } from "./element/orientation.ts";
 import { applyReal, placeInline } from "./element/picture.ts";
 import type { DeviceViewer, Painter } from "./element/scene.ts";
 import { HTMLBase, media, whyNot } from "./element/support.ts";
-import { type DeviceState, isHeld, openOf } from "./moving.ts";
+import { type DeviceState, isHeld, openOf, pressingOf } from "./moving.ts";
 import { PARTS } from "./parts.ts";
 import { CROSSFADE_MS, REDUCED_FADE_MS, revealDelay } from "./crossfade.ts";
 import type { Description } from "./fit.ts";
@@ -37,7 +37,7 @@ export function setAssetBase(url: string): void {
 const defaultBase = () => assetBase ?? new URL("./assets/", import.meta.url).href;
 
 export class HakoDevice extends HTMLBase {
-  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "wire", "open"];
+  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "wire", "open", "pressed"];
 
   /** A machine built from parts, as a property: the same as the `build` attribute's JSON. */
   private descriptionValue: Description | null = null;
@@ -151,7 +151,7 @@ export class HakoDevice extends HTMLBase {
       return;
     }
     if (name === "style" && !styleName(after)) return;
-    if (name === "open" && this.parts && after !== null) {
+    if ((name === "open" || name === "pressed") && this.parts && after !== null) {
       // the 3D view moves its own part; the drawing under it is made again when it next shows
       const state = stateFrom(this);
       this.tell(keyNameOf(this), state);
@@ -342,11 +342,15 @@ export class HakoDevice extends HTMLBase {
         } else await made.load(`${base}${key}.glb`);
         if (generation !== this.generation) return;
         if (description && stateFrom(this)?.live) {
-          const { moveParts } = await import("./element/moving.ts");
+          const { moveParts, typing } = await import("./element/moving.ts");
           if (generation !== this.generation) return;
-          // a press on the lid opens it, or shuts it
-          this.parts = moveParts(made, reduced, (_kind, name) => this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)));
-          this.parts.set(stateFrom(this), true);
+          // a press on the lid opens it, or shuts it; a key is down while it is held, and a drawn keyboard's keys go down with the reader's own while it is in view
+          const press = (name: string, down: boolean) => this.setAttribute("pressed", pressedWords(stateFrom(this), name, down));
+          const parts = moveParts(made, reduced, (kind, name) => (kind === "open" ? this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)) : press(name, kind === "press")));
+          this.parts = parts;
+          parts.set(stateFrom(this), true);
+          const typed = pressingOf(key)?.typed;
+          if (typed) this.cleanups.push(typing(typed, (name, down) => this.parts === parts && parts.has(name) && (!down || this.viewer?.visible) && press(name, down)));
         }
         made.setFlipped(this.hasAttribute("flipped"));
         made.setBodyColour(bodyColourValue(this.getAttribute("body-colour")));

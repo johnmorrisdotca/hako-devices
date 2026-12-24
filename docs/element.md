@@ -77,6 +77,24 @@ A part that opens on the real device opens here, with its inside drawn. `open` s
 
 With `open` set, even to 0, the device is built in the page with its lid as a part of its own, so in the 3D view a press on the lid opens it and a second press shuts it. The lid moves for a little under half a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. The element changes its own `open` attribute when the reader presses, so a page can read it. What lies in a place under a shut lid is in the 3D model and is left out of the drawing. The direction the device is seen from is the same shut, half open and open, and the same as with nothing set: the view is framed once, on the device with its lid shut and fully open, so nothing turns or jumps while the lid moves.
 
+## What is pressed
+
+A key, a button or a direction pad goes down when it is pressed. `pressed` names the ones that are held down, with commas between them; the attribute alone, with no name, builds the device ready to be pressed.
+
+```html
+<hako-device key="macintosh-keyboard" pressed="shift, a"></hako-device>
+```
+
+| Device | Names | How far |
+| --- | --- | --- |
+| `macintosh-keyboard` | every key: a letter is its letter (`a`), a digit its digit (`1`), and the others are `backquote`, `minus`, `equal`, `backspace`, `tab`, `bracket-left`, `bracket-right`, `backslash`, `caps-lock`, `semicolon`, `quote`, `return`, `shift`, `comma`, `period`, `slash`, `shift-right`, `option`, `command`, `space`, `enter`, `option-right` | 3.5 mm (an estimate: nobody states it) |
+| `apple-usb-mouse` | `left`, its one button: the far end of its top | it tips down 1 mm at the far end (an estimate) |
+| `snes-controller` | `a`, `b`, `x`, `y`, `l`, `r`, `start`, `select`; `up`, `down`, `left`, `right` lean the cross towards that arm | 1 to 1.5 mm |
+
+With `pressed` set, even to nothing, the device is built in the page with its keys as parts that move. In the 3D view a key is down for as long as the reader holds it with the pointer, and the device does not turn under that press. A keyboard's keys also go down with the reader's own keys while it is in view (typing A presses A), though not while the reader writes in a field of the page. The element changes its own `pressed` attribute, so a page can read it. A key goes down in a twentieth of a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. All keys of one material are one mesh, and a key is a run of its triangles, so a keyboard is drawn in one call however many keys it has. In the drawing a pressed key is lower by its travel and its foot stays in the well. The direction the device is seen from and the box it is framed on are the same whatever is down.
+
+`hako-move` (below) says `press` and `release` with the key's name, and `detail.sound` is the kind of sound the device's keys make: `click-key`, `mouse-button` or `pad-button`.
+
 Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press` or `release`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
 
 Without the attribute nothing changes: the device is its shipped drawing and mesh, shut. In code: `buildDevice("playstation-scph-1000", { open: 1, with: { disc: "compact-disc" } })`, and `{ live: true }` for the shut device with its moving parts.

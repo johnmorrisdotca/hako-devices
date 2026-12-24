@@ -30,6 +30,8 @@ export interface CapRow {
   deep?: number;
   shape?: CapShape;
   mat?: Material;
+  /** What each key is called, left to right: the row can then be pressed key by key. */
+  names?: readonly string[];
 }
 
 export interface CapLayout {
@@ -41,6 +43,8 @@ export interface CapLayout {
   across: number;
   mat: Material;
   shape: CapShape;
+  /** How far a key goes down, in millimetres. */
+  travel?: number;
   rows: readonly CapRow[];
 }
 
@@ -95,11 +99,19 @@ export function capsOf(layout: CapLayout, row: CapRow): PlacedCap[] {
   return placed;
 }
 
-/** A keyboard's caps, one solid a row, on a face: +Z out of the keys, +Y towards the back row. */
+/** A keyboard's caps, one solid a row, on a face: +Z out of the keys, +Y towards the back row. A row with names can be had key by key (`split`), still written as one path. */
 export function caps(layout: CapLayout, at: THREE.Matrix4, more: SolidOptions = {}): Solid[] {
-  return layout.rows.map((row) => {
+  return layout.rows.map((row, i) => {
     const shape = row.shape ?? layout.shape;
-    const made = (plain: boolean) => mergeGeometries(capsOf(layout, row).map(({ x, y, w, d }) => capGeometry(w, d, shape, plain).translate(...([x, y, 0] as Vec3))));
-    return solid(row.mat ?? layout.mat, made(false), at, { line: made(true), weight: 0.7, tops: 0.4, crease: 180, ...more });
+    const each = (plain: boolean) => capsOf(layout, row).map(({ x, y, w, d }) => capGeometry(w, d, shape, plain).translate(...([x, y, 0] as Vec3)));
+    const options: SolidOptions = { weight: 0.7, tops: 0.4, crease: 180, ...more };
+    const { names } = row;
+    const split =
+      names &&
+      ((to: THREE.Matrix4) => {
+        const lines = each(true);
+        return each(false).map((mesh, k) => solid(row.mat ?? layout.mat, mesh, to, { ...options, line: lines[k], group: `caps-${i}`, press: { names: [names[k]], travel: layout.travel ?? 3 } }));
+      });
+    return solid(row.mat ?? layout.mat, mergeGeometries(each(false)), at, { ...options, line: mergeGeometries(each(true)), split });
   });
 }

@@ -1,8 +1,8 @@
 // The parts of a device that move in its 3D view: a lid turns about its hinge, a key goes down. Loaded only for a device that is doing something. A part is a node of its own in the file,
 // with what moves it written beside it (build/kit.ts, `extras`); it follows the state in a short movement inside the view's own frames, or at once for a reader who asks for less motion.
 // A press on a part is reported, and what the device does about it is the element's business.
-import { type Camera, type Object3D, Raycaster, Vector2, Vector3 } from "three";
-import { type DeviceState, openOf } from "../moving.ts";
+import { type BufferAttribute, type Camera, type Intersection, type Mesh, type Object3D, Raycaster, Vector2, Vector3 } from "three";
+import { type DeviceState, openOf, type Pressing } from "../moving.ts";
 
 interface Lid {
   node: Object3D;
@@ -15,6 +15,73 @@ interface Lid {
   goal: number;
 }
 
+/** A key, a button or a direction pad: some triangles of the one mesh all keys of a material share. Each of its names moves its corners by a shift of their own; a pad has four, one towards each arm. */
+interface Key {
+  names: readonly string[];
+  mesh: Mesh;
+  from: number;
+  to: number;
+  ids: number[];
+  rest: Float32Array;
+  shifts: Float32Array[];
+  arms: Vector3[];
+  about: Vector3;
+  now: number[];
+  goal: number[];
+}
+
+interface Written {
+  names: string[];
+  travel: number;
+  mat: string;
+  tris: number;
+  dir: [number, number, number];
+  lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true };
+  down?: string[];
+}
+
+/** The keys of a node as the file wrote them (build/solid.ts, `gadgetMesh`): in the node's own millimetres, which its scale turns into the mesh's packed numbers. */
+function keysOf(node: Object3D): Key[] {
+  const meshes = new Map<string, Mesh>();
+  node.traverse((each) => {
+    if ((each as Mesh).isMesh) meshes.set(((each as Mesh).material as { name: string }).name, each as Mesh);
+  });
+  const mm = node.scale.x * 1000;
+  const used = new Map<string, number>();
+  const keys: Key[] = [];
+  for (const part of node.userData.press as Written[]) {
+    const mesh = meshes.get(part.mat);
+    const from = used.get(part.mat) ?? 0;
+    used.set(part.mat, from + part.tris);
+    const index = mesh?.geometry.index;
+    if (!mesh || !index) continue;
+    const at = mesh.geometry.getAttribute("position");
+    const ids = [...new Set(Array.from({ length: part.tris * 3 }, (_, i) => index.getX(from * 3 + i)))];
+    const dir = new Vector3(...part.dir);
+    const about = new Vector3(...(part.lean?.at ?? [0, 0, 0]));
+    const arms = (part.lean?.arms ?? []).map((arm) => new Vector3(...arm));
+    const p = new Vector3();
+    const shifts = part.names.map((_, j) => {
+      const shift = new Float32Array(ids.length * 3);
+      ids.forEach((id, k) => {
+        p.fromBufferAttribute(at, id).multiplyScalar(mm);
+        const out = part.lean ? arms[j].dot(p.sub(about)) / part.lean.reach : 1;
+        // a shell that bends stays where it is on the near side of its line
+        const share = part.lean?.bends ? Math.max(0, out) : out;
+        dir.clone().multiplyScalar((-part.travel * share) / mm).toArray(shift, k * 3);
+      });
+      return shift;
+    });
+    const now = part.names.map((name) => (part.down?.includes(name) ? 1 : 0));
+    const rest = new Float32Array(ids.length * 3);
+    ids.forEach((id, k) => {
+      for (let c = 0; c < 3; c++) rest[k * 3 + c] = at.getComponent(id, c) - shifts.reduce((sum, shift, j) => sum + now[j] * shift[k * 3 + c], 0);
+    });
+    keys.push({ names: part.names, mesh, from, to: from + part.tris, ids, rest, shifts, arms, about: about.divideScalar(mm), now, goal: [...now] });
+  }
+  return keys;
+}
+
 /** The view, as far as its moving parts need it. */
 export interface Stage {
   readonly canvas: HTMLCanvasElement;
@@ -24,19 +91,37 @@ export interface Stage {
   wake(): void;
 }
 
-/** Seconds a lid takes from shut to open. */
+/** Seconds a lid takes from shut to open, and a key from up to down. */
 const LID_SECONDS = 0.45;
+const KEY_SECONDS = 0.05;
 
-/** Takes charge of the moving parts of the device a view has loaded. `pressed` hears of a press on a part: its kind and its name. */
-export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open", name: string) => void): { set(state: DeviceState | undefined, atOnce?: boolean): void; dispose(): void } {
+/** Takes charge of the moving parts of the device a view has loaded. `pressed` hears of a press on a part: its kind and its name. A lid is opened or shut by a press that ends where it began; a key is down for as long as it is held. */
+export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open" | "press" | "release", name: string) => void): { set(state: DeviceState | undefined, atOnce?: boolean): void; has(name: string): boolean; dispose(): void } {
   const lids: Lid[] = [];
+  const keys: Key[] = [];
   stage.device?.traverse((node) => {
     const open = node.userData.open as { name: string; axis: [number, number, number]; angle: number; at: number } | undefined;
     if (open) lids.push({ node, name: open.name, axis: new Vector3(...open.axis), angle: (open.angle * Math.PI) / 180, built: open.at, now: open.at, goal: open.at });
+    if (node.userData.press) keys.push(...keysOf(node));
   });
   const place = (lid: Lid) => lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (lid.now - lid.built));
+  const lower = (key: Key) => {
+    const at = key.mesh.geometry.getAttribute("position") as BufferAttribute;
+    key.ids.forEach((id, k) => {
+      const corner = [0, 1, 2].map((c) => key.rest[k * 3 + c] + key.shifts.reduce((sum, shift, j) => sum + key.now[j] * shift[k * 3 + c], 0));
+      at.setXYZ(id, corner[0], corner[1], corner[2]);
+    });
+    at.needsUpdate = true;
+  };
   stage.step = (dt) => {
     let moved = false;
+    for (const key of keys) {
+      if (key.now.every((now, j) => now === key.goal[j])) continue;
+      const by = dt / KEY_SECONDS;
+      key.now = key.now.map((now, j) => (Math.abs(key.goal[j] - now) <= by ? key.goal[j] : now + Math.sign(key.goal[j] - now) * by));
+      lower(key);
+      moved = true;
+    }
     for (const lid of lids) {
       if (lid.now === lid.goal) continue;
       const by = dt / LID_SECONDS;
@@ -49,25 +134,54 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   };
   // a press that does not turn the device: down and up at one spot, on a part that moves and is not hidden behind another
   let down: { x: number; y: number } | null = null;
-  const onDown = (event: PointerEvent) => {
-    down = { x: event.clientX, y: event.clientY };
-  };
-  const onUp = (event: PointerEvent) => {
-    const from = down;
-    down = null;
-    if (!from || !stage.device || Math.hypot(event.clientX - from.x, event.clientY - from.y) > 5) return;
+  let held: string | null = null;
+  const under = (event: PointerEvent): Intersection | undefined => {
+    if (!stage.device) return undefined;
     const box = stage.canvas.getBoundingClientRect();
     const ray = new Raycaster();
     ray.setFromCamera(new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), stage.camera);
-    for (let hit: Object3D | null = ray.intersectObject(stage.device, true)[0]?.object ?? null; hit; hit = hit.parent) {
+    return ray.intersectObject(stage.device, true)[0];
+  };
+  const lift = () => {
+    if (held !== null) pressed("release", held);
+    held = null;
+  };
+  // a key goes down under the pointer and the device does not turn with it: this hears of the press before the view does
+  const onDown = (event: PointerEvent) => {
+    down = { x: event.clientX, y: event.clientY };
+    const hit = keys.length ? under(event) : undefined;
+    const key = hit && keys.find((each) => each.mesh === hit.object && (hit.faceIndex ?? -1) >= each.from && (hit.faceIndex ?? -1) < each.to);
+    if (!hit || !key) return;
+    const spot = key.mesh.worldToLocal(hit.point.clone()).sub(key.about);
+    held = key.names[key.arms.length ? key.arms.reduce((best, arm, j) => (arm.dot(spot) > key.arms[best].dot(spot) ? j : best), 0) : 0];
+    down = null;
+    event.stopImmediatePropagation();
+    stage.canvas.setPointerCapture(event.pointerId);
+    pressed("press", held);
+  };
+  const onUp = (event: PointerEvent) => {
+    lift();
+    const from = down;
+    down = null;
+    if (!from || Math.hypot(event.clientX - from.x, event.clientY - from.y) > 5) return;
+    for (let hit: Object3D | null = under(event)?.object ?? null; hit; hit = hit.parent) {
       const lid = lids.find((each) => each.node === hit);
       if (lid) return pressed("open", lid.name);
     }
   };
-  stage.canvas.addEventListener("pointerdown", onDown);
+  stage.canvas.addEventListener("pointerdown", onDown, true);
   stage.canvas.addEventListener("pointerup", onUp);
+  stage.canvas.addEventListener("pointercancel", lift);
   return {
+    has: (name) => keys.some((key) => key.names.includes(name)),
     set(state, atOnce = false) {
+      for (const key of keys) {
+        key.goal = key.names.map((name) => (state?.pressed?.includes(name) ? 1 : 0));
+        if (reduced || atOnce) {
+          key.now = [...key.goal];
+          lower(key);
+        }
+      }
       for (const lid of lids) {
         lid.goal = openOf(state, lid.name);
         if (reduced || atOnce) {
@@ -79,8 +193,40 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     },
     dispose() {
       stage.step = null;
-      stage.canvas.removeEventListener("pointerdown", onDown);
+      stage.canvas.removeEventListener("pointerdown", onDown, true);
       stage.canvas.removeEventListener("pointerup", onUp);
+      stage.canvas.removeEventListener("pointercancel", lift);
     },
+  };
+}
+
+/** The name of the key of a drawn keyboard that one of the reader's own keys presses (`KeyboardEvent.code`). */
+export const keyName = (code: string, typed: Pressing["typed"] = {}): string => typed[code] ?? (/^(Key|Digit)(.)$/.exec(code)?.[2] ?? code.replace(/([a-z])([A-Z])/g, "$1-$2")).toLowerCase();
+
+/** The reader's own keyboard pressing a drawn one: `press` hears each key go down and come up, by its name. Nothing while they write in a field; a key still down when the page loses the keyboard comes up. Returns what stops it. */
+export function typing(typed: Pressing["typed"], press: (name: string, down: boolean) => void): () => void {
+  const held = new Set<string>();
+  const onBlur = () => {
+    for (const name of held) press(name, false);
+    held.clear();
+  };
+  const onKey = (event: KeyboardEvent) => {
+    const name = keyName(event.code, typed);
+    const down = event.type === "keydown";
+    const field = event.target instanceof HTMLElement && (event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName));
+    // while the command key is held a Mac does not say when another key comes up
+    if (!down && event.code.startsWith("Meta")) return onBlur();
+    if (down ? field || held.has(name) : !held.has(name)) return;
+    if (down) held.add(name);
+    else held.delete(name);
+    press(name, down);
+  };
+  window.addEventListener("keydown", onKey);
+  window.addEventListener("keyup", onKey);
+  window.addEventListener("blur", onBlur);
+  return () => {
+    window.removeEventListener("keydown", onKey);
+    window.removeEventListener("keyup", onKey);
+    window.removeEventListener("blur", onBlur);
   };
 }

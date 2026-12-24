@@ -17,6 +17,8 @@ export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "styl
   wire?: "full" | "none";
   /** How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name. */
   open?: string | number;
+  /** The keys and buttons that are down, by name: `shift, a`. */
+  pressed?: string;
   assets?: string;
   spin?: string | number;
   way?: "cw" | "ccw";

@@ -47,6 +47,8 @@ export class Box {
   seen?: "above";
   /** The room the parts that swing take, shut and fully open. The view is framed on both, and its side is decided on the shut device, so that nothing turns or jumps while a part moves. */
   readonly swung = { shut: new THREE.Box3(), open: new THREE.Box3() };
+  /** The room the parts that are pressed take while they are up: the view is framed on it too, so that a key going down moves nothing else. */
+  readonly rest = new THREE.Box3();
   /** What a device's drawing reads for the same numbers as its mesh. */
   lidFrame?: THREE.Matrix4;
   lidLength?: number;
@@ -105,6 +107,17 @@ export class Box {
     if (list) list.push(g);
     else bucket.set(material, [g]);
     return this;
+  }
+
+  /** Notes where a part that goes down when it is pressed stands when it is up: `shape` placed by `frame`. */
+  rests(shape: THREE.BufferGeometry, frame: THREE.Matrix4): this {
+    this.rest.union(new THREE.Box3().setFromBufferAttribute(shape.clone().applyMatrix4(this.frame.clone().multiply(frame)).getAttribute("position") as THREE.BufferAttribute));
+    return this;
+  }
+
+  /** A direction of the frame in force, as a node made in it has it. */
+  turned(direction: Vec3): Vec3 {
+    return new THREE.Vector3(...direction).applyMatrix4(new THREE.Matrix4().extractRotation(this.frame)).toArray();
   }
 
   /** Notes the room of a part that turns about a hinge (`at`, `axis`): `shapes` are the part as it is built, and `shut` and `open` the turns, in radians, that carry it from there to each end of its way. */
@@ -369,6 +382,7 @@ export function extent(model: Box): Extent {
   };
   const bounds = boundsOf(() => true);
   const core = model.nodes.has("trail") ? boundsOf((name) => !/^trail(-\d+)?$/.test(name)) : bounds;
+  if (!model.rest.isEmpty()) for (const box of [bounds, core]) box.union(model.rest);
   const centre = new THREE.Vector3((core.min.x + core.max.x) / 2, bounds.min.y, (core.min.z + core.max.z) / 2);
   const hasScreen = [...model.nodes.keys()].some((name) => name.startsWith("screen-"));
   const screen = hasScreen ? boundsOf((name) => name.startsWith("screen-")).getCenter(new THREE.Vector3()) : null;

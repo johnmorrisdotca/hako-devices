@@ -1,5 +1,5 @@
 // What a device's moving parts tell the page, and how the element's `open` attribute is written. Nothing here needs three.js: the element reads it before any 3D view is made.
-import { type DeviceState, openingsOf, openOf, placesOf, type SoundKind } from "../moving.ts";
+import { type DeviceState, openingsOf, openOf, placesOf, pressingOf, type SoundKind } from "../moving.ts";
 
 /** What `hako-move` says: a part of the device has started to move. */
 export interface MoveDetail {
@@ -22,10 +22,14 @@ export function movesBetween(key: string, before: DeviceState | undefined, after
     if (was !== is) moves.push({ kind: is ? "in" : "out", name, sound: place.sound ?? null });
   }
   const [was, is] = [before?.pressed ?? [], after?.pressed ?? []];
-  for (const name of is) if (!was.includes(name)) moves.push({ kind: "press", name, sound: null });
-  for (const name of was) if (!is.includes(name)) moves.push({ kind: "release", name, sound: null });
+  const sound = pressingOf(key)?.sound ?? null;
+  for (const name of is) if (!was.includes(name)) moves.push({ kind: "press", name, sound });
+  for (const name of was) if (!is.includes(name)) moves.push({ kind: "release", name, sound });
   return moves;
 }
+
+/** The `pressed` attribute with one more key down, or one come up. */
+export const pressedWords = (state: DeviceState | undefined, name: string, down: boolean): string => [...(state?.pressed ?? []).filter((each) => each !== name), ...(down ? [name] : [])].join(", ");
 
 /** The `open` attribute for a device with one part that opens, or with several by name. */
 export function openWords(key: string, state: DeviceState | undefined, name: string, value: number): string {

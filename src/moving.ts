@@ -133,6 +133,22 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
 /** The point of an object that goes into a place, or undefined for a thing that goes into nothing. */
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];
 
+/** What a device's keys and buttons are like when they are pressed. Each one's name and travel are beside its shape (build/solid.ts, `press`). */
+export interface Pressing {
+  sound: SoundKind;
+  /** A keyboard, which the reader's own keys press too: the names of its keys that are not the plain ones, by `KeyboardEvent.code`. A letter is its letter, a digit its digit, and any other key its code in small letters with hyphens ("caps-lock"). */
+  typed?: Readonly<Record<string, string>>;
+}
+
+const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
+  "apple-usb-mouse": { sound: "mouse-button" },
+  "snes-controller": { sound: "pad-button" },
+};
+
+/** How a device's keys and buttons are pressed, where that is written down. */
+export const pressingOf = (key: string): Pressing | undefined => PRESSINGS[key];
+
 /** The parts of a device that open, by name: none for most. */
 export const openingsOf = (key: string): Readonly<Record<string, Opening>> => OPENINGS[key] ?? {};
 

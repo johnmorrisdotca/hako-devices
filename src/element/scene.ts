@@ -87,7 +87,7 @@ export class DeviceViewer {
   private controls: OrbitControls;
   private clock = new Timer();
   private frame = 0;
-  private visible = false;
+  visible = false;
   private lastActive = performance.now();
   private lastDraw = 0;
   private needsDraw = true;

@@ -32,12 +32,24 @@ export interface Solid {
   press?: Press;
   /** A cord or its plug, trailing off the device: drawn, but the view is framed on what is left without it. */
   trails?: boolean;
+  /** The same solid as the keys it is made of, each on its own with its name, placed by `at`: taken in its place in a device built to move. */
+  split?: (at: THREE.Matrix4) => readonly Solid[];
+  /** In a device built to move, a part that is pressed: where it stands when it is up, where it is now (`at` is where the drawing has it), how it goes down, and which of its names are down as it is built. */
+  rest?: { at: THREE.Matrix4; to: THREE.Matrix4; going: Going; down: readonly string[] };
+}
+
+/** How a part goes down when it is pressed: along `dir`; one that leans goes down about `at` towards an arm, one for each of its names, by the whole travel `reach` out along it. In the device's millimetres. */
+export interface Going {
+  dir: Vec3;
+  lean?: { at: Vec3; arms: readonly Vec3[]; reach: number; bends?: true };
 }
 
 /** What goes down when it is pressed: its name and its travel in millimetres, back along its own +Z. Solids of one name move together. A direction pad has the names of its four arms and tilts towards one. */
 export interface Press {
   names: readonly string[];
   travel: number;
+  /** A shell that bends down from a line and does not go straight down: a point of that line and the way out from it, on its own face, and how far out the whole travel is reached. What is not out past the line stays. */
+  tips?: { at: Point; towards: Point; reach: number };
 }
 
 /** A field of small round holes or studs on a face: rows of points in the face's own plane, facing +Z before `at`. */
@@ -100,7 +112,7 @@ export const facing = {
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
 
-export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails">>;
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split">>;
 
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
 
@@ -371,11 +383,78 @@ export function grid(cols: number, rows: number, px: number, py: number, { stagg
 
 export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind = "desktop", pixels }: { radius?: number; kind?: ScreenKind; pixels?: readonly [number, number] } = {}): Lit => ({ is: "lit", w, h, radius, kind, pixels, at });
 
-/** One machine's mesh from its solids. */
+/** The arms of a direction pad, in the order of their names (`arms` in gadgets/controllers.ts): up, down, left, right, across and up its own face. */
+const ARMS: readonly Point[] = [[0, 1], [0, -1], [-1, 0], [1, 0]];
+
+/** The move that takes a part down by `by` for one of its names: straight down, or leaning towards that arm. */
+export function downBy(going: Going, by: number, index: number): THREE.Matrix4 {
+  const n = new THREE.Vector3(...going.dir);
+  if (!going.lean) return new THREE.Matrix4().makeTranslation(-n.x * by, -n.y * by, -n.z * by);
+  const a = new THREE.Vector3(...going.lean.arms[index]);
+  const k = by / going.lean.reach;
+  const c = a.dot(new THREE.Vector3(...going.lean.at));
+  // every point goes down by its share of the way out along the arm
+  return new THREE.Matrix4().set(1 - k * n.x * a.x, -k * n.x * a.y, -k * n.x * a.z, k * n.x * c, -k * n.y * a.x, 1 - k * n.y * a.y, -k * n.y * a.z, k * n.y * c, -k * n.z * a.x, -k * n.z * a.y, 1 - k * n.z * a.z, k * n.z * c, 0, 0, 0, 1);
+}
+
+/** A device built to move: a solid made of keys is its keys, each on its own, and what is pressed is down. A pad's marks lean with the pad they lie on, the first solid of their names. In the mesh a key goes down whole, into its
+ * well; the drawing has no well to hide its foot in, so there the key is lower by as much and its foot stays where it stands. */
+export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget {
+  const pieces = gadget.pieces.flatMap((piece): readonly Piece[] => (piece.is === "solid" && piece.split ? piece.split(piece.at) : [piece]));
+  return {
+    ...gadget,
+    pieces: pieces.map((piece) => {
+      if (piece.is !== "solid" || !piece.press) return piece;
+      const { names, travel, tips } = piece.press;
+      const pad = names.length > 1 ? ((pieces.find((each) => each.is === "solid" && each.press?.names.join() === names.join()) as Solid | undefined) ?? piece) : piece;
+      const frame = (x: number, y: number, z: number, w: 0 | 1) => new THREE.Vector4(x, y, z, w).applyMatrix4(pad.at).toArray().slice(0, 3) as Vec3;
+      const box = new THREE.Box3().setFromBufferAttribute((pad.line ?? pad.mesh).getAttribute("position") as THREE.BufferAttribute);
+      const going: Going = { dir: frame(0, 0, 1, 0) };
+      if (names.length > 1) going.lean = { at: frame(0, 0, 0, 1), arms: ARMS.map(([x, y]) => frame(x, y, 0, 0)), reach: Math.max(box.max.x, box.max.y) };
+      else if (tips) going.lean = { at: frame(tips.at[0], tips.at[1], 0, 1), arms: [frame(tips.towards[0], tips.towards[1], 0, 0)], reach: tips.reach, bends: true };
+      const down = names.filter((name) => pressed.includes(name));
+      if (tips) {
+        const bent = (shape: THREE.BufferGeometry) => {
+          const made = shape.clone();
+          const p = made.getAttribute("position");
+          for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - (travel * Math.max(0, (p.getX(i) - tips.at[0]) * tips.towards[0] + (p.getY(i) - tips.at[1]) * tips.towards[1])) / tips.reach);
+          return made;
+        };
+        return down.length ? { ...piece, mesh: bent(piece.mesh), line: piece.line && bent(piece.line), rest: { at: piece.at, to: piece.at, going, down } } : { ...piece, rest: { at: piece.at, to: piece.at, going, down } };
+      }
+      const [to, at] = [piece.at.clone(), piece.at.clone()];
+      for (const name of down) {
+        to.premultiply(downBy(going, travel, names.indexOf(name)));
+        if (going.lean) at.copy(to);
+        else at.multiply(new THREE.Matrix4().makeScale(1, 1, Math.max(0.12, 1 - travel / Math.max(box.max.z, 0.01))));
+      }
+      return { ...piece, at, rest: { at: piece.at, to, going, down } };
+    }),
+  };
+}
+
+/** One machine's mesh from its solids. In a device built to move, what is pressed is one node, `press`, and beside it is written which of its triangles are which key and how each goes down. */
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
   const trail = gadget.pieces.some((piece) => piece.is !== "lit" && piece.trails) ? m.node("trail", [0, 0, 0]) : "body";
+  const keys = gadget.pieces.filter((piece): piece is Solid => piece.is === "solid" && piece.rest !== undefined && piece.only !== "drawing" && !piece.trails);
+  const short = (v: Vec3) => m.turned(v).map((each) => Math.round(each * 1000) / 1000);
+  const written = keys.map(({ press, rest, mat, mesh }) => ({
+    names: press?.names,
+    travel: press?.travel,
+    mat,
+    tris: (mesh.index ?? mesh.getAttribute("position")).count / 3,
+    dir: short(rest?.going.dir ?? [0, 0, 1]),
+    ...(rest?.going.lean ? { lean: { at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short), reach: rest.going.lean.reach, ...(rest.going.lean.bends ? { bends: true } : {}) } } : {}),
+    ...(rest?.down.length ? { down: rest.down } : {}),
+  }));
+  const press = keys.length ? m.node("press", [0, 0, 0], { extras: { press: written } }) : "body";
   for (const piece of gadget.pieces) {
     if (piece.is !== "lit" && piece.only === "drawing") continue;
+    if (piece.is === "solid" && piece.rest && !piece.trails) {
+      m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], { node: press, frame: piece.rest.to });
+      m.rests(piece.mesh, piece.rest.at);
+      continue;
+    }
     if (piece.is !== "lit" && piece.trails) {
       const to = { node: trail, frame: piece.at };
       if (piece.is === "cable") {
