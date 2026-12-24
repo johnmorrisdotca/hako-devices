@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2590 machines. 999 distinct shapes still to build. 1264 entries are already built: the 467 devices in this package, plus the real models those meshes cover. 1588 entries have a sourced size; the other 1002 are `null` on purpose.**
+**2600 machines. 999 distinct shapes still to build. 1274 entries are already built: the 477 devices in this package, plus the real models those meshes cover. 1598 entries have a sourced size; the other 1002 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,11 +30,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **282** | **143** | **111** |
-|  | Nintendo | 127 | 43 | 44 |
-|  | Sony | 27 | 19 | 24 |
-|  | Sega | 26 | 17 | 10 |
-|  | Generic | 16 | 0 | 16 |
+| **2** | **Game consoles** | **292** | **143** | **121** |
+|  | Nintendo | 128 | 43 | 45 |
+|  | Sony | 30 | 19 | 27 |
+|  | Sega | 28 | 17 | 12 |
+|  | Generic | 20 | 0 | 20 |
 |  | Atari | 15 | 8 | 2 |
 |  | NEC | 13 | 9 | 1 |
 |  | Microsoft | 9 | 6 | 4 |
@@ -292,7 +292,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2590** | **999** | **1588** |
+|  | **Total** | **2600** | **999** | **1598** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -670,7 +670,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (282 machines, 143 shapes to build)
+### Phase 2: Game consoles (292 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -747,6 +747,10 @@ Vectrex (1982).
 **Generic Floppy disks** (4 machines, 0 shapes)
 
 8-inch floppy disk (1971) *built*, 5.25-inch floppy disk (1976) *built*, 3-inch Compact Floppy Disc (1982) *built*, 3.5-inch floppy disk (1982) *built*.
+
+**Generic Memory cards** (4 machines, 0 shapes)
+
+CompactFlash card (1994) *built*, SmartMedia card (1995) *built*, SD card (1999) *built*, microSD card (2004) *built*.
 
 **Generic Optical discs** (8 machines, 0 shapes)
 
@@ -848,6 +852,10 @@ Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance cartridge (2001) *bu
 
 GameCube game disc (2001) *built*, Nintendo GameCube (2001) *built*.
 
+**Nintendo Memory cards** (1 machines, 0 shapes)
+
+GameCube Memory Card (2001) *built*.
+
 **Nintendo NES and Famicom** (10 machines, 2 shapes)
 
 Famicom cartridge (1983) *built*, Famicom controller I (1983) *built*, Famicom controller II (1983) *built*, Family Computer (Famicom) (1983) *built*, NES cartridge (1985) *built*, NES controller (1985) *built*, Nintendo Entertainment System (NES-001) (1985) *built*, Famicom Disk System (1986), AV Famicom (HVC-101) (1993), NES-101 (top loader) (1993).
@@ -928,6 +936,10 @@ Mega Drive / Genesis (model 1) (1988) *built*, Mega Drive cartridge (1988) *buil
 
 Sega Mark III (1985), Master System (original) (1986) *built*, Master System cartridge (1986) *built*, Master System II (1990).
 
+**Sega Memory cards** (2 machines, 0 shapes)
+
+Dreamcast Visual Memory Unit (1998) *built*, Dreamcast Visual Memory Unit cap (1998) *built*.
+
 **Sega Pico** (1 machines, 1 shapes)
 
 Pico (1993).
@@ -947,6 +959,10 @@ Mega-CD / Sega CD (model 1) (1991), Mega-CD / Sega CD (model 2) (1993), Multi-Me
 **Sharp NES and Famicom** (3 machines, 3 shapes)
 
 Sharp Nintendo Television (C1 NES TV) (1983), Sharp Twin Famicom (1986), Sharp Famicom Titler (1989).
+
+**Sony Memory cards** (3 machines, 0 shapes)
+
+PlayStation Memory Card (1994) *built*, Memory Stick (1998) *built*, PlayStation 2 Memory Card (2000) *built*.
 
 **Sony PSP** (5 machines, 3 shapes)
 
