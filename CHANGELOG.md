@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Three machines drawn in a new way, where one description gives both the model and the drawings: the first Chromecast, the first Macintosh's keyboard and the round Apple USB Mouse. / 一つの記述からモデルと線画の両方を作る新しい方法で、三つの機器を描きました。初代 Chromecast、初代 Macintosh のキーボード、丸い Apple USB Mouse です。
+
 ### Changed
 
 - The demo says at the top what the page is, with a way home, and shows its credits above the footer; the embed page shows a small credit line. / デモの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。

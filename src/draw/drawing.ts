@@ -98,6 +98,17 @@ export class Drawing {
     }
   }
 
+  /** The frame in force, for a part that works out its own outline. */
+  placement(): THREE.Matrix4 {
+    return this.frame.clone();
+  }
+
+  /** Markup already in the picture's own pixels, at a layer. */
+  ink(svg: string, layer: number): this {
+    this.items.push({ layer, depth: 0, svg });
+    return this;
+  }
+
   private world(v: Vec3): THREE.Vector3 {
     return new THREE.Vector3(...v).applyMatrix4(this.frame);
   }

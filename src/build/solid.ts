@@ -1,0 +1,327 @@
+// Small machines described as a list of solids. The mesh adds each solid as it is, and the drawing (draw/solid.ts) is worked out from the same solids seen from the drawing's camera, so the two can
+// never disagree and no part is described twice. Millimetres: x across, y up from the desk, z towards the viewer. Plain geometry: no mark, no logo, no printed word.
+import * as THREE from "three";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { type Box, cyl, disc, type Material, rbox, torus, tube, type Vec3 } from "./kit.ts";
+import { litScreen, type ScreenKind } from "./screens.ts";
+
+export type Point = readonly [number, number];
+
+export interface Solid {
+  is: "solid";
+  mat: Material;
+  mesh: THREE.BufferGeometry;
+  /** A plainer geometry for the drawing: the same body with square edges where the mesh has fine rounded ones. */
+  line?: THREE.BufferGeometry;
+  at: THREE.Matrix4;
+  /** The drawing's outline: 1.6 to 2.4 is a body's own line, below that a detail's. 0 leaves the outline out. */
+  weight: number;
+  /** An edge sharper than this many degrees gets a line of its own in the drawing. */
+  crease: number;
+  /** Solids of one group are written as one path, which keeps a keyboard a small file. */
+  group?: string;
+  /** A finer line for the edges inside the outline. */
+  inner?: number;
+  /** A line round the faces that catch the light, in place of one along each edge: the top of a key. */
+  tops?: number;
+  /** In the mesh only, when it is too fine for a drawing, or in the drawing only. */
+  only?: "mesh" | "drawing";
+}
+
+/** A field of small round holes or studs on a face: rows of points in the face's own plane, facing +Z before `at`. */
+export interface Dots {
+  is: "dots";
+  mat: Material;
+  r: number;
+  rows: readonly (readonly Point[])[];
+  at: THREE.Matrix4;
+  seg: number;
+  only?: "mesh" | "drawing";
+}
+
+/** A lit face the viewer paints. */
+export interface Lit {
+  is: "lit";
+  w: number;
+  h: number;
+  radius: number;
+  kind: ScreenKind;
+  at: THREE.Matrix4;
+}
+
+export type Piece = Solid | Dots | Lit;
+
+export interface Gadget {
+  pieces: readonly Piece[];
+  /** Where the caller's own words can go: its first is the main one. */
+  prints?: readonly { id: string; at: Vec3; turn: Vec3; w: number; h: number }[];
+}
+
+const rad = (degrees: number) => (degrees * Math.PI) / 180;
+
+/** A place and a turn in degrees, X then Y then Z. */
+export const place = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0): THREE.Matrix4 =>
+  new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(rx), rad(ry), rad(rz), "XYZ")), new THREE.Vector3(1, 1, 1));
+
+/** The frame of a face: what is drawn facing +Z, its up along +Y, lies on that face at (x, y, z). On the top, up points away from the viewer; on the bottom, towards them. */
+export const facing = {
+  front: (x: number, y: number, z: number) => place(x, y, z),
+  back: (x: number, y: number, z: number) => place(x, y, z, 0, 180, 0),
+  right: (x: number, y: number, z: number) => place(x, y, z, 0, 90, 0),
+  left: (x: number, y: number, z: number) => place(x, y, z, 0, -90, 0),
+  top: (x: number, y: number, z: number) => place(x, y, z, -90, 0, 0),
+  bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
+};
+
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "only" | "line">>;
+
+export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
+
+/** Every piece placed again by `frame`, for a part that leans or turns as one. */
+export const moveAll = (frame: THREE.Matrix4, pieces: readonly Piece[]): Piece[] => pieces.map((piece) => ({ ...piece, at: frame.clone().multiply(piece.at) }));
+
+// ------------------------------------------------------------------------------------------------------------------- outlines
+
+/** A rounded rectangle about its middle, anticlockwise from its right side. `seg` straight pieces to a corner. */
+export function roundRect(w: number, h: number, r: number, seg = 5): Point[] {
+  const pts: Point[] = [];
+  const q = Math.min(r, w / 2, h / 2);
+  if (q <= 0) return [[w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2], [-w / 2, -h / 2]];
+  for (const [cx, cy, a0] of [
+    [w / 2 - q, h / 2 - q, 0],
+    [-w / 2 + q, h / 2 - q, 90],
+    [-w / 2 + q, -h / 2 + q, 180],
+    [w / 2 - q, -h / 2 + q, 270],
+  ])
+    for (let k = 0; k <= seg; k++) {
+      const a = rad(a0 + (90 * k) / seg);
+      pts.push([cx + q * Math.cos(a), cy + q * Math.sin(a)]);
+    }
+  return pts;
+}
+
+export const circle = (r: number, seg = 32, x = 0, y = 0): Point[] => Array.from({ length: seg }, (_, k) => [x + r * Math.cos((2 * Math.PI * k) / seg), y + r * Math.sin((2 * Math.PI * k) / seg)] as Point);
+
+/** An outline moved inwards by `by` (its corners mitred), for a chamfer: the same number of points, in the same order. Anticlockwise. */
+export function inset(points: readonly Point[], by: number | ((point: Point) => number)): Point[] {
+  const n = points.length;
+  return points.map((p, i) => {
+    const a = points[(i - 1 + n) % n];
+    const b = points[(i + 1) % n];
+    const unit = (x: number, y: number): Point => {
+      const l = Math.hypot(x, y) || 1;
+      return [x / l, y / l];
+    };
+    const [ux, uy] = unit(p[0] - a[0], p[1] - a[1]);
+    const [vx, vy] = unit(b[0] - p[0], b[1] - p[1]);
+    const [mx, my] = unit(-uy - vy, ux + vx);
+    const reach = Math.max(0.35, mx * -uy + my * ux);
+    const d = (typeof by === "number" ? by : by(p)) / reach;
+    return [p[0] + mx * d, p[1] + my * d];
+  });
+}
+
+/** Points of an outline as three.js reads one, with holes. */
+export function shapeOf(points: readonly Point[], holes: readonly (readonly Point[])[] = []): THREE.Shape {
+  const s = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
+  for (const hole of holes) s.holes.push(new THREE.Path(hole.map(([x, y]) => new THREE.Vector2(x, y))));
+  return s;
+}
+
+// ------------------------------------------------------------------------------------------------------------------- solids
+
+/** A solid skinned over outlines of the same number of 3D points, each closed, the ends capped. Smooth where it bends less than `smooth` degrees. `flat` ends are fans from their middle. */
+export function skin(sections: readonly (readonly Vec3[])[], smooth = 35, ends: readonly [boolean, boolean] = [true, true]): THREE.BufferGeometry {
+  const out: number[] = [];
+  const n = sections[0].length;
+  const tri = (a: Vec3, b: Vec3, c: Vec3) => {
+    // a section that closes to a point leaves triangles with no area
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    if (Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) > 1e-7) out.push(...a, ...b, ...c);
+  };
+  for (let s = 0; s + 1 < sections.length; s++)
+    for (let k = 0; k < n; k++) {
+      const [a, b, c, d] = [sections[s][k], sections[s][(k + 1) % n], sections[s + 1][(k + 1) % n], sections[s + 1][k]];
+      tri(a, b, c);
+      tri(a, c, d);
+    }
+  const cap = (points: readonly Vec3[], flip: boolean) => {
+    // the outline's own plane decides how it is cut into triangles, so a waisted end is right too
+    const [ax, ay] = planeAxes(points);
+    const flat = points.map((p) => new THREE.Vector2(p[0] * ax[0] + p[1] * ax[1] + p[2] * ax[2], p[0] * ay[0] + p[1] * ay[1] + p[2] * ay[2]));
+    const turned = THREE.ShapeUtils.isClockWise(flat);
+    for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(turned ? [...flat].reverse() : flat, [])) {
+      const at = (m: number) => points[turned ? n - 1 - m : m];
+      if (turned === flip) tri(at(i), at(j), at(k));
+      else tri(at(i), at(k), at(j));
+    }
+  };
+  if (ends[0]) cap(sections[0], true);
+  if (ends[1]) cap(sections[sections.length - 1], false);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
+  return toCreasedNormals(outward(g), rad(smooth));
+}
+
+/** Two directions across the plane of a closed outline. */
+function planeAxes(points: readonly Vec3[]): [Vec3, Vec3] {
+  const normal = new THREE.Vector3();
+  points.forEach((p, i) => {
+    const q = points[(i + 1) % points.length];
+    normal.x += (p[1] - q[1]) * (p[2] + q[2]);
+    normal.y += (p[2] - q[2]) * (p[0] + q[0]);
+    normal.z += (p[0] - q[0]) * (p[1] + q[1]);
+  });
+  normal.normalize();
+  const across = new THREE.Vector3(Math.abs(normal.x) > 0.9 ? 0 : 1, Math.abs(normal.x) > 0.9 ? 1 : 0, 0).cross(normal).normalize();
+  const up = normal.clone().cross(across);
+  return [across.toArray(), up.toArray()];
+}
+
+/** A closed solid turned right side out: its volume is above nothing. */
+function outward(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const p = g.getAttribute("position");
+  const [a, b, c] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+  let volume = 0;
+  for (let i = 0; i < p.count; i += 3) {
+    a.fromBufferAttribute(p, i);
+    b.fromBufferAttribute(p, i + 1);
+    c.fromBufferAttribute(p, i + 2);
+    volume += a.dot(b.clone().cross(c));
+  }
+  if (volume >= 0) return g;
+  for (let i = 0; i < p.count; i += 3) {
+    b.fromBufferAttribute(p, i + 1);
+    c.fromBufferAttribute(p, i + 2);
+    p.setXYZ(i + 1, c.x, c.y, c.z);
+    p.setXYZ(i + 2, b.x, b.y, b.z);
+  }
+  return g;
+}
+
+/** A plan seen from above ([across, away from the viewer]) lifted to a height. */
+export const atHeight = (points: readonly Point[], y: number): Vec3[] => points.map(([x, z]) => [x, y, -z] as Vec3);
+
+/** An outline [x, y] facing the viewer at a depth. */
+export const atDepth = (points: readonly Point[], z: number): Vec3[] => points.map(([x, y]) => [x, y, z] as Vec3);
+
+/** A side outline ([z, y]) at a place across the machine. */
+export const across = (points: readonly Point[], x: number): Vec3[] => points.map(([z, y]) => [x, y, z] as Vec3);
+
+/** An outline pushed out along +Z from 0 to `depth`, its two rims eased by `edge`: rounded in the mesh, square in the drawing. */
+export function pushed(mat: Material, points: readonly Point[], depth: number, edge: number, at: THREE.Matrix4 = place(), more: SolidOptions = {}, steps = 3): Solid {
+  const e = Math.min(edge, depth / 2 - 0.001);
+  const line = skin([atDepth(points, 0), atDepth(points, depth)]);
+  if (e <= 0) return solid(mat, line, at, { weight: 1.6, ...more });
+  const rims: Vec3[][] = [];
+  for (let k = 0; k <= steps; k++) {
+    const a = (Math.PI / 2) * (k / steps);
+    rims.push(atDepth(inset(points, e * (1 - Math.sin(a))), e * (1 - Math.cos(a))));
+  }
+  const far = [...rims].reverse().map((rim) => rim.map(([x, y, z]) => [x, y, depth - z] as Vec3));
+  return solid(mat, skin([...rims, ...far], 40), at, { weight: 1.6, line, ...more });
+}
+
+/** A plan outline standing on y = 0 of its frame, `height` tall. */
+export const stood = (mat: Material, plan: readonly Point[], height: number, edge: number, at: THREE.Matrix4 = place(), more: SolidOptions = {}, steps = 3): Solid =>
+  pushed(mat, plan, height, edge, at.clone().multiply(place(0, 0, 0, -90, 0, 0)), more, steps);
+
+/** A rounded box about its middle: w across, h up, d deep. */
+export const bar = (mat: Material, w: number, h: number, d: number, r: number, at: THREE.Matrix4 = place(), more: SolidOptions = {}, seg = 2): Solid =>
+  solid(mat, r > 0 ? rbox(w, h, d, r, seg) : new THREE.BoxGeometry(w, h, d), at, { line: new THREE.BoxGeometry(w, h, d), ...more });
+
+/** A flat shape on a face, a hair above it. */
+export function sheet(mat: Material, points: readonly Point[], at: THREE.Matrix4, more: SolidOptions & { holes?: readonly (readonly Point[])[]; lift?: number } = {}): Solid {
+  const { holes = [], lift = 0.06, ...rest } = more;
+  const g = new THREE.ShapeGeometry(shapeOf(points, holes));
+  g.deleteAttribute("uv");
+  g.translate(0, 0, lift);
+  return solid(mat, g, at, { weight: 0.7, ...rest });
+}
+
+/** A rounded w by h patch bent round an upright cylinder of radius `round`, standing `height` off it. Its frame's origin is on the cylinder's face, +Z outwards. */
+export function patch(mat: Material, w: number, h: number, r: number, round: number, height: number, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid {
+  const q = Math.min(r, w / 2 - 0.001, h / 2 - 0.001);
+  const xs: number[] = [];
+  for (let k = 0; k <= 4; k++) xs.push(-w / 2 + q * (1 - Math.cos((Math.PI / 2) * (k / 4))));
+  const flat = Math.max(2, Math.ceil((w - 2 * q) / (round * 0.12)));
+  for (let k = 1; k < flat; k++) xs.push(-w / 2 + q + ((w - 2 * q) * k) / flat);
+  xs.push(...xs.slice(0, 5).map((x) => -x).reverse());
+  const on = (x: number, y: number, out: number): Vec3 => [(round + out) * Math.sin(x / round), y, (round + out) * Math.cos(x / round) - round];
+  const half = (x: number) => h / 2 - q + Math.sqrt(Math.max(0, q * q - Math.max(0, Math.abs(x) - (w / 2 - q)) ** 2));
+  const out: number[] = [];
+  const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3) => out.push(...a, ...b, ...c, ...a, ...c, ...d);
+  for (let i = 0; i + 1 < xs.length; i++) {
+    const [x0, x1] = [xs[i], xs[i + 1]];
+    const [h0, h1] = [half(x0), half(x1)];
+    quad(on(x0, -h0, height), on(x1, -h1, height), on(x1, h1, height), on(x0, h0, height));
+    if (height > 0.12) {
+      quad(on(x0, h0, height), on(x1, h1, height), on(x1, h1, -0.1), on(x0, h0, -0.1));
+      quad(on(x1, -h1, height), on(x0, -h0, height), on(x0, -h0, -0.1), on(x1, -h1, -0.1));
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
+  return solid(mat, toCreasedNormals(g, rad(40)), at, { weight: 0.7, ...more });
+}
+
+/** A surface through a grid of points, each row as long as the others, seen from the side its rows turn anticlockwise about. */
+export function surface(rows: readonly (readonly Vec3[])[], smooth = 40): THREE.BufferGeometry {
+  const out: number[] = [];
+  const corner = (a: Vec3, b: Vec3, c: Vec3) => {
+    const [u, v] = [new THREE.Vector3(...b).sub(new THREE.Vector3(...a)), new THREE.Vector3(...c).sub(new THREE.Vector3(...a))];
+    if (u.cross(v).length() > 1e-7) out.push(...a, ...b, ...c);
+  };
+  for (let j = 0; j + 1 < rows.length; j++)
+    for (let i = 0; i + 1 < rows[j].length; i++) {
+      const [a, b, c, d] = [rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]];
+      corner(a, b, c);
+      corner(a, c, d);
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
+  return toCreasedNormals(g, rad(smooth));
+}
+
+/** An upright turned body from its profile of [radius, height], from the bottom up. */
+export function turned(mat: Material, profile: readonly Point[], at: THREE.Matrix4 = place(), more: SolidOptions = {}, seg = 40, drawn = 28): Solid {
+  const body = (count: number) => skin(profile.map(([r, y]) => circle(Math.max(r, 0.001), count).map(([x, z]) => [x, y, z] as Vec3)), 32);
+  return solid(mat, body(seg), at, { weight: 1.6, line: body(drawn), ...more });
+}
+
+/** A round ring lying flat, `r` to the middle of its wire. */
+export const torusRing = (r: number, thick: number, seg = 32): THREE.BufferGeometry => torus(r, thick, seg, 8).rotateX(Math.PI / 2);
+
+/** A round pin or button facing +Z from 0 to `height`, its rim eased by `edge`. */
+export const stud = (mat: Material, r: number, height: number, edge: number, at: THREE.Matrix4 = place(), more: SolidOptions = {}, seg = 28): Solid => pushed(mat, circle(r, seg), height, edge, at, { weight: 0.7, ...more }, 2);
+
+/** An upright rod about its middle. */
+export const rod = (mat: Material, r: number, length: number, at: THREE.Matrix4 = place(), more: SolidOptions = {}, seg = 12): Solid => solid(mat, cyl(r, length, seg), at, { line: cyl(r, length, 10), ...more });
+
+/** A wire through points, `r` thick. */
+export const wire = (mat: Material, points: readonly Vec3[], r: number, more: SolidOptions = {}, seg = points.length * 5, sides = 8): Solid =>
+  solid(mat, tube([...points] as Vec3[], r, seg, sides), place(), { line: tube([...points] as Vec3[], r, Math.min(seg, 24), 5), crease: 80, ...more });
+
+export const dots = (mat: Material, r: number, rows: Dots["rows"], at: THREE.Matrix4, more: { seg?: number; only?: "mesh" | "drawing" } = {}): Dots => ({ is: "dots", mat, r, rows, at, seg: 10, ...more });
+
+/** Rows of points over a w by h field, `keep` choosing among them. */
+export function grid(cols: number, rows: number, px: number, py: number, { stagger = false, keep = () => true }: { stagger?: boolean; keep?: (x: number, y: number) => boolean } = {}): Point[][] {
+  return Array.from({ length: rows }, (_, j) => Array.from({ length: cols }, (_, i) => [(i - (cols - 1) / 2) * px + (stagger && j % 2 ? px / 2 : 0), ((rows - 1) / 2 - j) * py] as Point).filter(([x, y]) => keep(x, y))).filter((row) => row.length > 0);
+}
+
+export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind = "desktop" as ScreenKind } = {}): Lit => ({ is: "lit", w, h, radius, kind, at });
+
+/** One machine's mesh from its solids. */
+export function gadgetMesh(m: Box, gadget: Gadget): Box {
+  for (const piece of gadget.pieces) {
+    if (piece.is !== "lit" && piece.only === "drawing") continue;
+    m.within(piece.at, () => {
+      if (piece.is === "solid") m.add(piece.mat, piece.mesh);
+      else if (piece.is === "lit") litScreen(m, [0, 0, 0], [0, 0, 0], piece.w, piece.h, { radius: piece.radius, kind: piece.kind });
+      else for (const row of piece.rows) for (const [x, y] of row) m.add(piece.mat, disc(piece.r, piece.seg), [x, y, 0.06]);
+    });
+  }
+  for (const print of gadget.prints ?? []) m.printFace(print.id, print.at, print.turn, print.w, print.h);
+  return m;
+}

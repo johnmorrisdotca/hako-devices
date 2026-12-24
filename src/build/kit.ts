@@ -105,6 +105,13 @@ export const MATERIALS = {
   "matte-plastic": { color: "#2a2c31", metal: 0, rough: 0.86 },
   /** A dark glass screen. */
   "screen-glass": { color: "#07080b", metal: 0, rough: 0.04 },
+  /** Milky plastic the inside shows through, and the same in sea green. */
+  frosted: { color: "#a3b6bc", metal: 0, rough: 0.34, alpha: 0.85 },
+  "frosted-teal": { color: "#04606e", metal: 0, rough: 0.2, alpha: 0.92 },
+  /** The key caps of the early Macs, greyer and darker than their cases. */
+  "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
+  /** The warm beige of their first cases. */
+  "case-beige": { color: "#a6966b", metal: 0, rough: 0.62 },
 } as const satisfies Record<string, MaterialSpec>;
 
 export type Material = keyof typeof MATERIALS;

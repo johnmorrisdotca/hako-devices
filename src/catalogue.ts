@@ -2,6 +2,7 @@
 // their owners, and this project is not affiliated with any of them. Pure data.
 import { DESK_ROWS } from "./desk-rows.ts";
 import { type BaseInfo, checkWith, type Description, type FitReport } from "./fit.ts";
+import { GADGET_ROWS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import type { Size } from "./parts.ts";
 import { RENAMED_IDS } from "./renamed.ts";
@@ -288,6 +289,8 @@ export const DEVICES: readonly Device[] = [
   whole("apple-vision-pro", "Apple Vision Pro", "classics", null, []),
 
   ...DESK_ROWS.map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
+
+  ...GADGET_ROWS.map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
 
   whole("unknown", "A computer", "other", null, ports({ "usb-a": 2, power: 1 })),
 
