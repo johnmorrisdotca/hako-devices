@@ -59,6 +59,7 @@
   "commodore-sx-64-keyboard": [{"revision":1,"version":"next","hash":"2504b67c6e4cb715"}],
   "commodore-vic-20": [{"revision":1,"version":"next","hash":"caa733a372fdec97"}],
   "compact-disc": [{"revision":1,"version":"next","hash":"ba9952faf4cb0b09"}],
+  "compact-floppy-3-inch": [{"revision":1,"version":"next","hash":"59fb31d9b1e40a14"}],
   "curta-type-i": [{"revision":1,"version":"0.16.0","hash":"ec39324e64eac171"}],
   "curve-8300": [{"revision":1,"version":"0.20.1","hash":"f5c440a62778c162"}],
   "curve-8520": [{"revision":1,"version":"0.20.1","hash":"e6e88feac2bae555"}],
@@ -69,7 +70,11 @@
   "famicom-cartridge": [{"revision":1,"version":"next","hash":"b589c6ea65c90524"}],
   "famicom-controller-1": [{"revision":1,"version":"next","hash":"2966c0adffc69411"}],
   "famicom-controller-2": [{"revision":1,"version":"next","hash":"2d6e56867a91ac87"}],
+  "famicom-disk-card": [{"revision":1,"version":"next","hash":"be80d4a5c70400c6"}],
   "family-computer-famicom": [{"revision":1,"version":"0.16.0","hash":"ee40436dce8b853e"},{"revision":2,"version":"1.11.0","hash":"88b6379b26ab6d6c"},{"revision":3,"version":"next","hash":"41ed5a8ff53e3273"}],
+  "floppy-disk-3-5-inch": [{"revision":1,"version":"next","hash":"c824cf2abae42b78"}],
+  "floppy-disk-5-25-inch": [{"revision":1,"version":"next","hash":"e34b71f90b754ece"}],
+  "floppy-disk-8-inch": [{"revision":1,"version":"next","hash":"b012402b1295cab0"}],
   "game-boy-advance-agb-001": [{"revision":1,"version":"0.1.0","hash":"db9919ac59134923"}],
   "game-boy-advance-cartridge": [{"revision":1,"version":"next","hash":"303b0433359cd388"}],
   "game-boy-cartridge": [{"revision":1,"version":"next","hash":"2e5d779a03ca4ef8"}],
@@ -486,5 +491,6 @@
   "xbox-one": [{"revision":1,"version":"0.16.0","hash":"65d885efeb9bd1ed"},{"revision":2,"version":"1.11.0","hash":"c60ec59613ba6b45"}],
   "xbox-series-s": [{"revision":1,"version":"0.16.0","hash":"980bd1249fbc4886"},{"revision":2,"version":"1.11.0","hash":"d0ac659df511f548"}],
   "xbox-series-x": [{"revision":1,"version":"0.1.0","hash":"985afbe4d39006aa"},{"revision":2,"version":"1.11.0","hash":"aea2e21f599bf6d1"}],
+  "zip-disk": [{"revision":1,"version":"next","hash":"b5d982cfc7ffd393"}],
   "zx-spectrum-16k-48k": [{"revision":1,"version":"0.1.0","hash":"723e44756aa97804"}]
 }
