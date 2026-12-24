@@ -21,6 +21,7 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "plastic-beige": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-tan": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-stone": { top: "#3a3933", front: "#2f2e29", side: "#24231f" },
+  cream: { top: "#3b3a33", front: "#302f29", side: "#24241f" },
   putty: { top: "#33322c", front: "#292823", side: "#1f1f1b" },
   "plastic-platinum": { top: "#383a38", front: "#2d2f2e", side: "#222424" },
   "plastic-light-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
@@ -88,7 +89,7 @@ function markPoints(mark: Mark, x: number, y: number, lift: number): Vec3[] {
 function drawMark(d: Drawing, mark: Mark, layer: number) {
   const { n } = faceAxes(mark.face);
   if (mark.kind === "light") {
-    d.light(facePoint(mark.face, mark.at, mark.x, mark.y, 0.2), mark.mat === "led-red" ? "#ff6b6b" : mark.mat === "led-green" ? "#3ee07a" : "#f4f7ff", Math.max(1, mark.w / 2), layer + 0.2, n);
+    d.light(facePoint(mark.face, mark.at, mark.x, mark.y, 0.2), mark.mat === "led-red" || mark.mat === "led-ruby" ? "#ff6b6b" : mark.mat === "led-green" ? "#3ee07a" : "#f4f7ff", Math.max(1, mark.w / 2), layer + 0.2, n);
     return;
   }
   if (mark.kind === "louvre" || mark.kind === "perf") {
@@ -105,7 +106,7 @@ function drawMark(d: Drawing, mark: Mark, layer: number) {
   }
   const cols = mark.cols ?? 1;
   const rows = mark.rows ?? 1;
-  if (!mark.round && rows === 1 && cols > 10 && mark.h > mark.w * 2) {
+  if (!mark.round && rows === 1 && (mark.ribs || cols > 10) && mark.h > mark.w * 2) {
     // ribs: one thin line each
     const pitch = mark.w + (mark.gap ?? 0);
     const lines: [Vec3, Vec3][] = [];

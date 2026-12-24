@@ -49,6 +49,8 @@ export interface Mark {
   mat?: Material;
   /** A round mark's sides, when a field of them must stay small. */
   seg?: number;
+  /** Drawn as one thin line for each of its columns, which costs a drawing far fewer bytes than a shape each. */
+  ribs?: boolean;
   /** Sits over other marks on its face. */
   over?: number;
   /** Only its outline, this wide: a groove or a step round a panel. */
