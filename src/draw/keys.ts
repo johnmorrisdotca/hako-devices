@@ -12,6 +12,7 @@ const CAP_LOOK: Readonly<Record<string, readonly [string, string]>> = {
   "key-ash": ["#24241f", "#4c4b47"],
   "key-caramel": ["#33220f", "#7a5430"],
   "key-chalk": ["#3d3c37", "#8f8b80"],
+  "key-ivory": ["#3f3d35", "#918b79"],
   "key-dove": ["#2a2a28", "#5c5a57"],
   "key-pebble": ["#26241f", "#4f4b42"],
   "key-camel": ["#2b261c", "#6b5a3d"],

@@ -44,6 +44,7 @@ export const PLAY_MATERIALS = {
   "umber-rib": { color: "#1e1d1c", metal: 0, rough: 0.75 },
   "umber-shade": { color: "#070706", metal: 0, rough: 0.85 },
   "key-chalk": { color: "#a8a294", metal: 0, rough: 0.6 },
+  "key-ivory": { color: "#a59c82", metal: 0, rough: 0.6 },
   "key-dove": { color: "#6f6d69", metal: 0, rough: 0.65 },
   "line-blue": { color: "#1478a8", metal: 0, rough: 0.5 },
   "tube-glass": { color: "#56605a", metal: 0, rough: 0.45 },

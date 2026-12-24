@@ -1,5 +1,6 @@
 // The machines whose form is their own: a wedge, a hump, a keyboard of real keys. Each is described as data, by its catalogue key, and drawn by the pieces of build/desk.ts.
 import type { DeskSpec } from "../desk.ts";
+import { AMIGA_1200 } from "./amiga-1200.ts";
 import { COMMODORE_64 } from "./commodore-64.ts";
 import { COMMODORE_64C } from "./commodore-64c.ts";
 import { COMMODORE_64_ULTIMATE } from "./commodore-64-ultimate.ts";
@@ -15,6 +16,7 @@ import { PLAYSTATION_SCPH_1000 } from "./playstation-scph-1000.ts";
 import { SUPER_NINTENDO_SNS_001 } from "./super-nintendo-entertainment-system-sns-001.ts";
 
 export const SHAPED: Readonly<Record<string, DeskSpec>> = {
+  "amiga-1200": AMIGA_1200,
   "commodore-64": COMMODORE_64,
   "commodore-64c": COMMODORE_64C,
   "commodore-128": COMMODORE_128,
