@@ -9,8 +9,25 @@ import { RENAMED_IDS } from "./renamed.ts";
 import { SLAB_ROWS } from "./slab-rows.ts";
 import { DRAWN_TAG_IDS } from "./wishlist.data.ts";
 
+/**
+ * The id of a family of built devices.
+ * @example
+ * ```ts
+ * import { deviceByKey, type FamilyId } from "@johnmorrisdotca/hako-devices";
+ * const family: FamilyId | undefined = deviceByKey("pi4")?.family;
+ * console.log(family); // pi-boards
+ * ```
+ */
 export type FamilyId = "pi-boards" | "pi-dressed" | "desktops" | "next" | "classic-macs" | "laptops" | "tablets-phones" | "pcs" | "nas" | "classics" | "other" | "clients";
 
+/**
+ * The families of built devices, with their titles.
+ * @example
+ * ```ts
+ * import { FAMILIES } from "@johnmorrisdotca/hako-devices";
+ * console.log(FAMILIES[0].title); // Single-board computers
+ * ```
+ */
 export const FAMILIES: readonly { id: FamilyId; title: string }[] = [
   { id: "pi-boards", title: "Single-board computers" },
   { id: "pi-dressed", title: "Boards with hats and cases" },
@@ -26,6 +43,15 @@ export const FAMILIES: readonly { id: FamilyId; title: string }[] = [
   { id: "clients", title: "Things that connect" },
 ];
 
+/**
+ * A kind of port or socket.
+ * @example
+ * ```ts
+ * import type { PortKind } from "@johnmorrisdotca/hako-devices";
+ * const kind: PortKind = "usb-c";
+ * console.log(kind); // usb-c
+ * ```
+ */
 export type PortKind =
   | "usb-a"
   | "usb-c"
@@ -47,11 +73,29 @@ export type PortKind =
   | "lightning"
   | "dock-30";
 
+/**
+ * How many ports of one kind a device has.
+ * @example
+ * ```ts
+ * import { deviceByKey, type Port } from "@johnmorrisdotca/hako-devices";
+ * const port: Port | undefined = deviceByKey("pi4")?.ports[0];
+ * console.log(port?.kind, port?.count); // usb-a 4
+ * ```
+ */
 export interface Port {
   kind: PortKind;
   count: number;
 }
 
+/**
+ * A built device: its name, family, size in millimetres, ports and the parts it is assembled from.
+ * @example
+ * ```ts
+ * import { deviceByKey, type Device } from "@johnmorrisdotca/hako-devices";
+ * const pi: Device | undefined = deviceByKey("pi4");
+ * console.log(pi?.name, pi?.size?.join("x")); // Raspberry Pi 4 85x56x17
+ * ```
+ */
 export interface Device {
   key: string;
   name: string;
@@ -74,6 +118,14 @@ const ZERO = ports({ "hdmi-mini": 1, "usb-micro": 2, "sd-card": 1 });
 const device = (key: string, name: string, family: FamilyId, size: Size | null, portList: readonly Port[], parts: Description): Device => ({ key, name, family, size, ports: portList, parts, status: "built", tagIds: DRAWN_TAG_IDS[key] ?? [] });
 const whole = (key: string, name: string, family: FamilyId, size: Size | null, portList: readonly Port[]): Device => device(key, name, family, size, portList, { base: key });
 
+/**
+ * Every device that has a mesh of its own.
+ * @example
+ * ```ts
+ * import { DEVICES } from "@johnmorrisdotca/hako-devices";
+ * console.log(DEVICES.some((device) => device.key === "pi4")); // true
+ * ```
+ */
 export const DEVICES: readonly Device[] = [
   device("pi-zero-bare", "Raspberry Pi Zero 2 W", "pi-boards", [65, 30, 5], ZERO, { board: "pi-zero-2w" }),
   device("pi-zero-w", "Raspberry Pi Zero W", "pi-boards", [65, 30, 5], ZERO, { board: "pi-zero-w" }),
@@ -305,7 +357,14 @@ export const DEVICES: readonly Device[] = [
   whole("client-browser", "Browser", "clients", null, []),
 ];
 
-/** The same machine in its other colours: a page can offer them as a choice. Each key is a device of its own. */
+/**
+ * The same machine in its other colours: a page can offer them as a choice. Each key is a device of its own.
+ * @example
+ * ```ts
+ * import { FINISHES } from "@johnmorrisdotca/hako-devices";
+ * console.log(FINISHES["macbook-pro-14"].map((one) => one.finish).join()); // Black,Silver
+ * ```
+ */
 export const FINISHES: Readonly<Record<string, readonly { key: string; finish: string }[]>> = {
   "macbook-air-13": [
     { key: "macbook-air-13", finish: "Midnight" },
@@ -324,7 +383,17 @@ export const FINISHES: Readonly<Record<string, readonly { key: string; finish: s
 const BY_KEY = new Map(DEVICES.map((entry) => [entry.key, entry]));
 for (const [old, now] of Object.entries(RENAMED_IDS)) BY_KEY.set(old, BY_KEY.get(now)!);
 
-/** A built device by its key. */
+/**
+ * A built device by its key.
+ * @param key A built device's key, or the old key of a renamed one.
+ * @returns The device, or `undefined`. A covered or a planned machine is not found here: see `meshOf`.
+ * @example
+ * ```ts
+ * import { deviceByKey } from "@johnmorrisdotca/hako-devices";
+ * console.log(deviceByKey("mac-studio")?.key); // mac-studio
+ * console.log(deviceByKey("apple-tv-hd")); // undefined
+ * ```
+ */
 export const deviceByKey = (key: string): Device | undefined => BY_KEY.get(key);
 
 const SLAB_WIDTHS: Record<string, number> = {
@@ -351,7 +420,17 @@ const SLAB_WIDTHS: Record<string, number> = {
 for (const [key, , [across]] of SLAB_ROWS) SLAB_WIDTHS[key] = across;
 const BAYS: Readonly<Record<string, number>> = { "nas-1bay": 1, "nas-2bay": 2, "nas-4bay": 4, "nas-5bay": 5, "nas-rack": 4 };
 
-/** What the fit check needs to know of a whole device. */
+/**
+ * What the fit check needs to know of a whole device.
+ * @param key A device's key.
+ * @returns Its size, drive bays and width for a stand, or `undefined` when the key is not a whole device that can be a `base`.
+ * @example
+ * ```ts
+ * import { baseInfo } from "@johnmorrisdotca/hako-devices";
+ * console.log(baseInfo("nas-4bay")?.bays?.count); // 4
+ * console.log(baseInfo("pi4")); // undefined
+ * ```
+ */
 export function baseInfo(key: string): BaseInfo | undefined {
   const entry = BY_KEY.get(key);
   if (!entry || entry.parts.base === undefined) return undefined;
@@ -362,10 +441,26 @@ export function baseInfo(key: string): BaseInfo | undefined {
   };
 }
 
-/** Does this machine go together? Pure: a form can ask on every change. */
+/**
+ * Does this machine go together? Pure: a form can ask on every change.
+ * @param description The machine to check.
+ * @returns The report: `ok`, each issue, the stacking header, the turn and the size.
+ * @example
+ * ```ts
+ * import { check } from "@johnmorrisdotca/hako-devices";
+ * console.log(check({ board: "pi3b", hat: "poe-plus" }).issues[0].code); // no-poe-pins
+ * ```
+ */
 export const check = (description: Description): FitReport => checkWith(description, baseInfo);
 
-/** Real machines people have put together, ready to use or start from. */
+/**
+ * Real machines people have put together, ready to use or start from.
+ * @example
+ * ```ts
+ * import { check, PRESETS } from "@johnmorrisdotca/hako-devices";
+ * console.log(PRESETS.every((preset) => check(preset.description).ok)); // true
+ * ```
+ */
 export const PRESETS: readonly { id: string; name: string; description: Description }[] = [
   { id: "pi4-armor-pitft", name: 'Pi 4 in a finned case with a 2.8" touch screen', description: { board: "pi4", case: "armor", hat: "pitft-28" } },
   { id: "pi3-oled", name: "Pi 3 B with an OLED bonnet", description: { board: "pi3b", hat: "oled-bonnet" } },
