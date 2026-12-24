@@ -36,9 +36,14 @@ export const GADGET_PLACES: Readonly<Record<string, Readonly<Record<string, (typ
     "controller-1": { at: [-45, 20, 93], into: [0, 0, -1], up: [0, 1, 0] },
     "controller-2": { at: [45, 20, 93], into: [0, 0, -1], up: [0, 1, 0] },
   },
+  "amiga-cd32": {
+    "controller-1": { at: [-147.2, 14.6, -66], into: [1, 0, 0], up: [0, 1, 0] },
+    "controller-2": { at: [-147.2, 14.6, -34], into: [1, 0, 0], up: [0, 1, 0] },
+  },
 };
 
 /** The lids and doors that open: the group of solids that moves (its name), a point on the hinge, the hinge's direction and how far it turns, in degrees. */
 export const GADGET_LIDS: Readonly<Record<string, Readonly<Record<string, { at: readonly [number, number, number]; axis: readonly [number, number, number]; turn: number }>>>> = {
   "atari-5200-four-port": { lid: { at: [0, 88, -148], axis: [1, 0, 0], turn: -82 } },
+  "amiga-cd32": { lid: { at: [0, 57, -104], axis: [1, 0, 0], turn: -72 } },
 };

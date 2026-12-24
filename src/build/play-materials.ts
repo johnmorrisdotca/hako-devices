@@ -20,6 +20,8 @@ export const PLAY_MATERIALS = {
   "console-cinder": { color: "#1c1c1e", metal: 0, rough: 0.88 },
   "console-rib": { color: "#29292b", metal: 0, rough: 0.85 },
   "console-slab": { color: "#1e1e20", metal: 0, rough: 0.85 },
+  "console-iron": { color: "#303233", metal: 0, rough: 0.85 },
+  "console-iron-deep": { color: "#222425", metal: 0, rough: 0.85 },
   "atari-black": { color: "#181717", metal: 0, rough: 0.9 },
   "atari-smooth": { color: "#121212", metal: 0, rough: 0.85 },
   "atari-grain": { color: "#0f0f10", metal: 0, rough: 0.9 },

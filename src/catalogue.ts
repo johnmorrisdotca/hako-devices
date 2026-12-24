@@ -271,6 +271,7 @@ export const DEVICES: readonly Device[] = [
   whole("atari-2600-four-switch", "Atari 2600 (four-switch)", "classics", [346, 232, 89], []),
   whole("atari-5200-four-port", "Atari 5200 (four-port)", "classics", [381, 345, 106], []),
   whole("atari-7800", "Atari 7800", "classics", [298, 211, 84], []),
+  whole("amiga-cd32", "Amiga CD32", "classics", [311, 212, 81], []),
   whole("atari-lynx", "Atari Lynx", "classics", [273, 38, 108], []),
   whole("atari-jaguar", "Atari Jaguar", "classics", [241.3, 254, 57.2], []),
   whole("intellivision", "Intellivision", "classics", [406, 229, 76], []),
