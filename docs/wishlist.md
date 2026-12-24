@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2611 machines. 999 distinct shapes still to build. 1285 entries are already built: the 488 devices in this package, plus the real models those meshes cover. 1609 entries have a sourced size; the other 1002 are `null` on purpose.**
+**2614 machines. 999 distinct shapes still to build. 1288 entries are already built: the 491 devices in this package, plus the real models those meshes cover. 1612 entries have a sourced size; the other 1002 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,10 +30,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **303** | **143** | **132** |
+| **2** | **Game consoles** | **306** | **143** | **135** |
 |  | Nintendo | 128 | 43 | 45 |
-|  | Generic | 31 | 0 | 31 |
-|  | Sony | 30 | 19 | 27 |
+|  | Generic | 32 | 0 | 32 |
+|  | Sony | 32 | 19 | 29 |
 |  | Sega | 28 | 17 | 12 |
 |  | Atari | 15 | 8 | 2 |
 |  | NEC | 13 | 9 | 1 |
@@ -292,7 +292,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2611** | **999** | **1609** |
+|  | **Total** | **2614** | **999** | **1612** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -670,7 +670,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (303 machines, 143 shapes to build)
+### Phase 2: Game consoles (306 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -764,9 +764,9 @@ LaserDisc (1978) *built*, Compact disc (CD) (1982) *built*, Mini CD (8 cm) (1988
 
 Software key for the parallel port (1990) *built*, USB memory card reader (2004) *built*, USB Wi-Fi adapter (2005) *built*, USB Bluetooth adapter (2008) *built*, USB receiver for a wireless mouse (2009) *built*, USB Ethernet adapter (2014) *built*, USB-C to HDMI adapter (2015) *built*, USB-C hub (2016) *built*.
 
-**Generic USB sticks** (3 machines, 0 shapes)
+**Generic USB sticks** (4 machines, 0 shapes)
 
-USB flash drive (2000) *built*, USB flash drive cap (2000) *built*, USB stick with a swivel cover (2005) *built*.
+USB flash drive (2000) *built*, USB flash drive cap (2000) *built*, USB stick with a swivel cover (2005) *built*, USB stick with a sliding plug (2006) *built*.
 
 **Goldstar 3DO** (1 machines, 1 shapes)
 
@@ -967,6 +967,10 @@ Mega-CD / Sega CD (model 1) (1991), Mega-CD / Sega CD (model 2) (1993), Multi-Me
 **Sharp NES and Famicom** (3 machines, 3 shapes)
 
 Sharp Nintendo Television (C1 NES TV) (1983), Sharp Twin Famicom (1986), Sharp Famicom Titler (1989).
+
+**Sony Discs** (2 machines, 0 shapes)
+
+MiniDisc (1992) *built*, Universal Media Disc (UMD) (2004) *built*.
 
 **Sony Memory cards** (3 machines, 0 shapes)
 
