@@ -423,7 +423,7 @@
   "playstation-3-original": [{"revision":1,"version":"0.16.0","hash":"9d8ce315d722bcb2"}],
   "playstation-4-original": [{"revision":1,"version":"0.1.0","hash":"90793157aaf8b269"},{"revision":2,"version":"1.11.0","hash":"d079edc47fe5e7c9"}],
   "playstation-5": [{"revision":1,"version":"0.1.0","hash":"041dd40d504f0bea"}],
-  "playstation-controller": [{"revision":1,"version":"next","hash":"acc213b1b40ac3ed"}],
+  "playstation-controller": [{"revision":1,"version":"next","hash":"7983e3459af5f71e"}],
   "playstation-scph-1000": [{"revision":1,"version":"0.16.0","hash":"1ad61250c3deec83"},{"revision":2,"version":"next","hash":"1570c5bee2756ae7"}],
   "playstation-vita-pch-1000": [{"revision":1,"version":"0.16.0","hash":"82f382f199f77ae9"}],
   "power-mac-g4-agp-graphics": [{"revision":1,"version":"0.4.0","hash":"d8ff57015ef52992"}],

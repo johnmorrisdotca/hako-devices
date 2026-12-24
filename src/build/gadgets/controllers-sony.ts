@@ -44,7 +44,7 @@ const grip = (side: 1 | -1, lobe: number, r: number, [splay, tip, nose, thick, l
   const from = Math.min(sideEnd, topEnd, underEnd);
   const steps = Math.ceil((from - r) / 6);
   const cuts = [
-    ...(fine ? [-0.988, -0.94, -0.82, -0.6, -0.3, 0, 0.3, 0.52, 0.7, 0.85, 0.95, 1] : [-0.98, -0.8, -0.5, -0.2, 0.24, 1]).map((k) => k * r),
+    ...(fine ? [-0.988, -0.94, -0.82, -0.6, -0.3, 0, 0.3, 0.52, 0.7, 0.85, 0.95, 1] : [-0.98, -0.8, -0.5, -0.2, 0.24, 0.6, 0.88, 1]).map((k) => k * r),
     ...Array.from({ length: steps }, (_, i) => r + ((from - r) * (i + 1)) / steps),
     ...(fine ? [12, 24, 36, 48, 60, 72, 82, 88] : [15, 30, 45, 60, 75, 87]).map((a) => from + (tip - from) * Math.sin((a * Math.PI) / 180)),
   ];
@@ -98,9 +98,12 @@ export function playstationController(lay?: Lay): Gadget {
   const cuts = [23, 54, 16, 13.5, -34.4, 0.4, -31, 18];
   const housing = (w: number, by: number, z: number, seg = 4) => atDepth(inset(roundRect(w, 36.5, 7, seg), by), z).map(([x, y, at]): Vec3 => [x, y - 19.75, at]);
   const start = filleted([[-4.3, 2.65, 0.8], [-4.3, -2.65, 0.8], [4.3, 0, 0.8]], 3);
+  // in the drawing the middle part ends just inside the lobes and the grips, so that it is painted over them where it stands before them and not where it is buried
+  const hollow: Point[] = [[26.9, 18.25], ...[12.15, 5, -2.25, -11, -18.25].map((z): Point => [LOBE - Math.sqrt((R - 0.8) ** 2 - (z + 2.25) ** 2), z])];
+  const between = [...hollow, ...hollow.map(([x, z]): Point => [-x, z]).reverse()];
   const pad: Piece[] = [
     // the middle part, with the collar and the sleeve its cord leaves through
-    bar(body, 2 * LOBE - 10, 25.5, 36.5, 4, place(0, MID - 12.75, 2.25), { weight: 1.5 }, 3),
+    bar(body, 2 * LOBE - 10, 25.5, 36.5, 4, place(0, MID - 12.75, 2.25), { weight: 1.5, line: skin([-12.75, 12.75].map((y) => between.map(([x, z]): Vec3 => [x, y, z]))) }, 3),
     seam([[-LOBE + 14, 0], [LOBE - 14, 0]], 0.4, facing.back(0, MID - 12.5, -16), { mat: "stone-shade", weight: 0, only: "mesh" }),
     stud(body, 4.6, 1.2, 0.3, facing.back(0, MID - 12.5, -16), { weight: 0.3 }, 20),
     stud("rubber", 2.9, 5, 0.6, facing.back(0, MID - 12.5, -17), { weight: 0.3 }, 14),
