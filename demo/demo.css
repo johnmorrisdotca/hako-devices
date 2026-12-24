@@ -189,7 +189,7 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
   body > .unreviewed { grid-area: 2 / 1; place-self: center end; margin: 0; padding: 0 0.75rem; }
   body > main { grid-row: 3; }
   body > kazoku-page-credits { grid-row: 4; padding: 0 0.75rem; font-size: 0.8rem; --kazoku-control-height: 1.75rem; }
-  body > footer { grid-row: 5; max-height: 3.25rem; margin-top: 0; overflow: auto; }
+  body > footer { grid-row: 5; max-height: 3.25rem; margin-top: 0; padding-inline: 0.75rem; overflow: auto; }
   main { min-height: 0; }
   .view { height: 100%; min-height: 0; }
   .view-gallery { grid-template-columns: minmax(31rem, 37fr) minmax(0, 40fr) minmax(16rem, 19fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "browser stage side" "browser embed side"; }
