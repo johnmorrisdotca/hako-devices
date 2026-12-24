@@ -97,6 +97,8 @@ export interface Place extends Join {
   depth?: number;
   /** On the device's back: the drawing, which looks at its front, paints what is in the place first, and the device over it. */
   behind?: boolean;
+  /** The cord of what is in the place runs under or behind the device: the drawing paints that cord first, and the device over it. */
+  tucked?: boolean;
   /** The part that covers the place while it is shut: what is in the place is then out of sight. */
   under?: string;
   sound?: SoundKind;

@@ -219,6 +219,36 @@ export function layWire(run: WireRun): Laid {
   return { points: bowed(run, reach), coil: null };
 }
 
+/** A cord wound in curls like a telephone's: how far across a curl is on the outside, about how far it is from one curl to the next along the cord as it lies, and how long the straight piece at each end is. */
+export interface Curls {
+  across: number;
+  pitch: number;
+  ends: number;
+}
+
+/** The middle line of a wound cord `thick` through, whose run is `points`: straight at each end and between them `per` points to a curl, every curl resting on the run, so that it never sinks into the table. With `per` at 2 it is
+ * the flat zigzag a drawing shows. The cord's length in the data is that of its run, as it lies wound. */
+export function curled(points: readonly Vec3[], curls: Curls, thick: number, per = 6): Vec3[] {
+  const at = points.map((p) => new THREE.Vector3(...p));
+  const far = at.map((_, i) => wireLength(points.slice(0, i + 1)));
+  const total = far[far.length - 1];
+  const turns = Math.max(1, Math.round((total - 2 * curls.ends) / curls.pitch));
+  const radius = (curls.across - thick) / 2;
+  const upright = new THREE.Vector3(0, 1, 0);
+  let i = 0;
+  const wound = Array.from({ length: turns * per + 1 }, (_, k): Vec3 => {
+    const s = curls.ends + ((total - 2 * curls.ends) * k) / (turns * per);
+    while (i + 2 < at.length && far[i + 1] < s) i++;
+    const along = at[i + 1].clone().sub(at[i]).normalize();
+    const side = along.clone().cross(upright);
+    if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+    const angle = (2 * Math.PI * k) / per - Math.PI / 2;
+    const [out, up] = per < 3 ? [k === 0 || k === turns * per ? 0 : radius * (k % 2 ? 1 : -1), 0] : [radius * Math.cos(angle), radius * (1 + Math.sin(angle))];
+    return at[i].clone().addScaledVector(along, s - far[i]).addScaledVector(side.normalize(), out).addScaledVector(upright, up).toArray();
+  });
+  return [...points.filter((_, k) => far[k] < curls.ends - 1e-6), ...wound, ...points.filter((_, k) => far[k] > total - curls.ends + 1e-6)];
+}
+
 /** A round wire through points, `sides` flat faces round it and nothing more between two points: the mesh of a cord. */
 export function wireGeometry(points: readonly Vec3[], r: number, sides = 5): THREE.BufferGeometry {
   const at = points.map((p) => new THREE.Vector3(...p));

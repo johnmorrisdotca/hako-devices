@@ -298,7 +298,7 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   model.within(place, () => art.mesh(model, ctx));
   model.seen = art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
-  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, under: guest.under, behind: guest.behind, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: stateOf({ wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour }) } }));
+  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, under: guest.under, behind: guest.behind, tucked: guest.tucked, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: stateOf({ wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour }) } }));
   for (const guest of guests) {
     const before = new Set(model.nodes.keys());
     const prints = model.prints.length;
@@ -311,7 +311,11 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
     paint: (d) => {
       d.within(place, () => art.draw(d, model, ctx));
       // what lies under a shut lid is in the mesh, and not in the drawing; under an open one it is painted before the lid, which may reach over it
-      for (const [i, guest] of guests.entries()) if (!guest.covered) d.over(guest.behind ? -1000 * (i + 1) : guest.under ? COVER / 2 + i : 1000 * (i + 1), () => d.within(guest.frame, () => guest.art.draw(d, model, guest.ctx)));
+      for (const [i, guest] of guests.entries()) {
+        d.cordsAt = guest.tucked ? -2000 * (i + 1) : null;
+        if (!guest.covered) d.over(guest.behind ? -1000 * (i + 1) : guest.under ? COVER / 2 + i : 1000 * (i + 1), () => d.within(guest.frame, () => guest.art.draw(d, model, guest.ctx)));
+      }
+      d.cordsAt = null;
     },
   };
 }

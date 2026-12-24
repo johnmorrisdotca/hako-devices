@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { layWire, type WireRun, wireGeometry, wireLength } from "../src/build/wire.ts";
+import { curled, layWire, type WireRun, wireGeometry, wireLength } from "../src/build/wire.ts";
 import { deviceByKey } from "../src/index.ts";
 import { WIRES } from "../src/moving.ts";
 
@@ -104,4 +104,21 @@ test("a controller with grips is looked at from above, with its wire and without
   // a device that does not say so keeps a file with nothing about it
   const plain = buildDevice("playstation-scph-1000").glb().bytes;
   assert.ok(!new TextDecoder().decode(plain.subarray(20, 20 + new DataView(plain.buffer, plain.byteOffset).getUint32(12, true))).includes("extras"));
+});
+
+test("a wound cord curls round its run, straight at each end, and never sinks into the table; a drawing's zigzag has two points to a curl", () => {
+  const { points } = layWire(run(760, { thick: 4.2 }));
+  const curls = { across: 13, pitch: 11, ends: 45 };
+  const wound = curled(points, curls, 4.2);
+  assert.deepEqual(wound[0], points[0]);
+  assert.deepEqual(wound[wound.length - 1], points[points.length - 1]);
+  assert.ok(wound.every(([, y]) => y >= 2.1 - 1e-9));
+  // 61 curls of six points between the two straight ends, each point no further from the run than a curl is across
+  const turns = Math.round((760 - 90) / 11);
+  assert.ok(wound.length > turns * 6 && wound.length < turns * 6 + points.length);
+  for (const at of wound) assert.ok(Math.min(...points.map((p) => wireLength([p, at]))) < 13 + 12, `${at}`);
+  assert.ok(wireLength(wound) > 2 * 760);
+  const flat = curled(points, curls, 4.2, 2);
+  assert.ok(flat.length > turns * 2 && flat.length < turns * 2 + points.length);
+  assert.deepEqual(curled(points, curls, 4.2), wound);
 });

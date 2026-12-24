@@ -119,6 +119,9 @@ export class Drawing {
     }
   }
 
+  /** The layer every cord is drawn at while it is set, whatever else is in force: under the device, for the cord of an object that runs under it. */
+  cordsAt: number | null = null;
+
   /** Everything `draw` adds lies `by` layers over what it would: an object put into a device is drawn over the device. */
   over<T>(by: number, draw: () => T): T {
     const before = this.lift;
@@ -399,7 +402,7 @@ export class Drawing {
     let hash = 0;
     for (let i = 0; i < d.length; i++) hash = (Math.imul(hash, 31) + d.charCodeAt(i)) >>> 0;
     const id = `w${(hash % 46656).toString(36)}`;
-    this.push(layer, points[0], `<path id="${id}" d="${d}"/><use href="#${id}" stroke="${LINE}" stroke-width="${n(px + 1)}"/><use href="#${id}" stroke="${dark}" stroke-width="${n(px)}"/><use href="#${id}" stroke="${LINE}" stroke-width=".5"/>`);
+    this.push(this.cordsAt === null ? layer : this.cordsAt - this.lift, points[0], `<path id="${id}" d="${d}"/><use href="#${id}" stroke="${LINE}" stroke-width="${n(px + 1)}"/><use href="#${id}" stroke="${dark}" stroke-width="${n(px)}"/><use href="#${id}" stroke="${LINE}" stroke-width=".5"/>`);
     return this;
   }
 
