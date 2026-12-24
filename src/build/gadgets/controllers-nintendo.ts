@@ -1,6 +1,7 @@
 // The controllers of the Japanese and American consoles of the eighties and the early nineties. Faces are traced from photographs taken straight from above, heights measured from slanted ones.
-import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, trailing } from "../solid.ts";
-import { arms, button, cord, dpad, letter, roundCross } from "./controllers.ts";
+import type { Material, Vec3 } from "../kit.ts";
+import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, trailing, turned } from "../solid.ts";
+import { arms, button, cord, dpad, facingOut, letter, roundCross } from "./controllers.ts";
 import { seam } from "./parts.ts";
 
 /** The plug of the first American console, its shoulder at z = 0, its nose towards +Z: seven round sockets in a nose with two cut corners, a ribbed grip and a neck. */
@@ -73,3 +74,121 @@ export function nesController(): Gadget {
   ];
   return { pieces, prints: [{ id: "front", at: [35, H + 0.2, -7.8], turn: [-90, 0, 0], w: 36, h: 7 }] };
 }
+
+/** The plug of the second console, its shoulder at z = 0, its flat nose towards +Z: seven sockets in a row, three at the round end and four at the square one. */
+const superPlug = (at: ReturnType<typeof place>): Piece[] => {
+  const [w, h] = [35.4, 10.2];
+  const nose: Point[] = [[w / 2, -h / 2], [w / 2, h / 2], ...Array.from({ length: 9 }, (_, k): Point => [-w / 2 + h / 2 - (h / 2) * Math.sin((Math.PI * k) / 8), (h / 2) * Math.cos((Math.PI * k) / 8)])];
+  const pins = [-13.4, -9.2, -5, 1.8, 6, 10.2, 14.4];
+  const plan = (y: number, by: number) => atHeight(inset([...roundRect(43, 24, 4.4, 4).map(([x, z]): Point => [x, z + 12])].map(([x, z]): Point => (z < 5 ? [Math.sign(x) * (z < 0.01 ? 21 : 21.5), Math.max(0, z)] : [x, z])), by), y);
+  return moveAll(at, [
+    turned("plug-grey", [[5.6, 0], [6.2, 0.4], [6.2, 2.4], [5.7, 2.8], [5.7, 5], [6.2, 5.4], [7.2, 9.4]], place(0, 0, -33, 90, 0, 0), { weight: 0.6 }, 24, 16),
+    // the grip, seen from its nose: lying on its broad side
+    solid("plug-grey", skin([plan(-7.8, 1), plan(-7, 0), plan(7, 0), plan(7.8, 1)], 45), place(0, 0, -24, 0, 180, 0).multiply(place(0, 0, 0, 0, 180, 0)).multiply(place(0, 0, 24)), { weight: 0.9, line: skin([plan(-7.8, 0), plan(7.8, 0)]) }),
+    pushed("plug-grey", roundRect(22, 2.4, 1.2, 4), 0.8, 0.4, facing.top(0, 7.8, -18.4), { weight: 0.4 }, 1),
+    seam([...roundRect(24, 6.4, 3.2, 5), [12, 0]], 0.3, facing.top(0, 7.8, -7.4), { weight: 0.2 }),
+    ...[-14, 14].map((x) => sheet("hole", roundRect(2.4, 2.4, 0, 1), facing.top(x, 7.8, -13), { weight: 0.2 })),
+    pushed("plug-grey", nose, 12, 0.4, place(), { weight: 0.8 }, 1),
+    sheet("hole", inset(nose, 1.1), place(0, 0, 12), { weight: 0 }),
+    bar("plug-grey", 1, h - 1.6, 0.6, 0, place(-1.6, 0, 12), { weight: 0 }),
+    ...pins.map((x) => stud("plug-grey", 1.7, 0.5, 0.15, place(x, 0, 12), { weight: 0, group: "pins" }, 14)),
+    dots("hole", 0.85, [pins.map((x): Point => [x, 0])], place(0, 0, 12.55), { seg: 10 }),
+  ]);
+};
+
+/** The colours the two pads of one body come in: the disc under the four round buttons, the buttons themselves, their letters and the small words. */
+interface PadColours {
+  disc: Material;
+  buttons: Readonly<Record<"a" | "b" | "x" | "y", Material>>;
+  /** Two of the American buttons are hollowed; all four Japanese ones are domed. */
+  hollow: readonly string[];
+  letters: Material;
+  words: Material;
+}
+
+/** The outline seen from above: two discs of 61.4 mm, a straight edge behind and a waist in front, joined by hollow curves. */
+function dogbone(seg = 22): Point[] {
+  const [r, half, waist, f] = [30.7, 41.35, 23.65, 9];
+  const dx = Math.sqrt((r + f) ** 2 - (waist + f) ** 2);
+  const join = Math.atan2(waist + f, dx);
+  const arc = (cx: number, cy: number, by: number, from: number, to: number, n: number) => Array.from({ length: n + 1 }, (_, k): Point => [cx + by * Math.cos(from + ((to - from) * k) / n), cy + by * Math.sin(from + ((to - from) * k) / n)]);
+  return [
+    ...arc(half, 0, r, join - Math.PI, Math.PI / 2, seg),
+    ...arc(-half, 0, r, Math.PI / 2, 2 * Math.PI - join, seg),
+    ...arc(-half + dx, -waist - f, f, Math.PI - join, Math.PI / 2, 4).slice(1),
+    ...arc(half - dx, -waist - f, f, Math.PI / 2, join, 4).slice(0, -1),
+  ];
+}
+
+/** The pad of 1990 and 1991, one body in two sets of colours: 144 by 61.4 mm, 15 mm thick, the cross at the left, four round buttons on a disc at the right and two long buttons on its back edge. */
+function superPad(colours: PadColours): Gadget {
+  const [H, PART] = [15, 5.6];
+  const body: Material = "pad-grey";
+  const plan = dogbone();
+  const coarse = dogbone(19);
+  const ring = ([y, by]: readonly number[]) => atHeight(inset(plan, by), y);
+  const drawn = (...rings: readonly (readonly number[])[]) => skin(rings.map(([y, by]) => atHeight(inset(coarse, by), y)), 60);
+  const top = (x: number, y: number, out = 0) => facing.top(x, H + out, -y);
+  const under = (x: number, z: number) => facing.bottom(x, 0, z);
+  const lozenge = (long: number, r: number, by = 0) => roundRect(long + 2 * r - 2 * by, 2 * r - 2 * by, r - by, 7);
+  const tilt = (x: number, y: number, a: number, out = 0) => top(x, y, out).multiply(place(0, 0, 0, 0, 0, a));
+  const label = roundRect(40.8, 17.4, 0.8, 2);
+  // a long button round the back edge, over the seam: its own piece of the outline, standing 1.3 mm off it
+  const shoulder = (side: 1 | -1): Piece => {
+    const path = (k: number, out: number): Point => {
+      const straight = 16;
+      const round = 30.7 * 0.5;
+      const s = (straight + round) * k;
+      return s < straight ? [side * (25.3 + s), 30.7 + out] : [side * (41.35 + (30.7 + out) * Math.sin((s - straight) / 30.7)), (30.7 + out) * Math.cos((s - straight) / 30.7)];
+    };
+    const cut = (k: number, high: number, out: number): Vec3[] =>
+      [[-1, -high], [out * 0.5, -high], [out, -high + 0.8], [out, high - 0.8], [out * 0.5, high], [-1, high]].map(([o, y]) => {
+        const [x, away] = path(k, o);
+        return [x, 7.3 + y, -away];
+      });
+    const cuts = [[0, 1.6, 0.4], [0.02, 3, 1], [0.05, 3.7, 1.3], [0.2, 4, 1.4], [0.4, 4, 1.4], [0.55, 4, 1.4], [0.7, 4, 1.3], [0.85, 4, 1.2], [0.95, 3.7, 1], [0.98, 3, 0.8], [1, 1.6, 0.3]].map(([k, high, out]) => cut(k, high, out));
+    return { ...facingOut(solid(body, skin(cuts, 50), place(), { weight: 0.6, line: skin([cuts[1], cuts[4], cuts[6], cuts[9]]) }), facing.back(side * 41, 7.3, -30.7)), press: { names: [side > 0 ? "r" : "l"], travel: 1 } };
+  };
+  const spots = { y: [27.5, 0], x: [41.3, 10.5], b: [41.3, -10.8], a: [55.1, 0] } as const;
+  const names = { y: [19.1, -6.1], x: [50.4, 17.4], b: [32.9, -17], a: [64, 6.3] } as const;
+  const pieces: Piece[] = [
+    ...trailing([...superPlug(place(0, 8, -76, 0, 180, 0)), cord("rubber", [[-0.5, 6.8, -28], [-0.4, 6.8, -34], [-0.1, 7.5, -39], [0, 8, -45]], 2.2)]),
+    shoulder(-1),
+    shoulder(1),
+    solid(body, skin([[0, 3], [0.3, 1.7], [1.1, 0.6], [2.6, 0], [PART - 0.15, 0]].map(ring), 50), place(), { weight: 1.4, line: drawn([0, 0], [PART - 0.15, 0]) }),
+    solid("hole", skin([ring([PART - 0.3, 0.35]), ring([PART + 0.3, 0.35])], 30, [false, false]), place(), { weight: 0, only: "mesh" }),
+    solid(body, skin([[PART + 0.15, 0], [H - 1.5, 0], [H - 0.45, 0.45], [H, 1.5]].map(ring), 50), place(), { weight: 1.4, line: drawn([PART + 0.15, 0], [H, 0.4]) }),
+    // the ring round the cross, the cross and its four marks
+    seam([...circle(17.05, 40), [17.05, 0]], 0.35, top(-41.7, -0.2), { mat: "pad-dove", weight: 0.2 }),
+    ...dpad("plug-grey", 23.6, 8, 2.8, top(-41.8, -0.2), { dimple: 2.3, dip: 0.8, gap: 0.75 }),
+    ...[0, 90, 180, 270].map((a) => seam([[-1.9, 0], [1.9, 0], [0, 3.6], [-1.9, 0]], 0.25, top(-41.8, -0.2, 3.2).multiply(place(0, 0, 0, 0, 0, a)).multiply(place(0, 6.2, 0)), { mat: "console-ash", weight: 0, only: "mesh", press: arms() })),
+    // select and start
+    ...[-13.6, 2.1].flatMap((x, i) => [
+      sheet("hole", lozenge(8.5, 2.05), tilt(x, -4.6, 38), { weight: 0.3, lift: 0.08 }),
+      pushed("plug-grey", lozenge(8.5, 1.75), 1.9, 0.9, tilt(x, -4.6, 38), { weight: 0.5, press: { names: [i ? "start" : "select"], travel: 1 } }, 2),
+    ]),
+    { ...letter(colours.words, "SELECT", 2.4, 0.5, top(-14.2, -14.9), { step: 1.95 }), only: "mesh" },
+    { ...letter(colours.words, "START", 2.4, 0.5, top(1.5, -14.9), { step: 1.95 }), only: "mesh" },
+    // the disc, its two pale fields, the four buttons and their letters
+    sheet(colours.disc, circle(27.1, 48), top(41.2, 0), { weight: 0.5, line: sheet(colours.disc, circle(27.1, 28), place()).mesh }),
+    seam([...circle(27.1, 48), [27.1, 0]], 0.2, top(41.2, 0, 0.02), { weight: 0, only: "mesh" }),
+    ...[[34.4, 5.25], [48.2, -5.4]].map(([x, y]) => sheet(body, lozenge(17.4, 6.7), tilt(x, y, 37.4), { weight: 0.4, lift: 0.12, line: sheet(body, roundRect(17.4 + 13.4, 13.4, 6.7, 5), place()).mesh })),
+    ...(["x", "y", "a", "b"] as const).flatMap((name) => [
+      ...button(name, 1.5, colours.buttons[name], 5.4, 2.5, top(spots[name][0], spots[name][1], 0.1), { dome: colours.hollow.includes(name) ? -0.6 : 0.5, edge: 0.6 }),
+      letter(colours.letters, name.toUpperCase(), 3.4, 0.7, top(names[name][0], names[name][1], 0.1)),
+    ]),
+    // the notch over the cord and the ring it comes out of
+    seam([[-2.4, 0.3], [-2.4, -1.4], [2.4, -1.4], [2.4, 0.3]], 0.3, top(-0.5, 30.7 - 1.1), { mat: "pad-dove", weight: 0.2, only: "mesh" }),
+    stud(body, 4.4, 0.3, 0.1, facing.back(-0.5, 6.8, -30.7), { weight: 0.3 }, 24),
+    sheet("hole", circle(2.9, 20), facing.back(-0.5, 6.8, -31), { weight: 0, only: "mesh" }),
+    // underneath: five screws, a sunk field and a round mark
+    ...[[-31.4, -19.6], [31.4, -19.6], [-63.5, 6.6], [63.5, 6.6], [0, 17]].flatMap(([x, z]) => [sheet("hole", circle(2.6, 20), under(x, z), { weight: 0, only: "mesh" }), sheet("steel", circle(1.5, 12), under(x, z), { weight: 0, lift: 0.1, only: "mesh" })]),
+    seam([...label, label[0]], 0.4, under(0, -15), { mat: "pad-dove", weight: 0, only: "mesh" }),
+    seam([...circle(1.9, 20), [1.9, 0]], 0.35, under(0, 1.8), { mat: "pad-dove", weight: 0, only: "mesh" }),
+  ];
+  return { pieces, prints: [{ id: "front", at: [-5.8, H + 0.2, -19.8], turn: [-90, 0, 0], w: 34, h: 9 }] };
+}
+
+/** The American pad of 1991: two hollowed buttons in lavender and two domed ones in violet. */
+export const snesController = (): Gadget =>
+  superPad({ disc: "pad-dove", buttons: { x: "button-lavender", y: "button-lavender", a: "button-violet", b: "button-violet" }, hollow: ["x", "y"], letters: "console-white", words: "pad-dove" });

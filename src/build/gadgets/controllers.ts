@@ -49,5 +49,11 @@ export const button = (name: string, travel: number, mat: Material, r: number, h
   return [sheet("hole", circle(r + gap, 28), at, { weight: 0, lift: 0.08, only: "mesh" }), solid(mat, roundButton(r, high, shape), at, { weight: 0.7, group, press: { names: [name], travel }, line: skin([atDepth(circle(r, 20), 0), atDepth(circle(r, 20), high)], 50) })];
 };
 
+/** A solid placed again so that the way it is pressed runs along its own +Z: its shape stays where it is. */
+export const facingOut = (piece: Solid, at: Frame): Solid => {
+  const back = at.clone().invert().multiply(piece.at);
+  return { ...piece, at, mesh: piece.mesh.clone().applyMatrix4(back), line: piece.line?.clone().applyMatrix4(back) };
+};
+
 /** A cord through points, round and soft. */
 export const cord = (mat: Material, points: readonly Vec3[], r: number, seg = 28): Solid => wire(mat, points, r, { weight: 0.6 }, seg, 10);

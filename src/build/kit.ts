@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { trailing, type Vec3 } from "../framing.ts";
+import { PLAY_MATERIALS } from "./play-materials.ts";
 
 export type { Vec3 };
 
@@ -148,9 +149,7 @@ export const MATERIALS = {
   "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
   "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
-  /** Controllers: the red of their round buttons, their dark face plates and the grey of their stripes. */
-  "button-red": { color: "#a3100c", metal: 0, rough: 0.28 },
-  "plate-ink": { color: "#0f1213", metal: 0, rough: 0.6 },
+  ...PLAY_MATERIALS,
   "rubber-grey": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 
