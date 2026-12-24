@@ -16,7 +16,7 @@ let byName: Map<string, CatalogueEntry> | undefined;
  * console.log(aliasesOf("rpi-zero").includes("raspberry-pi-zero")); // true
  * ```
  */
-export const aliasesOf = (key: string): readonly string[] => ALIAS_DATA[key] ?? [];
+export const aliasesOf = (key: string): readonly string[] => (Object.hasOwn(ALIAS_DATA, key) ? ALIAS_DATA[key] : undefined) ?? [];
 
 /**
  * The machine a key or an alias names, or `undefined`. The text is lowercased and spaces, underscores and the like become hyphens, so "Trash Can" finds "trash-can". A key wins over an alias, though no alias is a key.

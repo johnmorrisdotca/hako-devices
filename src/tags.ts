@@ -124,7 +124,7 @@ const PART_WORDS: readonly [keyof NonNullable<ReturnType<typeof deviceByKey>>["p
  * ```
  */
 export function tagsOf(key: string): Tags {
-  const tags: Tags = TAG_DATA[key] ?? {};
+  const tags: Tags = (Object.hasOwn(TAG_DATA, key) ? TAG_DATA[key] : undefined) ?? {};
   const device = deviceByKey(key);
   if (!device) return tags;
   const ports = [...new Set(device.ports.map((port) => port.kind))];
@@ -238,7 +238,7 @@ export function findMachines(text = "", { tag, ...facts }: MachineSearchPicks = 
  * console.log(lineOf("pi4"), lineOf("nothing")); // Raspberry Pi null
  * ```
  */
-export const lineOf = (key: string): string | null => LINE_DATA[key] ?? null;
+export const lineOf = (key: string): string | null => (Object.hasOwn(LINE_DATA, key) ? LINE_DATA[key] : undefined) ?? null;
 
 /**
  * The year a machine came out, or null where no sure year is known.
@@ -251,7 +251,7 @@ export const lineOf = (key: string): string | null => LINE_DATA[key] ?? null;
  * console.log(yearOf("pi4"), yearOf("nothing")); // 2019 null
  * ```
  */
-export const yearOf = (key: string): number | null => YEAR_DATA[key] ?? null;
+export const yearOf = (key: string): number | null => (Object.hasOwn(YEAR_DATA, key) ? YEAR_DATA[key] : undefined) ?? null;
 
 /**
  * A span of years, both ends included. Leave an end out for no limit on that side.

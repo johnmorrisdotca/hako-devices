@@ -50,8 +50,8 @@ export function groupLayout(count: number): readonly GroupPlace[] {
  * A few that show a group's range: the first, the last and two between, with no repeats.
  *
  * @param items The things to choose from, in order. Repeats are dropped.
- * @param count How many to keep, 2 or more.
- * @returns The distinct items when there are `count` or fewer, else `count` of them spread from the first to the last.
+ * @param count How many to keep.
+ * @returns The distinct items when there are `count` or fewer, else `count` of them spread from the first to the last. For 1, the first.
  * @example
  * ```ts
  * import { groupSample } from "@johnmorrisdotca/hako-devices";
@@ -61,5 +61,6 @@ export function groupLayout(count: number): readonly GroupPlace[] {
 export function groupSample<T>(items: readonly T[], count = 4): T[] {
   const unique = [...new Set(items)];
   if (unique.length <= count) return unique;
+  if (count < 2) return unique.slice(0, Math.max(count, 0));
   return Array.from({ length: count }, (_, i) => unique[Math.round((i * (unique.length - 1)) / (count - 1))]);
 }
