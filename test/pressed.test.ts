@@ -144,3 +144,16 @@ test("the page hears each key go down and come up, with the kind of sound the de
   assert.equal(pressingOf("pi4"), undefined);
   assert.equal(pressingOf(KEYBOARD)?.typed?.Enter, "return");
 });
+
+test("the Amiga 1000's keyboard has its 89 keys by name, its mouse two, and the case the key of its drive", () => {
+  const names = (key: string) => fileOf(buildDevice(key, { live: true, wire: "none" }).glb().bytes).keys.map((each) => `${each.names.join()} ${each.travel}`);
+  const keys = names("amiga-1000-keyboard");
+  // the return key is two caps that go down together
+  assert.equal(keys.length, 90);
+  assert.equal(new Set(keys).size, 89);
+  assert.ok(keys.every((each) => each.endsWith(" 4")));
+  for (const name of ["escape", "f10", "help", "amiga", "amiga-right", "arrow-up", "numpad0", "numpad-enter", "space", "a", "1"]) assert.ok(keys.includes(`${name} 4`), name);
+  assert.deepEqual(names("amiga-1000-mouse").sort(), ["left 1", "right 1"]);
+  assert.deepEqual(names("amiga-1000"), ["eject 3"]);
+  assert.notEqual(buildDevice("amiga-1000-keyboard", { pressed: ["help"] }).svg(), buildDevice("amiga-1000-keyboard").svg());
+});

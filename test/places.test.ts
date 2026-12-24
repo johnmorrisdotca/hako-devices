@@ -139,7 +139,8 @@ test("pieces that stand behind each other in a ring are painted before the piece
 test("an object in a place takes no part away from the drawing of its host", () => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
-  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d", "#232f44"] };
+  // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
+  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d", "#232f44"], "amiga-1000 mouse": ["#d3201c"] };
   for (const host of HOSTS)
     for (const [name, place] of Object.entries(placesOf(host)))
       for (const object of place.takes) {
@@ -152,4 +153,33 @@ test("what is on a device's back is painted first, and the device over it", () =
   const [alone, full] = [buildDevice("game-boy-dmg-01"), buildDevice("game-boy-dmg-01", { with: { cartridge: "game-boy-cartridge" } })].map((each) => each.svg());
   assert.ok(full.length > alone.length);
   assert.equal(full.slice(-300), alone.slice(-300));
+});
+
+test("the Amiga 1000 takes its keyboard, in front of it or in the room under it, and its mouse, each with its whole cord", () => {
+  const [CASE, KEYS, MOUSE] = ["amiga-1000", "amiga-1000-keyboard", "amiga-1000-mouse"];
+  const near = (points: readonly Vec3[], key: string) => assert.ok(Math.abs(wireLength(points) - WIRES[key].length) <= WIRES[key].length * 0.02, `${key}: ${wireLength(points)}`);
+  for (const key of [KEYS, MOUSE]) {
+    const alone = buildDevice(key);
+    assert.equal(alone.model.wires.length, 1);
+    near(alone.model.wires[0], key);
+    assert.equal(buildDevice(key, { wire: "none" }).model.wires.length, 0);
+  }
+  // nobody states the length of the keyboard's cord, and the record says so
+  assert.equal(WIRES[KEYS].lengthFrom, null);
+  assert.ok(WIRES[MOUSE].lengthFrom);
+  for (const place of ["keyboard", "garage"]) {
+    const set = buildDevice(CASE, { with: { [place]: KEYS, mouse: MOUSE } });
+    assert.equal(set.model.wires.length, 2);
+    near(set.model.wires[0], KEYS);
+    near(set.model.wires[1], MOUSE);
+    // the keyboard's cord ends behind the case, at the back of its plug in the socket there; the mouse's at the right side
+    const [cord, lead] = set.model.wires.map((wire) => wire[wire.length - 1]);
+    assert.ok(cord[2] < placesOf(CASE)[place].at[2] && Math.abs(cord[0] - placesOf(CASE)[place].at[0]) < 1, `${cord}`);
+    assert.ok(lead[0] > placesOf(CASE).mouse.at[0], `${lead}`);
+    assert.equal(buildDevice(CASE, { with: { [place]: KEYS, mouse: MOUSE }, wire: "none" }).model.wires.length, 0);
+  }
+  // the keyboard is lower than the room under the case is high, and narrower than the room between the two walls
+  const keys = buildDevice(KEYS, { wire: "none" });
+  assert.ok(keys.size[2] < 33 && keys.size[0] < 451 - 2 * 15, `${keys.size}`);
+  assert.throws(() => buildDevice(CASE, { with: { mouse: KEYS } }), /does not go into the place "mouse"/);
 });

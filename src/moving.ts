@@ -6,7 +6,7 @@ import type { MachineTagId } from "./machine-tags.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
-export const HELD_KEYS: readonly string[] = ["apple-usb-mouse"];
+export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse"];
 
 /** Whether a device is held in the hand. */
 export const isHeld = (key: string): boolean => HELD_KEYS.includes(key) || (deviceByKey(key)?.tagIds.some((id) => HELD_KINDS.includes(id)) ?? false);
@@ -28,6 +28,10 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
   // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
   "super-famicom-controller": { length: 900, lengthFrom: null, thick: 4.4, thickFrom: null },
+  // nobody states the keyboard cord's length: an estimate, of the wound cord as it lies slack, not pulled straight (a museum's own measures 686 mm as it lies)
+  "amiga-1000-keyboard": { length: 760, lengthFrom: null, thick: 4.2, thickFrom: null },
+  // 45 inches, in the museum's record of the mouse
+  "amiga-1000-mouse": { length: 1140, lengthFrom: "https://www.computerhistory.org/collections/catalog/102735326", thick: 3.8, thickFrom: null },
 };
 
 /** The ways a label can be shown. */
@@ -146,6 +150,13 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "game-boy-color-cgb-001": {
     cartridge: { at: [0, 114, -6.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
   },
+
+  // the keyboard's socket is at the back and its cord runs under the case: the keyboard lies in front of the case, or in the room under it; the mouse goes into the first socket on the right side
+  "amiga-1000": {
+    keyboard: { at: [210.8, 55, -165], into: [0, 0, 1], up: [0, 1, 0], takes: ["amiga-1000-keyboard"], rest: { at: [0, 268], turn: 0, coil: [40, -60] }, tucked: true, sound: "plug" },
+    garage: { at: [210.8, 55, -165], into: [0, 0, 1], up: [0, 1, 0], takes: ["amiga-1000-keyboard"], rest: { at: [0, 84], turn: 0, coil: [60, -120] }, behind: true, tucked: true, sound: "plug" },
+    mouse: { at: [225.5, 52.5, 122], into: [-1, 0, 0], up: [0, 1, 0], takes: ["amiga-1000-mouse"], rest: { at: [312, 262], turn: 0, coil: [336, 96] }, sound: "plug" },
+  },
 };
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
@@ -156,6 +167,8 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 const PLUGS: Readonly<Record<string, Plug>> = {
   "snes-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "super-famicom-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  "amiga-1000-keyboard": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  "amiga-1000-mouse": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "super-famicom-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -185,6 +198,9 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
   "apple-usb-mouse": { sound: "mouse-button" },
   "snes-controller": { sound: "pad-button" },
+  "amiga-1000": { sound: "click-key" },
+  "amiga-1000-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" } },
+  "amiga-1000-mouse": { sound: "mouse-button" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

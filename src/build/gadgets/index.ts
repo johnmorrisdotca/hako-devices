@@ -1,6 +1,7 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Lay } from "../placing.ts";
 import type { Gadget } from "../solid.ts";
+import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
@@ -48,6 +49,9 @@ export const GADGETS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   "atari-5200-four-port": atari5200,
   "atari-7800": atari7800,
   "amiga-cd32": amigaCd32,
+  "amiga-1000": amiga1000,
+  "amiga-1000-keyboard": amigaKeyboard,
+  "amiga-1000-mouse": amigaMouse,
   "nes-controller": nesController,
   "snes-controller": snesController,
   "super-famicom-controller": superFamicomController,

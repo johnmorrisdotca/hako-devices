@@ -58,6 +58,9 @@ A device with named places can be shown with objects in them. `with` is a list o
 | | `cartridge` | `snes-cartridge`: for now a plain cartridge of the right size with a blank label, which stands in the slot |
 | `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front |
 | `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front |
+| `amiga-1000` | `keyboard` | `amiga-1000-keyboard`: it lies in front of the case, and its wound cord runs under the case to the socket at the back |
+| | `garage` | `amiga-1000-keyboard` again: pushed into the room under the case, where it is kept |
+| | `mouse` | `amiga-1000-mouse`: it lies at the right, its plug in the first socket on the right side |
 | `game-boy-dmg-01`, `game-boy-pocket-mgb-001`, `game-boy-color-cgb-001` | `cartridge` | `game-boy-cartridge`: it goes into the back with its label outwards, so a drawing, which looks at the front, shows only its top edge |
 
 A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.
@@ -111,6 +114,9 @@ A key, a button or a direction pad goes down when it is pressed. `pressed` names
 | `macintosh-keyboard` | every key: a letter is its letter (`a`), a digit its digit (`1`), and the others are `backquote`, `minus`, `equal`, `backspace`, `tab`, `bracket-left`, `bracket-right`, `backslash`, `caps-lock`, `semicolon`, `quote`, `return`, `shift`, `comma`, `period`, `slash`, `shift-right`, `option`, `command`, `space`, `enter`, `option-right` | 3.5 mm (an estimate: nobody states it) |
 | `apple-usb-mouse` | `left`, its one button: the far end of its top | it tips down 1 mm at the far end (an estimate) |
 | `snes-controller` | `a`, `b`, `x`, `y`, `l`, `r`, `start`, `select`; `up`, `down`, `left`, `right` lean the cross towards that arm | 1 to 1.5 mm |
+| `amiga-1000-keyboard` | every key, named as on the Macintosh Keyboard, and also `escape`, `f1` to `f10`, `delete`, `help`, `control`, `alt`, `alt-right`, `amiga`, `amiga-right`, `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, and on the pad `numpad0` to `numpad9`, `numpad-decimal`, `numpad-subtract`, `numpad-enter` | 4 mm (the keyboard's own drawing, quoted by the Deskthority wiki) |
+| `amiga-1000-mouse` | `left`, `right` | 1 mm (an estimate) |
+| `amiga-1000` | `eject`, the key of the disk drive | 3 mm (an estimate) |
 
 With `pressed` set, even to nothing, the device is built in the page with its keys as parts that move. In the 3D view a key is down for as long as the reader holds it with the pointer, and the device does not turn under that press. A keyboard's keys also go down with the reader's own keys while it is in view (typing A presses A), though not while the reader writes in a field of the page. The element changes its own `pressed` attribute, so a page can read it. A key goes down in a twentieth of a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. All keys of one material are one mesh, and a key is a run of its triangles, so a keyboard is drawn in one call however many keys it has. In the drawing a pressed key is lower by its travel and its foot stays in the well. The direction the device is seen from and the box it is framed on are the same whatever is down.
 
