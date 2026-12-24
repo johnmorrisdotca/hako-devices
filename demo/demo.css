@@ -185,13 +185,15 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
 @media (min-width: 1180px) and (min-height: 620px) {
   body { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
   body > header { grid-row: 1; }
-  body > nav { grid-row: 2; }
+  body > nav { grid-area: 2 / 1; justify-self: start; }
+  body > .unreviewed { grid-area: 2 / 1; place-self: center end; margin: 0; padding: 0 0.75rem; }
   body > main { grid-row: 3; }
-  body > kazoku-page-credits { grid-row: 4; }
+  body > kazoku-page-credits { grid-row: 4; padding: 0 0.75rem; font-size: 0.8rem; --kazoku-control-height: 1.75rem; }
   body > footer { grid-row: 5; max-height: 3.25rem; margin-top: 0; overflow: auto; }
   main { min-height: 0; }
   .view { height: 100%; min-height: 0; }
   .view-gallery { grid-template-columns: minmax(31rem, 37fr) minmax(0, 40fr) minmax(16rem, 19fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "browser stage side" "browser embed side"; }
+  .view-gallery > .embed { overflow: hidden auto; }
   .gallery-tools { flex-wrap: wrap; }
   .picker { grid-template-columns: 11.5rem minmax(0, 1fr); }
   .rail-list { display: grid; grid-auto-rows: max-content; align-content: start; overflow: hidden auto; gap: 0.05rem; }
