@@ -34,7 +34,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */

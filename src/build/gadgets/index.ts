@@ -1,8 +1,8 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Making } from "../doors.ts";
+import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { atari2600Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
 import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./cartridges-sega.ts";
-import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
@@ -17,8 +17,9 @@ import { ps2, ps4 } from "./consoles-sony.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { DISCS } from "./discs.ts";
-import { gameGear } from "./handhelds-wide.ts";
+import { FLOPPIES } from "./floppies.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
+import { gameGear } from "./handhelds-wide.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { RECORDS } from "./records.ts";
@@ -69,6 +70,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
   ...DISCS,
   ...RECORDS,
+  ...FLOPPIES,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */

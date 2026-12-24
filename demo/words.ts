@@ -119,6 +119,7 @@ const JA: Readonly<Record<string, string>> = {
   "Game cartridge": "ゲームカートリッジ",
   Disc: "ディスク",
   Record: "レコード",
+  "Floppy disk": "フロッピーディスク",
   Stylus: "タッチペン",
   Remote: "リモコン",
   Scanner: "スキャナー",

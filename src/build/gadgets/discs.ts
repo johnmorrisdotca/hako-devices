@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import type { Material, Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { circle, facing, type Gadget, type Piece, type Point, place, sheet, skin, type Solid, type SolidOptions, softNormals, solid } from "../solid.ts";
+import { circle, facing, type Gadget, type Piece, type Point, place, type Solid, type SolidOptions, sheet, skin, softNormals, solid } from "../solid.ts";
 import type { Label } from "../sticker.ts";
 import type { Laying } from "./label-art.ts";
 import * as art from "./label-art-discs.ts";
