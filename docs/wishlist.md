@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2580 machines. 999 distinct shapes still to build. 1254 entries are already built: the 457 devices in this package, plus the real models those meshes cover. 1578 entries have a sourced size; the other 1002 are `null` on purpose.**
+**2584 machines. 999 distinct shapes still to build. 1258 entries are already built: the 461 devices in this package, plus the real models those meshes cover. 1582 entries have a sourced size; the other 1002 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,14 +30,14 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **272** | **143** | **101** |
+| **2** | **Game consoles** | **276** | **143** | **105** |
 |  | Nintendo | 126 | 43 | 43 |
 |  | Sony | 27 | 19 | 24 |
 |  | Sega | 26 | 17 | 10 |
 |  | Atari | 15 | 8 | 2 |
 |  | NEC | 13 | 9 | 1 |
+|  | Generic | 12 | 0 | 12 |
 |  | Microsoft | 9 | 6 | 4 |
-|  | Generic | 8 | 0 | 8 |
 |  | SNK | 6 | 6 | 3 |
 |  | Magnavox | 4 | 4 | 0 |
 |  | Bandai | 3 | 3 | 2 |
@@ -291,7 +291,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2580** | **999** | **1578** |
+|  | **Total** | **2584** | **999** | **1582** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -669,7 +669,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (272 machines, 143 shapes to build)
+### Phase 2: Game consoles (276 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -746,6 +746,10 @@ Vectrex (1982).
 **Generic Optical discs** (8 machines, 0 shapes)
 
 LaserDisc (1978) *built*, Compact disc (CD) (1982) *built*, Mini CD (8 cm) (1988) *built*, Recordable CD (CD-R) (1990) *built*, Video CD (1993) *built*, DVD (1996) *built*, Blu-ray Disc (2006) *built*, HD DVD (2006) *built*.
+
+**Generic Records** (4 machines, 0 shapes)
+
+78 rpm record (10-inch) (1898) *built*, LP record (12-inch) (1948) *built*, Single record (7-inch) (1949) *built*, Record adapter (45 rpm) *built*.
 
 **Goldstar 3DO** (1 machines, 1 shapes)
 
