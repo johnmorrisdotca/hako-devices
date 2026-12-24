@@ -111,7 +111,8 @@ export function wii(): Gadget {
   const cut = (z: number, low: number): Vec3[] => [[w, low, z], [w, H / 2, z], [-w, H / 2, z], [-w, low, z]];
   return {
     pieces: [
-      // the stand: its back wall is cut low for the sockets
+      // the clear round plate the stand clips on, then the stand: its back wall is cut low for the sockets
+      stud("clear", 70, 1.8, 0.5, place(0, 0, 42, -90), { weight: 0.7 }, 64),
       solid("console-slate", skin([ring(foot(0.8), FOOT), ring(foot(0), FOOT, 1), ring(foot(0), NOTCH)], 30), place(), { weight: 1.2, line: skin([ring(foot(0), FOOT), ring(foot(0), RIM)]) }),
       solid("console-slate", skin([ring(walls(0), NOTCH), ring(walls(0), RIM - 0.8), ring(walls(0.6), RIM)], 30), place(), { only: "mesh" }),
       solid("plastic-black", skin([ring(foot(0).map(([x, a]): Point => [x * 0.8, a * 0.96 + 5]), NOTCH), ring(foot(0).map(([x, a]): Point => [x * 0.8, a * 0.96 + 5]), NOTCH, 0.3)]), place(), { only: "mesh" }),
