@@ -140,8 +140,8 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   // a disc lies on the hub in the middle of the well, its printed side up, under the lid
   "playstation-scph-1000": {
     disc: { at: [0, 50.6, 4.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
-    "controller-1": { at: [-33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [-84, 236], turn: 8, coil: [-178, 150] }, sound: "plug" },
-    "controller-2": { at: [33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [84, 236], turn: -8, coil: [178, 150] }, sound: "plug" },
+    "controller-1": { at: [-33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [-84, 281], turn: 8, coil: [-178, 150] }, sound: "plug" },
+    "controller-2": { at: [33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [84, 281], turn: -8, coil: [178, 150] }, sound: "plug" },
   },
 
   // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
