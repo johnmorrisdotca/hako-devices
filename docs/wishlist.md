@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2547 machines. 1011 distinct shapes still to build. 1209 entries are already built: the 412 devices in this package, plus the real models those meshes cover. 1538 entries have a sourced size; the other 1009 are `null` on purpose.**
+**2547 machines. 1008 distinct shapes still to build. 1212 entries are already built: the 415 devices in this package, plus the real models those meshes cover. 1541 entries have a sourced size; the other 1006 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -82,7 +82,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **889** | **165** | **736** |
+| **4** | **Apple** | **889** | **163** | **738** |
 |  | Power Mac | 92 | 0 | 90 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 13 | 64 |
@@ -95,12 +95,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 5 | 12 |
 |  | Printer | 26 | 16 | 25 |
-|  | Keyboard | 25 | 23 | 2 |
+|  | Keyboard | 25 | 22 | 3 |
 |  | Mac mini | 21 | 0 | 20 |
 |  | Workgroup Server | 21 | 0 | 16 |
 |  | iBook | 20 | 5 | 2 |
 |  | Compact Mac | 16 | 0 | 12 |
-|  | Mouse | 14 | 12 | 3 |
+|  | Mouse | 14 | 11 | 4 |
 |  | AirPort | 13 | 5 | 4 |
 |  | MacBook | 13 | 4 | 13 |
 |  | LC | 12 | 0 | 12 |
@@ -156,10 +156,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Zero | 4 | 0 | 2 |
 |  | Pico | 4 | 4 | 0 |
 |  | Keyboard computer | 1 | 1 | 0 |
-| **8** | **TV sticks and boxes** | **78** | **78** | **0** |
+| **8** | **TV sticks and boxes** | **78** | **77** | **1** |
 |  | Roku players | 54 | 54 | 0 |
 |  | Fire TV | 12 | 12 | 0 |
-|  | Chromecast | 7 | 7 | 0 |
+|  | Chromecast | 7 | 6 | 1 |
 |  | Shield TV | 5 | 5 | 0 |
 | **9** | **Android phones and tablets** | **190** | **165** | **126** |
 |  | Pixel | 39 | 25 | 21 |
@@ -288,7 +288,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2547** | **1011** | **1538** |
+|  | **Total** | **2547** | **1008** | **1541** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1086,7 +1086,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (889 machines, 165 shapes to build)
+### Phase 4: Apple (889 machines, 163 shapes to build)
 
 **AirPods** (12 machines, 0 shapes)
 
@@ -1128,9 +1128,9 @@ AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome 
 
 HomePod (1st generation) (2018), HomePod mini (2020), HomePod (2nd generation) (2023).
 
-**Keyboard** (25 machines, 23 shapes)
+**Keyboard** (25 machines, 22 shapes)
 
-Lisa Keyboard (1983), Macintosh Keyboard (1984), Macintosh Numeric Keypad (1984), Apple Desktop Bus Keyboard (1986), Macintosh Plus Keyboard (1986), Apple Extended Keyboard (1987), Apple Keyboard (M0116) (1987), Numeric Keypad II (1987), Apple Extended Keyboard II (1990), Apple Keyboard II (1990), Apple Adjustable Keyboard (1993), AppleDesign Keyboard (1994), Newton Keyboard (1994), Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998), Apple Pro Keyboard (2000), Apple Keyboard (white, 109 keys) (2003), Apple Wireless Keyboard (2003), Apple Keyboard (aluminium, 109 and 78 keys) (2007), Apple Wireless Keyboard (2007), Magic Keyboard (2015), Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017), Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021).
+Lisa Keyboard (1983), Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984), Apple Desktop Bus Keyboard (1986), Macintosh Plus Keyboard (1986), Apple Extended Keyboard (1987), Apple Keyboard (M0116) (1987), Numeric Keypad II (1987), Apple Extended Keyboard II (1990), Apple Keyboard II (1990), Apple Adjustable Keyboard (1993), AppleDesign Keyboard (1994), Newton Keyboard (1994), Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998), Apple Pro Keyboard (2000), Apple Keyboard (white, 109 keys) (2003), Apple Wireless Keyboard (2003), Apple Keyboard (aluminium, 109 and 78 keys) (2007), Apple Wireless Keyboard (2007), Magic Keyboard (2015), Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017), Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021).
 
 **LC** (12 machines, 0 shapes)
 
@@ -1164,9 +1164,9 @@ MacBook Pro (15-inch Glossy) (2006), MacBook Pro (17-inch) (2006) *built*, MacBo
 
 Macintosh II (1987) *built*, Macintosh IIx (1988) *built*, Macintosh IIci (1989) *built*, Macintosh IIcx (1989) *built*, Macintosh IIfx (1990) *built*, Macintosh IIsi (1990) *built*, Macintosh IIvi (1992) *built*, Macintosh IIvx (1992) *built*.
 
-**Mouse** (14 machines, 12 shapes)
+**Mouse** (14 machines, 11 shapes)
 
-Lisa Mouse (1983), Apple Mouse II (1984), Apple Mouse (A2M4015) (1985), Apple Desktop Bus Mouse (1986), Apple Mouse IIe (1986), Apple USB Mouse (1998), Apple Pro Mouse (2000), Apple Mighty Mouse (2005), Magic Mouse (1st generation) (2009), Magic Mouse (2nd generation) (2015), Magic Mouse (3rd generation) (2024), Apple Desktop Bus Mouse II, Apple Mouse IIc, Macintosh Mouse.
+Lisa Mouse (1983), Apple Mouse II (1984), Apple Mouse (A2M4015) (1985), Apple Desktop Bus Mouse (1986), Apple Mouse IIe (1986), Apple USB Mouse (1998) *built*, Apple Pro Mouse (2000), Apple Mighty Mouse (2005), Magic Mouse (1st generation) (2009), Magic Mouse (2nd generation) (2015), Magic Mouse (3rd generation) (2024), Apple Desktop Bus Mouse II, Apple Mouse IIc, Macintosh Mouse.
 
 **Network Server** (3 machines, 1 shapes)
 
@@ -1382,15 +1382,15 @@ Raspberry Pi Pico (2021), Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024)
 
 Raspberry Pi Zero (2015) *built*, Raspberry Pi Zero v1.3 (2016) *built*, Raspberry Pi Zero WH (2018) *built*, Raspberry Pi Zero 2 WH *built*.
 
-### Phase 8: TV sticks and boxes (78 machines, 78 shapes to build)
+### Phase 8: TV sticks and boxes (78 machines, 77 shapes to build)
 
 **Amazon Fire TV** (12 machines, 12 shapes)
 
 Fire TV (1st generation) (2014), Fire TV Stick (1st generation) (2014), Fire TV (2nd generation) (2015), Fire TV Stick (2nd generation) (2016), Fire TV (3rd generation) (2017), Fire TV Cube (1st generation) (2018), Fire TV Stick 4K (2018), Fire TV Cube (2nd generation) (2019), Fire TV Stick (3rd generation) (2020), Fire TV Stick Lite (2020), Fire TV Stick 4K Max (2021), Fire TV Cube (3rd generation) (2022).
 
-**Google Chromecast** (7 machines, 7 shapes)
+**Google Chromecast** (7 machines, 6 shapes)
 
-Chromecast (1st generation) (2013), Chromecast (2nd generation) (2015), Chromecast Audio (2015), Chromecast Ultra (2016), Chromecast (3rd generation) (2018), Chromecast with Google TV (4K) (4th generation) (2020), Chromecast with Google TV (HD) (4th generation) (2022).
+Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015), Chromecast Audio (2015), Chromecast Ultra (2016), Chromecast (3rd generation) (2018), Chromecast with Google TV (4K) (4th generation) (2020), Chromecast with Google TV (HD) (4th generation) (2022).
 
 **Nvidia Shield TV** (5 machines, 5 shapes)
 
