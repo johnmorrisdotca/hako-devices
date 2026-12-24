@@ -141,7 +141,10 @@ export class Drawing {
 
   /** Everything `draw` adds as one, without what lies inside `loops`: closed runs of points on the picture where something stands before it. */
   without(loops: readonly (readonly (readonly [number, number])[])[], draw: () => void): void {
-    if (loops.length === 0) return draw();
+    if (loops.length === 0) {
+      draw();
+      return;
+    }
     const before = this.items;
     this.items = [];
     try {
