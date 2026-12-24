@@ -1,0 +1,129 @@
+// The first PlayStation (SCPH-1000, 1994): 270 by 188 by 60 mm (two pages give that size, see its note in data/wishlist.json). The places of the parts on its top were measured on a
+// photograph from the front right (Wikimedia Commons, PlayStation-SCPH-1000-with-Controller, by Evan-Amos) against that size, and the back follows a photograph of three backs
+// (PlayStation-Model-Backs, by the same author); the heights are judged by eye. The underside is plain. No name, no word and no numeral on any side.
+import type { DeskSpec, Piece } from "../desk.ts";
+import { onFace } from "../desk.ts";
+import { filleted } from "../forms.ts";
+
+const HALF = 135;
+/** The side walls stand a little inside the full width: the ribs on them reach it. */
+const WALL = 133.5;
+const FRONT = 94;
+const BACK = -94;
+/** The upper case stands on a narrower foot, and its two side blocks rise over the middle part. */
+const SEAM = 7;
+const TOP = 58.5;
+const MIDDLE = { half: 64, top: 54, front: 91, back: -87 };
+/** The round lid, and the hollow the side blocks leave for it. */
+const LID = { z: 4.5, r: 85, well: 88.5, top: 60 };
+
+const reach = Math.acos(MIDDLE.half / LID.well);
+/** A side block from above: a rectangle with the lid's hollow taken out of its inner side. */
+const blockPlan = (side: number): [number, number][] => [
+  ...filleted([[side * MIDDLE.half, BACK], [side * WALL, BACK, 5], [side * WALL, FRONT, 5], [side * MIDDLE.half, FRONT]], 3),
+  ...Array.from({ length: 15 }, (_, k): [number, number] => {
+    const a = reach - (2 * reach * k) / 14;
+    return [side * LID.well * Math.cos(a), LID.z + LID.well * Math.sin(a)];
+  }),
+];
+
+const top = onFace("top", TOP);
+const front = onFace("front", MIDDLE.front);
+const back = onFace("back", MIDDLE.back);
+const blockBack = onFace("back", BACK);
+
+/** A round key in its dish. */
+const key = (x: number, z: number, r: number): Piece[] => [
+  top.round("dark", x, z, 2 * r + 3, { mat: "rubber-grey" }),
+  {
+    is: "turned",
+    mat: "stone-shade",
+    x,
+    z,
+    points: [
+      [0, TOP - 1],
+      [r, TOP - 1],
+      [r, TOP + 0.3],
+      [r - 0.7, TOP + 0.9],
+      [0, TOP + 0.9],
+    ],
+    seg: 32,
+    sides: 24,
+    fine: true,
+    rims: [TOP + 0.9],
+  },
+];
+/** The sockets of one player: the slot for a memory card behind its flap, and the socket for a controller in three parts. */
+const player = (x: number): Piece[] => [
+  front.mark("panel", x, 27, 47, 29, { r: 2, mat: "grey-shade" }),
+  front.mark("slot", x, 34.5, 41, 6.5),
+  front.mark("key", x, 34.5, 39, 4.5, { mat: "plastic-stone-grey" }),
+  front.mark("dark", x, 21.5, 40.5, 11.5, { r: 3, mat: "rubber-grey" }),
+  front.mark("slot", x, 21.5, 11, 7, { cols: 3, gap: 1.6, over: 1 }),
+];
+/** A round socket for a cable: its coloured ring, the metal in it and the hole. */
+const jack = (x: number, mat: "wire-red" | "plastic-white" | "usb-amber"): Piece[] => [
+  back.round("dark", x, 21, 9.5, { mat, over: 1 }),
+  back.round("metal", x, 21, 6.2, { over: 2 }),
+  back.round("slot", x, 21, 2.6, { over: 3 }),
+];
+
+export const PLAYSTATION_SCPH_1000: DeskSpec = {
+  pieces: [
+    // the foot, the two side blocks, and the middle part: its body, and the band that hangs over the sockets at the back
+    { is: "block", mat: "plastic-stone-grey", x: 0, z: 0, w: 2 * WALL - 4, d: FRONT - BACK - 4, r: 4, y0: 0, y1: SEAM + 2, fine: true },
+    { is: "plate", mat: "plastic-stone-grey", plan: blockPlan(-1), y0: SEAM, y1: TOP, edge: 3 },
+    { is: "plate", mat: "plastic-stone-grey", plan: blockPlan(1), y0: SEAM, y1: TOP, edge: 3 },
+    { is: "block", mat: "plastic-stone-grey", x: 0, z: (MIDDLE.front + MIDDLE.back) / 2, w: 2 * MIDDLE.half + 2, d: MIDDLE.front - MIDDLE.back, y0: SEAM, y1: MIDDLE.top - 7, fine: true },
+    { is: "block", mat: "plastic-stone-grey", x: 0, z: (MIDDLE.front + BACK + 1) / 2, w: 2 * MIDDLE.half + 2, d: MIDDLE.front - BACK - 1, y0: MIDDLE.top - 8, y1: MIDDLE.top, fine: true },
+    // the lid
+    {
+      is: "turned",
+      mat: "plastic-stone-grey",
+      z: LID.z,
+      points: [
+        [0, MIDDLE.top],
+        [LID.r, MIDDLE.top],
+        [LID.r, LID.top - 1.8],
+        [LID.r - 0.6, LID.top - 0.6],
+        [LID.r - 1.8, LID.top],
+        [0, LID.top],
+      ],
+      seg: 64,
+      sides: 64,
+      fine: true,
+      rims: [LID.top],
+    },
+    // on the left block the small reset key and the power key with its lamp at the front edge, on the right block the key that opens the lid
+    ...key(-109, 27, 8.5),
+    ...key(-99.5, 67, 18),
+    ...key(99.5, 67, 18),
+    top.mark("slot", -101, 88.6, 2.6, 4.4),
+    top.mark("light", -101, 88.6, 1.6, 3.2, { mat: "led-power" }),
+    // both sides: thirty upright ribs along the lower two thirds, standing out of a darker wall
+    ...([-1, 1] as const).flatMap((side) => {
+      const wall = onFace(side < 0 ? "left" : "right", side * WALL);
+      return [wall.mark("dark", 0, 25.5, 164, 30, { mat: "rubber-grey" }), wall.mark("shell", 0, 25.5, 2.7, 30, { cols: 30, gap: 2.8, mat: "plastic-stone-grey", deep: HALF - WALL })];
+    }),
+    // the front: the sockets of the two players
+    ...player(-33),
+    ...player(33),
+    // the back, as seen from behind: the wide socket in the left block, the row of sockets under the band, and the mains socket in the right block
+    blockBack.mark("dark", -99.5, 21, 62, 29, { r: 2, mat: "rubber-grey" }),
+    blockBack.mark("metal", -99.5, 17.5, 56, 14, { over: 1 }),
+    blockBack.mark("slot", -99.5, 17.5, 50, 6, { over: 2 }),
+    back.mark("panel", 0, 24.5, 120, 27, { r: 1.5, mat: "grey-shade" }),
+    back.mark("metal", -46.5, 21.5, 17, 9),
+    back.mark("slot", -46.5, 21.5, 13, 5, { over: 1 }),
+    ...jack(-29, "wire-red"),
+    ...jack(-14.5, "plastic-white"),
+    back.mark("dark", -3, 21, 5, 5, { mat: "matt-black" }),
+    ...jack(8, "usb-amber"),
+    back.mark("metal", 44, 20.5, 21, 10),
+    back.mark("slot", 44, 20.5, 17, 6, { over: 1 }),
+    blockBack.mark("dark", 97, 18.5, 27, 15, { r: 2, mat: "rubber-grey" }),
+    blockBack.mark("slot", 97, 18.5, 20, 9, { r: 4.4, over: 1 }),
+    blockBack.round("metal", 92, 18.5, 2.6, { over: 2 }),
+    blockBack.round("metal", 102, 18.5, 2.6, { over: 2 }),
+  ],
+};

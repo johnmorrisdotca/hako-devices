@@ -215,20 +215,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
     corner: 6,
     marks: [top("slot", 70, -8, 80, 26), front("slot", 80, 22, 16, 12), back("slot", -16, 24, 78, 18)],
   },
-  // Two pages give 270 by 60 by 188 mm. One calls them length, height and width. The list stays blank. The mesh uses 270 mm across the front, 188 mm deep and 60 mm tall after the photograph. Places are not measured. The controller is not part of the body.
-  "playstation-scph-1000": {
-    size: [270, 188, 60],
-    body: "plastic-grey",
-    corner: 6,
-    marks: [
-      top("dark", 16, -8, 110, 110, { round: true }),
-      top("key", -90, 10, 22, 22, { round: true }),
-      top("key", -90, 40, 12, 12, { round: true }),
-      top("key", 100, 20, 22, 22, { round: true }),
-      front("slot", -40, 18, 28, 10),
-      front("slot", 40, 18, 28, 10),
-    ],
-  },
   // Wikipedia names width 325 mm, height 98 mm and depth 274 mm for the original. The curved shell is a box here. The disc slot, the front band and a row of rear ports follow the photographs. Places are not measured.
   "playstation-3-original": {
     size: [325, 274, 98],
