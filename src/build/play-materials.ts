@@ -14,6 +14,11 @@ export const PLAY_MATERIALS = {
   "pad-blue": { color: "#0e2f8c", metal: 0, rough: 0.35 },
   "pad-green": { color: "#0f6a34", metal: 0, rough: 0.35 },
   "pad-yellow": { color: "#dd9a00", metal: 0, rough: 0.35 },
+  // the four plain shapes on the keys of the grey pad of 1994, each a little deeper than in the photographs
+  "sign-teal": { color: "#2fb3a8", metal: 0, rough: 0.5 },
+  "sign-coral": { color: "#dd4a44", metal: 0, rough: 0.5 },
+  "sign-sky": { color: "#77a3e6", metal: 0, rough: 0.5 },
+  "sign-pink": { color: "#d472c4", metal: 0, rough: 0.5 },
   "button-lavender": { color: "#8379c4", metal: 0, rough: 0.35 },
   "button-violet": { color: "#38207a", metal: 0, rough: 0.35 },
   "console-soot": { color: "#111112", metal: 0, rough: 0.88 },

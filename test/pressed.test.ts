@@ -157,3 +157,10 @@ test("the Amiga 1000's keyboard has its 89 keys by name, its mouse two, and the 
   assert.deepEqual(names("amiga-1000"), ["eject 3"]);
   assert.notEqual(buildDevice("amiga-1000-keyboard", { pressed: ["help"] }).svg(), buildDevice("amiga-1000-keyboard").svg());
 });
+
+test("the first PlayStation controller has fourteen keys by name, four of them the direction keys, each a part of its own", () => {
+  const names = fileOf(buildDevice("playstation-controller", { live: true, wire: "none" }).glb().bytes).keys.map((each) => `${each.names.join()} ${each.travel}`);
+  assert.deepEqual([...new Set(names)].sort(), ["circle 1.5", "cross 1.5", "down 1.2", "l1 1.5", "l2 1.5", "left 1.2", "r1 1.5", "r2 1.5", "right 1.2", "select 1", "square 1.5", "start 1", "triangle 1.5", "up 1.2"]);
+  assert.notEqual(buildDevice("playstation-controller", { pressed: ["cross"] }).svg(), buildDevice("playstation-controller").svg());
+  assert.equal(pressingOf("playstation-controller")?.sound, "pad-button");
+});

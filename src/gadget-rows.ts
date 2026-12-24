@@ -15,6 +15,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["amiga-1000", "Amiga 1000", "classics", [451, 330, 108], { power: 1 }],
   ["amiga-1000-keyboard", "Amiga 1000 keyboard", "classics", [400, 159, 29], {}],
   ["amiga-1000-mouse", "Amiga 1000 mouse", "classics", [70, 108, 35], {}],
+  ["playstation-controller", "PlayStation controller (SCPH-1010)", "classics", [145, 83, 47], {}],
   ["nes-cartridge", "NES cartridge", "classics", [120, 17, 134], {}],
   ["snes-cartridge", "SNES cartridge", "classics", [136, 20, 88], {}],
   ["nintendo-64-cartridge", "Nintendo 64 cartridge", "classics", [116, 18.5, 76.6], {}],

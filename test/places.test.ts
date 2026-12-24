@@ -216,3 +216,25 @@ test("the cord of a controller that is taken out goes with it, on its own side, 
   assert.deepEqual(cords({ with: { "controller-1": "famicom-controller-1" } }), [-1, 1]);
   assert.deepEqual(cords({ wire: "none" }), []);
 });
+
+test("the PlayStation takes a controller in each socket, with its whole cord, whose length is an estimate", () => {
+  const [CONSOLE, PAD] = ["playstation-scph-1000", "playstation-controller"];
+  const near = (points: readonly Vec3[]) => assert.ok(Math.abs(wireLength(points) - WIRES[PAD].length) <= WIRES[PAD].length * 0.02, `${wireLength(points)}`);
+  assert.equal(WIRES[PAD].lengthFrom, null);
+  const alone = buildDevice(PAD);
+  assert.equal(alone.model.wires.length, 1);
+  near(alone.model.wires[0]);
+  assert.equal(buildDevice(PAD, { wire: "none" }).model.wires.length, 0);
+  const both = buildDevice(CONSOLE, { with: { "controller-1": PAD, "controller-2": PAD } });
+  assert.equal(both.model.wires.length, 2);
+  for (const [i, name] of ["controller-1", "controller-2"].entries()) {
+    near(both.model.wires[i]);
+    // the cord ends at the back of its plug, which stands out of the socket on the front
+    const end = both.model.wires[i][both.model.wires[i].length - 1];
+    const { at } = placesOf(CONSOLE)[name];
+    assert.ok(Math.abs(end[0] - at[0]) < 1 && Math.abs(end[1] - at[1]) < 1 && end[2] > at[2], `${end}`);
+  }
+  assert.equal(buildDevice(CONSOLE, { with: { "controller-1": PAD }, wire: "none" }).model.wires.length, 0);
+  // the console alone is the same as before
+  assert.equal(buildDevice(CONSOLE, {}).svg(), buildDevice(CONSOLE).svg());
+});

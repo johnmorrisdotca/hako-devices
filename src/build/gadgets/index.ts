@@ -17,6 +17,7 @@ import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
+import { playstationController } from "./controllers-sony.ts";
 import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { plainDisc } from "./media.ts";
@@ -54,6 +55,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "amiga-1000": amiga1000,
   "amiga-1000-keyboard": amigaKeyboard,
   "amiga-1000-mouse": amigaMouse,
+  "playstation-controller": playstationController,
   "nes-controller": nesController,
   "snes-controller": snesController,
   "super-famicom-controller": superFamicomController,
