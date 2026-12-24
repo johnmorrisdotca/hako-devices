@@ -9,7 +9,7 @@ const framed = (x: number, y: number, w: number, h: number, r = 0.6): Piece[] =>
 
 export const COMMODORE_64_ULTIMATE: DeskSpec = {
   pieces: [
-    ...breadbin("putty", "putty-shade", "key-camel", "plastic-grey"),
+    ...breadbin("putty", "putty-shade", "key-umber", "key-camel", "plastic-grey"),
     // the right side: two joystick sockets in their steel plates, the square switch and the barrel socket, in the recess across the seam
     right.mark("panel", 34, 18, 106, 21, { r: 3, mat: "plastic-char" }),
     right.mark("shell", 15.75, 15, 31, 12, { cols: 2, gap: 0.5, mat: "alu-dark", over: 1 }),

@@ -70,7 +70,7 @@ const keyboard = (functions: Material): KeyLayout => ({
     ...[9, 5, 0, -6].map((lean, index) => row(index, 0, lean, [1.5], { x: 158.1, material: functions, rise: index === 0 ? 1.5 : 0.5 })),
   ],
 });
-const CAP: CapShape = { height: 11, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: "key-brown" };
+const cap = (keys: Material): CapShape => ({ height: 11, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: keys });
 
 export const top = onFace("top", 0, deck);
 export const band = onFace("top", 0, ribs);
@@ -116,7 +116,7 @@ const pill = (mat: Material): Piece[] => [
 ];
 
 /** The case with its keys, in the plastic given: the machine of 1982, and the ones made again in its shape. */
-export const breadbin = (plastic: Material, shade: Material, functions: Material, badge: Material): Piece[] => [
+export const breadbin = (plastic: Material, shade: Material, keys: Material, functions: Material, badge: Material): Piece[] => [
   ...[-1, 1].flatMap((sx) => [-1, 1].map((sz): Piece => ({ is: "turned", mat: "rubber", x: sx * 170, z: sz * 78, points: [[0, 0], [6, 0], [6, 2.4], [0, 2.4]], seg: 14, sides: 6, fine: true }))),
   { is: "side", mat: shade, points: [[BACK + 0.7, SEAM - 0.8], [FRONT - 0.7, SEAM - 0.8], [FRONT - 0.7, SEAM + 0.1], [BACK + 0.7, SEAM + 0.1]], w: W - 1.6 },
   { is: "side", mat: plastic, points: shell, w: W, edge: 6, round: 4, smooth: true, sharp: SEAM },
@@ -136,12 +136,12 @@ export const breadbin = (plastic: Material, shade: Material, functions: Material
   well(LEFT - 1 - 0.25 * PITCH, LEFT + 15.75 * PITCH, -2.6, 37.5),
   well(LEFT + 2.25 * PITCH - 1, LEFT + 11.25 * PITCH, 37.3, 56.6),
   well(142.8, 173.4, -41.5, 37.5),
-  { is: "keys", layout: keyboard(functions), cap: CAP, frame: deck.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.3, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
+  { is: "keys", layout: keyboard(functions), cap: cap(keys), frame: deck.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.3, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
 ];
 
 export const COMMODORE_64: DeskSpec = {
   pieces: [
-    ...breadbin("plastic-tan", "beige-shade", "key-tan", "grey-shade"),
+    ...breadbin("plastic-tan", "beige-shade", "key-brown", "key-tan", "grey-shade"),
     // the right side: two joystick sockets, the power switch and the power socket, in a dark recess across the seam
     right.mark("panel", 34, 18, 106, 21, { r: 3, mat: "plastic-char" }),
     ...stick(0, 15),
