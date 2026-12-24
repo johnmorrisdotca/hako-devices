@@ -52,9 +52,10 @@ export const MATERIALS = {
   "lid-red": { color: "#9d2428", metal: 0, rough: 0.4 },
   key: { color: "#131417", metal: 0, rough: 0.55 },
   // the caps of the early home computers, and the shade of a groove in a beige case
-  "key-brown": { color: "#3a2f25", metal: 0, rough: 0.5 },
-  "key-tan": { color: "#857b68", metal: 0, rough: 0.5 },
-  "beige-shade": { color: "#8f8467", metal: 0, rough: 0.7 },
+  "key-brown": { color: "#241f1b", metal: 0, rough: 0.55 },
+  "key-tan": { color: "#575042", metal: 0, rough: 0.55 },
+  "beige-shade": { color: "#5c543f", metal: 0, rough: 0.7 },
+  "plastic-tan": { color: "#8f8466", metal: 0, rough: 0.6 },
   // a keyboard computer's pale deck
   "deck-white": { color: "#ebe9e4", metal: 0, rough: 0.5 },
   "deck-well": { color: "#c9c7c1", metal: 0, rough: 0.6 },

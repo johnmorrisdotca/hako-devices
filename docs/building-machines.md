@@ -40,6 +40,14 @@ These helpers are in `src/build/kit.ts`. Run `pnpm machines` after a machine sta
 - `plate(width, height, depth, edge, rise)` is a plate facing the front. `edge` drops the rim. `rise` domes the middle.
 - `brushed-silver` is silver with a fine brush. The .glb only says `brush: line` on the material; the viewer makes the normal map in code as a DataTexture, so the .glb holds no picture and a strict page loads nothing from a blob. `matte-plastic` is a flat plastic. `screen-glass` is a dark glossy glass. A machine that does not use `brushed-silver` is written exactly as before.
 
+A machine whose side view is a curve is a description in `src/build/shaped/`, one file to a machine, made of the desk pieces of `src/build/desk.ts`:
+
+- `filleted(corners, steps)` in `src/build/forms.ts` turns a short list of corners, each with its own radius, into an outline. Give it the side view as `[front-to-back, height, radius]`.
+- A `side` piece with `smooth: true` sweeps that outline across the width and rounds both ends by `edge` (`sweptSide` in `src/build/shell.ts`). `sharp` is the height below which the ends stay square, for a case that meets its tray at a seam. The drawing shows the same curve: one fill for each run of faces, a line at each sharp bend.
+- A `keys` piece stands tall sculpted caps on any face (`placeCaps` in `src/build/keys.ts`). The layout is data: rows of key widths in key units, each row with its own start, lean and colour. The cap is data too: height, how far the top is in from each side, the dish. Never a grid of flat squares.
+- A mark with `line` is an outline only: a step or a seam moulded into a face.
+- `onFace(face, at, frame)` puts marks on a sloping face; give it the slope's frame.
+
 ## The steps
 
 1. **Pick one line.** Find its rows in `data/wishlist.json`, one machine per line. Add any model that is missing.

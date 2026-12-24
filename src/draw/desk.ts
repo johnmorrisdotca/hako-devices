@@ -17,6 +17,7 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "shell-space-grey": { top: "#232e40", front: "#1b2433", side: "#141c2a" },
   "plastic-white": { top: "#2c3a50", front: "#243042", side: "#1b2433" },
   "plastic-beige": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
+  "plastic-tan": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-platinum": { top: "#383a38", front: "#2d2f2e", side: "#222424" },
   "plastic-bondi": { top: "#1d4f59", front: "#173f48", side: "#113139" },
   "plastic-blue": { top: "#274a78", front: "#1f3d64", side: "#18304f" },
@@ -78,7 +79,7 @@ function markPoints(mark: Mark, x: number, y: number, lift: number): Vec3[] {
 function drawMark(d: Drawing, mark: Mark, layer: number) {
   const { n } = faceAxes(mark.face);
   if (mark.kind === "light") {
-    d.light(facePoint(mark.face, mark.at, mark.x, mark.y, 0.2), "#f4f7ff", Math.max(1, mark.w / 2), layer + 0.2, n);
+    d.light(facePoint(mark.face, mark.at, mark.x, mark.y, 0.2), mark.mat === "led-red" ? "#ff6b6b" : "#f4f7ff", Math.max(1, mark.w / 2), layer + 0.2, n);
     return;
   }
   if (mark.kind === "louvre" || mark.kind === "perf") {

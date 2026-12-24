@@ -24,8 +24,8 @@ function mitres(points: readonly Point[]): [number, number][] {
   });
 }
 
-/** The outline swept `w` across x, centred. Each end is rounded by `edge` in `seg` steps; a point lower than `sharp` keeps its sharp end, so a seam stays a seam, and the rounding grows over the next `edge` of height. */
-export function sweptSide(points: readonly Point[], w: number, edge: number, seg = 4, sharp = Number.NEGATIVE_INFINITY): THREE.BufferGeometry {
+/** The outline swept `w` across x, centred. Each end is rounded by `edge` in `seg` steps (`ends` gives the left and the right end their own); a point lower than `sharp` keeps its sharp end, so a seam stays a seam, and the rounding grows over the next `edge` of height. */
+export function sweptSide(points: readonly Point[], w: number, edge: number, seg = 4, sharp = Number.NEGATIVE_INFINITY, ends: readonly [number, number] = [edge, edge]): THREE.BufferGeometry {
   const n = points.length;
   const way = mitres(points);
   const keep = points.map(([, y]) => {
@@ -35,7 +35,7 @@ export function sweptSide(points: readonly Point[], w: number, edge: number, seg
   const ring = (side: number, step: number): THREE.Vector3[] => {
     const a = (Math.PI / 2) * (step / seg);
     return points.map(([z, y], i) => {
-      const soft = edge * keep[i];
+      const soft = ends[side < 0 ? 0 : 1] * keep[i];
       const inset = soft * (1 - Math.cos(a));
       return new THREE.Vector3(side * (w / 2 - soft * (1 - Math.sin(a))), y - way[i][1] * inset, z - way[i][0] * inset);
     });
