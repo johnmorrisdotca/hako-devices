@@ -10,6 +10,7 @@ import { startTilt } from "./element/orientation.ts";
 import { applyReal, placeInline } from "./element/picture.ts";
 import type { DeviceViewer, Painter } from "./element/scene.ts";
 import { HTMLBase, media, whyNot } from "./element/support.ts";
+import { isHeld } from "./moving.ts";
 import { PARTS } from "./parts.ts";
 import { CROSSFADE_MS, REDUCED_FADE_MS, revealDelay } from "./crossfade.ts";
 import type { Description } from "./fit.ts";
@@ -304,6 +305,7 @@ export class HakoDevice extends HTMLBase {
           onLost: () => fallBack("context-lost"),
           ground: !this.hasAttribute("no-ground") && !real,
           fireflies: this.hasAttribute("fireflies"),
+          held: !description && !part && isHeld(key),
         });
         this.viewer = made;
         if (this.driven) made.drive(this.driven);
