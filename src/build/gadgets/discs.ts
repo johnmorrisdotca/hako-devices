@@ -95,13 +95,15 @@ export function disc({ r, hole, thick, rings, print, picture, rays, shine, round
   const glass: Point[] = [[hole, 0], [hub, 0], [hub, thick], [hole, thick]];
   const pieces: Piece[] = [
     turned(clear, glass, RIM, { weight: 0.6, line: ring(glass, 32) }),
-    turned(both ? read[read.length - 1][1] : "disc-silver", rim(hub, true), RIM, { weight: 1.2, line: ring(whole, 48) }),
+    turned(both ? read[read.length - 1][1] : "disc-silver", rim(hub, true), RIM, { weight: 1.2, line: ring(whole, 48), ...(both ? { only: "drawing" } : {}) }),
   ];
   let from = hub;
   for (const [i, [to, mat]] of read.entries()) {
     const last = i === read.length - 1;
-    pieces.push(turned(mat, last ? rim(from, false) : [[from, 0], [to, 0], [to, half], [from, half]], RIM, only));
-    if (both && !last) pieces.push({ ...sheet(mat, circle(to, RIM), front, { holes: [circle(from, RIM)], weight: to - from < 2 ? 0 : 0.5, lift: 0.05 }), line: sheet(mat, circle(to, 32), front, { holes: [circle(from, 32)], lift: 0.05 }).mesh });
+    // read on both sides, a ring goes right through, so the face is level under a label on either side
+    const upper = both ? thick : half;
+    pieces.push(turned(mat, last ? (both ? [[from, 0], ...whole.slice(1, -1), [from, thick]] : rim(from, false)) : [[from, 0], [to, 0], [to, upper], [from, upper]], RIM, only));
+    if (both && !last) pieces.push(sheet(mat, circle(to, 32), front, { holes: [circle(from, 32)], weight: to - from < 2 ? 0 : 0.5, lift: 0.05, only: "drawing" }));
     from = to;
   }
   // the raised ring that keeps a stack of them apart, on the clear plastic of the side that is read, with its groove on the front
@@ -123,7 +125,7 @@ export function disc({ r, hole, thick, rings, print, picture, rays, shine, round
     }
   }
   // the inks lie closer together than a paper label's: a disc is thin
-  const thin = (g: THREE.BufferGeometry) => g.clone().scale(1, 1, both ? 0.2 : 0.4).translate(0, 0, both ? 0.03 : 0.06);
+  const thin = (g: THREE.BufferGeometry) => g.clone().scale(1, 1, both ? 0.2 : 0.4).translate(0, 0, both ? 0.05 : 0.06);
   const printed = (at: THREE.Matrix4, more: Partial<Solid> = {}) =>
     picture(print[1], (all) => ringed(all, ...print).map((piece) => ({ ...piece, mesh: thin(piece.mesh), line: piece.line && thin(piece.line), at, ...more })));
   const label = printed(front);
