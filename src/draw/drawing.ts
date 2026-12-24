@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { FOV_DEG, frameFor } from "../framing.ts";
 import { type Box, extent, type Vec3 } from "../build/kit.ts";
 import { type DrawingStyle, inStyle, STYLES } from "../styles.ts";
+import { packed } from "./packed.ts";
 
 export const W = 320;
 export const H = 220;
@@ -87,6 +88,8 @@ export class Drawing {
   readonly eye: THREE.Vector3;
   readonly bounds: THREE.Box3;
   readonly style: DrawingStyle;
+  /** Written in fewer bytes (packed.ts), for a machine with very many keys. */
+  packed = false;
   private items: { layer: number; depth: number; svg: string }[] = [];
   private frame = new THREE.Matrix4();
   private lift = 0;
@@ -454,7 +457,7 @@ export class Drawing {
     const ys = foot.map((p) => p[1]);
     const shadow = `<ellipse cx="${n((Math.min(...xs) + Math.max(...xs)) / 2)}" cy="${n(Math.max(...ys) - 4)}" rx="${n((Math.max(...xs) - Math.min(...xs)) * 0.45)}" ry="9" fill="#000" opacity=".55" filter="url(#soft)"/>`;
     const body = [...this.items].sort((a, c) => a.layer - c.layer || c.depth - a.depth).map((item) => item.svg);
-    const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" stroke-linejoin="round" stroke-linecap="round">${DEFS}<ellipse cx="160" cy="110" rx="150" ry="100" fill="url(#halo)"/>${shadow}${body.join("")}</svg>\n`;
+    const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" stroke-linejoin="round" stroke-linecap="round">${DEFS}<ellipse cx="160" cy="110" rx="150" ry="100" fill="url(#halo)"/>${shadow}${(this.packed ? packed(body) : body).join("")}</svg>\n`;
     return inStyle(text, this.style);
   }
 }

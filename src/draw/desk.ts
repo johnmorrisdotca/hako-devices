@@ -1,6 +1,7 @@
 // The drawings of the machines described as data (build/desk.ts): the same pieces as the mesh, each drawn over the one before it, so a spec lists its pieces from the back to the front.
 import { COVER, type DeskSpec, eachOfMark, facePoint, faceAxes, type Mark, type MarkKind, type Piece, type Ring } from "../build/desk.ts";
 import type { Material, Vec3 } from "../build/kit.ts";
+import { MATERIALS } from "../build/materials.ts";
 import { HOLE } from "./common.ts";
 import { type Drawing, type ShapeStyle, type SolidStyle } from "./drawing.ts";
 import { inset, reliefLoops } from "../build/shell.ts";
@@ -19,6 +20,11 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "plastic-white": { top: "#2c3a50", front: "#243042", side: "#1b2433" },
   "plastic-beige": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-tan": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
+  "plastic-stone": { top: "#3a3933", front: "#2f2e29", side: "#24231f" },
+  cream: { top: "#3b3a33", front: "#302f29", side: "#24241f" },
+  "steel-taupe": { top: "#3a3834", front: "#2f2d2a", side: "#242220" },
+  "line-blue": { top: "#1478a8", front: "#0f5f86", side: "#0b4662" },
+  putty: { top: "#33322c", front: "#292823", side: "#1f1f1b" },
   "plastic-platinum": { top: "#383a38", front: "#2d2f2e", side: "#222424" },
   "plastic-light-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
   "plastic-stone-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
@@ -85,7 +91,7 @@ function markPoints(mark: Mark, x: number, y: number, lift: number): Vec3[] {
 function drawMark(d: Drawing, mark: Mark, layer: number) {
   const { n } = faceAxes(mark.face);
   if (mark.kind === "light") {
-    d.light(facePoint(mark.face, mark.at, mark.x, mark.y, 0.2), mark.mat === "led-red" ? "#ff6b6b" : "#f4f7ff", Math.max(1, mark.w / 2), layer + 0.2, n);
+    d.light(facePoint(mark.face, mark.at, mark.x, mark.y, 0.2), mark.mat === "led-red" || mark.mat === "led-ruby" ? "#ff6b6b" : mark.mat === "led-green" ? "#3ee07a" : "#f4f7ff", Math.max(1, mark.w / 2), layer + 0.2, n);
     return;
   }
   if (mark.kind === "louvre" || mark.kind === "perf") {
@@ -102,12 +108,13 @@ function drawMark(d: Drawing, mark: Mark, layer: number) {
   }
   const cols = mark.cols ?? 1;
   const rows = mark.rows ?? 1;
-  if (!mark.round && rows === 1 && cols > 10 && mark.h > mark.w * 2) {
+  if (!mark.round && rows === 1 && (mark.ribs || cols > 10) && mark.h > mark.w * 2) {
     // ribs: one thin line each
-    const pitch = mark.w + (mark.gap ?? 0);
+    const shown = mark.lines ?? cols;
+    const pitch = ((mark.w + (mark.gap ?? 0)) * cols) / shown;
     const lines: [Vec3, Vec3][] = [];
-    for (let c = 0; c < cols; c++) {
-      const x = mark.x + (c - (cols - 1) / 2) * pitch;
+    for (let c = 0; c < shown; c++) {
+      const x = mark.x + (c - (shown - 1) / 2) * pitch;
       lines.push([facePoint(mark.face, mark.at, x, mark.y - mark.h / 2, 0.1), facePoint(mark.face, mark.at, x, mark.y + mark.h / 2, 0.1)]);
     }
     d.lines(lines, { stroke: "#05080e", sw: 0.7 }, layer, n);
@@ -115,10 +122,11 @@ function drawMark(d: Drawing, mark: Mark, layer: number) {
   }
   if (!mark.round && cols === 1 && rows > 2) {
     // grooves: one thin line each
-    const pitchY = mark.h + (mark.gapY ?? mark.gap ?? 0);
+    const shown = mark.lines ?? rows;
+    const pitchY = ((mark.h + (mark.gapY ?? mark.gap ?? 0)) * rows) / shown;
     const lines: [Vec3, Vec3][] = [];
-    for (let row = 0; row < rows; row++) {
-      const y = mark.y + ((rows - 1) / 2 - row) * pitchY;
+    for (let row = 0; row < shown; row++) {
+      const y = mark.y + ((shown - 1) / 2 - row) * pitchY;
       lines.push([facePoint(mark.face, mark.at, mark.x - mark.w / 2, y, 0.1), facePoint(mark.face, mark.at, mark.x + mark.w / 2, y, 0.1)]);
     }
     d.lines(lines, { stroke: "#05080e", sw: 0.7 }, layer, n);
@@ -141,11 +149,11 @@ function drawMark(d: Drawing, mark: Mark, layer: number) {
     return;
   }
   if (mark.line) {
-    eachOfMark(mark, (x, y) => void d.flat(markPoints(mark, x, y, 0.1), n, { stroke: "#05080e", sw: 0.8 }, layer));
+    eachOfMark(mark, (x, y) => void d.flat(markPoints(mark, x, y, 0.1), n, { stroke: mark.tint && mark.mat ? MATERIALS[mark.mat].color : "#05080e", sw: 0.8 }, layer));
     return;
   }
   // too thin to carry a line of its own
-  const style: ShapeStyle = Math.min(mark.w, mark.h) < 4 ? { fill: MARK_STYLE[mark.kind].fill } : MARK_STYLE[mark.kind];
+  const style: ShapeStyle = mark.tint && mark.mat ? { fill: MATERIALS[mark.mat].color } : Math.min(mark.w, mark.h) < 4 ? { fill: MARK_STYLE[mark.kind].fill } : MARK_STYLE[mark.kind];
   eachOfMark(mark, (x, y) => void d.flat(markPoints(mark, x, y, 0.1), n, style, layer));
 }
 
@@ -164,7 +172,7 @@ function drawCurvedSide(d: Drawing, piece: Extract<Piece, { is: "side" }>, look:
     const a = point(i, 0);
     const b = point(i + 1, 0);
     const normal = normalOf(i);
-    if (!d.facing([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], normal)) return null;
+    if ((piece.tray && normal[1] > Math.abs(normal[2])) || !d.facing([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], normal)) return null;
     return Math.abs(normal[1]) > Math.abs(normal[2]) ? look.top : look.front;
   });
   for (let i = 0; i < n; i++) {
@@ -185,7 +193,7 @@ function drawCurvedSide(d: Drawing, piece: Extract<Piece, { is: "side" }>, look:
     if (edge || (seen[i] && bend < 0.82)) edges.push([point(i, -1), point(i, 1)]);
   }
   // a thin plate is a part of a face, not a body: a lighter line
-  const sw = piece.fine ? 0.7 : piece.w < 3 ? 1 : 1.6;
+  const sw = piece.fine ? 0.7 : piece.tray || piece.w < 3 ? 1 : 1.6;
   d.lines(edges, { stroke: LINE, sw }, layer + 0.02);
   d.flat(pts.map((_, i) => point(i, 1)), [1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
   d.flat(pts.map((_, i) => point(i, -1)), [-1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
@@ -227,24 +235,27 @@ function drawPad(d: Drawing, piece: Extract<Piece, { is: "pad" }>, look: SolidSt
 
 /** An upright solid with any outline: the runs of its wall that look at the viewer, and its top. */
 function drawPlate(d: Drawing, piece: Extract<Piece, { is: "plate" }>, look: SolidStyle, layer: number) {
-  const n = piece.plan.length;
+  const { every = 1 } = piece;
+  const plan = every > 1 ? piece.plan.filter((_, i) => i % every === 0) : piece.plan;
+  const n = plan.length;
   let area = 0;
-  for (let i = 0; i < n; i++) area += piece.plan[i][0] * piece.plan[(i + 1) % n][1] - piece.plan[(i + 1) % n][0] * piece.plan[i][1];
+  for (let i = 0; i < n; i++) area += plan[i][0] * plan[(i + 1) % n][1] - plan[(i + 1) % n][0] * plan[i][1];
   const turn = area > 0 ? 1 : -1;
-  const point = (i: number, y: number): Vec3 => [piece.plan[i % n][0], y, piece.plan[i % n][1]];
-  const seen = piece.plan.map((a, i) => {
-    const b = piece.plan[(i + 1) % n];
+  const point = (i: number, y: number): Vec3 => [plan[i % n][0], y, plan[i % n][1]];
+  const seen = plan.map((a, i) => {
+    const b = plan[(i + 1) % n];
     return d.facing([(a[0] + b[0]) / 2, (piece.y0 + piece.y1) / 2, (a[1] + b[1]) / 2], [(b[1] - a[1]) * turn, 0, -(b[0] - a[0]) * turn]);
   });
   const sw = piece.fine ? 0.7 : 1.6;
   for (let i = 0; i < n; i++) {
-    if (!seen[i] || seen[(i - 1 + n) % n]) continue;
+    // a plate thinner than its own line has no wall to show
+    if (piece.y1 - piece.y0 < 1 || !seen[i] || seen[(i - 1 + n) % n]) continue;
     const run: number[] = [i];
     let j = i;
     while (seen[j % n] && j < i + n) run.push(++j);
     d.shapes([[...run.map((k) => point(k, piece.y0)), ...run.reverse().map((k) => point(k, piece.y1))]], { fill: look.front, stroke: LINE, sw }, layer);
   }
-  d.flat(piece.plan.map((_, i) => point(i, piece.y1)), [0, 1, 0], { fill: look.top, stroke: LINE, sw: piece.fine ? 0.7 : 1 }, layer + 0.02);
+  d.flat(plan.map((_, i) => point(i, piece.y1)), [0, 1, 0], { fill: look.top, stroke: LINE, sw: piece.fine ? 0.7 : 1 }, layer + 0.02);
 }
 
 function drawPiece(d: Drawing, piece: Piece, layer: number) {
@@ -346,6 +357,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
 
 /** One machine's drawing from its pieces. */
 export function deskDrawing(d: Drawing, spec: DeskSpec) {
+  if (spec.packed) d.packed = true;
   const trail = spec.trail ?? [];
   const draw = (piece: Piece, layer: number) => {
     if (piece.only === "mesh") return;

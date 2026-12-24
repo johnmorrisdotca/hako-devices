@@ -22,10 +22,12 @@ export interface WireFacts {
   thickFrom: string | null;
 }
 
-/** The cords of the wired devices, by key. Both lengths are one owner's own measurements, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
+/** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
+  // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
+  "super-famicom-controller": { length: 900, lengthFrom: null, thick: 4.4, thickFrom: null },
 };
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -119,14 +121,16 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 
 const PLUGS: Readonly<Record<string, Plug>> = {
   "snes-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  "super-famicom-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
 };
 
 /** The places of a device, by name: none for most. */
 export function placesOf(key: string): Readonly<Record<string, Place>> {
-  // the places written beside the rows of the solids take the object of the same number
-  const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: Object.keys(GADGET_PLUGS).filter((object) => object.endsWith(name.replace(/^[a-z]+/, ""))) }]));
+  // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, and the others take nothing until their objects are drawn
+  const own = key === "family-computer-famicom" ? "famicom-" : null;
+  const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [] }]));
   return { ...docks, ...PLACES[key] };
 }
 

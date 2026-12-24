@@ -50,10 +50,16 @@ export interface Mark {
   mat?: Material;
   /** A round mark's sides, when a field of them must stay small. */
   seg?: number;
+  /** Drawn as one thin line for each of its columns, which costs a drawing far fewer bytes than a shape each. */
+  ribs?: boolean;
+  /** How many lines the drawing of a ribbed or grooved field shows, evenly spread over it, when all of them would lie too close. */
+  lines?: number;
   /** Sits over other marks on its face. */
   over?: number;
-  /** Only its outline, this wide: a groove or a step round a panel. */
+  /** Only its outline, this wide: a groove or a step round a panel, or, with `tint`, a coloured line. */
   line?: number;
+  /** Its drawing is painted in its own colour: a stripe. */
+  tint?: boolean;
   /** A plain rectangle that stands this far out of its face: a rib or a bar. Its drawing is the flat mark's. */
   deep?: number;
 }
@@ -67,14 +73,14 @@ type Shape =
   | { is: "block"; mat: Material; x?: number; z?: number; w: number; d: number; r?: number; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
   /** `plain`: in the drawing one outline and one tone, for a part too small for more. */
   | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; plain?: boolean; frame?: THREE.Matrix4 }
-  /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. */
-  | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; fine?: boolean; frame?: THREE.Matrix4 }
+  /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. `tray` says it is the shallow lower half of a case: list it after the upper half, and its drawing leaves out its covered top and takes a lighter line, so that a heavy style does not fill it. */
+  | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; tray?: boolean; fine?: boolean; frame?: THREE.Matrix4 }
   /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */
   | { is: "relief"; mat: Material; plan: readonly (readonly [number, number])[]; top: Height; y0: number; round: number; rings?: number; frame?: THREE.Matrix4 }
   /** A hand-held body drawn from above: its outline [x, z], of any shape, and its height over and under every place, given how far in from the outline that place is (`swell` rounds the edge). `top` and `bottom` agree at the outline. `inset` is where the drawing ends the rounded edge, and `seam` the colour of a thin ridge round the rim. */
   | { is: "pad"; mat: Material; plan: readonly (readonly [number, number])[]; top: Inside; bottom: Inside; inset: number; cell?: number; seam?: Material; fine?: boolean; frame?: THREE.Matrix4 }
-  /** An upright solid with any outline from above: `plan` is its [x, z] points, hollows and all, and `edge` rounds its top and bottom edges. `hole` is cut right through it; the drawing leaves the hole to what is drawn in it. */
-  | { is: "plate"; mat: Material; plan: readonly (readonly [number, number])[]; hole?: readonly (readonly [number, number])[]; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
+  /** An upright solid with any outline from above: `plan` is its [x, z] points, hollows and all, and `edge` rounds its top and bottom edges. `hole` is cut right through it; the drawing leaves the hole to what is drawn in it. `every`: its drawing takes only every so many of the points, for a ribbed or a small round outline. */
+  | { is: "plate"; mat: Material; plan: readonly (readonly [number, number])[]; hole?: readonly (readonly [number, number])[]; y0: number; y1: number; edge?: number; every?: number; fine?: boolean; frame?: THREE.Matrix4 }
   /** A keyboard's tall caps on the plane of `frame`: x across, y towards the back row, the caps rising along +Z. */
   | { is: "keys"; layout: KeyLayout; cap: CapShape; frame: THREE.Matrix4 }
   /** A shape turned round an upright axis: its outline [radius, height]. `rims` are heights the drawing marks with a circle; `sides` is how many points the drawing gives a circle (20; 64 for a large one), `fine` its thin line.
@@ -109,6 +115,8 @@ export interface DeskSpec {
   seen?: "above";
   /** The parts that move, each a part of its own in the mesh (the node `node`, about the point `at`, with what a view needs to move it), drawn after everything else. Its pieces are given as they stand now; `swing` is the turn about `axis`, in radians, that carries a hinged part from there to shut and to fully open. */
   parts?: readonly { node: string; at: Vec3; extras: Readonly<Record<string, unknown>>; pieces: readonly Piece[]; swing?: { axis: Vec3; shut: number; open: number } }[];
+  /** Its drawing is written in fewer bytes: for a machine with very many keys. */
+  packed?: boolean;
   /** Where the caller's own words can go: its first is the main one. */
   prints?: readonly { id: string; at: Vec3; turn: Vec3; w: number; h: number; frame?: THREE.Matrix4 }[];
 }

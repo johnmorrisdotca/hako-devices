@@ -202,3 +202,7 @@ function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): G
 /** The American pad of 1991: two hollowed buttons in lavender and two domed ones in violet. */
 export const snesController = (lay?: Lay): Gadget =>
   superPad({ disc: "pad-dove", buttons: { x: "button-lavender", y: "button-lavender", a: "button-violet", b: "button-violet" }, hollow: ["x", "y"], letters: "console-white", words: "pad-dove" }, "snes-controller", lay);
+
+/** The Japanese pad of 1990, the body the American one was made from: four domed buttons in four colours on a grey disc. */
+export const superFamicomController = (lay?: Lay): Gadget =>
+  superPad({ disc: "pad-ash", buttons: { x: "pad-blue", y: "pad-green", a: "button-scarlet", b: "pad-yellow" }, hollow: [], letters: "pad-grey", words: "console-key" }, "super-famicom-controller", lay);

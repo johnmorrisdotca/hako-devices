@@ -46,7 +46,9 @@ export const MATERIALS = {
   "lid-red": { color: "#9d2428", metal: 0, rough: 0.4 },
   key: { color: "#131417", metal: 0, rough: 0.55 },
   // the caps of the early home computers, and the shade of a groove in a beige case
-  "key-brown": { color: "#241f1b", metal: 0, rough: 0.55 },
+  // and a darker brown, for the ones made again
+  "key-brown": { color: "#251b10", metal: 0, rough: 0.8 },
+  "key-umber": { color: "#1b120b", metal: 0, rough: 0.8 },
   "key-tan": { color: "#575042", metal: 0, rough: 0.55 },
   "beige-shade": { color: "#5c543f", metal: 0, rough: 0.7 },
   "plastic-tan": { color: "#8f8466", metal: 0, rough: 0.6 },
@@ -161,11 +163,11 @@ export const MATERIALS = {
   "console-night": { color: "#181818", metal: 0, rough: 0.62 },
   "console-coal": { color: "#131313", metal: 0, rough: 0.8 },
   /** The browns of the first machines for the living room: the shell, its wood and grain, the gold plate, the turning disc and the pale keys. */
-  "console-brown": { color: "#2a221e", metal: 0, rough: 0.55 },
-  "console-pitch": { color: "#151715", metal: 0, rough: 0.55 },
+  "console-brown": { color: "#2a221e", metal: 0, rough: 0.85 },
+  "console-pitch": { color: "#151715", metal: 0, rough: 0.85 },
   "wood-rose": { color: "#40260f", metal: 0, rough: 0.5 },
   "wood-dark": { color: "#1c0f06", metal: 0, rough: 0.55 },
-  "console-gold": { color: "#a18458", metal: 0.25, rough: 0.42 },
+  "console-gold": { color: "#a18458", metal: 0.25, rough: 0.6 },
   "console-disc": { color: "#a59e92", metal: 0.6, rough: 0.35 },
   "console-buff": { color: "#89836c", metal: 0, rough: 0.5 },
   "console-yellow": { color: "#c9b80a", metal: 0, rough: 0.5 },
