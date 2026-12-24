@@ -24,7 +24,7 @@ import { type DeviceState, stateOf } from "../moving.ts";
 import { DEFAULT_STYLE, STYLES, type StyleName } from "../styles.ts";
 import { hdd35, ssd25 } from "./parts-extra.ts";
 import * as clients from "./clients.ts";
-import { deskMesh, type DeskSpec } from "./desk.ts";
+import { COVER, deskMesh, type DeskSpec } from "./desk.ts";
 import { DESKS } from "./desks/index.ts";
 import { GADGETS, OBJECTS } from "./gadgets/index.ts";
 import { type Glb, toGlb } from "./glb.ts";
@@ -38,7 +38,7 @@ import { nucBody } from "./nuc.ts";
 import { NUC_BODIES } from "./nuc-bodies.ts";
 import { guestsOf, type Lay } from "./placing.ts";
 import * as pc from "./pc.ts";
-import { SHAPED } from "./shaped/index.ts";
+import { SHAPED, SHAPED_LIVE } from "./shaped/index.ts";
 import * as boards from "./pi/boards.ts";
 import type { BoardContext } from "./pi/boards.ts";
 import * as cases from "./pi/cases.ts";
@@ -118,10 +118,13 @@ const nasArt = (bays: number): BaseArt => ({
   },
 });
 
-/** A device of desk pieces: shown without its wire, it leaves out what trails off it. */
-const deskArt = (spec: DeskSpec): BaseArt => {
-  const shown = ({ state }: BaseContext) => (state?.wire === "none" && spec.trail ? { ...spec, trail: undefined } : spec);
-  return { seen: spec.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
+/** A device of desk pieces: shown without its wire, it leaves out what trails off it; doing something, it is its live form where it has one. */
+const deskArt = (plain: DeskSpec, live?: (state: DeviceState) => DeskSpec): BaseArt => {
+  const shown = ({ state }: BaseContext) => {
+    const spec = state && live ? live(state) : plain;
+    return state?.wire === "none" && spec.trail ? { ...spec, trail: undefined } : spec;
+  };
+  return { seen: plain.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
 };
 /** A device of solids, made as it is laid; shown without its wire, it leaves out what trails off it. */
 const gadgetArt = (make: (lay?: Lay) => Gadget): BaseArt => {
@@ -189,7 +192,7 @@ const BASE_ART: Record<string, BaseArt> = {
   ...Object.fromEntries(Object.entries(NUC_BODIES).map(([key, body]) => [key, plain((m) => nucBody(m, body), (d, m) => drawNucBody(d, m, body))])),
   ...Object.fromEntries(Object.entries(MACHINES).map(([key, spec]) => [key, plain((m) => machine(m, spec), (d) => drawMachines.machine(d, spec))])),
   ...Object.fromEntries(Object.entries(DESKS).map(([key, spec]) => [key, plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
-  ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, deskArt(spec)])),
+  ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, deskArt(spec, SHAPED_LIVE[key])])),
   ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, gadgetArt(make)])),
 };
 /** What goes into a place and is not a device of the catalogue yet. */
@@ -293,7 +296,7 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   model.within(place, () => art.mesh(model, ctx));
   model.seen = art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
-  const guests = guestsOf(key, state).map((guest) => ({ art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: state?.wire ? { wire: state.wire } : undefined } }));
+  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, under: guest.under, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: state?.wire ? { wire: state.wire } : undefined } }));
   for (const guest of guests) {
     const before = new Set(model.nodes.keys());
     const prints = model.prints.length;
@@ -305,7 +308,8 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
     model,
     paint: (d) => {
       d.within(place, () => art.draw(d, model, ctx));
-      for (const [i, guest] of guests.entries()) d.over(1000 * (i + 1), () => d.within(guest.frame, () => guest.art.draw(d, model, guest.ctx)));
+      // what lies under a shut lid is in the mesh, and not in the drawing; under an open one it is painted before the lid, which may reach over it
+      for (const [i, guest] of guests.entries()) if (!guest.covered) d.over(guest.under ? COVER / 2 + i : 1000 * (i + 1), () => d.within(guest.frame, () => guest.art.draw(d, model, guest.ctx)));
     },
   };
 }

@@ -67,9 +67,10 @@ export class DeviceViewer {
   private renderer: WebGLRenderer;
   private environment: Texture;
   private scene = new Scene();
-  private camera = new PerspectiveCamera(FOV_DEG, 320 / 220, 0.001, 10);
+  readonly camera = new PerspectiveCamera(FOV_DEG, 320 / 220, 0.001, 10);
   private root = new Group();
-  private device: Object3D | null = null;
+  device: Object3D | null = null;
+  step: ((dt: number) => boolean) | null = null; // moves the device's own parts each frame (element/moving.ts), and says whether anything moved
   private spinners: { node: Object3D; axis: "y" | "z" }[] = [];
   private leds: { material: MeshStandardMaterial; base: number; kind: string }[] = [];
   private flies: Firefly[] = [];
@@ -370,7 +371,7 @@ export class DeviceViewer {
   }
 
   /** Something may move: draw until it settles. */
-  private wake(): void {
+  wake(): void {
     this.lastActive = performance.now();
     this.needsDraw = true;
     if (!this.frame && this.visible && !document.hidden && !this.disposed) this.frame = requestAnimationFrame(this.tick);
@@ -427,14 +428,14 @@ export class DeviceViewer {
     if (!ambient) this.controls.autoRotate = false;
     const changed = this.controls.update(dt);
     if (ambient) this.animate(dt, now);
+    if (this.step?.(dt)) this.needsDraw = true;
     const due = now - this.lastDraw >= 1000 / AMBIENT_FPS - 2;
     if (this.needsDraw || changed || this.tween || (ambient && due)) {
       hideFromBelow(this.pools, this.camera);
       this.renderer.render(this.scene, this.camera);
       this.lastDraw = now;
       this.needsDraw = false;
-      this.frames++;
-      this.canvas.dataset.frames = String(this.frames);
+      this.canvas.dataset.frames = String(++this.frames);
       this.canvas.dataset.azimuth = this.controls.getAzimuthalAngle().toFixed(3);
       if (this.driven) {
         this.canvas.dataset.zoom = this.driven.zoom.toFixed(2);

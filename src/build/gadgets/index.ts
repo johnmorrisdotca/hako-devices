@@ -13,7 +13,7 @@ import { famicomControllerOne, famicomControllerTwo } from "./controllers-famico
 import { nesController, snesController } from "./controllers-nintendo.ts";
 import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
-import { plainCartridge } from "./media.ts";
+import { plainCartridge, plainDisc } from "./media.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { chromecast } from "./streaming.ts";
@@ -51,4 +51,5 @@ export const GADGETS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   "snes-cartridge": plainCartridge,
+  "compact-disc": plainDisc,
 };

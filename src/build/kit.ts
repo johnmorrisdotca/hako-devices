@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import { trailing, type Vec3 } from "../framing.ts";
+import { isFlat, trailing, type Vec3 } from "../framing.ts";
 import { MATERIALS, type Material } from "./materials.ts";
 
 export type { Vec3 };
@@ -17,6 +17,8 @@ interface BoxNode {
   linear: THREE.Matrix4;
   uv: boolean;
   parts: Map<Material, THREE.BufferGeometry[]>;
+  /** What a view needs to know to move the node: written into the file with it. */
+  extras?: Readonly<Record<string, unknown>>;
 }
 
 export interface PrintFace {
@@ -43,6 +45,8 @@ export class Box {
   readonly wires: Vec3[][] = [];
   /** Looked at from above whatever its height: a thing whose face is its top, such as a controller with grips that hang down. */
   seen?: "above";
+  /** The room the parts that swing take, shut and fully open. The view is framed on both, and its side is decided on the shut device, so that nothing turns or jumps while a part moves. */
+  readonly swung = { shut: new THREE.Box3(), open: new THREE.Box3() };
   /** What a device's drawing reads for the same numbers as its mesh. */
   lidFrame?: THREE.Matrix4;
   lidLength?: number;
@@ -71,12 +75,12 @@ export class Box {
   }
 
   /** A node of its own, placed at `at`; parts added with { node } are drawn around that point. Returns its name, made unique. */
-  node(name: string, at: Vec3, { uv = false }: { uv?: boolean } = {}): string {
+  node(name: string, at: Vec3, { uv = false, extras }: { uv?: boolean; extras?: Readonly<Record<string, unknown>> } = {}): string {
     let id = name;
     for (let n = 2; this.nodes.has(id); n++) id = `${name}-${n}`;
     const point = new THREE.Vector3(...at).applyMatrix4(this.frame);
     const linear = new THREE.Matrix4().extractRotation(this.frame);
-    this.nodes.set(id, { at: [point.x, point.y, point.z], linear, uv, parts: new Map() });
+    this.nodes.set(id, { at: [point.x, point.y, point.z], linear, uv, parts: new Map(), ...(extras ? { extras } : {}) });
     return id;
   }
 
@@ -103,7 +107,16 @@ export class Box {
     return this;
   }
 
-  /** Notes the middle line of a cord as the frame in force places it. */
+  /** Notes the room of a part that turns about a hinge (`at`, `axis`): `shapes` are the part as it is built, and `shut` and `open` the turns, in radians, that carry it from there to each end of its way. */
+  swing(shapes: readonly THREE.BufferGeometry[], at: Vec3, axis: Vec3, shut: number, open: number): this {
+    for (const [turn, room] of [[shut, this.swung.shut], [open, this.swung.open]] as const) {
+      const about = new THREE.Matrix4().makeTranslation(...at).multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...axis), turn)).multiply(new THREE.Matrix4().makeTranslation(-at[0], -at[1], -at[2]));
+      for (const shape of shapes) room.union(new THREE.Box3().setFromBufferAttribute(shape.clone().applyMatrix4(this.frame.clone().multiply(about)).getAttribute("position") as THREE.BufferAttribute));
+    }
+    return this;
+  }
+
+
   cord(points: readonly Vec3[]): this {
     this.wires.push(points.map((p) => new THREE.Vector3(...p).applyMatrix4(this.frame).toArray()));
     return this;
@@ -331,6 +344,8 @@ export interface Extent {
   core: THREE.Box3;
   /** What the view is framed on. */
   view: { min: Vec3; max: Vec3; flat: boolean };
+  /** Whether it has parts that swing: the view is then framed on more than what is built. */
+  swings: boolean;
   /** The point the mesh is centred on: the middle of its footprint, on the ground. */
   centre: THREE.Vector3;
   /** The screen's middle when it has one. */
@@ -357,6 +372,10 @@ export function extent(model: Box): Extent {
   const centre = new THREE.Vector3((core.min.x + core.max.x) / 2, bounds.min.y, (core.min.z + core.max.z) / 2);
   const hasScreen = [...model.nodes.keys()].some((name) => name.startsWith("screen-"));
   const screen = hasScreen ? boundsOf((name) => name.startsWith("screen-")).getCenter(new THREE.Vector3()) : null;
-  const view = trailing(core.min.toArray(), core.max.toArray(), bounds.min.toArray(), bounds.max.toArray());
-  return { bounds, core, view: model.seen === "above" ? { ...view, flat: true } : view, centre, screen };
+  // with parts that swing, the box to frame holds them shut and open, and the side it is seen from is the shut device's
+  const swings = !model.swung.open.isEmpty();
+  const still = swings ? boundsOf((name) => !/^(trail|open)(-|$)/.test(name)).union(model.swung.shut) : core;
+  const room = swings ? still.clone().union(model.swung.open) : core;
+  const view = { ...trailing(room.min.toArray(), room.max.toArray(), bounds.clone().union(room).min.toArray(), bounds.clone().union(room).max.toArray()), flat: model.seen === "above" || isFlat(still.min.toArray(), still.max.toArray()) };
+  return { bounds, core, view, centre, screen, swings };
 }

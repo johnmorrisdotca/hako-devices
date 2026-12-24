@@ -1,7 +1,7 @@
 // Putting an object into a place of a device: the frame that carries the object's own millimetres to the device's, from the point where the two meet. An object on a wire stays outside
 // on the table, its plug goes in, and it is told where its plug has gone so that its wire can run there.
 import * as THREE from "three";
-import { type DeviceState, type Join, placesOf, plugOf } from "../moving.ts";
+import { type DeviceState, type Join, openOf, placesOf, plugOf } from "../moving.ts";
 import { moved, turnY } from "./kit.ts";
 
 /** How an object is laid when it is not alone: where its plug is and where its wire coils, in the object's own millimetres, or how much of it is inside the device it stands in. */
@@ -26,6 +26,9 @@ export interface Guest {
   /** From the object's millimetres to the device's. */
   frame: THREE.Matrix4;
   lay: Lay;
+  /** In a place under a part of the device that opens; and out of sight, because that part is shut. */
+  under: boolean;
+  covered: boolean;
 }
 
 /** The objects in a device's places, each with its frame. Throws when a place or an object is not known, or when the object does not fit the place. */
@@ -36,10 +39,11 @@ export function guestsOf(host: string, state: DeviceState | undefined): Guest[] 
     if (!place) throw new Error(`"${host}" has no place "${name}"${Object.keys(places).length ? `: it has ${Object.keys(places).join(", ")}` : ""}.`);
     const plug = plugOf(key);
     if (!plug || !place.takes.includes(key)) throw new Error(`"${key}" does not go into the place "${name}" of "${host}": it takes ${place.takes.join(", ")}.`);
-    if (!plug.wired || !place.rest) return { place: name, key, frame: seated(place, plug), lay: { sunk: place.depth } };
+    const covered = place.under !== undefined && openOf(state, place.under) <= 0;
+    if (!plug.wired || !place.rest) return { place: name, key, frame: seated(place, plug), lay: { sunk: place.depth }, under: place.under !== undefined, covered };
     const frame = moved(place.rest.at[0], 0, place.rest.at[1]).multiply(turnY(place.rest.turn));
     const back = frame.clone().invert();
     const coil = new THREE.Vector3(place.rest.coil[0], 0, place.rest.coil[1]).applyMatrix4(back);
-    return { place: name, key, frame, lay: { plug: back.clone().multiply(seated(place, plug)), coil: [coil.x, coil.z] } };
+    return { place: name, key, frame, lay: { plug: back.clone().multiply(seated(place, plug)), coil: [coil.x, coil.z] }, under: place.under !== undefined, covered };
   });
 }

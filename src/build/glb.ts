@@ -32,7 +32,7 @@ const round6 = (v: number) => Math.round(v * 1e6) / 1e6;
 
 /** Turns a device into .glb bytes: millimetres to metres, centred on the middle of its footprint, standing on y = 0. */
 export function toGlb(model: Box): Glb {
-  const { bounds, centre } = extent(model);
+  const { bounds, centre, view: framed, swings } = extent(model);
   const chunks: Uint8Array[] = [];
   let offset = 0;
   const bufferViews: Record<string, number>[] = [];
@@ -84,6 +84,7 @@ export function toGlb(model: Box): Glb {
     return materials.length - 1;
   };
 
+  const toFile = (v: Vec3) => v.map((each, i) => round6((each - centre.getComponent(i)) * MM));
   let triangles = 0;
   const meshes: Record<string, unknown>[] = [];
   const nodes: Record<string, unknown>[] = [];
@@ -152,6 +153,7 @@ export function toGlb(model: Box): Glb {
       mesh: meshes.length - 1,
       translation: [0, 1, 2].map((i) => round6((at[i] + q.getComponent(i) - centre.getComponent(i)) * MM)),
       scale: [round6(half * MM), round6(half * MM), round6(half * MM)],
+      ...(node.extras ? { extras: node.extras } : {}),
     });
   }
 
@@ -160,8 +162,8 @@ export function toGlb(model: Box): Glb {
     extensionsUsed: ["KHR_mesh_quantization", "KHR_materials_emissive_strength"],
     extensionsRequired: ["KHR_mesh_quantization"],
     scene: 0,
-    // how it is looked at goes with the file, for the 3D view, only where a device says it
-    scenes: [{ name: "device", nodes: nodes.map((_, i) => i), ...(model.seen ? { extras: { seen: model.seen } } : {}) }],
+    // how it is looked at goes with the file, for the 3D view, only where a device says it; one with parts that swing takes the box to frame with it, in the file's own metres
+    scenes: [{ name: "device", nodes: nodes.map((_, i) => i), ...(model.seen || swings ? { extras: { ...(model.seen ? { seen: model.seen } : {}), ...(swings ? { view: { min: toFile(framed.min), max: toFile(framed.max), flat: framed.flat } } : {}) } } : {}) }],
     nodes,
     meshes,
     materials,

@@ -32,10 +32,14 @@ export function spinOf(node: Element): Spin {
   return { seconds, way: node.getAttribute("way") === "ccw" ? "ccw" : "cw" };
 }
 
-/** What the element's device is doing: `with` names what is in its places ("controller-1: snes-controller, cartridge: snes-cartridge") and `wire="none"` takes its wire off. Undefined when it just stands there. */
+/** What the element's device is doing: `with` names what is in its places ("controller-1: snes-controller, cartridge: snes-cartridge"), `wire="none"` takes its wire off, and `open` says how far what opens is open, from 0 to 1 (`open` alone is fully
+ * open; "lid: 1, tray: 0" for a device with several). With `open`, even at 0, the device is built with its moving parts, so that its lid can be opened in the 3D view. Undefined when it just stands there. */
 export function stateFrom(node: Element): DeviceState | undefined {
-  const pairs = (node.getAttribute("with") ?? "").split(",").map((pair) => pair.split(":").map((word) => word.trim()));
-  return stateOf({ with: Object.fromEntries(pairs.filter(([place, object]) => place && object)), wire: node.getAttribute("wire") === "none" ? "none" : undefined });
+  const pairsOf = (raw: string | null) => (raw ?? "").split(",").map((pair) => pair.split(":").map((word) => word.trim()));
+  const raw = node.getAttribute("open");
+  const named = pairsOf(raw).filter(([name, value]) => name && value);
+  const open = raw === null ? undefined : named.length ? Object.fromEntries(named.map(([name, value]) => [name, Number(value)])) : raw.trim() === "" ? 1 : Number(raw);
+  return stateOf({ with: Object.fromEntries(pairsOf(node.getAttribute("with")).filter(([place, object]) => place && object)), wire: node.getAttribute("wire") === "none" ? "none" : undefined, open, live: raw !== null });
 }
 
 /** The machine the element is asked to show: its `description` property, else its `build` attribute, else a catalogue device with a `print` or in a state of its own, which is built for it. */

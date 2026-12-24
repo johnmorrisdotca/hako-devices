@@ -6,11 +6,12 @@ import { descriptionOf, drawingStyleOf, keyNameOf, languageOf, spinOf, stateFrom
 import { bodyColourValue } from "./element/body.ts";
 import { adopt, CSS } from "./element/css.ts";
 import { HakoLineup } from "./element/lineup.ts";
+import { type MoveDetail, movesBetween, openWords } from "./element/moves.ts";
 import { startTilt } from "./element/orientation.ts";
 import { applyReal, placeInline } from "./element/picture.ts";
 import type { DeviceViewer, Painter } from "./element/scene.ts";
 import { HTMLBase, media, whyNot } from "./element/support.ts";
-import { isHeld } from "./moving.ts";
+import { type DeviceState, isHeld, openOf } from "./moving.ts";
 import { PARTS } from "./parts.ts";
 import { CROSSFADE_MS, REDUCED_FADE_MS, revealDelay } from "./crossfade.ts";
 import type { Description } from "./fit.ts";
@@ -21,7 +22,7 @@ import { drawingFile, STYLES } from "./styles.ts";
 import type { ViewChoice } from "./framing.ts";
 import { hakoSay } from "./strings.ts";
 
-export type { Painter };
+export type { MoveDetail, Painter };
 export { HakoLineup };
 export type HakoView = "picture" | "loading" | "3d" | "fallback" | "planned";
 
@@ -36,7 +37,7 @@ export function setAssetBase(url: string): void {
 const defaultBase = () => assetBase ?? new URL("./assets/", import.meta.url).href;
 
 export class HakoDevice extends HTMLBase {
-  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "wire"];
+  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "wire", "open"];
 
   /** A machine built from parts, as a property: the same as the `build` attribute's JSON. */
   private descriptionValue: Description | null = null;
@@ -52,6 +53,10 @@ export class HakoDevice extends HTMLBase {
   private renderQueued = false;
   private currentView: HakoView = "picture";
   private driven: ViewChoice | null = null;
+  /** The moving parts of the 3D view, while it has any; the state the page was last told of; and whether the drawing under the 3D view is of an older state. */
+  private parts: { set(state: DeviceState | undefined, atOnce?: boolean): void; dispose(): void } | null = null;
+  private told: { key: string; state: DeviceState | undefined } | null = null;
+  private stale = false;
 
   /** What is showing now. */
   get view(): HakoView {
@@ -146,6 +151,14 @@ export class HakoDevice extends HTMLBase {
       return;
     }
     if (name === "style" && !styleName(after)) return;
+    if (name === "open" && this.parts && after !== null) {
+      // the 3D view moves its own part; the drawing under it is made again when it next shows
+      const state = stateFrom(this);
+      this.tell(keyNameOf(this), state);
+      this.parts.set(state);
+      this.stale = true;
+      return;
+    }
     this.queue();
   }
 
@@ -169,7 +182,15 @@ export class HakoDevice extends HTMLBase {
     for (const clean of this.cleanups.splice(0)) clean();
     this.viewer?.dispose();
     this.viewer = null;
+    this.parts = null;
+    this.stale = false;
     this.built = null;
+  }
+
+  /** Says what has started to move since the device was last shown: `hako-move`, once for each part. */
+  private tell(key: string, state: DeviceState | undefined): void {
+    if (this.told?.key === key) for (const detail of movesBetween(key, this.told.state, state)) this.emit("hako-move", detail);
+    this.told = { key, state };
   }
 
   private setView(view: HakoView, why = ""): void {
@@ -240,6 +261,7 @@ export class HakoDevice extends HTMLBase {
       return;
     }
     this.setView("picture");
+    this.tell(key, part ? undefined : stateFrom(this));
 
     // the drawing
     let metrics: ArtMetrics | null = null;
@@ -319,6 +341,13 @@ export class HakoDevice extends HTMLBase {
           await made.load(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
         } else await made.load(`${base}${key}.glb`);
         if (generation !== this.generation) return;
+        if (description && stateFrom(this)?.live) {
+          const { moveParts } = await import("./element/moving.ts");
+          if (generation !== this.generation) return;
+          // a press on the lid opens it, or shuts it
+          this.parts = moveParts(made, reduced, (_kind, name) => this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)));
+          this.parts.set(stateFrom(this), true);
+        }
         made.setFlipped(this.hasAttribute("flipped"));
         made.setBodyColour(bodyColourValue(this.getAttribute("body-colour")));
         // the drawing stays a moment, then becomes the device
@@ -351,7 +380,9 @@ export class HakoDevice extends HTMLBase {
           this.release = window.setTimeout(() => {
             this.viewer?.dispose();
             this.viewer = null;
+            this.parts = null;
             if (generation === this.generation) this.setView("picture");
+            if (this.stale) this.queue();
           }, RELEASE_MS);
         }
       },

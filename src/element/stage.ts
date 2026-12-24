@@ -4,6 +4,13 @@ import { trailing, type Vec3 } from "../framing.ts";
 
 /** The box to frame: the device without the cords that trail off it and off what is plugged into it, and part of the way to their ends. A device whose file says it is seen from above is, whatever its height. */
 export function framedBounds(device: Object3D): { min: Vec3; max: Vec3; flat: boolean } {
+  // a device with parts that swing says what to frame, so that the view stays still while they move
+  const own = device.userData.view as { min: Vec3; max: Vec3; flat: boolean } | undefined;
+  if (own) {
+    device.updateWorldMatrix(true, false);
+    const room = new Box3(new Vector3(...own.min), new Vector3(...own.max)).applyMatrix4(device.matrixWorld);
+    return { min: room.min.toArray(), max: room.max.toArray(), flat: own.flat };
+  }
   const all = new Box3().setFromObject(device);
   const core = all.clone();
   const trails: [Object3D, Object3D][] = [];

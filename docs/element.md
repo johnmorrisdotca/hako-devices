@@ -63,6 +63,24 @@ With neither attribute nothing changes and nothing more is loaded: the device is
 
 The picture is framed on the device and the objects in its places, not on their wires, and a wire never changes the side a device is seen from: it only moves the camera back a little.
 
+## What opens
+
+A part that opens on the real device opens here, with its inside drawn. `open` says how far, from 0 (shut) to 1 (fully open); the attribute alone means fully open, and a device with several such parts names them (`open="lid: 1, tray: 0"`).
+
+```html
+<hako-device key="playstation-scph-1000" open="1" with="disc: compact-disc"></hako-device>
+```
+
+| Device | Opens | Its inside | Places under it |
+| --- | --- | --- | --- |
+| `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, for now a plain silver disc with its hole and clear ring |
+
+With `open` set, even to 0, the device is built in the page with its lid as a part of its own, so in the 3D view a press on the lid opens it and a second press shuts it. The lid moves for a little under half a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. The element changes its own `open` attribute when the reader presses, so a page can read it. What lies in a place under a shut lid is in the 3D model and is left out of the drawing. The direction the device is seen from is the same shut, half open and open, and the same as with nothing set: the view is framed once, on the device with its lid shut and fully open, so nothing turns or jumps while the lid moves.
+
+Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press` or `release`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
+
+Without the attribute nothing changes: the device is its shipped drawing and mesh, shut. In code: `buildDevice("playstation-scph-1000", { open: 1, with: { disc: "compact-disc" } })`, and `{ live: true }` for the shut device with its moving parts.
+
 ## Keys and touch
 
 Drag turns it and a finger still scrolls the page up and down. These are the element's own hands, for a page that adds none; [the family's view controls](#the-familys-view-controls) can take them over. Once it has the focus the wheel and a pinch zoom. Arrow keys turn it, `+` and `-` zoom, Home, `0` or a double-click put it back. On a phone leaning it turns the view a little; where a browser must ask first, a "Tilt to turn" button asks. Under `prefers-reduced-motion` nothing turns by itself and the crossfade is a short fade. The 3D canvas is held to a pixel budget (`pixelRatioFor`: a ratio of 2 at most, 4096 pixels on a side and 6 million in all), and it draws only while something moves, never out of sight or in a hidden tab.

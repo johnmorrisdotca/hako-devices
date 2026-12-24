@@ -38,6 +38,14 @@ export interface DeviceState {
   with?: Readonly<Record<string, string>>;
   /** The cord of a wired device: "full", or "none" to show it clean, with only the sleeve where its wire begins. */
   wire?: "full" | "none";
+  /** Built with every part that moves as a part of its own and its inside drawn, even while it is shut and nothing is pressed, so that a view can move them without building it again. */
+  live?: boolean;
+}
+
+/** How far a part of a device is open in a state, from 0 to 1. One number is for every part that opens. */
+export function openOf(state: DeviceState | undefined, name: string): number {
+  const open = typeof state?.open === "number" ? state.open : (state?.open?.[name] ?? 0);
+  return Number.isFinite(open) ? Math.min(1, Math.max(0, open)) : 0;
 }
 
 /** A state with everything that says nothing taken out, or undefined when nothing is left: shut, nothing pressed, nothing in its places, the wire on. A device in that state is built exactly as one with no state at all. */
@@ -48,11 +56,12 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
   if (state.pressed?.length) out.pressed = state.pressed;
   if (state.with && Object.keys(state.with).length) out.with = state.with;
   if (state.wire === "none") out.wire = "none";
+  if (state.live) out.live = true;
   return Object.keys(out).length ? out : undefined;
 }
 
 /** The kinds of sound a moving part makes, one for each kind of part. */
-export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "tray";
+export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray";
 
 type Triple = readonly [number, number, number];
 
@@ -71,6 +80,16 @@ export interface Place extends Join {
   rest?: { at: readonly [number, number]; turn: number; coil: readonly [number, number] };
   /** How much of the object is inside the device once it is in, in millimetres along the way in. */
   depth?: number;
+  /** The part that covers the place while it is shut: what is in the place is then out of sight. */
+  under?: string;
+  sound?: SoundKind;
+}
+
+/** A part that opens. It turns about a hinge: a point, the axis it turns round (one long), and the degrees it has turned when it is fully open. An angle nobody states is an estimate: its page is null. */
+export interface Opening {
+  hinge: { at: Triple; axis: Triple };
+  angle: number;
+  angleFrom: string | null;
   sound?: SoundKind;
 }
 
@@ -86,11 +105,22 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     "controller-2": { at: [43, 22, 124], into: [0, 0, -1], up: [0, 1, 0], takes: ["snes-controller"], rest: { at: [92, 262], turn: -8, coil: [164, 176] }, sound: "plug" },
     cartridge: { at: [0, 71.5, -30], into: [0, -1, 0], up: [0, 0, 1], takes: ["snes-cartridge"], depth: 24, sound: "cartridge" },
   },
+
+  // a disc lies on the hub in the middle of the well, its printed side up, under the lid
+  "playstation-scph-1000": {
+    disc: { at: [0, 50.6, 4.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
+  },
+};
+
+const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  // the round lid turns up about its back edge; how far is judged from a photograph of an open one (about 55 degrees), since nobody states it
+  "playstation-scph-1000": { lid: { hinge: { at: [0, 54, -80.5], axis: [-1, 0, 0] }, angle: 55, angleFrom: null, sound: "lid" } },
 };
 
 const PLUGS: Readonly<Record<string, Plug>> = {
   "snes-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "compact-disc": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
 };
 
 /** The places of a device, by name: none for most. */
@@ -102,6 +132,9 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
 
 /** The point of an object that goes into a place, or undefined for a thing that goes into nothing. */
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];
+
+/** The parts of a device that open, by name: none for most. */
+export const openingsOf = (key: string): Readonly<Record<string, Opening>> => OPENINGS[key] ?? {};
 
 /** The keys of every device that has places. */
 export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES)])];

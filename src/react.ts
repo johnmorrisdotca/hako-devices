@@ -15,6 +15,8 @@ export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "styl
   with?: string;
   /** `none` shows a wired device without its wire. */
   wire?: "full" | "none";
+  /** How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name. */
+  open?: string | number;
   assets?: string;
   spin?: string | number;
   way?: "cw" | "ccw";

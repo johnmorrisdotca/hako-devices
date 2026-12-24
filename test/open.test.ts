@@ -1,0 +1,98 @@
+import assert from "node:assert/strict";
+import { test } from "vitest";
+import { buildDevice } from "../src/build/index.ts";
+import { extent } from "../src/build/kit.ts";
+import { stateFrom } from "../src/element/attributes.ts";
+import { frameFor } from "../src/framing.ts";
+import { movesBetween, openWords } from "../src/element/moves.ts";
+import { openingsOf, openOf, placesOf, stateOf } from "../src/moving.ts";
+
+const PLAYSTATION = "playstation-scph-1000";
+const jsonOf = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true))));
+const node = (attributes: Record<string, string>) => ({ getAttribute: (name: string) => attributes[name] ?? null }) as unknown as Element;
+
+test("how far a part is open: one number for all, or a number by name, kept between 0 and 1", () => {
+  assert.equal(openOf(undefined, "lid"), 0);
+  assert.equal(openOf({ open: 0.4 }, "lid"), 0.4);
+  assert.equal(openOf({ open: { lid: 1 } }, "lid"), 1);
+  assert.equal(openOf({ open: { lid: 1 } }, "tray"), 0);
+  assert.equal(openOf({ open: 7 }, "lid"), 1);
+  assert.equal(openOf({ open: Number.NaN }, "lid"), 0);
+});
+
+test("every part that opens turns about an axis one long, and an angle nobody states is marked as an estimate", () => {
+  const { lid } = openingsOf(PLAYSTATION);
+  assert.equal(Math.hypot(...lid.hinge.axis), 1);
+  assert.ok(lid.angle > 0 && lid.angle <= 180);
+  assert.equal(lid.angleFrom, null);
+  assert.deepEqual(openingsOf("pi4"), {});
+  assert.equal(placesOf(PLAYSTATION).disc.under, "lid");
+});
+
+test("the open attribute: alone it is fully open, a number is that far, names give each part its own, and at 0 the device is still built to move", () => {
+  assert.deepEqual(stateFrom(node({ open: "" })), { open: 1, live: true });
+  assert.deepEqual(stateFrom(node({ open: "0.5" })), { open: 0.5, live: true });
+  assert.deepEqual(stateFrom(node({ open: "0" })), { live: true });
+  assert.deepEqual(stateFrom(node({ open: "lid: 1, tray: 0" })), { open: { lid: 1, tray: 0 }, live: true });
+  assert.equal(stateOf({ open: 0 }), undefined);
+  assert.equal(openWords(PLAYSTATION, { open: 1 }, "lid", 0), "0");
+});
+
+test("a shut PlayStation built to move has its lid as a part of its own, with its hinge beside it, and looks as before from outside", () => {
+  const [plain, live] = [buildDevice(PLAYSTATION), buildDevice(PLAYSTATION, { live: true })];
+  assert.ok(!plain.model.nodes.has("open-lid"));
+  const lid = jsonOf(live.glb().bytes).nodes.find((each: { name: string }) => each.name === "open-lid");
+  assert.deepEqual(lid.extras, { open: { name: "lid", axis: [-1, 0, 0], angle: 55, at: 0, sound: "lid" } });
+  assert.deepEqual(live.size, plain.size);
+  assert.ok(live.glb().bytes.length < 300 * 1024);
+});
+
+test("an open lid stands up behind the well, and the device is seen from the same side and framed on the same box, shut or open", () => {
+  const [shut, open] = [buildDevice(PLAYSTATION, { live: true }), buildDevice(PLAYSTATION, { open: 1 })];
+  const top = (built: typeof shut) => extent(built.model).bounds.max.y;
+  assert.ok(Math.abs(top(shut) - 60) < 0.5, `${top(shut)}`);
+  // a lid 170 mm across, turned up 55 degrees about its back edge
+  assert.ok(Math.abs(top(open) - (54 + 170 * Math.sin((55 * Math.PI) / 180))) < 6, `${top(open)}`);
+  assert.notEqual(open.svg(), shut.svg());
+  const [was, is, plain] = [extent(shut.model).view, extent(open.model).view, extent(buildDevice(PLAYSTATION).model).view];
+  assert.equal(is.flat, plain.flat);
+  assert.equal(was.flat, plain.flat);
+  for (let i = 0; i < 3; i++) assert.ok(Math.abs(was.min[i] - is.min[i]) < 0.01 && Math.abs(was.max[i] - is.max[i]) < 0.01, `${was.min} ${is.min} ${was.max} ${is.max}`);
+  // the direction the camera looks from is the same in every state, and the same as for the device with nothing set
+  const direction = (built: typeof shut) => {
+    const { view, screen } = extent(built.model);
+    const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, 320 / 220, view.flat);
+    return f.position.map((v, i) => (v - f.target[i]) / f.distance);
+  };
+  const first = direction(buildDevice(PLAYSTATION));
+  for (const state of [{ live: true }, { open: 0.5 }, { open: 1 }, { open: 1, with: { disc: "compact-disc" } }]) for (const [i, v] of direction(buildDevice(PLAYSTATION, state)).entries()) assert.ok(Math.abs(v - first[i]) < 1e-9, JSON.stringify(state));
+  assert.deepEqual(jsonOf(open.glb().bytes).scenes[0].extras.view.flat, plain.flat);
+  assert.equal(jsonOf(buildDevice(PLAYSTATION).glb().bytes).scenes[0].extras, undefined);
+  assert.ok(open.svg().length < 17 * 1024, `${open.svg().length}`);
+});
+
+test("a disc under a shut lid is in the mesh and not in the drawing; under an open lid it shows", () => {
+  const disc = { disc: "compact-disc" };
+  const [empty, shut, open] = [buildDevice(PLAYSTATION, { live: true }), buildDevice(PLAYSTATION, { live: true, with: disc }), buildDevice(PLAYSTATION, { open: 1, with: disc })];
+  assert.equal(shut.svg(), empty.svg());
+  assert.ok(shut.glb().triangles > empty.glb().triangles);
+  assert.notEqual(open.svg(), buildDevice(PLAYSTATION, { open: 1 }).svg());
+  assert.throws(() => buildDevice(PLAYSTATION, { with: { disc: "snes-cartridge" } }), /does not go into the place "disc"/);
+  // at every angle the lid is painted after the disc, which it may reach over: the drawing with a disc is the one without, with the disc put in before the lid
+  for (const amount of [0.25, 0.5, 0.75, 1]) {
+    const [without, withDisc] = [buildDevice(PLAYSTATION, { open: amount }).svg(), buildDevice(PLAYSTATION, { open: amount, with: disc }).svg()];
+    let [head, tail] = [0, 0];
+    while (without[head] === withDisc[head]) head++;
+    while (without[without.length - 1 - tail] === withDisc[withDisc.length - 1 - tail] && tail < without.length - head) tail++;
+    assert.ok(withDisc.length > without.length && head + tail >= without.length - 40, `${amount}: ${head} ${tail} ${without.length}`);
+    assert.ok(tail > 300 && without.slice(without.length - tail).includes("<path"), `${amount}: the lid is not painted after the disc (${tail})`);
+  }
+});
+
+test("what a page hears when a state changes: the lid, then what went in or out, then keys", () => {
+  assert.deepEqual(movesBetween(PLAYSTATION, undefined, { open: 1 }), [{ kind: "open", name: "lid", sound: "lid" }]);
+  assert.deepEqual(movesBetween(PLAYSTATION, { open: 1 }, { live: true }), [{ kind: "shut", name: "lid", sound: "lid" }]);
+  assert.deepEqual(movesBetween(PLAYSTATION, { open: 1 }, { open: 1, with: { disc: "compact-disc" } }), [{ kind: "in", name: "disc", sound: "disc" }]);
+  assert.deepEqual(movesBetween(PLAYSTATION, { open: 1 }, { open: 1 }), []);
+  assert.deepEqual(movesBetween("pi4", undefined, { pressed: ["a"] }), [{ kind: "press", name: "a", sound: null }]);
+});
