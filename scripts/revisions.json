@@ -29,7 +29,7 @@
   "apple-watch-ultra-4-49-mm": [{"revision":1,"version":"0.11.0","hash":"44b07f3fce14cce5"}],
   "apple-watch-ultra-49-mm": [{"revision":1,"version":"0.11.0","hash":"6284dc588a4cd87f"}],
   "atari-2600-four-switch": [{"revision":1,"version":"0.16.0","hash":"21f7d10af2749216"}],
-  "atari-5200-four-port": [{"revision":1,"version":"0.16.0","hash":"052d91e43e948719"}],
+  "atari-5200-four-port": [{"revision":1,"version":"0.16.0","hash":"052d91e43e948719"},{"revision":2,"version":"next","hash":"187713de22c028f1"}],
   "atari-7800": [{"revision":1,"version":"0.16.0","hash":"38d276f500206a08"}],
   "atari-jaguar": [{"revision":1,"version":"0.16.0","hash":"67728a44fec0ebdb"}],
   "atari-lynx": [{"revision":1,"version":"0.16.0","hash":"5366556070b9c445"}],
