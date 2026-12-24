@@ -34,7 +34,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -146,6 +146,25 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "family-computer-famicom": {
     cartridge: { at: [0, 38, -31.2], into: [0, -1, 0], up: [0, 0, 1], takes: ["famicom-cartridge"], depth: 17, holds: "door", sound: "cartridge" },
   },
+  "mega-drive-genesis-model-1": {
+    cartridge: { at: [0, 63, -33], into: [0, -1, 0], up: [0, 0, 1], takes: ["mega-drive-cartridge"], depth: 30, sound: "cartridge" },
+  },
+  "master-system-original": {
+    cartridge: { at: [65, 66.8, -33.8], into: [0, -1, 0], up: [0, 0, 1], takes: ["master-system-cartridge"], depth: 22, sound: "cartridge" },
+  },
+  // the old cartridge turns its picture away from the player, and the strip on its end is read from the front
+  "atari-2600-four-switch": {
+    cartridge: { at: [0, 89, -70], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-2600-cartridge"], depth: 43, sound: "cartridge" },
+  },
+  "atari-7800": {
+    cartridge: { at: [0, 70.3, -42.3], into: [0, -0.9699, -0.2436], up: [0, -0.2436, 0.9699], takes: ["atari-2600-cartridge"], depth: 19, sound: "cartridge" },
+  },
+  "game-gear": {
+    cartridge: { at: [0, 86, -13.4], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-gear-cartridge"], depth: 41.2, behind: true, sound: "cartridge" },
+  },
+  "game-boy-advance-agb-001": {
+    cartridge: { at: [0, 82, -6], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-advance-cartridge"], depth: 28.4, behind: true, sound: "cartridge" },
+  },
   "game-boy-dmg-01": {
     cartridge: { at: [0, 127, -11.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
   },
@@ -174,6 +193,12 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "super-famicom-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "nes-cartridge": { at: [0, 114, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "nintendo-64-cartridge": { at: [0, 22, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "mega-drive-cartridge": { at: [0, 30, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "master-system-cartridge": { at: [0, 22, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "game-gear-cartridge": { at: [0, 41.2, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  // it stands on its end, its open end up, and goes in the other way up with its back to the front
+  "atari-2600-cartridge": { at: [0, 55, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "game-boy-advance-cartridge": { at: [0, 28.4, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },

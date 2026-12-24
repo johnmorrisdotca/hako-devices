@@ -3,7 +3,7 @@ import { inset, type Point, roundRect } from "../solid.ts";
 import type { Label } from "../sticker.ts";
 import { disc, type Ink, label, type Laying, oval, under } from "./label-art.ts";
 
-interface Size {
+export interface Size {
   w: number;
   h: number;
 }
@@ -13,7 +13,7 @@ export interface Pair extends Label {
 }
 
 /** A notice as on the back of a cartridge, its lines of print plain bars of different lengths. */
-function notice({ w, h }: Size, inks: readonly string[], dark: Ink, pale: Ink, lay: Laying): Label {
+export function notice({ w, h }: Size, inks: readonly string[], dark: Ink, pale: Ink, lay: Laying): Label {
   const line = (x: number, y: number, long: number, high = 0.9): Point[] => [[x, y - high / 2], [x + long, y - high / 2], [x + long, y + high / 2], [x, y + high / 2]];
   const [left, wide] = [-w / 2 + 4, w - 8];
   const rows = Math.floor((h - 10) / 4);
@@ -23,7 +23,7 @@ function notice({ w, h }: Size, inks: readonly string[], dark: Ink, pale: Ink, l
   ], lay);
 }
 
-const pair = (front: Label, back: Label, inks: readonly string[], fold: Ink): Pair => ({ art: [...front.art, ...back.art], plain: [...front.plain, ...back.plain], fold: { ink: fold, colour: inks[fold] } });
+export const pair = (front: Label, back: Label, inks: readonly string[], fold: Ink): Pair => ({ art: [...front.art, ...back.art], plain: [...front.plain, ...back.plain], fold: { ink: fold, colour: inks[fold] } });
 
 /** A lighthouse on its rock at night, tall as the label is: the American cartridge of 1985. */
 export function lighthouse(w: number, h: number, r: number, back: Size, lay: Laying, layBack: Laying): Pair {

@@ -8,7 +8,7 @@ import { seam } from "./parts.ts";
 
 const moved = (points: readonly Point[], x: number, y: number): Point[] => points.map(([u, v]) => [x + u, y + v]);
 /** The strip of a label that turns over the top edge of its cartridge: round the edge's bevel and flat behind it. */
-const overTheTop = (x0: number, x1: number, top: number, front: number, bevel: number, deep: number): Solid => {
+export const overTheTop = (x0: number, x1: number, top: number, front: number, bevel: number, deep: number): Solid => {
   const row = (y: number, z: number): Vec3[] => [[x0, y, z], [x1, y, z]];
   return solid("ink-paper", surface([row(top - bevel, front + 0.08), row(top + 0.08, front - bevel), row(top + 0.08, front - deep)], 60), place(), { tint: true, weight: 0.4 });
 };

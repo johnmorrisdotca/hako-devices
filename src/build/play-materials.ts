@@ -72,6 +72,7 @@ export const PLAY_MATERIALS = {
   "moth-shade": { color: "#4d4949", metal: 0, rough: 0.75 },
   "plastic-persimmon": { color: "#c1790c", metal: 0, rough: 0.5 },
   "persimmon-shade": { color: "#7d4a06", metal: 0, rough: 0.6 },
+  "slate-shade": { color: "#333335", metal: 0, rough: 0.75 },
   // the paper of a label and its printing inks: each label gives them its own colours (`colour` of a solid)
   "ink-paper": { color: "#b9b9b4", metal: 0, rough: 0.55 },
   "ink-1": { color: "#808080", metal: 0, rough: 0.55 },

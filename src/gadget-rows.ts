@@ -15,6 +15,11 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["nes-cartridge", "NES cartridge", "classics", [120, 17, 134], {}],
   ["snes-cartridge", "SNES cartridge", "classics", [136, 20, 88], {}],
   ["nintendo-64-cartridge", "Nintendo 64 cartridge", "classics", [116, 18.5, 76.6], {}],
+  ["mega-drive-cartridge", "Mega Drive cartridge", "classics", [118, 15, 68], {}],
+  ["master-system-cartridge", "Master System cartridge", "classics", [108, 17, 69], {}],
+  ["game-gear-cartridge", "Game Gear cartridge", "classics", [66, 10, 68], {}],
+  ["atari-2600-cartridge", "Atari 2600 cartridge", "classics", [82, 20, 98], {}],
+  ["game-boy-advance-cartridge", "Game Boy Advance cartridge", "classics", [60, 9, 35], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

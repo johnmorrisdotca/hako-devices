@@ -4,9 +4,10 @@ import { test } from "vitest";
 import { attributesFromOptions, optionsFromAttributes } from "../src/attrs.ts";
 import { GADGETS } from "../src/build/gadgets/index.ts";
 import { buildDevice } from "../src/build/index.ts";
+import type { Piece } from "../src/build/solid.ts";
 import { stateFrom } from "../src/element/attributes.ts";
 import { deviceByKey } from "../src/index.ts";
-import { HOSTS, hasSticker, placesOf, STICKERED, stateOf } from "../src/moving.ts";
+import { HOSTS, hasSticker, placesOf, plugOf, STICKERED, stateOf } from "../src/moving.ts";
 
 const node = (attributes: Record<string, string>) => ({ getAttribute: (name: string) => attributes[name] ?? null }) as unknown as Element;
 const nodesOf = (key: string, state?: Parameters<typeof buildDevice>[1]) => [...buildDevice(key, state).model.nodes.keys()];
@@ -46,16 +47,18 @@ test("a device with no label stays as it is whatever is asked", () => {
 });
 
 test("a cartridge in its console keeps its label", () => {
-  const cartridges = { "super-famicom": "super-famicom-cartridge", "super-nintendo-entertainment-system-sns-001": "snes-cartridge", "nintendo-64": "nintendo-64-cartridge", "family-computer-famicom": "famicom-cartridge", "game-boy-dmg-01": "game-boy-cartridge" };
+  const cartridges = { "super-famicom": "super-famicom-cartridge", "super-nintendo-entertainment-system-sns-001": "snes-cartridge", "nintendo-64": "nintendo-64-cartridge", "family-computer-famicom": "famicom-cartridge", "game-boy-dmg-01": "game-boy-cartridge", "mega-drive-genesis-model-1": "mega-drive-cartridge", "master-system-original": "master-system-cartridge", "game-gear": "game-gear-cartridge", "atari-7800": "atari-2600-cartridge" };
   for (const [host, cartridge] of Object.entries(cartridges)) {
     assert.ok(nodesOf(host, { with: { cartridge } }).includes("sticker"), host);
     assert.ok(!nodesOf(host, { with: { cartridge }, sticker: "none" }).includes("sticker"), host);
   }
+  // the whole label of a Game Boy Advance cartridge is inside its console
+  assert.ok(!nodesOf("game-boy-advance-agb-001", { with: { cartridge: "game-boy-advance-cartridge" } }).includes("sticker"));
 });
 
 test("a label in its console lies in front of its cartridge's face, and nothing of it is under the edge of the slot", () => {
-  const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) => place.takes.filter(hasSticker).map((key) => ({ host, name, place, key }))));
-  assert.ok(places.length >= 7);
+  const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) => place.takes.filter((key) => hasSticker(key) && GADGETS[key]({ sunk: place.depth }).sticker).map((key) => ({ host, name, place, key }))));
+  assert.ok(places.length >= 12);
   for (const { host, name, place, key } of places) {
     const [at, into, out] = [place.at, place.into, place.up].map((v) => new THREE.Vector3(...v));
     const say = `${key} in ${host}`;
@@ -82,8 +85,11 @@ test("a label in its console lies in front of its cartridge's face, and nothing 
           if (place.depth) assert.ok(corner.clone().sub(at).dot(into) < 0.01, `${say}: a piece of the label is under the slot's edge`);
         }
         const middle = a.clone().add(b).add(c).divideScalar(3);
-        if (b.clone().sub(a).cross(c.clone().sub(a)).normalize().dot(out) < 0.9) continue;
-        const ray = new THREE.Raycaster(middle.clone().addScaledVector(out, 1.5), out.clone().negate(), 0, 3);
+        // a label lies on the front, or on the end that stands out of the slot
+        const looks = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
+        const way = [out, into.clone().negate()].find((each) => looks.dot(each) > 0.9);
+        if (!way) continue;
+        const ray = new THREE.Raycaster(middle.clone().addScaledVector(way, 1.5), way.clone().negate(), 0, 3);
         const [first] = ray.intersectObjects(all);
         // the console's own case may cover a part of it, as a Game Boy's does
         if (first && ray.intersectObjects(empty).some((each) => Math.abs(each.distance - first.distance) < 0.001)) continue;
@@ -93,9 +99,15 @@ test("a label in its console lies in front of its cartridge's face, and nothing 
     }
     assert.ok(seen > 5, say);
     const { depth } = place;
-    for (const piece of depth ? (GADGETS[key]({ sunk: depth }).sticker?.art ?? []) : []) {
+    if (!depth) continue;
+    // how far each point is from the end that goes in, whichever way up the object stands on its own
+    const inwards = new THREE.Vector3(...(plugOf(key) ?? place).into);
+    const reach = (pieces: readonly Piece[]) => pieces.flatMap((piece) => {
+      if (!("mesh" in piece)) return [];
       const p = (piece.line ?? piece.mesh).clone().applyMatrix4(piece.at).getAttribute("position");
-      for (let i = 0; i < p.count; i++) assert.ok(p.getY(i) > Number(depth) - 0.01, `${say}: the drawing shows the label under the slot's edge`);
-    }
+      return Array.from({ length: p.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(p, i).dot(inwards));
+    });
+    const foot = reach(GADGETS[key]().pieces).reduce((most, each) => Math.max(most, each));
+    for (const each of reach(GADGETS[key]({ sunk: depth }).sticker?.art ?? [])) assert.ok(foot - each > depth - 0.01, `${say}: the drawing shows the label under the slot's edge`);
   }
 });

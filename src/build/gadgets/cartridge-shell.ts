@@ -38,10 +38,14 @@ function mouthOf(plan: Plan, hole: Plan, y1: number): readonly [THREE.BufferGeom
     const g = skin([at(points, 0), at(points, y1)], 40, [false, false]);
     const p = g.getAttribute("position");
     // turned so that the outside faces out and the inside faces in, whatever way the open skin was turned
-    const [a, b, c] = [0, 1, 2].map((i) => new THREE.Vector3().fromBufferAttribute(p, i));
-    const normal = b.sub(a).cross(c.sub(a));
-    const middle = points.reduce(([x, z], [u, v]) => [x + u / points.length, z + v / points.length], [0, 0]);
-    const out = normal.x * (p.getX(0) - middle[0]) + normal.z * (p.getZ(0) - middle[1]) > 0;
+    // summed over the whole wall, since one face of a stepped outline may look towards its middle
+    let sum = 0;
+    for (let i = 0; i < p.count; i += 3) {
+      const [a, b, c] = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(p, i + k));
+      const normal = b.sub(a).cross(c.sub(a));
+      sum += normal.x * a.x + normal.z * a.z;
+    }
+    const out = sum > 0;
     if (out === inward) for (let i = 0; i < p.count; i += 3) {
       const [u, v] = [1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(p, i + k));
       p.setXYZ(i + 1, v.x, v.y, v.z);
