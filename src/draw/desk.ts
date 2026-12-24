@@ -33,6 +33,7 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "button-magenta": { top: "#8a2a55", front: "#6d1f43", side: "#521731" },
   "plastic-bondi": { top: "#1d4f59", front: "#173f48", side: "#113139" },
   "plastic-blue": { top: "#274a78", front: "#1f3d64", side: "#18304f" },
+  "bezel-slate": { top: "#274a78", front: "#1f3d64", side: "#18304f" },
   "plastic-graphite": { top: "#1b2433", front: "#141c2a", side: "#0f1622" },
 };
 const lookOf = (mat: Material): SolidStyle => LOOK[mat] ?? { top: "#141c2a", front: "#111a2a", side: "#0b111c" };
@@ -258,6 +259,29 @@ function drawPlate(d: Drawing, piece: Extract<Piece, { is: "plate" }>, look: Sol
   d.flat(plan.map((_, i) => point(i, piece.y1)), [0, 1, 0], { fill: look.top, stroke: LINE, sw: piece.fine ? 0.7 : 1 }, layer + 0.02);
 }
 
+/** A body with flat sides: each side between two rings, and both ends, as a face of its own, toned by the way it looks. */
+function drawFaces(d: Drawing, rings: readonly Ring[], look: SolidStyle, layer: number) {
+  const turn = d.placement().elements;
+  const middle = (points: Vec3[]) => points.reduce((sum, p) => sum.map((v, i) => v + p[i] / points.length) as Vec3, [0, 0, 0] as Vec3);
+  const corners = rings.map((ring) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]): Vec3 => [(x * ring.w) / 2, ring.y + (y * ring.h) / 2, ring.z]));
+  const face = (points: Vec3[], inside: Vec3, edged = true) => {
+    const [u, v] = [1, 2].map((i) => points[i].map((n, axis) => n - points[0][axis]));
+    const out = middle(points).map((n, axis) => n - inside[axis]);
+    const across: Vec3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const normal = across[0] * out[0] + across[1] * out[1] + across[2] * out[2] < 0 ? (across.map((n) => -n) as Vec3) : across;
+    const [x, y, z] = [0, 1, 2].map((row) => Math.abs(turn[row] * normal[0] + turn[row + 4] * normal[1] + turn[row + 8] * normal[2]));
+    d.flat(points, normal, { fill: y > x && y > z ? look.top : x > z ? look.side : look.front, ...(edged ? { stroke: LINE, sw: 1.2 } : {}) }, layer);
+  };
+  for (let i = 0; i + 1 < rings.length; i++) {
+    const inside = middle([...corners[i], ...corners[i + 1]]);
+    // two rings close together are a softened edge: its faces are filled and have no line of their own
+    const edged = Math.abs(rings[i + 1].z - rings[i].z) > 6;
+    for (let k = 0; k < 4; k++) face([corners[i][k], corners[i][(k + 1) % 4], corners[i + 1][(k + 1) % 4], corners[i + 1][k]], inside, edged);
+    if (i === 0) face(corners[0], inside);
+    if (i === rings.length - 2) face(corners[i + 1], inside);
+  }
+}
+
 function drawPiece(d: Drawing, piece: Piece, layer: number) {
   if (piece.is === "block") {
     const { x = 0, z = 0, w, d: depth, r = 0, y0, y1, mat } = piece;
@@ -266,6 +290,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     else d.box(x - w / 2, x + w / 2, y0, y1, z - depth / 2, z + depth / 2, style);
   } else if (piece.is === "loft") {
     const look = lookOf(piece.mat);
+    if (piece.faces) return void drawFaces(d, piece.rings, look, layer);
     const loops = piece.rings.map((ring) => ringPoints(ring));
     if (piece.plain) return void d.hullOf(loops.flat(), { fill: look.front, stroke: LINE, sw: 0.7 }, layer);
     d.hullOf(loops.flat(), { fill: look.side, stroke: LINE, sw: piece.fine ? 0.7 : 1.6 }, layer);

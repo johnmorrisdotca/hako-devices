@@ -71,8 +71,8 @@ export type Piece = Shape & {
 
 type Shape =
   | { is: "block"; mat: Material; x?: number; z?: number; w: number; d: number; r?: number; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
-  /** `plain`: in the drawing one outline and one tone, for a part too small for more. */
-  | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; plain?: boolean; frame?: THREE.Matrix4 }
+  /** `plain`: in the drawing one outline and one tone, for a part too small for more. `faces`: its drawing shows each flat side between two rings, and both ends, as a face of its own: for a body whose flat sides lean. */
+  | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; plain?: boolean; faces?: boolean; frame?: THREE.Matrix4 }
   /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. `tray` says it is the shallow lower half of a case: list it after the upper half, and its drawing leaves out its covered top and takes a lighter line, so that a heavy style does not fill it. */
   | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; tray?: boolean; fine?: boolean; frame?: THREE.Matrix4 }
   /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */

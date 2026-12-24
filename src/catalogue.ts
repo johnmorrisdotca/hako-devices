@@ -240,6 +240,7 @@ export const DEVICES: readonly Device[] = [
   whole("amiga-600", "Amiga 600", "classics", [350, 240, 75], ports({ power: 1 })),
   whole("zx-spectrum-16k-48k", "ZX Spectrum 16K/48K", "classics", [233, 144, 30], ports({ audio: 2, power: 1 })),
   whole("commodore-128", "Commodore 128", "classics", [431, 324, 63], ports({ power: 1 })),
+  whole("commodore-pet-2001", "Commodore PET 2001", "classics", [444.5, 482.6, 406.4], ports({ power: 1 })),
   whole("commodore-sx-64", "Commodore SX-64", "classics", [394, 620, 218], ports({ power: 1 })),
   whole("commodore-sx-64-keyboard", "Commodore SX-64 keyboard", "classics", [368, 180, 46], []),
   whole("commodore-vic-20", "Commodore VIC-20", "classics", [402, 205, 82], ports({ power: 1 })),
