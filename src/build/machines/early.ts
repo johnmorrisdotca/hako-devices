@@ -149,12 +149,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
   },
   "airpods-max": { size: [168.6, 83.4, 187.3], body: "alu", corner: 16, marks: [], shape: "headphones" },
   "apple-vision-pro": { size: [190, 120, 110], body: "alu", corner: 26, marks: [], shape: "headset" },
-  "nintendo-64": {
-    size: [260, 190, 73],
-    body: "plastic-char",
-    corner: 18,
-    marks: [top("panel", 0, -30, 110, 34), top("slot", 0, -30, 84, 8), front("dark", 0, 22, 24, 14, { cols: 4, rows: 1, gap: 14 }), top("key", -96, 52, 16, 9), top("key", 96, 52, 16, 9)],
-  },
   "game-boy-advance-agb-001": {
     size: [144.5, 24.5, 82],
     body: "plastic-grey",
