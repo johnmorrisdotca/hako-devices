@@ -4922,6 +4922,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "commodore-64c-ultimate": "8-bit",
   "amiga-500": "Amiga",
   "amiga-1200": "Amiga",
+  "amiga-600": "Amiga",
   "nextcube": "NeXT",
   "nextstation": "NeXT",
   "next-megapixel-display": "NeXT Displays",
