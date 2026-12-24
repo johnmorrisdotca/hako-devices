@@ -1,13 +1,17 @@
 // Home consoles with rounded cases whose tops slope to the front. Places are read off photographs of all four corners, set against each machine's own published size.
 import type { Vec3 } from "../kit.ts";
-import { atDepth, atHeight, circle, dots, facing, type Gadget, inset, moveAll, place, type Point, pushed, roundRect, sheet, skin, solid, stud, surface } from "../solid.ts";
+import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, type Solid, solid, stud, surface } from "../solid.ts";
+import { type DeviceState, openOf } from "../../moving.ts";
+import { doorOf, type Doored, opens } from "../doors.ts";
+import type { Lay } from "../placing.ts";
+import { fascia } from "./cartridge-shell.ts";
 import { seam, usbSocket } from "./parts.ts";
 
 /**
  * Japan's 16-bit console: 200 by 242 by 72 mm. A grey case that bulges round its sides and falls towards the front, a paler lid with a darker panel let into it, a sliding switch, a wide eject key and
  * a square reset key, two round-ended sockets in front and a row of vents over the back edge.
  */
-export function superFamicom(): Gadget {
+export function superFamicom(_lay?: Lay, state?: DeviceState): Doored {
   const plan = roundRect(200, 242, 20, 6);
   // the lid falls 30 mm from back to front
   const lid = (z: number) => 52.6 - z * 0.133;
@@ -43,17 +47,43 @@ export function superFamicom(): Gadget {
     return surface([x - 1.5, x + 1.5].map((u) => ts.map((t): Vec3 => [u, low(-121) + t * (lid(-121) - low(-121)) + 0.15, -121 + inAt(t) - 0.2])), 60);
   };
   const back = (x: number, y: number, out = 0) => facing.back(x, y, -120.8 - out);
+  // the door over the slot: a strip hinged along its back edge, which a cartridge pushes down against the back wall of the well under it. The case, the lid and the panel are open round the well
+  const live = opens(state, "door");
+  const SLOT = { w: 137.6, z: -18.2, d: 21.4, deep: 27 };
+  const mouth = (z: number): Point[] => roundRect(SLOT.w, SLOT.d, 2.4, 3).map(([x, y]) => [x, y + z - SLOT.z]);
+  const well = (): Solid[] => {
+    const down = Math.min(1, openOf(state, "door"));
+    return [
+      sheet("console-silver", inset(plan, 11).map(([x, y]): Point => [x, y * 1.009]), deck(0, 0), { holes: [roundRect(SLOT.w + 6, SLOT.d + 6, 2, 1).map(([x, y]) => [x, y - SLOT.z])], lift: 0, only: "mesh" }),
+      sheet("console-stone", roundRect(164, 156, 9, 4), deck(0, -2.5), { holes: [mouth(-2.5)], lift: 0.3, only: "mesh" }),
+      // the walls of the well
+      ...fascia("plastic-char", mouth(-2.5), [mouth(-2.5)], SLOT.deep).slice(1).map((piece) => ({ ...piece, at: deck(0, -2.5, 0.3) })),
+      sheet("console-stone", roundRect(164, 156, 9, 4), deck(0, -2.5), { weight: 0.9, lift: 0.3, only: "drawing" }),
+      sheet("hole", mouth(SLOT.z), deck(0, SLOT.z, 0.36), { weight: 0.8, only: "drawing" }),
+      sheet("hole", mouth(SLOT.z), deck(0, SLOT.z, 0.3 - SLOT.deep), { only: "mesh" }),
+      bar("bezel", 98, 9, 8, 0.6, deck(0, SLOT.z, 0.3 - SLOT.deep).multiply(place(0, 0, 4)), { only: "mesh" }),
+      // pushed down, the door is seen as the upper part of the back wall
+      ...(down > 0.5 ? [sheet("console-slate", roundRect(SLOT.w - 5, 5, 0.6, 1), deck(0, SLOT.z - SLOT.d / 2 + 3.4, 0.42), { weight: 0.4, only: "drawing" })] : []),
+    ];
+  };
+  const flap = (): Piece[] => moveAll(place(0, 2, 0), [
+    pushed("console-slate", mouth(SLOT.z).map(([x, y]): Point => [x * 0.996, y * 0.976]), 1.6, 0.4, deck(0, SLOT.z, -1.1), { weight: 0.8, ...(openOf(state, "door") > 0.5 ? { only: "mesh" } : {}) }, 1),
+    ...[-57.6, 57.6].map((x) => seam([[x, -7], [x, 7]], 1, deck(0, SLOT.z, 0.5), openOf(state, "door") > 0.5 ? { only: "mesh" } : {})),
+  ]);
   return {
+    ...(live ? { doors: [doorOf("super-famicom", "door", state, { pieces: flap() })] } : {}),
     pieces: moveAll(place(0, 2, 0), [
       solid("console-mist", skin([atHeight(roundRect(176, 222, 16, 4), 0), atHeight(roundRect(178, 224, 16, 4), 18)], 30), place(), { weight: 1 }),
-      solid("console-mist", skin(WALL.map(([t, by]) => level(t, by)), 50), place(), { weight: 1.8, line: skin(WALL.filter((_, i) => i !== 1 && i !== 4).map(([t, by]) => level(t, by)), 50), crease: 60 }),
-      solid("console-silver", skin([raised(8.6, -0.6), raised(8, 0.8), raised(8.4, 1.7), raised(9.6, 2.2), raised(11, 2.4)], 40), place(), { weight: 1, line: skin([raised(8, -0.6), raised(8, 2.4)], 40) }),
+      solid("console-mist", skin(WALL.map(([t, by]) => level(t, by)), 50, [true, !live]), place(), { weight: 1.8, line: skin(WALL.filter((_, i) => i !== 1 && i !== 4).map(([t, by]) => level(t, by)), 50), crease: 60 }),
+      solid("console-silver", skin([raised(8.6, -0.6), raised(8, 0.8), raised(8.4, 1.7), raised(9.6, 2.2), raised(11, 2.4)], 40, [!live, !live]), place(), { weight: 1, line: skin([raised(8, -0.6), raised(8, 2.4)], 40) }),
       ...[-71, 71].flatMap((x) => [seam([[x, -112], [x, -76]], 0.5, deck(0, 0)), seam([[x, 80], [x, 112]], 0.5, deck(0, 0))]),
       // the panel, the two doors over the cartridge, the keys
-      sheet("console-stone", roundRect(164, 156, 9, 4), deck(0, -2.5), { weight: 0.9, lift: 0.3 }),
-      sheet("console-slate", roundRect(137, 17, 4.6, 4), deck(0, -16, 0.4), { weight: 0.8 }),
-      seam([[-66, 0], [66, 0]], 0.5, deck(0, -16, 0.5), { only: "mesh" }),
-      ...[-57.6, 57.6].map((x) => seam([[x, -6], [x, 6]], 1, deck(0, -16, 0.5))),
+      ...(live ? well() : [
+        sheet("console-stone", roundRect(164, 156, 9, 4), deck(0, -2.5), { weight: 0.9, lift: 0.3 }),
+        sheet("console-slate", roundRect(137, 17, 4.6, 4), deck(0, -16, 0.4), { weight: 0.8 }),
+        seam([[-66, 0], [66, 0]], 0.5, deck(0, -16, 0.5), { only: "mesh" }),
+        ...[-57.6, 57.6].map((x) => seam([[x, -6], [x, 6]], 1, deck(0, -16, 0.5))),
+      ]),
       sheet("console-silver", roundRect(34, 25, 5, 4), deck(-52, 46.5, 0.35), { weight: 0.7 }),
       sheet("console-key", roundRect(30, 21, 3.4, 4), deck(-52, 46.5, 0.45), { weight: 0.5 }),
       sheet("hole", roundRect(28, 7, 1, 1), deck(-52, 41, 0.52), { weight: 0 }),

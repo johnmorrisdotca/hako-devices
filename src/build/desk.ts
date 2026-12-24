@@ -65,8 +65,8 @@ export interface Mark {
 }
 
 export type Piece = Shape & {
-  /** In the mesh only, when it is too fine for a drawing. */
-  only?: "mesh";
+  /** In the mesh only, when it is too fine for a drawing, or in the drawing only. */
+  only?: "mesh" | "drawing";
 };
 
 type Shape =
@@ -448,6 +448,7 @@ export function deskMesh(m: Box, spec: DeskSpec) {
     for (const [mat, list] of own.nodes.get("body")?.parts ?? []) for (const g of list) m.add(mat, g, [-part.at[0], -part.at[1], -part.at[2]], [0, 0, 0], { node });
   }
   for (const piece of spec.pieces) {
+    if (piece.only === "drawing") continue;
     m.within(piece.frame ?? flat, () => {
       if (piece.is === "wire") {
         m.add(piece.mat, wireGeometry(piece.points, piece.r));

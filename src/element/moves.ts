@@ -19,7 +19,8 @@ export function movesBetween(key: string, before: DeviceState | undefined, after
   }
   for (const [name, place] of Object.entries(placesOf(key))) {
     const [was, is] = [before?.with?.[name], after?.with?.[name]];
-    if (was !== is) moves.push({ kind: is ? "in" : "out", name, sound: place.sound ?? null });
+    const [had, has] = [was, is].map((what) => (what === undefined ? place.own === true : what !== "none"));
+    if (was !== is && (had || has)) moves.push({ kind: has ? "in" : "out", name, sound: place.sound ?? null });
   }
   const [was, is] = [before?.pressed ?? [], after?.pressed ?? []];
   const sound = pressingOf(key)?.sound ?? null;

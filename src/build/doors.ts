@@ -1,0 +1,66 @@
+// The doors of the machines described as solids (build/solid.ts): each a part of its own that turns about its hinge, with the hinge written into the file beside it so that a view can move it.
+import * as THREE from "three";
+import { gadgetDrawing } from "../draw/solid.ts";
+import type { Drawing } from "../draw/drawing.ts";
+import { type DeviceState, type Opening, openingsOf, openOf } from "../moving.ts";
+import { hiddenBy, shapesOf } from "../draw/hidden.ts";
+import { COVER } from "./desk.ts";
+import { Box, type Vec3 } from "./kit.ts";
+import type { Lay } from "./placing.ts";
+import { type Gadget, gadgetMesh, moveAll } from "./solid.ts";
+
+/** What of a machine turns with one of its doors: its pieces and its places for print as they stand while it is shut. */
+export interface Door extends Gadget {
+  name: string;
+  opening: Opening;
+  /** How far it is open, from 0 to 1. */
+  open: number;
+}
+
+/** What makes a machine: told how it is laid when it is in a place of another, and what it is doing. */
+export type Making = (lay?: Lay, state?: DeviceState) => Doored;
+
+/** A machine with the doors it has when it is built to open. */
+export interface Doored extends Gadget {
+  doors?: readonly Door[];
+}
+
+/** Whether a machine is asked for with its door as a part of its own. */
+export const opens = (state: DeviceState | undefined, name: string): boolean => state?.live === true || openOf(state, name) > 0;
+
+/** One of a machine's doors, open as far as the state says. */
+export const doorOf = (key: string, name: string, state: DeviceState | undefined, made: Gadget): Door => ({ ...made, name, opening: openingsOf(key)[name], open: openOf(state, name) });
+
+/** The turn about a hinge that carries a shut part to where it is when it is `open` as far as this. */
+export function turnedOpen({ hinge, angle }: Opening, open: number): THREE.Matrix4 {
+  const [x, y, z] = hinge.at;
+  return new THREE.Matrix4()
+    .makeTranslation(x, y, z)
+    .multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...hinge.axis), (open * angle * Math.PI) / 180))
+    .multiply(new THREE.Matrix4().makeTranslation(-x, -y, -z));
+}
+
+export function doorMesh(m: Box, doors: readonly Door[]): void {
+  for (const door of doors) {
+    const { opening, open } = door;
+    const at = [...opening.hinge.at] as Vec3;
+    const axis = [...opening.hinge.axis] as Vec3;
+    const whole = (opening.angle * Math.PI) / 180;
+    const node = m.node(`open-${door.name}`, at, { extras: { open: { name: door.name, axis, angle: opening.angle, at: open, sound: opening.sound ?? null } } });
+    const pieces = moveAll(turnedOpen(opening, open), door.pieces);
+    const own = gadgetMesh(new Box("door"), { pieces });
+    const parts = [...(own.nodes.get("body")?.parts ?? [])];
+    for (const [mat, shapes] of parts) for (const shape of shapes) m.add(mat, shape, [-at[0], -at[1], -at[2]], [0, 0, 0], { node });
+    m.swing(parts.flatMap(([, shapes]) => shapes), at, axis, -open * whole, (1 - open) * whole);
+    // the caller's words lie on the door and turn with it
+    for (const print of door.prints ?? []) m.printFace(print.id, print.at, print.turn, print.w, print.h, turnedOpen(opening, open), { on: node });
+  }
+}
+
+/** The doors are painted over the rest, and over what lies under them, but for what of them the machine hides. */
+export function doorDrawing(d: Drawing, m: Box, doors: readonly Door[]): void {
+  if (!doors.length) return;
+  const own = new Set([...m.nodes].filter(([name]) => name.startsWith("open-")).flatMap(([, node]) => [...node.parts.values()].flat()));
+  const [mine, rest] = [true, false].map((is) => shapesOf(m).filter(({ shape }) => own.has(shape) === is));
+  d.over(COVER, () => d.without(hiddenBy(d, mine, rest), () => void gadgetDrawing(d, { pieces: doors.flatMap((door) => moveAll(turnedOpen(door.opening, door.open), door.pieces)) })));
+}

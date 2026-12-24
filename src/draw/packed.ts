@@ -65,3 +65,20 @@ export function packed(items: readonly string[]): string[] {
   }
   return out.map(({ runs, look }) => (runs ? `<path d="${written(runs)}" ${look}/>` : look));
 }
+
+/** A closed shape as short as it can be written: the first point, then each step from the one before, a tenth of a pixel fine. */
+export function tight(pts: readonly (readonly [number, number])[]): string {
+  let x = Math.round(pts[0][0] * 10);
+  let y = Math.round(pts[0][1] * 10);
+  let d = `M${x / 10} ${y / 10}l`;
+  for (let i = 1; i < pts.length; i++) {
+    const nx = Math.round(pts[i][0] * 10);
+    const ny = Math.round(pts[i][1] * 10);
+    const dx = `${(nx - x) / 10}`.replace(/^(-?)0\./, "$1.");
+    const dy = `${(ny - y) / 10}`.replace(/^(-?)0\./, "$1.");
+    d += `${i > 1 && !dx.startsWith("-") ? " " : ""}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
+    x = nx;
+    y = ny;
+  }
+  return `${d}z`;
+}

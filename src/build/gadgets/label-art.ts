@@ -5,8 +5,8 @@ import { circle, inset, type Point, place, roundRect, sheet, type Solid, solid }
 import type { Label } from "../sticker.ts";
 
 /** Lays a flat label, its middle at 0, into the recess it belongs in. */
-type Laying = (pieces: readonly Solid[]) => Solid[];
-type Ink = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type Laying = (pieces: readonly Solid[]) => Solid[];
+export type Ink = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 interface Shape {
   /** One path of the picture: outlines of one colour. */
   of: readonly (readonly Point[])[];
@@ -16,7 +16,7 @@ interface Shape {
 }
 
 /** A label from its paper and its shapes, the later over the earlier. */
-function label(paper: readonly Point[], colours: readonly string[], shapes: readonly Shape[], lay: Laying): Label {
+export function label(paper: readonly Point[], colours: readonly string[], shapes: readonly Shape[], lay: Laying): Label {
   const base = (colour?: string, mat: Material = "ink-paper") => sheet(mat, paper, place(), { lift: 0, weight: 0.6, colour, tint: true });
   return {
     art: lay([
@@ -31,16 +31,16 @@ function label(paper: readonly Point[], colours: readonly string[], shapes: read
   };
 }
 
-const disc = (x: number, y: number, r: number, seg = 28): Point[] => circle(r, seg, x, y);
+export const disc = (x: number, y: number, r: number, seg = 28): Point[] => circle(r, seg, x, y);
 /** An oval, turned by `lean` degrees. */
-const oval = (x: number, y: number, a: number, b: number, lean = 0, seg = 28): Point[] => {
+export const oval = (x: number, y: number, a: number, b: number, lean = 0, seg = 28): Point[] => {
   const [c, s] = [Math.cos((lean * Math.PI) / 180), Math.sin((lean * Math.PI) / 180)];
   return circle(1, seg).map(([u, v]) => [x + a * u * c - b * v * s, y + a * u * s + b * v * c]);
 };
 /** The foot of a label up to a line across it, from its right edge to its left, with the label's own round corners. */
-const under = (w: number, h: number, r: number, top: readonly Point[]): Point[] => [...roundRect(w, h, r, 5).slice(12), ...top];
+export const under = (w: number, h: number, r: number, top: readonly Point[]): Point[] => [...roundRect(w, h, r, 5).slice(12), ...top];
 /** What of an outline is inside the label: each point drawn in to its edge. */
-const within = (points: readonly Point[], w: number, h: number): Point[] => points.map(([x, y]) => [Math.min(w / 2, Math.max(-w / 2, x)), Math.min(h / 2, Math.max(-h / 2, y))]);
+export const within = (points: readonly Point[], w: number, h: number): Point[] => points.map(([x, y]) => [Math.min(w / 2, Math.max(-w / 2, x)), Math.min(h / 2, Math.max(-h / 2, y))]);
 
 /** A crane over a sea at sundown: the Super Famicom's cartridge. */
 export function craneOverSea(w: number, h: number, r: number, lay: Laying): Label {

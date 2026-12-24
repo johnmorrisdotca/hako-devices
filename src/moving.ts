@@ -38,7 +38,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -47,7 +47,7 @@ export interface DeviceState {
   open?: number | Readonly<Record<string, number>>;
   /** The keys, buttons and switches that are held down, by name. */
   pressed?: readonly string[];
-  /** What is in the device's places: a place's name and the key of the object in it. */
+  /** What is in the device's places: a place's name and the key of the object in it, or "none" to leave it empty also of what the device has there from the start. */
   with?: Readonly<Record<string, string>>;
   /** The cord of a wired device: "full", or "none" to show it clean, with only the sleeve where its wire begins. */
   wire?: "full" | "none";
@@ -99,12 +99,16 @@ export interface Place extends Join {
   rest?: { at: readonly [number, number]; turn: number; coil: readonly [number, number] };
   /** How much of the object is inside the device once it is in, in millimetres along the way in. */
   depth?: number;
-  /** On the device's back: the drawing, which looks at its front, paints what is in the place first, and the device over it. */
+  /** The device has an object of its own there from the start, which is left out when something else, or "none", is named for the place. */
+  own?: boolean;
+  /** On the device's back, or on the side away from the eye of the drawing, which looks at its front and its right: the drawing paints what is in the place first, and the device over it. */
   behind?: boolean;
   /** The cord of what is in the place runs under or behind the device: the drawing paints that cord first, and the device over it. */
   tucked?: boolean;
   /** The part that covers the place while it is shut: what is in the place is then out of sight. */
   under?: string;
+  /** The part that something in the place holds open: a door over a slot, for as long as a cartridge stands in it. */
+  holds?: string;
   sound?: SoundKind;
 }
 
@@ -126,7 +130,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "super-nintendo-entertainment-system-sns-001": {
     "controller-1": { at: [-42, 22, 124], into: [0, 0, -1], up: [0, 1, 0], takes: ["snes-controller"], rest: { at: [-78, 262], turn: 8, coil: [-150, 176] }, sound: "plug" },
     "controller-2": { at: [43, 22, 124], into: [0, 0, -1], up: [0, 1, 0], takes: ["snes-controller"], rest: { at: [92, 262], turn: -8, coil: [164, 176] }, sound: "plug" },
-    cartridge: { at: [0, 71.5, -30], into: [0, -1, 0], up: [0, 0, 1], takes: ["snes-cartridge"], depth: 24, sound: "cartridge" },
+    cartridge: { at: [0, 71.2, -29.6], into: [0, -1, 0], up: [0, 0, 1], takes: ["snes-cartridge"], depth: 24, holds: "door", sound: "cartridge" },
   },
 
   // a disc lies on the hub in the middle of the well, its printed side up, under the lid
@@ -136,10 +140,36 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 
   // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
   "super-famicom": {
-    cartridge: { at: [0, 53, 16], into: [0, -1, 0], up: [0, 0, 1], takes: ["super-famicom-cartridge"], depth: 24, sound: "cartridge" },
+    cartridge: { at: [0, 58.4, -18.2], into: [0, -1, 0], up: [0, 0, 1], takes: ["super-famicom-cartridge"], depth: 24, holds: "door", sound: "cartridge" },
+  },
+  // here it lies on its back in the bay behind the flap, its label up and its top to the front, and the flap shuts over it
+  "nintendo-entertainment-system-nes-001": {
+    cartridge: { at: [-19.5, 67, 69], into: [0, 0, -1], up: [0, 1, 0], takes: ["nes-cartridge"], depth: 114, under: "door", sound: "cartridge" },
+  },
+  "nintendo-64": {
+    cartridge: { at: [0, 72.4, -24], into: [0, -1, 0], up: [0, 0, 1], takes: ["nintendo-64-cartridge"], depth: 22, sound: "cartridge" },
   },
   "family-computer-famicom": {
-    cartridge: { at: [0, 45.4, -28], into: [0, -1, 0], up: [0, 0, 1], takes: ["famicom-cartridge"], depth: 17, sound: "cartridge" },
+    cartridge: { at: [0, 38, -31.2], into: [0, -1, 0], up: [0, 0, 1], takes: ["famicom-cartridge"], depth: 17, holds: "door", sound: "cartridge" },
+  },
+  "mega-drive-genesis-model-1": {
+    cartridge: { at: [0, 63, -33], into: [0, -1, 0], up: [0, 0, 1], takes: ["mega-drive-cartridge"], depth: 30, sound: "cartridge" },
+  },
+  "master-system-original": {
+    cartridge: { at: [65, 66.8, -33.8], into: [0, -1, 0], up: [0, 0, 1], takes: ["master-system-cartridge"], depth: 22, sound: "cartridge" },
+  },
+  // the old cartridge turns its picture away from the player, and the strip on its end is read from the front
+  "atari-2600-four-switch": {
+    cartridge: { at: [0, 89, -70], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-2600-cartridge"], depth: 43, sound: "cartridge" },
+  },
+  "atari-7800": {
+    cartridge: { at: [0, 70.3, -42.3], into: [0, -0.9699, -0.2436], up: [0, -0.2436, 0.9699], takes: ["atari-2600-cartridge"], depth: 19, sound: "cartridge" },
+  },
+  "game-gear": {
+    cartridge: { at: [0, 86, -13.4], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-gear-cartridge"], depth: 41.2, behind: true, sound: "cartridge" },
+  },
+  "game-boy-advance-agb-001": {
+    cartridge: { at: [0, 82, -6], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-advance-cartridge"], depth: 28.4, behind: true, sound: "cartridge" },
   },
   "game-boy-dmg-01": {
     cartridge: { at: [0, 127, -11.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
@@ -162,6 +192,11 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   // the round lid turns up about its back edge; how far is judged from a photograph of an open one (about 55 degrees), since nobody states it
   "playstation-scph-1000": { lid: { hinge: { at: [0, 54, -80.5], axis: [-1, 0, 0] }, angle: 55, angleFrom: null, sound: "lid" } },
+  // the doors over the slots of consoles: the way each turns is seen in photographs of open ones, how far it goes is judged from them
+  "family-computer-famicom": { door: { hinge: { at: [0, 42.2, -42.2], axis: [-1, 0, 0] }, angle: 180, angleFrom: null, sound: "lid" } },
+  "super-famicom": { door: { hinge: { at: [0, 60.6, -28.4], axis: [1, 0, 0] }, angle: 82, angleFrom: null, sound: "lid" } },
+  "super-nintendo-entertainment-system-sns-001": { door: { hinge: { at: [0, 70.8, -19.4], axis: [-1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" } },
+  "nintendo-entertainment-system-nes-001": { door: { hinge: { at: [0, 85, 69.5], axis: [-1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" } },
 };
 
 const PLUGS: Readonly<Record<string, Plug>> = {
@@ -171,6 +206,14 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "amiga-1000-mouse": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "super-famicom-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "nes-cartridge": { at: [0, 114, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "nintendo-64-cartridge": { at: [0, 22, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "mega-drive-cartridge": { at: [0, 30, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "master-system-cartridge": { at: [0, 22, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "game-gear-cartridge": { at: [0, 41.2, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  // it stands on its end, its open end up, and goes in the other way up with its back to the front
+  "atari-2600-cartridge": { at: [0, 55, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "game-boy-advance-cartridge": { at: [0, 28.4, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -178,10 +221,17 @@ const PLUGS: Readonly<Record<string, Plug>> = {
 
 /** The places of a device, by name: none for most. */
 export function placesOf(key: string): Readonly<Record<string, Place>> {
-  // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, and the others take nothing until their objects are drawn
+  // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, which stands in its bay from the start, and the others take nothing until their objects are drawn
   const own = key === "family-computer-famicom" ? "famicom-" : null;
-  const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [] }]));
+  const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
   return { ...docks, ...PLACES[key] };
+}
+
+/** A state with the parts open that something in a place holds open: a console with a cartridge in it has its door open. */
+export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
+  const held = Object.entries(placesOf(key)).flatMap(([name, place]) => (place.holds && (state?.with?.[name] ?? "none") !== "none" ? [place.holds] : []));
+  if (!held.length) return state;
+  return { ...state, open: Object.fromEntries(Object.keys(openingsOf(key)).map((name) => [name, held.includes(name) ? 1 : openOf(state, name)])) };
 }
 
 /** The point of an object that goes into a place, or undefined for a thing that goes into nothing. */

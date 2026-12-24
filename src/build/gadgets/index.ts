@@ -1,8 +1,10 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
-import type { Lay } from "../placing.ts";
-import type { Gadget } from "../solid.ts";
+import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
+import { atari2600Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
+import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./cartridges-sega.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
+import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
 import { atari5200, atari7800 } from "./consoles-atari.ts";
@@ -17,12 +19,12 @@ import { famicomControllerOne, famicomControllerTwo } from "./controllers-famico
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
-import { plainCartridge, plainDisc } from "./media.ts";
+import { plainDisc } from "./media.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { chromecast } from "./streaming.ts";
 
-export const GADGETS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
+export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
   "apple-usb-mouse": roundMouse,
@@ -60,10 +62,17 @@ export const GADGETS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   "super-famicom-cartridge": superFamicomCartridge,
   "game-boy-cartridge": gameBoyCartridge,
   "famicom-cartridge": famicomCartridge,
+  "nes-cartridge": nesCartridge,
+  "snes-cartridge": snesCartridge,
+  "nintendo-64-cartridge": n64Cartridge,
+  "mega-drive-cartridge": megaDriveCartridge,
+  "master-system-cartridge": masterSystemCartridge,
+  "game-gear-cartridge": gameGearCartridge,
+  "atari-2600-cartridge": atari2600Cartridge,
+  "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
-export const OBJECTS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
-  "snes-cartridge": plainCartridge,
+export const OBJECTS: Readonly<Record<string, Making>> = {
   "compact-disc": plainDisc,
 };

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2563 machines. 997 distinct shapes still to build. 1239 entries are already built: the 442 devices in this package, plus the real models those meshes cover. 1562 entries have a sourced size; the other 1001 are `null` on purpose.**
+**2571 machines. 997 distinct shapes still to build. 1247 entries are already built: the 450 devices in this package, plus the real models those meshes cover. 1570 entries have a sourced size; the other 1001 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,11 +30,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **253** | **143** | **82** |
-|  | Nintendo | 120 | 43 | 37 |
+| **2** | **Game consoles** | **261** | **143** | **90** |
+|  | Nintendo | 124 | 43 | 41 |
 |  | Sony | 27 | 19 | 24 |
-|  | Sega | 22 | 17 | 6 |
-|  | Atari | 14 | 8 | 1 |
+|  | Sega | 25 | 17 | 9 |
+|  | Atari | 15 | 8 | 2 |
 |  | NEC | 13 | 9 | 1 |
 |  | Microsoft | 9 | 6 | 4 |
 |  | SNK | 6 | 6 | 3 |
@@ -290,7 +290,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2563** | **997** | **1562** |
+|  | **Total** | **2571** | **997** | **1570** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -668,7 +668,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (253 machines, 143 shapes to build)
+### Phase 2: Game consoles (261 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -678,9 +678,9 @@ ROG Ally (2023), ROG Ally X (2024).
 
 Analogue Pocket (2021).
 
-**Atari 2600** (5 machines, 3 shapes)
+**Atari 2600** (6 machines, 3 shapes)
 
-Atari 2600 (CX2600 heavy sixer) (1977), Atari 2600 (light sixer) (1978), Atari 2600 (four-switch) (1980) *built*, Atari 2600 (Darth Vader) (1982), Atari 2600 Jr. (1986).
+Atari 2600 (CX2600 heavy sixer) (1977), Atari 2600 cartridge (1977) *built*, Atari 2600 (light sixer) (1978), Atari 2600 (four-switch) (1980) *built*, Atari 2600 (Darth Vader) (1982), Atari 2600 Jr. (1986).
 
 **Atari 5200** (2 machines, 1 shapes)
 
@@ -818,29 +818,29 @@ Game & Watch Ball (AC-01) (1980), Game & Watch Fire (RC-04) (1980), Game & Watch
 
 Game Boy (DMG-01) (1989) *built*, Game Boy cartridge (1989) *built*, Game Boy Pocket (MGB-001) (1996) *built*, Game Boy Color (CGB-001) (1998) *built*, Game Boy Light (MGB-101) (1998).
 
-**Nintendo Game Boy Advance** (4 machines, 2 shapes)
+**Nintendo Game Boy Advance** (5 machines, 2 shapes)
 
-Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance SP (AGS-001) (2003), Game Boy Advance SP (AGS-101) (2005), Game Boy Micro (OXY-001) (2005).
+Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003), Game Boy Advance SP (AGS-101) (2005), Game Boy Micro (OXY-001) (2005).
 
 **Nintendo GameCube** (1 machines, 0 shapes)
 
 Nintendo GameCube (2001) *built*.
 
-**Nintendo NES and Famicom** (9 machines, 2 shapes)
+**Nintendo NES and Famicom** (10 machines, 2 shapes)
 
-Famicom cartridge (1983) *built*, Famicom controller I (1983) *built*, Famicom controller II (1983) *built*, Family Computer (Famicom) (1983) *built*, NES controller (1985) *built*, Nintendo Entertainment System (NES-001) (1985) *built*, Famicom Disk System (1986), AV Famicom (HVC-101) (1993), NES-101 (top loader) (1993).
+Famicom cartridge (1983) *built*, Famicom controller I (1983) *built*, Famicom controller II (1983) *built*, Family Computer (Famicom) (1983) *built*, NES cartridge (1985) *built*, NES controller (1985) *built*, Nintendo Entertainment System (NES-001) (1985) *built*, Famicom Disk System (1986), AV Famicom (HVC-101) (1993), NES-101 (top loader) (1993).
 
-**Nintendo 64** (3 machines, 1 shapes)
+**Nintendo 64** (4 machines, 1 shapes)
 
-Nintendo 64 (1996) *built*, Nintendo 64 controller (1996) *built*, Nintendo 64DD (1999).
+Nintendo 64 (1996) *built*, Nintendo 64 cartridge (1996) *built*, Nintendo 64 controller (1996) *built*, Nintendo 64DD (1999).
 
 **Nintendo Other handheld** (1 machines, 1 shapes)
 
 Pokémon Mini (2001).
 
-**Nintendo SNES and Super Famicom** (8 machines, 2 shapes)
+**Nintendo SNES and Super Famicom** (9 machines, 2 shapes)
 
-Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995), Super NES (SNS-101) (1997), Super Famicom Jr. (SHVC-101) (1998).
+Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995), Super NES (SNS-101) (1997), Super Famicom Jr. (SHVC-101) (1998).
 
 **Nintendo Switch** (3 machines, 2 shapes)
 
@@ -894,17 +894,17 @@ Neo Geo Pocket (1998), Neo Geo Pocket Color (1999).
 
 Dreamcast (1998) *built*.
 
-**Sega Game Gear** (1 machines, 0 shapes)
+**Sega Game Gear** (2 machines, 0 shapes)
 
-Game Gear (1990) *built*.
+Game Gear (1990) *built*, Game Gear cartridge (1990) *built*.
 
-**Sega Genesis** (7 machines, 6 shapes)
+**Sega Genesis** (8 machines, 6 shapes)
 
-Mega Drive / Genesis (model 1) (1988) *built*, TeraDrive (1991), Wondermega (1992), Mega Drive / Genesis (model 2) (1993), Mega Jet (1993), Nomad (1995), Genesis 3 (1998).
+Mega Drive / Genesis (model 1) (1988) *built*, Mega Drive cartridge (1988) *built*, TeraDrive (1991), Wondermega (1992), Mega Drive / Genesis (model 2) (1993), Mega Jet (1993), Nomad (1995), Genesis 3 (1998).
 
-**Sega Master System** (3 machines, 2 shapes)
+**Sega Master System** (4 machines, 2 shapes)
 
-Sega Mark III (1985), Master System (original) (1986) *built*, Master System II (1990).
+Sega Mark III (1985), Master System (original) (1986) *built*, Master System cartridge (1986) *built*, Master System II (1990).
 
 **Sega Pico** (1 machines, 1 shapes)
 

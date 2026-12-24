@@ -137,8 +137,8 @@ export class Box {
     return this;
   }
 
-  /** A face for the caller's print: clear until painted, `w` along its text and `h` up it, looking along `turn` (a plane faces +Z before turning). */
-  printFace(id: string, at: Vec3, turn: Vec3, w: number, h: number, frame?: THREE.Matrix4): this {
+  /** A face for the caller's print: clear until painted, `w` along its text and `h` up it, looking along `turn` (a plane faces +Z before turning). `extras` say which part it moves with. */
+  printFace(id: string, at: Vec3, turn: Vec3, w: number, h: number, frame?: THREE.Matrix4, extras?: Readonly<Record<string, unknown>>): this {
     const local = new THREE.Matrix4().compose(
       new THREE.Vector3(...at),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(deg(turn[0]), deg(turn[1]), deg(turn[2]), "XYZ")),
@@ -146,7 +146,7 @@ export class Box {
     );
     if (frame) local.premultiply(frame);
     const point = new THREE.Vector3().setFromMatrixPosition(local);
-    const node = this.node(`print-${id}`, [point.x, point.y, point.z], { uv: true });
+    const node = this.node(`print-${id}`, [point.x, point.y, point.z], { uv: true, extras });
     const plain = new THREE.PlaneGeometry(w, h);
     plain.applyMatrix4(new THREE.Matrix4().extractRotation(local));
     this.add("print", plain, [0, 0, 0], [0, 0, 0], { node });
@@ -390,7 +390,7 @@ export function extent(model: Box): Extent {
   const screen = hasScreen ? boundsOf((name) => name.startsWith("screen-")).getCenter(new THREE.Vector3()) : null;
   // with parts that swing, the box to frame holds them shut and open, and the side it is seen from is the shut device's
   const swings = !model.swung.open.isEmpty();
-  const still = swings ? boundsOf((name) => !/^(trail|open)(-|$)/.test(name)).union(model.swung.shut) : core;
+  const still = swings ? boundsOf((name) => !/^(trail|open)(-|$)/.test(name) && !model.nodes.get(name)?.extras?.on).union(model.swung.shut) : core;
   const room = swings ? still.clone().union(model.swung.open) : core;
   const view = { ...trailing(room.min.toArray(), room.max.toArray(), bounds.clone().union(room).min.toArray(), bounds.clone().union(room).max.toArray()), flat: model.seen === "above" || isFlat(still.min.toArray(), still.max.toArray()) };
   return { bounds, core, view, centre, screen, swings };

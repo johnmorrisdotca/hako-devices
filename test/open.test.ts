@@ -96,3 +96,43 @@ test("what a page hears when a state changes: the lid, then what went in or out,
   assert.deepEqual(movesBetween(PLAYSTATION, { open: 1 }, { open: 1 }), []);
   assert.deepEqual(movesBetween("pi4", undefined, { pressed: ["a"] }), [{ kind: "press", name: "a", sound: null }]);
 });
+
+test("the doors over the slots of consoles: shut a console looks as it does with nothing set, a cartridge holds its door open, and nothing turns the view", () => {
+  const consoles = { "family-computer-famicom": "famicom-cartridge", "super-famicom": "super-famicom-cartridge", "super-nintendo-entertainment-system-sns-001": "snes-cartridge", "nintendo-entertainment-system-nes-001": "nes-cartridge" };
+  for (const [key, cartridge] of Object.entries(consoles)) {
+    const { door } = openingsOf(key);
+    assert.equal(Math.hypot(...door.hinge.axis), 1, key);
+    const [plain, shut, open] = [buildDevice(key), buildDevice(key, { live: true }), buildDevice(key, { open: 1 })];
+    for (let i = 0; i < 3; i++) assert.ok(Math.abs(plain.size[i] - shut.size[i]) < 1.5, `${key}: ${plain.size} ${shut.size}`);
+    assert.notEqual(shut.svg(), open.svg(), key);
+    const written = (built: typeof shut) => jsonOf(built.glb().bytes).nodes.find((each: { name: string }) => each.name === "open-door")?.extras.open;
+    assert.equal(written(plain), undefined, key);
+    assert.deepEqual([written(shut).at, written(open).at], [0, 1], key);
+    for (const built of [shut, open]) {
+      assert.equal(extent(built.model).view.flat, extent(plain.model).view.flat, key);
+      assert.ok(built.glb().bytes.length < 300 * 1024, key);
+    }
+    const inside = buildDevice(key, { with: { cartridge } });
+    const holds = placesOf(key).cartridge.holds === "door";
+    assert.equal(holds, key !== "nintendo-entertainment-system-nes-001");
+    // without `open`, the cartridge of the NES is out of sight under its flap
+    assert.equal(written(inside)?.at, holds ? 1 : undefined, key);
+    if (holds) assert.equal(buildDevice(key, { open: 0, with: { cartridge } }).svg(), inside.svg(), key);
+  }
+  assert.deepEqual(stateFrom(node({ key: "super-famicom", with: "cartridge: super-famicom-cartridge" })), { with: { cartridge: "super-famicom-cartridge" }, open: { door: 1 } });
+});
+
+test("a caller's words on the flap of the NES turn with it", () => {
+  const nodes = (state: Parameters<typeof buildDevice>[1]) => jsonOf(buildDevice("nintendo-entertainment-system-nes-001", state).glb().bytes).nodes as { name: string; translation: number[]; extras?: { on?: string } }[];
+  const [shut, open] = [{ live: true }, { open: 1 }].map((state) => nodes(state).find((each) => each.name.startsWith("print-")));
+  assert.equal(shut?.extras?.on, "open-door");
+  assert.ok((open?.translation[1] ?? 0) > (shut?.translation[1] ?? 0));
+});
+
+test("what stands in a console is cut where a wall or a door is before it", () => {
+  const nes = "nintendo-entertainment-system-nes-001";
+  const cut = (state: Parameters<typeof buildDevice>[1]) => buildDevice(nes, state).svg().match(/<clipPath id="(cut-[a-z0-9]+)"/g)?.length ?? 0;
+  assert.equal(cut(undefined), 0);
+  assert.ok(cut({ open: 1, with: { cartridge: "nes-cartridge" } }) >= 1);
+  assert.equal(buildDevice(nes, { with: { cartridge: "nes-cartridge" } }).svg(), buildDevice(nes).svg());
+});
