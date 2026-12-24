@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - Three machines drawn in a new way, where one description gives both the model and the drawings: the first Chromecast, the first Macintosh's keyboard and the round Apple USB Mouse. / 一つの記述からモデルと線画の両方を作る新しい方法で、三つの機器を描きました。初代 Chromecast、初代 Macintosh のキーボード、丸い Apple USB Mouse です。
+- Every drawn machine in `machines.json` says what its shape was drawn from, in `drawnFrom`: traced over a photograph, measured, looked at, or no picture at all. / `machines.json` の描いてある機器すべてに、形を何から描いたかを示す `drawnFrom` を追加しました（写真をなぞった、写真から測った、写真を見ただけ、写真なし）。
 
 ### Changed
 
