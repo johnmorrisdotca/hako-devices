@@ -2,6 +2,7 @@
 import { catalogueCounts, deviceByKey, groupLayout, groupSample, hakoLanguageOf, meshOf, STYLE_NAMES, type StyleName } from "../src/index.ts";
 import { FILTER_FACETS, facetCounts, facetOrder, type FilterFacetId, type Picks, TAGS } from "../src/tags.ts";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
+import { japanese, t } from "./words.ts";
 import { byId, el, rove, scrollWithin } from "./dom.ts";
 import { allItems, countByKind, drawingKey, facetParam, familiesOf, featuredItems, filtersOn, type Item, isNarrowed, itemById, type Kind, KINDS, offeredItems, pickedItems, readPicks, readYears, realSize, type Show, START, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "./gallery-model.ts";
 import { yearFilter } from "./year-filter.ts";
@@ -101,7 +102,7 @@ export function createGallery(hooks: GalleryHooks) {
   };
   function kindRow(id: string, title: string, pictures: readonly string[]) {
     const count = el("span", { className: "tile-size" });
-    const label = el("span", { className: "tile-name", textContent: title });
+    const label = el("span", { className: "tile-name", textContent: t(title) });
     const node = el("button", { type: "button", className: "group-card" }, kindArt(pictures), el("span", { className: "group-words" }, label, count));
     node.dataset.testid = "gallery-card";
     node.dataset.group = id;
@@ -128,7 +129,7 @@ export function createGallery(hooks: GalleryHooks) {
     const start = rows.get(START) as HTMLButtonElement;
     const name = start.querySelector(".tile-name") as HTMLElement;
     const size = start.querySelector(".tile-size") as HTMLElement;
-    name.textContent = everything ? "Everything" : "Start here";
+    name.textContent = t(everything ? "Everything" : "Start here");
     size.textContent = String(everything ? shown.length : featuredItems().length);
     const now = kindNow();
     start.setAttribute("aria-pressed", String(now === START));
@@ -147,17 +148,17 @@ export function createGallery(hooks: GalleryHooks) {
 
   // ----------------------------------------------------------- the filters: a fact on the left, its values above the machines
   const galleryLanguage = () => hakoLanguageOf(document.documentElement.lang);
-  const facetLabel = (id: FilterFacetId, value: string) => id === "tag" ? (tagLabels.get(value)?.[galleryLanguage()] ?? value) : value;
+  const facetLabel = (id: FilterFacetId, value: string) => id === "tag" ? (tagLabels.get(value)?.[galleryLanguage()] ?? value) : t(value);
 
   function renderFacetRows(counts: ReturnType<typeof facetCounts>) {
     const chosen = picks();
     railBox.replaceChildren();
     for (const { id, title } of FILTER_FACETS) {
-      const label = id === "tag" ? tagTitle[galleryLanguage()] : title;
+      const label = id === "tag" ? tagTitle[galleryLanguage()] : t(title);
       const values = facetOrder(id, counts[id]);
       if (values.length === 0) continue;
       const on = chosen[id] ?? [];
-      const node = el("button", { type: "button", className: "group-card facet-row" }, el("span", { className: "group-words" }, el("span", { className: "tile-name", textContent: label }), el("span", { className: "tile-size", textContent: on.length ? on.map((value) => facetLabel(id, value)).join(", ") : `${values.length} to choose from` })));
+      const node = el("button", { type: "button", className: "group-card facet-row" }, el("span", { className: "group-words" }, el("span", { className: "tile-name", textContent: label }), el("span", { className: "tile-size", textContent: on.length ? on.map((value) => facetLabel(id, value)).join(japanese() ? "、" : ", ") : t(`${values.length} to choose from`) })));
       node.dataset.testid = "gallery-facet";
       node.dataset.facet = id;
       node.setAttribute("aria-pressed", String(id === facet()));
@@ -182,7 +183,7 @@ export function createGallery(hooks: GalleryHooks) {
     box.dataset.testid = "gallery-facets";
     const id = facet();
     if (Object.values(picks()).some((values) => values?.length) || yearsSet(yearsNow()) > 0) {
-      const clear = el("button", { type: "button", className: "facet-clear", textContent: "Clear filters" });
+      const clear = el("button", { type: "button", className: "facet-clear", textContent: t("Clear filters") });
       clear.dataset.testid = "facet-clear";
       clear.addEventListener("click", () => {
         address.setMany({ ...Object.fromEntries(FILTER_FACETS.map((one) => [facetParam(one.id), null])), [YEAR_FROM]: null, [YEAR_TO]: null });
@@ -191,7 +192,7 @@ export function createGallery(hooks: GalleryHooks) {
       box.append(clear);
     }
     for (const value of facetOrder(id, counts[id])) {
-      const chip = el("button", { type: "button", className: "facet-chip" }, el("span", { textContent: id === "cores" ? `${value} ${value === "1" ? "core" : "cores"}` : facetLabel(id, value) }), el("span", { className: "fold-count", textContent: String(counts[id].get(value)) }));
+      const chip = el("button", { type: "button", className: "facet-chip" }, el("span", { textContent: id === "cores" ? t(`${value} ${value === "1" ? "core" : "cores"}`) : facetLabel(id, value) }), el("span", { className: "fold-count", textContent: String(counts[id].get(value)) }));
       chip.dataset.testid = "facet-chip";
       chip.dataset.facet = id;
       chip.dataset.value = value;
@@ -228,7 +229,7 @@ export function createGallery(hooks: GalleryHooks) {
     }
     const box = el("div", { className: "steps-row" });
     const chip = (label: string, count: number, family: string | null) => {
-      const node = el("button", { type: "button", className: "facet-chip" }, el("span", { textContent: label }), el("span", { className: "fold-count", textContent: String(count) }));
+      const node = el("button", { type: "button", className: "facet-chip" }, el("span", { textContent: t(label) }), el("span", { className: "fold-count", textContent: String(count) }));
       node.dataset.testid = family === null ? "gallery-family-all" : "gallery-family";
       if (family !== null) node.dataset.family = family;
       node.setAttribute("aria-pressed", String(family === now));
@@ -253,13 +254,13 @@ export function createGallery(hooks: GalleryHooks) {
     if (!built || !mesh) art.append(el("img", { src: "assets/coming-soon.svg", alt: "", loading: "lazy", decoding: "async", width: 320, height: 220 }));
     else if (style() === "both") {
       art.dataset.both = "";
-      for (const one of STYLE_NAMES) art.append(drawingImg(mesh, one, `${item.name}, ${one}`, folder));
+      for (const one of STYLE_NAMES) art.append(drawingImg(mesh, one, `${item.name}, ${japanese() ? t(one[0].toUpperCase() + one.slice(1)) : one}`, folder));
     } else art.append(drawingImg(mesh, style() as StyleName, item.name, folder));
     const name = el("span", { className: "tile-name", textContent: item.name });
     name.dataset.testid = "tile-name";
     const size = realSize(item);
     const covered = item.entry !== null && "mesh" in item.entry;
-    const note = !built ? "Coming soon" : covered ? `Drawn as ${deviceByKey(meshOf(item.key) ?? "")?.name ?? mesh}` : size ? `${size[0]} by ${size[1]} by ${size[2]} mm` : "No real size";
+    const note = t(!built ? "Coming soon" : covered ? `Drawn as ${deviceByKey(meshOf(item.key) ?? "")?.name ?? mesh}` : size ? `${size[0]} by ${size[1]} by ${size[2]} mm` : "No real size");
     const node = el("button", { type: "button", className: "tile" }, art, name, el("span", { className: "tile-size", textContent: note }));
     node.dataset.testid = item.part ? "part-tile" : "tile";
     node.dataset.key = item.key;
@@ -300,7 +301,7 @@ export function createGallery(hooks: GalleryHooks) {
     scroller.dataset.total = String(items.length);
     scroller.dataset.kind = kindNow();
     drawMore();
-    if (items.length === 0) grid.append(el("p", { className: "empty", textContent: "Nothing matches." }));
+    if (items.length === 0) grid.append(el("p", { className: "empty", textContent: t("Nothing matches.") }));
     return true;
   }
   /** Marks the machine on show, drawing as far as it if it is further down this list. */
@@ -324,13 +325,13 @@ export function createGallery(hooks: GalleryHooks) {
     const shown = pickedItems(offered, chosen);
     const narrowed = isNarrowed(value, chosen, limits);
     const counts = catalogueCounts();
-    countNode.textContent = narrowed ? `${shown.length} of ${counts.total} match` : `${counts.built} of ${counts.total} built`;
+    countNode.textContent = t(narrowed ? `${shown.length} of ${counts.total} match` : `${counts.built} of ${counts.total} built`);
     for (const button of filterRow.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.value === show()));
     for (const button of styleRow.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.value === style()));
     kindsTab.setAttribute("aria-pressed", String(pane() === "kinds"));
     filtersTab.setAttribute("aria-pressed", String(pane() === "filters"));
     const on = filtersOn(chosen, limits);
-    filtersTab.textContent = on ? `Filters: ${on} on` : "Filters";
+    filtersTab.textContent = t(on ? `Filters: ${on} on` : "Filters");
 
     // "Start here" is ten good machines; with anything narrowed, or with Coming soon asked for, the first row is everything left
     const everything = narrowed || show() !== "built";
@@ -367,8 +368,9 @@ export function createGallery(hooks: GalleryHooks) {
     ["all", "All"],
   ];
   for (const [value, label] of FILTERS) {
-    const button = el("button", { type: "button", textContent: label });
+    const button = el("button", { type: "button", textContent: t(label) });
     button.dataset.value = value;
+    button.dataset.label = label;
     button.dataset.testid = `filter-${value}`;
     button.addEventListener("click", () => {
       address.setMany({ show: value, kind: null, family: null });
@@ -377,8 +379,9 @@ export function createGallery(hooks: GalleryHooks) {
     filterRow.append(button);
   }
   for (const value of [...STYLE_NAMES, "both"] as const) {
-    const button = el("button", { type: "button", textContent: value === "both" ? "Both" : value[0].toUpperCase() + value.slice(1) });
+    const button = el("button", { type: "button", textContent: t(value === "both" ? "Both" : value[0].toUpperCase() + value.slice(1)) });
     button.dataset.value = value;
+    button.dataset.label = value === "both" ? "Both" : value[0].toUpperCase() + value.slice(1);
     button.dataset.testid = `style-${value}`;
     button.addEventListener("click", () => {
       address.set("style", value);
@@ -411,5 +414,14 @@ export function createGallery(hooks: GalleryHooks) {
       render();
     },
     style,
+    /** Writes everything again in the page's language. */
+    relabel() {
+      for (const button of [...filterRow.querySelectorAll("button"), ...styleRow.querySelectorAll("button")]) button.textContent = t(button.dataset.label as string);
+      years.relabel();
+      rowsStyle = "";
+      listKey = "";
+      stepsBox.replaceChildren();
+      render();
+    },
   };
 }

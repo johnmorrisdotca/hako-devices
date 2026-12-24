@@ -3,6 +3,7 @@
 import { coloursOf, type MachineColour } from "../src/colours.ts";
 import { meshOf } from "../src/index.ts";
 import type { HakoDevice } from "../src/element.ts";
+import { t } from "./words.ts";
 
 const HOW: Readonly<Record<string, string>> = {
   page: "the colour value the page gives",
@@ -23,7 +24,7 @@ function chipOf(colour: MachineColour): HTMLButtonElement {
   chip.append(swatch, colour.name);
   if (!colour.drawing) {
     const mark = document.createElement("small");
-    mark.textContent = "no drawing";
+    mark.textContent = t("no drawing");
     chip.append(mark);
   }
   return chip;
@@ -39,16 +40,16 @@ export function colourRow(view: HakoDevice, key: string, chosen: string | null =
   note.className = "note colour-note";
   note.dataset.testid = "colour-note";
   if (colours.length === 0) {
-    note.textContent = "Colours: nobody has checked this machine yet.";
+    note.textContent = t("Colours: nobody has checked this machine yet.");
     row.append(note);
     return row;
   }
   const drawn = colours.filter(({ drawing }) => drawing).length;
-  note.textContent = `${colours.length} ${colours.length === 1 ? "colour" : "colours"}, ${drawn} drawn. Pick one.`;
+  note.textContent = t(`${colours.length} ${colours.length === 1 ? "colour" : "colours"}, ${drawn} drawn. Pick one.`);
   const chips = document.createElement("div");
   chips.className = "chips";
   chips.setAttribute("role", "group");
-  chips.setAttribute("aria-label", "Colours");
+  chips.setAttribute("aria-label", t("Colours"));
   const mesh = meshOf(key);
   const pick = (colour: MachineColour, chip: HTMLButtonElement) => {
     for (const other of chips.querySelectorAll("button")) other.setAttribute("aria-pressed", String(other === chip));
@@ -70,8 +71,8 @@ export function colourRow(view: HakoDevice, key: string, chosen: string | null =
     source.href = colour.sources[0];
     source.rel = "noopener noreferrer";
     source.target = "_blank";
-    source.textContent = "Where this comes from";
-    note.replaceChildren(`${words} `, source);
+    source.textContent = t("Where this comes from");
+    note.replaceChildren(`${t(words)} `, source);
   };
   let start: (() => void) | undefined;
   for (const colour of colours) {
