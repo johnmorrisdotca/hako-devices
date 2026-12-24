@@ -1,6 +1,7 @@
 // Small parts several of these machines share: seams, sockets, jacks and the frames of sloping faces.
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "../kit.ts";
-import { circle, facing, type Piece, place, type Point, sheet, type Solid, type SolidOptions, stud } from "../solid.ts";
+import { bar, circle, facing, type Piece, place, type Point, roundRect, sheet, type Solid, type SolidOptions, stud } from "../solid.ts";
 
 /** A thin line drawn on a face through points: the gap between two parts of a case. */
 export function seam(points: readonly Point[], width: number, at: ReturnType<typeof place>, more: SolidOptions & { mat?: Material } = {}): Solid {
@@ -31,3 +32,38 @@ export const pinJack = (colour: Material, r: number, high: number, at: ReturnTyp
 /** A face of the right side that leans under by `lean` degrees, or outwards at its top when below nothing. */
 export const rightSlope = (x: number, y: number, z: number, lean: number) => facing.right(x, y, z).multiply(place(0, 0, 0, lean, 0, 0));
 export const leftSlope = (x: number, y: number, z: number, lean: number) => facing.left(x, y, z).multiply(place(0, 0, 0, lean, 0, 0));
+
+/** A run of slats side by side, each leaning `lean` across its height, about the middle of a face: one flat solid. `cut` trims a slat's lower end at its place along the run. */
+export function slats(mat: Material, count: number, pitch: number, wide: number, high: number, lean: number, at: ReturnType<typeof place>, more: SolidOptions & { lift?: number; cut?: (x: number) => number } = {}): Solid {
+  const { cut = () => 0, ...rest } = more;
+  const all = Array.from({ length: count }, (_, i): Solid => {
+    const x = (i - (count - 1) / 2) * pitch;
+    const from = -high / 2 + cut(x);
+    const off = (y: number) => (lean * y) / high;
+    return sheet(mat, [[x - wide / 2 + off(from), from], [x + wide / 2 + off(from), from], [x + wide / 2 + off(high / 2), high / 2], [x - wide / 2 + off(high / 2), high / 2]], at, { lift: 0.14, ...rest });
+  });
+  return { ...all[0], mesh: mergeGeometries(all.map((s) => s.mesh)) };
+}
+
+/** Sockets as plain dark shapes with what makes each one itself, on a face. */
+export const hdmiSocket = (at: ReturnType<typeof place>): Piece[] => [
+  sheet("steel", [[-7.6, -1], [-5.6, -3.2], [5.6, -3.2], [7.6, -1], [7.6, 2.8], [-7.6, 2.8]], at, { weight: 0.5, lift: 0.1 }),
+  sheet("hole", [[-6.9, -0.8], [-5.2, -2.5], [5.2, -2.5], [6.9, -0.8], [6.9, 2.1], [-6.9, 2.1]], at, { weight: 0, lift: 0.16 }),
+  bar("plastic-char", 10.4, 1.2, 0.3, 0, at.clone().multiply(place(0, 0.2, 0.2)), { weight: 0, only: "mesh" }),
+];
+export const usbSocket = (at: ReturnType<typeof place>, tongue: Material = "plastic-char"): Piece[] => [
+  sheet("steel", roundRect(14.4, 6.8, 0.5, 1), at, { weight: 0.5, lift: 0.1 }),
+  sheet("hole", roundRect(13.2, 5.6, 0.3, 1), at, { weight: 0, lift: 0.16 }),
+  bar(tongue, 11.8, 2, 0.4, 0, at.clone().multiply(place(0, 0.9, 0.25)), { weight: 0, only: "mesh" }),
+];
+export const netSocket = (at: ReturnType<typeof place>): Piece[] => [
+  sheet("steel", roundRect(15.6, 13.4, 0.5, 1), at, { weight: 0.5, lift: 0.1 }),
+  sheet("hole", [[-6, 5.6], [-6, -2.6], [-3, -2.6], [-3, -5], [3, -5], [3, -2.6], [6, -2.6], [6, 5.6]], at, { weight: 0, lift: 0.16 }),
+];
+/** The mains socket of a small machine, a figure of eight lying on its side. */
+export const mainsSocket = (at: ReturnType<typeof place>): Piece[] => [
+  sheet("plastic-grey", roundRect(19, 11.4, 3, 3), at, { weight: 0.6, lift: 0.1 }),
+  ...[-4, 4].map((x) => sheet("hole", circle(3.9, 18, x), at, { weight: 0, lift: 0.16 })),
+  sheet("hole", roundRect(6, 5, 0, 1), at, { weight: 0, lift: 0.17 }),
+  ...[-4, 4].map((x) => sheet("steel", circle(1.2, 10, x), at, { weight: 0, lift: 0.22 })),
+];

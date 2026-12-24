@@ -1,0 +1,60 @@
+// The black and white boxes of the last three console generations. Places are read off photographs of all four corners, set against each machine's own published size.
+import { across, bar, circle, facing, type Gadget, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
+import { hdmiSocket, mainsSocket, netSocket, seam, slats, usbSocket } from "./parts.ts";
+
+/**
+ * The big black box of 2013: 333 by 274 by 79 mm. Its top is half gloss and half ribbed grille, its front half matt with the bright line of the disc slot and half gloss, its lower front edge cut
+ * back, slanted slats along both sides and across the back.
+ */
+export function xboxOne(): Gadget {
+  const [w, d, H] = [166.5, 137, 79];
+  const side: Point[] = [[-d, 0], [118, 0], [d, 13], [d, 73], [131, H], [-d, H]];
+  const top = (x: number, z: number, out = 0) => facing.top(x, H + out, z);
+  const front = (x: number, y: number, out = 0) => facing.front(x, y, d + out);
+  const back = (x: number, y: number, out = 0) => facing.back(x, y, -d - out);
+  const right = (z: number, y: number, out = 0) => facing.right(w + out, y, z);
+  const left = (z: number, y: number, out = 0) => facing.left(-w - out, y, z);
+  const RIBS = 42;
+  // the slats stop above the cut corner under the front
+  const corner = (towards: 1 | -1) => (x: number) => Math.max(0, x * towards - 113) * 0.62;
+  return {
+    pieces: [
+      solid("plastic-black", skin([across(side, -w), across(side, w)], 20), place(), { weight: 1.8, crease: 20 }),
+      // the top: gloss on the left, ribs on the right
+      sheet("bezel", [[-w + 0.6, -131], [-0.6, -131], [-0.6, d - 3], [-w + 0.6, d - 3]], top(0, 0), { weight: 0.7 }),
+      sheet("hole", [[1.4, -128], [w - 5, -128], [w - 5, d - 6], [1.4, d - 6]], top(0, 0), { weight: 0.7 }),
+      ...Array.from({ length: RIBS }, (_, i) => bar("plastic-char", w - 6.6, 1.3, 4, 0.4, place((w - 3.6) / 2, H + 0.3, 125 - i * 6.12), { weight: 0.45, group: "ribs", plain: true }, 1)),
+      // the front: the slot in its bright line, the gloss half with its round button
+      sheet("bezel", [[0.4, 13.4], [w - 0.4, 13.4], [w - 0.4, 72.6], [0.4, 72.6]], front(0, 0), { weight: 0.8 }),
+      sheet("shell-silver", roundRect(w - 1, 5, 0, 1), front(-w / 2, 44.6), { weight: 0.6 }),
+      sheet("hole", [[-146, -1.7], [-17, -1.7], [-20.6, 1.7], [-142.4, 1.7]], front(0, 44.6), { weight: 0.5, lift: 0.12 }),
+      sheet("band-grey", circle(7.6, 32), front(131.4, 44.6), { weight: 0.5, lift: 0.12, holes: [circle(6.4, 32)] }),
+      // the sides
+      sheet("hole", [[-126, -20], [130, -20], [130, 26], [-134, 26], [-134, -14]], right(0, 27.6), { weight: 0.7 }),
+      slats("plastic-char", 42, 6.16, 3.3, 44, 12, right(0, 30.6), { weight: 0, cut: corner(-1) }),
+      sheet("hole", [[-130, -34], [122, -34], [134, -26], [134, 36], [-130, 36]], left(0, 39), { weight: 0.7 }),
+      slats("plastic-char", 42, 6.16, 3.3, 68, 17, left(0, 40), { weight: 0, cut: corner(1) }),
+      sheet("plastic-black", roundRect(21, 34, 1, 1), left(106, 23), { weight: 0.6, lift: 0.18 }),
+      sheet("hole", roundRect(15, 25, 0.6, 1), left(106, 23), { weight: 0.5, lift: 0.24 }),
+      bar("shell-silver", 14, 12, 1.4, 0.4, left(128.6, 44.6, 0.3), { weight: 0.6 }),
+      // the back: a band of slats, the bay with the sockets, the slot for a lock
+      seam([[-w, 42], [w, 42]], 0.6, back(0, 0)),
+      sheet("hole", roundRect(220, 17.6, 0.6, 1), back(49.4, 54.4), { weight: 0.7 }),
+      slats("plastic-char", 38, 5.7, 2.9, 16, 5, back(49.4, 54.4), { weight: 0 }),
+      sheet("plastic-char", roundRect(220, 34, 0.6, 1), back(49.4, 21.6), { weight: 0.7 }),
+      ...mainsSocket(back(130, 21)),
+      ...hdmiSocket(back(101, 21)),
+      sheet("hole", roundRect(12, 13, 1, 1), back(77.6, 21), { weight: 0.5, lift: 0.12 }),
+      sheet("plastic-grey", circle(3.6, 18), back(77.6, 21), { weight: 0.4, lift: 0.18 }),
+      ...hdmiSocket(back(53, 21)),
+      ...usbSocket(back(29, 27)),
+      ...usbSocket(back(29, 14.6)),
+      ...usbSocket(back(5, 21)),
+      sheet("hole", roundRect(8, 8, 0.6, 1), back(-23.6, 21), { weight: 0.5, lift: 0.12 }),
+      ...netSocket(back(-46, 21)),
+      sheet("hole", roundRect(2.6, 7, 0.9, 2), back(-114, 20), { weight: 0.5 }),
+      ...[[-140, 100], [140, 100], [-140, -110], [140, -110]].map(([x, z]) => sheet("rubber", circle(9, 20), facing.bottom(x, 0, z), { only: "mesh" })),
+    ],
+    prints: [{ id: "front", at: [-84, 60, d + 0.2], turn: [0, 0, 0], w: 100, h: 12 }],
+  };
+}

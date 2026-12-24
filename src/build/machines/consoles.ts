@@ -270,13 +270,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("key", 62, 62, 7, 7, { round: true, cols: 2, rows: 2, gap: 2 }),
     ],
   },
-  // The article gives 3.1 by 13.1 by 10.8 in and names no axes. The mesh uses 333 mm across, 274 mm deep and 79 mm tall: the photograph is a low wide slab, and 79 is the only figure short enough to be the height. The ribbed half of the top follows the photograph. Places are not measured.
-  "xbox-one": {
-    size: [333, 274, 79],
-    body: "plastic-char",
-    corner: 4,
-    marks: [top("dark", 80, 0, 140, 200), front("slot", -20, 28, 180, 6)],
-  },
   // The article gives 15.1 by 6.5 by 27.5 cm and names no axes. The Series X on this list stands, and the photograph of the Series S is a tall thin tower, so the mesh uses 151 mm across, 65 mm deep and 275 mm tall. The list size stays blank. No back photograph was opened, so the back is plain.
   "xbox-series-s": {
     size: [151, 65, 275],
