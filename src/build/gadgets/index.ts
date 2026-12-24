@@ -1,6 +1,7 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Gadget } from "../solid.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
+import { intellivision } from "./consoles-american.ts";
 import { famicom, nes } from "./consoles-early.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
 import { pcEngine, turboGrafx } from "./consoles-nec.ts";
@@ -36,4 +37,5 @@ export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,
   "turbografx-16": turboGrafx,
+  intellivision,
 };

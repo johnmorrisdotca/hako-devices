@@ -118,22 +118,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       back("slot", 100, 18, 8, 8, { round: true }),
     ],
   },
-  // One collector names 16 in wide, 9 in deep and 3 in tall. A museum page gives 39 by 23 by 7 cm and names no axes, so that triple is not stored. The mesh uses 406 by 229 by 76 mm from the named inches. The wood and the gold have no such tone, so the front band is dark. The side cartridge slot is not drawn. Places are not measured.
-  intellivision: {
-    size: [406, 229, 76],
-    body: "plastic-char",
-    corner: 6,
-    marks: [
-      top("key", -155, 6, 32, 32, { round: true }),
-      top("key", 155, 6, 32, 32, { round: true }),
-      top("key", -70, 6, 9, 7, { cols: 3, rows: 4, gap: 2 }),
-      top("key", 70, 6, 9, 7, { cols: 3, rows: 4, gap: 2 }),
-      top("dark", 0, 6, 40, 22),
-      front("dark", 0, 26, 360, 16),
-      front("key", 90, 12, 48, 8),
-      back("slot", 60, 14, 6, 6),
-    ],
-  },
   // Two pages give 270 by 60 by 188 mm. One calls them length, height and width. The list stays blank. The mesh uses 270 mm across the front, 188 mm deep and 60 mm tall after the photograph. Places are not measured. The controller is not part of the body.
   "playstation-scph-1000": {
     size: [270, 188, 60],
