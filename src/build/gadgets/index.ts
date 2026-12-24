@@ -1,9 +1,9 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
+import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { atari2600Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
 import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./cartridges-sega.ts";
-import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
@@ -18,11 +18,13 @@ import { ps2, ps4 } from "./consoles-sony.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
-import { gameGear } from "./handhelds-wide.ts";
+import { DISCS } from "./discs.ts";
+import { FLOPPIES } from "./floppies.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
-import { plainDisc } from "./media.ts";
+import { gameGear } from "./handhelds-wide.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
+import { RECORDS } from "./records.ts";
 import { chromecast } from "./streaming.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
@@ -76,9 +78,11 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "game-gear-cartridge": gameGearCartridge,
   "atari-2600-cartridge": atari2600Cartridge,
   "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
+  ...DISCS,
+  ...RECORDS,
+  ...FLOPPIES,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {
-  "compact-disc": plainDisc,
 };

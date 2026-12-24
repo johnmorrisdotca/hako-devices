@@ -71,6 +71,7 @@ A device with named places can be shown with objects in them. `with` is a list o
 | `mega-drive-genesis-model-1` | `cartridge` | `mega-drive-cartridge`, its label to the front |
 | `master-system-original` | `cartridge` | `master-system-cartridge`: the strip on its top end is read from the front |
 | `atari-2600-four-switch`, `atari-7800` | `cartridge` | `atari-2600-cartridge`: its picture faces the back, and the strip on its end is read from the front |
+| `vinyl-single-7-inch` | `adapter` | `record-adapter-45-rpm`, in the large hole of the record |
 
 A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.
 
@@ -106,7 +107,7 @@ A part that opens on the real device opens here, with its inside drawn. `open` s
 
 | Device | Opens | Its inside | Places under it |
 | --- | --- | --- | --- |
-| `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, for now a plain silver disc with its hole and clear ring |
+| `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, its printed side up: `sticker` says what is printed on it |
 | `family-computer-famicom` | `door`: the red band folds right over about its back edge and lies in front of the vents (180 degrees) | the well with its long connector | `cartridge`, which holds the door open |
 | `nintendo-entertainment-system-nes-001` | `door`: the flap turns up about its top back edge, by about 100 degrees | the bay and the mouth of the tray | `cartridge` |
 | `super-famicom` | `door`: the strip over the slot goes down into it about its back edge, by about 82 degrees | the well with its connector | `cartridge`, which holds the door open |

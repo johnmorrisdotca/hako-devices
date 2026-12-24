@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2573 machines. 997 distinct shapes still to build. 1249 entries are already built: the 452 devices in this package, plus the real models those meshes cover. 1572 entries have a sourced size; the other 1001 are `null` on purpose.**
+**2594 machines. 997 distinct shapes still to build. 1270 entries are already built: the 473 devices in this package, plus the real models those meshes cover. 1593 entries have a sourced size; the other 1001 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,10 +30,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **263** | **143** | **92** |
-|  | Nintendo | 124 | 43 | 41 |
+| **2** | **Game consoles** | **284** | **143** | **113** |
+|  | Nintendo | 127 | 43 | 44 |
 |  | Sony | 29 | 19 | 26 |
-|  | Sega | 25 | 17 | 9 |
+|  | Sega | 26 | 17 | 10 |
+|  | Generic | 16 | 0 | 16 |
 |  | Atari | 15 | 8 | 2 |
 |  | NEC | 13 | 9 | 1 |
 |  | Microsoft | 9 | 6 | 4 |
@@ -54,6 +55,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Goldstar | 1 | 1 | 0 |
 |  | INTV | 1 | 1 | 0 |
 |  | Milton Bradley | 1 | 1 | 0 |
+|  | Iomega | 1 | 0 | 1 |
 |  | iQue | 1 | 1 | 0 |
 |  | Fairchild | 1 | 1 | 0 |
 |  | Lenovo | 1 | 1 | 0 |
@@ -290,7 +292,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2573** | **997** | **1572** |
+|  | **Total** | **2594** | **997** | **1593** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -668,7 +670,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (263 machines, 143 shapes to build)
+### Phase 2: Game consoles (284 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -742,6 +744,18 @@ Fairchild Channel F (1976).
 
 Vectrex (1982).
 
+**Generic Floppy disks** (4 machines, 0 shapes)
+
+8-inch floppy disk (1971) *built*, 5.25-inch floppy disk (1976) *built*, 3-inch Compact Floppy Disc (1982) *built*, 3.5-inch floppy disk (1982) *built*.
+
+**Generic Optical discs** (8 machines, 0 shapes)
+
+LaserDisc (1978) *built*, Compact disc (CD) (1982) *built*, Mini CD (8 cm) (1988) *built*, Recordable CD (CD-R) (1990) *built*, Video CD (1993) *built*, DVD (1996) *built*, Blu-ray Disc (2006) *built*, HD DVD (2006) *built*.
+
+**Generic Records** (4 machines, 0 shapes)
+
+78 rpm record (10-inch) (1898) *built*, LP record (12-inch) (1948) *built*, Single record (7-inch) (1949) *built*, Record adapter (45 rpm) *built*.
+
 **Goldstar 3DO** (1 machines, 1 shapes)
 
 3DO (Goldstar GDO-101) (1994).
@@ -749,6 +763,10 @@ Vectrex (1982).
 **INTV Intellivision** (1 machines, 1 shapes)
 
 INTV Super Pro System (Intellivision III) (1985).
+
+**Iomega Floppy disks** (1 machines, 0 shapes)
+
+Zip disk (100 MB) (1994) *built*.
 
 **Lenovo Legion Go** (1 machines, 1 shapes)
 
@@ -810,6 +828,10 @@ Color TV-Game 6 (1977), Color TV-Game 15 (1978), Color TV-Game Racing 112 (1978)
 
 Nintendo DS (NTR-001) (2004) *built*, Nintendo DS Lite (USG-001) (2006), Nintendo DSi (TWL-001) (2008), Nintendo DSi XL (UTL-001) (2009).
 
+**Nintendo Floppy disks** (1 machines, 0 shapes)
+
+Famicom Disk Card (1986) *built*.
+
 **Nintendo Game & Watch** (63 machines, 12 shapes)
 
 Game & Watch Ball (AC-01) (1980), Game & Watch Fire (RC-04) (1980), Game & Watch Flagman (FL-02) (1980), Game & Watch Judge (IP-05) (1980), Game & Watch Vermin (MT-03) (1980), Game & Watch Chef (FP-24) (1981), Game & Watch Egg (EG-26) (1981), Game & Watch Fire (FR-27) (1981), Game & Watch Helmet (CN-07) (1981), Game & Watch Lion (LN-08) (1981), Game & Watch Manhole (MH-06) (1981), Game & Watch Mickey Mouse (MC-25) (1981), Game & Watch Octopus (OC-22) (1981), Game & Watch Parachute (PR-21) (1981), Game & Watch Popeye (PP-23) (1981), Game & Watch Donkey Kong (DK-52) (1982), Game & Watch Donkey Kong Jr. (DJ-101) (1982), Game & Watch Fire Attack (ID-29) (1982), Game & Watch Green House (GH-54) (1982), Game & Watch Mickey & Donald (DM-53) (1982), Game & Watch Oil Panic (OP-51) (1982), Game & Watch Snoopy Tennis (SP-30) (1982), Game & Watch Turtle Bridge (TL-28) (1982), Game & Watch Donkey Kong II (JR-55) (1983), Game & Watch Donkey Kong Jr. (CJ-71) (1983), Game & Watch Donkey Kong Jr. (CJ-93) (1983), Game & Watch Lifeboat (TC-58) (1983), Game & Watch Manhole (NH-103) (1983), Game & Watch Mario Bros. (MW-56) (1983), Game & Watch Mario's Bombs Away (TB-94) (1983), Game & Watch Mario's Cement Factory (CM-72) (1983), Game & Watch Mario's Cement Factory (ML-102) (1983), Game & Watch Pinball (PB-59) (1983), Game & Watch Popeye (PG-74) (1983), Game & Watch Popeye (PG-92) (1983), Game & Watch Rain Shower (LP-57) (1983), Game & Watch Snoopy (SM-73) (1983), Game & Watch Snoopy (SM-91) (1983), Game & Watch Boxing (BX-301) (1984), Game & Watch Crab Grab (UD-202) (1984), Game & Watch Donkey Kong 3 (AK-302) (1984), Game & Watch Donkey Kong Circus (MK-96) (1984), Game & Watch Donkey Kong Hockey (HK-303) (1984), Game & Watch Mickey Mouse (DC-95) (1984), Game & Watch Spitball Sparky (BU-201) (1984), Game & Watch Black Jack (BJ-60) (1985), Game & Watch Tropical Fish (TF-104) (1985), Game & Watch Balloon Fight (BF-803) (1986), Game & Watch Climber (DR-802) (1986), Game & Watch Squish (MG-61) (1986), Game & Watch Super Mario Bros. (YM-801) (1986), Game & Watch Bomb Sweeper (BD-62) (1987), Game & Watch Super Mario Bros. (YM-901-S) (1987), Game & Watch Balloon Fight (BF-107) (1988), Game & Watch Climber (DR-106) (1988), Game & Watch Gold Cliff (MV-64) (1988), Game & Watch Safebuster (JB-63) (1988), Game & Watch Super Mario Bros. (YM-105) (1988), Game & Watch Tetris Jr. (TR-66) (1989), Game & Watch Zelda (ZL-65) (1989), Game & Watch Mario the Juggler (MB-108) (1991), Game & Watch: Super Mario Bros. 35th Anniversary Edition (2020), Game & Watch: The Legend of Zelda 35th Anniversary Edition (2021).
@@ -822,9 +844,9 @@ Game Boy (DMG-01) (1989) *built*, Game Boy cartridge (1989) *built*, Game Boy Po
 
 Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003), Game Boy Advance SP (AGS-101) (2005), Game Boy Micro (OXY-001) (2005).
 
-**Nintendo GameCube** (1 machines, 0 shapes)
+**Nintendo GameCube** (2 machines, 0 shapes)
 
-Nintendo GameCube (2001) *built*.
+GameCube game disc (2001) *built*, Nintendo GameCube (2001) *built*.
 
 **Nintendo NES and Famicom** (10 machines, 2 shapes)
 
@@ -858,9 +880,9 @@ Virtual Boy (1995).
 
 Wii (RVL-001) (2006) *built*, Wii Family Edition (RVL-101) (2011), Wii Mini (RVL-201) (2012).
 
-**Nintendo Wii U** (1 machines, 1 shapes)
+**Nintendo Wii U** (2 machines, 1 shapes)
 
-Wii U (2012).
+Wii U (2012), Wii U disc (2012) *built*.
 
 **Panasonic 3DO** (2 machines, 2 shapes)
 
@@ -890,9 +912,9 @@ Neo Geo Pocket (1998), Neo Geo Pocket Color (1999).
 
 32X (1994).
 
-**Sega Dreamcast** (1 machines, 0 shapes)
+**Sega Dreamcast** (2 machines, 0 shapes)
 
-Dreamcast (1998) *built*.
+Dreamcast (1998) *built*, GD-ROM (1998) *built*.
 
 **Sega Game Gear** (2 machines, 0 shapes)
 
