@@ -175,7 +175,7 @@ export const MATERIALS = {
   "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
   ...PLAY_MATERIALS,
-  "rubber-slate": { color: "#575c66", metal: 0, rough: 0.8 },
+  "rubber-ash": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 
 export type Material = keyof typeof MATERIALS;
