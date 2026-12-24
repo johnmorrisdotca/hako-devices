@@ -160,6 +160,7 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
 .device-head h2 { font-size: 1.05rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tag { flex: none; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; color: var(--warn); font-size: 0.75rem; }
 .option-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+.option-row .seg { flex-wrap: wrap; }
 .option-label { color: var(--muted); font-size: 0.82rem; }
 .options { display: grid; gap: 0.35rem; }
 .options:empty { display: none; }

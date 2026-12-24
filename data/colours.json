@@ -60,6 +60,7 @@
 {"keys": ["homepod-mini"], "source": "https://en.wikipedia.org/wiki/HomePod_Mini", "colours": ["Space Gray", "White", "Blue", "Orange", "Yellow", "Midnight"]},
 {"keys": ["airpods-max"], "source": "https://en.wikipedia.org/wiki/AirPods_Max", "colours": ["Space Gray", "Silver", "Sky Blue", "Green", "Pink"]},
 {"keys": ["apple-airpods-max-usb-c"], "source": "https://en.wikipedia.org/wiki/AirPods_Max", "colours": ["Midnight", "Starlight", "Blue", "Purple", "Orange"]},
+{"keys": ["famicom-cartridge"], "source": "https://famiwiki.net/wiki/Family_Computer_Cassette", "colours": ["Black", "White", "Red", "Yellow", "Green", "Blue", "Purple", "Pink"]},
 {"keys": ["google-pixel-3", "google-pixel-3-xl"], "source": "https://en.wikipedia.org/wiki/Pixel_3", "colours": ["Just Black", "Clearly White", "Not Pink"]},
 {"keys": ["google-pixel-3a", "google-pixel-3a-xl"], "source": "https://en.wikipedia.org/wiki/Pixel_3a", "colours": ["Just Black", "Clearly White", "Purple-ish"]},
 {"keys": ["google-pixel-4", "google-pixel-4-xl"], "source": "https://en.wikipedia.org/wiki/Pixel_4", "colours": ["Just Black", "Clearly White", "Oh So Orange"]},

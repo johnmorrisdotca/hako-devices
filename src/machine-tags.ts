@@ -58,6 +58,8 @@ export const TAGS = [
     search: { en: ["game accessories", "console accessory"], ja: ["ゲームアクセサリー"], fr: ["accessoires de jeu", "accessoire de console"] } },
   { id: "game-controller", en: "Game controller", ja: "ゲームコントローラー", fr: "Manette de jeu", reading: "げーむこんとろーらー", parent: "game-accessory",
     search: { en: ["game controllers", "gamepad", "joypad"], ja: ["コントローラー", "ゲームパッド"], fr: ["manettes de jeu", "manette"] } },
+  { id: "game-cartridge", en: "Game cartridge", ja: "ゲームカートリッジ", fr: "Cartouche de jeu", reading: "げーむかーとりっじ", parent: "game-accessory",
+    search: { en: ["game cartridges", "game pak", "cart"], ja: ["カセット", "ロムカセット"], fr: ["cartouches de jeu", "cassette de jeu"] } },
   { id: "peripheral", en: "Peripheral", ja: "周辺機器", fr: "Périphérique", reading: "しゅうへんきき",
     search: { en: ["peripherals", "computer accessory"], ja: ["パソコン周辺機器"], fr: ["périphériques", "accessoire informatique"] } },
   { id: "display", en: "Display", ja: "ディスプレイ", fr: "Écran", reading: "でぃすぷれい", parent: "peripheral",

@@ -9,6 +9,9 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["super-famicom-controller", "Super Famicom controller", "classics", [144, 61.4, 15], {}],
   ["famicom-controller-1", "Famicom controller I", "classics", [124, 51.4, 13], {}],
   ["famicom-controller-2", "Famicom controller II", "classics", [124, 51.4, 13], {}],
+  ["super-famicom-cartridge", "Super Famicom cartridge", "classics", [130, 20, 86], {}],
+  ["game-boy-cartridge", "Game Boy cartridge", "classics", [57, 7.5, 65.5], {}],
+  ["famicom-cartridge", "Famicom cartridge", "classics", [108, 17, 69], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

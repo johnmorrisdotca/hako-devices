@@ -32,6 +32,7 @@ import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
 import * as laptops from "./laptops.ts";
 import { MACHINES, machine } from "./machines.ts";
 import { type Gadget, gadgetMesh, moving } from "./solid.ts";
+import { stuck } from "./sticker.ts";
 import * as macs from "./macs.ts";
 import * as nas from "./nas.ts";
 import { nucBody } from "./nuc.ts";
@@ -126,10 +127,11 @@ const deskArt = (plain: DeskSpec, live?: (state: DeviceState) => DeskSpec): Base
   };
   return { seen: plain.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
 };
-/** A device of solids, made as it is laid; shown without its wire, it leaves out what trails off it; built to move or with something pressed, its keys are parts of their own. */
+/** A device of solids, made as it is laid, with its label as it is asked for; shown without its wire, it leaves out what trails off it; built to move or with something pressed, its keys are parts of their own. */
 const gadgetArt = (make: (lay?: Lay) => Gadget): BaseArt => {
   const shown = ({ state, lay }: BaseContext): Gadget => {
-    const gadget = state?.live || state?.pressed ? moving(make(lay), state.pressed) : make(lay);
+    const made = stuck(make(lay), state);
+    const gadget = state?.live || state?.pressed ? moving(made, state.pressed) : made;
     return state?.wire === "none" ? { ...gadget, pieces: gadget.pieces.filter((piece) => piece.is === "lit" || !piece.trails) } : gadget;
   };
   return { mesh: (m, ctx) => void gadgetMesh(m, shown(ctx)), draw: (d, _m, ctx) => void gadgetDrawing(d, shown(ctx)) };
@@ -296,7 +298,7 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   model.within(place, () => art.mesh(model, ctx));
   model.seen = art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
-  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, under: guest.under, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: state?.wire ? { wire: state.wire } : undefined } }));
+  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, under: guest.under, behind: guest.behind, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: stateOf({ wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour }) } }));
   for (const guest of guests) {
     const before = new Set(model.nodes.keys());
     const prints = model.prints.length;
@@ -309,7 +311,7 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
     paint: (d) => {
       d.within(place, () => art.draw(d, model, ctx));
       // what lies under a shut lid is in the mesh, and not in the drawing; under an open one it is painted before the lid, which may reach over it
-      for (const [i, guest] of guests.entries()) if (!guest.covered) d.over(guest.under ? COVER / 2 + i : 1000 * (i + 1), () => d.within(guest.frame, () => guest.art.draw(d, model, guest.ctx)));
+      for (const [i, guest] of guests.entries()) if (!guest.covered) d.over(guest.behind ? -1000 * (i + 1) : guest.under ? COVER / 2 + i : 1000 * (i + 1), () => d.within(guest.frame, () => guest.art.draw(d, model, guest.ctx)));
     },
   };
 }
@@ -378,7 +380,7 @@ export function measure(model: Box): ArtMetrics {
   return artMetrics(f.distance, FOV_DEG, PICTURE_H, [Math.min(...seen.map((s) => s[0])), Math.min(...seen.map((s) => s[1])), Math.max(...seen.map((s) => s[0])), Math.max(...seen.map((s) => s[1]))]);
 }
 
-/** Puts a machine together: throws a FitError when it does not fit. `build({ board: "pi4", case: "armor", hat: "pitft-28" })`. A `state` says what a whole device is doing: what is in its places, whether its wire is shown. */
+/** Puts a machine together: throws a FitError when it does not fit. `build({ board: "pi4", case: "armor", hat: "pitft-28" })`. A `state` says what a whole device is doing: what is in its places, whether its wire is shown, what its label is like. */
 export function build(description: Description, state?: DeviceState): Built {
   const report = check(description);
   if (!report.ok) throw new FitError(report);

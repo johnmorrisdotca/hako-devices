@@ -15,6 +15,8 @@ export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "styl
   with?: string;
   /** `none` shows a wired device without its wire. */
   wire?: "full" | "none";
+  /** A label's picture (`art`), an empty label (`plain`, or `plain: #2f6fb0`), or `none`. */
+  sticker?: string;
   /** How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name. */
   open?: string | number;
   /** The keys and buttons that are down, by name: `shift, a`. */

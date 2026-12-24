@@ -43,6 +43,8 @@ export class Box {
   readonly prints: PrintFace[] = [];
   /** The middle line of each cord drawn into it, in the device's millimetres, as it was laid. */
   readonly wires: Vec3[][] = [];
+  /** Colours in place of a material's own, as #rrggbb: a plain label's. */
+  readonly tints = new Map<Material, string>();
   /** Looked at from above whatever its height: a thing whose face is its top, such as a controller with grips that hang down. */
   seen?: "above";
   /** The room the parts that swing take, shut and fully open. The view is framed on both, and its side is decided on the shut device, so that nothing turns or jumps while a part moves. */

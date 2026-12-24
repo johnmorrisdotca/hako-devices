@@ -16,9 +16,9 @@ const SHARE: Readonly<Record<Tone, number>> = { top: 0.32, front: 0.25, side: 0.
 const hex = (v: number) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0");
 
 /** A material's three tones in a drawing: its own colour gone deep, and the darker it is the more of the drawings' blue in it. A light keeps its colour. */
-function tonesOf(mat: Material): Record<Tone, string> {
+function tonesOf(mat: Material, own?: string): Record<Tone, string> {
   const spec = MATERIALS[mat] as { color: string; glow?: string };
-  const colour = [1, 3, 5].map((i) => Number.parseInt((spec.glow ?? spec.color).slice(i, i + 2), 16));
+  const colour = [1, 3, 5].map((i) => Number.parseInt((own ?? spec.glow ?? spec.color).slice(i, i + 2), 16));
   const bright = (0.3 * colour[0] + 0.59 * colour[1] + 0.11 * colour[2]) / 255;
   const mix = (tone: Tone) => `#${NIGHT[tone].map((night, i) => hex(spec.glow ? colour[i] : night * (0.95 - 0.75 * bright) + colour[i] * SHARE[tone])).join("")}`;
   return { top: mix("top"), front: mix("front"), side: mix("side") };
@@ -61,11 +61,11 @@ interface Unit {
 /** The solids of one group, or one solid alone, as one set of paths. */
 function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
   const outlines = solids.map((solid) => outlineOf(d, solid));
-  const [{ mat, weight, inner, tops, plain }] = solids;
+  const [{ mat, weight, inner, tops, plain, tint, colour }] = solids;
   return {
     cover: coverOf(outlines.flatMap((o) => o.triangles)),
     draw: (layer) => {
-      const tones = tonesOf(mat);
+      const tones = tonesOf(mat, colour);
       const alpha = clearness(mat);
       const area = (tone: Tone) => outlines.reduce((sum, o) => sum + o.areas[tone], 0);
       const main = TONES.reduce((best, tone) => (area(tone) > area(best) ? tone : best));
@@ -75,8 +75,8 @@ function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
       // a small part's outline goes with its fill, which saves writing it twice
       const fine = weight > 0 && weight < 1.4 ? ` stroke="${LINE}" stroke-width="${weight}"` : "";
       const see = alpha !== undefined ? ` fill-opacity="${Math.min(0.6, alpha + 0.12)}"` : "";
-      parts.push(`<path d="${whole}" fill="${tones[main]}"${see}${fine}/>`);
-      if (alpha === undefined && !plain)
+      parts.push(`<path d="${whole}" fill="${tint ? (colour ?? MATERIALS[mat].color) : tones[main]}"${see}${fine}/>`);
+      if (alpha === undefined && !plain && !tint)
         for (const tone of TONES) {
           // a sliver of another tone costs more than it shows
           if (tone === main || area(tone) < 5) continue;
@@ -166,6 +166,46 @@ function litUnit(d: Drawing, piece: Lit): Unit {
   };
 }
 
+/** The order the pieces are painted in, given what stands behind each: the farthest first, and in the order they are listed where nothing decides. */
+export function paintOrder(behind: readonly ReadonlySet<number>[]): number[] {
+  const left = new Set(behind.keys());
+  const order: number[] = [];
+  /** A piece and everything that still has to be painted before it, directly or by way of others. */
+  const before = (i: number): Set<number> => {
+    const all = new Set([i]);
+    const next = [i];
+    for (let at = next.pop(); at !== undefined; at = next.pop())
+      for (const j of behind[at])
+        if (left.has(j) && !all.has(j)) {
+          all.add(j);
+          next.push(j);
+        }
+    return all;
+  };
+  while (left.size) {
+    let next = -1;
+    let fewest = Infinity;
+    for (const i of left) {
+      const waiting = [...behind[i]].filter((j) => left.has(j)).length;
+      if (waiting < fewest) [next, fewest] = [i, waiting];
+      if (waiting === 0) break;
+    }
+    // some stand behind each other in a ring: one of the ring goes first, and never a piece that only lies on the ring, which would be painted over
+    if (fewest > 0) {
+      const waits = new Map([...left].map((i) => [i, before(i).size]));
+      const least = Math.min(...waits.values());
+      fewest = Infinity;
+      for (const i of left) {
+        const waiting = waits.get(i) === least ? [...behind[i]].filter((j) => left.has(j)).length : Infinity;
+        if (waiting < fewest) [next, fewest] = [i, waiting];
+      }
+    }
+    left.delete(next);
+    order.push(next);
+  }
+  return order;
+}
+
 /** One machine's drawing from its solids. */
 export function gadgetDrawing(d: Drawing, gadget: Gadget): Drawing {
   const units: Unit[] = [];
@@ -201,19 +241,7 @@ export function gadgetDrawing(d: Drawing, gadget: Gadget): Drawing {
       if (order > 0) behind[j].add(i);
       else if (order < 0) behind[i].add(j);
     }
-  const left = new Set(units.map((_, i) => i));
-  const order: number[] = [];
-  while (left.size) {
-    let next = -1;
-    let fewest = Infinity;
-    for (const i of left) {
-      const waiting = [...behind[i]].filter((j) => left.has(j)).length;
-      if (waiting < fewest) [next, fewest] = [i, waiting];
-      if (waiting === 0) break;
-    }
-    left.delete(next);
-    order.push(next);
-  }
+  const order = paintOrder(behind);
 
   // a piece no part of which is left to see is not written
   const owner = new Int32Array(PW * PH).fill(-1);

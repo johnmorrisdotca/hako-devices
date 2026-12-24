@@ -32,6 +32,7 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 | `flipped` | Turned half a turn, its screen's picture too |
 | `with` | What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge` (see [Things in its places](#things-in-its-places-and-its-wire)) |
 | `wire` | `none` shows a wired device without its wire; `full` is the default |
+| `sticker` | The label of a cartridge: `art` is its picture and the default, `plain` an empty one, `plain: #2f6fb0` an empty one in a colour, `none` takes it off (see [Its label](#its-label)) |
 | `open` | How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name (see [What opens](#what-opens)) |
 | `pressed` | The keys and buttons that are held down, by name: `shift, a` (see [What is pressed](#what-is-pressed)) |
 | `sound` | The small sounds of its moving parts, made in the browser; silent without it (see [Sound](#sound)) |
@@ -55,6 +56,9 @@ A device with named places can be shown with objects in them. `with` is a list o
 | --- | --- | --- |
 | `super-nintendo-entertainment-system-sns-001` | `controller-1`, `controller-2` | `snes-controller`: it lies on the table in front of the console, its plug in the socket and its whole cord between them, the slack in a coil |
 | | `cartridge` | `snes-cartridge`: for now a plain cartridge of the right size with a blank label, which stands in the slot |
+| `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front |
+| `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front |
+| `game-boy-dmg-01`, `game-boy-pocket-mgb-001`, `game-boy-color-cgb-001` | `cartridge` | `game-boy-cartridge`: it goes into the back with its label outwards, so a drawing, which looks at the front, shows only its top edge |
 
 A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.
 
@@ -65,6 +69,20 @@ A wired device has its whole cord at its real length, lying in a coil behind it 
 With neither attribute nothing changes and nothing more is loaded: the device is its shipped drawing and mesh. With one of them the element loads the builder (the same chunk a `build` description uses, with three.js) and makes the drawing and the mesh of that state in the page; no file is shipped for a state. A place the device does not have, or an object that does not fit it, is an error the element reports with `hako-error`, and it says which places there are. In code: `buildDevice(key, { with: { "controller-1": "snes-controller" }, wire: "none" })` from `@johnmorrisdotca/hako-devices/build`.
 
 The picture is framed on the device and the objects in its places, not on their wires, and a wire never changes the side a device is seen from: it only moves the camera back a little.
+
+## Its label
+
+A cartridge carries a label with a small picture of our own: no real game, maker or character is on it. `sticker` says what is there.
+
+```html
+<hako-device key="game-boy-cartridge" sticker="plain: #2f6fb0" print="HELLO"></hako-device>
+```
+
+- `art`, or nothing: the picture.
+- `plain`: an empty label, cream, or in the colour you name after it (`#rrggbb`). `print` writes your own words on it.
+- `none`: no label. The shallow recess it lay in is there, as on the real one.
+
+It goes for the 3D view and both drawings, and for a cartridge that stands in a console. A device with no label takes no notice. In code: `buildDevice("game-boy-cartridge", { sticker: "plain", stickerColour: "#2f6fb0" })`.
 
 ## What opens
 

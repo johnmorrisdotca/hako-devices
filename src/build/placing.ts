@@ -29,6 +29,8 @@ export interface Guest {
   /** In a place under a part of the device that opens; and out of sight, because that part is shut. */
   under: boolean;
   covered: boolean;
+  /** On the device's back, which the drawing does not see. */
+  behind: boolean;
 }
 
 /** The objects in a device's places, each with its frame. Throws when a place or an object is not known, or when the object does not fit the place. */
@@ -40,10 +42,10 @@ export function guestsOf(host: string, state: DeviceState | undefined): Guest[] 
     const plug = plugOf(key);
     if (!plug || !place.takes.includes(key)) throw new Error(`"${key}" does not go into the place "${name}" of "${host}": it takes ${place.takes.join(", ")}.`);
     const covered = place.under !== undefined && openOf(state, place.under) <= 0;
-    if (!plug.wired || !place.rest) return { place: name, key, frame: seated(place, plug), lay: { sunk: place.depth }, under: place.under !== undefined, covered };
+    if (!plug.wired || !place.rest) return { place: name, key, frame: seated(place, plug), lay: { sunk: place.depth }, under: place.under !== undefined, covered, behind: place.behind === true };
     const frame = moved(place.rest.at[0], 0, place.rest.at[1]).multiply(turnY(place.rest.turn));
     const back = frame.clone().invert();
     const coil = new THREE.Vector3(place.rest.coil[0], 0, place.rest.coil[1]).applyMatrix4(back);
-    return { place: name, key, frame, lay: { plug: back.clone().multiply(seated(place, plug)), coil: [coil.x, coil.z] }, under: place.under !== undefined, covered };
+    return { place: name, key, frame, lay: { plug: back.clone().multiply(seated(place, plug)), coil: [coil.x, coil.z] }, under: place.under !== undefined, covered, behind: place.behind === true };
   });
 }
