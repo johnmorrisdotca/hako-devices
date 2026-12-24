@@ -12,13 +12,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("slot", 0, 48, 12, 12, { round: true, cols: 4, rows: 1, gap: 6 }),
     ],
   },
-  // Closed size already on the list: 134 across, 22 thick, 74 tall. The photograph opened is the unit open, so the screens are not drawn on the outside. A line marks the hinge.
-  "nintendo-3ds-ctr-001": {
-    size: [134, 22, 74],
-    body: "plastic-char",
-    corner: 6,
-    marks: [front("slot", 0, 37, 120, 2)],
-  },
   // No page opened names this body's size. 190 by 180 by 70 mm is a stand-in, not a measurement. The cartridge slot, two buttons and two front ports follow the photograph. Places are not measured. The side ribs are not drawn.
   "super-nintendo-entertainment-system-sns-001": {
     size: [190, 180, 70],

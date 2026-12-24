@@ -249,7 +249,7 @@ export const DEVICES: readonly Device[] = [
   whole("game-boy-pocket-mgb-001", "Game Boy Pocket (MGB-001)", "classics", [77.6, 25.3, 127.6], []),
   whole("game-boy-color-cgb-001", "Game Boy Color (CGB-001)", "classics", [80, 28, 132], []),
   whole("nintendo-gamecube", "Nintendo GameCube", "classics", [150, 161, 110], []),
-  whole("nintendo-3ds-ctr-001", "Nintendo 3DS (CTR-001)", "classics", [134, 22, 74], []),
+  whole("nintendo-3ds-ctr-001", "Nintendo 3DS (CTR-001)", "classics", [134, 74, 22], []),
   whole("family-computer-famicom", "Family Computer (Famicom)", "classics", [150, 220, 60], []),
   whole("nintendo-entertainment-system-nes-001", "Nintendo Entertainment System (NES-001)", "classics", [255, 202, 85], []),
   whole("super-famicom", "Super Famicom", "classics", [200, 242, 72], []),

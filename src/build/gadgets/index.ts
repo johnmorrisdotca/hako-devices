@@ -1,6 +1,6 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Gadget } from "../solid.ts";
-import { nintendoDs } from "./clamshells.ts";
+import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { famicom, nes } from "./consoles-early.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
@@ -27,4 +27,5 @@ export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   "game-boy-pocket-mgb-001": gameBoyPocket,
   "game-boy-color-cgb-001": gameBoyColor,
   "nintendo-ds-ntr-001": nintendoDs,
+  "nintendo-3ds-ctr-001": nintendo3ds,
 };
