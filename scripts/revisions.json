@@ -428,7 +428,7 @@
   "sony-tps-l2": [{"revision":1,"version":"0.18.0","hash":"c663369bf04620e2"}],
   "sony-wm-2": [{"revision":1,"version":"0.18.0","hash":"96a6ad50a2a27888"}],
   "startac": [{"revision":1,"version":"0.20.1","hash":"3723de38e3105a19"}],
-  "super-famicom": [{"revision":1,"version":"0.16.0","hash":"ae47eed9e49c8036"},{"revision":2,"version":"next","hash":"d67987491eebe21f"}],
+  "super-famicom": [{"revision":1,"version":"0.16.0","hash":"ae47eed9e49c8036"},{"revision":2,"version":"next","hash":"fa69f94bf75a200c"}],
   "super-nintendo-entertainment-system-sns-001": [{"revision":1,"version":"0.16.0","hash":"de9cfd26ed319ec5"}],
   "ti-30": [{"revision":1,"version":"0.16.0","hash":"38ed520ca779db97"}],
   "ti-83": [{"revision":1,"version":"0.16.0","hash":"5f25fd73a146dfd1"}],
@@ -439,7 +439,7 @@
   "visor-deluxe": [{"revision":1,"version":"0.20.1","hash":"3bd7e635e3288aeb"}],
   "wii-rvl-001": [{"revision":1,"version":"0.1.0","hash":"3e8d5bae3e41d575"}],
   "xbox-one": [{"revision":1,"version":"0.16.0","hash":"65d885efeb9bd1ed"},{"revision":2,"version":"next","hash":"c60ec59613ba6b45"}],
-  "xbox-series-s": [{"revision":1,"version":"0.16.0","hash":"980bd1249fbc4886"}],
-  "xbox-series-x": [{"revision":1,"version":"0.1.0","hash":"985afbe4d39006aa"}],
+  "xbox-series-s": [{"revision":1,"version":"0.16.0","hash":"980bd1249fbc4886"},{"revision":2,"version":"next","hash":"9df05e054b8dfa01"}],
+  "xbox-series-x": [{"revision":1,"version":"0.1.0","hash":"985afbe4d39006aa"},{"revision":2,"version":"next","hash":"aea2e21f599bf6d1"}],
   "zx-spectrum-16k-48k": [{"revision":1,"version":"0.1.0","hash":"723e44756aa97804"}]
 }
