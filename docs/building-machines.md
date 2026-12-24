@@ -27,7 +27,7 @@ A reader who owned the machine would recognise it, from the front and from behin
 | Source | Use it for |
 |---|---|
 | Sizes, dates and specifications | Plain facts, with the page named |
-| Photographs and the maker's technical drawings | Looking at, to see where parts sit and to measure them. Nothing traced and no picture shipped |
+| Photographs and the maker's technical drawings | Looking at, measuring, and following the device's own outline and parts. Say which in `data/drawn-from.json`, with the page of each photograph. No picture, or part of one, is shipped or turned into a drawing by a program |
 | Someone else's 3D model, icon or texture | Not in this package. Everything here is drawn by its own code |
 
 Be careful with other sites' files even for reference. "Creative Commons" comes in kinds with very different terms: read the licence, not just the badge. Check for a separate notice restricting the file, such as Sketchfab's NoAI tag. A repository with no licence means all rights reserved. Some uploads are copies of another person's work under a new name.
@@ -82,7 +82,7 @@ Then build:
 ```text
 Build a product line in the hako-devices library. Read AGENTS.md, CONTRIBUTING.md, NOTICE.md and docs/building-machines.md first, and follow the last one's steps and rules exactly.
 Line: <the product line>. Research: <the file, if there is one; check at least 15 of its facts against their sources before trusting it>.
-Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model: nothing traced, no logos, no third-party models. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
+Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model, or follow the device's outline on them, and record which in data/drawn-from.json: no photograph shipped, no logos, no third-party models. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
 ```
 
 ## Not sure where to start?

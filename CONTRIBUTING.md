@@ -5,7 +5,7 @@ Thank you for helping. Bug reports, ideas and pull requests are all welcome. Bug
 ## The rules
 
 - **No logos, no marks, no brand printing.** No mesh or drawing carries a maker's logo, wordmark or printed name, and `test/legal.test.ts` holds it. A word on a device comes only from the caller, through `print`.
-- **Drawn here, never copied.** A mesh or drawing is made by this package's code from plain geometry and published sizes. No third-party 3D file, no traced photograph, no icon set. Anything else from outside has its row in `NOTICE.md`, and its licence must be MIT, ISC, BSD or Apache.
+- **Drawn here, never copied.** A mesh or drawing is made by this package's code from plain geometry and published sizes. You may follow a device's own outline and parts on a photograph of it: say so, with the photograph's page, in `data/drawn-from.json`. No photograph or part of one, no picture turned into a drawing by a program, no third-party 3D file and no icon set. Anything else from outside has its row in `NOTICE.md`, and its licence must be MIT, ISC, BSD or Apache.
 - **One description, one mesh and one drawing.** A part is a mesh function in `src/build/` and a drawing function in `src/draw/` that place themselves with the same frames, and a row in `src/parts.ts` with its real size and mounts. `check` reads only that row, so a form can ask it with no three.js.
 - **A mesh is a pure function of its description.** No clock, no unseeded random number: the same description gives the same bytes, and a test holds it. A mesh stays under 300 KB and a drawing under 14 KB, in every style.
 - **A style is one table entry** in `src/styles.ts`. It changes lines, colours and fills, never a shape.
