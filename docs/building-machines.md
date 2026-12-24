@@ -69,7 +69,15 @@ Every key of a keyboard, the buttons and wheel of a mouse, the buttons, directio
 - Each has its own name and its real travel as data, and the well under it is drawn, so no hole shows when it is down.
 - The keys of a keyboard share one shape and move as one set, never as a hundred objects.
 
-### For all three
+### What moves makes a sound
+
+A key, a button, a switch or a wheel, a lid on its catch, a cartridge pushed home.
+
+- The kind of sound is data beside the part's name and travel: a soft key, a clicking key, a mouse button, a controller button, a lid, a cartridge.
+- Sounds are made in the browser by our own code, short and quiet: no recordings, and no start-up chime or other sound that belongs to a maker.
+- The option is `sound`. The package is silent unless the page asks for it, and nothing sounds before the reader has pressed something.
+
+### For all of them
 
 - **Shared code, written once.** The options are the same on every device. Until one is described in [The element](element.md), build the part, its hinge, place or travel as data and leave the option alone. Do not write a private version of it.
 - **Quiet for a reader who asks for less motion:** the part is simply in its new place.
