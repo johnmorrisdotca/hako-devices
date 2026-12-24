@@ -37,6 +37,11 @@ body > header .intro p,
 body > header .cloth,
 body > header [data-help-switch] { display: none !important; }
 body > header nav a { display: none; }
+body > header kazoku-page-header { flex-basis: 100%; }
+@media (max-width: 640px) {
+  body > header { row-gap: 0; }
+  body > header kazoku-page-header { font-size: 0.75rem; }
+}
 body > nav.links { padding: 0 0.75rem; }
 a { color: var(--accent); }
 h1, h2, h3 { margin: 0; line-height: 1.2; }
@@ -65,6 +70,7 @@ main { min-width: 0; max-width: none; margin: 0; padding: 0 0.6rem; }
 body.embed { margin: 0; min-height: 100vh; display: flex; align-items: center; background: var(--ground); }
 body.embed > main { flex: 1; padding: 0; }
 body.embed hako-device { width: 100%; }
+body.embed kazoku-page-credits { position: fixed; right: 4px; bottom: 2px; max-width: calc(100% - 8px); }
 .presets { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; }
 .btn, .chip, .seg button, .tabs button { min-height: 2.25rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--lift); color: var(--ink); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .btn:hover, .chip:hover, .seg button:hover, .tabs button:hover { border-color: var(--accent); }
@@ -177,14 +183,17 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
 }
 /* A desk: the page is the window, and each list scrolls inside itself. */
 @media (min-width: 1180px) and (min-height: 620px) {
-  body { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  body { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
   body > header { grid-row: 1; }
-  body > nav { grid-row: 2; }
+  body > nav { grid-area: 2 / 1; justify-self: start; }
+  body > .unreviewed { grid-area: 2 / 1; place-self: center end; margin: 0; padding: 0 0.75rem; }
   body > main { grid-row: 3; }
-  body > footer { grid-row: 4; max-height: 3.25rem; margin-top: 0; overflow: auto; }
+  body > kazoku-page-credits { grid-row: 4; padding: 0 0.75rem; font-size: 0.8rem; --kazoku-control-height: 1.75rem; }
+  body > footer { grid-row: 5; max-height: 3.25rem; margin-top: 0; padding-inline: 0.75rem; overflow: auto; }
   main { min-height: 0; }
   .view { height: 100%; min-height: 0; }
   .view-gallery { grid-template-columns: minmax(31rem, 37fr) minmax(0, 40fr) minmax(16rem, 19fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "browser stage side" "browser embed side"; }
+  .view-gallery > .embed { overflow: hidden auto; }
   .gallery-tools { flex-wrap: wrap; }
   .picker { grid-template-columns: 11.5rem minmax(0, 1fr); }
   .rail-list { display: grid; grid-auto-rows: max-content; align-content: start; overflow: hidden auto; gap: 0.05rem; }
