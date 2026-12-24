@@ -134,13 +134,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       back("slot", 60, 14, 6, 6),
     ],
   },
-  // A Japanese hardware page names 140 mm wide, 135 mm deep and 40.4 mm tall for the PI-TG001. Wikipedia's 14 by 14 by 3.5 cm names no axes and is not the figure used. The side jack is not drawn. No back photograph of this model was opened.
-  "pc-engine": {
-    size: [140, 135, 40.4],
-    body: "plastic-white",
-    corner: 6,
-    marks: [top("slot", 0, 16, 72, 8), front("key", -58, 16, 8, 14)],
-  },
   // A fan page lists 304.8 by 177.8 by 76.2 mm and names no axes. Those figures are 12 by 7 by 3 inches. The list stays blank. The mesh uses 305 mm across, 178 mm deep and 76 mm tall after the photograph of a long low unit. Places are not measured.
   "turbografx-16": {
     size: [305, 178, 76],
