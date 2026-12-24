@@ -368,7 +368,7 @@
   "parts/ssd-25": [{"revision":1,"version":"0.1.0","hash":"901bde41ba5dda3c"}],
   "parts/touch-7": [{"revision":1,"version":"0.1.0","hash":"b352fcd03f92a129"}],
   "parts/unipi": [{"revision":1,"version":"0.1.0","hash":"05088f7ae9a05816"}],
-  "pc-engine": [{"revision":1,"version":"0.16.0","hash":"1fbe671d3deb9734"}],
+  "pc-engine": [{"revision":1,"version":"0.16.0","hash":"1fbe671d3deb9734"},{"revision":2,"version":"next","hash":"87af57fd39e5ec93"}],
   "pc-tower": [{"revision":1,"version":"0.1.0","hash":"10463efd88a3e09d"}],
   "pi-zero": [{"revision":1,"version":"0.1.0","hash":"05088f7ae9a05816"}],
   "pi-zero-bare": [{"revision":1,"version":"0.1.0","hash":"df57e7b37424be1b"}],
