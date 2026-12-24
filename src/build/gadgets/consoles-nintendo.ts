@@ -1,6 +1,6 @@
 // Home consoles with rounded cases whose tops slope to the front. Places are read off photographs of all four corners, set against each machine's own published size.
 import type { Vec3 } from "../kit.ts";
-import { atDepth, atHeight, circle, dots, facing, type Gadget, inset, place, type Point, pushed, roundRect, sheet, skin, solid, surface } from "../solid.ts";
+import { atDepth, atHeight, circle, dots, facing, type Gadget, inset, moveAll, place, type Point, pushed, roundRect, sheet, skin, solid, stud, surface } from "../solid.ts";
 import { seam } from "./parts.ts";
 
 /**
@@ -10,7 +10,7 @@ import { seam } from "./parts.ts";
 export function superFamicom(): Gadget {
   const plan = roundRect(200, 242, 20, 6);
   // the lid falls 30 mm from back to front
-  const lid = (z: number) => 50 - z * 0.133;
+  const lid = (z: number) => 52.6 - z * 0.133;
   const low = (z: number) => 8 - z * 0.045;
   const level = (t: number, by: number): Vec3[] => inset(plan, by).map(([x, away]) => [x, low(-away) + t * (lid(-away) - low(-away)), -away]);
   // how far in the wall stands, from its foot up
@@ -44,7 +44,7 @@ export function superFamicom(): Gadget {
   };
   const back = (x: number, y: number, out = 0) => facing.back(x, y, -120.8 - out);
   return {
-    pieces: [
+    pieces: moveAll(place(0, 2, 0), [
       solid("console-mist", skin([atHeight(roundRect(176, 222, 16, 4), 0), atHeight(roundRect(178, 224, 16, 4), 18)], 30), place(), { weight: 1 }),
       solid("console-mist", skin(WALL.map(([t, by]) => level(t, by)), 50), place(), { weight: 1.8, line: skin(WALL.filter((_, i) => i !== 1 && i !== 4).map(([t, by]) => level(t, by)), 50), crease: 60 }),
       solid("console-silver", skin([raised(8.6, -0.6), raised(8, 0.8), raised(8.4, 1.7), raised(9.6, 2.2), raised(11, 2.4)], 40), place(), { weight: 1, line: skin([raised(8, -0.6), raised(8, 2.4)], 40) }),
@@ -75,11 +75,11 @@ export function superFamicom(): Gadget {
       sheet("steel", circle(1.4, 12), back(-40, 19), { weight: 0, lift: 0.2 }),
       sheet("hole", roundRect(9, 3.4, 0.4, 1), back(-55, 19), { weight: 0.5, lift: 0.12 }),
       sheet("hole", circle(4, 20), back(-70, 19), { weight: 0.5, lift: 0.12 }),
-      ...[[-74, 96], [74, 96], [-74, -96], [74, -96]].map(([x, z]) => sheet("rubber", circle(7, 18), facing.bottom(x, 0, z), { only: "mesh" })),
+      ...[[-74, 96], [74, 96], [-74, -96], [74, -96]].map(([x, z]) => stud("rubber", 7, 2, 0.4, facing.bottom(x, 0, z), { only: "mesh" })),
       // the underside: the door of the expansion socket
       sheet("hole", roundRect(92, 24, 2, 2), facing.bottom(0, 0, -30), { weight: 0, only: "mesh" }),
       sheet("console-mist", roundRect(90, 22, 2, 2), facing.bottom(0, 0, -30), { weight: 0, lift: 0.1, only: "mesh" }),
-    ],
-    prints: [{ id: "front", at: [-42, lid(97) + 2.6, 97], turn: [-90 + SLOPE, 0, 0], w: 50, h: 16 }],
+    ]),
+    prints: [{ id: "front", at: [-42, lid(97) + 4.6, 97], turn: [-90 + SLOPE, 0, 0], w: 50, h: 16 }],
   };
 }
