@@ -102,6 +102,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "playstation-5": TAG_SETS[2],
   "playstation-vita-pch-1000": TAG_SETS[3],
   "commodore-64": TAG_SETS[6],
+  "commodore-64-ultimate": TAG_SETS[6],
   "amiga-500": TAG_SETS[6],
   "nextcube": TAG_SETS[7],
   "nextstation": TAG_SETS[7],

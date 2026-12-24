@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2553 machines. 1006 distinct shapes still to build. 1220 entries are already built: the 423 devices in this package, plus the real models those meshes cover. 1547 entries have a sourced size; the other 1006 are `null` on purpose.**
+**2554 machines. 1006 distinct shapes still to build. 1221 entries are already built: the 424 devices in this package, plus the real models those meshes cover. 1548 entries have a sourced size; the other 1006 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **245** | **143** | **75** |
+| **2** | **Game consoles** | **246** | **143** | **76** |
 |  | Nintendo | 117 | 43 | 34 |
 |  | Sony | 27 | 19 | 24 |
 |  | Sega | 22 | 17 | 6 |
@@ -53,6 +53,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | INTV | 1 | 1 | 0 |
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | iQue | 1 | 1 | 0 |
+|  | Commodore | 1 | 0 | 1 |
 |  | Fairchild | 1 | 1 | 0 |
 |  | Lenovo | 1 | 1 | 0 |
 |  | MSI | 1 | 1 | 0 |
@@ -288,7 +289,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2553** | **1006** | **1547** |
+|  | **Total** | **2554** | **1006** | **1548** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -666,7 +667,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (245 machines, 143 shapes to build)
+### Phase 2: Game consoles (246 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -723,6 +724,10 @@ ColecoVision (1982).
 **Coleco Telstar** (1 machines, 1 shapes)
 
 Coleco Telstar (1976).
+
+**Commodore 8-bit** (1 machines, 0 shapes)
+
+Commodore 64 Ultimate (2025) *built*.
 
 **Entex Adventure Vision** (1 machines, 1 shapes)
 
