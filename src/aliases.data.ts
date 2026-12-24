@@ -363,6 +363,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "commodore-sx-64": ["sx-64"],
   "commodore-128": ["c128"],
   "commodore-64c": ["c64c","64c"],
+  "commodore-64c-ultimate": ["c64c-ultimate","c64cu"],
   "amiga-1000": ["a1000","commodore-amiga-1000"],
   "amiga-2000": ["a2000","commodore-amiga-2000"],
   "amiga-500": ["a500","commodore-amiga-500"],

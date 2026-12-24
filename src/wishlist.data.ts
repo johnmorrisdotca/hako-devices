@@ -104,6 +104,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "commodore-64": TAG_SETS[6],
   "commodore-64-ultimate": TAG_SETS[6],
   "commodore-64c": TAG_SETS[6],
+  "commodore-64c-ultimate": TAG_SETS[6],
   "amiga-500": TAG_SETS[6],
   "nextcube": TAG_SETS[7],
   "nextstation": TAG_SETS[7],
