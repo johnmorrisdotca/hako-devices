@@ -52,7 +52,7 @@
   "emac-2002": [{"revision":1,"version":"0.4.0","hash":"0aaeda4e6dfb0d96"}],
   "family-computer-famicom": [{"revision":1,"version":"0.16.0","hash":"ee40436dce8b853e"},{"revision":2,"version":"next","hash":"88b6379b26ab6d6c"}],
   "game-boy-advance-agb-001": [{"revision":1,"version":"0.1.0","hash":"db9919ac59134923"}],
-  "game-boy-color-cgb-001": [{"revision":1,"version":"0.16.0","hash":"2db9b1b542ce6b1d"},{"revision":2,"version":"next","hash":"d9dc9eca75d4cbc8"}],
+  "game-boy-color-cgb-001": [{"revision":1,"version":"0.16.0","hash":"2db9b1b542ce6b1d"},{"revision":2,"version":"next","hash":"06b7d70ceefcbb3e"}],
   "game-boy-dmg-01": [{"revision":1,"version":"0.1.0","hash":"4fcc8079a414bc79"}],
   "game-boy-pocket-mgb-001": [{"revision":1,"version":"0.16.0","hash":"bfbe0cdfb969aa30"},{"revision":2,"version":"next","hash":"c9f6e0b3eca8dc9b"}],
   "game-gear": [{"revision":1,"version":"0.16.0","hash":"2252a707332f4c95"}],
