@@ -24,6 +24,12 @@ export const PLAY_MATERIALS = {
   "atari-smooth": { color: "#121212", metal: 0, rough: 0.85 },
   "atari-grain": { color: "#0f0f10", metal: 0, rough: 0.9 },
   "atari-smoke": { color: "#4a2f05", metal: 0, rough: 0.3 },
+  // the pale warm grey of the home computers of the later 1980s: the case, the shade of its grooves, its keys, the darker keys beside them, and its plate
+  "plastic-stone": { color: "#8d8577", metal: 0, rough: 0.7 },
+  "stone-groove": { color: "#3b362d", metal: 0, rough: 0.8 },
+  "key-stone": { color: "#847c6b", metal: 0, rough: 0.65 },
+  "key-pebble": { color: "#5f584d", metal: 0, rough: 0.65 },
+  "plate-stone": { color: "#6b6459", metal: 0, rough: 0.5 },
   putty: { color: "#7d7669", metal: 0, rough: 0.7 },
   "putty-shade": { color: "#4c473d", metal: 0, rough: 0.75 },
   "key-camel": { color: "#665640", metal: 0, rough: 0.6 },

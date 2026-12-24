@@ -20,6 +20,7 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "plastic-white": { top: "#2c3a50", front: "#243042", side: "#1b2433" },
   "plastic-beige": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-tan": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
+  "plastic-stone": { top: "#3a3933", front: "#2f2e29", side: "#24231f" },
   putty: { top: "#33322c", front: "#292823", side: "#1f1f1b" },
   "plastic-platinum": { top: "#383a38", front: "#2d2f2e", side: "#222424" },
   "plastic-light-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },

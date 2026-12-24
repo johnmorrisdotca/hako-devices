@@ -238,6 +238,7 @@ export const DEVICES: readonly Device[] = [
   whole("amiga-500", "Amiga 500", "classics", [474, 330, 62], ports({ power: 1 })),
   whole("zx-spectrum-16k-48k", "ZX Spectrum 16K/48K", "classics", [233, 144, 30], ports({ audio: 2, power: 1 })),
   whole("commodore-64", "Commodore 64", "classics", [402, 205, 74], ports({ power: 1 })),
+  whole("commodore-64c", "Commodore 64C", "classics", [412, 239, 68], ports({ power: 1 })),
   whole("commodore-64-ultimate", "Commodore 64 Ultimate", "classics", [402, 205, 74], ports({ power: 1, hdmi: 1, ethernet: 1, "usb-a": 2 })),
   whole("dreamcast", "Dreamcast", "classics", [190, 195.8, 75.5], ports({ audio: 1, power: 1 })),
   whole("hp-12c", "HP-12C", "classics", [128, 79, 15], []),

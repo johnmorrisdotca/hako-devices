@@ -4,8 +4,8 @@
 import * as THREE from "three";
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
-import type { CapShape, KeyLayout, KeyRow } from "../keys.ts";
 import type { Material } from "../kit.ts";
+import { backSide, cap, keyboard, PITCH, rightSide, slope } from "./commodore-parts.ts";
 
 const W = 402;
 const BACK = -102.5;
@@ -17,6 +17,7 @@ const DECK = { z: -50.8, y: 56.8, fall: 8.22 };
 /** The ribbed slope behind it: from the corner the back wall and the slope would meet at, falling 26.7 degrees. */
 const RIBS = { z: BACK, y: 82, fall: 26.7 };
 const tan = (degrees: number) => Math.tan((degrees * Math.PI) / 180);
+const LEFT = -180;
 const deckY = (z: number) => DECK.y - (z - DECK.z) * tan(DECK.fall);
 
 const shell = filleted(
@@ -39,65 +40,22 @@ const tray = filleted(
   3,
 );
 
-/** A plane lying on a slope: x across, z down the slope from the point it starts at, y out of it. */
-const slope = (from: { z: number; y: number; fall: number }) => new THREE.Matrix4().makeTranslation(0, from.y, from.z).multiply(new THREE.Matrix4().makeRotationX((from.fall * Math.PI) / 180));
 const deck = slope(DECK);
 const ribs = slope(RIBS);
 /** How far down the deck a depth is. */
 const down = (z: number) => (z - DECK.z) / Math.cos((DECK.fall * Math.PI) / 180);
 
-const PITCH = 19.05;
-const GAP = 1.2;
-/** The left edge of the first key of the top row. */
-const LEFT = -180;
-const wide = (units: number) => units * PITCH - GAP;
-/** A row of keys from `from` units across: its place down the deck, the lean of its tops, and its key widths in units. */
-const row = (index: number, from: number, lean: number, keys: number[], more: Partial<KeyRow> = {}): KeyRow => {
-  const units = keys.reduce((sum, key) => sum + key, 0);
-  return { y: -(down(-40.1) + PITCH / 2 + index * PITCH), h: PITCH - GAP, gap: GAP, keys: keys.map(wide), x: LEFT + (from + units / 2) * PITCH - GAP / 2, lean, ...more };
-};
-const ones = (count: number) => Array<number>(count).fill(1);
-
-/** Sixty-two keys in four rows and the long bar, and the four wide keys to their right: 66 in all. */
-const keyboard = (functions: Material): KeyLayout => ({
-  u: 1,
-  rows: [
-    row(0, 0, 9, ones(16), { rise: 1.5 }),
-    row(1, 0, 5, [1.5, ...ones(13), 1.5], { rise: 0.6 }),
-    row(2, -0.25, 0, [1, 1, ...ones(12), 2]),
-    row(3, -0.25, -6, [1, 1.5, ...ones(10), 1.5, 1, 1], { rise: 0.4 }),
-    row(4, 2.25, -6, [9], { rise: 0.4 }),
-    ...[9, 5, 0, -6].map((lean, index) => row(index, 0, lean, [1.5], { x: 158.1, material: functions, rise: index === 0 ? 1.5 : 0.5 })),
-  ],
-});
-const cap = (keys: Material): CapShape => ({ height: 11, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: keys });
-
 export const top = onFace("top", 0, deck);
 export const band = onFace("top", 0, ribs);
-export const right = onFace("right", W / 2);
-export const back = onFace("back", BACK);
 export const trayBack = onFace("back", BACK + 1.4);
+
+const { right, stick } = rightSide(W / 2);
+const { back, din } = backSide(BACK);
+export { back, din, right, stick };
 
 /** A well the keys stand in: from x0 to x1, and from one depth to another. */
 const well = (x0: number, x1: number, z0: number, z1: number): Piece => top.mark("slot", (x0 + x1) / 2, (down(z0) + down(z1)) / 2, x1 - x0, down(z1) - down(z0), { r: 1.2 });
 
-/** A thin plate lying on the right side at (x, y): its outline is [along the side, down], out of the face by `out`. */
-const onRight = (mat: Material, x: number, y: number, plan: readonly (readonly [number, number])[], out: number): Piece => ({ is: "plate", mat, plan, y0: 0, y1: out, fine: true, frame: new THREE.Matrix4().makeTranslation(W / 2, y, -x).multiply(new THREE.Matrix4().makeRotationZ(-Math.PI / 2)).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)) });
-/** The outline of a nine-pin socket, wider at its top, `by` mm in from its shell. */
-const dee = (by: number): [number, number][] => [[-8.6, -5.1], [8.6, -5.1], [7.4, 3.4], [5.8, 5.1], [-5.8, 5.1], [-7.4, 3.4]].map(([x, z]) => [x * (1 - by / 8.6), z * (1 - by / 5.1)]);
-/** A nine-pin socket for a joystick: its shell, the dark inside, five pins over four. */
-export const stick = (x: number, y: number, mat: Material = "plastic-grey"): Piece[] => [
-  onRight(mat, x, y, dee(0), 0.8),
-  onRight("hole", x, y, dee(1), 0.9),
-  right.round("metal", x, y + 1.4, 1, { cols: 5, gap: 1.7, over: 12, seg: 6 }),
-  right.round("metal", x, y - 1.4, 1, { cols: 4, gap: 1.7, over: 12, seg: 6 }),
-];
-/** A round socket on the back, in the hollow that hangs from the seam: the hollow's plastic, the dark face, its ring and its pins. */
-export const din = (x: number, mat: Material = "plastic-char"): Piece[] => [
-  back.mark("shell", x, 16.4, 17, 15.4, { r: 6, mat, over: 1 }),
-  back.round("slot", x, 16.2, 12.6, { over: 2 }),
-  ...[-60, -20, 20, 60, 100, 180, 260].map((degrees) => back.round("metal", x + 3.6 * Math.cos((degrees * Math.PI) / 180), 16.2 + 3.6 * Math.sin((degrees * Math.PI) / 180), 1.1, { over: 3, seg: 6 })),
-];
 /** An opening in the tray, from one height to another. */
 export const opening = (x: number, w: number, y0: number, y1: number): Piece => trayBack.mark("slot", x, (y0 + y1) / 2, w, y1 - y0, { r: 0.8 });
 /** An opening with the edge of the board in it, and the board's fingers. */
@@ -136,7 +94,7 @@ export const breadbin = (plastic: Material, shade: Material, keys: Material, fun
   well(LEFT - 1 - 0.25 * PITCH, LEFT + 15.75 * PITCH, -2.6, 37.5),
   well(LEFT + 2.25 * PITCH - 1, LEFT + 11.25 * PITCH, 37.3, 56.6),
   well(142.8, 173.4, -41.5, 37.5),
-  { is: "keys", layout: keyboard(functions), cap: cap(keys), frame: deck.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.3, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
+  { is: "keys", layout: keyboard({ down: down(-40.1), left: LEFT, bar: 2.25, functions: 158.1 }, functions), cap: cap(keys), frame: deck.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.3, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
 ];
 
 export const COMMODORE_64: DeskSpec = {
@@ -157,8 +115,8 @@ export const COMMODORE_64: DeskSpec = {
     back.round("slot", -38.8, 17.4, 12, { over: 1 }),
     back.round("metal", -38.8, 17.4, 8, { over: 2 }),
     back.round("slot", -38.8, 17.4, 3.6, { over: 3 }),
-    ...din(-3.3),
-    ...din(27),
+    ...din(-3.3, 16.2, "plastic-char"),
+    ...din(27, 16.2, "plastic-char"),
     ...edge(73.2, 50, 6, 3.96),
     ...edge(148.5, 78, 12, 3.96),
   ],
