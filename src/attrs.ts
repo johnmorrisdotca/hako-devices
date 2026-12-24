@@ -1,7 +1,26 @@
 // A device's options as text: the attributes of `<hako-device>` and the query of `embed.html` are the same words, read by one function and written by another.
 
+/**
+ * The names of the element's attributes that describe a device and its look.
+ *
+ * @example
+ * ```ts
+ * import { OPTION_ATTRIBUTES } from "@johnmorrisdotca/hako-devices";
+ * console.log(OPTION_ATTRIBUTES.includes("drawing-style")); // true
+ * ```
+ */
 export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped"] as const;
 
+/**
+ * A device and its look as plain values: the element's attributes and the embed page's query. Used by `embedCode`.
+ *
+ * @example
+ * ```ts
+ * import type { DeviceOptions } from "@johnmorrisdotca/hako-devices/embed";
+ * const options: DeviceOptions = { key: "pi4", drawingStyle: "thick" };
+ * console.log(options.key); // pi4
+ * ```
+ */
 export interface DeviceOptions {
   key?: string;
   part?: string;
@@ -24,7 +43,17 @@ export interface DeviceOptions {
 const TEXT: readonly (keyof DeviceOptions)[] = ["key", "part", "build", "drawingStyle", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler"];
 const ATTR: Readonly<Record<string, string>> = { drawingStyle: "drawing-style", noGround: "no-ground" };
 
-/** The attributes that draw these options. A flag is present or absent. */
+/**
+ * The attributes that draw these options. A flag is present or absent.
+ *
+ * @param options The device and its look.
+ * @returns The attributes by name. An option left out or empty has none, and a flag that is on has an empty value.
+ * @example
+ * ```ts
+ * import { attributesFromOptions } from "@johnmorrisdotca/hako-devices/embed";
+ * console.log(JSON.stringify(attributesFromOptions({ key: "pi4", noGround: true }))); // {"key":"pi4","no-ground":""}
+ * ```
+ */
 export function attributesFromOptions(options: DeviceOptions): Record<string, string> {
   const out: Record<string, string> = {};
   for (const key of TEXT) {
@@ -39,7 +68,17 @@ export function attributesFromOptions(options: DeviceOptions): Record<string, st
 
 const flag = (value: string | null): boolean => value !== null && value !== "false" && value !== "0";
 
-/** The options `read` finds. A missing attribute is left out. */
+/**
+ * The options `read` finds. A missing attribute is left out.
+ *
+ * @param read Gives an attribute's value by name, or `null` when it is not there.
+ * @returns The options found. A missing or empty value is left out.
+ * @example
+ * ```ts
+ * import { optionsFromAttributes } from "@johnmorrisdotca/hako-devices/embed";
+ * console.log(optionsFromAttributes((name) => (name === "key" ? "pi5" : null)).key); // pi5
+ * ```
+ */
 export function optionsFromAttributes(read: (name: string) => string | null): DeviceOptions {
   const options: DeviceOptions = {};
   const take = (name: string, key: keyof DeviceOptions): void => {
@@ -57,14 +96,34 @@ export function optionsFromAttributes(read: (name: string) => string | null): De
   return options;
 }
 
-/** The options as a query for `embed.html`. A flag is `1`. */
+/**
+ * The options as a query for `embed.html`. A flag is `1`.
+ *
+ * @param options The device and its look.
+ * @returns The query for `embed.html`.
+ * @example
+ * ```ts
+ * import { deviceToParams } from "@johnmorrisdotca/hako-devices/embed";
+ * console.log(String(deviceToParams({ key: "pi4", fireflies: true }))); // key=pi4&fireflies=1
+ * ```
+ */
 export function deviceToParams(options: DeviceOptions): URLSearchParams {
   const params = new URLSearchParams();
   for (const [name, value] of Object.entries(attributesFromOptions(options))) params.set(name, value === "" ? "1" : value);
   return params;
 }
 
-/** The options a query names. */
+/**
+ * The options a query names.
+ *
+ * @param params A query, such as `new URLSearchParams(location.search)`.
+ * @returns The options it names.
+ * @example
+ * ```ts
+ * import { deviceFromParams } from "@johnmorrisdotca/hako-devices/embed";
+ * console.log(deviceFromParams(new URLSearchParams("key=pi4&fireflies=1")).fireflies); // true
+ * ```
+ */
 export function deviceFromParams(params: URLSearchParams): DeviceOptions {
   return optionsFromAttributes((name) => params.get(name));
 }

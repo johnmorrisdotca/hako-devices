@@ -4,10 +4,38 @@ import { baseInfo, check } from "./catalogue.ts";
 import type { Description, FitReport } from "./fit.ts";
 import { BOARDS, CASES, COOLERS, HATS, type HatId, SCREENS } from "./parts.ts";
 
-/** The choices of a machine built on a board, in the order they are usually made. */
+/**
+ * The choices of a machine built on a board, in the order they are usually made.
+ *
+ * @example
+ * ```ts
+ * import { CHOICE_SLOTS } from "@johnmorrisdotca/hako-devices";
+ * console.log(CHOICE_SLOTS.join()); // board,case,hat,screen,cooler
+ * ```
+ */
 export const CHOICE_SLOTS = ["board", "case", "hat", "screen", "cooler"] as const;
+/**
+ * One of the choices of a machine built on a board.
+ *
+ * @example
+ * ```ts
+ * import type { ChoiceSlot } from "@johnmorrisdotca/hako-devices";
+ * const slot: ChoiceSlot = "case";
+ * console.log(slot); // case
+ * ```
+ */
 export type ChoiceSlot = (typeof CHOICE_SLOTS)[number];
 
+/**
+ * One part a slot could take, and whether the machine would still work with it.
+ *
+ * @example
+ * ```ts
+ * import { whatFits, type ChoiceOption } from "@johnmorrisdotca/hako-devices";
+ * const [none]: readonly ChoiceOption[] = whatFits({ board: "pi4" }, "case");
+ * console.log(none.name, none.fits); // No case true
+ * ```
+ */
 export interface ChoiceOption {
   /** A part's id, or null for "none" (a board is never none). */
   id: string | null;
@@ -18,6 +46,16 @@ export interface ChoiceOption {
   why: string | null;
 }
 
+/**
+ * One change that was made to a set of choices, with a plain line that says it.
+ *
+ * @example
+ * ```ts
+ * import { fillNeeded, type ChoiceChange } from "@johnmorrisdotca/hako-devices";
+ * const [change]: readonly ChoiceChange[] = fillNeeded({ board: "pi-zero-2w", hat: "oled-bonnet" }).changes;
+ * console.log(change.message); // the header is soldered on
+ * ```
+ */
 export interface ChoiceChange {
   /** What changed: one of the choices, the soldered header, the stacking header, or something that goes on a whole device. */
   slot: ChoiceSlot | "header" | "riser" | "stand" | "drives" | "base";
@@ -27,6 +65,16 @@ export interface ChoiceChange {
   message: string;
 }
 
+/**
+ * A set of choices after `nearestWorking`: what it is now, what changed and its fit report.
+ *
+ * @example
+ * ```ts
+ * import { nearestWorking, type Settled } from "@johnmorrisdotca/hako-devices";
+ * const settled: Settled = nearestWorking({ board: "pi4" });
+ * console.log(settled.changes.length, settled.report.ok); // 0 true
+ * ```
+ */
 export interface Settled {
   description: Description;
   /** What had to change, none when it worked as it was. */
@@ -54,6 +102,15 @@ const displayHats = (): readonly HatId[] => (Object.values(HATS) as readonly (ty
 /**
  * Makes the needed choices that have one answer: a hat on a board with bare holes needs the header soldered, and a module with no hat for its display header gets the one hat that has one.
  * Everything else is left as it is, and the result may still not fit. `keep` is a choice just made, so "no hat" stays no hat.
+ *
+ * @param description The choices so far.
+ * @param keep The choice just made, which is left as it is.
+ * @returns The description with the needed choices filled in, and what was added. It may still not fit.
+ * @example
+ * ```ts
+ * import { fillNeeded } from "@johnmorrisdotca/hako-devices";
+ * console.log(fillNeeded({ board: "pi-zero-2w", hat: "oled-bonnet" }).description.solderHeader); // true
+ * ```
  */
 export function fillNeeded(description: Description, keep?: ChoiceSlot): { description: Description; changes: readonly ChoiceChange[] } {
   const changes: ChoiceChange[] = [];
@@ -81,7 +138,18 @@ const withChoice = (d: Description, slot: ChoiceSlot, id: string | null): Descri
   return next as Description;
 };
 
-/** Every part of one slot, "none" first, each saying whether it would work with the other choices as they are, and why not. Nothing is changed. */
+/**
+ * Every part of one slot, "none" first, each saying whether it would work with the other choices as they are, and why not. Nothing is changed.
+ *
+ * @param description The choices so far.
+ * @param slot Which choice to list.
+ * @returns Every part of that slot, "none" first except for the board.
+ * @example
+ * ```ts
+ * import { whatFits } from "@johnmorrisdotca/hako-devices";
+ * console.log(whatFits({ board: "pi-zero-2w" }, "case").filter((option) => option.fits).map((option) => option.id).join()); // ,unipi,plate
+ * ```
+ */
 export function whatFits(description: Description, slot: ChoiceSlot): readonly ChoiceOption[] {
   const ids: readonly (string | null)[] = slot === "board" ? idsOf(slot) : [null, ...idsOf(slot)];
   return ids.map((id) => {
@@ -199,6 +267,17 @@ function search(d: Description, boards: readonly string[], keep: ChoiceSlot | un
 /**
  * The nearest set of choices that works. Given one that works, it comes back as it is, with what `fillNeeded` adds. Otherwise the fewest and smallest changes are made, and `keep`, the choice the person
  * has just made, stays. A choice that cannot work with its board moves the board last of all. `print` is never touched.
+ *
+ * @param description The choices, working or not.
+ * @param keep The choice just made, which stays.
+ * @returns A set of choices that works, what was changed to get there and its report.
+ * @example
+ * ```ts
+ * import { nearestWorking } from "@johnmorrisdotca/hako-devices";
+ * const { description, changes } = nearestWorking({ board: "pi-zero-2w", case: "armor" }, "board");
+ * console.log(description.case); // unipi
+ * console.log(changes[0].message); // the case is now Small domed case (UniPiCase Zero style)
+ * ```
  */
 export function nearestWorking(description: Description, keep?: ChoiceSlot): Settled {
   if (description.base !== undefined && (description.board === undefined || keep === undefined) && baseInfo(description.base)) {
@@ -240,5 +319,15 @@ export function nearestWorking(description: Description, keep?: ChoiceSlot): Set
   return { description: best.description, changes: [...lost, ...best.changes], report: check(best.description) };
 }
 
-/** Whether a set of choices would come back from `nearestWorking` unchanged but for what `fillNeeded` adds. */
+/**
+ * Whether a set of choices would come back from `nearestWorking` unchanged but for what `fillNeeded` adds.
+ *
+ * @param description The choices.
+ * @returns Whether they fit, once what `fillNeeded` adds is in.
+ * @example
+ * ```ts
+ * import { stillWorks } from "@johnmorrisdotca/hako-devices";
+ * console.log(stillWorks({ board: "pi3b", hat: "poe-plus" })); // false
+ * ```
+ */
 export const stillWorks = (description: Description): boolean => check(fillNeeded(description).description).ok;
