@@ -2,7 +2,6 @@
 // (RetroMadrid 2018) by AUIC Oficial, Amiga 600 by Alexander Jones and A600 caseremoved by AlexJ, public domain; Amiga600 by Augiasz, CC BY 2.5; Commodore Amiga A600 030 HD by Thomas Vogt, CC BY 4.0), solved
 // together on the keys' pitch of 19.05 mm. The sockets behind and the left side were only measured, on share-alike ones (Commodore Amiga 600 back and left side by Ajne01). No badge's words, no name pressed into the
 // deck and no mark on any key.
-import * as THREE from "three";
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
 import { at, back, dark, deckBody, dsub, FLOOR, FUNCTIONS, keyFrame, keys, line, lip, measured, p, phono, tall, top, under, vents, well } from "./amiga-parts.ts";

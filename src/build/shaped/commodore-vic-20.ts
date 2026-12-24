@@ -2,7 +2,7 @@
 // were measured on two photographs taken straight at them (Wikimedia Commons, Commovc20side5580-01 and Commovc20back-01, by Fentriss and MagentaGreen, CC0), the rest on two public-domain
 // ones (Commodore-VIC-20-FL and -FR, by Evan-Amos). No badge's words and no mark on any key.
 import type { DeskSpec } from "../desk.ts";
-import { back, band, breadbin, din, opening, POWER, RECESS, stick, trayBack } from "./commodore-64.ts";
+import { band, breadbin, din, opening, POWER, RECESS, stick, trayBack } from "./commodore-64.ts";
 
 /** The pill in the grooves: its left two thirds black, its right end gold. */
 const PILL = 31.5;
