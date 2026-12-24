@@ -5251,4 +5251,5 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "motorola-edge-2025": "edge",
   "nokia-x30": "X series",
   "nokia-xr21": "XR series",
+  "amazon-kindle": "Kindle",
 };

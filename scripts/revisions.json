@@ -2,6 +2,7 @@
   "airpods-1": [{"revision":1,"version":"0.1.0","hash":"c996c8572f7017a1"}],
   "airpods-max": [{"revision":1,"version":"0.1.0","hash":"4a37da274f7f4f47"}],
   "airpods-pro-1": [{"revision":1,"version":"0.1.0","hash":"f69e15be2ae02a47"}],
+  "amazon-kindle": [{"revision":1,"version":"next","hash":"33338e19c11feef2"}],
   "amiga-500": [{"revision":1,"version":"0.1.0","hash":"7ea4ef7336643bf9"}],
   "apple-tv-4k-1st-generation": [{"revision":1,"version":"0.1.0","hash":"5a8c998f96bbbebe"}],
   "apple-usb-mouse": [{"revision":1,"version":"next","hash":"a8f6fa7c1a37f31b"}],

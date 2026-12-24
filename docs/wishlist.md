@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2547 machines. 1008 distinct shapes still to build. 1212 entries are already built: the 415 devices in this package, plus the real models those meshes cover. 1541 entries have a sourced size; the other 1006 are `null` on purpose.**
+**2547 machines. 1007 distinct shapes still to build. 1213 entries are already built: the 416 devices in this package, plus the real models those meshes cover. 1542 entries have a sourced size; the other 1005 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -278,8 +278,8 @@ The shape count is the real work: a group of machines that share a body is one m
 | **17** | **Other gadgets** | **2** | **2** | **0** |
 |  | Tamagotchi | 1 | 1 | 0 |
 |  | Echo | 1 | 1 | 0 |
-| **18** | **E-readers** | **7** | **7** | **3** |
-|  | Kindle | 4 | 4 | 1 |
+| **18** | **E-readers** | **7** | **6** | **4** |
+|  | Kindle | 4 | 3 | 2 |
 |  | Nook | 2 | 2 | 2 |
 |  | eReader | 1 | 1 | 0 |
 | **19** | **NAS** | **54** | **54** | **25** |
@@ -288,7 +288,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2547** | **1008** | **1541** |
+|  | **Total** | **2547** | **1007** | **1542** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1866,11 +1866,11 @@ Amazon Echo (1st generation) (2014).
 
 Tamagotchi (1996).
 
-### Phase 18: E-readers (7 machines, 7 shapes to build)
+### Phase 18: E-readers (7 machines, 6 shapes to build)
 
-**Amazon Kindle** (4 machines, 4 shapes)
+**Amazon Kindle** (4 machines, 3 shapes)
 
-Kindle (1st generation) (2007), Kindle Paperwhite (2012), Kindle Oasis (2017), Kindle Scribe (1st generation) (2022).
+Kindle (1st generation) (2007) *built*, Kindle Paperwhite (2012), Kindle Oasis (2017), Kindle Scribe (1st generation) (2022).
 
 **Barnes & Noble Nook** (2 machines, 2 shapes)
 
