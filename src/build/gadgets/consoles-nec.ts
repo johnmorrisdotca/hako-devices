@@ -89,15 +89,19 @@ function bayInside(shell: Material, floor: number): Piece[] {
   ];
 }
 
-/** The five grooves beside the bay, from `x0` to the deck's edge and down over it. */
-const grooves = (mat: Material, deck: Deck, side: number, x0: number, pitch: number): Solid[] =>
-  [0, 1, 2, 3, 4].map((i) => {
-    const X = side > 0 ? deck.right : deck.left;
-    const z = 31.6 + i * pitch;
-    const xs = [x0, X - 3.4, X - 2.2, X - 1.2, X - 0.5, X - 0.1];
-    const row = (at: number): Vec3[] => xs.map((x) => [x * side + 0.14 * side, heightAt(deck, x * side, 90) + 0.14, at] as Vec3);
-    return solid(mat, surface(side > 0 ? [row(z + 0.9), row(z - 0.9)] : [row(z - 0.9), row(z + 0.9)], 60), place(), { weight: 0.3 });
-  });
+/** The five grooves beside the bay, from `x0` to the deck's edge and down over it, with the ribs that stand between them. */
+const grooves = (shell: Material, mat: Material, deck: Deck, side: number, x0: number, pitch: number): Solid[] => {
+  const X = side > 0 ? deck.right : deck.left;
+  const xs = [x0, X - 3.4, X - 2.2, X - 1.2, X - 0.5, X - 0.1];
+  const strip = (z: number, across: readonly Point[]) => {
+    const rows = across.map(([off, up]) => xs.map((x, i) => [(x + (i > 1 ? up * 0.7 : 0)) * side, heightAt(deck, x * side, 90) + up, z + off] as Vec3));
+    return surface(side > 0 ? rows : rows.reverse(), 30);
+  };
+  return [
+    ...[0, 1, 2, 3, 4].map((i) => solid(mat, strip(31.6 + i * pitch, [[0.95, 0.12], [-0.95, 0.12]]), place(), { weight: 0.3 })),
+    ...[0.5, 1.5, 2.5, 3.5].map((i) => solid(shell, strip(31.6 + i * pitch, [[pitch / 2 - 0.9, 0], [pitch / 2 - 1.1, 0.7], [1.1 - pitch / 2, 0.7], [0.9 - pitch / 2, 0]]), place(), { weight: 0, only: "mesh" })),
+  ];
+};
 
 /** The white one of 1987, hardly wider than two hands: 140 by 135 by 40 mm. */
 export function pcEngine(): Gadget {
@@ -122,7 +126,7 @@ export function pcEngine(): Gadget {
     solid(shell, skin([atHeight(U(0, 8.5), 11.4), atHeight(U(0, 8.5), 29.4), atHeight(U(0.3, 8.2), 30.2), atHeight(U(1.1, 7.4), deck.rim)], 50), place(), { weight: 1, line: skin([atHeight(U(0, 8.5), 11.4), atHeight(U(0, 8.5), deck.rim)], 40) }),
     solid(shell, skin([atDepth(face, FRONT - 0.2), atDepth(face, FRONT + 0.1), atDepth(inset(face, 0.12), FRONT + 0.36), atDepth(inset(face, 0.4), FRONT + 0.5)], 60), place(), { weight: 1, line: sheet(shell, face, facing.front(0, 0, FRONT + 0.4)).mesh.translate(0, 0, FRONT + 0.4) }),
     solid(shell, deckTop(deck), place(), { weight: 1.2, line: deckTop(deck, 0.5) }),
-    ...[1, -1].flatMap((side) => grooves("console-mist", deck, side, 39.6, 4.15)),
+    ...[1, -1].flatMap((side) => grooves(shell, line, deck, side, 39.6, 4.15)),
     // the tabs that point at the sockets, pressed into the deck and the front
     ...[1, -1].map((side) => seam(tab(side), 0.4, top(), { mat: line, weight: 0.3 })),
     seam([[48, -66], [48, -55.4], [49, -53.4], [51, -52.6], [53, -53.4], [54, -55.4], [54, -66]], 0.4, top(), { mat: line, weight: 0.3 }),
@@ -148,8 +152,10 @@ export function pcEngine(): Gadget {
     sheet("hole", circle(3.3, 20), facing.left(-70, 15, -26.6), { weight: 0.3, lift: 0.2 }),
     stud("steel", 0.9, 0.3, 0, facing.left(-70, 15, -26.6), { weight: 0, only: "mesh" }, 10),
     // behind: the long socket for the add-ons under its row of ribs
-    ...ribs.map((x) => bar(shell, 1.7, 7.4, 0.9, 0.2, place(x, 26.8, -67.7), { weight: 0.3, only: "mesh" })),
-    ...ribs.map((x) => bar(shell, 1.7, 0.7, 4, 0.2, place(x, 30.7, -65.4), { weight: 0.3, only: "mesh" })),
+    ...ribs.map((x) => bar(shell, 2, 7, 1.8, 0.3, place(x, 27, -67.7), { weight: 0.3, only: "mesh" })),
+    ...ribs.map((x) => bar(shell, 2, 1.6, 5, 0.3, place(x, 30.4, -66.1), { weight: 0.3, only: "mesh" })),
+    sheet(line, roundRect(68, 6.4, 0, 1), facing.back(0, 26.6, -67.5), { weight: 0, only: "mesh" }),
+    sheet(line, roundRect(68, 3.4, 0, 1), facing.top(0, deck.rim, -65), { weight: 0, only: "mesh" }),
     sheet("hole", roundRect(74, 14, 0.4, 1), facing.back(0, 16, -67.5), { weight: 0.6, lift: 0.1 }),
     ...[-34, 34].map((x) => bar("console-slate", 4.4, 5, 0.5, 0.4, facing.back(x, 15.6, -67.6), { weight: 0.3 })),
     bar("console-mist", 72, 1, 0.4, 0, facing.back(0, 11.6, -67.7), { weight: 0.3 }),
