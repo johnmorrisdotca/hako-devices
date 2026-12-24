@@ -76,7 +76,7 @@ export function nes(): Gadget {
 }
 
 /** A cross-shaped pad: its outline, `w` over all with arms `a` wide. */
-const crossOf = (w: number, a: number): Point[] => {
+export const crossOf = (w: number, a: number): Point[] => {
   const [h, q] = [w / 2, a / 2];
   return [[q, -h], [q, -q], [h, -q], [h, q], [q, q], [q, h], [-q, h], [-q, q], [-h, q], [-h, -q], [-q, -q], [-q, -h]];
 };

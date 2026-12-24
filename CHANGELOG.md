@@ -13,7 +13,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
-- Drawn again from photographs, in the place of plain boxes: the Nintendo Entertainment System, the Family Computer, the Super Famicom, the Xbox One, the Xbox Series X, the Xbox Series S, the Wii, the PlayStation 2, the PlayStation 4. / ただの箱だったものを、写真をもとに描き直しました：Nintendo Entertainment System、ファミリーコンピュータ、スーパーファミコン、Xbox One、Xbox Series X、Xbox Series S、Wii、PlayStation 2、PlayStation 4。
+- Drawn again from photographs, in the place of plain boxes: the Nintendo Entertainment System, the Family Computer, the Super Famicom, the Xbox One, the Xbox Series X, the Xbox Series S, the Wii, the PlayStation 2, the PlayStation 4, the Game Boy Pocket. / ただの箱だったものを、写真をもとに描き直しました：Nintendo Entertainment System、ファミリーコンピュータ、スーパーファミコン、Xbox One、Xbox Series X、Xbox Series S、Wii、PlayStation 2、PlayStation 4、ゲームボーイポケット。
 - The demo says at the top what the page is, with a way home, and shows its credits above the footer; the embed page shows a small credit line. / デモの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。
 
 ## [1.10.1] - 2026-12-23
