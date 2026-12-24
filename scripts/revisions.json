@@ -6,6 +6,7 @@
   "amiga-1200": [{"revision":1,"version":"next","hash":"32f092de2e2e1941"}],
   "amiga-500": [{"revision":1,"version":"0.1.0","hash":"7ea4ef7336643bf9"}],
   "amiga-600": [{"revision":1,"version":"next","hash":"b6bef622242c6379"}],
+  "amiga-cd32": [{"revision":1,"version":"next","hash":"f66900b6726702ce"}],
   "apple-tv-4k-1st-generation": [{"revision":1,"version":"0.1.0","hash":"5a8c998f96bbbebe"}],
   "apple-usb-mouse": [{"revision":1,"version":"1.11.0","hash":"f9d4c264b76c5ee4"}],
   "apple-vision-pro": [{"revision":1,"version":"0.1.0","hash":"8be0ef7d71af5f37"}],
