@@ -433,7 +433,7 @@
   "ti-30": [{"revision":1,"version":"0.16.0","hash":"38ed520ca779db97"}],
   "ti-83": [{"revision":1,"version":"0.16.0","hash":"5f25fd73a146dfd1"}],
   "ti-84-plus": [{"revision":1,"version":"0.16.0","hash":"1763b4d5e6183f4d"}],
-  "turbografx-16": [{"revision":1,"version":"0.16.0","hash":"bb95a0f812ec7bdf"}],
+  "turbografx-16": [{"revision":1,"version":"0.16.0","hash":"bb95a0f812ec7bdf"},{"revision":2,"version":"next","hash":"268f861b5351faa3"}],
   "twentieth-anniversary-macintosh": [{"revision":1,"version":"0.4.0","hash":"57f99ecbc310b194"}],
   "unknown": [{"revision":1,"version":"0.1.0","hash":"d75bda7fbf96eb45"}],
   "visor-deluxe": [{"revision":1,"version":"0.20.1","hash":"3bd7e635e3288aeb"}],
