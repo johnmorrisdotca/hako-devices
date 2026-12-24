@@ -2,6 +2,16 @@
 // covers shows that mesh. The rows are in wishlist.data.ts, written by `pnpm wishlist`.
 import type { MachineTagId } from "./machine-tags.ts";
 
+/**
+ * A machine on the list that has no mesh yet.
+ *
+ * @example
+ * ```ts
+ * import { PLANNED, type PlannedDevice } from "@johnmorrisdotca/hako-devices";
+ * const first: PlannedDevice = PLANNED[0];
+ * console.log(first.status); // planned
+ * ```
+ */
 export interface PlannedDevice {
   key: string;
   name: string;
@@ -13,6 +23,16 @@ export interface PlannedDevice {
   status: "planned";
 }
 
+/**
+ * A real machine that a built mesh draws. `mesh` is that device's key.
+ *
+ * @example
+ * ```ts
+ * import { COVERED, type CoveredDevice } from "@johnmorrisdotca/hako-devices";
+ * const hd: CoveredDevice | undefined = COVERED.find((machine) => machine.key === "apple-tv-hd");
+ * console.log(hd?.mesh); // apple-tv-4k-1st-generation
+ * ```
+ */
 export interface CoveredDevice {
   key: string;
   name: string;
