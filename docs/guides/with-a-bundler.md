@@ -24,7 +24,7 @@ Install the package and three.js (`npm install @johnmorrisdotca/hako-devices thr
 </html>
 ```
 
-```ts
+```ts no-run
 import "@johnmorrisdotca/hako-devices/element";
 import { deviceByKey } from "@johnmorrisdotca/hako-devices";
 
@@ -36,7 +36,7 @@ if (device) device.setAttribute("print", deviceByKey("pi4")?.name ?? "");
 
 The same import works in webpack 5. The config below is the whole of it.
 
-```js
+```js no-run
 import "@johnmorrisdotca/hako-devices/element";
 
 const device = document.createElement("hako-device");

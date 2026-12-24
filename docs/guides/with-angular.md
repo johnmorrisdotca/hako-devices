@@ -7,7 +7,7 @@ description: Use the element in Angular, in a page that is built and opened.
 
 Add `CUSTOM_ELEMENTS_SCHEMA` to the component that uses the tag. `ngOnInit` also runs when a server renders, so the import waits for a browser. The files below are in `examples/angular/`, word for word.
 
-```ts
+```ts no-check
 import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, OnInit } from "@angular/core";
 
 @Component({
@@ -25,7 +25,7 @@ export class DeviceViewComponent implements OnInit {
 }
 ```
 
-```ts
+```ts no-check
 import "@angular/compiler";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { provideZonelessChangeDetection } from "@angular/core";
