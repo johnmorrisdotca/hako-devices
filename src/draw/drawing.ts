@@ -82,6 +82,19 @@ const attrs = ({ fill = "none", stroke, sw, opacity, dash }: ShapeStyle) =>
 
 const xmlText = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/**
+ * One line drawing of a mesh, seen from the camera its 3D view starts from. Add shapes to it, then `svg()` writes the text.
+ *
+ * @param model The mesh that sets the camera and the shadow.
+ * @param style The settings of the drawing style.
+ * @example
+ * ```ts
+ * import { buildDevice, Drawing } from "@johnmorrisdotca/hako-devices/build";
+ * const drawing = new Drawing(buildDevice("pi4").model);
+ * drawing.box(-10, 10, 0, 5, -10, 10);
+ * console.log(drawing.svg().startsWith("<svg")); // true
+ * ```
+ */
 export class Drawing {
   readonly camera: THREE.PerspectiveCamera;
   readonly eye: THREE.Vector3;
