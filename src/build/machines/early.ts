@@ -165,12 +165,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 6,
     marks: [front("screen", 0, 51, 150, 90), front("key", -100, 72, 16, 16, { round: true }), front("key", 100, 42, 16, 16, { round: true }), front("key", -100, 38, 7, 7, { round: true, cols: 2, rows: 2, gap: 3 }), front("key", 100, 72, 7, 7, { round: true, cols: 2, rows: 2, gap: 3 })],
   },
-  "playstation-4-original": {
-    size: [304.8, 274.3, 53.1],
-    body: "matte-black",
-    corner: 2,
-    marks: [front("dark", 0, 26, 300, 4), front("slot", -30, 40, 150, 2), front("dark", -120, 14, 11, 5, { cols: 2, rows: 1, gap: 6 }), top("dark", 0, -20, 304, 1.4), top("light", 0, 110, 3, 3, { round: true })],
-  },
   "playstation-5": {
     size: [104, 260, 390],
     body: "plastic-white",

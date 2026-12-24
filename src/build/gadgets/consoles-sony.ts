@@ -1,6 +1,6 @@
 // Home consoles in matt black. Places are read off photographs of all four corners, set against each machine's own published size.
 import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, grid, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
-import { mainsSocket, seam, slats } from "./parts.ts";
+import { hdmiSocket, mainsSocket, netSocket, seam, slats } from "./parts.ts";
 
 /** A box between two corners seen from above, from one height to another, its upper edge eased by `ease`. */
 const slab = (outline: readonly Point[], y0: number, y1: number) => skin([atHeight(outline, y0), atHeight(outline, y1)], 30);
@@ -90,5 +90,57 @@ export function ps2(): Gadget {
       ...grid(2, 2, 220, 140).flatMap((row) => row.map(([x, z]) => sheet("rubber", circle(6, 16), facing.bottom(x - 14, 0, z - 9), { weight: 0, only: "mesh" as const }))),
     ],
     prints: [{ id: "top", at: [0, H + 0.2, 0], turn: [-90, 0, 0], w: 200, h: 90 }],
+  };
+}
+
+/**
+ * The console of 2013: 305 by 274 by 53 mm. Two thin layers with a deep gap round them, cut as one slanting block, so that the front leans back and the back leans out; one slit across both parts the
+ * gloss left third from the matt rest.
+ */
+export function ps4(): Gadget {
+  const w = 152.4;
+  const LEAN = 34 / 53.1;
+  const turn = (Math.atan(LEAN) * 180) / Math.PI;
+  const [fore, aft] = [(y: number) => 137.1 - y * LEAN, (y: number) => -103.1 - y * LEAN];
+  const block = (x0: number, x1: number, y0: number, y1: number, by = 0) => skin([y0, y1].map((y) => atHeight(rect(x0, x1, aft(y) + by, fore(y) - by), y)), 20);
+  const back = (x: number, y: number) => facing.back(x, y, aft(y)).multiply(place(0, 0, 0, turn));
+  const [LOW, HIGH] = [22.7, 30.8];
+  const SLIT = -33.5;
+  const window = (x0: number, x1: number, y: number, mat: "hole" | "console-grey" | "plastic-char" = "hole") => sheet(mat, roundRect(x1 - x0, 16.6, 1.4, 2), back((x0 + x1) / 2, y), { weight: 0.3, group: "windows" });
+  const row = (from: number, to: number, count: number) => Array.from({ length: count }, (_, i) => [from + ((to - from) * i) / count + 1, from + ((to - from) * (i + 1)) / count - 1] as const);
+  const [UP, DOWN] = [41.8, 11.5];
+  return {
+    pieces: [
+      solid("hole", block(-147, 147, 1, 52, 5), place(), { only: "mesh" }),
+      // the two layers, each in two parts
+      solid("console-coal", block(-w, SLIT - 1, 0, LOW), place(), { weight: 1.2 }),
+      solid("console-coal", block(SLIT + 1, w, 0, LOW), place(), { weight: 1.2 }),
+      solid("hole", block(-147, 147, LOW, HIGH, 5), place(), { weight: 0.5, plain: true, only: "drawing" }),
+      // the disc slot and the two sockets deep in the gap
+      sheet("plastic-char", roundRect(118, 1.6, 0.6, 1), facing.front(-60, 25.6, 115), { weight: 0.3 }),
+      ...[27, 53].flatMap((x) => [
+        sheet("steel", roundRect(14.4, 6, 0.4, 1), facing.front(x, 26.8, 115), { weight: 0.4, lift: 0.08 }),
+        sheet("hole", roundRect(13, 4.6, 0.3, 1), facing.front(x, 26.8, 115), { weight: 0, lift: 0.14 }),
+      ]),
+      solid("plastic-gloss", block(-w, SLIT - 1, HIGH, 53.1), place(), { weight: 1.2 }),
+      solid("console-coal", block(SLIT + 1, w, HIGH, 53.1), place(), { weight: 1.2 }),
+      // the back: a row of windows in each layer, some with sockets in them, and pale rubber squares at their ends
+      ...[[135, 147], [121.5, 132], ...row(-147, -37, 8)].map(([a, b]) => window(a, b, UP)),
+      window(98.5, 119.5, UP, "plastic-char"),
+      ...[[80, 96.5], [69.6, 78], [45, 67.6], [17.6, 43], [-6, 15.6]].map(([a, b]) => window(a, b, UP)),
+      window(-28, -10, UP, "console-grey"),
+      ...[window(133, 143.6, DOWN), window(106, 131, DOWN)],
+      ...row(-8, 104, 8).map(([a, b]) => window(a, b, DOWN)),
+      ...row(-131, -37, 7).map(([a, b]) => window(a, b, DOWN)),
+      ...[[145.4, 151], [-28, -10], [-149, -133]].map(([a, b]) => window(a, b, DOWN, "console-grey")),
+      sheet("plastic-char", roundRect(8, 8, 1, 2), back(88, UP), { weight: 0.3, lift: 0.12, only: "mesh" }),
+      ...hdmiSocket(back(56.4, UP).multiply(place(0, 0, 0.1))),
+      ...netSocket(back(30, UP).multiply(place(0, 0, 0.1))),
+      sheet("steel", roundRect(13, 9.6, 1, 2), back(4.6, UP), { weight: 0.3, lift: 0.12, only: "mesh" }),
+      sheet("hole", roundRect(11.4, 8, 0.8, 2), back(4.6, UP), { weight: 0, lift: 0.18, only: "mesh" }),
+      ...mainsSocket(back(118.4, DOWN).multiply(place(0, 0, 0.1))),
+      ...[-110, 110].flatMap((x) => [-80, 100].map((z) => sheet("rubber", circle(8, 18), facing.bottom(x, 0, z), { weight: 0, only: "mesh" as const }))),
+    ],
+    prints: [{ id: "front", at: [100, 42, fore(42) + 0.3], turn: [-turn, 0, 0], w: 60, h: 14 }],
   };
 }
