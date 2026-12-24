@@ -99,11 +99,15 @@ const KEY_SECONDS = 0.05;
 export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open" | "press" | "release", name: string) => void): { set(state: DeviceState | undefined, atOnce?: boolean): void; has(name: string): boolean; dispose(): void } {
   const lids: Lid[] = [];
   const keys: Key[] = [];
+  const riders: Object3D[] = [];
   stage.device?.traverse((node) => {
     const open = node.userData.open as { name: string; axis: [number, number, number]; angle: number; at: number } | undefined;
     if (open) lids.push({ node, name: open.name, axis: new Vector3(...open.axis), angle: (open.angle * Math.PI) / 180, built: open.at, now: open.at, goal: open.at });
     if (node.userData.press) keys.push(...keysOf(node));
+    if (node.userData.on) riders.push(node);
   });
+  // the caller's words on a lid go with it
+  for (const rider of riders) lids.find((lid) => lid.node.name === rider.userData.on)?.node.attach(rider);
   const place = (lid: Lid) => lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (lid.now - lid.built));
   const lower = (key: Key) => {
     const at = key.mesh.geometry.getAttribute("position") as BufferAttribute;

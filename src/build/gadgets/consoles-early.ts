@@ -1,12 +1,16 @@
 // The first home consoles with cartridges. Places are read off photographs of all four corners, set against each machine's own published size.
-import { across, atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, place, type Point, pushed, roundRect, sheet, skin, solid, wire } from "../solid.ts";
+import type * as THREE from "three";
+import { across, atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, place, type Point, pushed, roundRect, sheet, skin, type Solid, solid, wire } from "../solid.ts";
+import { doorOf, type Doored, opens } from "../doors.ts";
+import type { Lay } from "../placing.ts";
+import type { DeviceState } from "../../moving.ts";
 import { leftSlope, pinJack, rightSlope, seam } from "./parts.ts";
 
 /**
  * The first front-loading console sold in America: 255 by 202 by 85 mm. A pale upper half on a darker lower one whose sides lean in, a flap across the front, a black band with a ribbed grille that
  * runs over the top, two buttons and two sockets.
  */
-export function nes(): Gadget {
+export function nes(_lay?: Lay, state?: DeviceState): Doored {
   const [W, D, H, PART] = [255, 202, 86, 43];
   const [w, d, foot] = [W / 2, D / 2, 114];
   const LEAN = (Math.atan((w - foot) / PART) * 180) / Math.PI;
@@ -26,12 +30,31 @@ export function nes(): Gadget {
     ];
   };
   const button = (x: number) => [seam([[-12.6, -5.8], [12.6, -5.8], [12.6, 5.8], [-12.6, 5.8], [-12.6, -6.1]], 0.7, front(x, 20.4)), bar("console-grey", 24, 10.4, 9, 1.4, front(x, 20.4, 0.6), { weight: 0.8 })];
+  // the flap over the bay a cartridge goes into, and the case without it: a corner cut out over the lower half, and in its back wall the opening
+  const live = opens(state, "door");
+  const FLAP = { x0: -94, x1: b0, back: 69, foot: 53.6 };
+  const cut = (closed: boolean): Point[] => {
+    const deep = closed ? -d : -FLAP.back;
+    return [...plan.slice(0, 9), [FLAP.x0, -d], [FLAP.x0, deep], [FLAP.x1, deep], [FLAP.x1, -d], ...plan.slice(9)];
+  };
+  const middle = (FLAP.x0 + FLAP.x1) / 2;
+  const bay = (): Solid[] => [
+    solid("console-pale", skin([atHeight(cut(true), PART + 0.4), atHeight(cut(true), FLAP.foot), atHeight(cut(false), FLAP.foot), atHeight(cut(false), H - 0.9), atHeight(inset(cut(false), 0.9), H)], 40), place(), { weight: 1.8, line: skin([atHeight(cut(true), PART + 0.4), atHeight(cut(true), FLAP.foot), atHeight(cut(false), FLAP.foot), atHeight(cut(false), H)]) }),
+    sheet("hole", roundRect(124, 23, 0.6, 1), facing.front(middle, 68, FLAP.back), { weight: 0.7 }),
+    // the mouth of the tray that goes down with the cartridge
+    bar("bezel", 122, 2.4, 5, 0.6, place(middle, 57.4, FLAP.back + 2.4), { weight: 0.6 }),
+  ];
+  const flap = (): Solid[] => {
+    const outline: Point[] = [[FLAP.back + 0.5, H], [d - 0.9, H], [d, H - 0.9], [d, FLAP.foot + 0.5], [d - 2.2, FLAP.foot + 0.5], [d - 2.2, H - 2.2], [FLAP.back + 0.5, H - 2.2]];
+    return [solid("console-pale", skin([across(outline, FLAP.x0 + 0.5), across(outline, FLAP.x1 - 0.5)], 20), place(), { weight: 1.2 }), bar("console-pale", 27, 1.9, 3.4, 0.6, front(-20, FLAP.foot + 1.4, 0.6), { weight: 0.6 })];
+  };
+  const prints: Gadget["prints"] = [{ id: "front", at: [-58, 65, d + 0.2], turn: [0, 0, 0], w: 62, h: 12 }];
   const notch = (z: number, flip = 1): Point[] => [[z, 0], [z + 11 * flip, 0], [z, 22]];
   return {
     pieces: [
       pushed("console-grey", [[-foot, 0], [foot, 0], [w - 0.6, PART - 0.4], [-w + 0.6, PART - 0.4]], D - 0.6, 0.9, place(0, 0, -d + 0.3), { weight: 1.4 }),
       solid("hole", skin([atHeight(inset(plan, 0.9), PART - 0.6), atHeight(inset(plan, 0.9), PART + 0.6)], 35, [false, false]), place(), { weight: 0 }),
-      solid("console-pale", skin([atHeight(plan, PART + 0.4), atHeight(plan, H - 1.6), atHeight(inset(plan, 0.5), H - 0.5), atHeight(inset(plan, 1.6), H)], 40), place(), { weight: 1.8, line: skin([atHeight(plan, PART + 0.4), atHeight(plan, H)]) }),
+      ...(live ? bay() : [solid("console-pale", skin([atHeight(plan, PART + 0.4), atHeight(plan, H - 1.6), atHeight(inset(plan, 0.5), H - 0.5), atHeight(inset(plan, 1.6), H)], 40), place(), { weight: 1.8, line: skin([atHeight(plan, PART + 0.4), atHeight(plan, H)]) })]),
       // the band: black down the front and the back, a grille between
       band([[d + 1, 0], [d + 1, H + 0.6], [71, H + 0.6], [71, H - 1], [d - 1, H - 1], [d - 1, 0]]),
       band([[-d - 0.8, H - 1], [-d - 0.8, H + 0.6], [-60, H + 0.6], [-60, H - 1]]),
@@ -42,9 +65,11 @@ export function nes(): Gadget {
       sheet("console-grey", roundRect(b1 - b0, 131, 0, 1), top(76, 5.5), { weight: 0 }),
       ...Array.from({ length: 20 }, (_, i) => bar("console-pale", b1 - b0, 2, 4.7, 0.5, place(76, H - 0.2, 67 - i * 6.5), { weight: 0.5, group: "ribs", plain: true }, 1)),
       // the flap over the cartridge
-      seam([[-94, -d], [-94, -69], [b0, -69]], 0.7, top()),
-      seam([[-94, H], [-95.5, 53.6], [b0, 53.6]], 0.7, front()),
-      bar("console-pale", 27, 1.9, 3.4, 0.6, front(-20, 53, 0.6), { weight: 0.6 }),
+      ...(live ? [] : [
+        seam([[-94, -d], [-94, -69], [b0, -69]], 0.7, top()),
+        seam([[-94, H], [-95.5, 53.6], [b0, 53.6]], 0.7, front()),
+        bar("console-pale", 27, 1.9, 3.4, 0.6, front(-20, 53, 0.6), { weight: 0.6 }),
+      ]),
       // light, buttons and sockets
       seam([[-101, 28], [-101, 10.6], [-37, 10.6], [-37, 28], [-101, 28]], 0.4, front(), { only: "mesh" }),
       sheet("led-red", roundRect(3.6, 3.6, 0.2, 1), front(-95, 20.4), { weight: 0.5 }),
@@ -71,7 +96,7 @@ export function nes(): Gadget {
       ...[[-100, 84], [100, 84], [-100, -84], [100, -84]].map(([x, z]) => sheet("rubber", circle(6, 18), facing.bottom(x, 0, z), { only: "mesh" })),
       ...Array.from({ length: 7 }, (_, i) => sheet("hole", roundRect(120, 3, 1, 1), facing.bottom(-10, 0, -40 + i * 12), { weight: 0, only: "mesh" })),
     ],
-    prints: [{ id: "front", at: [-58, 65, d + 0.2], turn: [0, 0, 0], w: 62, h: 12 }],
+    ...(live ? { doors: [doorOf("nintendo-entertainment-system-nes-001", "door", state, { pieces: flap(), prints })] } : { prints }),
   };
 }
 
@@ -85,7 +110,7 @@ export const crossOf = (w: number, a: number): Point[] => {
  * The red and white console the Japanese had first: 150 by 220 by 60 mm. A cream case on a red foot, a red strip and a red band over the cartridge door, an eject lever, and its two controllers, wired
  * on for good, standing in bays along the sides.
  */
-export function famicom(): Gadget {
+export function famicom(_lay?: Lay, state?: DeviceState): Doored {
   const FOOT = 4;
   const corner = 9;
   const foot: Point[] = [[73, -110], [73, 110 - corner], [73 - corner, 110], [-73 + corner, 110], [-73, 110 - corner], [-73, -110]];
@@ -118,7 +143,36 @@ export function famicom(): Gadget {
         : [-14, -1].flatMap((x) => [sheet("famicom-red", roundRect(10.6, 6, 3, 4), at(13.6, x, -5), { weight: 0.4, lift: 0.1 }), pushed("bezel", roundRect(8.4, 3.4, 1.7, 3), 1.6, 0.4, at(13.7, x, -5), { weight: 0.6 })])),
     ] as ReturnType<typeof solid>[];
   };
+  // the band over the slot is a door hinged along its back edge: it folds right over and lies in front of the vents. Under it is the well a cartridge stands in, with the long connector on its floor
+  const live = opens(state, "door");
+  const WELL = { half: 54.6, front: -21.5, back: -41, floor: 14 };
+  const middle = (): Solid[] => {
+    const side = (open: boolean): Point[] => {
+      const down = (z: number): Point => [z, open ? WELL.floor : 38.1];
+      return [[42.4, FOOT], [42.4, deck(42.4)], [-14, 38], [WELL.front, 38.1], down(WELL.front - 0.1), down(WELL.back), [WELL.back - 0.1, 38.3], [-62, 38.6], [-62, FOOT]];
+    };
+    const wall = (points: Point[], at: THREE.Matrix4) => sheet("bezel", points, at, { weight: 0, lift: 0.1 });
+    const flat = (w: number, h: number) => roundRect(w, h, 0, 1);
+    const high = 30 - WELL.floor;
+    const mid = (WELL.front + WELL.back) / 2;
+    return [
+      cream([[-61.8, side(false)], [-WELL.half - 0.01, side(false)], [-WELL.half, side(true)], [WELL.half, side(true)], [WELL.half + 0.01, side(false)], [61.8, side(false)]]),
+      // the dark guide that lines the well
+      wall(flat(2 * WELL.half, high), facing.front(0, WELL.floor + high / 2, WELL.back)),
+      wall(flat(2 * WELL.half, high), facing.back(0, WELL.floor + high / 2, WELL.front)),
+      ...[1, -1].map((s) => wall(flat(WELL.front - WELL.back, high), (s > 0 ? facing.left : facing.right)(s * WELL.half, WELL.floor + high / 2, mid))),
+      sheet("hole", flat(2 * WELL.half, WELL.front - WELL.back), facing.top(0, WELL.floor, mid), { weight: 0 }),
+      bar("rubber-ash", 104, 9, 8, 0.6, place(0, WELL.floor + 4.5, mid), { weight: 0.6 }),
+      sheet("hole", flat(98, 2.4), facing.top(0, WELL.floor + 9, mid), { weight: 0 }),
+    ];
+  };
+  const band = (): Solid[] => [
+    solid("famicom-red", skin([[-61.6, 0], [-60.6, 0.8], [60.6, 0.8], [61.6, 0]].map(([x, up]) => across([[-13.6, 38.6], [-15, 44 + up], [-40.6, 44.6 + up], [-42, 38.8]], x)), 30), place(), { weight: 1.2 }),
+    // its inside, a shallow tray
+    sheet("famicom-red", roundRect(115, 22, 0.6, 1), facing.bottom(0, 38.6, -27.8), { weight: 0.6 }),
+  ];
   return {
+    ...(live ? { doors: [doorOf("family-computer-famicom", "door", state, { pieces: band() })] } : {}),
     pieces: [
       stoodRed(foot, FOOT),
       // the front with its slope, wider at the foot; the middle; the back with a lower field for the vents
@@ -128,10 +182,10 @@ export function famicom(): Gadget {
         [68, [[110, FOOT], [110, 18], [74, 33.5], [42, deck(42)], [42, FOOT]]],
         [74.4, [[109.4, FOOT], [109.4, 15.6], [88, 21], [42, 23.5], [42, FOOT]]],
       ]),
-      cream([
+      ...(live ? middle() : [cream([
         [-61.8, [[42.4, FOOT], [42.4, deck(42.4)], [-14, 38], [-62, 38.6], [-62, FOOT]]],
         [61.8, [[42.4, FOOT], [42.4, deck(42.4)], [-14, 38], [-62, 38.6], [-62, FOOT]]],
-      ]),
+      ])]),
       cream([
         [-46, [[-61, FOOT], [-61, 34.6], [-107, 21], [-109.6, 18], [-109.6, FOOT]]],
         [46, [[-61, FOOT], [-61, 34.6], [-107, 21], [-109.6, 18], [-109.6, FOOT]]],
@@ -152,7 +206,7 @@ export function famicom(): Gadget {
       sheet("hole", roundRect(84, 38, 0.4, 1), place(0, 28.6, -81.5, -90 - 16.4, 0, 0), { weight: 0.5 }),
       ...Array.from({ length: 13 }, (_, i) => solid("console-cream", skin([-1.6, 1.6].map((dx) => across([[-61, 34], [-61, 38.4], [-84, 37.4], [-101, 27], [-104, 21.4]], (i - 6) * 7 + dx)), 20), place(), { weight: 0.5, group: "fins", plain: true })),
       // the band over the cartridge door, the strip at the front
-      solid("famicom-red", skin([[-62.6, 0], [-61.4, 0.8], [61.4, 0.8], [62.6, 0]].map(([x, up]) => across([[-13.4, 37.6], [-15, 44 + up], [-40.6, 44.6 + up], [-42.4, 37.6]], x)), 30), place(), { weight: 1.2 }),
+      ...(live ? [] : [solid("famicom-red", skin([[-62.6, 0], [-61.4, 0.8], [61.4, 0.8], [62.6, 0]].map(([x, up]) => across([[-13.4, 37.6], [-15, 44 + up], [-40.6, 44.6 + up], [-42.4, 37.6]], x)), 30), place(), { weight: 1.2 })]),
       sheet("famicom-red", roundRect(134, 13.4, 0.5, 1), place(0, 25.9, 91.6, -90 + SLOPE, 0, 0), { weight: 0.8 }),
       seam([[-64, 5.2], [64, 5.2]], 0.5, place(0, 26, 91.6, -90 + SLOPE, 0, 0), { mat: "plate-gold", weight: 0 }),
       seam([[-64, -5], [64, -5]], 0.5, place(0, 26, 91.6, -90 + SLOPE, 0, 0), { mat: "plate-gold", weight: 0 }),

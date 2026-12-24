@@ -83,6 +83,15 @@ const attrs = ({ fill = "none", stroke, sw, opacity, dash }: ShapeStyle) =>
 
 const xmlText = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+interface Item {
+  layer: number;
+  depth: number;
+  svg: string;
+}
+
+/** What is painted first comes first: the lower layer, and the farther of one layer. */
+const sorted = (items: readonly Item[]): string[] => [...items].sort((a, c) => a.layer - c.layer || c.depth - a.depth).map((item) => item.svg);
+
 export class Drawing {
   readonly camera: THREE.PerspectiveCamera;
   readonly eye: THREE.Vector3;
@@ -90,7 +99,7 @@ export class Drawing {
   readonly style: DrawingStyle;
   /** Written in fewer bytes (packed.ts), for a machine with very many keys. */
   packed = false;
-  private items: { layer: number; depth: number; svg: string }[] = [];
+  private items: Item[] = [];
   private frame = new THREE.Matrix4();
   private lift = 0;
 
@@ -127,6 +136,24 @@ export class Drawing {
       return draw();
     } finally {
       this.lift = before;
+    }
+  }
+
+  /** Everything `draw` adds as one, without what lies inside `loops`: closed runs of points on the picture where something stands before it. */
+  without(loops: readonly (readonly (readonly [number, number])[])[], draw: () => void): void {
+    if (loops.length === 0) return draw();
+    const before = this.items;
+    this.items = [];
+    try {
+      draw();
+    } finally {
+      const own = this.items;
+      this.items = before;
+      const cut = loops.map((loop) => `M${loop.map((p) => p.map(n).join(" ")).join("L")}z`).join("");
+      // named by what it cuts, since several drawings can stand on one page
+      const name = `cut-${[...cut].reduce((sum, c) => (Math.imul(sum, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36)}`;
+      const svg = `<clipPath id="${name}"><path clip-rule="evenodd" d="M0 0H${W}V${H}H0z${cut}"/></clipPath><g clip-path="url(#${name})">${sorted(own).join("")}</g>`;
+      if (own.length) this.items.push({ layer: Math.min(...own.map((item) => item.layer)), depth: 0, svg });
     }
   }
 
@@ -456,7 +483,7 @@ export class Drawing {
     const xs = foot.map((p) => p[0]);
     const ys = foot.map((p) => p[1]);
     const shadow = `<ellipse cx="${n((Math.min(...xs) + Math.max(...xs)) / 2)}" cy="${n(Math.max(...ys) - 4)}" rx="${n((Math.max(...xs) - Math.min(...xs)) * 0.45)}" ry="9" fill="#000" opacity=".55" filter="url(#soft)"/>`;
-    const body = [...this.items].sort((a, c) => a.layer - c.layer || c.depth - a.depth).map((item) => item.svg);
+    const body = sorted(this.items);
     const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" stroke-linejoin="round" stroke-linecap="round">${DEFS}<ellipse cx="160" cy="110" rx="150" ry="100" fill="url(#halo)"/>${shadow}${(this.packed ? packed(body) : body).join("")}</svg>\n`;
     return inStyle(text, this.style);
   }

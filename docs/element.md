@@ -55,10 +55,11 @@ A device with named places can be shown with objects in them. `with` is a list o
 | Device | Places | What goes in |
 | --- | --- | --- |
 | `super-nintendo-entertainment-system-sns-001` | `controller-1`, `controller-2` | `snes-controller`: it lies on the table in front of the console, its plug in the socket and its whole cord between them, the slack in a coil |
-| | `cartridge` | `snes-cartridge`, its label to the front |
+| | `cartridge` | `snes-cartridge`, its label to the front. The door over the slot is down while it stands there |
 | `nintendo-64` | `cartridge` | `nintendo-64-cartridge`, its label to the front |
-| `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front |
-| `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front |
+| `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front. The door over the slot is down while it stands there |
+| `nintendo-entertainment-system-nes-001` | `cartridge` | `nes-cartridge`, lying in the bay with its label up. The flap shuts over it, so it shows with `open="1"` |
+| `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front. The red door is open while it stands there |
 | | `controller-1`, `controller-2` | `famicom-controller-1`, `famicom-controller-2`. The console has its own two in their bays from the start: `controller-1: none` takes one out, and the object of that name takes its place |
 | `game-boy-dmg-01`, `game-boy-pocket-mgb-001`, `game-boy-color-cgb-001` | `cartridge` | `game-boy-cartridge`: it goes into the back with its label outwards, so a drawing, which looks at the front, shows only its top edge |
 
@@ -97,6 +98,12 @@ A part that opens on the real device opens here, with its inside drawn. `open` s
 | Device | Opens | Its inside | Places under it |
 | --- | --- | --- | --- |
 | `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, for now a plain silver disc with its hole and clear ring |
+| `family-computer-famicom` | `door`: the red band folds right over about its back edge and lies in front of the vents (180 degrees) | the well with its long connector | `cartridge`, which holds the door open |
+| `nintendo-entertainment-system-nes-001` | `door`: the flap turns up about its top back edge, by about 100 degrees | the bay and the mouth of the tray | `cartridge` |
+| `super-famicom` | `door`: the strip over the slot goes down into it about its back edge, by about 82 degrees | the well with its connector | `cartridge`, which holds the door open |
+| `super-nintendo-entertainment-system-sns-001` | `door`: the strip over the slot goes down into it about its front edge, by about 88 degrees | the well with its connector | `cartridge`, which holds the door open |
+
+How far a console's door goes is an estimate: nobody states it. The Famicom's and the NES's doors are drawn from photographs of open ones; which edge the Super Famicom's and the SNES's turn about, and how deep their wells are, is judged from the shut machine.
 
 With `open` set, even to 0, the device is built in the page with its lid as a part of its own, so in the 3D view a press on the lid opens it and a second press shuts it. The lid moves for a little under half a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. The element changes its own `open` attribute when the reader presses, so a page can read it. What lies in a place under a shut lid is in the 3D model and is left out of the drawing. The direction the device is seen from is the same shut, half open and open, and the same as with nothing set: the view is framed once, on the device with its lid shut and fully open, so nothing turns or jumps while the lid moves.
 

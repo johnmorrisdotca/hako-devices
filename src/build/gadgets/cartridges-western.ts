@@ -39,7 +39,10 @@ export function nesCartridge(lay?: Lay): Gadget {
   ];
   const onFace = (x: number, y: number, z = 0) => facing.front(x, y, F + z);
   const LABEL = { x0: -12.2, x1: 44.6, y0: 42.5 };
-  const recess: Point[] = [[LABEL.x0 + 1.2, LABEL.y0], [LABEL.x1 - 1.2, LABEL.y0], [LABEL.x1, LABEL.y0 + 1.2], [LABEL.x1, TOP - 0.1], [LABEL.x0, TOP - 0.1], [LABEL.x0, LABEL.y0 + 1.2]];
+  // in its console, where it lies on its back, all but the last of it is inside, the label's foot too
+  const cut = sunk > LABEL.y0;
+  const recess: Point[] = cut ? [[LABEL.x0, sunk], [LABEL.x1, sunk], [LABEL.x1, TOP - 0.1], [LABEL.x0, TOP - 0.1]] : [[LABEL.x0 + 1.2, LABEL.y0], [LABEL.x1 - 1.2, LABEL.y0], [LABEL.x1, LABEL.y0 + 1.2], [LABEL.x1, TOP - 0.1], [LABEL.x0, TOP - 0.1], [LABEL.x0, LABEL.y0 + 1.2]];
+  const over = (pieces: readonly Solid[], middle: number) => (cut ? above(pieces, sunk - middle) : pieces);
   const channel: Point[] = [[X0, Math.max(14, sunk + 0.6)], [X1, Math.max(14, sunk + 0.6)], [X1, NOTCH - 1], [X0, NOTCH - 1]];
   const side = (s: number): Point[] => {
     const right: Point[] = [[NARROW - EDGE, sunk], [NARROW - EDGE, STEP], [W - EDGE, STEP], [W - EDGE, TOP]];
@@ -51,7 +54,7 @@ export function nesCartridge(lay?: Lay): Gadget {
   const clear = sunk < 13;
   const BACK = { y: 55, w: 82, h: 32.6 };
   const onBack = (x: number, y: number, z = 0) => facing.back(x, y, B - z);
-  const art = lighthouse(LABEL.x1 - LABEL.x0 - 1.4, TOP - LABEL.y0 - 1.1, 1, { w: BACK.w - 1.2, h: BACK.h - 1.2 }, (pieces) => sunkIn(pieces, 0.8 - PAPER).map((piece) => ({ ...piece, at: onFace((LABEL.x0 + LABEL.x1) / 2, (LABEL.y0 + TOP) / 2) })), (pieces) => pieces.map((piece) => ({ ...piece, at: onBack(0, BACK.y, 0.12) })));
+  const art = lighthouse(LABEL.x1 - LABEL.x0 - 1.4, TOP - LABEL.y0 - 1.1, 1, { w: BACK.w - 1.2, h: BACK.h - 1.2 }, (pieces) => sunkIn(over(pieces, (LABEL.y0 + TOP) / 2), 0.8 - PAPER).map((piece) => ({ ...piece, at: onFace((LABEL.x0 + LABEL.x1) / 2, (LABEL.y0 + TOP) / 2) })), (pieces) => over(pieces, BACK.y).map((piece) => ({ ...piece, at: onBack(0, BACK.y, 0.12) })));
   const fold = overTheTop(LABEL.x0 + 0.7, LABEL.x1 - 0.7, H, F, 1, 7.4);
   return {
     pieces: [
@@ -64,7 +67,7 @@ export function nesCartridge(lay?: Lay): Gadget {
       sheet("pewter-shade", recess, onFace(0, 0), { weight: 0.7, only: "drawing" }),
       // the floor of the channel lies in the shade of its ribs
       sheet("pewter-shade", channel, onFace(0, 0, -DIP + 0.12), { lift: 0, ...inMesh }),
-      sheet("pewter-dusk", moved(roundRect(X1 - X0, NOTCH - 15, 0.2, 1), (X0 + X1) / 2, (NOTCH + 13) / 2), onFace(0, 0), { weight: 0.6, only: "drawing" }),
+      ...(cut ? [] : [sheet("pewter-dusk", moved(roundRect(X1 - X0, NOTCH - 15, 0.2, 1), (X0 + X1) / 2, (NOTCH + 13) / 2), onFace(0, 0), { weight: 0.6, only: "drawing" })]),
       ...ribs.map((y) => bar("plastic-pewter", X1 - X0 - 0.8, 2.5, DIP - 0.3, 0.3, onFace((X0 + X1) / 2, y, -DIP / 2 - 0.15), { weight: 0.5, group: "ribs", line: sheet("plastic-pewter", roundRect(X1 - X0 - 0.8, 2.5, 0, 1), place(), { lift: DIP / 2 + 0.25 }).mesh }, 1)),
       // the ribs of the back half, seen in the notch
       ...[0, 1, 2].map((i) => bar("plastic-pewter", X1 - X0 - 0.8, 2.5, 0.8, 0.2, facing.front((X0 + X1) / 2, 119.6 + i * pitch, F - 8.3 + 0.4), { ...inMesh }, 1)),
@@ -78,8 +81,7 @@ export function nesCartridge(lay?: Lay): Gadget {
         ...(sunk > 0 ? [] : [seam([[0, 0.4], [0, STEP - 0.4]], 0.4, (s > 0 ? facing.right : facing.left)(s * NARROW, 0, 0), { mat: "pewter-shade", weight: 0.3 })]),
       ]),
       // the back: three screws in their wells, the place of its own label, and the small plate under it
-      sheet("pewter-shade", roundRect(BACK.w + 0.6, BACK.h + 0.6, 1.4, 4), onBack(0, BACK.y), { weight: 0.5 }),
-      sheet("plastic-pewter", roundRect(BACK.w, BACK.h, 1.2, 4), onBack(0, BACK.y, 0.05), { weight: 0 }),
+      ...(sunk > BACK.y ? [] : [sheet("pewter-shade", roundRect(BACK.w + 0.6, BACK.h + 0.6, 1.4, 4), onBack(0, BACK.y), { weight: 0.5 }), sheet("plastic-pewter", roundRect(BACK.w, BACK.h, 1.2, 4), onBack(0, BACK.y, 0.05), { weight: 0 })]),
       ...[[0, 76.5], [-54, 33.5], [54, 33.5]].filter(([, y]) => y > sunk).flatMap(([x, y]): Piece[] => [sheet("hole", circle(2.9, 24), onBack(x, y), { weight: 0.5, lift: 0.08 }), stud("steel", 1.9, 0.3, 0.1, onBack(x, y), { weight: 0 }, 12)]),
       ...(sunk > 0 ? [] : [pushed("plastic-pewter", roundRect(52, 15.5, 0.6, 2), 0.35, 0.1, onBack(0, 18.6), { weight: 0.4 })]),
     ],

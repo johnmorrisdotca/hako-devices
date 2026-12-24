@@ -15,7 +15,7 @@ import { MEGA_DRIVE_MODEL_1 } from "./mega-drive-genesis-model-1.ts";
 import { NINTENDO_64 } from "./nintendo-64.ts";
 import { NINTENDO_64_CONTROLLER } from "./nintendo-64-controller.ts";
 import { PLAYSTATION_SCPH_1000, playstationLive } from "./playstation-scph-1000.ts";
-import { SUPER_NINTENDO_SNS_001 } from "./super-nintendo-entertainment-system-sns-001.ts";
+import { SUPER_NINTENDO_SNS_001, superNintendoLive } from "./super-nintendo-entertainment-system-sns-001.ts";
 import { THEA1200 } from "./thea1200.ts";
 import { THEC64 } from "./thec64.ts";
 
@@ -43,4 +43,5 @@ export const SHAPED: Readonly<Record<string, DeskSpec>> = {
 /** The machines with parts that move, as they are when they are doing something: the same machine with those parts as parts of their own, where the state says they are, and its inside. With no state a machine is its description above, unchanged. */
 export const SHAPED_LIVE: Readonly<Record<string, (state: DeviceState) => DeskSpec>> = {
   "playstation-scph-1000": playstationLive,
+  "super-nintendo-entertainment-system-sns-001": superNintendoLive,
 };

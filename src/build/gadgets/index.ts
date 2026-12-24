@@ -1,6 +1,5 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
-import type { Lay } from "../placing.ts";
-import type { Gadget } from "../solid.ts";
+import type { Making } from "../doors.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
@@ -22,7 +21,7 @@ import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { chromecast } from "./streaming.ts";
 
-export const GADGETS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
+export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
   "apple-usb-mouse": roundMouse,
@@ -63,6 +62,6 @@ export const GADGETS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
-export const OBJECTS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
+export const OBJECTS: Readonly<Record<string, Making>> = {
   "compact-disc": plainDisc,
 };

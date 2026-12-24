@@ -132,7 +132,7 @@ export function thinnedLoop(loop: readonly Flat[], slack: number): Flat[] {
 }
 
 /** Closed runs round a set of faces: each edge that only one of them has, end to end. */
-function loopsOf(polygons: readonly (readonly number[])[]): number[][] {
+export function loopsOf(polygons: readonly (readonly number[])[]): number[][] {
   const edges = new Map<number, Map<number, number>>();
   const count = (a: number, b: number, by: number) => {
     const row = edges.get(a) ?? new Map<number, number>();
