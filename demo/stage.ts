@@ -9,6 +9,7 @@ import type { EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/e
 import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
 import { colourRow } from "./colour-row.ts";
 import { byId, el } from "./dom.ts";
+import { japanese, t } from "./words.ts";
 import type { Item } from "./gallery-model.ts";
 
 const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off" } });
@@ -52,8 +53,11 @@ export function createStage(startStyle: () => string) {
     return options;
   }
   const asKind = (kind: string): EmbedKind => ((EMBED_KINDS as readonly string[]).includes(kind) ? (kind as EmbedKind) : "element");
-  panel.labels = { data: "Data" };
-  panel.note = "Copy the code for the machine on the screen. The embed page is for a site that cannot run script.";
+  const labelPanel = () => {
+    panel.labels = { data: t("Data") };
+    panel.note = t("Copy the code for the machine on the screen. The embed page is for a site that cannot run script.");
+  };
+  labelPanel();
   panel.generate = ({ kind }) => {
     const one = asKind(kind);
     return embedCode(optionsNow(one === "svg" || one === "data"), one);
@@ -85,12 +89,12 @@ export function createStage(startStyle: () => string) {
 
   // ----------------------------------------------------------- the options
   function choiceRow(label: string, choices: readonly [string, string][], now: string, testid: string, pick: (value: string) => void) {
-    const row = el("div", { className: "option-row" }, el("span", { className: "option-label", textContent: label }));
+    const row = el("div", { className: "option-row" }, el("span", { className: "option-label", textContent: t(label) }));
     const buttons = el("div", { className: "seg" });
     buttons.setAttribute("role", "group");
-    buttons.setAttribute("aria-label", label);
+    buttons.setAttribute("aria-label", t(label));
     for (const [value, words] of choices) {
-      const button = el("button", { type: "button", textContent: words });
+      const button = el("button", { type: "button", textContent: t(words) });
       button.dataset.testid = `${testid}-${value}`;
       button.setAttribute("aria-pressed", String(value === now));
       button.addEventListener("click", () => pick(value));
@@ -153,8 +157,8 @@ export function createStage(startStyle: () => string) {
   function drawFacts(item: Item) {
     facts.replaceChildren();
     const fact = (term: string, value: string) => {
-      const dt = el("dt", { textContent: term });
-      const dd = el("dd", { textContent: value });
+      const dt = el("dt", { textContent: t(term) });
+      const dd = el("dd", { textContent: t(value) });
       dd.dataset.fact = term;
       facts.append(dt, dd);
     };
@@ -169,14 +173,14 @@ export function createStage(startStyle: () => string) {
     if (mesh && mesh !== item.key && drawn) fact("Drawn as", drawn.name);
     if (drawn) {
       fact("Real size", drawn.size ? `${drawn.size[0]} by ${drawn.size[1]} by ${drawn.size[2]} mm` : "No real size: a stand-in");
-      fact("Ports", drawn.ports.map((port) => `${port.count} ${port.kind}`).join(", ") || "None");
-      const parts = Object.entries(drawn.parts).filter(([word]) => word !== "base").map(([word, value]) => `${word}: ${typeof value === "string" && Object.hasOwn(PARTS, value) ? PARTS[value].name : String(value)}`);
-      if (parts.length) fact("Parts", parts.join(", "));
+      fact("Ports", drawn.ports.map((port) => (japanese() ? `${t(port.kind)}×${port.count}` : `${port.count} ${port.kind}`)).join(japanese() ? "、" : ", ") || "None");
+      const parts = Object.entries(drawn.parts).filter(([word]) => word !== "base").map(([word, value]) => `${japanese() ? t(word[0].toUpperCase() + word.slice(1)) : word}: ${typeof value === "string" && Object.hasOwn(PARTS, value) ? t(PARTS[value].name) : String(value)}`);
+      if (parts.length) fact("Parts", parts.join(japanese() ? "、" : ", "));
     }
     const tags = tagsOf(item.key);
     for (const { id, title } of FACETS) {
       const values = tags[id];
-      if (!SAID.has(id) && values?.length) fact(title, values.join(", "));
+      if (!SAID.has(id) && values?.length) fact(title, values.map(t).join(japanese() ? "、" : ", "));
     }
   }
 
@@ -190,7 +194,7 @@ export function createStage(startStyle: () => string) {
         hero.setAttribute("part", item.part.id);
       } else hero.removeAttribute("part");
       nameNode.textContent = item.name;
-      statusNode.textContent = item.status === "planned" ? "Coming soon" : "";
+      statusNode.textContent = item.status === "planned" ? t("Coming soon") : "";
       statusNode.hidden = item.status !== "planned";
       viewNote.hidden = item.status === "planned";
       applyAttributes();
@@ -201,6 +205,16 @@ export function createStage(startStyle: () => string) {
     },
     onStyle() {
       applyAttributes();
+      drawEmbed();
+    },
+    /** Writes everything again in the page's language. */
+    relabel() {
+      labelPanel();
+      if (!current) return;
+      statusNode.textContent = current.status === "planned" ? t("Coming soon") : "";
+      drawColours(current);
+      drawOptions();
+      drawFacts(current);
       drawEmbed();
     },
     /** Reads the address again after Back or Forward. */

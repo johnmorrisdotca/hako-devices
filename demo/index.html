@@ -11,37 +11,37 @@
     <!--family:header-->
     <!--frame:header-->
     <!--family:unreviewed-->
-    <nav class="links" aria-label="Sections">
-        <a href="#gallery" data-view="gallery">Gallery</a>
-        <a href="#builder" data-view="builder">Build</a>
-        <a href="#lineup" data-view="lineup">To scale</a>
-        <a href="#screen" data-view="screen">Live screen</a>
-        <a href="docs/index.html">Docs</a>
-        <a href="machines.json">List (JSON)</a>
+    <nav class="links" aria-label="Sections" data-say-label="navSections">
+        <a href="#gallery" data-view="gallery" data-say="navGallery">Gallery</a>
+        <a href="#builder" data-view="builder" data-say="navBuild">Build</a>
+        <a href="#lineup" data-view="lineup" data-say="navScale">To scale</a>
+        <a href="#screen" data-view="screen" data-say="navScreen">Live screen</a>
+        <a href="docs/index.html" data-say="pageDocs">Docs</a>
+        <a href="machines.json" data-say="pageList">List (JSON)</a>
         <a href="https://github.com/johnmorrisdotca/hako-devices">GitHub</a>
       </nav>
     <main>
       <section class="view view-gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="browser panel">
           <div class="gallery-head">
-            <h2 id="gallery-title">Gallery</h2>
-            <label class="search"><span class="sr-only">Search</span><input type="search" id="gallery-search" placeholder="Search: MacBook, Pi 4, NAS" autocomplete="off" aria-label="Search" data-testid="gallery-search" /></label>
+            <h2 id="gallery-title" data-say="navGallery">Gallery</h2>
+            <label class="search"><span class="sr-only" data-say="search">Search</span><input type="search" id="gallery-search" placeholder="Search: MacBook, Pi 4, NAS" data-say-placeholder="searchHint" autocomplete="off" aria-label="Search" data-say-label="search" data-testid="gallery-search" /></label>
             <p class="count" id="gallery-count" role="status" data-testid="gallery-count"></p>
           </div>
           <div class="gallery-tools">
-            <div class="seg" role="group" aria-label="Choose by">
-              <button type="button" id="gallery-kinds" data-testid="gallery-kinds">Kinds</button>
-              <button type="button" id="gallery-filters" data-testid="gallery-filters">Filters</button>
+            <div class="seg" role="group" aria-label="Choose by" data-say-label="chooseBy">
+              <button type="button" id="gallery-kinds" data-testid="gallery-kinds" data-say="kinds">Kinds</button>
+              <button type="button" id="gallery-filters" data-testid="gallery-filters" data-say="filters">Filters</button>
             </div>
-            <div class="seg" role="group" aria-label="Show" id="gallery-filter"></div>
-            <div class="seg" role="group" aria-label="Drawing style" id="gallery-style"></div>
+            <div class="seg" role="group" aria-label="Show" data-say-label="showWhich" id="gallery-filter"></div>
+            <div class="seg" role="group" aria-label="Drawing style" data-say-label="lineStyle" id="gallery-style"></div>
           </div>
           <div class="picker">
-            <div class="rail-list" id="gallery-rail" role="group" aria-label="Kinds of machine"></div>
+            <div class="rail-list" id="gallery-rail" role="group" aria-label="Kinds of machine" data-say-label="kindsOf"></div>
             <div class="models">
-              <div class="steps" id="gallery-steps" role="group" aria-label="Narrow it down" hidden></div>
+              <div class="steps" id="gallery-steps" role="group" aria-label="Narrow it down" data-say-label="narrow" hidden></div>
               <div class="tile-scroll" id="gallery-scroll" data-testid="gallery-models">
-                <div class="tiles" id="gallery-tiles" role="group" aria-label="Machines"></div>
+                <div class="tiles" id="gallery-tiles" role="group" aria-label="Machines" data-say-label="machines"></div>
                 <div class="tile-end" id="gallery-end" aria-hidden="true"></div>
               </div>
             </div>
@@ -58,39 +58,39 @@
             <kazoku-view-controls id="view-bar" data-testid="view-bar" for="hero" address autoplay autoplay-for="60" speed="2" theme="dark"></kazoku-view-controls>
           </div>
         </section>
-        <aside class="side panel" aria-label="This device's options" data-testid="device-panel">
+        <aside class="side panel" aria-label="This device's options" data-say-label="deviceOptions" data-testid="device-panel">
           <div id="device-colours" data-testid="device-colours" hidden></div>
           <div class="options" id="device-options" data-testid="device-options"></div>
           <dl class="facts" id="device-facts" data-testid="device-facts"></dl>
-          <p class="note view-note" id="view-note">It starts as its drawing and becomes the 3D view without a jump. Drag to turn it, or use the arrow keys. The controls under it turn and zoom it, and show the zoom; More adds tilt, Front and moving it. Ctrl or Command with the wheel zooms, and Home puts it back.</p>
+          <p class="note view-note" id="view-note" data-say="viewNote">It starts as its drawing and becomes the 3D view without a jump. Drag to turn it, or use the arrow keys. The controls under it turn and zoom it, and show the zoom; More adds tilt, Front and moving it. Ctrl or Command with the wheel zooms, and Home puts it back.</p>
         </aside>
         <section class="embed panel" aria-labelledby="embed-title">
-          <h3 id="embed-title">Put this on your site</h3>
+          <h3 id="embed-title" data-say="embedTitle">Put this on your site</h3>
           <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="element iframe module svg data" no-size no-preview open-href="embed.html" docs-href="docs/" theme="dark"></kazoku-embed-panel>
         </section>
       </section>
 
       <section class="view view-builder panel" id="builder" aria-labelledby="builder-title" hidden>
         <div class="builder-head">
-          <h2 id="builder-title">Build a computer from parts</h2>
-          <p class="note">One description makes the mesh and the drawing, and real sizes and mount types decide what fits.</p>
+          <h2 id="builder-title" data-say="buildTitle">Build a computer from parts</h2>
+          <p class="note" data-say="buildNote">One description makes the mesh and the drawing, and real sizes and mount types decide what fits.</p>
         </div>
         <div class="builder">
           <form class="builder-form" id="builder-form">
             <div class="builder-ways">
-              <div class="seg" role="group" aria-label="How choices work" id="builder-way"></div>
+              <div class="seg" role="group" aria-label="How choices work" data-say-label="choiceWay" id="builder-way"></div>
               <p class="quiet" id="builder-way-note"></p>
             </div>
-            <div class="part-row"><span class="option-label">Board</span><div class="part-chips" id="pick-board" role="group" aria-label="Board" data-testid="pick-board"></div></div>
-            <div class="part-row"><span class="option-label">Case</span><div class="part-chips" id="pick-case" role="group" aria-label="Case" data-testid="pick-case"></div></div>
-            <div class="part-row"><span class="option-label">Hat</span><div class="part-chips" id="pick-hat" role="group" aria-label="Hat" data-testid="pick-hat"></div></div>
+            <div class="part-row"><span class="option-label" data-say="board">Board</span><div class="part-chips" id="pick-board" role="group" aria-label="Board" data-say-label="board" data-testid="pick-board"></div></div>
+            <div class="part-row"><span class="option-label" data-say="case">Case</span><div class="part-chips" id="pick-case" role="group" aria-label="Case" data-say-label="case" data-testid="pick-case"></div></div>
+            <div class="part-row"><span class="option-label" data-say="hat">Hat</span><div class="part-chips" id="pick-hat" role="group" aria-label="Hat" data-say-label="hat" data-testid="pick-hat"></div></div>
             <div class="part-pair">
-              <div class="part-row"><span class="option-label">Screen module</span><div class="part-chips" id="pick-screen" role="group" aria-label="Screen module" data-testid="pick-screen"></div></div>
-              <div class="part-row"><span class="option-label">Cooler</span><div class="part-chips" id="pick-cooler" role="group" aria-label="Cooler" data-testid="pick-cooler"></div></div>
+              <div class="part-row"><span class="option-label" data-say="screenModule">Screen module</span><div class="part-chips" id="pick-screen" role="group" aria-label="Screen module" data-say-label="screenModule" data-testid="pick-screen"></div></div>
+              <div class="part-row"><span class="option-label" data-say="cooler">Cooler</span><div class="part-chips" id="pick-cooler" role="group" aria-label="Cooler" data-say-label="cooler" data-testid="pick-cooler"></div></div>
             </div>
             <p class="quiet" id="builder-why" role="status" data-testid="builder-why"></p>
-            <label class="check" id="solder-row"><input type="checkbox" id="pick-solder" data-testid="pick-solder" /> Solder a header on</label>
-            <label class="print-row">Your own print <input type="text" id="pick-print" maxlength="40" placeholder="At your own risk" data-testid="pick-print" /></label>
+            <label class="check" id="solder-row"><input type="checkbox" id="pick-solder" data-testid="pick-solder" /> <span data-say="solder">Solder a header on</span></label>
+            <label class="print-row"><span data-say="ownPrint">Your own print</span> <input type="text" id="pick-print" maxlength="40" placeholder="At your own risk" data-say-placeholder="ownRisk" data-testid="pick-print" /></label>
           </form>
           <div class="builder-view">
             <div class="builder-stage" id="builder-stage"></div>
@@ -99,22 +99,22 @@
             <p class="size" id="builder-size" data-testid="builder-size"></p>
           </div>
           <div class="builder-code">
-            <h3>Machines people have built</h3>
-            <div class="presets" id="builder-presets" role="group" aria-label="Machines people have built"></div>
-            <div class="tabs" role="tablist" aria-label="Code to copy" id="code-tabs"></div>
+            <h3 data-say="builtBy">Machines people have built</h3>
+            <div class="presets" id="builder-presets" role="group" aria-label="Machines people have built" data-say-label="builtBy"></div>
+            <div class="tabs" role="tablist" aria-label="Code to copy" data-say-label="codeCopy" id="code-tabs"></div>
             <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The code scrolls and needs keyboard focus. -->
             <pre class="code" tabindex="0"><code id="builder-code" data-testid="builder-code"></code></pre>
-            <button type="button" class="btn" id="builder-copy">Copy</button>
+            <button type="button" class="btn" id="builder-copy" data-say="copy">Copy</button>
           </div>
         </div>
       </section>
 
       <section class="view view-lineup panel" id="lineup" aria-labelledby="lineup-title" hidden>
-        <h2 id="lineup-title">To scale</h2>
-        <p class="note">Each drawing fills its own picture by default. With <code>scale="real"</code> machines stand side by side at their true relative size on one baseline, and the lines keep the same width at any size.</p>
+        <h2 id="lineup-title" data-say="navScale">To scale</h2>
+        <p class="note"><span data-say="scaleBefore">Each drawing fills its own picture by default. With</span> <code>scale="real"</code> <span data-say="scaleAfter">machines stand side by side at their true relative size on one baseline, and the lines keep the same width at any size.</span></p>
         <div class="lineup-controls">
-          <label>Machines <input type="text" id="lineup-keys" value="pi-zero-bare,pi-zero,pi5,pi4-pitft,nas-1bay,nas-2bay,mac-mini,ipad-mini,iphone" data-testid="lineup-keys" /></label>
-          <label>Pixels a millimetre <select id="lineup-unit" data-testid="lineup-unit">
+          <label><span data-say="machines">Machines</span> <input type="text" id="lineup-keys" value="pi-zero-bare,pi-zero,pi5,pi4-pitft,nas-1bay,nas-2bay,mac-mini,ipad-mini,iphone" data-testid="lineup-keys" /></label>
+          <label><span data-say="pixels">Pixels a millimetre</span> <select id="lineup-unit" data-testid="lineup-unit">
               <option value="0.5">0.5</option>
               <option value="1" selected>1</option>
               <option value="1.5">1.5</option>
@@ -126,15 +126,15 @@
       </section>
 
       <section class="view view-screen panel" id="screen" aria-labelledby="screen-title" hidden>
-        <h2 id="screen-title">A live screen</h2>
-        <p class="note">Paint a device's screen with your own words or your own canvas, as often as you like.</p>
+        <h2 id="screen-title" data-say="screenTitle">A live screen</h2>
+        <p class="note" data-say="screenNote">Paint a device's screen with your own words or your own canvas, as often as you like.</p>
         <div class="screen-demo">
           <div class="screen-holder" id="screen-holder"></div>
           <form class="builder-form" id="screen-form">
-            <label>Device <select id="screen-pick" data-testid="screen-pick"></select></label>
-            <label>Title <input type="text" id="screen-title-input" value="Good evening" maxlength="40" data-testid="screen-title-input" /></label>
-            <label>Line <input type="text" id="screen-line-input" value="Three screens are on" maxlength="60" /></label>
-            <button type="button" class="btn" id="screen-canvas" data-testid="screen-canvas">Paint a canvas instead</button>
+            <label><span data-say="device">Device</span> <select id="screen-pick" data-testid="screen-pick"></select></label>
+            <label><span data-say="fieldTitle">Title</span> <input type="text" id="screen-title-input" value="Good evening" maxlength="40" data-testid="screen-title-input" /></label>
+            <label><span data-say="fieldLine">Line</span> <input type="text" id="screen-line-input" value="Three screens are on" maxlength="60" /></label>
+            <button type="button" class="btn" id="screen-canvas" data-testid="screen-canvas" data-say="paintCanvas">Paint a canvas instead</button>
           </form>
         </div>
       </section>

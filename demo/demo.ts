@@ -8,6 +8,7 @@ import { byId, el } from "./dom.ts";
 import { createGallery } from "./gallery.ts";
 import { FEATURED, itemById } from "./gallery-model.ts";
 import { createStage } from "./stage.ts";
+import { t } from "./words.ts";
 
 setAssetBase(new URL("assets/", document.baseURI).href);
 
@@ -50,8 +51,13 @@ for (const key of ["pi4-pitft", "pi3b-oled", "pi4-epaper", "pi4-touch7", "macboo
 const titleInput = byId<HTMLInputElement>("screen-title-input");
 const lineInput = byId<HTMLInputElement>("screen-line-input");
 function paintWords() {
-  screenDevice.paintScreen({ title: titleInput.value, subtitle: "Your words", lines: [lineInput.value], status: "good", badge: "OK", buttons: ["One", "Two"] });
+  screenDevice.paintScreen({ title: titleInput.value, subtitle: t("Your words"), lines: [lineInput.value], status: "good", badge: "OK", buttons: [t("One"), t("Two")] });
 }
+// the two lines the page starts with follow its language, until someone types their own
+function startWords() {
+  for (const input of [titleInput, lineInput]) if (input.value === input.defaultValue || input.value === input.dataset.said) input.value = input.dataset.said = t(input.defaultValue);
+}
+startWords();
 paintWords();
 titleInput.addEventListener("input", paintWords);
 lineInput.addEventListener("input", paintWords);
@@ -107,5 +113,14 @@ function sync() {
 window.addEventListener("hashchange", sync);
 window.addEventListener("popstate", sync);
 sync();
+
+// the header's chooser says the language on the page's own element
+new MutationObserver(() => {
+  gallery?.relabel();
+  stage.relabel();
+  builder.relabel();
+  startWords();
+  paintWords();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
 export {};

@@ -4,6 +4,7 @@ import { BOARDS, CHOICE_SLOTS, type ChoiceChange, type ChoiceSlot, type Descript
 import { HakoDevice } from "../src/element.ts";
 import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { byId, el, rove } from "./dom.ts";
+import { t } from "./words.ts";
 
 type Way = "working" | "fits";
 const address = createAddressState({ defaults: { fit: "working" } });
@@ -43,7 +44,7 @@ export function createBuilder() {
   let shown = "";
 
   const way = () => address.get("fit") as Way;
-  const wayNote = () => (way() === "working" ? "Pick anything: the other parts change to ones that fit." : "What cannot work with your choices is greyed: point at it or press it to see why.");
+  const wayNote = () => t(way() === "working" ? "Pick anything: the other parts change to ones that fit." : "What cannot work with your choices is greyed: point at it or press it to see why.");
   const withPrint = (d: Description): Description => (printInput.value.trim() ? { ...d, print: printInput.value.trim() } : d);
 
   function codeFor(d: Description): string {
@@ -58,14 +59,14 @@ export function createBuilder() {
   function partChip(slot: ChoiceSlot, id: string | null, name: string, fits: boolean, why: string | null) {
     const art = el("span", { className: "part-art" });
     if (id !== null) art.append(el("img", { src: `assets/parts/${id}.svg`, alt: "", loading: "lazy", decoding: "async", width: 320, height: 220 }));
-    const node = el("button", { type: "button", className: "part-chip", title: why ?? name }, art, el("span", { className: "part-name", textContent: name.replace(/^Raspberry /, "") }));
+    const node = el("button", { type: "button", className: "part-chip", title: t(why ?? name) }, art, el("span", { className: "part-name", textContent: t(name).replace(/^Raspberry /, "") }));
     node.dataset.testid = "pick-option";
     node.dataset.slot = slot;
     node.dataset.value = id ?? "";
     node.setAttribute("aria-pressed", String((choices[slot] ?? null) === id));
     if (!fits) node.setAttribute("aria-disabled", "true");
     const tell = () => {
-      if (!fits) whyNode.textContent = why ?? "";
+      if (!fits) whyNode.textContent = t(why ?? "");
     };
     node.addEventListener("mouseenter", tell);
     node.addEventListener("focus", tell);
@@ -97,21 +98,21 @@ export function createBuilder() {
     const report = nearestWorking(choices).report;
     issues.replaceChildren();
     for (const issue of report.issues) {
-      const li = el("li", { textContent: issue.message });
+      const li = el("li", { textContent: t(issue.message) });
       li.dataset.level = issue.level;
       li.dataset.code = issue.code;
       issues.append(li);
     }
     if (report.issues.length === 0) {
-      const li = el("li", { textContent: "It all fits." });
+      const li = el("li", { textContent: t("It all fits.") });
       li.dataset.level = "ok";
       issues.append(li);
     }
-    byId("builder-size").textContent = report.size ? `About ${report.size[0]} by ${report.size[1]} by ${report.size[2]} mm` : "";
+    byId("builder-size").textContent = report.size ? t(`About ${report.size[0]} by ${report.size[1]} by ${report.size[2]} mm`) : "";
     const line = changes.map((change) => change.message).join("; ");
-    changedNode.textContent = line ? `Changed to fit: ${line}.` : "";
+    changedNode.textContent = line ? t(`Changed to fit: ${line}.`) : "";
     codeNode.textContent = codeFor(d);
-    for (const tab of tabs.querySelectorAll("button")) tab.setAttribute("aria-selected", String(tab.textContent === codeTab));
+    for (const tab of tabs.querySelectorAll("button")) tab.setAttribute("aria-selected", String(tab.dataset.label === codeTab));
     const text = JSON.stringify(d);
     if (text !== shown) {
       shown = text;
@@ -145,8 +146,9 @@ export function createBuilder() {
     ["fits", "Only what fits"],
   ];
   for (const [value, words] of WAYS) {
-    const button = el("button", { type: "button", textContent: words });
+    const button = el("button", { type: "button", textContent: t(words) });
     button.dataset.value = value;
+    button.dataset.label = words;
     button.dataset.testid = `builder-way-${value}`;
     button.addEventListener("click", () => {
       address.set("fit", value);
@@ -157,7 +159,8 @@ export function createBuilder() {
     wayRow.append(button);
   }
   for (const name of CODE_TABS) {
-    const tab = el("button", { type: "button", textContent: name });
+    const tab = el("button", { type: "button", textContent: t(name) });
+    tab.dataset.label = name;
     tab.setAttribute("role", "tab");
     tab.addEventListener("click", () => {
       codeTab = name;
@@ -180,7 +183,8 @@ export function createBuilder() {
   }
   const presetRow = byId("builder-presets");
   for (const preset of PRESETS.filter((entry) => entry.description.board)) {
-    const chip = el("button", { type: "button", className: "chip", textContent: preset.name });
+    const chip = el("button", { type: "button", className: "chip", textContent: t(preset.name) });
+    chip.dataset.label = preset.name;
     chip.addEventListener("click", () => applyPreset(preset.description));
     presetRow.append(chip);
   }
@@ -196,6 +200,14 @@ export function createBuilder() {
 
   return {
     /** Puts the device on the page when the view opens and takes it off when it closes: taking it off gives its WebGL context back. */
+    relabel() {
+      for (const button of [...wayRow.querySelectorAll("button"), ...tabs.querySelectorAll("button"), ...presetRow.querySelectorAll("button")]) button.textContent = t(button.dataset.label as string);
+      byId("builder-way-note").textContent = wayNote();
+      whyNode.textContent = "";
+      changedNode.textContent = "";
+      drawRows();
+      drawResult([]);
+    },
     setOpen(open: boolean) {
       if (open && !device.isConnected) stage.append(device);
       if (!open && device.isConnected) device.remove();
