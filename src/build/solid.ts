@@ -46,6 +46,8 @@ export interface Lit {
   h: number;
   radius: number;
   kind: ScreenKind;
+  /** The face's pixels, when they are not the kind's own. */
+  pixels?: readonly [number, number];
   at: THREE.Matrix4;
 }
 
@@ -310,7 +312,7 @@ export function grid(cols: number, rows: number, px: number, py: number, { stagg
   return Array.from({ length: rows }, (_, j) => Array.from({ length: cols }, (_, i) => [(i - (cols - 1) / 2) * px + (stagger && j % 2 ? px / 2 : 0), ((rows - 1) / 2 - j) * py] as Point).filter(([x, y]) => keep(x, y))).filter((row) => row.length > 0);
 }
 
-export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind = "desktop" as ScreenKind } = {}): Lit => ({ is: "lit", w, h, radius, kind, at });
+export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind = "desktop", pixels }: { radius?: number; kind?: ScreenKind; pixels?: readonly [number, number] } = {}): Lit => ({ is: "lit", w, h, radius, kind, pixels, at });
 
 /** One machine's mesh from its solids. */
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
@@ -318,7 +320,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
     if (piece.is !== "lit" && piece.only === "drawing") continue;
     m.within(piece.at, () => {
       if (piece.is === "solid") m.add(piece.mat, piece.mesh);
-      else if (piece.is === "lit") litScreen(m, [0, 0, 0], [0, 0, 0], piece.w, piece.h, { radius: piece.radius, kind: piece.kind });
+      else if (piece.is === "lit") litScreen(m, [0, 0, 0], [0, 0, 0], piece.w, piece.h, { radius: piece.radius, kind: piece.kind, pixels: piece.pixels });
       else for (const row of piece.rows) for (const [x, y] of row) m.add(piece.mat, disc(piece.r, piece.seg), [x, y, 0.06]);
     });
   }

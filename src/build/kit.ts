@@ -112,6 +112,7 @@ export const MATERIALS = {
   "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
   /** The warm beige of their first cases. */
   "case-beige": { color: "#a6966b", metal: 0, rough: 0.62 },
+  "rubber-grey": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 
 export type Material = keyof typeof MATERIALS;

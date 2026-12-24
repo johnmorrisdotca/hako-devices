@@ -1,10 +1,12 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Gadget } from "../solid.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
+import { kindle } from "./readers.ts";
 import { chromecast } from "./streaming.ts";
 
 export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
   "apple-usb-mouse": roundMouse,
+  "amazon-kindle": kindle,
 };

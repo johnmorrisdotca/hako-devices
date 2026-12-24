@@ -2,7 +2,7 @@
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Vec3 } from "../kit.ts";
 import { type CapLayout, caps } from "../caps.ts";
-import { atHeight, bar, circle, type Gadget, facing, inset, moveAll, place, type Point, pushed, roundRect, sheet, skin, solid, stud, surface, torusRing, turned, wire } from "../solid.ts";
+import { atHeight, bar, circle, type Gadget, facing, inset, moveAll, place, type Point, roundRect, sheet, skin, solid, stud, surface, torusRing, turned, wire } from "../solid.ts";
 
 const { cos, PI, sin } = Math;
 
