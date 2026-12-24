@@ -20,7 +20,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
   demo:
+    name: demo (${{ matrix.project }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
+    # One test at a time takes an hour in one job: a job for each project, in two halves.
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium-desk, chromium-phone, webkit-phone]
+        shard: [1/2, 2/2]
     # Generate and compare baselines with the same Linux fonts and browser builds.
     container:
       image: mcr.microsoft.com/playwright:v1.64.0-noble
@@ -34,7 +41,20 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: The demo, played in Chromium and WebKit at a phone's width and a desk's
-        run: pnpm test:demo
+        run: pnpm site && pnpm exec playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}
+  usage:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble
+      options: --shm-size=1g
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Every way to use it, from the package as npm packs it
         run: pnpm test:usage
   package:
