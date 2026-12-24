@@ -55,7 +55,7 @@
   "game-boy-color-cgb-001": [{"revision":1,"version":"0.16.0","hash":"2db9b1b542ce6b1d"},{"revision":2,"version":"next","hash":"06b7d70ceefcbb3e"}],
   "game-boy-dmg-01": [{"revision":1,"version":"0.1.0","hash":"4fcc8079a414bc79"}],
   "game-boy-pocket-mgb-001": [{"revision":1,"version":"0.16.0","hash":"bfbe0cdfb969aa30"},{"revision":2,"version":"next","hash":"c9f6e0b3eca8dc9b"}],
-  "game-gear": [{"revision":1,"version":"0.16.0","hash":"2252a707332f4c95"}],
+  "game-gear": [{"revision":1,"version":"0.16.0","hash":"2252a707332f4c95"},{"revision":2,"version":"next","hash":"123faacd3956b1c5"}],
   "google-chromecast-1st-generation": [{"revision":1,"version":"next","hash":"d2c06be17d3ac80e"}],
   "google-pixel-10": [{"revision":1,"version":"1.3.0","hash":"5ea9988f1dc6d83e"}],
   "google-pixel-10-pro": [{"revision":1,"version":"1.3.0","hash":"e885fbb52bbb0f88"}],
