@@ -2,6 +2,16 @@
 // that only draws a device never loads it. A machine with no colours here is one nobody has checked yet, never one with no colours.
 import { COLOUR_DATA, COLOUR_PAGES } from "./colours.data.ts";
 
+/**
+ * A colour for a small chip, and how it is known.
+ *
+ * @example
+ * ```ts
+ * import { coloursOf, type Swatch } from "@johnmorrisdotca/hako-devices/colours";
+ * const swatch: Swatch | null = coloursOf("imac-1998")[0].swatch;
+ * console.log(swatch?.value, swatch?.from); // #178a9c page
+ * ```
+ */
 export interface Swatch {
   /** "#rrggbb". */
   value: string;
@@ -14,6 +24,16 @@ export interface Swatch {
   source: string | null;
 }
 
+/**
+ * One colour a machine came in, in the maker's word, with the pages that say so.
+ *
+ * @example
+ * ```ts
+ * import { coloursOf, type MachineColour } from "@johnmorrisdotca/hako-devices/colours";
+ * const bondi: MachineColour = coloursOf("imac-1998")[0];
+ * console.log(bondi.name, bondi.drawing); // Bondi Blue imac-1998
+ * ```
+ */
 export interface MachineColour {
   /** The maker's name for it. */
   name: string;
@@ -47,7 +67,17 @@ const WORDS: Readonly<Record<string, string>> = {
   navy: "#24345a",
 };
 
-/** The chip for a name that holds a plain colour word: its last one, as in "Sierra Blue". Null for a name with none ("Midnight") and for two colours in one name ("Black & Slate"). */
+/**
+ * The chip for a name that holds a plain colour word: its last one, as in "Sierra Blue". Null for a name with none ("Midnight") and for two colours in one name ("Black & Slate").
+ *
+ * @param name A colour's name.
+ * @returns A chip value for the plain colour word in it, or `null` when it has none or names two colours.
+ * @example
+ * ```ts
+ * import { wordSwatch } from "@johnmorrisdotca/hako-devices/colours";
+ * console.log(wordSwatch("Sierra Blue"), wordSwatch("Midnight")); // #3f7fbf null
+ * ```
+ */
 export function wordSwatch(name: string): string | null {
   if (/[&/]| and /.test(name)) return null;
   const words = name.toLowerCase().split(/[^a-z]+/).filter((word) => Object.hasOwn(WORDS, word));
@@ -62,7 +92,17 @@ const swatchOf = (name: string, value?: string, page?: number, drawing?: string)
 
 const NONE: readonly MachineColour[] = [];
 
-/** The colours this machine came in. An empty list means nobody has checked yet. */
+/**
+ * The colours this machine came in. An empty list means nobody has checked yet.
+ *
+ * @param key A machine's catalogue key.
+ * @returns Its colours. An empty list means nobody has checked yet.
+ * @example
+ * ```ts
+ * import { coloursOf } from "@johnmorrisdotca/hako-devices/colours";
+ * console.log(coloursOf("ipad-2").map((colour) => colour.name).join()); // Black,White
+ * ```
+ */
 export function coloursOf(key: string): readonly MachineColour[] {
   if (!Object.hasOwn(COLOUR_DATA, key)) return NONE;
   return COLOUR_DATA[key].map(({ name, pages, swatch, swatchPage, drawing }) => ({
@@ -73,7 +113,16 @@ export function coloursOf(key: string): readonly MachineColour[] {
   }));
 }
 
-/** The machines whose colours somebody has checked. */
+/**
+ * The machines whose colours somebody has checked.
+ *
+ * @returns The keys of the machines whose colours somebody has checked.
+ * @example
+ * ```ts
+ * import { colouredKeys } from "@johnmorrisdotca/hako-devices/colours";
+ * console.log(colouredKeys().includes("imac-1998")); // true
+ * ```
+ */
 export function colouredKeys(): readonly string[] {
   return Object.keys(COLOUR_DATA);
 }
