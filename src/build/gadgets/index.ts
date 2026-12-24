@@ -1,6 +1,7 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Lay } from "../placing.ts";
 import type { Gadget } from "../solid.ts";
+import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
 import { atari5200, atari7800 } from "./consoles-atari.ts";
@@ -52,6 +53,9 @@ export const GADGETS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   "super-famicom-controller": superFamicomController,
   "famicom-controller-1": famicomControllerOne,
   "famicom-controller-2": famicomControllerTwo,
+  "super-famicom-cartridge": superFamicomCartridge,
+  "game-boy-cartridge": gameBoyCartridge,
+  "famicom-cartridge": famicomCartridge,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */

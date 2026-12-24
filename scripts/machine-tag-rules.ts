@@ -14,6 +14,7 @@ const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
   "E-reader": ["e-reader"],
   Earbuds: ["wearable"],
   "Game accessory": ["game-accessory"],
+  "Game cartridge": ["game-cartridge"],
   "Game controller": ["game-controller"],
   "Handheld console": ["handheld-console"],
   Headset: ["wearable"],

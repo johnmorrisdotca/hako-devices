@@ -64,4 +64,22 @@ export const PLAY_MATERIALS = {
   "pill-dusk": { color: "#38353f", metal: 0, rough: 0.5 },
   "rainbow-teal": { color: "#1f6b84", metal: 0, rough: 0.5 },
   "rainbow-green": { color: "#2f8a58", metal: 0, rough: 0.5 },
+  // the shells of cartridges
+  "plastic-pewter": { color: "#74747a", metal: 0, rough: 0.65 },
+  "pewter-dusk": { color: "#62626a", metal: 0, rough: 0.7 },
+  "pewter-shade": { color: "#4b4b50", metal: 0, rough: 0.75 },
+  "plastic-moth": { color: "#75706f", metal: 0, rough: 0.65 },
+  "moth-shade": { color: "#4d4949", metal: 0, rough: 0.75 },
+  "plastic-persimmon": { color: "#c1790c", metal: 0, rough: 0.5 },
+  "persimmon-shade": { color: "#7d4a06", metal: 0, rough: 0.6 },
+  // the paper of a label and its printing inks: each label gives them its own colours (`colour` of a solid)
+  "ink-paper": { color: "#b9b9b4", metal: 0, rough: 0.55 },
+  "ink-1": { color: "#808080", metal: 0, rough: 0.55 },
+  "ink-2": { color: "#808080", metal: 0, rough: 0.55 },
+  "ink-3": { color: "#808080", metal: 0, rough: 0.55 },
+  "ink-4": { color: "#808080", metal: 0, rough: 0.55 },
+  "ink-5": { color: "#808080", metal: 0, rough: 0.55 },
+  "ink-6": { color: "#808080", metal: 0, rough: 0.55 },
+  "ink-7": { color: "#808080", metal: 0, rough: 0.55 },
+  "ink-8": { color: "#808080", metal: 0, rough: 0.55 },
 } as const satisfies Record<string, MaterialSpec>;

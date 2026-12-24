@@ -30,6 +30,13 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   "super-famicom-controller": { length: 900, lengthFrom: null, thick: 4.4, thickFrom: null },
 };
 
+/** The ways a label can be shown. */
+export const STICKERS = ["art", "plain", "none"] as const;
+export type Sticker = (typeof STICKERS)[number];
+/** The things with a label that comes off. */
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge"];
+export const hasSticker = (key: string): boolean => STICKERED.includes(key);
+
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
 export interface DeviceState {
   /** How far what opens is open, from 0 (shut) to 1: one number for a device with one such part, or a number for each part's name. */
@@ -40,6 +47,10 @@ export interface DeviceState {
   with?: Readonly<Record<string, string>>;
   /** The cord of a wired device: "full", or "none" to show it clean, with only the sleeve where its wire begins. */
   wire?: "full" | "none";
+  /** The label of a cartridge, a disc or a card: "art", our own picture, which is what it has when nothing is said; "plain", an empty one; or "none", with the bare recess it lies in. */
+  sticker?: Sticker;
+  /** The colour of a plain label, as #rrggbb. */
+  stickerColour?: string;
   /** Built with every part that moves as a part of its own and its inside drawn, even while it is shut and nothing is pressed, so that a view can move them without building it again. */
   live?: boolean;
 }
@@ -50,7 +61,7 @@ export function openOf(state: DeviceState | undefined, name: string): number {
   return Number.isFinite(open) ? Math.min(1, Math.max(0, open)) : 0;
 }
 
-/** A state with everything that says nothing taken out, or undefined when nothing is left: shut, nothing pressed, nothing in its places, the wire on. A device in that state is built exactly as one with no state at all. */
+/** A state with everything that says nothing taken out, or undefined when nothing is left: shut, nothing pressed, nothing in its places, the wire and the label on. A device in that state is built exactly as one with no state at all. */
 export function stateOf(state: DeviceState | null | undefined): DeviceState | undefined {
   if (!state) return undefined;
   const out: { -readonly [K in keyof DeviceState]: DeviceState[K] } = {};
@@ -58,6 +69,8 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
   if (state.pressed?.length) out.pressed = state.pressed;
   if (state.with && Object.keys(state.with).length) out.with = state.with;
   if (state.wire === "none") out.wire = "none";
+  if (state.sticker === "plain" || state.sticker === "none") out.sticker = state.sticker;
+  if (state.sticker === "plain" && state.stickerColour) out.stickerColour = state.stickerColour;
   if (state.live) out.live = true;
   return Object.keys(out).length ? out : undefined;
 }
@@ -82,6 +95,8 @@ export interface Place extends Join {
   rest?: { at: readonly [number, number]; turn: number; coil: readonly [number, number] };
   /** How much of the object is inside the device once it is in, in millimetres along the way in. */
   depth?: number;
+  /** On the device's back: the drawing, which looks at its front, paints what is in the place first, and the device over it. */
+  behind?: boolean;
   /** The part that covers the place while it is shut: what is in the place is then out of sight. */
   under?: string;
   sound?: SoundKind;
@@ -112,6 +127,23 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "playstation-scph-1000": {
     disc: { at: [0, 50.6, 4.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
   },
+
+  // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
+  "super-famicom": {
+    cartridge: { at: [0, 53, 16], into: [0, -1, 0], up: [0, 0, 1], takes: ["super-famicom-cartridge"], depth: 24, sound: "cartridge" },
+  },
+  "family-computer-famicom": {
+    cartridge: { at: [0, 45.4, -28], into: [0, -1, 0], up: [0, 0, 1], takes: ["famicom-cartridge"], depth: 17, sound: "cartridge" },
+  },
+  "game-boy-dmg-01": {
+    cartridge: { at: [0, 127, -11.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+  },
+  "game-boy-pocket-mgb-001": {
+    cartridge: { at: [0, 107.1, -6.25], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+  },
+  "game-boy-color-cgb-001": {
+    cartridge: { at: [0, 114, -6.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+  },
 };
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
@@ -123,6 +155,9 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "snes-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "super-famicom-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "super-famicom-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
 };
 

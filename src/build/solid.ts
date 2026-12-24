@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { type Box, cyl, disc, type Material, rbox, torus, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
+import type { Label } from "./sticker.ts";
 import { type Laid, wireGeometry } from "./wire.ts";
 
 export type Point = readonly [number, number];
@@ -32,6 +33,12 @@ export interface Solid {
   press?: Press;
   /** A cord or its plug, trailing off the device: drawn, but the view is framed on what is left without it. */
   trails?: boolean;
+  /** A part of the label (build/sticker.ts): in a node of its own in the mesh. */
+  sticker?: boolean;
+  /** Printed: one flat shape in its material's own colour in the drawing. */
+  tint?: boolean;
+  /** A colour in place of the material's own, as #rrggbb. */
+  colour?: string;
   /** The same solid as the keys it is made of, each on its own with its name, placed by `at`: taken in its place in a device built to move. */
   split?: (at: THREE.Matrix4) => readonly Solid[];
   /** In a device built to move, a part that is pressed: where it stands when it is up, where it is now (`at` is where the drawing has it), how it goes down, and which of its names are down as it is built. */
@@ -92,6 +99,8 @@ export type Piece = Solid | Dots | Lit | Cable;
 
 export interface Gadget {
   pieces: readonly Piece[];
+  /** Its label, which can be plain or left off. */
+  sticker?: Label;
   /** Where the caller's own words can go: its first is the main one. */
   prints?: readonly { id: string; at: Vec3; turn: Vec3; w: number; h: number }[];
 }
@@ -112,7 +121,7 @@ export const facing = {
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
 
-export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split">>;
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split" | "tint" | "colour">>;
 
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
 
@@ -436,6 +445,7 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
 /** One machine's mesh from its solids. In a device built to move, what is pressed is one node, `press`, and beside it is written which of its triangles are which key and how each goes down. */
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
   const trail = gadget.pieces.some((piece) => piece.is !== "lit" && piece.trails) ? m.node("trail", [0, 0, 0]) : "body";
+  const label = gadget.pieces.some((piece) => piece.is === "solid" && piece.sticker) ? m.node("sticker", [0, 0, 0]) : "body";
   const keys = gadget.pieces.filter((piece): piece is Solid => piece.is === "solid" && piece.rest !== undefined && piece.only !== "drawing" && !piece.trails);
   const short = (v: Vec3) => m.turned(v).map((each) => Math.round(each * 1000) / 1000);
   const written = keys.map(({ press, rest, mat, mesh }) => ({
@@ -453,6 +463,11 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
     if (piece.is === "solid" && piece.rest && !piece.trails) {
       m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], { node: press, frame: piece.rest.to });
       m.rests(piece.mesh, piece.rest.at);
+      continue;
+    }
+    if (piece.is === "solid" && piece.sticker) {
+      if (piece.colour) m.tints.set(piece.mat, piece.colour);
+      m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], { node: label, frame: piece.at });
       continue;
     }
     if (piece.is !== "lit" && piece.trails) {

@@ -63,7 +63,7 @@ export function toGlb(model: Box): Glb {
     const known = materialIndex.get(name);
     if (known !== undefined) return known;
     const spec: { color: string; metal: number; rough: number; glow?: string; strength?: number; alpha?: number; brush?: "line" } = MATERIALS[name];
-    const lin = new THREE.Color(spec.color);
+    const lin = new THREE.Color(model.tints.get(name) ?? spec.color);
     const entry: Record<string, unknown> = {
       name,
       pbrMetallicRoughness: {

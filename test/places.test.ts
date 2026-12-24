@@ -6,6 +6,7 @@ import { buildDevice } from "../src/build/index.ts";
 import { extent, type Vec3 } from "../src/build/kit.ts";
 import { guestsOf, seated } from "../src/build/placing.ts";
 import { wireLength } from "../src/build/wire.ts";
+import { paintOrder } from "../src/draw/solid.ts";
 import { stateFrom } from "../src/element/attributes.ts";
 import { GADGET_PLACES } from "../src/gadget-rows.ts";
 import { deviceByKey } from "../src/index.ts";
@@ -124,4 +125,31 @@ test("the element reads `with` and `wire`, and they are options like the others"
   const options = optionsFromAttributes(read);
   assert.deepEqual(options, { key: SNES, with: "cartridge: snes-cartridge", wire: "none" });
   assert.deepEqual(attributesFromOptions(options), { key: SNES, with: "cartridge: snes-cartridge", wire: "none" });
+});
+
+test("pieces that stand behind each other in a ring are painted before the piece that lies on them", () => {
+  // 1, 2 and 3 in a ring, 0 on top of 1, and 4 behind them all
+  const behind = [new Set([1]), new Set([3, 4]), new Set([1, 4]), new Set([2, 4]), new Set<number>()];
+  const order = paintOrder(behind);
+  assert.equal(order[0], 4);
+  assert.ok(order.indexOf(0) > order.indexOf(1));
+  assert.deepEqual(paintOrder([new Set(), new Set([0]), new Set([0])]), [0, 1, 2]);
+});
+
+test("an object in a place takes no part away from the drawing of its host", () => {
+  const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
+  // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
+  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d", "#232f44"] };
+  for (const host of HOSTS)
+    for (const [name, place] of Object.entries(placesOf(host)))
+      for (const object of place.takes) {
+        const now = fills(buildDevice(host, { with: { [name]: object }, wire: "none", ...(place.under ? { open: 1 } : {}) }).svg());
+        assert.deepEqual([...fills(buildDevice(host).svg())].filter((fill) => !now.has(fill)), hidden[`${host} ${name}`] ?? [], `${host} ${name}`);
+      }
+});
+
+test("what is on a device's back is painted first, and the device over it", () => {
+  const [alone, full] = [buildDevice("game-boy-dmg-01"), buildDevice("game-boy-dmg-01", { with: { cartridge: "game-boy-cartridge" } })].map((each) => each.svg());
+  assert.ok(full.length > alone.length);
+  assert.equal(full.slice(-300), alone.slice(-300));
 });
