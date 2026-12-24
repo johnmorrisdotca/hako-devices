@@ -19,6 +19,8 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "plastic-beige": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-tan": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-platinum": { top: "#383a38", front: "#2d2f2e", side: "#222424" },
+  "plastic-light-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
+  "button-magenta": { top: "#8a2a55", front: "#6d1f43", side: "#521731" },
   "plastic-bondi": { top: "#1d4f59", front: "#173f48", side: "#113139" },
   "plastic-blue": { top: "#274a78", front: "#1f3d64", side: "#18304f" },
   "plastic-graphite": { top: "#1b2433", front: "#141c2a", side: "#0f1622" },
@@ -178,9 +180,11 @@ function drawCurvedSide(d: Drawing, piece: Extract<Piece, { is: "side" }>, look:
     const edge = !seen[before] !== !seen[i];
     if (edge || (seen[i] && bend < 0.82)) edges.push([point(i, -1), point(i, 1)]);
   }
-  d.lines(edges, { stroke: LINE, sw: 1.6 }, layer + 0.02);
-  d.flat(pts.map((_, i) => point(i, 1)), [1, 0, 0], { fill: look.side, stroke: LINE, sw: 1.6 }, layer + 0.05);
-  d.flat(pts.map((_, i) => point(i, -1)), [-1, 0, 0], { fill: look.side, stroke: LINE, sw: 1.6 }, layer + 0.05);
+  // a thin plate is a part of a face, not a body: a lighter line
+  const sw = piece.w < 3 ? 1 : 1.6;
+  d.lines(edges, { stroke: LINE, sw }, layer + 0.02);
+  d.flat(pts.map((_, i) => point(i, 1)), [1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
+  d.flat(pts.map((_, i) => point(i, -1)), [-1, 0, 0], { fill: look.side, stroke: LINE, sw }, layer + 0.05);
 }
 
 function drawPiece(d: Drawing, piece: Piece, layer: number) {

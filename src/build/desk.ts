@@ -347,13 +347,13 @@ function markMesh(m: Box, mark: Mark) {
   }
   eachOfMark(mark, (x, y) => {
     const at = facePoint(mark.face, mark.at, x, y, lift);
-    if (mark.round) m.add(material, disc(mark.w / 2, mark.seg ?? (mark.w > 12 ? 28 : 14)), at, turn);
-    else if (mark.line) {
-      const r = Math.min(mark.r ?? 0.01, Math.min(mark.w, mark.h) / 2 - 0.01);
-      const shape = roundedSquare(mark.w, mark.h, r, 3);
-      shape.holes.push(new THREE.Path(roundedSquare(mark.w - 2 * mark.line, mark.h - 2 * mark.line, Math.max(0.01, r - mark.line), 3).getPoints().reverse()));
+    if (mark.line) {
+      const r = Math.min(mark.round ? mark.w : (mark.r ?? 0.01), Math.min(mark.w, mark.h) / 2 - 0.01);
+      const shape = roundedSquare(mark.w, mark.h, r, mark.round ? 6 : 3);
+      shape.holes.push(new THREE.Path(roundedSquare(mark.w - 2 * mark.line, mark.h - 2 * mark.line, Math.max(0.01, r - mark.line), mark.round ? 6 : 3).getPoints().reverse()));
       m.add(material, new THREE.ShapeGeometry(shape), at, turn);
-    } else if (mark.r) {
+    } else if (mark.round) m.add(material, disc(mark.w / 2, mark.seg ?? (mark.w > 12 ? 28 : 14)), at, turn);
+    else if (mark.r) {
       const g = new THREE.ShapeGeometry(roundedSquare(mark.w, mark.h, Math.min(mark.r, Math.min(mark.w, mark.h) / 2 - 0.01), 3));
       m.add(material, g, at, turn);
     } else m.add(material, new THREE.PlaneGeometry(mark.w, mark.h), at, turn);
