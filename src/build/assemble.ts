@@ -87,6 +87,8 @@ export interface BaseContext {
   lay?: Lay;
 }
 interface BaseArt {
+  /** How the device is looked at, where it says so. */
+  seen?: "above";
   mesh: (m: Box, ctx: BaseContext) => void;
   draw: (d: Drawing, m: Box, ctx: BaseContext) => void;
 }
@@ -119,7 +121,7 @@ const nasArt = (bays: number): BaseArt => ({
 /** A device of desk pieces: shown without its wire, it leaves out what trails off it. */
 const deskArt = (spec: DeskSpec): BaseArt => {
   const shown = ({ state }: BaseContext) => (state?.wire === "none" && spec.trail ? { ...spec, trail: undefined } : spec);
-  return { mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
+  return { seen: spec.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
 };
 /** A device of solids, made as it is laid; shown without its wire, it leaves out what trails off it. */
 const gadgetArt = (make: (lay?: Lay) => Gadget): BaseArt => {
@@ -289,6 +291,7 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   const model = new Box("device");
   const place = report.turn ? turnY(report.turn) : new THREE.Matrix4();
   model.within(place, () => art.mesh(model, ctx));
+  model.seen = art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
   const guests = guestsOf(key, state).map((guest) => ({ art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: state?.wire ? { wire: state.wire } : undefined } }));
   for (const guest of guests) {

@@ -160,7 +160,8 @@ export function toGlb(model: Box): Glb {
     extensionsUsed: ["KHR_mesh_quantization", "KHR_materials_emissive_strength"],
     extensionsRequired: ["KHR_mesh_quantization"],
     scene: 0,
-    scenes: [{ name: "device", nodes: nodes.map((_, i) => i) }],
+    // how it is looked at goes with the file, for the 3D view, only where a device says it
+    scenes: [{ name: "device", nodes: nodes.map((_, i) => i), ...(model.seen ? { extras: { seen: model.seen } } : {}) }],
     nodes,
     meshes,
     materials,

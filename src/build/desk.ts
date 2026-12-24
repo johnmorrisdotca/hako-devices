@@ -101,6 +101,8 @@ export interface DeskSpec {
   pieces: readonly Piece[];
   /** The cord and its plug, which trail off the device: in a node of their own, behind everything in the drawing, and left out of the size and of the view. A device shown without its wire leaves them out. */
   trail?: readonly Piece[];
+  /** "above" for a thing that is looked at from above whatever its height, because its face is its top: a controller whose grips hang down. Left out, a low thing is seen from above and a tall one from the side. */
+  seen?: "above";
   /** Where the caller's own words can go: its first is the main one. */
   prints?: readonly { id: string; at: Vec3; turn: Vec3; w: number; h: number; frame?: THREE.Matrix4 }[];
 }

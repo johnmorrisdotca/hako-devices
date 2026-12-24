@@ -64,6 +64,8 @@ const plug: Piece[] = [
 ];
 
 export const NINTENDO_64_CONTROLLER: DeskSpec = {
+  // its keys are on its top, and its grips make it tall: looked at from above, as a flat controller is
+  seen: "above",
   pieces: [
     // under the body: the open bay for a memory pack, its back wall cut away, the trigger behind the middle grip, and the two shoulder keys
     { is: "plate", mat: "plastic-dove-grey", plan: [[-25, -71], [-8, -71], [-8, -68], [-22, -68], [-22, -26], [22, -26], [22, -68], [8, -68], [8, -71], [25, -71], [25, -23], [-25, -23]], y0: 0.3, y1: SEAM - 10, edge: 1, fine: true },

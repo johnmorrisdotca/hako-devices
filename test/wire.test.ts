@@ -90,3 +90,18 @@ test("every wired device's cord has its numbers and where they are from, and a n
     for (const from of [facts.lengthFrom, facts.thickFrom]) assert.ok(from === null || /^https:\/\/\S+$/.test(from), key);
   }
 });
+
+test("a controller with grips is looked at from above, with its wire and without, in the drawing and in its file", async () => {
+  const { buildDevice } = await import("../src/build/index.ts");
+  const { extent } = await import("../src/build/kit.ts");
+  for (const state of [undefined, { wire: "none" as const }]) {
+    const built = buildDevice("nintendo-64-controller", state);
+    assert.equal(extent(built.model).view.flat, true);
+    const bytes = built.glb().bytes;
+    const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true))));
+    assert.deepEqual(json.scenes[0].extras, { seen: "above" });
+  }
+  // a device that does not say so keeps a file with nothing about it
+  const plain = buildDevice("playstation-scph-1000").glb().bytes;
+  assert.ok(!new TextDecoder().decode(plain.subarray(20, 20 + new DataView(plain.buffer, plain.byteOffset).getUint32(12, true))).includes("extras"));
+});

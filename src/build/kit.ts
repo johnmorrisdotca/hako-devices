@@ -41,6 +41,8 @@ export class Box {
   readonly prints: PrintFace[] = [];
   /** The middle line of each cord drawn into it, in the device's millimetres, as it was laid. */
   readonly wires: Vec3[][] = [];
+  /** Looked at from above whatever its height: a thing whose face is its top, such as a controller with grips that hang down. */
+  seen?: "above";
   /** What a device's drawing reads for the same numbers as its mesh. */
   lidFrame?: THREE.Matrix4;
   lidLength?: number;
@@ -355,5 +357,6 @@ export function extent(model: Box): Extent {
   const centre = new THREE.Vector3((core.min.x + core.max.x) / 2, bounds.min.y, (core.min.z + core.max.z) / 2);
   const hasScreen = [...model.nodes.keys()].some((name) => name.startsWith("screen-"));
   const screen = hasScreen ? boundsOf((name) => name.startsWith("screen-")).getCenter(new THREE.Vector3()) : null;
-  return { bounds, core, view: trailing(core.min.toArray(), core.max.toArray(), bounds.min.toArray(), bounds.max.toArray()), centre, screen };
+  const view = trailing(core.min.toArray(), core.max.toArray(), bounds.min.toArray(), bounds.max.toArray());
+  return { bounds, core, view: model.seen === "above" ? { ...view, flat: true } : view, centre, screen };
 }

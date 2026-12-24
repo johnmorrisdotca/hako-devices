@@ -2,7 +2,7 @@
 import { Box3, type Camera, type Object3D, Vector3 } from "three";
 import { trailing, type Vec3 } from "../framing.ts";
 
-/** The box to frame: the device without the cords that trail off it and off what is plugged into it, and part of the way to their ends. */
+/** The box to frame: the device without the cords that trail off it and off what is plugged into it, and part of the way to their ends. A device whose file says it is seen from above is, whatever its height. */
 export function framedBounds(device: Object3D): { min: Vec3; max: Vec3; flat: boolean } {
   const all = new Box3().setFromObject(device);
   const core = all.clone();
@@ -15,7 +15,8 @@ export function framedBounds(device: Object3D): { min: Vec3; max: Vec3; flat: bo
     core.setFromObject(device);
     for (const [trail, from] of trails) from.add(trail);
   }
-  return trailing(core.min.toArray(), core.max.toArray(), all.min.toArray(), all.max.toArray());
+  const framed = trailing(core.min.toArray(), core.max.toArray(), all.min.toArray(), all.max.toArray());
+  return device.userData.seen === "above" ? { ...framed, flat: true } : framed;
 }
 
 /** The pools of light on the ground are drawn only for a camera above them. */
