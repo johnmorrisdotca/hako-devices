@@ -3,6 +3,16 @@ import { AdditiveBlending, type CanvasTexture, Mesh, MeshBasicMaterial, MeshStan
 import { desktopPicture, oledPicture, panelPicture, paperPicture, phonePicture, type ScreenContent } from "../screen/picture.ts";
 import { canvas, paintBitmap, paintHalo, paintPanel, paintSteps } from "./paint.ts";
 
+/**
+ * What a device's screen shows: words to lay out, a canvas of yours, or a function that draws on one the size of the screen.
+ *
+ * @example
+ * ```ts
+ * import type { Painter } from "@johnmorrisdotca/hako-devices/element";
+ * const fill: Painter = (context, width, height) => context.fillRect(0, 0, width, height);
+ * console.log(typeof fill); // function
+ * ```
+ */
 export type Painter = ScreenContent | HTMLCanvasElement | ((ctx: CanvasRenderingContext2D, width: number, height: number) => void);
 
 export interface LitScreen {
