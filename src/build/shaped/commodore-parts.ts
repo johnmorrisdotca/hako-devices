@@ -19,11 +19,11 @@ export interface KeyPlace {
   functions: number;
 }
 /** A row of keys from `from` units across: its place down the deck, the lean of its tops, and its key widths in units. */
-const row = (at: KeyPlace, index: number, from: number, lean: number, keys: number[], more: Partial<KeyRow> = {}): KeyRow => {
+export const row = (at: KeyPlace, index: number, from: number, lean: number, keys: number[], more: Partial<KeyRow> = {}): KeyRow => {
   const units = keys.reduce((sum, key) => sum + key, 0);
   return { y: -(at.down + PITCH / 2 + index * PITCH), h: PITCH - GAP, gap: GAP, keys: keys.map(wide), x: at.left + (from + units / 2) * PITCH - GAP / 2, lean, ...more };
 };
-const ones = (count: number) => Array<number>(count).fill(1);
+export const ones = (count: number) => Array<number>(count).fill(1);
 
 /** Sixty-two keys in four rows and the long bar, and the four wide keys to their right: 66 in all. */
 export const keyboard = (at: KeyPlace, functions: Material): KeyLayout => ({

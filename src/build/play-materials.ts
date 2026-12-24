@@ -27,6 +27,7 @@ export const PLAY_MATERIALS = {
   // the pale warm grey of the home computers of the later 1980s: the case, the shade of its grooves, its keys, the darker keys beside them, and its plate
   "plastic-stone": { color: "#8d8577", metal: 0, rough: 0.7 },
   "stone-groove": { color: "#5c5345", metal: 0, rough: 0.8 },
+  "groove-deep": { color: "#3f3930", metal: 0, rough: 0.85 },
   "key-stone": { color: "#847c6b", metal: 0, rough: 0.65 },
   "key-pebble": { color: "#5f584d", metal: 0, rough: 0.65 },
   "key-ash": { color: "#5d5b58", metal: 0, rough: 0.65 },

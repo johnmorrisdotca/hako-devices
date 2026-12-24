@@ -94,6 +94,8 @@ export interface Sign {
 
 export interface DeskSpec {
   pieces: readonly Piece[];
+  /** Its drawing is written in fewer bytes: for a machine with very many keys. */
+  packed?: boolean;
   /** Where the caller's own words can go: its first is the main one. */
   prints?: readonly { id: string; at: Vec3; turn: Vec3; w: number; h: number; frame?: THREE.Matrix4 }[];
 }

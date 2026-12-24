@@ -335,6 +335,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
 
 /** One machine's drawing from its pieces. */
 export function deskDrawing(d: Drawing, spec: DeskSpec) {
+  if (spec.packed) d.packed = true;
   spec.pieces.forEach((piece, i) => {
     const layer = i * 0.2;
     if (piece.frame) d.within(piece.frame, () => drawPiece(d, piece, layer));
