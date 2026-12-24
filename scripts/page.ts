@@ -13,9 +13,9 @@ const FRAME_TEXTS = {
   ja: { name: "箱 Hako Devices", what: "公開されている寸法で描いたコンピューター", description: "コンピューター、基板、HAT、NAS、タブレットなどを線画と3Dで表示するウェブコンポーネントです。型定義のあるAPIで、部品から機器を組み立てることもできます。" },
 };
 const LINKS = [
-  { href: "docs/index.html", say: "pageDocs" },
   { href: "embed.html", say: "pageEmbed" },
   { href: "machines.json", say: "pageList" },
+  { href: "docs/index.html", say: "pageDocs" },
 ];
 
 /** The page's text with the family's blocks put in where its comments say. */
