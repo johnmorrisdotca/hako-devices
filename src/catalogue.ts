@@ -237,6 +237,7 @@ export const DEVICES: readonly Device[] = [
   whole("playstation-2-fat", "PlayStation 2 (fat)", "classics", [302.3, 182.9, 78.7], ports({ "usb-a": 2, power: 1 })),
   whole("amiga-500", "Amiga 500", "classics", [474, 330, 62], ports({ power: 1 })),
   whole("amiga-1200", "Amiga 1200", "classics", [470, 241, 76], ports({ power: 1 })),
+  whole("thea1200", "THEA1200", "classics", [470, 241, 76], ports({ "usb-a": 4, "usb-c": 1, hdmi: 1 })),
   whole("amiga-600", "Amiga 600", "classics", [350, 240, 75], ports({ power: 1 })),
   whole("zx-spectrum-16k-48k", "ZX Spectrum 16K/48K", "classics", [233, 144, 30], ports({ audio: 2, power: 1 })),
   whole("commodore-128", "Commodore 128", "classics", [431, 324, 63], ports({ power: 1 })),
