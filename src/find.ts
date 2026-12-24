@@ -5,10 +5,30 @@ import { catalogue, type CatalogueEntry } from "./status.ts";
 
 let byName: Map<string, CatalogueEntry> | undefined;
 
-/** The other names a machine goes by, lowercase kebab-case: `aliasesOf("rpi-zero")` is `["rpi-zero-v12", ..., "raspberry-pi-zero"]`. Empty for a machine with none, and for a key on no list. */
+/**
+ * The other names a machine goes by, lowercase kebab-case.
+ *
+ * @param key A machine's catalogue key.
+ * @returns Its aliases. An empty list for a machine with none and for a key on no list.
+ * @example
+ * ```ts
+ * import { aliasesOf } from "@johnmorrisdotca/hako-devices";
+ * console.log(aliasesOf("rpi-zero").includes("raspberry-pi-zero")); // true
+ * ```
+ */
 export const aliasesOf = (key: string): readonly string[] => ALIAS_DATA[key] ?? [];
 
-/** The machine a key or an alias names, or `undefined`. The text is lowercased and spaces, underscores and the like become hyphens, so "Trash Can" finds "trash-can". A key wins over an alias, though no alias is a key. */
+/**
+ * The machine a key or an alias names, or `undefined`. The text is lowercased and spaces, underscores and the like become hyphens, so "Trash Can" finds "trash-can". A key wins over an alias, though no alias is a key.
+ *
+ * @param keyOrAlias A catalogue key or an alias, in any case, with spaces or hyphens.
+ * @returns The machine, or `undefined` when nothing goes by that name.
+ * @example
+ * ```ts
+ * import { findMachine } from "@johnmorrisdotca/hako-devices";
+ * console.log(findMachine("Trash Can")?.key); // mac-pro-late-2013
+ * ```
+ */
 export function findMachine(keyOrAlias: string): CatalogueEntry | undefined {
   if (!byName) {
     byName = new Map();
