@@ -1,6 +1,8 @@
 // Desktop machines described as data: one list of pieces for a machine's mesh and for its drawing (draw/desk.ts), so the two can never disagree. A piece is plain geometry placed in
 // millimetres: x across, y up from the desk, z towards the viewer. A mark on a back face gives x as seen from behind, as a picture of the back is measured. No mark or logo.
 import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { seam } from "./gadgets/parts.ts";
 import { perforation } from "./macs.ts";
 import { type CapShape, type KeyLayout, placeCaps } from "./keys.ts";
 import { type Box, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
@@ -75,8 +77,16 @@ export type Piece =
   | { is: "wrap"; mat: Material; w: number; d: number; r: number; half: number; y0: number; y1: number; frame?: THREE.Matrix4 }
   /** A band of perforations round a foot, the viewer's to paint: [across, down, dot %]. */
   | { is: "band"; mat: Material; r0: number; r1: number; y0: number; y1: number; holes: readonly [number, number, number]; frame?: THREE.Matrix4 }
+  /** Small signs lying on a top: the letter of a key, the arrow of a pad. Each is lines through [x, z] points, `thick` wide, at the height `y` (a height at every place, for a domed key). The drawing writes them all as one path. */
+  | { is: "signs"; marks: readonly Sign[]; thick: number; frame?: THREE.Matrix4 }
   | { is: "screen"; at: Vec3; w: number; h: number; radius?: number; kind?: ScreenKind; frame?: THREE.Matrix4 }
   | ({ is: "mark" } & Mark);
+
+export interface Sign {
+  mat: Material;
+  lines: readonly (readonly (readonly [number, number])[])[];
+  y: number | Height;
+}
 
 export interface DeskSpec {
   pieces: readonly Piece[];
@@ -338,6 +348,29 @@ function wrapStrip(w: number, d: number, r: number, half: number, y0: number, y1
   return creased(g);
 }
 
+/** The lines of a sign as flat ribbons, a hair over the top they lie on: a point every millimetre, so a ribbon follows a dome. */
+function signGeometry(sign: Sign, thick: number): THREE.BufferGeometry {
+  const ribbons = sign.lines.map((line) => {
+    const fine = line.flatMap(([x, z], i) => {
+      if (i === 0) return [[x, -z] as const];
+      const [px, pz] = line[i - 1];
+      const steps = Math.max(1, Math.ceil(Math.hypot(x - px, z - pz)));
+      return Array.from({ length: steps }, (_, k) => [px + ((x - px) * (k + 1)) / steps, -(pz + ((z - pz) * (k + 1)) / steps)] as const);
+    });
+    const g = seam(fine, thick, new THREE.Matrix4()).mesh.toNonIndexed();
+    const at = g.getAttribute("position");
+    for (let i = 0; i < at.count; i++) {
+      const [x, z] = [at.getX(i), -at.getY(i)];
+      at.setXYZ(i, x, (typeof sign.y === "number" ? sign.y : sign.y(x, z)) + 0.1, z);
+    }
+    g.deleteAttribute("normal");
+    return g;
+  });
+  const all = mergeGeometries(ribbons);
+  all.computeVertexNormals();
+  return all;
+}
+
 function markMesh(m: Box, mark: Mark) {
   const turn = FACE_TURN[mark.face];
   if (mark.kind === "perf" && mark.holes) {
@@ -388,6 +421,7 @@ export function deskMesh(m: Box, spec: DeskSpec) {
       else if (piece.is === "plate") m.add(piece.mat, slab(new THREE.Shape(piece.plan.map(([x, z]) => new THREE.Vector2(x, -z))), piece.y1 - piece.y0, piece.edge ?? 0, { curve: 1, bevelSeg: 3 }), [0, piece.y0, 0]);
       else if (piece.is === "side") m.add(piece.mat, piece.smooth ? sweptSide(piece.points, piece.w, piece.edge ?? 0, piece.round, piece.sharp, piece.ends) : sideGeometry(piece.points, piece.w, piece.edge ?? 0), [piece.x ?? 0, 0, 0]);
       else if (piece.is === "keys") placeCaps(m, piece.layout, piece.cap);
+      else if (piece.is === "signs") for (const sign of piece.marks) m.add(sign.mat, signGeometry(sign, piece.thick));
       else if (piece.is === "turned") {
         // its faces look outward only when the outline climbs on its outer side
         let area = 0;

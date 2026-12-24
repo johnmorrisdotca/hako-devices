@@ -305,6 +305,15 @@ export class Drawing {
     return this;
   }
 
+  /** Many lines through points as one path, each step written from the one before: the strokes of the signs on keys. */
+  strokes(runs: Vec3[][], style: ShapeStyle, layer = 1): this {
+    if (runs.length === 0) return this;
+    const all = runs.flat();
+    const centre = all.reduce((s, p) => s.map((v, i) => v + p[i] / all.length) as Vec3, [0, 0, 0] as Vec3);
+    this.push(layer, centre, `<path d="${runs.map((run) => tight(run.map((p) => this.at(p))).slice(0, -1)).join("")}" ${attrs(style)}/>`);
+    return this;
+  }
+
   /** A small round mark, cheap in bytes: an SVG circle at c, `r` millimetres across as seen along X. */
   dot(c: Vec3, r: number, style: ShapeStyle, layer = 1): this {
     const [x, y] = this.at(c);

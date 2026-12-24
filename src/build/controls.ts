@@ -2,7 +2,9 @@
 // leaning face give the face's `frame`, and x, y and z are then that frame's.
 import type * as THREE from "three";
 import { onFace, type Piece } from "./desk.ts";
+import { STROKES } from "./gadgets/letters.ts";
 import type { Material, Vec3 } from "./kit.ts";
+import type { Height } from "./shell.ts";
 
 /** A round button `r` wide that stands `rise` out of its face, its top domed by `dome` (a negative `dome` is a dish). */
 export const roundButton = (mat: Material, x: number, z: number, y: number, r: number, { rise = 2.4, dome = 0.7, frame }: { rise?: number; dome?: number; frame?: THREE.Matrix4 } = {}): Piece => ({
@@ -24,6 +26,26 @@ export const roundButton = (mat: Material, x: number, z: number, y: number, r: n
   fine: true,
   rims: [y + rise - Math.max(dome, 0)],
 });
+
+/** The height of a round button's top at every place, for the signs that lie on it: give it what the button was given. */
+export const buttonTop = (x: number, z: number, y: number, r: number, { rise = 2.4, dome = 0.7 }: { rise?: number; dome?: number } = {}): Height => (px, pz) => {
+  const from = Math.hypot(px - x, pz - z);
+  const middle = y + rise + Math.min(dome, 0);
+  const shoulder = y + rise - Math.max(dome, 0) * 0.36 + Math.min(dome, 0) * 0.64;
+  if (from < r * 0.6) return middle + ((shoulder - middle) * from) / (r * 0.6);
+  return shoulder + (y + rise - Math.max(dome, 0) - shoulder) * Math.min(1, (from - r * 0.6) / (r * 0.4 - 0.5));
+};
+
+/** The lines of a letter or a plain word that names a key, about (x, z) on a top: `high` tall, its letters `step` apart and `wide` of their own width. */
+export const wordLines = (word: string, x: number, z: number, high: number, { step = high * 1.02, wide = 1 }: { step?: number; wide?: number } = {}): [number, number][][] =>
+  [...word].flatMap((name, i) => (STROKES[name] ?? []).map((line) => line.map(([lx, ly]): [number, number] => [x + lx * high * wide + (i - (word.length - 1) / 2) * step, z - ly * high])));
+
+/** The lines of an arrow on a key: a triangle about (x, z), `long` from its base to its tip and `wide` across its base, pointing along (dx, dz). */
+export const arrowLines = (x: number, z: number, dx: number, dz: number, long: number, wide: number): [number, number][][] => {
+  const tip: [number, number] = [x + (dx * long) / 2, z + (dz * long) / 2];
+  const base = (side: number): [number, number] => [x - (dx * long) / 2 - (side * dz * wide) / 2, z - (dz * long) / 2 + (side * dx * wide) / 2];
+  return [[tip, base(1), base(-1), tip]];
+};
 
 /** A direction pad: a cross `span` across with arms `wide`, standing `rise` out of its face, and the dimple in its middle. */
 export const directionPad = (mat: Material, x: number, z: number, y: number, { span = 24, wide = 8, rise = 3.5, frame }: { span?: number; wide?: number; rise?: number; frame?: THREE.Matrix4 } = {}): Piece[] => [
