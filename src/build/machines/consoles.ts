@@ -25,13 +25,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("slot", 28, 22, 32, 10),
     ],
   },
-  // Wikipedia gives 365 by 170 by 70 mm and names no axes. The mesh uses 365 across, 170 deep and 70 tall after the photograph: a long low box. The cartridge slot, the card slot and the rear vent follow the photographs. Places are not measured. There is no red in the palette.
-  "master-system-original": {
-    size: [365, 170, 70],
-    body: "plastic-char",
-    corner: 4,
-    marks: [top("slot", 60, -10, 140, 14), front("slot", 80, 22, 40, 10), back("dark", -20, 36, 180, 14), back("slot", 120, 22, 8, 8, { cols: 4, rows: 1, gap: 6 })],
-  },
   // Sega names 280 mm wide, 212 mm deep and 70 mm tall. A round lid, a vent, a power switch and a reset button, from a photograph. Places are not measured.
   "mega-drive-genesis-model-1": {
     size: [280, 212, 70],
