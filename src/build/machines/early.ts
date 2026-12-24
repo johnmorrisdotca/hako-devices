@@ -116,12 +116,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 5,
     marks: [front("slot", 0, 34, 124, 3), front("key", -68, 34, 6, 6, { round: true }), front("light", 70, 34, 3, 3, { round: true })],
   },
-  "xbox-series-x": {
-    size: [151, 151, 301],
-    body: "plastic-black",
-    corner: 5,
-    marks: [top("dark", 0, 0, 130, 130, { round: true }), front("slot", -4, 250, 104, 3), front("key", 54, 272, 12, 12, { round: true }), front("dark", 56, 232, 10, 4)],
-  },
   "playstation-2-fat": {
     size: [302.3, 182.9, 78.7],
     body: "matte-black",

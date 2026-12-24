@@ -270,11 +270,4 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("key", 62, 62, 7, 7, { round: true, cols: 2, rows: 2, gap: 2 }),
     ],
   },
-  // The article gives 15.1 by 6.5 by 27.5 cm and names no axes. The Series X on this list stands, and the photograph of the Series S is a tall thin tower, so the mesh uses 151 mm across, 65 mm deep and 275 mm tall. The list size stays blank. No back photograph was opened, so the back is plain.
-  "xbox-series-s": {
-    size: [151, 65, 275],
-    body: "plastic-white",
-    corner: 4,
-    marks: [front("dark", 0, 165, 112, 112, { round: true })],
-  },
 };
