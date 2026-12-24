@@ -1,6 +1,7 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Gadget } from "../solid.ts";
 import { famicom, nes } from "./consoles-early.ts";
+import { superFamicom } from "./consoles-nintendo.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { chromecast } from "./streaming.ts";
@@ -12,4 +13,5 @@ export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   "amazon-kindle": kindle,
   "nintendo-entertainment-system-nes-001": nes,
   "family-computer-famicom": famicom,
+  "super-famicom": superFamicom,
 };

@@ -115,6 +115,12 @@ export const MATERIALS = {
   /** The two greys of the first home consoles, and the warmer white of their neighbours. */
   "console-pale": { color: "#8f8d86", metal: 0, rough: 0.62 },
   "console-grey": { color: "#4f4a49", metal: 0, rough: 0.62 },
+  "console-silver": { color: "#a3a3a2", metal: 0, rough: 0.5 },
+  "console-mist": { color: "#70706f", metal: 0, rough: 0.5 },
+  "console-stone": { color: "#636362", metal: 0, rough: 0.55 },
+  "console-slate": { color: "#4f4f4f", metal: 0, rough: 0.55 },
+  "console-lead": { color: "#5e6266", metal: 0, rough: 0.45 },
+  "console-key": { color: "#323233", metal: 0, rough: 0.5 },
   "console-cream": { color: "#b9b4a6", metal: 0, rough: 0.55 },
   "console-red": { color: "#580a13", metal: 0, rough: 0.3 },
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },

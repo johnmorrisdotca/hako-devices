@@ -48,20 +48,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
     corner: 6,
     marks: [front("slot", 0, 37, 120, 2)],
   },
-  // Nintendo of Europe lists 200 by 72 by 242 mm and names no axes. The mesh uses 200 across, 242 deep and 72 tall after the photograph. A quoted 74 mm height was not used. The cartridge slot, three switches and the front ports follow the photograph. Places are not measured.
-  "super-famicom": {
-    size: [200, 242, 72],
-    body: "plastic-grey",
-    corner: 8,
-    marks: [
-      top("slot", 0, -20, 140, 18),
-      top("key", -50, 30, 22, 12),
-      top("key", 0, 30, 36, 14),
-      top("key", 55, 30, 22, 12),
-      front("slot", -30, 28, 28, 10),
-      front("slot", 30, 28, 36, 8),
-    ],
-  },
   // No page opened names this body's size. 190 by 180 by 70 mm is a stand-in, not a measurement. The cartridge slot, two buttons and two front ports follow the photograph. Places are not measured. The side ribs are not drawn.
   "super-nintendo-entertainment-system-sns-001": {
     size: [190, 180, 70],

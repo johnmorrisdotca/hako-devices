@@ -1,0 +1,85 @@
+// Home consoles with rounded cases whose tops slope to the front. Places are read off photographs of all four corners, set against each machine's own published size.
+import type { Vec3 } from "../kit.ts";
+import { atDepth, atHeight, circle, dots, facing, type Gadget, inset, place, type Point, pushed, roundRect, sheet, skin, solid, surface } from "../solid.ts";
+import { seam } from "./parts.ts";
+
+/**
+ * Japan's 16-bit console: 200 by 242 by 72 mm. A grey case that bulges round its sides and falls towards the front, a paler lid with a darker panel let into it, a sliding switch, a wide eject key and
+ * a square reset key, two round-ended sockets in front and a row of vents over the back edge.
+ */
+export function superFamicom(): Gadget {
+  const plan = roundRect(200, 242, 20, 6);
+  // the lid falls 30 mm from back to front
+  const lid = (z: number) => 50 - z * 0.133;
+  const low = (z: number) => 8 - z * 0.045;
+  const level = (t: number, by: number): Vec3[] => inset(plan, by).map(([x, away]) => [x, low(-away) + t * (lid(-away) - low(-away)), -away]);
+  // how far in the wall stands, from its foot up
+  const WALL: readonly Point[] = [[0, 4], [0.05, 1.8], [0.2, 0.5], [0.42, 0], [0.62, 0.5], [0.8, 2.2], [0.93, 5], [1, 9]];
+  const inAt = (t: number) => {
+    const i = Math.max(1, WALL.findIndex(([u]) => t <= u));
+    const [[t0, a], [t1, b]] = [WALL[i - 1], WALL[i]];
+    return a + ((b - a) * (t - t0)) / (t1 - t0);
+  };
+  const SLOPE = (Math.atan(0.133) * 180) / Math.PI;
+  const deck = (x: number, z: number, out = 0) => place(x, lid(z) + 2.4 + out, z, -90 + SLOPE, 0, 0);
+  const raised = (by: number, up: number): Vec3[] => inset(plan, by).map(([x, away]) => [x, lid(-away) + up, -away]);
+  const front = (x: number, y: number, out = 0) => facing.front(x, y, 121 + out);
+  const socket = (side: 1 | -1) => {
+    const [w, h] = [37, 11.4];
+    const r = h / 2;
+    const end = Array.from({ length: 9 }, (_, k): Point => [side * (w / 2 - r + r * Math.sin((Math.PI * k) / 8)), -r * Math.cos((Math.PI * k) / 8)]);
+    const hole: Point[] = [...end, [-side * (w / 2), r], [-side * (w / 2), -r]];
+    const at = front(side * 33, 21, 0.7);
+    const pins = [-15, -10.8, -6.6, -2.4, 4.4, 8.6, 12.8].map((x): Point => [side * x, 0]);
+    return [
+      sheet("hole", side > 0 ? hole : [...hole].reverse(), at, { weight: 0.7 }),
+      pushed("console-stone", roundRect(17, 6.6, 0.8, 1), 0.7, 0, at.clone().multiply(place(-side * 8.7, 0, 0)), { weight: 0.5, plain: true }),
+      pushed("console-stone", roundRect(13.4, 6.6, 3, 3), 0.7, 0, at.clone().multiply(place(side * 8.6, 0, 0)), { weight: 0.5, plain: true }),
+      dots("hole", 1.15, [pins], at.clone().multiply(place(0, 0, 0.72)), { seg: 10 }),
+    ];
+  };
+  const vent = (x: number) => {
+    const ts = [0.34, 0.5, 0.62, 0.72, 0.8, 0.88, 0.94, 0.985];
+    return surface([x - 1.5, x + 1.5].map((u) => ts.map((t): Vec3 => [u, low(-121) + t * (lid(-121) - low(-121)) + 0.12, -121 + inAt(t) - 0.12])), 60);
+  };
+  const back = (x: number, y: number, out = 0) => facing.back(x, y, -118.4 - out);
+  return {
+    pieces: [
+      solid("console-mist", skin([atHeight(roundRect(176, 222, 16, 4), 0), atHeight(roundRect(178, 224, 16, 4), 18)], 30), place(), { weight: 1 }),
+      solid("console-mist", skin(WALL.map(([t, by]) => level(t, by)), 50), place(), { weight: 1.8, line: skin(WALL.filter((_, i) => i !== 1 && i !== 4).map(([t, by]) => level(t, by)), 50), crease: 60 }),
+      solid("console-silver", skin([raised(8.6, -0.6), raised(8, 0.8), raised(8.4, 1.7), raised(9.6, 2.2), raised(11, 2.4)], 40), place(), { weight: 1, line: skin([raised(8, -0.6), raised(8, 2.4)], 40) }),
+      ...[-71, 71].flatMap((x) => [seam([[x, -112], [x, -76]], 0.5, deck(0, 0)), seam([[x, 80], [x, 112]], 0.5, deck(0, 0))]),
+      // the panel, the two doors over the cartridge, the keys
+      sheet("console-stone", roundRect(164, 156, 9, 4), deck(0, -2.5), { weight: 0.9, lift: 0.3 }),
+      sheet("console-slate", roundRect(137, 17, 4.6, 4), deck(0, -16, 0.4), { weight: 0.8 }),
+      seam([[-66, 0], [66, 0]], 0.5, deck(0, -16, 0.5), { only: "mesh" }),
+      ...[-57.6, 57.6].map((x) => seam([[x, -6], [x, 6]], 1, deck(0, -16, 0.5))),
+      sheet("console-silver", roundRect(34, 25, 5, 4), deck(-52, 46.5, 0.35), { weight: 0.7 }),
+      sheet("console-key", roundRect(30, 21, 3.4, 4), deck(-52, 46.5, 0.45), { weight: 0.5 }),
+      sheet("hole", roundRect(28, 7, 1, 1), deck(-52, 41, 0.52), { weight: 0 }),
+      ...[0, 1, 2].map((i) => solid("console-key", skin([atDepth(roundRect(25, 3.2 - i * 0.2, 0.6, 1), 0), atDepth(roundRect(24.4, 1.6, 0.6, 1), 3.4)], 24), deck(-52, 40 + i * 2.7, 0.5), { weight: 0.5, plain: true })),
+      sheet("console-silver", roundRect(34, 25, 5, 4), deck(52, 46.5, 0.35), { weight: 0.7 }),
+      solid("console-key", skin([atDepth(roundRect(29, 20, 3.4, 4), 0), atDepth(roundRect(29, 20, 3.4, 4), 0.7), atDepth(roundRect(27.4, 18.4, 3, 4), 1.2)], 40), deck(52, 46.5, 0.4), { weight: 0.6, plain: true }),
+      sheet("hole", roundRect(62.6, 27.4, 5.4, 4), deck(0, 51, 0.36), { weight: 0 }),
+      solid("console-lead", skin([atDepth(roundRect(61, 26, 5, 4), 0), atDepth(roundRect(61, 26, 5, 4), 2.2), atDepth(roundRect(58, 23, 5, 4), 3.8), atDepth(roundRect(50, 15, 4, 4), 4.6)], 50), deck(0, 51, 0.3), { weight: 0.9, line: skin([atDepth(roundRect(61, 26, 5, 4), 0), atDepth(roundRect(61, 26, 5, 4), 2.2), atDepth(roundRect(56, 21, 5, 4), 4.4)], 30) }),
+      sheet("led-red", roundRect(7, 2.6, 0.9, 2), deck(59, 98, 0.1), { weight: 0.5 }),
+      // the front: a round-ended plate with the two sockets
+      pushed("console-mist", roundRect(146, 27, 13.4, 6), 2.6, 0.8, front(0, 21, -2), { weight: 0.8, plain: true }),
+      ...socket(-1),
+      ...socket(1),
+      // the back: vents that run over the edge, and the bay with the sockets
+      ...Array.from({ length: 20 }, (_, i) => solid("hole", vent((i - 9.5) * 6.7), place(), { weight: 0, group: "vents" })),
+      sheet("console-stone", roundRect(82, 13, 1, 1), back(-38, 14), { weight: 0.6 }),
+      sheet("hole", roundRect(21, 5.4, 0.6, 1), back(-12, 15), { weight: 0.5, lift: 0.12 }),
+      sheet("hole", circle(3.4, 20), back(-40, 15), { weight: 0.5, lift: 0.12 }),
+      sheet("steel", circle(1.4, 12), back(-40, 15), { weight: 0, lift: 0.2 }),
+      sheet("hole", roundRect(9, 3.4, 0.4, 1), back(-55, 15), { weight: 0.5, lift: 0.12 }),
+      sheet("hole", circle(4, 20), back(-70, 14), { weight: 0.5, lift: 0.12 }),
+      ...[[-74, 96], [74, 96], [-74, -96], [74, -96]].map(([x, z]) => sheet("rubber", circle(7, 18), facing.bottom(x, 0, z), { only: "mesh" })),
+      // the underside: the door of the expansion socket
+      sheet("hole", roundRect(92, 24, 2, 2), facing.bottom(0, 0, -30), { weight: 0, only: "mesh" }),
+      sheet("console-mist", roundRect(90, 22, 2, 2), facing.bottom(0, 0, -30), { weight: 0, lift: 0.1, only: "mesh" }),
+    ],
+    prints: [{ id: "front", at: [-42, lid(97) + 2.6, 97], turn: [-90 + SLOPE, 0, 0], w: 50, h: 16 }],
+  };
+}
