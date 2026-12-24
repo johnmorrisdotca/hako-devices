@@ -5,6 +5,7 @@ import { famicom, nes } from "./consoles-early.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
+import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
@@ -28,4 +29,5 @@ export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   "game-boy-color-cgb-001": gameBoyColor,
   "nintendo-ds-ntr-001": nintendoDs,
   "nintendo-3ds-ctr-001": nintendo3ds,
+  "game-gear": gameGear,
 };

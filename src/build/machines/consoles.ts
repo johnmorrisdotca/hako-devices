@@ -45,21 +45,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("slot", 20, 20, 22, 10),
     ],
   },
-  // Wikipedia names 210 mm wide, 113 mm high and 38 mm deep. A screen, a pad, two buttons and a start button, from a photograph. Places are not measured. No back photograph was opened.
-  "game-gear": {
-    size: [210, 38, 113],
-    body: "plastic-char",
-    corner: 16,
-    marks: [
-      front("lcd", 8, 68, 72, 50),
-      front("key", -72, 52, 22, 8),
-      front("key", -72, 52, 8, 22),
-      front("key", 62, 46, 14, 14, { round: true }),
-      front("key", 82, 40, 14, 14, { round: true }),
-      front("key", 72, 68, 12, 12, { round: true }),
-      front("dark", -72, 18, 28, 12),
-    ],
-  },
   // The manual names width 260 mm, length 230 mm and height 83 mm. A disc lid, two buttons and a front slot, from a photograph. Places are not measured. The side vents are not drawn.
   "saturn-model-1": {
     size: [260, 230, 83],
