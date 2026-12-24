@@ -89,7 +89,8 @@ test("a cartridge stands in the slot, and only what is outside the machine is bu
   const empty = buildDevice(SNES);
   const full = buildDevice(SNES, { with: { cartridge: "snes-cartridge" } });
   const slot = placesOf(SNES).cartridge;
-  assert.equal(full.size[2], Math.round((slot.at[1] - (slot.depth ?? 0) + 88) * 10) / 10);
+  // the label turns over the cartridge's top edge
+  assert.ok(Math.abs(full.size[2] - (slot.at[1] - (slot.depth ?? 0) + 88)) < 0.15);
   assert.equal(full.size[0], empty.size[0]);
   assert.deepEqual(full.printAreas(), empty.printAreas());
   assert.ok(full.svg().length > empty.svg().length);

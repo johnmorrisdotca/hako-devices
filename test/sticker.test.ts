@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import * as THREE from "three";
 import { test } from "vitest";
 import { attributesFromOptions, optionsFromAttributes } from "../src/attrs.ts";
+import { GADGETS } from "../src/build/gadgets/index.ts";
 import { buildDevice } from "../src/build/index.ts";
 import { stateFrom } from "../src/element/attributes.ts";
 import { deviceByKey } from "../src/index.ts";
-import { hasSticker, STICKERED, stateOf } from "../src/moving.ts";
+import { HOSTS, hasSticker, placesOf, STICKERED, stateOf } from "../src/moving.ts";
 
 const node = (attributes: Record<string, string>) => ({ getAttribute: (name: string) => attributes[name] ?? null }) as unknown as Element;
 const nodesOf = (key: string, state?: Parameters<typeof buildDevice>[1]) => [...buildDevice(key, state).model.nodes.keys()];
@@ -44,9 +46,56 @@ test("a device with no label stays as it is whatever is asked", () => {
 });
 
 test("a cartridge in its console keeps its label", () => {
-  const cartridges = { "super-famicom": "super-famicom-cartridge", "family-computer-famicom": "famicom-cartridge", "game-boy-dmg-01": "game-boy-cartridge" };
+  const cartridges = { "super-famicom": "super-famicom-cartridge", "super-nintendo-entertainment-system-sns-001": "snes-cartridge", "nintendo-64": "nintendo-64-cartridge", "family-computer-famicom": "famicom-cartridge", "game-boy-dmg-01": "game-boy-cartridge" };
   for (const [host, cartridge] of Object.entries(cartridges)) {
     assert.ok(nodesOf(host, { with: { cartridge } }).includes("sticker"), host);
     assert.ok(!nodesOf(host, { with: { cartridge }, sticker: "none" }).includes("sticker"), host);
+  }
+});
+
+test("a label in its console lies in front of its cartridge's face, and nothing of it is under the edge of the slot", () => {
+  const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) => place.takes.filter(hasSticker).map((key) => ({ host, name, place, key }))));
+  assert.ok(places.length >= 7);
+  for (const { host, name, place, key } of places) {
+    const [at, into, out] = [place.at, place.into, place.up].map((v) => new THREE.Vector3(...v));
+    const say = `${key} in ${host}`;
+    // no part that opens stands before the label, so everything is open
+    const meshes = (state: Parameters<typeof buildDevice>[1]) =>
+      [...buildDevice(host, state).model.nodes].flatMap(([id, node]) =>
+        [...node.parts.values()].flat().map((geometry) => {
+          const mesh = new THREE.Mesh(geometry);
+          mesh.position.set(...node.at);
+          mesh.updateMatrixWorld();
+          mesh.name = id;
+          return mesh;
+        }),
+      );
+    const [all, empty] = [meshes({ with: { [name]: key }, open: 1 }), meshes({ open: 1 })];
+    const [a, b, c] = [0, 1, 2].map(() => new THREE.Vector3());
+    let seen = 0;
+    for (const mesh of all.filter((each) => each.name === "sticker")) {
+      const p = mesh.geometry.getAttribute("position");
+      // a few of the triangles of each colour
+      for (let i = 0; i < p.count; i += 3 * Math.max(1, Math.floor(p.count / 36))) {
+        for (const [k, corner] of [a, b, c].entries()) {
+          corner.fromBufferAttribute(p, i + k).applyMatrix4(mesh.matrixWorld);
+          if (place.depth) assert.ok(corner.clone().sub(at).dot(into) < 0.01, `${say}: a piece of the label is under the slot's edge`);
+        }
+        const middle = a.clone().add(b).add(c).divideScalar(3);
+        if (b.clone().sub(a).cross(c.clone().sub(a)).normalize().dot(out) < 0.9) continue;
+        const ray = new THREE.Raycaster(middle.clone().addScaledVector(out, 1.5), out.clone().negate(), 0, 3);
+        const [first] = ray.intersectObjects(all);
+        // the console's own case may cover a part of it, as a Game Boy's does
+        if (first && ray.intersectObjects(empty).some((each) => Math.abs(each.distance - first.distance) < 0.001)) continue;
+        assert.equal(first?.object.name, "sticker", `${say}: the label is behind its cartridge's face`);
+        seen++;
+      }
+    }
+    assert.ok(seen > 5, say);
+    const { depth } = place;
+    for (const piece of depth ? (GADGETS[key]({ sunk: depth }).sticker?.art ?? []) : []) {
+      const p = (piece.line ?? piece.mesh).clone().applyMatrix4(piece.at).getAttribute("position");
+      for (let i = 0; i < p.count; i++) assert.ok(p.getY(i) > Number(depth) - 0.01, `${say}: the drawing shows the label under the slot's edge`);
+    }
   }
 });

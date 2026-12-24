@@ -55,7 +55,8 @@ A device with named places can be shown with objects in them. `with` is a list o
 | Device | Places | What goes in |
 | --- | --- | --- |
 | `super-nintendo-entertainment-system-sns-001` | `controller-1`, `controller-2` | `snes-controller`: it lies on the table in front of the console, its plug in the socket and its whole cord between them, the slack in a coil |
-| | `cartridge` | `snes-cartridge`: for now a plain cartridge of the right size with a blank label, which stands in the slot |
+| | `cartridge` | `snes-cartridge`, its label to the front |
+| `nintendo-64` | `cartridge` | `nintendo-64-cartridge`, its label to the front |
 | `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front |
 | `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front |
 | `game-boy-dmg-01`, `game-boy-pocket-mgb-001`, `game-boy-color-cgb-001` | `cartridge` | `game-boy-cartridge`: it goes into the back with its label outwards, so a drawing, which looks at the front, shows only its top edge |

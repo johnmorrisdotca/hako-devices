@@ -466,6 +466,8 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
       continue;
     }
     if (piece.is === "solid" && piece.sticker) {
+      // a material has one colour in a mesh, so a second one would repaint the first
+      if (piece.colour && (m.tints.get(piece.mat) ?? piece.colour) !== piece.colour) throw new Error(`Two colours for ${piece.mat} on one label: ${m.tints.get(piece.mat)} and ${piece.colour}.`);
       if (piece.colour) m.tints.set(piece.mat, piece.colour);
       m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], { node: label, frame: piece.at });
       continue;

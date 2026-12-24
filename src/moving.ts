@@ -34,7 +34,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -132,6 +132,9 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "super-famicom": {
     cartridge: { at: [0, 53, 16], into: [0, -1, 0], up: [0, 0, 1], takes: ["super-famicom-cartridge"], depth: 24, sound: "cartridge" },
   },
+  "nintendo-64": {
+    cartridge: { at: [0, 72.4, -24], into: [0, -1, 0], up: [0, 0, 1], takes: ["nintendo-64-cartridge"], depth: 22, sound: "cartridge" },
+  },
   "family-computer-famicom": {
     cartridge: { at: [0, 45.4, -28], into: [0, -1, 0], up: [0, 0, 1], takes: ["famicom-cartridge"], depth: 17, sound: "cartridge" },
   },
@@ -156,6 +159,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "super-famicom-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "super-famicom-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "nintendo-64-cartridge": { at: [0, 22, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
