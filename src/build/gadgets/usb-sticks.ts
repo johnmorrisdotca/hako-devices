@@ -3,7 +3,7 @@ import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, type Making, opens } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { bar, circle, facing, type Gadget, inset, type Piece, type Point, place, pushed, roundRect, sheet, solid, stood, stud, wire } from "../solid.ts";
-import { layer } from "./flat-shell.ts";
+import { layer, plate } from "./flat-shell.ts";
 import { plugA, tub } from "./usb-parts.ts";
 
 const flat = place(0, 0, 0, -90, 0, 0);
@@ -75,6 +75,37 @@ export function swivelStick(state?: DeviceState): Doored {
 /** Where the swivel stick's pin is, from its middle: the hinge in moving.ts is there too. */
 const SWIVEL_PIN = -13;
 
+/** The stick whose plug slides out under the thumb: a black case with a long hollow in its top, and the round button that the plug is fixed to. Measured on a photograph with the plug in. */
+export function slidingStick(state?: DeviceState): Doored {
+  const [L, W, H] = [57, 20, 9];
+  const plan = roundRect(L, W, 3.4, 6);
+  const lane = roundRect(23.6, 11, 5.4, 10).map(([x, y]): Point => [x + 1, y]);
+  const nose = place(L / 2, H / 2, 0, 0, 90, 0);
+  const plug: Piece[] = [
+    ...plugA(facing.right(L / 2 - 14.5, H / 2, 0), { long: 13.6 }),
+    bar("plastic-char", 14, 5.6, 14, 0.4, place(L / 2 - 21.6, H / 2, 0), { weight: 0, only: "mesh" }),
+    stud("plastic-gloss", 4.7, 1.4, 0.5, top(-4.4, H - 0.8), { weight: 0.7 }, 32),
+    stud("plastic-char", 3.3, 0.25, 0.1, top(-4.4, H + 0.6), { weight: 0.4 }, 28),
+  ];
+  // the case is a tube: an upper and a lower half with the plug's opening between them
+  const mouth = roundRect(13, 5.4, 0.7, 3);
+  const live = opens(state, "plug");
+  return {
+    ...(live ? { doors: [doorOf("usb-stick-slider", "plug", state, { pieces: plug })] } : {}),
+    pieces: [
+      solid("plastic-gloss", layer(plan, 0, 1.8, [], [0.8, 0]), flat, { weight: 0, only: "mesh" }),
+      solid("plastic-gloss", layer(plan, H - 1.8, H, [lane], [0, 0.8]), flat, { weight: 1.6, line: layer(plan, 0, H) }),
+      ...[1, -1].map((side) => bar("plastic-gloss", L - 6, H - 3.4, (W - 13) / 2, 0, place(0, H / 2, side * (W / 2 - (W - 13) / 4)), { weight: 0, only: "mesh" })),
+      solid("plastic-gloss", layer(plan, 1.7, H - 1.7, [plate(-L / 2 + 3, -6.5, L / 2 - 1.2, 6.5)]), flat, { weight: 0, only: "mesh" }),
+      sheet("plastic-gloss", roundRect(W - 6.8, H - 1.8, 0.2, 1), nose, { weight: 0, only: "mesh", holes: [mouth], lift: 0.02 }),
+      sheet("hole", mouth, nose, { weight: 0.5, only: "drawing", lift: 0.03 }),
+      sheet("plastic-char", lane, top(0, H), { weight: 0.5, only: "drawing", lift: 0.02 }),
+      ...(live ? [] : plug),
+    ],
+    prints: [{ id: "top", at: [-19.5, H + 0.05, 0], turn: [-90, 0, 90], w: 14, h: 8 }],
+  };
+}
+
 /** The wireless network stick of clear blue plastic with its aerial up: a body with one round end, and a round-topped flap standing at its far edge. Measured on a photograph; its underside is plain. */
 export function wirelessStick(): Gadget {
   const mat: Material = "stick-lagoon";
@@ -142,6 +173,7 @@ export const USB_STICKS: Readonly<Record<string, Making>> = {
   "usb-flash-drive": () => flashDrive(),
   "usb-flash-drive-cap": () => flashDriveCap(),
   "usb-stick-swivel": (_lay, state) => swivelStick(state),
+  "usb-stick-slider": (_lay, state) => slidingStick(state),
   "usb-wifi-dongle": () => wirelessStick(),
   "usb-bluetooth-dongle": () => bluetoothStick(),
   "usb-mouse-receiver": () => mouseReceiver(),

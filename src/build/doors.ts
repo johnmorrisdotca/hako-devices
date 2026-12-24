@@ -31,8 +31,9 @@ export const opens = (state: DeviceState | undefined, name: string): boolean => 
 /** One of a machine's doors, open as far as the state says. */
 export const doorOf = (key: string, name: string, state: DeviceState | undefined, made: Gadget): Door => ({ ...made, name, opening: openingsOf(key)[name], open: openOf(state, name) });
 
-/** The turn about a hinge that carries a shut part to where it is when it is `open` as far as this. */
-export function turnedOpen({ hinge, angle }: Opening, open: number): THREE.Matrix4 {
+/** The turn about a hinge, or the way along a rail, that carries a shut part to where it is when it is `open` as far as this. */
+export function turnedOpen({ hinge, angle, slide }: Opening, open: number): THREE.Matrix4 {
+  if (slide) return new THREE.Matrix4().makeTranslation(slide[0] * open, slide[1] * open, slide[2] * open);
   const [x, y, z] = hinge.at;
   return new THREE.Matrix4()
     .makeTranslation(x, y, z)
@@ -45,13 +46,13 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
     const { opening, open } = door;
     const at = [...opening.hinge.at] as Vec3;
     const axis = [...opening.hinge.axis] as Vec3;
-    const whole = (opening.angle * Math.PI) / 180;
-    const node = m.node(`open-${door.name}`, at, { extras: { open: { name: door.name, axis, angle: opening.angle, at: open, sound: opening.sound ?? null } } });
+    const node = m.node(`open-${door.name}`, at, { extras: { open: { name: door.name, axis, angle: opening.angle, ...(opening.slide ? { slide: m.turned([...opening.slide] as Vec3) } : {}), at: open, sound: opening.sound ?? null } } });
     const pieces = moveAll(turnedOpen(opening, open), door.pieces);
     const own = gadgetMesh(new Box("door"), { pieces });
     const parts = [...(own.nodes.get("body")?.parts ?? [])];
     for (const [mat, shapes] of parts) for (const shape of shapes) m.add(mat, shape, [-at[0], -at[1], -at[2]], [0, 0, 0], { node });
-    m.swing(parts.flatMap(([, shapes]) => shapes), at, axis, -open * whole, (1 - open) * whole);
+    const back = turnedOpen(opening, open).invert();
+    m.roams(parts.flatMap(([, shapes]) => shapes), back, turnedOpen(opening, 1).multiply(back));
     // the caller's words lie on the door and turn with it
     for (const print of door.prints ?? []) m.printFace(print.id, print.at, print.turn, print.w, print.h, turnedOpen(opening, open), { on: node });
   }

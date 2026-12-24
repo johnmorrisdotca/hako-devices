@@ -152,6 +152,8 @@ export const PLAY_MATERIALS = {
   "reader-shade": { color: "#4d4f52", metal: 0.2, rough: 0.6 },
   "key-green": { color: "#0f5a48", metal: 0, rough: 0.6 },
   "key-green-shade": { color: "#083529", metal: 0, rough: 0.7 },
+  // the clear blue shell of a small disc
+  "md-blue": { color: "#0f1f6e", metal: 0, rough: 0.2, alpha: 0.56 },
   // the paper of a label and its printing inks: each label gives them its own colours (`colour` of a solid)
   "ink-paper": { color: "#b9b9b4", metal: 0, rough: 0.55 },
   "ink-1": { color: "#808080", metal: 0, rough: 0.55 },

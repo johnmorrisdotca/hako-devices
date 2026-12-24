@@ -8,6 +8,9 @@ interface Lid {
   node: Object3D;
   name: string;
   axis: Vector3;
+  /** For a part that slides: how far it goes, in its parent's own lengths, and where it stands in the file. */
+  slide: Vector3 | null;
+  rest: Vector3;
   /** Radians when fully open, how far open it is in the file, where it is now and where it is going. */
   angle: number;
   built: number;
@@ -101,14 +104,14 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   const keys: Key[] = [];
   const riders: Object3D[] = [];
   stage.device?.traverse((node) => {
-    const open = node.userData.open as { name: string; axis: [number, number, number]; angle: number; at: number } | undefined;
-    if (open) lids.push({ node, name: open.name, axis: new Vector3(...open.axis), angle: (open.angle * Math.PI) / 180, built: open.at, now: open.at, goal: open.at });
+    const open = node.userData.open as { name: string; axis: [number, number, number]; angle: number; slide?: [number, number, number]; at: number } | undefined;
+    if (open) lids.push({ node, name: open.name, axis: new Vector3(...open.axis), slide: open.slide ? new Vector3(...open.slide).divideScalar(1000) : null, rest: node.position.clone(), angle: (open.angle * Math.PI) / 180, built: open.at, now: open.at, goal: open.at });
     if (node.userData.press) keys.push(...keysOf(node));
     if (node.userData.on) riders.push(node);
   });
   // the caller's words on a lid go with it
   for (const rider of riders) lids.find((lid) => lid.node.name === rider.userData.on)?.node.attach(rider);
-  const place = (lid: Lid) => lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (lid.now - lid.built));
+  const place = (lid: Lid) => (lid.slide ? lid.node.position.copy(lid.rest).addScaledVector(lid.slide, lid.now - lid.built) : lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (lid.now - lid.built)));
   const lower = (key: Key) => {
     const at = key.mesh.geometry.getAttribute("position") as BufferAttribute;
     key.ids.forEach((id, k) => {

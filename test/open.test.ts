@@ -29,6 +29,20 @@ test("every part that opens turns about an axis one long, and an angle nobody st
   assert.equal(placesOf(PLAYSTATION).disc.under, "lid");
 });
 
+test("a part that slides: shut it is built as before, open it stands a stated distance further, and nothing turns", () => {
+  for (const [key, name] of Object.entries({ "usb-stick-slider": "plug", "floppy-disk-3-5-inch": "shutter", "zip-disk": "shutter", minidisc: "shutter" })) {
+    const part = openingsOf(key)[name];
+    assert.equal(part.angle, 0, key);
+    assert.ok(Math.hypot(...(part.slide ?? [0, 0, 0])) > 5, key);
+    const [plain, shut, open] = [buildDevice(key), buildDevice(key, { open: 0 }), buildDevice(key, { open: 1 })];
+    assert.equal(shut.svg(), plain.svg(), key);
+    assert.notEqual(open.svg(), plain.svg(), key);
+    const written = (built: typeof shut) => jsonOf(built.glb().bytes).nodes.find((each: { name: string }) => each.name === `open-${name}`)?.extras.open;
+    assert.equal(written(plain), undefined, key);
+    assert.deepEqual([written(open).at, written(open).slide], [1, part.slide], key);
+  }
+});
+
 test("the open attribute: alone it is fully open, a number is that far, names give each part its own, and at 0 the device is still built to move", () => {
   assert.deepEqual(stateFrom(node({ open: "" })), { open: 1, live: true });
   assert.deepEqual(stateFrom(node({ open: "0.5" })), { open: 0.5, live: true });

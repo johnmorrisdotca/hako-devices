@@ -81,9 +81,9 @@ const inside = (outline: readonly Point[], x: number, y: number): boolean =>
 export function flatCase({ mat, wide, thick, outline, skin = SKIN, edge = 0.3, through = [], open = through, front = {}, back = {}, weight = 1.6 }: Flat): Piece[] {
   const h = thick / 2;
   // what goes through the floor of a recess is no hole of the skin that the recess is cut out of
-  const cuts = ({ holes = [] }: Side) => {
+  const cuts = ({ outline: edgeOf = outline, holes = [] }: Side) => {
     const boxes = holes.map((points) => [Math.min(...points.map(([x]) => x)), Math.max(...points.map(([x]) => x)), Math.min(...points.map(([, y]) => y)), Math.max(...points.map(([, y]) => y))]);
-    return [...through.filter((points) => !boxes.some(([x0, x1, y0, y1]) => points.every(([x, y]) => x > x0 && x < x1 && y > y0 && y < y1))), ...holes];
+    return [...through.filter((points) => points.every(([x, y]) => inside(edgeOf, x, y)) && !boxes.some(([x0, x1, y0, y1]) => points.every(([x, y]) => x > x0 && x < x1 && y > y0 && y < y1))), ...holes];
   };
   // a hole that reaches the edge of its skin would be filled in part: such a recess is a dent in the outline of the skin
   for (const { outline: edgeOf = outline, holes = [] } of [front, back])

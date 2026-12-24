@@ -62,6 +62,9 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["usb-c-hub", "USB-C hub", "classics", [118.5, 42, 13], {}],
   ["usb-card-reader", "USB memory card reader", "classics", [100, 60, 20], {}],
   ["parallel-port-dongle", "Software key for the parallel port", "classics", [55, 55, 17], {}],
+  ["usb-stick-slider", "USB stick with a sliding plug", "classics", [57, 20, 9.9], {}],
+  ["minidisc", "MiniDisc", "classics", [72, 5, 68], {}],
+  ["umd", "Universal Media Disc (UMD)", "classics", [64, 4.2, 65.2], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

@@ -38,7 +38,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -115,6 +115,8 @@ export interface Opening {
   hinge: { at: Triple; axis: Triple };
   angle: number;
   angleFrom: string | null;
+  /** A part that slides along a rail and does not turn: how far it has gone when it is fully open, in the device's millimetres. Its hinge is then only a point on it, and its angle 0. */
+  slide?: Triple;
   sound?: SoundKind;
 }
 
@@ -216,6 +218,11 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "nintendo-entertainment-system-nes-001": { door: { hinge: { at: [0, 85, 69.5], axis: [-1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" } },
   // the cover goes half way round its pin, as in photographs of such sticks
   "usb-stick-swivel": { cover: { hinge: { at: [-13, 0, 0], axis: [0, 1, 0] }, angle: 180, angleFrom: null, sound: "lid" } },
+  // parts that slide: how far each goes is measured from the room beside it in photographs of shut ones
+  "usb-stick-slider": { plug: { hinge: { at: [0, 4.5, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [12.5, 0, 0], sound: "slide-switch" } },
+  "floppy-disk-3-5-inch": { shutter: { hinge: { at: [0, 78, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [-10.8, 0, 0], sound: "slide-switch" } },
+  "zip-disk": { shutter: { hinge: { at: [0, 92, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [-12.2, 0, 0], sound: "slide-switch" } },
+  minidisc: { shutter: { hinge: { at: [21, 34, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, -20, 0], sound: "slide-switch" } },
 };
 
 const PLUGS: Readonly<Record<string, Plug>> = {

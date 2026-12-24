@@ -16,6 +16,7 @@ import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
+import { DISC_SHELLS } from "./disc-shells.ts";
 import { DISCS } from "./discs.ts";
 import { FLOPPIES } from "./floppies.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
@@ -72,6 +73,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "atari-2600-cartridge": atari2600Cartridge,
   "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
   ...DISCS,
+  ...DISC_SHELLS,
   ...RECORDS,
   ...FLOPPIES,
   ...MEMORY_CARDS,

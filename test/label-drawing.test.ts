@@ -51,7 +51,8 @@ test("the whole of a label's paper lies above the device in the mesh, from its c
     const { pieces, sticker } = GADGETS[key]();
     assert.ok(sticker, key);
     const laid = (piece: Solid) => new THREE.Mesh(piece.mesh.clone().applyMatrix4(piece.at), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
-    const body = pieces.filter((piece): piece is Solid => "mesh" in piece && piece.only !== "drawing").map(laid);
+    // a clear window over a label hides nothing of it
+    const body = pieces.filter((piece): piece is Solid => "mesh" in piece && piece.only !== "drawing" && piece.mat !== "clear").map(laid);
     const [paper] = sticker.plain;
     const g = laid(paper).geometry;
     const flat = g.index ? g.toNonIndexed() : g;
