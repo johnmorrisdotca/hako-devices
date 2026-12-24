@@ -447,6 +447,7 @@
   "super-famicom": [{"revision":1,"version":"0.16.0","hash":"ae47eed9e49c8036"},{"revision":2,"version":"1.11.0","hash":"fa69f94bf75a200c"}],
   "super-famicom-controller": [{"revision":1,"version":"next","hash":"f676cf32e64d3ba4"}],
   "super-nintendo-entertainment-system-sns-001": [{"revision":1,"version":"0.16.0","hash":"de9cfd26ed319ec5"},{"revision":2,"version":"1.11.0","hash":"6e80438dfd342190"}],
+  "thea1200": [{"revision":1,"version":"next","hash":"7befc66c525183b6"}],
   "ti-30": [{"revision":1,"version":"0.16.0","hash":"38ed520ca779db97"}],
   "ti-83": [{"revision":1,"version":"0.16.0","hash":"5f25fd73a146dfd1"}],
   "ti-84-plus": [{"revision":1,"version":"0.16.0","hash":"1763b4d5e6183f4d"}],

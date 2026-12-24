@@ -372,6 +372,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "amiga-500-plus": ["commodore-amiga-500-plus"],
   "cdtv": ["commodore-cdtv"],
   "amiga-1200": ["a1200","commodore-amiga-1200"],
+  "thea1200": ["the-a1200","a1200-replica"],
   "amiga-4000": ["a4000","commodore-amiga-4000"],
   "amiga-600": ["a600","commodore-amiga-600"],
   "amiga-cd32": ["cd32","commodore-amiga-cd32"],
