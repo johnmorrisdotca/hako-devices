@@ -1,0 +1,12 @@
+// The plastics of controllers and of the things that go into a console, for the kit's table of materials.
+import type { MaterialSpec } from "./kit.ts";
+
+export const PLAY_MATERIALS = {
+  "button-scarlet": { color: "#a3100c", metal: 0, rough: 0.28 },
+  "plate-ink": { color: "#0f1213", metal: 0, rough: 0.6 },
+  "pad-grey": { color: "#8f8f8c", metal: 0, rough: 0.6 },
+  "pad-dove": { color: "#6d6c70", metal: 0, rough: 0.6 },
+  "plug-grey": { color: "#3a3a3b", metal: 0, rough: 0.7 },
+  "button-lavender": { color: "#8379c4", metal: 0, rough: 0.35 },
+  "button-violet": { color: "#38207a", metal: 0, rough: 0.35 },
+} as const satisfies Record<string, MaterialSpec>;
