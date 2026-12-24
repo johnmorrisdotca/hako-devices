@@ -2,12 +2,12 @@
 title: 問題が起きたとき
 section: troubleshooting
 order: 1
-description: 線画が出ない、3D表示にならない、「Coming soon」が出る、ビルダーのエラー、React についてです。
+description: 線画が出ない、3Dビューにならない、「Coming soon」が出る、ビルダーのエラー、React についてです。
 ---
 
-## 3D表示にならない理由を調べる
+## 3Dビューにならない理由を調べる
 
-`<hako-device>` は、今の表示を `data-view` に、線画のままになった理由を `data-why` に書きます。イベントも送ります。
+`<hako-device>` は、今の表示を `data-view` に、線画のままになった理由を `data-why` に書きます。イベントも発生させます。
 
 ```js no-run
 document.addEventListener("hako-fallback", (event) => console.log(event.detail.reason));
@@ -18,17 +18,17 @@ document.addEventListener("hako-error", (event) => console.log(event.detail.erro
 | --- | --- |
 | `off` | `mode="drawing"` が指定されている |
 | `reduced-data` | 利用者がデータの節約を求めている |
-| `no-webgl` | ブラウザーが WebGL を表示できない |
-| `context-lost` | ブラウザーが WebGL のキャンバスを回収した |
-| `error` | 読み込みか組み立てに失敗した。`hako-error` を確認する |
+| `no-webgl` | ブラウザーが WebGL で描画できない |
+| `context-lost` | ブラウザー側で WebGL のコンテキストが失われた |
+| `error` | 読み込みか組み立てに失敗した。`hako-error` イベントで確認できる |
 | `planned` | まだメッシュがない機器 |
 | `unknown-key` | そのキーはどの一覧にもない |
 
-3D表示は、要素が画面内か、その近くにあるときだけ作られます。`<hako-lineup>` は、`mode="auto"` を指定しない限り線画を表示します。
+3Dビューは、要素が画面内か、その近くにあるときだけ作られます。`<hako-lineup>` は、`mode="auto"` を指定しない限り線画を表示します。
 
-## バンドルした後に絵が出ない
+## バンドルすると画像が表示されない
 
-要素は、自分のモジュールの隣の `./assets/` にある `.svg` と `.glb` を探します。バンドラーはモジュールを移動しますが、このファイルはコピーしないので、ブラウザーは404になります。サイトがそのまま配信するフォルダーにコピーしてください。
+要素は、自分のモジュールの隣の `./assets/` にある `.svg` と `.glb` を探します。バンドラーはモジュールを移動しますが、これらのファイルはコピーしないので、ブラウザーでは404エラーになります。サイトがそのまま配信するフォルダーにコピーしてください。
 
 ```sh
 cp -r node_modules/@johnmorrisdotca/hako-devices/dist/assets public/hako
@@ -46,7 +46,7 @@ setAssetBase("/hako/");
 
 ## three というモジュールが見つからない
 
-three.js は peer dependency です。バンドラーを使う場合はインストールしてください（`npm install three`）。バンドラーを使わない場合は、`three` と `three/addons/` の両方を書いた import map が必要です。[script タグを使うページ](from-a-cdn.md)をご覧ください。
+three.js はピア依存のパッケージです。バンドラーを使う場合はインストールしてください（`npm install three`）。バンドラーを使わない場合は、`three` と `three/addons/` の両方を書いたインポートマップが必要です。[script タグで読み込むページ](from-a-cdn.md)をご覧ください。
 
 ## 「Coming soon」が表示される
 
@@ -54,7 +54,7 @@ three.js は peer dependency です。バンドラーを使う場合はインス
 
 ## buildDevice や deviceByKey で見つからない
 
-[deviceByKey](api:deviceByKey) と [buildDevice](api:buildDevice) が扱うのは、自分のメッシュを持つ機器だけです。多くの実在の機器は、別の機器のメッシュで描かれます。そのキーは [meshOf](api:meshOf) で分かります。[embedCode](api:embedCode) の `svg`、`data`、`module` にも同じ制限があるので、`meshOf` が返すキーを渡してください。
+[deviceByKey](api:deviceByKey) と [buildDevice](api:buildDevice) が扱うのは、専用のメッシュを持つ機器だけです。多くの実在の機器は、別の機器のメッシュで描かれます。描画に使われる機器のキーは [meshOf](api:meshOf) で調べられます。[embedCode](api:embedCode) の `svg`、`data`、`module` にも同じ制限があるので、`meshOf` が返すキーを渡してください。
 
 ```ts
 import { findMachine, meshOf } from "@johnmorrisdotca/hako-devices";
@@ -69,7 +69,7 @@ if (mesh) console.log(buildDevice(mesh).svg().startsWith("<svg")); // true
 
 ## build が FitError を投げる
 
-部品の組み合わせが合いません。エラーの `report` に理由があります。組み立てる前に調べるには [check](api:check) を使います。一番近い、組み立てられる組み合わせは [nearestWorking](api:nearestWorking) で分かります。
+指定した部品は組み合わせられません。エラーの `report` に理由があります。組み立てる前に調べるには [check](api:check) を使います。組み立てられる最も近い組み合わせは [nearestWorking](api:nearestWorking) で調べられます。
 
 ```ts
 import { build, FitError } from "@johnmorrisdotca/hako-devices/build";
@@ -81,13 +81,13 @@ try {
 }
 ```
 
-## Content Security Policy で止められる
+## コンテンツセキュリティポリシーにブロックされる
 
-`img-src` と `connect-src` で、assets のフォルダーを許可してください。`style` ではなく `drawing-style` 属性を使ってください。厳しい設定では、`style` 属性が違反として報告されます。
+`img-src` と `connect-src` で、assets のフォルダーを許可してください。`style` ではなく `drawing-style` 属性を使ってください。厳しいポリシーでは、`style` 属性が違反として報告されます。
 
 ## React
 
-React は `key` と `style` を自分で使うため、`device` と `drawingStyle` を使ってください。`ref` は React 19 では要素に届きます。React 18 は関数コンポーネントに `ref` を渡さないので、自分の外側の要素を通して探してください。
+React は `key` と `style` を自分で使うため、`device` と `drawingStyle` を使ってください。React 19 では、`ref` プロパティで要素を参照できます。React 18 は関数コンポーネントに `ref` を渡さないので、自分で用意したラッパー要素から探してください。
 
 ## 絞り込みで機器が出ない
 
