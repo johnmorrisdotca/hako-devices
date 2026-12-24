@@ -51,6 +51,8 @@ export interface Mark {
   over?: number;
   /** Only its outline, this wide: a groove or a step round a panel. */
   line?: number;
+  /** A plain rectangle that stands this far out of its face: a rib or a bar. Its drawing is the flat mark's. */
+  deep?: number;
 }
 
 export type Piece =
@@ -60,6 +62,8 @@ export type Piece =
   | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; fine?: boolean; frame?: THREE.Matrix4 }
   /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */
   | { is: "relief"; mat: Material; plan: readonly (readonly [number, number])[]; top: Height; y0: number; round: number; rings?: number; frame?: THREE.Matrix4 }
+  /** An upright solid with any outline from above: `plan` is its [x, z] points, hollows and all, and `edge` rounds its top and bottom edges. */
+  | { is: "plate"; mat: Material; plan: readonly (readonly [number, number])[]; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
   /** A keyboard's tall caps on the plane of `frame`: x across, y towards the back row, the caps rising along +Z. */
   | { is: "keys"; layout: KeyLayout; cap: CapShape; frame: THREE.Matrix4 }
   /** A shape turned round an upright axis: its outline [radius, height]. `rims` are heights the drawing marks with a circle; `sides` is how many points the drawing gives a circle (20; 64 for a large one), `fine` its thin line. */
@@ -359,7 +363,8 @@ function markMesh(m: Box, mark: Mark) {
     else if (mark.r) {
       const g = new THREE.ShapeGeometry(roundedSquare(mark.w, mark.h, Math.min(mark.r, Math.min(mark.w, mark.h) / 2 - 0.01), 3));
       m.add(material, g, at, turn);
-    } else m.add(material, new THREE.PlaneGeometry(mark.w, mark.h), at, turn);
+    } else if (mark.deep) m.add(material, new THREE.BoxGeometry(mark.w, mark.h, mark.deep), facePoint(mark.face, mark.at, x, y, mark.deep / 2), turn);
+    else m.add(material, new THREE.PlaneGeometry(mark.w, mark.h), at, turn);
   });
 }
 
@@ -374,6 +379,7 @@ export function deskMesh(m: Box, spec: DeskSpec) {
         else m.add(piece.mat, new THREE.BoxGeometry(w, y1 - y0, d), [x, (y0 + y1) / 2, z]);
       } else if (piece.is === "loft") m.add(piece.mat, ringGeometry(piece.rings));
       else if (piece.is === "relief") m.add(piece.mat, reliefGeometry(reliefLoops(piece.plan, piece.top, piece.round, piece.rings, 8), piece.top, piece.y0));
+      else if (piece.is === "plate") m.add(piece.mat, slab(new THREE.Shape(piece.plan.map(([x, z]) => new THREE.Vector2(x, -z))), piece.y1 - piece.y0, piece.edge ?? 0, { curve: 1, bevelSeg: 3 }), [0, piece.y0, 0]);
       else if (piece.is === "side") m.add(piece.mat, piece.smooth ? sweptSide(piece.points, piece.w, piece.edge ?? 0, piece.round, piece.sharp, piece.ends) : sideGeometry(piece.points, piece.w, piece.edge ?? 0), [piece.x ?? 0, 0, 0]);
       else if (piece.is === "keys") placeCaps(m, piece.layout, piece.cap);
       else if (piece.is === "turned") {

@@ -21,6 +21,8 @@ const LOOK: Partial<Record<Material, SolidStyle>> = {
   "plastic-tan": { top: "#39382f", front: "#2e2d26", side: "#23231d" },
   "plastic-platinum": { top: "#383a38", front: "#2d2f2e", side: "#222424" },
   "plastic-light-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
+  "plastic-stone-grey": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
+  "stone-shade": { top: "#383a3c", front: "#2d2f32", side: "#222427" },
   "button-magenta": { top: "#8a2a55", front: "#6d1f43", side: "#521731" },
   "plastic-bondi": { top: "#1d4f59", front: "#173f48", side: "#113139" },
   "plastic-blue": { top: "#274a78", front: "#1f3d64", side: "#18304f" },
@@ -212,6 +214,28 @@ function drawRelief(d: Drawing, piece: Extract<Piece, { is: "relief" }>, look: S
   d.shapes([shoulder], { fill: look.top, stroke: LINE, sw: 0.7 }, layer + 0.04);
 }
 
+/** An upright solid with any outline: the runs of its wall that look at the viewer, and its top. */
+function drawPlate(d: Drawing, piece: Extract<Piece, { is: "plate" }>, look: SolidStyle, layer: number) {
+  const n = piece.plan.length;
+  let area = 0;
+  for (let i = 0; i < n; i++) area += piece.plan[i][0] * piece.plan[(i + 1) % n][1] - piece.plan[(i + 1) % n][0] * piece.plan[i][1];
+  const turn = area > 0 ? 1 : -1;
+  const point = (i: number, y: number): Vec3 => [piece.plan[i % n][0], y, piece.plan[i % n][1]];
+  const seen = piece.plan.map((a, i) => {
+    const b = piece.plan[(i + 1) % n];
+    return d.facing([(a[0] + b[0]) / 2, (piece.y0 + piece.y1) / 2, (a[1] + b[1]) / 2], [(b[1] - a[1]) * turn, 0, -(b[0] - a[0]) * turn]);
+  });
+  const sw = piece.fine ? 0.7 : 1.6;
+  for (let i = 0; i < n; i++) {
+    if (!seen[i] || seen[(i - 1 + n) % n]) continue;
+    const run: number[] = [i];
+    let j = i;
+    while (seen[j % n] && j < i + n) run.push(++j);
+    d.shapes([[...run.map((k) => point(k, piece.y0)), ...run.reverse().map((k) => point(k, piece.y1))]], { fill: look.front, stroke: LINE, sw }, layer);
+  }
+  d.flat(piece.plan.map((_, i) => point(i, piece.y1)), [0, 1, 0], { fill: look.top, stroke: LINE, sw: piece.fine ? 0.7 : 1 }, layer + 0.02);
+}
+
 function drawPiece(d: Drawing, piece: Piece, layer: number) {
   if (piece.is === "block") {
     const { x = 0, z = 0, w, d: depth, r = 0, y0, y1, mat } = piece;
@@ -237,6 +261,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     d.flat([fa, fb, bb, ba], normalUp, { fill: look.top }, layer + 0.05);
     d.flat(ringPoints(front), [0, 0, 1], { fill: look.front, stroke: LINE, sw: piece.fine ? 0.7 : 1.2 }, layer + 0.1);
   } else if (piece.is === "relief") drawRelief(d, piece, lookOf(piece.mat), layer);
+  else if (piece.is === "plate") drawPlate(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "keys") drawCaps(d, piece.layout, piece.cap, layer);
   else if (piece.is === "side" && piece.smooth) drawCurvedSide(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "side") {

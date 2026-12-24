@@ -73,6 +73,8 @@ export const MATERIALS = {
   "slider-purple-dark": { color: "#3a2463", metal: 0, rough: 0.55 },
   "slider-purple-light": { color: "#5f3e96", metal: 0, rough: 0.5 },
   "plastic-mid-grey": { color: "#767471", metal: 0, rough: 0.62 },
+  "plastic-stone-grey": { color: "#646462", metal: 0, rough: 0.62 },
+  "stone-shade": { color: "#575755", metal: 0, rough: 0.62 },
   // a keyboard computer's pale deck
   "deck-white": { color: "#ebe9e4", metal: 0, rough: 0.5 },
   "deck-well": { color: "#c9c7c1", metal: 0, rough: 0.6 },

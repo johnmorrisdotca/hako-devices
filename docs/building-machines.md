@@ -50,6 +50,8 @@ A machine whose side view is a curve is a description in `src/build/shaped/`, on
 - `onFront(x, y, z, turn)` is the frame of a part lying on an upright front face, a round key or a leaning slot.
 - A `side` piece's `ends` gives its left and right end their own rounding, for a case with one large corner. `fine: true` draws a small part that sits on a body with the thin line, so the thick drawing does not fill up.
 - A `turned` piece with a large circle gives `sides: 64`, so the drawing shows a round and not a polygon; `fine: true` draws it with the thin line when it sits on a body.
+- A `plate` piece is an upright solid with any outline from above, hollows and all: its `[x, z]` points, two heights, and `edge` to round its top and bottom edges. Use it where a rounded rectangle will not do, such as a block with a round bite taken out of it.
+- A mark with `deep` is a plain rectangle that stands that far out of its face: a row of them is a row of ribs in the mesh, and thin lines in the drawing.
 - A `relief` piece is a body drawn from above: its outline as `[x, z]` points, all in sight of its middle, and a function giving its height at every place, so the whole top is one surface (`reliefLoops` and `reliefGeometry` in `src/build/shell.ts`). The last `round` of the way to the rim rolls down to an upright wall. `onRelief(top, x, z)` is the frame of a part lying on that surface.
 
 ## The steps
