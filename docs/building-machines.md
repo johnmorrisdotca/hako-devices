@@ -53,6 +53,12 @@ Controllers, cartridges, cards, discs, tapes, memory cards, removable drives, ba
 - Controllers that dock in their console come out as well: the Famicom's, the Intellivision's, the Switch's Joy-Cons, the Atari 5200's.
 - A label is a part of its own that can be left out or taken off. The option is `sticker`: `art` (the default), `plain` (empty, ready for `print`) or `none`. What is under the label is drawn.
 
+### A wire is a whole wire
+
+- A wired controller has its real wire: real length and thickness, from the strain relief to the real plug. No short stubs.
+- On its own it lies in a loose coil beside the controller, and the picture stays framed on the controller. Plugged in, the same wire runs to its socket with the rest left slack: never stretched, never cut to fit.
+- The length is data with its source. One that no source states is marked as an estimate. A test compares it with the wire that is drawn.
+
 ### What opens, opens
 
 Disc lids and trays, the doors of CD, MiniDisc and cassette players, slot flaps, clamshells, battery and expansion doors, the shutter of a floppy disk, a disc case, a USB stick's cover.
