@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2556 machines. 1002 distinct shapes still to build. 1227 entries are already built: the 430 devices in this package, plus the real models those meshes cover. 1553 entries have a sourced size; the other 1003 are `null` on purpose.**
+**2556 machines. 1001 distinct shapes still to build. 1228 entries are already built: the 431 devices in this package, plus the real models those meshes cover. 1553 entries have a sourced size; the other 1003 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -62,8 +62,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Analogue | 1 | 1 | 0 |
 |  | Entex | 1 | 1 | 0 |
 |  | Tapwave | 1 | 1 | 0 |
-| **3** | **Retro home computers** | **70** | **58** | **17** |
-|  | Commodore | 19 | 12 | 13 |
+| **3** | **Retro home computers** | **70** | **57** | **17** |
+|  | Commodore | 19 | 11 | 13 |
 |  | Apple | 8 | 6 | 1 |
 |  | Acorn | 6 | 4 | 1 |
 |  | Atari | 6 | 6 | 0 |
@@ -289,7 +289,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2556** | **1002** | **1553** |
+|  | **Total** | **2556** | **1001** | **1553** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -969,7 +969,7 @@ Steam Deck (LCD) (2022), Steam Deck (OLED) (2023).
 
 iQue Player (2003).
 
-### Phase 3: Retro home computers (70 machines, 58 shapes to build)
+### Phase 3: Retro home computers (70 machines, 57 shapes to build)
 
 **Acorn Archimedes** (1 machines, 1 shapes)
 
@@ -1015,9 +1015,9 @@ Atari 520ST (1985), Atari 1040ST (1986), Atari Falcon030 (1992).
 
 Commodore VIC-20 (1980) *built*, Commodore 64 (1982) *built*, Commodore 16 (1984), Commodore Plus/4 (1984), Commodore SX-64 (1984) *built*, Commodore 128 (1985) *built*, Commodore 64C (1986) *built*, Commodore 65 (prototype) (1990).
 
-**Commodore Amiga** (10 machines, 8 shapes)
+**Commodore Amiga** (10 machines, 7 shapes)
 
-Amiga 1000 (1985), Amiga 2000 (1987), Amiga 500 (1987) *built*, Amiga 3000 (1990), Amiga 500 Plus (1991), CDTV (1991), Amiga 1200 (1992), Amiga 4000 (1992), Amiga 600 (1992), Amiga CD32 (1993).
+Amiga 1000 (1985), Amiga 2000 (1987), Amiga 500 (1987) *built*, Amiga 3000 (1990), Amiga 500 Plus (1991), CDTV (1991), Amiga 1200 (1992) *built*, Amiga 4000 (1992), Amiga 600 (1992), Amiga CD32 (1993).
 
 **Commodore PET** (1 machines, 1 shapes)
 
