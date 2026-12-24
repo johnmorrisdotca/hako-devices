@@ -2,7 +2,8 @@
 // use: the case stands on its handle, and the keyboard, which is the lid when the machine is shut, lies in front on its cable. The front was taken from a CC BY photograph (Wikimedia Commons,
 // Commodore SX-64 at 35c3 01 by Ismael Olea), laid straight by its blue line and checked by the width of a half-height drive. The sides, the top, the underside, the back and the keyboard were
 // measured on share-alike ones (Commodore SX 64 foto1 and foto2 by Piergiovanna Grossi, - standing and - connectors by Hedning) and on two of C64-Wiki, the scale by the keys' pitch of
-// 19.05 mm. The cable's length is not stated anywhere: its run is an estimate. No badge, no word and no mark on any key.
+// 19.05 mm. The cable's length is not stated anywhere: its run is an estimate. The right side is drawn as the left one:
+// the one photograph found of it was only looked at. No badge, no word and no mark on any key.
 import * as THREE from "three";
 import type { Material } from "../kit.ts";
 import { type DeskSpec, onFace, onFront, type Piece } from "../desk.ts";
