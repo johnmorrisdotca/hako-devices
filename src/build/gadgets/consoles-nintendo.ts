@@ -1,7 +1,7 @@
 // Home consoles with rounded cases whose tops slope to the front. Places are read off photographs of all four corners, set against each machine's own published size.
 import type { Vec3 } from "../kit.ts";
 import { atDepth, atHeight, circle, dots, facing, type Gadget, inset, moveAll, place, type Point, pushed, roundRect, sheet, skin, solid, stud, surface } from "../solid.ts";
-import { seam } from "./parts.ts";
+import { seam, usbSocket } from "./parts.ts";
 
 /**
  * Japan's 16-bit console: 200 by 242 by 72 mm. A grey case that bulges round its sides and falls towards the front, a paler lid with a darker panel let into it, a sliding switch, a wide eject key and
@@ -81,5 +81,69 @@ export function superFamicom(): Gadget {
       sheet("console-mist", roundRect(90, 22, 2, 2), facing.bottom(0, 0, -30), { weight: 0, lift: 0.1, only: "mesh" }),
     ]),
     prints: [{ id: "front", at: [-42, lid(97) + 4.6, 97], turn: [-90 + SLOPE, 0, 0], w: 50, h: 16 }],
+  };
+}
+
+/**
+ * The slim white console of 2006, upright in its grey stand, which leans it back by 11.5 degrees: a body 42 mm wide, 157 tall and 197 deep, the disc slot down the right half of its front, its keys and
+ * the card's door wrapped round the left edge.
+ */
+export function wii(): Gadget {
+  const [w, H, L] = [21, 157, 197];
+  const LEAN = 11.5;
+  const lean = Math.tan((LEAN * Math.PI) / 180);
+  const body = place(0, 48.5, 106, -LEAN);
+  const front = (x: number, y: number, out = 0) => body.clone().multiply(facing.front(x, y, out));
+  const back = (x: number, y: number, out = 0) => body.clone().multiply(facing.back(x, y, -L - out));
+  const right = (z: number, y: number) => body.clone().multiply(facing.right(w, y, z));
+  const left = (z: number, y: number) => body.clone().multiply(facing.left(-w, y, z));
+  // the stand's outline at a height, leaning as the body does
+  const [FOOT, NOTCH, RIM] = [2, 21, 45];
+  const shift = (y: number) => 106 + 12 - (y - FOOT) * lean;
+  const ring = (points: readonly Point[], y: number, dy = 0): Vec3[] => points.map(([x, away]) => [x, y + dy, shift(y) - away]);
+  const DEEP = 205;
+  const foot = (by: number): Point[] => roundRect(58 - 2 * by, DEEP - 2 * by, 1.4, 2).map(([x, a]) => [x, a + DEEP / 2]);
+  // the walls above the notch, open at the back
+  const walls = (by: number): Point[] => [[29 - by, by], [29 - by, DEEP - by], [23 + by, DEEP - by], [23 + by, 5 + by], [-23 - by, 5 + by], [-23 - by, DEEP - by], [-29 + by, DEEP - by], [-29 + by, by]];
+  const plate = (x0: number, x1: number, high: number, y: number, more = {}) => solid("console-white", skin([atDepth(roundRect(x1 - x0, high, 0.8, 2), 0), atDepth(roundRect(x1 - x0, high, 0.8, 2), 0.5), atDepth(roundRect(x1 - x0 - 0.8, high - 0.8, 0.6, 2), 0.9)], 40), front((x0 + x1) / 2, y), { weight: 0.6, plain: true, ...more });
+  const gap = (x0: number, x1: number, high: number, y: number) => sheet("hole", roundRect(x1 - x0 + 0.9, high + 0.9, 1, 2), front((x0 + x1) / 2, y), { weight: 0, lift: 0.08, only: "mesh" });
+  // drawn, the body ends where the stand hides it
+  const cut = (z: number, low: number): Vec3[] => [[w, low, z], [w, H / 2, z], [-w, H / 2, z], [-w, low, z]];
+  return {
+    pieces: [
+      // the stand: its back wall is cut low for the sockets
+      solid("console-slate", skin([ring(foot(0.8), FOOT), ring(foot(0), FOOT, 1), ring(foot(0), NOTCH)], 30), place(), { weight: 1.2, line: skin([ring(foot(0), FOOT), ring(foot(0), RIM)]) }),
+      solid("console-slate", skin([ring(walls(0), NOTCH), ring(walls(0), RIM - 0.8), ring(walls(0.6), RIM)], 30), place(), { only: "mesh" }),
+      solid("plastic-black", skin([ring(foot(0).map(([x, a]): Point => [x * 0.8, a * 0.96 + 5]), NOTCH), ring(foot(0).map(([x, a]): Point => [x * 0.8, a * 0.96 + 5]), NOTCH, 0.3)]), place(), { only: "mesh" }),
+      sheet("hole", roundRect(46, 6, 0, 1), place(0, RIM, shift(RIM) - 8, -90), { weight: 0, only: "drawing" }),
+      ...[-20, 20].flatMap((x) => [14, 190].map((a) => stud("rubber", 6, 2, 0.4, facing.bottom(x, FOOT, 118 - a), { weight: 0, only: "mesh" }))),
+      solid("console-white", skin([atDepth(roundRect(2 * w, H, 1.6, 3), -L), atDepth(roundRect(2 * w, H, 1.6, 3), -0.8), atDepth(roundRect(2 * w - 1.6, H - 1.6, 1, 3), 0)], 30), body.clone().multiply(place(0, H / 2, 0)), {
+        weight: 1.6,
+        line: skin([cut(-L, 37 - H / 2), cut(0, -3 - H / 2)]),
+      }),
+      // the front: a long slot in a shallow groove, keys and a door that begin at the left edge
+      seam([[-19.4, 1], [-19.4, 156]], 0.3, front(0, 0), { weight: 0.4 }),
+      sheet("console-silver", roundRect(11, 134, 5.4, 6), front(10.2, 78.5), { weight: 0.6 }),
+      sheet("hole", roundRect(6.6, 130, 3.2, 6), front(10.6, 78.5), { weight: 0.5, lift: 0.12 }),
+      ...([[-20.5, -7.4, 7, 139.5], [-20.5, -7.8, 6.4, 125], [-20.5, -7.6, 61, 79], [-20.5, -8, 6.6, 16.2]] as const).flatMap(([a, b, high, y]) => [gap(a, b, high, y), plate(a, b, high, y)]),
+      sheet("led-power", circle(0.9, 12), front(-18.6, 139.5, 0.9), { weight: 0 }),
+      // the sides: a panel let into each, and the doors along the top's edge
+      seam([[10, 1], [10, 156]], 0.4, right(0, 0), { weight: 0.5 }),
+      seam([[10, 152.5], [192, 152.5], [192, 38]], 0.4, right(0, 0), { weight: 0.4 }),
+      seam([[-10, 0.5], [-10, 156]], 0.4, left(0, 0), { weight: 0.4 }),
+      seam([[-10, 152.5], [-190, 152.5], [-190, 0.5]], 0.4, left(0, 0), { weight: 0.4 }),
+      ...[-60, -150].map((z) => sheet("console-silver", roundRect(18, 1.6, 0.6, 1), right(z, 153.4), { weight: 0 })),
+      seam([[14.5, 0], [14.5, L]], 0.4, body.clone().multiply(facing.top(0, H, 0)), { weight: 0.4 }),
+      // the back: two sockets on end, a square grille, the red and black sockets, the mains
+      ...[-13, -4].flatMap((x) => usbSocket(back(x, 128.6).multiply(place(0, 0, 0, 0, 0, 90)))),
+      ...Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => sheet("hole", roundRect(5.4, 5.4, 0, 1), back((i - 2) * 7, 81.4 + (j - 2) * 7), { weight: 0.3 }))).flat(),
+      sheet("lid-red", [[-3.2, -4.4], [3.2, -4.4], [3.2, 4.4], [-1.4, 4.4], [-3.2, 2.6]], back(2.3, 41), { weight: 0.5 }),
+      sheet("hole", roundRect(3, 4.6, 0.3, 1), back(2.8, 41), { weight: 0, lift: 0.12 }),
+      sheet("hole", [[-5.4, -9], [-2.6, -12], [5.4, -12], [5.4, 12], [-2.6, 12], [-5.4, 9]], back(-13, 41), { weight: 0.5 }),
+      sheet("plastic-char", roundRect(3.4, 17, 0.3, 1), back(-12, 41), { weight: 0, lift: 0.12 }),
+      sheet("plastic-black", [[-7.5, -2.4], [-4.8, -5.2], [7.5, -5.2], [7.5, 5.2], [-4.8, 5.2], [-7.5, 2.4]], back(-10.4, 17), { weight: 0.5 }),
+      ...[-3.4, 3.4].map((x) => sheet("steel", circle(1.2, 10, x), back(-10, 17), { weight: 0, lift: 0.12 })),
+    ],
+    prints: [{ id: "side", at: [w + 0.2, 130, 0], turn: [0, 90, 0], w: 110, h: 30 }],
   };
 }

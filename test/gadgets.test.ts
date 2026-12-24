@@ -16,7 +16,7 @@ import { GADGET_ROWS } from "../src/gadget-rows.ts";
 const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
 
 /** Listed without what the drawing also shows: a cord, an aerial, a lid or a stand standing open. The number is the side that differs: width, depth or height. */
-const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "family-computer-famicom": [1] };
+const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "family-computer-famicom": [1], "wii-rvl-001": [1, 2] };
 
 const volume = (g: THREE.BufferGeometry) => {
   const p = g.getAttribute("position");

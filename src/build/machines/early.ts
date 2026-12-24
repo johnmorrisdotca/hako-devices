@@ -110,12 +110,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
       front("key", 44, 72, 4, 64, { material: "plastic-char", out: 0.2 }),
     ],
   },
-  "wii-rvl-001": {
-    size: [157, 197, 60],
-    body: "plastic-white",
-    corner: 5,
-    marks: [front("slot", 0, 34, 124, 3), front("key", -68, 34, 6, 6, { round: true }), front("light", 70, 34, 3, 3, { round: true })],
-  },
   "playstation-2-fat": {
     size: [302.3, 182.9, 78.7],
     body: "matte-black",
