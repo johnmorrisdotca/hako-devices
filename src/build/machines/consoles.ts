@@ -76,19 +76,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("slot", 30, 28, 36, 8),
     ],
   },
-  // No page opened names this body's size. 190 by 180 by 70 mm is a stand-in, not a measurement. The cartridge slot, two buttons and two front ports follow the photograph. Places are not measured. The side ribs are not drawn.
-  "super-nintendo-entertainment-system-sns-001": {
-    size: [190, 180, 70],
-    body: "plastic-grey",
-    corner: 10,
-    marks: [
-      top("slot", 0, -20, 120, 16),
-      top("key", -50, 24, 18, 14, { round: true }),
-      top("key", -50, 6, 16, 12, { round: true }),
-      front("slot", -28, 22, 32, 10),
-      front("slot", 28, 22, 32, 10),
-    ],
-  },
   // Wikipedia gives 365 by 170 by 70 mm and names no axes. The mesh uses 365 across, 170 deep and 70 tall after the photograph: a long low box. The cartridge slot, the card slot and the rear vent follow the photographs. Places are not measured. There is no red in the palette.
   "master-system-original": {
     size: [365, 170, 70],

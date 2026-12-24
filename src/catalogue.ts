@@ -253,7 +253,7 @@ export const DEVICES: readonly Device[] = [
   whole("family-computer-famicom", "Family Computer (Famicom)", "classics", [150, 220, 60], []),
   whole("nintendo-entertainment-system-nes-001", "Nintendo Entertainment System (NES-001)", "classics", [255, 202, 85], []),
   whole("super-famicom", "Super Famicom", "classics", [200, 242, 72], []),
-  whole("super-nintendo-entertainment-system-sns-001", "Super Nintendo Entertainment System (SNS-001)", "classics", [190, 180, 70], []),
+  whole("super-nintendo-entertainment-system-sns-001", "Super Nintendo Entertainment System (SNS-001)", "classics", [200, 242, 72], []),
   whole("master-system-original", "Master System (original)", "classics", [365, 170, 70], []),
   whole("mega-drive-genesis-model-1", "Mega Drive / Genesis (model 1)", "classics", [280, 212, 70], []),
   whole("game-gear", "Game Gear", "classics", [210, 38, 113], []),

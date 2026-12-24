@@ -3,9 +3,11 @@ import type { DeskSpec } from "../desk.ts";
 import { COMMODORE_64 } from "./commodore-64.ts";
 import { GAME_BOY_DMG_01 } from "./game-boy-dmg-01.ts";
 import { NINTENDO_64 } from "./nintendo-64.ts";
+import { SUPER_NINTENDO_SNS_001 } from "./super-nintendo-entertainment-system-sns-001.ts";
 
 export const SHAPED: Readonly<Record<string, DeskSpec>> = {
   "commodore-64": COMMODORE_64,
   "game-boy-dmg-01": GAME_BOY_DMG_01,
   "nintendo-64": NINTENDO_64,
+  "super-nintendo-entertainment-system-sns-001": SUPER_NINTENDO_SNS_001,
 };
