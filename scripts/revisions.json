@@ -452,7 +452,7 @@
   "super-famicom": [{"revision":1,"version":"0.16.0","hash":"ae47eed9e49c8036"},{"revision":2,"version":"1.11.0","hash":"fa69f94bf75a200c"}],
   "super-famicom-cartridge": [{"revision":1,"version":"next","hash":"a72f0223ec630cf3"}],
   "super-famicom-controller": [{"revision":1,"version":"next","hash":"40eb7f6c4d339157"}],
-  "super-nintendo-entertainment-system-sns-001": [{"revision":1,"version":"0.16.0","hash":"de9cfd26ed319ec5"},{"revision":2,"version":"1.11.0","hash":"6e80438dfd342190"}],
+  "super-nintendo-entertainment-system-sns-001": [{"revision":1,"version":"0.16.0","hash":"de9cfd26ed319ec5"},{"revision":2,"version":"1.11.0","hash":"6e80438dfd342190"},{"revision":3,"version":"next","hash":"45252fd95f51039e"}],
   "thea1200": [{"revision":1,"version":"next","hash":"7befc66c525183b6"}],
   "thec64": [{"revision":1,"version":"next","hash":"2bbe66bca858e045"}],
   "ti-30": [{"revision":1,"version":"0.16.0","hash":"38ed520ca779db97"}],
