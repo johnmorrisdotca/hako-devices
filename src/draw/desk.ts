@@ -3,6 +3,7 @@ import { type DeskSpec, eachOfMark, facePoint, faceAxes, type Mark, type MarkKin
 import type { Material, Vec3 } from "../build/kit.ts";
 import { HOLE } from "./common.ts";
 import { type Drawing, type ShapeStyle, type SolidStyle } from "./drawing.ts";
+import { drawCaps } from "./keys.ts";
 import { homePicture } from "./pictures.ts";
 
 const LINE = "#8fa1b8";
@@ -132,9 +133,53 @@ function drawMark(d: Drawing, mark: Mark, layer: number) {
     d.lines(lines, { stroke: "#05080e", sw: Math.max(0.8, px * (mark.w / pitch)), dash: `0 ${Math.round(px * 10) / 10}` }, layer, n);
     return;
   }
+  if (mark.line) {
+    eachOfMark(mark, (x, y) => void d.flat(markPoints(mark, x, y, 0.1), n, { stroke: "#05080e", sw: 0.8 }, layer));
+    return;
+  }
   // too thin to carry a line of its own
   const style: ShapeStyle = Math.min(mark.w, mark.h) < 4 ? { fill: MARK_STYLE[mark.kind].fill } : MARK_STYLE[mark.kind];
   eachOfMark(mark, (x, y) => void d.flat(markPoints(mark, x, y, 0.1), n, style, layer));
+}
+
+/** A side outline that is a curve: the faces towards the viewer in runs of one fill, a line at each sharp bend and where the curve turns out of sight, and the two ends. */
+function drawCurvedSide(d: Drawing, piece: Extract<Piece, { is: "side" }>, look: SolidStyle, layer: number) {
+  const x = piece.x ?? 0;
+  const half = piece.w / 2;
+  const pts = piece.points;
+  const n = pts.length;
+  const point = (i: number, side: number): Vec3 => [x + side * half, pts[i % n][1], pts[i % n][0]];
+  let area = 0;
+  for (let i = 0; i < n; i++) area += pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1];
+  const turn = area > 0 ? 1 : -1;
+  const normalOf = (i: number): Vec3 => [0, -(pts[(i + 1) % n][0] - pts[i][0]) * turn, (pts[(i + 1) % n][1] - pts[i][1]) * turn];
+  const seen = pts.map((_, i) => {
+    const a = point(i, 0);
+    const b = point(i + 1, 0);
+    const normal = normalOf(i);
+    if (!d.facing([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], normal)) return null;
+    return Math.abs(normal[1]) > Math.abs(normal[2]) ? look.top : look.front;
+  });
+  for (let i = 0; i < n; i++) {
+    if (!seen[i] || seen[(i - 1 + n) % n] === seen[i]) continue;
+    let j = i;
+    while (seen[(j + 1) % n] === seen[i] && (j + 1) % n !== i) j++;
+    const run: number[] = [];
+    for (let k = i; k <= j + 1; k++) run.push(k);
+    d.shapes([[...run.map((k) => point(k, -1)), ...run.reverse().map((k) => point(k, 1))]], { fill: seen[i] ?? undefined }, layer);
+  }
+  const edges: [Vec3, Vec3][] = [];
+  for (let i = 0; i < n; i++) {
+    const before = (i - 1 + n) % n;
+    const a = normalOf(before);
+    const b = normalOf(i);
+    const bend = (a[1] * b[1] + a[2] * b[2]) / (Math.hypot(a[1], a[2]) * Math.hypot(b[1], b[2]));
+    const edge = !seen[before] !== !seen[i];
+    if (edge || (seen[i] && bend < 0.82)) edges.push([point(i, -1), point(i, 1)]);
+  }
+  d.lines(edges, { stroke: LINE, sw: 1.6 }, layer + 0.02);
+  d.flat(pts.map((_, i) => point(i, 1)), [1, 0, 0], { fill: look.side, stroke: LINE, sw: 1.6 }, layer + 0.05);
+  d.flat(pts.map((_, i) => point(i, -1)), [-1, 0, 0], { fill: look.side, stroke: LINE, sw: 1.6 }, layer + 0.05);
 }
 
 function drawPiece(d: Drawing, piece: Piece, layer: number) {
@@ -161,7 +206,9 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
     const normalUp: Vec3 = [0, front.z - back.z, -(front.y + front.h / 2 - back.y - back.h / 2)];
     d.flat([fa, fb, bb, ba], normalUp, { fill: look.top }, layer + 0.05);
     d.flat(ringPoints(front), [0, 0, 1], { fill: look.front, stroke: LINE, sw: piece.fine ? 0.7 : 1.2 }, layer + 0.1);
-  } else if (piece.is === "side") {
+  } else if (piece.is === "keys") drawCaps(d, piece.layout, piece.cap, layer);
+  else if (piece.is === "side" && piece.smooth) drawCurvedSide(d, piece, lookOf(piece.mat), layer);
+  else if (piece.is === "side") {
     const look = lookOf(piece.mat);
     const x = piece.x ?? 0;
     const half = piece.w / 2;
