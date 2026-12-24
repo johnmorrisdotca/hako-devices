@@ -116,6 +116,8 @@ export function ps4(): Gadget {
       solid("console-coal", block(-w, SLIT - 1, 0, LOW), place(), { weight: 1.2 }),
       solid("console-coal", block(SLIT + 1, w, 0, LOW), place(), { weight: 1.2 }),
       solid("hole", block(-147, 147, LOW, HIGH, 5), place(), { weight: 0.5, plain: true, only: "drawing" }),
+      // the gap is black to its edge, so its floor is too
+      solid("hole", block(-w + 1, w - 1, LOW, LOW + 0.2, 1), place(), { only: "mesh" }),
       // the disc slot and the two sockets deep in the gap
       sheet("plastic-char", roundRect(118, 1.6, 0.6, 1), facing.front(-60, 25.6, 115), { weight: 0.3 }),
       ...[27, 53].flatMap((x) => [
