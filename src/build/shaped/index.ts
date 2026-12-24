@@ -4,6 +4,7 @@ import { COMMODORE_64 } from "./commodore-64.ts";
 import { GAME_BOY_DMG_01 } from "./game-boy-dmg-01.ts";
 import { MEGA_DRIVE_MODEL_1 } from "./mega-drive-genesis-model-1.ts";
 import { NINTENDO_64 } from "./nintendo-64.ts";
+import { NINTENDO_64_CONTROLLER } from "./nintendo-64-controller.ts";
 import { PLAYSTATION_SCPH_1000 } from "./playstation-scph-1000.ts";
 import { SUPER_NINTENDO_SNS_001 } from "./super-nintendo-entertainment-system-sns-001.ts";
 
@@ -12,6 +13,7 @@ export const SHAPED: Readonly<Record<string, DeskSpec>> = {
   "game-boy-dmg-01": GAME_BOY_DMG_01,
   "mega-drive-genesis-model-1": MEGA_DRIVE_MODEL_1,
   "nintendo-64": NINTENDO_64,
+  "nintendo-64-controller": NINTENDO_64_CONTROLLER,
   "playstation-scph-1000": PLAYSTATION_SCPH_1000,
   "super-nintendo-entertainment-system-sns-001": SUPER_NINTENDO_SNS_001,
 };

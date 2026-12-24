@@ -1,0 +1,79 @@
+// The Nintendo 64's controller (NUS-005, 1996): 160 mm across, 152.6 mm from the cord to the tip of the middle grip and 66.7 mm tall lying on a desk (dimensions.com, Nintendo 64 Controller).
+// Its outline and the places of its keys were traced on a photograph from straight above (Wikimedia Commons, Nintendo-64-Controller-Gray-Flat, by Evan-Amos), in that photograph's pixels;
+// the underside follows a photograph of the back (N64-Controller-Gray-Back, by the same author), and the heights are judged by eye. No name, no word and no letter on any side.
+import * as THREE from "three";
+import { cordEnd, directionPad, roundButton, thumbStick } from "../controls.ts";
+import { type DeskSpec, onFace } from "../desk.ts";
+import { type Inside, reach, swell } from "../shell.ts";
+
+/** The photograph: its pixels to a millimetre, and the pixel that is the middle of the controller. */
+const PX = 11.68;
+const mm = ([px, py]: readonly [number, number]): [number, number] => [(px - 960) / PX, (py - 979.5) / PX];
+/** The right half of the outline, from the middle of the back edge round the right grip and down the middle grip to its tip. */
+const HALF: readonly (readonly [number, number])[] = [
+  [960, 79], [1100, 90], [1200, 109], [1270, 130], [1310, 148], [1325, 201], [1340, 216], [1392, 222], [1503, 242], [1599, 264], [1681, 301], [1703, 322],
+  [1747, 372], [1792, 431], [1821, 505], [1836, 601], [1838, 700], [1852, 800], [1867, 900], [1878, 1000], [1878, 1100], [1872, 1200], [1859, 1300], [1826, 1400],
+  [1795, 1450], [1750, 1478], [1700, 1482], [1655, 1462], [1625, 1425], [1611, 1400], [1585, 1300], [1563, 1200], [1541, 1100], [1515, 1010], [1495, 985], [1463, 975],
+  [1400, 976], [1330, 985], [1280, 1000], [1248, 1025], [1230, 1070], [1218, 1130], [1200, 1200], [1189, 1300], [1170, 1400], [1152, 1500], [1130, 1600], [1100, 1700],
+  [1056, 1800], [1015, 1855], [960, 1880],
+];
+const right = HALF.map(mm);
+const plan: [number, number][] = [...right, ...right.slice(1, -1).reverse().map(([x, z]): [number, number] => [-x, z])];
+
+/** The seam between the two shells, the flat face over it, and how the three grips fall away towards their tips. */
+const SEAM = 40;
+const FACE = SEAM + 13;
+const droop = (x: number, z: number): number => {
+  const side = Math.min(1, Math.max(0, (Math.abs(x) - 22) / 14));
+  const middle = 32 * Math.max(0, (z - 20) / 57) ** 2;
+  return middle + (20 * Math.max(0, (z + 2) / 45) ** 2 - middle) * side;
+};
+/** The grips grow slimmer as they fall. */
+const slim = (x: number, z: number): number => 1 - 0.3 * Math.min(1, droop(x, z) / 20);
+/** The middle block rises in a step at its two sides between the shoulder keys, and fades out towards the start key. */
+const STEP = 3;
+const block = (z: number): number => 30 - 0.07 * (z + 71);
+const step = (x: number, z: number): number => STEP * Math.min(1, Math.max(0, (block(z) - Math.abs(x)) / 1.5)) * Math.min(1, Math.max(0, (-36 - z) / 26));
+const over: Inside = (x, z, d) => SEAM - droop(x, z) + (13 * slim(x, z) + step(x, z)) * swell(d, 14);
+const under: Inside = (x, z, d) => SEAM - droop(x, z) - 14 * slim(x, z) * swell(d, 14);
+
+const face = onFace("top", FACE);
+const flip = new THREE.Matrix4().makeRotationZ(Math.PI);
+/** A mark on the underside at (x, z), which is curved: it lies at the height the body has there. */
+const beneath = (x: number, z: number) => onFace("top", -under(x, z, reach(plan, x, z)), flip);
+/** A shoulder key: a dark bar along the back edge of a wing. */
+const shoulder = (side: number): [number, number][] =>
+  ([[1340, 198], [1392, 204], [1503, 224], [1599, 246], [1681, 283], [1710, 310], [1710, 350], [1660, 330], [1560, 292], [1450, 268], [1340, 256]] as const).map(mm).map(([x, z]) => [side * x, z]);
+
+export const NINTENDO_64_CONTROLLER: DeskSpec = {
+  pieces: [
+    // under the body: the open bay for a memory pack, its back wall cut away, the trigger behind the middle grip, and the two shoulder keys
+    { is: "plate", mat: "plastic-dove-grey", plan: [[-25, -71], [-8, -71], [-8, -68], [-22, -68], [-22, -26], [22, -26], [22, -68], [8, -68], [8, -71], [25, -71], [25, -23], [-25, -23]], y0: 0.3, y1: SEAM - 10, edge: 1, fine: true },
+    { is: "block", mat: "rubber-grey", x: 0, z: 14, w: 15, d: 20, r: 2, edge: 1.5, y0: 19, y1: 30, fine: true },
+    { is: "plate", mat: "rubber-grey", plan: shoulder(1), y0: SEAM - 7, y1: SEAM + 5, edge: 2.5, fine: true },
+    { is: "plate", mat: "rubber-grey", plan: shoulder(-1), y0: SEAM - 7, y1: SEAM + 5, edge: 2.5, fine: true },
+    // the body
+    { is: "pad", mat: "plastic-dove-grey", plan, top: over, bottom: under, inset: 9, cell: 3, seam: "grey-shade" },
+    // underneath: the floor of the bay with its row of contacts, and the six wells for the screws
+    beneath(0, -47).mark("dark", 0, -47, 44, 42, { mat: "grey-shade" }),
+    beneath(0, -47).mark("metal", 0, -30, 26, 3, { over: 1 }),
+    ...([[62, 30], [-62, 30], [57, 4], [-57, 4], [0, 62], [0, 34]] as const).map(([x, z]) => beneath(x, z).round("slot", -x, z, 4.6)),
+    // the edges of the middle block's step
+    ...[-1, 1].map((side) => onFace("top", FACE + STEP).mark("dark", side * 29.1, -50.5, 0.6, 13, { mat: "grey-shade" })),
+    // on the left wing the direction pad, and the rim of its shallow dish
+    face.round("dark", -48.4, -31, 32, { line: 0.5, mat: "grey-shade" }),
+    ...directionPad("rubber-grey", -48.4, -31, FACE, { span: 26, wide: 8.6, rise: 4 }),
+    // in the middle the start key, and the stick in its eight-sided gate
+    roundButton("button-red", 0, -26, FACE, 6),
+    face.round("dark", 0, 4, 35, { mat: "rubber-grey" }),
+    { is: "turned", mat: "matt-black", x: 0, z: 4, points: [[0, FACE], [12.5, FACE], [11, FACE + 3], [7, FACE + 4], [0, FACE + 4]], seg: 8, sides: 8, fine: true },
+    ...thumbStick(0, 4, FACE + 2, { cap: 8, stem: 4.2, rise: 12, capMat: "plastic-light-grey", stemMat: "rubber-grey" }),
+    // on the right wing the two large keys, and the four small yellow ones in their ring
+    roundButton("button-green", 30.6, -27, FACE, 6),
+    roundButton("button-blue", 41.7, -15.9, FACE, 6),
+    face.round("dark", 53.5, -36.2, 21, { line: 0.6, mat: "grey-shade" }),
+    ...([[53.3, -45.2], [44.2, -36.3], [62.8, -35.8], [53.6, -27.3]] as const).map(([x, z]) => roundButton("button-yellow", x, z, FACE, 4.6)),
+    // the cord, out of the back of the bay
+    ...cordEnd([0, 34, -72], [18, 30, -128]),
+  ],
+};

@@ -276,6 +276,7 @@ export const DEVICES: readonly Device[] = [
   whole("sony-wm-2", "Sony Walkman WM-2", "classics", [80, 30, 109], ports({ audio: 2 })),
 
   whole("nintendo-64", "Nintendo 64", "classics", [260, 190, 73], ports({ power: 1 })),
+  whole("nintendo-64-controller", "Nintendo 64 controller", "classics", [160, 152.6, 66.7], []),
   whole("game-boy-advance-agb-001", "Game Boy Advance (AGB-001)", "classics", [144.5, 24.5, 82], ports({ audio: 1 })),
   whole("nintendo-ds-ntr-001", "Nintendo DS (NTR-001)", "classics", [148.7, 28.9, 84.7], ports({ audio: 1 })),
   whole("nintendo-switch", "Nintendo Switch", "classics", [238, 14, 102], ports({ "usb-c": 1, audio: 1 })),

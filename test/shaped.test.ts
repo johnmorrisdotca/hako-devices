@@ -5,13 +5,16 @@ import { buildDevice } from "../src/build/index.ts";
 import { SHAPED } from "../src/build/shaped/index.ts";
 import { deviceByKey } from "../src/index.ts";
 
+/** The end of a controller's cord reaches out behind its body: this much of the mesh's depth is not part of the listed size. */
+const CORD: Readonly<Record<string, number>> = { "nintendo-64-controller": 54 };
+
 test("every shaped machine has a row, and its mesh is the size of the row", () => {
   for (const key of Object.keys(SHAPED)) {
     const row = deviceByKey(key);
     assert.ok(row?.size, key);
     const built = buildDevice(key);
     const listed = row.size;
-    for (const i of [0, 1, 2]) assert.ok(Math.abs(built.size[i] - listed[i]) <= Math.max(4, listed[i] * 0.03), `${key}: mesh ${built.size.join(" x ")}, listed ${listed.join(" x ")}`);
+    for (const i of [0, 1, 2]) assert.ok(Math.abs(built.size[i] - (i === 1 ? (CORD[key] ?? 0) : 0) - listed[i]) <= Math.max(4, listed[i] * 0.03), `${key}: mesh ${built.size.join(" x ")}, listed ${listed.join(" x ")}`);
   }
 });
 
