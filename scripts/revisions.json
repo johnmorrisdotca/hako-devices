@@ -438,7 +438,7 @@
   "unknown": [{"revision":1,"version":"0.1.0","hash":"d75bda7fbf96eb45"}],
   "visor-deluxe": [{"revision":1,"version":"0.20.1","hash":"3bd7e635e3288aeb"}],
   "wii-rvl-001": [{"revision":1,"version":"0.1.0","hash":"3e8d5bae3e41d575"}],
-  "xbox-one": [{"revision":1,"version":"0.16.0","hash":"65d885efeb9bd1ed"}],
+  "xbox-one": [{"revision":1,"version":"0.16.0","hash":"65d885efeb9bd1ed"},{"revision":2,"version":"next","hash":"c60ec59613ba6b45"}],
   "xbox-series-s": [{"revision":1,"version":"0.16.0","hash":"980bd1249fbc4886"}],
   "xbox-series-x": [{"revision":1,"version":"0.1.0","hash":"985afbe4d39006aa"}],
   "zx-spectrum-16k-48k": [{"revision":1,"version":"0.1.0","hash":"723e44756aa97804"}]
