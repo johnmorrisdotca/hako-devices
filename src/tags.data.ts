@@ -4913,6 +4913,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "commodore-vic-20": "8-bit",
   "commodore-64": "8-bit",
   "commodore-64-ultimate": "8-bit",
+  "commodore-128": "8-bit",
   "commodore-64c": "8-bit",
   "commodore-64c-ultimate": "8-bit",
   "amiga-500": "Amiga",

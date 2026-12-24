@@ -44,6 +44,7 @@
   "client-ipad": [{"revision":1,"version":"0.1.0","hash":"5b9fdf3a6613c70b"}],
   "client-iphone": [{"revision":1,"version":"0.1.0","hash":"829a23c96b8bfa9a"}],
   "cm4-io": [{"revision":1,"version":"0.1.0","hash":"f9b3c647eab7fc46"}],
+  "commodore-128": [{"revision":1,"version":"next","hash":"eed0d3a136ae091c"}],
   "commodore-64": [{"revision":1,"version":"1.11.0","hash":"30ee33143ab0a733"},{"revision":2,"version":"next","hash":"ca9523401f602408"}],
   "commodore-64-ultimate": [{"revision":1,"version":"next","hash":"23fec1d86684e6a9"}],
   "commodore-64c": [{"revision":1,"version":"next","hash":"7af7198bd67c9446"}],
