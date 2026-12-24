@@ -25,23 +25,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       top("key", 110, -55, 8, 16, { cols: 2, rows: 1, gap: 16 }),
     ],
   },
-  // One collector names 11.75 in wide, 9 in deep and 3.5 in tall. The list stays blank. The mesh uses 298 by 229 by 89 mm as that stand-in. The coloured stripe is not drawn. Places are not measured.
-  "atari-7800": {
-    size: [298, 229, 89],
-    body: "plastic-char",
-    corner: 6,
-    marks: [
-      top("slot", 20, -30, 100, 20),
-      top("dark", 0, -90, 200, 12),
-      top("key", -80, 80, 16, 8, { cols: 2, rows: 1, gap: 12 }),
-      top("key", 70, 80, 18, 8, { cols: 2, rows: 1, gap: 10 }),
-      front("slot", -40, 24, 22, 10),
-      front("slot", 40, 24, 22, 10),
-      back("dark", 0, 48, 220, 14),
-      back("slot", -30, 22, 16, 10),
-      back("slot", 40, 22, 10, 10),
-    ],
-  },
   // The Lynx page gives 273 by 108 by 38 mm and names no axes. The mesh uses 273 mm across, 38 mm thick and 108 mm tall: the photograph is a wide flat handheld, and 38 is the only figure thin enough. The screen figures are used the same way. Places are not measured.
   "atari-lynx": {
     size: [273, 38, 108],

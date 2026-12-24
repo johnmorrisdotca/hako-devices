@@ -24,4 +24,12 @@ export const PLAY_MATERIALS = {
   "atari-smooth": { color: "#121212", metal: 0, rough: 0.85 },
   "atari-grain": { color: "#0f0f10", metal: 0, rough: 0.9 },
   "atari-smoke": { color: "#4a2f05", metal: 0, rough: 0.3 },
+  "rainbow-yellow": { color: "#c9930f", metal: 0, rough: 0.5 },
+  "rainbow-orange": { color: "#cf5a10", metal: 0, rough: 0.5 },
+  "rainbow-red": { color: "#c03312", metal: 0, rough: 0.5 },
+  "rainbow-plum": { color: "#7d2a50", metal: 0, rough: 0.5 },
+  "rainbow-violet": { color: "#4a2c86", metal: 0, rough: 0.5 },
+  "rainbow-blue": { color: "#27428f", metal: 0, rough: 0.5 },
+  "rainbow-teal": { color: "#1f6b84", metal: 0, rough: 0.5 },
+  "rainbow-green": { color: "#2f8a58", metal: 0, rough: 0.5 },
 } as const satisfies Record<string, MaterialSpec>;

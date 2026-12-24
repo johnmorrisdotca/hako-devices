@@ -32,6 +32,10 @@ export const GADGET_PLACES: Readonly<Record<string, Readonly<Record<string, (typ
     "controller-3": { at: [24, 32.6, 174], into: [0, 0, -1], up: [0, 1, 0] },
     "controller-4": { at: [75.2, 32.6, 174], into: [0, 0, -1], up: [0, 1, 0] },
   },
+  "atari-7800": {
+    "controller-1": { at: [-45, 20, 93], into: [0, 0, -1], up: [0, 1, 0] },
+    "controller-2": { at: [45, 20, 93], into: [0, 0, -1], up: [0, 1, 0] },
+  },
 };
 
 /** The lids and doors that open: the group of solids that moves (its name), a point on the hinge, the hinge's direction and how far it turns, in degrees. */

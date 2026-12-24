@@ -2,7 +2,7 @@
 import type { Gadget } from "../solid.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
-import { atari5200 } from "./consoles-atari.ts";
+import { atari5200, atari7800 } from "./consoles-atari.ts";
 import { famicom, nes } from "./consoles-early.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
 import { pcEngine, turboGrafx } from "./consoles-nec.ts";
@@ -42,6 +42,7 @@ export const GADGETS: Readonly<Record<string, () => Gadget>> = {
   "turbografx-16": turboGrafx,
   intellivision,
   "atari-5200-four-port": atari5200,
+  "atari-7800": atari7800,
   "nes-controller": nesController,
   "snes-controller": snesController,
   "super-famicom-controller": superFamicomController,

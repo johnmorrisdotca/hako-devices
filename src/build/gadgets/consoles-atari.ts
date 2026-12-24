@@ -1,7 +1,7 @@
 // The black Atari consoles of the eighties, their corners solved from photographs from four sides at once.
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
-import { across, circle, dots, facing, type Gadget, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type Solid, stud, surface } from "../solid.ts";
+import { across, atHeight, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type Solid, stud, surface } from "../solid.ts";
 import { letter } from "./controllers.ts";
 import { seam } from "./parts.ts";
 
@@ -143,4 +143,105 @@ export function atari5200(): Gadget {
     ...[[-62, -131], [62, -131], [-142, 131], [142, 131], [-104, -60], [104, -60]].map(([x, z]) => sheet("hole", circle(3.8, 18), under(x, z), { weight: 0, only: "mesh" })),
   ];
   return { pieces, prints: [{ id: "front", at: [-70, deck(29.6) + 0.8, 29.6], turn: [-90 + deg(0.166), 0, 0], w: 200, h: 50 }] };
+}
+
+const RAINBOW: readonly Material[] = ["rainbow-yellow", "rainbow-orange", "rainbow-red", "rainbow-plum", "rainbow-violet", "rainbow-blue", "rainbow-teal", "rainbow-green"];
+
+/**
+ * The slab of 1986, 298 mm across: rounded in front and behind, leaning back at fourteen degrees on a base with two legs. A silver band with a thin rainbow, four keys in a strip along the front, a row of
+ * slots round the back edge, and between the legs the panel with its sockets and two rails for winding the cords on.
+ */
+export function atari7800(): Gadget {
+  const top: Material = "atari-black";
+  const side: Material = "console-rib";
+  const LEAN = deg(0.246);
+  // the slab is built level: x across, its height, and how far back from the rainbow; then it leans
+  const slab = place(0, 0, 0, LEAN, 0, 0);
+  const onSlab = (x: number, back: number, high = 59.9) => slab.clone().multiply(facing.top(x, high, -back));
+  const roll: Point[] = [[96, 59.9], [103.6, 58.7], [110, 55.6], [114.8, 50.8], [117.4, 44.6], [116.4, 38.4], [112.4, 33], [105, 29.8]];
+  const nose: Point[] = [[-84, 29.8], [-92, 32.4], [-97, 38], [-98.7, 44.8], [-96.8, 51.4], [-91.6, 56.9], [-83.6, 59.7], [-78, 59.9]];
+  const flat = (points: readonly Point[]): Point[] => points.map(([back, high]) => [-back, high]);
+  const whole = flat([...nose, ...roll]);
+  const ends = (points: readonly Point[], s: number, from: number) => skin([across(points, s * from), across(points, s * 146.7), across(inset(points, 2.2), s * 149)], 40);
+  const WELL = [42.8, 73.4, 45] as const;
+  const shell: Piece[] = [
+    ...[1, -1].map((s) => solid(top, ends(whole, s, WELL[2]), slab, { weight: 0, only: "mesh" })),
+    solid(top, skin([across(flat([...nose, [WELL[0], 59.9], [WELL[0], 29.8]]), -WELL[2]), across(flat([...nose, [WELL[0], 59.9], [WELL[0], 29.8]]), WELL[2])], 40), slab, { weight: 0, only: "mesh" }),
+    solid(top, skin([across(flat([[WELL[1], 29.8], [WELL[1], 59.9], ...roll]), -WELL[2]), across(flat([[WELL[1], 29.8], [WELL[1], 59.9], ...roll]), WELL[2])], 40), slab, { weight: 0, only: "mesh" }),
+    solid(top, skin([across(inset(whole, 2.2), -149), across(whole, -146.7), across(whole, 146.7), across(inset(whole, 2.2), 149)], 40), slab, { weight: 1.4, crease: 34, only: "drawing" }),
+    // the line where the two halves meet
+    solid("hole", skin([44.3, 45].map((y) => atHeight([[-146.7, -98.85], [146.7, -98.85], [149.12, -96.4], [149.12, 115], [146.7, 117.55], [-146.7, 117.55], [-149.12, 115], [-149.12, -96.4]], y)), 24), slab, { weight: 0, only: "mesh" }),
+  ];
+  const well = (by: number, high: number): Vec3[] => [[-WELL[2] + by, high, -WELL[0] - by / 3], [WELL[2] - by, high, -WELL[0] - by / 3], [WELL[2] - by, high, -WELL[1] + by / 3], [-WELL[2] + by, high, -WELL[1] + by / 3], [-WELL[2] + by, high, -WELL[0] - by / 3]];
+
+  // the slots run over the back edge
+  const slot = (x: number, points: readonly Point[]) => surface(points.map(([back, high]): Vec3[] => [[x - 1.7, high, -back], [x + 1.7, high, -back]]), 60);
+  const slots = (points: readonly Point[]) => mergeGeometries(Array.from({ length: 35 }, (_, i) => slot((i - 17) * 6.5, points)));
+  const over: Point[] = [[93.4, 60.05], ...roll.slice(0, 5).map(([back, high], i): Point => [back + 0.05 + i * 0.05, high + 0.2 - i * 0.03])];
+
+  // the base under it: a block in front, two ribs that end in legs, and the panel between them
+  const under = (z: number) => (29.6 - 0.2386 * z) / 0.9711 + 1.5;
+  const legAt = (y: number, z0 = -68.7) => z0 - y / 1.8125;
+  const prism = (x: number, profile: readonly Point[], weight: number) => solid(side, skin([across(profile, -x), across(profile, x)], 24), place(), { weight, crease: 24 });
+  const rib = (s: 1 | -1) => {
+    const profile: Point[] = [[49.5, 0], [-68.7, 0], [legAt(55.6), 55.6], [49.5, under(49.5)]];
+    return solid(side, skin([profile.map(([z, y]): Vec3 => [s * (94 + y * 0.09), y, z]), profile.map(([z, y]): Vec3 => [s * (114.8 + y * 0.115), y, z])], 24), place(), { weight: 1, crease: 24 });
+  };
+  const behind = (x: number, y: number, z0 = -60.7) => place(x, y, legAt(y, z0), 0, 180, 0).multiply(place(0, 0, 0, deg(1 / 1.8125), 0, 0));
+  const rail = (z: number): Piece[] => [
+    solid(side, skin([across([[z - 2, 2], [z - 2, 17], [z + 2, 17], [z + 2, 2]], -68), across([[z - 2, 2], [z - 2, 17], [z + 2, 17], [z + 2, 2]], 68)], 24), place(), { weight: 0.4 }),
+    pushed(side, roundRect(170, 14.4, 1, 1), 3.4, 0.5, facing.bottom(0, 3.4, z), { weight: 0.6 }, 1),
+  ];
+  const vents = (x: number): Solid => many("hole", Array.from({ length: 8 }, (_, i) => roundRect(2.4, 12.4, 0.2, 1).map(([u, v]): Point => [u + (i - 3.5) * 5.3, v])), behind(x, 38), { weight: 0, lift: 0.12 });
+  const key = (name: string, word: string, x: number, w: number): Piece[] => {
+    const press = { names: [name], travel: 0.8 };
+    return [
+      pushed("atari-smooth", roundRect(w, 5.4, 0.3, 1), 1.1, 0.3, onSlab(x, -74.9), { weight: 0.5, press }, 1),
+      letter("console-white", word, 2.7, 0.45, onSlab(x, -74.9, 61.05), { step: 3, only: "mesh", press }),
+    ];
+  };
+  const band = (points: readonly Point[], x: number, drop: number) => across(points.map(([back, high]): Point => [-back, high - drop]), x);
+  const silver: Point[] = [[-16.4, 58.4], [-16.4, 60.2], [35.1, 60.2], [35.1, 58.4]];
+  const pieces: Piece[] = [
+    prism(97, [[49.5, 3], [-72, 20], [legAt(21.8), 21.8], [legAt(31), 31], [legAt(31, -60.7), 31], [legAt(56, -60.7), 56], [49.5, under(49.5)]], 0.8),
+    ...rail(-59.8), ...rail(-25.6),
+    rib(-1), rib(1),
+    prism(115, [[93, 0], [49.4, 0], [49.4, under(49.4)], [93, under(93)]], 1),
+    // the panel between the legs: power, two groups of slots, the channel switch and the aerial socket
+    sheet("console-coal", [[-98.6, -6.4], [98.6, -6.4], [100, 20], [-100, 20]], behind(0, 37), { weight: 0, lift: 0.06, only: "mesh" }),
+    sheet("hole", roundRect(14.6, 12, 0.5, 1), behind(78, 37), { weight: 0.4 }),
+    vents(22.4), vents(-23.8),
+    sheet("hole", roundRect(10.6, 12, 0.5, 1), behind(-57, 38), { weight: 0.4 }),
+    pushed("plug-grey", roundRect(4, 4, 0.3, 1), 1, 0.2, behind(-57, 40), { weight: 0, only: "mesh" }, 1),
+    sheet("hole", circle(6.4, 20), behind(-82, 38), { weight: 0.4 }),
+    stud("console-stone", 4.4, 5, 0.6, behind(-82, 38), { weight: 0.3 }, 18),
+    sheet("hole", circle(1.7, 12), behind(-82, 38).multiply(place(0, 0, 5)), { weight: 0, only: "mesh" }),
+    // the two sockets for controllers and the two small switches, up in the gap behind the front edge
+    ...[-44, 44].map((x) => sheet("hole", [[-12, -3.4], [12, -3.4], [10.6, 4.4], [-10.6, 4.4]], facing.front(x, 7.2, 93), { weight: 0.4 })),
+    ...[-17.5, 17.5].map((x) => sheet("hole", roundRect(9.6, 5, 0.4, 1), facing.front(x, 7.8, 93), { weight: 0, only: "mesh" })),
+    sheet("hole", [[-114, -93.8], [114, -93.8], [114, -88], [-114, -88]].map(([x, back]): Point => [x, back + 90.9]), slab.clone().multiply(facing.bottom(0, 31.4, 90.9)), { weight: 0, lift: 0.8, only: "mesh" }),
+    sheet("hole", roundRect(20, 10, 0.6, 1), facing.left(-117.2, 21, -8), { weight: 0, lift: 0.7, only: "mesh" }),
+    ...shell,
+    // the way in for the cartridge
+    sheet("hole", roundRect(90, 30.6, 3, 3), onSlab(0, 58.1), { weight: 0.7, only: "drawing" }),
+    solid("hole", surface([well(0, 59.95), well(7, 34)].map((row) => [...row].reverse())), slab, { weight: 0, only: "mesh" }),
+    seam([...roundRect(91, 31.6, 1, 1), [45.5, -14.8]], 0.9, onSlab(0, 58.1), { mat: "console-grey", weight: 0, only: "mesh" }),
+    sheet("hole", roundRect(76, 26, 1, 1), onSlab(0, 58.1, 34), { weight: 0, only: "mesh" }),
+    solid("hole", slots(over), slab, { weight: 0, only: "mesh" }),
+    solid("hole", slots([over[1], over[3], over[5]]), slab, { weight: 0, only: "drawing" }),
+    // the silver band and the rainbow on it
+    solid("brushed-silver", skin([band(silver, -149.2, 2.3), band(silver, -146.7, 0), band(silver, 146.7, 0), band(silver, 149.2, 2.3)], 20), slab, { weight: 1 }),
+    ...RAINBOW.map((ink, i) => sheet(ink, [[i * 36.7, -0.65], [i * 36.7 + 36.9, -0.65], [i * 36.7 + 36.9, 0.65], [i * 36.7, 0.65]].map(([x, y]): Point => [x - 146.9, y]), onSlab(0, -0.9, 60.2), { weight: 0 })),
+    // the strip of keys along the front
+    sheet("hole", roundRect(293, 6.6, 0.2, 1), onSlab(0, -74.9), { weight: 0.5, lift: 0.1 }),
+    sheet("atari-smooth", roundRect(292.6, 5.2, 0.2, 1), onSlab(0, -75.1), { weight: 0, lift: 0.3, only: "mesh" }),
+    ...key("power", "POWER", -101.8, 20.4), ...key("pause", "PAUSE", -67.3, 22),
+    ...key("select", "SELECT", 66.8, 20.6), ...key("reset", "RESET", 101, 20.4),
+    sheet("hole", circle(1.7, 16), onSlab(-84.2, -74.9), { weight: 0.3, lift: 0.4 }),
+    // underneath: four feet, the screws and the slots beside the label's place
+    ...[[105, 44], [-105, 44], [105, -58.6], [-105, -58.6]].map(([x, z]) => stud("rubber", 6.4, 1.6, 0.4, facing.bottom(x, 0, z), { weight: 0.2, only: "mesh" }, 18)),
+    sheet("hole", circle(5, 18), facing.bottom(1, 0, 79), { weight: 0, only: "mesh" }),
+    ...[1, -1].map((s) => sheet("hole", circle(4, 18), slab.clone().multiply(facing.bottom(s * 133, 29.7, 74)), { weight: 0, lift: 0.2, only: "mesh" })),
+  ];
+  return { pieces: moveAll(place(0, 1.6, 0), pieces), prints: [{ id: "front", at: [0, 1.6 + 60.1 * 0.971 - 45 * 0.2386, 60.1 * 0.2386 + 45 * 0.971], turn: [-90 + LEAN, 0, 0], w: 220, h: 44 }] };
 }
