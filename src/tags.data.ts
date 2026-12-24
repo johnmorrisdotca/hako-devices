@@ -4910,6 +4910,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "playstation-vita-pch-1000": "Vita",
   "commodore-64": "8-bit",
   "commodore-64-ultimate": "8-bit",
+  "commodore-64c": "8-bit",
   "amiga-500": "Amiga",
   "nextcube": "NeXT",
   "nextstation": "NeXT",
