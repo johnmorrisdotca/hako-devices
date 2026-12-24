@@ -132,7 +132,7 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     if (moved) stage.wake();
     return moved;
   };
-  // a press that does not turn the device: down and up at one spot, on a part that moves and is not hidden behind another
+  // a press that does not turn the device: down and up at one spot, on a part that moves and is not hidden behind another. The end of a press is heard on the window, because a page's own controls may take the pointer from the canvas
   let down: { x: number; y: number } | null = null;
   let held: string | null = null;
   const under = (event: PointerEvent): Intersection | undefined => {
@@ -170,8 +170,8 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     }
   };
   stage.canvas.addEventListener("pointerdown", onDown, true);
-  stage.canvas.addEventListener("pointerup", onUp);
-  stage.canvas.addEventListener("pointercancel", lift);
+  window.addEventListener("pointerup", onUp, true);
+  window.addEventListener("pointercancel", lift, true);
   return {
     has: (name) => keys.some((key) => key.names.includes(name)),
     set(state, atOnce = false) {
@@ -194,8 +194,8 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     dispose() {
       stage.step = null;
       stage.canvas.removeEventListener("pointerdown", onDown, true);
-      stage.canvas.removeEventListener("pointerup", onUp);
-      stage.canvas.removeEventListener("pointercancel", lift);
+      window.removeEventListener("pointerup", onUp, true);
+      window.removeEventListener("pointercancel", lift, true);
     },
   };
 }
