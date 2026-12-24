@@ -55,13 +55,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
     corner: 4,
     marks: [front("dark", 0, 28, 130, 10), top("slot", 0, -40, 90, 28)],
   },
-  // Nintendo of Europe lists 255 by 85 by 202 mm and names no axes. The mesh uses 255 across, 202 deep and 85 tall: the photograph is a low box, and 85 is the only figure short enough to be its height. The black band and the rear sockets follow the photograph. Places are not measured.
-  "nintendo-entertainment-system-nes-001": {
-    size: [255, 202, 85],
-    body: "plastic-grey",
-    corner: 4,
-    marks: [top("panel", -80, 0, 36, 150), top("dark", -40, 0, 28, 120), back("slot", -40, 22, 8, 8), back("slot", 0, 22, 8, 8), back("slot", 40, 22, 8, 8)],
-  },
   // Nintendo of Europe lists 200 by 72 by 242 mm and names no axes. The mesh uses 200 across, 242 deep and 72 tall after the photograph. A quoted 74 mm height was not used. The cartridge slot, three switches and the front ports follow the photograph. Places are not measured.
   "super-famicom": {
     size: [200, 242, 72],

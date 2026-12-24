@@ -112,6 +112,9 @@ export const MATERIALS = {
   "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
   /** The warm beige of their first cases. */
   "case-beige": { color: "#a6966b", metal: 0, rough: 0.62 },
+  /** The two greys of the first home consoles, and the warmer white of their neighbours. */
+  "console-pale": { color: "#8f8d86", metal: 0, rough: 0.62 },
+  "console-grey": { color: "#4f4a49", metal: 0, rough: 0.62 },
   "rubber-grey": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 

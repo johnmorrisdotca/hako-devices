@@ -8,8 +8,12 @@ import { atHeight, circle, inset, type Point, pushed, roundRect, skin, solid, su
 import { Box } from "../src/build/kit.ts";
 import { Drawing } from "../src/draw/drawing.ts";
 import { gadgetDrawing } from "../src/draw/solid.ts";
+import { DEVICES } from "../src/index.ts";
 import { gadgetMesh, place } from "../src/build/solid.ts";
 import { GADGET_ROWS } from "../src/gadget-rows.ts";
+
+/** The size each machine is listed with. */
+const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
 
 /** Listed without what the drawing also shows: a cord, an aerial, a lid or a stand standing open. The number is the side that differs: width, depth or height. */
 const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1] };
@@ -23,16 +27,18 @@ const volume = (g: THREE.BufferGeometry) => {
 };
 
 test("every row of the machines made of solids has a description, and every description a row", () => {
-  assert.deepEqual(new Set(GADGET_ROWS.map(([key]) => key)), new Set(Object.keys(GADGETS)));
+  for (const [key] of GADGET_ROWS) assert.ok(GADGETS[key], key);
+  for (const key of Object.keys(GADGETS)) assert.ok(listed.has(key), key);
 });
 
 test("a mesh made of solids is the size of its row", () => {
-  for (const [key, , , size] of GADGET_ROWS) {
+  for (const key of Object.keys(GADGETS)) {
+    const size = listed.get(key);
     if (!size) continue;
     const built = buildDevice(key);
-    size.forEach((listed, side) => {
-      if (LONGER[key]?.includes(side)) assert.ok(built.size[side] > listed, `${key} side ${side}`);
-      else assert.ok(Math.abs(built.size[side] - listed) <= Math.max(1.6, listed * 0.06), `${key} side ${side}: mesh ${built.size[side]}, listed ${listed}`);
+    size.forEach((of, side) => {
+      if (LONGER[key]?.includes(side)) assert.ok(built.size[side] > of, `${key} side ${side}`);
+      else assert.ok(Math.abs(built.size[side] - of) <= Math.max(1.6, of * 0.06), `${key} side ${side}: mesh ${built.size[side]}, listed ${of}`);
     });
   }
 });
