@@ -10,6 +10,7 @@ const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
   "Compute module": ["compute-module"],
   Computer: ["computer"],
   Desktop: ["desktop"],
+  Disc: ["disc"],
   Display: ["display"],
   "E-reader": ["e-reader"],
   Earbuds: ["wearable"],

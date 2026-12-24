@@ -101,7 +101,7 @@ A part that opens on the real device opens here, with its inside drawn. `open` s
 
 | Device | Opens | Its inside | Places under it |
 | --- | --- | --- | --- |
-| `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, for now a plain silver disc with its hole and clear ring |
+| `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, its printed side up: `sticker` says what is printed on it |
 | `family-computer-famicom` | `door`: the red band folds right over about its back edge and lies in front of the vents (180 degrees) | the well with its long connector | `cartridge`, which holds the door open |
 | `nintendo-entertainment-system-nes-001` | `door`: the flap turns up about its top back edge, by about 100 degrees | the bay and the mouth of the tray | `cartridge` |
 | `super-famicom` | `door`: the strip over the slot goes down into it about its back edge, by about 82 degrees | the well with its connector | `cartridge`, which holds the door open |

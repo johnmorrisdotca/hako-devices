@@ -16,9 +16,9 @@ import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
+import { DISCS } from "./discs.ts";
 import { gameGear } from "./handhelds-wide.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
-import { plainDisc } from "./media.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { chromecast } from "./streaming.ts";
@@ -66,9 +66,9 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "game-gear-cartridge": gameGearCartridge,
   "atari-2600-cartridge": atari2600Cartridge,
   "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
+  ...DISCS,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {
-  "compact-disc": plainDisc,
 };

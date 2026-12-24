@@ -34,7 +34,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -201,7 +201,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "game-boy-advance-cartridge": { at: [0, 28.4, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
-  "compact-disc": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "compact-disc": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
 };
 
 /** The places of a device, by name: none for most. */
