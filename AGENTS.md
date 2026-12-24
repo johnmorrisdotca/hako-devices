@@ -57,5 +57,12 @@ Line drawings and 3D views of devices, as a web component. `CONTRIBUTING.md` hol
 
 - **Tooling.** `pnpm lint` runs Biome with the shared kazoku-ui rules. `pnpm check` runs lint, strict TypeScript, the build, Vitest with V8 coverage, and the packed-package check. The floors in `vitest.config.ts` may only rise. `pnpm test:demo` runs the Playwright interaction tests, Linux Chromium screenshots and axe scans. `pnpm verify` also runs the docs' examples.
 - **A blank is fine, a wrong fact is worse.** A fact names the page it came from, and for CPU, cores and memory that page must be about the machine itself, never a series, a list or a family (`scripts/tag-rules.ts`, `test/tags.test.ts`).
-- **No logos, marks or printed names** on any mesh or drawing; drawn here from plain geometry and published sizes, never copied.
+- **No logos, marks or printed names** on any mesh or drawing; drawn here from plain geometry and published sizes, never copied. Allowed: the letters and words that say which button it is, and label art of our own on media, as a tribute, never a copied label, logo or named character.
+- **Devices work like the real ones**, by the rules in [docs/building-machines.md](docs/building-machines.md#parts-that-come-off-open-and-move). Read them before you draw:
+  - what comes off (controller, cartridge, disc, card, label) is a full object of its own, drawn on every side, that goes into a named place on its device and comes out again, docked controllers included;
+  - what opens (lid, tray, door, flap, shutter, clamshell) opens about its real hinge, with the inside drawn;
+  - what is pressed (key, mouse button, controller button, switch) goes down by its real travel.
+  - `sticker`, `open` and `pressed` are shared options, the same on every device. Never write a private version.
+- **List what goes with a device too:** its controllers, media, memory cards and parts, in every common size.
+- **Look before you say it is done.** Photographs above, ours below at the same angles, both line drawings. Two rounds of fixing at most, then it passes or goes on the list of devices that need a better photograph.
 - **Work in progress** is noted by the owner in the newest file of a `handoffs` folder outside this repo. Read it first when you have it.

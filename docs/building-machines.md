@@ -10,7 +10,8 @@ A reader who owned the machine would recognise it, from the front and from behin
 - **The right details in the right places.** Buttons on the right edge, ports on the right side, cameras in the right corner and the right number of lenses. Only what you can back up: a plain back is better than an invented one.
 - **The real differences between models.** Two models get one drawing only when their bodies truly match, front and back.
 - **Every look working.** The 3D view, and the `thin` and `thick` drawings.
-- **No logos, marks or printed names**, ever. A strong shape is enough.
+- **No logos, marks or printed names**, ever. A strong shape is enough. [What may be drawn on a device](#what-may-be-drawn-on-a-device) says what is allowed: button letters, and label art of our own.
+- **It works like the real one.** What comes off comes off, what opens opens, and what is pressed goes down: see [Parts that come off, open and move](#parts-that-come-off-open-and-move).
 
 ## The one rule about facts
 
@@ -31,6 +32,53 @@ A reader who owned the machine would recognise it, from the front and from behin
 | Someone else's 3D model, icon or texture | Not in this package. Everything here is drawn by its own code |
 
 Be careful with other sites' files even for reference. "Creative Commons" comes in kinds with very different terms: read the licence, not just the badge. Check for a separate notice restricting the file, such as Sketchfab's NoAI tag. A repository with no licence means all rights reserved. Some uploads are copies of another person's work under a new name.
+
+## What may be drawn on a device
+
+- **Letters and simple shapes on keys and buttons** (A, B, X, Y, L, R, a triangle, a cross), and the plain words that name a button (SELECT, START, PLAY, EJECT, POWER). They say which button it is. Draw them as outlines in plain lettering of our own, never as text and never in the maker's lettering.
+- **Label art of our own** on cartridges, discs, tapes, cards and cases: a tribute to the kind of game, film or music and to its time, drawn here from scratch in flat shapes. Different art on each one.
+- **Not:** a maker's name or logo, the picture on a home button, a copy or tracing of a real label, box or title screen, or a named character. This package is free for anybody to use again, so what is in it has to be ours to give. When a tribute comes close to a real one, ask before you send it.
+
+## Parts that come off, open and move
+
+A device here works like the real one. These rules hold for every new device. The ones drawn before the rules are being brought up to them shape by shape: shut, with nothing pressed and nothing put in, stays the default, so a page that uses one today does not change.
+
+### What comes off is an object of its own
+
+Controllers, cartridges, cards, discs, tapes, memory cards, removable drives, battery doors and labels.
+
+- It has its own row, key, page, 3D view and both line drawings, and it is drawn on every side, the ones that are hidden when it is plugged in included: the contacts of a cartridge, the plug and the back of a controller.
+- The device it goes into has named places (`controller-1`, `cartridge`, `card`, `disc`, `memory-card-1`), each with a position and a direction. The object has the point that goes there. Both are data. Sizes are real, so it fits without scaling.
+- A device is shown empty unless the page asks for more. The empty slot, socket, bay or dock is drawn properly.
+- Controllers that dock in their console come out as well: the Famicom's, the Intellivision's, the Switch's Joy-Cons, the Atari 5200's.
+- A label is a part of its own that can be left out or taken off. The option is `sticker`: `art` (the default), `plain` (empty, ready for `print`) or `none`. What is under the label is drawn.
+
+### What opens, opens
+
+Disc lids and trays, the doors of CD, MiniDisc and cassette players, slot flaps, clamshells, battery and expansion doors, the shutter of a floppy disk, a disc case, a USB stick's cover.
+
+- The option is `open`, from 0 (shut, the default) to 1, about the real hinge or along the real rail, by the real angle or distance.
+- The inside is drawn: the spindle and its clamp, the lens on its rail, the well for the disc, the hubs of a cassette player. Nothing opens onto a blank wall.
+- An open lid shows what is in its place, and that can be taken out.
+
+### What is pressed, goes down
+
+Every key of a keyboard, the buttons and wheel of a mouse, the buttons, direction pad, sticks and triggers of a controller, and the switches of any device.
+
+- The option is `pressed`, a list of names (`shift`, `a`, `left`, `start`). The element sends an event with the name when one is pressed. Typing on the reader's own keyboard presses the keys of a keyboard on the page.
+- Each has its own name and its real travel as data, and the well under it is drawn, so no hole shows when it is down.
+- The keys of a keyboard share one shape and move as one set, never as a hundred objects.
+
+### For all three
+
+- **Shared code, written once.** The options are the same on every device. Until one is described in [The element](element.md), build the part, its hinge, place or travel as data and leave the option alone. Do not write a private version of it.
+- **Quiet for a reader who asks for less motion:** the part is simply in its new place.
+- **The line drawings follow the same options** as the 3D view.
+- **The limits stay:** 300 KB for a mesh, 14 KB for a drawing, the same bytes on every build.
+
+## Which things belong here
+
+Not only the machine. For every device ask what went with it, and list it too: its controllers and light guns, its cartridges, discs, tapes and cards, its memory cards. For computers: keyboards, mice, memory modules, storage drives in every size (each M.2 length is a row of its own), graphics cards, USB sticks and adapters. Things that share a body share one mesh, with the length, notches or colours as data.
 
 ## Shapes a box cannot make
 
@@ -58,11 +106,11 @@ A machine whose side view is a curve is a description in `src/build/shaped/`, on
 3. **Sort models into bodies.** Models that truly share a body share a mesh. Mark the others `Covered by the built mesh <key>` in their notes, with status `built`.
 4. **Write a body as data.** Keep what differs between models in a table of numbers, with a comment saying where they came from. `PRO_CAMERAS` in `src/build/tablets.ts` and the specs in `src/build/machines.ts` are the pattern. A new shape of code is the exception.
 5. **Add the device.** A `whole(...)` line in `src/catalogue.ts`, an entry in `src/build/assemble.ts`, and its wishlist row, with its `aliases`: the other names people call it by (a maker prefix swapped, a model number, a well-known nickname), lowercase kebab-case, none of them another machine's key or alias. [Aliases](machines.md#aliases) has the rules. An empty list is fine. Run `pnpm wishlist` (it refuses a bad alias), then `pnpm machines`: the [machine list as JSON](machines.md) is regenerated and published with every new machine, and `pnpm check` fails until you have run it.
-6. **Look at it beside the real thing.** Run `pnpm site`, then `PORT=<a free port> node scripts/dev.ts`, and show it with `<hako-device key="your-key" spin="off" flipped>` to see the back. Compare the front, the back and the sides with your pictures. Fix what is off, and do this for every body, not a sample.
+6. **Look at it beside the real thing.** Put the photographs in a row and your device under them at the same angles, then both line drawings. Compare the outline first, then part by part, then the colours: pale plastics come out nearly white in our light and need a darker number. Run `pnpm site`, then `PORT=<a free port> node scripts/dev.ts`, and show it with `<hako-device key="your-key" spin="off" flipped>` to see the back. Compare the front, the back and the sides with your pictures. Fix what is off, and do this for every body, not a sample.
 7. **Check it.** `pnpm verify` runs everything. A mesh stays under 300 KB. Commit `data/machines.json` with the machine: it fails the check if it is stale.
 8. **Send it.** One line per pull request, with a line in `CHANGELOG.md`, the sources, and pictures of what you built. Name anything you drew from thin evidence.
 
-Finish fewer machines properly rather than many roughly, and say what is left.
+Finish fewer machines properly rather than many roughly, and say what is left. After two rounds of fixing, a device that still looks wrong goes on a list with what would help (usually a photograph from one more side), and you take the next one.
 
 ## Mistakes already made here
 
@@ -93,7 +141,7 @@ Then build:
 ```text
 Build a product line in the hako-devices library. Read AGENTS.md, CONTRIBUTING.md, NOTICE.md and docs/building-machines.md first, and follow the last one's steps and rules exactly.
 Line: <the product line>. Research: <the file, if there is one; check at least 15 of its facts against their sources before trusting it>.
-Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model, or follow the device's outline on them, and record which in data/drawn-from.json: no photograph shipped, no logos, no third-party models. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
+Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model, or follow the device's outline on them, and record which in data/drawn-from.json: no photograph shipped, no logos, no third-party models. Follow "What may be drawn on a device" and "Parts that come off, open and move": list what goes with each device too, draw each on every side, and give lids, keys and buttons their hinge, place and travel as data. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
 ```
 
 ## Not sure where to start?
