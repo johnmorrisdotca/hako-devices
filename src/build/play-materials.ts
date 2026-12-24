@@ -16,6 +16,8 @@ export const PLAY_MATERIALS = {
   "pad-yellow": { color: "#dd9a00", metal: 0, rough: 0.35 },
   "button-lavender": { color: "#8379c4", metal: 0, rough: 0.35 },
   "button-violet": { color: "#38207a", metal: 0, rough: 0.35 },
+  "console-soot": { color: "#111112", metal: 0, rough: 0.88 },
+  "console-cinder": { color: "#1c1c1e", metal: 0, rough: 0.88 },
   "atari-black": { color: "#121111", metal: 0, rough: 0.9 },
   "atari-smooth": { color: "#0d0d0d", metal: 0, rough: 0.85 },
   "atari-grain": { color: "#0f0f10", metal: 0, rough: 0.9 },
