@@ -61,7 +61,11 @@ export function xboxOne(): Gadget {
   };
 }
 
-/** The tower of 2020: 151 mm square and 301 tall on a round foot. Its top is a hollow of 144 round holes with green deep inside, its front bare but for a round button and the disc slot low on the left. */
+/**
+ * The tower of 2020: 151 mm square and 301 tall on a round foot. Its top is a hollow of 144 round holes with green deep inside, its front bare but for a round button and the disc slot low on the left.
+ * The places on the front are followed on a photograph that is free to use (Wikimedia Commons, Xbox series X (50648118708), by Ian Hughes, CC BY 2.0), set straight for its slant. No photograph of the
+ * back is free to follow: what is there, how many and in which order is looked up on other photographs, and the places are worked out here from the size of the case.
+ */
 export function xboxTower(): Gadget {
   const [w, H, FOOT] = [75.5, 301, 5];
   const front = (x: number, y: number, out = 0) => facing.front(x, y, w + out);
@@ -73,7 +77,19 @@ export function xboxTower(): Gadget {
   const at = Array.from({ length: 12 }, (_, i) => (i - 5.5) * 11.55);
   const holes = (r: number, up: number, shift: number, keep: (x: number, z: number) => boolean) =>
     mergeGeometries(at.flatMap((z) => at.filter((x) => keep(x, z)).map((x) => disc(r, 16).rotateX(-Math.PI / 2).translate(x, hollow(x, z) + up, z + shift))));
-  const field = (x: number) => dots("hole", 3.6, grid(6, 11, 8.12, 8.02), back(x, 63), { seg: 14 });
+  // the back, lowest third: two fields of 6 by 11 round holes with a strip of 30 mm between them, a margin of 11 mm at each side
+  const [STRIP, HOLE] = [15, 8.25];
+  const field = (side: 1 | -1) => dots("hole", 3.5, grid(6, 11, HOLE, HOLE), back(side * (STRIP + 3 * HOLE), 19 + 5 * HOLE));
+  const upright = (at: ReturnType<typeof place>) => at.multiply(place(0, 0, 0, 0, 0, 90));
+  // the four sockets of the right column, one over the other from 100 mm down to 22 mm, with the same gap between each two
+  const column = ((lengths: readonly number[]) => {
+    const gap = (78 - lengths.reduce((sum, length) => sum + length, 0)) / (lengths.length - 1);
+    let from = 100;
+    return lengths.map((length) => {
+      from -= length + gap;
+      return from + gap + length / 2;
+    });
+  })([14.4, 14.4, 15.6, 19]);
   return {
     pieces: [
       turned("plastic-black", [[66, 0], [69.4, 0.8], [70, FOOT + 0.4]], place(), { weight: 1, only: "mesh" }, 48),
@@ -86,28 +102,27 @@ export function xboxTower(): Gadget {
       solid("pcb-green", holes(2.7, 0.2, 1.1, (x, z) => Math.hypot(x, z) < 46), place(), { only: "mesh" }),
       ...at.filter((z) => Math.abs(z) < 60).map((z) => dots("console-key", 3.3, [at.map((x): Point => [x * 0.93, 0])], facing.top(0, H + 0.2, z * 0.93), { only: "drawing" })),
       ...at.filter((z) => Math.abs(z) < 40).map((z) => dots("pcb-green", 2.4, [at.filter((x) => Math.hypot(x, z) < 46).map((x): Point => [x * 0.93, 0])], facing.top(0, H + 0.4, z * 0.93 + 1), { only: "drawing" })),
-      // the front
-      stud("plastic-grey", 5.6, 0.7, 0.4, front(-59.4, 280), { weight: 0.8 }),
-      sheet("led-white", circle(3.4, 24), front(-59.4, 280, 0.7), { weight: 0 }),
-      sheet("hole", circle(3.7, 22), front(-59, 160), { weight: 0.6 }),
-      stud("plastic-char", 3.1, 0.5, 0.2, front(-59, 160), { weight: 0 }),
-      sheet("hole", [[-2.9, -145], [2.9, -145], [2.9, -3], [2, -0.8], [0, 0], [-2, -0.8], [-2.9, -3]], front(-58.8, 150.4), { weight: 0.7 }),
-      sheet("hole", circle(3.7, 22), front(60.4, 40), { weight: 0.6 }),
-      stud("plastic-char", 3.1, 0.5, 0.2, front(60.4, 40), { weight: 0 }),
-      ...usbSocket(front(60.6, 21).multiply(place(0, 0, 0, 0, 0, 90))),
-      // the back: two fields of holes with the sockets between them, a green vent near the top
-      seam([[-74, FOOT + 1], [-74, H - 8], [74, H - 8], [74, FOOT + 1]], 0.6, back(0, 0)),
-      field(43.6),
-      field(-45),
-      ...usbSocket(back(7.4, 99.6).multiply(place(0, 0, 0, 0, 0, 90)), "usb-blue"),
-      ...usbSocket(back(7.4, 78.2).multiply(place(0, 0, 0, 0, 0, 90)), "usb-blue"),
-      ...netSocket(back(5, 55).multiply(place(0, 0, 0, 0, 0, 90))),
-      ...mainsSocket(back(7.2, 28.6).multiply(place(0, 0, 0, 0, 0, 90))),
-      ...hdmiSocket(back(-8.6, 28).multiply(place(0, 0, 0, 0, 0, 90))),
-      sheet("hole", roundRect(6, 31, 0.6, 1), back(-8.6, 63), { weight: 0.5 }),
-      sheet("hole", roundRect(39, 6, 3, 4), back(0, 277), { weight: 0.5 }),
-      ...[-15, -9, -3, 3, 9, 15].map((x) => sheet("pcb-green", roundRect(4.4, 4.4, 1.4, 2), back(x, 277), { weight: 0, lift: 0.12 })),
-      sheet("plastic-black", roundRect(20, 7, 3.4, 4), back(0, 13), { weight: 0.5 }),
+      // the front: the round button high on the left with its ring, the small round key and the disc slot under it, a small round key and a socket low on the right
+      stud("plastic-black", 7, 0.5, 0.3, front(-58.5, 279.5), { weight: 0.6 }),
+      sheet("led-white", circle(4.9, 32), front(-58.5, 279.5, 0.56), { weight: 0, holes: [circle(4.1, 32)] }),
+      stud("plastic-char", 3.4, 0.4, 0.2, front(-58.5, 156.2), { weight: 0.5 }),
+      sheet("plastic-char", roundRect(6, 139.5, 3, 4), front(-58, 76.75), { weight: 0.5, lift: 0.1 }),
+      sheet("hole", roundRect(2.6, 136, 1.3, 3), front(-58, 76.75), { weight: 0, lift: 0.16 }),
+      stud("plastic-char", 2.6, 0.4, 0.2, front(62, 41.3), { weight: 0.5 }),
+      ...usbSocket(upright(front(62, 21.9))),
+      // the back: the two fields of holes with the sockets between them, a plain plate over them where the label is, a green vent near the top
+      field(-1),
+      field(1),
+      ...usbSocket(upright(back(7, column[0]))),
+      ...usbSocket(upright(back(7, column[1]))),
+      ...netSocket(upright(back(7, column[2]))),
+      ...mainsSocket(upright(back(7, column[3]))),
+      sheet("hole", roundRect(6, 32, 0.6, 2), back(-7, (column[1] + column[2]) / 2), { weight: 0.5, lift: 0.12 }),
+      ...hdmiSocket(upright(back(-7, column[3]))),
+      sheet("hole", roundRect(20, 6.4, 3.2, 3), back(0, 12), { weight: 0.5, lift: 0.12 }),
+      sheet("plastic-char", roundRect(138, 24, 1, 2), back(0, 128), { weight: 0.4, lift: 0.1 }),
+      sheet("hole", roundRect(40, 6.4, 3.2, 3), back(0, 280), { weight: 0.5, lift: 0.12 }),
+      dots("pcb-green", 2.2, [[-13.5, -4.5, 4.5, 13.5].map((x): Point => [x, 0])], back(0, 280, 0.2)),
       // the four studs it lies on, on its right side
       ...[-64, 64].flatMap((z) => [16, 291].map((y) => stud("rubber", 6, 1.4, 0.5, facing.right(w, y, z), { weight: 0.6 }))),
     ],
