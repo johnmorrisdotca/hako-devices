@@ -118,6 +118,8 @@ export interface Place extends Join {
   tucked?: boolean;
   /** The part that covers the place while it is shut: what is in the place is then out of sight. */
   under?: string;
+  /** That part has a window: what is in the place shows through it while it is shut. */
+  window?: boolean;
   /** The part that something in the place holds open: a door over a slot, for as long as a cartridge stands in it. */
   holds?: string;
   sound?: SoundKind;
@@ -268,6 +270,10 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     garage: { at: [210.8, 55, -165], into: [0, 0, 1], up: [0, 1, 0], takes: ["amiga-1000-keyboard"], rest: { at: [0, 84], turn: 0, coil: [60, -120] }, behind: true, tucked: true, sound: "plug" },
     mouse: { at: [225.5, 52.5, 122], into: [-1, 0, 0], up: [0, 1, 0], takes: ["amiga-1000-mouse"], rest: { at: [312, 262], turn: 0, coil: [336, 96] }, sound: "plug" },
   },
+  // the cassette lies on its two hubs, its tape towards the heads, and is seen through the window of the shut door
+  "sony-tps-l2": {
+    cassette: { at: [-7.6, 55.5, -12.15], into: [0, 0, -1], up: [-1, 0, 0], takes: ["compact-cassette"], under: "door", window: true, sound: "cartridge" },
+  },
 };
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
@@ -284,6 +290,8 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "nintendo-entertainment-system-nes-001": { door: { hinge: { at: [0, 85, 69.5], axis: [-1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" } },
   // the cover goes half way round its pin, as in photographs of such sticks
   "usb-stick-swivel": { cover: { hinge: { at: [-13, 0, 0], axis: [0, 1, 0] }, angle: 180, angleFrom: null, sound: "lid" } },
+  // the doors of pocket cassette players open like a book; how far is judged from photographs of open ones
+  "sony-tps-l2": { door: { hinge: { at: [-42, 0, -5.6], axis: [0, -1, 0] }, angle: 60, angleFrom: null, sound: "lid" } },
   // parts that slide: how far each goes is measured from the room beside it in photographs of shut ones
   "usb-stick-slider": { plug: { hinge: { at: [0, 4.5, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [12.5, 0, 0], sound: "slide-switch" } },
   "floppy-disk-3-5-inch": { shutter: { hinge: { at: [0, 78, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [-10.8, 0, 0], sound: "slide-switch" } },
@@ -325,6 +333,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   hucard: { at: [0, 51, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "nintendo-ds-game-card": { at: [0, 34, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "nintendo-3ds-game-card": { at: [0, 34, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "compact-cassette": { at: [0, 31.9, -4.35], into: [0, 0, -1], up: [0, 1, 0] },
   "compact-disc": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
   "gamecube-game-disc": { at: [0, 40, 0], into: [0, 0, -1], up: [0, -1, 0] },
   "gd-rom": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
@@ -396,6 +405,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
   "ti-83": { sound: "click-key", typed: GRAPHING_KEYS },
   "ti-84-plus": { sound: "click-key", typed: GRAPHING_KEYS },
+  "sony-tps-l2": { sound: "click-key" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

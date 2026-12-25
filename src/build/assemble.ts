@@ -314,7 +314,7 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   model.within(place, () => art.mesh(model, ctx));
   model.seen = art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
-  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, under: guest.under, behind: guest.behind, tucked: guest.tucked, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: stateOf({ wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour }) } }));
+  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, window: guest.window, under: guest.under, behind: guest.behind, tucked: guest.tucked, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: stateOf({ wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour }) } }));
   const shapes: ReadonlySet<unknown>[] = [];
   for (const guest of guests) {
     const before = new Set(model.nodes.keys());
@@ -335,7 +335,7 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
         if (guest.covered) continue;
         // it is painted after the device, but for what of it a wall or a door before it hides
         const all = guest.behind ? [] : shapesOf(model);
-        const hidden = hiddenBy(d, all.filter(({ shape }) => shapes[i].has(shape)), all.filter(({ shape }) => !shapes[i].has(shape)));
+        const hidden = hiddenBy(d, all.filter(({ shape }) => shapes[i].has(shape)), all.filter(({ shape, clear }) => !shapes[i].has(shape) && !(guest.window && clear)));
         d.over(guest.behind ? -1000 * (i + 1) : guest.under ? COVER / 2 + i : 1000 * (i + 1), () => d.without(hidden, () => d.within(guest.frame, () => guest.art.draw(d, model, guest.ctx))));
       }
       d.cordsAt = null;

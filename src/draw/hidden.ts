@@ -1,7 +1,7 @@
 // What stands in a device, or opens in it, is painted after the device. Here is what of it the device hides all the same: a wall before it, a door that hangs over it. Worked out from the depth of the two meshes, one rule for every
 // pair of things, so that nothing says of a pair which goes first.
 import * as THREE from "three";
-import type { Box } from "../build/kit.ts";
+import { type Box, MATERIALS } from "../build/kit.ts";
 import { type Drawing, H, W } from "./drawing.ts";
 import { areaOf, type Cover, coverOf, type Flat, loopsOf, PH, PW, type Seen, thinnedLoop } from "./outline.ts";
 
@@ -9,10 +9,12 @@ import { areaOf, type Cover, coverOf, type Flat, loopsOf, PH, PW, type Seen, thi
 export interface Placed {
   shape: THREE.BufferGeometry;
   at: readonly [number, number, number];
+  /** Of a material one sees through. */
+  clear: boolean;
 }
 
 /** Every shape of a mesh, but for the caller's clear print. */
-export const shapesOf = (model: Box): Placed[] => [...model.nodes].flatMap(([, node]) => [...node.parts].flatMap(([mat, shapes]) => (mat === "print" ? [] : shapes.map((shape) => ({ shape, at: node.at })))));
+export const shapesOf = (model: Box): Placed[] => [...model.nodes].flatMap(([, node]) => [...node.parts].flatMap(([mat, shapes]) => (mat === "print" ? [] : shapes.map((shape) => ({ shape, at: node.at, clear: ((MATERIALS[mat] as { alpha?: number }).alpha ?? 1) < 0.7 })))));
 
 /** The shapes' depth over the whole picture. */
 function depthOf(d: Drawing, placed: readonly Placed[]): Cover | null {

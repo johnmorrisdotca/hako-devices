@@ -25,6 +25,7 @@ import { dualsense } from "./controllers-dualsense.ts";
 import { gamecubeController } from "./controllers-gamecube.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
+import { POCKET_GADGETS } from "./pockets.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
 import { DISCS } from "./discs.ts";
 import { FLOPPIES } from "./floppies.ts";
@@ -108,6 +109,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...USB_STICKS,
   ...USB_ADAPTERS,
   ...CALCULATOR_GADGETS,
+  ...POCKET_GADGETS,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
