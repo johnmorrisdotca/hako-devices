@@ -765,7 +765,7 @@ LaserDisc (1978) *built*, Compact disc (CD) (1982) *built*, Mini CD (8 cm) (1988
 
 **Generic Records** (4 machines, 0 shapes)
 
-78 rpm record (10-inch) (1898) *built*, LP record (12-inch) (1948) *built*, Single record (7-inch) (1949) *built*, Record adapter (45 rpm) *built*.
+78 rpm record (10-inch) (1901) *built*, LP record (12-inch) (1948) *built*, Single record (7-inch) (1949) *built*, Record adapter (45 rpm) *built*.
 
 **Generic Tapes** (4 machines, 0 shapes)
 
