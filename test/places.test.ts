@@ -138,11 +138,14 @@ test("pieces that stand behind each other in a ring are painted before the piece
   assert.deepEqual(paintOrder([new Set(), new Set([0]), new Set([0])]), [0, 1, 2]);
 });
 
+// with a controller on the table before it the GameCube is drawn smaller and seen from another height: the black plate on its lid is drawn in another tone, and the smallest shades (a key's rim, a foot) are not the ones they were
+const GAMECUBE_TONES: Readonly<Record<string, readonly string[]>> = { "nintendo-gamecube controller-1": ["#0d121c", "#161e2f", "#1e2127"], "nintendo-gamecube controller-2": ["#0d121c", "#161e2f"], "nintendo-gamecube controller-3": ["#161e2f"], "nintendo-gamecube controller-4": ["#0d121c", "#161e2f"] };
+
 test("an object in a place takes no part away from the drawing of its host", () => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
-  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"] };
+  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES };
   for (const host of HOSTS)
     for (const [name, place] of Object.entries(placesOf(host)))
       for (const object of place.takes) {
@@ -253,4 +256,33 @@ test("the PlayStation takes the pad with two sticks in each socket too, with its
   near(buildDevice(CONSOLE, { with: { "controller-1": PAD } }).model.wires[0]);
   // it is looked at from above, as the flat pads are, though its sticks make it taller
   assert.equal(alone.model.seen, "above");
+});
+
+test("the GameCube takes its controller in each of its four sockets, with its whole cord, and its small disc on the hub under the lid", () => {
+  const [CONSOLE, PAD] = ["nintendo-gamecube", "nintendo-gamecube-controller"];
+  const near = (points: readonly Vec3[]) => assert.ok(Math.abs(wireLength(points) - WIRES[PAD].length) <= WIRES[PAD].length * 0.02, `${wireLength(points)}`);
+  const alone = buildDevice(PAD);
+  assert.equal(alone.model.wires.length, 1);
+  near(alone.model.wires[0]);
+  assert.equal(alone.model.seen, "above");
+  assert.equal(buildDevice(PAD, { wire: "none" }).model.wires.length, 0);
+  const names = ["controller-1", "controller-2", "controller-3", "controller-4"];
+  const all = buildDevice(CONSOLE, { with: Object.fromEntries(names.map((name) => [name, PAD])) });
+  assert.equal(all.model.wires.length, 4);
+  for (const [i, name] of names.entries()) {
+    near(all.model.wires[i]);
+    // the cord ends at the back of its plug, which stands out of the socket on the front
+    const end = all.model.wires[i][all.model.wires[i].length - 1];
+    const { at } = placesOf(CONSOLE)[name];
+    assert.ok(Math.abs(end[0] - at[0]) < 1 && Math.abs(end[1] - at[1]) < 1 && end[2] > at[2], `${end}`);
+  }
+  assert.equal(buildDevice(CONSOLE, { with: { "controller-2": PAD }, wire: "none" }).model.wires.length, 0);
+  // a disc under the shut lid is out of sight; with the lid open it shows
+  const shut = buildDevice(CONSOLE, { with: { disc: "gamecube-game-disc" } }).svg();
+  const open = buildDevice(CONSOLE, { with: { disc: "gamecube-game-disc" }, open: 1 }).svg();
+  assert.notEqual(open, buildDevice(CONSOLE, { open: 1 }).svg());
+  assert.notEqual(open, shut);
+  assert.deepEqual(placesOf(CONSOLE).disc.under, "lid");
+  // the console alone is the same as with no state
+  assert.equal(buildDevice(CONSOLE, {}).svg(), buildDevice(CONSOLE).svg());
 });

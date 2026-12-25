@@ -59,6 +59,8 @@ A device with named places can be shown with objects in them. `with` is a list o
 | `nintendo-64` | `cartridge` | `nintendo-64-cartridge`, its label to the front |
 | `playstation-scph-1000` | `controller-1`, `controller-2` | `playstation-controller` or `dualshock`: it lies on the table in front of the console, its plug in the socket under the memory card's slot, the slack of its cord in a coil |
 | | `disc` | `compact-disc`, on the hub under the lid: it shows with `open` |
+| `nintendo-gamecube` | `controller-1` to `controller-4` | `nintendo-gamecube-controller`: it lies on the table in front of the console, its plug in one of the four sockets, the slack of its cord in a coil |
+| | `disc` | `gamecube-game-disc`, on the hub under the lid: it shows with `open` |
 | `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front. The door over the slot is down while it stands there |
 | `nintendo-entertainment-system-nes-001` | `cartridge` | `nes-cartridge`, lying in the bay with its label up. The flap shuts over it, so it shows with `open="1"` |
 | `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front. The red door is open while it stands there |
@@ -108,6 +110,7 @@ A part that opens on the real device opens here, with its inside drawn. `open` s
 | Device | Opens | Its inside | Places under it |
 | --- | --- | --- | --- |
 | `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, its printed side up: `sticker` says what is printed on it |
+| `nintendo-gamecube` | `lid`: the square lid with the round black plate turns up about its back edge, by about 60 degrees (an estimate: nobody states the angle) | the deck, the drive's round black plate, the hub and the lens in its slot; a disc in the place `disc` lies on the hub |
 | `family-computer-famicom` | `door`: the red band folds right over about its back edge and lies in front of the vents (180 degrees) | the well with its long connector | `cartridge`, which holds the door open |
 | `nintendo-entertainment-system-nes-001` | `door`: the flap turns up about its top back edge, by about 100 degrees | the bay and the mouth of the tray | `cartridge` |
 | `super-famicom` | `door`: the strip over the slot goes down into it about its back edge, by about 82 degrees | the well with its connector | `cartridge`, which holds the door open |
@@ -132,6 +135,8 @@ A key, a button or a direction pad goes down when it is pressed. `pressed` names
 | `snes-controller` | `a`, `b`, `x`, `y`, `l`, `r`, `start`, `select`; `up`, `down`, `left`, `right` lean the cross towards that arm | 1 to 1.5 mm |
 | `playstation-controller` | `up`, `down`, `left`, `right`, four keys of their own; `triangle`, `circle`, `cross`, `square`; `l1`, `l2`, `r1`, `r2`; `start`, `select` | 1 to 1.5 mm (estimates) |
 | `dualshock` | the fourteen of `playstation-controller`; `l3`, `r3`, a stick pushed down (it does not lean); `analog`, the key between the sticks | 1 to 1.5 mm (estimates) |
+| `nintendo-gamecube-controller` | `a`, `b`, `x`, `y`, `z`, `start`; `l`, `r`, the two triggers; `up`, `down`, `left`, `right` lean the cross towards that arm; `stick-up`, `stick-down`, `stick-left`, `stick-right` and `c-up`, `c-down`, `c-left`, `c-right` lean a stick that way | 0.8 to 1.5 mm, the triggers 5 mm, the sticks 2.2 mm at the rim of the cap (estimates) |
+| `nintendo-gamecube` | `power`, `reset`, `open`, the three round keys on its top | 1.5 mm (an estimate) |
 | `amiga-1000-keyboard` | every key, named as on the Macintosh Keyboard, and also `escape`, `f1` to `f10`, `delete`, `help`, `control`, `alt`, `alt-right`, `amiga`, `amiga-right`, `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, and on the pad `numpad0` to `numpad9`, `numpad-decimal`, `numpad-subtract`, `numpad-enter` | 4 mm (the keyboard's own drawing, quoted by the Deskthority wiki) |
 | `amiga-1000-mouse` | `left`, `right` | 1 mm (an estimate) |
 | `amiga-1000` | `eject`, the key of the disk drive | 3 mm (an estimate) |

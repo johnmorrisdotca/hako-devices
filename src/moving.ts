@@ -36,6 +36,8 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   "playstation-controller": { length: 1200, lengthFrom: null, thick: 5, thickFrom: null },
   // 1.98 m, in a museum's record of the console and its pad with two sticks
   dualshock: { length: 1980, lengthFrom: "https://collections.vam.ac.uk/item/O231535/playstation-video-games-console-sony-computer-entertainment/", thick: 5, thickFrom: null },
+  // 2 m, in an encyclopedia's article on the controller (a repair guide says 6 ft); the later white one's is 3 m
+  "nintendo-gamecube-controller": { length: 2000, lengthFrom: "https://en.wikipedia.org/wiki/GameCube_controller", thick: 4, thickFrom: null },
 };
 
 /** The ways a label can be shown. */
@@ -144,6 +146,14 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     "controller-2": { at: [33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [84, 281], turn: -8, coil: [178, 150] }, sound: "plug" },
   },
 
+  // a small disc lies on the hub under the lid; each controller lies on the table before the console, its plug in one of the four sockets. The two slots for memory cards (their middles at x = -34.5 and 21.5, 33 mm up, on the same plate) become places when the card is among the drawn objects
+  "nintendo-gamecube": {
+    disc: { at: [0, 104.4, 5.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["gamecube-game-disc"], under: "lid", sound: "disc" },
+    "controller-1": { at: [-48.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [-265, 200], turn: 22, coil: [-330, 40] }, sound: "plug" },
+    "controller-2": { at: [-20.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [-95, 245], turn: 8, coil: [-180, 120] }, sound: "plug" },
+    "controller-3": { at: [7.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [80, 245], turn: -8, coil: [165, 120] }, sound: "plug" },
+    "controller-4": { at: [35.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [250, 200], turn: -22, coil: [335, 40] }, sound: "plug" },
+  },
   // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
   "super-famicom": {
     cartridge: { at: [0, 58.4, -18.2], into: [0, -1, 0], up: [0, 0, 1], takes: ["super-famicom-cartridge"], depth: 24, holds: "door", sound: "cartridge" },
@@ -201,6 +211,8 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   // the round lid turns up about its back edge; how far is judged from a photograph of an open one (about 55 degrees), since nobody states it
   "playstation-scph-1000": { lid: { hinge: { at: [0, 54, -80.5], axis: [-1, 0, 0] }, angle: 55, angleFrom: null, sound: "lid" } },
+  // the square lid turns up about its back edge; how far (about 60 degrees) is judged from a photograph of an open one
+  "nintendo-gamecube": { lid: { hinge: { at: [0, 107.2, -39], axis: [-1, 0, 0] }, angle: 60, angleFrom: null, sound: "lid" } },
   // the doors over the slots of consoles: the way each turns is seen in photographs of open ones, how far it goes is judged from them
   "family-computer-famicom": { door: { hinge: { at: [0, 42.2, -42.2], axis: [-1, 0, 0] }, angle: 180, angleFrom: null, sound: "lid" } },
   "super-famicom": { door: { hinge: { at: [0, 60.6, -28.4], axis: [1, 0, 0] }, angle: 82, angleFrom: null, sound: "lid" } },
@@ -215,6 +227,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "amiga-1000-mouse": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "playstation-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   dualshock: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  "nintendo-gamecube-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "super-famicom-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "nes-cartridge": { at: [0, 114, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -228,6 +241,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
+  "gamecube-game-disc": { at: [0, 40, 0], into: [0, 0, -1], up: [0, -1, 0] },
   "record-adapter-45-rpm": { at: [0, 19, 0], into: [0, 0, -1], up: [0, 1, 0] },
 };
 
@@ -265,6 +279,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "amiga-1000-mouse": { sound: "mouse-button" },
   "playstation-controller": { sound: "pad-button" },
   dualshock: { sound: "pad-button" },
+  "nintendo-gamecube-controller": { sound: "pad-button" },
+  "nintendo-gamecube": { sound: "pad-button" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

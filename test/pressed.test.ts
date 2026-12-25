@@ -171,3 +171,12 @@ test("the pad with two sticks has the same fourteen keys, and its sticks and the
   assert.notEqual(buildDevice("dualshock", { pressed: ["l3"] }).svg(), buildDevice("dualshock").svg());
   assert.equal(pressingOf("dualshock")?.sound, "pad-button");
 });
+
+test("the GameCube controller has its keys, its triggers and both sticks by name, and the console its three round keys", () => {
+  const names = (key: string) => [...new Set(fileOf(buildDevice(key, { live: true, wire: "none" }).glb().bytes).keys.map((each) => `${each.names.join()} ${each.travel}`))].sort();
+  assert.deepEqual(names("nintendo-gamecube-controller"), ["a 1.5", "b 1.2", "c-up,c-down,c-left,c-right 2.2", "l 5", "r 5", "start 0.8", "stick-up,stick-down,stick-left,stick-right 2.2", "up,down,left,right 1.2", "x 1.2", "y 1.2", "z 1"]);
+  assert.notEqual(buildDevice("nintendo-gamecube-controller", { pressed: ["stick-left"] }).svg(), buildDevice("nintendo-gamecube-controller").svg());
+  assert.notEqual(buildDevice("nintendo-gamecube-controller", { pressed: ["z"] }).svg(), buildDevice("nintendo-gamecube-controller").svg());
+  assert.equal(pressingOf("nintendo-gamecube-controller")?.sound, "pad-button");
+  assert.deepEqual(names("nintendo-gamecube"), ["open 1.5", "power 1.5", "reset 1.5"]);
+});

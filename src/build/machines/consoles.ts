@@ -2,16 +2,6 @@
 import { back, front, top, type MachineSpec } from "./spec.ts";
 
 export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
-  // The list already stores 150 by 161 by 110 mm. A round lid on top and four round ports on the front, from a photograph. The handle is not drawn.
-  "nintendo-gamecube": {
-    size: [150, 161, 110],
-    body: "plastic-char",
-    corner: 8,
-    marks: [
-      top("dark", 0, -10, 70, 70, { round: true }),
-      front("slot", 0, 48, 12, 12, { round: true, cols: 4, rows: 1, gap: 6 }),
-    ],
-  },
   // A collector's measurement of a four-switch says about 13 5/8 in wide, 9 1/8 in deep and 3 1/2 in tall, rounded up. The list stays blank. The mesh uses 346 by 232 by 89 mm as that stand-in. The wood band has no wood tone, so it is a dark stripe. Places are not measured. No back photograph was opened.
   "atari-2600-four-switch": {
     size: [346, 232, 89],

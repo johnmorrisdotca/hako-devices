@@ -2,6 +2,10 @@
 import type { MaterialSpec } from "./materials.ts";
 
 export const PLAY_MATERIALS = {
+  "plastic-indigo": { color: "#33267f", metal: 0, rough: 0.42 },
+  "indigo-shade": { color: "#221957", metal: 0, rough: 0.5 },
+  "button-jade": { color: "#0f9682", metal: 0, rough: 0.3 },
+  "jade-shade": { color: "#0a6657", metal: 0, rough: 0.4 },
   "button-scarlet": { color: "#a3100c", metal: 0, rough: 0.28 },
   "famicom-red": { color: "#680807", metal: 0, rough: 0.3 },
   "red-shade": { color: "#33050a", metal: 0, rough: 0.5 },
