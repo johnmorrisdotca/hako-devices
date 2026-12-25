@@ -1,15 +1,16 @@
 // The wireless controller of the white console of 2020 (CFI-ZCT1W): 160 mm across, 106 mm from its far edge to the ends of its grips and 66 mm through with its sticks, as its maker states it.
 // The places and sizes on it are measured on photographs taken straight at its face and its back, which may only be looked at and measured. The curves through those places are our own, a few smooth
 // ones, and the body is built along them the way the Dreamcast's controller is. How far the grips fall away is set against a CC0 photograph seen from the same side (Wikimedia Commons, DualSense Wireless
-// Controller Cobalt Blue, by Sonson2); the other heights, the underside and the lean are estimates. It has no cord: only a socket in its far edge.
+// Controller Cobalt Blue, by Sonson2); the other heights, the underside, how thick the far end is and how the shoulder keys and the triggers are rounded are estimates. It has no cord: only a socket in its far edge.
 // No name and no mark on any side: the key in the middle is a plain one, and the four round keys carry their plain shapes.
-import type * as THREE from "three";
+import * as THREE from "three";
 import { roundButton } from "../buttons.ts";
 import { filleted } from "../forms.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { swell } from "../shell.ts";
-import { circle, facing, type Gadget, inset, moveAll, type Piece, type Point, place, pushed, roundRect, sheet, solid, surface, turned } from "../solid.ts";
-import { outlineOf, type Post, posts, type Ring, type Shell, within, worked } from "./controller-shell.ts";
+import { circle, facing, type Gadget, inset, moveAll, type Piece, type Point, place, pushed, roundRect, sheet, skin, solid, surface, turned } from "../solid.ts";
+import { chain, cut, mended, outlineOf, type Post, posts, type Ring, type Shell, within, worked } from "./controller-shell.ts";
+import { facingOut } from "./controllers.ts";
 import { curveAt, ease, part } from "./controllers-gamecube.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { seam } from "./parts.ts";
@@ -20,7 +21,7 @@ import { seam } from "./parts.ts";
  */
 type Curve = Parameters<typeof posts>[0];
 const FAR: Curve = [[0, -53, 0], [32.8, -52.6, 2]];
-const WING: Curve = [[32.8, -52.6, 2], [50, -51.9, 5], [55, -51, 16], [61, -45.4, 62], [66.2, -34.9, 67], [71.6, -18.6, 75], [76.5, 3.3, 80], [80, 30, 90], [76.5, 44.5, 122], [64, 52.4, 168]];
+const WING: Curve = [[32.8, -52.6, 2], [50, -51.9, 5], [56.5, -50.6, 18], [63.5, -45, 60], [68.3, -34.9, 69], [73.6, -18.6, 76], [78.3, 3.3, 84], [80, 28, 90], [76.5, 44.5, 122], [64, 52.4, 168]];
 const INNER: Curve = [[64, 52.4, 168], [60, 53, 180], [56.3, 51.6, 235], [55.4, 50, 248], [41, 15, 248], [33.5, 9.6, 182], [0, 10, 180]];
 /** The edge of the white shell of a wing, which lies over the dark middle part: along the side of the touch pad, round its corner and round the stick, and down the grip to its end. */
 const SEAM: Curve = [[32.8, -52.6, 103], [27.2, -28.8, 103], [28.5, -25.7, 30], [33.6, -21.6, 42], [38.2, -16.4, 52], [44.6, -6.7, 64], [51.5, 11, 70], [57, 29.1, 74], [62, 43.5, 73], [64, 52.4, 80]];
@@ -46,9 +47,12 @@ const crown = (x: number, z: number) => FACE - 21 * part((z + 22) / 75) ** 2 - 1
 /** A white shell ends in a rounded lip 0.9 mm high; the dark part starts under that lip and sinks into a shallow valley between the wings. */
 const wingTop = (x: number, z: number) => crown(x, z) - 0.9 * (1 - swell(fromEdge(x, z), 0.9));
 const darkTop = (x: number, z: number) => crown(x, z) - 0.9 - 2.4 * ease(part(fromEdge(x, z) / 7));
-/** The underside along the middle, and under a wing and its grip, which hangs down to where the controller is thickest. Both runs end past the ends of the grips. */
-const MIDDLE: readonly Point[] = [[-53, 40], [-40, 35], [-20, 32], [0, 33], [10, 38], [20, 40], [54, 40]];
-const BACK: readonly Point[] = [[-53, 32], [-35, 25.5], [-15, 23.5], [5, 19], [25, 10], [40, 3.6], [47, 2.75], [54, 5.4]];
+/**
+ * The underside along the middle, and under a wing and its grip, which hangs down to where the controller is thickest. Both runs end past the ends of the grips. At the far end the body is about as thick
+ * under a wing as in the middle, because the triggers are let into its far corners and stand out of them only a little.
+ */
+const MIDDLE: readonly Point[] = [[-53, 32], [-40, 27], [-20, 25.5], [0, 27], [10, 34], [20, 39], [54, 40]];
+const BACK: readonly Point[] = [[-53, 28], [-42, 25], [-30, 24.5], [-15, 23.5], [5, 19], [25, 10], [40, 3.6], [47, 2.75], [54, 5.4]];
 const belly = (x: number, z: number) => curveAt(MIDDLE, z) + (curveAt(BACK, z) - curveAt(MIDDLE, z)) * ease(part((Math.abs(x) - 28) / 18));
 /** How much a place belongs to a grip and not to the wing behind it or to the middle. */
 const grip = (x: number, z: number) => ease(part((Math.abs(x) - 30) / 12)) * part((z + 5) / 30);
@@ -61,11 +65,26 @@ const round = (x: number, z: number) => 2.5 + 1.5 * part((z + 20) / 15) + 9 * gr
 
 const TOPS: readonly Ring[] = [[0, 0, 1], [0.35, 0.05, 1], [1.1, 0.1, 1], [2.4, 0.15, 1], [4.2, 0.25, 1], [6.5, 0.4, 1], [10, 0.55, 1], [13, 0.8, 1]];
 const UNDERS: readonly Ring[] = [[0, 0, 1], [0.5, 0.06, 1], [1.5, 0.14, 1], [3.2, 0.25, 1], [6, 0.4, 1], [10, 0.55, 1]];
+/** The hollow a trigger stands in, let into the underside at the far corner of a wing: from where to where across, how far towards the player it goes, and how deep it is. Its walls are upright. */
+const CAVE = [38.5, 61.5, -24, 6] as const;
+interface Hull {
+  /** The lower shell with the two hollows cut out of it, the hollows themselves, and the lower shell whole, for a drawing. */
+  lower: THREE.BufferGeometry;
+  hollows: THREE.BufferGeometry;
+  whole: THREE.BufferGeometry;
+  dark: THREE.BufferGeometry;
+  wings: THREE.BufferGeometry[];
+  /** The top of a wing and the underside as they are built, and where the far edge is at a place across. */
+  over: (x: number, z: number) => number;
+  under: (x: number, z: number) => number;
+  far: (x: number) => number;
+}
 /**
  * The body as four parts that meet point for point: the lower shell, the dark middle part of the top, and the white shell of each wing. Each is drawn from above inside its own row of posts, and the
- * rows share their posts where two parts meet, along the outline and along the edge of the white shells.
+ * rows share their posts where two parts meet, along the outline and along the edge of the white shells. The hollows of the triggers are cut out of the lower shell along straight lines, and their
+ * roofs and walls are a part of their own, which is dark. A drawing gets the lower shell whole.
  */
-function hullOf(step: number, turn: number): { lower: THREE.BufferGeometry; dark: THREE.BufferGeometry; wings: THREE.BufferGeometry[] } {
+function hullOf(step: number, turn: number): Hull {
   const [far, wing, inner, edge] = [FAR, WING, INNER, SEAM].map((curve) => posts(curve, step, turn));
   const body = both([...far, ...wing.slice(1), ...inner.slice(1)]);
   const inBody = within(outlineOf(body));
@@ -74,6 +93,11 @@ function hullOf(step: number, turn: number): { lower: THREE.BufferGeometry; dark
     (x, z) =>
       rim(x, z) + (top(x, z) - rim(x, z)) * swell(inBody(x, z), round(x, z));
   const under: Shell = (x, z) => rim(x, z) - (rim(x, z) - belly(x, z)) * swell(inBody(x, z), 12);
+  /** The roof of a hollow lies as deep in the body as the hollow is deep, and comes to the rim at the far edge. */
+  const roof: Shell = (x, z) => {
+    const level = Math.min(under(x, z) + CAVE[3], rim(x, z) - 0.4);
+    return level + (rim(x, z) - level) * (1 - part(inBody(x, z) / 0.5));
+  };
   const made = (ring: readonly Post[], rings: readonly Ring[], grid: number, shell: Shell, up: 1 | -1) => {
     const { flat, lift, done } = worked(ring);
     lift(flat(rings, grid), shell, up);
@@ -82,17 +106,59 @@ function hullOf(step: number, turn: number): { lower: THREE.BufferGeometry; dark
   // where the edge of a white shell meets the outline, both parts have a sharp corner: every ring of points passes through the corner itself
   const pinned = (run: readonly Post[]): Post[] => run.map((post, i): Post => (i === 0 || i === run.length - 1 ? { at: post.at, way: [0, 0] } : post));
   const right: Post[] = [...pinned(wing), ...edge.slice(1, -1).reverse().map(({ at, way }): Post => ({ at, way: [-way[0], -way[1]] }))];
+  const { flat, lift, wall, depth, done } = worked(body);
+  const shapes = flat(UNDERS, 8);
+  lift(shapes, under, -1);
+  const whole = done();
+  const cuts: Point[] = [];
+  /** The underside with the hollow of one side cut out of it: what lies under the roof of the hollow, and the rest. */
+  const hollowed = (those: readonly Point[][], side: 1 | -1) => {
+    const across = (parts: readonly Point[][], x: number) => {
+      const [before, after] = cut(parts, 0, side * x, cuts);
+      return side > 0 ? [before, after] : [after, before];
+    };
+    const [beyond, near] = cut(those, 1, CAVE[2], cuts);
+    const [inside, rest] = across(beyond, CAVE[0]);
+    const [roofed, outer] = across(rest, CAVE[1]);
+    return { roofed, rest: [...near, ...inside, ...outer] };
+  };
+  const first = hollowed(shapes, 1);
+  const second = hollowed(first.rest, -1);
+  // a cut that ends inside the shell or at its rim leaves a point on the side of a shape that was not cut: every shape gets those points
+  const loose = [...cuts.filter(([x, z]) => Math.abs(depth(x, z)) < 1e-6), ...[-1, 1].flatMap((side): Point[] => [[side * CAVE[0], CAVE[2]], [side * CAVE[1], CAVE[2]]])].filter(
+    (p, i, all) => all.findIndex((q) => q[0] === p[0] && q[1] === p[1]) === i,
+  );
+  const [rest, left, rightly] = [second.rest, second.roofed, first.roofed].map((part) => mended(part, loose));
+  lift(rest, under, -1);
+  const lower = done();
+  for (const [side, roofed] of [[-1, left], [1, rightly]] as const) {
+    lift(roofed, roof, -1);
+    wall(chain(rest, 0, side * CAVE[0], -99, CAVE[2]), under, chain(roofed, 0, side * CAVE[0], -99, CAVE[2]), roof, [side, 0]);
+    wall(chain(rest, 0, side * CAVE[1], -99, CAVE[2]), under, chain(roofed, 0, side * CAVE[1], -99, CAVE[2]), roof, [-side, 0]);
+    const [from, to] = side > 0 ? [CAVE[0], CAVE[1]] : [-CAVE[1], -CAVE[0]];
+    wall(chain(rest, 1, CAVE[2], from, to), under, chain(roofed, 1, CAVE[2], from, to), roof, [0, -1]);
+  }
+  const rear = [...far, ...wing.slice(1)].map((post) => post.at);
   return {
-    lower: made(body, UNDERS, 8, under, -1),
+    lower,
+    hollows: done(),
+    whole,
     dark: made(both([...far.slice(0, -1), ...pinned(edge), ...inner.slice(1)]), TOPS, 6, rounded(darkTop), 1),
     wings: [right, right.map(({ at, way }): Post => ({ at: flip(at), way: flip(way) }))].map((ring) => made(ring, TOPS, 6, rounded(wingTop), 1)),
+    over: rounded(wingTop),
+    under,
+    far: (x) => {
+      const i = rear.findIndex((at, k) => k > 0 && at[0] >= Math.abs(x));
+      return rear[i - 1][1] + ((Math.abs(x) - rear[i - 1][0]) / (rear[i][0] - rear[i - 1][0])) * (rear[i][1] - rear[i - 1][1]);
+    },
   };
 }
 /** The body is worked out once: every state of the controller has the same one. */
-const kept: { hull?: ReturnType<typeof hullOf> } = {};
-const hull = () => {
+const kept: { hull?: Hull; lay?: THREE.Matrix4 } = {};
+const hull = (): Hull => {
   kept.hull ??= hullOf(3, 8);
-  return { lower: kept.hull.lower.clone(), dark: kept.hull.dark.clone(), wings: kept.hull.wings.map((wing) => wing.clone()) };
+  const { lower, hollows, whole, dark, wings } = kept.hull;
+  return { ...kept.hull, lower: lower.clone(), hollows: hollows.clone(), whole: whole.clone(), dark: dark.clone(), wings: wings.map((wing) => wing.clone()) };
 };
 
 type Frame = ReturnType<typeof place>;
@@ -142,27 +208,99 @@ const arrows = (mat: Material, at: Frame): Piece[] =>
     ];
   });
 
-/** The two keys at the far edge of a wing, seen from behind: the flat upper one, and under it the trigger, which hangs from its upper edge and turns into the body. */
-const shoulder = (side: 1 | -1): Piece[] => {
-  const under = facing.back(side * 48.5, FACE - 30.3, -39).multiply(place(0, 0, 0, 62, 0, 0));
-  return [
-    pushed("plastic-black", roundRect(20, 9, 3, 3), 4, 1.2, facing.back(side * 49, FACE - 5.6, -48.4).multiply(place(0, 0, 0, 0, side * -8, 0)), { weight: 0.6, crease: 180, press: { names: [side < 0 ? "l1" : "r1"], travel: 1.2 } }, 2),
-    // the dark housing the trigger stands in
-    pushed("matte-black", roundRect(31, 27, 9, 4), 8, 2, under.clone().multiply(place(0, 1.5, -5)), { weight: 0, only: "mesh" }, 2),
-    pushed("plastic-black", roundRect(25, 22, 7, 4), 13, 5, under, { weight: 0.7, crease: 180, press: { names: [side < 0 ? "l2" : "r2"], travel: 7, tips: { at: [0, 11], towards: [0, -1], reach: 22 } } }, 2),
-  ];
+/** A height along a run of [place, height], as `curveAt` gives it, which may go under nothing. The run ends past the last place that is asked for. */
+const through = (run: readonly Point[], along: number) => curveAt(run.map(([at, high]): Point => [at, high + 20]), along) - 20;
+/** The two keys of a far corner are 50 mm from the middle. A key is taken at a few stations across it, closer together at its two ends, which are rounded: how far from its middle, and how much of the rounding is reached there. */
+const CORNER = 50;
+const stations = (half: number, soft: number): Point[] =>
+  [-1, -0.65, -0.3, 0, 0, 0, 0.3, 0.65, 1].map((k, i): Point => [i === 4 ? 0 : Math.sign(i - 4) * (half - soft * (1 - Math.abs(k))), 1 - Math.sqrt(1 - k * k)]);
+
+/**
+ * A shoulder key, round the top of the far wall of a wing: its outline from the side as [how far in from the far edge, how far under the top of the wing], from under the edge of the white shell round
+ * its back to its foot on the wall. It follows the far edge round the corner of the wing.
+ */
+const BUMPER: readonly Point[] = [[2, -1], [0, -1.15], [-1.6, -1.7], [-2.7, -2.9], [-3.2, -4.6], [-3.2, -7.5], [-2.9, -9.6], [-2.2, -10.6], [-1, -11], [2.2, -11]];
+const bumper = (side: 1 | -1, shell: Hull): Piece => {
+  const sections = stations(10.5, 1.5).map(([t, soft]) => {
+    const [edge, level] = [shell.far(CORNER + t), shell.over(CORNER + t, shell.far(CORNER + t) + 2.5)];
+    return BUMPER.map(([u, down]): Vec3 => [side * (CORNER + t), level - 6 + (down + 6) * (1 - 0.2 * soft), edge + (u < 0 ? u * (1 - 0.5 * soft) : u)]);
+  });
+  const at = facing.back(side * CORNER, shell.over(CORNER, shell.far(CORNER) + 2.5) - 6, shell.far(CORNER) + 2).multiply(place(0, 0, 0, -20, 0, 0));
+  return facingOut(solid("plastic-black", skin(sections, 50), place(), { weight: 0.6, crease: 180, press: { names: [side < 0 ? "l1" : "r1"], travel: 1.2 } }), at);
 };
 
-/** The controller as it lies on a table, on its two triggers and on the undersides of its grips: its face leans 6.9 degrees away from the player, which follows from how deep the triggers and the grips are made here. */
+/**
+ * A trigger, in the hollow at the far corner of a wing. Its face begins on the far wall under the shoulder key, turns under with the body and ends in a crest, behind which it goes back into its hollow.
+ * `ALONG` are the places along it: from -0.3 at its top over 0 at the rim and 1 where the far edge has turned under, to 2.17 at its end, 26 mm from the far edge. `PROUD` is how far its face stands out
+ * of the body there. It hangs from its upper edge and turns into the body. Its upper end follows the far edge round the corner of the wing, its lower end is straight.
+ */
+const PROUD: readonly Point[] = [[-0.3, 2.2], [0, 2.5], [0.5, 2.8], [1, 3], [1.42, 3.4], [1.67, 2.4], [1.92, -0.5], [2.17, -5], [2.5, -5]];
+const ALONG = [-0.3, 0, 0.167, 0.333, 0.5, 0.667, 0.833, 1, 1.14, 1.28, 1.42, 1.55, 1.67, 1.8, 1.92, 2.17];
+const trigger = (side: 1 | -1, shell: Hull): Piece => {
+  const edge = shell.far(CORNER);
+  const sections = stations(9.5, 1.6).map(([t, soft]) => {
+    const x = CORNER + t;
+    const faces = ALONG.map((q): [Vec3, Vec3] => {
+      const turn = (part(q) * Math.PI) / 2;
+      const u = q <= 1 ? 12 * (1 - Math.cos(turn)) : 12 * q;
+      const z = u + edge + (shell.far(x) - edge) * (1 - ease(part(u / 14)));
+      const y = q <= 0 ? rim(x, z) - q * 15 : shell.under(x, z);
+      const [out, into] = [through(PROUD, q) - 1.6 * soft, -2 - 5 * part(q / 0.25)];
+      return [[side * x, y - Math.sin(turn) * out, z - Math.cos(turn) * out], [side * x, y - Math.sin(turn) * into, z - Math.cos(turn) * into]];
+    });
+    return [...faces.map(([outer]) => outer), ...faces.map(([, inner]) => inner).reverse()];
+  });
+  const at = facing.back(side * CORNER, rim(CORNER, edge) + 4.5, edge).multiply(place(0, 0, 0, 60, 0, 0));
+  return facingOut(solid("plastic-black", skin(sections, 50), place(), { weight: 0.7, crease: 180, press: { names: [side < 0 ? "l2" : "r2"], travel: 7, tips: { at: [0, 0], towards: [0, -1], reach: 28 } } }), at);
+};
+
+/** The dark face the two keys of a far corner stand before, on the far wall of a wing: from under the edge of the white shell down to the rim, where the hollow begins. */
+const backing = (side: 1 | -1, shell: Hull): Piece => {
+  const across = Array.from({ length: 9 }, (_, k) => (side > 0 ? CAVE[0] : -CAVE[1]) + (k * (CAVE[1] - CAVE[0])) / 8);
+  return solid("plastic-black", surface([1.7, 1.3, 0.8, 0.4, 0.15, 0.05, 0].map((d) => across.map((x): Vec3 => [x, shell.over(x, shell.far(x) + d) + (d > 0.6 ? 0.12 : 0), shell.far(x) + d - 0.3]))), place(), { weight: 0, only: "mesh" });
+};
+
+/** The dark opening a round key stands in, lying on the top of a wing. */
+const well = (x: number, z: number, r: number): Piece => {
+  const ring = [...circle(r, 24), circle(r, 24)[0]].map(([px, pz]): Vec3 => [x + px, wingTop(x + px, z + pz) + 0.1, z + pz]);
+  return solid("hole", surface([ring.map((): Vec3 => [x, wingTop(x, z) + 0.1, z]), ring]), place(), { weight: 0, only: "mesh" });
+};
+
+/** The frame in which a thing lies on a table: the lowest line under it from its far end to its near end, found from its solids seen from the side, is laid on the table. */
+const laid = (pieces: readonly Piece[]): THREE.Matrix4 => {
+  const lowest = new Map<number, Point>();
+  const at = new THREE.Vector3();
+  for (const piece of pieces) {
+    if (piece.is !== "solid") continue;
+    const points = piece.mesh.getAttribute("position");
+    for (let i = 0; i < points.count; i++) {
+      at.fromBufferAttribute(points, i).applyMatrix4(piece.at);
+      const slot = Math.round(at.z * 2);
+      if ((lowest.get(slot)?.[1] ?? Number.POSITIVE_INFINITY) > at.y) lowest.set(slot, [at.z, at.y]);
+    }
+  }
+  const under: Point[] = [];
+  for (const p of [...lowest.values()].sort((a, b) => a[0] - b[0])) {
+    while (under.length > 1 && (under[under.length - 1][0] - under[under.length - 2][0]) * (p[1] - under[under.length - 2][1]) <= (under[under.length - 1][1] - under[under.length - 2][1]) * (p[0] - under[under.length - 2][0])) under.pop();
+    under.push(p);
+  }
+  const near = under.findIndex(([z]) => z > 0);
+  const [[az, ay], [bz, by]] = [under[near - 1], under[near]];
+  const lean = Math.atan2(by - ay, bz - az);
+  return place(0, az * Math.sin(lean) - ay * Math.cos(lean), 0, (lean * 180) / Math.PI, 0, 0);
+};
+
+/** The controller as it lies on a table, on its two triggers and on the undersides of its grips: its face leans away from the player, by as much as follows from how deep the far end and the grips are made here. */
 export function dualsense(): Gadget {
   const [white, dark, key]: Material[] = ["plastic-white", "matte-black", "plastic-black"];
   const shell = hull();
   const pieces: Piece[] = [
-    solid(white, shell.lower, place(), { weight: 1.3, crease: 180 }),
+    solid(white, shell.lower, place(), { weight: 0, crease: 180, only: "mesh" }),
+    solid(key, shell.hollows, place(), { weight: 0, crease: 180, only: "mesh" }),
+    solid(white, shell.whole, place(), { weight: 1.3, crease: 180, only: "drawing" }),
     solid(dark, shell.dark, place(), { weight: 1.3, crease: 180 }),
     ...shell.wings.map((wing) => solid(white, wing, place(), { weight: 1.3, crease: 180 })),
-    ...shoulder(-1),
-    ...shoulder(1),
+    ...([-1, 1] as const).flatMap((side) => [backing(side, shell), bumper(side, shell), trigger(side, shell)]),
     // the touch pad, which goes down as one key, and the light beside it
     pushed(white, above(PAD).reverse(), 3.8, 0.8, facing.top(0, FACE - 4.1, 0), { weight: 0.8, crease: 180, press: { names: ["touchpad"], travel: 0.6 } }, 2),
     ...([-1, 1] as const).map((side) => solid("led-blue", stripOn(LIGHT.map(([x, z]): Point => [side * x, z]), 1), place(), { weight: 0 })),
@@ -170,7 +308,8 @@ export function dualsense(): Gadget {
     ...stick(-1),
     ...stick(1),
     ...arrows(white, top(-49.5, -30.6)),
-    ...shapeKeys(white, top(49.5, -30.6, -0.4), 11.2, 5.1, 2.4, true, "usb-white-shade").map((piece) => (piece.is === "solid" && piece.line ? { ...piece, plain: true } : piece)),
+    ...[0, 1, 2, 3].map((k) => well(49.5 + 11.2 * Math.sin((k * Math.PI) / 2), -30.6 - 11.2 * Math.cos((k * Math.PI) / 2), 5.8)),
+    ...shapeKeys(white, top(49.5, -30.6, -0.25), 11.2, 5.1, 2.4, true, "usb-white-shade").map((piece) => (piece.is === "solid" && piece.line ? { ...piece, plain: true } : piece)),
     ...([-1, 1] as const).map((side) => pushed(white, roundRect(3.6, 7.2, 1.8, 3), 1.2, 0.5, top(side * 36.8, -46.4).multiply(place(0, 0, 0, 0, 0, side * -13)), { weight: 0.5, plain: true, press: { names: [side < 0 ? "create" : "options"], travel: 0.8 } }, 2)),
     // the holes of the loudspeaker, the plain key in the middle, the key that mutes the microphone, and the microphone's hole
     ...[-21.7, -19.6].flatMap((z, row) => Array.from({ length: 5 - row }, (_, i) => sheet("hole", circle(0.7, 8), low((i - (4 - row) / 2) * 2.9, z), { weight: 0, lift: 0.06, only: "mesh" }))),
@@ -184,5 +323,6 @@ export function dualsense(): Gadget {
     sheet("stick-steel", circle(1.75, 12), facing.front(0, rim(0, 10), 10), { weight: 0, lift: 0.22, only: "mesh" }),
     ...[-5.6, 5.6].map((x) => sheet("pad-gold", roundRect(3, 1.2, 0.3, 1), facing.front(x, rim(0, 10), 10), { weight: 0, lift: 0.22, only: "mesh" })),
   ];
-  return { pieces: moveAll(place(0, -10.48, 0, -6.9, 0, 0), pieces), prints: [] };
+  kept.lay ??= laid(pieces);
+  return { pieces: moveAll(kept.lay, pieces), prints: [] };
 }
