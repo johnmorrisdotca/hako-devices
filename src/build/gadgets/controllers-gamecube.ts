@@ -34,15 +34,15 @@ const PAD: Point = [-22.9, 13];
 const A: Point = [42.2, -17.7];
 /** The level of the middle panel, and of the lobes and the grips' shoulders, which stand a little over it. */
 const [PANEL, FACE, DRUM] = [52.5, 55, 55.6];
-const part = (k: number) => Math.min(1, Math.max(0, k));
-const ease = (k: number) => k * k * (3 - 2 * k);
+export const part = (k: number) => Math.min(1, Math.max(0, k));
+export const ease = (k: number) => k * k * (3 - 2 * k);
 /** How much a place lies inside one of the two drums, which are solids of their own and hide the body there (it fades out over the neck beside a drum), and how much it belongs to the upright wall of the arch between them. */
 const drum = (x: number, z: number) => ease(part((24 - Math.hypot(Math.abs(x) - 22.9, z - 13)) / 8));
 const arch = (x: number, z: number) => Math.max(drum(x, z), part((30 - Math.abs(x)) / 8) * part((z + 25) / 6));
 /** The rim where the two shells meet: it falls from the far edge to the tips of the grips, as the seam does in the view from the side, and is level round the drums. */
 const rim = (x: number, z: number) => 29.8 - 0.25 * z + (44 - 29.8 + 0.25 * z) * arch(x, z);
 /** A height along a run of [place, height], through its points in one smooth curve and never under the table. */
-const curveAt = (run: readonly Point[], along: number): number => {
+export const curveAt = (run: readonly Point[], along: number): number => {
   const i = Math.min(run.length - 2, Math.max(0, run.findIndex(([a]) => a > along) - 1));
   const [p0, p1, p2, p3] = [run[Math.max(0, i - 1)], run[i], run[i + 1], run[Math.min(run.length - 1, i + 2)]];
   const t = part((along - p1[0]) / (p2[0] - p1[0]));

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2647 machines. 997 distinct shapes still to build. 1323 entries are already built: the 526 devices in this package, plus the real models those meshes cover. 1646 entries have a sourced size; the other 1001 are `null` on purpose.**
+**2648 machines. 997 distinct shapes still to build. 1324 entries are already built: the 527 devices in this package, plus the real models those meshes cover. 1647 entries have a sourced size; the other 1001 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,11 +30,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **337** | **143** | **166** |
+| **2** | **Game consoles** | **338** | **143** | **167** |
 |  | Nintendo | 134 | 43 | 51 |
 |  | Sony | 39 | 19 | 36 |
 |  | Generic | 36 | 0 | 36 |
-|  | Sega | 29 | 17 | 13 |
+|  | Sega | 30 | 17 | 14 |
 |  | Atari | 18 | 8 | 5 |
 |  | NEC | 14 | 9 | 2 |
 |  | Microsoft | 9 | 6 | 4 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2647** | **997** | **1646** |
+|  | **Total** | **2648** | **997** | **1647** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (337 machines, 143 shapes to build)
+### Phase 2: Game consoles (338 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -959,9 +959,9 @@ Neo Geo Pocket (1998), Neo Geo Pocket cartridge (1998) *built*, Neo Geo Pocket C
 
 32X (1994).
 
-**Sega Dreamcast** (2 machines, 0 shapes)
+**Sega Dreamcast** (3 machines, 0 shapes)
 
-Dreamcast (1998) *built*, GD-ROM (1998) *built*.
+Dreamcast (1998) *built*, Dreamcast controller (1998) *built*, GD-ROM (1998) *built*.
 
 **Sega Game Gear** (2 machines, 0 shapes)
 

@@ -46,7 +46,8 @@ function capPieces(down: number): Piece[] {
   ];
 }
 
-export function memoryUnit(): Gadget {
+/** The unit as it stands, its cap on. `bare`, it is in a slot of the controller: its cap is off, and a drawing shows only its screen, which is all that the controller's window lets through. */
+export function memoryUnit(bare = false): Gadget {
   const h = T / 2;
   const mat: Material = "unit-white";
   const front = (x: number, y: number, out = 0) => facing.front(x, y, h + out);
@@ -62,8 +63,9 @@ export function memoryUnit(): Gadget {
     sheet("hole", roundRect(12.2, 2.6, 0.3, 1), facing.top(s * 7.6, 76.4, 0), { weight: 0.4, lift: 0.02 }),
     ...Array.from({ length: 7 }, (_, k) => sheet("gold", roundRect(0.9, 1.3, 0, 1), facing.top(s * 7.6 + (k - 3) * 1.6, 76.4, 0.4), { only: "mesh", weight: 0, lift: 0.04 })),
   ]);
-  const cap = capPieces(0).map((piece): Piece => (piece.is === "solid" ? { ...piece, gives: "cap" } : piece));
+  const cap = (bare ? [] : capPieces(0)).map((piece): Piece => (piece.is === "solid" ? { ...piece, gives: "cap" } : piece));
   const [px, py] = [-11.7, 18.4];
+  const hidden = (piece: Piece): Piece => (bare && piece.is === "solid" && piece.mat !== "unit-glass" ? { ...piece, only: "mesh" } : piece);
   return {
     pieces: [
       ...plugs,
@@ -88,7 +90,7 @@ export function memoryUnit(): Gadget {
       letter("card-ash-shade", "A", 2, 0.35, front(3.8, 9.4)),
       letter("card-ash-shade", "B", 2, 0.35, front(13.9, 10.8)),
       ...cap,
-    ],
+    ].map(hidden),
     prints: [{ id: "front", at: [0, 62, h], turn: [0, 0, 0], w: 26, h: 5 }],
   };
 }
@@ -97,6 +99,6 @@ export function memoryUnit(): Gadget {
 export const memoryUnitCap = (): Gadget => ({ pieces: capPieces(NECK + 0.15) });
 
 export const VMU: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
-  "dreamcast-vmu": () => memoryUnit(),
+  "dreamcast-vmu": (lay) => memoryUnit(lay?.sunk !== undefined),
   "dreamcast-vmu-cap": () => memoryUnitCap(),
 };

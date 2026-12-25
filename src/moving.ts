@@ -38,6 +38,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   dualshock: { length: 1980, lengthFrom: "https://collections.vam.ac.uk/item/O231535/playstation-video-games-console-sony-computer-entertainment/", thick: 5, thickFrom: null },
   // 2 m, in an encyclopedia's article on the controller (a repair guide says 6 ft); the later white one's is 3 m
   "nintendo-gamecube-controller": { length: 2000, lengthFrom: "https://en.wikipedia.org/wiki/GameCube_controller", thick: 4, thickFrom: null },
+  "dreamcast-controller": { length: 2000, lengthFrom: null, thick: 4.4, thickFrom: null },
   // the short cables of adapters, judged from photographs against their plugs
   "usb-ethernet-adapter": { length: 75, lengthFrom: null, thick: 2.4, thickFrom: null },
   "usb-c-hdmi-adapter": { length: 110, lengthFrom: null, thick: 3.6, thickFrom: null },
@@ -194,6 +195,10 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     "memory-card-2": { at: [-56, 61.6, 88.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-2-memory-card", "playstation-memory-card"], depth: 26.5, sound: "cartridge" },
   },
   // the cap over the plug of the card that is a small console
+  "dreamcast-controller": {
+    "memory-unit-1": { at: [0, 59, -0.9], into: [0, 0, 1], up: [0, 1, 0], takes: ["dreamcast-vmu"], depth: 76, sound: "plug" },
+    "memory-unit-2": { at: [0, 38.6, -0.9], into: [0, 0, 1], up: [0, 1, 0], takes: ["dreamcast-vmu"], depth: 76, behind: true, sound: "plug" },
+  },
   "dreamcast-vmu": {
     cap: { at: [0, 68.15, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["dreamcast-vmu-cap"], own: true, sound: "plug" },
   },
@@ -289,6 +294,8 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "playstation-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   dualshock: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "nintendo-gamecube-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  "dreamcast-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  "dreamcast-vmu": { at: [0, 76.4, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "snes-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "super-famicom-cartridge": { at: [0, 24, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "nes-cartridge": { at: [0, 114, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -357,6 +364,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "playstation-controller": { sound: "pad-button" },
   dualshock: { sound: "pad-button" },
   "nintendo-gamecube-controller": { sound: "pad-button" },
+  "dreamcast-controller": { sound: "pad-button" },
   "nintendo-gamecube": { sound: "pad-button" },
   "dreamcast-vmu": { sound: "pad-button" },
 };

@@ -79,6 +79,7 @@
   "dat-cassette": [{"revision":1,"version":"next","hash":"adf4f224a0030be2"}],
   "digital-compact-cassette": [{"revision":1,"version":"next","hash":"7ce9423e7f1e0bd5"}],
   "dreamcast": [{"revision":1,"version":"0.1.0","hash":"d861fe4ac31a0480"}],
+  "dreamcast-controller": [{"revision":1,"version":"next","hash":"7cd582fd2b40bdce"}],
   "dreamcast-vmu": [{"revision":1,"version":"next","hash":"19aeda4c52a5db34"}],
   "dreamcast-vmu-cap": [{"revision":1,"version":"next","hash":"e9e8449b98fe3665"}],
   "dualshock": [{"revision":1,"version":"next","hash":"1878c844807374c9"}],

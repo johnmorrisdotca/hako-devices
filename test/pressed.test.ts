@@ -172,6 +172,15 @@ test("the pad with two sticks has the same fourteen keys, and its sticks and the
   assert.equal(pressingOf("dualshock")?.sound, "pad-button");
 });
 
+test("the Dreamcast controller has its keys, its two triggers, its cross and its stick by name", () => {
+  const PAD = "dreamcast-controller";
+  const names = [...new Set(fileOf(buildDevice(PAD, { live: true, wire: "none" }).glb().bytes).keys.map((each) => `${each.names.join()} ${each.travel}`))].sort();
+  assert.deepEqual(names, ["a 1.2", "b 1.2", "l 9", "r 9", "start 0.8", "stick-up,stick-down,stick-left,stick-right 1.1", "up,down,left,right 1.2", "x 1.2", "y 1.2"]);
+  assert.notEqual(buildDevice(PAD, { pressed: ["stick-left"] }).svg(), buildDevice(PAD).svg());
+  assert.notEqual(buildDevice(PAD, { pressed: ["l"], wire: "none" }).glb().bytes.length, 0);
+  assert.equal(pressingOf(PAD)?.sound, "pad-button");
+});
+
 test("the GameCube controller has its keys, its triggers and both sticks by name, and the console its three round keys", () => {
   const names = (key: string) => [...new Set(fileOf(buildDevice(key, { live: true, wire: "none" }).glb().bytes).keys.map((each) => `${each.names.join()} ${each.travel}`))].sort();
   assert.deepEqual(names("nintendo-gamecube-controller"), ["a 1.5", "b 1.2", "c-up,c-down,c-left,c-right 2.2", "l 5", "r 5", "start 0.8", "stick-up,stick-down,stick-left,stick-right 2.2", "up,down,left,right 1.2", "x 1.2", "y 1.2", "z 1"]);

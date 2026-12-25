@@ -266,6 +266,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "gamecube-memory-card": ["memory-card-59"],
   "dreamcast-vmu": ["vmu","visual-memory-unit"],
   "dreamcast-vmu-cap": ["vmu-cap"],
+  "dreamcast-controller": ["sega-dreamcast-controller","hkt-7700","dc-controller"],
   "sd-card": ["secure-digital-card","sdhc-card"],
   "microsd-card": ["micro-sd-card","transflash-card"],
   "compactflash-card": ["cf-card"],

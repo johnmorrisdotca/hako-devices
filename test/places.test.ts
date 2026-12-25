@@ -258,6 +258,27 @@ test("the PlayStation takes the pad with two sticks in each socket too, with its
   assert.equal(alone.model.seen, "above");
 });
 
+test("the Dreamcast controller has its whole cord, and takes a memory unit without its cap in each of its two slots", () => {
+  const PAD = "dreamcast-controller";
+  const alone = buildDevice(PAD);
+  assert.equal(alone.model.wires.length, 1);
+  assert.ok(Math.abs(wireLength(alone.model.wires[0]) - WIRES[PAD].length) <= WIRES[PAD].length * 0.02, `${wireLength(alone.model.wires[0])}`);
+  assert.equal(alone.model.seen, "above");
+  assert.deepEqual(Object.keys(placesOf(PAD)), ["memory-unit-1", "memory-unit-2"]);
+  const bare = buildDevice(PAD, { wire: "none" });
+  assert.equal(bare.model.wires.length, 0);
+  const bytes = (key: string, state?: Parameters<typeof buildDevice>[1]) => buildDevice(key, state).glb().bytes.length;
+  const [whole, capless] = [bytes("dreamcast-vmu"), bytes("dreamcast-vmu", { with: { cap: "none" } })];
+  for (const name of ["memory-unit-1", "memory-unit-2"]) {
+    // the unit is in the mesh, but for its cap, which would not fit in the bay
+    const inside = bytes(PAD, { wire: "none", with: { [name]: "dreamcast-vmu" } }) - bytes(PAD, { wire: "none" });
+    assert.ok(inside > capless * 0.85 && inside < (whole + capless) / 2, `${name}: ${inside}, between ${capless} and ${whole}`);
+  }
+  // the screen of the unit in the upper slot shows in the window
+  assert.notEqual(buildDevice(PAD, { wire: "none", with: { "memory-unit-1": "dreamcast-vmu" } }).svg(), bare.svg());
+  assert.throws(() => buildDevice(PAD, { with: { "memory-unit-1": "gd-rom" } }), /does not go into/);
+});
+
 test("the GameCube takes its controller in each of its four sockets, with its whole cord, and its small disc on the hub under the lid", () => {
   const [CONSOLE, PAD] = ["nintendo-gamecube", "nintendo-gamecube-controller"];
   const near = (points: readonly Vec3[]) => assert.ok(Math.abs(wireLength(points) - WIRES[PAD].length) <= WIRES[PAD].length * 0.02, `${wireLength(points)}`);

@@ -59,6 +59,7 @@ A device with named places can be shown with objects in them. `with` is a list o
 | `nintendo-64` | `cartridge` | `nintendo-64-cartridge`, its label to the front |
 | `playstation-scph-1000` | `controller-1`, `controller-2` | `playstation-controller` or `dualshock`: it lies on the table in front of the console, its plug in the socket under the memory card's slot, the slack of its cord in a coil |
 | | `disc` | `compact-disc`, on the hub under the lid: it shows with `open` |
+| `dreamcast-controller` | `memory-unit-1`, `memory-unit-2` | `dreamcast-vmu`: it goes into the bay at the far end, plug first and without its cap. `memory-unit-1` is the upper slot, where its screen lies under the window; `memory-unit-2` is the lower one. A line drawing shows only the screen in the window |
 | `nintendo-gamecube` | `controller-1` to `controller-4` | `nintendo-gamecube-controller`: it lies on the table in front of the console, its plug in one of the four sockets, the slack of its cord in a coil |
 | | `disc` | `gamecube-game-disc`, on the hub under the lid: it shows with `open` |
 | | `memory-card-1`, `memory-card-2` | `gamecube-memory-card`, in one of the two slots under the sockets, its label up, 25 mm deep (an estimate) |
@@ -136,6 +137,7 @@ A key, a button or a direction pad goes down when it is pressed. `pressed` names
 | `snes-controller` | `a`, `b`, `x`, `y`, `l`, `r`, `start`, `select`; `up`, `down`, `left`, `right` lean the cross towards that arm | 1 to 1.5 mm |
 | `playstation-controller` | `up`, `down`, `left`, `right`, four keys of their own; `triangle`, `circle`, `cross`, `square`; `l1`, `l2`, `r1`, `r2`; `start`, `select` | 1 to 1.5 mm (estimates) |
 | `dualshock` | the fourteen of `playstation-controller`; `l3`, `r3`, a stick pushed down (it does not lean); `analog`, the key between the sticks | 1 to 1.5 mm (estimates) |
+| `dreamcast-controller` | `a`, `b`, `x`, `y`, `start`; `l`, `r`, the two triggers, which turn about their upper edge into the hollows behind them; `up`, `down`, `left`, `right` lean the cross towards that arm; `stick-up`, `stick-down`, `stick-left`, `stick-right` lean the stick that way | 0.8 to 1.2 mm, the triggers 9 mm at their lower edge (estimates) |
 | `nintendo-gamecube-controller` | `a`, `b`, `x`, `y`, `z`, `start`; `l`, `r`, the two triggers; `up`, `down`, `left`, `right` lean the cross towards that arm; `stick-up`, `stick-down`, `stick-left`, `stick-right` and `c-up`, `c-down`, `c-left`, `c-right` lean a stick that way | 0.8 to 1.5 mm, the triggers 5 mm, the sticks 2.2 mm at the rim of the cap (estimates) |
 | `nintendo-gamecube` | `power`, `reset`, `open`, the three round keys on its top | 1.5 mm (an estimate) |
 | `amiga-1000-keyboard` | every key, named as on the Macintosh Keyboard, and also `escape`, `f1` to `f10`, `delete`, `help`, `control`, `alt`, `alt-right`, `amiga`, `amiga-right`, `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, and on the pad `numpad0` to `numpad9`, `numpad-decimal`, `numpad-subtract`, `numpad-enter` | 4 mm (the keyboard's own drawing, quoted by the Deskthority wiki) |
