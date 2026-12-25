@@ -371,6 +371,7 @@ const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
   ...{ NumpadAdd: "plus", NumpadSubtract: "minus", NumpadMultiply: "multiply", NumpadDivide: "divide", NumpadDecimal: "point", Period: "point", Minus: "minus", Slash: "divide", Backspace: "clear" },
 };
 const CALCULATOR_KEYS = { ...ON_A_CALCULATOR, Equal: "equal", Enter: "equal", NumpadEnter: "equal" };
+const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
@@ -387,6 +388,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "nintendo-gamecube": { sound: "pad-button" },
   dreamcast: { sound: "pad-button" },
   "dreamcast-vmu": { sound: "pad-button" },
+  "hp-35": { sound: "click-key", typed: ENTER_KEYS },
   "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
 };
 

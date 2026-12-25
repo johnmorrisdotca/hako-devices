@@ -25,13 +25,6 @@ export const CALCULATORS: Readonly<Record<string, MachineSpec>> = {
     corner: 2,
     marks: [top("lcd", 0, -26, 70, 12), top("key", 0, 8, 7, 5, { cols: 10, rows: 4, gap: 1.5 })],
   },
-  // Width 81 mm and length 150 mm from the HP-35 page. Thickness is 33 mm, the larger end of the page's 18 to 33 mm, because the page gives no single thickness.
-  "hp-35": {
-    size: [81, 33, 150],
-    body: "plastic-char",
-    corner: 3,
-    marks: [front("light", 0, 128, 54, 12), front("dark", 0, 114, 16, 5), front("key", 0, 62, 10, 7, { cols: 5, rows: 5, gap: 2 })],
-  },
   // Texas Instruments lists 1.0 by 3.5 by 7.3 inches as height, width and length. That is 25.4 mm thick, 88.9 mm across and 185.4 mm tall.
   "ti-83": {
     size: [88.9, 25.4, 185.4],

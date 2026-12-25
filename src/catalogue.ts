@@ -253,7 +253,6 @@ export const DEVICES: readonly Device[] = [
   whole("dreamcast", "Dreamcast", "classics", [190, 195.8, 75.5], []),
   whole("hp-12c", "HP-12C", "classics", [128, 79, 15], []),
   whole("hp-15c", "HP-15C", "classics", [128, 79, 15], []),
-  whole("hp-35", "HP-35", "classics", [81, 33, 150], []),
   whole("ti-83", "TI-83", "classics", [88.9, 25.4, 185.4], []),
   whole("ti-84-plus", "TI-84 Plus", "classics", [90, 24, 180], []),
   whole("casio-fx-82", "Casio fx-82", "classics", [78, 14, 160], []),

@@ -34,6 +34,8 @@ export interface CapKind {
   made?: (key: CalculatorKey, plain: boolean) => THREE.BufferGeometry;
   travel: number;
   well?: number;
+  /** In the drawing too it has its own colour, with its edges as lines. */
+  bright?: boolean;
 }
 
 export interface CalculatorKey {
@@ -115,7 +117,7 @@ export function keypad(keys: readonly CalculatorKey[], kinds: Readonly<Record<st
   });
   const caps = [...sorted(keys, (key) => key.kind)].map(([name, some]) => {
     const kind = kindOf(some[0]);
-    const { shape, travel, mat, made } = kind;
+    const { shape, travel, mat, made, bright } = kind;
     const full: CapShape = { ...shape, material: mat };
     const [side, front, back] = shape.inset;
     const parts = some.map((key): Part => ({
@@ -125,7 +127,7 @@ export function keypad(keys: readonly CalculatorKey[], kinds: Readonly<Record<st
       name: key.name,
       travel,
     }));
-    return together(mat, parts, at, `keys-${name}`, { weight: 0.5, tops: 0.35, crease: 180, ...more });
+    return together(mat, parts, at, `keys-${name}`, { weight: 0.5, ...(bright ? { tint: true, crease: 30, inner: 0.35 } : { tops: 0.35, crease: 180 }), ...more });
   });
   const said = keys.flatMap((key) => {
     const { shape, travel, mat } = kindOf(key);
