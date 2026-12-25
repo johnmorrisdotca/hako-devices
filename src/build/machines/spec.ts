@@ -65,14 +65,3 @@ export function bandPoints(shape: "headphones" | "headset", w: number, d: number
 export const front = (kind: MarkKind, x: number, y: number, w: number, h: number, more: Partial<Mark> = {}): Mark => ({ face: "front", kind, x, y, w, h, ...more });
 export const back = (kind: MarkKind, x: number, y: number, w: number, h: number, more: Partial<Mark> = {}): Mark => ({ face: "back", kind, x, y, w, h, ...more });
 export const top = (kind: MarkKind, x: number, y: number, w: number, h: number, more: Partial<Mark> = {}): Mark => ({ face: "top", kind, x, y, w, h, ...more });
-
-/** A graphing calculator: a screen, one row under it, a round pad, and a block of keys. Places follow the photographs and are not measured. */
-export function graphing(size: readonly [number, number, number]): Mark[] {
-  const [w, , h] = size;
-  return [
-    front("lcd", 0, h * 0.78, w * 0.68, h * 0.2),
-    front("key", 0, h * 0.6, 10, 6, { cols: 5, rows: 1, gap: 3 }),
-    front("key", w * 0.24, h * 0.44, 14, 14, { round: true }),
-    front("key", -w * 0.06, h * 0.28, 8, 6, { cols: 5, rows: 4, gap: 2 }),
-  ];
-}

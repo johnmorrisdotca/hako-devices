@@ -1,7 +1,7 @@
 // The pocket calculators, by their catalogue keys.
 import type { Making } from "../doors.ts";
 import { casioFx82 } from "./calculators-casio.ts";
-import { ti83 } from "./calculators-graphing.ts";
+import { ti83, ti84Plus } from "./calculators-graphing.ts";
 import { hp35, ti30 } from "./calculators-led.ts";
 import { hp12c, hp15c } from "./calculators-voyager.ts";
 
@@ -12,4 +12,5 @@ export const CALCULATOR_GADGETS: Readonly<Record<string, Making>> = {
   "hp-35": hp35,
   "ti-30": ti30,
   "ti-83": ti83,
+  "ti-84-plus": ti84Plus,
 };

@@ -38,6 +38,8 @@ export interface CapKind {
   well?: number;
   /** In the drawing too it has its own colour, with its edges as lines. */
   bright?: boolean;
+  /** How sharp an edge of a bright one is to have a line, in degrees: 30 when it is left out. */
+  crease?: number;
 }
 
 export interface CalculatorKey {
@@ -49,12 +51,16 @@ export interface CalculatorKey {
   w: number;
   h: number;
   kind: string;
+  /** Turned about its middle, in degrees. */
+  turn?: number;
   /** On its top, and on the slope of its front. */
   top?: Says;
   slope?: Says;
 }
 
 const placed = (key: CalculatorKey): PlacedKey => ({ x: key.x, y: key.y, w: key.w, h: key.h, profile: "flat", stuff: "plastic" });
+
+const placeOf = (key: CalculatorKey) => new THREE.Matrix4().makeTranslation(key.x, key.y, 0).multiply(new THREE.Matrix4().makeRotationZ(((key.turn ?? 0) * Math.PI) / 180));
 
 /** The strokes of a word about the origin of its face. */
 const strokesOf = ({ word, high, gap, narrow, up = 0, down, side }: Says): Point[][] => {
@@ -94,8 +100,8 @@ function strokePart(strokes: readonly (readonly Point[])[], thick: number, face:
 
 const wordPart = (says: Says, face: Frame) => strokePart(strokesOf(says), says.thick, face);
 
-/** Strokes of one ink on a face, such as the digits on a display. */
-export const strokes = (mat: Material, lines: readonly (readonly Point[])[], thick: number, at: Frame, more: SolidOptions = {}): Solid => together(mat, [strokePart(lines, thick, new THREE.Matrix4())], at, "strokes", { weight: 0, ...more }, thick);
+/** Strokes of one ink on a face, such as the digits on a display, or `high` over it. */
+export const strokes = (mat: Material, lines: readonly (readonly Point[])[], thick: number, at: Frame, more: SolidOptions = {}, high = 0): Solid => together(mat, [strokePart(lines, thick, new THREE.Matrix4().makeTranslation(0, 0, high))], at, "strokes", { weight: 0, ...more }, thick);
 
 /** Parts sorted by a word that says which belong together, in the order they come. */
 function sorted<T>(list: readonly T[], by: (item: T) => string): Map<string, T[]> {
@@ -127,13 +133,13 @@ export function keypad(keys: readonly CalculatorKey[], kinds: Readonly<Record<st
     const full: CapShape = { ...shape, material: mat };
     const [side, front, back] = shape.inset;
     const parts = some.map((key): Part => ({
-      mesh: (made ? made(key, false) : tallCap(placed(key), full).clone()).translate(key.x, key.y, 0),
-      line: (made ? made(key, true) : capGeometry(key.w, key.h, { high: shape.height, side, front, back }, true)).translate(key.x, key.y, 0),
+      mesh: (made ? made(key, false) : tallCap(placed(key), full).clone()).applyMatrix4(placeOf(key)),
+      line: (made ? made(key, true) : capGeometry(key.w, key.h, { high: shape.height, side, front, back }, true)).applyMatrix4(placeOf(key)),
       strokes: [],
       name: key.name,
       travel,
     }));
-    return together(mat, parts, at, `keys-${name}`, { weight: 0.5, ...(bright ? { tint: true, crease: 30, inner: 0.35 } : { tops: 0.35, crease: 180 }), ...more });
+    return together(mat, parts, at, `keys-${name}`, { weight: 0.5, ...(bright ? { tint: true, crease: kind.crease ?? 30, inner: 0.35 } : { tops: 0.35, crease: 180 }), ...more });
   });
   const said = keys.flatMap((key) => {
     const { shape, travel, mat } = kindOf(key);
@@ -141,10 +147,10 @@ export function keypad(keys: readonly CalculatorKey[], kinds: Readonly<Record<st
     const [y0, y1, z] = [top[0][1], top[2][1], top[0][2]];
     const slant = Math.atan2(z, y0 + key.h / 2);
     const faces: [Says | undefined, Frame][] = [
-      [key.top, new THREE.Matrix4().makeTranslation(key.x, key.y + (y0 + y1) / 2, z + Math.max(0, -(shape.dish ?? 0)))],
-      [key.slope, new THREE.Matrix4().makeTranslation(key.x, key.y + (y0 - key.h / 2) / 2, z / 2).multiply(new THREE.Matrix4().makeRotationX(slant)).multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.12))],
+      [key.top, new THREE.Matrix4().makeTranslation(0, (y0 + y1) / 2, z + Math.max(0, -(shape.dish ?? 0)))],
+      [key.slope, new THREE.Matrix4().makeTranslation(0, (y0 - key.h / 2) / 2, z / 2).multiply(new THREE.Matrix4().makeRotationX(slant)).multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.12))],
     ];
-    return faces.flatMap(([says, face]) => (says ? [{ says, part: { ...wordPart(says, face), name: key.name, travel } }] : []));
+    return faces.flatMap(([says, face]) => (says ? [{ says, part: { ...wordPart(says, placeOf(key).multiply(face)), name: key.name, travel } }] : []));
   });
   const names = [...sorted(said, ({ says }) => `${says.ink} ${says.thick} ${says.fine ?? false}`)].map(([kind, some]) =>
     together(some[0].says.ink, some.map(({ part }) => part), at, `names-${kind}`, { weight: 0, ...(some[0].says.fine ? { only: "mesh" } : {}) }, some[0].says.thick));
