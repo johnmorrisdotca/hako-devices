@@ -34,13 +34,15 @@ function clearness(mat: Material): number | undefined {
 // ------------------------------------------------------------------------------------------------------------------- writing
 
 /** Runs of points as one path, each step from the last in tenths of a pixel. */
-function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2): string {
+function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2, following = false): string {
   const short = (tenths: number) => (tenths / 10).toString().replace(/^(-?)0\./, "$1.");
   let out = "";
+  let last: Flat | null = null;
   for (const run of runs) {
     const thin = closed ? thinnedLoop(run, slack) : thinned(run, slack);
     if (closed && Math.abs(areaOf(thin)) < 0.25) continue;
     let [px, py] = [Math.round(thin[0][0] * 10), Math.round(thin[0][1] * 10)];
+    const [mx, my] = [px, py];
     let steps = "";
     for (const [x, y] of thin.slice(1)) {
       const [qx, qy] = [Math.round(x * 10), Math.round(y * 10)];
@@ -49,7 +51,9 @@ function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2
       steps += `${steps && !dx.startsWith("-") ? " " : ""}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
       [px, py] = [qx, qy];
     }
-    if (steps) out += `M${short(Math.round(thin[0][0] * 10))} ${short(Math.round(thin[0][1] * 10))}l${steps}${closed ? "z" : ""}`;
+    if (steps && following && last) out += `m${short(mx - last[0])} ${short(my - last[1])} ${steps}`;
+    else if (steps) out += `M${short(Math.round(thin[0][0] * 10))} ${short(Math.round(thin[0][1] * 10))}l${steps}${closed ? "z" : ""}`;
+    if (steps) last = [px, py];
   }
   return out;
 }
@@ -61,6 +65,7 @@ interface Unit {
 
 /** The solids of one group, or one solid alone, as one set of paths. */
 function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
+  if (solids[0].pen) return penUnit(d, solids);
   const outlines = solids.map((solid) => outlineOf(d, solid));
   const [{ mat, weight, inner, tops, plain, tint, colour }] = solids;
   return {
@@ -88,6 +93,25 @@ function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
       if (creases && weight > 0 && !plain) parts.push(`<path d="${creases}" stroke="${LINE}" stroke-width="${inner ?? (weight >= 1.6 ? 1 : 0.5)}"/>`);
       if (weight > 0 && !fine) parts.push(`<path d="${whole}" stroke="${LINE}" stroke-width="${weight}"/>`);
       d.ink(parts.join(""), layer);
+    },
+  };
+}
+
+/** Writing, one path for all of it: each stroke a line in its material's own colour. */
+function penUnit(d: Drawing, solids: readonly Solid[]): Unit {
+  const [{ mat, colour, pen, at }] = solids;
+  const spec = MATERIALS[mat] as { color: string; glow?: string };
+  const see = (point: Vec3, place: THREE.Matrix4): Flat => {
+    const q = new THREE.Vector3(...point).applyMatrix4(d.placement().multiply(place)).project(d.camera);
+    return [((q.x + 1) / 2) * W, ((1 - q.y) / 2) * H];
+  };
+  return {
+    cover: coverOf(solids.flatMap((solid) => outlineOf(d, solid).triangles)),
+    draw: (layer) => {
+      const path = pathOf(solids.flatMap((solid) => (solid.pen?.lines ?? []).map((line) => line.map((point) => see(point, solid.at)))), false, 0.15, true);
+      const [a, b] = [see([0, 0, 0], at), see([10, 0, 0], at)];
+      const wide = Math.max(0.3, Math.round(((pen?.thick ?? 0) / 10) * Math.hypot(b[0] - a[0], b[1] - a[1]) * 20) / 20);
+      if (path) d.ink(`<path d="${path}" stroke="${colour ?? spec.glow ?? spec.color}" stroke-width="${wide}"/>`, layer);
     },
   };
 }

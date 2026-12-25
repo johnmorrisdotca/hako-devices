@@ -256,7 +256,6 @@ export const DEVICES: readonly Device[] = [
   whole("hp-35", "HP-35", "classics", [81, 33, 150], []),
   whole("ti-83", "TI-83", "classics", [88.9, 25.4, 185.4], []),
   whole("ti-84-plus", "TI-84 Plus", "classics", [90, 24, 180], []),
-  whole("ti-30", "TI-30", "classics", [76, 22, 148], []),
   whole("casio-fx-82", "Casio fx-82", "classics", [78, 14, 160], []),
   whole("curta-type-i", "Curta Type I", "classics", [50, 50, 80], []),
   whole("game-boy-pocket-mgb-001", "Game Boy Pocket (MGB-001)", "classics", [77.6, 25.3, 127.6], []),

@@ -41,6 +41,7 @@ export interface Solid {
   cordOf?: string;
   /** Printed: one flat shape in its material's own colour in the drawing. */
   tint?: boolean;
+  pen?: { lines: readonly (readonly Vec3[])[]; thick: number }; // writing: strokes drawn as lines in the material's colour, not as outlines of the mesh; `line` is then the room it takes
   /** A colour in place of the material's own, as #rrggbb. */
   colour?: string;
   /** The same solid as the keys it is made of, each on its own with its name, placed by `at`: taken in its place in a device built to move. */
@@ -128,8 +129,7 @@ export const facing = {
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
 
-export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split" | "tint" | "colour" | "cordOf">>;
-
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split" | "tint" | "pen" | "colour" | "cordOf">>;
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
 
 /** The cord and the plug of a device: they trail off it. */

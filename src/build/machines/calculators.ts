@@ -46,13 +46,6 @@ export const CALCULATORS: Readonly<Record<string, MachineSpec>> = {
     corner: 8,
     marks: [...graphing([90, 24, 180]), back("dark", 0, 55, 62, 78), back("slot", 0, 100, 18, 6)],
   },
-  // No size was on the pages opened. The mesh is a stand-in so the red-display body can be drawn. The photograph is the early TI-30 with a red window.
-  "ti-30": {
-    size: [76, 22, 148],
-    body: "plastic-char",
-    corner: 3,
-    marks: [front("light", 0, 128, 52, 12), front("key", 0, 68, 9, 6, { cols: 5, rows: 8, gap: 2 })],
-  },
   // No size was on the series page. The mesh is a stand-in. The photograph shows a display, a slide, and a keypad.
   "casio-fx-82": {
     size: [78, 14, 160],

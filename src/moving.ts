@@ -365,6 +365,13 @@ export interface Pressing {
   typed?: Readonly<Record<string, string>>;
 }
 
+/** A keyboard's keys for a calculator's: the number pad and the signs. */
+const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
+  ...Object.fromEntries([...Array(10).keys()].map((n) => [`Numpad${n}`, String(n)])),
+  ...{ NumpadAdd: "plus", NumpadSubtract: "minus", NumpadMultiply: "multiply", NumpadDivide: "divide", NumpadDecimal: "point", Period: "point", Minus: "minus", Slash: "divide", Backspace: "clear" },
+};
+const CALCULATOR_KEYS = { ...ON_A_CALCULATOR, Equal: "equal", Enter: "equal", NumpadEnter: "equal" };
+
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
   "apple-usb-mouse": { sound: "mouse-button" },
@@ -380,6 +387,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "nintendo-gamecube": { sound: "pad-button" },
   dreamcast: { sound: "pad-button" },
   "dreamcast-vmu": { sound: "pad-button" },
+  "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

@@ -1,4 +1,5 @@
 // Every material a device may use, for the kit (build/kit.ts hands them on): a colour, how much of a metal it is and how rough.
+import { CALCULATOR_MATERIALS } from "./calculator-materials.ts";
 import { PLAY_MATERIALS } from "./play-materials.ts";
 
 export interface MaterialSpec {
@@ -177,6 +178,7 @@ export const MATERIALS = {
   "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
   ...PLAY_MATERIALS,
+  ...CALCULATOR_MATERIALS,
   "rubber-ash": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 

@@ -1,6 +1,7 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
+import { CALCULATOR_GADGETS } from "./calculators.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
 import { atari2600Cartridge, atari7800Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
@@ -106,6 +107,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...MEMORY_CARDS,
   ...USB_STICKS,
   ...USB_ADAPTERS,
+  ...CALCULATOR_GADGETS,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
