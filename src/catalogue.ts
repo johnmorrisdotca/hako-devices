@@ -250,7 +250,7 @@ export const DEVICES: readonly Device[] = [
   whole("commodore-64c-ultimate", "Commodore 64C Ultimate", "classics", [412, 239, 68], ports({ power: 1, hdmi: 1, ethernet: 1, "usb-a": 2 })),
   whole("thec64", "THEC64", "classics", [402, 205, 82], ports({ "usb-a": 4, hdmi: 1, "usb-micro": 1 })),
   whole("commodore-64-ultimate", "Commodore 64 Ultimate", "classics", [402, 205, 82], ports({ power: 1, hdmi: 1, ethernet: 1, "usb-a": 2 })),
-  whole("dreamcast", "Dreamcast", "classics", [190, 195.8, 75.5], ports({ audio: 1, power: 1 })),
+  whole("dreamcast", "Dreamcast", "classics", [190, 195.8, 75.5], []),
   whole("hp-12c", "HP-12C", "classics", [128, 79, 15], []),
   whole("hp-15c", "HP-15C", "classics", [128, 79, 15], []),
   whole("hp-35", "HP-35", "classics", [81, 33, 150], []),

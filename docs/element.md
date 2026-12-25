@@ -60,6 +60,8 @@ A device with named places can be shown with objects in them. `with` is a list o
 | `playstation-scph-1000` | `controller-1`, `controller-2` | `playstation-controller` or `dualshock`: it lies on the table in front of the console, its plug in the socket under the memory card's slot, the slack of its cord in a coil |
 | | `disc` | `compact-disc`, on the hub under the lid: it shows with `open` |
 | `dreamcast-controller` | `memory-unit-1`, `memory-unit-2` | `dreamcast-vmu`: it goes into the bay at the far end, plug first and without its cap. `memory-unit-1` is the upper slot, where its screen lies under the window; `memory-unit-2` is the lower one. A line drawing shows only the screen in the window |
+| `dreamcast` | `controller-1` to `controller-4` | `dreamcast-controller`: it lies on the table in front of the console, its plug in one of the four sockets; its cord leaves it at the player's end and comes round to the console, the slack in a coil |
+| | `disc` | `gd-rom`, on the hub under the lid: it shows with `open` |
 | `nintendo-gamecube` | `controller-1` to `controller-4` | `nintendo-gamecube-controller`: it lies on the table in front of the console, its plug in one of the four sockets, the slack of its cord in a coil |
 | | `disc` | `gamecube-game-disc`, on the hub under the lid: it shows with `open` |
 | | `memory-card-1`, `memory-card-2` | `gamecube-memory-card`, in one of the two slots under the sockets, its label up, 25 mm deep (an estimate) |
@@ -112,6 +114,7 @@ A part that opens on the real device opens here, with its inside drawn. `open` s
 | Device | Opens | Its inside | Places under it |
 | --- | --- | --- | --- |
 | `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, its printed side up: `sticker` says what is printed on it |
+| `dreamcast` | `lid`: the round lid with its tail turns up about the back edge, by about 60 degrees (an estimate: nobody states the angle) | the ledge the lid rests on and the round well in it (its depth is an estimate), with the tray and its two hollows for a finger, the drive's black plate, the hub and the lens in its slot; inside the lid its rim; a disc in the place `disc` lies on the hub |
 | `nintendo-gamecube` | `lid`: the square lid with the round black plate turns up about its back edge, by about 60 degrees (an estimate: nobody states the angle) | the ledge the lid's rim rests on and the round well in it, about 20 mm deep (an estimate), with the drive's round black plate, the hub and the lens in its slot at the bottom; inside the lid its rim and the round clamp; a disc in the place `disc` lies on the hub |
 | `family-computer-famicom` | `door`: the red band folds right over about its back edge and lies in front of the vents (180 degrees) | the well with its long connector | `cartridge`, which holds the door open |
 | `nintendo-entertainment-system-nes-001` | `door`: the flap turns up about its top back edge, by about 100 degrees | the bay and the mouth of the tray | `cartridge` |
@@ -140,6 +143,7 @@ A key, a button or a direction pad goes down when it is pressed. `pressed` names
 | `dreamcast-controller` | `a`, `b`, `x`, `y`, `start`; `l`, `r`, the two triggers, which turn about their upper edge into the hollows behind them; `up`, `down`, `left`, `right` lean the cross towards that arm; `stick-up`, `stick-down`, `stick-left`, `stick-right` lean the stick that way | 0.8 to 1.2 mm, the triggers 9 mm at their lower edge (estimates) |
 | `nintendo-gamecube-controller` | `a`, `b`, `x`, `y`, `z`, `start`; `l`, `r`, the two triggers; `up`, `down`, `left`, `right` lean the cross towards that arm; `stick-up`, `stick-down`, `stick-left`, `stick-right` and `c-up`, `c-down`, `c-left`, `c-right` lean a stick that way | 0.8 to 1.5 mm, the triggers 5 mm, the sticks 2.2 mm at the rim of the cap (estimates) |
 | `nintendo-gamecube` | `power`, `reset`, `open`, the three round keys on its top | 1.5 mm (an estimate) |
+| `dreamcast` | `power`, `open`, the two round keys at the front of its top | 1.5 mm (an estimate) |
 | `amiga-1000-keyboard` | every key, named as on the Macintosh Keyboard, and also `escape`, `f1` to `f10`, `delete`, `help`, `control`, `alt`, `alt-right`, `amiga`, `amiga-right`, `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, and on the pad `numpad0` to `numpad9`, `numpad-decimal`, `numpad-subtract`, `numpad-enter` | 4 mm (the keyboard's own drawing, quoted by the Deskthority wiki) |
 | `amiga-1000-mouse` | `left`, `right` | 1 mm (an estimate) |
 | `amiga-1000` | `eject`, the key of the disk drive | 3 mm (an estimate) |

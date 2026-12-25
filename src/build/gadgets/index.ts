@@ -11,6 +11,7 @@ import { intellivision } from "./consoles-american.ts";
 import { atari5200, atari7800 } from "./consoles-atari.ts";
 import { amigaCd32 } from "./consoles-commodore.ts";
 import { famicom, nes } from "./consoles-early.ts";
+import { dreamcast } from "./consoles-dreamcast.ts";
 import { gamecube } from "./consoles-gamecube.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
 import { pcEngine, turboGrafx } from "./consoles-nec.ts";
@@ -53,6 +54,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "xbox-series-s": xboxSlab,
   "wii-rvl-001": wii,
   "nintendo-gamecube": gamecube,
+  dreamcast,
   "playstation-2-fat": ps2,
   "playstation-4-original": ps4,
   "game-boy-pocket-mgb-001": gameBoyPocket,

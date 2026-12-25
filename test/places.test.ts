@@ -279,6 +279,31 @@ test("the Dreamcast controller has its whole cord, and takes a memory unit witho
   assert.throws(() => buildDevice(PAD, { with: { "memory-unit-1": "gd-rom" } }), /does not go into/);
 });
 
+test("the Dreamcast takes its controller in each of its four sockets, with its whole cord, and its disc on the hub under the lid", () => {
+  const [CONSOLE, PAD] = ["dreamcast", "dreamcast-controller"];
+  const names = ["controller-1", "controller-2", "controller-3", "controller-4"];
+  const all = buildDevice(CONSOLE, { with: Object.fromEntries(names.map((name) => [name, PAD])) });
+  assert.equal(all.model.wires.length, 4);
+  for (const [i, name] of names.entries()) {
+    assert.ok(Math.abs(wireLength(all.model.wires[i]) - WIRES[PAD].length) <= WIRES[PAD].length * 0.02, `${wireLength(all.model.wires[i])}`);
+    // the cord ends at the back of its plug, which stands out of the socket on the front
+    const end = all.model.wires[i][all.model.wires[i].length - 1];
+    const { at } = placesOf(CONSOLE)[name];
+    assert.ok(Math.abs(end[0] - at[0]) < 1 && Math.abs(end[1] - at[1]) < 1 && end[2] > at[2], `${end}`);
+  }
+  assert.equal(buildDevice(CONSOLE, { with: { "controller-3": PAD }, wire: "none" }).model.wires.length, 0);
+  // a disc under the shut lid is out of sight; with the lid open it shows
+  const open = buildDevice(CONSOLE, { with: { disc: "gd-rom" }, open: 1 }).svg();
+  assert.notEqual(open, buildDevice(CONSOLE, { open: 1 }).svg());
+  assert.notEqual(open, buildDevice(CONSOLE, { with: { disc: "gd-rom" } }).svg());
+  assert.deepEqual(placesOf(CONSOLE).disc.under, "lid");
+  assert.throws(() => buildDevice(CONSOLE, { with: { disc: "gamecube-game-disc" } }));
+  // the console alone is the same as with no state, and no taller than the list says
+  assert.equal(buildDevice(CONSOLE, {}).svg(), buildDevice(CONSOLE).svg());
+  const { bounds } = extent(buildDevice(CONSOLE).model);
+  assert.ok(Math.abs(bounds.max.y - bounds.min.y - 75.5) < 0.6 && Math.abs(bounds.max.x - bounds.min.x - 190) < 1.5 && Math.abs(bounds.max.z - bounds.min.z - 195.8) < 1.5, JSON.stringify(bounds));
+});
+
 test("the GameCube takes its controller in each of its four sockets, with its whole cord, and its small disc on the hub under the lid", () => {
   const [CONSOLE, PAD] = ["nintendo-gamecube", "nintendo-gamecube-controller"];
   const near = (points: readonly Vec3[]) => assert.ok(Math.abs(wireLength(points) - WIRES[PAD].length) <= WIRES[PAD].length * 0.02, `${wireLength(points)}`);

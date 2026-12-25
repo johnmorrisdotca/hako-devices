@@ -166,6 +166,14 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     "controller-3": { at: [7.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [80, 245], turn: -8, coil: [165, 120] }, sound: "plug" },
     "controller-4": { at: [35.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [250, 200], turn: -22, coil: [335, 40] }, sound: "plug" },
   },
+  // the disc lies on the hub under the lid; each controller lies on the table before the console, its plug in one of the four sockets, and its cord, which leaves it at the player's end, comes round to the console
+  dreamcast: {
+    disc: { at: [0, 64.7, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["gd-rom"], under: "lid", sound: "disc" },
+    "controller-1": { at: [-49.5, 24.5, 96.8], into: [0, 0, -1], up: [0, 1, 0], takes: ["dreamcast-controller"], rest: { at: [-330, 235], turn: 12, coil: [-235, 300] }, sound: "plug" },
+    "controller-2": { at: [-19.5, 24.5, 96.8], into: [0, 0, -1], up: [0, 1, 0], takes: ["dreamcast-controller"], rest: { at: [-115, 300], turn: 6, coil: [-12, 400] }, sound: "plug" },
+    "controller-3": { at: [10.5, 24.5, 96.8], into: [0, 0, -1], up: [0, 1, 0], takes: ["dreamcast-controller"], rest: { at: [115, 300], turn: -6, coil: [40, 480] }, sound: "plug" },
+    "controller-4": { at: [40.5, 24.5, 96.8], into: [0, 0, -1], up: [0, 1, 0], takes: ["dreamcast-controller"], rest: { at: [330, 235], turn: -12, coil: [235, 300] }, sound: "plug" },
+  },
   // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
   "super-famicom": {
     cartridge: { at: [0, 58.4, -18.2], into: [0, -1, 0], up: [0, 0, 1], takes: ["super-famicom-cartridge"], depth: 24, holds: "door", sound: "cartridge" },
@@ -267,6 +275,8 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "playstation-scph-1000": { lid: { hinge: { at: [0, 54, -80.5], axis: [-1, 0, 0] }, angle: 55, angleFrom: null, sound: "lid" } },
   // the square lid turns up about its back edge; how far (about 60 degrees) is judged from a photograph of an open one
   "nintendo-gamecube": { lid: { hinge: { at: [0, 107.2, -39], axis: [-1, 0, 0] }, angle: 60, angleFrom: null, sound: "lid" } },
+  // the round lid with its tail turns up about the back edge; how far (about 60 degrees) is judged from a photograph of an open one
+  dreamcast: { lid: { hinge: { at: [0, 65.5, -95.9], axis: [-1, 0, 0] }, angle: 60, angleFrom: null, sound: "lid" } },
   // the doors over the slots of consoles: the way each turns is seen in photographs of open ones, how far it goes is judged from them
   "family-computer-famicom": { door: { hinge: { at: [0, 42.2, -42.2], axis: [-1, 0, 0] }, angle: 180, angleFrom: null, sound: "lid" } },
   "super-famicom": { door: { hinge: { at: [0, 60.6, -28.4], axis: [1, 0, 0] }, angle: 82, angleFrom: null, sound: "lid" } },
@@ -317,6 +327,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "nintendo-3ds-game-card": { at: [0, 34, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
   "gamecube-game-disc": { at: [0, 40, 0], into: [0, 0, -1], up: [0, -1, 0] },
+  "gd-rom": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
   // its upper end goes in as far as the label
   "playstation-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "playstation-2-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
@@ -366,6 +377,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "nintendo-gamecube-controller": { sound: "pad-button" },
   "dreamcast-controller": { sound: "pad-button" },
   "nintendo-gamecube": { sound: "pad-button" },
+  dreamcast: { sound: "pad-button" },
   "dreamcast-vmu": { sound: "pad-button" },
 };
 

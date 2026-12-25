@@ -96,8 +96,8 @@ const plug = (mat: Material, at: Frame): Piece[] =>
   moveAll(at, [
     turned(mat, [[2.6, 0], [3.6, 1], [4.2, 9], [5, 10]], place(0, 0, -36, 90, 0, 0), { weight: 0.5, plain: true }, 16, 10),
     pushed(mat, roundRect(23, 11, 2, 3), 26, 1, place(0, 0, -26), { weight: 0.9, plain: true }, 2),
-    pushed("stick-steel", roundRect(17.5, 7.4, 1.2, 2), 9, 0.4, place(), { weight: 0.6, plain: true }, 1),
-    sheet("hole", roundRect(15.5, 5.4, 0.8, 2), place(0, 0, 9), { weight: 0.25, lift: 0.06 }),
+    pushed("stick-steel", roundRect(13.2, 8.6, 2, 2), 9, 0.4, place(), { weight: 0.6, plain: true }, 1),
+    sheet("hole", roundRect(11.2, 6.4, 1.2, 2), place(0, 0, 9), { weight: 0.25, lift: 0.06 }),
   ]);
 
 /** The controller as it lies on a table, on the housing of its bay and on its two grips, its face level. Its whole cord leaves at the player's end, as on the real one, and lies before it in a coil with the plug beside it, or runs to where `lay` says the plug is. */

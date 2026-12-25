@@ -188,4 +188,6 @@ test("the GameCube controller has its keys, its triggers and both sticks by name
   assert.notEqual(buildDevice("nintendo-gamecube-controller", { pressed: ["z"] }).svg(), buildDevice("nintendo-gamecube-controller").svg());
   assert.equal(pressingOf("nintendo-gamecube-controller")?.sound, "pad-button");
   assert.deepEqual(names("nintendo-gamecube"), ["open 1.5", "power 1.5", "reset 1.5"]);
+  assert.deepEqual(names("dreamcast"), ["open 1.5", "power 1.5"]);
+  assert.equal(pressingOf("dreamcast")?.sound, "pad-button");
 });
