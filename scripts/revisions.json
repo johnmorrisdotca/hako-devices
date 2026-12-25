@@ -82,7 +82,7 @@
   "dreamcast-controller": [{"revision":1,"version":"next","hash":"a0287ac5aba2ad2b"}],
   "dreamcast-vmu": [{"revision":1,"version":"next","hash":"19aeda4c52a5db34"}],
   "dreamcast-vmu-cap": [{"revision":1,"version":"next","hash":"e9e8449b98fe3665"}],
-  "dualsense": [{"revision":1,"version":"next","hash":"0e4670357b028bb8"}],
+  "dualsense": [{"revision":1,"version":"next","hash":"e0da4147f7e3906a"}],
   "dualshock": [{"revision":1,"version":"next","hash":"1878c844807374c9"}],
   "dvd": [{"revision":1,"version":"next","hash":"b39604ca65696e99"}],
   "dynatac-8000x": [{"revision":1,"version":"0.19.0","hash":"256568aa29062297"}],
