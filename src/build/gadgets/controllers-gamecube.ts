@@ -9,7 +9,8 @@ import type { Lay } from "../placing.ts";
 import { type Inside, padGeometry, reach, swell } from "../shell.ts";
 import { cable, circle, facing, type Gadget, inset, moveAll, type Piece, type Point, type Press, place, pushed, roundRect, sheet, skin, solid, stud, trailing, turned } from "../solid.ts";
 import { layWire } from "../wire.ts";
-import { button, dpad, letter } from "./controllers.ts";
+import { crossOf } from "./consoles-early.ts";
+import { arms, button, dpad, letter } from "./controllers.ts";
 import { seam } from "./parts.ts";
 
 /** The photograph: its pixels to a millimetre, and the pixel that is the middle of the controller. */
@@ -65,6 +66,42 @@ const crown = (x: number, z: number) => {
 const over: Inside = (x, z, d) => rim(x, z) + (crown(x, z) - rim(x, z)) * swell(d, 9 - 5.5 * arch(x, z));
 const under: Inside = (x, z, d) => rim(x, z) - (rim(x, z) - belly(x, z)) * swell(d, 10 - 4 * drum(x, z));
 
+/** The hollow a trigger goes down into, cut out of the lower shell under the rim, as the views of the back and of the side have it. From above it takes the trigger's width (the right one's; the left is its mirror) from the far edge towards the player,
+ * on the lines of the 2.5 mm grid the body is cut from, so that its walls stand upright; it is open between the height of its floor and that of its roof. How deep it goes behind the trigger is an estimate. */
+const [HOLLOW, DEEP, CHIN, ROOF] = [[33.75, 58.75], -28.75, 13.7, 33.5] as const;
+const hollow = (x: number, z: number) => Math.abs(x) > HOLLOW[0] && Math.abs(x) < HOLLOW[1] && z < DEEP;
+/** The underside of the mesh: over a hollow only the upper shell is left, down to the hollow's roof, which is level as far as the last points of the grid before the rim: its edge is then one straight line from behind. */
+const cut: Inside = (x, z, d) => (hollow(x, z) ? ROOF : under(x, z, d));
+/** The far edge of the body at a place across it, on the side of a hollow. */
+const farEdge = (x: number) => {
+  let z = -60;
+  while (reach(PLAN, x, z) <= 0) z += 0.1;
+  return z;
+};
+const across = (side: 1 | -1) => Array.from({ length: 12 }, (_, k) => side * (32.5 + 2.5 * k));
+/** What is left of the lower shell under a hollow: the hump as it was, as high as the hollow's floor, cut across at each line of the grid. */
+const chin = (side: 1 | -1): THREE.BufferGeometry => {
+  const low = (x: number, z: number) => under(x, z, reach(PLAN, x, z));
+  return skin(
+    across(side).map((x) => {
+      let [far, near] = [farEdge(x), DEEP + 1.25];
+      // where the far wall is as high as the floor
+      for (let i = 0; i < 24; i++) [far, near] = low(x, (far + near) / 2) > CHIN ? [(far + near) / 2, near] : [far, (far + near) / 2];
+      return [[x, CHIN, DEEP + 1.25] as Vec3, [x, CHIN, far] as Vec3, ...Array.from({ length: 9 }, (_, i): Vec3 => [x, Math.min(CHIN, low(x, far + ((DEEP + 1.25 - far) * (i + 1)) / 9)), far + ((DEEP + 1.25 - far) * (i + 1)) / 9])];
+    }),
+    40,
+  );
+};
+/** The edge of the upper shell over a hollow: a band along the far edge from the rim down to the roof, so that the hollow's upper edge follows the outline and not the grid. */
+const lip = (side: 1 | -1): THREE.BufferGeometry =>
+  skin(
+    across(side).map((x) => {
+      const z = farEdge(x);
+      return [[x, rim(x, z), z], [x, ROOF, z], [x, ROOF, z + 3], [x, rim(x, z), z + 3]] as Vec3[];
+    }),
+    40,
+  );
+
 type Frame = ReturnType<typeof place>;
 const top = (x: number, z: number, y = FACE) => facing.top(x, y, z);
 
@@ -103,6 +140,8 @@ const stick = (name: string, mat: Material, at: Frame, collar: number, [ball, st
     sheet("plastic-indigo", circle(collar + 2.2, 8), at.clone().multiply(place(0, 0, 1.6)), { weight: 0.4, lift: 0, only: "drawing" }),
     sheet("hole", circle(collar, 8), at.clone().multiply(place(0, 0, 1.6)), { weight: 0.4, lift: 0, only: "drawing" }),
     solid(mat, roundButton(cap, 2.6, { dome: rings ? -0.5 : 0.6, edge: 1 }), at.clone().multiply(place(0, 0, high - 2.6)), { weight: 0.8, press, line: roundButton(cap, 2.6, { edge: 0.01, seg: 18 }) }),
+    // the cap's underside, which shows when the stick leans
+    sheet(mat, circle(cap, 28), at.clone().multiply(place(0, 0, high - 2.6, 180, 0, 0)), { weight: 0, lift: 0, only: "mesh", press }),
     turned(mat, [[ball, 0.2], [ball * 0.86, 2], [stem + 1.2, 3.2], [stem, 4]], upright, { only: "mesh", press }, 24, 14),
     stud(mat, stem, high - 2.6, 0, at, { weight: 0, only: "mesh", press }, 14),
     ...(rings ? [2.6, 4.6, 6.4].map((r) => seam([...circle(r, 20), [r, 0]], 0.3, at.clone().multiply(place(0, 0, high - 0.35)), { mat: "pad-ash", weight: 0, only: "mesh", press })) : []),
@@ -138,7 +177,8 @@ export function gamecubeController(lay?: Lay): Gadget {
     trigger(1),
     // the sleeve the cord leaves through, in the middle of the far edge
     stud("rubber", 3.2, 4.5, 0.6, facing.back(0, 38, -50), { weight: 0.3, plain: true }, 14),
-    solid(body, padGeometry(PLAN, over, under, 2.5), place(), { weight: 1.5, crease: 180, line: padGeometry(PLAN, over, under, 9) }),
+    solid(body, padGeometry(PLAN, over, cut, 2.5), place(), { weight: 1.5, crease: 180, line: padGeometry(PLAN, over, under, 9) }),
+    ...([-1, 1] as const).flatMap((side) => [chin(side), lip(side)].map((shape) => solid(body, shape, place(), { weight: 0, only: "mesh" }))),
     // the two drums before the grips, and for the drawing their faces and those of the two upper lobes; the dish round the stick
     ...[-1, 1].map((side) => turned(body, [[17.2, 35.5], [18.3, 36.8], [18.3, DRUM - 1.2], [17.1, DRUM]], place(side * PAD[0], 0, PAD[1]), { weight: 1.2, crease: 180 }, 44, 18)),
     ...[STICK, PAD].flatMap(([x, z], i) => [-1, 1].map((side) => sheet(body, circle(i ? 17.1 : 19.5, 16), top(side * x, z, i ? DRUM : FACE), { weight: 0.6, lift: 0, only: "drawing" }))),
@@ -153,6 +193,8 @@ export function gamecubeController(lay?: Lay): Gadget {
     ...stick("stick", key, top(STICK[0], STICK[1]), 11.9, [10, 4.4, 8.3, 11], true),
     seam([...circle(10.6, 32), [10.6, 0]], 0.35, top(PAD[0], PAD[1], DRUM + 0.04), { mat: "indigo-shade", weight: 0, only: "mesh" }),
     ...dpad(key, 17.9, 6.4, 2.2, top(PAD[0], PAD[1], DRUM)),
+    // the cross's underside, which shows under the arm that comes up when it leans
+    sheet(key, crossOf(17.9, 6.4), top(PAD[0], PAD[1], DRUM).multiply(place(0, 0, 0, 180, 0, 0)), { weight: 0, lift: 0, only: "mesh", press: arms() }),
     ...stick("c", "pad-yellow", top(-PAD[0], PAD[1], DRUM), 10.8, [9.6, 3.6, 5.6, 8.2], false),
     ...button("start", 0.8, key, 3.2, 1.6, top(-0.4, -16.9, PANEL), { dome: 0.4 }),
     ...button("a", 1.5, "button-jade", 8.2, 3, top(A[0], A[1]), { dome: 0.8, edge: 0.9 }),
