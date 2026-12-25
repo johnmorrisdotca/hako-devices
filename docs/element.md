@@ -35,7 +35,7 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 | `sticker` | The label of a cartridge: `art` is its picture and the default, `plain` an empty one, `plain: #2f6fb0` an empty one in a colour, `none` takes it off (see [Its label](#its-label)) |
 | `open` | How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name (see [What opens](#what-opens)) |
 | `pressed` | The keys and buttons that are held down, by name: `shift, a` (see [What is pressed](#what-is-pressed)) |
-| `sound` | The small sounds of its moving parts, made in the browser; silent without it (see [Sound](#sound)) |
+| `sound` | The small sounds of its moving parts; silent without it (see [Sound](#sound)) |
 | `body-colour` | `#rrggbb`: the body of the mesh in this colour, in the 3D view. A tint, not a drawing of that colour: [what colours a machine came in](assets.md#what-colours-a-machine-came-in) |
 
 ## What it says
@@ -162,7 +162,7 @@ The package is silent. With `sound`, the element plays a small sound for each `h
 <hako-device key="macintosh-keyboard" pressed sound></hako-device>
 ```
 
-The sounds are made in the browser with Web Audio by the package's own code: a short burst of noise through a filter and a short tone under it, different for each kind of part, and a little different every time. There are no recordings, so there is nothing to download and no licence to check. They are short (the longest, a disc tray, is under a fifth of a second) and quiet. The file that makes them is fetched only by an element with `sound`, when its first part moves. Nothing sounds before the reader has pressed something on the page, and a device that only turns never sounds. A page that wants its own sounds leaves `sound` off and listens to `hako-move`.
+The sounds are short takes made for this package, one to four for each part and each way it moves; one is picked each time and played a little differently. None is a maker's own sound, and they are under the package's MIT licence like the rest. Most are a third of a second or less; the longest, a disc tray sliding, is just over a second. The file that holds them (about 155 KB) is fetched only by an element with `sound`, when its first part moves. Nothing sounds before the reader has pressed something on the page, and a device that only turns never sounds. A page that wants its own sounds leaves `sound` off and listens to `hako-move`.
 
 Without the attribute nothing changes: the device is its shipped drawing and mesh, shut. In code: `buildDevice("playstation-scph-1000", { open: 1, with: { disc: "compact-disc" } })`, and `{ live: true }` for the shut device with its moving parts.
 

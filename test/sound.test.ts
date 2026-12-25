@@ -1,37 +1,55 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "vitest";
 import { attributesFromOptions, optionsFromAttributes } from "../src/attrs.ts";
-import { LOUDEST, play, voiceOf } from "../src/element/sound.ts";
+import { LOUDEST, play, takeOf } from "../src/element/sound.ts";
+import { CLIPS } from "../src/element/sound-clips.data.ts";
 import type { SoundKind } from "../src/moving.ts";
 
 const KINDS: readonly SoundKind[] = ["rubber-key", "click-key", "flat-key", "mouse-button", "wheel", "pad-button", "slide-switch", "lid", "cartridge", "plug", "disc", "tray"];
 
-test("every kind of part has a sound of its own, and each is short and quiet", () => {
-  const said = KINDS.map((kind) => JSON.stringify(voiceOf(kind, "press")));
-  assert.equal(new Set(said).size, KINDS.length);
+const bytesOf = (clip: string) => Buffer.from(clip, "base64");
+
+test("every kind of part has takes of its own for both ways it moves, short and small", () => {
+  assert.deepEqual(Object.keys(CLIPS).sort(), [...KINDS].sort());
+  const all = KINDS.flatMap((kind) => [...CLIPS[kind].down, ...CLIPS[kind].up]);
+  assert.equal(new Set(all).size, all.length);
   for (const kind of KINDS) {
-    const voice = voiceOf(kind, "press");
-    assert.ok(voice.hiss <= 0.2 && voice.ring <= 0.2 && voice.hiss > 0 && voice.ring > 0, kind);
-    assert.ok(voice.loud > 0 && voice.loud <= 1, kind);
+    assert.ok(CLIPS[kind].down.length > 0 && CLIPS[kind].up.length > 0, kind);
+    for (const clip of [...CLIPS[kind].down, ...CLIPS[kind].up]) {
+      const bytes = bytesOf(clip);
+      assert.ok(bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0, `${kind} is an MP3 with nothing before its sound`);
+      // 64 kbit a second
+      assert.ok(bytes.length / 8000 < (kind === "tray" ? 1.6 : 0.5), `${kind} is ${bytes.length / 8000} s`);
+    }
   }
-  assert.ok(LOUDEST <= 0.2);
+  assert.ok(all.reduce((sum, clip) => sum + bytesOf(clip).length, 0) < 120_000);
 });
 
-test("a key, a mouse button, a controller button and a lid do not sound alike: a click is high and short, a lid low and long", () => {
-  const [key, mouse, pad, lid] = (["click-key", "mouse-button", "pad-button", "lid"] as const).map((kind) => voiceOf(kind, "press"));
-  assert.ok(mouse.noise > key.noise && key.noise > pad.noise && pad.noise > lid.noise);
-  assert.ok(mouse.hiss < key.hiss && key.hiss < pad.hiss && pad.hiss < lid.hiss);
-  assert.ok(mouse.tone > key.tone && key.tone > pad.tone && pad.tone > lid.tone);
+test("the takes in the source are the files in data/sounds", () => {
+  const files = readdirSync("data/sounds").sort();
+  assert.equal(files.length, KINDS.reduce((sum, kind) => sum + CLIPS[kind].down.length + CLIPS[kind].up.length, 0));
+  for (const file of files) {
+    const [, kind, way, take] = /^([a-z-]+)-(down|up)-(\d+)\.mp3$/.exec(file) ?? [];
+    assert.ok(readFileSync(`data/sounds/${file}`).equals(bytesOf(CLIPS[kind as SoundKind][way as "down" | "up"][Number(take) - 1])), file);
+  }
 });
 
-test("a key coming up is lighter and higher than going down, a lid shutting is the heavier end of its way, and no two are quite the same", () => {
-  const [down, up] = [voiceOf("click-key", "press"), voiceOf("click-key", "release")];
-  assert.ok(up.loud < down.loud * 0.7 && up.noise > down.noise && up.tone > down.tone);
-  assert.ok(voiceOf("lid", "open").loud < voiceOf("lid", "shut").loud);
-  assert.ok(voiceOf("cartridge", "out").loud < voiceOf("cartridge", "in").loud);
-  const [one, other] = [voiceOf("click-key", "press", -1), voiceOf("click-key", "press", 1)];
-  assert.ok(other.noise > one.noise && other.loud > one.loud);
-  assert.ok(other.noise / one.noise < 1.15 && other.loud / one.loud < 1.4);
+test("a key coming up, a lid opening and a thing taken out have takes of their own and are lighter, and no two are quite the same", () => {
+  for (const kind of KINDS) {
+    const [down, up] = [takeOf(kind, "press"), takeOf(kind, "release")];
+    assert.ok(down.clip === CLIPS[kind].down[0] && up.clip === CLIPS[kind].up[0], kind);
+    assert.ok(up.loud < down.loud * 0.7 && down.loud > 0 && down.loud <= 1, kind);
+    assert.equal(takeOf(kind, "press", 1).clip, CLIPS[kind].down.at(-1));
+  }
+  assert.equal(takeOf("lid", "open").clip, CLIPS.lid.up[0]);
+  assert.equal(takeOf("lid", "shut").clip, CLIPS.lid.down[0]);
+  assert.equal(takeOf("cartridge", "out").clip, CLIPS.cartridge.up[0]);
+  assert.equal(takeOf("cartridge", "in").clip, CLIPS.cartridge.down[0]);
+  const [one, other] = [takeOf("click-key", "press", 0, -1), takeOf("click-key", "press", 0, 1)];
+  assert.ok(other.rate > one.rate && other.loud > one.loud);
+  assert.ok(other.rate / one.rate < 1.15 && other.loud / one.loud < 1.4);
+  assert.ok(LOUDEST <= 0.5);
 });
 
 test("where there is nothing to play with, or the move has no sound, nothing happens", () => {

@@ -135,6 +135,7 @@
     "family:readme": "kazoku-family-readme",
     "machines": "node scripts/make-machines.ts",
     "revisions": "node scripts/build-revisions.ts",
+    "sounds": "node scripts/make-sounds.ts",
     "docs:site": "pnpm build && kazoku-docs-site build",
     "docs:check": "pnpm build && kazoku-docs-site check",
     "size": "kazoku-docs-site size"
