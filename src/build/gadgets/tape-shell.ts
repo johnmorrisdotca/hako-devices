@@ -1,5 +1,5 @@
 // What the tape cassettes share: hubs with their teeth, the tape through a window, a label with a hole in it, and the cases of video tapes with a lid along the upper edge. Everything is given from the lower left corner as it is seen from the front, and stands with its middle at 0.
-import * as THREE from "three";
+import type * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "../kit.ts";
 import { circle, type Piece, type Point, place, sheet, type Solid, solid } from "../solid.ts";
@@ -92,7 +92,7 @@ export function liddedCase({ high: H, r, shade, lidMat, band, cheek, side, mouth
   const corner = plate(0, 0, W, 9, [r, 0, 0, r], 4).filter(([, y]) => y < 9);
   const [right, left] = [corner.filter(([x]) => x > W / 2), corner.filter(([x]) => x < W / 2)];
   const below = (y: number): Point[] => [...right, [W, step], [R, step], [R, y], [L, y], [L, step], [0, step], ...left];
-  const back = gaps.reduce<Point[]>((points, [x0, x1, deep]) => [...points, [x1, top], [x1, top - deep], [x0, top - deep], [x0, top]], []);
+  const back = gaps.flatMap(([x0, x1, deep]): Point[] => [[x1, top], [x1, top - deep], [x0, top - deep], [x0, top]]);
   const [body, ...lines] = flatCase({ ...flat, outline: below(low) }) as Solid[];
   const pieces: Piece[] = [
     { ...body, line: layer(below(H - band - 0.2), -h, h) },
