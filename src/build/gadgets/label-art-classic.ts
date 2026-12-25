@@ -205,7 +205,7 @@ export function maze(w: number, h: number, r: number, lay: Laying): Label {
     { ink: 1, of: walls },
     { ink: 2, of: dots },
     { ink: 3, of: [disc(...at(1, 1), s * 0.36, 24)] },
-    { ink: 4, of: [[[-0.36, -0.3], [0.36, -0.3], [0.36, 0.1], [0, 0.42], [-0.36, 0.1]]].map((shape) => moved(shape as unknown as Point[], ...at(10, 11), s)) },
+    { ink: 4, of: [moved(Array.from({ length: 10 }, (_, k): Point => [-Math.sin((k * Math.PI) / 5) * (k % 2 ? 0.2 : 0.48), Math.cos((k * Math.PI) / 5) * (k % 2 ? 0.2 : 0.48)]), ...at(10, 11), s)] },
   ], lay);
 }
 

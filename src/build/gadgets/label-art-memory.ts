@@ -39,7 +39,7 @@ export function washing(w: number, h: number, r: number, lay: Laying): Label {
   ], lay);
 }
 
-/** A flower in a pot on the sill of a window: the GameCube's memory card. */
+/** A plant in a pot on the sill of a window: the GameCube's memory card. */
 export function geranium(w: number, h: number, r: number, lay: Laying): Label {
   const [R, L, T] = [w / 2, -w / 2, h / 2];
   const bloom = (x: number, y: number, k: number): Point[][] => [[0, 0], [1.3, 0.5], [-1.3, 0.4], [0.7, 1.5], [-0.7, 1.5], [0, -0.9]].map(([a, b]) => disc(x + a * k, y + b * k, 0.95 * k, 12));
