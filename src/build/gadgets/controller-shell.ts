@@ -156,8 +156,11 @@ function between(points: readonly Point[]): [number, number, number][] {
 
 /** A ring of points inside the outline: how deep in millimetres, at most which share of the way to the middle of the part, and every which post has a point on it (1 or 2). */
 export type Ring = readonly [number, number, number];
-/** A strip of a shell, from above, where it falls steeply: from where to where across, and how far apart the points stand there, across the fall and along it. */
-export type Strip = readonly [number, number, number, number];
+/**
+ * A strip of a shell, from above, where it falls steeply: from where to where across, and how far apart the points stand there, across the fall and along it. It may lean outwards on its way to the
+ * player: by how much for each millimetre, and from where.
+ */
+export type Strip = readonly [number, number, number, number, number?, number?];
 /**
  * A part of a body drawn from above, inside the closed row of posts round it: `flat` gives one shell of it as triangles, rings of points at set depths and even triangles inside the last; `lift` sets such
  * triangles onto a shell, `wall` stands an upright wall between two runs of points, and `done` hands over what has been made so far.
@@ -212,15 +215,16 @@ export function worked(ring: readonly Post[]) {
     }
     const inner = within(rings[last]);
     const points = [...rings[last]];
+    const lean = (z: number) => (steep?.[4] ?? 0) * Math.max(0, z - (steep?.[5] ?? 0));
     for (let j = -Math.ceil(80 / (0.866 * grid)); j * 0.866 * grid < 80; j++)
       for (let i = -Math.ceil(75 / grid); i * grid < 75; i++) {
         const p: Point = [(i + (j % 2 ? 0.5 : 0)) * grid, j * 0.866 * grid];
-        if (inner(p[0], p[1]) > 0.55 * grid && !(steep && Math.abs(p[0]) > steep[0] - 0.5 * grid && Math.abs(p[0]) < steep[1] + 0.5 * grid)) points.push(p);
+        if (inner(p[0], p[1]) > 0.55 * grid && !(steep && Math.abs(p[0]) - lean(p[1]) > steep[0] - 0.5 * grid && Math.abs(p[0]) - lean(p[1]) < steep[1] + 0.5 * grid)) points.push(p);
       }
     if (steep)
       for (const side of [-1, 1])
         for (let x = steep[0]; x <= steep[1]; x += steep[2])
-          for (let z = -75; z < 76; z += steep[3]) if (inner(side * x, z) > 0.6 * steep[2]) points.push([side * x, z]);
+          for (let z = -75; z < 76; z += steep[3]) if (inner(side * (x + lean(z)), z) > 0.6 * steep[2]) points.push([side * (x + lean(z)), z]);
     for (const [a, b, c] of between(points)) if (inner((points[a][0] + points[b][0] + points[c][0]) / 3, (points[a][1] + points[b][1] + points[c][1]) / 3) > 0) add(points[a], points[b], points[c]);
     return shapes;
   };

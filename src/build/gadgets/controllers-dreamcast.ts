@@ -30,7 +30,7 @@ const rad = (degrees: number) => (degrees * Math.PI) / 180;
  */
 const HALF: readonly (readonly [number, number, number, number?])[] = [
   [0, DISC[0] - DISC[2], 0], [42.59, -52.99, 51], [42.59, -52.99, 17.2], [59.3, -47.8, 17.2], [63.9, -43.6, 68], [70, -6, 90], [64.8, 40, 102.5],
-  [51.37, 70.94, 125], [47.12, 72.87, 186], [43.37, 70.1, 247], [37.9, 53.2, 262], [33.5, 48.9, 193], [24, 47.01, 189.4, 4], [0, 45, 180],
+  [51.37, 70.94, 125], [47.12, 72.87, 186], [43.37, 70.1, 247], [37.9, 53.2, 262], [33.5, 48.9, 193], [24, 47.01, 189.4], [0, 45, 180],
 ];
 const flip = ([x, z]: Point): Point => [-x, z];
 /** The posts all the way round, the left half mirrored, and the outline through them. Their number can be divided by four, so that every second and every fourth of them are the same on both halves. */
@@ -51,19 +51,25 @@ const [FACE, DECK, LOW, SHELF] = [66.5, 67, 30, 48.5];
 /**
  * Where a grip begins to fall away from the level tongue with the start key: a soft fold from the line round the middle part to the corner of the arch, seen on the photograph, drawn here on the right.
  * A grip falls by how far a place is from that fold and from the level wing behind it, a step across the grip counting for a third of a step along it: so the face has no step in it anywhere.
- * How far the grips fall is an estimate.
+ * The two distances are joined softly, so no crease runs where they are the same. The fold runs outwards on its way to the arch, towards the places beside it: those count as a little farther
+ * (`ALONG`: by how much at most, and from where to where along the grip), so the top of a grip never rises again on its way to the tip. How far the grips fall is an estimate.
  */
 const FOLD: readonly Point[] = [[27.5, 10], [27.5, 24], [37, 50.5]];
 const ACROSS = 0.35;
+const ALONG = [6.5, 24, 86] as const;
 const fall = (x: number, z: number) => {
   const across = Math.abs(x);
-  if (z <= 16 || (z <= FOLD[2][1] && across <= FOLD[1][0] + (Math.max(z, FOLD[1][1]) - FOLD[1][1]) * ((FOLD[2][0] - FOLD[1][0]) / (FOLD[2][1] - FOLD[1][1])))) return 0;
-  let d = z - 16;
+  const beside = ACROSS * (across - FOLD[1][0] - part((z - FOLD[1][1]) / (FOLD[2][1] - FOLD[1][1])) * (FOLD[2][0] - FOLD[1][0]));
+  if (z <= 16 || (z <= FOLD[2][1] && beside <= 0)) return 0;
+  let d = 99;
   for (let i = 0; i + 1 < FOLD.length; i++) {
     const [ax, az, bx, bz] = [FOLD[i][0] * ACROSS, FOLD[i][1], FOLD[i + 1][0] * ACROSS, FOLD[i + 1][1]];
     const t = part(((across * ACROSS - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2));
     d = Math.min(d, Math.hypot(across * ACROSS - ax - t * (bx - ax), z - az - t * (bz - az)));
   }
+  d += ALONG[0] * (Math.max(0, beside) / (Math.max(0, beside) + 3)) * Math.sin(Math.PI * part((z - ALONG[1]) / (ALONG[2] - ALONG[1]))) ** 2;
+  const soft = part(1 - Math.abs(z - 16 - d) / 12);
+  d = Math.max(0, Math.min(d, z - 16) - 3 * soft * soft);
   return (1.6 * d * d) / (d + 12);
 };
 /** The top of the body before its edge is rounded: the middle part a low dome, the wings falling a little outwards, the far edge falling away a little, and the grips falling towards their tips. */
@@ -75,9 +81,15 @@ const crown = (x: number, z: number) => {
 const MIDDLE: readonly Point[] = [[-74, 27], [-66, 20], [-56, 10], [-46, 3], [-36, 0], [-20, 0], [-6, 4], [8, 14], [22, 27], [34, 37], [45, 42], [75, 42]];
 /** The underside under a wing and its grip: the thin wing, and the grip coming down to the table near its tip. */
 const BACK: readonly Point[] = [[-75, 41], [-50, 40], [-34, 37], [-20, 30], [-4, 19], [14, 9], [32, 3], [48, 0], [62, 0], [75, 1.5]];
+/**
+ * How much a place of the underside belongs to a grip: the inner wall of a grip is 9 mm across and stands beside the housing of the bay. On its way to the player it leans outwards by 7 mm (`LEAN`: from
+ * where to where), as the grips do, so that it runs into the inner corner of the grip, where the outline turns: the lip of the arch stays thin up to that corner.
+ */
+const LEAN = [7, 10, 48] as const;
+const grip = (x: number, z: number) => part((Math.abs(x) - 27 - LEAN[0] * ease(part((z - LEAN[1]) / (LEAN[2] - LEAN[1])))) / 9);
 const belly = (x: number, z: number) => {
   const middle = curveAt(MIDDLE, z - 0.011 * Math.min(Math.abs(x), 45) ** 2);
-  return middle + (curveAt(BACK, z) - middle) * ease(part((Math.abs(x) - 27) / 9));
+  return middle + (curveAt(BACK, z) - middle) * ease(grip(x, z));
 };
 /** The hollow a trigger hangs in and turns into, under each wing beside the housing of the bay: its walls are upright. How far it goes is an estimate. */
 const ROOF = 49;
@@ -89,14 +101,14 @@ const rim = (x: number, z: number) => {
 };
 /** The two shells, by how far in from the outline a place is: each is rounded into the rim, the top of a grip widely and the lip of the arch between them tightly. The roof of a hollow is flat, and comes up to the rim at the far edge. */
 const over: Shell = (x, z, d = reach(PLAN, x, z)) => {
-  const grip = ease(part((Math.abs(x) - 30) / 8));
-  return rim(x, z) + (crown(x, z) - rim(x, z)) * swell(d, 5 + part((z - 10) / 30) * (7.5 * grip - 1.5));
+  const wide = ease(part((Math.abs(x) - 30) / 8));
+  return rim(x, z) + (crown(x, z) - rim(x, z)) * swell(d, 5 + part((z - 10) / 30) * (7.5 * wide - 1.5));
 };
-const under: Shell = (x, z, d = reach(PLAN, x, z)) => rim(x, z) - (rim(x, z) - belly(x, z)) * swell(d, 2 + 10 * part((Math.abs(x) - 27) / 9));
+const under: Shell = (x, z, d = reach(PLAN, x, z)) => rim(x, z) - (rim(x, z) - belly(x, z)) * swell(d, 2 + 10 * grip(x, z));
 const roof: Shell = (x, z, d = reach(PLAN, x, z)) => ROOF + (rim(x, z) - ROOF) * (1 - part(d / 0.5));
 
 const TOPS: readonly Ring[] = [[0, 0, 1], [0.35, 0.05, 1], [1.1, 0.1, 1], [2.4, 0.15, 1], [4.2, 0.25, 1], [6.5, 0.4, 1], [10, 0.55, 1]];
-const UNDERS: readonly Ring[] = [[0, 0, 1], [0.5, 0.06, 1], [1.5, 0.14, 1], [3.2, 0.25, 1], [6, 0.4, 1], [10, 0.55, 1]];
+const UNDERS: readonly Ring[] = [[0, 0, 1], [0.5, 0.06, 1], [1.5, 0.14, 1], [3.2, 0.25, 1], [6, 0.4, 1], [8, 0.47, 1], [10, 0.55, 1]];
 /**
  * The underside for the drawing. A drawing shows a face whole or not at all, by whether its middle is hidden, so a tall face that is half hidden leaves a tooth as tall as itself in the outline.
  * The side of a grip is 54 mm tall: here it is cut into steps of 2.4 mm.
@@ -104,10 +116,10 @@ const UNDERS: readonly Ring[] = [[0, 0, 1], [0.5, 0.06, 1], [1.5, 0.14, 1], [3.2
 const DRAWN: readonly Ring[] = [...Array.from({ length: 22 }, (_, k): Ring => [12 * (1 - Math.sqrt(1 - (k / 22.5) ** 2)), (12 * (1 - Math.sqrt(1 - (k / 22.5) ** 2))) / 18, 1]), [10, 0.55, 1]];
 /**
  * The strip of the underside where a grip and its wing come down steeply from the housing of the bay, from above: from where to where across, and how far apart the points stand there, across the fall
- * and along it. They stand closer for the drawing, for the same reason.
+ * and along it. They stand closer for the drawing, for the same reason. The strip leans outwards with the inner wall of the grip.
  */
-const STEEP: Strip = [25.5, 37.5, 1.5, 4];
-const STEEP_DRAWN: Strip = [25.5, 37.5, 0.75, 3];
+const STEEP: Strip = [25.5, 37.5, 1.5, 4, LEAN[0] / (LEAN[2] - LEAN[1]), LEAN[1]];
+const STEEP_DRAWN: Strip = [25.5, 37.5, 0.75, 3, LEAN[0] / (LEAN[2] - LEAN[1]), LEAN[1]];
 
 /**
  * The body, drawn from above. Rings of points follow the outline at set depths inside it, each point straight in from its post, so the rounded edge, the silhouette and the bands of light all run along
@@ -169,12 +181,12 @@ type Frame = ReturnType<typeof place>;
 const top = (x: number, z: number, lift = 0) => facing.top(x, crown(x, z) + lift, z);
 /** A shape drawn from above, [x, z], as a shape on a face that looks up. */
 const above = (points: readonly Point[]): Point[] => points.map(([x, z]): Point => [x, -z]);
-/** The line round the middle part on the face: a circle, which widens over the last 25 degrees to meet the outline in the corners beside the wings. */
+/** The line round the middle part on the face: a circle, which widens over the last 25 degrees towards the corners of the outline beside the wings. It ends where the top turns down to its edge, 5 mm in from the outline. */
 const ROUND: Point[] = Array.from({ length: 87 }, (_, k): Point => {
   const a = 51 + 3 * k;
   const r = DISC[1] + (DISC[2] - DISC[1]) * ease(part((76 - Math.min(a, 360 - a)) / 25));
   return [r * Math.sin(rad(a)), DISC[0] - r * Math.cos(rad(a))];
-});
+}).filter(([x, z]) => reach(PLAN, x, z) > 5);
 /** A thin line lying on the top of the body through places [x, z], `wide` across. */
 const lineOn = (points: readonly Point[], wide: number): THREE.BufferGeometry =>
   surface(
