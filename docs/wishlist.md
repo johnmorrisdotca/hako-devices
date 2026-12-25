@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2649 machines. 997 distinct shapes still to build. 1325 entries are already built: the 528 devices in this package, plus the real models those meshes cover. 1648 entries have a sourced size; the other 1001 are `null` on purpose.**
+**2649 machines. 997 distinct shapes still to build. 1325 entries are already built: the 528 devices in this package, plus the real models those meshes cover. 1653 entries have a sourced size; the other 996 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -236,17 +236,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NeXT Printers | 2 | 2 | 0 |
 |  | NeXT Keyboards | 2 | 2 | 0 |
 |  | NeXT Boards | 1 | 1 | 0 |
-| **13** | **Calculators** | **34** | **26** | **1** |
-|  | Voyager | 6 | 4 | 0 |
+| **13** | **Calculators** | **34** | **26** | **6** |
+|  | Voyager | 6 | 4 | 2 |
 |  | TI-83 | 3 | 2 | 1 |
 |  | Curta | 2 | 1 | 0 |
 |  | fx-82 | 2 | 1 | 0 |
 |  | TI graphing | 2 | 2 | 0 |
 |  | TI-Nspire | 2 | 2 | 0 |
-|  | HP-35 | 1 | 0 | 0 |
+|  | HP-35 | 1 | 0 | 1 |
 |  | 48 | 1 | 1 | 0 |
-|  | TI-84 | 1 | 0 | 0 |
-|  | TI-30 | 1 | 0 | 0 |
+|  | TI-84 | 1 | 0 | 1 |
+|  | TI-30 | 1 | 0 | 1 |
 |  | EL-8 | 1 | 1 | 0 |
 |  | fx graphing | 1 | 1 | 0 |
 |  | Calculator watch | 1 | 1 | 0 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2649** | **997** | **1648** |
+|  | **Total** | **2649** | **997** | **1653** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1851,7 +1851,7 @@ TI-81 (1990), TI-89 (1998).
 
 **Texas Instruments TI-30** (1 machines, 0 shapes)
 
-TI-30 *built*.
+TI-30 (1976) *built*.
 
 **Texas Instruments TI-83** (3 machines, 2 shapes)
 
@@ -1859,7 +1859,7 @@ TI-83 (1996) *built*, TI-83 Plus (1999), TI-83 Plus Silver Edition (2001).
 
 **Texas Instruments TI-84** (1 machines, 0 shapes)
 
-TI-84 Plus *built*.
+TI-84 Plus (2004) *built*.
 
 **Texas Instruments TI-Nspire** (2 machines, 2 shapes)
 
