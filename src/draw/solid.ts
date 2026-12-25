@@ -51,9 +51,9 @@ function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2
       steps += `${steps && !dx.startsWith("-") ? " " : ""}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
       [px, py] = [qx, qy];
     }
-    if (steps && following && last) out += `m${short(mx - last[0])} ${short(my - last[1])} ${steps}`;
+    if (steps && following && last) out += `m${short(mx - last[0])} ${short(my - last[1])} ${steps}${closed ? "z" : ""}`;
     else if (steps) out += `M${short(Math.round(thin[0][0] * 10))} ${short(Math.round(thin[0][1] * 10))}l${steps}${closed ? "z" : ""}`;
-    if (steps) last = [px, py];
+    if (steps) last = closed ? [mx, my] : [px, py];
   }
   return out;
 }
@@ -62,6 +62,17 @@ interface Unit {
   cover: Cover | null;
   draw: (layer: number) => void;
 }
+
+/** Lines that leave the same corner one after another, joined two by two through it. */
+const joined = (runs: readonly (readonly Flat[])[]): (readonly Flat[])[] => {
+  const out: (readonly Flat[])[] = [];
+  for (const run of runs) {
+    const before = out[out.length - 1];
+    if (before && before[0][0] === run[0][0] && before[0][1] === run[0][1]) out[out.length - 1] = [...[...before].reverse(), ...run.slice(1)];
+    else out.push(run);
+  }
+  return out;
+};
 
 /** The solids of one group, or one solid alone, as one set of paths. */
 function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
@@ -75,7 +86,9 @@ function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
       const alpha = clearness(mat);
       const area = (tone: Tone) => outlines.reduce((sum, o) => sum + o.areas[tone], 0);
       const main = TONES.reduce((best, tone) => (area(tone) > area(best) ? tone : best));
-      const whole = pathOf(outlines.flatMap((o) => o.whole), true);
+      // small caps in their own colour with fine lines inside: each is written from the last, which is shorter
+      const caps = tint === true && inner !== undefined;
+      const whole = pathOf(outlines.flatMap((o) => o.whole), true, 0.2, caps);
       if (!whole) return;
       const parts: string[] = [];
       // a small part's outline goes with its fill, which saves writing it twice
@@ -89,7 +102,8 @@ function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
           const path = pathOf(outlines.flatMap((o) => o.tones[tone]), true);
           if (path) parts.push(`<path d="${path}" fill="${tones[tone]}"${tone === "top" && tops ? ` stroke="${LINE}" stroke-width="${tops}"` : ""}/>`);
         }
-      const creases = pathOf(outlines.flatMap((o) => o.creases), false);
+      const inside = outlines.flatMap((o) => o.creases);
+      const creases = pathOf(caps ? joined(inside) : inside, false, 0.2, caps);
       if (creases && weight > 0 && !plain) parts.push(`<path d="${creases}" stroke="${LINE}" stroke-width="${inner ?? (weight >= 1.6 ? 1 : 0.5)}"/>`);
       if (weight > 0 && !fine) parts.push(`<path d="${whole}" stroke="${LINE}" stroke-width="${weight}"/>`);
       d.ink(parts.join(""), layer);
@@ -108,7 +122,7 @@ function penUnit(d: Drawing, solids: readonly Solid[]): Unit {
   return {
     cover: coverOf(solids.flatMap((solid) => outlineOf(d, solid).triangles)),
     draw: (layer) => {
-      const path = pathOf(solids.flatMap((solid) => (solid.pen?.lines ?? []).map((line) => line.map((point) => see(point, solid.at)))), false, 0.15, true);
+      const path = pathOf(solids.flatMap((solid) => (solid.pen?.lines ?? []).map((line) => line.map((point) => see(point, solid.at)))), false, 0.25, true);
       const [a, b] = [see([0, 0, 0], at), see([10, 0, 0], at)];
       const wide = Math.max(0.3, Math.round(((pen?.thick ?? 0) / 10) * Math.hypot(b[0] - a[0], b[1] - a[1]) * 20) / 20);
       if (path) d.ink(`<path d="${path}" stroke="${colour ?? spec.glow ?? spec.color}" stroke-width="${wide}"/>`, layer);

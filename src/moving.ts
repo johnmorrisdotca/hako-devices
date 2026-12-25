@@ -371,6 +371,7 @@ const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
   ...{ NumpadAdd: "plus", NumpadSubtract: "minus", NumpadMultiply: "multiply", NumpadDivide: "divide", NumpadDecimal: "point", Period: "point", Minus: "minus", Slash: "divide", Backspace: "clear" },
 };
 const CALCULATOR_KEYS = { ...ON_A_CALCULATOR, Equal: "equal", Enter: "equal", NumpadEnter: "equal" };
+const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
@@ -393,6 +394,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "hp-15c": { sound: "click-key", typed: ENTER_KEYS },
   "hp-35": { sound: "click-key", typed: ENTER_KEYS },
   "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
+  "ti-83": { sound: "click-key", typed: GRAPHING_KEYS },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

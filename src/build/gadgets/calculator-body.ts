@@ -1,7 +1,7 @@
 // The case of a calculator that stands up with its face on z = 0: outlines one behind another, each as deep at every height as it is asked to be, so a case can be a wedge, or thinner at one end.
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
-import { type Point, roundRect, skin, solid, type Solid, type SolidOptions, surface } from "../solid.ts";
+import { atDepth, type Point, roundRect, skin, solid, type Solid, type SolidOptions, surface } from "../solid.ts";
 
 /** One outline of a case: half its width at each height, its two ends, its corners' radius, and how far behind the face it is at each height. */
 export interface Ring {
@@ -57,3 +57,25 @@ export function wedge(mat: Material, rings: readonly Ring[], bends: readonly num
   const made = (list: readonly Ring[], n: number) => mergeGeometries([skin(list.map((ring) => loopOf(ring, bends, n)), smooth, [false, false]), acrossRing(list[list.length - 1], bends, true, n)]);
   return solid(mat, made(rings, seg), undefined, { weight: 1.6, crease: 28, line: made(rings.filter((_, i) => !groove.includes(i)), 3), ...rest });
 }
+
+/** The outline of a case as points round it, from the right half of it: from the middle of its foot up to the middle of its top. */
+export const bothHalves = (half: readonly Point[]): Point[] => [...half, ...[...half].reverse().filter(([x]) => x > 0).map(([x, y]): Point => [-x, y])];
+
+/** An outline drawn in on all sides by `by`, keeping its shape. */
+export function drawnIn(points: readonly Point[], by: number): Point[] {
+  const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)];
+  const [w, y0, y1] = [Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const mid = (y0 + y1) / 2;
+  return points.map(([x, y]) => [x * (1 - by / w), mid + (y - mid) * (1 - by / (y1 - mid))]);
+}
+
+/** A moulded case of any outline, from its face at z = 0 to its back: each step says how far the outline is drawn in and how far behind the face it is. Open at the face. `drawn` is an outline of fewer points for the drawing. */
+export function moulded(mat: Material, outline: readonly Point[], steps: readonly (readonly [number, number])[], more: SolidOptions & { smooth?: number; groove?: readonly number[]; drawn?: readonly Point[] } = {}): Solid {
+  const { smooth = 34, groove = [], drawn = outline, ...rest } = more;
+  const made = (points: readonly Point[], list: readonly (readonly [number, number])[]) => skin(list.map(([by, deep]) => atDepth(drawnIn(points, by), -deep)), smooth, [false, true]);
+  return solid(mat, made(outline, steps), undefined, { weight: 1.6, crease: 30, line: made(drawn, steps.filter((_, i) => !groove.includes(i))), ...rest });
+}
+
+/** The line where the halves of a moulded case meet, for the drawing. */
+export const mouldedBand = (outline: readonly Point[], deep: number, wide = 0.8): Solid =>
+  solid("hole", skin([atDepth(outline, -deep), atDepth(outline, -deep - wide)], 32, [false, false]), undefined, { weight: 0.4, only: "drawing", plain: true });

@@ -52,4 +52,16 @@ export const CALCULATOR_MATERIALS = {
   "calc-print-red": { color: "#741a0a", metal: 0, rough: 0.7 },
   "calc-print-orange": { color: "#c26c08", metal: 0, rough: 0.7 },
   "calc-print-azure": { color: "#125580", metal: 0, rough: 0.7 },
+  // the two graphing ones, of 1996 and 2004: their charcoal and black cases, the surrounds of their screens, the screen, and the colours of their keys and inks
+  "calc-charcoal": { color: "#1c1d1f", metal: 0, rough: 0.85 },
+  "calc-coal": { color: "#101113", metal: 0, rough: 0.85 },
+  "calc-surround": { color: "#74746c", metal: 0.1, rough: 0.6 },
+  "calc-screen": { color: "#4f6450", metal: 0, rough: 0.8 },
+  "calc-screen-ink": { color: "#0d1a1c", metal: 0, rough: 0.8 },
+  "calc-violet": { color: "#34375a", metal: 0, rough: 0.7 },
+  "calc-stone": { color: "#56544e", metal: 0, rough: 0.7 },
+  "calc-yellow": { color: "#b27400", metal: 0, rough: 0.7 },
+  "calc-green": { color: "#0c7a58", metal: 0, rough: 0.7 },
+  "calc-print-yellow": { color: "#b07c00", metal: 0, rough: 0.7 },
+  "calc-print-green": { color: "#17785a", metal: 0, rough: 0.7 },
 } as const satisfies Record<string, MaterialSpec>;

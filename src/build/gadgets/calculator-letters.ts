@@ -63,6 +63,9 @@ const SIGNS: Readonly<Record<string, Lines>> = {
   "≥": [[[-0.24, 0.42], [0.24, 0.12], [-0.24, -0.18]], [[-0.24, -0.42], [0.24, -0.42]]],
   // the two signs that stand between an x and a y that change places, one over the other
   "≷": [[[-0.2, 0.5], [0.2, 0.27], [-0.2, 0.05]], [[0.2, -0.05], [-0.2, -0.27], [0.2, -0.5]]],
+  // the sign for a power, and the sign for a space
+  "∧": [[[-0.3, -0.14], [0, 0.16], [0.3, -0.14]]],
+  "⎵": [[[-0.36, -0.2], [-0.36, -0.44], [0.36, -0.44], [0.36, -0.2]]],
   // the point in the middle of its key, and the one on the line
   "·": [[[-0.1, 0], [0.1, 0]]],
   ".": [dot(0, -0.44)],

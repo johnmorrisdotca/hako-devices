@@ -20,6 +20,8 @@ export interface Says {
   up?: number;
   gap?: number;
   narrow?: number;
+  /** Its left end stands on its place when this is -1, and its right end when it is 1, in place of its middle. */
+  side?: -1 | 1;
   /** One letter under another, `down` from each to the next. */
   down?: number;
   /** In the mesh only: too fine for the drawing. */
@@ -55,8 +57,12 @@ export interface CalculatorKey {
 const placed = (key: CalculatorKey): PlacedKey => ({ x: key.x, y: key.y, w: key.w, h: key.h, profile: "flat", stuff: "plastic" });
 
 /** The strokes of a word about the origin of its face. */
-const strokesOf = ({ word, high, gap, narrow, up = 0, down }: Says): Point[][] =>
-  (down ? [...word].flatMap((sign, i) => written(sign, high).map((line) => line.map(([x, y]): Point => [x, y - (i - (word.length - 1) / 2) * down]))) : written(word, high, { gap, narrow })).map((line) => line.map(([x, y]): Point => [x, y + up]));
+const strokesOf = ({ word, high, gap, narrow, up = 0, down, side }: Says): Point[][] => {
+  const lines = (down ? [...word].flatMap((sign, i) => written(sign, high).map((line) => line.map(([x, y]): Point => [x, y - (i - (word.length - 1) / 2) * down]))) : written(word, high, { gap, narrow })).map((line) => line.map(([x, y]): Point => [x, y + up]));
+  const ends = side ? lines.flat().map(([x]) => x * side) : [0];
+  const far = Math.max(...ends) * (side ?? 0);
+  return side ? lines.map((line) => line.map(([x, y]): Point => [x - far, y])) : lines;
+};
 
 /** One thing on a face: its mesh, its plain mesh for the drawing, its strokes when it is writing, and the key it goes down with. */
 interface Part {
