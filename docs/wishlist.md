@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2619 machines. 999 distinct shapes still to build. 1293 entries are already built: the 496 devices in this package, plus the real models those meshes cover. 1617 entries have a sourced size; the other 1002 are `null` on purpose.**
+**2632 machines. 999 distinct shapes still to build. 1306 entries are already built: the 509 devices in this package, plus the real models those meshes cover. 1630 entries have a sourced size; the other 1002 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,22 +30,23 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **311** | **143** | **140** |
-|  | Nintendo | 132 | 43 | 49 |
+| **2** | **Game consoles** | **324** | **143** | **153** |
+|  | Nintendo | 133 | 43 | 50 |
+|  | Sony | 33 | 19 | 30 |
 |  | Generic | 32 | 0 | 32 |
-|  | Sony | 32 | 19 | 29 |
-|  | Sega | 28 | 17 | 12 |
-|  | Atari | 15 | 8 | 2 |
+|  | Sega | 29 | 17 | 13 |
+|  | Atari | 18 | 8 | 5 |
 |  | NEC | 14 | 9 | 2 |
 |  | Microsoft | 9 | 6 | 4 |
-|  | SNK | 6 | 6 | 3 |
-|  | Magnavox | 4 | 4 | 0 |
+|  | SNK | 8 | 6 | 5 |
+|  | Magnavox | 5 | 4 | 1 |
+|  | Commodore | 4 | 0 | 3 |
 |  | Bandai | 3 | 3 | 2 |
+|  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 3 | 0 |
 |  | Sharp | 3 | 3 | 0 |
-|  | Commodore | 3 | 0 | 2 |
-|  | Coleco | 2 | 2 | 0 |
 |  | Mattel | 2 | 1 | 0 |
+|  | Fairchild | 2 | 1 | 1 |
 |  | Retro Games | 2 | 0 | 2 |
 |  | Valve | 2 | 1 | 0 |
 |  | ASUS | 2 | 2 | 0 |
@@ -56,8 +57,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | INTV | 1 | 1 | 0 |
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | Iomega | 1 | 0 | 1 |
+|  | GCE | 1 | 0 | 1 |
 |  | iQue | 1 | 1 | 0 |
-|  | Fairchild | 1 | 1 | 0 |
 |  | Lenovo | 1 | 1 | 0 |
 |  | MSI | 1 | 1 | 0 |
 |  | Bally | 1 | 1 | 0 |
@@ -292,7 +293,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2619** | **999** | **1617** |
+|  | **Total** | **2632** | **999** | **1630** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -670,7 +671,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (311 machines, 143 shapes to build)
+### Phase 2: Game consoles (324 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -684,17 +685,17 @@ Analogue Pocket (2021).
 
 Atari 2600 (CX2600 heavy sixer) (1977), Atari 2600 cartridge (1977) *built*, Atari 2600 (light sixer) (1978), Atari 2600 (four-switch) (1980) *built*, Atari 2600 (Darth Vader) (1982), Atari 2600 Jr. (1986).
 
-**Atari 5200** (2 machines, 1 shapes)
+**Atari 5200** (3 machines, 1 shapes)
 
-Atari 5200 (four-port) (1982) *built*, Atari 5200 (two-port) (1983).
+Atari 5200 (four-port) (1982) *built*, Atari 5200 cartridge (1982) *built*, Atari 5200 (two-port) (1983).
 
-**Atari 7800** (1 machines, 0 shapes)
+**Atari 7800** (2 machines, 0 shapes)
 
-Atari 7800 (1986) *built*.
+Atari 7800 (1986) *built*, Atari 7800 cartridge (1986) *built*.
 
-**Atari Jaguar** (2 machines, 1 shapes)
+**Atari Jaguar** (3 machines, 1 shapes)
 
-Atari Jaguar (1993) *built*, Atari Jaguar CD (1995).
+Atari Jaguar (1993) *built*, Atari Jaguar cartridge (1993) *built*, Atari Jaguar CD (1995).
 
 **Atari Lynx** (2 machines, 1 shapes)
 
@@ -720,29 +721,33 @@ Apple Bandai Pippin (1996).
 
 WonderSwan (1999), WonderSwan Color (2000), SwanCrystal (2002).
 
-**ColecoVision** (1 machines, 1 shapes)
+**ColecoVision** (2 machines, 1 shapes)
 
-ColecoVision (1982).
+ColecoVision (1982), ColecoVision cartridge (1982) *built*.
 
 **Coleco Telstar** (1 machines, 1 shapes)
 
 Coleco Telstar (1976).
 
-**Commodore 8-bit** (3 machines, 0 shapes)
+**Commodore 8-bit** (4 machines, 0 shapes)
 
-Commodore SX-64 keyboard (1984) *built*, Commodore 64 Ultimate (2025) *built*, Commodore 64C Ultimate (2026) *built*.
+Commodore 64 cartridge (1982) *built*, Commodore SX-64 keyboard (1984) *built*, Commodore 64 Ultimate (2025) *built*, Commodore 64C Ultimate (2026) *built*.
 
 **Entex Adventure Vision** (1 machines, 1 shapes)
 
 Entex Adventure Vision (1982).
 
-**Fairchild Channel F** (1 machines, 1 shapes)
+**Fairchild Channel F** (2 machines, 1 shapes)
 
-Fairchild Channel F (1976).
+Channel F Videocart (1976) *built*, Fairchild Channel F (1976).
 
 **GCE / Milton Bradley Vectrex** (1 machines, 1 shapes)
 
 Vectrex (1982).
+
+**GCE Vectrex** (1 machines, 0 shapes)
+
+Vectrex cartridge (1982) *built*.
 
 **Generic Floppy disks** (4 machines, 0 shapes)
 
@@ -788,9 +793,9 @@ Legion Go (2023).
 
 Claw (2024).
 
-**Magnavox Odyssey** (4 machines, 4 shapes)
+**Magnavox Odyssey** (5 machines, 4 shapes)
 
-Magnavox Odyssey (1972), Odyssey 100 (1975), Odyssey 200 (1975), Magnavox Odyssey² / Philips Videopac G7000 (1978).
+Magnavox Odyssey (1972), Odyssey 100 (1975), Odyssey 200 (1975), Magnavox Odyssey² / Philips Videopac G7000 (1978), Odyssey 2 cartridge (1978) *built*.
 
 **Mattel Intellivision** (2 machines, 1 shapes)
 
@@ -900,9 +905,9 @@ Nintendo Switch (2017) *built*, Nintendo Switch Lite (2019), Nintendo Switch OLE
 
 Nintendo Switch 2 (2025).
 
-**Nintendo Virtual Boy** (1 machines, 1 shapes)
+**Nintendo Virtual Boy** (2 machines, 1 shapes)
 
-Virtual Boy (1995).
+Virtual Boy (1995), Virtual Boy cartridge (1995) *built*.
 
 **Nintendo Wii** (3 machines, 2 shapes)
 
@@ -928,13 +933,13 @@ Playdate (2022).
 
 THEC64 (2019) *built*, THEA1200 (2026) *built*.
 
-**SNK Neo Geo** (4 machines, 4 shapes)
+**SNK Neo Geo** (5 machines, 4 shapes)
 
-Neo Geo AES (1990), Neo Geo CD (front loader) (1994), Neo Geo CD (top loader) (1995), Neo Geo CDZ (1995).
+Neo Geo AES (1990), Neo Geo AES cartridge (1990) *built*, Neo Geo CD (front loader) (1994), Neo Geo CD (top loader) (1995), Neo Geo CDZ (1995).
 
-**SNK Neo Geo Pocket** (2 machines, 2 shapes)
+**SNK Neo Geo Pocket** (3 machines, 2 shapes)
 
-Neo Geo Pocket (1998), Neo Geo Pocket Color (1999).
+Neo Geo Pocket (1998), Neo Geo Pocket cartridge (1998) *built*, Neo Geo Pocket Color (1999).
 
 **Sega 32X** (1 machines, 1 shapes)
 
@@ -964,9 +969,9 @@ Dreamcast Visual Memory Unit (1998) *built*, Dreamcast Visual Memory Unit cap (1
 
 Pico (1993).
 
-**Sega SG-1000** (3 machines, 3 shapes)
+**Sega SG-1000** (4 machines, 3 shapes)
 
-SC-3000 (1983), SG-1000 (1983), SG-1000 II (1984).
+SC-3000 (1983), SG-1000 (1983), SG-1000 cartridge (1983) *built*, SG-1000 II (1984).
 
 **Sega Saturn** (2 machines, 1 shapes)
 
@@ -983,6 +988,10 @@ Sharp Nintendo Television (C1 NES TV) (1983), Sharp Twin Famicom (1986), Sharp F
 **Sony Discs** (2 machines, 0 shapes)
 
 MiniDisc (1992) *built*, Universal Media Disc (UMD) (2004) *built*.
+
+**Sony Game cards** (1 machines, 0 shapes)
+
+PlayStation Vita game card (2011) *built*.
 
 **Sony Memory cards** (3 machines, 0 shapes)
 
