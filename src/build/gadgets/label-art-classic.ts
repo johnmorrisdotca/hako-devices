@@ -151,7 +151,7 @@ export function volcano(w: number, h: number, r: number, lay: Laying): Label {
 export function tugboat(w: number, h: number, r: number, lay: Laying): Label {
   const paper = roundRect(w, h, r, 5);
   const [iw, ih] = [w - 5.4, h - 5.4];
-  const [R, L, B] = [iw / 2, -iw / 2, -ih / 2];
+  const [R, B] = [iw / 2, -ih / 2];
   const wave = (y: number): Point[] => under(iw, ih, 3, Array.from({ length: 29 }, (_, k): Point => [R - (iw * k) / 28, y + (k % 2) * 1.3]));
   return label(paper, ["#1b1c22", "#efe7d2", "#8fb9bd", "#2f6070", "#b8392b", "#efe7d2", "#e2a92f", "#1b1c22", "#19424f"], [
     { ink: 1, of: [inset(paper, 1.8)] },
@@ -211,7 +211,7 @@ export function maze(w: number, h: number, r: number, lay: Laying): Label {
 
 /** A pair of dice on stripes of the seventies: the yellow cartridge of 1976. */
 export function dice(w: number, h: number, r: number, lay: Laying): Label {
-  const [R, L, T, B] = [w / 2, -w / 2, h / 2, -h / 2];
+  const [L, T, B] = [-w / 2, h / 2, -h / 2];
   const cube = (x: number, y: number, s: number, lean: number) => {
     const [c, d] = [Math.cos(lean), Math.sin(lean)];
     const to = (u: number, v: number): Point => [x + s * (u * c - v * d), y + s * (u * d + v * c)];
