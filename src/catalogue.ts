@@ -288,7 +288,6 @@ export const DEVICES: readonly Device[] = [
   whole("playstation-4-original", "PlayStation 4 (original)", "classics", [304.8, 274.3, 53.1], ports({ "usb-a": 2, hdmi: 1, ethernet: 1, power: 1 })),
   whole("playstation-5", "PlayStation 5", "classics", [104, 260, 390], ports({ "usb-c": 1, "usb-a": 3, hdmi: 1, ethernet: 1, power: 1 })),
   whole("apple-tv-4k-1st-generation", "Apple TV 4K", "classics", [98, 98, 35], ports({ hdmi: 1, ethernet: 1, power: 1 })),
-  whole("ipod-nano-1st-generation", "iPod nano (1st generation)", "classics", [41, 6.9, 89], ports({ audio: 1 })),
   whole("airpods-1", "AirPods (1st generation), in their case", "classics", [44.3, 21.3, 53.5], []),
   whole("airpods-pro-1", "AirPods Pro (1st generation), in their case", "classics", [60.6, 21.7, 45.2], []),
   whole("airpods-max", "AirPods Max", "classics", [168.6, 83.4, 187.3], []),

@@ -137,12 +137,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 12,
     marks: [front("light", 40, 12, 2, 2, { round: true })],
   },
-  "ipod-nano-1st-generation": {
-    size: [41, 6.9, 89],
-    body: "plastic-white",
-    corner: 5,
-    marks: [front("lcd", 0, 69, 28, 22), front("panel", 0, 30, 30, 30, { round: true }), front("key", 0, 30, 11, 11, { round: true })],
-  },
   dreamcast: {
     size: [190, 195.8, 75.5],
     body: "plastic-white",

@@ -19,4 +19,14 @@ export const PLAYER_MATERIALS = {
   "player-gunmetal": { color: "#463f37", metal: 0.45, rough: 0.42 },
   "player-gunmetal-shade": { color: "#2a2621", metal: 0.3, rough: 0.5 },
   "player-black": { color: "#111214", metal: 0.1, rough: 0.42 },
+  // the small player of 2005 and the picture on it
+  "player-white": { color: "#b6b8b8", metal: 0, rough: 0.28 },
+  "player-wheel": { color: "#727783", metal: 0, rough: 0.5 },
+  "player-mirror": { color: "#9a9ea4", metal: 1, rough: 0.16 },
+  "player-plate": { color: "#a9acb0", metal: 0.5, rough: 0.4 },
+  "player-glass": { color: "#0d0e10", metal: 0, rough: 0.12 },
+  "player-picture": { color: "#a9bac4", metal: 0, rough: 0.4 },
+  "player-picture-head": { color: "#6d8494", metal: 0, rough: 0.4 },
+  "player-picture-row": { color: "#175480", metal: 0, rough: 0.4 },
+  "player-picture-ink": { color: "#1d2a36", metal: 0, rough: 0.5 },
 } as const satisfies Record<string, MaterialSpec>;

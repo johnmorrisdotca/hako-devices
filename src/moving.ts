@@ -411,6 +411,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "ti-84-plus": { sound: "click-key", typed: GRAPHING_KEYS },
   "sony-tps-l2": { sound: "click-key" },
   "sony-wm-2": { sound: "click-key" },
+  "ipod-nano-1st-generation": { sound: "flat-key" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */
