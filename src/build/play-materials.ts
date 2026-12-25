@@ -18,6 +18,9 @@ export const PLAY_MATERIALS = {
   "pad-blue": { color: "#0e2f8c", metal: 0, rough: 0.35 },
   "pad-green": { color: "#0f6a34", metal: 0, rough: 0.35 },
   "pad-yellow": { color: "#dd9a00", metal: 0, rough: 0.35 },
+  // the lighter green and blue of the keys of the white pad of 1998
+  "pad-mint": { color: "#4fa878", metal: 0, rough: 0.35 },
+  "pad-azure": { color: "#2c6cb8", metal: 0, rough: 0.35 },
   // the four plain shapes on the keys of the grey pad of 1994, each a little deeper than in the photographs
   "sign-teal": { color: "#2fb3a8", metal: 0, rough: 0.5 },
   "sign-coral": { color: "#dd4a44", metal: 0, rough: 0.5 },
