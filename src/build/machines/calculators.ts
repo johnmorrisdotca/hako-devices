@@ -1,30 +1,7 @@
 // Calculators.
-import { back, front, graphing, top, type MachineSpec } from "./spec.ts";
+import { back, front, graphing, type MachineSpec } from "./spec.ts";
 
 export const CALCULATORS: Readonly<Record<string, MachineSpec>> = {
-  // A 1988 unit's photograph: the screen sits at the far end of the top, and the keys are four rows of ten. Places are a regular grid, not a measured drawing. The underside, with its battery door, is left plain.
-  "hp-12c": {
-    size: [128, 79, 15],
-    body: "plastic-char",
-    corner: 2,
-    marks: [
-      top("lcd", 0, -26, 70, 12),
-      top("key", 0, -2, 8, 6, { cols: 10, rows: 1, gap: 2 }),
-      top("key", 0, 6, 8, 6, { cols: 10, rows: 1, gap: 2 }),
-      top("key", -25, 14, 8, 6, { cols: 5, rows: 1, gap: 2 }),
-      top("key", -25, 22, 8, 6, { cols: 5, rows: 1, gap: 2 }),
-      top("key", 5, 18, 8, 14),
-      top("key", 30, 14, 8, 6, { cols: 4, rows: 1, gap: 2 }),
-      top("key", 30, 22, 8, 6, { cols: 4, rows: 1, gap: 2 }),
-    ],
-  },
-  // The same unlabeled Voyager triple, assigned the same way after a photograph: display at the far end, keys towards the viewer. The key field is a grid, not the HP-12C's tall key.
-  "hp-15c": {
-    size: [128, 79, 15],
-    body: "plastic-char",
-    corner: 2,
-    marks: [top("lcd", 0, -26, 70, 12), top("key", 0, 8, 7, 5, { cols: 10, rows: 4, gap: 1.5 })],
-  },
   // Texas Instruments lists 1.0 by 3.5 by 7.3 inches as height, width and length. That is 25.4 mm thick, 88.9 mm across and 185.4 mm tall.
   "ti-83": {
     size: [88.9, 25.4, 185.4],

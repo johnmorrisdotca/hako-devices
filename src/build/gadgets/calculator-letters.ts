@@ -31,6 +31,7 @@ const SIGNS: Readonly<Record<string, Lines>> = {
   g: [bowl(), [[0.28, 0.18], [0.28, -0.56], [0.12, -0.78], [-0.2, -0.74]]],
   h: [shaft(0.5, -0.5, -0.26), [...arc(0, -0.08, 0.26, 0.26, 180, 0), [0.26, -0.5]]],
   i: [shaft(0.18, -0.5), dot(0, 0.42)],
+  j: [[[0.06, 0.18], [0.06, -0.62], [-0.04, -0.78], [-0.18, -0.76]], dot(0.06, 0.42)],
   l: [shaft(0.5, -0.5)],
   m: [shaft(0.18, -0.5, -0.4), [...arc(-0.2, -0.04, 0.2, 0.22, 180, 0), [0, -0.5]], [...arc(0.2, -0.04, 0.2, 0.22, 180, 0), [0.4, -0.5]]],
   n: [shaft(0.18, -0.5, -0.26), [...arc(0, -0.08, 0.26, 0.26, 180, 0), [0.26, -0.5]]],
@@ -59,6 +60,8 @@ const SIGNS: Readonly<Record<string, Lines>> = {
   "=": [[[-0.34, 0.16], [0.34, 0.16]], [[-0.34, -0.16], [0.34, -0.16]]],
   "≤": [[[0.24, 0.42], [-0.24, 0.12], [0.24, -0.18]], [[-0.24, -0.42], [0.24, -0.42]]],
   "≥": [[[-0.24, 0.42], [0.24, 0.12], [-0.24, -0.18]], [[-0.24, -0.42], [0.24, -0.42]]],
+  // the two signs that stand between an x and a y that change places, one over the other
+  "≷": [[[-0.2, 0.5], [0.2, 0.27], [-0.2, 0.05]], [[0.2, -0.05], [-0.2, -0.27], [0.2, -0.5]]],
   // the point in the middle of its key, and the one on the line
   "·": [[[-0.1, 0], [0.1, 0]]],
   ".": [dot(0, -0.44)],
@@ -87,7 +90,11 @@ const SIGNS: Readonly<Record<string, Lines>> = {
   "√": [[[-0.3, -0.02], [-0.18, 0.04], [-0.04, -0.5], [0.2, 0.6]]],
 };
 
-const glyph = (sign: string): Lines => SIGNS[sign] ?? STROKES[sign] ?? [];
+const glyph = (sign: string): Lines => {
+  const lines = SIGNS[sign] ?? STROKES[sign];
+  if (!lines) throw new Error(`no strokes for ${sign}`);
+  return lines;
+};
 
 /** A word as strokes, `high` tall, about its middle. `^` raises what follows it, and `|` ends that; a root's bar runs over the rest of the word. */
 export function written(word: string, high: number, { gap = 0.2, narrow = 1 }: { gap?: number; narrow?: number } = {}): Point[][] {

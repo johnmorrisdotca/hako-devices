@@ -388,6 +388,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "nintendo-gamecube": { sound: "pad-button" },
   dreamcast: { sound: "pad-button" },
   "dreamcast-vmu": { sound: "pad-button" },
+  "hp-12c": { sound: "click-key", typed: ENTER_KEYS },
+  "hp-15c": { sound: "click-key", typed: ENTER_KEYS },
   "hp-35": { sound: "click-key", typed: ENTER_KEYS },
   "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
 };

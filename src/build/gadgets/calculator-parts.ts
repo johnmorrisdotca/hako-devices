@@ -136,7 +136,7 @@ export function keypad(keys: readonly CalculatorKey[], kinds: Readonly<Record<st
     const slant = Math.atan2(z, y0 + key.h / 2);
     const faces: [Says | undefined, Frame][] = [
       [key.top, new THREE.Matrix4().makeTranslation(key.x, key.y + (y0 + y1) / 2, z + Math.max(0, -(shape.dish ?? 0)))],
-      [key.slope, new THREE.Matrix4().makeTranslation(key.x, key.y + (y0 - key.h / 2) / 2, z / 2).multiply(new THREE.Matrix4().makeRotationX(slant))],
+      [key.slope, new THREE.Matrix4().makeTranslation(key.x, key.y + (y0 - key.h / 2) / 2, z / 2).multiply(new THREE.Matrix4().makeRotationX(slant)).multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.12))],
     ];
     return faces.flatMap(([says, face]) => (says ? [{ says, part: { ...wordPart(says, face), name: key.name, travel } }] : []));
   });

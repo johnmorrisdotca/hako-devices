@@ -103,6 +103,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["eight-track-cartridge", "8-track cartridge", "classics", [100, 20.6, 136.5], {}],
   ["ti-30", "TI-30", "classics", [78, 36, 148], {}],
   ["hp-35", "HP-35", "classics", [81, 33, 150], {}],
+  ["hp-12c", "HP-12C", "classics", [128, 79, 15], {}],
+  ["hp-15c", "HP-15C", "classics", [128, 79, 15], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
