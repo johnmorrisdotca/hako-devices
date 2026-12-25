@@ -172,6 +172,15 @@ test("the pad with two sticks has the same fourteen keys, and its sticks and the
   assert.equal(pressingOf("dualshock")?.sound, "pad-button");
 });
 
+test("the wireless pad of 2020 has nineteen keys by name, its touch pad and its two sticks among them, and no cord", () => {
+  const PAD = "dualsense";
+  const names = [...new Set(fileOf(buildDevice(PAD, { live: true }).glb().bytes).keys.map((each) => `${each.names.join()} ${each.travel}`))].sort();
+  assert.deepEqual(names, ["circle 1.5", "create 0.8", "cross 1.5", "down 1", "home 0.6", "l1 1.2", "l2 7", "l3 1", "left 1", "mute 0.5", "options 0.8", "r1 1.2", "r2 7", "r3 1", "right 1", "square 1.5", "touchpad 0.6", "triangle 1.5", "up 1"]);
+  for (const name of ["up", "touchpad", "r3", "cross"]) assert.notEqual(buildDevice(PAD, { pressed: [name] }).svg(), buildDevice(PAD).svg(), name);
+  assert.equal(buildDevice(PAD, { wire: "none" }).svg(), buildDevice(PAD).svg());
+  assert.equal(pressingOf(PAD)?.sound, "pad-button");
+});
+
 test("the Dreamcast controller has its keys, its two triggers, its cross and its stick by name", () => {
   const PAD = "dreamcast-controller";
   const names = [...new Set(fileOf(buildDevice(PAD, { live: true, wire: "none" }).glb().bytes).keys.map((each) => `${each.names.join()} ${each.travel}`))].sort();

@@ -374,6 +374,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "amiga-1000-mouse": { sound: "mouse-button" },
   "playstation-controller": { sound: "pad-button" },
   dualshock: { sound: "pad-button" },
+  dualsense: { sound: "pad-button" },
   "nintendo-gamecube-controller": { sound: "pad-button" },
   "dreamcast-controller": { sound: "pad-button" },
   "nintendo-gamecube": { sound: "pad-button" },

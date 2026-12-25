@@ -32,19 +32,19 @@ const HALF: readonly (readonly [number, number, number, number?])[] = [
   [51.37, 70.94, 125], [47.12, 72.87, 186], [43.37, 70.1, 247], [37.9, 53.2, 262], [33.5, 48.9, 193], [24, 47.01, 189.4, 4], [0, 45, 180],
 ];
 /** A place on the outline and the way straight into the body from it. */
-interface Post {
+export interface Post {
   at: Point;
   way: Point;
 }
 /**
- * Posts along the right half, one at least every `step` millimetres and every `turn` degrees, or every half of that where the outline bends inwards and the ways in spread apart. At a corner they all
+ * Posts along a run of such curves, here the right half, one at least every `step` millimetres and every `turn` degrees, or every half of that where the outline bends inwards and the ways in spread apart. At a corner they all
  * stand on the corner and fan out. `more` adds posts to the far edge.
  */
-function posts(step: number, turn: number, more = 0): Post[] {
+export function posts(half: readonly (readonly [number, number, number, number?])[], step: number, turn: number, more = 0): Post[] {
   const into = (heading: number): Point => [-Math.sin(rad(heading)), Math.cos(rad(heading))];
-  const out: Post[] = [{ at: [HALF[0][0], HALF[0][1]], way: into(HALF[0][2]) }];
-  HALF.slice(1).forEach(([bx, bz, b, closer = 1], i) => {
-    const [ax, az, a] = HALF[i];
+  const out: Post[] = [{ at: [half[0][0], half[0][1]], way: into(half[0][2]) }];
+  half.slice(1).forEach(([bx, bz, b, closer = 1], i) => {
+    const [ax, az, a] = half[i];
     const chord = Math.hypot(bx - ax, bz - az);
     const count = Math.max(1, Math.ceil(Math.max((chord * closer) / step, Math.abs(b - a) / (b < a ? turn / 2 : turn)))) + (i === 0 ? more : 0);
     if (chord < 1e-6) {
@@ -69,10 +69,10 @@ function posts(step: number, turn: number, more = 0): Post[] {
 const flip = ([x, z]: Point): Point => [-x, z];
 /** The posts all the way round, the left half mirrored, and the outline through them. Their number can be divided by four, so that every second and every fourth of them are the same on both halves. */
 const round = (step: number, turn: number): Post[] => {
-  const half = posts(step, turn, posts(step, turn).length % 2 ? 0 : 1);
+  const half = posts(HALF, step, turn, posts(HALF, step, turn).length % 2 ? 0 : 1);
   return [...half, ...half.slice(1, -1).reverse().map(({ at, way }) => ({ at: flip(at), way: flip(way) }))];
 };
-const outlineOf = (ring: readonly Post[]): Point[] => ring.map((post) => post.at).filter((at, i, all) => i === 0 || at[0] !== all[i - 1][0] || at[1] !== all[i - 1][1]);
+export const outlineOf = (ring: readonly Post[]): Point[] => ring.map((post) => post.at).filter((at, i, all) => i === 0 || at[0] !== all[i - 1][0] || at[1] !== all[i - 1][1]);
 const PLAN: Point[] = outlineOf(round(1.5, 5));
 /** The bay the two memory units go into: open at the far end and under the window, 47.8 mm wide. */
 const [BAY, END] = [23.9, -0.1];
@@ -123,7 +123,7 @@ const rim = (x: number, z: number) => {
   return level + (ROOF + 0.4 - level) * ease(part((Math.abs(x) - 26) / 5)) * ease(part((58 - Math.abs(x)) / 5)) * part((-28 - z) / 3);
 };
 /** The two shells, by how far in from the outline a place is: each is rounded into the rim, the top of a grip widely and the lip of the arch between them tightly. The roof of a hollow is flat, and comes up to the rim at the far edge. */
-type Shell = (x: number, z: number, d?: number) => number;
+export type Shell = (x: number, z: number, d?: number) => number;
 const over: Shell = (x, z, d = reach(PLAN, x, z)) => {
   const grip = ease(part((Math.abs(x) - 30) / 8));
   return rim(x, z) + (crown(x, z) - rim(x, z)) * swell(d, 5 + part((z - 10) / 30) * (7.5 * grip - 1.5));
@@ -132,7 +132,7 @@ const under: Shell = (x, z, d = reach(PLAN, x, z)) => rim(x, z) - (rim(x, z) - b
 const roof: Shell = (x, z, d = reach(PLAN, x, z)) => ROOF + (rim(x, z) - ROOF) * (1 - part(d / 0.5));
 
 /** How far inside an outline a place is, negative outside, as `reach` tells it: for an outline that is asked many thousands of times. */
-const within = (outline: readonly Point[]) => {
+export const within = (outline: readonly Point[]) => {
   const sides = new Float64Array(outline.length * 6);
   outline.forEach(([ax, az], i) => {
     const [bx, bz] = outline[(i + 1) % outline.length];
@@ -243,7 +243,7 @@ function between(points: readonly Point[]): [number, number, number][] {
 }
 
 /** A ring of points inside the outline: how deep in millimetres, at most which share of the way to the middle of the part, and every which post has a point on it (1 or 2). */
-type Ring = readonly [number, number, number];
+export type Ring = readonly [number, number, number];
 const TOPS: readonly Ring[] = [[0, 0, 1], [0.35, 0.05, 1], [1.1, 0.1, 1], [2.4, 0.15, 1], [4.2, 0.25, 1], [6.5, 0.4, 1], [10, 0.55, 1]];
 const UNDERS: readonly Ring[] = [[0, 0, 1], [0.5, 0.06, 1], [1.5, 0.14, 1], [3.2, 0.25, 1], [6, 0.4, 1], [10, 0.55, 1]];
 /**
@@ -255,19 +255,14 @@ const DRAWN: readonly Ring[] = [...Array.from({ length: 22 }, (_, k): Ring => [1
  * The strip of the underside where a grip and its wing come down steeply from the housing of the bay, from above: from where to where across, and how far apart the points stand there, across the fall
  * and along it. They stand closer for the drawing, for the same reason.
  */
-type Strip = readonly [number, number, number, number];
+export type Strip = readonly [number, number, number, number];
 const STEEP: Strip = [25.5, 37.5, 1.5, 4];
 const STEEP_DRAWN: Strip = [25.5, 37.5, 0.75, 3];
 /**
- * The body, drawn from above. Rings of points follow the outline at set depths inside it, each point straight in from its post, so the rounded edge, the silhouette and the bands of light all run along
- * the outline. The middle of a part is where the nearest edge becomes another one, and no ring goes more than its share of the way there. Inside the last ring the shell is nearly level: points every
- * few millimetres fill it, joined into even triangles. For the mesh the bay and the two hollows are then cut out along straight lines, and their upright walls stand on the cuts. A drawing gets the
- * body whole, without the bay and the hollows: what is seen through the window is then the body, and no wall inside it is drawn. It gets the two shells apart, as two solids that meet at the rim: a
- * drawing strokes the edge of what it sees of a solid, so where a grip hides a part of the underside, one solid would get a second stroke beside the grip's own edge. As two, the upper shell is drawn
- * over the lower one, and the rim between them is a line, as the seam is on the real one. Each shell's stroke is written with its fill (a weight under 1.4), which halves what the two outlines cost.
+ * A part of a body drawn from above, inside the closed row of posts round it: `flat` gives one shell of it as triangles, rings of points at set depths and even triangles inside the last; `lift` sets such
+ * triangles onto a shell, `wall` stands an upright wall between two runs of points, and `done` hands over what has been made so far.
  */
-function hullOf(step: number, turn: number): { mesh: THREE.BufferGeometry; upper: THREE.BufferGeometry; lower: THREE.BufferGeometry } {
-  const ring = round(step, turn);
+export function worked(ring: readonly Post[]) {
   const inPlan = within(outlineOf(ring));
   const deep = ring.map(({ at, way }, i) => {
     const inside = (far: number) => inPlan(at[0] + way[0] * far, at[1] + way[1] * far) > far - 0.05;
@@ -397,19 +392,32 @@ function hullOf(step: number, turn: number): { mesh: THREE.BufferGeometry; upper
       else face([[lows[i], low], [highs[j], high], [highs[++j], high]]);
     }
   };
-  const made: Point[] = [];
-  /** A shell with the bay cut out of it: its two sides, and the part before the end of the bay. */
-  const bayed = (shapes: readonly Point[][]) => {
-    const [left, rest] = cut(shapes, 0, -BAY, made);
-    const [strip, right] = cut(rest, 0, BAY, made);
-    return { left, right, near: cut(strip, 1, END, made)[1] };
-  };
   const done = () => {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
     g.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
     [positions, normals] = [[], []];
     return g;
+  };
+  return { flat, lift, wall, depth, done };
+}
+
+/**
+ * The body, drawn from above. Rings of points follow the outline at set depths inside it, each point straight in from its post, so the rounded edge, the silhouette and the bands of light all run along
+ * the outline. The middle of a part is where the nearest edge becomes another one, and no ring goes more than its share of the way there. Inside the last ring the shell is nearly level: points every
+ * few millimetres fill it, joined into even triangles. For the mesh the bay and the two hollows are then cut out along straight lines, and their upright walls stand on the cuts. A drawing gets the
+ * body whole, without the bay and the hollows: what is seen through the window is then the body, and no wall inside it is drawn. It gets the two shells apart, as two solids that meet at the rim: a
+ * drawing strokes the edge of what it sees of a solid, so where a grip hides a part of the underside, one solid would get a second stroke beside the grip's own edge. As two, the upper shell is drawn
+ * over the lower one, and the rim between them is a line, as the seam is on the real one. Each shell's stroke is written with its fill (a weight under 1.4), which halves what the two outlines cost.
+ */
+function hullOf(step: number, turn: number): { mesh: THREE.BufferGeometry; upper: THREE.BufferGeometry; lower: THREE.BufferGeometry } {
+  const { flat, lift, wall, depth, done } = worked(round(step, turn));
+  const made: Point[] = [];
+  /** A shell with the bay cut out of it: its two sides, and the part before the end of the bay. */
+  const bayed = (shapes: readonly Point[][]) => {
+    const [left, rest] = cut(shapes, 0, -BAY, made);
+    const [strip, right] = cut(rest, 0, BAY, made);
+    return { left, right, near: cut(strip, 1, END, made)[1] };
   };
   const face = flat(TOPS, 6);
   lift(flat(TOPS, 3), over, 1);

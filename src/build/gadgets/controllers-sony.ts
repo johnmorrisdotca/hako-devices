@@ -73,8 +73,8 @@ const arrowKeys = (mat: Material, at: Frame, high: number, crease = 30): Piece[]
     return [sheet("hole", inset(key, -0.4), frame, { weight: 0, lift: 0.08, only: "mesh" }), pushed(mat, key, high, 0.7, frame, { weight: 0.6, crease, press: { names: [name], travel: 1.2 } }, 2)];
   });
 
-/** The four round keys with their plain shapes, each drawn as a thin line in its own colour on the key's top. `plain` draws the keys without the line round their tops. */
-const shapeKeys = (mat: Material, at: Frame, away: number, r: number, high: number, plain = false): Piece[] => {
+/** The four round keys with their plain shapes, each drawn as a thin line in its own colour on the key's top, or all in `ink`. `plain` draws the keys without the line round their tops. */
+export const shapeKeys = (mat: Material, at: Frame, away: number, r: number, high: number, plain = false, ink?: Material): Piece[] => {
   const marks: Readonly<Record<string, readonly [Material, readonly (readonly Point[])[]]>> = {
     triangle: ["sign-teal", [[[0, 3.5], [-3.2, -2], [3.2, -2], [0, 3.5]]]],
     circle: ["sign-coral", [[...circle(3.1, 16), [3.1, 0]]]],
@@ -84,7 +84,7 @@ const shapeKeys = (mat: Material, at: Frame, away: number, r: number, high: numb
   return Object.entries(marks).flatMap(([name, [colour, lines]], i) => {
     const frame = at.clone().multiply(place(away * Math.sin((i * Math.PI) / 2), away * Math.cos((i * Math.PI) / 2), 0));
     const key = button(name, 1.5, mat, r, high, frame, { dome: 0.3, edge: 0.8 }).map((piece) => (plain && piece.is === "solid" && piece.line ? { ...piece, crease: 180 } : piece));
-    return [...key, ...lines.map((line) => seam(line, 0.6, frame.clone().multiply(place(0, 0, high + 0.32)), { mat: colour, weight: 0, tint: true, press: { names: [name], travel: 1.5 } }))];
+    return [...key, ...lines.map((line) => seam(line, 0.6, frame.clone().multiply(place(0, 0, high + 0.32)), { mat: ink ?? colour, weight: 0, tint: true, press: { names: [name], travel: 1.5 } }))];
   });
 };
 
