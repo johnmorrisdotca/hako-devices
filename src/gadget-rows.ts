@@ -70,6 +70,19 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["nintendo-3ds-game-card", "Nintendo 3DS game card", "classics", [35, 3.8, 35], {}],
   ["nintendo-switch-game-card", "Nintendo Switch game card", "classics", [21.5, 3.3, 31], {}],
   ["game-boy-color-cartridge", "Game Boy Color cartridge", "classics", [57.8, 9.2, 65.5], {}],
+  ["sg-1000-cartridge", "SG-1000 cartridge", "classics", [82, 20, 106], {}],
+  ["neo-geo-aes-cartridge", "Neo Geo AES cartridge", "classics", [190.5, 31.75, 146], {}],
+  ["neo-geo-pocket-cartridge", "Neo Geo Pocket cartridge", "classics", [55, 8.7, 45], {}],
+  ["virtual-boy-cartridge", "Virtual Boy cartridge", "classics", [75.8, 6.6, 68.4], {}],
+  ["atari-5200-cartridge", "Atari 5200 cartridge", "classics", [104, 20, 112], {}],
+  ["atari-7800-cartridge", "Atari 7800 cartridge", "classics", [82, 20, 98], {}],
+  ["atari-jaguar-cartridge", "Atari Jaguar cartridge", "classics", [108, 19.5, 88.4], {}],
+  ["colecovision-cartridge", "ColecoVision cartridge", "classics", [81, 19, 87], {}],
+  ["vectrex-cartridge", "Vectrex cartridge", "classics", [74.5, 22.8, 71.5], {}],
+  ["odyssey-2-cartridge", "Odyssey 2 cartridge", "classics", [80, 21, 127], {}],
+  ["channel-f-videocart", "Channel F Videocart", "classics", [103, 20.4, 144], {}],
+  ["commodore-64-cartridge", "Commodore 64 cartridge", "classics", [68.5, 20.1, 88.9], {}],
+  ["playstation-vita-game-card", "PlayStation Vita game card", "classics", [22, 2, 30], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

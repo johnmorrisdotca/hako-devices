@@ -2,10 +2,11 @@
 import type { Making } from "../doors.ts";
 import { GAME_CARDS } from "./game-cards.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
-import { atari2600Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
+import { atari2600Cartridge, atari7800Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
 import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./cartridges-sega.ts";
 import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
+import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
 import { intellivision } from "./consoles-american.ts";
 import { atari5200, atari7800 } from "./consoles-atari.ts";
 import { amigaCd32 } from "./consoles-commodore.ts";
@@ -73,6 +74,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "game-gear-cartridge": gameGearCartridge,
   "atari-2600-cartridge": atari2600Cartridge,
   "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
+  "atari-7800-cartridge": atari7800Cartridge,
+  ...CLASSIC_CARTRIDGES,
   ...DISCS,
   ...GAME_CARDS,
   ...DISC_SHELLS,

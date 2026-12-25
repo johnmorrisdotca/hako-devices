@@ -110,6 +110,9 @@ export const PLAY_MATERIALS = {
   "zip-slate": { color: "#2f3037", metal: 0, rough: 0.75 },
   "zip-shade": { color: "#212228", metal: 0, rough: 0.8 },
   "disk-yellow": { color: "#d39a06", metal: 0, rough: 0.5 },
+  // the first game cartridges, of 1976
+  "cart-yellow": { color: "#bd7a02", metal: 0, rough: 0.5 },
+  "cart-yellow-shade": { color: "#8a5401", metal: 0, rough: 0.55 },
   "disk-yellow-shade": { color: "#a87604", metal: 0, rough: 0.55 },
   "shutter-metal": { color: "#8f9194", metal: 0.6, rough: 0.42 },
   "hub-metal": { color: "#6f7175", metal: 0.65, rough: 0.38 },

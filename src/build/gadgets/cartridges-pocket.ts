@@ -1,5 +1,6 @@
 // The cartridges of the Atari 2600 and of the Game Boy Advance, with a label of our own to the front.
 import type { Lay } from "../placing.ts";
+import { biplane, cloudStrip } from "./label-art-classic.ts";
 import { circle, facing, type Gadget, inset, type Piece, type Point, place, roundRect, sheet, stud } from "../solid.ts";
 import { board, fascia, type Level, PAPER, type Plan, shell, straight, sunkIn } from "./cartridge-shell.ts";
 import { cactiAtSundown, catOnAWall, sundownStrip } from "./label-art-pocket.ts";
@@ -11,7 +12,10 @@ const moved = (points: readonly Point[], x: number, y: number): Point[] => point
  * The cartridge of 1977: 82 mm wide, 98 high and 20 thick, a black box with a label sunk in its front and another across its end. The front's picture is the right way up with the open end at the top, as it is held;
  * in the console it is upside down and turned away, and the label on the end is the one that is read. Traced from photographs under free licences. The dust door inside the open end is not drawn.
  */
-export function atari2600Cartridge(lay?: Lay): Gadget {
+export const atari2600Cartridge = (lay?: Lay): Gadget => atariCartridge(cactiAtSundown, sundownStrip, lay);
+/** The one of 1986 in the same shell, with a picture of its own: in photographs of one standing in its console its end and its strip are those of the older one. */
+export const atari7800Cartridge = (lay?: Lay): Gadget => atariCartridge(biplane, cloudStrip, lay);
+function atariCartridge(picture: typeof cactiAtSundown, strip: typeof sundownStrip, lay?: Lay): Gadget {
   const [H, W, F] = [98, 41, 10];
   const sunk = lay?.sunk ?? 0;
   const [DIP, EDGE] = [0.9, 1.3];
@@ -31,8 +35,8 @@ export function atari2600Cartridge(lay?: Lay): Gadget {
   const recess = cut ? [[LABEL.half, sunk], [LABEL.half, LABEL.y1], [-LABEL.half, LABEL.y1], [-LABEL.half, sunk]] as Point[] : moved(roundRect(2 * LABEL.half, LABEL.y1 - LABEL.y0, 1.2, 3), 0, middle);
   const face: Point[] = [[W - EDGE, sunk], [W - EDGE, TOP], [EDGE - W, TOP], [EDGE - W, sunk]];
   const over = place(0, middle, F, 0, 0, 180);
-  const art = cactiAtSundown(2 * LABEL.half - 1, LABEL.y1 - LABEL.y0 - 1, 1, (pieces) => sunkIn(pieces, DIP - PAPER).map((piece) => ({ ...piece, at: over })));
-  const end = sundownStrip(2 * across - 1, 2 * deep - 1, 0.8, (pieces) => pieces.map((piece) => ({ ...piece, at: facing.top(0, H - 0.6 + PAPER, 0).multiply(place(0, 0, 0, 0, 0, 180)) })));
+  const art = picture(2 * LABEL.half - 1, LABEL.y1 - LABEL.y0 - 1, 1, (pieces) => sunkIn(pieces, DIP - PAPER).map((piece) => ({ ...piece, at: over })));
+  const end = strip(2 * across - 1, 2 * deep - 1, 0.8, (pieces) => pieces.map((piece) => ({ ...piece, at: facing.top(0, H - 0.6 + PAPER, 0).multiply(place(0, 0, 0, 0, 0, 180)) })));
   // built standing on its open end, then turned over so that its picture is upright
   const turn = place(0, H, 0, 0, 0, 180);
   const flip = <T extends Piece>(pieces: readonly T[]): T[] => pieces.map((piece) => ({ ...piece, at: turn.clone().multiply(piece.at) }));
