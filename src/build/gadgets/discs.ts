@@ -159,7 +159,7 @@ const DVD: Disc = { ...CD, rings: [[19.8, "clear"], [23.2, "disc-band"], [59.4, 
 export const DISCS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   "compact-disc": () => disc(CD),
   "cd-r": () => disc({ ...CD, rings: [[19, "clear"], [22, "disc-band"], [58.4, "disc-dye"], [60, "disc-silver"]], print: [20, 58.6], picture: art.paperPlane, rays: [[60, 9, ["dye-green", "dye-light"]], [120, 9, ["dye-light", "dye-green"]], [240, 9, ["dye-green", "dye-light"]], [300, 9, ["dye-light", "dye-green"]], [0, 12, ["disc-band"]], [180, 12, ["disc-band"]]], shine: [22, 58.4] }),
-  "mini-cd": () => disc({ ...CD, r: 40, rings: [[19, "clear"], [22, "disc-band"], [38.6, "disc-mirror"], [40, "disc-silver"]], print: [20, 38.6], picture: art.sunflower, shine: [22, 38.6] }),
+  "mini-cd": () => disc({ ...CD, r: 40, rings: [[19, "clear"], [22, "disc-band"], [38.6, "disc-mirror"], [40, "disc-silver"]], print: [20, 38.6], picture: art.bloom, shine: [22, 38.6] }),
   "video-cd": () => disc({ ...CD, print: [22, 58.4], picture: art.umbrella }),
   dvd: () => disc(DVD),
   "hd-dvd": () => disc({ ...DVD, rings: [[11.3, "clear"], [22.8, "disc-band"], [59.2, "disc-navy"], [60, "disc-silver"]], print: [21.6, 59], picture: art.tortoise, rays: [[205, 9, ["disc-blue"]], [25, 7, ["disc-blue"]]], shine: [22.8, 59.2] }),

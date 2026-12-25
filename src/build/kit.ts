@@ -124,13 +124,15 @@ export class Box {
 
   /** Notes the room of a part that turns about a hinge (`at`, `axis`): `shapes` are the part as it is built, and `shut` and `open` the turns, in radians, that carry it from there to each end of its way. */
   swing(shapes: readonly THREE.BufferGeometry[], at: Vec3, axis: Vec3, shut: number, open: number): this {
-    for (const [turn, room] of [[shut, this.swung.shut], [open, this.swung.open]] as const) {
-      const about = new THREE.Matrix4().makeTranslation(...at).multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...axis), turn)).multiply(new THREE.Matrix4().makeTranslation(-at[0], -at[1], -at[2]));
-      for (const shape of shapes) room.union(new THREE.Box3().setFromBufferAttribute(shape.clone().applyMatrix4(this.frame.clone().multiply(about)).getAttribute("position") as THREE.BufferAttribute));
-    }
+    const about = (turn: number) => new THREE.Matrix4().makeTranslation(...at).multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...axis), turn)).multiply(new THREE.Matrix4().makeTranslation(-at[0], -at[1], -at[2]));
+    return this.roams(shapes, about(shut), about(open));
+  }
+  /** The same for any move: what carries the part from where it is built to each end of its way. */
+  roams(shapes: readonly THREE.BufferGeometry[], shut: THREE.Matrix4, open: THREE.Matrix4): this {
+    for (const [move, room] of [[shut, this.swung.shut], [open, this.swung.open]] as const)
+      for (const shape of shapes) room.union(new THREE.Box3().setFromBufferAttribute(shape.clone().applyMatrix4(this.frame.clone().multiply(move)).getAttribute("position") as THREE.BufferAttribute));
     return this;
   }
-
 
   cord(points: readonly Vec3[]): this {
     this.wires.push(points.map((p) => new THREE.Vector3(...p).applyMatrix4(this.frame).toArray()));

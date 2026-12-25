@@ -4,7 +4,7 @@ import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
-export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player"];
+export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
 export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse"];
 
@@ -38,13 +38,17 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   dualshock: { length: 1980, lengthFrom: "https://collections.vam.ac.uk/item/O231535/playstation-video-games-console-sony-computer-entertainment/", thick: 5, thickFrom: null },
   // 2 m, in an encyclopedia's article on the controller (a repair guide says 6 ft); the later white one's is 3 m
   "nintendo-gamecube-controller": { length: 2000, lengthFrom: "https://en.wikipedia.org/wiki/GameCube_controller", thick: 4, thickFrom: null },
+  // the short cables of adapters, judged from photographs against their plugs
+  "usb-ethernet-adapter": { length: 75, lengthFrom: null, thick: 2.4, thickFrom: null },
+  "usb-c-hdmi-adapter": { length: 110, lengthFrom: null, thick: 3.6, thickFrom: null },
+  "usb-c-hub": { length: 150, lengthFrom: null, thick: 4, thickFrom: null },
 };
 
 /** The ways a label can be shown. */
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge", "sg-1000-cartridge", "neo-geo-aes-cartridge", "neo-geo-pocket-cartridge", "virtual-boy-cartridge", "atari-5200-cartridge", "atari-7800-cartridge", "atari-jaguar-cartridge", "colecovision-cartridge", "vectrex-cartridge", "odyssey-2-cartridge", "channel-f-videocart", "commodore-64-cartridge", "playstation-vita-game-card", "compact-cassette", "vhs-cassette", "betamax-cassette", "video8-cassette", "minidv-cassette", "dat-cassette", "microcassette", "digital-compact-cassette", "elcaset", "eight-track-cartridge"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
@@ -123,6 +127,8 @@ export interface Opening {
   hinge: { at: Triple; axis: Triple };
   angle: number;
   angleFrom: string | null;
+  /** A part that slides along a rail and does not turn: how far it has gone when it is fully open, in the device's millimetres. Its hinge is then only a point on it, and its angle 0. */
+  slide?: Triple;
   sound?: SoundKind;
 }
 
@@ -144,6 +150,9 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     disc: { at: [0, 50.6, 4.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
     "controller-1": { at: [-33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [-84, 281], turn: 8, coil: [-178, 150] }, sound: "plug" },
     "controller-2": { at: [33, 21.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-controller", "dualshock"], rest: { at: [84, 281], turn: -8, coil: [178, 150] }, sound: "plug" },
+    // a memory card lies in the slot over each controller's socket, its label up; how far in it goes is judged from photographs
+    "memory-card-1": { at: [-33, 34.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-memory-card"], depth: 26.5, sound: "cartridge" },
+    "memory-card-2": { at: [33, 34.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-memory-card"], depth: 26.5, sound: "cartridge" },
   },
 
   // a small disc lies on the hub under the lid; each controller lies on the table before the console, its plug in one of the four sockets. The two slots for memory cards (their middles at x = -34.5 and 21.5, 33 mm up, on the same plate) become places when the card is among the drawn objects
@@ -178,11 +187,39 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "atari-2600-four-switch": {
     cartridge: { at: [0, 89, -70], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-2600-cartridge"], depth: 43, sound: "cartridge" },
   },
+  "playstation-2-fat": {
+    "memory-card-1": { at: [-108.4, 61.6, 88.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-2-memory-card", "playstation-memory-card"], depth: 26.5, sound: "cartridge" },
+    "memory-card-2": { at: [-56, 61.6, 88.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-2-memory-card", "playstation-memory-card"], depth: 26.5, sound: "cartridge" },
+  },
+  // the cap over the plug of the card that is a small console
+  "dreamcast-vmu": {
+    cap: { at: [0, 68.15, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["dreamcast-vmu-cap"], own: true, sound: "plug" },
+  },
+  "usb-flash-drive": {
+    cap: { at: [13.75, 4.5, 0], into: [-1, 0, 0], up: [0, 1, 0], takes: ["usb-flash-drive-cap"], own: true, sound: "plug" },
+  },
+  // cards lie in the slots with their label up
+  "usb-c-hub": {
+    "sd-card": { at: [3, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "cartridge" },
+    "microsd-card": { at: [29, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, sound: "cartridge" },
+  },
+  "usb-card-reader": {
+    "compactflash-card": { at: [-26, 11.6, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], depth: 24, sound: "cartridge" },
+    "sd-card": { at: [23.5, 11.8, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "cartridge" },
+  },
   "vinyl-single-7-inch": {
     adapter: { at: [0, 87.3, 0], into: [0, 0, -1], up: [0, 1, 0], takes: ["record-adapter-45-rpm"], sound: "plug" },
   },
   "atari-7800": {
-    cartridge: { at: [0, 70.3, -42.3], into: [0, -0.9699, -0.2436], up: [0, -0.2436, 0.9699], takes: ["atari-2600-cartridge"], depth: 19, sound: "cartridge" },
+    cartridge: { at: [0, 70.3, -42.3], into: [0, -0.9699, -0.2436], up: [0, -0.2436, 0.9699], takes: ["atari-2600-cartridge", "atari-7800-cartridge"], depth: 19, sound: "cartridge" },
+  },
+  // it stands in the deep slot across the deck, its label to the front; how far down is judged from a photograph of one in it
+  "atari-5200-four-port": {
+    cartridge: { at: [0, 83, -33], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-5200-cartridge"], depth: 44, sound: "cartridge" },
+  },
+  // it lies in the back of the computer with its label up; how far in is judged
+  "commodore-64": {
+    cartridge: { at: [119.4, 17.8, -101.1], into: [0, 0, 1], up: [0, 1, 0], takes: ["commodore-64-cartridge"], depth: 20, behind: true, sound: "cartridge" },
   },
   "game-gear": {
     cartridge: { at: [0, 86, -13.4], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-gear-cartridge"], depth: 41.2, behind: true, sound: "cartridge" },
@@ -191,13 +228,23 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     cartridge: { at: [0, 82, -6], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-advance-cartridge"], depth: 28.4, behind: true, sound: "cartridge" },
   },
   "game-boy-dmg-01": {
-    cartridge: { at: [0, 127, -11.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+    cartridge: { at: [0, 127, -11.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge", "game-boy-color-cartridge"], behind: true, sound: "cartridge" },
   },
   "game-boy-pocket-mgb-001": {
-    cartridge: { at: [0, 107.1, -6.25], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+    cartridge: { at: [0, 107.1, -6.25], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge", "game-boy-color-cartridge"], behind: true, sound: "cartridge" },
   },
   "game-boy-color-cgb-001": {
-    cartridge: { at: [0, 114, -6.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge"], behind: true, sound: "cartridge" },
+    cartridge: { at: [0, 114, -6.9], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-cartridge", "game-boy-color-cartridge"], behind: true, sound: "cartridge" },
+  },
+  // the thin card slides in over the floor of the bay, label up, as far as its picture; the two handhelds take theirs whole, from behind
+  "pc-engine": {
+    card: { at: [0, 26.3, 12.6], into: [0, 0, -1], up: [0, 1, 0], takes: ["hucard"], depth: 33, sound: "cartridge" },
+  },
+  "nintendo-ds-ntr-001": {
+    card: { at: [-0.7, 3.7, -10], into: [0, 0, 1], up: [0, 1, 0], takes: ["nintendo-ds-game-card"], depth: 34, behind: true, sound: "cartridge" },
+  },
+  "nintendo-3ds-ctr-001": {
+    card: { at: [0, 4.6, -9.2], into: [0, 0, 1], up: [0, 1, 0], takes: ["nintendo-3ds-game-card", "nintendo-ds-game-card"], depth: 34, behind: true, sound: "cartridge" },
   },
 
   // the keyboard's socket is at the back and its cord runs under the case: the keyboard lies in front of the case, or in the room under it; the mouse goes into the first socket on the right side
@@ -218,6 +265,18 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "super-famicom": { door: { hinge: { at: [0, 60.6, -28.4], axis: [1, 0, 0] }, angle: 82, angleFrom: null, sound: "lid" } },
   "super-nintendo-entertainment-system-sns-001": { door: { hinge: { at: [0, 70.8, -19.4], axis: [-1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" } },
   "nintendo-entertainment-system-nes-001": { door: { hinge: { at: [0, 85, 69.5], axis: [-1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" } },
+  // the cover goes half way round its pin, as in photographs of such sticks
+  "usb-stick-swivel": { cover: { hinge: { at: [-13, 0, 0], axis: [0, 1, 0] }, angle: 180, angleFrom: null, sound: "lid" } },
+  // parts that slide: how far each goes is measured from the room beside it in photographs of shut ones
+  "usb-stick-slider": { plug: { hinge: { at: [0, 4.5, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [12.5, 0, 0], sound: "slide-switch" } },
+  "floppy-disk-3-5-inch": { shutter: { hinge: { at: [0, 78, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [-10.8, 0, 0], sound: "slide-switch" } },
+  "zip-disk": { shutter: { hinge: { at: [0, 92, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [-12.2, 0, 0], sound: "slide-switch" } },
+  minidisc: { shutter: { hinge: { at: [21, 34, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, -20, 0], sound: "slide-switch" } },
+  "vhs-cassette": { lid: { hinge: { at: [0, 82.4, 6.5], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
+  "betamax-cassette": { lid: { hinge: { at: [0, 74.1, 6.5], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
+  "video8-cassette": { lid: { hinge: { at: [0, 46.9, 1.5], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
+  "minidv-cassette": { lid: { hinge: { at: [0, 35, 0.1], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
+  "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
 
 const PLUGS: Readonly<Record<string, Plug>> = {
@@ -237,11 +296,26 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "game-gear-cartridge": { at: [0, 41.2, 0], into: [0, -1, 0], up: [0, 0, 1] },
   // it stands on its end, its open end up, and goes in the other way up with its back to the front
   "atari-2600-cartridge": { at: [0, 55, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "atari-7800-cartridge": { at: [0, 55, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "atari-5200-cartridge": { at: [0, 44, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "commodore-64-cartridge": { at: [0, 20, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-advance-cartridge": { at: [0, 28.4, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "famicom-cartridge": { at: [0, 17, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "game-boy-color-cartridge": { at: [0, 45, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  hucard: { at: [0, 51, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "nintendo-ds-game-card": { at: [0, 34, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "nintendo-3ds-game-card": { at: [0, 34, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "compact-disc": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
   "gamecube-game-disc": { at: [0, 40, 0], into: [0, 0, -1], up: [0, -1, 0] },
+  // its upper end goes in as far as the label
+  "playstation-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "playstation-2-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "sd-card": { at: [0, 8, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "microsd-card": { at: [0, 4, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "compactflash-card": { at: [0, 12.4, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "usb-flash-drive-cap": { at: [-9.75, 4.5, 0], into: [-1, 0, 0], up: [0, 1, 0] },
+  "dreamcast-vmu-cap": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "record-adapter-45-rpm": { at: [0, 19, 0], into: [0, 0, -1], up: [0, 1, 0] },
 };
 
@@ -281,6 +355,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   dualshock: { sound: "pad-button" },
   "nintendo-gamecube-controller": { sound: "pad-button" },
   "nintendo-gamecube": { sound: "pad-button" },
+  "dreamcast-vmu": { sound: "pad-button" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

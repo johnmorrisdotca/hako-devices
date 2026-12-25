@@ -2,7 +2,8 @@
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
-import { atari2600Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
+import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
+import { atari2600Cartridge, atari7800Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
 import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./cartridges-sega.ts";
 import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
@@ -20,14 +21,20 @@ import { famicomControllerOne, famicomControllerTwo } from "./controllers-famico
 import { gamecubeController } from "./controllers-gamecube.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
+import { DISC_SHELLS } from "./disc-shells.ts";
 import { DISCS } from "./discs.ts";
 import { FLOPPIES } from "./floppies.ts";
+import { GAME_CARDS } from "./game-cards.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { gameGear } from "./handhelds-wide.ts";
+import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { RECORDS } from "./records.ts";
 import { chromecast } from "./streaming.ts";
+import { TAPES } from "./tapes.ts";
+import { USB_ADAPTERS } from "./usb-adapters.ts";
+import { USB_STICKS } from "./usb-sticks.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller"]);
@@ -82,9 +89,17 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "game-gear-cartridge": gameGearCartridge,
   "atari-2600-cartridge": atari2600Cartridge,
   "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
+  "atari-7800-cartridge": atari7800Cartridge,
+  ...CLASSIC_CARTRIDGES,
   ...DISCS,
+  ...GAME_CARDS,
+  ...DISC_SHELLS,
+  ...TAPES,
   ...RECORDS,
   ...FLOPPIES,
+  ...MEMORY_CARDS,
+  ...USB_STICKS,
+  ...USB_ADAPTERS,
 };
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */

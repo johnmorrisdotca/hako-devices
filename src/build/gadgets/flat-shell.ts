@@ -2,7 +2,11 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "../kit.ts";
-import { inset, type Piece, type Point, place, shapeOf, sheet, softNormals, solid } from "../solid.ts";
+import { inset, type Piece, type Point, place, type Solid, shapeOf, sheet, softNormals, solid } from "../solid.ts";
+import type { Laying } from "./label-art.ts";
+
+/** How thick the skin of a case is that its recesses are cut out of. */
+export const SKIN = 0.35;
 
 /** The same outline seen from the other side of a case `wide` across, still anticlockwise. */
 export const mirrored = (points: readonly Point[], wide: number): Point[] => points.map(([x, y]): Point => [wide - x, y]).reverse();
@@ -66,14 +70,24 @@ export interface Flat {
   weight?: number;
 }
 
+/** Whether a point is inside an outline. */
+const inside = (outline: readonly Point[], x: number, y: number): boolean =>
+  outline.reduce((within, [x0, y0], i) => {
+    const [x1, y1] = outline[(i + 1) % outline.length];
+    return y0 > y !== y1 > y && x < x0 + ((y - y0) * (x1 - x0)) / (y1 - y0) ? !within : within;
+  }, false);
+
 /** A case. In a drawing it is one body with its through holes, and the recesses of its front are lines on it. */
-export function flatCase({ mat, wide, thick, outline, skin = 0.35, edge = 0.3, through = [], open = through, front = {}, back = {}, weight = 1.6 }: Flat): Piece[] {
+export function flatCase({ mat, wide, thick, outline, skin = SKIN, edge = 0.3, through = [], open = through, front = {}, back = {}, weight = 1.6 }: Flat): Piece[] {
   const h = thick / 2;
   // what goes through the floor of a recess is no hole of the skin that the recess is cut out of
-  const cuts = ({ holes = [] }: Side) => {
+  const cuts = ({ outline: edgeOf = outline, holes = [] }: Side) => {
     const boxes = holes.map((points) => [Math.min(...points.map(([x]) => x)), Math.max(...points.map(([x]) => x)), Math.min(...points.map(([, y]) => y)), Math.max(...points.map(([, y]) => y))]);
-    return [...through.filter((points) => !boxes.some(([x0, x1, y0, y1]) => points.every(([x, y]) => x > x0 && x < x1 && y > y0 && y < y1))), ...holes];
+    return [...through.filter((points) => points.every(([x, y]) => inside(edgeOf, x, y)) && !boxes.some(([x0, x1, y0, y1]) => points.every(([x, y]) => x > x0 && x < x1 && y > y0 && y < y1))), ...holes];
   };
+  // a hole that reaches the edge of its skin would be filled in part: such a recess is a dent in the outline of the skin
+  for (const { outline: edgeOf = outline, holes = [] } of [front, back])
+    for (const [x, y] of holes.flat()) if (!inside(edgeOf, x, y)) throw new Error(`a hole of a flat case reaches its edge at ${x}, ${y}`);
   const mesh = mergeGeometries([
     layer(outline, -h + skin, h - skin, through),
     layer(front.outline ?? outline, h - skin, h, cuts(front), [0, edge]),
@@ -95,3 +109,7 @@ export const onSide = (mat: Material, wide: number, thick: number, side: 1 | -1,
     ? solid(mat, layer(outline, a, b, holes, [0, edge]), at, { weight, line: sheet(mat, outline, place(0, 0, b), { holes }).mesh.translate(0, 0, b) })
     : solid(mat, layer(outline, a, b, holes, [edge, 0]), at, { only: "mesh", weight: 0 });
 };
+
+/** Lays a label with its middle at (x, y) from the lower left corner on the floor of its recess, `low` under the face, its inks as much closer together as `thin` says. In a drawing the face has no recess, and the label lies on it. */
+export const laid = (wide: number, x: number, y: number, face: number, low = SKIN, thin = 0.5): Laying => (pieces) =>
+  pieces.map((piece: Solid) => ({ ...piece, mesh: piece.mesh.clone().scale(1, 1, thin).translate(0, 0, 0.06 - low), line: (piece.line ?? piece.mesh).clone().translate(0, 0, 0.08), at: place(x - wide / 2, y, face) }));

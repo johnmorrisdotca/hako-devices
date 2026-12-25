@@ -1,17 +1,13 @@
 // Floppy disks of every size, standing on the edge a hand holds, with the label to the front: flat cases (flat-shell.ts) with the disk itself inside, seen through the windows.
+import type { DeviceState } from "../../moving.ts";
+import { doorOf, type Doored, type Making, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
-import type { Lay } from "../placing.ts";
-import { circle, type Gadget, type Piece, type Point, place, type Solid, sheet, solid } from "../solid.ts";
-import { flatCase, layer, mirrored, onSide, plate, slot } from "./flat-shell.ts";
+import { circle, type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
+import { flatCase, laid, layer, mirrored, onSide, plate, SKIN, slot } from "./flat-shell.ts";
 import type { Laying } from "./label-art.ts";
 import * as art from "./label-art-floppies.ts";
 
-/** How thick the skin of a case is that its recesses are cut out of. */
-const SKIN = 0.35;
 const round = (x: number, y: number, r: number, seg = 32): Point[] => circle(r, seg, x, y);
-/** Lays a label with its middle at (x, y) from the lower left corner on the floor of its recess, `low` under the face, its inks as much closer together as `thin` says. In a drawing the face has no recess, and the label lies on it. */
-const laid = (wide: number, x: number, y: number, face: number, low = SKIN, thin = 0.5): Laying => (pieces) =>
-  pieces.map((piece: Solid) => ({ ...piece, mesh: piece.mesh.clone().scale(1, 1, thin).translate(0, 0, 0.06 - low), line: (piece.line ?? piece.mesh).clone().translate(0, 0, 0.08), at: place(x - wide / 2, y, face) }));
 /** The disk inside, seen through the windows of the case: in a drawing, what shows of it in each window of the front. */
 const inside = (wide: number, thick: number, x: number, y: number, r: number, hole: number, windows: readonly (readonly Point[])[], cut: readonly Point[] | undefined, mat: Material = "magnetic-brown"): Piece[] => [
   solid(mat, layer(round(x, y, r, 72), -0.05, 0.05, [round(x, y, hole, 48)]), place(-wide / 2, 0, 0), { only: "mesh", weight: 0 }),
@@ -19,7 +15,7 @@ const inside = (wide: number, thick: number, x: number, y: number, r: number, ho
 ];
 
 /** The hard case of 1982 with its sliding metal shutter, the hub on its back. Sizes from ECMA-125, places from a photograph of both sides. */
-export function threeAndAHalf(): Gadget {
+export function threeAndAHalf(state?: DeviceState): Doored {
   const [W, T] = [90, 3.3];
   const mat: Material = "floppy-blue";
   const h = T / 2;
@@ -41,11 +37,15 @@ export function threeAndAHalf(): Gadget {
   const back = (points: readonly Point[], material: Material, out: number) => sheet(material, mirrored(points, W), place(W / 2, 0, -h + SKIN, 0, 180, 0), { only: "mesh", lift: out, weight: 0 });
   const plates = [1, -1].map((side) => onSide("shutter-metal", W, T, side as 1 | -1, plate(21.8, 63.1, 69, 94, [2, 0, 0, 2], 3), -SKIN + 0.02, -0.02, [window]));
   const label = art.snail(70, 48.8, 1.4, laid(W, 43.8, 31.5, h));
+  const shutter: Piece[] = [...plates, solid("shutter-metal", layer(plate(21.8, 93.62, 69, 94), -h + 0.03, h - 0.03), place(-W / 2, 0, 0), { weight: 0.7 })];
+  // under the shutter the disk lies open for the heads, beside where the shutter's own window is while it is shut
+  const live = opens(state, "shutter");
+  const gap = plate(40.2, 65.6, 49.4, 89.6, 0.3, 1);
   return {
+    ...(live ? { doors: [doorOf("floppy-disk-3-5-inch", "shutter", state, { pieces: shutter })] } : {}),
     pieces: [
-      ...flatCase({ mat, wide: W, thick: T, outline, through: [protect, density], front: { outline: skin(56.9) }, back: { outline: skin(13.6), holes: [hub, round(5, 76.7, 1.8, 20), round(85, 76.7, 1.8, 20)] } }),
-      ...plates,
-      solid("shutter-metal", layer(plate(21.8, 93.62, 69, 94), -h + 0.03, h - 0.03), place(-W / 2, 0, 0), { weight: 0.7 }),
+      ...flatCase({ mat, wide: W, thick: T, outline, through: live ? [protect, density, gap] : [protect, density], open: [protect, density], front: { outline: skin(56.9) }, back: { outline: skin(13.6), holes: [hub, round(5, 76.7, 1.8, 20), round(85, 76.7, 1.8, 20)] } }),
+      ...(live ? inside(W, T + 0.04, mid, up, 43, 12.6, [gap], undefined) : shutter),
       // the tab in the hole that lets the disk be written to, slid down
       solid(mat, layer(plate(3.1, 7.4, 7.1, 9), -h + 0.4, h - 1.2), place(-W / 2, 0, 0), { only: "mesh", weight: 0 }),
       back(hub, "magnetic-ring", 0.03),
@@ -151,7 +151,7 @@ export function diskCard(): Gadget {
 }
 
 /** The thick disk of 1994 between its two wings, with a rail on each side. Measured on a photograph taken square on; its back is an estimate. */
-export function zipDisk(): Gadget {
+export function zipDisk(state?: DeviceState): Doored {
   const [W, T] = [97, 5.6];
   const h = T / 2;
   const mat: Material = "zip-slate";
@@ -164,16 +164,25 @@ export function zipDisk(): Gadget {
   const hub = round(mid, up, 14, 48);
   const metal = plate(30.8, 86.1, 78.5, 97.9, [1.8, 0, 0, 1.8], 3);
   const back = (points: readonly Point[], material: Material, out: number) => sheet(material, mirrored(points, W), place(W / 2, 0, -h + 0.35, 0, 180, 0), { only: "mesh", lift: out, weight: 0 });
+  const shutter: Piece[] = [
+    ...([1, -1] as const).map((side) => onSide("shutter-metal", W, T, side, metal, -0.33, 0.04)),
+    solid("shutter-metal", layer(plate(30.8, 97.62, 78.5, 97.95), -h, h), place(-W / 2, 0, 0), { weight: 0.6 }),
+  ];
+  // how wide the opening under the shutter is, is an estimate: as wide as the way the shutter goes
+  const live = opens(state, "shutter");
+  const gap = plate(67, 86.6, 77.6, 95.4, 0.3, 1);
   return {
+    ...(live ? { doors: [doorOf("zip-disk", "shutter", state, { pieces: shutter })] } : {}),
     pieces: [
-      ...flatCase({ mat, wide: W, thick: T, outline, edge: 0.3, front: { holes: [track, paper] }, back: { holes: [track, hub] } }),
+      ...flatCase({ mat, wide: W, thick: T, outline, edge: 0.3, through: live ? [gap] : [], open: [], front: { holes: [track, paper] }, back: { holes: [track, hub] } }),
+      ...(live ? [solid("plastic-char", layer(plate(66.4, 86, 78.2, 96), -0.15, 0.15), place(-W / 2, 0, 0), { only: "mesh", weight: 0 }), ...inside(W, T, mid, up, 47, 13, [gap], undefined)] : []),
       ...([1, -1] as const).flatMap((side) => [
         onSide(mat, W, T, side, plate(16.2, 0, 18, 98), 0, 0.2),
         onSide(mat, W, T, side, plate(79, 0, 80.8, 98), 0, 0.2),
-        onSide("shutter-metal", W, T, side, metal, -0.33, 0.04),
+        ...(live ? [] : [shutter[side > 0 ? 0 : 1]]),
         ...Array.from({ length: 6 }, (_, i) => onSide("zip-shade", W, T, side, plate(18.3, 1.2 + i * 1.2, 78.7, 1.7 + i * 1.2), 0, 0.03, [], 0.3)),
       ]),
-      solid("shutter-metal", layer(plate(30.8, 97.62, 78.5, 97.95), -h, h), place(-W / 2, 0, 0), { weight: 0.6 }),
+      ...(live ? [] : [shutter[2]]),
       back(hub, "magnetic-ring", 0.03),
       back(round(mid, up, 13.2, 48), "hub-metal", 0.07),
       back(round(mid, up, 3.2, 24), "hole", 0.11),
@@ -217,11 +226,11 @@ export function threeInch(): Gadget {
   };
 }
 
-export const FLOPPIES: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
-  "floppy-disk-3-5-inch": () => threeAndAHalf(),
+export const FLOPPIES: Readonly<Record<string, Making>> = {
+  "floppy-disk-3-5-inch": (_lay, state) => threeAndAHalf(state),
   "floppy-disk-5-25-inch": () => fiveAndAQuarter(),
   "floppy-disk-8-inch": () => eightInch(),
   "famicom-disk-card": () => diskCard(),
-  "zip-disk": () => zipDisk(),
+  "zip-disk": (_lay, state) => zipDisk(state),
   "compact-floppy-3-inch": () => threeInch(),
 };

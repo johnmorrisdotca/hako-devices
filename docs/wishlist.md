@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2595 machines. 997 distinct shapes still to build. 1271 entries are already built: the 474 devices in this package, plus the real models those meshes cover. 1594 entries have a sourced size; the other 1001 are `null` on purpose.**
+**2647 machines. 997 distinct shapes still to build. 1323 entries are already built: the 526 devices in this package, plus the real models those meshes cover. 1646 entries have a sourced size; the other 1001 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,22 +30,23 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **285** | **143** | **114** |
-|  | Nintendo | 128 | 43 | 45 |
-|  | Sony | 29 | 19 | 26 |
-|  | Sega | 26 | 17 | 10 |
-|  | Generic | 16 | 0 | 16 |
-|  | Atari | 15 | 8 | 2 |
-|  | NEC | 13 | 9 | 1 |
+| **2** | **Game consoles** | **337** | **143** | **166** |
+|  | Nintendo | 134 | 43 | 51 |
+|  | Sony | 39 | 19 | 36 |
+|  | Generic | 36 | 0 | 36 |
+|  | Sega | 29 | 17 | 13 |
+|  | Atari | 18 | 8 | 5 |
+|  | NEC | 14 | 9 | 2 |
 |  | Microsoft | 9 | 6 | 4 |
-|  | SNK | 6 | 6 | 3 |
-|  | Magnavox | 4 | 4 | 0 |
+|  | SNK | 8 | 6 | 5 |
+|  | Magnavox | 5 | 4 | 1 |
+|  | Commodore | 4 | 0 | 3 |
 |  | Bandai | 3 | 3 | 2 |
+|  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 3 | 0 |
 |  | Sharp | 3 | 3 | 0 |
-|  | Commodore | 3 | 0 | 2 |
-|  | Coleco | 2 | 2 | 0 |
 |  | Mattel | 2 | 1 | 0 |
+|  | Fairchild | 2 | 1 | 1 |
 |  | Retro Games | 2 | 0 | 2 |
 |  | Valve | 2 | 1 | 0 |
 |  | ASUS | 2 | 2 | 0 |
@@ -56,8 +57,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | INTV | 1 | 1 | 0 |
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | Iomega | 1 | 0 | 1 |
+|  | GCE | 1 | 0 | 1 |
+|  | Olympus | 1 | 0 | 1 |
+|  | Philips | 1 | 0 | 1 |
 |  | iQue | 1 | 1 | 0 |
-|  | Fairchild | 1 | 1 | 0 |
 |  | Lenovo | 1 | 1 | 0 |
 |  | MSI | 1 | 1 | 0 |
 |  | Bally | 1 | 1 | 0 |
@@ -292,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2595** | **997** | **1594** |
+|  | **Total** | **2647** | **997** | **1646** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -670,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (285 machines, 143 shapes to build)
+### Phase 2: Game consoles (337 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -684,17 +687,17 @@ Analogue Pocket (2021).
 
 Atari 2600 (CX2600 heavy sixer) (1977), Atari 2600 cartridge (1977) *built*, Atari 2600 (light sixer) (1978), Atari 2600 (four-switch) (1980) *built*, Atari 2600 (Darth Vader) (1982), Atari 2600 Jr. (1986).
 
-**Atari 5200** (2 machines, 1 shapes)
+**Atari 5200** (3 machines, 1 shapes)
 
-Atari 5200 (four-port) (1982) *built*, Atari 5200 (two-port) (1983).
+Atari 5200 (four-port) (1982) *built*, Atari 5200 cartridge (1982) *built*, Atari 5200 (two-port) (1983).
 
-**Atari 7800** (1 machines, 0 shapes)
+**Atari 7800** (2 machines, 0 shapes)
 
-Atari 7800 (1986) *built*.
+Atari 7800 (1986) *built*, Atari 7800 cartridge (1986) *built*.
 
-**Atari Jaguar** (2 machines, 1 shapes)
+**Atari Jaguar** (3 machines, 1 shapes)
 
-Atari Jaguar (1993) *built*, Atari Jaguar CD (1995).
+Atari Jaguar (1993) *built*, Atari Jaguar cartridge (1993) *built*, Atari Jaguar CD (1995).
 
 **Atari Lynx** (2 machines, 1 shapes)
 
@@ -720,33 +723,41 @@ Apple Bandai Pippin (1996).
 
 WonderSwan (1999), WonderSwan Color (2000), SwanCrystal (2002).
 
-**ColecoVision** (1 machines, 1 shapes)
+**ColecoVision** (2 machines, 1 shapes)
 
-ColecoVision (1982).
+ColecoVision (1982), ColecoVision cartridge (1982) *built*.
 
 **Coleco Telstar** (1 machines, 1 shapes)
 
 Coleco Telstar (1976).
 
-**Commodore 8-bit** (3 machines, 0 shapes)
+**Commodore 8-bit** (4 machines, 0 shapes)
 
-Commodore SX-64 keyboard (1984) *built*, Commodore 64 Ultimate (2025) *built*, Commodore 64C Ultimate (2026) *built*.
+Commodore 64 cartridge (1982) *built*, Commodore SX-64 keyboard (1984) *built*, Commodore 64 Ultimate (2025) *built*, Commodore 64C Ultimate (2026) *built*.
 
 **Entex Adventure Vision** (1 machines, 1 shapes)
 
 Entex Adventure Vision (1982).
 
-**Fairchild Channel F** (1 machines, 1 shapes)
+**Fairchild Channel F** (2 machines, 1 shapes)
 
-Fairchild Channel F (1976).
+Channel F Videocart (1976) *built*, Fairchild Channel F (1976).
 
 **GCE / Milton Bradley Vectrex** (1 machines, 1 shapes)
 
 Vectrex (1982).
 
+**GCE Vectrex** (1 machines, 0 shapes)
+
+Vectrex cartridge (1982) *built*.
+
 **Generic Floppy disks** (4 machines, 0 shapes)
 
 8-inch floppy disk (1971) *built*, 5.25-inch floppy disk (1976) *built*, 3-inch Compact Floppy Disc (1982) *built*, 3.5-inch floppy disk (1982) *built*.
+
+**Generic Memory cards** (4 machines, 0 shapes)
+
+CompactFlash card (1994) *built*, SmartMedia card (1995) *built*, SD card (1999) *built*, microSD card (2004) *built*.
 
 **Generic Optical discs** (8 machines, 0 shapes)
 
@@ -755,6 +766,18 @@ LaserDisc (1978) *built*, Compact disc (CD) (1982) *built*, Mini CD (8 cm) (1988
 **Generic Records** (4 machines, 0 shapes)
 
 78 rpm record (10-inch) (1898) *built*, LP record (12-inch) (1948) *built*, Single record (7-inch) (1949) *built*, Record adapter (45 rpm) *built*.
+
+**Generic Tapes** (4 machines, 0 shapes)
+
+Compact Cassette (1963) *built*, 8-track cartridge (1964) *built*, VHS cassette (1976) *built*, MiniDV cassette (1995) *built*.
+
+**Generic USB adapters** (8 machines, 0 shapes)
+
+Software key for the parallel port (1990) *built*, USB memory card reader (2004) *built*, USB Wi-Fi adapter (2005) *built*, USB Bluetooth adapter (2008) *built*, USB receiver for a wireless mouse (2009) *built*, USB Ethernet adapter (2014) *built*, USB-C to HDMI adapter (2015) *built*, USB-C hub (2016) *built*.
+
+**Generic USB sticks** (4 machines, 0 shapes)
+
+USB flash drive (2000) *built*, USB flash drive cap (2000) *built*, USB stick with a swivel cover (2005) *built*, USB stick with a sliding plug (2006) *built*.
 
 **Goldstar 3DO** (1 machines, 1 shapes)
 
@@ -776,9 +799,9 @@ Legion Go (2023).
 
 Claw (2024).
 
-**Magnavox Odyssey** (4 machines, 4 shapes)
+**Magnavox Odyssey** (5 machines, 4 shapes)
 
-Magnavox Odyssey (1972), Odyssey 100 (1975), Odyssey 200 (1975), Magnavox Odyssey² / Philips Videopac G7000 (1978).
+Magnavox Odyssey (1972), Odyssey 100 (1975), Odyssey 200 (1975), Magnavox Odyssey² / Philips Videopac G7000 (1978), Odyssey 2 cartridge (1978) *built*.
 
 **Mattel Intellivision** (2 machines, 1 shapes)
 
@@ -804,6 +827,10 @@ Xbox Series S (2020) *built*, Xbox Series X (2020) *built*.
 
 Microvision (1979).
 
+**NEC Game cards** (1 machines, 0 shapes)
+
+HuCard (1987) *built*.
+
 **NEC PC Engine** (12 machines, 8 shapes)
 
 PC Engine (1987) *built*, PC Engine CD-ROM² unit (1988), PC Engine CoreGrafx (1989), PC Engine Shuttle (1989), PC Engine SuperGrafx (1989), TurboGrafx-16 (1989) *built*, PC Engine GT / TurboExpress (1990), PC Engine CoreGrafx II (1991), PC Engine Duo / TurboDuo (1991), PC Engine LT (1991), PC Engine Duo-R (1993), PC Engine Duo-RX (1994).
@@ -815,6 +842,10 @@ PC-FX (1994).
 **Nintendo 3DS** (6 machines, 5 shapes)
 
 Nintendo 3DS (CTR-001) (2011) *built*, Nintendo 3DS XL (SPR-001) (2012), Nintendo 2DS (FTR-001) (2013), New Nintendo 3DS (KTR-001) (2014), New Nintendo 3DS XL (RED-001) (2014), New Nintendo 2DS XL (JAN-001) (2017).
+
+**Nintendo Cartridges** (1 machines, 0 shapes)
+
+Game Boy Color cartridge (1998) *built*.
 
 **Nintendo Classic Edition** (2 machines, 2 shapes)
 
@@ -844,9 +875,17 @@ Game Boy (DMG-01) (1989) *built*, Game Boy cartridge (1989) *built*, Game Boy Po
 
 Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003), Game Boy Advance SP (AGS-101) (2005), Game Boy Micro (OXY-001) (2005).
 
+**Nintendo Game cards** (3 machines, 0 shapes)
+
+Nintendo DS game card (2004) *built*, Nintendo 3DS game card (2011) *built*, Nintendo Switch game card (2017) *built*.
+
 **Nintendo GameCube** (3 machines, 0 shapes)
 
 GameCube controller (2001) *built*, GameCube game disc (2001) *built*, Nintendo GameCube (2001) *built*.
+
+**Nintendo Memory cards** (1 machines, 0 shapes)
+
+GameCube Memory Card (2001) *built*.
 
 **Nintendo NES and Famicom** (10 machines, 2 shapes)
 
@@ -872,9 +911,9 @@ Nintendo Switch (2017) *built*, Nintendo Switch Lite (2019), Nintendo Switch OLE
 
 Nintendo Switch 2 (2025).
 
-**Nintendo Virtual Boy** (1 machines, 1 shapes)
+**Nintendo Virtual Boy** (2 machines, 1 shapes)
 
-Virtual Boy (1995).
+Virtual Boy (1995), Virtual Boy cartridge (1995) *built*.
 
 **Nintendo Wii** (3 machines, 2 shapes)
 
@@ -883,6 +922,10 @@ Wii (RVL-001) (2006) *built*, Wii Family Edition (RVL-101) (2011), Wii Mini (RVL
 **Nintendo Wii U** (2 machines, 1 shapes)
 
 Wii U (2012), Wii U disc (2012) *built*.
+
+**Olympus Tapes** (1 machines, 0 shapes)
+
+Microcassette (1969) *built*.
 
 **Panasonic 3DO** (2 machines, 2 shapes)
 
@@ -896,17 +939,21 @@ Panasonic Q (2001).
 
 Playdate (2022).
 
+**Philips Tapes** (1 machines, 0 shapes)
+
+Digital Compact Cassette (DCC) (1992) *built*.
+
 **Retro Games THE** (2 machines, 0 shapes)
 
 THEC64 (2019) *built*, THEA1200 (2026) *built*.
 
-**SNK Neo Geo** (4 machines, 4 shapes)
+**SNK Neo Geo** (5 machines, 4 shapes)
 
-Neo Geo AES (1990), Neo Geo CD (front loader) (1994), Neo Geo CD (top loader) (1995), Neo Geo CDZ (1995).
+Neo Geo AES (1990), Neo Geo AES cartridge (1990) *built*, Neo Geo CD (front loader) (1994), Neo Geo CD (top loader) (1995), Neo Geo CDZ (1995).
 
-**SNK Neo Geo Pocket** (2 machines, 2 shapes)
+**SNK Neo Geo Pocket** (3 machines, 2 shapes)
 
-Neo Geo Pocket (1998), Neo Geo Pocket Color (1999).
+Neo Geo Pocket (1998), Neo Geo Pocket cartridge (1998) *built*, Neo Geo Pocket Color (1999).
 
 **Sega 32X** (1 machines, 1 shapes)
 
@@ -928,13 +975,17 @@ Mega Drive / Genesis (model 1) (1988) *built*, Mega Drive cartridge (1988) *buil
 
 Sega Mark III (1985), Master System (original) (1986) *built*, Master System cartridge (1986) *built*, Master System II (1990).
 
+**Sega Memory cards** (2 machines, 0 shapes)
+
+Dreamcast Visual Memory Unit (1998) *built*, Dreamcast Visual Memory Unit cap (1998) *built*.
+
 **Sega Pico** (1 machines, 1 shapes)
 
 Pico (1993).
 
-**Sega SG-1000** (3 machines, 3 shapes)
+**Sega SG-1000** (4 machines, 3 shapes)
 
-SC-3000 (1983), SG-1000 (1983), SG-1000 II (1984).
+SC-3000 (1983), SG-1000 (1983), SG-1000 cartridge (1983) *built*, SG-1000 II (1984).
 
 **Sega Saturn** (2 machines, 1 shapes)
 
@@ -947,6 +998,18 @@ Mega-CD / Sega CD (model 1) (1991), Mega-CD / Sega CD (model 2) (1993), Multi-Me
 **Sharp NES and Famicom** (3 machines, 3 shapes)
 
 Sharp Nintendo Television (C1 NES TV) (1983), Sharp Twin Famicom (1986), Sharp Famicom Titler (1989).
+
+**Sony Discs** (2 machines, 0 shapes)
+
+MiniDisc (1992) *built*, Universal Media Disc (UMD) (2004) *built*.
+
+**Sony Game cards** (1 machines, 0 shapes)
+
+PlayStation Vita game card (2011) *built*.
+
+**Sony Memory cards** (3 machines, 0 shapes)
+
+PlayStation Memory Card (1994) *built*, Memory Stick (1998) *built*, PlayStation 2 Memory Card (2000) *built*.
 
 **Sony PSP** (5 machines, 3 shapes)
 
@@ -971,6 +1034,10 @@ PlayStation 4 (original) (2013) *built*, PlayStation 4 Pro (2016), PlayStation 4
 **Sony PlayStation 5** (6 machines, 5 shapes)
 
 PlayStation 5 (2020) *built*, PlayStation 5 Digital Edition (2020), PlayStation 5 Slim (2023), PlayStation 5 Slim Digital Edition (2023), PlayStation Portal (2023), PlayStation 5 Pro (2024).
+
+**Sony Tapes** (4 machines, 0 shapes)
+
+Betamax cassette (1975) *built*, Elcaset (1976) *built*, Video8 cassette (1985) *built*, DAT cassette (1987) *built*.
 
 **Sony Vita** (3 machines, 2 shapes)
 

@@ -138,8 +138,8 @@ export function paperPlane(r: number, lay: Laying): Label {
   ], lay);
 }
 
-/** A sunflower: the small disc, whose middle is the flower's. */
-export function sunflower(r: number, lay: Laying): Label {
+/** A tall summer bloom: the small disc, whose hole is the middle of its petals. */
+export function bloom(r: number, lay: Laying): Label {
   const petal = (from: number, to: number, half: number): Point[] => [[0, from], [half * 0.7, from + (to - from) * 0.3], [half, from + (to - from) * 0.58], [half * 0.6, from + (to - from) * 0.85], [0, to], [-half * 0.6, from + (to - from) * 0.85], [-half, from + (to - from) * 0.58], [-half * 0.7, from + (to - from) * 0.3]];
   return label(paper(r), ["#3d7d9c", "#d98a1a", "#f3bd32", "#5a3418", "#8a5526", "#3f7f45"], [
     { ink: 5, of: times(6, (i) => turn(petal(20, r + 2, 7.4), i * 60 + 11)) },

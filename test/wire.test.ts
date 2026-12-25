@@ -85,7 +85,7 @@ test("the mesh of a wire is a round tube, right side out", () => {
 test("every wired device's cord has its numbers and where they are from, and a number nobody states is marked as an estimate", () => {
   for (const [key, facts] of Object.entries(WIRES)) {
     assert.ok(deviceByKey(key), key);
-    assert.ok(facts.length > 300 && facts.length < 5000, key);
+    assert.ok(facts.length > 50 && facts.length < 5000, key);
     assert.ok(facts.thick > 2 && facts.thick < 8, key);
     for (const from of [facts.lengthFrom, facts.thickFrom]) assert.ok(from === null || /^https:\/\/\S+$/.test(from), key);
   }
