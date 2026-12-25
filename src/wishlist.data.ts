@@ -104,6 +104,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "gamecube-game-disc": TAG_SETS[5],
   "wii-u-optical-disc": TAG_SETS[5],
   "nintendo-gamecube": TAG_SETS[2],
+  "nintendo-gamecube-controller": TAG_SETS[8],
   "family-computer-famicom": TAG_SETS[2],
   "nintendo-entertainment-system-nes-001": TAG_SETS[2],
   "nes-controller": TAG_SETS[8],

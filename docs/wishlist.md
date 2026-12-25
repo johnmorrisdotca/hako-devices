@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2594 machines. 997 distinct shapes still to build. 1270 entries are already built: the 473 devices in this package, plus the real models those meshes cover. 1593 entries have a sourced size; the other 1001 are `null` on purpose.**
+**2595 machines. 997 distinct shapes still to build. 1271 entries are already built: the 474 devices in this package, plus the real models those meshes cover. 1594 entries have a sourced size; the other 1001 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,8 +30,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **284** | **143** | **113** |
-|  | Nintendo | 127 | 43 | 44 |
+| **2** | **Game consoles** | **285** | **143** | **114** |
+|  | Nintendo | 128 | 43 | 45 |
 |  | Sony | 29 | 19 | 26 |
 |  | Sega | 26 | 17 | 10 |
 |  | Generic | 16 | 0 | 16 |
@@ -292,7 +292,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2594** | **997** | **1593** |
+|  | **Total** | **2595** | **997** | **1594** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -670,7 +670,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (284 machines, 143 shapes to build)
+### Phase 2: Game consoles (285 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -844,9 +844,9 @@ Game Boy (DMG-01) (1989) *built*, Game Boy cartridge (1989) *built*, Game Boy Po
 
 Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003), Game Boy Advance SP (AGS-101) (2005), Game Boy Micro (OXY-001) (2005).
 
-**Nintendo GameCube** (2 machines, 0 shapes)
+**Nintendo GameCube** (3 machines, 0 shapes)
 
-GameCube game disc (2001) *built*, Nintendo GameCube (2001) *built*.
+GameCube controller (2001) *built*, GameCube game disc (2001) *built*, Nintendo GameCube (2001) *built*.
 
 **Nintendo NES and Famicom** (10 machines, 2 shapes)
 

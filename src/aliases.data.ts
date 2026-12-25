@@ -267,6 +267,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "game-boy-advance-sp-ags-101": ["ags-101","nintendo-game-boy-advance-sp-ags-101"],
   "game-boy-micro-oxy-001": ["gba-micro","gameboy-micro","oxy-001","game-boy-micro","nintendo-game-boy-micro-oxy-001","nintendo-game-boy-micro"],
   "nintendo-gamecube": ["gcn","ngc","gamecube"],
+  "nintendo-gamecube-controller": ["gamecube-controller","dol-003","gcn-controller","ngc-controller"],
   "family-computer-famicom": ["famicom","nintendo-famicom","nintendo-family-computer-famicom"],
   "nintendo-entertainment-system-nes-001": ["nes","original-nes","nes-001","nintendo-entertainment-system","entertainment-system-nes-001","entertainment-system"],
   "famicom-disk-system": ["fds","nintendo-famicom-disk-system"],
