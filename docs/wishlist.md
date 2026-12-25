@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2632 machines. 999 distinct shapes still to build. 1306 entries are already built: the 509 devices in this package, plus the real models those meshes cover. 1630 entries have a sourced size; the other 1002 are `null` on purpose.**
+**2642 machines. 999 distinct shapes still to build. 1316 entries are already built: the 519 devices in this package, plus the real models those meshes cover. 1640 entries have a sourced size; the other 1002 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,10 +30,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **324** | **143** | **153** |
+| **2** | **Game consoles** | **334** | **143** | **163** |
 |  | Nintendo | 133 | 43 | 50 |
-|  | Sony | 33 | 19 | 30 |
-|  | Generic | 32 | 0 | 32 |
+|  | Sony | 37 | 19 | 34 |
+|  | Generic | 36 | 0 | 36 |
 |  | Sega | 29 | 17 | 13 |
 |  | Atari | 18 | 8 | 5 |
 |  | NEC | 14 | 9 | 2 |
@@ -58,6 +58,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | Iomega | 1 | 0 | 1 |
 |  | GCE | 1 | 0 | 1 |
+|  | Olympus | 1 | 0 | 1 |
+|  | Philips | 1 | 0 | 1 |
 |  | iQue | 1 | 1 | 0 |
 |  | Lenovo | 1 | 1 | 0 |
 |  | MSI | 1 | 1 | 0 |
@@ -293,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2632** | **999** | **1630** |
+|  | **Total** | **2642** | **999** | **1640** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -671,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (324 machines, 143 shapes to build)
+### Phase 2: Game consoles (334 machines, 143 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -764,6 +766,10 @@ LaserDisc (1978) *built*, Compact disc (CD) (1982) *built*, Mini CD (8 cm) (1988
 **Generic Records** (4 machines, 0 shapes)
 
 78 rpm record (10-inch) (1898) *built*, LP record (12-inch) (1948) *built*, Single record (7-inch) (1949) *built*, Record adapter (45 rpm) *built*.
+
+**Generic Tapes** (4 machines, 0 shapes)
+
+Compact Cassette (1963) *built*, 8-track cartridge (1964) *built*, VHS cassette (1976) *built*, MiniDV cassette (1995) *built*.
 
 **Generic USB adapters** (8 machines, 0 shapes)
 
@@ -917,6 +923,10 @@ Wii (RVL-001) (2006) *built*, Wii Family Edition (RVL-101) (2011), Wii Mini (RVL
 
 Wii U (2012), Wii U disc (2012) *built*.
 
+**Olympus Tapes** (1 machines, 0 shapes)
+
+Microcassette (1969) *built*.
+
 **Panasonic 3DO** (2 machines, 2 shapes)
 
 3DO (Panasonic FZ-1) (1993), 3DO (Panasonic FZ-10) (1994).
@@ -928,6 +938,10 @@ Panasonic Q (2001).
 **Panic Playdate** (1 machines, 1 shapes)
 
 Playdate (2022).
+
+**Philips Tapes** (1 machines, 0 shapes)
+
+Digital Compact Cassette (DCC) (1992) *built*.
 
 **Retro Games THE** (2 machines, 0 shapes)
 
@@ -1020,6 +1034,10 @@ PlayStation 4 (original) (2013) *built*, PlayStation 4 Pro (2016), PlayStation 4
 **Sony PlayStation 5** (6 machines, 5 shapes)
 
 PlayStation 5 (2020) *built*, PlayStation 5 Digital Edition (2020), PlayStation 5 Slim (2023), PlayStation 5 Slim Digital Edition (2023), PlayStation Portal (2023), PlayStation 5 Pro (2024).
+
+**Sony Tapes** (4 machines, 0 shapes)
+
+Betamax cassette (1975) *built*, Elcaset (1976) *built*, Video8 cassette (1985) *built*, DAT cassette (1987) *built*.
 
 **Sony Vita** (3 machines, 2 shapes)
 
