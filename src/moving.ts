@@ -155,9 +155,11 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     "memory-card-2": { at: [33, 34.5, 94], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-memory-card"], depth: 26.5, sound: "cartridge" },
   },
 
-  // a small disc lies on the hub under the lid; each controller lies on the table before the console, its plug in one of the four sockets. The two slots for memory cards (their middles at x = -34.5 and 21.5, 33 mm up, on the same plate) become places when the card is among the drawn objects
+  // a small disc lies on the hub under the lid; each controller lies on the table before the console, its plug in one of the four sockets. A memory card goes into each of the two slots under the sockets, its label up, 25 mm deep (how deep is judged: nobody states it)
   "nintendo-gamecube": {
-    disc: { at: [0, 104.4, 5.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["gamecube-game-disc"], under: "lid", sound: "disc" },
+    disc: { at: [0, 93, 5.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["gamecube-game-disc"], under: "lid", sound: "disc" },
+    "memory-card-1": { at: [-34.5, 33, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["gamecube-memory-card"], depth: 25, sound: "cartridge" },
+    "memory-card-2": { at: [21.5, 33, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["gamecube-memory-card"], depth: 25, sound: "cartridge" },
     "controller-1": { at: [-48.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [-265, 200], turn: 22, coil: [-330, 40] }, sound: "plug" },
     "controller-2": { at: [-20.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [-95, 245], turn: 8, coil: [-180, 120] }, sound: "plug" },
     "controller-3": { at: [7.5, 61.5, 80.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["nintendo-gamecube-controller"], rest: { at: [80, 245], turn: -8, coil: [165, 120] }, sound: "plug" },
@@ -311,6 +313,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   // its upper end goes in as far as the label
   "playstation-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "playstation-2-memory-card": { at: [0, 28.7, 0], into: [0, 1, 0], up: [0, 0, 1] },
+  "gamecube-memory-card": { at: [0, 15.1, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "sd-card": { at: [0, 8, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "microsd-card": { at: [0, 4, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "compactflash-card": { at: [0, 12.4, 0], into: [0, 1, 0], up: [0, 0, 1] },

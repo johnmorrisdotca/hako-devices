@@ -1,20 +1,23 @@
 // The cube-shaped console of 2001 (DOL-001): 150 mm wide, 161 mm deep with its handle and 110 mm tall (the size the list already has).
 // Its parts are measured on public domain photographs (Wikimedia Commons, Nintendo-GameCube-Console-FL, -BR and -FL-Open, by Evan-Amos): no view is straight on, so no outline is followed.
-// The case alone comes out 140 mm deep on them, which leaves 21 mm for the handle. The back's sockets and slits are placed by eye. No name, mark or printed word on any side.
+// The case alone comes out 140 mm deep on them, which leaves 21 mm for the handle. The underside is measured on a fourth one (Nintendo-GameCube-Console-Bottom-FR). The back's sockets and slits are placed by eye.
+// No name, mark or printed word on any side: the plates and stickers that carry words are drawn blank.
 import type { DeviceState } from "../../moving.ts";
-import { doorOf, type Doored, opens } from "../doors.ts";
+import { type Doored, doorOf, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { bar, circle, facing, type Piece, place, type Point, inset, pushed, roundRect, sheet, skin, solid, stud, turned } from "../solid.ts";
+import { bar, circle, facing, inset, type Piece, type Point, place, pushed, roundRect, sheet, skin, solid, stud, turned } from "../solid.ts";
 import { button } from "./controllers.ts";
 import { seam, slats } from "./parts.ts";
 
 /** The case from the back wall to the front wall, and its middle; the front plate stands 1.5 mm before it and the handle 21 mm behind. */
 const [BACK, FRONT] = [-59.5, 79];
 const MID = (BACK + FRONT) / 2;
-/** The seam over the base, the deck under the lid, and the top. */
-const [SEAM, DECK, TOP] = [23, 102.4, 108.4];
+/** The seam over the base, the floor of the well under the lid (about 20 mm under the top: an estimate from the photograph of the open lid), the ledge the lid's rim rests on, and the top. */
+const [SEAM, WELL, DECK, TOP] = [23, 88.4, 102.4, 108.4];
+/** The round well of the drive, from above: 44 mm about the hub. */
+const ROUND: readonly Point[] = circle(44, 40, 0, 5.5);
 /** The three round keys on the top, [x, z]: reset and power at the front, the grey one that opens the lid at the back on the left. */
 const KEYS = { reset: [-59, 57], power: [59, 57], open: [-59, -30] } as const;
 /** The sockets of the four controllers across the front plate, and the middles of the two slots for memory cards under them. */
@@ -33,34 +36,67 @@ const top = (x: number, z: number, y = TOP) => facing.top(x, y, z);
 const front = (x: number, y: number, out = 0) => facing.front(x, y, FRONT + out);
 const back = (x: number, y: number, out = 0) => facing.back(x, y, BACK - out);
 
-/** The lid, which turns up about its back edge: a thin shell with the round black plate in its middle. */
-const lid = (): Piece[] => [
-  pushed("plastic-indigo", inset(flat(LID), 0.4), 2.4, 0.6, top(0, 0, TOP - 2.4), { weight: 1, crease: 180 }, 2),
-  stud("console-soot", 38, 0.7, 0.3, top(0, 5.5), { weight: 0.7 }, 40),
-];
+const ring = (points: readonly Point[], y: number): Vec3[] => points.map(([x, z]): Vec3 => [x, y, z]);
 
-/** What is under the lid: the drive's round black plate on the deck, the hub a disc lies on, and the lens in its slot. */
+/** The lid, which turns up about its back edge: a plate with the round black one in its middle, a rim that goes down into the opening all round, and inside it the round clamp that holds the disc, a ring round it and a blank plate where the warnings are. */
+const lid = (): Piece[] => {
+  const outer = flat(inset(flat(LID), 0.4));
+  // the rim's inner wall is the outline made a little smaller about its middle: moved in by a fixed 2 mm it would cross itself at the corners of the bites
+  const inner = LID.map(([x, z]): Point => [x * 0.962, 15.5 + (z - 15.5) * 0.953]);
+  return [
+    pushed("plastic-indigo", inset(flat(LID), 0.4), 2.4, 0.6, top(0, 0, TOP - 2.4), { weight: 1, crease: 180 }, 2),
+    solid("plastic-indigo", skin([ring(outer, TOP - 2.4), ring(outer, DECK + 0.4), ring(inner, DECK + 0.4), ring(inner, TOP - 2.4)], 40, [false, false]), place(), { weight: 0.5 }),
+    stud("console-soot", 38, 0.7, 0.3, top(0, 5.5), { weight: 0.7 }, 40),
+    turned("plastic-indigo", [[5, TOP - 4], [5, TOP - 6.4], [13, TOP - 6.4], [15, TOP - 5.2], [15, TOP - 2.4]], place(0, 0, 5.5), { weight: 0.5, crease: 180 }, 28, 14),
+    stud("disc-silver", 5, 0.4, 0.1, facing.bottom(0, TOP - 4, 5.5), { weight: 0, only: "mesh" }, 14),
+    turned("plastic-indigo", [[40, TOP - 2.4], [40, TOP - 4], [42, TOP - 4], [42, TOP - 2.4]], place(0, 0, 5.5), { weight: 0, only: "mesh" }, 40),
+    sheet("pad-ash", roundRect(34, 11, 1, 2), facing.bottom(-28, TOP - 2.4, -29), { weight: 0, lift: 0.05, only: "mesh" }),
+  ];
+};
+
+/** What is under the lid: the ledge with the round well in it, and down in the well the drive's black plate, the hub a disc lies on, and the lens in its slot. */
 const drive = (): Piece[] => [
-  turned("console-soot", [[45.5, DECK], [45.5, DECK + 1.2], [44.5, DECK + 1.6], [10, DECK + 1.6]], place(0, 0, 5.5), { weight: 0.7, crease: 180 }, 48, 28),
-  turned("console-cinder", [[9.5, DECK + 1.6], [9.5, DECK + 2], [7.4, DECK + 2], [7.2, DECK + 3.2], [5.6, DECK + 3.4]], place(0, 0, 5.5), { weight: 0.4, crease: 180 }, 28, 14),
-  stud("disc-silver", 3.4, 0.5, 0.1, top(0, 5.5, DECK + 3.4), { weight: 0.3 }, 14),
-  sheet("hole", roundRect(11, 27, 2, 3), top(17, -8, DECK + 1.6).multiply(place(0, 0, 0, 0, 0, 52)), { weight: 0.3, lift: 0.06 }),
-  stud("screen-glass", 2.6, 0.5, 0.2, top(14.5, -6, DECK + 1.2), { weight: 0, only: "mesh" }, 12),
+  sheet("plastic-indigo", flat(LID), top(0, 0, DECK), { holes: [flat(ROUND)], weight: 0.5, lift: 0 }),
+  solid("plastic-indigo", skin([ring(ROUND, WELL), ring(ROUND, DECK)], 40, [false, false]), place(), { weight: 0, only: "mesh" }),
+  turned("console-soot", [[43, WELL], [43, WELL + 1.2], [42, WELL + 1.6], [10, WELL + 1.6]], place(0, 0, 5.5), { weight: 0.7, crease: 180 }, 48, 28),
+  turned("console-cinder", [[9.5, WELL + 1.6], [9.5, WELL + 4], [7.4, WELL + 4.6], [7.2, WELL + 6.6], [5.6, WELL + 7]], place(0, 0, 5.5), { weight: 0.4, crease: 180 }, 28, 14),
+  stud("disc-silver", 3.4, 0.5, 0.1, top(0, 5.5, WELL + 7), { weight: 0.3 }, 14),
+  sheet("hole", roundRect(11, 27, 2, 3), top(17, -8, WELL + 1.6).multiply(place(0, 0, 0, 0, 0, 52)), { weight: 0.3, lift: 0.06 }),
+  stud("screen-glass", 2.6, 0.5, 0.2, top(14.5, -6, WELL + 1.2), { weight: 0, only: "mesh" }, 12),
 ];
 
-/** The handle: a black band bowed out behind the back wall, from one side of it to the other. */
-const handle = (): Piece => {
-  const R = 113;
+/** The handle: a black band bowed out behind the back wall, standing clear of it on a block at each end. */
+const handle = (): Piece[] => {
+  const R = 144.3;
   const half = Math.asin(62 / R);
   const sections = Array.from({ length: 15 }, (_, k): Vec3[] => {
     const a = -half + (2 * half * k) / 14;
-    const at = (r: number, y: number): Vec3 => [r * Math.sin(a), y, BACK + 2 + R * Math.cos(half) - r * Math.cos(a)];
+    const at = (r: number, y: number): Vec3 => [r * Math.sin(a), y, BACK - 4.5 + R * Math.cos(half) - r * Math.cos(a)];
     return [at(R - 2.5, 52.8), at(R - 2.5, 75.2), at(R - 1.7, 76), at(R + 1.7, 76), at(R + 2.5, 75.2), at(R + 2.5, 52.8), at(R + 1.7, 52), at(R - 1.7, 52)];
   });
-  return solid("console-soot", skin(sections, 40), place(), { weight: 1, crease: 60 });
+  return [solid("console-soot", skin(sections, 40), place(), { weight: 1, crease: 60 }), ...[-1, 1].map((side) => bar("plastic-indigo", 8, 20, 6, 1, place(side * 61, 64, BACK - 2.4), { weight: 0.5 }))];
 };
 
-/** A side's grille: nine rows of eight square holes, and under it the lip that is bowed down in the middle. */
+/** The underside, as the photograph of it has it: three doors over the ports, each with a hollow for a finger, a round hollow near each corner, the blank plate and the blank sticker where the words are, and three small holes. In the mesh only: no drawing looks from below. */
+const under = (): Piece[] => {
+  const at = (x: number, z: number, out = 0) => facing.bottom(x, 3 - out, z);
+  const more = { weight: 0, only: "mesh" } as const;
+  const door = (x: number, z: number, w: number, d: number, [fx, fz]: Point): Piece[] => [
+    pushed("plastic-indigo", roundRect(w, d, 2.5, 3), 0.8, 0.3, at(x, z), { ...more, crease: 180 }, 1),
+    sheet("indigo-shade", circle(7, 16).filter(([, y]) => y >= -0.01), at(fx, fz, -0.8), { ...more, lift: 0.05 }),
+  ];
+  return [
+    ...door(42, -19, 52, 62, [61, -19]),
+    ...door(24, 57, 70, 34, [4, 66]),
+    ...door(-51, 36, 36, 40, [-42, 24]),
+    ...[-1, 1].flatMap((x) => [71, -52].flatMap((z) => [sheet("indigo-shade", circle(5.5, 20), at(x * 66, z), { ...more, lift: 0.05 }), sheet("hole", circle(2.2, 10), at(x * 66, z), { ...more, lift: 0.1 })])),
+    sheet("plug-grey", roundRect(64, 48, 1.5, 2), at(-26, -14), { ...more, lift: 0.05 }),
+    sheet("pad-ash", roundRect(44, 11, 0.5, 1), at(-19, -47), { ...more, lift: 0.05 }),
+    ...([[70, 14], [-60, -26], [-66, 56]] as const).map(([x, z]) => sheet("hole", circle(1.6, 8), at(x, z), { ...more, lift: 0.05 })),
+  ];
+};
+
+/** A side's grille: nine rows of eight square holes, under it the ledge that is bowed down in the middle and stands out of the side, and on the base the edges of two panels (placed by eye on two slanted photographs). */
 const grille = (side: 1 | -1): Piece[] => {
   const at = (side > 0 ? facing.right : facing.left)(side * 75, 59, 4.5);
   const lip: Point[] = [...Array.from({ length: 9 }, (_, k): Point => [-30 + k * 7.5, -31 + 1.2 * (1 - ((k - 4) / 4) ** 2)]), ...Array.from({ length: 9 }, (_, k): Point => [30 - k * 7.5, -31 - 5.5 * (1 - ((k - 4) / 4) ** 2)])];
@@ -68,7 +104,8 @@ const grille = (side: 1 | -1): Piece[] => {
     sheet("hole", roundRect(49, 58, 0.5, 1), at, { weight: 0.5, lift: 0.05 }),
     slats("plastic-indigo", 7, 6.1, 1.5, 58, 0, at, { weight: 0, group: `bars${side}`, only: "mesh" }),
     slats("plastic-indigo", 8, 6.45, 1.5, 49, 0, at.clone().multiply(place(0, 0, 0, 0, 0, 90)), { weight: 0, group: `rows${side}` }),
-    pushed("plastic-indigo", lip, 1.2, 0.5, at, { weight: 0.5, crease: 180 }, 2),
+    pushed("plastic-indigo", lip, 2.4, 0.8, at, { weight: 0.5, crease: 180 }, 2),
+    ...([[-13, 5, 8, 22], [-64, -27, 4, 14]] as const).map(([from, to, low, high]) => seam([[from, low], [from, high], [to, high], [to, low]], 0.4, (side > 0 ? facing.right : facing.left)(side * 74.5, 0, 4.5), { mat: "indigo-shade", weight: 0, only: "mesh" })),
   ];
 };
 
@@ -76,15 +113,16 @@ export function gamecube(_lay?: Lay, state?: DeviceState): Doored {
   const live = opens(state, "lid");
   const body: Material = "plastic-indigo";
   const plan = (grow = 0) => roundRect(150 + 2 * grow, FRONT - BACK + 2 * grow, 3, 3).map(([x, z]): Point => [x, z + MID]);
-  const ring = (points: readonly Point[], y: number): Vec3[] => points.map(([x, z]): Vec3 => [x, y, z]);
+  const floor = live ? WELL : DECK;
   const prints = [{ id: "front", at: [0, TOP + 0.8, 5.5] as Vec3, turn: [-90, 0, 0] as Vec3, w: 50, h: 12 }];
   const pieces: Piece[] = [
-    // four feet, the base, and the case up to the deck under the lid
-    ...[-1, 1].flatMap((x) => [-1, 1].map((z) => bar("console-soot", 9, 3.4, 9, 0.8, place(x * 62, 1.7, MID + z * 58), { weight: 0.4, group: "feet" }))),
+    // two black feet under the front edge and two of the body's own under the back, the base, and the case up to the ledge under the lid, or to the floor of the well when the lid can open
+    ...[-1, 1].flatMap((x) => [bar("console-soot", 10, 3.4, 12, 0.8, place(x * 49, 1.7, FRONT - 7), { weight: 0.4, group: "feet" }), bar(body, 12, 3.4, 8, 0.8, place(x * 42, 1.7, BACK + 6), { weight: 0.4, group: "feet" })]),
     bar(body, 149, SEAM - 3.3, FRONT - BACK - 1, 2.5, place(0, (SEAM + 2.7) / 2, MID), { weight: 1.5 }),
-    bar(body, 150, DECK - SEAM, FRONT - BACK, 3, place(0, (DECK + SEAM) / 2, MID), { weight: 1.6 }),
+    ...under(),
+    bar(body, 150, floor - SEAM, FRONT - BACK, 3, place(0, (floor + SEAM) / 2, MID), { weight: 1.6 }),
     // the rim round the lid: its outer wall, its top with the lid's opening, and the wall of the opening
-    solid(body, skin([ring(plan(), DECK - 1), ring(plan(), TOP - 0.8), ring(plan(-0.8), TOP)], 40, [false, false]), place(), { weight: 1.6 }),
+    solid(body, skin([ring(plan(), floor - 1), ring(plan(), TOP - 0.8), ring(plan(-0.8), TOP)], 40, [false, false]), place(), { weight: 1.6 }),
     sheet(body, flat(plan(-0.8)), top(0, 0), { holes: [flat(LID)], weight: 0, lift: 0 }),
     solid(body, skin([ring(LID, DECK), ring(LID, TOP)], 40, [false, false]), place(), { weight: 0, only: "mesh" }),
     ...(live ? drive() : []),
@@ -108,13 +146,14 @@ export function gamecube(_lay?: Lay, state?: DeviceState): Doored {
     ]),
     ...grille(1),
     ...grille(-1),
-    // the back: a darker field with a row of slits and the sockets for the picture and the power, placed by eye, and the handle over them
-    sheet("indigo-shade", roundRect(118, 40, 3, 2), back(0, 34), { weight: 0.4, lift: 0.05 }),
-    slats("hole", 9, 5, 2, 15, 0, back(18, 30, 0.1), { weight: 0, group: "slits" }),
-    sheet("hole", roundRect(17, 9, 2, 2), back(-22, 32, 0.1), { weight: 0.3, lift: 0.05 }),
-    sheet("hole", roundRect(13, 9, 2, 2), back(-41, 32, 0.1), { weight: 0.3, lift: 0.05 }),
-    sheet("hole", circle(3.4, 12), back(46, 44, 0.1), { weight: 0.3, lift: 0.05 }),
-    handle(),
+    // the back: a raised frame round its upper part, and on the base a row of slits and the three sockets (two for the picture, one for the power), placed by eye; the handle stands behind them
+    ...[27, 98].map((y) => bar(body, 137, 3, 1.6, 0.4, place(0, y, BACK - 0.8), { weight: 0.4 })),
+    ...[-1, 1].map((x) => bar(body, 3, 74, 1.6, 0.4, place(x * 67, 62.5, BACK - 0.8), { weight: 0.4 })),
+    slats("hole", 9, 3, 1.4, 14, 0, back(-50, 13, -0.4), { weight: 0, group: "slits" }),
+    sheet("hole", roundRect(17, 9, 2, 2), back(-27, 14, -0.4), { weight: 0.3, lift: 0.05 }),
+    sheet("hole", roundRect(15, 9, 2, 2), back(-7, 14, -0.4), { weight: 0.3, lift: 0.05 }),
+    sheet("hole", circle(3.4, 12), back(16, 14, -0.4), { weight: 0.3, lift: 0.05 }),
+    ...handle(),
   ];
   return live ? { pieces, doors: [doorOf("nintendo-gamecube", "lid", state, { pieces: lid(), prints })] } : { pieces, prints };
 }

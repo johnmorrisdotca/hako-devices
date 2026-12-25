@@ -61,6 +61,7 @@ A device with named places can be shown with objects in them. `with` is a list o
 | | `disc` | `compact-disc`, on the hub under the lid: it shows with `open` |
 | `nintendo-gamecube` | `controller-1` to `controller-4` | `nintendo-gamecube-controller`: it lies on the table in front of the console, its plug in one of the four sockets, the slack of its cord in a coil |
 | | `disc` | `gamecube-game-disc`, on the hub under the lid: it shows with `open` |
+| | `memory-card-1`, `memory-card-2` | `gamecube-memory-card`, in one of the two slots under the sockets, its label up, 25 mm deep (an estimate) |
 | `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front. The door over the slot is down while it stands there |
 | `nintendo-entertainment-system-nes-001` | `cartridge` | `nes-cartridge`, lying in the bay with its label up. The flap shuts over it, so it shows with `open="1"` |
 | `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front. The red door is open while it stands there |
@@ -110,7 +111,7 @@ A part that opens on the real device opens here, with its inside drawn. `open` s
 | Device | Opens | Its inside | Places under it |
 | --- | --- | --- | --- |
 | `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, its printed side up: `sticker` says what is printed on it |
-| `nintendo-gamecube` | `lid`: the square lid with the round black plate turns up about its back edge, by about 60 degrees (an estimate: nobody states the angle) | the deck, the drive's round black plate, the hub and the lens in its slot; a disc in the place `disc` lies on the hub |
+| `nintendo-gamecube` | `lid`: the square lid with the round black plate turns up about its back edge, by about 60 degrees (an estimate: nobody states the angle) | the ledge the lid's rim rests on and the round well in it, about 20 mm deep (an estimate), with the drive's round black plate, the hub and the lens in its slot at the bottom; inside the lid its rim and the round clamp; a disc in the place `disc` lies on the hub |
 | `family-computer-famicom` | `door`: the red band folds right over about its back edge and lies in front of the vents (180 degrees) | the well with its long connector | `cartridge`, which holds the door open |
 | `nintendo-entertainment-system-nes-001` | `door`: the flap turns up about its top back edge, by about 100 degrees | the bay and the mouth of the tray | `cartridge` |
 | `super-famicom` | `door`: the strip over the slot goes down into it about its back edge, by about 82 degrees | the well with its connector | `cartridge`, which holds the door open |

@@ -139,7 +139,7 @@ test("pieces that stand behind each other in a ring are painted before the piece
 });
 
 // with a controller on the table before it the GameCube is drawn smaller and seen from another height: the black plate on its lid is drawn in another tone, and the smallest shades (a key's rim, a foot) are not the ones they were
-const GAMECUBE_TONES: Readonly<Record<string, readonly string[]>> = { "nintendo-gamecube controller-1": ["#0d121c", "#161e2f", "#1e2127"], "nintendo-gamecube controller-2": ["#0d121c", "#161e2f"], "nintendo-gamecube controller-3": ["#161e2f"], "nintendo-gamecube controller-4": ["#0d121c", "#161e2f"] };
+const GAMECUBE_TONES: Readonly<Record<string, readonly string[]>> = { "nintendo-gamecube controller-1": ["#0d121c", "#1e2127"] };
 
 test("an object in a place takes no part away from the drawing of its host", () => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
@@ -283,6 +283,11 @@ test("the GameCube takes its controller in each of its four sockets, with its wh
   assert.notEqual(open, buildDevice(CONSOLE, { open: 1 }).svg());
   assert.notEqual(open, shut);
   assert.deepEqual(placesOf(CONSOLE).disc.under, "lid");
+  // a memory card goes into each slot under the sockets, and shows
+  for (const name of ["memory-card-1", "memory-card-2"]) {
+    assert.deepEqual(placesOf(CONSOLE)[name].takes, ["gamecube-memory-card"]);
+    assert.notEqual(buildDevice(CONSOLE, { with: { [name]: "gamecube-memory-card" } }).svg(), buildDevice(CONSOLE).svg());
+  }
   // the console alone is the same as with no state
   assert.equal(buildDevice(CONSOLE, {}).svg(), buildDevice(CONSOLE).svg());
 });
