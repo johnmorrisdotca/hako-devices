@@ -15,4 +15,8 @@ export const PLAYER_MATERIALS = {
   "player-bay-rib": { color: "#17191b", metal: 0, rough: 0.7 },
   "player-brass": { color: "#a07a35", metal: 0.6, rough: 0.38 },
   "player-smoke": { color: "#1a1c20", metal: 0, rough: 0.12, alpha: 0.38 },
+  // the flat one of 1981
+  "player-gunmetal": { color: "#463f37", metal: 0.45, rough: 0.42 },
+  "player-gunmetal-shade": { color: "#2a2621", metal: 0.3, rough: 0.5 },
+  "player-black": { color: "#111214", metal: 0.1, rough: 0.42 },
 } as const satisfies Record<string, MaterialSpec>;

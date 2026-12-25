@@ -109,6 +109,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["ti-83", "TI-83", "classics", [81, 20, 182], {}],
   ["ti-84-plus", "TI-84 Plus", "classics", [84, 22, 190], {}],
   ["sony-tps-l2", "Sony Walkman TPS-L2", "classics", [89, 28, 136], { audio: 2, power: 1 }],
+  ["sony-wm-2", "Sony Walkman WM-2", "classics", [80, 30, 109], { audio: 2, power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

@@ -274,6 +274,9 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "sony-tps-l2": {
     cassette: { at: [-7.6, 55.5, -12.15], into: [0, 0, -1], up: [-1, 0, 0], takes: ["compact-cassette"], under: "door", window: true, sound: "cartridge" },
   },
+  "sony-wm-2": {
+    cassette: { at: [-4.1, 54.5, -15.9], into: [0, 0, 1], up: [-1, 0, 0], takes: ["compact-cassette"], under: "door", window: true, sound: "cartridge" },
+  },
 };
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
@@ -292,6 +295,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "usb-stick-swivel": { cover: { hinge: { at: [-13, 0, 0], axis: [0, 1, 0] }, angle: 180, angleFrom: null, sound: "lid" } },
   // the doors of pocket cassette players open like a book; how far is judged from photographs of open ones
   "sony-tps-l2": { door: { hinge: { at: [-42, 0, -5.6], axis: [0, -1, 0] }, angle: 60, angleFrom: null, sound: "lid" } },
+  "sony-wm-2": { door: { hinge: { at: [35.6, 0, -22.7], axis: [0, -1, 0] }, angle: 50, angleFrom: null, sound: "lid" } },
   // parts that slide: how far each goes is measured from the room beside it in photographs of shut ones
   "usb-stick-slider": { plug: { hinge: { at: [0, 4.5, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [12.5, 0, 0], sound: "slide-switch" } },
   "floppy-disk-3-5-inch": { shutter: { hinge: { at: [0, 78, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [-10.8, 0, 0], sound: "slide-switch" } },
@@ -406,6 +410,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "ti-83": { sound: "click-key", typed: GRAPHING_KEYS },
   "ti-84-plus": { sound: "click-key", typed: GRAPHING_KEYS },
   "sony-tps-l2": { sound: "click-key" },
+  "sony-wm-2": { sound: "click-key" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */
