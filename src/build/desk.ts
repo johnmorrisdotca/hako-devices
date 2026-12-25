@@ -2,8 +2,10 @@
 // millimetres: x across, y up from the desk, z towards the viewer. A mark on a back face gives x as seen from behind, as a picture of the back is measured. No mark or logo.
 import * as THREE from "three";
 import { perforation } from "./macs.ts";
+import { type CapShape, type KeyLayout, placeCaps } from "./keys.ts";
 import { type Box, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
+import { type Height, reliefGeometry, reliefLoops, sweptSide } from "./shell.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -47,12 +49,19 @@ export interface Mark {
   seg?: number;
   /** Sits over other marks on its face. */
   over?: number;
+  /** Only its outline, this wide: a groove or a step round a panel. */
+  line?: number;
 }
 
 export type Piece =
   | { is: "block"; mat: Material; x?: number; z?: number; w: number; d: number; r?: number; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
   | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; frame?: THREE.Matrix4 }
-  | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; frame?: THREE.Matrix4 }
+  /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. */
+  | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; fine?: boolean; frame?: THREE.Matrix4 }
+  /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */
+  | { is: "relief"; mat: Material; plan: readonly (readonly [number, number])[]; top: Height; y0: number; round: number; rings?: number; frame?: THREE.Matrix4 }
+  /** A keyboard's tall caps on the plane of `frame`: x across, y towards the back row, the caps rising along +Z. */
+  | { is: "keys"; layout: KeyLayout; cap: CapShape; frame: THREE.Matrix4 }
   | { is: "turned"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; z?: number; seg?: number; rims?: readonly number[]; frame?: THREE.Matrix4 }
   | { is: "tube"; mat: Material; points: readonly Vec3[]; r: number; drawn?: number; frame?: THREE.Matrix4 }
   /** A strip of colour following a rounded plan's back side, wrapping its corners, `half` either side of the middle. */
@@ -71,6 +80,10 @@ export interface DeskSpec {
 /** A turn back about the x axis through (y, z): a screen that leans `degrees` away from the viewer. */
 export const lean = (degrees: number, y: number, z: number): THREE.Matrix4 =>
   new THREE.Matrix4().makeTranslation(0, y, z).multiply(new THREE.Matrix4().makeRotationX((-degrees * Math.PI) / 180)).multiply(new THREE.Matrix4().makeTranslation(0, -y, -z));
+
+/** The frame of a part that lies on the front face at (x, y, z): in it y rises out of the face, towards the viewer, and z runs down the face. `turn` spins it on the face, in degrees, anticlockwise. */
+export const onFront = (x: number, y: number, z: number, turn = 0): THREE.Matrix4 =>
+  new THREE.Matrix4().makeTranslation(x, y, z).multiply(new THREE.Matrix4().makeRotationZ((turn * Math.PI) / 180)).multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
 
 /** An upright block: `w` across, `d` deep, its plan's corners rounded by `r`. */
 export const block = (mat: Material, x: number, z: number, w: number, d: number, y0: number, y1: number, more: { r?: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 } = {}): Piece => ({ is: "block", mat, x, z, w, d, y0, y1, ...more });
@@ -336,7 +349,12 @@ function markMesh(m: Box, mark: Mark) {
   }
   eachOfMark(mark, (x, y) => {
     const at = facePoint(mark.face, mark.at, x, y, lift);
-    if (mark.round) m.add(material, disc(mark.w / 2, mark.seg ?? (mark.w > 12 ? 28 : 14)), at, turn);
+    if (mark.line) {
+      const r = Math.min(mark.round ? mark.w : (mark.r ?? 0.01), Math.min(mark.w, mark.h) / 2 - 0.01);
+      const shape = roundedSquare(mark.w, mark.h, r, mark.round ? 6 : 3);
+      shape.holes.push(new THREE.Path(roundedSquare(mark.w - 2 * mark.line, mark.h - 2 * mark.line, Math.max(0.01, r - mark.line), mark.round ? 6 : 3).getPoints().reverse()));
+      m.add(material, new THREE.ShapeGeometry(shape), at, turn);
+    } else if (mark.round) m.add(material, disc(mark.w / 2, mark.seg ?? (mark.w > 12 ? 28 : 14)), at, turn);
     else if (mark.r) {
       const g = new THREE.ShapeGeometry(roundedSquare(mark.w, mark.h, Math.min(mark.r, Math.min(mark.w, mark.h) / 2 - 0.01), 3));
       m.add(material, g, at, turn);
@@ -354,7 +372,9 @@ export function deskMesh(m: Box, spec: DeskSpec) {
         if (r > 0) m.add(piece.mat, slab(roundedSquare(w, d, Math.min(r, Math.min(w, d) / 2 - 0.01), r > 8 ? 8 : 4), y1 - y0, Math.min(edge || 0.8, (y1 - y0) / 2 - 0.01), { curve: r > 8 ? 8 : 4, bevelSeg: edge > 2 ? 3 : 1 }), [x, y0, z]);
         else m.add(piece.mat, new THREE.BoxGeometry(w, y1 - y0, d), [x, (y0 + y1) / 2, z]);
       } else if (piece.is === "loft") m.add(piece.mat, ringGeometry(piece.rings));
-      else if (piece.is === "side") m.add(piece.mat, sideGeometry(piece.points, piece.w, piece.edge ?? 0), [piece.x ?? 0, 0, 0]);
+      else if (piece.is === "relief") m.add(piece.mat, reliefGeometry(reliefLoops(piece.plan, piece.top, piece.round, piece.rings, 8), piece.top, piece.y0));
+      else if (piece.is === "side") m.add(piece.mat, piece.smooth ? sweptSide(piece.points, piece.w, piece.edge ?? 0, piece.round, piece.sharp, piece.ends) : sideGeometry(piece.points, piece.w, piece.edge ?? 0), [piece.x ?? 0, 0, 0]);
+      else if (piece.is === "keys") placeCaps(m, piece.layout, piece.cap);
       else if (piece.is === "turned") {
         // its faces look outward only when the outline climbs on its outer side
         let area = 0;

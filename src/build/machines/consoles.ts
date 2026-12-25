@@ -2,35 +2,6 @@
 import { back, front, top, type MachineSpec } from "./spec.ts";
 
 export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
-  // A photograph of the Pocket: a screen, a cross, two round buttons, and two small buttons. Places are not measured. Size is the list's 77.6 by 25.3 by 127.6 mm.
-  "game-boy-pocket-mgb-001": {
-    size: [77.6, 25.3, 127.6],
-    body: "plastic-grey",
-    corner: 6,
-    marks: [
-      front("lcd", 0, 92, 48, 40),
-      front("key", -20, 52, 22, 7),
-      front("key", -20, 52, 7, 22),
-      front("key", 12, 48, 11, 11, { round: true }),
-      front("key", 28, 48, 11, 11, { round: true }),
-      front("dark", -8, 28, 10, 3),
-      front("dark", 6, 28, 10, 3),
-    ],
-  },
-  // No size on the list. 80 by 28 by 132 mm is a stand-in, not the Pocket's size. The photograph has a dark panel around the screen.
-  "game-boy-color-cgb-001": {
-    size: [80, 28, 132],
-    body: "plastic-grey",
-    corner: 8,
-    marks: [
-      front("panel", 0, 96, 68, 58),
-      front("lcd", 6, 100, 40, 36),
-      front("key", -22, 52, 20, 7),
-      front("key", -22, 52, 7, 20),
-      front("key", 8, 46, 10, 10, { round: true }),
-      front("key", 24, 46, 10, 10, { round: true }),
-    ],
-  },
   // The list already stores 150 by 161 by 110 mm. A round lid on top and four round ports on the front, from a photograph. The handle is not drawn.
   "nintendo-gamecube": {
     size: [150, 161, 110],
@@ -39,54 +10,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
     marks: [
       top("dark", 0, -10, 70, 70, { round: true }),
       front("slot", 0, 48, 12, 12, { round: true, cols: 4, rows: 1, gap: 6 }),
-    ],
-  },
-  // Closed size already on the list: 134 across, 22 thick, 74 tall. The photograph opened is the unit open, so the screens are not drawn on the outside. A line marks the hinge.
-  "nintendo-3ds-ctr-001": {
-    size: [134, 22, 74],
-    body: "plastic-char",
-    corner: 6,
-    marks: [front("slot", 0, 37, 120, 2)],
-  },
-  // A collector page names 150 mm across, 220 mm deep and 60 mm tall. The red band has no red in the palette, so it is a dark stripe. Controllers are not part of the body.
-  "family-computer-famicom": {
-    size: [150, 220, 60],
-    body: "plastic-white",
-    corner: 4,
-    marks: [front("dark", 0, 28, 130, 10), top("slot", 0, -40, 90, 28)],
-  },
-  // Nintendo of Europe lists 255 by 85 by 202 mm and names no axes. The mesh uses 255 across, 202 deep and 85 tall: the photograph is a low box, and 85 is the only figure short enough to be its height. The black band and the rear sockets follow the photograph. Places are not measured.
-  "nintendo-entertainment-system-nes-001": {
-    size: [255, 202, 85],
-    body: "plastic-grey",
-    corner: 4,
-    marks: [top("panel", -80, 0, 36, 150), top("dark", -40, 0, 28, 120), back("slot", -40, 22, 8, 8), back("slot", 0, 22, 8, 8), back("slot", 40, 22, 8, 8)],
-  },
-  // Nintendo of Europe lists 200 by 72 by 242 mm and names no axes. The mesh uses 200 across, 242 deep and 72 tall after the photograph. A quoted 74 mm height was not used. The cartridge slot, three switches and the front ports follow the photograph. Places are not measured.
-  "super-famicom": {
-    size: [200, 242, 72],
-    body: "plastic-grey",
-    corner: 8,
-    marks: [
-      top("slot", 0, -20, 140, 18),
-      top("key", -50, 30, 22, 12),
-      top("key", 0, 30, 36, 14),
-      top("key", 55, 30, 22, 12),
-      front("slot", -30, 28, 28, 10),
-      front("slot", 30, 28, 36, 8),
-    ],
-  },
-  // No page opened names this body's size. 190 by 180 by 70 mm is a stand-in, not a measurement. The cartridge slot, two buttons and two front ports follow the photograph. Places are not measured. The side ribs are not drawn.
-  "super-nintendo-entertainment-system-sns-001": {
-    size: [190, 180, 70],
-    body: "plastic-grey",
-    corner: 10,
-    marks: [
-      top("slot", 0, -20, 120, 16),
-      top("key", -50, 24, 18, 14, { round: true }),
-      top("key", -50, 6, 16, 12, { round: true }),
-      front("slot", -28, 22, 32, 10),
-      front("slot", 28, 22, 32, 10),
     ],
   },
   // Wikipedia gives 365 by 170 by 70 mm and names no axes. The mesh uses 365 across, 170 deep and 70 tall after the photograph: a long low box. The cartridge slot, the card slot and the rear vent follow the photographs. Places are not measured. There is no red in the palette.
@@ -107,21 +30,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       top("key", -80, 16, 8, 22),
       top("key", -40, 28, 18, 8),
       front("slot", 20, 20, 22, 10),
-    ],
-  },
-  // Wikipedia names 210 mm wide, 113 mm high and 38 mm deep. A screen, a pad, two buttons and a start button, from a photograph. Places are not measured. No back photograph was opened.
-  "game-gear": {
-    size: [210, 38, 113],
-    body: "plastic-char",
-    corner: 16,
-    marks: [
-      front("lcd", 8, 68, 72, 50),
-      front("key", -72, 52, 22, 8),
-      front("key", -72, 52, 8, 22),
-      front("key", 62, 46, 14, 14, { round: true }),
-      front("key", 82, 40, 14, 14, { round: true }),
-      front("key", 72, 68, 12, 12, { round: true }),
-      front("dark", -72, 18, 28, 12),
     ],
   },
   // The manual names width 260 mm, length 230 mm and height 83 mm. A disc lid, two buttons and a front slot, from a photograph. Places are not measured. The side vents are not drawn.
@@ -297,19 +205,5 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("key", -68, 28, 8, 8, { round: true }),
       front("key", 62, 62, 7, 7, { round: true, cols: 2, rows: 2, gap: 2 }),
     ],
-  },
-  // The article gives 3.1 by 13.1 by 10.8 in and names no axes. The mesh uses 333 mm across, 274 mm deep and 79 mm tall: the photograph is a low wide slab, and 79 is the only figure short enough to be the height. The ribbed half of the top follows the photograph. Places are not measured.
-  "xbox-one": {
-    size: [333, 274, 79],
-    body: "plastic-char",
-    corner: 4,
-    marks: [top("dark", 80, 0, 140, 200), front("slot", -20, 28, 180, 6)],
-  },
-  // The article gives 15.1 by 6.5 by 27.5 cm and names no axes. The Series X on this list stands, and the photograph of the Series S is a tall thin tower, so the mesh uses 151 mm across, 65 mm deep and 275 mm tall. The list size stays blank. No back photograph was opened, so the back is plain.
-  "xbox-series-s": {
-    size: [151, 65, 275],
-    body: "plastic-white",
-    corner: 4,
-    marks: [front("dark", 0, 165, 112, 112, { round: true })],
   },
 };

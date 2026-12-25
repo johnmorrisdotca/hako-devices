@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { test } from "vitest";
+import * as THREE from "three";
+import { buildDevice } from "../src/build/index.ts";
+import { capGeometry, capsOf } from "../src/build/caps.ts";
+import { GADGETS } from "../src/build/gadgets/index.ts";
+import { atHeight, circle, inset, type Point, pushed, roundRect, skin, solid, surface } from "../src/build/solid.ts";
+import { Box } from "../src/build/kit.ts";
+import { Drawing } from "../src/draw/drawing.ts";
+import { gadgetDrawing } from "../src/draw/solid.ts";
+import { DEVICES } from "../src/index.ts";
+import { gadgetMesh, place } from "../src/build/solid.ts";
+import { GADGET_ROWS } from "../src/gadget-rows.ts";
+
+/** The size each machine is listed with. */
+const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
+
+/** Listed without what the drawing also shows: a cord, an aerial, a lid or a stand standing open. The number is the side that differs: width, depth or height. */
+const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2] };
+
+const volume = (g: THREE.BufferGeometry) => {
+  const p = g.getAttribute("position");
+  let sum = 0;
+  const [a, b, c] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+  for (let i = 0; i < p.count; i += 3) sum += a.fromBufferAttribute(p, i).dot(b.fromBufferAttribute(p, i + 1).cross(c.fromBufferAttribute(p, i + 2))) / 6;
+  return sum;
+};
+
+test("every row of the machines made of solids has a description, and every description a row", () => {
+  for (const [key] of GADGET_ROWS) assert.ok(GADGETS[key], key);
+  for (const key of Object.keys(GADGETS)) assert.ok(listed.has(key), key);
+});
+
+test("a mesh made of solids is the size of its row", () => {
+  for (const key of Object.keys(GADGETS)) {
+    const size = listed.get(key);
+    if (!size) continue;
+    const built = buildDevice(key);
+    size.forEach((of, side) => {
+      if (LONGER[key]?.includes(side)) assert.ok(built.size[side] > of, `${key} side ${side}`);
+      else assert.ok(Math.abs(built.size[side] - of) <= Math.max(1.6, of * 0.06), `${key} side ${side}: mesh ${built.size[side]}, listed ${of}`);
+    });
+  }
+});
+
+test("a machine made of solids gives the same drawing and mesh each time", () => {
+  const [key] = GADGET_ROWS[0];
+  assert.equal(buildDevice(key).svg(), buildDevice(key).svg());
+  assert.deepEqual(buildDevice(key).glb().bytes, buildDevice(key).glb().bytes);
+});
+
+test("a skin over outlines is closed and right side out, whichever way its outlines run", () => {
+  const plan = roundRect(20, 10, 0);
+  const box = skin([atHeight(plan, 0), atHeight(plan, 5)]);
+  assert.ok(Math.abs(volume(box) - 1000) < 0.01, `${volume(box)}`);
+  const turned = skin([atHeight([...plan].reverse(), 0), atHeight([...plan].reverse(), 5)]);
+  assert.ok(Math.abs(volume(turned) - 1000) < 0.01, `${volume(turned)}`);
+  // an end that is not convex is cut inside its own outline
+  const ell: Point[] = [[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]];
+  assert.ok(Math.abs(volume(skin([atHeight(ell, 0), atHeight(ell, 1)])) - 64) < 0.01);
+});
+
+test("an outline moved inwards keeps its points and its distance", () => {
+  const inner = inset(roundRect(20, 10, 0), 2);
+  assert.deepEqual(inner.map(([x, y]) => [Math.abs(Math.round(x * 1000) / 1000), Math.abs(Math.round(y * 1000) / 1000)]), [[8, 3], [8, 3], [8, 3], [8, 3]]);
+  for (const [x, y] of inset(circle(10, 40), 1)) assert.ok(Math.abs(Math.hypot(x, y) - 9) < 0.05);
+});
+
+test("a cap is as wide as its key and as high as its shape, and rows leave gaps where they say", () => {
+  const g = capGeometry(18, 18, { high: 10, side: 2, front: 3, back: 1, dish: 1 });
+  g.computeBoundingBox();
+  const size = g.boundingBox?.getSize(new THREE.Vector3()) ?? new THREE.Vector3();
+  assert.ok(Math.abs(size.x - 18) < 0.01 && Math.abs(size.y - 18) < 0.01 && Math.abs(size.z - 10) < 0.01, size.toArray().join());
+  const placed = capsOf({ unit: 10, gap: 1, across: 4, mat: "key", shape: { high: 1, side: 0, front: 0, back: 0 }, rows: [] }, { y: 0, keys: [1, -1, 2] });
+  assert.deepEqual(placed.map(({ x, w }) => [x, w]), [[-15, 9], [10, 19]]);
+});
+
+test("in a drawing a hidden solid is left out and a nearer one is drawn over a farther one", () => {
+  const block = (mat: "gold" | "steel" | "plastic-white", w: number, z: number) => pushed(mat, roundRect(w, w, 0), 5, 0, place(0, w / 2, z));
+  const draw = (pieces: ReturnType<typeof block>[]) => {
+    const model = gadgetMesh(new Box("t"), { pieces });
+    return gadgetDrawing(new Drawing(model), { pieces }).svg();
+  };
+  const paths = (svg: string) => [...svg.matchAll(/<path d="[^"]*" fill="(#[0-9a-f]+)"/g)].map((m) => m[1]);
+  const [near, far, hidden] = [block("steel", 40, 60), block("gold", 60, 0), block("plastic-white", 10, -1)];
+  const shown = paths(draw([near, far, hidden]));
+  const alone = (piece: typeof near) => new Set(paths(draw([piece])));
+  assert.ok(shown.some((fill) => alone(near).has(fill)) && shown.some((fill) => alone(far).has(fill)));
+  assert.ok(!shown.some((fill) => alone(hidden).has(fill)));
+  assert.ok(alone(near).has(shown[shown.length - 1]));
+});
+
+test("a surface looks one way, and a solid's defaults are a detail's", () => {
+  const g = surface([[[0, 0, 0], [1, 0, 0]], [[0, 1, 0], [1, 1, 0]]]);
+  assert.ok(g.getAttribute("normal").getZ(0) > 0.99);
+  assert.equal(solid("steel", g).weight, 0.8);
+});

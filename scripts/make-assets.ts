@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const outAt = args.indexOf("--out");
 const out = outAt >= 0 ? args[outAt + 1] : join(root, "dist", "assets");
-const wanted = args.filter((arg, i) => !arg.startsWith("--") && i !== outAt + 1);
+const wanted = args.filter((arg, i) => !arg.startsWith("--") && (outAt < 0 || i !== outAt + 1));
 const MESH_LIMIT = 300 * 1024;
 const DRAWING_LIMIT = 14 * 1024;
 mkdirSync(join(out, "parts"), { recursive: true });
