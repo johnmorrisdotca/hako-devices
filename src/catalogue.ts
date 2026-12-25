@@ -253,7 +253,6 @@ export const DEVICES: readonly Device[] = [
   whole("dreamcast", "Dreamcast", "classics", [190, 195.8, 75.5], []),
   whole("ti-83", "TI-83", "classics", [88.9, 25.4, 185.4], []),
   whole("ti-84-plus", "TI-84 Plus", "classics", [90, 24, 180], []),
-  whole("casio-fx-82", "Casio fx-82", "classics", [78, 14, 160], []),
   whole("curta-type-i", "Curta Type I", "classics", [50, 50, 80], []),
   whole("game-boy-pocket-mgb-001", "Game Boy Pocket (MGB-001)", "classics", [77.6, 25.3, 127.6], []),
   whole("game-boy-color-cgb-001", "Game Boy Color (CGB-001)", "classics", [80, 28, 132], []),

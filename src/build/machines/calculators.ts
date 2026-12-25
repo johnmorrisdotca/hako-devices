@@ -16,13 +16,6 @@ export const CALCULATORS: Readonly<Record<string, MachineSpec>> = {
     corner: 8,
     marks: [...graphing([90, 24, 180]), back("dark", 0, 55, 62, 78), back("slot", 0, 100, 18, 6)],
   },
-  // No size was on the series page. The mesh is a stand-in. The photograph shows a display, a slide, and a keypad.
-  "casio-fx-82": {
-    size: [78, 14, 160],
-    body: "plastic-char",
-    corner: 3,
-    marks: [front("dark", -28, 140, 10, 5), front("lcd", 0, 118, 52, 18), front("key", 0, 55, 10, 6, { cols: 5, rows: 6, gap: 2 })],
-  },
   // The infobox gives a weight and no size. 50 mm across and 80 mm tall is a stand-in. Eight slider slots follow the photograph and are not measured.
   "curta-type-i": {
     size: [50, 50, 80],
