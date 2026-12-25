@@ -83,6 +83,16 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["channel-f-videocart", "Channel F Videocart", "classics", [103, 20.4, 144], {}],
   ["commodore-64-cartridge", "Commodore 64 cartridge", "classics", [68.5, 20.1, 88.9], {}],
   ["playstation-vita-game-card", "PlayStation Vita game card", "classics", [22, 2, 30], {}],
+  ["compact-cassette", "Compact Cassette", "classics", [100.4, 12, 63.8], {}],
+  ["vhs-cassette", "VHS cassette", "classics", [187, 25, 103], {}],
+  ["betamax-cassette", "Betamax cassette", "classics", [156, 25, 96], {}],
+  ["video8-cassette", "Video8 cassette", "classics", [95, 15, 62.5], {}],
+  ["minidv-cassette", "MiniDV cassette", "classics", [66, 12.2, 48], {}],
+  ["dat-cassette", "DAT cassette", "classics", [73, 10.5, 54], {}],
+  ["microcassette", "Microcassette", "classics", [50, 8, 33], {}],
+  ["digital-compact-cassette", "Digital Compact Cassette (DCC)", "classics", [100.4, 9.6, 63.8], {}],
+  ["elcaset", "Elcaset", "classics", [152, 18, 106], {}],
+  ["eight-track-cartridge", "8-track cartridge", "classics", [100, 20.6, 136.5], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

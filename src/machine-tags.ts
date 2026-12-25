@@ -70,6 +70,8 @@ export const TAGS = [
     search: { en: ["records", "vinyl", "gramophone record"], ja: ["レコード盤", "アナログ盤"], fr: ["disques phonographiques", "vinyle"] } },
   { id: "floppy-disk", en: "Floppy disk", ja: "フロッピーディスク", fr: "Disquette", reading: "ふろっぴーでぃすく", parent: "recording-media",
     search: { en: ["floppy", "diskette", "floppy disks"], ja: ["フロッピー", "磁気ディスク"], fr: ["disquettes", "disque souple"] } },
+  { id: "tape-cassette", en: "Tape cassette", ja: "カセットテープ", fr: "Cassette", reading: "かせっとてーぷ", parent: "recording-media",
+    search: { en: ["cassettes", "video tape", "audio tape"], ja: ["カセット", "ビデオテープ"], fr: ["cassettes", "cassette audio", "cassette vidéo"] } },
   { id: "memory-card", en: "Memory card", ja: "メモリーカード", fr: "Carte mémoire", reading: "めもりーかーど", parent: "recording-media",
     search: { en: ["memory cards", "flash card", "save card"], ja: ["メモリカード", "SDカード"], fr: ["cartes mémoire", "carte de sauvegarde"] } },
   { id: "usb-stick", en: "USB stick", ja: "USBメモリ", fr: "Clé USB", reading: "ゆーえすびーめもり", parent: "recording-media",

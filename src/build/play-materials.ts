@@ -162,6 +162,12 @@ export const PLAY_MATERIALS = {
   "game-white-shade": { color: "#a5a39c", metal: 0, rough: 0.6 },
   "game-smoke": { color: "#4a4658", metal: 0, rough: 0.25, alpha: 0.42 },
   "game-smoke-shade": { color: "#2b2934", metal: 0, rough: 0.4 },
+  // cassettes: the tape itself, a clear shell, and the colours of a digital cassette and of a small video one
+  "tape-brown": { color: "#26150e", metal: 0, rough: 0.32 },
+  "tape-clear": { color: "#8b9198", metal: 0, rough: 0.18, alpha: 0.4 },
+  "tape-slate": { color: "#1c2e39", metal: 0, rough: 0.6 },
+  "tape-slate-shade": { color: "#101b22", metal: 0, rough: 0.65 },
+  "tape-red": { color: "#7d1618", metal: 0, rough: 0.45 },
   // the paper of a label and its printing inks: each label gives them its own colours (`colour` of a solid)
   "ink-paper": { color: "#b9b9b4", metal: 0, rough: 0.55 },
   "ink-1": { color: "#808080", metal: 0, rough: 0.55 },

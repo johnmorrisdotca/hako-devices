@@ -19,6 +19,7 @@ import { ps2, ps4 } from "./consoles-sony.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
+import { TAPES } from "./tapes.ts";
 import { DISCS } from "./discs.ts";
 import { FLOPPIES } from "./floppies.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
@@ -79,6 +80,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...DISCS,
   ...GAME_CARDS,
   ...DISC_SHELLS,
+  ...TAPES,
   ...RECORDS,
   ...FLOPPIES,
   ...MEMORY_CARDS,
