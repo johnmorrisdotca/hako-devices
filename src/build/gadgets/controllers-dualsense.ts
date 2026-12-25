@@ -9,7 +9,7 @@ import { filleted } from "../forms.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { swell } from "../shell.ts";
 import { circle, facing, type Gadget, inset, moveAll, type Piece, type Point, place, pushed, roundRect, sheet, solid, surface, turned } from "../solid.ts";
-import { outlineOf, type Post, posts, type Ring, type Shell, within, worked } from "./controllers-dreamcast.ts";
+import { outlineOf, type Post, posts, type Ring, type Shell, within, worked } from "./controller-shell.ts";
 import { curveAt, ease, part } from "./controllers-gamecube.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { seam } from "./parts.ts";
