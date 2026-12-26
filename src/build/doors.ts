@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { gadgetDrawing } from "../draw/solid.ts";
 import type { Drawing } from "../draw/drawing.ts";
-import { type DeviceState, type Opening, openingsOf, openOf } from "../moving.ts";
+import { type DeviceState, type Opening, openingsOf, openingTravel, openOf } from "../moving.ts";
 import { hiddenBy, shapesOf } from "../draw/hidden.ts";
 import { COVER } from "./desk.ts";
 import { Box, type Vec3 } from "./kit.ts";
@@ -33,11 +33,14 @@ export const doorOf = (key: string, name: string, state: DeviceState | undefined
 
 /** The turn about a hinge, or the way along a rail, that carries a shut part to where it is when it is `open` as far as this. */
 export function turnedOpen({ hinge, angle, slide }: Opening, open: number): THREE.Matrix4 {
-  if (slide) return new THREE.Matrix4().makeTranslation(slide[0] * open, slide[1] * open, slide[2] * open);
+  const [turn, travel] = openingTravel(open, !!slide && angle !== 0);
+  const motion = new THREE.Matrix4();
+  if (slide) motion.makeTranslation(slide[0] * travel, slide[1] * travel, slide[2] * travel);
+  if (!angle) return motion;
   const [x, y, z] = hinge.at;
-  return new THREE.Matrix4()
-    .makeTranslation(x, y, z)
-    .multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...hinge.axis), (open * angle * Math.PI) / 180))
+  return motion
+    .multiply(new THREE.Matrix4().makeTranslation(x, y, z))
+    .multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...hinge.axis), (turn * angle * Math.PI) / 180))
     .multiply(new THREE.Matrix4().makeTranslation(-x, -y, -z));
 }
 

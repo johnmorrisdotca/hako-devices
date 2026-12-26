@@ -131,11 +131,12 @@ export interface Opening {
   hinge: { at: Triple; axis: Triple };
   angle: number;
   angleFrom: string | null;
-  /** A part that slides along a rail and does not turn: how far it has gone when it is fully open, in the device's millimetres. Its hinge is then only a point on it, and its angle 0. */
+  /** Travel in millimetres. With a nonzero angle the part first tips free of its catch, then slides. */
   slide?: Triple;
   sound?: SoundKind;
 }
 
+export const openingTravel = (open: number, combined: boolean) => combined ? [Math.min(1, 4 * open), Math.max(0, (4 * open - 1) / 3)] : [open, open];
 /** The point of an object that goes into a place. `wired` says the point is on its plug, in the plug's own millimetres (the plug's shoulder at 0, its nose towards +z), and that the object itself stays outside on its wire. */
 export interface Plug extends Join {
   wired?: boolean;
@@ -496,5 +497,4 @@ export const pressingOf = (key: string): Pressing | undefined => PRESSINGS[key];
 /** The parts of a device that open, by name: none for most. */
 export const openingsOf = (key: string): Readonly<Record<string, Opening>> => OPENINGS[key] ?? {};
 
-/** The keys of every device that has places. */
 export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES)])];

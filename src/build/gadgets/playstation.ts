@@ -6,11 +6,8 @@ import { psp } from "./playstation-portable.ts";
 
 export const PLAYSTATION: Readonly<Record<string, Making>> = {
   "playstation-5": ps5,
+  "playstation-5-stand": ps5Stand,
   "psp-psp-1000": psp,
   "playstation-vita-pch-1000": vita,
   "playstation-3-original": ps3,
-};
-
-export const PLAYSTATION_OBJECTS: Readonly<Record<string, Making>> = {
-  "playstation-5-stand": ps5Stand,
 };

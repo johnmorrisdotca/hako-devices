@@ -2,7 +2,7 @@
 // with what moves it written beside it (build/kit.ts, `extras`); it follows the state in a short movement inside the view's own frames, or at once for a reader who asks for less motion.
 // A press on a part is reported, and what the device does about it is the element's business.
 import { type BufferAttribute, type Camera, type Intersection, type Mesh, type Object3D, Raycaster, Vector2, Vector3 } from "three";
-import { type DeviceState, openOf, type Pressing } from "../moving.ts";
+import { type DeviceState, openingTravel, openOf, type Pressing } from "../moving.ts";
 
 interface Lid {
   node: Object3D;
@@ -111,7 +111,13 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   });
   // the caller's words on a lid go with it
   for (const rider of riders) lids.find((lid) => lid.node.name === rider.userData.on)?.node.attach(rider);
-  const place = (lid: Lid) => (lid.slide ? lid.node.position.copy(lid.rest).addScaledVector(lid.slide, lid.now - lid.built) : lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (lid.now - lid.built)));
+  const place = (lid: Lid) => {
+    const combined = !!lid.slide && lid.angle !== 0;
+    const [turn, slide] = openingTravel(lid.now, combined);
+    const [builtTurn, builtSlide] = openingTravel(lid.built, combined);
+    if (lid.slide) lid.node.position.copy(lid.rest).addScaledVector(lid.slide, slide - builtSlide);
+    if (lid.angle) lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (turn - builtTurn));
+  };
   const lower = (key: Key) => {
     const at = key.mesh.geometry.getAttribute("position") as BufferAttribute;
     key.ids.forEach((id, k) => {

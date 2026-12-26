@@ -1,7 +1,7 @@
 import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 
-// Each slot-loading drive seats the 120 mm disc out of sight. The label
-// faces left on the upright console and up on the horizontal one.
+// Both slot loaders seat the disc out of sight. The seating depths are estimates.
+// The label faces left on the upright console and up on the horizontal one.
 export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
   "psp-psp-1000": {
     disc: { at: [0, 37, -8.6], into: [0, 0, 1], up: [0, 1, 0], takes: ["umd"], under: "lid", behind: true, sound: "disc" },
@@ -26,6 +26,12 @@ export const PLAYSTATION_PLUGS: Record<string, Plug> = {
 };
 
 export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
+  // The upper rear corner lifts first. The cover then slides towards the
+  // foot and out of the clips. The angle and both distances are estimates.
+  "playstation-5": {
+    left: { hinge: { at: [-35, 0, 128], axis: [0, 0.8, 0.6] }, angle: 1.8, angleFrom: null, slide: [-46, -38, 0], sound: "slide-switch" },
+    right: { hinge: { at: [29, 0, 128], axis: [0, -0.8, -0.6] }, angle: 1.8, angleFrom: null, slide: [46, -38, 0], sound: "slide-switch" },
+  },
   // The UMD tray pivots out at the lower edge. Travel is estimated.
   "psp-psp-1000": {
     lid: { hinge: { at: [0, 1.6, -10], axis: [-1, 0, 0] }, angle: 38, angleFrom: null, sound: "lid" },
