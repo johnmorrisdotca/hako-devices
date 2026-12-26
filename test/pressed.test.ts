@@ -200,3 +200,30 @@ test("the GameCube controller has its keys, its triggers and both sticks by name
   assert.deepEqual(names("dreamcast"), ["open 1.5", "power 1.5"]);
   assert.equal(pressingOf("dreamcast")?.sound, "pad-button");
 });
+
+test("the Switch sticks can tilt and click independently, also on a reattached controller", () => {
+  const host = "nintendo-switch";
+  const attached = { "controller-1": "nintendo-switch-joy-con-left", "controller-2": "nintendo-switch-joy-con-right" };
+  for (const withParts of [undefined, attached]) {
+    const build = (pressed: string[]) => buildDevice(host, { with: withParts, pressed, live: true });
+    const heights = (pressed: string[]) => {
+      const model = build(pressed).model;
+      const nodes = [...model.nodes.values()].filter((node) => node.extras?.press);
+      return nodes.flatMap((node) => (node.parts.get("rubber") ?? []).flatMap((shape) => {
+        const positions = shape.getAttribute("position");
+        return Array.from({ length: positions.count }, (_, i) => positions.getX(i) + node.at[0] < -90 ? positions.getZ(i) : 0);
+      }));
+    };
+    const rest = heights([]);
+    const down = heights(["l3"]);
+    const tilt = heights(["l-up"]);
+    assert.ok(rest.length > 0);
+    assert.ok(Math.abs(Math.max(...rest) - Math.max(...down) - 0.8) < 0.01);
+    assert.ok(Math.max(...tilt) > Math.max(...rest) + 1);
+    for (const name of ["l3", "l-up", "r3", "r-right", "a", "l"]) {
+      assert.notEqual(build([name]).svg(), build([]).svg(), name);
+    }
+    // The rear triggers are hidden from the drawing's front view.
+    assert.notDeepEqual(build(["zl"]).glb().bytes, build([]).glb().bytes);
+  }
+});

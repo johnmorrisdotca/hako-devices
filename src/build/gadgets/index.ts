@@ -35,6 +35,8 @@ import { FLOPPIES } from "./floppies.ts";
 import { GAME_CARDS } from "./game-cards.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { gameGear } from "./handhelds-wide.ts";
+import { leftJoyCon, rightJoyCon } from "./joy-con.ts";
+import { nintendoSwitch } from "./switch.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
@@ -68,6 +70,9 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-ds-ntr-001": nintendoDs,
   "nintendo-3ds-ctr-001": nintendo3ds,
   "game-gear": gameGear,
+  "nintendo-switch": nintendoSwitch,
+  "nintendo-switch-joy-con-left": leftJoyCon,
+  "nintendo-switch-joy-con-right": rightJoyCon,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,

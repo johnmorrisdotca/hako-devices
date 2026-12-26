@@ -19,6 +19,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["dualshock", "DualShock (SCPH-1200)", "classics", [152.4, 95.2, 57.2], {}],
   ["dualsense", "DualSense (CFI-ZCT1W)", "classics", [160, 112.5, 55.3], { "usb-c": 1, audio: 1 }],
   ["nintendo-gamecube-controller", "GameCube controller", "classics", [139.7, 101.6, 63.5], {}],
+  ["nintendo-switch-joy-con-left", "Joy-Con (L)", "classics", [35.9, 28.4, 102], {}],
+  ["nintendo-switch-joy-con-right", "Joy-Con (R)", "classics", [35.9, 28.4, 102], {}],
   ["dreamcast-controller", "Dreamcast controller", "classics", [140, 146, 80], {}],
   ["nes-cartridge", "NES cartridge", "classics", [120, 17, 134], {}],
   ["snes-cartridge", "SNES cartridge", "classics", [136, 20, 88], {}],

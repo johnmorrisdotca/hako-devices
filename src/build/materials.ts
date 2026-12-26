@@ -195,6 +195,9 @@ export const MATERIALS = {
   ...PLAY_MATERIALS,
   ...CALCULATOR_MATERIALS,
   ...PLAYER_MATERIALS,
+  "joy-blue": { color: "#00a4cf", metal: 0, rough: 0.72 },
+  "joy-red": { color: "#f5242a", metal: 0, rough: 0.72 },
+  "switch-lcd": { color: "#494948", metal: 0, rough: 0.28 },
   "rubber-ash": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 

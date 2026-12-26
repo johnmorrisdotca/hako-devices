@@ -28,6 +28,7 @@ interface Key {
   rest: Float32Array;
   shifts: Float32Array[];
   arms: Vector3[];
+  clickRadius: number;
   about: Vector3;
   now: number[];
   goal: number[];
@@ -39,7 +40,7 @@ interface Written {
   mat: string;
   tris: number;
   dir: [number, number, number];
-  lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true };
+  lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true; click?: number };
   down?: string[];
 }
 
@@ -68,10 +69,11 @@ function keysOf(node: Object3D): Key[] {
       const shift = new Float32Array(ids.length * 3);
       ids.forEach((id, k) => {
         p.fromBufferAttribute(at, id).multiplyScalar(mm);
-        const out = part.lean ? arms[j].dot(p.sub(about)) / part.lean.reach : 1;
+        const out = part.lean && arms[j] ? arms[j].dot(p.sub(about)) / part.lean.reach : 1;
         // a shell that bends stays where it is on the near side of its line
         const share = part.lean?.bends ? Math.max(0, out) : out;
-        dir.clone().multiplyScalar((-part.travel * share) / mm).toArray(shift, k * 3);
+        const travel = arms[j] ? part.travel : (part.lean?.click ?? part.travel);
+        dir.clone().multiplyScalar((-travel * share) / mm).toArray(shift, k * 3);
       });
       return shift;
     });
@@ -80,7 +82,8 @@ function keysOf(node: Object3D): Key[] {
     ids.forEach((id, k) => {
       for (let c = 0; c < 3; c++) rest[k * 3 + c] = at.getComponent(id, c) - shifts.reduce((sum, shift, j) => sum + now[j] * shift[k * 3 + c], 0);
     });
-    keys.push({ names: part.names, mesh, from, to: from + part.tris, ids, rest, shifts, arms, about: about.divideScalar(mm), now, goal: [...now] });
+    const clickRadius = part.lean?.click ? part.lean.reach / (2 * mm) : 0;
+    keys.push({ names: part.names, mesh, from, to: from + part.tris, ids, rest, shifts, arms, clickRadius, about: about.divideScalar(mm), now, goal: [...now] });
   }
   return keys;
 }
@@ -160,7 +163,8 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     const key = hit && keys.find((each) => each.mesh === hit.object && (hit.faceIndex ?? -1) >= each.from && (hit.faceIndex ?? -1) < each.to);
     if (!hit || !key) return;
     const spot = key.mesh.worldToLocal(hit.point.clone()).sub(key.about);
-    held = key.names[key.arms.length ? key.arms.reduce((best, arm, j) => (arm.dot(spot) > key.arms[best].dot(spot) ? j : best), 0) : 0];
+    const arm = key.arms.reduce((best, axis, j) => (axis.dot(spot) > key.arms[best].dot(spot) ? j : best), 0);
+    held = key.names[key.clickRadius && key.arms[arm].dot(spot) < key.clickRadius ? key.arms.length : arm];
     down = null;
     event.stopImmediatePropagation();
     stage.canvas.setPointerCapture(event.pointerId);

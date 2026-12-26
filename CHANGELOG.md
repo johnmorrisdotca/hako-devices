@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Redrew the 2017 Nintendo Switch with a wide LCD bezel, removable neon blue and red Joy-Con controllers and a narrow rear stand. Open the card flap to see the slot or insert a game card. The sticks tilt and click. / 2017年版の Nintendo Switch を描き直しました。液晶画面の太い縁、取り外せるネオンブルーとネオンレッドの Joy-Con、背面の細いスタンドを再現しました。カードのふたを開けると差し込み口が見え、ゲームカードを入れられます。スティックは傾けたり押し込んだりできます。
+
 ### Added
 
 - Also drawn for the first time, from photographs: the Commodore 64 Ultimate, the Commodore 64C, the Commodore 64C Ultimate, the Commodore VIC-20, the Commodore 128, the Commodore SX-64 with its keyboard, which is also an object of its own, the Amiga 1200, the Amiga 600, the Amiga CD32, THEA1200, THEC64. / 写真をもとに新しく描いた機器：Commodore 64 Ultimate、Commodore 64C、Commodore 64C Ultimate、Commodore VIC-20、Commodore 128、Commodore SX-64（キーボードは単体でも表示できます）、Amiga 1200、Amiga 600、Amiga CD32、THEA1200、THEC64。

@@ -21,7 +21,7 @@ import { slabOptions, type SlabBody } from "./slab-body.ts";
 import { check } from "../catalogue.ts";
 import type { Description, FitReport } from "../fit.ts";
 import { BOARDS, CASES, HATS, HAT_STACK, PARTS, type BoardId, type DriveId, type CaseId, type HatId, type Part, type ScreenId } from "../parts.ts";
-import { type DeviceState, settled, stateOf } from "../moving.ts";
+import { type DeviceState, placesOf, pressingOf, settled, stateOf } from "../moving.ts";
 import { DEFAULT_STYLE, STYLES, type StyleName } from "../styles.ts";
 import { hdd35, ssd25 } from "./parts-extra.ts";
 import * as clients from "./clients.ts";
@@ -33,7 +33,7 @@ import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
 import * as laptops from "./laptops.ts";
 import { MACHINES, machine } from "./machines.ts";
 import { doorDrawing, doorMesh, type Doored, type Making } from "./doors.ts";
-import { type Gadget, gadgetMesh, moving } from "./solid.ts";
+import { gadgetMesh, moving } from "./solid.ts";
 import { stuck } from "./sticker.ts";
 import * as macs from "./macs.ts";
 import * as nas from "./nas.ts";
@@ -314,7 +314,15 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   model.within(place, () => art.mesh(model, ctx));
   model.seen = art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
-  const guests = guestsOf(key, state).map((guest) => ({ covered: guest.covered, window: guest.window, under: guest.under, behind: guest.behind, tucked: guest.tucked, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: stateOf({ wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour }) } }));
+  const guests = guestsOf(key, state).map((guest) => {
+    // A controller put back in its own rail answers to the same presses as the one fitted at rest.
+    const controls = placesOf(key)[guest.place].own && pressingOf(guest.key);
+    const guestState = stateOf({
+      wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour,
+      ...(controls ? { pressed: state?.pressed, live: state?.live } : {}),
+    });
+    return { ...guest, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: guestState } };
+  });
   const shapes: ReadonlySet<unknown>[] = [];
   for (const guest of guests) {
     const before = new Set(model.nodes.keys());

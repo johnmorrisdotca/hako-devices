@@ -1,0 +1,51 @@
+// The rails and card slots of the 2017 handheld, its detachable controls and the smaller handheld.
+// Coordinates are in millimetres from the middle of each foot, with the screen facing +Z.
+import type { Opening, Place, Plug, Pressing } from "./moving.ts";
+
+const left = "nintendo-switch-joy-con-left";
+const right = "nintendo-switch-joy-con-right";
+const pair = "nintendo-switch-joy-con";
+const grip = "nintendo-switch-joy-con-grip";
+const tablet = "nintendo-switch";
+const lite = "nintendo-switch-lite";
+
+const rails = (x: number, y: number): Record<string, Place> => ({
+  "controller-1": { at: [-x, y, 0], into: [0, -1, 0], up: [0, 0, 1], takes: [left], own: true, sound: "plug" },
+  "controller-2": { at: [x, y, 0], into: [0, -1, 0], up: [0, 0, 1], takes: [right], own: true, sound: "plug" },
+});
+
+const card = (x: number, y: number): Place => ({
+  at: [x, y, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["nintendo-switch-game-card"],
+  depth: 31, under: "card", behind: true, sound: "cartridge",
+});
+
+export const NINTENDO_PLACES = {
+  [tablet]: { ...rails(86.5, 96), card: card(64.5, 100.6) },
+};
+
+export const NINTENDO_PLUGS: Record<string, Plug> = {
+  [left]: { at: [16.5, 96, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  [right]: { at: [-16.5, 96, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "nintendo-switch-game-card": { at: [0, 31, 0], into: [0, -1, 0], up: [0, 0, 1] },
+};
+
+const flap = (x: number, y: number): Opening => ({
+  hinge: { at: [x, y, -5.6], axis: [1, 0, 0] }, angle: -108, angleFrom: null, sound: "lid",
+});
+
+export const NINTENDO_OPENINGS: Record<string, Record<string, Opening>> = {
+  [tablet]: {
+    card: flap(64.5, 101.5),
+    stand: { hinge: { at: [64, 51, -5.6], axis: [1, 0, 0] }, angle: 56, angleFrom: null, sound: "lid" },
+  },
+};
+
+export const NINTENDO_PRESSINGS: Record<string, Pressing> = {
+  [tablet]: { sound: "pad-button" },
+  [left]: { sound: "pad-button" },
+  [right]: { sound: "pad-button" },
+  [pair]: { sound: "pad-button" },
+  [grip]: { sound: "pad-button" },
+  [lite]: { sound: "pad-button" },
+  "game-boy-advance-agb-001": { sound: "pad-button" },
+};

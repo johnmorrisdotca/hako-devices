@@ -2,11 +2,12 @@
 import { deviceByKey } from "./catalogue.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
+import { NINTENDO_OPENINGS, NINTENDO_PLACES, NINTENDO_PLUGS, NINTENDO_PRESSINGS } from "./nintendo-movement.ts";
 
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
-export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse"];
+export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-joy-con-left", "nintendo-switch-joy-con-right"];
 
 /** Whether a device is held in the hand. */
 export const isHeld = (key: string): boolean => HELD_KEYS.includes(key) || (deviceByKey(key)?.tagIds.some((id) => HELD_KINDS.includes(id)) ?? false);
@@ -141,6 +142,7 @@ export interface Plug extends Join {
 }
 
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
+  ...NINTENDO_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
@@ -303,8 +305,8 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     cassette: { at: [-4.1, 54.5, -15.9], into: [0, 0, 1], up: [-1, 0, 0], takes: ["compact-cassette"], under: "door", window: true, sound: "cartridge" },
   },
 };
-
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  ...NINTENDO_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
     battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
@@ -359,8 +361,8 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "minidv-cassette": { lid: { hinge: { at: [0, 35, 0.1], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
   "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
-
 const PLUGS: Readonly<Record<string, Plug>> = {
+  ...NINTENDO_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "messagepad-battery-pack": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
@@ -419,7 +421,6 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "dreamcast-vmu-cap": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "record-adapter-45-rpm": { at: [0, 19, 0], into: [0, 0, -1], up: [0, 1, 0] },
 };
-
 /** The places of a device, by name: none for most. */
 export function placesOf(key: string): Readonly<Record<string, Place>> {
   // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, which stands in its bay from the start, and the others take nothing until their objects are drawn
@@ -427,14 +428,12 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
   const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
   return { ...docks, ...PLACES[key] };
 }
-
 /** A state with the parts open that something in a place holds open: a console with a cartridge in it has its door open. */
 export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
   const held = Object.entries(placesOf(key)).flatMap(([name, place]) => (place.holds && (state?.with?.[name] ?? "none") !== "none" ? [place.holds] : []));
   if (!held.length) return state;
   return { ...state, open: Object.fromEntries(Object.keys(openingsOf(key)).map((name) => [name, held.includes(name) ? 1 : openOf(state, name)])) };
 }
-
 /** The point of an object that goes into a place, or undefined for a thing that goes into nothing. */
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];
 
@@ -455,6 +454,7 @@ const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter"
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...NINTENDO_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },
