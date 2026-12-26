@@ -4,8 +4,9 @@
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
+import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { bar, circle, facing, type Gadget, type Piece, place, type Point, rod, roundRect, sheet, stud } from "../solid.ts";
+import { bar, circle, facing, type Gadget, inset, type Piece, place, type Point, rod, roundRect, sheet, skin, softNormals, solid, stud, surface } from "../solid.ts";
 import { spot } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { buttons, cap, contacts, detail, digitizer, fitted, pen } from "./organiser-parts.ts";
@@ -14,11 +15,12 @@ import { body, crossScrew, eased, onLeft, onRight } from "./pocket-parts.ts";
 const key = "palm-iii";
 const shell = "plastic-charcoal";
 const back = -14.5;
-const outline = filleted([
+const sides = [
   [-35, 0, 2.5], [35, 0, 2.5], [38.9, 17, 6], [40.1, 36, 8],
   [40.5, 74, 8], [40.1, 113, 4], [39.7, 119, 2.8], [-39.7, 119, 2.8],
   [-40.1, 113, 4], [-40.5, 74, 8], [-40.1, 36, 8], [-38.9, 17, 6],
-], 5);
+] as const;
+const outline = filleted(sides, 5);
 const glass = plate(-30.4, 25.9, 30.4, 106.7, 1.2, 2);
 const centres: Point[] = [[-25, 13.4], [-11.4, 12.6], [11.4, 12.6], [25, 13.4]];
 const rocker = filleted([
@@ -41,23 +43,51 @@ export function palmDoor(): Gadget {
   ] };
 }
 
-/** Two thin cheeks on the upper corners carry the hinge pins. The inner face
- * has a shallow step and a pair of stops at the lower corners. */
+const bow = (x: number) => 1.05 * (1 - (x / 39.6) ** 2);
+
+/** The lid bows across its width. The last few millimetres curve back over the foot. */
+function lid(): Piece {
+  const stations = [
+    [0, 33, -1.6], [0.5, 34.5, -1.2], [2, 35.4, -0.7], [6, 36.3, -0.2],
+    [16, 38, 0], [38, 39.3, 0], [68, 39.6, 0], [98, 39.3, 0],
+    [111, 39.2, 0], [115, 39.2, 0], [117, 38.7, 0], [118, 37.5, 0],
+  ];
+  const sections = stations.map(([y, half, drop]) => {
+    const face = (x: number): Vec3 => [x * half, y, drop + bow(x * half)];
+    const row = Array.from({ length: 13 }, (_, i) => face(i / 6 - 1));
+    return [...row, ...row.slice().reverse().map(([x, y, z]): Vec3 => [x, y, z + 1.1])];
+  });
+  return solid(shell, skin(sections), place(), { weight: 0.85, crease: 32 });
+}
+
+/** Two cheeks on the upper corners carry the hinge pins. */
 export function palmCover(): Gadget {
-  const face = filleted([
-    [-34, 0, 3], [34, 0, 3], [38, 16, 7], [39.2, 58, 8], [39, 108, 2],
-    [-39, 108, 2], [-39.2, 58, 8], [-38, 16, 7],
-  ], 4);
-  const arm = filleted([[9.6, 108, 2], [9.6, 114, 2.4], [-1, 115, 1], [-1.6, 104, 1], [0, 82, 1], [2, 98, 1]], 3);
+  const arm = filleted([[10, 109, 2], [10, 116, 2.4], [7.5, 118, 1.8], [-1.2, 118, 1], [-1.4, 95, 1], [-0.2, 77, 1], [2, 95, 6]], 4);
   return { pieces: [
-    body(shell, face, 0, 1.3, { front: 0.65, back: 0.3 }, place(), { weight: 0.85 }),
-    sheet("case-dusk", roundRect(56, 35, 1.6, 3), facing.back(0, 79, 0), { weight: 0.4 }),
+    lid(),
+    solid("case-dusk", surface([96.5, 61.5].map((y) => Array.from({ length: 13 }, (_, i): Vec3 => {
+      const x = (i - 6) * 28 / 6;
+      return [x, y, bow(x) - 0.08];
+    }))), place(), { weight: 0.4 }),
     ...[-1, 1].flatMap((s) => [
-      body(shell, s > 0 ? arm : arm.map(([x, y]) => [-x, y] as const).reverse(), 39, 40.4, { front: 0.35, back: 0.35 }, place(0, 0, 0, 0, 90 * s, 0), { weight: 0.55 }),
-      rod("case-dusk", 1.6, 3.5, place(s * 38.5, 112, -7.9, 0, 0, 90), { weight: 0.45 }, 18),
-      stud("rubber", 1.5, 0.6, 0.25, facing.back(s * 30.5, 6, 0), { weight: 0.35 }, 16),
+      body(shell, s > 0 ? arm : arm.map(([x, y]) => [-x, y] as const).reverse(), 39, 40.6, { front: 0.35, back: 0.35 }, place(0, 0, 0, 0, 90 * s, 0), { weight: 0.55 }),
+      rod("case-dusk", 1.6, 3.5, place(s * 38.5, 112, -7.5, 0, 0, 90), { weight: 0.45 }, 18),
+      stud("rubber", 1.5, 0.6, 0.25, facing.back(s * 30.5, 6, bow(30.5) - 0.2), { weight: 0.35 }, 16),
     ]),
   ] };
+}
+
+/** Round off the bottom of the case, bringing the front and back towards the seam. */
+function tapered(face: ReturnType<typeof eased>): ReturnType<typeof eased> {
+  const points = face.getAttribute("position");
+  for (let i = 0; i < points.count; i++) {
+    const y = points.getY(i);
+    const z = points.getZ(i);
+    const foot = Math.max(0, 1 - y / 12) ** 2;
+    const end = Math.max(0, (y - 110) / 9) ** 2;
+    points.setZ(i, z + (z + 7.2) * (-0.36 * foot - 0.13 * end));
+  }
+  return softNormals(face, 0.75);
 }
 
 function front(): Piece[] {
@@ -65,10 +95,13 @@ function front(): Piece[] {
   const power = spot(-34.2, 14, 5.2, 10.6, 0.45, 2);
   const pad = place(0, 12.9, -0.55);
   return [
-    body(shell, outline, -6.9, 0, { front: 1.5, holes: [glass, ...wells, power] }, place(), { line: eased(outline, -6.9, 0, { holes: [glass] }), weight: 0.85 }),
+    solid(shell, tapered(eased(outline, -6.9, 0, {
+      front: 2.1, square: ([x, y]) => x < -36 && y < 24, holes: [glass, ...wells, power],
+    })), place(), { weight: 0.85, only: "mesh" }),
+    sheet(shell, outline, place(), { holes: [inset(glass, 0.6)], only: "drawing", weight: 0.85 }),
     body("case-dusk", outline, -8.3, -6.9, {}, place(), detail),
     ...[...wells, power].map((well) => sheet("hole", well, place(0, 0, -1.05), detail)),
-    ...digitizer(place(0, 26, -0.7), 60.8, 20, "palm-lcd", "palm-pad"),
+    ...digitizer(place(0, 26, -0.7), 60.8, 20, "palm-lcd", "palm-pad", true),
     ...buttons(place(0, 0, -0.95), centres, 8.85, cap("plastic-grey", 2.05, 0.5, 4.4), [
       { name: "power", x: -34.2, y: 14, w: 4.4, h: 9.8, kind: "power" },
     ], { power: cap("pilot-green", 1.9, 0.55, 0.5) }),
@@ -79,17 +112,34 @@ function front(): Piece[] {
   ];
 }
 
+/** The contrast wheel turns in the plane of the display. Only its toothed rim
+ * shows through the cut-out in the left side of the rear shell. */
+function contrast(): Piece[] {
+  const rim = circle(7.6, 96).map(([x, y], i): Point => i % 3 === 0 ? [x * 0.96, y * 0.96] : [x, y]);
+  return [
+    body("case-dusk", rim, -12.3, -9.9, { front: 0.15, back: 0.15, steps: 1 }, place(-33, 56), {
+      line: eased(circle(7.6, 24), -12.3, -9.9), weight: 0.4,
+    }),
+    stud("steel", 0.9, 0.6, 0.18, facing.back(-33, 56, -12.3), detail, 12),
+  ];
+}
+
 function rear(): Piece[] {
   const battery = plate(-25.1, 15.7, 25.1, 40.9, 1.8, 3);
   const rim = filleted([
-    [-35, 0, 2.5], [35, 0, 2.5], [38.9, 17, 6], [40.1, 36, 8],
+    [-35, 0, 2.5], [-11.5, 0], [-11.5, 15.5], [11.5, 15.5], [11.5, 0],
+    [35, 0, 2.5], [38.9, 17, 6], [40.1, 36, 8],
     [40.5, 74, 8], [40.1, 113], [39.7, 119], [37.2, 119], [37.2, 15],
     [31.6, 15], [31.6, 119], [-39.7, 119, 2.8], [-40.1, 113, 4],
-    [-40.5, 74, 8], [-40.1, 36, 8], [-38.9, 17, 6],
+    [-40.5, 74, 8], [-40.4, 61.5], [-37.2, 61.5, 1.6], [-37.2, 50.5, 1.6],
+    [-40.3, 50.5], [-40.1, 36, 8], [-38.9, 17, 6],
   ], 5);
   const batteryFloor = facing.back(0, 28.3, -9.2);
   return [
-    body(shell, rim, back, -8.3, { back: 3.2, square: ([x, y]) => x > 30 || y > 117, holes: [battery] }, place(), { line: eased(outline, back, -8.3), weight: 0.8 }),
+    solid(shell, tapered(eased(rim, back, -8.3, {
+      back: 3.2, square: ([x, y]) => x > 30 || y > 117 || (x < -36 && y > 49 && y < 62) || (Math.abs(x) <= 11.5 && y <= 15.5), holes: [battery],
+    })), place(), { line: tapered(eased(outline, back, 0, { ends: [true, false] })), weight: 0.8 }),
+    body("case-dusk", plate(-40.2, 50.5, -37.1, 61.5, 1.5), back, -12.8, { back: 0.65 }, place(), detail),
     sheet("case-dusk", plate(-37.2, 15, -31.6, 119), facing.back(0, 0, -8.4), detail),
     body(shell, plate(31.6, 15, 37.2, 98), back, -14, {}, place(), detail),
     sheet("case-ink", roundRect(50.5, 25.5, 1.5, 2), batteryFloor, detail),
@@ -105,10 +155,9 @@ function rear(): Piece[] {
     sheet("case-dusk", roundRect(41, 15, 1.1, 2), facing.back(0, 58, back), detail),
     sheet("hole", circle(0.85, 14), facing.back(-26, 76, back), detail),
     sheet("black-glass", roundRect(11.2, 4, 0.8, 2), facing.top(0, 119, -11.4), { weight: 0.4 }),
-    body("hole", roundRect(5, 12, 1, 2), -0.5, 0.2, {}, facing.left(-40.4, 56, -11), { weight: 0.3 }),
-    bar("case-dusk", 2.5, 8.5, 0.9, 0.35, facing.left(-40.3, 56, -11), detail, 1),
-    ...[-1, 1].map((s) => bar("case-dusk", 3.4, 10.4, 2.8, 0.6, place(s * 13, 5.4, -14), detail, 1)),
-    ...contacts(facing.back(0, 5, -14.56), 10, 1.95, 5.4),
+    body("case-dusk", plate(-11.5, 0, 11.5, 15.5), -12.4, -8.3, { back: 0.5 }, place(), detail),
+    ...[-1, 1].map((s) => bar("case-dusk", 3.4, 14.8, 2.8, 0.6, place(s * 13, 7.4, -13.7), detail, 1)),
+    ...contacts(facing.back(0, 4, -12.46), 10, 1.95, 5.4),
   ];
 }
 
@@ -116,9 +165,11 @@ export function palmIII(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: [...front(), ...rear()] };
   fitted(model, place(34.4, 15, -10.8), palmStylus(), "stylus", state);
   fitted(model, place(0, 16, back), palmDoor(), "battery", state, key);
-  fitted(model, place(0, 1, 1.9), palmCover(), "cover", state, key);
-  const shutter = body(shell, plate(-11.2, 0.5, 11.2, 9, 0.5, 2), -15.2, -14.6, { back: 0.2 }, place(), { weight: 0.45 });
-  if (opens(state, "port")) model.doors = [...(model.doors ?? []), doorOf(key, "port", state, { pieces: [shutter] })];
-  else model.pieces = [...model.pieces, shutter];
+  fitted(model, place(0, 1, 1.5), palmCover(), "cover", state, key);
+  const shutter = body(shell, plate(-11.2, 0.3, 11.2, 7.7, 0.5, 2), -14.6, -13.4, { back: 0.2 }, place(), { weight: 0.45 });
+  for (const [name, pieces] of [["port", [shutter]], ["contrast", contrast()]] as const) {
+    if (opens(state, name)) model.doors = [...(model.doors ?? []), doorOf(key, name, state, { pieces })];
+    else model.pieces = [...model.pieces, ...pieces];
+  }
   return model;
 }

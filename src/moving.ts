@@ -150,7 +150,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "palm-iii": {
     stylus: { at: [34.4,15,-10.8], into: [0,-1,0], up: [0,0,1], takes: ["palm-iii-stylus"], own: true, behind: true, sound: "plug" },
     battery: { at: [0,16,-14.5], into: [0,0,1], up: [0,1,0], takes: ["palm-iii-battery-door"], own: true, behind: true, sound: "plug" },
-    cover: { at: [0,1,1.9], into: [0,0,-1], up: [0,1,0], takes: ["palm-iii-cover"], own: true, sound: "plug" },
+    cover: { at: [0,1,1.5], into: [0,0,-1], up: [0,1,0], takes: ["palm-iii-cover"], own: true, sound: "plug" },
   },
   "pilot-1000": {
     stylus: { at: [36.5,17.6,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-stylus"], depth: 102.4, own: true, sound: "plug" },
@@ -311,7 +311,8 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "palm-iii": {
     battery: { hinge: { at: [0,28,-14.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-26], sound: "slide-switch" },
     cover: { hinge: { at: [0,113,-6], axis: [-1,0,0] }, angle: 197, angleFrom: null, sound: "lid" },
-    port: { hinge: { at: [0,9,-13.5], axis: [1,0,0] }, angle: 74, angleFrom: null, sound: "lid" },
+    port: { hinge: { at: [0,4,-14], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,7.7,0], sound: "slide-switch" },
+    contrast: { hinge: { at: [-33,56,-11.1], axis: [0,0,1] }, angle: 105, angleFrom: null, sound: "wheel" },
   },
   // The travel of the removable panels and the hinge stops are estimates.
   "pilot-1000": {
