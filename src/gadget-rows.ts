@@ -1,5 +1,8 @@
 // The catalogue's rows for the machines described as solids (build/gadgets/): key, name, family, size in millimetres (width, depth, height) and sockets. Pure data, and no three.js.
 export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
+  ["pilot-1000-stylus", "Pilot 1000 stylus", "classics", null, {}],
+  ["pilot-1000-battery-door", "Pilot 1000 battery door", "classics", null, {}],
+  ["pilot-1000-memory-door", "Pilot 1000 memory door", "classics", null, {}],
   ["visor-stylus", "Visor Deluxe stylus", "classics", null, {}],
   ["visor-battery-door", "Visor Deluxe battery door", "classics", null, {}],
   ["visor-springboard-cover", "Visor Deluxe Springboard protector", "classics", null, {}],

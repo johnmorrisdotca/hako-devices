@@ -50,6 +50,8 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- Redrew the first Pilot 1000 with a square LCD, a ruled writing strip, pressable buttons and a stepped cradle connector. The stylus comes out and the rear doors slide open. / 初代 Pilot 1000 を描き直しました。正方形の液晶画面、罫線のある手書き欄、押せるボタン、段のあるクレードル用端子を描きました。ペンは取り外せます。背面のふたはスライドして開きます。
+
 - Redrew the green Visor Deluxe with a ribbed shell, a writing strip, pressable keys, a removable stylus and a snap-on cover. The battery door and Springboard protector open to show the contacts. / 緑色の Visor Deluxe を描き直しました。側面に細い溝があり、手書き欄と押せるボタンがあります。ペンと画面カバーは外せます。電池ぶたと拡張スロットのカバーを開けると、端子が見えます。
 
 - The Amiga 500 is drawn again from photographs: the wedge with its keys standing in their wells, the plain band and the grooved deck behind them, the comb along the back, the two lamps, the disk drive's slot on the right side, the sockets on the back, and the door and the slots underneath. / Amiga 500 を写真から描き直しました。くぼみに並ぶキーがある傾いた前側、その後ろの平らな帯と溝のある上面、後ろの端に並ぶ細い筋、二つのランプ、右側面のフロッピーディスクの差し込み口、後ろの端子、底面のふたと通気口を再現しています。

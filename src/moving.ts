@@ -141,6 +141,11 @@ export interface Plug extends Join {
 }
 
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
+  "pilot-1000": {
+    stylus: { at: [35.8,17,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-stylus"], own: true, behind: true, sound: "plug" },
+    battery: { at: [-13,21,-16.5], into: [1,0,0], up: [0,1,0], takes: ["pilot-1000-battery-door"], own: true, behind: true, sound: "plug" },
+    memory: { at: [2.8,72,-16.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-memory-door"], own: true, behind: true, sound: "plug" },
+  },
   "visor-deluxe": {
     stylus: { at: [33.6,16,-12.9], into: [0,-1,0], up: [0,0,1], takes: ["visor-stylus"], own: true, behind: true, sound: "plug" },
     battery: { at: [0,5,-17.8], into: [0,0,1], up: [0,1,0], takes: ["visor-battery-door"], own: true, behind: true, sound: "plug" },
@@ -287,6 +292,11 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   // The travel of the removable panels and the hinge stops are estimates.
+  "pilot-1000": {
+    battery: { hinge: { at: [-13,21,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [-54,0,0], sound: "slide-switch" },
+    memory: { hinge: { at: [2.8,72,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
+  },
+  // The travel of the removable panels and the hinge stops are estimates.
   "visor-deluxe": {
     battery: { hinge: { at: [0,19,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-25], sound: "slide-switch" },
     springboard: { hinge: { at: [0,76,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
@@ -320,6 +330,9 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 };
 
 const PLUGS: Readonly<Record<string, Plug>> = {
+  "pilot-1000-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
+  "pilot-1000-battery-door": { at: [0,0,0], into: [1,0,0], up: [0,1,0] },
+  "pilot-1000-memory-door": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "visor-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "visor-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "visor-springboard-cover": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
@@ -403,6 +416,7 @@ const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter"
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "pilot-1000": { sound: "click-key" },
   "visor-deluxe": { sound: "pad-button" },
   "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
   "apple-usb-mouse": { sound: "mouse-button" },
