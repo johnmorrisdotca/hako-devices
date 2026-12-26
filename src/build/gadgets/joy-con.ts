@@ -4,13 +4,14 @@ import type { DeviceState } from "../../moving.ts";
 import { placesOf, plugOf } from "../../moving.ts";
 import { roundButton } from "../buttons.ts";
 import type { Doored } from "../doors.ts";
-import type { Material, Vec3 } from "../kit.ts";
+import type { Material } from "../kit.ts";
 import { seated } from "../placing.ts";
-import { atDepth, bar, circle, facing, type Gadget, inset, type Piece, place, type Point, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
-import { button, facingOut, letter, roundCross } from "./controllers.ts";
+import { atDepth, bar, circle, facing, type Gadget, inset, type Piece, place, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
+import { button, letter, roundCross } from "./controllers.ts";
 import { corners } from "./handhelds.ts";
 import { fitted } from "./organiser-parts.ts";
 import { seam, slats } from "./parts.ts";
+import { shoulder } from "./switch-shoulders.ts";
 
 type Side = -1 | 1;
 type Frame = ReturnType<typeof place>;
@@ -46,7 +47,8 @@ export function faceKeys(at: Frame, side: Side, mat: Material = black, ink: Mate
     const press = { names: [name], travel: 0.75 };
     const mark = key.clone().multiply(place(0, 0, 1.85));
     return [
-      ...button(name, press.travel, mat, 3.75, 1.8, key, { edge: 0.55, seg: 16 }),
+      ...button(name, press.travel, mat, 3.75, 1.8, key, { edge: 0.55, seg: 16 }).map((part) =>
+        part.is === "solid" ? { ...part, plain: true } : part),
       side < 0
         ? sheet("hole", [[-1.3, -1], [1.3, -1], [0, 1.35]], mark.multiply(place(0, 0, 0, 0, 0, i * 90)), { ...fine, press })
         : letter(ink, name.toUpperCase(), 3.25, 0.44, mark, { ...fine, press }),
@@ -82,8 +84,8 @@ function rail(side: Side): Piece[] {
   const face = (y: number, out = 0) => sideFace(-side * (18.7 + out), y, 0);
   const tag = side < 0 ? "left" : "right";
   return [
-    bar(black, 2.5, 86.4, 8.6, 0.35, place(-side * 17.65, 53, 0), fine, 1),
-    bar(black, 0.65, 85.6, 9.4, 0.15, place(-side * 18.35, 53, 0), fine, 1),
+    bar(black, 2.5, 86.4, 8.6, 0, place(-side * 17.65, 53, 0), { weight: 0.55, plain: true }),
+    bar(black, 0.65, 85.6, 9.4, 0, place(-side * 18.35, 53, 0), fine),
     ...[33, 74.5].flatMap((y, i) => {
       const name = (i === 0) === (side < 0) ? "sr" : "sl";
       const press = { names: [`${tag}-${name}`], travel: 0.4 };
@@ -98,53 +100,31 @@ function rail(side: Side): Piece[] {
     sheet("hole", roundRect(7.6, 15.6, 0.5, 1), face(18), fine),
     ...[14, 18, 22].map((y) => sheet("plastic-char", [[-2, 1.2], [2, 1.2], [0, -1.2]], face(y, 0.1), fine)),
     slats("gold", 10, 0.75, 0.36, 1.4, 0, facing.bottom(-side * 17.7, 9.8, 0).multiply(place(0, 0, 0, 0, 0, 90)), fine),
-    bar("plastic-char", 0.55, 3.6, 2.4, 0.1, place(-side * 19.1, 90, 0), fine, 1),
-  ];
-}
-
-/** A shoulder key following the top corner and a deeper, swept trigger behind it. */
-export function shoulder(side: Side, x: number, y: number, mat: Material = black, broad = false): Piece[] {
-  const edge: Point[] = Array.from({ length: 8 }, (_, i) => {
-    const angle = 0.04 + i * 0.16;
-    return [side * (19 * Math.sin(angle) - 2.5), 19 * Math.cos(angle) - 19];
-  });
-  const lip: Point[] = [...edge, ...edge.slice().reverse().map(([u, v]): Point => [u * 0.73, v - 4.8])];
-  if (side > 0) lip.reverse();
-  const key = side < 0 ? "l" : "r";
-  const at = place(x, y, 0);
-  const bumper = pushed(mat, lip, 6.8, 0.8, place(x, y + 0.5, -1.1), { weight: 0.55, plain: true }, 2);
-  const back = (z: number, by: number) => atDepth(inset(lip, by), z);
-  const trigger = solid(mat, skin([back(-12.45, broad ? 0.35 : 1.2), back(-11.7, broad ? -0.45 : 0.35), back(-7.2, -0.6), back(-4.1, 0.55)], 40), at, {
-    weight: 0.6, only: "mesh",
-  });
-  return [
-    { ...facingOut(bumper, facing.top(x, y, 2.4)), press: { names: [key], travel: 0.55 } },
-    { ...facingOut(trigger, facing.top(x, y, -9)), press: { names: [`z${key}`], travel: 0.65 } },
+    bar("plastic-char", 0.55, 3.6, 2.4, 0, place(-side * 19.1, 90, 0), fine),
   ];
 }
 
 function joyCon(side: Side): Gadget {
   const mat = shell(side);
-  const outline = corners(-16.5, 16.5, 0, 101.5, side < 0 ? [1, 19, 19, 1] : [19, 1, 1, 19], 6);
-  const ring = (z: number, by: number): Vec3[] => atDepth(inset(outline, ([x, y]) => {
-    const shoulder = y > 91 && side * x > -2.5 ? 1.4 : 0;
-    return shoulder + by * (side * x < -11 ? 0.24 : 1);
-  }), z);
-  const back = (x: number, y: number) => facing.back(side * x, y, -6.95);
   const left = side < 0;
-  // The rear shoulder swells out behind the trigger and narrows towards the rail.
-  const wing = corners(-11, 11, 0, 22, [9, 7, 9, 10], 5);
-  const hood = (z: number, by: number) => {
-    const points = inset(wing, by).map(([x, y]): Point => [side * x, y - 0.18 * x]);
-    return atDepth(side < 0 ? points.reverse() : points, z);
+  // Keep the inner rail edge square while rolling the front and back into
+  // the outer grip. Each section has its own corner radii.
+  const ring = (z: number, by: number) => {
+    const inner = 1.25;
+    const top = 19 - Math.max(1.55, by);
+    const bottom = 19 - by;
+    const outline = corners(-16.5 + by, 16.5 - by, by, 101.5 - Math.max(1.55, by),
+      left ? [inner, top, bottom, inner] : [top, inner, inner, bottom], 9)
+      .filter(([x], i) => side * x > 0 || (i % 10) % 3 === 0);
+    return atDepth(outline, z);
   };
+  const back = (x: number, y: number) => facing.back(side * x, y, -6.95);
   return { pieces: [
-    solid(mat, skin([ring(-6.95, 4.5), ring(-6.4, 2), ring(-5, 0.65), ring(-2.4, 0), ring(3.4, 0), ring(5.6, 0.55), ring(6.95, 2.5)], 48), place(), {
-      weight: 1.4, line: skin([ring(-6.95, 2), ring(5.2, 0), ring(6.95, 1.5)]),
+    solid(mat, skin([ring(-6.95, 3.1), ring(-6.4, 1.45), ring(-4.5, 0), ring(3.4, 0), ring(5.6, 0.45), ring(6.95, 2.2)], 48), place(), {
+      weight: 1.4, line: skin([ring(-6.95, 1.5), ring(6.95, 0.8)]),
     }),
-    solid(mat, skin([hood(-11.9, 3.8), hood(-11.3, 2.4), hood(-9.5, 1.1), hood(-6.4, 0)], 50), place(side * 4.6, 78, 0), { weight: 0.6, only: "mesh" }),
     ...controls(side),
-    ...shoulder(side, 0, 101.5),
+    ...shoulder(side, 0, 101.5, mat, black),
     ...rail(side),
     ...button(left ? "left-release" : "right-release", 0.75, black, 2.15, 1.25, back(-12, 92), { seg: 14, edge: 0.45 }).map((p) => ({ ...p, ...fine })),
     ...[[-13, 98], [11, 84], [10.5, 14], [-11, 4]].map(([x, y]) => sheet("hole", circle(1.2, 10), back(x, y), fine)),

@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Rounded the Joy-Con corners, tapered the rear grips and added the inner rails to both line drawings. The shoulder buttons now keep their curves when pressed. / Joy-Con の角を丸め、背面のグリップをなだらかにし、2種類の線画に内側のレールを描きました。肩のボタンは押しても曲線を保ちます。
+
 - Added the 2019 Nintendo Switch Lite in turquoise with a cross pad, fixed controls and separate covers for the game card and microSD card. / 2019年版の Nintendo Switch Lite をターコイズで追加しました。十字ボタンと本体一体型の操作部があり、ゲームカードと microSD カードの差し込み口にはそれぞれふたが付いています。
 
 - Added the 2017 Joy-Con pair, the two individual controllers and the standard grip. The sticks tilt and click, and both controllers slide into the grip or the console. / 2017年版の Joy-Con の左右セット、左右それぞれのコントローラー、標準のグリップを追加しました。スティックは傾けたり押し込んだりできます。左右のコントローラーはグリップや本体のレールに沿って取り付けられます。
