@@ -284,7 +284,7 @@ export const DEVICES: readonly Device[] = [
   whole("nintendo-64-controller", "Nintendo 64 controller", "classics", [160, 152.6, 66.7], []),
   whole("game-boy-advance-agb-001", "Game Boy Advance (AGB-001)", "classics", [144.5, 24.5, 82], ports({ audio: 1 })),
   whole("nintendo-ds-ntr-001", "Nintendo DS (NTR-001)", "classics", [148.7, 84.7, 28.9], ports({ audio: 1 })),
-  whole("nintendo-switch", "Nintendo Switch", "classics", [238, 14, 102], ports({ "usb-c": 1, audio: 1 })),
+  whole("nintendo-switch", "Nintendo Switch", "classics", [239, 13.9, 102], ports({ "usb-c": 1, audio: 1 })),
   whole("playstation-4-original", "PlayStation 4 (original)", "classics", [304.8, 274.3, 53.1], ports({ "usb-a": 2, hdmi: 1, ethernet: 1, power: 1 })),
   whole("playstation-5", "PlayStation 5", "classics", [104, 260, 390], ports({ "usb-c": 1, "usb-a": 3, hdmi: 1, ethernet: 1, power: 1 })),
   whole("apple-tv-4k-1st-generation", "Apple TV 4K", "classics", [98, 98, 35], ports({ hdmi: 1, ethernet: 1, power: 1 })),

@@ -52,18 +52,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
   },
   "airpods-max": { size: [168.6, 83.4, 187.3], body: "alu", corner: 16, marks: [], shape: "headphones" },
   "apple-vision-pro": { size: [190, 120, 110], body: "alu", corner: 26, marks: [], shape: "headset" },
-  "game-boy-advance-agb-001": {
-    size: [144.5, 24.5, 82],
-    body: "plastic-grey",
-    corner: 12,
-    marks: [front("panel", 0, 44, 76, 56), front("lcd", 0, 44, 61, 41), front("key", -55, 48, 18, 6), front("key", -55, 48, 6, 18), front("key", 57, 53, 11, 11, { round: true }), front("key", 46, 41, 11, 11, { round: true }), front("dark", -56, 18, 6, 2, { cols: 2, rows: 1, gap: 8 })],
-  },
-  "nintendo-switch": {
-    size: [238, 14, 102],
-    body: "plastic-black",
-    corner: 6,
-    marks: [front("screen", 0, 51, 150, 90), front("key", -100, 72, 16, 16, { round: true }), front("key", 100, 42, 16, 16, { round: true }), front("key", -100, 38, 7, 7, { round: true, cols: 2, rows: 2, gap: 3 }), front("key", 100, 72, 7, 7, { round: true, cols: 2, rows: 2, gap: 3 })],
-  },
   "playstation-5": {
     size: [104, 260, 390],
     body: "plastic-white",

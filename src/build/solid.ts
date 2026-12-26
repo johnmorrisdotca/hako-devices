@@ -53,13 +53,15 @@ export interface Solid {
 /** How a part goes down when it is pressed: along `dir`; one that leans goes down about `at` towards an arm, one for each of its names, by the whole travel `reach` out along it. In the device's millimetres. */
 export interface Going {
   dir: Vec3;
-  lean?: { at: Vec3; arms: readonly Vec3[]; reach: number; bends?: true };
+  lean?: { at: Vec3; arms: readonly Vec3[]; reach: number; bends?: true; click?: number };
 }
 
 /** What goes down when it is pressed: its name and its travel in millimetres, back along its own +Z. Solids of one name move together. A direction pad has the names of its four arms and tilts towards one. */
 export interface Press {
   names: readonly string[];
   travel: number;
+  /** A stick's fifth name presses its centre straight down by this many millimetres. */
+  click?: number;
   /** A shell that bends down from a line and does not go straight down: a point of that line and the way out from it, on its own face, and how far out the whole travel is reached. What is not out past the line stays. */
   tips?: { at: Point; towards: Point; reach: number };
 }
@@ -391,28 +393,25 @@ export const wire = (mat: Material, points: readonly Vec3[], r: number, more: So
   solid(mat, tube([...points] as Vec3[], r, seg, sides), place(), { line: tube([...points] as Vec3[], r, Math.min(seg, 24), 5), crease: 80, plain: true, ...more });
 
 export const dots = (mat: Material, r: number, rows: Dots["rows"], at: THREE.Matrix4, more: { seg?: number; only?: "mesh" | "drawing" } = {}): Dots => ({ is: "dots", mat, r, rows, at, seg: 10, ...more });
-
 /** Rows of points over a w by h field, `keep` choosing among them. */
 export function grid(cols: number, rows: number, px: number, py: number, { stagger = false, keep = () => true }: { stagger?: boolean; keep?: (x: number, y: number) => boolean } = {}): Point[][] {
   return Array.from({ length: rows }, (_, j) => Array.from({ length: cols }, (_, i) => [(i - (cols - 1) / 2) * px + (stagger && j % 2 ? px / 2 : 0), ((rows - 1) / 2 - j) * py] as Point).filter(([x, y]) => keep(x, y))).filter((row) => row.length > 0);
 }
 
 export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind = "desktop", pixels }: { radius?: number; kind?: ScreenKind; pixels?: readonly [number, number] } = {}): Lit => ({ is: "lit", w, h, radius, kind, pixels, at });
-
 /** The arms of a direction pad, in the order of their names (`arms` in gadgets/controllers.ts): up, down, left, right, across and up its own face. */
 const ARMS: readonly Point[] = [[0, 1], [0, -1], [-1, 0], [1, 0]];
-
 /** The move that takes a part down by `by` for one of its names: straight down, or leaning towards that arm. */
 export function downBy(going: Going, by: number, index: number): THREE.Matrix4 {
   const n = new THREE.Vector3(...going.dir);
-  if (!going.lean) return new THREE.Matrix4().makeTranslation(-n.x * by, -n.y * by, -n.z * by);
+  if (going.lean?.click && index === going.lean.arms.length) by = going.lean.click;
+  if (!going.lean?.arms[index]) return new THREE.Matrix4().makeTranslation(-n.x * by, -n.y * by, -n.z * by);
   const a = new THREE.Vector3(...going.lean.arms[index]);
   const k = by / going.lean.reach;
   const c = a.dot(new THREE.Vector3(...going.lean.at));
   // every point goes down by its share of the way out along the arm
   return new THREE.Matrix4().set(1 - k * n.x * a.x, -k * n.x * a.y, -k * n.x * a.z, k * n.x * c, -k * n.y * a.x, 1 - k * n.y * a.y, -k * n.y * a.z, k * n.y * c, -k * n.z * a.x, -k * n.z * a.y, 1 - k * n.z * a.z, k * n.z * c, 0, 0, 0, 1);
 }
-
 /** A device built to move: a solid made of keys is its keys, each on its own, and what is pressed is down. A pad's marks lean with the pad they lie on, the first solid of their names. In the mesh a key goes down whole, into its
  * well; the drawing has no well to hide its foot in, so there the key is lower by as much and its foot stays where it stands. */
 export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget {
@@ -427,6 +426,7 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
       const box = new THREE.Box3().setFromBufferAttribute((pad.line ?? pad.mesh).getAttribute("position") as THREE.BufferAttribute);
       const going: Going = { dir: frame(0, 0, 1, 0) };
       if (names.length > 1) going.lean = { at: frame(0, 0, 0, 1), arms: ARMS.map(([x, y]) => frame(x, y, 0, 0)), reach: Math.max(box.max.x, box.max.y) };
+      if (going.lean && piece.press.click) going.lean.click = piece.press.click;
       else if (tips) going.lean = { at: frame(tips.at[0], tips.at[1], 0, 1), arms: [frame(tips.towards[0], tips.towards[1], 0, 0)], reach: tips.reach, bends: true };
       const down = names.filter((name) => pressed.includes(name));
       if (tips) {
@@ -448,7 +448,6 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
     }),
   };
 }
-
 /** One machine's mesh from its solids. In a device built to move, what is pressed is one node, `press`, and beside it is written which of its triangles are which key and how each goes down. */
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
   const trail = gadget.pieces.some((piece) => piece.is !== "lit" && piece.trails) ? m.node("trail", [0, 0, 0]) : "body";
@@ -461,7 +460,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
     mat,
     tris: (mesh.index ?? mesh.getAttribute("position")).count / 3,
     dir: short(rest?.going.dir ?? [0, 0, 1]),
-    ...(rest?.going.lean ? { lean: { at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short), reach: rest.going.lean.reach, ...(rest.going.lean.bends ? { bends: true } : {}) } } : {}),
+    ...(rest?.going.lean ? { lean: { at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short), reach: rest.going.lean.reach, ...(rest.going.lean.bends ? { bends: true } : {}), ...(rest.going.lean.click ? { click: rest.going.lean.click } : {}) } } : {}),
     ...(rest?.down.length ? { down: rest.down } : {}),
   }));
   const press = keys.length ? m.node("press", [0, 0, 0], { extras: { press: written } }) : "body";

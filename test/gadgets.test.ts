@@ -17,7 +17,10 @@ import { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS, GADGET_ROWS } from "../src/ga
 const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
 
 /** Listed without what the drawing also shows: a cord, an aerial, a lid or a stand standing open. The number is the side that differs: width, depth or height. */
-const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "amiga-1000-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2], "snes-controller": [2], "super-famicom-controller": [2], "famicom-controller-1": [2], "famicom-controller-2": [2] };
+const LONGER: Readonly<Record<string, readonly number[]>> = { "game-boy-advance-agb-001": [1], "apple-usb-mouse": [1], "amiga-1000-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2], "snes-controller": [2], "super-famicom-controller": [2], "famicom-controller-1": [2], "famicom-controller-2": [2] };
+
+// Nintendo lists the case thickness separately from the depth over the sticks and triggers.
+const OVER_STICKS: Readonly<Record<string, number>> = { "nintendo-switch": 28.4, "nintendo-switch-joy-con-grip": 49.1, "nintendo-switch-lite": 28.4 };
 
 const volume = (g: THREE.BufferGeometry) => {
   const p = g.getAttribute("position");
@@ -38,7 +41,8 @@ test("a mesh made of solids is the size of its row", () => {
     if (!size) continue;
     const built = buildDevice(key);
     size.forEach((of, side) => {
-      if (LONGER[key]?.includes(side)) assert.ok(built.size[side] > of, `${key} side ${side}`);
+      if (side === 1 && OVER_STICKS[key]) assert.equal(built.size[side], OVER_STICKS[key], key);
+      else if (LONGER[key]?.includes(side)) assert.ok(built.size[side] > of, `${key} side ${side}`);
       else assert.ok(Math.abs(built.size[side] - of) <= Math.max(1.6, of * 0.06), `${key} side ${side}: mesh ${built.size[side]}, listed ${of}`);
     });
   }

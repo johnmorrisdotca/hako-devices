@@ -35,6 +35,11 @@ import { FLOPPIES } from "./floppies.ts";
 import { GAME_CARDS } from "./game-cards.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { gameGear } from "./handhelds-wide.ts";
+import { advanceDoor, gameBoyAdvance } from "./game-boy-advance.ts";
+import { leftJoyCon, rightJoyCon } from "./joy-con.ts";
+import { joyGrip, joyPair } from "./joy-con-grip.ts";
+import { nintendoSwitch } from "./switch.ts";
+import { switchLite } from "./switch-lite.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
@@ -68,6 +73,9 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-ds-ntr-001": nintendoDs,
   "nintendo-3ds-ctr-001": nintendo3ds,
   "game-gear": gameGear,
+  "game-boy-advance-agb-001": gameBoyAdvance,
+  "nintendo-switch": nintendoSwitch,
+  "nintendo-switch-lite": switchLite,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,
@@ -118,7 +126,17 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...POCKET_GADGETS,
 };
 
+/** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
+export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  "game-boy-advance-battery-door": advanceDoor,
+  "nintendo-switch-joy-con-left": leftJoyCon,
+  "nintendo-switch-joy-con-right": rightJoyCon,
+  "nintendo-switch-joy-con": joyPair,
+  "nintendo-switch-joy-con-grip": joyGrip,
+};
+
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {
   ...POCKET_OBJECTS,
+  ...DRAFT_GADGETS,
 };

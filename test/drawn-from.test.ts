@@ -3,12 +3,18 @@ import { readFileSync } from "node:fs";
 import { test } from "vitest";
 import { DRAWN_FROM, METHODS, PHOTO_LICENCES, readDrawnFrom, readPhotoLicences } from "../scripts/drawn-from.ts";
 import { currentOf, NEXT, readLedger } from "../scripts/revisions.ts";
-import { DEVICES } from "../src/index.ts";
+import { DRAFT_GADGETS } from "../src/build/gadgets/index.ts";
+import { DEVICES, statusOf } from "../src/index.ts";
 
 const drawn = readDrawnFrom();
 
 test("every record names a drawn device, its method and the pages of its photographs", () => {
   const meshes = new Set(DEVICES.map((device) => device.key));
+  for (const key of Object.keys(DRAFT_GADGETS)) {
+    assert.equal(statusOf(key), "planned", key);
+    assert.ok(drawn[key], key);
+    meshes.add(key);
+  }
   for (const [key, record] of Object.entries(drawn)) {
     assert.ok(meshes.has(key), `${key} is not a drawn device`);
     assert.ok(METHODS.includes(record.method), `${key}: ${record.method}`);

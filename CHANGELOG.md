@@ -6,6 +6,20 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Fixed the Switch Lite so its two card covers open independently. The white triggers now have continuous faces and the shoulder buttons follow the corners when pressed. / Switch Lite の2つのカードのふたを別々に開けられるようにしました。白いトリガーの表面を滑らかにし、肩のボタンは押しても本体の角に沿うようにしました。
+
+- Opened the microSD slot under the original Switch stand. A card slides in with its label facing out. Both bare rails now show five screws and two catches each. / 初代 Switch のスタンドの下に microSD カードの差し込み口を設けました。カードはラベルを外側に向けて差し込みます。コントローラーを外すと、左右のレールにそれぞれ5本のねじと2つの留め具が見えます。
+
+- Rounded the Joy-Con corners, tapered the rear grips and added the inner rails to both line drawings. The shoulder buttons now keep their curves when pressed. / Joy-Con の角を丸め、背面のグリップをなだらかにし、2種類の線画に内側のレールを描きました。肩のボタンは押しても曲線を保ちます。
+
+- Added the 2019 Nintendo Switch Lite in turquoise with a cross pad, fixed controls and separate covers for the game card and microSD card. / 2019年版の Nintendo Switch Lite をターコイズで追加しました。十字ボタンと本体一体型の操作部があり、ゲームカードと microSD カードの差し込み口にはそれぞれふたが付いています。
+
+- Added the 2017 Joy-Con pair, the two individual controllers and the standard grip. The sticks tilt and click, and both controllers slide into the grip or the console. / 2017年版の Joy-Con の左右セット、左右それぞれのコントローラー、標準のグリップを追加しました。スティックは傾けたり押し込んだりできます。左右のコントローラーはグリップや本体のレールに沿って取り付けられます。
+
+- Redrew the original Game Boy Advance with curved grips, a recessed landscape screen, pressable controls and a removable battery door. A cartridge fits the rear guides with its label facing out. / 初代ゲームボーイアドバンスを描き直しました。丸みのあるグリップ、奥まった横長の画面、押せるボタンと取り外せる電池ぶたを描きました。カートリッジはラベルを外側に向けて背面の溝に差し込みます。
+
+- Redrew the 2017 Nintendo Switch with a wide LCD bezel, removable neon blue and red Joy-Con controllers and a narrow rear stand. Open the card flap to see the slot or insert a game card. The sticks tilt and click. / 2017年版の Nintendo Switch を描き直しました。液晶画面の太い縁、取り外せるネオンブルーとネオンレッドの Joy-Con、背面の細いスタンドを再現しました。カードのふたを開けると差し込み口が見え、ゲームカードを入れられます。スティックは傾けたり押し込んだりできます。
+
 ### Added
 
 - Also drawn for the first time, from photographs: the Commodore 64 Ultimate, the Commodore 64C, the Commodore 64C Ultimate, the Commodore VIC-20, the Commodore 128, the Commodore SX-64 with its keyboard, which is also an object of its own, the Amiga 1200, the Amiga 600, the Amiga CD32, THEA1200, THEC64. / 写真をもとに新しく描いた機器：Commodore 64 Ultimate、Commodore 64C、Commodore 64C Ultimate、Commodore VIC-20、Commodore 128、Commodore SX-64（キーボードは単体でも表示できます）、Amiga 1200、Amiga 600、Amiga CD32、THEA1200、THEC64。
