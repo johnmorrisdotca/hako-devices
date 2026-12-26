@@ -20,7 +20,11 @@ const card = (x: number, y: number): Place => ({
 });
 
 export const NINTENDO_PLACES: Record<string, Record<string, Place>> = {
-  [tablet]: { ...rails(86.5, 96), card: card(64.5, 100.6) },
+  [tablet]: {
+    ...rails(86.5, 96),
+    card: card(64.5, 100.6),
+    "microsd-card": { at: [64, 5.4, -3.55], into: [0, 1, 0], up: [0, 0, -1], takes: ["microsd-card"], depth: 11, behind: true, under: "stand", sound: "cartridge" },
+  },
   [grip]: rails(20.5, 96),
   [lite]: {
     card: card(55, 89.8),

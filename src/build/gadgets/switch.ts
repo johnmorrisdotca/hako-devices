@@ -6,6 +6,7 @@ import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { atDepth, bar, circle, dots, facing, grid, inset, type Piece, place, pushed, roundRect, sheet, skin, solid, stud } from "../solid.ts";
 import { layer } from "./flat-shell.ts";
+import { roundCross } from "./controllers.ts";
 import { corners } from "./handhelds.ts";
 import { attachControls } from "./joy-con.ts";
 import { slats } from "./parts.ts";
@@ -77,13 +78,20 @@ export function reader(model: Doored, key: string, mat: Material, state?: Device
 export function channels(x: number, h: number): Piece[] {
   return [-1, 1].flatMap((s) => {
     const side = s > 0 ? facing.right : facing.left;
-    const face = (y: number) => side(s * (x - 2.8), y, 0);
+    const face = (y: number) => side(s * (x - 2.5), y, 0);
     return [
-      bar(trim, 0.8, h - 9, 9.6, 0.25, place(s * (x - 3.1), h / 2 + 1, 0), fine, 1),
-      ...[-1, 1].map((z) => bar("matte-black", 3.6, h - 9, 1.15, 0.2, place(s * (x - 1.8), h / 2 + 1, z * 5.2), fine, 1)),
-      bar(trim, 3.6, 8.8, 9.3, 0.35, place(s * (x - 1.8), 5.1, 0), fine, 1),
-      ...[15, 36, 51, 64, 92].map((y) => sheet("steel", circle(1.45, 10), face(y), fine)),
-      ...[23, 72].map((y) => sheet("hole", roundRect(3.7, 6.8, 0.3, 1), face(y), fine)),
+      bar(trim, 0.8, h - 9, 9.6, 0, place(s * (x - 2.9), h / 2 + 1, 0), fine),
+      ...[-1, 1].map((z) => bar(trim, 3.6, h - 9, 1.15, 0, place(s * (x - 1.8), h / 2 + 1, z * 5.35), fine)),
+      bar(trim, 3.6, 8.8, 9.3, 0, place(s * (x - 1.8), 5.1, 0), fine),
+      ...[15, 35, 49, 62, 92].flatMap((y) => [
+        sheet("hole", circle(1.95, 10), face(y), fine),
+        sheet("plastic-mid-grey", circle(1.5, 10), face(y), { ...fine, lift: 0.12 }),
+        ...[0, 90].map((angle) => sheet("hole", roundRect(1.7, 0.44, 0), face(y).multiply(place(0, 0, 0, 0, 0, angle)), { ...fine, lift: 0.18 })),
+      ]),
+      ...[23, 70].flatMap((y) => [
+        sheet("hole", roundRect(3.9, 7.2, 0.3, 1), face(y), fine),
+        sheet("plastic-grey", roundRect(2.2, 3.6, 0.2, 1), face(y - 1.35), { ...fine, lift: 0.12 }),
+      ]),
       slats("gold", 10, 0.75, 0.35, 1.35, 0, facing.top(s * (x - 1.6), 9.55, 0).multiply(place(0, 0, 0, 0, 0, 90)), fine),
     ];
   });
@@ -94,14 +102,16 @@ function shell(): Piece[] {
   const outline = corners(-83.6, 83.6, 0, 101.5, [2.4, 2.4, 2.4, 2.4], 4);
   const cut = [...outline.slice(0, 5), [x + 11.2, 101.5], [x + 11.2, y - 31.5], [x - 11.2, y - 31.5], [x - 11.2, 101.5], ...outline.slice(5)] as const;
   const front = (z: number, by: number) => atDepth(inset(outline, by), z);
-  const rear = corners(-83.6, 83.6, 0, 101.5, [2.4, 2.4, 2.4, 2.4], 4);
+  const [sd] = placesOf(tablet)["microsd-card"].at;
+  const socket = [...outline.slice(0, 15), [sd - 6.1, 0], [sd - 6.1, 17.1], [sd + 6.1, 17.1], [sd + 6.1, 0], ...outline.slice(15)] as const;
   const well = corners(53.7, 74.3, 0.6, 51.5, [2.2, 2.2, 0.2, 0.2], 3);
   return [
     solid(body, skin([front(2.05, 0), front(3.8, 0), front(5.5, 0.55), front(6.5, 2.2)], 42), place(), {
       weight: 1.5, line: skin([front(2, 0), front(6.5, 1.2)]),
     }),
     solid(body, layer(cut, -2.1, 2.05), place(), { weight: 0.6, only: "mesh" }),
-    solid(body, layer(rear, -6.5, -2.1, [well], [0.45, 0]), place(), { weight: 0.65, plain: true, line: skin([front(-6.5, 0.45), front(2, 0)]) }),
+    solid(body, layer(socket, -4.5, -2.1), place(), fine),
+    solid(body, layer(outline, -6.5, -4.5, [well], [0.45, 0]), place(), { weight: 0.65, plain: true, line: skin([front(-6.5, 0.45), front(2, 0)]) }),
     bar(trim, 22.5, 31.5, 0.6, 0, place(x, y - 15.75, -2.4), fine),
     ...channels(86.5, 101.5),
     ...display(162, 96.5, 50.75, 6.5, 137.25),
@@ -131,16 +141,25 @@ function shell(): Piece[] {
 export function nintendoSwitch(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: shell() };
   const back = (y: number, z: number) => facing.back(64, y, z);
+  const [x, y, z] = placesOf(tablet)["microsd-card"].at;
+  const slot = facing.bottom(x, 9.4, z);
   const foot = [
     pushed("case-dusk", roundRect(19.9, 50.5, 1.85, 4), 1.55, 0.48, back(25.85, -5.05), { weight: 0.7 }, 2),
-    bar(trim, 18.6, 2.4, 2.4, 0.55, place(64, 1.45, -5.3), fine, 1),
+    bar(trim, 18.6, 2.4, 2.1, 0.55, place(64, 1.45, -5.45), fine, 1),
   ];
   model.pieces = [...model.pieces,
-    sheet("hole", roundRect(20, 50, 1.7, 3), back(26, -2.1), fine),
-    bar(trim, 17, 3.7, 2.3, 0.35, place(64, 49, -3.5), fine, 1),
-    bar("plastic-grey", 14.8, 7, 2.2, 0.4, place(64, 6, -3.4), fine, 1),
-    sheet("hole", roundRect(12, 1.6, 0.35, 2), facing.top(64, 9.55, -3.4), { weight: 0.45 }),
-    slats("gold", 8, 1.2, 0.6, 0.6, 0, facing.top(64, 9.55, -3.4), { ...fine, lift: 0.1 }),
+    // Leave the lower edge open for the card's thumb lip. The mouth is
+    // above the exposed part of the label, with its contacts facing down.
+    sheet("hole", [[-10, 51], [-10, 0.6], [-6.1, 0.6], [-6.1, 17.1], [6.1, 17.1], [6.1, 0.6], [10, 0.6], [10, 51]], back(0, -4.5), fine),
+    bar(trim, 17, 3.7, 2.3, 0, place(64, 49, -3.5), fine),
+    sheet("hole", roundRect(12.1, 8.8, 0.3, 2), back(5, -2.1), fine),
+    bar(trim, 12.3, 7.8, 0.5, 0, place(x, 13.3, -4.5), fine),
+    bar(trim, 12.3, 0.8, 2.5, 0, place(x, 16.8, z), fine),
+    sheet("plastic-mid-grey", roundRect(12, 2.4, 0.6, 2), slot, { ...fine, holes: [roundRect(11.5, 1.45, 0.4, 1)] }),
+    sheet("hole", roundRect(11.4, 1.4, 0.35, 2), facing.bottom(x, 16.35, z), fine),
+    sheet("plastic-grey", circle(1.5, 12), back(4.7, -2.1), { ...fine, lift: 0.12 }),
+    sheet("hole", roundCross(1.4, 0.38, 0), back(4.7, -2.1), { ...fine, lift: 0.18 }),
+    slats("gold", 8, 1.15, 0.5, 0.45, 0, facing.bottom(x, y + 10.8, z + 0.9), fine),
   ];
   if (opens(state, "stand")) model.doors = [doorOf(tablet, "stand", state, { pieces: foot })];
   else model.pieces = [...model.pieces, ...foot];
