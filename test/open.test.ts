@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { buildDevice } from "../src/build/index.ts";
+import { turnedOpen } from "../src/build/doors.ts";
+import { Vector3 } from "three";
 import { extent } from "../src/build/kit.ts";
 import { stateFrom } from "../src/element/attributes.ts";
 import { frameFor } from "../src/framing.ts";
@@ -18,6 +20,23 @@ test("how far a part is open: one number for all, or a number by name, kept betw
   assert.equal(openOf({ open: { lid: 1 } }, "tray"), 0);
   assert.equal(openOf({ open: 7 }, "lid"), 1);
   assert.equal(openOf({ open: Number.NaN }, "lid"), 0);
+});
+
+test("the launch PS5 plates lift at the rear before sliding down, even with the stand and disc fitted", () => {
+  const key = "playstation-5";
+  for (const [name, sign] of [["left", -1], ["right", 1]] as const) {
+    const plate = openingsOf(key)[name];
+    const corner = new Vector3(sign * 30, 365, -128);
+    const at = (open: number) => corner.clone().applyMatrix4(turnedOpen(plate, open));
+    const lifted = at(0.25);
+    assert.ok(sign * (lifted.x - corner.x) > 10);
+    assert.ok(Math.abs(lifted.y - corner.y) < 1);
+    assert.ok(at(0.5).y < lifted.y && at(1).y < at(0.5).y);
+  }
+  const withBoth = { stand: "playstation-5-stand", disc: "blu-ray-disc" };
+  const built = buildDevice(key, { live: true, with: withBoth });
+  assert.ok(built.glb().bytes.length < 300 * 1024);
+  assert.ok(built.svg().length < 14 * 1024 && built.svg("thick").length < 14 * 1024);
 });
 
 test("every part that opens turns about an axis one long, and an angle nobody states is marked as an estimate", () => {

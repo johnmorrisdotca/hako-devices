@@ -92,6 +92,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["channel-f-videocart", "Channel F Videocart", "classics", [103, 20.4, 144], {}],
   ["commodore-64-cartridge", "Commodore 64 cartridge", "classics", [68.5, 20.1, 88.9], {}],
   ["playstation-vita-game-card", "PlayStation Vita game card", "classics", [22, 2, 30], {}],
+  ["playstation-5-stand", "PlayStation 5 vertical stand", "classics", [155, 168, 28], {}],
   ["compact-cassette", "Compact Cassette", "classics", [100.4, 12, 63.8], {}],
   ["vhs-cassette", "VHS cassette", "classics", [187, 25, 103], {}],
   ["betamax-cassette", "Betamax cassette", "classics", [156, 25, 96], {}],

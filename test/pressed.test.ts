@@ -15,6 +15,7 @@ interface Key {
   mat: string;
   tris: number;
   dir: number[];
+  pivot?: { at: number[]; axis: number[]; angle: number };
   lean?: { at: number[]; arms: number[][]; reach: number; bends?: true };
   down?: string[];
 }
@@ -45,6 +46,24 @@ function fileOf(bytes: Uint8Array) {
 }
 
 const middle = (points: number[][]) => [0, 1, 2].map((c) => points.reduce((sum, p) => sum + p[c], 0) / points.length);
+
+test("the PS3 touch controls stay flush and the mains rocker turns about its centre", () => {
+  const key = "playstation-3-original";
+  const rest = fileOf(buildDevice(key, { live: true }).glb().bytes);
+  const pressed = fileOf(buildDevice(key, { pressed: ["power", "eject", "mains"] }).glb().bytes);
+  for (const name of ["power", "eject"]) {
+    const i = rest.keys.findIndex((part) => part.names.includes(name));
+    assert.equal(rest.keys[i].travel, 0);
+    assert.deepEqual(pressed.corners[i], rest.corners[i]);
+  }
+  const i = rest.keys.findIndex((part) => part.names.includes("mains"));
+  const pivot = rest.keys[i].pivot;
+  assert.ok(pivot);
+  assert.deepEqual(pivot.axis, [0, 1, 0]);
+  const shifts = rest.corners[i].map((point, j) => pressed.corners[i][j][2] - point[2]);
+  assert.ok(Math.min(...shifts) < -2.5 && Math.max(...shifts) > 2.5);
+  assert.ok(Math.abs(middle(pressed.corners[i])[2] - pivot.at[2]) < 0.01);
+});
 
 test("the pressed attribute: names with commas between them, and present, even empty, the device is built to move", () => {
   assert.deepEqual(stateFrom(node({ pressed: "shift, a" })), { pressed: ["shift", "a"], live: true });

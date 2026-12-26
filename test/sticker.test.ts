@@ -4,6 +4,7 @@ import { test } from "vitest";
 import { attributesFromOptions, optionsFromAttributes } from "../src/attrs.ts";
 import { GADGETS } from "../src/build/gadgets/index.ts";
 import { buildDevice } from "../src/build/index.ts";
+import { guestsOf } from "../src/build/placing.ts";
 import type { Piece } from "../src/build/solid.ts";
 import { stateFrom } from "../src/element/attributes.ts";
 import { deviceByKey } from "../src/index.ts";
@@ -60,9 +61,18 @@ test("a cartridge in its console keeps its label", () => {
 const WHOLE: readonly string[] = ["usb-c-hub", "usb-card-reader", "nintendo-ds-ntr-001", "nintendo-3ds-ctr-001", "nintendo-gamecube", "nintendo-switch", "nintendo-switch-lite"];
 
 test("a label in its console lies in front of its cartridge's face, and nothing of it is under the edge of the slot", () => {
-  const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) => place.takes.filter((key) => hasSticker(key) && GADGETS[key]({ sunk: place.depth }).sticker).map((key) => ({ host, name, place, key }))));
+  const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) =>
+    place.takes.filter(hasSticker).flatMap((key) => {
+      const state = { with: { [name]: key }, open: 1 };
+      const [{ lay }] = guestsOf(host, state);
+      if (GADGETS[key](lay).sticker) return [{ host, name, place, key, lay }];
+      // A fully seated cartridge or an enclosed disc can leave its label out.
+      assert.ok(!nodesOf(host, state).includes("sticker"), `${key} in ${host}`);
+      return [];
+    }),
+  ));
   assert.ok(places.length >= 12);
-  for (const { host, name, place, key } of places) {
+  for (const { host, name, place, key, lay } of places) {
     const [at, into, out] = [place.at, place.into, place.up].map((v) => new THREE.Vector3(...v));
     const say = `${key} in ${host}`;
     // no part that opens stands before the label, so everything is open
@@ -111,6 +121,6 @@ test("a label in its console lies in front of its cartridge's face, and nothing 
       return Array.from({ length: p.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(p, i).dot(inwards));
     });
     const foot = reach(GADGETS[key]().pieces).reduce((most, each) => Math.max(most, each));
-    for (const each of reach(GADGETS[key]({ sunk: depth }).sticker?.art ?? [])) assert.ok(foot - each > depth - 0.01, `${say}: the drawing shows the label under the slot's edge`);
+    for (const each of reach(GADGETS[key](lay).sticker?.art ?? [])) assert.ok(foot - each > depth - 0.01, `${say}: the drawing shows the label under the slot's edge`);
   }
 });

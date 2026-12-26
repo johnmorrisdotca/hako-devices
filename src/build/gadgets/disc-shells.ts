@@ -2,6 +2,7 @@
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, type Making, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
+import type { Lay } from "../placing.ts";
 import { circle, type Gadget, inset, type Piece, type Point, place, roundRect, sheet, solid } from "../solid.ts";
 import { ringed } from "./discs.ts";
 import { flatCase, laid, layer, mirrored, onSide, plate, SKIN } from "./flat-shell.ts";
@@ -85,9 +86,12 @@ export function miniDisc(state?: DeviceState): Doored {
 }
 
 /** The film and game disc of 2004 in its clear shell with a white rim, round above and nearly square below. Measured on photographs of both sides. */
-export function filmDisc(): Gadget {
+export function filmDisc(lay?: Lay): Gadget {
   const T = 4.2;
   const h = T / 2;
+  const cover = h - SKIN;
+  // In the PSP, show the label on the clear face, within the rim of the shell.
+  const labelZ = lay ? cover + 0.05 : 0.5;
   const cy = 33.6;
   const arc = (cx: number, y: number, r: number, from: number, to: number, count: number): Point[] => times(count + 1, (k): Point => [cx + r * Math.cos(((from + ((to - from) * k) / count) * Math.PI) / 180), y + r * Math.sin(((from + ((to - from) * k) / count) * Math.PI) / 180)]);
   const right: Point[] = [...times(9, (k): Point => [(28 * k) / 8, 6.2 * ((28 * k) / 8 / 28) ** 2]).slice(1), [30.6, 7.6], [31.9, 9.8], [32, 13], ...arc(0, cy, 31.6, 0, 90, 22)];
@@ -108,16 +112,21 @@ export function filmDisc(): Gadget {
       sheet("disc-band", round(0, 0, 12.4, 48), behind(0.4), { only: "mesh", weight: 0, lift: 0.09 }),
       sheet("hub-metal", round(0, 0, 8.4, 40), behind(0.4), { only: "mesh", weight: 0, lift: 0.13 }),
       sheet("hole", round(0, 0, 1, 16), behind(0.4), { only: "mesh", weight: 0, lift: 0.17 }),
-      sheet("clear", round(0, 0, lens, 60), place(0, cy, h - 0.35), { only: "mesh", weight: 0, lift: 0 }),
-      sheet("clear", round(0, 0, lens, 60), behind(h - 0.35), { only: "mesh", weight: 0, lift: 0, holes: [window, round(0, 0, 7.4)] }),
+      sheet("clear", round(0, 0, lens, 60), place(0, cy, cover), { only: "mesh", weight: 0, lift: 0 }),
+      sheet("clear", round(0, 0, lens, 60), behind(cover), { only: "mesh", weight: 0, lift: 0, holes: [window, round(0, 0, 7.4)] }),
       seam([...window, window[0]], 0.4, behind(h - 0.33), { mat: "disc-silver", weight: 0, only: "mesh" }),
     ],
-    sticker: fireworks(28, (all) => ringed(all, 13.6, 28).map((piece) => ({ ...piece, mesh: piece.mesh.clone().scale(1, 1, 0.5).translate(0, 0, 0.5), line: (piece.line ?? piece.mesh).clone().translate(0, 0, h + 0.05), at }))),
+    sticker: fireworks(28, (all) => ringed(all, 13.6, 28).map((piece) => ({
+      ...piece,
+      mesh: piece.mesh.clone().scale(1, 1, 0.5).translate(0, 0, labelZ),
+      line: (piece.line ?? piece.mesh).clone().translate(0, 0, h + 0.05),
+      at,
+    }))),
     prints: [{ id: "sticker", at: [0, cy + 21, 0.9], turn: [0, 0, 0], w: 24, h: 9 }],
   };
 }
 
 export const DISC_SHELLS: Readonly<Record<string, Making>> = {
   minidisc: (_lay, state) => miniDisc(state),
-  umd: () => filmDisc(),
+  umd: filmDisc,
 };

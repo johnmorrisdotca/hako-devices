@@ -3,6 +3,7 @@ import { deviceByKey } from "./catalogue.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import { NINTENDO_OPENINGS, NINTENDO_PLACES, NINTENDO_PLUGS, NINTENDO_PRESSINGS } from "./nintendo-movement.ts";
+import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS, PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
@@ -117,7 +118,9 @@ export interface Place extends Join {
   behind?: boolean;
   /** The cord of what is in the place runs under or behind the device: the drawing paints that cord first, and the device over it. */
   tucked?: boolean;
-  /** The part that covers the place while it is shut: what is in the place is then out of sight. */
+  /** A slot loader encloses its contents even with the other covers open. */
+  enclosed?: boolean;
+  /** The part that covers the place while it is shut. */
   under?: string;
   /** That part has a window: what is in the place shows through it while it is shut. */
   window?: boolean;
@@ -131,11 +134,12 @@ export interface Opening {
   hinge: { at: Triple; axis: Triple };
   angle: number;
   angleFrom: string | null;
-  /** A part that slides along a rail and does not turn: how far it has gone when it is fully open, in the device's millimetres. Its hinge is then only a point on it, and its angle 0. */
+  /** Travel in millimetres. With a nonzero angle the part first tips free of its catch, then slides. */
   slide?: Triple;
   sound?: SoundKind;
 }
 
+export const openingTravel = (open: number, combined: boolean) => combined ? [Math.min(1, 4 * open), Math.max(0, (4 * open - 1) / 3)] : [open, open];
 /** The point of an object that goes into a place. `wired` says the point is on its plug, in the plug's own millimetres (the plug's shoulder at 0, its nose towards +z), and that the object itself stays outside on its wire. */
 export interface Plug extends Join {
   wired?: boolean;
@@ -143,6 +147,7 @@ export interface Plug extends Join {
 
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
+  ...PLAYSTATION_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
@@ -308,29 +313,27 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 };
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS,
+  ...PLAYSTATION_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
     battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
     card: { hinge: { at: [-94, 54, -17], axis: [0, -1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
   },
-  // The travel of the removable panels and the hinge stops are estimates.
+  // The travel of the removable panels and the hinge stops on these four handhelds are estimates.
   "messagepad-original-model": {
     battery: { hinge: { at: [-14.5,0,-17], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-75,0], sound: "slide-switch" },
     ports: { hinge: { at: [46.5,5,-8.5], axis: [0,0,1] }, angle: -103, angleFrom: null, sound: "lid" },
   },
-  // The travel of the removable panels and the hinge stops are estimates.
   "palm-iii": {
     battery: { hinge: { at: [0,28,-14.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-26], sound: "slide-switch" },
     cover: { hinge: { at: [0,113,-6], axis: [-1,0,0] }, angle: 197, angleFrom: null, sound: "lid" },
     port: { hinge: { at: [0,4,-14], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,7.7,0], sound: "slide-switch" },
     contrast: { hinge: { at: [-33,56,-11.1], axis: [0,0,1] }, angle: 105, angleFrom: null, sound: "wheel" },
   },
-  // The travel of the removable panels and the hinge stops are estimates.
   "pilot-1000": {
     battery: { hinge: { at: [-13,21,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [-54,0,0], sound: "slide-switch" },
     memory: { hinge: { at: [0.4,72,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
   },
-  // The travel of the removable panels and the hinge stops are estimates.
   "visor-deluxe": {
     battery: { hinge: { at: [0,19,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-25], sound: "slide-switch" },
     springboard: { hinge: { at: [0,76,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
@@ -364,6 +367,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
   ...NINTENDO_PLUGS,
+  ...PLAYSTATION_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "messagepad-battery-pack": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
@@ -438,7 +442,6 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
 /** The point of an object that goes into a place, or undefined for a thing that goes into nothing. */
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];
 
-/** What a device's keys and buttons are like when they are pressed. Each one's name and travel are beside its shape (build/solid.ts, `press`). */
 export interface Pressing {
   sound: SoundKind;
   /** A keyboard, which the reader's own keys press too: the names of its keys that are not the plain ones, by `KeyboardEvent.code`. A letter is its letter, a digit its digit, and any other key its code in small letters with hyphens ("caps-lock"). */
@@ -453,9 +456,9 @@ const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
 const CALCULATOR_KEYS = { ...ON_A_CALCULATOR, Equal: "equal", Enter: "equal", NumpadEnter: "equal" };
 const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
-
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...NINTENDO_PRESSINGS,
+  ...PLAYSTATION_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },
@@ -491,9 +494,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
 
 /** How a device's keys and buttons are pressed, where that is written down. */
 export const pressingOf = (key: string): Pressing | undefined => PRESSINGS[key];
-
 /** The parts of a device that open, by name: none for most. */
 export const openingsOf = (key: string): Readonly<Record<string, Opening>> => OPENINGS[key] ?? {};
-
 /** The keys of every catalogue device that has places. */
 export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES)])].filter((key) => deviceByKey(key));
