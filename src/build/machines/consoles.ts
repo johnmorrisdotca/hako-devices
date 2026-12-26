@@ -1,5 +1,5 @@
 // Game consoles and handheld game machines, from the Game Boy family and the Famicom to the Xbox.
-import { back, front, top, type MachineSpec } from "./spec.ts";
+import { back, front, type MachineSpec } from "./spec.ts";
 
 export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
   // The Lynx page gives 273 by 108 by 38 mm and names no axes. The mesh uses 273 mm across, 38 mm thick and 108 mm tall: the photograph is a wide flat handheld, and 38 is the only figure thin enough. The screen figures are used the same way. Places are not measured.
@@ -16,26 +16,6 @@ export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
       front("dark", 92, 22, 28, 16),
       back("dark", 0, 62, 150, 48),
       back("slot", -20, 12, 6, 6, { cols: 4, rows: 1, gap: 14 }),
-    ],
-  },
-  // A fan page names 9.5 in wide, 10 in long and 2.25 in tall, and a 4.25 in dome. Its centimetre line does not match that height, so the mesh uses the inches: 241.3 by 254 by 57.2 mm. The power button is red on the machine and is drawn as a dark key. Places are not measured.
-  "atari-jaguar": {
-    size: [241.3, 254, 57.2],
-    body: "plastic-char",
-    corner: 10,
-    marks: [
-      top("dark", 0, 8, 108, 108, { round: true }),
-      top("slot", 0, -90, 130, 22),
-      top("key", 0, 95, 18, 12, { round: true }),
-      top("dark", -95, -108, 28, 14),
-      top("dark", 95, -108, 28, 14),
-      front("slot", -36, 18, 20, 10),
-      front("slot", 36, 18, 20, 10),
-      back("slot", -95, 20, 8, 8, { round: true }),
-      back("dark", 0, 36, 140, 6),
-      back("slot", -10, 18, 64, 14),
-      back("slot", 78, 18, 12, 10),
-      back("slot", 100, 18, 8, 8, { round: true }),
     ],
   },
   // Wikipedia names width 325 mm, height 98 mm and depth 274 mm for the original. The curved shell is a box here. The disc slot, the front band and a row of rear ports follow the photographs. Places are not measured.

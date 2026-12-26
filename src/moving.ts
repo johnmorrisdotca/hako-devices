@@ -227,6 +227,9 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "vinyl-single-7-inch": {
     adapter: { at: [0, 87.3, 0], into: [0, 0, -1], up: [0, 1, 0], takes: ["record-adapter-45-rpm"], sound: "plug" },
   },
+  "atari-jaguar": {
+    cartridge: { at: [0, 51, -80], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-jaguar-cartridge"], depth: 22, sound: "cartridge" },
+  },
   "atari-7800": {
     cartridge: { at: [0, 70.3, -42.3], into: [0, -0.9699, -0.2436], up: [0, -0.2436, 0.9699], takes: ["atari-2600-cartridge", "atari-7800-cartridge"], depth: 19, sound: "cartridge" },
   },
@@ -328,6 +331,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   // it stands on its end, its open end up, and goes in the other way up with its back to the front
   "atari-2600-cartridge": { at: [0, 55, 0], into: [0, 1, 0], up: [0, 0, -1] },
   "atari-7800-cartridge": { at: [0, 55, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "atari-jaguar-cartridge": { at: [0, 22, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "atari-5200-cartridge": { at: [0, 44, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "commodore-64-cartridge": { at: [0, 20, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-advance-cartridge": { at: [0, 28.4, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -409,6 +413,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
   "ti-83": { sound: "click-key", typed: GRAPHING_KEYS },
   "ti-84-plus": { sound: "click-key", typed: GRAPHING_KEYS },
+  "atari-jaguar": { sound: "click-key" },
   "atari-2600-four-switch": { sound: "slide-switch" },
   "sony-tps-l2": { sound: "click-key" },
   "sony-wm-2": { sound: "click-key" },

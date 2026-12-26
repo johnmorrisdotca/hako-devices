@@ -269,7 +269,7 @@ export const DEVICES: readonly Device[] = [
   whole("atari-7800", "Atari 7800", "classics", [298, 211, 84], []),
   whole("amiga-cd32", "Amiga CD32", "classics", [311, 212, 81], []),
   whole("atari-lynx", "Atari Lynx", "classics", [273, 38, 108], []),
-  whole("atari-jaguar", "Atari Jaguar", "classics", [241.3, 254, 57.2], []),
+  whole("atari-jaguar", "Atari Jaguar", "classics", [241.3, 254, 63.5], []),
   whole("intellivision", "Intellivision", "classics", [406, 229, 76], []),
   whole("pc-engine", "PC Engine", "classics", [140, 135, 40.4], []),
   whole("turbografx-16", "TurboGrafx-16", "classics", [305, 178, 45], []),

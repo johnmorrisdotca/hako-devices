@@ -50,6 +50,8 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The Atari Jaguar has a curved shell, a red power button, two front controller sockets and a recessed cartridge slot. The rear channel switch moves. / Atari Jaguar に、曲面の本体、赤い電源ボタン、前面のコントローラー端子2つと、くぼんだカートリッジ差し込み口を描きました。背面のチャンネル切り替えスイッチも動きます。
+
 - The Atari 2600 (four-switch) has a woodgrain front, a sloping ribbed deck, four moving levers and three rear sliders. Its cartridge sits in a recessed slot with the end label facing the player. / Atari 2600（4スイッチ型）に、木目の前面、傾斜した上面の溝、動くレバー4本と背面のスライドスイッチ3つを描きました。カートリッジを差すと、端のラベルが手前から見えます。
 
 - The Amiga 500 is drawn again from photographs: the wedge with its keys standing in their wells, the plain band and the grooved deck behind them, the comb along the back, the two lamps, the disk drive's slot on the right side, the sockets on the back, and the door and the slots underneath. / Amiga 500 を写真から描き直しました。くぼみに並ぶキーがある傾いた前側、その後ろの平らな帯と溝のある上面、後ろの端に並ぶ細い筋、二つのランプ、右側面のフロッピーディスクの差し込み口、後ろの端子、底面のふたと通気口を再現しています。
