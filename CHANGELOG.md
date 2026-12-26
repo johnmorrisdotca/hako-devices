@@ -50,6 +50,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The original 60 GB PlayStation 3 has a glossy arched top, silver drive trim, four front USB ports and a stepped base. The card-reader flap opens, the hard drive cover slides out and the disc slot takes a Blu-ray disc. / 初代 PlayStation 3 の60 GBモデルに、光沢のある曲面の上部、ドライブの銀色の縁、前面の4つのUSB端子と段のある台を描きました。カードリーダーのふたは開き、ハードディスクのカバーは横にスライドします。ディスクの差し込み口にはブルーレイディスクが入ります。
 - The launch PlayStation 5 has swept side panels, a raised disc drive, intake fins and rear ports. The power and eject buttons move. A Blu-ray disc fits fully inside the drive, and the vertical base fits underneath. / 初代 PlayStation 5 に、反りのある左右のパネル、ふくらんだディスクドライブ、吸気口のフィンと背面の端子を描きました。電源ボタンと取り出しボタンが動きます。ブルーレイディスクはドライブにすっぽり収まり、縦置き用の台座を底に取り付けられます。
 - The first-generation iPod nano drawings now give the white face a stronger outline and the steel back a finer one. Both styles show the playback symbols and the selected list entry. / 初代 iPod nano の線画では、白い前面の輪郭を太くし、ステンレス製の背面の輪郭を細くしました。どちらの線画にも、再生操作の記号とリストで選んだ項目を表示します。
 - The original Atari Lynx has rounded grips, a raised screen, a moving direction pad and two pairs of action buttons. The card door swings open and the battery cover slides aside. / 初代 Atari Lynx に、丸みのあるグリップ、盛り上がった画面、動く十字キーと2組のボタンを描きました。カードのふたは回転して開き、電池ぶたは横にスライドします。
