@@ -18,7 +18,7 @@ const fine = { only: "mesh", weight: 0 } as const;
 const black = "matte-black";
 const shell = (side: Side) => side < 0 ? "joy-blue" : "joy-red";
 
-export function stick(at: Frame, side: Side, mat: Material = "rubber", high = 9): Piece[] {
+export function stick(at: Frame, side: Side, mat: Material = "rubber", high = 9, boot: Material = mat): Piece[] {
   const name = side < 0 ? "l" : "r";
   const press: Press = { names: [`${name}-up`, `${name}-down`, `${name}-left`, `${name}-right`, `${name}3`], travel: 1.9, click: 0.8 };
   const upright = at.clone().multiply(place(0, 0, 0, 90));
@@ -32,7 +32,7 @@ export function stick(at: Frame, side: Side, mat: Material = "rubber", high = 9)
       weight: 0.8, press, line: skin([atDepth(circle(7.55, 16), 0), atDepth(circle(7.55, 16), 3.6)]),
     }),
     sheet(mat, circle(7.55, 18), cap.clone().multiply(place(0, 0, 0, 180)), { ...fine, press, lift: 0 }),
-    turned(mat, [[5.8, -0.45], [5.6, 0.8], [4.3, 2.4], [2.9, 3.5], [2.9, high - 3.4]], upright, { ...fine, press }, 16),
+    turned(boot, [[5.8, -0.45], [5.6, 0.8], [4.3, 2.4], [2.9, 3.5], [2.9, high - 3.4]], upright, { ...fine, press }, 16),
     turned(mat, [[6.6, -0.16], [6.2, 0], [5.8, -0.03], [5.5, -0.22]], upright.clone().multiply(place(0, high, 0)), { ...fine, press }, 20),
     ...[0, 90, 180, 270].map((angle) => seam([[5.5, 0], [6.55, 0]], 0.32,
       at.clone().multiply(place(0, 0, high - 0.03, 0, 0, angle)), { ...fine, press, mat: "hole" })),
@@ -103,7 +103,7 @@ function rail(side: Side): Piece[] {
 }
 
 /** A shoulder key following the top corner and a deeper, swept trigger behind it. */
-export function shoulder(side: Side, x: number, y: number, mat: Material = black): Piece[] {
+export function shoulder(side: Side, x: number, y: number, mat: Material = black, broad = false): Piece[] {
   const edge: Point[] = Array.from({ length: 8 }, (_, i) => {
     const angle = 0.04 + i * 0.16;
     return [side * (19 * Math.sin(angle) - 2.5), 19 * Math.cos(angle) - 19];
@@ -114,7 +114,7 @@ export function shoulder(side: Side, x: number, y: number, mat: Material = black
   const at = place(x, y, 0);
   const bumper = pushed(mat, lip, 6.8, 0.8, place(x, y + 0.5, -1.1), { weight: 0.55, plain: true }, 2);
   const back = (z: number, by: number) => atDepth(inset(lip, by), z);
-  const trigger = solid(mat, skin([back(-12.45, 1.2), back(-11.7, 0.35), back(-7.2, -0.6), back(-4.1, 0.55)], 40), at, {
+  const trigger = solid(mat, skin([back(-12.45, broad ? 0.35 : 1.2), back(-11.7, broad ? -0.45 : 0.35), back(-7.2, -0.6), back(-4.1, 0.55)], 40), at, {
     weight: 0.6, only: "mesh",
   });
   return [

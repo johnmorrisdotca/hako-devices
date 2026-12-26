@@ -198,6 +198,8 @@ export const MATERIALS = {
   "joy-blue": { color: "#0087bd", metal: 0, rough: 0.72 },
   "joy-red": { color: "#e60030", metal: 0, rough: 0.72 },
   "switch-lcd": { color: "#494948", metal: 0, rough: 0.28 },
+  "switch-turquoise": { color: "#007b9f", metal: 0, rough: 0.68 },
+  "switch-teal": { color: "#004e61", metal: 0, rough: 0.62 },
   "advance-indigo": { color: "#372c71", metal: 0, rough: 0.64 },
   "advance-ivory": { color: "#aaa9a6", metal: 0, rough: 0.65 },
   "advance-lcd": { color: "#535652", metal: 0, rough: 0.32 },

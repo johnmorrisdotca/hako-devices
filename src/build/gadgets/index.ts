@@ -39,6 +39,7 @@ import { advanceDoor, gameBoyAdvance } from "./game-boy-advance.ts";
 import { leftJoyCon, rightJoyCon } from "./joy-con.ts";
 import { joyGrip, joyPair } from "./joy-con-grip.ts";
 import { nintendoSwitch } from "./switch.ts";
+import { switchLite } from "./switch-lite.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
@@ -79,6 +80,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-switch-joy-con-right": rightJoyCon,
   "nintendo-switch-joy-con": joyPair,
   "nintendo-switch-joy-con-grip": joyGrip,
+  "nintendo-switch-lite": switchLite,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,

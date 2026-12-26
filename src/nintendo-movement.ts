@@ -19,9 +19,13 @@ const card = (x: number, y: number): Place => ({
   depth: 31, under: "card", behind: true, sound: "cartridge",
 });
 
-export const NINTENDO_PLACES = {
+export const NINTENDO_PLACES: Record<string, Record<string, Place>> = {
   [tablet]: { ...rails(86.5, 96), card: card(64.5, 100.6) },
   [grip]: rails(20.5, 96),
+  [lite]: {
+    card: card(55, 89.8),
+    "microsd-card": { at: [74, 5.4, -3.55], into: [0, 1, 0], up: [0, 0, -1], takes: ["microsd-card"], depth: 11, behind: true, under: "sd", sound: "cartridge" },
+  },
 };
 
 export const NINTENDO_PLUGS: Record<string, Plug> = {
@@ -43,6 +47,10 @@ export const NINTENDO_OPENINGS: Record<string, Record<string, Opening>> = {
   [tablet]: {
     card: flap(64.5, 101.5),
     stand: { hinge: { at: [64, 51, -5.6], axis: [1, 0, 0] }, angle: 56, angleFrom: null, sound: "lid" },
+  },
+  [lite]: {
+    card: flap(55, 90.7),
+    sd: { hinge: { at: [65, 4, -5.3], axis: [0, 1, 0] }, angle: 108, angleFrom: null, sound: "lid" },
   },
 };
 

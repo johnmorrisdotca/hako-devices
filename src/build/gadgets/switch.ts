@@ -15,21 +15,22 @@ const fine = { weight: 0, only: "mesh" } as const;
 const body = "plastic-char";
 const trim = "matte-black";
 
-export function display(width: number, height: number, y: number, z: number, screen: number): Piece[] {
+export function display(width: number, height: number, y: number, z: number, screen: number, surround?: Material): Piece[] {
   const face = facing.front(0, y, z);
   const h = screen * 9 / 16;
   const glass = roundRect(width, height, 3.5, 5);
   return [
     sheet("hole", inset(glass, -0.35), face, fine),
-    pushed("bezel", glass, 0.55, 0.18, face, { weight: 0.8 }, 1),
-    sheet("switch-lcd", roundRect(screen, h, 0.45, 1), facing.front(0, y, z + 0.55), { weight: 0.6, lift: 0.04 }),
-    ...[-1, 1].map((s) => sheet("hole", roundRect(8, 1.75, 0.85, 3), facing.front(s * (width / 2 - 15.6), y - height / 2 + 1.2, z + 0.55), { weight: 0.35, lift: 0.09 })),
+    pushed(surround ?? "bezel", glass, 0.55, 0.18, face, { weight: 0.8 }, 1),
+    ...(surround ? [sheet("bezel", roundRect(screen + 2.6, h + 2.6, 0.7, 2), facing.front(0, y, z + 0.55), { weight: 0.4 })] : []),
+    sheet("switch-lcd", roundRect(screen, h, 0.45, 1), facing.front(0, y, z + 0.55), { weight: 0.6, lift: surround ? 0.09 : 0.04 }),
+    ...(surround ? [] : [-1, 1].map((s) => sheet("hole", roundRect(8, 1.75, 0.85, 3), facing.front(s * (width / 2 - 15.6), y - height / 2 + 1.2, z + 0.55), { weight: 0.35, lift: 0.09 }))),
   ];
 }
 
-export function ports(y: number, x: number, mat: Material): Piece[] {
+export function ports(y: number, x: number, mat: Material, jackX = x + 2.2, screws = [20, 13]): Piece[] {
   const top = (u: number, z = 0) => facing.top(u, y, z);
-  const jack = top(x + 2.2, -0.8);
+  const jack = top(jackX, -0.8);
   const usb = facing.bottom(0, 0, 0);
   return [
     sheet("hole", circle(2.9, 18), top(-x - 7), fine),
@@ -44,10 +45,8 @@ export function ports(y: number, x: number, mat: Material): Piece[] {
     sheet("hole", roundRect(8.4, 2.65, 1.3, 3), usb, { ...fine, lift: 0.12 }),
     sheet("plastic-black", roundRect(6.4, 0.85, 0.35, 2), usb, { ...fine, lift: 0.18 }),
     slats("gold", 10, 0.5, 0.2, 0.5, 0, usb, { ...fine, lift: 0.24 }),
-    ...[-1, 1].flatMap((s) => [
-      sheet("hole", circle(1.9, 14), facing.bottom(s * 20, 0, 0), { weight: 0.35 }),
-      sheet("hole", circle(1.2, 12), facing.bottom(s * 13, 0, 0), fine),
-    ]),
+    ...[-1, 1].flatMap((s) => screws.map((d, i) =>
+      sheet("hole", circle(i ? 1.2 : 1.9, i ? 12 : 14), facing.bottom(s * d, 0, 0), i ? fine : { weight: 0.35 }))),
   ];
 }
 

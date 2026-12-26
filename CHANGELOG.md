@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added the 2019 Nintendo Switch Lite in turquoise with a cross pad, fixed controls and separate covers for the game card and microSD card. / 2019年版の Nintendo Switch Lite をターコイズで追加しました。十字ボタンと本体一体型の操作部があり、ゲームカードと microSD カードの差し込み口にはそれぞれふたが付いています。
+
 - Added the 2017 Joy-Con pair, the two individual controllers and the standard grip. The sticks tilt and click, and both controllers slide into the grip or the console. / 2017年版の Joy-Con の左右セット、左右それぞれのコントローラー、標準のグリップを追加しました。スティックは傾けたり押し込んだりできます。左右のコントローラーはグリップや本体のレールに沿って取り付けられます。
 
 - Redrew the original Game Boy Advance with curved grips, a recessed landscape screen, pressable controls and a removable battery door. A cartridge fits the rear guides with its label facing out. / 初代ゲームボーイアドバンスを描き直しました。丸みのあるグリップ、奥まった横長の画面、押せるボタンと取り外せる電池ぶたを描きました。カートリッジはラベルを外側に向けて背面の溝に差し込みます。
