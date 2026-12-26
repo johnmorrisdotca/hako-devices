@@ -79,11 +79,11 @@ function controls(side: Side): Piece[] {
 function rail(side: Side): Piece[] {
   const mat = shell(side);
   const sideFace = side < 0 ? facing.right : facing.left;
-  const face = (y: number, out = 0) => sideFace(-side * (18.95 + out), y, 0);
+  const face = (y: number, out = 0) => sideFace(-side * (18.7 + out), y, 0);
   const tag = side < 0 ? "left" : "right";
   return [
     bar(black, 2.5, 86.4, 8.6, 0.35, place(-side * 17.65, 53, 0), fine, 1),
-    bar(black, 0.9, 85.6, 9.4, 0.15, place(-side * 18.95, 53, 0), fine, 1),
+    bar(black, 0.65, 85.6, 9.4, 0.15, place(-side * 18.35, 53, 0), fine, 1),
     ...[33, 74.5].flatMap((y, i) => {
       const name = (i === 0) === (side < 0) ? "sr" : "sl";
       const press = { names: [`${tag}-${name}`], travel: 0.4 };
@@ -93,11 +93,11 @@ function rail(side: Side): Piece[] {
         letter(black, name.toUpperCase(), 1.85, 0.27, face(y, 0.56).multiply(place(0, 0, 0, 0, 0, side * 90)), { ...fine, press }),
       ];
     }),
-    ...button(`${tag}-sync`, 0.3, "plastic-char", 1.35, 0.45, face(44.6), { gap: 0.9, edge: 0.2, seg: 10 }).map((p) => ({ ...p, ...fine })),
+    ...button(`${tag}-sync`, 0.22, "plastic-char", 1.35, 0.7, face(44.6), { gap: 0.65, edge: 0.2, seg: 12 }).map((p) => ({ ...p, ...fine })),
     ...[51, 55, 59, 63].map((y) => sheet("hole", roundRect(1.3, 1.3, 0.2, 1), face(y), fine)),
     sheet("hole", roundRect(7.6, 15.6, 0.5, 1), face(18), fine),
     ...[14, 18, 22].map((y) => sheet("plastic-char", [[-2, 1.2], [2, 1.2], [0, -1.2]], face(y, 0.1), fine)),
-    slats("gold", 10, 0.75, 0.36, 1.4, 0, facing.bottom(-side * 17.7, 9.8, 0), fine),
+    slats("gold", 10, 0.75, 0.36, 1.4, 0, facing.bottom(-side * 17.7, 9.8, 0).multiply(place(0, 0, 0, 0, 0, 90)), fine),
     bar("plastic-char", 0.55, 3.6, 2.4, 0.1, place(-side * 19.1, 90, 0), fine, 1),
   ];
 }
@@ -105,16 +105,16 @@ function rail(side: Side): Piece[] {
 /** A shoulder key following the top corner and a deeper, swept trigger behind it. */
 export function shoulder(side: Side, x: number, y: number, mat: Material = black): Piece[] {
   const edge: Point[] = Array.from({ length: 8 }, (_, i) => {
-    const angle = (0.07 + i * 0.15);
+    const angle = 0.04 + i * 0.16;
     return [side * (19 * Math.sin(angle) - 2.5), 19 * Math.cos(angle) - 19];
   });
-  const lip: Point[] = [...edge, ...edge.slice().reverse().map(([u, v]): Point => [u * 0.78, v - 3.8])];
+  const lip: Point[] = [...edge, ...edge.slice().reverse().map(([u, v]): Point => [u * 0.73, v - 4.8])];
   if (side > 0) lip.reverse();
   const key = side < 0 ? "l" : "r";
   const at = place(x, y, 0);
-  const bumper = pushed(mat, lip, 6.3, 0.55, place(x, y + 0.5, -1.1), { weight: 0.55, plain: true }, 1);
+  const bumper = pushed(mat, lip, 6.8, 0.8, place(x, y + 0.5, -1.1), { weight: 0.55, plain: true }, 2);
   const back = (z: number, by: number) => atDepth(inset(lip, by), z);
-  const trigger = solid(mat, skin([back(-12.45, 1.1), back(-11.7, 0.3), back(-7.6, 0), back(-6, 0.8)], 40), at, {
+  const trigger = solid(mat, skin([back(-12.45, 1.2), back(-11.7, 0.35), back(-7.2, -0.6), back(-4.1, 0.55)], 40), at, {
     weight: 0.6, only: "mesh",
   });
   return [
@@ -127,18 +127,22 @@ function joyCon(side: Side): Gadget {
   const mat = shell(side);
   const outline = corners(-16.5, 16.5, 0, 101.5, side < 0 ? [1, 19, 19, 1] : [19, 1, 1, 19], 6);
   const ring = (z: number, by: number): Vec3[] => atDepth(inset(outline, ([x, y]) => {
-    const shoulder = y > 91 && side * x > -2.5 ? 1.65 : 0;
+    const shoulder = y > 91 && side * x > -2.5 ? 1.4 : 0;
     return shoulder + by * (side * x < -11 ? 0.24 : 1);
   }), z);
   const back = (x: number, y: number) => facing.back(side * x, y, -6.95);
   const left = side < 0;
-  const wing = corners(-11, 11, 0, 20.5, [7, 7, 10, 10], 4);
-  const hood = (z: number, by: number) => atDepth(inset(wing, by), z);
+  // The rear shoulder swells out behind the trigger and narrows towards the rail.
+  const wing = corners(-11, 11, 0, 22, [9, 7, 9, 10], 5);
+  const hood = (z: number, by: number) => {
+    const points = inset(wing, by).map(([x, y]): Point => [side * x, y - 0.18 * x]);
+    return atDepth(side < 0 ? points.reverse() : points, z);
+  };
   return { pieces: [
     solid(mat, skin([ring(-6.95, 4.5), ring(-6.4, 2), ring(-5, 0.65), ring(-2.4, 0), ring(3.4, 0), ring(5.6, 0.55), ring(6.95, 2.5)], 48), place(), {
       weight: 1.4, line: skin([ring(-6.95, 2), ring(5.2, 0), ring(6.95, 1.5)]),
     }),
-    solid(mat, skin([hood(-11.9, 5.4), hood(-11.4, 3.7), hood(-9.5, 1.6), hood(-6.4, 0)], 50), place(side * 3.2, 78, 0), { weight: 0.6, only: "mesh" }),
+    solid(mat, skin([hood(-11.9, 3.8), hood(-11.3, 2.4), hood(-9.5, 1.1), hood(-6.4, 0)], 50), place(side * 4.6, 78, 0), { weight: 0.6, only: "mesh" }),
     ...controls(side),
     ...shoulder(side, 0, 101.5),
     ...rail(side),

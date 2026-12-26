@@ -21,6 +21,7 @@ const card = (x: number, y: number): Place => ({
 
 export const NINTENDO_PLACES = {
   [tablet]: { ...rails(86.5, 96), card: card(64.5, 100.6) },
+  [grip]: rails(20.5, 96),
 };
 
 export const NINTENDO_PLUGS: Record<string, Plug> = {

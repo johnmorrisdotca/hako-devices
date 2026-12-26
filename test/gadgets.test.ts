@@ -20,7 +20,7 @@ const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
 const LONGER: Readonly<Record<string, readonly number[]>> = { "game-boy-advance-agb-001": [1], "apple-usb-mouse": [1], "amiga-1000-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2], "snes-controller": [2], "super-famicom-controller": [2], "famicom-controller-1": [2], "famicom-controller-2": [2] };
 
 // Nintendo lists the case thickness separately from the depth over the sticks and triggers.
-const OVER_STICKS: Readonly<Record<string, number>> = { "nintendo-switch": 28.4 };
+const OVER_STICKS: Readonly<Record<string, number>> = { "nintendo-switch": 28.4, "nintendo-switch-joy-con-grip": 49.1 };
 
 const volume = (g: THREE.BufferGeometry) => {
   const p = g.getAttribute("position");

@@ -37,6 +37,7 @@ import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { gameGear } from "./handhelds-wide.ts";
 import { advanceDoor, gameBoyAdvance } from "./game-boy-advance.ts";
 import { leftJoyCon, rightJoyCon } from "./joy-con.ts";
+import { joyGrip, joyPair } from "./joy-con-grip.ts";
 import { nintendoSwitch } from "./switch.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
@@ -76,6 +77,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-switch": nintendoSwitch,
   "nintendo-switch-joy-con-left": leftJoyCon,
   "nintendo-switch-joy-con-right": rightJoyCon,
+  "nintendo-switch-joy-con": joyPair,
+  "nintendo-switch-joy-con-grip": joyGrip,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,

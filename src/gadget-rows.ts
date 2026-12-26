@@ -21,6 +21,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["nintendo-gamecube-controller", "GameCube controller", "classics", [139.7, 101.6, 63.5], {}],
   ["nintendo-switch-joy-con-left", "Joy-Con (L)", "classics", [35.9, 28.4, 102], {}],
   ["nintendo-switch-joy-con-right", "Joy-Con (R)", "classics", [35.9, 28.4, 102], {}],
+  ["nintendo-switch-joy-con", "Joy-Con pair", "classics", null, {}],
+  ["nintendo-switch-joy-con-grip", "Joy-Con grip", "classics", [144, 40.1, 101], {}],
   ["dreamcast-controller", "Dreamcast controller", "classics", [140, 146, 80], {}],
   ["nes-cartridge", "NES cartridge", "classics", [120, 17, 134], {}],
   ["snes-cartridge", "SNES cartridge", "classics", [136, 20, 88], {}],

@@ -85,7 +85,7 @@ export function channels(x: number, h: number): Piece[] {
       bar(trim, 3.6, 8.8, 9.3, 0.35, place(s * (x - 1.8), 5.1, 0), fine, 1),
       ...[15, 36, 51, 64, 92].map((y) => sheet("steel", circle(1.45, 10), face(y), fine)),
       ...[23, 72].map((y) => sheet("hole", roundRect(3.7, 6.8, 0.3, 1), face(y), fine)),
-      slats("gold", 10, 0.75, 0.35, 1.35, 0, facing.top(s * (x - 1.6), 9.55, 0), fine),
+      slats("gold", 10, 0.75, 0.35, 1.35, 0, facing.top(s * (x - 1.6), 9.55, 0).multiply(place(0, 0, 0, 0, 0, 90)), fine),
     ];
   });
 }
