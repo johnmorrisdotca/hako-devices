@@ -6,7 +6,7 @@ import { corners } from "./handhelds.ts";
 import { seam } from "./parts.ts";
 
 /** Printed wood on a face `w` wide, narrower at its top by `lean` on each side: the board and the dark lines of its grain. */
-function wood(w: number, h: number, lean: number, at: ReturnType<typeof place>): Solid[] {
+export function wood(w: number, h: number, lean: number, at: ReturnType<typeof place>): Solid[] {
   const half = (y: number) => w / 2 - (lean * (y + h / 2)) / h;
   const lines: Point[][] = [];
   for (let row = 0; row < 11; row++)

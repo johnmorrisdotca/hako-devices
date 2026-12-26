@@ -9,6 +9,7 @@ import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./
 import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
+import { atari2600 } from "./atari-2600.ts";
 import { atari5200, atari7800 } from "./consoles-atari.ts";
 import { amigaCd32 } from "./consoles-commodore.ts";
 import { famicom, nes } from "./consoles-early.ts";
@@ -70,6 +71,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "pc-engine": pcEngine,
   "turbografx-16": turboGrafx,
   intellivision,
+  "atari-2600-four-switch": atari2600,
   "atari-5200-four-port": atari5200,
   "atari-7800": atari7800,
   "amiga-cd32": amigaCd32,

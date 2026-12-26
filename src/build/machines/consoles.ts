@@ -2,19 +2,6 @@
 import { back, front, top, type MachineSpec } from "./spec.ts";
 
 export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
-  // A collector's measurement of a four-switch says about 13 5/8 in wide, 9 1/8 in deep and 3 1/2 in tall, rounded up. The list stays blank. The mesh uses 346 by 232 by 89 mm as that stand-in. The wood band has no wood tone, so it is a dark stripe. Places are not measured. No back photograph was opened.
-  "atari-2600-four-switch": {
-    size: [346, 232, 89],
-    body: "plastic-char",
-    corner: 6,
-    marks: [
-      front("dark", 0, 26, 300, 20),
-      top("dark", 0, 40, 300, 100),
-      top("slot", 0, -70, 90, 16),
-      top("key", -120, -55, 8, 16, { cols: 2, rows: 1, gap: 16 }),
-      top("key", 110, -55, 8, 16, { cols: 2, rows: 1, gap: 16 }),
-    ],
-  },
   // The Lynx page gives 273 by 108 by 38 mm and names no axes. The mesh uses 273 mm across, 38 mm thick and 108 mm tall: the photograph is a wide flat handheld, and 38 is the only figure thin enough. The screen figures are used the same way. Places are not measured.
   "atari-lynx": {
     size: [273, 38, 108],
