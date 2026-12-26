@@ -141,6 +141,12 @@ export interface Plug extends Join {
 }
 
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
+  "visor-deluxe": {
+    stylus: { at: [33.6,16,-12.9], into: [0,-1,0], up: [0,0,1], takes: ["visor-stylus"], own: true, behind: true, sound: "plug" },
+    battery: { at: [0,5,-17.8], into: [0,0,1], up: [0,1,0], takes: ["visor-battery-door"], own: true, behind: true, sound: "plug" },
+    springboard: { at: [0,76,-17.8], into: [0,-1,0], up: [0,0,1], takes: ["visor-springboard-cover"], own: true, behind: true, sound: "plug" },
+    cover: { at: [0,0,2.7], into: [0,0,-1], up: [0,1,0], takes: ["visor-screen-cover"], sound: "plug" },
+  },
   // each socket's own middle on the front of its raised deck, 22 mm over the table; the slot across the ridge, where a cartridge stands with its label to the front
   "super-nintendo-entertainment-system-sns-001": {
     "controller-1": { at: [-42, 22, 124], into: [0, 0, -1], up: [0, 1, 0], takes: ["snes-controller"], rest: { at: [-78, 262], turn: 8, coil: [-150, 176] }, sound: "plug" },
@@ -280,6 +286,11 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 };
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  // The travel of the removable panels and the hinge stops are estimates.
+  "visor-deluxe": {
+    battery: { hinge: { at: [0,19,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-25], sound: "slide-switch" },
+    springboard: { hinge: { at: [0,76,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
+  },
   // the round lid turns up about its back edge; how far is judged from a photograph of an open one (about 55 degrees), since nobody states it
   "playstation-scph-1000": { lid: { hinge: { at: [0, 54, -80.5], axis: [-1, 0, 0] }, angle: 55, angleFrom: null, sound: "lid" } },
   // the square lid turns up about its back edge; how far (about 60 degrees) is judged from a photograph of an open one
@@ -309,6 +320,10 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 };
 
 const PLUGS: Readonly<Record<string, Plug>> = {
+  "visor-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
+  "visor-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
+  "visor-springboard-cover": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
+  "visor-screen-cover": { at: [0,0,0], into: [0,0,-1], up: [0,1,0] },
   "snes-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "super-famicom-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "amiga-1000-keyboard": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
@@ -388,6 +403,7 @@ const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter"
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "visor-deluxe": { sound: "pad-button" },
   "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
   "apple-usb-mouse": { sound: "mouse-button" },
   "snes-controller": { sound: "pad-button" },
