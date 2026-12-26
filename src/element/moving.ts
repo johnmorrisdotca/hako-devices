@@ -29,6 +29,7 @@ interface Key {
   shifts: Float32Array[];
   arms: Vector3[];
   about: Vector3;
+  pivot?: { axis: Vector3; angle: number };
   now: number[];
   goal: number[];
 }
@@ -39,6 +40,7 @@ interface Written {
   mat: string;
   tris: number;
   dir: [number, number, number];
+  pivot?: { at: [number, number, number]; axis: [number, number, number]; angle: number };
   lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true };
   down?: string[];
 }
@@ -61,10 +63,11 @@ function keysOf(node: Object3D): Key[] {
     const at = mesh.geometry.getAttribute("position");
     const ids = [...new Set(Array.from({ length: part.tris * 3 }, (_, i) => index.getX(from * 3 + i)))];
     const dir = new Vector3(...part.dir);
-    const about = new Vector3(...(part.lean?.at ?? [0, 0, 0]));
+    const about = new Vector3(...(part.pivot?.at ?? part.lean?.at ?? [0, 0, 0]));
     const arms = (part.lean?.arms ?? []).map((arm) => new Vector3(...arm));
     const p = new Vector3();
-    const shifts = part.names.map((_, j) => {
+    const pivot = part.pivot && { axis: new Vector3(...part.pivot.axis), angle: part.pivot.angle };
+    const shifts = pivot ? [] : part.names.map((_, j) => {
       const shift = new Float32Array(ids.length * 3);
       ids.forEach((id, k) => {
         p.fromBufferAttribute(at, id).multiplyScalar(mm);
@@ -78,9 +81,13 @@ function keysOf(node: Object3D): Key[] {
     const now = part.names.map((name) => (part.down?.includes(name) ? 1 : 0));
     const rest = new Float32Array(ids.length * 3);
     ids.forEach((id, k) => {
+      if (pivot) {
+        p.fromBufferAttribute(at, id).multiplyScalar(mm).sub(about).applyAxisAngle(pivot.axis, -pivot.angle * now[0]).add(about).divideScalar(mm).toArray(rest, k * 3);
+        return;
+      }
       for (let c = 0; c < 3; c++) rest[k * 3 + c] = at.getComponent(id, c) - shifts.reduce((sum, shift, j) => sum + now[j] * shift[k * 3 + c], 0);
     });
-    keys.push({ names: part.names, mesh, from, to: from + part.tris, ids, rest, shifts, arms, about: about.divideScalar(mm), now, goal: [...now] });
+    keys.push({ names: part.names, mesh, from, to: from + part.tris, ids, rest, shifts, arms, about: about.divideScalar(mm), pivot, now, goal: [...now] });
   }
   return keys;
 }
@@ -120,7 +127,13 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   };
   const lower = (key: Key) => {
     const at = key.mesh.geometry.getAttribute("position") as BufferAttribute;
+    const point = new Vector3();
     key.ids.forEach((id, k) => {
+      if (key.pivot) {
+        point.fromArray(key.rest, k * 3).sub(key.about).applyAxisAngle(key.pivot.axis, key.pivot.angle * key.now[0]).add(key.about);
+        at.setXYZ(id, point.x, point.y, point.z);
+        return;
+      }
       const corner = [0, 1, 2].map((c) => key.rest[k * 3 + c] + key.shifts.reduce((sum, shift, j) => sum + key.now[j] * shift[k * 3 + c], 0));
       at.setXYZ(id, corner[0], corner[1], corner[2]);
     });

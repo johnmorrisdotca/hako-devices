@@ -117,7 +117,9 @@ export interface Place extends Join {
   behind?: boolean;
   /** The cord of what is in the place runs under or behind the device: the drawing paints that cord first, and the device over it. */
   tucked?: boolean;
-  /** The part that covers the place while it is shut: what is in the place is then out of sight. */
+  /** A slot loader encloses its contents even with the other covers open. */
+  enclosed?: boolean;
+  /** The part that covers the place while it is shut. */
   under?: string;
   /** That part has a window: what is in the place shows through it while it is shut. */
   window?: boolean;
@@ -441,7 +443,6 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
 /** The point of an object that goes into a place, or undefined for a thing that goes into nothing. */
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];
 
-/** What a device's keys and buttons are like when they are pressed. Each one's name and travel are beside its shape (build/solid.ts, `press`). */
 export interface Pressing {
   sound: SoundKind;
   /** A keyboard, which the reader's own keys press too: the names of its keys that are not the plain ones, by `KeyboardEvent.code`. A letter is its letter, a digit its digit, and any other key its code in small letters with hyphens ("caps-lock"). */
@@ -496,5 +497,4 @@ export const pressingOf = (key: string): Pressing | undefined => PRESSINGS[key];
 
 /** The parts of a device that open, by name: none for most. */
 export const openingsOf = (key: string): Readonly<Record<string, Opening>> => OPENINGS[key] ?? {};
-
 export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES)])];

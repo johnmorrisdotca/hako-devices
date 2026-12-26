@@ -11,11 +11,24 @@ import { stateFrom } from "../src/element/attributes.ts";
 import { movesBetween } from "../src/element/moves.ts";
 import { GADGET_PLACES } from "../src/gadget-rows.ts";
 import { deviceByKey } from "../src/index.ts";
-import { HOSTS, placesOf, plugOf, stateOf, WIRES } from "../src/moving.ts";
+import { HOSTS, placesOf, plugOf, settled, stateOf, WIRES } from "../src/moving.ts";
 
 const SNES = "super-nintendo-entertainment-system-sns-001";
 const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((byte, i) => byte === b[i]);
 const nodesOf = (key: string, state?: Parameters<typeof buildDevice>[1]) => [...buildDevice(key, state).model.nodes.keys()];
+
+test("the PS3 reader takes three cards together and the drive hides its disc", () => {
+  const key = "playstation-3-original";
+  const cards = { "compactflash-card": "compactflash-card", "sd-card": "sd-card", "memory-stick": "memory-stick" };
+  const reader = buildDevice(key, { with: cards });
+  const full = buildDevice(key, { with: { ...cards, disc: "blu-ray-disc" } });
+  assert.deepEqual(reader.model.nodes.get("open-cards")?.extras?.open, buildDevice(key, { open: { cards: 1 } }).model.nodes.get("open-cards")?.extras?.open);
+  assert.ok(full.glb().bytes.length > reader.glb().bytes.length && full.glb().bytes.length < 300 * 1024);
+  for (const style of ["thin", "thick"] as const) {
+    assert.equal(full.svg(style), reader.svg(style));
+    assert.ok(full.svg(style).length < 14 * 1024);
+  }
+});
 
 test("a state that says nothing is no state: shut, nothing pressed, nothing in its places, the wire on", () => {
   assert.equal(stateOf(undefined), undefined);
@@ -151,8 +164,9 @@ test("an object in a place takes no part away from the drawing of its host", () 
       for (const object of place.takes)
         for (const open of place.under ? [0, 1] : [0]) {
           // compare the same lid or door position, with the device's own object giving way
-          const alone = buildDevice(host, { wire: "none", open, ...(place.own ? { with: { [name]: "none" } } : {}) });
-          const now = fills(buildDevice(host, { wire: "none", open, with: { [name]: object } }).svg());
+          const fitted = settled(host, { wire: "none", open, with: { [name]: object } });
+          const alone = buildDevice(host, { wire: "none", open: fitted?.open, ...(place.own ? { with: { [name]: "none" } } : {}) });
+          const now = fills(buildDevice(host, fitted).svg());
           assert.deepEqual([...fills(alone.svg())].filter((fill) => !now.has(fill)), hidden[`${host} ${name}`] ?? [], `${host} ${name} open=${open}`);
         }
 });

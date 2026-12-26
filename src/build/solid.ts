@@ -1,5 +1,4 @@
-// Small machines described as a list of solids. The mesh adds each solid as it is, and the drawing (draw/solid.ts) is worked out from the same solids seen from the drawing's camera, so the two can
-// never disagree and no part is described twice. Millimetres: x across, y up from the desk, z towards the viewer. Plain geometry: no mark, no logo, no printed word.
+// Mesh and drawing share the same plain solids. Millimetres: x across, y up from the desk, z towards the viewer.
 import * as THREE from "three";
 import { type Box, cyl, disc, type Material, rbox, torus, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
@@ -53,6 +52,7 @@ export interface Solid {
 /** How a part goes down when it is pressed: along `dir`; one that leans goes down about `at` towards an arm, one for each of its names, by the whole travel `reach` out along it. In the device's millimetres. */
 export interface Going {
   dir: Vec3;
+  pivot?: { at: Vec3; axis: Vec3; angle: number };
   lean?: { at: Vec3; arms: readonly Vec3[]; reach: number; bends?: true };
 }
 
@@ -60,6 +60,8 @@ export interface Going {
 export interface Press {
   names: readonly string[];
   travel: number;
+  /** A rocker turns this many degrees about its local Y axis through the origin. */
+  rock?: number;
   /** A shell that bends down from a line and does not go straight down: a point of that line and the way out from it, on its own face, and how far out the whole travel is reached. What is not out past the line stays. */
   tips?: { at: Point; towards: Point; reach: number };
 }
@@ -141,8 +143,6 @@ export const cable = (mat: Material, wire: Laid, thick: number, curls?: Curls): 
 /** Every piece placed again by `frame`, for a part that leans or turns as one. */
 export const moveAll = (frame: THREE.Matrix4, pieces: readonly Piece[]): Piece[] => pieces.map((piece) => ({ ...piece, at: frame.clone().multiply(piece.at) }));
 
-// ------------------------------------------------------------------------------------------------------------------- outlines
-
 /** A rounded rectangle about its middle, anticlockwise from its right side. `seg` straight pieces to a corner. */
 export function roundRect(w: number, h: number, r: number, seg = 5): Point[] {
   const pts: Point[] = [];
@@ -160,7 +160,6 @@ export function roundRect(w: number, h: number, r: number, seg = 5): Point[] {
     }
   return pts;
 }
-
 export const circle = (r: number, seg = 32, x = 0, y = 0): Point[] => Array.from({ length: seg }, (_, k) => [x + r * Math.cos((2 * Math.PI * k) / seg), y + r * Math.sin((2 * Math.PI * k) / seg)] as Point);
 
 /** An outline moved inwards by `by` (its corners mitred), for a chamfer: the same number of points, in the same order. Anticlockwise. */
@@ -188,8 +187,6 @@ export function shapeOf(points: readonly Point[], holes: readonly (readonly Poin
   for (const hole of holes) s.holes.push(new THREE.Path(hole.map(([x, y]) => new THREE.Vector2(x, y))));
   return s;
 }
-
-// ------------------------------------------------------------------------------------------------------------------- solids
 
 /** Normals smoothed over edges softer than `angle`, each face counting by its size: a large flat face next to a thin bevel stays one even colour, and the bevel takes the whole turn. */
 export function softNormals(g: THREE.BufferGeometry, angle: number): THREE.BufferGeometry {
@@ -389,14 +386,12 @@ export const rod = (mat: Material, r: number, length: number, at: THREE.Matrix4 
 /** A wire through points, `r` thick. */
 export const wire = (mat: Material, points: readonly Vec3[], r: number, more: SolidOptions = {}, seg = points.length * 5, sides = 8): Solid =>
   solid(mat, tube([...points] as Vec3[], r, seg, sides), place(), { line: tube([...points] as Vec3[], r, Math.min(seg, 24), 5), crease: 80, plain: true, ...more });
-
 export const dots = (mat: Material, r: number, rows: Dots["rows"], at: THREE.Matrix4, more: { seg?: number; only?: "mesh" | "drawing" } = {}): Dots => ({ is: "dots", mat, r, rows, at, seg: 10, ...more });
 
 /** Rows of points over a w by h field, `keep` choosing among them. */
 export function grid(cols: number, rows: number, px: number, py: number, { stagger = false, keep = () => true }: { stagger?: boolean; keep?: (x: number, y: number) => boolean } = {}): Point[][] {
   return Array.from({ length: rows }, (_, j) => Array.from({ length: cols }, (_, i) => [(i - (cols - 1) / 2) * px + (stagger && j % 2 ? px / 2 : 0), ((rows - 1) / 2 - j) * py] as Point).filter(([x, y]) => keep(x, y))).filter((row) => row.length > 0);
 }
-
 export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind = "desktop", pixels }: { radius?: number; kind?: ScreenKind; pixels?: readonly [number, number] } = {}): Lit => ({ is: "lit", w, h, radius, kind, pixels, at });
 
 /** The arms of a direction pad, in the order of their names (`arms` in gadgets/controllers.ts): up, down, left, right, across and up its own face. */
@@ -413,15 +408,14 @@ export function downBy(going: Going, by: number, index: number): THREE.Matrix4 {
   return new THREE.Matrix4().set(1 - k * n.x * a.x, -k * n.x * a.y, -k * n.x * a.z, k * n.x * c, -k * n.y * a.x, 1 - k * n.y * a.y, -k * n.y * a.z, k * n.y * c, -k * n.z * a.x, -k * n.z * a.y, 1 - k * n.z * a.z, k * n.z * c, 0, 0, 0, 1);
 }
 
-/** A device built to move: a solid made of keys is its keys, each on its own, and what is pressed is down. A pad's marks lean with the pad they lie on, the first solid of their names. In the mesh a key goes down whole, into its
- * well; the drawing has no well to hide its foot in, so there the key is lower by as much and its foot stays where it stands. */
+/** Split the keys for motion. A key sinks into its well in the mesh and shortens in the drawing. */
 export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget {
   const pieces = gadget.pieces.flatMap((piece): readonly Piece[] => (piece.is === "solid" && piece.split ? piece.split(piece.at) : [piece]));
   return {
     ...gadget,
     pieces: pieces.map((piece) => {
       if (piece.is !== "solid" || !piece.press) return piece;
-      const { names, travel, tips } = piece.press;
+      const { names, travel, tips, rock } = piece.press;
       const pad = names.length > 1 ? ((pieces.find((each) => each.is === "solid" && each.press?.names.join() === names.join()) as Solid | undefined) ?? piece) : piece;
       const frame = (x: number, y: number, z: number, w: 0 | 1) => new THREE.Vector4(x, y, z, w).applyMatrix4(pad.at).toArray().slice(0, 3) as Vec3;
       const box = new THREE.Box3().setFromBufferAttribute((pad.line ?? pad.mesh).getAttribute("position") as THREE.BufferAttribute);
@@ -429,6 +423,11 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
       if (names.length > 1) going.lean = { at: frame(0, 0, 0, 1), arms: ARMS.map(([x, y]) => frame(x, y, 0, 0)), reach: Math.max(box.max.x, box.max.y) };
       else if (tips) going.lean = { at: frame(tips.at[0], tips.at[1], 0, 1), arms: [frame(tips.towards[0], tips.towards[1], 0, 0)], reach: tips.reach, bends: true };
       const down = names.filter((name) => pressed.includes(name));
+      if (rock) {
+        going.pivot = { at: frame(0, 0, 0, 1), axis: frame(0, 1, 0, 0), angle: rad(rock) };
+        const at = down.length ? piece.at.clone().multiply(place(0, 0, 0, 0, rock)) : piece.at;
+        return { ...piece, at, rest: { at: piece.at, to: at, going, down } };
+      }
       if (tips) {
         const bent = (shape: THREE.BufferGeometry) => {
           const made = shape.clone();
@@ -461,6 +460,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
     mat,
     tris: (mesh.index ?? mesh.getAttribute("position")).count / 3,
     dir: short(rest?.going.dir ?? [0, 0, 1]),
+    ...(rest?.going.pivot ? { pivot: { at: short(rest.going.pivot.at), axis: short(rest.going.pivot.axis), angle: rest.going.pivot.angle } } : {}),
     ...(rest?.going.lean ? { lean: { at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short), reach: rest.going.lean.reach, ...(rest.going.lean.bends ? { bends: true } : {}) } } : {}),
     ...(rest?.down.length ? { down: rest.down } : {}),
   }));

@@ -1,10 +1,12 @@
 // CECHA01, the 60 GB launch console. The continuous arch and the vents on
 // the right end are visible in Evan-Amos's four corner views. Dimensions in mm.
 import type { DeviceState } from "../../moving.ts";
+import { PLAYSTATION_PLACES } from "../../playstation-moving.ts";
 import { type Doored, doorOf } from "../doors.ts";
 import type { Lay } from "../placing.ts";
 import { across, bar, circle, facing, type Gadget, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
 import { hdmiSocket, netSocket, seam, slats, usbSocket } from "./parts.ts";
+import { cardSlot } from "./usb-parts.ts";
 
 const key = "playstation-3-original";
 const mesh = { only: "mesh", weight: 0 } as const;
@@ -33,18 +35,19 @@ function shell(): Piece[] {
   const foot: Point[] = [[back, 2], [112, 2], [112, 35], [back, 39]];
   const shadow: Point[] = [[back, step - 1.2], [front - 0.8, step - 1.2], [front - 0.8, step], [back, step]];
   return [
-    solid("console-coal", side(foot, -W, 143), place(), { weight: 1.4 }),
-    solid("plastic-black", side(rim, -W, W), place(), { weight: 1.3, crease: 42 }),
-    solid("hole", side(shadow, -W, W), place(), { weight: 0.4 }),
+    solid("console-coal", side(foot, -W, 143), place(), { weight: 1.4, plain: true }),
+    solid("plastic-black", side(rim, -W, W), place(), { weight: 1.3, plain: true }),
+    solid("hole", side(shadow, -W, W), place(), { weight: 0.4, plain: true }),
     solid("plastic-gloss", side(arch, -W, W), place(), { weight: 1.6, crease: 36 }),
     ...[-138, 119].flatMap((x) => [-114, 76].map((z) => bar("rubber", 20, 2.2, 13, 0.8, place(x, 1.1, z), mesh, 1))),
     sheet("console-night", roundRect(130, 62, 5, 3), facing.bottom(-28, 2, -40), mesh),
     ...[-137, 118].flatMap((x) => [-104, 72].map((z) => sheet("hole", circle(3, 12), facing.bottom(x, 2, z), mesh))),
-    // The exposed front of the lower tray is a frame of square holes.
+    // The sockets share the recessed lower fascia with the grille to their right.
     sheet("hole", roundRect(301, 21, 0.8, 1), facing.front(-10, 15, 112), { weight: 0.6 }),
-    ...[8, 13, 18, 23].map((y) => bar("console-ash", 302, 1, 1, 0, place(-10, y, 112.7), mesh)),
-    ...Array.from({ length: 53 }, (_, i) => bar("console-ash", 1, 21, 1.2, 0, place(-157 + i * 5.65, 15, 112.8), mesh)),
-    ...[-133, -109, -85, -61].flatMap((x) => usbSocket(facing.front(x, 31, 112.5))),
+    ...[8, 13, 18, 23].map((y) => bar("console-ash", 184, 1, 1, 0, place(50, y, 112.7), mesh)),
+    ...Array.from({ length: 33 }, (_, i) => bar("console-ash", 1, 21, 1.2, 0, place(-40 + i * 5.65, 15, 112.8), mesh)),
+    bar("console-night", 119, 20, 1, 0, place(-102.5, 15, 112.6), { weight: 0.45, plain: true }),
+    ...[-133, -109, -85, -61].flatMap((x) => usbSocket(facing.front(x, 22, 113.1))),
   ];
 }
 
@@ -52,49 +55,52 @@ function drive(): Piece[] {
   const strip: Point[] = [[deck - 2, top(deck) + 0.2], [deck + 2, top(deck) - 1.4], [deck + 2, top(deck) - 3.2], [deck - 2, top(deck) - 1.5]];
   const face: Point[] = [[deck, step], [deck + 5, step], [deck + 3, top(deck) - 2.3], [deck, top(deck) - 1.4]];
   const socket = place(84, 64, 101.4, -5);
-  const button = (name: string, x: number) => {
-    const at = facing.top(x, 48.7, 118);
-    const press = { names: [name], travel: 0.24 };
-    return [
-      sheet("hole", roundRect(15, 11, 2, 2), at, { weight: 0.4 }),
-      pushed("plastic-gloss", roundRect(14, 10, 1.8, 2), 0.6, 0.15, at, { weight: 0.45, press }, 1),
-      sheet("console-silver", name === "power" ? circle(2.1, 16) : [[-2, -1.5], [2, -1.5], [0, 1.8]], at, { ...mesh, lift: 0.7, press }),
-    ];
+  // Capacitive targets on the glossy strip have no mechanical travel.
+  const sensor = (name: string, x: number) => {
+    const at = facing.top(x, 48.65, 118);
+    const press = { names: [name], travel: 0 };
+    const symbol: Point[] = name === "power" ? circle(3.1, 20) : [[-3.6, -0.6], [3.6, -0.6], [0, 3.3]];
+    return sheet("console-silver", symbol, at, { weight: 0.45, press, holes: name === "power" ? [circle(2.35, 20)] : [] });
   };
   return [
     solid("steel", side(strip, -W, W), place(), { weight: 0.7 }),
-    solid("shell-silver", side(face, 0, W), place(), { weight: 0.8 }),
+    solid("shell-silver", side(face, 0, W), place(), { weight: 0.8, plain: true }),
     sheet("hole", roundRect(147, 6.1, 0.9, 2), socket, { weight: 0.6, lift: 0.6 }),
     sheet("console-ash", roundRect(130, 3, 0.5, 2), socket, { ...mesh, lift: 0.75 }),
-    bar("plastic-gloss", 162, 1.1, 34, 0, place(81, 48.1, 119), { weight: 0.6 }),
-    sheet("console-mist", roundRect(150, 2.5, 0.5, 1), facing.top(81, 48.7, 131), { weight: 0.4 }),
-    ...button("eject", 83), ...button("power", 140),
+    bar("plastic-gloss", 162, 1.1, 34, 0, place(81, 48.1, 119), { weight: 0.6, plain: true }),
+    sheet("console-night", roundRect(150, 3.5, 0.5, 1), facing.top(81, 48.65, 118), { weight: 0.3, lift: 0.025 }),
+    sensor("eject", 83), sensor("power", 140),
+    sheet("console-silver", roundRect(7.2, 0.9, 0.2, 1), facing.top(83, 48.65, 120), { weight: 0.3 }),
+    sheet("console-silver", roundRect(0.9, 3.8, 0.2, 1), facing.top(140, 48.65, 116), { weight: 0.3 }),
     ...[139, 145].map((x) => sheet("console-mist", roundRect(1.3, 5, 0.35, 1), facing.front(x, 43, front), mesh)),
   ];
 }
 
 function cardReader(): Piece[] {
-  const slot = (x: number, length: number, h: number) => {
-    const frame = facing.top(x, step + 0.6, 117);
+  const slot = (name: string, width: number, height: number) => {
+    const [x, y, z] = PLAYSTATION_PLACES[key][name].at;
+    const face = facing.front(x, y, z);
     return [
-      sheet("console-slate", roundRect(length + 3, h + 3, 0.7, 1), frame, { weight: 0.5 }),
-      sheet("hole", roundRect(length, h, 0.4, 1), frame, { weight: 0.4, lift: 0.15 }),
+      sheet("console-slate", roundRect(width + 3, height + 2, 0.7, 1), face, { weight: 0.45 }),
+      cardSlot(facing.front(x, y, z + 0.1), width, height),
+      sheet("console-mist", circle(0.9, 10), facing.front(x - width / 2 + 3, y - 5, z), mesh),
     ];
   };
   return [
-    bar("console-night", W, 1, 37, 0, place(-W / 2, step, 117), { weight: 0.5 }),
-    ...slot(-131, 44, 6), ...slot(-74, 25, 3), ...slot(-30, 23, 3),
-    ...[-131, -74, -30].map((x) => sheet("console-mist", circle(1.6, 10), facing.top(x, 48.6, 108), mesh)),
+    bar("console-night", W, 1, 37, 0, place(-W / 2, step, 117), { weight: 0.5, plain: true }),
+    bar("plastic-black", 151, 17, 5, 0, place(-81, 57, 99.5), { weight: 0.5, plain: true }),
+    ...slot("compactflash-card", 44, 5.2), ...slot("sd-card", 25, 3), ...slot("memory-stick", 23, 3.6),
+    ...[-155, -7].map((x) => bar("plastic-gloss", 9, 4, 32, 0, place(x, 50, 118), { weight: 0.4, plain: true })),
   ];
 }
 
 function cover(): Gadget {
-  const profile: Point[] = [[98, 49], [136, 49], [136, 52], [133, 54], [101, 67], [98, 67]];
+  const profile: Point[] = [[98, 64], [101, 64], [133, 51], [133, 49], [136, 49], [136, 52], [133, 54], [101, 67], [98, 67]];
   return {
     pieces: [
       solid("plastic-gloss", side(profile, -W, -1), place(), { weight: 0.9, crease: 40 }),
       ...[-84, -81, -78].map((x) => sheet("hole", circle(0.8, 8), facing.front(x, 50.6, 136), mesh)),
-      ...[-144, -20].map((x) => bar("console-ash", 9, 2.6, 4, 0.6, place(x, 50.4, 99), mesh, 1)),
+      ...[-148, -15].map((x) => bar("console-ash", 5, 4, 8, 0, place(x, 62, 99), { weight: 0.4, plain: true })),
     ],
   };
 }
@@ -139,7 +145,8 @@ function rear(): Piece[] {
     const frame = at(x, 32, 0.2);
     return [
       sheet("hole", roundRect(22, 12, 1, 1), frame, { weight: 0.6 }),
-      bar("console-slate", 18, 9, 3, 0.8, frame.clone().multiply(place(0, 0, 1, 0, 9)), { weight: 0.45, press: { names: ["mains"], travel: 1 } }, 1),
+      // Estimate: 9° either side of the central pivot, 2.8 mm at the tip.
+      bar("console-slate", 18, 9, 3, 0.8, frame.clone().multiply(place(0, 0, 1.6, 0, -9)), { weight: 0.45, press: { names: ["mains"], travel: 2.8, rock: 18 } }, 1),
     ];
   };
   return [

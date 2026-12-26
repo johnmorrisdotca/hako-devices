@@ -163,7 +163,15 @@ export const DISCS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   "video-cd": () => disc({ ...CD, print: [22, 58.4], picture: art.umbrella }),
   dvd: () => disc(DVD),
   "hd-dvd": () => disc({ ...DVD, rings: [[11.3, "clear"], [22.8, "disc-band"], [59.2, "disc-navy"], [60, "disc-silver"]], print: [21.6, 59], picture: art.tortoise, rays: [[205, 9, ["disc-blue"]], [25, 7, ["disc-blue"]]], shine: [22.8, 59.2] }),
-  "blu-ray-disc": () => disc({ ...DVD, rings: [[11.3, "clear"], [19.4, "disc-band"], [20.6, "sheen-sky"], [59.2, "disc-plum"], [60, "disc-silver"]], print: [11.5, 59.2], picture: art.snowyPeak, rays: [[70, 8, ["disc-blue"]], [250, 8, ["disc-blue"]]], shine: [20.6, 59.2] }),
+  "blu-ray-disc": (lay) => {
+    // Inside a slot loader the rim and spindle hole still occupy their full
+    // size. The hidden face needs no label inks or reflected light.
+    if (lay?.enclosed) {
+      const profile: Point[] = [[7.5, 0], [60, 0], [60, 1.2], [7.5, 1.2]];
+      return { pieces: [solid("disc-silver", ring(profile, RIM), place(0, 60, 0, 90), { only: "mesh" })] };
+    }
+    return disc({ ...DVD, rings: [[11.3, "clear"], [19.4, "disc-band"], [20.6, "sheen-sky"], [59.2, "disc-plum"], [60, "disc-silver"]], print: [11.5, 59.2], picture: art.snowyPeak, rays: [[70, 8, ["disc-blue"]], [250, 8, ["disc-blue"]]], shine: [20.6, 59.2] });
+  },
   "gd-rom": () => disc({ ...CD, rings: [[10.2, "clear"], [12.3, "disc-silver"], [21.4, "disc-band"], [27.4, "disc-mirror"], [29.2, "disc-band"], [58.8, "disc-mirror"], [60, "disc-silver"]], print: [21.6, 58.6], picture: art.kites, rays: [[74, 9, ["sheen-rose", "sheen-mint"]], [250, 10, ["sheen-mint", "sheen-sky"]], [30, 9, ["disc-warm"]], [120, 9, ["disc-warm"]]], shine: [29.2, 58.8] }),
   "gamecube-game-disc": () => disc({ ...DVD, r: 40, rings: [[12.5, "clear"], [22.2, "disc-band"], [39.2, "disc-dusk"], [40, "disc-silver"]], print: [14, 39], picture: art.oakLeaves, shine: [22.2, 39.2] }),
   "wii-u-optical-disc": () => disc({ ...DVD, rings: [[11.3, "clear"], [19.6, "disc-silver"], [22.4, "disc-band"], [59.2, "disc-slate"], [60, "disc-silver"]], print: [13, 58.8], picture: art.honeycomb, rays: [], round: true }),

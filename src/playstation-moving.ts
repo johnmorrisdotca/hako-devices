@@ -10,7 +10,11 @@ export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
     card: { at: [-16, 83.74, 4.6], into: [0, -1, 0], up: [0, 0, 1], takes: ["playstation-vita-game-card"], under: "card", behind: true, sound: "cartridge" },
   },
   "playstation-3-original": {
-    disc: { at: [84, 64, 23], into: [0, -1, 0], up: [0, 0, -1], takes: ["blu-ray-disc"], sound: "disc" },
+    disc: { at: [84, 64, 23], into: [0, -1, 0], up: [0, 0, -1], takes: ["blu-ray-disc"], enclosed: true, sound: "disc" },
+    // Estimated seating depths leave each card's grip accessible under the raised cover.
+    "compactflash-card": { at: [-112, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], under: "cards", holds: "cards", sound: "cartridge" },
+    "sd-card": { at: [-66, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], under: "cards", holds: "cards", sound: "cartridge" },
+    "memory-stick": { at: [-33, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["memory-stick"], under: "cards", holds: "cards", sound: "cartridge" },
   },
   "playstation-5": {
     disc: { at: [26, 84, 47], into: [1, 0, 0], up: [0, 1, 0], takes: ["blu-ray-disc"], sound: "disc" },
@@ -19,6 +23,7 @@ export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
 };
 
 export const PLAYSTATION_PLUGS: Record<string, Plug> = {
+  "memory-stick": { at: [0, 12, 0], into: [0, 1, 0], up: [0, 0, 1] },
   umd: { at: [0, 33.6, 0], into: [0, 0, -1], up: [0, 1, 0] },
   "playstation-vita-game-card": { at: [0, 30, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "blu-ray-disc": { at: [0, 60, 0.6], into: [0, 0, -1], up: [0, 1, 0] },
