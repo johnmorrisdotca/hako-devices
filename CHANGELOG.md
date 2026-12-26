@@ -54,7 +54,7 @@ All notable changes to this project are written here. The format follows
 
 - Redrew the Palm III with a tapered shell, a removable flip cover, a two-way rocker and a rear stylus channel. The battery door and cradle shutter open. / Palm III を描き直しました。底に向かって細くなる本体、取り外せる開閉式のカバー、上下に動くボタン、背面のペン収納部を描きました。電池ぶたとクレードル用端子のシャッターが開きます。
 
-- Redrew the first Pilot 1000 with a square LCD, a ruled writing strip, pressable buttons and a stepped cradle connector. The stylus comes out and the rear doors slide open. / 初代 Pilot 1000 を描き直しました。正方形の液晶画面、罫線のある手書き欄、押せるボタン、段のあるクレードル用端子を描きました。ペンは取り外せます。背面のふたはスライドして開きます。
+- Redrew the first Pilot 1000 with a square LCD, a writing strip with four round shortcuts, pressable buttons and a stepped cradle connector. Only the end of the stylus shows when it is in its channel. The battery door slides out to the side and the memory door slides up. / 初代 Pilot 1000 を描き直しました。正方形の液晶画面、丸いショートカットが4つある手書き欄、押せるボタン、段のあるクレードル用端子を描きました。ペンを収納すると、端だけが見えます。電池ぶたは横に、メモリーのふたは上にスライドします。
 
 - Redrew the green Visor Deluxe with a ribbed shell, a writing strip, pressable keys, a removable stylus and a snap-on cover. The battery door and Springboard protector open to show the contacts. / 緑色の Visor Deluxe を描き直しました。側面に細い溝があり、手書き欄と押せるボタンがあります。ペンと画面カバーは外せます。電池ぶたと拡張スロットのカバーを開けると、端子が見えます。
 
