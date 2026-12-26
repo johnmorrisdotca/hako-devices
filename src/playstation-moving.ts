@@ -3,6 +3,9 @@ import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 // Each slot-loading drive seats the 120 mm disc out of sight. The label
 // faces left on the upright console and up on the horizontal one.
 export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
+  "psp-psp-1000": {
+    disc: { at: [0, 37, -8.6], into: [0, 0, 1], up: [0, 1, 0], takes: ["umd"], under: "lid", behind: true, sound: "disc" },
+  },
   "playstation-vita-pch-1000": {
     card: { at: [-16, 83.74, 4.6], into: [0, -1, 0], up: [0, 0, 1], takes: ["playstation-vita-game-card"], under: "card", behind: true, sound: "cartridge" },
   },
@@ -16,12 +19,19 @@ export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
 };
 
 export const PLAYSTATION_PLUGS: Record<string, Plug> = {
+  umd: { at: [0, 33.6, 0], into: [0, 0, -1], up: [0, 1, 0] },
   "playstation-vita-game-card": { at: [0, 30, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "blu-ray-disc": { at: [0, 60, 0.6], into: [0, 0, -1], up: [0, 1, 0] },
   "playstation-5-stand": { at: [0, 14.5, 0], into: [0, 1, 0], up: [0, 0, -1] },
 };
 
 export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
+  // The UMD tray pivots out at the lower edge. Travel is estimated.
+  "psp-psp-1000": {
+    lid: { hinge: { at: [0, 1.6, -10], axis: [-1, 0, 0] }, angle: 38, angleFrom: null, sound: "lid" },
+    battery: { hinge: { at: [58, 37, -12], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [20, 0, -25], sound: "slide-switch" },
+    memory: { hinge: { at: [-83, 24, -10.8], axis: [0, 1, 0] }, angle: -86, angleFrom: null, sound: "lid" },
+  },
   // The three small covers swing clear of their sockets. Angles estimated.
   "playstation-vita-pch-1000": {
     card: { hinge: { at: [-16, 83.6, 1.8], axis: [-1, 0, 0] }, angle: 105, angleFrom: null, sound: "lid" },
@@ -37,6 +47,7 @@ export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
 
 export const PLAYSTATION_PRESSINGS: Record<string, Pressing> = {
   "playstation-5": { sound: "click-key" },
+  "psp-psp-1000": { sound: "pad-button" },
   "playstation-vita-pch-1000": { sound: "pad-button" },
   "playstation-3-original": { sound: "flat-key" },
 };

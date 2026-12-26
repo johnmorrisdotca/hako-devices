@@ -40,6 +40,8 @@ test("a mesh made of solids is the size of its row", () => {
     size.forEach((of, side) => {
       // Sony excludes projections. The Vita’s sticks and rear camera add 7.3 mm.
       if (key === "playstation-vita-pch-1000" && side === 1) of += 7.3;
+      // The first PSP has a raised analogue disc and battery release.
+      if (key === "psp-psp-1000" && side === 1) of += 1.9;
       if (LONGER[key]?.includes(side)) assert.ok(built.size[side] > of, `${key} side ${side}`);
       else assert.ok(Math.abs(built.size[side] - of) <= Math.max(1.6, of * 0.06), `${key} side ${side}: mesh ${built.size[side]}, listed ${of}`);
     });

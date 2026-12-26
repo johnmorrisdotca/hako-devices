@@ -50,6 +50,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The PSP-1000 now has a rounded shell, separate direction buttons, a low analogue disc and a row of seven keys. The rear UMD door opens over the spindle and lens. The battery cover and Memory Stick flap move independently. / PSP-1000 に、丸みのある本体、独立した方向ボタン、背の低いアナログパッドと一列に並ぶ7つのボタンを描きました。背面のUMDのふたを開けると軸とレンズが見えます。電池ぶたとメモリースティックのふたは別々に動きます。
 - The first PlayStation Vita now has a glass front with two sticks, a rear touch panel between oval grips, and covers for the game card, accessory port and memory card. The game card fits under the top flap. / 初代 PlayStation Vita に、2本のスティックがあるガラスの前面、左右の楕円形のグリップに挟まれた背面のタッチパネル、ゲームカード、アクセサリー端子、メモリーカードのふたを描きました。ゲームカードは上端のふたの下に収まります。
 - The original 60 GB PlayStation 3 has a glossy arched top, silver drive trim, four front USB ports and a stepped base. The card-reader flap opens, the hard drive cover slides out and the disc slot takes a Blu-ray disc. / 初代 PlayStation 3 の60 GBモデルに、光沢のある曲面の上部、ドライブの銀色の縁、前面の4つのUSB端子と段のある台を描きました。カードリーダーのふたは開き、ハードディスクのカバーは横にスライドします。ディスクの差し込み口にはブルーレイディスクが入ります。
 - The launch PlayStation 5 has swept side panels, a raised disc drive, intake fins and rear ports. The power and eject buttons move. A Blu-ray disc fits fully inside the drive, and the vertical base fits underneath. / 初代 PlayStation 5 に、反りのある左右のパネル、ふくらんだディスクドライブ、吸気口のフィンと背面の端子を描きました。電源ボタンと取り出しボタンが動きます。ブルーレイディスクはドライブにすっぽり収まり、縦置き用の台座を底に取り付けられます。
