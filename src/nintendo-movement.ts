@@ -24,6 +24,7 @@ export const NINTENDO_PLACES = {
 };
 
 export const NINTENDO_PLUGS: Record<string, Plug> = {
+  "game-boy-advance-battery-door": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] },
   [left]: { at: [16.5, 96, 0], into: [0, -1, 0], up: [0, 0, 1] },
   [right]: { at: [-16.5, 96, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "nintendo-switch-game-card": { at: [0, 31, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -34,6 +35,10 @@ const flap = (x: number, y: number): Opening => ({
 });
 
 export const NINTENDO_OPENINGS: Record<string, Record<string, Opening>> = {
+  "game-boy-advance-agb-001": {
+    battery: { hinge: { at: [0, 2.7, -16.8], axis: [1, 0, 0] }, angle: -95, angleFrom: null, sound: "lid" },
+    volume: { hinge: { at: [54.3, 15.5, -2.6], axis: [0, 0, 1] }, angle: 210, angleFrom: null, sound: "wheel" },
+  },
   [tablet]: {
     card: flap(64.5, 101.5),
     stand: { hinge: { at: [64, 51, -5.6], axis: [1, 0, 0] }, angle: 56, angleFrom: null, sound: "lid" },

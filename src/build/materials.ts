@@ -198,6 +198,9 @@ export const MATERIALS = {
   "joy-blue": { color: "#00a4cf", metal: 0, rough: 0.72 },
   "joy-red": { color: "#f5242a", metal: 0, rough: 0.72 },
   "switch-lcd": { color: "#494948", metal: 0, rough: 0.28 },
+  "advance-indigo": { color: "#372c71", metal: 0, rough: 0.64 },
+  "advance-ivory": { color: "#aaa9a6", metal: 0, rough: 0.65 },
+  "advance-lcd": { color: "#535652", metal: 0, rough: 0.32 },
   "rubber-ash": { color: "#575c66", metal: 0, rough: 0.8 },
 } as const satisfies Record<string, MaterialSpec>;
 

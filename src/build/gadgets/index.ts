@@ -35,6 +35,7 @@ import { FLOPPIES } from "./floppies.ts";
 import { GAME_CARDS } from "./game-cards.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
 import { gameGear } from "./handhelds-wide.ts";
+import { advanceDoor, gameBoyAdvance } from "./game-boy-advance.ts";
 import { leftJoyCon, rightJoyCon } from "./joy-con.ts";
 import { nintendoSwitch } from "./switch.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
@@ -70,6 +71,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-ds-ntr-001": nintendoDs,
   "nintendo-3ds-ctr-001": nintendo3ds,
   "game-gear": gameGear,
+  "game-boy-advance-agb-001": gameBoyAdvance,
+  "game-boy-advance-battery-door": advanceDoor,
   "nintendo-switch": nintendoSwitch,
   "nintendo-switch-joy-con-left": leftJoyCon,
   "nintendo-switch-joy-con-right": rightJoyCon,

@@ -269,6 +269,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     cartridge: { at: [0, 86, -13.4], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-gear-cartridge"], depth: 41.2, behind: true, sound: "cartridge" },
   },
   "game-boy-advance-agb-001": {
+    battery: { at: [0, 2.7, -16.8], into: [0, 0, 1], up: [0, 1, 0], takes: ["game-boy-advance-battery-door"], own: true, behind: true, sound: "plug" },
     cartridge: { at: [0, 82, -6], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-advance-cartridge"], depth: 28.4, behind: true, sound: "cartridge" },
   },
   "game-boy-dmg-01": {

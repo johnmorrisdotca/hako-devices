@@ -30,6 +30,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["game-gear-cartridge", "Game Gear cartridge", "classics", [66, 10, 68], {}],
   ["atari-2600-cartridge", "Atari 2600 cartridge", "classics", [82, 20, 98], {}],
   ["game-boy-advance-cartridge", "Game Boy Advance cartridge", "classics", [60, 9, 35], {}],
+  ["game-boy-advance-battery-door", "Game Boy Advance battery door", "classics", null, {}],
   ["compact-disc", "Compact disc (CD)", "classics", [120, 1.2, 120], {}],
   ["cd-r", "Recordable CD (CD-R)", "classics", [120, 1.2, 120], {}],
   ["mini-cd", "Mini CD (8 cm)", "classics", [80, 1.2, 80], {}],
