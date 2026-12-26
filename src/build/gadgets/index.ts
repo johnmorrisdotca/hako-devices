@@ -22,6 +22,7 @@ import { pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
+import { PLAYSTATION, PLAYSTATION_OBJECTS } from "./playstation.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { dreamcastController } from "./controllers-dreamcast.ts";
 import { dualsense } from "./controllers-dualsense.ts";
@@ -63,6 +64,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   dreamcast,
   "playstation-2-fat": ps2,
   "playstation-4-original": ps4,
+  ...PLAYSTATION,
   "game-boy-pocket-mgb-001": gameBoyPocket,
   "game-boy-color-cgb-001": gameBoyColor,
   "nintendo-ds-ntr-001": nintendoDs,
@@ -120,5 +122,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {
+  ...PLAYSTATION_OBJECTS,
   ...POCKET_OBJECTS,
 };

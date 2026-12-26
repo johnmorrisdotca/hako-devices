@@ -1,5 +1,6 @@
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
 import { deviceByKey } from "./catalogue.ts";
+import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS, PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 
@@ -141,6 +142,7 @@ export interface Plug extends Join {
 }
 
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
+  ...PLAYSTATION_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
@@ -303,8 +305,8 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     cassette: { at: [-4.1, 54.5, -15.9], into: [0, 0, 1], up: [-1, 0, 0], takes: ["compact-cassette"], under: "door", window: true, sound: "cartridge" },
   },
 };
-
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  ...PLAYSTATION_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
     battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
@@ -359,8 +361,8 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "minidv-cassette": { lid: { hinge: { at: [0, 35, 0.1], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
   "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
-
 const PLUGS: Readonly<Record<string, Plug>> = {
+  ...PLAYSTATION_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "messagepad-battery-pack": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
@@ -453,8 +455,8 @@ const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
 const CALCULATOR_KEYS = { ...ON_A_CALCULATOR, Equal: "equal", Enter: "equal", NumpadEnter: "equal" };
 const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
-
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...PLAYSTATION_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },
