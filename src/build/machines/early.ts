@@ -8,12 +8,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 9,
     marks: [front("panel", 0, 84, 38, 34), front("lcd", 0, 85, 30, 22), front("key", 0, 58, 20, 7), front("key", 0, 30, 9, 5, { cols: 3, rows: 4, gap: 3 })],
   },
-  "palm-iii": {
-    size: [81, 18, 119],
-    body: "plastic-char",
-    corner: 7,
-    marks: [front("lcd", 0, 74, 58, 58), front("dark", 0, 32, 60, 18), front("key", 0, 13, 10, 6, { cols: 4, rows: 1, gap: 6 })],
-  },
   // The article labels height, width and depth. The list stores width, then depth, then height. A nearly straight photograph of the first one. A dark slab, a dark screen, a pen along the right edge and a speaker of small holes. No word.
   "messagepad-original-model": {
     size: [114.3, 19.1, 184.8],

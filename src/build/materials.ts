@@ -140,6 +140,8 @@ export const MATERIALS = {
   "frosted-teal": { color: "#04606e", metal: 0, rough: 0.2, alpha: 0.92 },
   "visor-green": { color: "#006c61", metal: 0, rough: 0.36, alpha: 0.76 },
   "visor-ice": { color: "#767e87", metal: 0, rough: 0.42 },
+  "palm-lcd": { color: "#4f5845", metal: 0, rough: 0.6 },
+  "palm-pad": { color: "#647960", metal: 0, rough: 0.6 },
   "pilot-lcd": { color: "#293d3f", metal: 0, rough: 0.58 },
   "pilot-pad": { color: "#2b4a48", metal: 0, rough: 0.55 },
   "pilot-green": { color: "#248668", metal: 0, rough: 0.5 },

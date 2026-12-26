@@ -1,11 +1,15 @@
 // The pocket players and organisers, by their catalogue keys.
 import type { Making } from "../doors.ts";
+import { palmCover, palmDoor, palmIII, palmStylus } from "./palm-iii.ts";
 import { pilot1000, pilotDoor, pilotMemory, pilotStylus } from "./pilot-1000.ts";
 import { visorCover, visorDeluxe, visorDoor, visorProtector, visorStylus } from "./visor-deluxe.ts";
 import { tpsL2, wm2 } from "./cassette-players.ts";
 import { nano2005 } from "./players-pocket.ts";
 
 export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
+  "palm-iii-stylus": palmStylus,
+  "palm-iii-battery-door": palmDoor,
+  "palm-iii-cover": palmCover,
   "pilot-1000-stylus": pilotStylus,
   "pilot-1000-battery-door": pilotDoor,
   "pilot-1000-memory-door": pilotMemory,
@@ -13,6 +17,7 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   "visor-battery-door": visorDoor,
   "visor-springboard-cover": visorProtector,
   "visor-screen-cover": visorCover,
+  "palm-iii": palmIII,
   "pilot-1000": pilot1000,
   "visor-deluxe": visorDeluxe,
   "sony-tps-l2": tpsL2,
