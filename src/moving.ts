@@ -196,9 +196,9 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "master-system-original": {
     cartridge: { at: [65, 66.8, -33.8], into: [0, -1, 0], up: [0, 0, 1], takes: ["master-system-cartridge"], depth: 22, sound: "cartridge" },
   },
-  // the old cartridge turns its picture away from the player, and the strip on its end is read from the front
+  // The plug is 43 mm from the open end. With 21 mm in the well its plug stands 22 mm out along the panel normal.
   "atari-2600-four-switch": {
-    cartridge: { at: [0, 89, -70], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-2600-cartridge"], depth: 43, sound: "cartridge" },
+    cartridge: { at: [0, 85.0526, -32], into: [0, -0.8660254, -0.5], up: [0, -0.5, 0.8660254], takes: ["atari-2600-cartridge"], depth: 21, sound: "cartridge" },
   },
   "playstation-2-fat": {
     "memory-card-1": { at: [-108.4, 61.6, 88.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["playstation-2-memory-card", "playstation-memory-card"], depth: 26.5, sound: "cartridge" },
@@ -226,6 +226,9 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   },
   "vinyl-single-7-inch": {
     adapter: { at: [0, 87.3, 0], into: [0, 0, -1], up: [0, 1, 0], takes: ["record-adapter-45-rpm"], sound: "plug" },
+  },
+  "atari-jaguar": {
+    cartridge: { at: [0, 51, -80], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-jaguar-cartridge"], depth: 22, sound: "cartridge" },
   },
   "atari-7800": {
     cartridge: { at: [0, 70.3, -42.3], into: [0, -0.9699, -0.2436], up: [0, -0.2436, 0.9699], takes: ["atari-2600-cartridge", "atari-7800-cartridge"], depth: 19, sound: "cartridge" },
@@ -280,6 +283,11 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 };
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
+  "atari-lynx": {
+    battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
+    card: { hinge: { at: [-94, 54, -17], axis: [0, -1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
+  },
   // the round lid turns up about its back edge; how far is judged from a photograph of an open one (about 55 degrees), since nobody states it
   "playstation-scph-1000": { lid: { hinge: { at: [0, 54, -80.5], axis: [-1, 0, 0] }, angle: 55, angleFrom: null, sound: "lid" } },
   // the square lid turns up about its back edge; how far (about 60 degrees) is judged from a photograph of an open one
@@ -328,6 +336,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   // it stands on its end, its open end up, and goes in the other way up with its back to the front
   "atari-2600-cartridge": { at: [0, 55, 0], into: [0, 1, 0], up: [0, 0, -1] },
   "atari-7800-cartridge": { at: [0, 55, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "atari-jaguar-cartridge": { at: [0, 22, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "atari-5200-cartridge": { at: [0, 44, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "commodore-64-cartridge": { at: [0, 20, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "game-boy-advance-cartridge": { at: [0, 28.4, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -409,6 +418,9 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
   "ti-83": { sound: "click-key", typed: GRAPHING_KEYS },
   "ti-84-plus": { sound: "click-key", typed: GRAPHING_KEYS },
+  "atari-lynx": { sound: "pad-button" },
+  "atari-jaguar": { sound: "click-key" },
+  "atari-2600-four-switch": { sound: "slide-switch" },
   "sony-tps-l2": { sound: "click-key" },
   "sony-wm-2": { sound: "click-key" },
   "ipod-nano-1st-generation": { sound: "flat-key" },
