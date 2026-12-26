@@ -228,7 +228,7 @@ export const DEVICES: readonly Device[] = [
   whole("pilot-1000", "Pilot 1000", "classics", [80, 18, 120], []),
   whole("palm-v", "Palm V", "classics", [80, 10, 115], []),
   whole("visor-deluxe", "Visor Deluxe", "classics", [76.2, 17.8, 121.9], []),
-  whole("messagepad-original-model", "MessagePad", "classics", [114.3, 19.1, 184.8], []),
+  whole("messagepad-original-model", "MessagePad", "classics", [114, 24, 182], []),
   whole("bold-9900", "BlackBerry Bold 9900", "classics", [66, 10.5, 115], []),
   whole("curve-8520", "BlackBerry Curve 8520", "classics", [60, 13.9, 109], []),
   whole("curve-8300", "BlackBerry Curve 8300", "classics", [60, 15.5, 107], []),

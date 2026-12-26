@@ -8,67 +8,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 9,
     marks: [front("panel", 0, 84, 38, 34), front("lcd", 0, 85, 30, 22), front("key", 0, 58, 20, 7), front("key", 0, 30, 9, 5, { cols: 3, rows: 4, gap: 3 })],
   },
-  "palm-iii": {
-    size: [81, 18, 119],
-    body: "plastic-char",
-    corner: 7,
-    marks: [front("lcd", 0, 74, 58, 58), front("dark", 0, 32, 60, 18), front("key", 0, 13, 10, 6, { cols: 4, rows: 1, gap: 6 })],
-  },
-  // The list already assigns the axes. A straight-on photograph of this model, scaled to 120 mm tall, is 79 mm across. A dark slab, a screen, a writing panel, a green power key and four round keys around a small rocker. No word.
-  "pilot-1000": {
-    size: [80, 18, 120],
-    body: "plastic-char",
-    corner: 6,
-    shape: "shell",
-    marks: [
-      front("screen", 0, 80, 64, 56, { out: 0.25 }),
-      front("panel", 0, 50, 60, 20, { material: "pcb-green", out: 0.4 }),
-      front("lcd", 0, 50, 26, 11, { material: "plastic-gloss", out: 0.55 }),
-      front("key", -34, 18, 7, 7, { material: "pcb-green", out: 0.45 }),
-      front("key", -22, 17, 8, 8, { round: true, material: "plastic-grey", out: 0.4 }),
-      front("key", -10, 17, 8, 8, { round: true, material: "plastic-grey", out: 0.4 }),
-      front("key", 2, 20, 8, 2.4, { material: "plastic-grey", out: 0.4 }),
-      front("key", 2, 15, 8, 2.4, { material: "plastic-grey", out: 0.4 }),
-      front("key", 14, 17, 8, 8, { round: true, material: "plastic-grey", out: 0.4 }),
-      front("key", 26, 17, 8, 8, { round: true, material: "plastic-grey", out: 0.4 }),
-    ],
-  },
-  // The list already assigns the axes. A nearly straight photograph of the black one, a little high. A dark slab, ribbed edges, a green-grey screen, four round keys and a wider centre key. No word.
-  "visor-deluxe": {
-    size: [76.2, 17.8, 121.9],
-    body: "plastic-black",
-    corner: 8,
-    shape: "shell",
-    marks: [
-      front("slot", -35, 80, 1, 62, { cols: 3, rows: 1, gap: 1, material: "plastic-char", out: 0.35 }),
-      front("slot", 35, 80, 1, 62, { cols: 3, rows: 1, gap: 1, material: "plastic-char", out: 0.35 }),
-      front("screen", 0, 80, 60, 72, { material: "lcd-grey", out: 0.3 }),
-      front("slot", 0, 50, 56, 0.7, { material: "plastic-char", out: 0.45 }),
-      front("light", -32, 26, 3, 3, { round: true, material: "pcb-green", out: 0.5 }),
-      front("key", -26, 18, 8, 8, { round: true, material: "alu", out: 0.45 }),
-      front("key", -14, 18, 8, 8, { round: true, material: "alu", out: 0.45 }),
-      front("key", 0, 18, 12, 7, { material: "alu", out: 0.45 }),
-      front("key", 14, 18, 8, 8, { round: true, material: "alu", out: 0.45 }),
-      front("key", 26, 18, 8, 8, { round: true, material: "alu", out: 0.45 }),
-    ],
-  },
-  // The article labels height, width and depth. The list stores width, then depth, then height. A nearly straight photograph of the first one. A dark slab, a dark screen, a pen along the right edge and a speaker of small holes. No word.
-  "messagepad-original-model": {
-    size: [114.3, 19.1, 184.8],
-    body: "plastic-black",
-    corner: 16,
-    shape: "shell",
-    marks: [
-      front("panel", 0, 164, 98, 8, { material: "plastic-char", out: 0.5 }),
-      front("panel", -50, 112, 7, 96, { material: "plastic-char", out: 0.5 }),
-      front("panel", 50, 112, 7, 96, { material: "plastic-char", out: 0.5 }),
-      front("screen", 0, 114, 86, 92, { material: "black-glass", out: 0.2 }),
-      front("key", 0, 74, 6, 4, { cols: 7, rows: 1, gap: 3.5, material: "plastic-grey", out: 0.55 }),
-      front("key", 62, 108, 4, 120, { material: "plastic-grey", out: 0.2 }),
-      front("key", 52, 166, 7, 7, { round: true, material: "plastic-grey", out: 0.55 }),
-      front("key", 32, 28, 2.6, 2.6, { round: true, cols: 4, rows: 3, gap: 1.6, material: "alu-dark", out: 0.45 }),
-    ],
-  },
   // The museum page gives 80 x 115 x 10 mm, and the same page's inches (4.5 by 3.1 by 0.4, shorter and thinner) name the height, the width and the thickness. A metal slab, a green-grey screen, four round keys, a tall centre rocker and a dark cap. No word.
   "palm-v": {
     size: [80, 10, 115],

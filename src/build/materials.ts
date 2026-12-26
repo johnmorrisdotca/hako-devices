@@ -138,6 +138,20 @@ export const MATERIALS = {
   /** Milky plastic the inside shows through, and the same in sea green. */
   frosted: { color: "#a3b6bc", metal: 0, rough: 0.34, alpha: 0.85 },
   "frosted-teal": { color: "#04606e", metal: 0, rough: 0.2, alpha: 0.92 },
+  "visor-green": { color: "#006c61", metal: 0, rough: 0.36, alpha: 0.76 },
+  "visor-ice": { color: "#767e87", metal: 0, rough: 0.42 },
+  "palm-lcd": { color: "#4f5845", metal: 0, rough: 0.6 },
+  "newton-shell": { color: "#111b22", metal: 0, rough: 0.56 },
+  "newton-lcd": { color: "#283927", metal: 0, rough: 0.44 },
+  "newton-strip": { color: "#394b3b", metal: 0, rough: 0.53 },
+  "newton-latch": { color: "#d54e17", metal: 0, rough: 0.58 },
+  "palm-pad": { color: "#647960", metal: 0, rough: 0.6 },
+  "pilot-lcd": { color: "#293d3f", metal: 0, rough: 0.58 },
+  "pilot-pad": { color: "#2b4a48", metal: 0, rough: 0.55 },
+  "pilot-green": { color: "#248668", metal: 0, rough: 0.5 },
+  "visor-lcd": { color: "#46595a", metal: 0, rough: 0.5 },
+  "visor-pad": { color: "#647065", metal: 0, rough: 0.52 },
+  "visor-silver": { color: "#a8a7aa", metal: 0.5, rough: 0.42 },
   /** The key caps of the early Macs, greyer and darker than their cases. */
   "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
   /** The warm beige of their first cases. */
