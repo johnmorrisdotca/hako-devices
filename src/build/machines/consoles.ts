@@ -2,22 +2,6 @@
 import { back, front, type MachineSpec } from "./spec.ts";
 
 export const CONSOLES: Readonly<Record<string, MachineSpec>> = {
-  // The Lynx page gives 273 by 108 by 38 mm and names no axes. The mesh uses 273 mm across, 38 mm thick and 108 mm tall: the photograph is a wide flat handheld, and 38 is the only figure thin enough. The screen figures are used the same way. Places are not measured.
-  "atari-lynx": {
-    size: [273, 38, 108],
-    body: "plastic-char",
-    corner: 16,
-    marks: [
-      front("lcd", 0, 62, 83, 48),
-      front("key", -100, 52, 22, 8),
-      front("key", -100, 52, 8, 22),
-      front("key", 80, 58, 16, 16, { round: true }),
-      front("key", 104, 40, 16, 16, { round: true }),
-      front("dark", 92, 22, 28, 16),
-      back("dark", 0, 62, 150, 48),
-      back("slot", -20, 12, 6, 6, { cols: 4, rows: 1, gap: 14 }),
-    ],
-  },
   // Wikipedia names width 325 mm, height 98 mm and depth 274 mm for the original. The curved shell is a box here. The disc slot, the front band and a row of rear ports follow the photographs. Places are not measured.
   "playstation-3-original": {
     size: [325, 274, 98],

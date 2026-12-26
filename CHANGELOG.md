@@ -50,6 +50,8 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The original Atari Lynx has rounded grips, a raised screen, a moving direction pad and two pairs of action buttons. The card door swings open and the battery cover slides aside. / 初代 Atari Lynx に、丸みのあるグリップ、盛り上がった画面、動く十字キーと2組のボタンを描きました。カードのふたは回転して開き、電池ぶたは横にスライドします。
+
 - The Atari Jaguar has a curved shell, a red power button, two front controller sockets and a recessed cartridge slot. The rear channel switch moves. / Atari Jaguar に、曲面の本体、赤い電源ボタン、前面のコントローラー端子2つと、くぼんだカートリッジ差し込み口を描きました。背面のチャンネル切り替えスイッチも動きます。
 
 - The Atari 2600 (four-switch) has a woodgrain front, a sloping ribbed deck, four moving levers and three rear sliders. Its cartridge sits in a recessed slot with the end label facing the player. / Atari 2600（4スイッチ型）に、木目の前面、傾斜した上面の溝、動くレバー4本と背面のスライドスイッチ3つを描きました。カートリッジを差すと、端のラベルが手前から見えます。

@@ -283,6 +283,11 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 };
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
+  "atari-lynx": {
+    battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
+    card: { hinge: { at: [-94, 54, -17], axis: [0, -1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
+  },
   // the round lid turns up about its back edge; how far is judged from a photograph of an open one (about 55 degrees), since nobody states it
   "playstation-scph-1000": { lid: { hinge: { at: [0, 54, -80.5], axis: [-1, 0, 0] }, angle: 55, angleFrom: null, sound: "lid" } },
   // the square lid turns up about its back edge; how far (about 60 degrees) is judged from a photograph of an open one
@@ -413,6 +418,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
   "ti-83": { sound: "click-key", typed: GRAPHING_KEYS },
   "ti-84-plus": { sound: "click-key", typed: GRAPHING_KEYS },
+  "atari-lynx": { sound: "pad-button" },
   "atari-jaguar": { sound: "click-key" },
   "atari-2600-four-switch": { sound: "slide-switch" },
   "sony-tps-l2": { sound: "click-key" },
