@@ -3,6 +3,9 @@ import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 // Each slot-loading drive seats the 120 mm disc out of sight. The label
 // faces left on the upright console and up on the horizontal one.
 export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
+  "playstation-vita-pch-1000": {
+    card: { at: [-16, 83.74, 4.6], into: [0, -1, 0], up: [0, 0, 1], takes: ["playstation-vita-game-card"], under: "card", behind: true, sound: "cartridge" },
+  },
   "playstation-3-original": {
     disc: { at: [84, 64, 23], into: [0, -1, 0], up: [0, 0, -1], takes: ["blu-ray-disc"], sound: "disc" },
   },
@@ -13,11 +16,18 @@ export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
 };
 
 export const PLAYSTATION_PLUGS: Record<string, Plug> = {
+  "playstation-vita-game-card": { at: [0, 30, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "blu-ray-disc": { at: [0, 60, 0.6], into: [0, 0, -1], up: [0, 1, 0] },
   "playstation-5-stand": { at: [0, 14.5, 0], into: [0, 1, 0], up: [0, 0, -1] },
 };
 
 export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
+  // The three small covers swing clear of their sockets. Angles estimated.
+  "playstation-vita-pch-1000": {
+    card: { hinge: { at: [-16, 83.6, 1.8], axis: [-1, 0, 0] }, angle: 105, angleFrom: null, sound: "lid" },
+    accessory: { hinge: { at: [14, 83.6, 1.8], axis: [-1, 0, 0] }, angle: 105, angleFrom: null, sound: "lid" },
+    memory: { hinge: { at: [42, -0.1, -4.6], axis: [1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" },
+  },
   // Hinge stop and distance out from the service bay are estimates.
   "playstation-3-original": {
     cards: { hinge: { at: [-81, 66, 98], axis: [-1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" },
@@ -27,5 +37,6 @@ export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
 
 export const PLAYSTATION_PRESSINGS: Record<string, Pressing> = {
   "playstation-5": { sound: "click-key" },
+  "playstation-vita-pch-1000": { sound: "pad-button" },
   "playstation-3-original": { sound: "flat-key" },
 };

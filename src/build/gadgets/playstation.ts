@@ -2,8 +2,11 @@ import type { Making } from "../doors.ts";
 import { ps5, ps5Stand } from "./playstation-5.ts";
 import { ps3 } from "./playstation-3.ts";
 
+import { vita } from "./playstation-vita.ts";
+
 export const PLAYSTATION: Readonly<Record<string, Making>> = {
   "playstation-5": ps5,
+  "playstation-vita-pch-1000": vita,
   "playstation-3-original": ps3,
 };
 
