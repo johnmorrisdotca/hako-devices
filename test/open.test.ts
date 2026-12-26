@@ -111,6 +111,20 @@ test("what a page hears when a state changes: the lid, then what went in or out,
   assert.deepEqual(movesBetween("pi4", undefined, { pressed: ["a"] }), [{ kind: "press", name: "a", sound: null }]);
 });
 
+test("each Switch keeps its game-card flap and microSD cover independently movable", () => {
+  const withCards = { card: "nintendo-switch-game-card", "microsd-card": "microsd-card" };
+  for (const [key, cover] of [["nintendo-switch", "stand"], ["nintendo-switch-lite", "sd"]]) {
+    assert.equal(placesOf(key).card.under, "card");
+    assert.equal(placesOf(key)["microsd-card"].under, cover);
+    for (const [card, sd] of [[0, 0], [1, 0], [0, 1], [0.5, 0.5], [1, 1]]) {
+      const built = buildDevice(key, { live: true, open: { card, [cover]: sd }, with: withCards });
+      const nodes = jsonOf(built.glb().bytes).nodes;
+      const opened = (name: string) => nodes.find((part: { name: string }) => part.name === `open-${name}`)?.extras.open.at;
+      assert.deepEqual([opened("card"), opened(cover)], [card, sd], key);
+    }
+  }
+});
+
 test("the doors over the slots of consoles: shut a console looks as it does with nothing set, a cartridge holds its door open, and nothing turns the view", () => {
   const consoles = { "family-computer-famicom": "famicom-cartridge", "super-famicom": "super-famicom-cartridge", "super-nintendo-entertainment-system-sns-001": "snes-cartridge", "nintendo-entertainment-system-nes-001": "nes-cartridge" };
   for (const [key, cartridge] of Object.entries(consoles)) {

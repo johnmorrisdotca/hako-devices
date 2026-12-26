@@ -7,7 +7,8 @@ import { atDepth, bar, circle, dots, facing, grid, inset, type Piece, place, typ
 import { arms, button, dpad, roundCross } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
 import { corners } from "./handhelds.ts";
-import { faceKeys, shoulder, stick } from "./joy-con.ts";
+import { faceKeys, stick } from "./joy-con.ts";
+import { shoulder } from "./switch-shoulders.ts";
 import { slats } from "./parts.ts";
 import { display, ports, reader } from "./switch.ts";
 
@@ -21,8 +22,8 @@ const half = 6.95;
 function shell(): Piece[] {
   const [x, y] = placesOf(key).card.at;
   const [sd] = placesOf(key)["microsd-card"].at;
-  const arc = 8;
-  const outline = corners(-104, 104, 0, height - 1.7, [19, 19, 19, 19], arc - 1);
+  const arc = 11;
+  const outline = corners(-104, 104, 0, height - 1.7, [17.3, 17.3, 19, 19], arc - 1);
   outline.splice(arc, 0, [79, height], [-79, height]);
   const ring = (z: number, by: number) => atDepth(inset(outline, by), z);
   const middle: Point[] = [
@@ -87,19 +88,16 @@ function controls(): Piece[] {
 function edges(): Piece[] {
   const back = (x: number, y: number) => facing.back(x, y, -half);
   const top = (x: number) => facing.top(x, height, -0.8);
-  const wing = (z: number, by: number) => atDepth(inset(roundRect(21.5, 17, 7.8, 5), by), z);
   return [
     ...ports(height, 52, mat, 32.4, [13]),
-    ...shoulder(-1, -87.5, height - 0.5, cap, true),
-    ...shoulder(1, 87.5, height - 0.5, cap, true),
+    ...shoulder(-1, -87.5, height, mat, cap),
+    ...shoulder(1, 87.5, height, mat, cap),
     ...Array.from({ length: 9 }, (_, i) => sheet("hole", roundRect(1.95, 6.1, 0.9, 2), top(-19.2 + i * 3.75), { weight: 0.35 })),
     sheet("hole", circle(1.25, 12), top(-66), fine),
     sheet("hole", circle(1.25, 12), top(69), fine),
     ...[-1, 1].flatMap((s) => {
       const grille = back(s * 25.3, 10.6);
       return [
-        solid(mat, skin([wing(-11.8, 3.2), wing(-11.2, 2.1), wing(-9.2, 1.1), wing(-6.5, 0)], 50),
-          place(s * 91, 80.6, 0), { ...fine, plain: true }),
         sheet("hole", roundRect(35.5, 2.1, 1, 3), grille, fine),
         dots("plastic-grey", 0.42, grid(21, 1, 1.6, 1), grille.clone().multiply(place(0, 0, 0.1)), { only: "mesh", seg: 6 }),
         sheet("hole", roundRect(22, 1.6, 0.7, 3), facing.bottom(s * 72, 0, 3.4), { weight: 0.45 }),
@@ -129,7 +127,7 @@ function microSd(model: Doored, state?: DeviceState): void {
     bar(mat, 17.6, 1.25, 4.4, 0.5, place(x, 0.7, -3.1), fine, 1),
     bar(mat, 1.5, 6, 1.5, 0.3, place(x - 8.5, 4, -5.35), fine, 1),
   ];
-  if (opens(state, "sd")) model.doors = [doorOf(key, "sd", state, { pieces: hatch })];
+  if (opens(state, "sd")) model.doors = [...(model.doors ?? []), doorOf(key, "sd", state, { pieces: hatch })];
   else model.pieces = [...model.pieces, ...hatch];
 }
 
