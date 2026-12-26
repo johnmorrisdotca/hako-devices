@@ -141,6 +141,12 @@ export interface Plug extends Join {
 }
 
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
+  "messagepad-original-model": {
+    stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
+    battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
+    pack: { at: [-14.5,4,-14.4], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-pack"], under: "battery", own: true, behind: true, sound: "plug" },
+    ports: { at: [46.5,5,-8.5], into: [-1,0,0], up: [0,1,0], takes: ["messagepad-port-cover"], own: true, sound: "plug" },
+  },
   "palm-iii": {
     stylus: { at: [34.4,15,-10.8], into: [0,-1,0], up: [0,0,1], takes: ["palm-iii-stylus"], own: true, behind: true, sound: "plug" },
     battery: { at: [0,16,-14.5], into: [0,0,1], up: [0,1,0], takes: ["palm-iii-battery-door"], own: true, behind: true, sound: "plug" },
@@ -297,6 +303,11 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   // The travel of the removable panels and the hinge stops are estimates.
+  "messagepad-original-model": {
+    battery: { hinge: { at: [-14.5,0,-17], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-75,0], sound: "slide-switch" },
+    ports: { hinge: { at: [46.5,5,-8.5], axis: [0,0,1] }, angle: -103, angleFrom: null, sound: "lid" },
+  },
+  // The travel of the removable panels and the hinge stops are estimates.
   "palm-iii": {
     battery: { hinge: { at: [0,28,-14.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-26], sound: "slide-switch" },
     cover: { hinge: { at: [0,113,-6], axis: [-1,0,0] }, angle: 197, angleFrom: null, sound: "lid" },
@@ -341,6 +352,10 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 };
 
 const PLUGS: Readonly<Record<string, Plug>> = {
+  "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
+  "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
+  "messagepad-battery-pack": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
+  "messagepad-port-cover": { at: [0,0,0], into: [0,0,-1], up: [0,1,0] },
   "palm-iii-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "palm-iii-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "palm-iii-cover": { at: [0,0,0], into: [0,0,-1], up: [0,1,0] },
@@ -430,6 +445,7 @@ const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter"
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "messagepad-original-model": { sound: "slide-switch" },
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },
   "visor-deluxe": { sound: "pad-button" },

@@ -8,23 +8,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 9,
     marks: [front("panel", 0, 84, 38, 34), front("lcd", 0, 85, 30, 22), front("key", 0, 58, 20, 7), front("key", 0, 30, 9, 5, { cols: 3, rows: 4, gap: 3 })],
   },
-  // The article labels height, width and depth. The list stores width, then depth, then height. A nearly straight photograph of the first one. A dark slab, a dark screen, a pen along the right edge and a speaker of small holes. No word.
-  "messagepad-original-model": {
-    size: [114.3, 19.1, 184.8],
-    body: "plastic-black",
-    corner: 16,
-    shape: "shell",
-    marks: [
-      front("panel", 0, 164, 98, 8, { material: "plastic-char", out: 0.5 }),
-      front("panel", -50, 112, 7, 96, { material: "plastic-char", out: 0.5 }),
-      front("panel", 50, 112, 7, 96, { material: "plastic-char", out: 0.5 }),
-      front("screen", 0, 114, 86, 92, { material: "black-glass", out: 0.2 }),
-      front("key", 0, 74, 6, 4, { cols: 7, rows: 1, gap: 3.5, material: "plastic-grey", out: 0.55 }),
-      front("key", 62, 108, 4, 120, { material: "plastic-grey", out: 0.2 }),
-      front("key", 52, 166, 7, 7, { round: true, material: "plastic-grey", out: 0.55 }),
-      front("key", 32, 28, 2.6, 2.6, { round: true, cols: 4, rows: 3, gap: 1.6, material: "alu-dark", out: 0.45 }),
-    ],
-  },
   // The museum page gives 80 x 115 x 10 mm, and the same page's inches (4.5 by 3.1 by 0.4, shorter and thinner) name the height, the width and the thickness. A metal slab, a green-grey screen, four round keys, a tall centre rocker and a dark cap. No word.
   "palm-v": {
     size: [80, 10, 115],
