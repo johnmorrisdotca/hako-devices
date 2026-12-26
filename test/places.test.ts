@@ -148,12 +148,13 @@ test("an object in a place takes no part away from the drawing of its host", () 
   const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES };
   for (const host of HOSTS)
     for (const [name, place] of Object.entries(placesOf(host)))
-      for (const object of place.takes) {
-        // what is the device's own there gives way
-        const alone = buildDevice(host, { wire: "none", ...(place.own ? { with: { [name]: "none" } } : {}) });
-        const now = fills(buildDevice(host, { with: { [name]: object }, wire: "none", ...(place.under ? { open: 1 } : {}) }).svg());
-        assert.deepEqual([...fills(alone.svg())].filter((fill) => !now.has(fill)), hidden[`${host} ${name}`] ?? [], `${host} ${name}`);
-      }
+      for (const object of place.takes)
+        for (const open of place.under ? [0, 1] : [0]) {
+          // compare the same lid or door position, with the device's own object giving way
+          const alone = buildDevice(host, { wire: "none", open, ...(place.own ? { with: { [name]: "none" } } : {}) });
+          const now = fills(buildDevice(host, { wire: "none", open, with: { [name]: object } }).svg());
+          assert.deepEqual([...fills(alone.svg())].filter((fill) => !now.has(fill)), hidden[`${host} ${name}`] ?? [], `${host} ${name} open=${open}`);
+        }
 });
 
 test("what is on a device's back is painted first, and the device over it", () => {

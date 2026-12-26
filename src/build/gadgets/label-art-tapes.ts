@@ -18,13 +18,13 @@ const palm = (x: number, y: number, tall: number, k: number): Point[][] => {
 };
 
 /** A striped sun going down behind two palms: the small sound cassette. The middle is under the band of the hubs. */
-export const palms = (w: number, h: number, r: number, lay: Laying): Label =>
+export const palms = (w: number, h: number, r: number, lay: Laying, stripeTop = -12.2): Label =>
   label(roundRect(w, h, r, 4), ["#f0c48a", "#d9552f", "#e98a3c", "#3b2145", "#8f3a5c"], [
     { ink: 2, of: [box(-w / 2, 8.6, w / 2, 11.4)] },
     { ink: 1, of: [half(0, 8.6, 11.4, 0, 180)] },
     { ink: 2, of: times(3, (i) => box(-11.6 + i * 0.2, 10.6 + i * 3.1, 11.6 - i * 0.2, 11.4 + i * 3.1 - i * 0.12)) },
     { ink: 4, of: [box(-w / 2, -h / 2 + r, w / 2, -h / 2 + 8.4)] },
-    { ink: 2, of: times(3, (i) => box(-9 + i * 2, -13 - i * 1.9, 9 - i * 2, -12.2 - i * 1.9)) },
+    { ink: 2, of: times(3, (i) => box(-9 + i * 2, stripeTop - 0.8 - i * 1.9, 9 - i * 2, stripeTop - i * 1.9)) },
     { ink: 3, of: [...palm(-38, -13.2, 24, 1.15), ...palm(35.2, -13.2, 21, 1)] },
   ], lay);
 

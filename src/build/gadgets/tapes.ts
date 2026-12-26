@@ -4,6 +4,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, type Making, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
+import type { Lay } from "../placing.ts";
 import { circle, facing, type Gadget, inset, type Piece, type Point, place, roundRect, sheet, type Solid, solid } from "../solid.ts";
 import { grooves } from "./cartridge-flat.ts";
 import { flatCase, laid, layer, mirrored, onSide, plate } from "./flat-shell.ts";
@@ -27,7 +28,7 @@ const feet = (points: readonly Point[], cuts: readonly (readonly [number, number
 };
 
 /** The sound cassette of 1963, in a cream shell: the case, the hubs and the holes are the standard's; the band and the window are measured on photographs. */
-export function compactCassette(): Gadget {
+export function compactCassette(lay?: Lay): Gadget {
   const [W, H, T] = [100.4, 63.8, 8.7];
   const h = T / 2;
   const [mat, shade] = ["game-white", "game-white-shade"] as const;
@@ -38,7 +39,11 @@ export function compactCassette(): Gadget {
   const small = [round(W / 2 - 24, 3.5, 2.25, 20), round(W / 2 + 24, 3.5, 2.25, 20), plate(W / 2 - 16, 3.5, W / 2 - 12, 7.1, 1.4, 3), plate(W / 2 + 12, 3.5, W / 2 + 16, 7.1, 1.4, 3)];
   const hump: Point[] = [[W / 2 - 35.1, 0.3], [W / 2 + 35.1, 0.3], [W / 2 + 31.8, 15.6], [W / 2 - 31.8, 15.6]];
   const paper = plate(5.4, 17.6, 95, 60.6, 1.6, 4);
-  const band = plate(W / 2 - 30.5, y - 8.5, W / 2 + 30.5, y + 8.5, 8.2, 8);
+  const bandBottom = y - 8.5;
+  const band = plate(W / 2 - 30.5, bandBottom, W / 2 + 30.5, y + 8.5, 8.2, 8);
+  const paperY = 39.1;
+  // In a player the stripes must clear the raised band on the front of the cassette.
+  const stripeTop = lay ? bandBottom - paperY - 0.1 : undefined;
   const window = plate(W / 2 - 11.5, y - 4.6, W / 2 + 11.5, y + 4.6, 0.8, 3);
   const at = place(-W / 2, 0, 0);
   const mouths = [[16.8, 30.2, 5.4], [W / 2 - 7, W / 2 + 7, 5.4], [W - 30.2, W - 16.8, 5.4]] as const;
@@ -65,7 +70,7 @@ export function compactCassette(): Gadget {
       // the two tabs that are broken out to keep a recording
       ...[10.5, W - 10.5].map((x) => sheet(shade, roundRect(6, 4.4, 0.3, 2), facing.top(x - W / 2, H, 0), { weight: 0.4, lift: 0.04 })),
     ],
-    sticker: palms(89.6, 43, 1.6, laidRound(W, W / 2, 39.1, h, dip, roundRect(89.6, 43, 1.6, 4), [moved(band, -W / 2, -39.1)])),
+    sticker: palms(89.6, 43, 1.6, laidRound(W, W / 2, paperY, h, dip, roundRect(89.6, 43, 1.6, 4), [moved(band, -W / 2, -paperY)]), stripeTop),
     prints: [{ id: "sticker", at: [0, 52, h], turn: [0, 0, 0], w: 70, h: 14 }],
   };
 }
@@ -416,7 +421,7 @@ export function eightTrackCartridge(): Gadget {
 }
 
 export const TAPES: Readonly<Record<string, Making>> = {
-  "compact-cassette": () => compactCassette(),
+  "compact-cassette": compactCassette,
   "vhs-cassette": (_lay, state) => vhsCassette(state),
   "betamax-cassette": (_lay, state) => betamaxCassette(state),
   "video8-cassette": (_lay, state) => video8Cassette(state),
