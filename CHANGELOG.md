@@ -50,7 +50,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
-- Redrew the original MessagePad with a removable stylus, battery holder and covers for the batteries and ports. / 初代MessagePadを描き直し、ペン、電池ホルダー、電池ぶた、端子カバーを取り外せるようにしました。
+- Redrew the original MessagePad with a rounded chin, a recessed crescent below the touch strip and two recessed sockets under the port cover. The removable holder carries four AAA cells. The catalogue uses the Smithsonian’s overall measurements. / 初代MessagePadを描き直しました。画面下の本体に丸みをつけ、操作欄の下に三日月形のくぼみを設けました。端子カバーの下には、奥まった差し込み口が2つあります。取り外せる電池ホルダーには単4電池が4本入ります。カタログの寸法はスミソニアン博物館による本体全体の測定値です。
 
 - Redrew the Palm III with a tapered shell, a bowed flip cover, a two-way rocker and a rear stylus channel. Use `open` with `contrast` to turn the recessed wheel and `port` to slide the shutter clear of the cradle contacts. / Palm III を描き直しました。底に向かって細くなる本体、丸みのある開閉式のカバー、上下に動くボタン、背面のペン収納部を描きました。`open` で `contrast` を指定すると、側面のくぼみにあるコントラスト調整ダイヤルが回ります。`port` を指定すると、シャッターがスライドしてクレードル用の端子が見えます。
 

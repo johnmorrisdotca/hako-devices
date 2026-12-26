@@ -1,12 +1,12 @@
-// Original MessagePad H1000, 1993. Dimensions from Apple TIL 12790,
-// 114.3 × 19.05 × 184.75 mm including the feet. The front follows the
-// Smithsonian photograph. The camera angles leave the depths, the pen
-// length and the travel of the switches and covers as estimates.
+// Original MessagePad H1000, 1993. Smithsonian overall size 114 × 24 × 182 mm.
+// Apple TIL 12790 gives 114.3 × 19.05 × 184.75 mm. The front follows the
+// Smithsonian photograph. The chin depth, pen length and switch travel are estimates.
 import type { DeviceState } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
-import { filleted } from "../forms.ts";
+import { filleted, heightAt } from "../forms.ts";
+import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, stud, turned } from "../solid.ts";
+import { bar, circle, facing, type Gadget, inset, type Piece, place, type Point, rod, roundRect, sheet, skin, softNormals, solid, stud, turned } from "../solid.ts";
 import { flats, spot, strokes } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { detail, fitted } from "./organiser-parts.ts";
@@ -15,40 +15,81 @@ import { body, crossScrew, eased, upright } from "./pocket-parts.ts";
 const key = "messagepad-original-model";
 const shell = "newton-shell";
 const back = -17;
-const height = 184.75;
+const height = 182;
 const sides = [
   [45.5, 0, 3.3], [48.5, 34, 20], [48.5, height, 3.6],
-  [-57.15, height, 3.6], [-57.15, 34, 20], [-54, 0, 3.3],
+  [-57, height, 3.6], [-57, 34, 20], [-54, 0, 3.3],
 ] as const;
 const outline = filleted(sides, 5);
+const side = filleted([
+  [45.5, 0, 3.3], [46, 4], [39, 4], [39, 33], [48.4, 33], ...sides.slice(1),
+], 5);
 const tray = plate(-45, 2.5, 16, 33.5, 1.1, 3);
-const display = plate(-43, 51, 33, 171.5, 0.65, 2);
+const display = plate(-43, 51, 33, height - 13.25, 0.65, 2);
 const speaker = [-1, 0, 1].flatMap((row) => [-2, -1, 0, 1, 2].map((col) =>
   circle(0.99 - Math.abs(col) * 0.09 - Math.abs(row) * 0.06, 12, 22 + 3.6 * col, 17 + 5 * row),
 ));
 
-/** A shallow crescent joins the straight edge of the touch strip to the chin. */
+// The lower edge of the screen is straight. The face rolls up from the
+// recessed crescent, over the cells and back down to the bottom seam.
+const arc: Point[] = Array.from({ length: 25 }, (_, i) => {
+  const t = (i - 12) / 12;
+  return [-5 + 38 * t, 40.6 + t * t * 10.4];
+});
+const opening: Point[] = [...arc, [33, height - 13.25], [-43, height - 13.25]];
+const profile: Point[] = [
+  [0, 0.3], [0.6, 1.9], [2.4, 3.35], [5, 4.23], [9, 4.55],
+  [26, 4.55], [30, 4.3], [34, 3.9], [37, 3.25], [40, 2.45], [46, 0.55], [51, 0],
+];
+
+/** Horizontal sections keep the face smooth all the way across the chin.
+ * The grille goes through the short, level run between the two curves. */
+function chin(): Piece[] {
+  const rim = ([y, z]: Point): Vec3[] => {
+    const half = 49.8 + 3 * Math.min(y / 34, 1);
+    const width = 2 * half;
+    const inside = Math.min(3.45, z - 0.45);
+    return roundRect(width, z - inside, 0.42, 3).map(([x, d]) => [x - 4.3, y, d + (z + inside) / 2]);
+  };
+  const sections = profile.slice(0, -2).map(rim);
+  const grille = [[-54.9, 9], [46.3, 9], [47.8, 26], [-56.4, 26]] as const;
+  const frame = eased(plate(-54, 0, 45.5, 40, 1.4), -3.4, 3.45, { holes: [tray] });
+  const points = frame.getAttribute("position");
+  for (let i = 0; i < points.count; i++) {
+    if (points.getZ(i) > 0) points.setZ(i, Math.min(3.45, heightAt(profile, points.getY(i)) - 0.3));
+  }
+  return [
+    solid(shell, skin(sections.slice(0, 5)), place(), detail),
+    solid(shell, skin(sections.slice(5)), place(), detail),
+    body(shell, grille, 3.45, 4.55, { front: 0.42, holes: speaker }, place(), detail),
+    solid(shell, softNormals(frame, 0.8), place(), detail),
+    solid(shell, skin(sections), place(), { only: "drawing", weight: 0, plain: true }),
+    flats("hole", speaker, place(0, 0, 3.8), detail),
+    flats("hole", speaker, place(0, 0, 4.6), { tint: true, weight: 0, only: "drawing" }),
+  ];
+}
+
 function front(): Piece[] {
-  const arc: Point[] = Array.from({ length: 25 }, (_, i) => {
-    const t = (i - 12) / 12;
-    return [-5 + 38 * t, 40.6 + t * t * 10.4];
-  });
   const strip = place(-5, 51.2, -2.25);
   const arrow: Point[] = [[-2, 2], [0, 4], [2, 2], [0.9, 2], [0.9, 0.6], [-0.9, 0.6], [-0.9, 2]];
+  const face = filleted([[48.5, 40], [48.5, 46], [48.5, 51], ...sides.slice(2, 4), [-57, 51], [-57, 46], [-57, 40]], 5);
+  const upper = eased(face, -3.4, 0, { front: 1.6, square: ([, y]) => y < 52, holes: [opening] });
+  const points = upper.getAttribute("position");
+  for (let i = 0; i < points.count; i++) {
+    const y = points.getY(i);
+    if (y < 51 && points.getZ(i) === 0) points.setZ(i, heightAt(profile, y));
+  }
   return [
-    body(shell, outline, -3.4, 0, { front: 2.1, holes: [display, ...speaker] }, place(), {
-      line: eased(outline, -3.4, 0, { holes: [display] }), weight: 0.85,
-    }),
-    body("case-dusk", outline, -9, -3.4, { holes: [tray] }, place(), detail),
-    sheet("case-dusk", tray.map(([x, y]): Point => [-x, y]), facing.back(0, 0, -3.4), detail),
-    flats("hole", speaker, place(0, 0, -0.55), detail),
-    flats("hole", speaker, place(0, 0, 0), { tint: true, weight: 0, only: "drawing" }),
+    solid(shell, softNormals(upper, 0.8), place(), detail),
+    sheet(shell, outline, place(), { holes: [inset(opening, 1.55)], weight: 0.8, only: "drawing" }),
+    ...chin(),
+    body("case-dusk", side, -9, -3.4, { holes: [tray] }, place(), detail),
+    sheet("case-dusk", opening, place(0, 0, -2.55), { tint: true, weight: 0 }),
     sheet("lcd-dark", display, place(0, 0, -2.45), { tint: true, weight: 0.35 }),
-    sheet("newton-lcd", plate(-42.5, 65.4, 32.5, 171.1, 0.45, 2), place(0, 0, -2.25), { tint: true, weight: 0 }),
+    sheet("newton-lcd", plate(-42.5, 65.4, 32.5, height - 13.65, 0.45, 2), place(0, 0, -2.25), { tint: true, weight: 0 }),
     sheet("newton-strip", plate(-37.5, 0, 37.5, 14.1, 0.5, 2), strip, { tint: true, weight: 0 }),
     flats("lcd-dark", [arrow, arrow.map(([x, y]): Point => [-x, 14 - y]), circle(1, 10, 0, 7)], strip, { tint: true, lift: 0.16 }),
     strokes("lcd-dark", [-31, -20, -9, 9, 20, 31].map((x) => [[x - 3, 4], [x + 3, 4]]), 0.55, strip, { tint: true }, 0.18),
-    strokes("case-dusk", [arc], 0.52, place(), { tint: true }, 0.075),
   ];
 }
 
@@ -66,8 +107,8 @@ export function messagePadPen(): Gadget {
 
 /** The open top of the pen channel slopes away from the barrel. */
 function channel(): Piece[] {
-  const wall = filleted([[48, 36], [54, 46, 10], [57.15, 59, 13], [57.15, 140, 1.8], [53.4, 147, 6], [50, 159, 16], [48, 176]], 4);
-  const rim = filleted([[48, 36], [54, 46, 10], [57.15, 59, 13], [57.15, 140, 1.8], [56.1, 141], [56.1, 60, 11], [53.3, 47, 8], [48, 40]], 4);
+  const wall = filleted([[48, 36], [54, 46, 10], [57, 59, 13], [57, 140, 1.8], [53.4, 147, 6], [50, 159, 16], [48, 176]], 4);
+  const rim = filleted([[48, 36], [54, 46, 10], [57, 59, 13], [57, 140, 1.8], [56.1, 141], [56.1, 60, 11], [53.3, 47, 8], [48, 40]], 4);
   return [
     body(shell, wall, -5.1, -1.1, { front: 1.6, square: ([x]) => x <= 48.5 }, place(), { weight: 0.55 }),
     body(shell, wall, -15.9, -11.9, { back: 1.6, square: ([x]) => x <= 48.5 }, place(), { weight: 0.45 }),
@@ -88,21 +129,27 @@ export function messagePadDoor(): Gadget {
   ] };
 }
 
-/** Two pairs of cells in a removable cassette. The inner clips face the tray. */
+/** The two pairs of AAA cells sit one behind the other. The outer pair is
+ * visible under the retaining strip, with a second pair on the reverse. */
 export function messagePadPack(): Gadget {
-  const at = facing.back(0, 14.5, 0);
-  const pieces: Piece[] = [
-    body("case-dusk", plate(-29.6, 0, 29.6, 29, 1.1, 3), 0, 10.6, { front: 0.5, back: 0.5, holes: [-1, 1].map((s) => spot(s * 22.3, 14.5, 12.5, 24, 0.7, 2)) }, place(), { weight: 0.45 }),
-    bar("alu-dark", 31, 27, 0.85, 0.25, place(0, 14.5, -0.3), detail, 1),
+  const rows = [8.2, 20.8];
+  const cells = [4.5, 13.3].flatMap((z) => rows.flatMap((y) => [
+    rod("console-night", 4.25, 43, place(0, y, z, 0, 0, 90), { weight: 0.45, tint: true }, 20),
+    rod("steel", 1.85, 1.4, place(22.2, y, z, 0, 0, 90), { weight: 0.3, tint: true }, 12),
+    rod("steel", 3.8, 0.35, place(-21.6, y, z, 0, 0, 90), { weight: 0.3, tint: true }, 12),
+  ]));
+  return { pieces: [
+    // The backing and the narrow rails wrap the two layers on their edges.
+    body("case-dusk", plate(-29.6, 0, 29.6, 29, 1.1, 3), 8.78, 9.02, {}, place(), { weight: 0.4, plain: true }),
+    ...cells,
+    bar("alu-dark", 31, 27, 0.65, 0.25, place(0, 14.5, -0.1), { weight: 0.45, tint: true }, 1),
     ...[-1, 1].flatMap((s) => [
-      bar("case-ink", 12.6, 24.2, 2.2, 0.35, place(s * 22.3, 14.5, 9.5), detail, 1),
-      ...[7.8, 21.1].map((y) => turned("console-night", [[0, -5.5], [4.8, -5.5], [5, -5.2], [5, 5.2], [4.8, 5.5], [0, 5.5]], place(s * 22, y, 4, 0, 0, 90), detail, 10, 8)),
-      ...[7.8, 21.1].map((y) => bar("steel", 3.4, 5.6, 0.55, 0.16, place(s * 27.5, y, -0.36), detail, 1)),
+      bar("case-ink", 6.6, 29, 17.6, 0.6, place(s * 26.3, 14.5, 8.8), { weight: 0.45 }, 2),
+      bar("case-ink", 46, 2.8, 17.6, 0.5, place(0, 14.5 + s * 13, 8.8), { weight: 0.45 }, 1),
+      ...rows.map((y) => bar("steel", 3.4, 5.6, 0.55, 0.16, place(s * 27.5, y, -0.25), detail, 1)),
     ]),
-    flats("gold", [spot(26, 5, 3, 4), spot(26, -5, 3, 4)], at, { ...detail, lift: 0.7 }),
-    ...[-1, 1].map((s) => bar("case-ink", 46, 1.3, 0.65, 0.3, place(0, 14.5 + s * 11, 10.6), detail, 1)),
-  ];
-  return { pieces };
+    flats("gold", [spot(26, 5, 3, 4), spot(26, -5, 3, 4)], facing.back(0, 14.5, 0), { ...detail, lift: 0.7 }),
+  ] };
 }
 
 /** Lower right edge. The narrow tongue stays at the foot when the shield lifts. */
@@ -116,21 +163,23 @@ export function messagePadPorts(): Gadget {
 }
 
 function sockets(): Piece[] {
-  const serial = facing.right(47.55, 24, -8.5);
-  const power = facing.right(46.35, 10.2, -8.5);
+  const serial = facing.right(39, 24, -9.7);
+  const power = facing.right(39, 10.2, -9.7);
+  const mouths = [circle(5.6, 24, 0, 24), circle(3.7, 20, 0, 10.2)];
   return [
-    sheet("hole", circle(5.6, 18), serial, { weight: 0.3 }),
-    stud("alu-dark", 4.9, 0.52, 0.16, serial, detail, 16),
-    sheet("hole", circle(4.1, 18), serial, { ...detail, lift: 0.6 }),
+    body(shell, plate(-7.3, 4, 6.3, 33, 0.35, 2), 0, 5.5, { holes: mouths }, facing.right(39, 0, -9.7), detail),
+    sheet("hole", circle(5.6, 24), serial, { ...detail, lift: 0.02 }),
+    body("alu-dark", circle(5.6, 24), 0, 5, { holes: [circle(4.75, 24)] }, serial, detail),
+    sheet("hole", circle(4.75, 24), serial, { ...detail, lift: 0.6 }),
     flats("steel", [[-2.3, 1.7], [0, 2.5], [2.3, 1.7], [-2.3, -0.4], [0, -0.4], [2.3, -0.4], [-1.2, -2.2], [1.2, -2.2]].map(([x, y]) => circle(0.39, 8, x, y)), serial, { ...detail, lift: 0.67 }),
-    sheet("hole", circle(3.7, 16), power, { weight: 0.3 }),
-    stud("steel", 0.9, 0.65, 0.2, power, detail, 10),
+    sheet("hole", circle(3.7, 20), power, { ...detail, lift: 0.02 }),
+    stud("steel", 0.9, 4.6, 0.2, power, detail, 10),
   ];
 }
 
 function edges(): Piece[] {
   const slot = facing.top(-9, height, -10.4);
-  const switchAt = facing.left(-57.15, 72, -8.5);
+  const switchAt = facing.left(-57, 72, -8.5);
   const power = { names: ["power"], travel: 2.9 };
   return [
     sheet("hole", roundRect(56.2, 5.6, 0.55, 2), slot, { weight: 0.45 }),
@@ -138,7 +187,7 @@ function edges(): Piece[] {
     sheet("black-glass", roundRect(24, 9.5, 0.55, 2), facing.top(33, height, -9.7), { weight: 0.42 }),
     ...crossScrew(facing.top(-47, height, -12), 1.5),
     bar("alu-dark", 3.1, 4.2, 3.2, 0.45, facing.top(-39, height + 0.3, -10.6), { weight: 0.48, tint: true, press: { names: ["eject"], travel: 1.5 } }, 1),
-    bar("plastic-grey", 3.25, 11, 13.5, 0.45, place(-55.9, 173.8, -7.8), { weight: 0.42 }, 2),
+    bar("plastic-grey", 3.25, 11, 13.5, 0.45, place(-55.75, height - 11, -7.8), { weight: 0.42 }, 2),
     sheet("hole", roundRect(7, 16, 1.1, 2), switchAt, { weight: 0.4 }),
     bar("plastic-grey", 2.1, 6.8, 9.5, 0.55, place(-57.45, 73.8, -8.5, -90), { weight: 0.42, press: power }, 1),
     ...[0, 1, 2, 3].map((i) => bar("case-dusk", 0.47, 6.3, 0.7, 0.15, place(-58.55, 71.5 + i * 1.5, -8.5, -90), { ...detail, press: power }, 1)),
@@ -175,12 +224,12 @@ function bay(): Piece[] {
 }
 
 function rear(): Piece[] {
-  const opening = filleted([sides[0], ...sides.slice(1), [-47.25, 0], [-47.25, 74, 1.3], [18.25, 74, 1.3], [18.25, 0]], 4);
-  const lip = filleted([[-49, 176], [-5, 174.5, 280], [39, 176], [39, 184.6, 2.7], [-49, 184.6, 2.7]], 5);
+  const opening = filleted([sides[0], [46, 4], [39, 4], [39, 33], [48.4, 33], ...sides.slice(1), [-47.25, 0], [-47.25, 74, 1.3], [18.25, 74, 1.3], [18.25, 0]], 4);
+  const lip = filleted([[-49, height - 8.75], [-5, height - 10.25, 280], [39, height - 8.75], [39, height - 0.15, 2.7], [-49, height - 0.15, 2.7]], 5);
   return [
-    body(shell, opening, back, -9, { back: 1.75, square: ([x, y]) => y < 75 && x >= -47.25 && x <= 18.25 }, place(), { line: eased(outline, back, -9), weight: 0.7 }),
+    body(shell, opening, back, -9, { back: 1.75, square: ([x, y]) => y < 75 && x >= -47.25 && x <= 18.25 }, place(), { line: eased(outline, back, 0, { ends: [true, false] }), weight: 0.7 }),
     body("plastic-charcoal", lip, -18.2, -16.8, { back: 0.65 }, place(), detail),
-    ...[-1, 1].map((s) => stud("case-dusk", 1.45, 0.85, 0.45, facing.back(-5 + s * 34, 180, -18.2), detail, 14)),
+    ...[-1, 1].map((s) => stud("case-dusk", 1.45, 0.85, 0.45, facing.back(-5 + s * 34, height - 4.75, -18.2), detail, 14)),
     stud("case-dusk", 1.7, 2.05, 0.55, facing.back(34, 12, back), detail, 14),
     ...[69, 166].flatMap((y) => crossScrew(facing.back(44, y, back), 1.6)),
     sheet("plastic-grey", circle(4.7, 18), facing.back(-5, 89, back), detail),
@@ -192,7 +241,9 @@ function rear(): Piece[] {
 export function messagePad(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: [...front(), ...channel(), ...edges(), ...rear()] };
   fitted(model, place(52.6, 45, -8.5), messagePadPen(), "stylus", state);
-  fitted(model, place(-14.5, 4, -14.4), messagePadPack(), "pack", state);
+  // The holder lies behind the opaque chin in the front-facing drawing.
+  const pack = messagePadPack();
+  fitted(model, place(-14.5, 4, -14.4), { pieces: pack.pieces.map((p) => ({ ...p, ...detail })) }, "pack", state);
   fitted(model, place(-14.5, 0, back), messagePadDoor(), "battery", state, key);
   fitted(model, facing.right(46.5, 5, -8.5), messagePadPorts(), "ports", state, key);
   return model;
