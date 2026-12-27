@@ -1,16 +1,19 @@
 // 2018 THEC64 Mini. Dimensions from the measured case at Minibots.
 // Side and rear proportions from Strubbl's photographs. The 1982 keyboard
 // supplies the row offsets and profiles. The moulded caps never split for presses.
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { DeviceState } from "../../moving.ts";
 import type { Lay } from "../placing.ts";
-import { C64_PORTS } from "../../retro-minis-moving.ts";
-import { caps, type CapLayout, type CapRow } from "../caps.ts";
+import { A500_PORTS, C64_PORTS } from "../../retro-minis-moving.ts";
+import { caps, capsOf, type CapLayout, type CapRow } from "../caps.ts";
 import { filleted } from "../forms.ts";
 import { keyPlacements, type CapShape, type KeyLayout } from "../keys.ts";
 import type { Material } from "../kit.ts";
+import { AMIGA_500 } from "../shaped/amiga-500.ts";
+import { socketC } from "./usb-parts.ts";
 import { cap, keyboard, PITCH } from "../shaped/commodore-parts.ts";
 import { sweptSide } from "../shell.ts";
-import { bar, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, solid, turned } from "../solid.ts";
+import { bar, circle, facing, pushed, type Gadget, type Piece, place, type Point, roundRect, sheet, solid, turned } from "../solid.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { button } from "./controllers.ts";
 import { hdmiSocket, slats, usbSocket } from "./parts.ts";
@@ -43,9 +46,12 @@ function moulded(layout: KeyLayout, shape: CapShape, pitch: number, height: numb
   const fixed: CapLayout = { unit: pitch, gap, across: 0, mat: shape.material, shape: rows[0].shape, rows };
   // Keep the dish and rounded shoulders on the loose console. At the scale
   // of a fitted pair the key outline still gives the taper and the row pitch.
-  return caps(fixed, at, { weight: 0.42, tint: true, inner: 0.3 }).map((row) => ({
-    ...row, mesh: compact ? row.line ?? row.mesh : row.mesh, group: row.mat,
-  }));
+  return caps(fixed, at, { weight: 0.42, tint: true, inner: 0.3 }).map((row, i) => {
+    if (!compact) return { ...row, group: row.mat };
+    const tops = capsOf(fixed, rows[i]).map(({ x, y, w, d }) =>
+      sheet(row.mat, roundRect(w - 0.6, d - 0.6, 0, 1), place(), { lift: rows[i].shape.high }).mesh.translate(x, y, 0));
+    return { ...row, mesh: row.line ?? row.mesh, line: mergeGeometries(tops), group: row.mat };
+  });
 }
 
 function breadbin(): Piece[] {
@@ -122,4 +128,87 @@ function sockets64(): Piece[] {
 
 export function theC64Mini(_lay?: Lay, state?: DeviceState): Gadget {
   return { pieces: [...breadbin(), ...stripes(), ...keys64(Object.values(state?.with ?? {}).some((key) => key !== "none")), ...sockets64()] };
+}
+// THEA500 Mini. The ComputerBase case measures 210 by 145 mm. The other
+// dimensions are estimates from the side and back, with the kit's USB-A
+// sockets as a second scale. The 1987 layout supplies the key groupings.
+const slope500 = place(0, 28.1, -8.4, -76.2);
+const cream = "plastic-stone";
+
+function wedge(compact: boolean): Piece[] {
+  const lower = (steps: number) => sweptSide(filleted([
+    [-72.5, 13], [-72.5, 8.5, 0.55], [-69, 2.3, 2.3], [69, 2.3, 1], [72, 5.5, 1],
+    [5, 21.5], [1, 13],
+  ], steps), 204, 1.4, steps);
+  const upper = (steps: number) => sweptSide(filleted([
+    [-72.5, 13.3], [-72.5, 18.4, 0.9], [-70, 18.6], [-58, 29.5, 0.8],
+    [-7, 31.9, 1], [5, 24.8, 0.65], [72.5, 8.23, 2],
+    [72.5, 5.6, 1], [5, 21.6], [1, 13.3],
+  ], steps), 210, 1.2, steps);
+  return [
+    solid(cream, lower(compact ? 2 : 3), place(), { weight: 0.9, plain: true, line: lower(2) }),
+    solid(cream, upper(compact ? 2 : 4), place(), { weight: 1.3, plain: compact, crease: 35, line: upper(2) }),
+    ...[-92, 92].flatMap((x) => [-62, 62].map((z) =>
+      turned("key-chalk", [[0, 0], [4.9, 0], [5.5, 0.8], [5.5, 2.5], [0, 2.5]], place(x, 0, z), fine, 10))),
+    ...[-62, -31, 0, 31, 62].flatMap((x) => [-53, -31, -9].map((z) =>
+      slats(shade, 8, 2.1, 1, 20.5, 0, facing.bottom(x, 2.3, z).multiply(place(0, 0, 0, 0, 0, 90)), fine))),
+    sheet("alu-dark", circle(2.3, 12), facing.bottom(0, 2.3, -64), fine),
+    sheet("plastic-stone", roundRect(50, 40, 1, 1), facing.bottom(0, 2.3, 45), fine),
+  ];
+}
+
+function vents500(compact: boolean): Piece[] {
+  const deck = place(0, 30.4, -39, -92.7);
+  const comb = place(0, 24.1, -64, -132);
+  return [
+    slats(shade, 86, 2.29, 0.92, 16.3, 0, comb, fine),
+    ...(compact ? [] : [slats(shade, 86, 2.29, 0.92, 5.1, 0, facing.back(0, 16, -72.5), fine)]),
+    ...Array.from({ length: 10 }, (_, i) => sheet(shade, roundRect(197, 1.1, 0, 1),
+      deck.clone().multiply(place(0, 14.3 - i * 2.5, 0)), { lift: 0.09, weight: 0.35, group: "vents" })),
+    ...Array.from({ length: compact ? 0 : 9 }, (_, i) =>
+      slats("groove-deep", 10, 2.5, 0.7, 12.7, 0, deck.clone().multiply(place(-91 + i * 15.6, 3.05, 0.1, 0, 0, 90)), fine)),
+  ];
+}
+
+function keys500(compact: boolean): Piece[] {
+  const original = AMIGA_500.pieces.find((piece) => piece.is === "keys");
+  if (!original) throw new Error("Missing Amiga keyboard");
+  const layout: KeyLayout = {
+    ...original.layout,
+    rows: original.layout.rows.map((row) => ({ ...row, material: row.material ? "key-pebble" : undefined })),
+  };
+  const wells = [
+    plate(-99.8, -21.2, -90.4, -11.2), plate(-88, -21.2, -34.2, -11.2),
+    plate(-31, -21.2, 23, -11.2), plate(-99.8, -60, 32.5, -25.1),
+    plate(-93.3, -68.6, 15.5, -60), plate(36.3, -34.2, 62.4, -25.1),
+    plate(44.7, -51, 54, -42.3), plate(36.3, -60, 62.4, -51), plate(64.7, -68.6, 99.4, -25.1),
+  ];
+  const at = slope500.clone().multiply(place(0, 0, 0.19));
+  return [
+    ...wells.map((outline) => sheet(shade, outline, at, { weight: 0, lift: 0.05, only: "mesh" })),
+    ...moulded(layout, cap("key-chalk"), 8.5, 4.1, at, compact).map((row) => ({ ...row, plain: true })),
+    ...["led-ruby", "led-green"].map((mat, i) => sheet(mat as Material, roundRect(7.1, 1.25, 0, 1),
+      at.clone().multiply(place(92, -15.6 - i * 3.9, 0)), { weight: 0.35, lift: 0.12, tint: true })),
+  ];
+}
+
+function connections(compact: boolean): Piece[] {
+  const back = (x: number, y: number) => facing.back(x, y, -73.2);
+  const side = (z: number, y: number) => facing.right(105, y, z);
+  return [
+    pushed(cream, plate(-62, -7.7, 62, 4.5, [4, 4, 0.6, 0.6], 2), 0.8, 0.25, facing.back(0, 13, -72.5), { weight: 0.55, plain: true }, 1),
+    ...A500_PORTS.flatMap((x) => usbSocket(back(x, 13), "key-chalk")),
+    ...hdmiSocket(back(14, 11.8)), ...socketC(back(35.5, 10.6)),
+    ...button("power", 0.7, cream, 4.25, 1.25, back(53.5, 13), { dome: 0.35, edge: 0.45, seg: compact ? 8 : 14 }).map((piece) => ({ ...piece, plain: true })),
+    // The moulded disk mouth and eject nub have no moving mechanism.
+    sheet("hole", roundRect(42.5, 2.65, 0, 1), side(-32, 20.9), { lift: 0.15, weight: 0.5 }),
+    sheet(shade, roundRect(13, 3.8, 0.6, 2), side(-32, 18.6), { lift: 0.17, weight: 0.35 }),
+    sheet("hole", roundRect(8.5, 3.6, 0.8, 1), side(-50, 14.2), { lift: 0.12, weight: 0.35 }),
+    pushed(cream, roundRect(7.3, 2.4, 0.4, 2), 1.7, 0.3, side(-50, 14.2), { weight: 0.55, plain: true }, 1),
+  ];
+}
+
+export function theA500Mini(_lay?: Lay, state?: DeviceState): Gadget {
+  const compact = Object.values(state?.with ?? {}).some((key) => key !== "none");
+  return { pieces: [...wedge(compact), ...vents500(compact), ...keys500(compact), ...connections(compact)] };
 }
