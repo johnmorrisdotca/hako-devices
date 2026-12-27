@@ -19,6 +19,7 @@ interface Pad {
   top: Shell;
   bottom: Shell;
   roll: Shell;
+  splitDrawing?: boolean;
   // The trigger wells are open at the far edge and underneath.
   well: readonly [number, number, number, number];
 }
@@ -75,12 +76,16 @@ export function shell(pad: Pad) {
   const sketch = worked(outline(pad.plan, 5.5, 14));
   const coarse = sketch.flat([[0, 0, 1], [3, 0.25, 1], [9, 0.68, 1]], 10);
   sketch.lift(coarse, top, 1);
+  // A steep inner grip can hide part of the underside from the drawing's
+  // camera. Paint the top over that edge so it cannot leave a stray stroke.
+  const upper = pad.splitDrawing ? sketch.done() : undefined;
   sketch.lift(coarse, under, -1);
   const pieces: Piece[] = [
     solid("plastic-black", crown, place(), detail),
     solid("matte-black", base, place(), detail),
     solid("hole", body.done(), place(), detail),
-    solid("plastic-black", sketch.done(), place(), { only: "drawing", weight: 1.4, crease: 180 }),
+    solid("plastic-black", sketch.done(), place(), { only: "drawing", weight: upper ? 0.9 : 1.4, crease: 180 }),
+    ...(upper ? [solid("plastic-black", upper, place(), { only: "drawing", weight: 1.3, crease: 180 })] : []),
   ];
   // A narrow dark join runs around the rim. It is broken by each shoulder.
   const strip = (offset: number) => [...edge, edge[0]].map(({ at: [x, z], way: [dx, dz] }): Vec3 =>
