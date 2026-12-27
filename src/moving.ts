@@ -10,6 +10,7 @@ import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./p
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
+import { ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts";
 export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
@@ -30,7 +31,7 @@ export interface WireFacts {
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES,
-  ...DUALSHOCK_WIRES,
+  ...DUALSHOCK_WIRES, ...ORIGINAL_WIRES,
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
@@ -170,7 +171,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...PAD_PLACES,
   ...PLAYSTATION_PLACES,
   ...DUALSHOCK_PLACES,
-  ...POWER_MAC_PLACES, ...XBOX_PLACES, ...APPLE_PLACES,
+  ...POWER_MAC_PLACES, ...XBOX_PLACES, ...ORIGINAL_PLACES, ...APPLE_PLACES,
   ...POCKET_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
@@ -397,7 +398,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   ...PAD_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS,
-  ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...APPLE_PLUGS,
+  ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS,
   ...POCKET_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },

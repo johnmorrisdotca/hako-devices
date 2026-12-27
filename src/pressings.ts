@@ -8,6 +8,8 @@ import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
 
+import { ORIGINAL_PRESSINGS } from "./xbox-original-moving.ts";
+
 export interface Pressing {
   sound: SoundKind;
   /** A keyboard, which the reader's own keys press too: the names of its keys that are not the plain ones, by `KeyboardEvent.code`. A letter is its letter, a digit its digit, and any other key its code in small letters with hyphens ("caps-lock"). */
@@ -28,6 +30,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...PLAYSTATION_PRESSINGS,
   ...DUALSHOCK_PRESSINGS,
   ...POWER_MAC_PRESSINGS,
+  ...ORIGINAL_PRESSINGS,
   ...XBOX_PRESSINGS,
   ...APPLE_PRESSINGS,
   ...POCKET_PRESSINGS,
