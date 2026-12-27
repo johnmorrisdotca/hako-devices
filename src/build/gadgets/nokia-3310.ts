@@ -4,10 +4,13 @@
 import * as THREE from "three";
 import { type DeviceState, openOf, placesOf } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
+import { filleted, heightAt } from "../forms.ts";
+import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { atDepth, bar, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud } from "../solid.ts";
 import { type CalculatorKey, type CapKind, flats, keypad, spot, strokes, words } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
+import { oval } from "./label-art.ts";
 import { cap, fitted } from "./organiser-parts.ts";
 import { seam } from "./parts.ts";
 import { body, crossScrew, eased } from "./pocket-parts.ts";
@@ -18,7 +21,8 @@ const fine = { weight: 0.45, plain: true };
 const hidden = { only: "mesh", weight: 0 } as const;
 const white = "case-silver";
 const face = 8.04;
-const back = -11.3;
+const back = -10.6;
+const slots = [15.5, 18.05, 20.6];
 
 // One smooth half-profile, from the chin up to the crown. Each section
 // shares the same stations, including the raised panel on the back.
@@ -38,13 +42,17 @@ function outline(segments = 5): Point[] {
 
 const outer = outline();
 const inner = inset(outer, 1.35);
+const side = outer.slice(0, 21).map(([x, y]): Point => [y, x]);
+const widthAt = (y: number) => heightAt(side, y);
+const grip = [[27, 0], [29, 1.6], [32, 2.8], [36, 3.1], [41, 2.8], [44, 2.1], [46, 1.2], [47, 0]] as const;
 const lens = plate(-17.15, 58.45, 17.15, 83.4, 1.85, 4);
 const holes = [0, 1, 2, 3, 4].map(i => spot(0, 108 - 3.05 * i, 2.1, 0.96, 0.48, 2));
-const nav: Point[] = [[-9.5, 52], [-8, 53.1], [-5, 53.65], [0, 53.9], [5, 53.65], [8, 53.1], [9.5, 52], [8.1, 50.1], [5.2, 48.8], [0, 48.2], [-5.2, 48.8], [-8.1, 50.1]];
-const erase: Point[] = [[-16.6, 48.5], [-14.4, 50.3], [-12.5, 51.1], [-10.8, 49.6], [-7.6, 47.5], [-7.4, 46.6], [-10.1, 42.5], [-11.1, 42.6], [-14.6, 45.4]];
-nav.reverse();
-erase.reverse();
-const rocker: Point[] = [[3.1, 40.3], [7.2, 41.4], [11.2, 43.6], [14.8, 46.5], [16.5, 49.3], [14.4, 51.2], [12.7, 51.4], [10.1, 49.4], [7, 47.8], [3.6, 46.7], [2.6, 46.1]];
+const nav = filleted([
+  [-9.9, 52.6, 1.6], [-7.6, 49.6, 3.1], [-4, 48.3, 4], [0, 48.1, 4], [4, 48.3, 4],
+  [7.6, 49.6, 3.1], [9.9, 52.6, 1.6], [5, 53.65], [0, 53.9], [-5, 53.65],
+], 3);
+const erase = filleted([[-14.6, 45.4], [-10.4, 42, 1.3], [-6.8, 47.3, 1.25], [-10.8, 49.6], [-13, 51.3, 1.2], [-16.9, 48.7, 1.25]], 3);
+const rocker = filleted([[3.3, 40.1, 1.25], [7.2, 41.4], [11.2, 43.6], [14.8, 46.5], [16.8, 49.5, 1.3], [13.4, 51.8, 1.3], [10.1, 49.4], [7, 47.8], [2.4, 46.5, 1.15]], 3);
 const rockerAt = place(9.4, 45.8, face - 0.95, 0, 0, -55);
 const rockerPlan = rocker.map(([x, y]): Point => {
   const p = new THREE.Vector3(x, y, 0).applyMatrix4(rockerAt.clone().invert());
@@ -57,27 +65,15 @@ const numbers: CalculatorKey[] = numberRows.flatMap((row, j) => [...row].map((wo
   return {
     name, kind: "number", w: 9.75, h: 5.55, x: col * (14.1 - 0.47 * j),
     y: 34.2 - 8 * j + Math.abs(col) * 2.05, turn: col * 19,
-    ...(word === "*" ? {} : { top: { word, high: 2.95, ink: "case-ink", thick: 0.52 } }),
+    ...(word === "*" ? {} : { top: { word, high: word === "#" ? 3.45 : 2.95, ink: "case-ink", thick: word === "#" ? 0.33 : 0.4 } }),
   };
 }));
-
-function oval(w: number, h: number, count = 16): Point[] {
-  return circle(1, count).map(([x, y]): Point => [x * w / 2, y * h / 2]);
-}
-
-function cutout(k: CalculatorKey): Point[] {
-  const t = (k.turn ?? 0) * Math.PI / 180;
-  return oval(k.w + 0.8, k.h + 0.8).map(([x, y]): Point => [
-    k.x + x * Math.cos(t) - y * Math.sin(t),
-    k.y + x * Math.sin(t) + y * Math.cos(t),
-  ]);
-}
 
 const caps: CapKind = {
   ...cap(white, 2.5, 0.68, 2.6),
   made: ({ w, h }, plain) => {
-    const points = oval(w, h, plain ? 9 : 18);
-    const rings = plain ? [[1, 0], [0.94, 2.45]] : [[1, 0], [1, 1.2], [0.92, 1.94], [0.68, 2.36], [0.32, 2.49]];
+    const points = oval(0, 0, w / 2, h / 2, 0, plain ? 28 : 18);
+    const rings = plain ? [[1, 2.1], [0.97, 2.49]] : [[1, 0], [1, 1.2], [0.92, 1.94], [0.68, 2.36], [0.32, 2.49]];
     return skin(rings.map(([s, z]) => atDepth(points.map(([x, y]): Point => [s * x, s * y]), z)), 60);
   },
 };
@@ -97,7 +93,7 @@ function controls(): Piece[] {
   const piece = (name: string, points: Point[]) => pushed(white, inset(points, 0.36), 2.45, 0.65, at, { ...fine, tint: true, press: { names: [name], travel: 0.65 } }, 2);
   return [
     body("rubber", plate(-19, 5, 19, 54.6, 2.5, 3), face - 2.2, face - 1.05, {}, place(), hidden),
-    ...keypad(numbers, { number: caps }, at, { weight: 0.4, plain: true, tint: true }),
+    ...keypad(numbers, { number: caps }, at, { weight: 0.3, plain: true, tint: true }),
     strokes("case-ink", rays, 0.43, place(star.x, star.y, face + 1.61), { press: { names: ["star"], travel: caps.travel } }),
     piece("navigate", nav),
     piece("clear", erase),
@@ -121,8 +117,45 @@ function rim(front: boolean): Piece {
     rings(points, edge, height), rings(points, edge, height - 1.3),
     rings(points, 1.35, height - edge), rings(points, 1.35, 0.11), rings(points, 0, 0.11),
   ];
-  return solid(shell, skin(profile(outer), 55, [false, false]), place(), {
-    weight: 1.1, crease: 80, line: skin(profile(outline(4)), 55, [false, false]),
+  // Recess the seam for the two grips. The top edge also dips around
+  // the power switch, leaving a channel for the back to slide past it.
+  const edgePoints = grip.map(([y]): Point => [widthAt(y), y]);
+  const half = [...outer.slice(0, 21), ...edgePoints].sort((a, b) => a[1] - b[1]);
+  const wall = [...half, ...half.slice(1, -1).reverse().map(([x, y]): Point => [-x, y])];
+  const sections = profile(wall);
+  const shoulder = (ring: Vec3[], offset: number) => ring.map(([x, y, z]): Vec3 => {
+    const r = y >= 27 && y <= 47 ? heightAt(grip, y) : 0;
+    const dip = y > 111 && Math.abs(x) < 12 ? Math.max(0, 3.1 - Math.abs(z)) : 0;
+    return [x - Math.sign(x) * (r > 0 && offset === 0 ? 1.1 : 0), y - dip, direction * (Math.max(Math.abs(z), r) + offset)];
+  });
+  const seam = shoulder(sections[0], 0);
+  const band = [seam, shoulder(sections[0], 0.12), ...sections.slice(1, 7), shoulder(sections[7], 0), seam];
+  return solid(shell, skin(band, 55, [false, false]), place(), {
+    weight: 1.1, plain: true, line: skin(profile(outline(5)), 55, [false, false]),
+  });
+}
+
+function sides(): Piece[] {
+  const inserts = [-1, 1].flatMap(s => {
+    const section = grip.map(([y, r]): Vec3[] => {
+      const x = widthAt(y);
+      return [[s * (x - 2.2), y, -r], [s * x, y, -r], [s * x, y, r], [s * (x - 2.2), y, r]];
+    });
+    const hole = filleted([[-1.45, -3.7, 0.3], [1.45, -3.7, 0.3], [1.1, 2.5, 0.9], [0, 4.6, 1.2], [-1.1, 2.5, 0.9]], 3);
+    const face = s < 0 ? facing.left(-widthAt(38), 38, 0) : facing.right(widthAt(38), 38, 0);
+    const mark = sheet("case-ink", hole, face, { ...hidden, lift: 0.03 });
+    const points = mark.mesh.getAttribute("position");
+    for (let i = 0; i < points.count; i++) points.setZ(i, widthAt(38 + points.getY(i)) - widthAt(38) + 0.03);
+    return [solid("console-pale", skin(section, 38), place(), hidden), mark];
+  });
+  return inserts;
+}
+
+// The three vents run from the seam towards the keypad, on its left.
+function vents(): Piece[] {
+  return slots.map(y => {
+    const tilt = Math.atan2(widthAt(y + 1) - widthAt(y - 1), 2) * 180 / Math.PI;
+    return sheet("hole", oval(0, 0, 2.25, 0.54, 0, 14), facing.left(-widthAt(y), y, 2.35).multiply(place(0, 0, 0, tilt)), hidden);
   });
 }
 
@@ -143,37 +176,55 @@ function surround(standalone: boolean): Piece[] {
 }
 
 export function nokiaFront(lay?: Lay): Gadget {
-  const wells = [...numbers.map(cutout), nav, erase, rocker, ...holes];
+  const wells = [...numbers.map(k => oval(k.x, k.y, k.w / 2 + 0.4, k.h / 2 + 0.4, k.turn, 16)), nav, erase, rocker, ...holes];
   return { pieces: [
     rim(true),
-    body(shell, inset(outer, 2.9), face - 1.3, face, { holes: [lens, ...wells] }, place(), { weight: 0.6, plain: true, line: eased(inset(outer, 2.9), face - 1.3, face, { holes: [lens] }) }),
+    ...vents(),
+    body(shell, inset(outer, 2.9), face - 1.3, face, { holes: [lens, ...wells] }, place(), { weight: 0.6, plain: true, line: eased(inset(outline(4), 2.9), face - 1.3, face, { holes: [lens] }) }),
     ...surround(!lay),
     ...controls(),
   ] };
 }
 function catchButton(): Piece[] {
-  const at = facing.back(0, 5.6, back + 0.35);
+  const at = facing.back(0, 5.6, back - 0.36);
+  const press = { names: ["release"], travel: 0.39 };
+  const latch = filleted([[-7.5, 4, 1.3], [7.5, 4, 1.3], [7.5, 6.8, 1], [5.5, 8, 1], [5.5, 11], [7.3, 13, 2], [7.3, 16, 2], [-7.3, 16, 2], [-7.3, 13, 2], [-5.5, 11], [-5.5, 8, 1], [-7.5, 6.8, 1]], 2);
   return [
-    sheet("hole", roundRect(16.6, 4.6, 2, 4), facing.back(0, 5.6, back - 0.58), { weight: 0.35 }),
-    pushed(white, roundRect(15.8, 3.85, 1.8, 5), 1.58, 0.42, at, { ...fine, tint: true, press: { names: ["release"], travel: 0.39 } }, 2),
-    body("console-pale", plate(-7.3, 4, 7.3, 16, 2.2, 3), back + 1.27, back + 2.2, {}, place(), hidden),
+    sheet("hole", roundRect(16.6, 4.6, 2, 4), facing.back(0, 5.6, back - 1.28), { weight: 0.35 }),
+    pushed(white, roundRect(15.8, 3.85, 1.8, 5), 1.58, 0.42, at, { ...fine, tint: true, press }, 2),
+    body("console-pale", latch, back + 1.2, back + 2.2, { front: 0.3, steps: 1 }, place(), { ...fine, press, tint: true }),
     ...[-4.4, 4.4].flatMap(x => [
-      stud("console-pale", 2.45, 1.55, 0.35, place(x, 12.4, back + 2), hidden, 14),
-      sheet("hole", circle(1.25, 12), place(x, 12.4, back + 3.55), hidden),
+      stud("console-silver", 2.45, 1.55, 0.35, place(x, 12.4, back + 2), { ...fine, press }, 12),
+      sheet("hole", circle(1.25, 10), place(x, 12.4, back + 3.55), { weight: 0, press }),
     ]),
   ];
 }
 
+// The battery bulge blends into the lower rim. Its ribs follow the
+// taper of the cover and the middle bows gently across the width.
+function crown(): Piece {
+  const stations = [
+    [3.5, 12.5, 0], [4.4, 15.6, 0.45], [6, 16.1, 1.12], [9, 16.8, 1.34],
+    [24, 18, 1.45], [48, 19.9, 1.5], [69, 20.6, 1.5], [77, 20.3, 1.45],
+    [82, 19, 1.35], [86, 16.9, 1.14], [88, 13.5, 0.82], [89.5, 9, 0.43], [90.5, 4, 0],
+  ];
+  const sections = stations.map(([y, w, rise]) => {
+    const row = [-1, -0.98, -0.91, -0.75, -0.45, 0, 0.45, 0.75, 0.91, 0.98, 1].map((x): Vec3 =>
+      [x * w, y, back - rise * Math.sqrt(1 - x * x)]);
+    return [...row, [w, y, back + 0.12], [-w, y, back + 0.12]] as Vec3[];
+  });
+  return solid(shell, skin(sections, 65), place(), hidden);
+}
+
 export function nokiaBack(): Gadget {
-  const raised = plate(-18.4, 2.4, 18.4, 88.2, [6, 15, 15, 6], 5);
   const parts: Piece[] = [
     rim(false),
     body(shell, inset(outer, 4.1), back, back + 1.3, {}, place(), { weight: 1, plain: true }),
-    body(shell, raised, back - 0.55, back + 0.1, { back: 0.3, steps: 2, holes: [spot(0, 5.6, 16.6, 4.6, 2, 4)] }, place(), { ...hidden }),
+    crown(),
     ...catchButton(),
     body("case-dusk", plate(-10, 90, 10, 97, 1.4, 3), back + 1.2, back + 1.8, {}, place(), hidden),
     ...[-1, 1].flatMap(s => [12, 44, 53, 67, 106].map(y =>
-      bar("case-dusk", 1.6, 4.5, 2.1, 0.2, place(s * (y < 20 || y > 100 ? 19 : 21.8), y, -2.15), hidden, 1))),
+      bar("console-silver", 1.8, 4.5, 2.1, 0, place(s * (widthAt(y) - 2.05), y, -2.15), { ...fine, weight: 0.25, tint: true, group: "tabs" }))),
   ];
   return { pieces: parts };
 }
@@ -185,7 +236,7 @@ export function nokiaBattery(): Gadget {
     body("console-pale", side, -4.15, 4.15, { front: 0.45, back: 0.45, steps: 2 }, place(), { weight: 1.1 }),
     body("console-grey", plate(-19.4, 49.2, 19.4, 53, 0.65, 2), -4.18, 4.18, {}, place(), fine),
     sheet("case-dusk", roundRect(16.1, 6.6, 0.6, 2), pad, fine),
-    ...[-5.4, -1.3, 1.3, 5.4].map(x => sheet("gold", spot(0, 0, 2.35, 5.2, 0.18, 1), facing.top(x, 53.1, 0), { weight: 0, tint: true })),
+    ...[-5.4, 0, 5.4].map(x => sheet("gold", spot(0, 0, x === 0 ? 4.1 : 3.2, 5.2, 0.18, 1), facing.top(x, 53.1, 0), { weight: 0, tint: true })),
     ...[-1, 1].map(s => bar("console-pale", 1.25, 3, 4.8, 0.2, place(s * 19.6, 50.3), fine, 1)),
     seam([[-18.6, 1], [18.6, 1], [18.6, 48.8], [-18.6, 48.8], [-18.6, 1]], 0.35, facing.back(0, 0, -4.2), { mat: "grey-shade" }),
   ];
@@ -212,7 +263,7 @@ function bareFront(): Piece[] {
   const centres: Point[] = [...numbers.map(({ x, y }): Point => [x, y]), [-12.2, 47], [0, 51], [6, 43.6], [13, 48]];
   return [
     body("console-pale", board, 5.6, 6.1, {}, place(), fine),
-    flats("case-silver", centres.map(([x, y]) => circle(2.9, 10, x, y)), place(0, 0, 6.14), { weight: 0.35 }),
+    flats("case-silver", centres.map(([x, y]) => circle(2.9, 8, x, y)), place(0, 0, 6.14), { weight: 0.35 }),
     flats("console-silver", centres.map(([x, y]) => circle(2.1, 10, x, y)), place(0, 0, 6.24), hidden),
     ...[[-16.5, 7], [16.5, 7], [-18.1, 29.3], [18.1, 29.3], [-17.3, 107], [17.3, 107]].flatMap(([x, y]) => crossScrew(place(x, y, 6.32), 1.18)),
   ];
@@ -222,14 +273,14 @@ function bay(): Piece[] {
   const floor = facing.back(0, 0, -2.18);
   const rear = facing.back(0, 0, -9.45);
   const pieces: Piece[] = [
-    body("console-pale", plate(-20.3, 83.1, 20.3, 110, [1, 4, 4, 1], 4), -9.8, -2, { back: 0.9 }, place(), fine),
+    body("console-pale", plate(-20.3, 83.1, 20.3, 110, [1, 4, 4, 1], 4), -8.7, -2, { back: 0.9 }, place(), fine),
     body("console-pale", plate(-19.7, 2.6, 19.7, 29.7, [4, 1, 1, 4], 3), -9.5, -2.1, { back: 0.5 }, place(), fine),
     ...[-1, 1].map(s => bar("console-pale", 1.65, 53.4, 7.45, 0.38, place(s * 20.4, 56.4, -5.8), fine, 1)),
     sheet("case-silver", plate(-19.5, 30, 19.5, 83, 1.2, 3), floor, fine),
     sheet("case-dusk", spot(0, 82.3, 15.6, 2.2, 0.35, 1), facing.back(0, 0, -6.1), fine),
     ...[-5.4, -1.3, 1.3, 5.4].map(x => bar("gold", 0.85, 2.9, 2.6, 0.22, place(x, 82.2, -6), fine, 1)),
-    sheet("case-dusk", spot(15, 46.5, 5.8, 7.6, 2.4, 3), facing.back(0, 0, -2.26), fine),
-    flats("gold", [0, 1, 2, 3].map(i => circle(0.72, 8, 13.9 + (i % 2) * 2, 45.2 + Math.floor(i / 2) * 2.4)), facing.back(0, 0, -2.34), { tint: true }),
+    sheet("case-dusk", spot(-15, 46.5, 5.8, 7.6, 2.4, 3), facing.back(0, 0, -2.26), fine),
+    flats("gold", [0, 1, 2, 3].map(i => circle(0.88, 10, -16.1 + (i % 2) * 2.2, 45.6 + Math.floor(i / 2) * 2.55 - (i % 2) * 1.2)), facing.back(0, 0, -2.34), { tint: true }),
     // SIM tray, spring contacts and the flexure that retains the back.
     sheet("case-silver", spot(0, 20.5, 19, 15.4, 1.2, 2), rear, fine),
     bar("case-dusk", 8.7, 13.1, 0.65, 0.4, place(0, 20.5, -9.6), fine, 1),
@@ -242,31 +293,25 @@ function bay(): Piece[] {
 }
 
 function ends(): Piece[] {
-  const power = facing.top(0, 112.36, 0);
+  const power = facing.top(0, 111.65, 0);
   const sockets = facing.bottom(0, 0.47, -1.8);
   return [
+    bar("case-dusk", 23.9, 2.2, 6.6, 0.4, place(0, 110.55, 0), fine, 1),
     sheet("hole", roundRect(23.9, 6.6, 3.2, 4), power, fine),
-    pushed("rubber", roundRect(22.5, 5.6, 2.7, 4), 0.97, 0.32, power, { ...fine, press: { names: ["power"], travel: 0.23 } }, 2),
+    pushed("rubber", roundRect(22.5, 5.6, 2.7, 4), 1.68, 0.32, power, { ...fine, press: { names: ["power"], travel: 0.23 } }, 2),
     pushed("console-pale", roundRect(31.4, 9.5, 2.3, 3), 0.47, 0.16, sockets, fine, 2),
     ...[[-7.4, 2.4], [2.3, 1.75], [7.8, 0.85]].flatMap(([x, r]) => [
       sheet("case-silver", circle(r + 0.34, 14), facing.bottom(x, 0, -1.8), fine),
       sheet("hole", circle(r, 14), facing.bottom(x, -0.08, -1.8), { weight: 0 }),
     ]),
     ...[-4, -1.6].map(x => bar("gold", 1.35, 5.2, 0.4, 0, facing.bottom(x, -0.17, -1.8), hidden)),
-    ...[-1, 1].flatMap(s => {
-      const side = s < 0 ? facing.left(-22.9, 38, 0) : facing.right(22.9, 38, 0);
-      return [
-        pushed("console-pale", roundRect(5.5, 18.2, 2.7, 3), 0.85, 0.32, side, hidden, 2),
-        sheet("case-ink", roundRect(2.6, 7.6, 1.1, 3), side.clone().multiply(place(0, 1.5, 0.88)), hidden),
-      ];
-    }),
-    ...[17, 19.5, 22].map(y => sheet("hole", roundRect(4.5, 0.75, 0.36, 2), facing.right(21.5, y, 2.1), hidden)),
+    ...sides(),
   ];
 }
 
 export function nokia3310(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: [
-    body("case-silver", inset(inner, 0.8), -2.1, 5.6, { front: 0.9, back: 0.85 }, place(), { weight: 0.7 }),
+    body("case-silver", inset(inner, 0.8), -2.1, 5.6, { front: 0.9, back: 0.85 }, place(), { weight: 0.7, plain: true }),
     ...screen(), ...ends(),
     ...bareFront().map(p => state?.with?.front === "none" || openOf(state, "front") ? p : { ...p, only: "mesh" as const }),
     ...bay().map(p => ({ ...p, only: "mesh" as const })),

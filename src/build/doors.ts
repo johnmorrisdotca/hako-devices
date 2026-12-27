@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { gadgetDrawing } from "../draw/solid.ts";
 import type { Drawing } from "../draw/drawing.ts";
-import { type DeviceState, type Opening, openingsOf, openingTravel, openOf } from "../moving.ts";
+import { coverTravel, type DeviceState, type Opening, openingsOf, openingTravel, openOf } from "../moving.ts";
 import { hiddenBy, shapesOf } from "../draw/hidden.ts";
 import { COVER } from "./desk.ts";
 import { Box, type Vec3 } from "./kit.ts";
@@ -38,7 +38,12 @@ export const opens = (state: DeviceState | undefined, name: string): boolean => 
 export const doorOf = (key: string, name: string, state: DeviceState | undefined, made: Gadget): Door => ({ ...made, name, opening: openingsOf(key)[name], open: openOf(state, name) });
 
 /** The turn about a hinge, or the way along a rail, that carries a shut part to where it is when it is `open` as far as this. */
-export function turnedOpen({ hinge, angle, slide }: Opening, open: number): THREE.Matrix4 {
+export function turnedOpen({ hinge, angle, slide, lift }: Opening, open: number): THREE.Matrix4 {
+  if (slide && lift) {
+    const travel = coverTravel(open);
+    const offset = new THREE.Vector3(...slide).multiplyScalar(travel.slide).addScaledVector(new THREE.Vector3(...lift), travel.lift);
+    return new THREE.Matrix4().makeTranslation(...offset.toArray());
+  }
   const [turn, travel] = openingTravel(open, !!slide && angle !== 0);
   const motion = new THREE.Matrix4();
   if (slide) motion.makeTranslation(slide[0] * travel, slide[1] * travel, slide[2] * travel);
@@ -57,6 +62,8 @@ function position(door: Door, end?: number): THREE.Matrix4 {
 
 function panel(door: Door): Gadget {
   const pieces = moveAll(position(door), door.pieces);
+  const { release } = door.opening;
+  if (release && coverTravel(door.open).release > 0) return moving({ pieces }, [...(door.pressed ?? []), release]);
   return door.pressed ? moving({ pieces }, door.pressed) : { pieces };
 }
 
@@ -66,7 +73,14 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
     const at = [...opening.hinge.at] as Vec3;
     const axis = [...opening.hinge.axis] as Vec3;
     const on = door.on ? { on: `open-${door.on.name}` } : {};
-    const node = m.node(`open-${door.name}`, at, { extras: { ...on, open: { name: door.name, axis, angle: opening.angle, ...(opening.slide ? { slide: m.turned([...opening.slide] as Vec3) } : {}), at: open, sound: opening.sound ?? null } } });
+    const motion = {
+      name: door.name, axis, angle: opening.angle,
+      ...(opening.slide ? { slide: m.turned([...opening.slide]) } : {}),
+      at: open, sound: opening.sound ?? null,
+      ...(opening.lift ? { lift: m.turned([...opening.lift]), release: opening.release } : {}),
+      ...(opening.after ? { after: opening.after } : {}),
+    };
+    const node = m.node(`open-${door.name}`, at, { extras: { ...on, open: motion } });
     const own = gadgetMesh(new Box("door"), panel(door));
     const parts = [...(own.nodes.get("body")?.parts ?? [])];
     for (const [mat, shapes] of parts) for (const shape of shapes) m.add(mat, shape, [-at[0], -at[1], -at[2]], [0, 0, 0], { node });

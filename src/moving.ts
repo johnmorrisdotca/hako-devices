@@ -138,10 +138,23 @@ export interface Opening {
   angleFrom: string | null;
   /** Travel in millimetres. With a nonzero angle the part first tips free of its catch, then slides. */
   slide?: Triple;
+  /** A sliding cover can lift away after its short run along the case. */
+  lift?: Triple;
+  /** The catch held down while the cover slides. */
+  release?: string;
+  /** The cover that must clear this part first. */
+  after?: string;
   sound?: SoundKind;
 }
 
 export const openingTravel = (open: number, combined: boolean) => combined ? [Math.min(1, 4 * open), Math.max(0, (4 * open - 1) / 3)] : [open, open];
+
+/** A sliding catch goes down first, stays down along the rail and springs back as the cover lifts. */
+export function coverTravel(open: number) {
+  const slide = Math.min(1, Math.max(0, (open - 0.1) / 0.2));
+  const lift = Math.max(0, (open - 0.3) / 0.7);
+  return { slide, lift, release: Math.min(1, 10 * open, 10 * (1 - lift)) };
+}
 /** The point of an object that goes into a place. `wired` says the point is on its plug, in the plug's own millimetres (the plug's shoulder at 0, its nose towards +z), and that the object itself stays outside on its wire. */
 export interface Plug extends Join {
   wired?: boolean;
@@ -438,11 +451,30 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
   const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
   return { ...docks, ...PLACES[key] };
 }
-/** A state with the parts open that something in a place holds open: a console with a cartridge in it has its door open. */
+/** A cartridge can hold a door open. A part behind a sliding cover can only move once the cover has cleared it. */
 export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
-  const held = Object.entries(placesOf(key)).flatMap(([name, place]) => (place.holds && (state?.with?.[name] ?? "none") !== "none" ? [place.holds] : []));
+  const places = placesOf(key);
+  const held = Object.entries(places).flatMap(([name, place]) => (place.holds && (state?.with?.[name] ?? "none") !== "none" ? [place.holds] : []));
+  const openings = openingsOf(key);
+  const sequence = Object.entries(openings).find(([, part]) => part.after);
+  if (state && sequence) {
+    const [name, { after }] = sequence;
+    const open = Object.fromEntries(Object.keys(openings).map(part => [part, openOf(state, part)]));
+    // A single fraction runs through the whole removal. A named request
+    // for the part underneath first clears the cover in full.
+    if (after && open[name] && state.with?.[name] !== "none" && state.with?.[after] !== "none") {
+      open[after] = typeof state.open === "number" ? Math.min(1, 2 * open[name]) : 1;
+      if (typeof state.open === "number") open[name] = Math.max(0, 2 * open[name] - 1);
+    }
+    // An explicitly refitted part moves with the same door as the original.
+    const withParts = { ...state.with };
+    for (const part of Object.keys(openings)) {
+      if ((state.live || open[part]) && withParts[part] === places[part]?.takes[0]) delete withParts[part];
+    }
+    return { ...state, open, with: withParts };
+  }
   if (!held.length) return state;
-  return { ...state, open: Object.fromEntries(Object.keys(openingsOf(key)).map((name) => [name, held.includes(name) ? 1 : openOf(state, name)])) };
+  return { ...state, open: Object.fromEntries(Object.keys(openings).map((name) => [name, held.includes(name) ? 1 : openOf(state, name)])) };
 }
 /** The point of an object that goes into a place, or undefined for a thing that goes into nothing. */
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];

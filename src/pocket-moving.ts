@@ -11,11 +11,11 @@ const settings = Object.fromEntries(Array.from({ length: 8 }, (_, i): [string, O
 
 export const POCKET_OPENINGS: Record<string, Record<string, Opening>> = {
   "nokia-3310": {
-    // The back releases at the foot and slides towards the top. The battery
-    // tilts out from the bottom. The lift and slide distances are estimates.
-    back: { hinge: { at: [0, 109, -2], axis: [1, 0, 0] }, angle: 12, angleFrom: null, slide: [0, 46, -15], sound: "slide-switch" },
+    // Service manual p. 3. Hold the catch, slide towards the head, then
+    // lift the cover clear. The distances and the battery angle are estimates.
+    back: { hinge: upright, angle: 0, angleFrom: null, release: "release", slide: [0, 5, 0], lift: [0, 41, -40], sound: "slide-switch" },
     front: { hinge: { at: [0, 109, 2], axis: [-1, 0, 0] }, angle: 14, angleFrom: null, slide: [0, -38, 15], sound: "lid" },
-    battery: { hinge: { at: [0, 83, -6], axis: [1, 0, 0] }, angle: 18, angleFrom: null, slide: [0, -32, -16], sound: "plug" },
+    battery: { hinge: { at: [0, 83, -6], axis: [1, 0, 0] }, angle: 18, angleFrom: null, slide: [0, -32, -16], after: "back", sound: "plug" },
   },
   "curta-type-i": {
     ...settings,
