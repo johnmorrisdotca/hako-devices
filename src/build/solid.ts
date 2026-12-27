@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { type Box, cyl, disc, type Material, rbox, torus, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
 import { type Label, SPARE_INKS } from "./sticker.ts";
-import { type Curls, curled, type Laid, wireGeometry } from "./wire.ts";
+import { type Curls, type Laid, springGeometry, wireGeometry } from "./wire.ts";
 
 export type Point = readonly [number, number];
 
@@ -470,18 +470,18 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
       if (!piece.trails) m.rests(piece.mesh, piece.rest.at);
       continue;
     }
-    if (piece.is === "solid" && piece.sticker) {
+    if (piece.is === "solid" && (piece.sticker || (piece.colour && piece.mat.startsWith("ink-")))) {
       // a material has one colour in a mesh, so the second label in a picture takes a spare ink where the first has the same one in another colour
       const ink = piece.colour ? [piece.mat, ...SPARE_INKS].find((mat) => (m.tints.get(mat) ?? piece.colour) === piece.colour) : piece.mat;
       if (!ink) throw new Error(`No ink left for ${piece.mat} in ${piece.colour}.`);
       if (piece.colour) m.tints.set(ink, piece.colour);
-      m.add(ink, piece.mesh, [0, 0, 0], [0, 0, 0], { node: label, frame: piece.at });
+      m.add(ink, piece.mesh, [0, 0, 0], [0, 0, 0], { node: piece.sticker ? label : "body", frame: piece.at });
       continue;
     }
     if (piece.is !== "lit" && piece.trails) {
       const to = { node: trail, frame: piece.at };
       if (piece.is === "cable") {
-        m.add(piece.mat, piece.curls ? wireGeometry(curled(piece.points, piece.curls, 2 * piece.r), piece.r, 4) : wireGeometry(piece.points, piece.r), [0, 0, 0], [0, 0, 0], to);
+        m.add(piece.mat, piece.curls ? springGeometry(piece.points, piece.curls, piece.r) : wireGeometry(piece.points, piece.r), [0, 0, 0], [0, 0, 0], to);
         m.within(piece.at, () => m.cord(piece.points));
       } else if (piece.is === "solid") m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], to);
       else for (const row of piece.rows) for (const [x, y] of row) m.add(piece.mat, disc(piece.r, piece.seg), [x, y, 0.06], [0, 0, 0], to);

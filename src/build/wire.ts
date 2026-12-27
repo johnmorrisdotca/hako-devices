@@ -21,12 +21,14 @@ export interface WireRun {
   radius?: number;
   /** Which way round the coil goes, seen with x to the right and z up the page: 1 (the default) is anticlockwise. */
   way?: 1 | -1;
+  /** For a spring cord, keep the bow tangent to both strain reliefs. */
+  spring?: boolean;
 }
 
 /** A wire as it lies: the points of its middle line, and which of them go round the coil (the first and the last, how many points make half a turn, and the turn from one point to the next in radians), so that a drawing can write the coil as a few curves. */
 export interface Laid {
   points: Vec3[];
-  coil: { from: number; to: number; per: number; step: number } | null;
+  coil: { from: number; to: number; per: number; step: number; spring?: boolean } | null;
 }
 
 /** The points of half a turn of the coil: 28 to a turn, which reads as a circle from above. */
@@ -162,8 +164,10 @@ function bowed(run: WireRun, reach: number): Vec3[] {
   const side = (coil[0] - a[0]) * -along[1] + (coil[1] - a[1]) * along[0] < 0 ? -1 : 1;
   const span = Math.hypot(b[0] - a[0], b[1] - a[1]);
   // each end keeps the way it was heading for a while, then the two meet in a bow
-  const c0: Flat = [a[0] + out[0] * span * 0.3 - along[1] * side * reach, a[1] + out[1] * span * 0.3 + along[0] * side * reach];
-  const c1: Flat = [b[0] - into[0] * span * 0.3 - along[1] * side * reach, b[1] - into[1] * span * 0.3 + along[0] * side * reach];
+  const handle = run.spring ? span * 0.3 + reach : span * 0.3;
+  const bulge = run.spring ? 0 : side * reach;
+  const c0: Flat = [a[0] + out[0] * handle - along[1] * bulge, a[1] + out[1] * handle + along[0] * bulge];
+  const c1: Flat = [b[0] - into[0] * handle - along[1] * bulge, b[1] - into[1] * handle + along[0] * bulge];
   const curve = Array.from({ length: 23 }, (_, k): Flat => {
     const t = (k + 1) / 24;
     const w = [(1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3];
@@ -224,11 +228,15 @@ export interface Curls {
   across: number;
   pitch: number;
   ends: number;
+  /** Samples per turn for a round spring, including the half turns of its drawing. */
+  samples?: number;
+  /** Facets across the strand. */
+  sides?: number;
 }
 
-/** The middle line of a wound cord `thick` through, whose run is `points`: straight at each end and between them `per` points to a curl, every curl resting on the run, so that it never sinks into the table. With `per` at 2 it is
- * the flat zigzag a drawing shows. The cord's length in the data is that of its run, as it lies wound. */
-export function curled(points: readonly Vec3[], curls: Curls, thick: number, per = 6): Vec3[] {
+/** The middle line of a wound cord, with its straight ends and the
+ * half turns between them. The length is that of its run as it lies wound. */
+function wound(points: readonly Vec3[], curls: Curls, thick: number, per: number): Laid {
   const at = points.map((p) => new THREE.Vector3(...p));
   const far = at.map((_, i) => wireLength(points.slice(0, i + 1)));
   const total = far[far.length - 1];
@@ -240,27 +248,62 @@ export function curled(points: readonly Vec3[], curls: Curls, thick: number, per
     const s = curls.ends + ((total - 2 * curls.ends) * k) / (turns * per);
     while (i + 2 < at.length && far[i + 1] < s) i++;
     const along = at[i + 1].clone().sub(at[i]).normalize();
+    const centre = at[i].clone().addScaledVector(along, s - far[i]);
+    if (curls.samples) {
+      const before = at[i + 1].clone().sub(at[Math.max(0, i - 1)]).normalize();
+      const after = at[Math.min(i + 2, at.length - 1)].clone().sub(at[i]).normalize();
+      along.copy(before).lerp(after, (s - far[i]) / (far[i + 1] - far[i])).normalize();
+    }
     const side = along.clone().cross(upright);
     if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+    side.normalize();
     const angle = (2 * Math.PI * k) / per - Math.PI / 2;
     const [out, up] = per < 3 ? [k === 0 || k === turns * per ? 0 : radius * (k % 2 ? 1 : -1), 0] : [radius * Math.cos(angle), radius * (1 + Math.sin(angle))];
-    return at[i].clone().addScaledVector(along, s - far[i]).addScaledVector(side.normalize(), out).addScaledVector(upright, up).toArray();
+    const lift = curls.samples ? side.clone().cross(along) : upright;
+    return centre.addScaledVector(side, out).addScaledVector(lift, up).toArray();
   });
-  return [...points.filter((_, k) => far[k] < curls.ends - 1e-6), ...wound, ...points.filter((_, k) => far[k] > total - curls.ends + 1e-6)];
+  const start = points.filter((_, k) => far[k] < curls.ends - 1e-6);
+  const end = points.filter((_, k) => far[k] > total - curls.ends + 1e-6);
+  const from = start.length;
+  return {
+    points: [...start, ...wound, ...end],
+    coil: { from, to: from + turns * per, per: per / 2, step: 2 * Math.PI / per, spring: true },
+  };
+}
+
+/** With two points to a turn this is the flat zigzag of the older drawings. */
+export function curled(points: readonly Vec3[], curls: Curls, thick: number, per = curls.samples ?? 6): Vec3[] {
+  return wound(points, curls, thick, per).points;
+}
+
+/** The drawing's cubic curves follow the same helix as the mesh. */
+export function springLine(points: readonly Vec3[], curls: Curls, thick: number): Laid {
+  return wound(points, curls, thick, curls.samples ?? 6);
+}
+
+export function springGeometry(points: readonly Vec3[], curls: Curls, r: number): THREE.BufferGeometry {
+  return wireGeometry(curled(points, curls, 2 * r), r, curls.sides ?? 4, !!curls.samples);
 }
 
 /** A round wire through points, `sides` flat faces round it and nothing more between two points: the mesh of a cord. */
-export function wireGeometry(points: readonly Vec3[], r: number, sides = 5): THREE.BufferGeometry {
+export function wireGeometry(points: readonly Vec3[], r: number, sides = 5, spring = false): THREE.BufferGeometry {
   const at = points.map((p) => new THREE.Vector3(...p));
   const position: number[] = [];
   const normal: number[] = [];
   const index: number[] = [];
   const upright = new THREE.Vector3(0, 1, 0);
+  const previous = new THREE.Vector3();
+  const tangent = new THREE.Vector3();
   at.forEach((p, i) => {
     const along = at[Math.min(i + 1, at.length - 1)].clone().sub(at[Math.max(i - 1, 0)]).normalize();
     const side = along.clone().cross(upright);
     if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+    // Carry the section around a spring's turns, including the points
+    // where its tangent crosses the vertical.
+    if (spring && i) side.copy(previous).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(tangent, along));
     side.normalize();
+    previous.copy(side);
+    tangent.copy(along);
     const over = side.clone().cross(along);
     for (let k = 0; k < sides; k++) {
       const angle = (2 * Math.PI * k) / sides;

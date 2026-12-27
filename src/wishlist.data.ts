@@ -1637,6 +1637,7 @@ export const PLANNED: readonly PlannedDevice[] = [
   {"key":"colecovision","name":"ColecoVision","family":"ColecoVision","shelf":"consoles","maker":"Coleco","status":"planned","tagIds":TAG_SETS[3]},
   {"key":"coleco-telstar","name":"Coleco Telstar","family":"Telstar","shelf":"consoles","maker":"Coleco","status":"planned","tagIds":TAG_SETS[3]},
   {"key":"vectrex","name":"Vectrex","family":"Vectrex","shelf":"consoles","maker":"GCE / Milton Bradley","status":"planned","tagIds":TAG_SETS[3]},
+  {"key":"vectrex-controller","name":"Vectrex controller","family":"Vectrex","shelf":"consoles","maker":"GCE","status":"planned","tagIds":TAG_SETS[6]},
   {"key":"3do-goldstar-gdo-101","name":"3DO (Goldstar GDO-101)","family":"3DO","shelf":"consoles","maker":"Goldstar","status":"planned","tagIds":TAG_SETS[3]},
   {"key":"intv-super-pro-system-intellivision-iii","name":"INTV Super Pro System (Intellivision III)","family":"Intellivision","shelf":"consoles","maker":"INTV","status":"planned","tagIds":TAG_SETS[3]},
   {"key":"magnavox-odyssey","name":"Magnavox Odyssey","family":"Odyssey","shelf":"consoles","maker":"Magnavox","status":"planned","tagIds":TAG_SETS[3]},

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2705 machines. 1015 distinct shapes still to build. 1363 entries are already built: the 567 devices in this package, plus the real models those meshes cover. 1680 entries have a sourced size; the other 1025 are `null` on purpose.**
+**2706 machines. 1016 distinct shapes still to build. 1363 entries are already built: the 567 devices in this package, plus the real models those meshes cover. 1682 entries have a sourced size; the other 1024 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **383** | **161** | **190** |
+| **2** | **Game consoles** | **384** | **162** | **192** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Sony | 45 | 19 | 39 |
 |  | Generic | 36 | 0 | 36 |
@@ -46,18 +46,18 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Panasonic | 3 | 3 | 0 |
 |  | Sharp | 3 | 3 | 0 |
 |  | Retro Games | 3 | 0 | 3 |
+|  | GCE | 2 | 1 | 2 |
 |  | Mattel | 2 | 1 | 0 |
 |  | Fairchild | 2 | 1 | 1 |
 |  | Valve | 2 | 1 | 0 |
 |  | ASUS | 2 | 2 | 0 |
 |  | Tiger Electronics | 2 | 2 | 0 |
 |  | Bandai / Apple | 1 | 1 | 0 |
-|  | GCE / Milton Bradley | 1 | 1 | 0 |
+|  | GCE / Milton Bradley | 1 | 1 | 1 |
 |  | Goldstar | 1 | 1 | 0 |
 |  | INTV | 1 | 1 | 0 |
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | Iomega | 1 | 0 | 1 |
-|  | GCE | 1 | 0 | 1 |
 |  | Olympus | 1 | 0 | 1 |
 |  | Philips | 1 | 0 | 1 |
 |  | iQue | 1 | 1 | 0 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2705** | **1015** | **1680** |
+|  | **Total** | **2706** | **1016** | **1682** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (383 machines, 161 shapes to build)
+### Phase 2: Game consoles (384 machines, 162 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -747,9 +747,9 @@ Channel F Videocart (1976) *built*, Fairchild Channel F (1976).
 
 Vectrex (1982).
 
-**GCE Vectrex** (1 machines, 0 shapes)
+**GCE Vectrex** (2 machines, 1 shapes)
 
-Vectrex cartridge (1982) *built*.
+Vectrex cartridge (1982) *built*, Vectrex controller (1982).
 
 **Generic Floppy disks** (4 machines, 0 shapes)
 

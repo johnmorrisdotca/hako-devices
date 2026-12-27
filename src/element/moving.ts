@@ -3,6 +3,7 @@
 // A press on a part is reported, and what the device does about it is the element's business.
 import { type BufferAttribute, type Camera, type Intersection, type Mesh, type Object3D, Raycaster, Vector2, Vector3 } from "three";
 import { coverTravel, type DeviceState, openingTravel, openOf, type Pressing } from "../moving.ts";
+import { foldingLead } from "./vectrex.ts";
 
 interface Lid {
   node: Object3D;
@@ -135,7 +136,9 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   });
   // the caller's words on a lid go with it
   for (const rider of riders) lids.find((lid) => lid.node.name === rider.userData.on)?.node.attach(rider);
+  const lead = lids.some((lid) => lid.name === "storage") ? foldingLead(stage.device) : undefined;
   const place = (lid: Lid) => {
+    if (lid.name === "storage") lead?.(lid.now);
     if (lid.slide && lid.lift) {
       const now = coverTravel(lid.now);
       const built = coverTravel(lid.built);

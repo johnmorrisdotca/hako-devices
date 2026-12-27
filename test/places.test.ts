@@ -158,7 +158,9 @@ test("an object in a place takes no part away from the drawing of its host", () 
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
-  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES };
+  const hidden: Readonly<Record<string, readonly string[]>> = {
+    "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES,
+  };
   for (const host of HOSTS)
     for (const [name, place] of Object.entries(placesOf(host)))
       for (const object of place.takes)

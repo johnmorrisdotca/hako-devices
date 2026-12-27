@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { FOV_DEG, frameFor } from "../framing.ts";
 import { type Box, extent, type Vec3 } from "../build/kit.ts";
+import type { Laid } from "../build/wire.ts";
 import { type DrawingStyle, inStyle, STYLES } from "../styles.ts";
 import { packed, tight } from "./packed.ts";
 
@@ -371,11 +372,16 @@ export class Drawing {
   }
 
   /** A cord through points, `r` thick in millimetres: a dark line with a light edge and a fine light line along its middle, which tells the turns of a coil apart; written once and used for all three. Its coil is written as curves, half a turn each: `coil` says which points go round it, how many make half a turn and the angle from one to the next. */
-  cord(points: Vec3[], r: number, dark: string, layer = 1, coil: { from: number; to: number; per: number; step: number } | null = null): this {
+  cord(points: Vec3[], r: number, dark: string, layer = 1, coil: Laid["coil"] = null): this {
     const [a, b] = [this.at(points[0]), this.at([points[0][0] + 1, points[0][1], points[0][2]])];
     const px = Math.max(2.6, 2 * r * Math.hypot(a[0] - b[0], a[1] - b[1]));
     const seen = points.map((p) => this.at(p));
-    const tenths = (i: number, by: Point = [0, 0]): Point => [Math.round((seen[i][0] + by[0]) * 10), Math.round((seen[i][1] + by[1]) * 10)];
+    // Tiny turns on a fitted controller need only pixel precision.
+    // Round the absolute points so errors never accumulate along the lead.
+    const unit = coil?.spring && px <= 2.6 ? 10 : 1;
+    const tenths = (i: number, by: Point = [0, 0]): Point => [
+      Math.round((seen[i][0] + by[0]) * 10 / unit) * unit, Math.round((seen[i][1] + by[1]) * 10 / unit) * unit,
+    ];
     // how far a curve's handle reaches along the cord at a point, for the part of a turn it spans
     const reach = coil ? ((4 / 3) * Math.tan((coil.per * coil.step) / 4)) / (2 * Math.sin(coil.step)) : 0;
     const handle = (i: number, way: number): Point => [(seen[i + 1][0] - seen[i - 1][0]) * reach * way, (seen[i + 1][1] - seen[i - 1][1]) * reach * way];
