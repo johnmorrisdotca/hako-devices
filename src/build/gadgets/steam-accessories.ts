@@ -3,7 +3,7 @@
 import { Vector3 } from "three";
 import { STEAM_WIRES } from "../../steam-moving.ts";
 import type { Lay } from "../placing.ts";
-import { bar, cable, circle, facing, type Gadget, inset, type Piece, place, roundRect, sheet, solid, trailing, turned } from "../solid.ts";
+import { bar, cable, circle, facing, type Gadget, inset, type Piece, place, pushed, roundRect, sheet, solid, trailing, turned } from "../solid.ts";
 import { layWire } from "../wire.ts";
 import { microMouth, microSocket } from "./dualshock-controls.ts";
 import { layer, plate } from "./flat-shell.ts";
@@ -12,11 +12,11 @@ import { plugA, tub } from "./usb-parts.ts";
 
 export function receiver(): Gadget {
   const at = facing.front(0, 3.8, 5);
+  const shell = roundRect(17.4, 22, 1.1, 3);
   return { pieces: [
-    bar("plastic-black", 17.4, 7.6, 22, 1.1, place(0, 3.8, -6), { plain: true }, 2),
+    ...[0, 3.9].map(y => pushed("plastic-black", shell, 3.7, 0.14, facing.top(0, y, -6), { plain: true, weight: 0.65 }, 1)),
+    pushed("hole", inset(shell, 0.1), 0.2, 0, facing.top(0, 3.7, -6), fine),
     ...plugA(at, { tongue: "plastic-black" }),
-    sheet("hole", roundRect(15.7, 6.4, 1.2, 3), facing.back(0, 3.8, -17), fine),
-    sheet("matte-black", roundRect(15.1, 5.8, 1, 3), facing.back(0, 3.8, -17), { ...fine, lift: 0.1 }),
   ] };
 }
 
