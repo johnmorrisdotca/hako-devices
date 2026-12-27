@@ -2,6 +2,11 @@
 export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
   ["macintosh-keyboard", "Macintosh Keyboard", "classics", [340, 146, 64], {}],
+  ["vision-pro-solo-knit-band", "Vision Pro Solo Knit Band (S)", "classics", null, {}],
+  ["vision-pro-light-seal", "Vision Pro Light Seal (21W)", "classics", null, {}],
+  ["vision-pro-light-seal-cushion", "Vision Pro Light Seal Cushion (W)", "classics", null, {}],
+  ["vision-pro-battery", "Vision Pro Battery", "classics", [69, 144, 19], { "usb-c": 1 }],
+  ["vision-pro-power-cable", "Vision Pro Power Cable", "classics", null, {}],
   ["apple-usb-mouse", "Apple USB Mouse", "classics", [75, 75, 30], { "usb-a": 1 }],
   ["amazon-kindle", "Kindle (1st generation)", "tablets-phones", [135, 191, 18], { audio: 1, power: 1 }],
   ["nes-controller", "NES controller", "classics", [123.4, 53.2, 17.5], {}],

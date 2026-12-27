@@ -1,4 +1,5 @@
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
+import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS, APPLE_WIRES } from "./apple-moving.ts";
 import { deviceByKey } from "./catalogue.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
@@ -27,6 +28,7 @@ export interface WireFacts {
 
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
+  ...APPLE_WIRES,
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
   // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
@@ -149,6 +151,7 @@ export interface Plug extends Join {
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
   ...PLAYSTATION_PLACES,
+  ...APPLE_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
@@ -315,6 +318,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS,
   ...PLAYSTATION_OPENINGS,
+  ...APPLE_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
     battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
@@ -369,6 +373,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 const PLUGS: Readonly<Record<string, Plug>> = {
   ...NINTENDO_PLUGS,
   ...PLAYSTATION_PLUGS,
+  ...APPLE_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "messagepad-battery-pack": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },

@@ -32,12 +32,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
       front("key", 44, 72, 4, 64, { material: "plastic-char", out: 0.2 }),
     ],
   },
-  "zx-spectrum-16k-48k": {
-    size: [233, 144, 30],
-    body: "plastic-black",
-    corner: 3,
-    marks: [top("key", 0, 22, 16, 14, { cols: 10, rows: 4, gap: 6 }), top("dark", 0, -52, 214, 4)],
-  },
   "airpods-1": {
     size: [44.3, 21.3, 53.5],
     body: "plastic-white",
@@ -51,13 +45,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     marks: [front("dark", 0, 30, 52, 0.6), front("light", 0, 18, 2, 2, { round: true })],
   },
   "airpods-max": { size: [168.6, 83.4, 187.3], body: "alu", corner: 16, marks: [], shape: "headphones" },
-  "apple-vision-pro": { size: [190, 120, 110], body: "alu", corner: 26, marks: [], shape: "headset" },
-  "playstation-5": {
-    size: [104, 260, 390],
-    body: "plastic-white",
-    corner: 18,
-    marks: [front("dark", 0, 195, 40, 370), front("slot", -36, 225, 3, 110), front("key", 36, 330, 8, 8, { round: true }), front("dark", 36, 60, 12, 5)],
-  },
   "apple-tv-4k-1st-generation": {
     size: [98, 98, 35],
     body: "plastic-black",

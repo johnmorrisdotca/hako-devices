@@ -29,6 +29,7 @@ import { dualsense } from "./controllers-dualsense.ts";
 import { gamecubeController } from "./controllers-gamecube.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
+import { APPLE_GADGETS } from "./apple.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
 import { DISCS } from "./discs.ts";
@@ -129,6 +130,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...USB_ADAPTERS,
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
+  ...APPLE_GADGETS,
 };
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
