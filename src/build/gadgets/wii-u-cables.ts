@@ -74,3 +74,32 @@ export function gameAdapter(lay?: Lay): Gadget {
     ]),
   ] };
 }
+
+// WUP-002 has a wider, keyed two-pole plug and a larger transformer.
+export function consoleAdapter(lay?: Lay): Gadget {
+  const run = WII_U_WIRES["wii-u-ac-adapter"];
+  const at = lay?.plug ?? place(-99, 5.5, 52);
+  const from = new Vector3(0, 0, -32).applyMatrix4(at).toArray();
+  const tip = new Vector3().setFromMatrixPosition(at).toArray();
+  const lead = layWire({
+    from, out: [from[0] - tip[0], from[2] - tip[2]], to: [-84, 22, 0], into: [1, 0],
+    coil: lay?.coil ?? [-112, -80], length: run.length, thick: run.thick,
+  });
+  const mains = layWire({
+    from: [84, 22, 0], out: [1, 0], to: [103, 9, 44], into: [0, 1],
+    coil: [118, -65], length: 1000, thick: 5,
+  });
+  const plug = place(103, 9, 68);
+  return { pieces: [
+    bar("plastic-grey", 148, 45, 70, 3.4, place(0, 22.5, 0), { plain: true }, 1),
+    cable("plastic-grey", lead, run.thick), cable("plastic-grey", mains, 5),
+    ...trailing([
+      ...[-1, 1].map(s => bar("plastic-grey", 10, 9, 9, 1.4, place(79 * s, 22, 0), fine, 1)),
+      ...ends(at, 18, 12, 24),
+      bar("pad-gold", 13.6, 9, 10, 0.6, at.clone().multiply(place(0, 0, 5)), { plain: true }, 1),
+      ...[-3.5, 3.5].map(x => sheet("hole", roundRect(3, 3, 1.4, 3), at.clone().multiply(place(x, 0, 10)), fine)),
+      bar("plastic-grey", 24, 18, 24, 2.5, plug.clone().multiply(place(0, 0, -12)), { plain: true }, 1),
+      ...[-6.35, 6.35].map(x => bar("steel", 1.4, 6.3, 16, 0.3, plug.clone().multiply(place(x, 0, 8)), { plain: true }, 1)),
+    ]),
+  ] };
+}

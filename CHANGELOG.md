@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Drew the black Wii U console, the vertical stands, the power supply and the clock battery drawer. The front flap covers the SD card and two USB ports. The drive takes Wii U and Wii discs. The open drawer and the SD card outline need review. / 黒い Wii U 本体、縦置きスタンド、電源アダプター、時計用電池の引き出しを描きました。前面のふたの内側に SD カードと USB 端子が2つあります。Wii U と Wii のディスクを入れられます。開いた引き出しと SD カードの輪郭は確認待ちです。
+
 - Drew the Wii U GamePad with its touch screen, stylus, removable battery, charging cradle and play stand. The rear bar and trigger seats need review. / Wii U GamePad のタッチ画面、タッチペン、取り外せる電池、充電スタンドとプレイスタンドを描きました。背面のバーとボタンの取り付け部分は確認待ちです。
 
 - Drew the black Wii U Pro Controller with two upper sticks, a removable battery and cover, and a separate two-metre charging lead. The trigger lettering needs a check. / 黒い Wii U PRO コントローラーに、上側の2本のスティック、取り外せる電池とふた、別体の2メートルの充電ケーブルを描きました。背面ボタンの文字は確認待ちです。
