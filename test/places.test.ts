@@ -194,9 +194,9 @@ test("an object in a place takes no part away from the drawing of its host", () 
   // At either socket the exposed bay replaces the panel's feet and stripe.
   const hidden: Readonly<Record<string, readonly string[]>> = {
     "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES,
-    "vectrex storage": ["#263144", "#141c2d", "#161f30"],
-    "vectrex controller-1": ["#151e2f", "#282e39"],
-    "vectrex controller-2": ["#151e2f", "#282e39"],
+    "vectrex storage": ["#141c2d", "#161f30"],
+    "vectrex controller-1": ["#151e2f", "#68838a"],
+    "vectrex controller-2": ["#151e2f", "#68838a"],
   };
   for (const host of HOSTS)
     for (const [name, place] of Object.entries(placesOf(host)))

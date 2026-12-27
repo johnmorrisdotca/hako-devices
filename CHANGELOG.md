@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The Vectrex stick now pivots at its base in all four directions. The controller has rounded corners, a deeper rim and blue-grey bands. Both drawings show the numbered buttons and the coiled lead. The sleeve still appears detached in the rear notch. / Vectrex のスティックは根元を軸に4方向に傾きます。コントローラーの角を丸め、縁を深くし、帯を青みがかった灰色にしました。2種類の線画にボタンの番号とコイル状のコードを描きました。背面の切り欠きでは、コードの根元が本体から離れて見えます。
+
 - Added the Vectrex controller with a tilting metal stick, four numbered buttons and a coiled lead that fits either socket. / Vectrex のコントローラーに、傾けられる金属製のスティック、番号付きのボタン4つと、どちらの端子にもつなげるコイル状のコードを描きました。
 
 - Drew the 1982 GCE Vectrex with a curved screen, a folding controller bay and a side slot for the cartridge. The lines around the screen need correction. / 1982年の GCE Vectrex に、曲面の画面、折りたたみ式のコントローラー収納部と側面のカートリッジ差し込み口を描きました。画面周りの線は修正が必要です。

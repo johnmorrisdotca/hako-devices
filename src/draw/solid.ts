@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { MATERIALS, type Material, type Vec3 } from "../build/kit.ts";
 import type { Cable, Dots, Gadget, Lit, Piece, Solid } from "../build/solid.ts";
-import { curled } from "../build/wire.ts";
+import { curled, springLine } from "../build/wire.ts";
 import { type Drawing, H, W } from "./drawing.ts";
 import { areaOf, type Cover, coverOf, type Flat, inFront, outlineOf, PH, PW, type Seen, thinned, thinnedLoop, type Tone } from "./outline.ts";
 import { homePicture, phonePicture } from "./pictures.ts";
@@ -254,7 +254,10 @@ export function gadgetDrawing(d: Drawing, gadget: Gadget): Drawing {
     if (piece.is !== "lit" && piece.only === "mesh") continue;
     if (piece.is === "cable") {
       // it lies on the table behind the device: under everything
-      d.within(piece.at, () => d.cord(piece.curls ? curled(piece.points, piece.curls, 2 * piece.r, 2) : ([...piece.points] as Vec3[]), piece.r, "#1b2433", -1, piece.curls ? null : piece.coil));
+      const line = piece.curls?.samples ? springLine(piece.points, piece.curls, 2 * piece.r)
+        : piece.curls ? { points: curled(piece.points, piece.curls, 2 * piece.r, 2), coil: null }
+        : { points: [...piece.points] as Vec3[], coil: piece.coil };
+      d.within(piece.at, () => d.cord(line.points, piece.r, "#1b2433", -1, line.coil));
       continue;
     }
     if (piece.is === "solid" && piece.group) {
