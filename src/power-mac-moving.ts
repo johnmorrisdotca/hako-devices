@@ -1,0 +1,38 @@
+import type { Opening, Place, Plug, Pressing } from "./moving.ts";
+
+// Millimetres above the table. The 1999 chassis has a single optical drive
+// above a blank bay. The travel and the hinge positions are estimates.
+export const G3_BLUE = "power-macintosh-g3-blue-and-white";
+export const TRAVEL = 138;
+export const FRONT = 201;
+export const HINGE = 97;
+export const DRIVE = 310;
+const side: Opening = { hinge: { at: [HINGE, 24, 0], axis: [0, 0, 1] }, angle: -90, angleFrom: null, sound: "lid" };
+
+function tray(y: number): Opening {
+  return { hinge: { at: [0, y, FRONT], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, TRAVEL], sound: "tray" };
+}
+
+// The disc is on the extended tray, printed face up. A fitted disc keeps
+// the tray out so it can be lifted off without passing through the case.
+function disc(y: number, name: string, dvd: boolean): Place {
+  return {
+    at: [0, y, FRONT + TRAVEL - 69], into: [0, -1, 0], up: [0, 0, 1],
+    takes: ["compact-disc", "cd-r", "video-cd", ...(dvd ? ["dvd"] : [])],
+    holds: name, under: name, sound: "disc",
+  };
+}
+
+export const POWER_MAC_OPENINGS: Record<string, Record<string, Opening>> = {
+  [G3_BLUE]: { side, tray: tray(DRIVE) },
+};
+export const POWER_MAC_PLACES: Record<string, Record<string, Place>> = {
+  [G3_BLUE]: { disc: disc(DRIVE, "tray", false) },
+};
+export const POWER_MAC_PLUGS: Record<string, Plug> = {
+  "cd-r": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
+  "video-cd": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
+};
+export const POWER_MAC_PRESSINGS: Record<string, Pressing> = {
+  [G3_BLUE]: { sound: "click-key" },
+};

@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Redrew the blue and white Power Macintosh G3 with four open grips, a ribbed front and a sliding CD tray. The right panel folds down with the logic board and card brackets. / 青と白の Power Macintosh G3 を描き直しました。四隅に穴の開いた取っ手があり、前面には細い溝が並びます。CDトレイは手前に引き出せます。右側のパネルを倒すと、基板と拡張カードの取り付け金具も一緒に動きます。
+
 - Fixed the Switch Lite so its two card covers open independently. The white triggers now have continuous faces and the shoulder buttons follow the corners when pressed. / Switch Lite の2つのカードのふたを別々に開けられるようにしました。白いトリガーの表面を滑らかにし、肩のボタンは押しても本体の角に沿うようにしました。
 
 - Opened the microSD slot under the original Switch stand. A card slides in with its label facing out. Both bare rails now show five screws and two catches each. / 初代 Switch のスタンドの下に microSD カードの差し込み口を設けました。カードはラベルを外側に向けて差し込みます。コントローラーを外すと、左右のレールにそれぞれ5本のねじと2つの留め具が見えます。

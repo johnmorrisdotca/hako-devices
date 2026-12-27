@@ -1,4 +1,4 @@
-// The curved Macs of 1999 to 2004: the G3 and G4 towers, the G3 All-in-One and the eMac.
+// The curved G3 All-in-One, eMac and remaining G4 towers.
 import { lean, type DeskSpec, onFace, type Piece, sliced } from "../../desk.ts";
 import type { Material } from "../../kit.ts";
 import { type Face, PLATINUM } from "./shared.ts";
@@ -51,14 +51,6 @@ function curvedTower({ shell, panel, handles, front }: Curved): DeskSpec {
     prints: [{ id: "side", at: [CW / 2 + 0.2, CH / 2 - 40, 0], turn: [0, 90, 0], w: 160, h: 30 }],
   };
 }
-
-export const G3_BLUE = curvedTower({
-  // its side and colours from a photograph; no photograph of its front was opened, so only the bays and the power button are placed
-  shell: "plastic-blue",
-  panel: "plastic-white",
-  handles: "plastic-white",
-  front: (f) => [f.mark("shell", 0, 280, 120, 22, { r: 11, mat: "plastic-white" }), f.mark("shell", 0, 240, 120, 22, { r: 11, mat: "plastic-white" }), f.round("key", 0, 200, 12)],
-});
 
 export const G4_GRAPHITE = curvedTower({
   shell: "plastic-graphite",

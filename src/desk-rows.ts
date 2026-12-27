@@ -49,7 +49,7 @@ export const DESK_ROWS: readonly (readonly [string, string, "next" | "desktops" 
   ["power-mac-g4-agp-graphics", "Power Mac G4, graphite, 1999 to 2001", "classic-macs", [226.1, 467.4, 431.8], { power: 1 }],
   ["power-mac-g4-cube", "Power Mac G4 Cube, 2000", "classic-macs", [195.6, 195.6, 248.9], { "usb-a": 2, ethernet: 1, power: 1 }],
   ["emac-2002", "eMac, 2002 to 2005", "classic-macs", [406, 433, 406], { power: 1 }],
-  ["power-macintosh-g3-blue-and-white", "Power Macintosh G3, blue and white, 1999", "classic-macs", [226, 467, 432], { power: 1 }],
+  ["power-macintosh-g3-blue-and-white", "Power Macintosh G3, blue and white, 1999", "classic-macs", [226, 467, 432], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
   ["power-macintosh-g3-all-in-one", "Power Macintosh G3 All-In-One, 1998", "classic-macs", [408.4, 457.2, 506], { power: 1 }],
   ["power-macintosh-g3-mini-tower", "Power Macintosh G3, beige mini tower, 1997 and 1998", "classic-macs", [243.8, 452.1, 386.1], { power: 1 }],
   ["power-macintosh-g3-desktop", "Power Macintosh G3, beige desktop, 1997", "classic-macs", [365.8, 429.3, 160], { power: 1 }],
