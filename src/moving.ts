@@ -5,11 +5,12 @@ import { DUALSHOCK_PLACES, DUALSHOCK_PLUGS, DUALSHOCK_WIRES } from "./dualshock-
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import { NINTENDO_OPENINGS, NINTENDO_PLACES, NINTENDO_PLUGS } from "./nintendo-movement.ts";
+import { PAD_OPENINGS, PAD_PLACES, PAD_PLUGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
-export { pressingOf } from "./pressings.ts";
+export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
@@ -26,11 +27,11 @@ export interface WireFacts {
   thick: number;
   thickFrom: string | null;
 }
-
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES,
   ...DUALSHOCK_WIRES,
+  "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
   // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
@@ -51,14 +52,12 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   "usb-c-hdmi-adapter": { length: 110, lengthFrom: null, thick: 3.6, thickFrom: null },
   "usb-c-hub": { length: 150, lengthFrom: null, thick: 4, thickFrom: null },
 };
-
 /** The ways a label can be shown. */
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
 export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge", "sg-1000-cartridge", "neo-geo-aes-cartridge", "neo-geo-pocket-cartridge", "virtual-boy-cartridge", "atari-5200-cartridge", "atari-7800-cartridge", "atari-jaguar-cartridge", "colecovision-cartridge", "vectrex-cartridge", "odyssey-2-cartridge", "channel-f-videocart", "commodore-64-cartridge", "playstation-vita-game-card", "compact-cassette", "vhs-cassette", "betamax-cassette", "video8-cassette", "minidv-cassette", "dat-cassette", "microcassette", "digital-compact-cassette", "elcaset", "eight-track-cartridge"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
-
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
 export interface DeviceState {
   /** How far what opens is open, from 0 (shut) to 1: one number for a device with one such part, or a number for each part's name. */
@@ -96,7 +95,6 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
   if (state.live) out.live = true;
   return Object.keys(out).length ? out : undefined;
 }
-
 /** The kinds of sound a moving part makes, one for each kind of part. */
 export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray";
 type Triple = readonly [number, number, number];
@@ -118,6 +116,9 @@ export interface Place extends Join {
   depth?: number;
   /** The device has an object of its own there from the start, which is left out when something else, or "none", is named for the place. */
   own?: boolean;
+  refit?: boolean; // Returning the original part uses the host's moving assembly.
+  /** A plugged-in controller can respond to presses on the host. */
+  controls?: boolean;
   /** On the device's back, or on the side away from the eye of the drawing, which looks at its front and its right: the drawing paints what is in the place first, and the device over it. */
   behind?: boolean;
   /** The cord of what is in the place runs under or behind the device: the drawing paints that cord first, and the device over it. */
@@ -154,7 +155,7 @@ export function openingTravel(open: number, combined: boolean, release?: string)
   const turn = release ? Math.max(0, (open - 0.1) / 0.15) : 4 * open;
   return [Math.min(1, turn), Math.max(0, (4 * open - 1) / 3)];
 }
-/** A catch goes down first, stays down along the rail and springs back as the cover lifts. */
+/** A sliding catch goes down first, stays down along the rail and springs back as the cover lifts. */
 export function coverTravel(open: number) {
   const slide = Math.min(1, Math.max(0, (open - 0.1) / 0.2));
   const lift = Math.max(0, (open - 0.3) / 0.7);
@@ -166,6 +167,7 @@ export interface Plug extends Join {
 }
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
+  ...PAD_PLACES,
   ...PLAYSTATION_PLACES,
   ...DUALSHOCK_PLACES,
   ...POWER_MAC_PLACES, ...XBOX_PLACES, ...APPLE_PLACES,
@@ -335,6 +337,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 };
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS,
+  ...PAD_OPENINGS,
   ...PLAYSTATION_OPENINGS,
   ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...APPLE_OPENINGS,
   ...POCKET_OPENINGS,
@@ -391,6 +394,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
   ...NINTENDO_PLUGS,
+  ...PAD_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS,
   ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...APPLE_PLUGS,
@@ -487,12 +491,6 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
 }
 /** The point of an object that goes into a place, or undefined for a thing that goes into nothing. */
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];
-
-export interface Pressing {
-  sound: SoundKind;
-  /** A keyboard, which the reader's own keys press too: the names of its keys that are not the plain ones, by `KeyboardEvent.code`. A letter is its letter, a digit its digit, and any other key its code in small letters with hyphens ("caps-lock"). */
-  typed?: Readonly<Record<string, string>>;
-}
 
 /** The parts of a device that open, by name: none for most. */
 export const openingsOf = (key: string): Readonly<Record<string, Opening>> => OPENINGS[key] ?? {};

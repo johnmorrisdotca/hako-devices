@@ -19,6 +19,8 @@ export interface Door extends Gadget {
   pressed?: readonly string[];
   /** A rear cover seen behind the machine from the drawing's camera. */
   behind?: boolean;
+  /** Side clearance in the picture for a long cover that swings below the device. */
+  margin?: number;
   /** How far it is open, from 0 to 1. */
   open: number;
 }
@@ -101,6 +103,7 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
     }
     const back = position(door).invert();
     m.roams(parts.flatMap(([, shapes]) => shapes), back, position(door, 1).multiply(back));
+    if (door.margin) m.swung.open.expandByVector(new THREE.Vector3(door.margin, 0, 0));
     // the caller's words lie on the door and turn with it
     for (const print of door.prints ?? []) m.printFace(print.id, print.at, print.turn, print.w, print.h, position(door), { on: node });
   }

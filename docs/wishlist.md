@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2675 machines. 1000 distinct shapes still to build. 1348 entries are already built: the 552 devices in this package, plus the real models those meshes cover. 1667 entries have a sourced size; the other 1008 are `null` on purpose.**
+**2685 machines. 1006 distinct shapes still to build. 1352 entries are already built: the 556 devices in this package, plus the real models those meshes cover. 1671 entries have a sourced size; the other 1014 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,8 +30,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **353** | **146** | **177** |
-|  | Nintendo | 139 | 47 | 54 |
+| **2** | **Game consoles** | **363** | **152** | **181** |
+|  | Nintendo | 149 | 53 | 58 |
 |  | Sony | 45 | 19 | 39 |
 |  | Generic | 36 | 0 | 36 |
 |  | Sega | 30 | 17 | 14 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2675** | **1000** | **1667** |
+|  | **Total** | **2685** | **1006** | **1671** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (353 machines, 146 shapes to build)
+### Phase 2: Game consoles (363 machines, 152 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -903,9 +903,9 @@ Pokémon Mini (2001).
 
 Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995), Super NES (SNS-101) (1997), Super Famicom Jr. (SHVC-101) (1998).
 
-**Nintendo Switch** (7 machines, 5 shapes)
+**Nintendo Switch** (12 machines, 10 shapes)
 
-Joy-Con (L) (2017), Joy-Con (R) (2017), Joy-Con grip (2017), Joy-Con pair (2017), Nintendo Switch (2017) *built*, Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021).
+Joy-Con (L) (2017), Joy-Con (R) (2017), Joy-Con grip (2017), Joy-Con pair (2017), Nintendo Switch (2017) *built*, Switch Pro Controller (2017), Switch Pro Controller battery (2017), Switch Pro Controller left grip (2017), Switch Pro Controller rear cover (2017), Switch Pro Controller right grip (2017), Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021).
 
 **Nintendo Switch 2** (1 machines, 1 shapes)
 
@@ -915,9 +915,9 @@ Nintendo Switch 2 (2025).
 
 Virtual Boy (1995), Virtual Boy cartridge (1995) *built*.
 
-**Nintendo Wii** (3 machines, 2 shapes)
+**Nintendo Wii** (8 machines, 3 shapes)
 
-Wii (RVL-001) (2006) *built*, Wii Family Edition (RVL-101) (2011), Wii Mini (RVL-201) (2012).
+Wii (RVL-001) (2006) *built*, Wii Classic Controller (2006) *built*, Wii Nunchuk (2006), Wii Remote (2006) *built*, Wii Remote battery door (2006) *built*, Wii Remote wrist strap (2006) *built*, Wii Family Edition (RVL-101) (2011), Wii Mini (RVL-201) (2012).
 
 **Nintendo Wii U** (2 machines, 1 shapes)
 

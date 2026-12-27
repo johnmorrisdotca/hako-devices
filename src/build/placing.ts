@@ -1,7 +1,7 @@
 // Putting an object into a place of a device: the frame that carries the object's own millimetres to the device's, from the point where the two meet. An object on a wire stays outside
 // on the table, its plug goes in, and it is told where its plug has gone so that its wire can run there.
 import * as THREE from "three";
-import { type DeviceState, type Join, openOf, placesOf, plugOf } from "../moving.ts";
+import { type DeviceState, type Join, openOf, type Place, placesOf, plugOf, pressingOf, stateOf } from "../moving.ts";
 import { moved, turnY } from "./kit.ts";
 
 /** How an object is laid when it is not alone: where its plug is and where its wire coils, in the object's own millimetres, or how much of it is inside the device it stands in. */
@@ -37,6 +37,17 @@ export interface Guest {
   behind: boolean;
   /** Its cord runs under or behind the device. */
   tucked: boolean;
+}
+
+/** A controller in its own rail or an active extension socket answers to presses on the host. */
+export function stateForGuest(slot: Place, key: string, state: DeviceState | undefined): DeviceState | undefined {
+  const controls = (slot.own || slot.controls) && pressingOf(key);
+  return stateOf({
+    wire: state?.wire,
+    sticker: state?.sticker,
+    stickerColour: state?.stickerColour,
+    ...(controls ? { pressed: state?.pressed, live: state?.live } : {}),
+  });
 }
 
 /** The objects in a device's places, each with its frame. "none" leaves a place empty, also of what the device has there from the start. Throws when a place or an object is not known, or when the object does not fit the place. */

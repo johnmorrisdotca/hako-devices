@@ -20,6 +20,18 @@ All notable changes to this project are written here. The format follows
 
 - Added the white Xbox 360 wireless controller and its AA battery holder. The sticks tilt and click, the triggers move and the holder tips out to expose the contacts. / 白い Xbox 360 ワイヤレス コントローラーと単3電池ホルダーを追加しました。スティックは傾けたり押し込んだりでき、トリガーも動きます。ホルダーを傾けて外すと端子が見えます。
 
+- The Wii Remote now has a recessed extension socket, a sliding strap adjuster and a rounded battery door that still opens after refitting. The strap passes through the plug’s hook and both release tabs move independently. / Wii リモコンの拡張端子にくぼみを設け、ストラップの留め具を動かせるようにしました。丸みのある電池ぶたは取り付け直した後も開きます。ストラップのひもはプラグのフックを通り、左右のつまみは別々に押せます。
+
+- Both drawings show the full leads of the Wii Classic Controller and Nunchuk. The Classic Controller has recessed ZL and ZR buttons and two rear catches that retract with the centre release. Its buttons work independently of the Wii Remote’s. / 2種類の線画に Wii クラシックコントローラと Wii ヌンチャクのコード全体を描きました。クラシックコントローラのZLとZRはくぼみに収まり、中央のボタンを押すと背面の留め具が2つとも引っ込みます。Wii リモコンとは別々にボタンを押せます。
+
+- Added the 2006 Wii Classic Controller with two low sticks, curved shoulder buttons and two rear clip slots. Either wired pad fits the Wii Remote’s extension socket. / 2006年の Wii クラシックコントローラを追加しました。背の低いスティックが2本あり、肩ボタンは曲線に沿って並びます。背面には留め具用の溝が2つあります。どちらの有線コントローラーも Wii リモコンの拡張端子に接続できます。
+
+- The Wii Nunchuk fits the Wii Remote with a 90 cm lead. Its separate drawing needs a rounder nose. / Wii ヌンチャクは90 cmのコードで Wii リモコンにつなげます。単体の図は先端の角にさらに丸みをつける必要があります。
+
+- Added the white Wii Remote with a clear A button, an underside trigger, a removable battery door and a wrist strap. The extension socket is at the foot. / 白い Wii リモコンを追加しました。透明なAボタン、裏側のトリガー、取り外せる電池ぶたとストラップを描きました。下端に拡張端子があります。
+
+- Drew the first Switch Pro Controller with offset sticks, curved shoulders, removable grips and a battery under the rear cover. The grip seams and open cover need further work. / 初代 Switch Pro コントローラーに、左右で位置の異なるスティック、曲線に沿った肩ボタン、取り外せるグリップと背面カバーの下の電池を描きました。グリップの継ぎ目と開いたカバーは修正が必要です。
+
 - Redrew the 2002 Power Mac G4 with two mirrored drive doors, four recessed air intakes and a folding side panel. Each optical tray slides out separately. / 2002年の Power Mac G4 を描き直しました。鏡面仕上げのドライブカバーが2枚あり、前面の下部に4つの吸気口があります。側面のパネルは手前に倒せます。光学ドライブのトレイはそれぞれ引き出せます。
 
 - Redrew the Quicksilver Power Mac G4 with curved drive covers, a recessed speaker and a hinged side panel. The upper cover folds down as the optical tray slides out. / Quicksilver の Power Mac G4 を描き直しました。丸みのあるドライブカバー、奥まったスピーカー、開閉式の側面パネルを描きました。光学ドライブのトレイを引き出すと、上のカバーが手前に倒れます。

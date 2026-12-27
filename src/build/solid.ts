@@ -67,7 +67,6 @@ export interface Press {
   /** A shell that bends down from a line and does not go straight down: a point of that line and the way out from it, on its own face, and how far out the whole travel is reached. What is not out past the line stays. */
   tips?: { at: Point; towards: Point; reach: number };
 }
-
 /** A field of small round holes or studs on a face: rows of points in the face's own plane, facing +Z before `at`. */
 export interface Dots {
   is: "dots";
@@ -446,24 +445,29 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
   const trail = gadget.pieces.some((piece) => piece.is !== "lit" && piece.trails) ? m.node("trail", [0, 0, 0]) : "body";
   const label = gadget.pieces.some((piece) => piece.is === "solid" && piece.sticker) ? m.node("sticker", [0, 0, 0]) : "body";
-  const keys = gadget.pieces.filter((piece): piece is Solid => piece.is === "solid" && piece.rest !== undefined && piece.only !== "drawing" && !piece.trails);
+  const keys = gadget.pieces.filter((piece): piece is Solid => piece.is === "solid" && piece.rest !== undefined && piece.only !== "drawing");
+  // A plug's keys travel with its lead and stay outside the bounds of the handset.
   const short = (v: Vec3) => m.turned(v).map((each) => Math.round(each * 1000) / 1000);
-  const written = keys.map(({ press, rest, mat, mesh }) => ({
-    names: press?.names,
-    travel: press?.travel,
-    mat,
-    tris: (mesh.index ?? mesh.getAttribute("position")).count / 3,
-    dir: short(rest?.going.dir ?? [0, 0, 1]),
-    ...(rest?.going.pivot ? { pivot: { at: short(rest.going.pivot.at), axis: short(rest.going.pivot.axis), angle: rest.going.pivot.angle } } : {}),
-    ...(rest?.going.lean ? { lean: { ...rest.going.lean, at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short) } } : {}),
-    ...(rest?.down.length ? { down: rest.down } : {}),
-  }));
-  const press = keys.length ? m.node("press", [0, 0, 0], { extras: { press: written } }) : "body";
+  const keyNode = (name: string, pieces: Solid[]) => {
+    const written = pieces.map(({ press, rest, mat, mesh }) => ({
+      names: press?.names,
+      travel: press?.travel,
+      mat,
+      tris: (mesh.index ?? mesh.getAttribute("position")).count / 3,
+      dir: short(rest?.going.dir ?? [0, 0, 1]),
+      ...(rest?.going.pivot ? { pivot: { at: short(rest.going.pivot.at), axis: short(rest.going.pivot.axis), angle: rest.going.pivot.angle } } : {}),
+      ...(rest?.going.lean ? { lean: { ...rest.going.lean, at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short) } } : {}),
+      ...(rest?.down.length ? { down: rest.down } : {}),
+    }));
+    return written.length ? m.node(name, [0, 0, 0], { extras: { press: written } }) : "body";
+  };
+  const press = keyNode("press", keys.filter((piece) => !piece.trails));
+  const plug = keyNode("trail", keys.filter((piece) => piece.trails));
   for (const piece of gadget.pieces) {
     if (piece.is !== "lit" && piece.only === "drawing") continue;
-    if (piece.is === "solid" && piece.rest && !piece.trails) {
-      m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], { node: press, frame: piece.rest.to });
-      m.rests(piece.mesh, piece.rest.at);
+    if (piece.is === "solid" && piece.rest) {
+      m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], { node: piece.trails ? plug : press, frame: piece.rest.to });
+      if (!piece.trails) m.rests(piece.mesh, piece.rest.at);
       continue;
     }
     if (piece.is === "solid" && piece.sticker) {

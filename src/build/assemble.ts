@@ -21,7 +21,7 @@ import { slabOptions, type SlabBody } from "./slab-body.ts";
 import { check } from "../catalogue.ts";
 import type { Description, FitReport } from "../fit.ts";
 import { BOARDS, CASES, HATS, HAT_STACK, PARTS, type BoardId, type DriveId, type CaseId, type HatId, type Part, type ScreenId } from "../parts.ts";
-import { type DeviceState, placesOf, pressingOf, settled, stateOf } from "../moving.ts";
+import { type DeviceState, placesOf, settled, stateOf } from "../moving.ts";
 import { DEFAULT_STYLE, STYLES, type StyleName } from "../styles.ts";
 import { hdd35, ssd25 } from "./parts-extra.ts";
 import * as clients from "./clients.ts";
@@ -39,7 +39,7 @@ import * as macs from "./macs.ts";
 import * as nas from "./nas.ts";
 import { nucBody } from "./nuc.ts";
 import { NUC_BODIES } from "./nuc-bodies.ts";
-import { guestsOf, type Lay } from "./placing.ts";
+import { guestsOf, type Lay, stateForGuest } from "./placing.ts";
 import * as pc from "./pc.ts";
 import { SHAPED, SHAPED_LIVE } from "./shaped/index.ts";
 import * as boards from "./pi/boards.ts";
@@ -307,6 +307,9 @@ function assembleBoard(description: Description, report: FitReport): Art {
 
 function assembleBase(description: Description, report: FitReport, state?: DeviceState): Art {
   const key = description.base as string;
+  const places = placesOf(key);
+  const parts = Object.entries(state?.with ?? {}).filter(([name, part]) => !places[name]?.refit || part !== places[name].takes[0]);
+  if (state?.with && parts.length !== Object.keys(state.with).length) state = stateOf({ ...state, with: Object.fromEntries(parts) });
   const art = BASE_ART[key];
   const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null, state };
   const model = new Box("device");
@@ -314,15 +317,12 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   model.within(place, () => art.mesh(model, ctx));
   model.seen = art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
-  const guests = guestsOf(key, state).map((guest) => {
-    // A controller put back in its own rail answers to the same presses as the one fitted at rest.
-    const controls = placesOf(key)[guest.place].own && pressingOf(guest.key);
-    const guestState = stateOf({
-      wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour,
-      ...(controls ? { pressed: state?.pressed, live: state?.live } : {}),
-    });
-    return { ...guest, art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key], frame: place.clone().multiply(guest.frame), ctx: { stand: true, lay: guest.lay, state: guestState } };
-  });
+  const guests = guestsOf(key, state).map((guest) => ({
+    ...guest,
+    art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key],
+    frame: place.clone().multiply(guest.frame),
+    ctx: { stand: true, lay: guest.lay, state: stateForGuest(places[guest.place], guest.key, state) },
+  }));
   const shapes: ReadonlySet<unknown>[] = [];
   for (const guest of guests) {
     const before = new Set(model.nodes.keys());

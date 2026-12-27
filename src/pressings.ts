@@ -1,11 +1,18 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
-import type { Pressing } from "./moving.ts";
+import type { SoundKind } from "./moving.ts";
 import { NINTENDO_PRESSINGS } from "./nintendo-movement.ts";
+import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
+
+export interface Pressing {
+  sound: SoundKind;
+  /** A keyboard, which the reader's own keys press too: the names of its keys that are not the plain ones, by `KeyboardEvent.code`. A letter is its letter, a digit its digit, and any other key its code in small letters with hyphens ("caps-lock"). */
+  typed?: Readonly<Record<string, string>>;
+}
 
 /** A keyboard's keys for a calculator's: the number pad and the signs. */
 const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
@@ -17,6 +24,7 @@ const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter"
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...NINTENDO_PRESSINGS,
+  ...PAD_PRESSINGS,
   ...PLAYSTATION_PRESSINGS,
   ...DUALSHOCK_PRESSINGS,
   ...POWER_MAC_PRESSINGS,
