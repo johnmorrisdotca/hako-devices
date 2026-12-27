@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { isFlat, trailing, type Vec3 } from "../framing.ts";
-import { MATERIALS, type Material } from "./materials.ts";
+import type { Material } from "./materials.ts";
 
 export type { Vec3 };
 export { MATERIALS, type Material, type MaterialSpec } from "./materials.ts";
@@ -47,6 +47,8 @@ export class Box {
   readonly tints = new Map<Material, string>();
   /** Looked at from above whatever its height: a thing whose face is its top, such as a controller with grips that hang down. */
   seen?: "above";
+  /** A loose cable is itself the subject, including the coil and both ends. */
+  frameWire?: boolean;
   /** The room the parts that swing take, shut and fully open. The view is framed on both, and its side is decided on the shut device, so that nothing turns or jumps while a part moves. */
   readonly swung = { shut: new THREE.Box3(), open: new THREE.Box3() };
   /** The room the parts that are pressed take while they are up: the view is framed on it too, so that a key going down moves nothing else. */
@@ -394,6 +396,8 @@ export function extent(model: Box): Extent {
   const swings = !model.swung.open.isEmpty();
   const still = swings ? boundsOf((name) => !/^(trail|open)(-|$)/.test(name) && !model.nodes.get(name)?.extras?.on).union(model.swung.shut) : core;
   const room = swings ? still.clone().union(model.swung.open) : core;
-  const view = { ...trailing(room.min.toArray(), room.max.toArray(), bounds.clone().union(room).min.toArray(), bounds.clone().union(room).max.toArray()), flat: model.seen === "above" || isFlat(still.min.toArray(), still.max.toArray()) };
+  // Give both ends of a loose lead room for the thick outline at the edge.
+  const frame = model.frameWire ? bounds.clone().expandByScalar(0.04 * bounds.getSize(new THREE.Vector3()).length()) : room;
+  const view = { ...trailing(frame.min.toArray(), frame.max.toArray(), bounds.clone().union(frame).min.toArray(), bounds.clone().union(frame).max.toArray()), flat: model.seen === "above" || isFlat(still.min.toArray(), still.max.toArray()) };
   return { bounds, core, view, centre, screen, swings };
 }

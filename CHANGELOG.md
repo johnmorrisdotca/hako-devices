@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Framed the whole Steam Controller USB cable in both drawings and the 3D view. The plug contacts still need a close photograph. / Steam Controller の USB ケーブル全体を2種類の線画と3D表示に収めました。プラグの接点を確認するには接写が必要です。
+
 - Removed the inset from the Steam Controller receiver and added the narrow joint between its two case halves. / Steam Controller のレシーバーの端面のくぼみを取り除き、ケースの上下を分ける細い継ぎ目を描きました。
 
 - Corrected the Steam Controller’s AA polarity and contacts, curved the cover around both paddles and seated its catch. / Steam Controller の単3電池の向きと接点を直し、背面カバーの両端を曲げてパドルを外側に取り付け、留め具の隙間をなくしました。

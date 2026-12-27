@@ -112,7 +112,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "steam-controller-battery-cover": batteryCover,
   "steam-controller-aa-cell": aaCell,
   "steam-controller-receiver": receiver,
-  "steam-controller-usb-cable": controllerCable,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,
@@ -171,6 +170,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  "steam-controller-usb-cable": controllerCable,
   "steam-controller-extension": extension,
   "steam-controller": steamController,
   "valve-steam-deck-lcd": steamDeck,

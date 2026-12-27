@@ -3,12 +3,13 @@
 import { Vector3 } from "three";
 import { STEAM_WIRES } from "../../steam-moving.ts";
 import type { Lay } from "../placing.ts";
-import { bar, cable, circle, facing, type Gadget, inset, type Piece, place, pushed, roundRect, sheet, solid, trailing, turned } from "../solid.ts";
+import { bar, cable, circle, facing, type Gadget, inset, place, pushed, roundRect, sheet, solid, trailing, turned } from "../solid.ts";
 import { layWire } from "../wire.ts";
 import { microMouth, microSocket } from "./dualshock-controls.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { fine, sides } from "./steam-controls.ts";
-import { plugA, tub } from "./usb-parts.ts";
+import { small } from "./small-usb-plug.ts";
+import { plugA } from "./usb-parts.ts";
 
 export function receiver(): Gadget {
   const at = facing.front(0, 3.8, 5);
@@ -46,31 +47,29 @@ export function extension(): Gadget {
 
 export function controllerCable(lay?: Lay): Gadget {
   const run = STEAM_WIRES["steam-controller-usb-cable"];
-  const small = lay?.plug ?? place(-42, 3.2, 43);
+  const smallEnd = lay?.plug ?? place(-42, 3.2, 43);
   const large = place(43, 4.1, 43);
-  const point = (z: number) => new Vector3(0, 0, z).applyMatrix4(small).toArray();
+  const point = (z: number) => new Vector3(0, 0, z).applyMatrix4(smallEnd).toArray();
   const from = point(-24);
   const nose = point(0);
   const lead = layWire({
     from, out: [from[0] - nose[0], from[2] - nose[2]], to: [43, 4.1, 12], into: [0, 1],
     coil: lay?.coil ?? [0, -37], length: run.length, thick: run.thick,
   });
-  const outer = inset(microMouth, 0.12);
-  const inner = inset(outer, 0.24);
-  const sleeve = (at: typeof small, width: number, high: number, length: number): Piece[] => [
-    bar("plastic-black", width, high, length, 1.3, at.clone().multiply(place(0, 0, -length / 2)), { plain: true }, 1),
-    bar("rubber", 5.6, 4.6, 8, 1.1, at.clone().multiply(place(0, 0, -length - 4)), { plain: true }, 1),
-  ];
-  return { pieces: [
-    ...sleeve(small, 11.5, 6.3, 16),
+  return { frameWire: !lay, pieces: [
+    ...small(smallEnd, true, {
+      outer: inset(microMouth, 0.12),
+      wall: 0.24,
+      sleeve: [11.5, 6.3],
+      reliefRadius: 1.1,
+      tongue: { mat: "plastic-black", height: 0.48, centre: -0.36, depth: 5.3 },
+      contacts: { mat: "gold", height: -0.1, length: 3.4, centre: 3.6 },
+      hideNose: true,
+    }),
     cable("rubber", lead, run.thick),
     ...trailing([
-      solid("steel", tub(outer, inner, 6, 5.6), small, { plain: true, weight: 0.55 }),
-      sheet("hole", inner, small.clone().multiply(place(0, 0, 6)), { only: "drawing", weight: 0 }),
-      sheet("hole", inner, small.clone().multiply(place(0, 0, 0.6)), fine),
-      bar("plastic-black", 5, 0.48, 5.3, 0, small.clone().multiply(place(0, -0.36, 3)), fine),
-      ...[-2, -1, 0, 1, 2].map(x => sheet("gold", roundRect(0.4, 3.4, 0.1, 1), small.clone().multiply(facing.top(x, -0.1, 3.6)), fine)),
-      ...sleeve(large, 15.4, 8.2, 23),
+      bar("plastic-black", 15.4, 8.2, 23, 1.3, large.clone().multiply(place(0, 0, -11.5)), { plain: true }, 1),
+      bar("rubber", 5.6, 4.6, 8, 1.1, large.clone().multiply(place(0, 0, -27)), { plain: true }, 1),
       ...plugA(large, { tongue: "plastic-black" }),
     ]),
   ] };

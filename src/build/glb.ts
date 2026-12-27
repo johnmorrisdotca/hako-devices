@@ -162,8 +162,11 @@ export function toGlb(model: Box): Glb {
     extensionsUsed: ["KHR_mesh_quantization", "KHR_materials_emissive_strength"],
     extensionsRequired: ["KHR_mesh_quantization"],
     scene: 0,
-    // how it is looked at goes with the file, for the 3D view, only where a device says it; one with parts that swing takes the box to frame with it, in the file's own metres
-    scenes: [{ name: "device", nodes: nodes.map((_, i) => i), ...(model.seen || swings ? { extras: { ...(model.seen ? { seen: model.seen } : {}), ...(swings ? { view: { min: toFile(framed.min), max: toFile(framed.max), flat: framed.flat } } : {}) } } : {}) }],
+    // Moving parts and loose cables carry their framing box in the file's own metres.
+    scenes: [{ name: "device", nodes: nodes.map((_, i) => i), ...(model.seen || swings || model.frameWire ? { extras: {
+      ...(model.seen ? { seen: model.seen } : {}),
+      ...(swings || model.frameWire ? { view: { min: toFile(framed.min), max: toFile(framed.max), flat: framed.flat } } : {}),
+    } } : {}) }],
     nodes,
     meshes,
     materials,

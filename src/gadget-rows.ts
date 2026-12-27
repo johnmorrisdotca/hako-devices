@@ -48,7 +48,6 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["steam-controller-battery-cover", "Steam Controller battery cover", "classics", null, {}],
   ["steam-controller-aa-cell", "Steam Controller AA cell", "classics", null, {}],
   ["steam-controller-receiver", "Steam Controller wireless receiver", "classics", null, {}],
-  ["steam-controller-usb-cable", "Steam Controller USB cable", "classics", null, {}],
   ["dreamcast-controller", "Dreamcast controller", "classics", [140, 146, 80], {}],
   ["xbox-controller-duke", "Xbox Controller (Duke)", "classics", [177.8, 139.7, 68.6], {}],
   ["xbox-controller-s", "Xbox Controller S", "classics", [160, 120, 70], {}],
