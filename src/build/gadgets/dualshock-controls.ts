@@ -58,7 +58,10 @@ export function sticks(x: number, y: number, z: number, fourth: boolean): Piece[
     const crown = fourth ? turned("rubber", [
       [5.1, 0], [8.3, 0.2], [9.2, 0.9], [9.5, 2.1], [9.4, 3.3], [8.8, 4.1],
       [7.8, high], [6.8, 4.2], [6.2, 3.6], [4.5, 3.2], [0.01, 3.04],
-    ], place(), {}, 24).mesh.rotateX(Math.PI / 2) : roundButton(radius, high, { dome: 1.7, edge: 2.5, seg: 24 });
+    ], place(), {}, 24).mesh.rotateX(Math.PI / 2) : mergeGeometries([
+      roundButton(radius, high, { dome: 1.7, edge: 2.5, seg: 24 }),
+      sheet("rubber", circle(radius, 24), place(), { lift: 0 }).mesh.toNonIndexed().rotateX(Math.PI),
+    ]);
     const boot = turned("rubber", [[lip - 0.75, -1.5], [lip - 1.5, 0.2], [lip - 2.7, 1.3], [6.8, 2.1], [4.9, 2.6], [4.9, stem + 0.2]],
       place(), {}, 20).mesh.rotateX(Math.PI / 2);
     const line = turned("rubber", [[radius, stem], [radius, stem + high]], place(), {}, 18).mesh.rotateX(Math.PI / 2);
@@ -76,16 +79,18 @@ export function sticks(x: number, y: number, z: number, fourth: boolean): Piece[
  * The lower one pivots at its top, with the lip travelling the furthest. */
 export function shoulders(side: Side, x: number, front: number, pivot: number, fourth: boolean): Piece[] {
   const name = side === -1 ? "l" : "r";
-  const upper: Point[] = [[2, 10], [0, 10], [-2.2, 9.1], [-3.5, 7.5], [-4, 5.4], [-4, 2.6], [-3.3, 1.1], [-2, 0.7], [2, 0.7]];
+  const upper: Point[] = fourth
+    ? [[2, 10], [0, 10], [-2.2, 9.1], [-3.5, 7.5], [-4, 5.4], [-4, 2.6], [-3.3, 1.1], [-2, 0.7], [2, 0.7]]
+    : [[2, 11], [-1.4, 11], [-2.3, 10.2], [-2.7, 9.3], [-2.7, 3], [-2, 2.1], [2, 2.1]];
   const trigger: Point[] = fourth
     ? [[2, -0.5], [-2, -0.5], [-3.2, -1.2], [-3.1, -4.3], [-3.8, -8], [-5.7, -12], [-6, -14], [-5.1, -15.3], [-2.5, -15.4], [0.5, -13.4], [3.8, -8.1], [5, -2]]
     : [[2, -0.6], [-2, -0.6], [-3.2, -1.4], [-4.1, -4], [-4.3, -7.3], [-3.7, -10], [-2, -12.2], [0, -13], [3, -12], [4.8, -9], [5, -2]];
   const build = (profile: Point[], lower: boolean) => {
-    const width = lower ? 9 : 10.7;
+    const width = fourth ? (lower ? 9 : 10.7) : 10.2;
     const sections = [-1, -0.94, -0.8, -0.55, 0, 0.55, 0.8, 0.94, 1].map((t) => {
       const roll = 1 - Math.sqrt(1 - t * t);
       return profile.map(([z, y]): Vec3 => [
-        side * (x + t * (width - (lower ? 1.9 : 2.5) * roll - (lower ? 2.8 : 0) * Math.max(0, -y / 15))),
+        side * (x + t * (width - (lower ? 1.9 : 2.5) * roll - (lower && fourth ? 2.8 : 0) * Math.max(0, -y / 15))),
         pivot + y * (1 - roll * (lower ? 0.36 : 0.24)),
         front + z + roll * (z < 0 ? 1.6 : -0.6) + (lower ? 0 : 0.45 * t * t),
       ]);
@@ -94,7 +99,7 @@ export function shoulders(side: Side, x: number, front: number, pivot: number, f
       ? { names: [`${name}2`], travel: fourth ? 5.4 : 4.2, tips: { at: [0, 0], towards: [0, -1], reach: 16 } }
       : { names: [`${name}1`], travel: 1.25 };
     const frame = facing.back(side * x, pivot, front).multiply(place(0, 0, 0, lower ? 22 : -12));
-    return facingOut(solid("plastic-black", skin(sections, 54), place(), { weight: 0.55, crease: 180, press, plain: true }), frame);
+    return facingOut(solid(fourth ? "plastic-black" : "plastic-charcoal", skin(sections, 54), place(), { weight: 0.55, crease: 180, press, plain: true }), frame);
   };
   const well = facing.back(side * x, pivot + 4, front);
   return [

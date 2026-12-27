@@ -47,3 +47,4 @@ function chargingCable(key: string, micro: boolean, lay?: Lay): Gadget {
 }
 
 export const ps4Cable = (lay?: Lay) => chargingCable("playstation-4-usb-cable", true, lay);
+export const ps3Cable = (lay?: Lay) => chargingCable("playstation-3-usb-cable", false, lay);
