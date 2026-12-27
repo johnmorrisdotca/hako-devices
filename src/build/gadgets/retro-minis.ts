@@ -8,13 +8,14 @@ import { A500_PORTS, C64_PORTS } from "../../retro-minis-moving.ts";
 import { caps, capsOf, type CapLayout, type CapRow } from "../caps.ts";
 import { filleted } from "../forms.ts";
 import { keyPlacements, type CapShape, type KeyLayout } from "../keys.ts";
-import type { Material } from "../kit.ts";
+import type { Material, Vec3 } from "../kit.ts";
 import { AMIGA_500 } from "../shaped/amiga-500.ts";
+import { dark, keys } from "../shaped/amiga-parts.ts";
 import { microMouth } from "./dualshock-controls.ts";
 import { socketC } from "./usb-parts.ts";
 import { cap, keyboard, PITCH } from "../shaped/commodore-parts.ts";
 import { sweptSide } from "../shell.ts";
-import { bar, circle, facing, inset, pushed, type Gadget, type Piece, place, type Point, roundRect, sheet, solid, turned } from "../solid.ts";
+import { atDepth, bar, circle, facing, inset, pushed, type Gadget, type Piece, place, type Point, roundRect, sheet, skin as loft, solid, turned } from "../solid.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { button } from "./controllers.ts";
 import { hdmiSocket, slats, usbSocket } from "./parts.ts";
@@ -150,7 +151,7 @@ function wedge(compact: boolean): Piece[] {
     [72.5, 5.6, 1], [2.5, 22.3], [-1.5, 13.3],
   ], steps), 210, 1.2, steps);
   const hood = (steps: number) => sweptSide(filleted([
-    [-70, 18.2], [-58, 29.5, 0.8], [-7.4, 31.9, 0.65], [-7.4, 18.2],
+    [-70, 18.2], [-70, 24.3], [-58, 29.5, 0.8], [-7.4, 31.9, 0.65], [-7.4, 18.2],
   ], steps), 204.5, 0.8, steps);
   return [
     solid(cream, hood(compact ? 1 : 3), place(), { weight: 0.85, plain: true, tint: true, crease: 32, line: hood(1) }),
@@ -167,23 +168,47 @@ function wedge(compact: boolean): Piece[] {
 
 function vents500(compact: boolean): Piece[] {
   const deck = place(0, 30.4, -39, -92.7);
-  const comb = place(0, 24.1, -64, -132);
+  const comb = place(0, 26.9, -64, -113.4);
+  // A stroke per gap keeps the fine comb legible even when the deck
+  // is almost edge-on. At the fitted scale, show every fourth gap.
+  const gaps = compact ? 22 : 86;
+  const lines = Array.from({ length: gaps }, (_, i): Vec3[] => {
+    const x = (i - (gaps - 1) / 2) * 197 / gaps;
+    return [[x, -6.5, 0.14], [x, 6.5, 0.14]];
+  });
   return [
-    slats(shade, 86, 2.29, 0.92, 16.3, 0, comb, fine),
-    ...(compact ? [] : [slats(shade, 86, 2.29, 0.92, 5.1, 0, facing.back(0, 16, -72.5), fine)]),
+    slats(shade, 86, 2.29, 0.92, 13, 0, comb, { weight: 0, pen: { lines, thick: 0.8 }, colour: "#8fa1b8" }),
+    ...(compact ? [] : [slats(shade, 86, 2.29, 0.92, 5.8, 0, facing.back(0, 21.3, -70), fine)]),
     ...Array.from({ length: 10 }, (_, i) => sheet(shade, roundRect(197, 1.1, 0, 1),
-      deck.clone().multiply(place(0, 14.3 - i * 2.5, 0)), { lift: 0.09, weight: 0.35, group: "vents" })),
+      deck.clone().multiply(place(0, 14.3 - i * 2.5, 0)), { lift: 0.09, weight: 0.35, group: "vents",
+        pen: { lines: [[[-98.5, 0, 0.09], [98.5, 0, 0.09]]], thick: 0.65 }, colour: "#8fa1b8" })),
     ...Array.from({ length: compact ? 0 : 9 }, (_, i) =>
       slats("groove-deep", 10, 2.5, 0.7, 12.7, 0, deck.clone().multiply(place(-91 + i * 15.6, 3.05, 0.1, 0, 0, 90)), fine)),
   ];
 }
 
+// The upper right of the letter block takes one moulded Return cap.
+// Its lower leg extends three quarters of a key farther to the left.
+function returnCap(at: ReturnType<typeof place>, compact: boolean): Piece {
+  const corners: Point[] = [[13, -50.9], [32, -50.9], [32, -34.45], [19.4, -34.45], [19.4, -42.95], [13, -42.95]];
+  const outline = compact ? corners : filleted(corners.map(([x, y]) => [x, y, 0.55]), 1);
+  const top = inset(outline, 1.25);
+  const face = sheet("key-pebble", top, place(), { lift: 4.5 }).mesh;
+  const mesh = loft([atDepth(outline, 0), ...(compact ? [] : [atDepth(inset(outline, 0.9), 4)]), atDepth(top, 4.5)]);
+  return solid("key-pebble", mesh, at, { group: "key-pebble", plain: true, tint: true, weight: 0.42, line: face });
+}
+
 function keys500(compact: boolean): Piece[] {
   const original = AMIGA_500.pieces.find((piece) => piece.is === "keys");
   if (!original) throw new Error("Missing Amiga keyboard");
+  const rows = original.layout.rows;
+  const left = -222.5;
   const layout: KeyLayout = {
     ...original.layout,
-    rows: original.layout.rows.map((row) => ({ ...row, material: row.material ? "key-pebble" : undefined })),
+    rows: [
+      ...rows.slice(0, 8), rows[10], keys(left, 2, 2.25, Array(11).fill(1)),
+      keys(left, 3, 0, [2.75], dark), keys(left, 3, 2.75, Array(10).fill(1)), ...rows.slice(14),
+    ],
   };
   const wells = [
     plate(-99.8, -21.2, -90.4, -11.2), plate(-88, -21.2, -34.2, -11.2),
@@ -195,6 +220,7 @@ function keys500(compact: boolean): Piece[] {
   return [
     ...wells.map((outline) => sheet(shade, outline, at, { weight: 0, lift: 0.05, only: "mesh" })),
     ...moulded(layout, cap("key-chalk"), 8.5, 4.35, at, compact).map((row) => ({ ...row, plain: true })),
+    returnCap(at, compact),
     ...(["led-ruby", "led-green"] as const).map((mat, i) => sheet(mat, roundRect(7.1, 1.25, 0, 1),
       at.clone().multiply(place(92, -15.6 - i * 3.9, 0)), { weight: 0.35, lift: 0.12, tint: true })),
   ];
@@ -203,15 +229,22 @@ function keys500(compact: boolean): Piece[] {
 function connections(compact: boolean): Piece[] {
   const back = (x: number, y: number) => facing.back(x, y, -73.2);
   const side = (z: number, y: number) => facing.right(105, y, z);
+  const panel = plate(-62, -7.7, 62, 4.5, [4, 4, 0.6, 0.6], compact ? 1 : 2);
+  // The USB-C opening drops from the seam into the lower half of the panel.
+  const cutout = plate(-40.35, -4.55, -30.65, 0.12, [0.7, 0, 0, 0.7], 2);
+  const thumb = side(-32, 18.4);
+  const lip = filleted([[-21.25, -3.5], [21.25, -3.5], [21.25, 0.1], [6.5, 0.1, 0.5],
+    [6.5, -2.8, 0.6], [-6.5, -2.8, 0.6], [-6.5, 0.1, 0.5], [-21.25, 0.1]], 1);
   return [
-    pushed(cream, plate(-62, -7.7, 62, 4.5, [4, 4, 0.6, 0.6], 2), 0.8, 0.25, facing.back(0, 13, -72.5), { weight: 0.55, plain: true, tint: true }, 1),
+    solid(cream, layer(panel, 0, 0.8, [cutout], [0, compact ? 0 : 0.2]), facing.back(0, 13, -72.5), { weight: 0.55, plain: true, tint: true }),
     ...A500_PORTS.flatMap((x) => usbSocket(back(x, 13), "key-chalk")),
-    ...hdmiSocket(back(14, 11.8)), ...socketC(back(35.5, 10.6)),
-    ...button("power", 0.7, cream, 4.25, 1.25, back(53.5, 13), { dome: 0.35, edge: 0.45, seg: compact ? 8 : 14 }).map((piece) => ({ ...piece, plain: true, tint: true })),
+    ...hdmiSocket(back(14, 11.8)), ...socketC(facing.back(35.5, 10.6, -72.53)),
+    ...button("power", 0.7, cream, 4.25, 1.25, facing.back(53.5, 13, -73.3), { dome: 0.35, edge: 0.45, seg: compact ? 8 : 14 }).map((piece) => ({ ...piece, plain: true, tint: true })),
     // The moulded disk mouth and eject nub have no moving mechanism.
     sheet("hole", roundRect(42.5, 2.65, 0, 1), facing.right(102.25, 20.9, -32), { lift: 0.15, weight: 0.5 }),
     sheet("putty", roundRect(15.2, 8.5, 0.5, 1), facing.right(102.25, 26.6, -32), { ...fine, lift: 0.09 }),
-    sheet(shade, roundRect(13, 2.6, 0.6, 2), side(-32, 17.1), { lift: 0.17, weight: 0.35 }),
+    sheet("putty", roundRect(13, 2.8, 0.4, 1), side(-32, 17.05), { ...fine, lift: 0.06 }),
+    pushed(cream, lip, 0.85, compact ? 0 : 0.2, thumb, { weight: 0.35, tint: true, plain: true }, 1),
     sheet("hole", roundRect(8.5, 3.6, 0.8, 1), side(-50, 14.2), { lift: 0.12, weight: 0.35 }),
     pushed(cream, roundRect(7.3, 2.4, 0.4, 2), 1.7, 0.3, side(-50, 14.2), { weight: 0.55, plain: true, tint: true }, 1),
   ];

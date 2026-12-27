@@ -27,7 +27,6 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["amiga-1000-mouse", "Amiga 1000 mouse", "classics", [70, 108, 35], {}],
   ["thec64-mini", "THEC64 Mini", "classics", [200, 102, 39], { "usb-a": 2, hdmi: 1, "usb-micro": 1 }],
   ["thec64-mini-joystick", "THEC64 Mini joystick", "classics", null, {}],
-  ["thea500-mini", "THEA500 Mini", "classics", null, { "usb-a": 3, hdmi: 1, "usb-c": 1 }],
   ["thea500-mini-mouse", "THEA500 Mini mouse", "classics", null, {}],
   ["playstation-controller", "PlayStation controller (SCPH-1010)", "classics", [145, 83, 47], {}],
   ["dualshock", "DualShock (SCPH-1200)", "classics", [152.4, 95.2, 57.2], {}],
