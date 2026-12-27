@@ -10,16 +10,18 @@ import { filleted } from "../forms.ts";
 import { keyPlacements, type CapShape, type KeyLayout } from "../keys.ts";
 import type { Material } from "../kit.ts";
 import { AMIGA_500 } from "../shaped/amiga-500.ts";
+import { microMouth } from "./dualshock-controls.ts";
 import { socketC } from "./usb-parts.ts";
 import { cap, keyboard, PITCH } from "../shaped/commodore-parts.ts";
 import { sweptSide } from "../shell.ts";
-import { bar, circle, facing, pushed, type Gadget, type Piece, place, type Point, roundRect, sheet, solid, turned } from "../solid.ts";
+import { bar, circle, facing, inset, pushed, type Gadget, type Piece, place, type Point, roundRect, sheet, solid, turned } from "../solid.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { button } from "./controllers.ts";
 import { hdmiSocket, slats, usbSocket } from "./parts.ts";
 
 const fine = { weight: 0, only: "mesh" } as const;
-const skin = "putty";
+const skin = "ink-1";
+const beige = { colour: "#685d50" };
 const shade = "putty-shade";
 const deck = place(0, 36.15, -25, -81.8);
 
@@ -67,8 +69,8 @@ function breadbin(): Piece[] {
     turned("rubber", [[0, 0], [4.7, 0], [5, 0.55], [5, 0.85], [0, 0.85]], place(x, 0, z), fine, 10)));
   const bottom = facing.bottom(0, 0.7, 0);
   return [
-    solid(skin, cover(6), place(-0.45, 0, 0), { weight: 1.35, crease: 37, line: cover(2) }),
-    solid(skin, tray(5), place(-0.45, 0, 0), { weight: 0.8, crease: 40, line: tray(2), plain: true }),
+    solid(skin, cover(6), place(-0.45, 0, 0), { ...beige, weight: 1.35, crease: 37, line: cover(2) }),
+    solid(skin, tray(5), place(-0.45, 0, 0), { ...beige, weight: 0.8, crease: 40, line: tray(2), plain: true }),
     bar(shade, 199.6, 0.45, 101.6, 0, place(-0.45, seam - 0.15, 0), { weight: 0.25, plain: true }),
     ...feet,
     slats("groove-deep", 11, 4, 2.05, 20, 0, facing.bottom(-51, 0.7, -16), fine),
@@ -88,7 +90,7 @@ function stripes(): Piece[] {
     ...[-1, 1].map((s) => slats(shade, 6, 2.1, 0.7, 2.7, 0, (s < 0 ? facing.left : facing.right)(s * 100 - 0.45, 33.5, -38.55), fine)),
     ...[6, 21, 36, 51].map((x) => slats("groove-deep", 6, 2.1, 0.65, 10.4, 0, band(x, -38.55).multiply(place(0, 0, 0, 0, 0, 90)), fine)),
     sheet("pill-dusk", roundRect(50, 5.6, 2.8, 5), band(-64, -38.55), { weight: 0.4, lift: 0.12 }),
-    ...colours.map((mat, i) => sheet(mat, roundRect(45 - Math.abs(2 - i), 0.74, 0, 1), band(-64, -40.35 + i * 0.9), { weight: 0, tint: true, lift: 0.19 })),
+    ...colours.map((mat, i) => sheet(mat, roundRect(45 - Math.abs(2 - i), 0.48, 0, 1), band(-64, -39.75 + i * 0.6), { weight: 0, tint: true, lift: 0.19 })),
     sheet("pill-dusk", roundRect(13.2, 5.6, 2.8, 5), band(74, -38.55), { weight: 0.4, lift: 0.12 }),
     turned("led-ruby", [[0, 36.3], [1.45, 36.3], [1.35, 37], [0.9, 37.45], [0, 37.65]], place(77.5, 0, -38.55), { weight: 0.28, plain: true, tint: true, colour: "#d3201c", line: sheet("led-ruby", circle(1.95, 10), place()).mesh.rotateX(-Math.PI / 2).translate(0, 37.6, 0) }, 16, 10),
   ];
@@ -101,7 +103,7 @@ function keys64(compact: boolean): Piece[] {
   const outline = plate(-97.7, -66.5, 97.7, -11.5, 1.2, 2);
   const holes = [well, plate(68.5, -54, 83.5, -16, 0.4, 1)];
   return [
-    solid(skin, layer(outline, -0.3, 0.3, holes), deck, { weight: 0.5, line: layer(outline, -0.3, 0.3), plain: true }),
+    solid(skin, layer(outline, -0.3, 0.3, holes), deck, { ...beige, weight: 0.5, line: layer(outline, -0.3, 0.3), plain: true }),
     ...holes.map((hole) => sheet("umber-shade", hole, deck, { weight: 0, lift: 0.13 })),
     ...moulded(layout, cap("key-umber"), pitch, 3.75, deck.clone().multiply(place(0, 0, 0.13)), compact),
   ];
@@ -113,16 +115,18 @@ function sockets64(): Piece[] {
   const face = roundRect(55, 12.8, 1.8, 3);
   const at = (z: number) => facing.right(99.76, 12.8, z);
   const rear = (x: number, y: number) => facing.back(x - 0.45, y, -51);
-  const micro: Point[] = [[-3.6, 1], [-3.6, -0.4], [-3, -1], [3, -1], [3.6, -0.4], [3.6, 1]];
+  // The power inlet sits just above the seam, with its tongue below the contacts.
+  const micro = rear(64.6, 14.6).multiply(place(0, 0, 0, 0, 0, 180));
   return [
     solid(shade, layer(recess, -0.05, 0.35, [face]), panel, { weight: 0.5, plain: true }),
     sheet("plastic-umber", face, panel, { weight: 0.5, lift: 0.1 }),
     ...C64_PORTS.flatMap((z) => usbSocket(at(z).multiply(place(0, 0, 0.09, 0, 0, 180)), "plastic-white")),
     ...button("power", 0.65, "plastic-char", 3.9, 1.4, at(-34.3), { dome: 0.3, edge: 0.5, seg: 14 }).map((piece) => ({ ...piece, plain: true })),
     ...hdmiSocket(rear(44, 12.2).multiply(place(0, 0, 0, 0, 0, 180))),
-    sheet("steel", micro, rear(64.6, 14.6), { weight: 0.4, lift: 0.08 }),
-    sheet("hole", roundRect(6.4, 1.6, 0.35, 2), rear(64.6, 14.6), { weight: 0, lift: 0.12 }),
-    bar("plastic-char", 5, 0.6, 0.2, 0, rear(64.6, 14.6).multiply(place(0, 0.2, 0.18)), fine),
+    sheet("steel", inset(microMouth, -0.22), micro, { weight: 0.4, lift: 0.08 }),
+    sheet("hole", microMouth, micro, { weight: 0, lift: 0.15 }),
+    bar("plastic-char", 5.5, 0.45, 0.2, 0, micro.clone().multiply(place(0, 0.43, 0.22)), fine),
+    ...[-2, -1, 0, 1, 2].map((x) => bar("pad-gold", 0.42, 0.09, 0.12, 0, micro.clone().multiply(place(x, 0.17, 0.24)), fine)),
   ];
 }
 
