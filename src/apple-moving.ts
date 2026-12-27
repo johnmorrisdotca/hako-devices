@@ -15,7 +15,20 @@ const plug = { at: centre, into: front, up };
 const dial = (at: Opening["hinge"]["at"]): Opening => ({ hinge: { at, axis: [-1, 0, 0] }, angle: -240, angleFrom: null, sound: "wheel" });
 const crown = (at: Opening["hinge"]["at"]): Opening => ({ hinge: { at, axis: up }, angle: 360, angleFrom: null, sound: "wheel" });
 
+const side = (s: number) => ({ at: [s * 48, 51, 0] as const, into: [s * 0.9396926207859084, -0.3420201433256687, 0] as const,
+  up: [s * 0.3420201433256687, 0.9396926207859084, 0] as const, takes: ["airpods-max-cushion"], own: true, behind: true, sound: "plug" as const });
+const headphones: Record<string, Place> = {
+  band: { at: centre, into: front, up, takes: ["airpods-max-headband"], own: true, behind: true, sound: "plug" },
+  left: side(1), right: side(-1),
+};
+const headphoneMotion: Record<string, Opening> = {
+  crown: { ...crown([-74.5, 93.5, 17]), hinge: { at: [-74.5, 93.5, 17], axis: [-0.3420201433256687, 0.9396926207859084, 0] } },
+  band: { hinge: { at: centre, axis: up }, angle: 0, angleFrom: null, slide: [0, 26, 0], sound: "slide-switch" },
+};
+
 export const APPLE_PLUGS: Readonly<Record<string, Plug>> = {
+  "airpods-max-headband": plug,
+  "airpods-max-cushion": plug,
   "vision-pro-solo-knit-band": plug,
   "vision-pro-light-seal": plug,
   "vision-pro-light-seal-cushion": plug,
@@ -24,6 +37,8 @@ export const APPLE_PLUGS: Readonly<Record<string, Plug>> = {
 };
 
 export const APPLE_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
+  "airpods-max": headphones,
+  "apple-airpods-max-usb-c": headphones,
   "apple-vision-pro": {
     band: { at: [0, 50, -88], into: front, up, takes: ["vision-pro-solo-knit-band"], own: true, behind: true, sound: "plug" },
     seal: { at: [0, 50, 0], into: front, up, takes: ["vision-pro-light-seal"], own: true, behind: true, sound: "plug" },
@@ -37,6 +52,8 @@ export const APPLE_PLACES: Readonly<Record<string, Readonly<Record<string, Place
 };
 
 export const APPLE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  "airpods-max": headphoneMotion,
+  "apple-airpods-max-usb-c": headphoneMotion,
   "apple-vision-pro": {
     crown: crown([-57, 89.1, 5]),
     dial: dial([-87.8, 50, -88]),
@@ -47,5 +64,7 @@ export const APPLE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Ope
 };
 
 export const APPLE_PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "airpods-max": { sound: "click-key" },
+  "apple-airpods-max-usb-c": { sound: "click-key" },
   "apple-vision-pro": { sound: "click-key" },
 };

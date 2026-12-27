@@ -1,7 +1,13 @@
 import type { Making } from "../doors.ts";
 import { visionPro, soloBand, lightSeal, sealCushion, visionBattery, powerCable } from "./apple-vision-pro.ts";
 
+import { airPodsMax, airPodsMaxUSB, canopy, earCushion } from "./airpods-max.ts";
+
 export const APPLE_GADGETS: Readonly<Record<string, Making>> = {
+  "airpods-max": airPodsMax,
+  "apple-airpods-max-usb-c": airPodsMaxUSB,
+  "airpods-max-headband": canopy,
+  "airpods-max-cushion": earCushion,
   "apple-vision-pro": visionPro,
   "vision-pro-solo-knit-band": soloBand,
   "vision-pro-light-seal": lightSeal,

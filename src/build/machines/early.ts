@@ -44,7 +44,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 9,
     marks: [front("dark", 0, 30, 52, 0.6), front("light", 0, 18, 2, 2, { round: true })],
   },
-  "airpods-max": { size: [168.6, 83.4, 187.3], body: "alu", corner: 16, marks: [], shape: "headphones" },
   "apple-tv-4k-1st-generation": {
     size: [98, 98, 35],
     body: "plastic-black",
