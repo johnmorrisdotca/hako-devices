@@ -9,7 +9,7 @@ import { PAD_OPENINGS, PAD_PLACES, PAD_PLUGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
-import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, VECTREX_WIRES, vectrexState } from "./vectrex-moving.ts";
+import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
 export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
@@ -30,7 +30,7 @@ export interface WireFacts {
 }
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
-  ...APPLE_WIRES, ...DUALSHOCK_WIRES, ...VECTREX_WIRES,
+  ...APPLE_WIRES, ...DUALSHOCK_WIRES,
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },

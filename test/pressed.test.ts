@@ -248,28 +248,6 @@ test("DualShock 4 sticks turn about their bases and click straight down", () => 
   }
 });
 
-test("the Vectrex shaft pivots from its foot towards all four edges of the sloping panel", () => {
-  const build = (pressed: string[]) => fileOf(buildDevice("vectrex-controller", { live: true, pressed }).glb().bytes);
-  const rest = build([]);
-  const index = rest.keys.findIndex((key) => key.mat === "steel");
-  const { lean, dir, names } = rest.keys[index];
-  assert.ok(lean);
-  const dot = (a: number[], b: number[]) => a.reduce((sum, value, i) => sum + value * b[i], 0);
-  const relative = (p: number[]) => p.map((value, i) => value - lean.at[i]);
-  const top = rest.corners[index].flatMap((p, i) => dot(relative(p), dir) > 17.9 ? [i] : []);
-  assert.ok(top.length > 0);
-  const centre = (points: number[][]) => middle(top.map((i) => points[i]));
-  const start = centre(rest.corners[index]);
-  for (const [i, name] of names.entries()) {
-    const tilted = build([name]).corners[index];
-    const shift = centre(tilted).map((value, j) => value - start[j]);
-    assert.ok(Math.abs(dot(shift, lean.arms[i]) - 5.83) < 0.05, name);
-    for (const [j, p] of rest.corners[index].entries()) {
-      assert.ok(Math.abs(Math.hypot(...relative(p)) - Math.hypot(...relative(tilted[j]))) < 0.02, name);
-    }
-  }
-});
-
 test("the Switch sticks can tilt and click independently, also on a reattached controller", () => {
   const host = "nintendo-switch";
   const attached = { "controller-1": "nintendo-switch-joy-con-left", "controller-2": "nintendo-switch-joy-con-right" };

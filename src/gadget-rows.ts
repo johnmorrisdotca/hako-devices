@@ -109,8 +109,6 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["atari-7800-cartridge", "Atari 7800 cartridge", "classics", [82, 20, 98], {}],
   ["atari-jaguar-cartridge", "Atari Jaguar cartridge", "classics", [108, 19.5, 88.4], {}],
   ["colecovision-cartridge", "ColecoVision cartridge", "classics", [81, 19, 87], {}],
-  ["vectrex", "Vectrex", "classics", [247.65, 292.1, 368.3], {}],
-  ["vectrex-controller", "Vectrex controller", "classics", [190.5, 63.5, 38.1], {}],
   ["vectrex-cartridge", "Vectrex cartridge", "classics", [74.5, 22.8, 71.5], {}],
   ["odyssey-2-cartridge", "Odyssey 2 cartridge", "classics", [80, 21, 127], {}],
   ["channel-f-videocart", "Channel F Videocart", "classics", [103, 20.4, 144], {}],

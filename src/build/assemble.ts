@@ -305,17 +305,17 @@ function assembleBoard(description: Description, report: FitReport): Art {
   };
 }
 
-function assembleBase(description: Description, report: FitReport, state?: DeviceState): Art {
+export function assembleBase(description: Description, report: FitReport, state?: DeviceState): Art {
   const key = description.base as string;
   const places = placesOf(key);
   const parts = Object.entries(state?.with ?? {}).filter(([name, part]) => !places[name]?.refit || part !== places[name].takes[0]);
   if (state?.with && parts.length !== Object.keys(state.with).length) state = stateOf({ ...state, with: Object.fromEntries(parts) });
-  const art = BASE_ART[key];
+  const art = BASE_ART[key] ?? OBJECT_ART[key];
   const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null, state };
   const model = new Box("device");
   const place = report.turn ? turnY(report.turn) : new THREE.Matrix4();
   model.within(place, () => art.mesh(model, ctx));
-  model.seen = art.seen;
+  model.seen = FROM_ABOVE.has(key) ? "above" : art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
   const guests = guestsOf(key, state).map((guest) => ({
     ...guest,
@@ -369,7 +369,7 @@ export interface Built {
   printAreas(): string[];
 }
 
-function finish(description: Description, report: FitReport, art: Art): Built {
+export function finish(description: Description, report: FitReport, art: Art): Built {
   const { model, paint } = art;
   const { core } = extent(model);
   const size = core.getSize(new THREE.Vector3());
@@ -496,5 +496,3 @@ export function buildPart(id: string): Built {
   }
   return finish(empty, report, { model, paint });
 }
-
-

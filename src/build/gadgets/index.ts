@@ -101,8 +101,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "pc-engine": pcEngine,
   "turbografx-16": turboGrafx,
   intellivision,
-  vectrex,
-  "vectrex-controller": vectrexController,
   "atari-2600-four-switch": atari2600,
   "atari-jaguar": atariJaguar,
   "atari-lynx": atariLynx,
@@ -156,6 +154,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  vectrex,
+  "vectrex-controller": vectrexController,
   ...SWITCH_PRO_DRAFTS,
   ...WII_DRAFTS,
   "game-boy-advance-battery-door": advanceDoor,
