@@ -9,7 +9,7 @@ export const STEAM_WIRES: Record<string, WireFacts> = {
 const cable = "steam-controller-usb-cable";
 const port = (height: number, edge: number): Place => ({
   at: [0, height, edge], into: [0, 0, 1], up: [0, 1, 0], takes: [cable],
-  rest: { at: [95, -135], turn: 0, coil: [0, -150] }, tucked: true, sound: "plug",
+  rest: { at: [95, -135], turn: 0, coil: [0, -150] }, behind: true, sound: "plug",
 });
 
 const cell = (side: number): Place => ({
@@ -19,8 +19,8 @@ const cell = (side: number): Place => ({
 
 export const STEAM_PLACES: Record<string, Record<string, Place>> = {
   "steam-controller": {
-    usb: port(29.5, -55),
-    cover: { at: [0, 14.6, -5], into: [0, 1, 0], up: [0, 0, -1], takes: ["steam-controller-battery-cover"], own: true, refit: true, behind: true, sound: "plug" },
+    usb: port(29.5, -55.5),
+    cover: { at: [0, 16.3, -5], into: [0, 1, 0], up: [0, 0, -1], takes: ["steam-controller-battery-cover"], own: true, refit: true, behind: true, sound: "plug" },
     "cell-1": cell(-1),
     "cell-2": cell(1),
   },
@@ -50,7 +50,7 @@ const eject = (side: number): Opening => ({
 
 export const STEAM_OPENINGS: Record<string, Record<string, Opening>> = {
   "steam-controller": {
-    cover: { hinge: { at: [0, 14.6, -5], axis: [1, 0, 0] }, angle: 0, angleFrom: null,
+    cover: { hinge: { at: [0, 16.3, -5], axis: [1, 0, 0] }, angle: 0, angleFrom: null,
       slide: [0, -8, 3], lift: [0, -37, 52], release: "release", sound: "lid" },
     "cell-1": eject(-1),
     "cell-2": eject(1),

@@ -6,7 +6,7 @@ import type { Lay } from "../placing.ts";
 import { bar, cable, circle, facing, type Gadget, inset, type Piece, place, roundRect, sheet, solid, trailing, turned } from "../solid.ts";
 import { layWire } from "../wire.ts";
 import { microMouth, microSocket } from "./dualshock-controls.ts";
-import { layer } from "./flat-shell.ts";
+import { layer, plate } from "./flat-shell.ts";
 import { fine, sides } from "./steam-controls.ts";
 import { plugA, tub } from "./usb-parts.ts";
 
@@ -23,19 +23,22 @@ export function receiver(): Gadget {
 // A real opening for the USB-A nose, with a tongue on its lower side.
 // The four tiny holes on the top lie between that slot and the curved end.
 export function extension(): Gadget {
-  const outer = roundRect(22, 44, 2, 4);
+  const outer = plate(-11, -22, 11, 15, 2, 4);
   const slot = roundRect(13.1, 5.5, 0.45, 2).map(([x, y]) => [x, y - 14] as const);
   const top = facing.top(0, 8, 0);
   const port = facing.back(0, 7, -22);
-  const body = solid("matte-black", layer(outer, 0, 13, [slot], [0, 0.65]), top, { plain: true });
+  const body = solid("matte-black", layer(outer, 0, 13, [slot], [0, 0.65]), top, { plain: true, tint: true });
+  const mouth = microMouth.map(([x, y]) => [x, y + 7] as const);
+  const front = layer(plate(-11, 0, 11, 21, [1.6, 4, 4, 1.6]), 0, 7, [inset(mouth, -0.45)], [0.65, 0]);
   return { pieces: [
     body,
-    bar("plastic-black", 22, 8, 44, 1.6, place(0, 4, 0), { plain: true }, 2),
+    bar("plastic-black", 22, 8, 37, 1.6, place(0, 4, 3.5), { plain: true }, 2),
+    solid("matte-black", front, facing.front(0, 0, -22), { plain: true, tint: true, weight: 0.7 }),
     sheet("hole", slot, top, fine),
     bar("plastic-char", 11.3, 11, 0.75, 0, place(0, 14.2, 15.9), fine),
     ...[-3.4, -1.1, 1.1, 3.4].map(x => bar("gold", 0.8, 9.7, 0.1, 0, place(x, 14.1, 15.46), fine)),
     ...sides.flatMap(s => [-8, 7].map(z => sheet("hole", circle(0.51, 10), facing.top(6.3 * s, 21, z), fine))),
-    sheet("hole", roundRect(9.4, 5, 0.65, 2), port, { weight: 0.45 }),
+    sheet("hole", roundRect(9.4, 5, 0.65, 2), port, { only: "drawing", weight: 0.45 }),
     ...microSocket(port),
     bar("rubber", 20.2, 0.6, 41, 0.26, place(0, 0.3, 0), fine, 1),
   ] };
@@ -76,9 +79,9 @@ export function controllerCable(lay?: Lay): Gadget {
 export function aaCell(): Gadget {
   const axis = place(0, 7.1, 0, 0, 0, -90);
   return { pieces: [
-    turned("plastic-black", [[6.65, -25.1], [7.1, -24.7], [7.1, 24], [6.7, 24.1]], axis, { plain: true }, 24, 16),
-    turned("console-gold", [[7.12, 14], [7.12, 23.6], [6.8, 24.1]], axis, { plain: true }, 24, 16),
-    turned("steel", [[6.5, -25.22], [6.45, -24.9]], axis, fine, 20),
-    turned("steel", [[6.5, 24.1], [2.5, 24.25], [2.4, 25.4], [2.1, 25.6]], axis, { plain: true }, 20, 12),
+    turned("plastic-black", [[6.65, -24.9], [7.1, -24.5], [7.1, 23.8], [6.7, 23.9]], axis, { plain: true }, 24, 16),
+    turned("console-gold", [[7.12, 14], [7.12, 23.4], [6.8, 23.9]], axis, { plain: true }, 24, 16),
+    turned("steel", [[6.5, -25], [6.45, -24.7]], axis, fine, 20),
+    turned("steel", [[6.5, 23.9], [2.5, 24.05], [2.4, 25.2], [2.1, 25.4]], axis, { plain: true }, 20, 12),
   ] };
 }

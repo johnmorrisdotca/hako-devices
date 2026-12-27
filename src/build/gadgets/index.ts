@@ -109,11 +109,9 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-switch": nintendoSwitch,
   "nintendo-switch-lite": switchLite,
   "steam-deck-ac-adapter": deckAdapter,
-  "steam-controller": steamController,
   "steam-controller-battery-cover": batteryCover,
   "steam-controller-aa-cell": aaCell,
   "steam-controller-receiver": receiver,
-  "steam-controller-extension": extension,
   "steam-controller-usb-cable": controllerCable,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
@@ -173,6 +171,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  "steam-controller-extension": extension,
+  "steam-controller": steamController,
   "valve-steam-deck-lcd": steamDeck,
   vectrex,
   "vectrex-controller": vectrexController,
