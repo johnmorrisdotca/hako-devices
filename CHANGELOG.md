@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added the THEA500 Mini’s two-button optical mouse. Each button tips down into the shell, with a narrow gap that follows the slope. / THEA500 Mini 付属の2ボタンの光学式マウスを追加しました。左右のボタンはそれぞれ本体に向かって傾き、周囲の細い隙間は本体の傾斜に沿います。
+
 - Both drawings of the THEC64 Mini joystick now show a smooth ball, a tapered shaft and the red collar, even with the stick tilted and plugged in. / THEC64 Mini のジョイスティックを接続して傾けたときも、2種類の線画に丸い握り、先に向かって太くなる軸、根元の赤いリングを描きました。
 
 - Corrected the THEC64 Mini’s Micro-B socket so its chamfers face up and its tongue sits low. Darkened the beige case and narrowed the five stripes. / THEC64 Mini の Micro-B 端子は上側の角を斜めにし、内部の板を下に寄せました。本体のベージュを少し濃くし、5本の色の帯を細くしました。
