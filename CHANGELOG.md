@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Redrew the early Curta Type I with eight sliding pins, two knurled grips and separate result and turn counters. The carriage lifts and turns, the crank rises for subtraction and the clearing ring folds in. / 初期の Curta Type I を描き直しました。8本のピンが上下に動き、上下の握りには細かい凹凸があります。計算結果と回転数は別々に表示します。上部の回転台は持ち上げて回せます。引き算ではハンドルを引き上げます。計数器をゼロに戻すリングは折りたためます。
+
 - Fixed the Switch Lite so its two card covers open independently. The white triggers now have continuous faces and the shoulder buttons follow the corners when pressed. / Switch Lite の2つのカードのふたを別々に開けられるようにしました。白いトリガーの表面を滑らかにし、肩のボタンは押しても本体の角に沿うようにしました。
 
 - Opened the microSD slot under the original Switch stand. A card slides in with its label facing out. Both bare rails now show five screws and two catches each. / 初代 Switch のスタンドの下に microSD カードの差し込み口を設けました。カードはラベルを外側に向けて差し込みます。コントローラーを外すと、左右のレールにそれぞれ5本のねじと2つの留め具が見えます。
