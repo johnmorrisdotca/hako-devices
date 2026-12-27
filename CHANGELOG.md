@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Routed the Steam Deck adapter lead around the case and added the casing seam, blade panel and holes in both blades. / Steam Deck の電源アダプターのケーブルを本体の外側に回し、ケースの継ぎ目、プラグの台座と両方の刃の穴を描きました。
+
 - Drew the 2015 Steam Controller with two clickable pads, a tilting stick and a removable back with two paddles. Its USB lead connects to the controller or the receiver dock. / 2015年の Steam Controller に、押し込める2枚のパッド、傾けられるスティックと、2つのパドルが付いた取り外せる背面カバーを描きました。USB ケーブルはコントローラー本体にもレシーバーの台にも接続できます。
 
 - Drew the 2022 Steam Deck LCD with two clickable trackpads, tilting sticks, four rear buttons and a microSD slot. The US power adapter connects with its full 1.5 m USB-C lead. / 2022年の Steam Deck LCD に、押し込める2枚のトラックパッド、傾けられるスティック、背面の4つのボタンと microSD カードスロットを描きました。米国向けの電源アダプターは1.5メートルの USB-C ケーブルで接続できます。
