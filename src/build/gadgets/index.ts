@@ -42,7 +42,7 @@ import { dualshock, playstationController } from "./controllers-sony.ts";
 import { APPLE_GADGETS } from "./apple.ts";
 import { IBOOK } from "./ibook.ts";
 import { QUICKTAKE } from "./quicktake.ts";
-import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
+import { POCKET_DRAFTS, POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
 import { DISCS } from "./discs.ts";
 import { FLOPPIES } from "./floppies.ts";
@@ -180,6 +180,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  ...POCKET_DRAFTS,
   ...IBOOK,
   ...QUICKTAKE,
   "steam-controller-usb-cable": controllerCable,

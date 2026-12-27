@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Drew the white 1996 Tamagotchi with three buttons, a removable ball chain and a two-screw cover over two LR44 cells. The screen disappears in the drawings when the cover opens. / 1996年の白いたまごっちに、3つのボタン、取り外せるボールチェーン、2本のねじで留める電池ぶたと2個のLR44電池を描きました。電池ぶたを開くと線画で画面が消えます。
+
 - Drew the 1994 QuickTake 100 with a sliding lens cover, five buttons, a hinged battery door and three removable AA cells. The open side cover still overlaps the power socket. / 1994年の QuickTake 100 を描きました。レンズカバーは横にスライドし、ボタンは5つあります。電池ぶたは開閉でき、単3形電池を3本取り外せます。側面のカバーを開いても、電源端子の一部が隠れます。
 
 - Drew the 1999 Blueberry iBook with a folding handle, a removable keyboard and battery, and a sliding CD tray. The loaded tray and charging lead need further work. / 1999年のブルーベリー色の iBook を描きました。取っ手は折りたためます。キーボードとバッテリーは取り外せます。CDトレイは横に引き出せます。ディスクを載せたトレイと充電コードは修正が必要です。
