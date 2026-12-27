@@ -65,8 +65,8 @@ function direction(pad: Pad, x: number, z: number): Piece[] {
     line: sheet(gloss, circle(13.2, 24), place(), { lift: 6 }).mesh })];
 }
 
-type Key = readonly [string, number, number, Material, Material?];
-const largeKeys: Key[] = [
+export type Key = readonly [string, number, number, Material, Material?];
+export const largeKeys: Key[] = [
   ["y", 43, -32, "pad-yellow", "buttercup-shade"],
   ["b", 56, -24, "button-scarlet", "sign-coral"],
   ["x", 41, -18, "pad-azure", "sign-sky"],
@@ -77,7 +77,7 @@ const largeKeys: Key[] = [
   ["start", 10, 14, gloss],
 ];
 
-const smallKeys: Key[] = [
+export const smallKeys: Key[] = [
   ["y", 48, -23, "pad-yellow", "buttercup-shade"],
   ["b", 60, -11, "button-scarlet", "sign-coral"],
   ["x", 36, -11, "pad-azure", "sign-sky"],

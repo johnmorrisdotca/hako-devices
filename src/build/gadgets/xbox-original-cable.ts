@@ -6,7 +6,7 @@ import { bays, BREAKAWAY, DUKE, tailLength } from "../../xbox-original-moving.ts
 import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { atDepth, bar, cable, circle, facing, type Gadget, moveAll, type Piece, place, type Point, roundRect, sheet, skin, solid, trailing, turned } from "../solid.ts";
-import { layWire } from "../wire.ts";
+import { layWire, wireLength } from "../wire.ts";
 import { layer } from "./flat-shell.ts";
 
 const mesh = { only: "mesh", weight: 0 } as const;
@@ -18,13 +18,15 @@ export const plugFace = roundRect(19.6, 9.8, 4.4, 4);
 const pinRow = [-6, -3, 0, 3, 6];
 
 function plug(at: ReturnType<typeof place>, exposed: boolean): Piece[] {
-  const grip = roundRect(23, 14, 6, 3);
-  const end = roundRect(13, 11, 4.5, 3);
+  const seg = exposed ? 3 : 1;
+  const grip = roundRect(23, 14, 6, seg);
+  const end = roundRect(13, 11, 4.5, seg);
   const pieces: Piece[] = [
     solid(shell, skin([atDepth(end, -33), atDepth(grip, -24), atDepth(grip, -11),
-      atDepth(roundRect(20.8, 12.2, 5, 3), -10), atDepth(roundRect(20.8, 12.2, 5, 3), 0)], 38), place(), { plain: true }),
-    turned("rubber", [[2.3, 0], [3, 1], [3.3, 3.5], [3.9, 4.1], [3.8, 6], [4.7, 6.8],
-      [4.5, 8.4], [5.4, 9.5], [5.7, 12.5]], place(0, 0, -plugLength, 90), { plain: true, weight: 0.5 }, 10, 8),
+      atDepth(roundRect(20.8, 12.2, 5, seg), -10), atDepth(roundRect(20.8, 12.2, 5, seg), 0)], 38), place(), exposed ? { plain: true } : mesh),
+    turned("rubber", exposed ? [[2.3, 0], [3, 1], [3.3, 3.5], [3.9, 4.1], [3.8, 6], [4.7, 6.8],
+      [4.5, 8.4], [5.4, 9.5], [5.7, 12.5]] : [[2.3,0],[5.7,12.5]], place(0, 0, -plugLength, 90),
+      exposed ? { plain: true, weight: 0.5 } : mesh, exposed ? 10 : 6, 8),
     sheet("plastic-gloss", circle(5.1, 14), facing.top(0, 7.1, -18), mesh),
     solid("plastic-light-grey", layer(plugFace, 0, 12, [roundRect(16.8, 7.4, 3.3, 3)]), place(), { plain: true, weight: 0.45, line: layer(plugFace, 0, 12) }),
     sheet("hole", roundRect(17.1, 7.6, 3.4, 3), place(), mesh),
@@ -32,7 +34,9 @@ function plug(at: ReturnType<typeof place>, exposed: boolean): Piece[] {
     ...pinRow.map(x => bar("pad-gold", 1.2, 0.2, 10.2, 0, place(x, 0.75, 0.1), mesh)),
     ...sides.map(side => bar("steel", 3.2, 0.25, 10, 0, place(side * 3.3, 4.8, 1), mesh)),
   ];
-  return moveAll(at, exposed ? pieces : pieces.slice(0, 2));
+  if (exposed) return moveAll(at, pieces);
+  return moveAll(at, [...pieces.slice(0, 2), sheet(shell, roundRect(20,36,3,1),facing.top(0,7,-18.5),
+    { only: "drawing", plain: true, weight: 0, group:"plug" })]);
 }
 
 // The male shell has an index tab at the foot. Its tongue enters the
@@ -68,10 +72,26 @@ function socketEnd(seated: boolean): Piece[] {
 const point = (at: ReturnType<typeof place>, z: number) => new Vector3(0, 0, z).applyMatrix4(at).toArray();
 const joint = (at: ReturnType<typeof place>) => at.clone().multiply(place(0, 0, -plugLength - tailLength - 26));
 
+// Let the barrel rest on the table. The lead rises to the back of the
+// plug when it is connected, and lies level when the whole lead is loose.
+function tail(plugAt: ReturnType<typeof place>, end: ReturnType<typeof place>): Vec3[] {
+  end.elements[13] = 7.6;
+  const points = [point(end, 26)];
+  if (plugAt.elements[13] > 7.6) {
+    for (const t of [0.25, 0.5, 0.75]) {
+      const mid = point(end, 26 + t * tailLength);
+      mid[1] += (plugAt.elements[13] - mid[1]) * t * t * (3 - 2*t);
+      points.push(mid);
+    }
+  }
+  points.push(point(plugAt, -plugLength));
+  return points;
+}
+
 export function breakaway(lay?: Lay): Gadget {
   const plugAt = lay?.plug ?? place(0, 7.6, 105);
   const end = joint(plugAt);
-  const run = { points: [point(end, 26), point(plugAt, -plugLength)], coil: null };
+  const run = { points: tail(plugAt, end), coil: null };
   return { pieces: [
     ...moveAll(end, socketEnd(false)), ...plug(plugAt, true),
     cable("wire-black", run, WIRES[BREAKAWAY].thick),
@@ -84,18 +104,38 @@ export function lead(key: keyof typeof bays, lay?: Lay, state?: DeviceState): Pi
   const separated = state?.with?.breakaway === "none";
   const plugAt = lay?.plug ?? place(124, 7.6, -49, 0, 10);
   const end = joint(plugAt);
+  const short = tail(plugAt,end);
   const free = place(106, 7.3, -99, 0, 133);
   const root = separated ? free : end;
   const nose = new Vector3(0, 0, 1).transformDirection(root);
   const from: Vec3 = [0, sleeve, edge - 16];
   const to = point(root, -25);
   const run = layWire({ from, to, out: [0,-1], into: [nose.x,nose.z], thick, length: length - tailLength - 51,
-    coil: lay?.coil ?? [-41, -157], radius: 68 });
-  // The straight section through the two mouldings is part of the run.
-  if (!separated) run.points.push(point(root, 26), point(plugAt, -plugLength));
+    coil: lay?.coil ?? [-41, -157], radius: lay?.plug ? 86 : 68, way: lay?.plug && plugAt.elements[12] > 0 ? -1 : 1 });
+  // On the table in front of the console the lead is a smaller part of
+  // the picture. Keep the ends and tangent points, taking the
+  // available point nearest each turn division, within the length tolerance.
+  if (lay?.plug && run.coil) {
+    const { from: start, to: finish, per, step } = run.coil;
+    const half = per / 2 - 1;
+    const steps = (finish - start) * half / per;
+    const coil = Array.from({length: steps}, (_, i) => run.points[start + Math.round(i * per / half)]);
+    const reduced = [...run.points.slice(0,start), ...coil, ...run.points.slice(finish)];
+    if (wireLength(reduced) > (length - tailLength - 51) * 0.982) {
+      run.points = reduced;
+      run.coil = { from: start, to: start + steps, per: half, step: step * per / half };
+    }
+  }
+  // The section through the two mouldings is part of the run.
+  if (!separated) run.points.push(...short);
+  const jointPieces = lay?.plug && !separated ? [
+    turned(shell, [[2.3,-25],[6.8,-18],[7,0],[7.6,0],[7.6,18],[2.3,26]],
+      root.clone().multiply(place(0,0,0,90)), mesh, 7),
+    sheet(shell, roundRect(14,47,4,1),root.clone().multiply(facing.top(0,7,0)), { only:"drawing", plain:true, weight:0, group:"plug" }),
+  ] : moveAll(root, pinEnd(!separated));
   return [
     cable(key === DUKE ? "console-pitch" : "wire-black", run, thick),
-    ...trailing(moveAll(root, pinEnd(!separated))),
-    ...separated ? [] : trailing([...moveAll(root, socketEnd(true)), ...plug(plugAt, !lay?.plug)]),
+    ...trailing(jointPieces),
+    ...separated ? [] : trailing([...lay?.plug ? [] : moveAll(root, socketEnd(true)), ...plug(plugAt, !lay?.plug)]),
   ];
 }
