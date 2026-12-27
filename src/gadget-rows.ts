@@ -37,6 +37,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["wii-remote-battery-door", "Wii Remote battery door", "classics", null, {}],
   ["wii-remote-strap", "Wii Remote wrist strap", "classics", null, {}],
   ["wii-classic-controller", "Wii Classic Controller", "classics", [135.7, 67.5, 26], {}],
+  ["wii-u-pro-battery", "Wii U Pro Controller battery", "classics", null, {}],
+  ["wii-u-pro-cable", "Wii U Pro Controller charging cable", "classics", null, {}],
   ["nintendo-switch-lite", "Nintendo Switch Lite", "classics", [208, 13.9, 91.1], { "usb-c": 1, audio: 1 }],
   ["dreamcast-controller", "Dreamcast controller", "classics", [140, 146, 80], {}],
   ["xbox-360-controller", "Xbox 360 Wireless Controller", "classics", [154, 105, 61.3], { audio: 1 }],
