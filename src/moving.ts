@@ -1,6 +1,7 @@
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
 import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS, APPLE_WIRES } from "./apple-moving.ts";
 import { deviceByKey } from "./catalogue.ts";
+import { DUALSHOCK_PLACES, DUALSHOCK_PLUGS, DUALSHOCK_WIRES } from "./dualshock-moving.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import { NINTENDO_OPENINGS, NINTENDO_PLACES, NINTENDO_PLUGS } from "./nintendo-movement.ts";
@@ -31,6 +32,7 @@ export interface WireFacts {
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES,
+  ...DUALSHOCK_WIRES,
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
   // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
@@ -166,6 +168,7 @@ export interface Plug extends Join {
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
   ...PLAYSTATION_PLACES,
+  ...DUALSHOCK_PLACES,
   ...POWER_MAC_PLACES,
   ...APPLE_PLACES,
   ...POCKET_PLACES,
@@ -392,6 +395,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 const PLUGS: Readonly<Record<string, Plug>> = {
   ...NINTENDO_PLUGS,
   ...PLAYSTATION_PLUGS,
+  ...DUALSHOCK_PLUGS,
   ...POWER_MAC_PLUGS,
   ...APPLE_PLUGS,
   ...POCKET_PLUGS,

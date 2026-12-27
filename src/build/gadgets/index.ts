@@ -27,6 +27,7 @@ import { POWER_MAC } from "./power-mac.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { dreamcastController } from "./controllers-dreamcast.ts";
 import { dualsense } from "./controllers-dualsense.ts";
+import { dualshock4, ps4Cable } from "./dualshock-pads.ts";
 import { gamecubeController } from "./controllers-gamecube.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
@@ -54,7 +55,7 @@ import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
-export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense"]);
+export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4"]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
@@ -101,6 +102,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "playstation-controller": playstationController,
   dualshock,
   dualsense,
+  "dualshock-4": dualshock4,
+  "playstation-4-usb-cable": ps4Cable,
   "nintendo-gamecube-controller": gamecubeController,
   "dreamcast-controller": dreamcastController,
   "nes-controller": nesController,

@@ -1,0 +1,118 @@
+import * as THREE from "three";
+import { roundButton } from "../buttons.ts";
+import { filleted } from "../forms.ts";
+import type { Vec3 } from "../kit.ts";
+import { atDepth, circle, facing, inset, type Piece, place, type Point, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
+import { button, facingOut } from "./controllers.ts";
+import { shapeKeys } from "./controllers-sony.ts";
+import { type Side, sides } from "./dualshock-shell.ts";
+import { seam } from "./parts.ts";
+import { detail, directions } from "./playstation-controls.ts";
+
+export const top = (x: number, y: number, z: number) => facing.top(x, y, z);
+const key = "plastic-gloss";
+
+/** The split pad and the four coloured marks share the same centres on
+ * each face. Both the cap and its mark move with the same press. */
+export function faceKeys(x: number, y: number, z: number, fourth: boolean): Piece[] {
+  const keys = shapeKeys(key, top(x, y, z), fourth ? 12.2 : 12.8, fourth ? 5.35 : 5.7, fourth ? 2.6 : 2.8, true);
+  const arrows = directions(top(-x, y, z), fourth ? 1.23 : 1.26);
+  return [
+    ...keys.map((piece) => piece.is === "solid" && piece.press ? { ...piece, plain: true, weight: piece.tint ? 0 : 0.55 } : piece),
+    ...arrows.map((piece) => {
+      if (piece.is !== "solid" || !piece.press) return piece;
+      const high = fourth ? 2.6 : 2.8;
+      const at = piece.at.clone();
+      if (piece.only === "mesh") at.multiply(place(0, 0, high - 1.75));
+      else at.scale(new THREE.Vector3(1, 1, high / 1.75));
+      return { ...piece, at };
+    }),
+    ...[0, 90, 180, 270].map((turn) => sheet("console-slate", [[-1.85, 0], [1.85, 0], [0, 2.1]],
+      top(-x, y, z).multiply(place(0, 0, 0, 0, 0, turn)).multiply(place(0, 14.4)), detail)),
+  ];
+}
+
+export function centre(y: number, z: number, radius: number): Piece[] {
+  return button("home", 0.85, key, radius, 1.7, top(0, y, z), { edge: 0.65, dome: 0.42, seg: 20 })
+    .map((piece) => ({ ...piece, plain: true }));
+}
+
+/** A separate socket and stick. The cap leads the moving pieces so the
+ * four directions use its radius. Travel and centre click are estimates. */
+export function sticks(x: number, y: number, z: number, fourth: boolean): Piece[] {
+  const radius = fourth ? 9.4 : 11.6;
+  const high = fourth ? 4.8 : 5.4;
+  const stem = fourth ? 8.2 : 7.4;
+  return sides.flatMap((side): Piece[] => {
+    const name = side === -1 ? "l" : "r";
+    const press: Press = { names: [name + "-up", name + "-down", name + "-left", name + "-right", name + "3"], travel: 2.7, click: 0.95 };
+    const cup = top(side * x, y, z);
+    const cap = top(side * x, y + stem, z);
+    const lip = fourth ? 11.7 : 13.3;
+    return [
+      sheet("hole", circle(lip, 28), cup, { weight: 0.45 }),
+      solid("rubber", roundButton(radius, high, { dome: fourth ? -1.35 : 1.7, edge: fourth ? 1.5 : 2.5, seg: 24 }), cap, {
+        weight: 0.8, press, plain: true, line: skin([atDepth(circle(radius, 18), 0), atDepth(circle(radius, 18), high)]),
+      }),
+      sheet("rubber", circle(radius, 24), cap.clone().multiply(place(0, 0, 0, 180)), { ...detail, press, lift: 0 }),
+      turned("plastic-black", [[lip - 0.7, -1], [lip - 0.9, 0.2], [lip - 2.1, 1.3], [6.8, 2.1], [4.9, 2.6], [4.9, stem + 0.2]],
+        place(side * x, y, z), { ...detail, press }, 20),
+      ...(fourth ? [turned("matte-black", [[7.7, -0.35], [7.2, 0.04], [6.65, -0.05], [6.15, -0.45]],
+        place(side * x, y + stem + high, z), { ...detail, press }, 24)] : []),
+    ];
+  });
+}
+
+/** The two levels wrap around the shoulder. The upper key slides inwards.
+ * The lower one pivots at its top, with the lip travelling the furthest. */
+export function shoulders(side: Side, x: number, front: number, pivot: number, fourth: boolean): Piece[] {
+  const name = side === -1 ? "l" : "r";
+  const upper: Point[] = [[2, 10], [0, 10], [-2.2, 9.1], [-3.5, 7.5], [-4, 5.4], [-4, 2.6], [-3.3, 1.1], [-2, 0.7], [2, 0.7]];
+  const trigger: Point[] = fourth
+    ? [[2, -0.5], [-2, -0.5], [-3.2, -1.2], [-3.1, -4.3], [-3.8, -8], [-5.7, -12], [-6, -14], [-5.1, -15.3], [-2.5, -15.4], [0.5, -13.4], [3.8, -8.1], [5, -2]]
+    : [[2, -0.6], [-2, -0.6], [-3.2, -1.4], [-4.1, -4], [-4.3, -7.3], [-3.7, -10], [-2, -12.2], [0, -13], [3, -12], [4.8, -9], [5, -2]];
+  const build = (profile: Point[], lower: boolean) => {
+    const width = lower ? 9 : 10.7;
+    const sections = [-1, -0.94, -0.8, -0.55, 0, 0.55, 0.8, 0.94, 1].map((t) => {
+      const roll = 1 - Math.sqrt(1 - t * t);
+      return profile.map(([z, y]): Vec3 => [
+        side * (x + t * (width - (lower ? 1.9 : 2.5) * roll - (lower ? 2.8 : 0) * Math.max(0, -y / 15))),
+        pivot + y * (1 - roll * (lower ? 0.36 : 0.24)),
+        front + z + roll * (z < 0 ? 1.6 : -0.6) + (lower ? 0 : 0.45 * t * t),
+      ]);
+    });
+    const press: Press = lower
+      ? { names: [name + "2"], travel: fourth ? 5.4 : 4.2, tips: { at: [0, 0], towards: [0, -1], reach: 16 } }
+      : { names: [name + "1"], travel: 1.25 };
+    const frame = facing.back(side * x, pivot, front).multiply(place(0, 0, 0, lower ? 22 : -12));
+    return facingOut(solid(key, skin(sections, 54), place(), { weight: 0.55, crease: 180, press, plain: true }), frame);
+  };
+  const well = facing.back(side * x, pivot + 4, front);
+  return [
+    sheet("hole", roundRect(22.7, 12.8, 4.5, 4), well, { ...detail, lift: 0.13 }),
+    build(upper, false), build(trigger, true),
+  ];
+}
+
+export function screw(x: number, y: number, z: number, tilt = 0): Piece[] {
+  const at = facing.bottom(x, y, z).multiply(place(0, 0, 0, tilt));
+  const head = at.clone().multiply(place(0, 0, 0.25));
+  return [
+    sheet("hole", circle(2.45, 16), at, detail),
+    sheet("console-slate", circle(1.7, 14), head, detail),
+    ...[0, 90].map((angle) => seam([[-1.15, 0], [1.15, 0]], 0.55, head.clone().multiply(place(0, 0, 0, 0, 0, angle)), detail)),
+  ];
+}
+
+/** The small USB opening with a metal edge and a tongue inside. */
+export function usb(at: ReturnType<typeof place>, micro: boolean): Piece[] {
+  const shape: Point[] = micro ? [[-3.5, 1], [-3.5, -0.45], [-2.9, -1], [2.9, -1], [3.5, -0.45], [3.5, 1]]
+    : [[-3.9, 1.5], [-3.9, -0.6], [-2.6, -1.5], [2.6, -1.5], [3.9, -0.6], [3.9, 1.5]];
+  const mouth = filleted(shape.map(([x, y]) => [x, y, 0.25]), 1);
+  return [
+    sheet("hole", inset(mouth, -0.85), at, { weight: 0.4 }),
+    sheet("steel", inset(mouth, -0.28), at, { ...detail, lift: 0.12 }),
+    sheet("hole", mouth, at, { ...detail, lift: 0.2 }),
+    sheet("console-slate", roundRect(5.7, 0.58, 0.12, 1), at, { ...detail, lift: 0.28 }),
+  ];
+}
