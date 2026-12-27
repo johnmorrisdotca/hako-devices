@@ -97,6 +97,7 @@ const JA: Readonly<Record<string, string>> = {
   Camera: "カメラ",
   Desktop: "デスクトップ",
   "Music player": "音楽プレーヤー",
+  Peripheral: "周辺機器",
   Display: "ディスプレイ",
   NAS: "NAS",
   Tabletop: "卓上ゲーム機",

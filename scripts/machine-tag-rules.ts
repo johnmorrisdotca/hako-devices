@@ -42,6 +42,7 @@ const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
   Other: ["other-device"],
   PDA: ["pda"],
   Pager: ["pager"],
+  Peripheral: ["peripheral"],
   Phone: ["phone"],
   Printer: ["peripheral"],
   Remote: ["peripheral"],

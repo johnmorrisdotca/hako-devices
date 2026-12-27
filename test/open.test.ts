@@ -7,7 +7,7 @@ import { extent } from "../src/build/kit.ts";
 import { stateFrom } from "../src/element/attributes.ts";
 import { frameFor } from "../src/framing.ts";
 import { movesBetween, openWords } from "../src/element/moves.ts";
-import { openingsOf, openOf, placesOf, stateOf } from "../src/moving.ts";
+import { openingsOf, openOf, placesOf, settled, stateOf } from "../src/moving.ts";
 
 const PLAYSTATION = "playstation-scph-1000";
 const jsonOf = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true))));
@@ -37,6 +37,27 @@ test("the launch PS5 plates lift at the rear before sliding down, even with the 
   const built = buildDevice(key, { live: true, with: withBoth });
   assert.ok(built.glb().bytes.length < 300 * 1024);
   assert.ok(built.svg().length < 14 * 1024 && built.svg("thick").length < 14 * 1024);
+});
+
+test("the 3310 releases the catch and slides its back up before lifting the battery from the foot", () => {
+  const key = "nokia-3310";
+  const { back, battery } = openingsOf(key);
+  const foot = new Vector3(0, 5.6, -11);
+  const at = (open: number) => foot.clone().applyMatrix4(turnedOpen(back, open));
+  assert.ok(at(0.2).y > foot.y && at(0.2).z === foot.z);
+  assert.ok(at(0.5).z < foot.z && at(1).z < at(0.5).z);
+  const top = new Vector3(...battery.hinge.at);
+  const lift = turnedOpen(battery, 0.25);
+  assert.ok(top.clone().applyMatrix4(lift).distanceTo(top) < 0.001);
+  assert.ok(new Vector3(0, 30, -6).applyMatrix4(lift).z < -6);
+
+  const sliding = buildDevice(key, { live: true, open: { back: 0.2 } });
+  const catchKey = jsonOf(sliding.glb().bytes).nodes.find((part: { extras?: { on?: string } }) => part.extras?.on === "open-back").extras.press[0];
+  assert.deepEqual(catchKey.down, ["release"]);
+  assert.deepEqual(settled(key, { open: 0.5 })?.open, { front: 0.5, back: 1, battery: 0 });
+  assert.deepEqual(settled(key, { open: { battery: 1 } })?.open, { front: 0, back: 1, battery: 1 });
+  assert.equal(openOf(settled(key, { open: { battery: 1 }, with: { back: "none" } }), "back"), 0);
+  assert.equal(openWords(key, { open: 1 }, "back", 0), "back: 0, front: 1, battery: 0");
 });
 
 test("every part that opens turns about an axis one long, and an angle nobody states is marked as an estimate", () => {

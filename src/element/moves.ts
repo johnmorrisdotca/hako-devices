@@ -34,6 +34,10 @@ export const pressedWords = (state: DeviceState | undefined, name: string, down:
 
 /** The `open` attribute for a device with one part that opens, or with several by name. */
 export function openWords(key: string, state: DeviceState | undefined, name: string, value: number): string {
-  const names = Object.keys(openingsOf(key));
-  return names.length < 2 ? String(value) : names.map((each) => `${each}: ${each === name ? value : openOf(state, each)}`).join(", ");
+  const openings = openingsOf(key);
+  const names = Object.keys(openings);
+  return names.length < 2 ? String(value) : names.map((each) => {
+    const amount = each === name ? value : openings[each].after === name && value < 1 ? 0 : openOf(state, each);
+    return `${each}: ${amount}`;
+  }).join(", ");
 }

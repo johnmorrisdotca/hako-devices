@@ -20,6 +20,12 @@ All notable changes to this project are written here. The format follows
 
 - Redrew the first Vision Pro with curved glass, two lenses, pressable controls and a removable Solo Knit Band, light seal and cushion. The battery and cable fit beside the headset. The loose seal needs a clearer outline. / 初代 Vision Pro に曲面ガラス、2枚のレンズ、押せるボタンと取り外せるバンド、遮光パーツ、クッションを描きました。バッテリーとケーブルは本体の横に置けます。遮光パーツ単体の線画は輪郭の修正が必要です。
 
+- Corrected the Nokia 3310’s side vents, rear contacts and keypad. The back cover slides up before lifting away, and the battery lifts from the foot once the cover is clear. Both drawings show the catch and tabs inside the loose cover. / Nokia 3310 の側面のスリット、背面の端子、キーの形を修正しました。背面カバーは上にスライドしてから外れます。カバーを外すと、電池を本体の下端側から持ち上げられます。2種類の線画にも、取り外したカバーの内側の留め具と爪を描きました。
+
+- Redrew the 2000 Nokia 3310 with a blue shell, a monochrome display and four curved rows of keys. The scroll key rocks at both ends. The front cover, back cover and battery fit the phone and can be shown separately. / 2000年発売の Nokia 3310 を描き直しました。青い本体にモノクロ液晶と、弧を描く4列のキーを備えています。スクロールキーは両端を押し分けられます。前面カバー、背面カバー、電池は本体に取り付けた状態でも、個別にも表示できます。
+
+- Redrew the early Curta Type I with eight sliding pins, two knurled grips and separate result and turn counters. The carriage lifts and turns, the crank rises for subtraction and the clearing ring folds in. / 初期の Curta Type I を描き直しました。8本のピンが上下に動き、上下の握りには細かい凹凸があります。計算結果と回転数は別々に表示します。上部の回転台は持ち上げて回せます。引き算ではハンドルを引き上げます。計数器をゼロに戻すリングは折りたためます。
+
 - Fixed the Switch Lite so its two card covers open independently. The white triggers now have continuous faces and the shoulder buttons follow the corners when pressed. / Switch Lite の2つのカードのふたを別々に開けられるようにしました。白いトリガーの表面を滑らかにし、肩のボタンは押しても本体の角に沿うようにしました。
 
 - Opened the microSD slot under the original Switch stand. A card slides in with its label facing out. Both bare rails now show five screws and two catches each. / 初代 Switch のスタンドの下に microSD カードの差し込み口を設けました。カードはラベルを外側に向けて差し込みます。コントローラーを外すと、左右のレールにそれぞれ5本のねじと2つの留め具が見えます。

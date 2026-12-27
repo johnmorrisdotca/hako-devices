@@ -6,6 +6,7 @@ import { pilot1000, pilotDoor, pilotMemory, pilotStylus } from "./pilot-1000.ts"
 import { visorCover, visorDeluxe, visorDoor, visorProtector, visorStylus } from "./visor-deluxe.ts";
 import { tpsL2, wm2 } from "./cassette-players.ts";
 import { nano2005 } from "./players-pocket.ts";
+import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
 
 export const POCKET_OBJECTS: Readonly<Record<string, Making>> = {
   "messagepad-stylus": messagePadPen,
@@ -25,6 +26,10 @@ export const POCKET_OBJECTS: Readonly<Record<string, Making>> = {
 };
 
 export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
+  "nokia-3310": nokia3310,
+  "nokia-3310-front-cover": nokiaFront,
+  "nokia-3310-back-cover": nokiaBack,
+  "nokia-3310-battery": nokiaBattery,
   "messagepad-original-model": messagePad,
   "palm-iii": palmIII,
   "pilot-1000": pilot1000,

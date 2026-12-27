@@ -2,7 +2,7 @@
 // with what moves it written beside it (build/kit.ts, `extras`); it follows the state in a short movement inside the view's own frames, or at once for a reader who asks for less motion.
 // A press on a part is reported, and what the device does about it is the element's business.
 import { type BufferAttribute, type Camera, type Intersection, type Mesh, type Object3D, Raycaster, Vector2, Vector3 } from "three";
-import { type DeviceState, openingTravel, openOf, type Pressing } from "../moving.ts";
+import { coverTravel, type DeviceState, openingTravel, openOf, type Pressing } from "../moving.ts";
 
 interface Lid {
   node: Object3D;
@@ -10,6 +10,9 @@ interface Lid {
   axis: Vector3;
   /** For a part that slides: how far it goes, in its parent's own lengths, and where it stands in the file. */
   slide: Vector3 | null;
+  lift?: Vector3;
+  release?: string;
+  after?: string;
   rest: Vector3;
   /** Radians when fully open, how far open it is in the file, where it is now and where it is going. */
   angle: number;
@@ -114,48 +117,63 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   const keys: Key[] = [];
   const riders: Object3D[] = [];
   stage.device?.traverse((node) => {
-    const open = node.userData.open as { name: string; axis: [number, number, number]; angle: number; slide?: [number, number, number]; at: number } | undefined;
-    if (open) lids.push({ node, name: open.name, axis: new Vector3(...open.axis), slide: open.slide ? new Vector3(...open.slide).divideScalar(1000) : null, rest: node.position.clone(), angle: (open.angle * Math.PI) / 180, built: open.at, now: open.at, goal: open.at });
+    const open = node.userData.open as { name: string; axis: [number, number, number]; angle: number; slide?: [number, number, number]; lift?: [number, number, number]; release?: string; after?: string; at: number } | undefined;
+    if (open) lids.push({
+      node, name: open.name, axis: new Vector3(...open.axis), slide: open.slide ? new Vector3(...open.slide).divideScalar(1000) : null,
+      lift: open.lift && new Vector3(...open.lift).divideScalar(1000), release: open.release, after: open.after,
+      rest: node.position.clone(), angle: (open.angle * Math.PI) / 180, built: open.at, now: open.at, goal: open.at,
+    });
     if (node.userData.press) keys.push(...keysOf(node));
     if (node.userData.on) riders.push(node);
   });
   // the caller's words on a lid go with it
   for (const rider of riders) lids.find((lid) => lid.node.name === rider.userData.on)?.node.attach(rider);
   const place = (lid: Lid) => {
+    if (lid.slide && lid.lift) {
+      const now = coverTravel(lid.now);
+      const built = coverTravel(lid.built);
+      lid.node.position.copy(lid.rest).addScaledVector(lid.slide, now.slide - built.slide).addScaledVector(lid.lift, now.lift - built.lift);
+      return;
+    }
     const combined = !!lid.slide && lid.angle !== 0;
     const [turn, slide] = openingTravel(lid.now, combined);
     const [builtTurn, builtSlide] = openingTravel(lid.built, combined);
     if (lid.slide) lid.node.position.copy(lid.rest).addScaledVector(lid.slide, slide - builtSlide);
     if (lid.angle) lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (turn - builtTurn));
   };
+  const catches = new Map(lids.filter(lid => lid.release).map(lid => [lid.release, lid]));
   const lower = (key: Key) => {
     const at = key.mesh.geometry.getAttribute("position") as BufferAttribute;
     const point = new Vector3();
+    const cover = catches.get(key.names[0]);
+    const held = cover ? coverTravel(cover.now).release : 0;
     key.ids.forEach((id, k) => {
       if (key.pivot) {
         point.fromArray(key.rest, k * 3).sub(key.about).applyAxisAngle(key.pivot.axis, key.pivot.angle * key.now[0]).add(key.about);
         at.setXYZ(id, point.x, point.y, point.z);
         return;
       }
-      const corner = [0, 1, 2].map((c) => key.rest[k * 3 + c] + key.shifts.reduce((sum, shift, j) => sum + key.now[j] * shift[k * 3 + c], 0));
+      const corner = [0, 1, 2].map((c) => key.rest[k * 3 + c] + key.shifts.reduce((sum, shift, j) => sum + Math.max(held, key.now[j]) * shift[k * 3 + c], 0));
       at.setXYZ(id, corner[0], corner[1], corner[2]);
     });
     at.needsUpdate = true;
   };
   stage.step = (dt) => {
     let moved = false;
-    for (const key of keys) {
-      if (key.now.every((now, j) => now === key.goal[j])) continue;
-      const by = dt / KEY_SECONDS;
-      key.now = key.now.map((now, j) => (Math.abs(key.goal[j] - now) <= by ? key.goal[j] : now + Math.sign(key.goal[j] - now) * by));
-      lower(key);
-      moved = true;
-    }
     for (const lid of lids) {
       if (lid.now === lid.goal) continue;
+      // Wait for the cover on the way out and for its contents on the way in.
+      if (lids.some(other => (lid.after === other.name && other.now < 1) || (other.after === lid.name && other.now > 0))) continue;
       const by = dt / LID_SECONDS;
       lid.now = Math.abs(lid.goal - lid.now) <= by ? lid.goal : lid.now + Math.sign(lid.goal - lid.now) * by;
       place(lid);
+      moved = true;
+    }
+    for (const key of keys) {
+      if (key.now.every((now, j) => now === key.goal[j]) && !(moved && catches.has(key.names[0]))) continue;
+      const by = dt / KEY_SECONDS;
+      key.now = key.now.map((now, j) => (Math.abs(key.goal[j] - now) <= by ? key.goal[j] : now + Math.sign(key.goal[j] - now) * by));
+      lower(key);
       moved = true;
     }
     if (moved) stage.wake();
@@ -205,18 +223,18 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   return {
     has: (name) => keys.some((key) => key.names.includes(name)),
     set(state, atOnce = false) {
-      for (const key of keys) {
-        key.goal = key.names.map((name) => (state?.pressed?.includes(name) ? 1 : 0));
-        if (reduced || atOnce) {
-          key.now = [...key.goal];
-          lower(key);
-        }
-      }
       for (const lid of lids) {
         lid.goal = openOf(state, lid.name);
         if (reduced || atOnce) {
           lid.now = lid.goal;
           place(lid);
+        }
+      }
+      for (const key of keys) {
+        key.goal = key.names.map((name) => (state?.pressed?.includes(name) ? 1 : 0));
+        if (reduced || atOnce) {
+          key.now = [...key.goal];
+          lower(key);
         }
       }
       stage.wake();
