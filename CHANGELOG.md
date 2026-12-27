@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added the Vectrex controller with a tilting metal stick, four numbered buttons and a coiled lead that fits either socket. / Vectrex のコントローラーに、傾けられる金属製のスティック、番号付きのボタン4つと、どちらの端子にもつなげるコイル状のコードを描きました。
+
 - Drew the 1982 GCE Vectrex with a curved screen, a folding controller bay and a side slot for the cartridge. The lines around the screen need correction. / 1982年の GCE Vectrex に、曲面の画面、折りたたみ式のコントローラー収納部と側面のカートリッジ差し込み口を描きました。画面周りの線は修正が必要です。
 
 - Rounded the DualShock 4 stick housings, joined the grip seams and recessed the Micro-USB socket. The stems now pivot with the caps. The edges under the triggers and the screw seats still need a check. / DualShock 4 のスティックの付け根を丸くし、グリップの継ぎ目を側面までつなげ、Micro-USB 端子を奥に収めました。スティックは軸ごと傾きます。トリガーの下の縁とねじの座面は確認待ちです。
