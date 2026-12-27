@@ -41,4 +41,3 @@ export const stick = (name: string, mat: Material, at: Frame, collar: number, [b
     ...(rings ? (style?.rings ?? [2.6, 4.6, 6.4]).map((r) => seam([...circle(r, 20), [r, 0]], 0.3, at.clone().multiply(place(0, 0, high - (style ? 0.2 : 0.35))), { mat: style?.ring ?? "pad-ash", weight: 0, only: "mesh", press })) : []),
   ];
 };
-
