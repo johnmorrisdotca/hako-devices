@@ -1,4 +1,4 @@
-import type { Opening, Pressing } from "./moving.ts";
+import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 
 const upright = { at: [0, 0, 0], axis: [0, 1, 0] } as const;
 const manual = "https://trmm.net/curta/";
@@ -10,6 +10,13 @@ const settings = Object.fromEntries(Array.from({ length: 8 }, (_, i): [string, O
 ]));
 
 export const POCKET_OPENINGS: Record<string, Record<string, Opening>> = {
+  "nokia-3310": {
+    // The back releases at the foot and slides towards the top. The battery
+    // tilts out from the bottom. The lift and slide distances are estimates.
+    back: { hinge: { at: [0, 109, -2], axis: [1, 0, 0] }, angle: 12, angleFrom: null, slide: [0, 46, -15], sound: "slide-switch" },
+    front: { hinge: { at: [0, 109, 2], axis: [-1, 0, 0] }, angle: 14, angleFrom: null, slide: [0, -38, 15], sound: "lid" },
+    battery: { hinge: { at: [0, 83, -6], axis: [1, 0, 0] }, angle: 18, angleFrom: null, slide: [0, -32, -16], sound: "plug" },
+  },
   "curta-type-i": {
     ...settings,
     reverse: { hinge: upright, angle: 0, angleFrom: null, slide: [0, -3.3, 0], sound: "slide-switch" },
@@ -23,5 +30,29 @@ export const POCKET_OPENINGS: Record<string, Record<string, Opening>> = {
 };
 
 export const POCKET_PRESSINGS: Record<string, Pressing> = {
+  "nokia-3310": { sound: "rubber-key", typed: {
+    Enter: "navigate", Backspace: "clear", ArrowUp: "up", ArrowDown: "down", NumpadMultiply: "star",
+    ...Object.fromEntries(Array.from({ length: 10 }, (_, n) => [`Numpad${n}`, String(n)])),
+  } },
+  "nokia-3310-front-cover": { sound: "rubber-key" },
+  "nokia-3310-back-cover": { sound: "click-key" },
   "curta-type-i": { sound: "click-key" },
+};
+
+const front = { at: [0, 0, 0], into: [0, 0, -1], up: [0, 1, 0] } as const;
+const back = { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] } as const;
+const battery = { at: [0, 53, 0], into: [0, 1, 0], up: [0, 0, 1] } as const;
+
+export const POCKET_PLACES: Record<string, Record<string, Place>> = {
+  "nokia-3310": {
+    front: { ...front, takes: ["nokia-3310-front-cover"], own: true, sound: "plug" },
+    back: { ...back, takes: ["nokia-3310-back-cover"], own: true, behind: true, sound: "plug" },
+    battery: { ...battery, at: [0, 83, -6], takes: ["nokia-3310-battery"], own: true, under: "back", behind: true, sound: "plug" },
+  },
+};
+
+export const POCKET_PLUGS: Record<string, Plug> = {
+  "nokia-3310-front-cover": front,
+  "nokia-3310-back-cover": back,
+  "nokia-3310-battery": battery,
 };

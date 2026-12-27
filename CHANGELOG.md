@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Redrew the 2000 Nokia 3310 with a blue shell, a monochrome display and four curved rows of keys. The scroll key rocks at both ends. The front cover, back cover and battery fit the phone and can be shown separately. / 2000年発売の Nokia 3310 を描き直しました。青い本体にモノクロ液晶と、弧を描く4列のキーを備えています。スクロールキーは両端を押し分けられます。前面カバー、背面カバー、電池は本体に取り付けた状態でも、個別にも表示できます。
+
 - Redrew the early Curta Type I with eight sliding pins, two knurled grips and separate result and turn counters. The carriage lifts and turns, the crank rises for subtraction and the clearing ring folds in. / 初期の Curta Type I を描き直しました。8本のピンが上下に動き、上下の握りには細かい凹凸があります。計算結果と回転数は別々に表示します。上部の回転台は持ち上げて回せます。引き算ではハンドルを引き上げます。計数器をゼロに戻すリングは折りたためます。
 
 - Fixed the Switch Lite so its two card covers open independently. The white triggers now have continuous faces and the shoulder buttons follow the corners when pressed. / Switch Lite の2つのカードのふたを別々に開けられるようにしました。白いトリガーの表面を滑らかにし、肩のボタンは押しても本体の角に沿うようにしました。

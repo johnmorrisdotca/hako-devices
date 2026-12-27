@@ -7,7 +7,7 @@ import { hiddenBy, shapesOf } from "../draw/hidden.ts";
 import { COVER } from "./desk.ts";
 import { Box, type Vec3 } from "./kit.ts";
 import type { Lay } from "./placing.ts";
-import { type Gadget, gadgetMesh, moveAll } from "./solid.ts";
+import { type Gadget, gadgetMesh, moveAll, moving } from "./solid.ts";
 
 /** What of a machine turns with one of its doors: its pieces and its places for print as they stand while it is shut. */
 export interface Door extends Gadget {
@@ -15,6 +15,10 @@ export interface Door extends Gadget {
   opening: Opening;
   /** A part carried by another moving part, such as a crank on a sliding shaft. */
   on?: Door;
+  /** Keys built to move with the panel, in its current position. */
+  pressed?: readonly string[];
+  /** A rear cover seen behind the machine from the drawing's camera. */
+  behind?: boolean;
   /** How far it is open, from 0 to 1. */
   open: number;
 }
@@ -51,6 +55,11 @@ function position(door: Door, end?: number): THREE.Matrix4 {
   return door.on ? position(door.on, end).multiply(move) : move;
 }
 
+function panel(door: Door): Gadget {
+  const pieces = moveAll(position(door), door.pieces);
+  return door.pressed ? moving({ pieces }, door.pressed) : { pieces };
+}
+
 export function doorMesh(m: Box, doors: readonly Door[]): void {
   for (const door of doors) {
     const { opening, open } = door;
@@ -58,10 +67,15 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
     const axis = [...opening.hinge.axis] as Vec3;
     const on = door.on ? { on: `open-${door.on.name}` } : {};
     const node = m.node(`open-${door.name}`, at, { extras: { ...on, open: { name: door.name, axis, angle: opening.angle, ...(opening.slide ? { slide: m.turned([...opening.slide] as Vec3) } : {}), at: open, sound: opening.sound ?? null } } });
-    const pieces = moveAll(position(door), door.pieces);
-    const own = gadgetMesh(new Box("door"), { pieces });
+    const own = gadgetMesh(new Box("door"), panel(door));
     const parts = [...(own.nodes.get("body")?.parts ?? [])];
     for (const [mat, shapes] of parts) for (const shape of shapes) m.add(mat, shape, [-at[0], -at[1], -at[2]], [0, 0, 0], { node });
+    const keys = own.nodes.get("press");
+    if (keys) {
+      const buttons = m.node("press", [0, 0, 0], { extras: { ...keys.extras, on: node } });
+      for (const [mat, shapes] of keys.parts) for (const shape of shapes) m.add(mat, shape, undefined, undefined, { node: buttons });
+      parts.push(...keys.parts);
+    }
     const back = position(door).invert();
     m.roams(parts.flatMap(([, shapes]) => shapes), back, position(door, 1).multiply(back));
     // the caller's words lie on the door and turn with it
@@ -72,7 +86,12 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
 /** The doors are painted over the rest, and over what lies under them, but for what of them the machine hides. */
 export function doorDrawing(d: Drawing, m: Box, doors: readonly Door[]): void {
   if (!doors.length) return;
-  const own = new Set([...m.nodes].filter(([name]) => name.startsWith("open-")).flatMap(([, node]) => [...node.parts.values()].flat()));
+  for (const door of doors) {
+    if (door.behind) d.over(-COVER, () => void gadgetDrawing(d, panel(door)));
+  }
+  const front = doors.filter(door => !door.behind);
+  if (!front.length) return;
+  const own = new Set([...m.nodes].filter(([name, node]) => name.startsWith("open-") || (name.startsWith("press") && node.extras?.on)).flatMap(([, node]) => [...node.parts.values()].flat()));
   const [mine, rest] = [true, false].map((is) => shapesOf(m).filter(({ shape }) => own.has(shape) === is));
-  d.over(COVER, () => d.without(hiddenBy(d, mine, rest), () => void gadgetDrawing(d, { pieces: doors.flatMap((door) => moveAll(position(door), door.pieces)) })));
+  d.over(COVER, () => d.without(hiddenBy(d, mine, rest), () => void gadgetDrawing(d, { pieces: front.flatMap((door) => panel(door).pieces) })));
 }

@@ -217,7 +217,10 @@ export const DEVICES: readonly Device[] = [
   whole("nas-rack", "Rack NAS", "nas", [482, 460, 44], ports({ "usb-a": 2, ethernet: 4, power: 2 })),
 
   whole("game-boy-dmg-01", "Game Boy (DMG-01)", "classics", [90, 32, 148], ports({ audio: 1 })),
-  whole("nokia-3310", "Nokia 3310", "classics", [48, 22, 113], []),
+  whole("nokia-3310", "Nokia 3310", "classics", [48, 22, 113], ports({ audio: 1, power: 1 })),
+  whole("nokia-3310-front-cover", "Nokia 3310 front cover", "classics", null, []),
+  whole("nokia-3310-back-cover", "Nokia 3310 back cover", "classics", null, []),
+  whole("nokia-3310-battery", "Nokia 3310 BMC-3 battery", "classics", null, []),
   whole("nokia-3210", "Nokia 3210", "classics", [50.8, 22.5, 123.8], []),
   whole("nokia-5110", "Nokia 5110", "classics", [43.9, 31, 132], []),
   whole("dynatac-8000x", "DynaTAC 8000X", "classics", [80, 40, 195], []),
