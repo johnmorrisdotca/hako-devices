@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import { WII_U_WIRES } from "../../wii-u-moving.ts";
 import type { Lay } from "../placing.ts";
-import { bar, cable, facing, type Gadget, inset, type Piece, place, type Point, roundRect, sheet, solid } from "../solid.ts";
+import { bar, cable, facing, type Gadget, inset, type Piece, place, type Point, roundRect, sheet, solid, trailing } from "../solid.ts";
 import { layWire } from "../wire.ts";
 import { plugA, tub } from "./usb-parts.ts";
 import { fine } from "./wii-u-controls.ts";
@@ -41,5 +41,36 @@ export function proCable(lay?: Lay): Gadget {
   return { pieces: [
     cable("plastic-grey", lead, run.thick), ...mini(a),
     ...plugA(b), ...ends(b, 15.6, 8, 23),
+  ] };
+}
+
+// The Japanese two-pin adapter has a separate moulding at each end.
+// The secondary lead uses the same small socket on the cradle and pad.
+export function gameAdapter(lay?: Lay): Gadget {
+  const run = WII_U_WIRES["wii-u-gamepad-adapter"];
+  const at = lay?.plug ?? place(-68, 3, 46);
+  const point = (z: number) => new Vector3(0, 0, z).applyMatrix4(at).toArray();
+  const start = point(-24);
+  const end = point(0);
+  const lead = layWire({
+    from: start, out: [start[0] - end[0], start[2] - end[2]], to: [-57.5, 13, 0], into: [1, 0],
+    coil: lay?.coil ?? [-72, -66], length: run.length, thick: run.thick,
+  });
+  const plug = place(83, 8, 52);
+  const mains = layWire({
+    from: [57.5, 13, 0], out: [1, 0], to: [83, 8, 31], into: [0, 1],
+    coil: [98, -49], length: 900, thick: 4.5,
+  });
+  return { pieces: [
+    cable("plastic-grey", lead, run.thick), cable("plastic-grey", mains, 4.5),
+    bar("plastic-grey", 99, 27, 34, 2.5, place(0, 13.5, 0), { plain: true }, 1),
+    ...trailing([
+    ...[-1, 1].map(side => bar("plastic-grey", 8, 6.2, 6.2, 1.1, place(side * 53.5, 13, 0), fine, 1)),
+    ...ends(at, 11.7, 6.1, 16),
+    bar("plastic-char", 8.2, 3.6, 6.8, 0.45, at.clone().multiply(place(0, 0, 3.4)), { plain: true }, 1),
+    ...[-2.2, 2.2].map(x => sheet("gold", roundRect(1.35, 1.45, 0.2, 1), at.clone().multiply(place(x, 0, 6.8)), fine)),
+    bar("plastic-grey", 23, 16, 21, 2.5, plug.clone().multiply(place(0, 0, -10.5)), { plain: true }, 1),
+    ...[-6.35, 6.35].map(x => bar("steel", 1.4, 6.3, 16, 0.3, plug.clone().multiply(place(x, 0, 8)), { plain: true }, 1)),
+    ]),
   ] };
 }

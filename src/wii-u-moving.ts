@@ -3,6 +3,7 @@ import type { Opening, Place, Plug, Pressing, WireFacts } from "./moving.ts";
 // WUP-005. The cover lifts from its screw end before the tabs slide out.
 // Travel, positions and the lead gauge are estimates.
 export const WII_U_WIRES: Record<string, WireFacts> = {
+  "wii-u-gamepad-adapter": { length: 900, thick: 3.2, thickFrom: null, lengthFrom: "https://www.lucklessheaven.com/wii-u-hardware" },
   "wii-u-pro-cable": {
     length: 2000, thick: 3.5, thickFrom: null,
     lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/MAA-WUP-A-RC-JPN.pdf#page=13",
@@ -10,16 +11,50 @@ export const WII_U_WIRES: Record<string, WireFacts> = {
 };
 
 export const WII_U_PRESSINGS: Record<string, Pressing> = {
+  "wii-u-gamepad": { sound: "pad-button" },
   "wii-u-pro-controller": { sound: "pad-button" },
 };
 
 export const WII_U_PLUGS: Record<string, Plug> = {
+  "wii-u-gamepad": { at: [0, 25, 66.7], into: [0, 0, 1], up: [0, 1, 0] },
+  "wii-u-gamepad-door": { at: [0, 0, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "wii-u-gamepad-battery": { at: [0, 0, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "wii-u-stylus": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "wii-u-gamepad-adapter": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "wii-u-pro-cable": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "wii-u-pro-battery-door": { at: [0, 0, 0], into: [0, 1, 0], up: [0, 0, -1] },
   "wii-u-pro-battery": { at: [0, 0, 0], into: [0, 1, 0], up: [0, 0, -1] },
 };
 
 export const WII_U_PLACES: Record<string, Record<string, Place>> = {
+  "wii-u-gamepad": {
+    charge: {
+      at: [-60, 26, -66.7], into: [0, 0, 1], up: [0, 1, 0], takes: ["wii-u-gamepad-adapter"],
+      rest: { at: [120, -145], turn: 0, coil: [0, -151] }, behind: true, sound: "plug",
+    },
+    pen: {
+      at: [82, 13.8, 24.4], into: [0, 0, 1], up: [0, -1, 0], takes: ["wii-u-stylus"],
+      own: true, refit: true, behind: true, sound: "plug",
+    },
+    door: {
+      at: [0, 14.4, 12], into: [0, 1, 0], up: [0, 0, -1], takes: ["wii-u-gamepad-door"],
+      own: true, refit: true, behind: true, sound: "plug",
+    },
+    battery: {
+      at: [0, 16.8, 12], into: [0, 1, 0], up: [0, 0, -1], takes: ["wii-u-gamepad-battery"],
+      own: true, refit: true, behind: true, under: "door", sound: "plug",
+    },
+  },
+  "wii-u-gamepad-cradle": {
+    controller: { at: [0, 9, 2], into: [0, -0.866025, 0.5], up: [0, 0.5, 0.866025], takes: ["wii-u-gamepad"], sound: "plug" },
+    charge: {
+      at: [0, 14, -35], into: [0, 0, 1], up: [0, 1, 0], takes: ["wii-u-gamepad-adapter"],
+      rest: { at: [99, -90], turn: 0, coil: [-15, -115] }, behind: true, sound: "plug",
+    },
+  },
+  "wii-u-gamepad-stand": {
+    controller: { at: [0, 11, 2], into: [0, -0.866025, 0.5], up: [0, 0.5, 0.866025], takes: ["wii-u-gamepad"], sound: "plug" },
+  },
   "wii-u-pro-controller": {
     charge: {
       at: [0, 26, -44.5], into: [0, 0, 1], up: [0, 1, 0], takes: ["wii-u-pro-cable"],
@@ -37,6 +72,18 @@ export const WII_U_PLACES: Record<string, Record<string, Place>> = {
 };
 
 export const WII_U_OPENINGS: Record<string, Record<string, Opening>> = {
+  "wii-u-gamepad": {
+    volume: { hinge: { at: [58, 26, -66], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [12, 0, 0], sound: "slide-switch" },
+    pen: { hinge: { at: [82, 11, -66], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -93], sound: "plug" },
+    door: {
+      hinge: { at: [0, 15, -21], axis: [1, 0, 0] }, angle: 25, angleFrom: null,
+      slide: [0, -22, 73], sound: "lid",
+    },
+    battery: {
+      hinge: { at: [0, 18, -17], axis: [1, 0, 0] }, angle: 22, angleFrom: null,
+      slide: [0, -42, 24], after: "door", sound: "plug",
+    },
+  },
   "wii-u-pro-controller": {
     door: {
       hinge: { at: [0, 15, 11.8], axis: [1, 0, 0] }, angle: -28, angleFrom: null,

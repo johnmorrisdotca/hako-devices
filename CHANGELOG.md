@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Drew the Wii U GamePad with its touch screen, stylus, removable battery, charging cradle and play stand. The rear bar and trigger seats need review. / Wii U GamePad のタッチ画面、タッチペン、取り外せる電池、充電スタンドとプレイスタンドを描きました。背面のバーとボタンの取り付け部分は確認待ちです。
+
 - Drew the black Wii U Pro Controller with two upper sticks, a removable battery and cover, and a separate two-metre charging lead. The trigger lettering needs a check. / 黒い Wii U PRO コントローラーに、上側の2本のスティック、取り外せる電池とふた、別体の2メートルの充電ケーブルを描きました。背面ボタンの文字は確認待ちです。
 
 - Rounded the DualShock 4 stick housings, joined the grip seams and recessed the Micro-USB socket. The stems now pivot with the caps. The edges under the triggers and the screw seats still need a check. / DualShock 4 のスティックの付け根を丸くし、グリップの継ぎ目を側面までつなげ、Micro-USB 端子を奥に収めました。スティックは軸ごと傾きます。トリガーの下の縁とねじの座面は確認待ちです。
