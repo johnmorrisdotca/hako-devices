@@ -6,6 +6,14 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Redrew the 2002 Power Mac G4 with two mirrored drive doors, four recessed air intakes and a folding side panel. Each optical tray slides out separately. / 2002年の Power Mac G4 を描き直しました。鏡面仕上げのドライブカバーが2枚あり、前面の下部に4つの吸気口があります。側面のパネルは手前に倒せます。光学ドライブのトレイはそれぞれ引き出せます。
+
+- Redrew the Quicksilver Power Mac G4 with curved drive covers, a recessed speaker and a hinged side panel. The upper cover folds down as the optical tray slides out. / Quicksilver の Power Mac G4 を描き直しました。丸みのあるドライブカバー、奥まったスピーカー、開閉式の側面パネルを描きました。光学ドライブのトレイを引き出すと、上のカバーが手前に倒れます。
+
+- Redrew the graphite Power Mac G4 with clear grips, a ribbed DVD tray and a Zip drive. The folding side carries the board and its VGA and DVI card. / グラファイト色の Power Mac G4 を描き直しました。透明な取っ手、細い溝のあるDVDトレイ、Zipドライブを描きました。右側のパネルを倒すと、基板とVGA・DVI端子を備えたカードも一緒に動きます。
+
+- Redrew the blue and white Power Macintosh G3 with four open grips, a ribbed front and a sliding CD tray. The right panel folds down with the logic board and card brackets. / 青と白の Power Macintosh G3 を描き直しました。四隅に穴の開いた取っ手があり、前面には細い溝が並びます。CDトレイは手前に引き出せます。右側のパネルを倒すと、基板と拡張カードの取り付け金具も一緒に動きます。
+
 - Fixed the Switch Lite so its two card covers open independently. The white triggers now have continuous faces and the shoulder buttons follow the corners when pressed. / Switch Lite の2つのカードのふたを別々に開けられるようにしました。白いトリガーの表面を滑らかにし、肩のボタンは押しても本体の角に沿うようにしました。
 
 - Opened the microSD slot under the original Switch stand. A card slides in with its label facing out. Both bare rails now show five screws and two catches each. / 初代 Switch のスタンドの下に microSD カードの差し込み口を設けました。カードはラベルを外側に向けて差し込みます。コントローラーを外すと、左右のレールにそれぞれ5本のねじと2つの留め具が見えます。

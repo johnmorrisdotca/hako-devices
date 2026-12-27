@@ -23,6 +23,7 @@ import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { PLAYSTATION } from "./playstation.ts";
+import { POWER_MAC } from "./power-mac.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { dreamcastController } from "./controllers-dreamcast.ts";
 import { dualsense } from "./controllers-dualsense.ts";
@@ -73,6 +74,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "playstation-2-fat": ps2,
   "playstation-4-original": ps4,
   ...PLAYSTATION,
+  ...POWER_MAC,
   "game-boy-pocket-mgb-001": gameBoyPocket,
   "game-boy-color-cgb-001": gameBoyColor,
   "nintendo-ds-ntr-001": nintendoDs,

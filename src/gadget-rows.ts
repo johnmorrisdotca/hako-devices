@@ -1,5 +1,5 @@
 // The catalogue's rows for the machines described as solids (build/gadgets/): key, name, family, size in millimetres (width, depth, height) and sockets. Pure data, and no three.js.
-export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
+export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
   ["macintosh-keyboard", "Macintosh Keyboard", "classics", [340, 146, 64], {}],
   ["apple-usb-mouse", "Apple USB Mouse", "classics", [75, 75, 30], { "usb-a": 1 }],
@@ -113,6 +113,10 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["sony-tps-l2", "Sony Walkman TPS-L2", "classics", [89, 28, 136], { audio: 2, power: 1 }],
   ["sony-wm-2", "Sony Walkman WM-2", "classics", [80, 30, 109], { audio: 2, power: 1 }],
   ["ipod-nano-1st-generation", "iPod nano (1st generation)", "classics", [41, 6.9, 89], { "dock-30": 1, audio: 1 }],
+  ["power-mac-g4-mirrored-drive-doors", "Power Mac G4, Mirrored Drive Doors, 2002 to 2003", "classic-macs", [227, 468, 432], { "usb-a": 2, ethernet: 1, audio: 4, power: 1 }],
+  ["power-mac-g4-quicksilver", "Power Mac G4, Quicksilver, 2001 and 2002", "classic-macs", [226, 467, 432], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
+  ["power-mac-g4-agp-graphics", "Power Mac G4, graphite, 1999 to 2001", "classic-macs", [226.1, 467.4, 431.8], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
+  ["power-macintosh-g3-blue-and-white", "Power Macintosh G3, blue and white, 1999", "classic-macs", [226, 467, 432], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
