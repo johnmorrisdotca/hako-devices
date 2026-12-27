@@ -77,17 +77,28 @@ const largeKeys: Key[] = [
   ["start", 10, 14, gloss],
 ];
 
+const smallKeys: Key[] = [
+  ["y", 48, -23, "pad-yellow", "buttercup-shade"],
+  ["b", 60, -11, "button-scarlet", "sign-coral"],
+  ["x", 36, -11, "pad-azure", "sign-sky"],
+  ["a", 48, 1, "pad-lime", "pad-lime-ink"],
+  ["white", 49, 15, "console-white"],
+  ["black", 61, 9, gloss],
+  ["back", -63, 1, gloss],
+  ["start", -52, 12, gloss],
+];
+
 function keys(pad: Pad, controls: Key[]): Piece[] {
   return controls.flatMap(([name,x,z,mat,ink]) => {
     const at = facing.top(x, face(pad,x,z)-0.45, z);
-    const r = ink ? 5.5 : name === "start" || name === "back" ? 5.05 : 4.35;
+    const r = ink ? 5.5 : pad.key === DUKE && (name === "start" || name === "back") ? 5.05 : 4.35;
     const height = ink ? 3.65 : 2.75;
     const travel = ink ? 1.25 : 0.95;
     const dome = ink ? 1.2 : 0.85;
     return [
       ...button(name, travel, mat, r, height, at, { dome, edge: 1.15, gap: 0.55, seg: 12 }),
       // A skirt in the well supports the moving cap on a sloping shoulder.
-      ...Math.abs(x) > 48 ? [turned("hole", [[r+0.15,-4.5],[r+0.15,0],[0,0.08]], place(x, face(pad,x,z)-0.5, z), mesh, 10)] : [],
+      ...Math.abs(x) >= 48 ? [turned("hole", [[r+0.15,-4.5],[r+0.15,0],[0,0.08]], place(x, face(pad,x,z)-0.5, z), mesh, 10)] : [],
       ...ink ? [letter(ink, name.toUpperCase(), 5.7, 0.92,
         at.clone().multiply(place(0,0,height+dome)), { ...mesh, press: { names: [name], travel } })] : [],
     ];
@@ -106,6 +117,11 @@ function window(pad: Pad, z: number, radius: number): Piece[] {
 }
 
 export function controls(pad: Pad): Piece[] {
+  if (pad.key !== DUKE) return [
+    ...window(pad,-18,13.8),
+    ...stick(pad,-45,-15,"l"), ...stick(pad,24,3,"r"),
+    ...direction(pad,-24,3), ...keys(pad,smallKeys),
+  ];
   return [
     ...window(pad,-20,21.5),
     ...stick(pad,-46,-25,"l"), ...stick(pad,34,6,"r"),

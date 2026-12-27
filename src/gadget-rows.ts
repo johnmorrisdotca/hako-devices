@@ -40,6 +40,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["nintendo-switch-lite", "Nintendo Switch Lite", "classics", [208, 13.9, 91.1], { "usb-c": 1, audio: 1 }],
   ["dreamcast-controller", "Dreamcast controller", "classics", [140, 146, 80], {}],
   ["xbox-controller-duke", "Xbox Controller (Duke)", "classics", [177.8, 139.7, 68.6], {}],
+  ["xbox-controller-s", "Xbox Controller S", "classics", [160, 120, 70], {}],
   ["xbox-breakaway-cable", "Xbox controller breakaway cable", "classics", null, {}],
   ["xbox-memory-unit", "Xbox Memory Unit (8 MB)", "classics", null, {}],
   ["xbox-360-controller", "Xbox 360 Wireless Controller", "classics", [154, 105, 61.3], { audio: 1 }],

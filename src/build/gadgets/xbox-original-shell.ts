@@ -2,7 +2,7 @@
 // Each [x,z,heading] follows the right outline, with the shoulder levelled
 // and the two oblique views compared about the centre of the round window.
 import { Quaternion, Vector3 } from "three";
-import { bays, DUKE } from "../../xbox-original-moving.ts";
+import { bays, DUKE, SMALL } from "../../xbox-original-moving.ts";
 import type { Vec3 } from "../kit.ts";
 import { swell } from "../shell.ts";
 import { circle, facing, type Piece, place, type Point, sheet, skin, solid, surface } from "../solid.ts";
@@ -40,6 +40,25 @@ export const duke: Pad = {
   screws: [[33, -42], [72, -7], [68, 54], [0, 24]],
   trigger: [41, 59, -28],
   fall: 6, dome: 4,
+};
+
+// The 2002 pad has a narrower waist and a shorter, rounder grip. Its
+// inner edge turns out much earlier than the Duke's.
+export const smaller: Pad = {
+  key: SMALL,
+  outline: [
+    [0,-41,0], [23,-41,0], [32,-43,-16], [40,-44,3], [54,-40,29],
+    [64,-33,45], [71,-20,69], [77,0,80], [80,27,90], [78,45,109],
+    [72,57,140], [63,62.8,180], [54,60,215], [46,51,238], [41,38,257],
+    [39,29,239], [34,23,207], [22,19.5,191], [0,18,180],
+  ],
+  top: [[-44,45],[-35,48],[-19,50.5],[-6,51],[6,50.5],[15,49],[23,45],[32,37],[50,26],[65,17]],
+  side: [[-44,31],[-24,31],[0,28],[14,24],[25,20],[45,15],[65,11]],
+  underside: [[-44,13],[-35,8],[-20,4],[-5,5],[5,4],[19,1],[34,0],[45,0.9],[55,3],[65,7]],
+  middle: [[-44,7],[-22,6],[-12,7],[0,12],[15,21],[20,22],[65,22]],
+  screws: [[31,-31],[69,12],[65,49],[0,10]],
+  trigger: [38,55,-18],
+  fall: 4.5, dome: 4.8,
 };
 
 const sides = [-1, 1] as const;
@@ -81,7 +100,7 @@ function mould(pad: Pad) {
   };
   const roof: Shell = (x: number, z: number, d = 0) => 28 + (rim(x, z) - 28) * (1 - part(d / 0.9));
 
-  const plan = flat(rings, 7.7);
+  const plan = flat(rings, pad.key === DUKE ? 7.7 : 6.2);
   lift(plan, over, 1);
   const top = done();
   lift(plan, under, -1);
@@ -113,6 +132,15 @@ function mould(pad: Pad) {
   // The seam runs into the vertical side of the accessory housing.
   const seam = surface([-0.36, 0.36].map(h => [...contour, contour[0]].map(({ at: [x, z], way: [u, v] }): Vec3 =>
     [x - u * 0.28, rim(x, z) + h, z - v * 0.28])));
+  const trim = (side: number): Piece => {
+    const path: Point[] = [[36,21],[43,23],[51,20],[59,16],[66,11],[70,5],[72,-1],[72,-10]];
+    const ridge = surface([-0.24,0.24].map(offset => path.map(([x,z]): Vec3 => {
+      const px = x * side;
+      const py = z + offset;
+      return [px,over(px,py,depth(px,py)) + 0.25,py];
+    })));
+    return solid("console-soot", ridge, place(), mesh);
+  };
   const screw = (x: number, z: number): Piece[] => {
     const low = (a: number, b: number) => under(a, b, depth(a, b));
     const out = new Vector3(low(x + 0.5, z) - low(x - 0.5, z), -1, low(x, z + 0.5) - low(x, z - 0.5)).normalize();
@@ -129,6 +157,12 @@ function mould(pad: Pad) {
     solid("console-cinder", bottom, place(), draw),
     solid("console-cinder", top, place(), { weight: 1.2, crease: 180, plain: true }),
     solid("hole", seam, place(), mesh),
+    // Fill the short return on either side of the central housing.
+    ...pad.key === SMALL ? sides.map(side => solid("console-cinder", skin([
+      [[side*21,10.4,-41.2],[side*21,41.5,-41.2],[side*26,36,-41.2],[side*26,16,-41.2]],
+      [[side*21,10.4,-35],[side*21,41.5,-35],[side*28,37,-35],[side*28,15,-35]],
+    ]), place(), mesh)) : [],
+    ...pad.key === SMALL ? sides.map(trim) : [],
     ...pad.screws.flatMap(([x, z]) => x ? sides.flatMap(side => screw(side * x, z)) : screw(x, z)),
   ];
 }

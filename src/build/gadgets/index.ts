@@ -59,7 +59,7 @@ import { USB_STICKS } from "./usb-sticks.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
-  "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-360-controller",
+  "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
 ]);
 

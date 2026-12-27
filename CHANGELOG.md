@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added the smaller Xbox Controller S with a raised cross on a circular pad, a curved grip seam and four small buttons on the outer edges. Its two stacked memory slots and breakaway lead fit the same accessories as the first controller. / 小型の Xbox コントローラー S に、円形の台に載った十字ボタン、グリップの曲線に沿った継ぎ目と、左右に分かれた4つの小さなボタンを描きました。上下2つの差し込み口と分離式コードは、初代のコントローラーと同じ周辺機器に対応します。
+
 - Added the original Xbox Duke controller with a four-lobed direction pad, two tilting sticks, triggers and a detachable breakaway lead. Both memory slots accept the original unit. / 初代 Xbox の大型コントローラーに、四方向に盛り上がった方向パッド、傾けられる2本のスティック、トリガーと分離できるコードを描きました。2つの差し込み口には、どちらも初代のメモリーユニットを取り付けられます。
 
 - Rounded the DualShock 4 stick housings, joined the grip seams and recessed the Micro-USB socket. The stems now pivot with the caps. The edges under the triggers and the screw seats still need a check. / DualShock 4 のスティックの付け根を丸くし、グリップの継ぎ目を側面までつなげ、Micro-USB 端子を奥に収めました。スティックは軸ごと傾きます。トリガーの下の縁とねじの座面は確認待ちです。
