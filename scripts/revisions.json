@@ -521,6 +521,7 @@
   "super-famicom-cartridge": [{"revision":1,"version":"next","hash":"a72f0223ec630cf3"}],
   "super-famicom-controller": [{"revision":1,"version":"next","hash":"40eb7f6c4d339157"}],
   "super-nintendo-entertainment-system-sns-001": [{"revision":1,"version":"0.16.0","hash":"de9cfd26ed319ec5"},{"revision":2,"version":"1.11.0","hash":"6e80438dfd342190"},{"revision":3,"version":"next","hash":"45252fd95f51039e"}],
+  "the-spectrum-2024": [{"revision":1,"version":"next","hash":"0004987acfd5741f"}],
   "thea1200": [{"revision":1,"version":"next","hash":"7befc66c525183b6"}],
   "thec64": [{"revision":1,"version":"next","hash":"2bbe66bca858e045"}],
   "ti-30": [{"revision":1,"version":"0.16.0","hash":"38ed520ca779db97"},{"revision":2,"version":"next","hash":"96b4c49e3e3ba79f"}],
@@ -555,5 +556,5 @@
   "xbox-series-s": [{"revision":1,"version":"0.16.0","hash":"980bd1249fbc4886"},{"revision":2,"version":"1.11.0","hash":"d0ac659df511f548"},{"revision":3,"version":"next","hash":"42556b64d448992f"}],
   "xbox-series-x": [{"revision":1,"version":"0.1.0","hash":"985afbe4d39006aa"},{"revision":2,"version":"1.11.0","hash":"aea2e21f599bf6d1"},{"revision":3,"version":"next","hash":"8575959c8eaa17a1"}],
   "zip-disk": [{"revision":1,"version":"next","hash":"b5d982cfc7ffd393"}],
-  "zx-spectrum-16k-48k": [{"revision":1,"version":"0.1.0","hash":"723e44756aa97804"}]
+  "zx-spectrum-16k-48k": [{"revision":1,"version":"0.1.0","hash":"723e44756aa97804"},{"revision":2,"version":"next","hash":"0fa425f7fbe1e1d1"}]
 }
