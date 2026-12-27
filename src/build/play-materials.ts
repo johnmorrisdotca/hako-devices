@@ -2,6 +2,7 @@
 import type { MaterialSpec } from "./materials.ts";
 
 export const PLAY_MATERIALS = {
+  "pad-smoke": { color: "#232429", rough: 0.57, metal: 0, alpha: 0.46 },
   "plastic-indigo": { color: "#372b6b", metal: 0, rough: 0.42 },
   "indigo-shade": { color: "#241b52", metal: 0, rough: 0.5 },
   "button-jade": { color: "#0f9682", metal: 0, rough: 0.3 },

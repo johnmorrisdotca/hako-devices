@@ -4,11 +4,11 @@ import { deviceByKey } from "./catalogue.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import { NINTENDO_OPENINGS, NINTENDO_PLACES, NINTENDO_PLUGS } from "./nintendo-movement.ts";
+import { PAD_OPENINGS, PAD_PLACES, PAD_PLUGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
 export { pressingOf } from "./pressings.ts";
-
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
@@ -133,7 +133,6 @@ export interface Place extends Join {
   holds?: string;
   sound?: SoundKind;
 }
-
 /** A part that opens. It turns about a hinge: a point, the axis it turns round (one long), and the degrees it has turned when it is fully open. An angle nobody states is an estimate: its page is null. */
 export interface Opening {
   hinge: { at: Triple; axis: Triple };
@@ -149,7 +148,6 @@ export interface Opening {
   after?: string;
   sound?: SoundKind;
 }
-
 export const openingTravel = (open: number, combined: boolean) => combined ? [Math.min(1, 4 * open), Math.max(0, (4 * open - 1) / 3)] : [open, open];
 
 /** A sliding catch goes down first, stays down along the rail and springs back as the cover lifts. */
@@ -162,9 +160,9 @@ export function coverTravel(open: number) {
 export interface Plug extends Join {
   wired?: boolean;
 }
-
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
+  ...PAD_PLACES,
   ...PLAYSTATION_PLACES,
   ...POWER_MAC_PLACES,
   ...APPLE_PLACES,
@@ -334,6 +332,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 };
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS,
+  ...PAD_OPENINGS,
   ...PLAYSTATION_OPENINGS,
   ...POWER_MAC_OPENINGS,
   ...APPLE_OPENINGS,
@@ -391,6 +390,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
   ...NINTENDO_PLUGS,
+  ...PAD_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...POWER_MAC_PLUGS,
   ...APPLE_PLUGS,
