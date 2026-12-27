@@ -1,5 +1,6 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Making } from "../doors.ts";
+import { EARLY_COMPUTERS } from "./early-computers.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
 import { theA500Mini, theC64Mini } from "./retro-minis.ts";
 import { miniJoystick } from "./retro-joystick.ts";
@@ -130,6 +131,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "atari-5200-four-port": atari5200,
   "atari-7800": atari7800,
   "amiga-cd32": amigaCd32,
+  ...EARLY_COMPUTERS,
   "amiga-1000": amiga1000,
   "amiga-1000-keyboard": amigaKeyboard,
   "amiga-1000-mouse": amigaMouse,
