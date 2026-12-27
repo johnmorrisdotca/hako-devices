@@ -30,7 +30,6 @@ export interface WireFacts {
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES,
-  "wii-nunchuk": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/MAA-RVL-A-F-JPN.pdf#page=4", thick: 3.1, thickFrom: null },
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
@@ -95,7 +94,6 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
   if (state.live) out.live = true;
   return Object.keys(out).length ? out : undefined;
 }
-
 /** The kinds of sound a moving part makes, one for each kind of part. */
 export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray";
 
@@ -118,6 +116,7 @@ export interface Place extends Join {
   depth?: number;
   /** The device has an object of its own there from the start, which is left out when something else, or "none", is named for the place. */
   own?: boolean;
+  refit?: boolean; // Returning the original part uses the host's moving assembly.
   /** A plugged-in controller can respond to presses on the host. */
   controls?: boolean;
   /** On the device's back, or on the side away from the eye of the drawing, which looks at its front and its right: the drawing paints what is in the place first, and the device over it. */

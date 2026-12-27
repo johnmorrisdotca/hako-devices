@@ -307,6 +307,9 @@ function assembleBoard(description: Description, report: FitReport): Art {
 
 function assembleBase(description: Description, report: FitReport, state?: DeviceState): Art {
   const key = description.base as string;
+  const places = placesOf(key);
+  const parts = Object.entries(state?.with ?? {}).filter(([name, part]) => !places[name]?.refit || part !== places[name].takes[0]);
+  if (state?.with && parts.length !== Object.keys(state.with).length) state = stateOf({ ...state, with: Object.fromEntries(parts) });
   const art = BASE_ART[key];
   const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null, state };
   const model = new Box("device");
@@ -316,7 +319,7 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
   const guests = guestsOf(key, state).map((guest) => {
     // A controller in its own rail or an active extension socket answers to presses on the host.
-    const slot = placesOf(key)[guest.place];
+    const slot = places[guest.place];
     const controls = (slot.own || slot.controls) && pressingOf(guest.key);
     const guestState = stateOf({
       wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour,

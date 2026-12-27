@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The Wii Remote now has a recessed extension socket, a sliding strap adjuster and a rounded battery door that still opens after refitting. The strap passes through the plug’s hook and both release tabs move independently. / Wii リモコンの拡張端子にくぼみを設け、ストラップの留め具を動かせるようにしました。丸みのある電池ぶたは取り付け直した後も開きます。ストラップのひもはプラグのフックを通り、左右のつまみは別々に押せます。
+
 - Added the 2006 Wii Classic Controller with two low sticks, curved shoulder buttons and two rear clip slots. Either wired pad fits the Wii Remote’s extension socket. / 2006年の Wii クラシックコントローラを追加しました。背の低いスティックが2本あり、肩ボタンは曲線に沿って並びます。背面には留め具用の溝が2つあります。どちらの有線コントローラーも Wii リモコンの拡張端子に接続できます。
 
 - Added the Wii Nunchuk with a curved palm rest, a tilting stick, C and Z buttons and a 90 cm lead that plugs into the Wii Remote. / Wii ヌンチャクを追加しました。手のひらに沿う曲面、傾けられるスティック、CボタンとZボタンがあり、90 cmのコードで Wii リモコンにつなげます。

@@ -1,5 +1,11 @@
 // The pads lie face up. Distances in mm and travel estimates from the disassembly views.
-import type { Opening, Place, Plug, Pressing } from "./moving.ts";
+import type { Opening, Place, Plug, Pressing, WireFacts } from "./moving.ts";
+
+// The draft is available as a guest of the Remote while its standalone drawing awaits review.
+export const NUNCHUK_WIRE: WireFacts = {
+  length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/MAA-RVL-A-F-JPN.pdf#page=4",
+  thick: 3.1, thickFrom: null,
+};
 
 const remote = "wii-remote";
 const nunchuk = "wii-nunchuk";
@@ -27,8 +33,8 @@ export const PAD_PLACES: Record<string, Record<string, Place>> = {
       rest: { at: [-70, 236], turn: 180, coil: [-124, 149] },
       sound: "plug",
     },
-    battery: rearPart(door, [0, 0, 0]),
-    strap: { ...strapPoint, at: [5, 6.7, 74], takes: [strap], own: true, sound: "plug" },
+    battery: { ...rearPart(door, [0, 0, 0]), refit: true },
+    strap: { ...strapPoint, at: [5, 6.7, 74], takes: [strap], own: true, refit: true, sound: "plug" },
   },
   [pro]: {
     left: rearPart(left, [-56, 0, 18]),
@@ -57,8 +63,16 @@ const sleeve = (side: number): Opening => ({
   sound: "slide-switch",
 });
 
+// The stopper runs along the straight, doubled section of the webbing.
+const slider: Opening = {
+  hinge: { at: [47, -5, -10], axis: [0, 1, 0] },
+  angle: 0, angleFrom: null, slide: [0, 0, -28], sound: "slide-switch",
+};
+
 export const PAD_OPENINGS: Record<string, Record<string, Opening>> = {
+  [strap]: { slider },
   [remote]: {
+    slider: { ...slider, hinge: { ...slider.hinge, at: [52, 1.7, 64] } },
     battery: { hinge: { at: [0, 3, -19], axis: [1, 0, 0] }, angle: 92, angleFrom: null, slide: [0, -11, 15], sound: "lid" },
   },
   [pro]: {
