@@ -9,6 +9,7 @@ import { PAD_OPENINGS, PAD_PLACES, PAD_PLUGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
+import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, VECTREX_WIRES, vectrexState } from "./vectrex-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
 export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
@@ -29,8 +30,7 @@ export interface WireFacts {
 }
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
-  ...APPLE_WIRES,
-  ...DUALSHOCK_WIRES,
+  ...APPLE_WIRES, ...DUALSHOCK_WIRES, ...VECTREX_WIRES,
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
@@ -171,7 +171,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...PLAYSTATION_PLACES,
   ...DUALSHOCK_PLACES,
   ...POWER_MAC_PLACES, ...XBOX_PLACES, ...APPLE_PLACES,
-  ...POCKET_PLACES,
+  ...POCKET_PLACES, ...VECTREX_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
@@ -340,7 +340,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...PAD_OPENINGS,
   ...PLAYSTATION_OPENINGS,
   ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...APPLE_OPENINGS,
-  ...POCKET_OPENINGS,
+  ...POCKET_OPENINGS, ...VECTREX_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
     battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
@@ -398,7 +398,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS,
   ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...APPLE_PLUGS,
-  ...POCKET_PLUGS,
+  ...POCKET_PLUGS, ...VECTREX_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "messagepad-battery-pack": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
@@ -466,6 +466,7 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
 }
 /** A cartridge can hold a door open. A part behind a sliding cover can only move once the cover has cleared it. */
 export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
+  if (key === "vectrex" && state) return vectrexState(state);
   const places = placesOf(key);
   const held = Object.entries(places).flatMap(([name, place]) => (place.holds && (state?.with?.[name] ?? "none") !== "none" ? [place.holds] : []));
   const openings = openingsOf(key);

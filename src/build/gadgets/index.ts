@@ -55,11 +55,13 @@ import { chromecast } from "./streaming.ts";
 import { TAPES } from "./tapes.ts";
 import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
+import { vectrex, vectrexController } from "./vectrex.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-360-controller",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
+  "vectrex-controller",
 ]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
@@ -99,6 +101,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "pc-engine": pcEngine,
   "turbografx-16": turboGrafx,
   intellivision,
+  vectrex,
+  "vectrex-controller": vectrexController,
   "atari-2600-four-switch": atari2600,
   "atari-jaguar": atariJaguar,
   "atari-lynx": atariLynx,
