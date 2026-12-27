@@ -66,7 +66,6 @@ export const DESKS: Readonly<Record<string, DeskSpec>> = {
   "power-macintosh-g3-desktop": C.MAC_G3_DESKTOP,
   "power-macintosh-g3-mini-tower": C.MAC_G3_TOWER,
   "power-macintosh-g3-all-in-one": C.G3_ALL_IN_ONE,
-  "power-mac-g4-agp-graphics": C.G4_GRAPHITE,
   "power-mac-g4-quicksilver": C.G4_QUICKSILVER,
   "power-mac-g4-mirrored-drive-doors": C.G4_MDD,
   "mac-studio": M.MAC_STUDIO,

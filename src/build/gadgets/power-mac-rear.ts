@@ -22,7 +22,7 @@ function fan(c: Case, x: number, y: number): Piece[] {
   });
   return [
     sheet("hole", circle(40, 32), at, { weight: 0.7 }),
-    sheet(c.trim, circle(41, 32), at, { holes: [22, 28, 34, 40].flatMap(slots), ...mesh, lift: 0.2 }),
+    sheet(c.model === "blue" ? c.trim : c.rim, circle(41, 32), at, { holes: [22, 28, 34, 40].flatMap(slots), ...mesh, lift: 0.2 }),
     stud(c.face, 15, 1.4, 0, at, { ...mesh, plain: true }, 18),
   ];
 }
@@ -38,8 +38,8 @@ function mains(x: number, y: number, outlet: boolean): Piece[] {
   ];
 }
 
-function firewire(x: number, y: number): Piece[] {
-  const at = back(x, y);
+function firewire(x: number, y: number, off = 0): Piece[] {
+  const at = back(x, y, off);
   const rim: Point[] = [[-6, -3], [3.5, -3], [6, -1], [6, 1], [3.5, 3], [-6, 3]];
   return [
     sheet("steel", roundRect(16, 9, 0.5, 1), at, { lift: 0.3, weight: 0.45 }),
@@ -58,13 +58,22 @@ function video(x: number, y: number, mat: Material): Piece[] {
   ];
 }
 
+function dvi(x: number, y: number): Piece[] {
+  return [
+    bar("alu", 36, 12, 2, 0, back(x, y, 1), plain),
+    sheet("plastic-white", roundRect(25, 8, 1, 1), back(x, y, 2), { weight: 0.4 }),
+    dots("hole", 0.6, grid(8, 3, 2.3, 2.1), back(x - 2, y, 2.2), { seg: 4, only: "mesh" }),
+    sheet("hole", roundRect(1.3, 5, 0, 1), back(x + 9, y, 2.2), mesh),
+  ];
+}
+
 export function supply(c: Case): Piece[] {
   const fixed = filleted([
     [-98, 36, 21], [98, 36, 21], [98, 394, 22], [-98, 394, 22],
     [-98, 377, 3], [-16, 367, 8], [-16, 223, 10], [31, 180, 8], [31, 75, 7], [-98, 75, 4],
   ], 4);
   return [
-    pushed(c.trim, fixed, 6, 0, back(0, 0, -6), { weight: 1.25, plain: true }, 1),
+    pushed(c.model === "blue" ? c.trim : c.rim, fixed, 6, 0, back(0, 0, -6), { weight: 1.25, plain: true }, 1),
     ...fan(c, 33, 318),
     ...mains(16, 250, false), ...mains(54, 250, true),
     bar("button-red", 9, 12, 1, 0, back(35, 250, 1), mesh),
@@ -81,19 +90,21 @@ export function ports(c: Case): Piece[] {
     [-98, 76, 4], [30, 76, 7], [30, 179, 6], [-17, 222, 8], [-17, 366, 7], [-98, 376, 4],
   ], 4);
   const io = back(-55, 257);
+  const blue = c.model === "blue";
   return [
-    pushed(c.trim, cover, 6, 0, back(0, 0, -6), { plain: true, weight: 1 }, 1),
-    pushed(c.grip, roundRect(63, 174, 4, 2), 1, 0, io, plain, 1),
-    ...firewire(-72, 330), ...firewire(-72, 315),
-    sheet("hole", circle(6.4, 16), back(-73, 296, 1), { weight: 0.45 }),
+    pushed(blue ? c.trim : c.rim, cover, 6, 0, back(0, 0, -6), { plain: true, weight: 1 }, 1),
+    pushed(blue ? c.grip : "steel", roundRect(63, 174, 4, 2), 1, 0, io, plain, 1),
+    ...firewire(-72, 330, blue ? 0 : 1), ...firewire(-72, 315, blue ? 0 : 1),
+    ...(blue ? [sheet("hole", circle(6.4, 16), back(-73, 296, 1), { weight: 0.45 })] : []),
     ...netSocket(back(-72, 277, 1)),
-    sheet("hole", roundRect(12, 12, 0.5, 1), back(-36, 292, 1), { weight: 0.4 }),
+    sheet("hole", roundRect(12, 12, 0.5, 1), back(-36, blue ? 292 : 219, 1), { weight: 0.4 }),
     ...[-75, -67].flatMap((x) => usbSocket(back(x, 240, 1).multiply(place(0, 0, 0, 0, 0, 90)), "plastic-white")),
-    ...[-72, -57].map((x) => sheet("hole", circle(4.5, 12), back(x, 219, 1), { weight: 0.45 })),
+    ...(blue ? [[-72, 219], [-57, 219]] : [[-72, 219], [-72, 204]]).map(([x, y]) => sheet("hole", circle(4.5, 12), back(x, y, 1), { weight: 0.45 })),
     ...screw(back(-34, 332, 1), 3), ...screw(back(-34, 184, 1), 3),
     sheet("hole", plate(-90, 91, 7, 168, 3, 2), back(0, 0), { weight: 0.55 }),
     ...[158, 139, 120, 101].map((y) => bar("steel", 91, 15, 1.5, 0, back(-41, y, 0.9), plain)),
-    ...video(-59, 158, "plastic-char"),
+    ...video(-59, 158, blue ? "plastic-char" : "plastic-blue"),
+    ...(blue ? [] : dvi(-22, 158)),
     ...[139, 120, 101].map((y) => sheet("alu-dark", roundRect(74, 3, 1, 1), back(-39, y, 2), { ...mesh, lift: 0.1 })),
   ];
 }

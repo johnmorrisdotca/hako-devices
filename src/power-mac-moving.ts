@@ -3,6 +3,8 @@ import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 // Millimetres above the table. The 1999 chassis has a single optical drive
 // above a blank bay. The travel and the hinge positions are estimates.
 export const G3_BLUE = "power-macintosh-g3-blue-and-white";
+export const G4_GRAPHITE = "power-mac-g4-agp-graphics";
+export const ZIP = 266;
 export const TRAVEL = 138;
 export const FRONT = 201;
 export const HINGE = 97;
@@ -25,14 +27,26 @@ function disc(y: number, name: string, dvd: boolean): Place {
 
 export const POWER_MAC_OPENINGS: Record<string, Record<string, Opening>> = {
   [G3_BLUE]: { side, tray: tray(DRIVE) },
+  [G4_GRAPHITE]: {
+    side, tray: tray(DRIVE),
+    zip: { hinge: { at: [0, ZIP + 4, FRONT - 2], axis: [1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" },
+  },
 };
 export const POWER_MAC_PLACES: Record<string, Record<string, Place>> = {
   [G3_BLUE]: { disc: disc(DRIVE, "tray", false) },
+  [G4_GRAPHITE]: {
+    disc: disc(DRIVE, "tray", true),
+    // The disk is fully inside the drive. Its shutter goes in first.
+    zip: { at: [0, ZIP, FRONT - 108], into: [0, 0, -1], up: [0, 1, 0], takes: ["zip-disk"], enclosed: true, sound: "cartridge" },
+  },
 };
 export const POWER_MAC_PLUGS: Record<string, Plug> = {
+  dvd: { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
+  "zip-disk": { at: [0, 98, 0], into: [0, 1, 0], up: [0, 0, 1] },
   "cd-r": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
   "video-cd": { at: [0, 60, 0], into: [0, 0, -1], up: [0, -1, 0] },
 };
 export const POWER_MAC_PRESSINGS: Record<string, Pressing> = {
   [G3_BLUE]: { sound: "click-key" },
+  [G4_GRAPHITE]: { sound: "click-key" },
 };

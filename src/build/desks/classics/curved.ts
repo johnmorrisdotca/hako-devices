@@ -52,14 +52,6 @@ function curvedTower({ shell, panel, handles, front }: Curved): DeskSpec {
   };
 }
 
-export const G4_GRAPHITE = curvedTower({
-  shell: "plastic-graphite",
-  panel: "plastic-graphite",
-  handles: "plastic-graphite",
-  // no photograph of it was opened: the Quicksilver's shape in graphite, the bays and the power button only
-  front: (f) => [f.mark("shell", 0, 280, 120, 22, { r: 11, mat: "alu-dark" }), f.mark("shell", 0, 240, 120, 22, { r: 11, mat: "alu-dark" }), f.round("key", 0, 200, 12)],
-});
-
 export const G4_QUICKSILVER = curvedTower({
   shell: "alu",
   panel: "alu",

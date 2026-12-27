@@ -5,6 +5,7 @@ import { layer, plate } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
 
 export interface Case {
+  model: "blue" | "graphite";
   width: number;
   depth: number;
   height: number;
@@ -24,6 +25,7 @@ export const BACK = -198;
 // section flares towards each side panel, where the end webs meet the screws.
 // The foot has the same opening with a flat bearing surface across the middle.
 function grip(c: Case, end: number, top: boolean): Piece {
+  if (c.model !== "blue") return arch(c, end, top);
   const w = c.width / 2 - 1;
   const edge = c.depth / 2;
   const section = (u: number): Vec3[] => {
@@ -42,6 +44,31 @@ function grip(c: Case, end: number, top: boolean): Piece {
   const sections = Array.from({ length: 15 }, (_, i) => section(i / 7 - 1));
   const simple = sections.filter((_, i) => i % 2 === 0 || i === 7);
   return solid(c.grip, skin(sections, 54), place(), { line: skin(simple, 54), weight: 1.3, plain: true });
+}
+
+// The clear G4 grips turn through a quarter circle into the side webs.
+// Sections run across the arch, with a flat sole on the lower pair.
+function arch(c: Case, end: number, top: boolean): Piece {
+  const w = c.width / 2;
+  const span = c.depth / 2;
+  const points: Point[] = [
+    [0, 7], [1, 2], [5, 0], [36, 0], [41, 2], [44, 6],
+    [44, 19], [39, 23], [33, 24], [6, 24], [2, 22], [0, 17],
+  ];
+  const section = (i: number): Vec3[] => {
+    const t = i / 9;
+    const angle = t * Math.PI / 2;
+    const slope = Math.sin(angle);
+    const rise = Math.cos(angle);
+    const drop = top ? 61 * (1 - rise) : 58 * Math.max(0, 1 - rise - 0.14) ** 1.42;
+    return points.map(([z, inset]) => [
+      slope * (w - inset * Math.abs(slope)),
+      (top ? c.height : 0) + (top ? -1 : 1) * (drop + inset * rise),
+      end * (span - z - 4 * t ** 4),
+    ]);
+  };
+  const sections = Array.from({ length: 19 }, (_, i) => section(i - 9));
+  return solid(c.grip, skin(sections, 52), place(), { line: skin(sections.filter((_, i) => i % 3 === 0), 52), weight: 1.25, plain: true });
 }
 
 // The upper and lower edges of the side panel dip between the handles.
@@ -70,12 +97,16 @@ function endWeb(c: Case, s: number, top: boolean, side: number): Piece[] {
     [Z - 56, 26, 6], [Z - 27, 9, 11], [Z - 12, 9, 9], [Z, 26, 9],
     [Z - 6, 49, 6], [Z - 12, 65, 6], [Z - 34, 52, 5],
   ], 2);
-  const points = outline.map(([z, y]): Point => [-z * s * side, top ? c.height - y : y]);
+  const web = c.model === "blue" ? outline : filleted([
+    [Z - 56, 27, 3], [Z - 22, 9, 9], [Z - 10, 13, 6], [Z, 28, 6],
+    [Z - 7, 49, 8], [Z - 16, 66, 3], [Z - 36, 54, 6],
+  ], 2);
+  const points = web.map(([z, y]): Point => [-z * s * side, top ? c.height - y : y]);
   const at = place(side * (c.width / 2 - 16), 0, 0, 0, side * 90);
   const outer = place(side * (c.width / 2 - 1), 0, 0, 0, side * 90);
   return [
-    pushed(c.grip, points, 15, 0, at, { weight: 0.65, plain: true }),
-    ...screw(outer.clone().multiply(place(-side * s * (Z - 26), top ? c.height - 39 : 39, -0.5)), 2.9),
+    pushed(c.grip, points, 15, 0, at, { weight: 0.65, plain: true, ...(c.model === "blue" ? {} : { group: "webs" }) }),
+    ...screw(outer.clone().multiply(place(-side * s * (Z - 26), top ? c.height - 39 : 39, -0.5)), c.model === "blue" ? 2.9 : 4.2),
     seam([[-side * s * (Z - 52), top ? c.height - 29 : 29], [-side * s * (Z - 39), top ? c.height - 48 : 48], [-side * s * (Z - 13), top ? c.height - 64 : 64]], 0.65, outer, { mat: c.rim, ...mesh }),
   ];
 }
@@ -101,8 +132,8 @@ export function panel(c: Case, side: number): Piece[] {
     pushed(c.panel, sideOutline(c.height), 10, 2, outer, { weight: 1.5, plain: true }, 1),
 
     ...[-152, 152].flatMap((z) => [70, c.height - 70].flatMap((y) => [
-      sheet(c.grip, circle(7, 16), place(x, y, z, 0, side * 90), { weight: 0.45 }),
-      ...screw(place(x, y, z, 0, side * 90), 3.5),
+      sheet(c.model === "blue" ? c.grip : c.trim, circle(7, 16), place(x, y, z, 0, side * 90), { weight: 0.45 }),
+      ...screw(place(x, y, z, 0, side * 90), c.model === "blue" ? 3.5 : 4.5),
     ])),
     ...(side > 0 ? latch(c) : []),
   ];
