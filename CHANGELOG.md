@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Rounded the DualShock 4 stick housings, joined the grip seams and recessed the Micro-USB socket. The stems now pivot with the caps. The edges under the triggers and the screw seats still need a check. / DualShock 4 のスティックの付け根を丸くし、グリップの継ぎ目を側面までつなげ、Micro-USB 端子を奥に収めました。スティックは軸ごと傾きます。トリガーの下の縁とねじの座面は確認待ちです。
+
 - Drew the 2007 DualShock 3 with two tilting sticks, four status lights and a separate Mini-USB charging cable. The controller awaits a check of the left grip seam. / 2007年の DualShock 3 に、傾けられる2本のスティック、4個の表示灯、別体の Mini-USB 充電ケーブルを描きました。コントローラーの左グリップの継ぎ目は確認待ちです。
 
 - Added the 2013 DualShock 4 with a pressable touchpad, a blue light bar on the far edge, twelve speaker holes and two sticks that tilt and click. The separate Micro-USB charging cable fits the controller. / 2013年の DualShock 4 に、押し込めるタッチパッド、奥側の青いライトバー、12個のスピーカー穴、傾けたり押し込んだりできる2本のスティックを描きました。別体の Micro-USB 充電ケーブルをコントローラーに接続できます。

@@ -3,12 +3,13 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { roundButton } from "../buttons.ts";
 import { filleted } from "../forms.ts";
 import type { Vec3 } from "../kit.ts";
-import { circle, facing, inset, type Piece, place, type Point, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
+import { bar, circle, facing, inset, type Piece, place, type Point, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
 import { facingOut } from "./controllers.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { type Side, sides } from "./dualshock-shell.ts";
-import { seam } from "./parts.ts";
 import { detail, directions } from "./playstation-controls.ts";
+import { crossScrew } from "./pocket-parts.ts";
+import { tub } from "./usb-parts.ts";
 
 export const top = (x: number, y: number, z: number) => facing.top(x, y, z);
 const key = "plastic-gloss";
@@ -44,8 +45,8 @@ export function centre(y: number, z: number, radius: number): Piece[] {
   ];
 }
 
-/** A separate socket and stick. The cap leads the moving pieces so the
- * four directions use its radius. Travel and centre click are estimates. */
+/** The cap, stem and boot move together. On the fourth pad the pivot lies
+ * below the lip. The estimated travel is measured at the middle of the cap. */
 export function sticks(x: number, y: number, z: number, fourth: boolean): Piece[] {
   const radius = fourth ? 9.4 : 11.6;
   const high = fourth ? 4.4 : 5.4;
@@ -54,6 +55,8 @@ export function sticks(x: number, y: number, z: number, fourth: boolean): Piece[
     const name = side === -1 ? "l" : "r";
     const press: Press = { names: [`${name}-up`, `${name}-down`, `${name}-left`, `${name}-right`, `${name}3`], travel: 2.7, click: 0.95 };
     const cup = top(side * x, y, z);
+    const pivot = fourth ? 3.6 : 0;
+    if (fourth) press.tilt = Math.asin(press.travel / (pivot + stem + high / 2));
     const lip = fourth ? 11.7 : 13.3;
     const crown = fourth ? turned("rubber", [
       [5.1, 0], [8.3, 0.2], [9.2, 0.9], [9.5, 2.1], [9.4, 3.3], [8.8, 4.1],
@@ -65,12 +68,17 @@ export function sticks(x: number, y: number, z: number, fourth: boolean): Piece[
     const boot = turned("rubber", [[lip - 0.75, -1.5], [lip - 1.5, 0.2], [lip - 2.7, 1.3], [6.8, 2.1], [4.9, 2.6], [4.9, stem + 0.2]],
       place(), {}, 20).mesh.rotateX(Math.PI / 2);
     const line = turned("rubber", [[radius, stem], [radius, stem + high]], place(), {}, 18).mesh.rotateX(Math.PI / 2);
+    const moving = mergeGeometries([boot, crown.translate(0, 0, stem)]);
+    if (fourth) {
+      moving.translate(0, 0, pivot);
+      line.translate(0, 0, pivot);
+    }
     return [
       sheet("hole", circle(lip, 28), cup, { weight: 0.45 }),
-      solid("rubber", mergeGeometries([boot, crown.translate(0, 0, stem)]), cup, {
+      solid("rubber", moving, top(side * x, y - pivot, z), {
         weight: 0.8, press, plain: true, line,
       }),
-      turned("rubber", [[4.8, 0], [4.8, stem + 0.5]], place(side * x, y, z), { weight: 0.4, only: "drawing", press, plain: true }, 12, 12),
+      turned("rubber", [[4.8, pivot], [4.8, pivot + stem + 0.5]], place(side * x, y - pivot, z), { weight: 0.4, only: "drawing", press, plain: true }, 12, 12),
     ];
   });
 }
@@ -102,26 +110,36 @@ export function shoulders(side: Side, x: number, front: number, pivot: number, f
     return facingOut(solid(fourth ? "plastic-black" : "plastic-charcoal", skin(sections, 54), place(), { weight: 0.55, crease: 180, press, plain: true }), frame);
   };
   const well = facing.back(side * x, pivot + 4, front);
+  const opening = fourth ? roundRect(23.6, 14.7, 6.8, 4) : roundRect(22.7, 12.8, 4.5, 2);
   return [
-    pushed("hole", roundRect(22.7, 12.8, 4.5, 2), 2.1, 0.3, well.multiply(place(0, 0, -2)), detail, 1),
+    pushed("hole", opening, 2.1, 0.3, well.multiply(place(0, 0, -2)), detail, 1),
     build(upper, false), build(trigger, true),
   ];
 }
 
 export function screw(x: number, y: number, z: number, tilt = 0): Piece[] {
   const at = facing.bottom(x, y, z).multiply(place(0, 0, 0, tilt));
-  const head = at.clone().multiply(place(0, 0, 0.25));
+  return crossScrew(at, 2.45, { radius: 1.7, mat: "console-slate", rise: 0.25, span: 2.3, width: 0.55 });
+}
+
+/** The Micro-B socket sits behind a cutout. The six millimetre plug
+ * slides under the tongue, with its contacts facing the five pads. */
+export const microMouth = filleted([[-3.6, 1.1, 0.2], [-3.6, -0.45, 0.2], [-2.95, -1.1, 0.2], [2.95, -1.1, 0.2], [3.6, -0.45, 0.2], [3.6, 1.1, 0.2]], 1);
+
+export function microSocket(at: ReturnType<typeof place>): Piece[] {
+  const inside = (x: number, y: number, depth: number) => at.clone().multiply(place(x, y, -depth));
   return [
-    sheet("hole", circle(2.45, 16), at, detail),
-    sheet("console-slate", circle(1.7, 14), head, detail),
-    ...[0, 90].map((angle) => seam([[-1.15, 0], [1.15, 0]], 0.55, head.clone().multiply(place(0, 0, 0, 0, 0, angle)), detail)),
+    solid("steel", tub(inset(microMouth, -0.25), microMouth, 6.8, 6.5), inside(0, 0, 6.8), detail),
+    sheet("hole", microMouth, inside(0, 0, 6.46), detail),
+    bar("plastic-char", 5.5, 0.45, 5.6, 0, inside(0, 0.43, 3.6), detail),
+    ...[-2, -1, 0, 1, 2].map((x) => bar("pad-gold", 0.42, 0.08, 4.6, 0, inside(x, 0.17, 3.6), detail)),
   ];
 }
 
-/** The small USB opening with a metal edge and a tongue inside. */
+/** The Mini-B opening on the earlier pad. */
 export function usb(at: ReturnType<typeof place>, micro: boolean): Piece[] {
-  const shape: Point[] = micro ? [[-3.5, 1], [-3.5, -0.45], [-2.9, -1], [2.9, -1], [3.5, -0.45], [3.5, 1]]
-    : [[-3.9, 1.5], [-3.9, -0.6], [-2.6, -1.5], [2.6, -1.5], [3.9, -0.6], [3.9, 1.5]];
+  if (micro) return microSocket(at);
+  const shape: Point[] = [[-3.9, 1.5], [-3.9, -0.6], [-2.6, -1.5], [2.6, -1.5], [3.9, -0.6], [3.9, 1.5]];
   const mouth = filleted(shape.map(([x, y]) => [x, y, 0.25]), 1);
   return [
     sheet("hole", inset(mouth, -0.85), at, { weight: 0.4 }),

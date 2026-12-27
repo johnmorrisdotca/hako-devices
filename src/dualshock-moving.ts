@@ -19,7 +19,7 @@ export const DUALSHOCK_PLACES: Record<string, Record<string, Place>> = {
   },
   "dualshock-4": {
     charge: {
-      at: [0, 11.31, -48.36], into: [0, 0.14704, 0.98913], up: [0, 0.98913, -0.14704],
+      at: [0, 11.33, -48.43], into: [0, 0.15141, 0.98847], up: [0, 0.98847, -0.15141],
       takes: ["playstation-4-usb-cable"], rest: { at: [89, -82], turn: 0, coil: [0, -117] }, sound: "plug", behind: true,
     },
   },
