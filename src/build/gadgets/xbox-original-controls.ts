@@ -1,7 +1,7 @@
 import { DUKE } from "../../xbox-original-moving.ts";
 import { roundButton } from "../buttons.ts";
 import type { Material, Vec3 } from "../kit.ts";
-import { circle, facing, type Piece, place, type Press, sheet, skin, solid, turned } from "../solid.ts";
+import { circle, facing, type Piece, place, type Point, type Press, sheet, skin, solid, turned } from "../solid.ts";
 import { arms, button, dpad, facingOut, letter } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
 import { face, type Pad } from "./xbox-original-shell.ts";
@@ -35,6 +35,14 @@ function stick(pad: Pad, x: number, z: number, name: "l" | "r"): Piece[] {
   ];
 }
 
+// Both the rim and the inner rings swell towards the four directions.
+export function lobes(radius: number, count: number): Point[] {
+  return circle(radius,count).map(([x,y],i) => {
+    const swell = 0.93 + 0.07*Math.cos(i*8*Math.PI/count);
+    return [x*swell,y*swell];
+  });
+}
+
 // The large pad has a continuous dish, with four high points and a
 // saddle between each pair. The smaller one has a separate cross.
 function direction(pad: Pad, x: number, z: number): Piece[] {
@@ -57,12 +65,12 @@ function direction(pad: Pad, x: number, z: number): Piece[] {
     ];
   }
   const rings = [[13.3,0],[13.2,4.5],[12.7,5.6],[11,6.2],[6,5.8],[2,5.1],[0.1,4.8]];
-  const contours = rings.map(([r,h]) => circle(r, 24).map(([a,b],i): Vec3 => {
+  const contours = rings.map(([r,h]) => lobes(r,24).map(([a,b],i): Vec3 => {
     const peak = Math.cos(i * Math.PI / 6);
     return [a,b,h + (h > 4.5 ? peak * r / 12 : 0)];
   }));
   return [...pieces, solid(gloss, skin(contours, 56), at, { press, plain: true, weight: 0.65,
-    line: sheet(gloss, circle(13.2, 24), place(), { lift: 6 }).mesh })];
+    line: sheet(gloss, lobes(13.2,24), place(), { lift: 6 }).mesh })];
 }
 
 export type Key = readonly [string, number, number, Material, Material?];

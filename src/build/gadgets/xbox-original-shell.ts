@@ -1,14 +1,15 @@
 // Hand-set sections in mm from Evan-Amos's front and two front corners.
 // Each [x,z,heading] follows the right outline, with the shoulder levelled
 // and the two oblique views compared about the centre of the round window.
-import { Quaternion, Vector3 } from "three";
-import { bays, DUKE, SMALL } from "../../xbox-original-moving.ts";
+import { Mesh, Quaternion, Raycaster, Vector3 } from "three";
+import { bays, cardDepth, DUKE, SMALL } from "../../xbox-original-moving.ts";
 import type { Vec3 } from "../kit.ts";
 import { swell } from "../shell.ts";
-import { circle, facing, type Piece, place, type Point, sheet, skin, solid, surface } from "../solid.ts";
+import { facing, type Piece, place, type Point, skin, solid, surface } from "../solid.ts";
 import { chain, cut, mended, type Post, posts, type Ring, type Shell, worked } from "./controller-shell.ts";
 import { facingOut } from "./controllers.ts";
 import { curveAt, ease, part } from "./controllers-gamecube.ts";
+import { crossScrew } from "./pocket-parts.ts";
 
 type Outline = readonly (readonly [number, number, number])[];
 export interface Pad {
@@ -77,7 +78,7 @@ function mould(pad: Pad) {
   const contour: Post[] = [...right, ...right.slice(1, -1).reverse().map(({ at, way }): Post =>
     ({ at: [-at[0], at[1]], way: [-way[0], way[1]] }))];
   const { flat, lift, wall, depth, done } = worked(contour);
-  const { edge, lower, upper } = bays[pad.key];
+  const { edge } = bays[pad.key];
   const [inner, outer, end] = pad.trigger;
   const grip = (x: number, z: number) => ease(part((Math.abs(x) - 24 - 0.23 * Math.max(0, z - 5)) / 21));
   const rim = (x: number, z: number) => {
@@ -88,20 +89,25 @@ function mould(pad: Pad) {
     const h = curveAt(pad.middle, z);
     return h + (curveAt(pad.underside, z) - h) * grip(x, z);
   };
-  // The two halves spread apart over the back of the slot housing.
-  const bay = (x: number, z: number) => ease(part((24 - Math.abs(x)) / 2)) * ease(part((edge + 35 - z) / 6));
   const over: Shell = (x, z, d = 0) => {
-    const h = rim(x, z) + (face(pad, x, z) - rim(x, z)) * swell(d, 5 + 7 * grip(x, z) * ease(part((z + 16) / 34)));
-    return h + (upper + 7.5 - h) * bay(x, z);
+    return rim(x, z) + (face(pad, x, z) - rim(x, z)) * swell(d, 5 + 7 * grip(x, z) * ease(part((z + 16) / 34)));
   };
   const under: Shell = (x, z, d = 0) => {
-    const h = rim(x, z) - (rim(x, z) - belly(x, z)) * swell(d, 5 + 8 * grip(x, z));
-    return h + (lower - 7.5 - h) * bay(x, z);
+    return rim(x, z) - (rim(x, z) - belly(x, z)) * swell(d, 5 + 8 * grip(x, z));
   };
   const roof: Shell = (x: number, z: number, d = 0) => 28 + (rim(x, z) - 28) * (1 - part(d / 0.9));
 
-  const plan = flat(rings, pad.key === DUKE ? 7.7 : 6.2);
-  lift(plan, over, 1);
+  // Cut the space for the housing out of both halves of the shell.
+  // The housing itself supplies the arch, the floor and the slot walls.
+  const plan = flat(rings, pad.key === DUKE ? 8.5 : 7.1);
+  const recess = edge + cardDepth;
+  const half = 19.6;
+  const corners: Point[] = [];
+  const [back,front] = cut(plan,1,recess,corners);
+  const [west,restOfBack] = cut(back,0,-half,corners);
+  const [,east] = cut(restOfBack,0,half,corners);
+  const outside = mended([...west,...east,...front],corners.filter(([,z]) => z === recess));
+  lift(outside, over, 1);
   const top = done();
   lift(plan, under, -1);
   const bottom = done();
@@ -109,7 +115,7 @@ function mould(pad: Pad) {
   // Cut the underside at the trigger pivots. The lips at the back edge
   // and the walls inside each well use the same points as the shell.
   const marks: Point[] = [];
-  const [far, near] = cut(plan, 1, end, marks);
+  const [far, near] = cut(outside, 1, end, marks);
   const [left, middle] = cut(far, 0, -outer, marks);
   const [leftWell, centre] = cut(middle, 0, -inner, marks);
   const [body, rest] = cut(centre, 0, inner, marks);
@@ -117,6 +123,12 @@ function mould(pad: Pad) {
   const loose = marks.filter(([x, z]) => Math.abs(depth(x, z)) < 1e-6 || z === end);
   const ground = mended([...left, ...body, ...rightSide, ...near], loose);
   lift(ground, under, -1);
+  for (const side of sides) {
+    const points = chain(ground,0,side*half,edge-1,recess);
+    wall(points,under,points,over,[-side,0]);
+  }
+  const points = chain(ground,1,recess,-half,half);
+  wall(points,under,points,over,[0,-1]);
   const base = done();
   for (const [side, well] of [[-1, leftWell], [1, rightWell]] as const) {
     const hollow = mended(well, loose);
@@ -130,26 +142,32 @@ function mould(pad: Pad) {
   const wells = done();
   
   // The seam runs into the vertical side of the accessory housing.
-  const seam = surface([-0.36, 0.36].map(h => [...contour, contour[0]].map(({ at: [x, z], way: [u, v] }): Vec3 =>
+  const seam = surface([-0.36, 0.36].map(h => contour.filter(({at:[x,z]}) => Math.abs(x) >= half || z > recess).map(({ at: [x, z], way: [u, v] }): Vec3 =>
     [x - u * 0.28, rim(x, z) + h, z - v * 0.28])));
+  // Follow the actual triangles, including the steep return at each
+  // grip. Sampling the nominal face here leaves gaps across the bevel.
+  const moulding = new Mesh(top);
+  const ray = new Raycaster(new Vector3(),new Vector3(0,-1,0));
   const trim = (side: number): Piece => {
-    const path: Point[] = [[36,21],[43,23],[51,20],[59,16],[66,11],[70,5],[72,-1],[72,-10]];
-    const ridge = surface([-0.24,0.24].map(offset => path.map(([x,z]): Vec3 => {
-      const px = x * side;
-      const py = z + offset;
-      return [px,over(px,py,depth(px,py)) + 0.25,py];
-    })));
-    return solid("console-soot", ridge, place(), mesh);
+    const path = posts(pad.key === DUKE
+      ? [[34,23,66],[40,36,60],[48,49,58],[55,60,56],[61,68,52]]
+      : [[39,27,-21],[49,23,-24],[61,17,-34],[69,9,-58],[73,-2,-83],[72,-12,-104]], 1.2, 8);
+    const follow = (offset: number, lift: number) => path.map(({ at:[x,z],way:[u,v] }): Vec3 => {
+      const px = side*(x-offset*u);
+      const pz = z-offset*v;
+      ray.ray.origin.set(px,75,pz);
+      const y = ray.intersectObject(moulding,false)[0]?.point.y ?? over(px,pz,depth(px,pz));
+      return [px,y+lift,pz];
+    });
+    const ridge = surface([follow(-0.38*side,0.32),follow(0.38*side,0.32)]);
+    return solid("hole",ridge,place(),{ weight:0, pen:{ lines:[follow(0,0.65)], thick:0.55 }, colour:"#8fa1b8" });
   };
   const screw = (x: number, z: number): Piece[] => {
     const low = (a: number, b: number) => under(a, b, depth(a, b));
     const out = new Vector3(low(x + 0.5, z) - low(x - 0.5, z), -1, low(x, z + 0.5) - low(x, z - 0.5)).normalize();
     const at = place(x, low(x, z), z).multiply(place().makeRotationFromQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), out)));
-    return [
-      sheet("hole", circle(2.65, 12), at, { ...mesh, lift: 0.28 }),
-      sheet("steel", circle(1.35, 8), at, { ...mesh, lift: 0.31 }),
-      ...[0, 90].map(a => sheet("hole", [[-1, -0.18], [1, -0.18], [1, 0.18], [-1, 0.18]], at.clone().multiply(place(0, 0, 0, 0, 0, a)), { ...mesh, lift: 0.36 })),
-    ];
+    return crossScrew(at.multiply(place(0,0,0.22)),2.65,
+      { radius:1.35, mat:"steel", rise:0.08, span:2, width:0.36 });
   };
   return [
     solid("console-cinder", base, place(), mesh),
@@ -162,7 +180,7 @@ function mould(pad: Pad) {
       [[side*21,10.4,-41.2],[side*21,41.5,-41.2],[side*26,36,-41.2],[side*26,16,-41.2]],
       [[side*21,10.4,-35],[side*21,41.5,-35],[side*28,37,-35],[side*28,15,-35]],
     ]), place(), mesh)) : [],
-    ...pad.key === SMALL ? sides.map(trim) : [],
+    ...sides.map(trim),
     ...pad.screws.flatMap(([x, z]) => x ? sides.flatMap(side => screw(side * x, z)) : screw(x, z)),
   ];
 }

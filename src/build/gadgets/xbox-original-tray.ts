@@ -46,13 +46,13 @@ export function drive(loaded: boolean): Piece[] {
     sheet("black-glass", circle(3.6,14), facing.top(trayX,72.1,34), mesh),
     stud("steel", 11.5, 1.5, 0, facing.top(trayX,70,discZ), mesh, loaded ? 10 : 16),
     stud("plastic-char", 7, 3, 0, facing.top(trayX,71.5,discZ), mesh, loaded ? 10 : 16),
-    sheet("hole", roundRect(148, 18, 2, 2), facing.front(trayX,76,119), { only: "drawing", weight: loaded ? 0 : 0.5 }),
+    sheet("hole", roundRect(148, 18, loaded ? 0 : 2, 2), facing.front(trayX,76,119), { only: "drawing", weight: loaded ? 0 : 0.5 }),
   ];
 }
 
 export function tray(loaded: boolean, state?: DeviceState): Gadget {
   const media = dvd(loaded,state);
-  const outline = plate(-70,-73,70,74, [3,1.4,1.4,3], 2);
+  const outline = plate(-70,-73,70,74, loaded ? 0 : [3,1.4,1.4,3], 2);
   const slot: Point[] = Array.from({length: 13},(_,i): Point =>
     [-15*Math.cos(Math.PI*i/12),-15*Math.sin(Math.PI*i/12)]);
   // The U-shaped cut leaves a clear view of the optical path. The rear
@@ -67,7 +67,7 @@ export function tray(loaded: boolean, state?: DeviceState): Gadget {
       }),
       ...loaded ? [] : [sheet("hole", roundRect(30,12,1,2), facing.top(trayX, trayY+0.1, discZ-64), mesh)],
       ...[-1,1].map(side => bar("plug-grey", 2.2, 2.5, 149, 0, place(trayX+side*68.1,trayY-3,53.5), mesh)),
-      pushed("console-cinder", plate(-74,-8.75,65,8.75,[1,1,1,1],2), 6, 0.5,
+      pushed("console-cinder", plate(-74,-8.75,65,8.75,loaded ? 0 : 1,2), 6, loaded ? 0 : 0.5,
         facing.front(trayX, trayY, 123), { weight: 0.85, plain: true }, 1),
       ...media.pieces,
     ], prints: media.prints,
