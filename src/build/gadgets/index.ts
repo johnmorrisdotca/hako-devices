@@ -28,7 +28,7 @@ import { famicomControllerOne, famicomControllerTwo } from "./controllers-famico
 import { dreamcastController } from "./controllers-dreamcast.ts";
 import { dualsense } from "./controllers-dualsense.ts";
 import { gamecubeController } from "./controllers-gamecube.ts";
-import { NINTENDO_PADS, SWITCH_PRO_DRAFTS } from "./nintendo-pads.ts";
+import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
 import { APPLE_GADGETS } from "./apple.ts";
@@ -55,7 +55,7 @@ import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
-export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-nunchuk", "wii-classic-controller"]);
+export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller"]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
@@ -140,6 +140,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   ...SWITCH_PRO_DRAFTS,
+  ...WII_DRAFTS,
   "game-boy-advance-battery-door": advanceDoor,
   "nintendo-switch-joy-con-left": leftJoyCon,
   "nintendo-switch-joy-con-right": rightJoyCon,

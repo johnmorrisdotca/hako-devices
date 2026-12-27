@@ -1,10 +1,12 @@
 // RVL-004. The longitudinal sections round from the thumb rest into the heel.
 // The curve, thickness of the lead and the travel of the two buttons are estimates.
+import { Vector3 } from "three";
 import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { atDepth, circle, facing, type Gadget, type Piece, place, roundRect, sheet, skin, solid, turned } from "../solid.ts";
+import { atDepth, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, skin, solid, turned } from "../solid.ts";
 import { button, letter } from "./controllers.ts";
 import { curveAt } from "./controllers-gamecube.ts";
+import { layer } from "./flat-shell.ts";
 import { crossScrew } from "./pocket-parts.ts";
 import { extension } from "./wii-extension.ts";
 import { detail, ivory, thumb, white } from "./wii-pad-parts.ts";
@@ -12,11 +14,8 @@ import { detail, ivory, thumb, white } from "./wii-pad-parts.ts";
 const key = "wii-nunchuk";
 // depth, half width, lower edge, seam, crown
 const stations = [
-  [-52, 12.5, 5.5, 19, 23.6],
-  [-50, 15, 4, 20, 24.5],
-  [-46, 17, 3.2, 21, 25.4],
-  [-40, 18.5, 5, 22, 26.3],
-  [-32, 19.1, 8.5, 23, 27.1],
+  [-40, 18.5, 3.7, 22.8, 26.3],
+  [-32, 19.1, 8.5, 23.4, 27.1],
   [-25, 19.1, 13, 23.6, 27.5],
   [-17, 18.8, 13.7, 24, 27.7],
   [-9, 18.2, 12.8, 24, 27.7],
@@ -48,37 +47,60 @@ function section(z: number, upper: boolean, sides: number): Vec3[] {
   });
 }
 
+// The lower shell carries both keys on a single sloped face. The seam
+// follows the arch above the C opening and rolls into the two side seams.
+const nose = place(0, 22.4, -54.9, -27, 180);
+const arch = (sides: number): Point[] => Array.from({ length: sides + 1 }, (_, i) => {
+  const t = Math.PI * i / sides;
+  return [15.2 * Math.cos(t), -2.2 + 2.2 * Math.sin(t)];
+});
+const jaw = (sides: number): Point[] => Array.from({ length: sides + 1 }, (_, i) => {
+  const t = Math.PI * i / sides;
+  return [15.2 * Math.cos(t) * (1 + 0.12 * Math.sin(t)), -2.2 - 22.2 * Math.sin(t) ** 0.26];
+});
+const onNose = (x: number, y: number, depth = 0): Vec3 => new Vector3(x, y, depth).applyMatrix4(nose).toArray();
+
 function moulding(upper: boolean): Piece {
   const rings = stations.flatMap(([z], i) => (i === stations.length - 1 ? [z] : [z, (z + stations[i + 1][0]) / 2]));
-  const mesh = skin(
-    rings.map((z) => section(z, upper, 18)),
-    54,
-  );
-  const line = skin(
-    stations.map(([z]) => section(z, upper, 8)),
-    50,
-  );
+  const shell = (depths: number[], sides: number) => {
+    const front = (upper ? arch(sides) : jaw(sides)).reverse();
+    const lip = front.map(([x, y]) => onNose(x, y, -1.7));
+    const roll = lip.map(([x, y, z], i): Vec3 => {
+      const t = Math.sin(Math.PI * i / sides);
+      return [x * 1.12, y + (upper ? 1.75 : 0.7) * t, z + (upper ? 2.8 : 0.65)];
+    });
+    const shoulder = roll.map(([x, y, z], i): Vec3 => {
+      const t = Math.sin(Math.PI * i / sides);
+      return [x * 1.056, y + (upper ? 1.35 : 1.4) * t, z + (upper ? 3.3 : 0.65)];
+    });
+    return skin([lip, roll, shoulder, ...depths.map((z) => section(z, upper, sides))], 54);
+  };
+  const mesh = shell(rings, 16);
+  const line = shell(stations.map(([z]) => z), 8);
   return solid(upper ? ivory : white, mesh, place(), { weight: upper ? 0.85 : 1.25, crease: 180, line, plain: true });
 }
 
 function buttons(): Piece[] {
-  const c = place(0, 18.1, -51.35, -17, 180, 0);
-  const z = place(0, 8.5, -48.5, -32, 180, 0);
+  const c = nose.clone().multiply(place(0, -6.25, 0));
+  const z = nose.clone().multiply(place(0, -17.85, 0));
   const press = { names: ["z"], travel: 1.15 };
-  const face = roundRect(19.5, 11.4, 2.3, 3);
+  const face = roundRect(19.4, 10.1, 2.3, 3);
+  const opening = [...arch(16), ...jaw(16).reverse().slice(1, -1)];
+  const holes = [circle(5.35, 20, 0, -6.25), roundRect(20.2, 10.8, 2.2, 3).map(([x, y]): Point => [x, y - 17.85])];
   return [
-    ...thumb("stick", facing.top(0, 27.35, -29), 7.1, 10.1, true),
-    ...button("c", 0.85, ivory, 5.3, 3.05, c, { edge: 1.15, seg: 20, dome: 0.3 }),
-    sheet(ivory, circle(5.3, 20), c.clone().multiply(place(0, 0, 0, 180)), { ...detail, press: { names: ["c"], travel: 0.85 }, lift: 0 }),
-    letter("pad-grey", "C", 3.4, 0.5, c.clone().multiply(place(0, 0, 3.42)), { ...detail, press: { names: ["c"], travel: 0.85 } }),
-    sheet("pad-grey", roundRect(20.2, 13, 2.1, 3), z, detail),
+    solid(white, layer(opening, -1.7, 0, holes), nose, { plain: true, weight: 0.7, line: layer(opening, -1.7, 0) }),
+    ...holes.map((shape) => sheet("pad-grey", shape, nose.clone().multiply(place(0, 0, -1.55)), detail)),
+    ...thumb("stick", facing.top(0, 27.35, -29), 7.1, 10.1),
+    ...button("c", 0.85, ivory, 4.9, 3.25, c, { edge: 1.15, seg: 20, dome: 0.3 }).slice(1),
+    sheet(ivory, circle(4.9, 20), c.clone().multiply(place(0, 0, 0, 180)), { ...detail, press: { names: ["c"], travel: 0.85 }, lift: 0 }),
+    letter("pad-grey", "C", 3.4, 0.5, c.clone().multiply(place(0, 0, 3.62)), { ...detail, press: { names: ["c"], travel: 0.85 } }),
     solid(
       ivory,
-      skin([atDepth(face, -4), atDepth(face, 0), atDepth(roundRect(19.3, 11.1, 2, 3), 4.9), atDepth(roundRect(17.8, 10.5, 2, 3), 6.1)], 49),
+      skin([atDepth(face, -1.5), atDepth(face, 0), atDepth(roundRect(19.1, 9.9, 2, 3), 3.2), atDepth(roundRect(18.1, 9.3, 2, 3), 4.3)], 49),
       z,
       { press, plain: true, weight: 0.75 },
     ),
-    letter("pad-grey", "Z", 4.1, 0.5, z.clone().multiply(place(0, 0, 6.1)), { ...detail, press }),
+    letter("pad-grey", "Z", 4.1, 0.5, z.clone().multiply(place(0, 0, 4.3)), { ...detail, press }),
   ];
 }
 

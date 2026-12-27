@@ -16,6 +16,8 @@ export const NINTENDO_PADS: Record<string, Making> = {
   "wii-remote": wiiRemote,
   "wii-remote-battery-door": remoteDoor,
   "wii-remote-strap": wristStrap,
-  "wii-nunchuk": nunchuk,
   "wii-classic-controller": classicController,
 };
+
+// The nose still needs a rounder transition into the palm rest.
+export const WII_DRAFTS: Record<string, Making> = { "wii-nunchuk": nunchuk };
