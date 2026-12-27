@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { Box3, type BufferAttribute, Vector3 } from "three";
 import { test } from "vitest";
 import { buildDevice } from "../src/build/index.ts";
+import { guestsOf } from "../src/build/placing.ts";
 import { wireLength } from "../src/build/wire.ts";
 import { openingsOf, placesOf, WIRES } from "../src/moving.ts";
-import { BREAKAWAY, DUKE, SMALL, socketXs } from "../src/xbox-original-moving.ts";
+import { bays, BREAKAWAY, DUKE, SMALL, socketXs, UNIT } from "../src/xbox-original-moving.ts";
 
 test("the original Xbox carries the DVD, label and print on the sliding tray", () => {
   const { disc } = placesOf("xbox");
@@ -51,10 +52,30 @@ test("each pad reaches all four sockets with the whole lead, including its remov
   }
 });
 
+test("each stacked bay takes a memory unit with the same exposed grip and the label inside", () => {
+  const both = { "memory-card-1": UNIT, "memory-card-2": UNIT };
+  for (const pad of [DUKE, SMALL] as const) {
+    const { edge, upper, lower } = bays[pad];
+    const guests = guestsOf(pad, { with: both });
+    assert.equal(guests.length, 2);
+    for (const [i, guest] of guests.entries()) {
+      const lip = new Vector3().applyMatrix4(guest.frame);
+      assert.ok(Math.abs(lip.z - (edge - 16)) < 0.001);
+      assert.equal(lip.y, [upper, lower][i]);
+      const built = buildDevice(pad, { with: { [guest.place]: UNIT } });
+      assert.ok(!built.model.nodes.has("sticker"));
+      assert.deepEqual(built.printAreas(), []);
+    }
+    const loaded = buildDevice(pad, { with: both });
+    assert.ok(loaded.glb().bytes.length < 300_000);
+    for (const style of ["thin", "thick"] as const) assert.ok(loaded.svg(style).length < 14_000);
+  }
+});
+
 test("the four wired controllers and the open tray fit together", () => {
   const withPads = { "controller-1": DUKE, "controller-2": SMALL, "controller-3": DUKE, "controller-4": SMALL };
   const built = buildDevice("xbox", { with: { ...withPads, disc: "dvd" }, open: 1 });
   assert.equal(built.model.wires.length, 4);
-  assert.ok(built.glb().bytes.length < 300 * 1024);
-  for (const style of ["thin", "thick"] as const) assert.ok(built.svg(style).length < 14 * 1024);
+  assert.ok(built.glb().bytes.length < 300_000);
+  for (const style of ["thin", "thick"] as const) assert.ok(built.svg(style).length < 14_000);
 });

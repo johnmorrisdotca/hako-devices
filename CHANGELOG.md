@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added the original Xbox memory unit with a ribbed grip, five contacts and a removable label. Either slot on each controller accepts the unit. / 初代 Xbox のメモリーユニットに、溝のある持ち手、5つの接点と取り外せるラベルを描きました。どちらのコントローラーでも、上下どちらの差し込み口にも取り付けられます。
+
 - Added the original Xbox with a stepped X on the lid, four wired controller sockets and a sliding tray. The DVD, label and printed text move with the tray. / 初代 Xbox に、段差のあるX字形の天板、4つの有線コントローラー端子と引き出し式トレイを描きました。DVD、ラベル、印刷した文字はトレイと一緒に動きます。
 
 - Added the smaller Xbox Controller S with a raised cross on a circular pad, a curved grip seam and four small buttons on the outer edges. Its two stacked memory slots and breakaway lead fit the same accessories as the first controller. / 小型の Xbox コントローラー S に、円形の台に載った十字ボタン、グリップの曲線に沿った継ぎ目と、左右に分かれた4つの小さなボタンを描きました。上下2つの差し込み口と分離式コードは、初代のコントローラーと同じ周辺機器に対応します。
