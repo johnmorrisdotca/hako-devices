@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Corrected the Steam Controller’s AA polarity and contacts, curved the cover around both paddles and seated its catch. / Steam Controller の単3電池の向きと接点を直し、背面カバーの両端を曲げてパドルを外側に取り付け、留め具の隙間をなくしました。
+
 - Routed the Steam Deck adapter lead around the case and added the casing seam, blade panel and holes in both blades. / Steam Deck の電源アダプターのケーブルを本体の外側に回し、ケースの継ぎ目、プラグの台座と両方の刃の穴を描きました。
 
 - Drew the 2015 Steam Controller with two clickable pads, a tilting stick and a removable back with two paddles. Its USB lead connects to the controller or the receiver dock. / 2015年の Steam Controller に、押し込める2枚のパッド、傾けられるスティックと、2つのパドルが付いた取り外せる背面カバーを描きました。USB ケーブルはコントローラー本体にもレシーバーの台にも接続できます。

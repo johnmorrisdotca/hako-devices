@@ -13,7 +13,7 @@ const port = (height: number, edge: number): Place => ({
 });
 
 const cell = (side: number): Place => ({
-  at: [side * 51, 20.4, -4], into: [0, 0, -1], up: [0, 1, 0],
+  at: [side * 51, 20.4, -4], into: [0, 0, 1], up: [0, 1, 0],
   takes: ["steam-controller-aa-cell"], under: "cover", own: true, refit: true, behind: true, sound: "plug",
 });
 
@@ -38,7 +38,7 @@ export const STEAM_PLACES: Record<string, Record<string, Place>> = {
 export const STEAM_PLUGS: Record<string, Plug> = {
   [cable]: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "steam-controller-receiver": { at: [0, 3.8, 5], into: [0, 0, 1], up: [0, 1, 0] },
-  "steam-controller-battery-cover": { at: [0, 6, 0], into: [0, 1, 0], up: [0, 0, -1] },
+  "steam-controller-battery-cover": { at: [0, 10, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "steam-controller-aa-cell": { at: [0, 7.1, 0], into: [1, 0, 0], up: [0, 1, 0] },
   "steam-deck-ac-adapter": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
 };

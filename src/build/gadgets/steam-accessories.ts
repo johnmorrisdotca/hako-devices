@@ -80,8 +80,10 @@ export function aaCell(): Gadget {
   const axis = place(0, 7.1, 0, 0, 0, -90);
   return { pieces: [
     turned("plastic-black", [[6.65, -24.9], [7.1, -24.5], [7.1, 23.8], [6.7, 23.9]], axis, { plain: true }, 24, 16),
-    turned("console-gold", [[7.12, 14], [7.12, 23.4], [6.8, 23.9]], axis, { plain: true }, 24, 16),
+    turned("shell-orange", [[7.12, 14], [7.12, 23.4], [6.8, 23.9]], axis, { plain: true }, 24, 16),
     turned("steel", [[6.5, -25], [6.45, -24.7]], axis, fine, 20),
-    turned("steel", [[6.5, 23.9], [2.5, 24.05], [2.4, 25.2], [2.1, 25.4]], axis, { plain: true }, 20, 12),
+    turned("steel", [[6.5, 23.9], [2.5, 24.05], [2.4, 25.2], [2.1, 25.4]], axis, fine, 20),
+    sheet("steel", circle(6.5, 24), facing.right(24.05, 7.1, 0), { only: "drawing", weight: 0.5 }),
+    turned("steel", [[2.4, 24.05], [2.4, 25.4]], axis, { only: "drawing", weight: 0.6, plain: true }, 20, 20),
   ] };
 }
