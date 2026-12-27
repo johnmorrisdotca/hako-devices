@@ -10,6 +10,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classics" | "tabl
   ["apple-airpods-max-usb-c", "AirPods Max (USB-C)", "classics", [168.6, 83.4, 187.3], { "usb-c": 1 }],
   ["airpods-max-headband", "AirPods Max Headband", "classics", null, {}],
   ["airpods-max-cushion", "AirPods Max Ear Cushion", "classics", null, {}],
+  ["tam-bass-unit", "Twentieth Anniversary Macintosh Bass Unit", "classics", [211, 298, 270], {}],
+  ["tam-speaker-grille", "Twentieth Anniversary Macintosh Speaker Grille", "classics", null, {}],
   ["apple-usb-mouse", "Apple USB Mouse", "classics", [75, 75, 30], { "usb-a": 1 }],
   ["amazon-kindle", "Kindle (1st generation)", "tablets-phones", [135, 191, 18], { audio: 1, power: 1 }],
   ["nes-controller", "NES controller", "classics", [123.4, 53.2, 17.5], {}],

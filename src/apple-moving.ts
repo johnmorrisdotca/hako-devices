@@ -3,7 +3,10 @@
 import type { Opening, Place, Plug, Pressing, WireFacts } from "./moving.ts";
 
 const cell = "https://www.chargerlab.com/teardown-of-apple-vision-pro-battery/";
+// The computer's cable is captive. The length and gauge are estimates
+// based on the six-foot separation in the setup guide.
 export const APPLE_WIRES: Readonly<Record<string, WireFacts>> = {
+  "twentieth-anniversary-macintosh": { length: 1800, thick: 7, lengthFrom: null, thickFrom: null },
   "vision-pro-power-cable": { length: 1200, lengthFrom: cell, thick: 3.7, thickFrom: cell },
 };
 
@@ -26,7 +29,21 @@ const headphoneMotion: Record<string, Opening> = {
   band: { hinge: { at: centre, axis: up }, angle: 0, angleFrom: null, slide: [0, 26, 0], sound: "slide-switch" },
 };
 
+// The panel rests ten degrees back. The manual allows a five-degree
+// forward tilt to fifteen degrees back. Its normal also locates the media.
+export const TAM_TILT = 10;
+const a = TAM_TILT * Math.PI / 180;
+const c = Math.cos(a);
+const s = Math.sin(a);
+const towards = [0, s, c] as const;
+const normal = [0, c, -s] as const;
+const atPanel = (x: number, y: number, z: number) => [x, 32 + y * c + z * s, 101 - y * s + z * c] as const;
+const grille = (x: number): Place => ({ at: atPanel(x, 205, 0), into: towards, up: normal, takes: ["tam-speaker-grille"], own: true, sound: "plug" });
+
 export const APPLE_PLUGS: Readonly<Record<string, Plug>> = {
+  "tam-bass-unit": plug,
+  "tam-speaker-grille": plug,
+  "floppy-disk-3-5-inch": { at: [0, 94, 0], into: up, up: front },
   "airpods-max-headband": plug,
   "airpods-max-cushion": plug,
   "vision-pro-solo-knit-band": plug,
@@ -37,6 +54,12 @@ export const APPLE_PLUGS: Readonly<Record<string, Plug>> = {
 };
 
 export const APPLE_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
+  "twentieth-anniversary-macintosh": {
+    left: grille(-175), right: grille(175),
+    disc: { at: atPanel(0, 82, -6.4), into: [0, -s, -c], up: [0, -c, s], takes: ["compact-disc"], under: "lid", sound: "disc" },
+    floppy: { at: atPanel(126, 93, -21), into: [-1, 0, 0], up: towards, takes: ["floppy-disk-3-5-inch"], enclosed: true, sound: "cartridge" },
+    bass: { at: [550, 0, -172], into: front, up, takes: ["tam-bass-unit"], sound: "plug" },
+  },
   "airpods-max": headphones,
   "apple-airpods-max-usb-c": headphones,
   "apple-vision-pro": {
@@ -52,6 +75,13 @@ export const APPLE_PLACES: Readonly<Record<string, Readonly<Record<string, Place
 };
 
 export const APPLE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  "twentieth-anniversary-macintosh": {
+    lid: { hinge: { at: atPanel(0, 3, 0), axis: [1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" },
+  },
+  "tam-bass-unit": {
+    level: { hinge: { at: [-40, 18, 45], axis: [0, -1, 0] }, angle: -270, angleFrom: null, sound: "wheel" },
+    voltage: { hinge: { at: [27, 26, -54], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [7, 0, 0], sound: "slide-switch" },
+  },
   "airpods-max": headphoneMotion,
   "apple-airpods-max-usb-c": headphoneMotion,
   "apple-vision-pro": {
@@ -64,6 +94,7 @@ export const APPLE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Ope
 };
 
 export const APPLE_PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "twentieth-anniversary-macintosh": { sound: "click-key" },
   "airpods-max": { sound: "click-key" },
   "apple-airpods-max-usb-c": { sound: "click-key" },
   "apple-vision-pro": { sound: "click-key" },

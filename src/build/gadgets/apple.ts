@@ -3,7 +3,12 @@ import { visionPro, soloBand, lightSeal, sealCushion, visionBattery, powerCable 
 
 import { airPodsMax, airPodsMaxUSB, canopy, earCushion } from "./airpods-max.ts";
 
+import { anniversaryMac, bassUnit, speakerGrille } from "./twentieth-anniversary-macintosh.ts";
+
 export const APPLE_GADGETS: Readonly<Record<string, Making>> = {
+  "twentieth-anniversary-macintosh": anniversaryMac,
+  "tam-bass-unit": bassUnit,
+  "tam-speaker-grille": speakerGrille,
   "airpods-max": airPodsMax,
   "apple-airpods-max-usb-c": airPodsMaxUSB,
   "airpods-max-headband": canopy,
