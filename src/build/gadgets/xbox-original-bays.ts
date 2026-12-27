@@ -19,7 +19,7 @@ export function cardMouth(y = 0): Point[] {
 export function sockets(key: keyof typeof bays): Piece[] {
   const { edge, lower, upper, sleeve } = bays[key];
   const at = facing.back(0, 0, edge);
-  const panel = plate(-23.5, lower - 7.6, 23.5, upper + 7.6, [3, 6, 6, 3], 3);
+  const panel = plate(-24.2, lower - 7.6, 24.2, upper + 7.6, [2.4, 3.3, 3.3, 2.4], 3);
   const mouths = [lower, upper].map(cardMouth);
   const sleeveAt = place(0, sleeve, edge, -90, 0, 0);
   const profile: Point[] = [[6.1, -3], [6, 1], [5.4, 2], [5.1, 4], [4.9, 4.4],
@@ -27,7 +27,10 @@ export function sockets(key: keyof typeof bays): Piece[] {
     [4, 11], [3.3, 11.6], [3.2, 13], [3.4, 13.6], [2.6, 15.8], [2.25, 16]];
   return [
     solid(housing, layer(panel, -cardDepth, 0, mouths), at, mesh),
-    solid(housing, layer(panel, -2, 0, mouths), at, { only: "drawing", plain: true, weight: 0.6 }),
+    // The two rounded cheeks seal the corner where the casing curves away.
+    ...[-1, 1].map(side => bar("console-cinder", 3.1, 23, 6, 0,
+      facing.back(side * 23, (upper + lower) / 2, edge + 6), mesh)),
+    sheet(housing, panel, at, { only: "drawing", weight: 0.6, holes: mouths }),
     ...[lower, upper].flatMap(y => {
       const back = facing.back(0, y, edge + cardDepth);
       return [

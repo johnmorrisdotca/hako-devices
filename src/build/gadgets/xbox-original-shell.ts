@@ -20,7 +20,6 @@ export interface Pad {
   middle: Point[];
   screws: Point[];
   trigger: readonly [number, number, number];
-  arch: number;
   fall: number;
   dome: number;
 }
@@ -28,7 +27,7 @@ export interface Pad {
 export const duke: Pad = {
   key: DUKE,
   outline: [
-    [0, -54, 0], [24, -54, 0], [31, -55, -12], [43, -55.8, 7],
+    [0, -54, 0], [24, -54, 0], [31, -55, -12], [43, -55.8, 6],
     [60, -50, 30], [72, -40, 49], [81, -24, 69], [87, -4, 80],
     [88.9, 17, 90], [86, 43, 103], [81, 58, 117], [73, 67, 146],
     [65, 69.7, 180], [56, 67, 209], [48, 59, 239], [38, 38, 244],
@@ -40,13 +39,13 @@ export const duke: Pad = {
   middle: [[-56, 6], [-30, 6], [-18, 7], [-6, 9], [9, 11], [24, 15], [37, 20], [70, 20]],
   screws: [[33, -42], [72, -7], [68, 54], [0, 24]],
   trigger: [41, 59, -28],
-  arch: 37, fall: 7, dome: 5,
+  fall: 6, dome: 4,
 };
 
 const sides = [-1, 1] as const;
 const mesh = { weight: 0, only: "mesh" } as const;
 const draw = { weight: 1.2, only: "drawing", crease: 180 } as const;
-const rings: Ring[] = [[0, 0, 1], [0.7, 0.065, 1], [2.5, 0.21, 1], [6.2, 0.39, 1], [11, 0.56, 1]];
+const rings: Ring[] = [[0, 0, 1], [0.9, 0.08, 1], [3.8, 0.3, 1], [9.8, 0.55, 1]];
 
 export function face(pad: Pad, x: number, z: number) {
   const outside = ease(part((Math.abs(x) - 58) / 29));
@@ -55,7 +54,7 @@ export function face(pad: Pad, x: number, z: number) {
 }
 
 function mould(pad: Pad) {
-  const right = posts(pad.outline, 5.2, 14);
+  const right = posts(pad.outline, 5.9, 15);
   const contour: Post[] = [...right, ...right.slice(1, -1).reverse().map(({ at, way }): Post =>
     ({ at: [-at[0], at[1]], way: [-way[0], way[1]] }))];
   const { flat, lift, wall, depth, done } = worked(contour);
@@ -73,7 +72,7 @@ function mould(pad: Pad) {
   // The two halves spread apart over the back of the slot housing.
   const bay = (x: number, z: number) => ease(part((24 - Math.abs(x)) / 2)) * ease(part((edge + 35 - z) / 6));
   const over: Shell = (x, z, d = 0) => {
-    const h = rim(x, z) + (face(pad, x, z) - rim(x, z)) * swell(d, 6 + 8 * grip(x, z));
+    const h = rim(x, z) + (face(pad, x, z) - rim(x, z)) * swell(d, 5 + 7 * grip(x, z) * ease(part((z + 16) / 34)));
     return h + (upper + 7.5 - h) * bay(x, z);
   };
   const under: Shell = (x, z, d = 0) => {
@@ -82,7 +81,7 @@ function mould(pad: Pad) {
   };
   const roof: Shell = (x: number, z: number, d = 0) => 28 + (rim(x, z) - 28) * (1 - part(d / 0.9));
 
-  const plan = flat(rings, 6.6);
+  const plan = flat(rings, 7.7);
   lift(plan, over, 1);
   const top = done();
   lift(plan, under, -1);
@@ -110,9 +109,10 @@ function mould(pad: Pad) {
     wall(chain(ground, 1, end, a, b), under, chain(hollow, 1, end, a, b), roof, [0, -1]);
   }
   const wells = done();
-  const shellTop = top;
-  const seam = surface([-0.22, 0.22].map(h => [...contour, contour[0]].map(({ at: [x, z], way: [u, v] }): Vec3 =>
-    [x - u * 0.09, rim(x, z) + h, z - v * 0.09])));
+  
+  // The seam runs into the vertical side of the accessory housing.
+  const seam = surface([-0.36, 0.36].map(h => [...contour, contour[0]].map(({ at: [x, z], way: [u, v] }): Vec3 =>
+    [x - u * 0.28, rim(x, z) + h, z - v * 0.28])));
   const screw = (x: number, z: number): Piece[] => {
     const low = (a: number, b: number) => under(a, b, depth(a, b));
     const out = new Vector3(low(x + 0.5, z) - low(x - 0.5, z), -1, low(x, z + 0.5) - low(x, z - 0.5)).normalize();
@@ -127,7 +127,7 @@ function mould(pad: Pad) {
     solid("console-cinder", base, place(), mesh),
     solid("console-soot", wells, place(), mesh),
     solid("console-cinder", bottom, place(), draw),
-    solid("console-cinder", shellTop, place(), { weight: 1.2, crease: 180 }),
+    solid("console-cinder", top, place(), { weight: 1.2, crease: 180, plain: true }),
     solid("hole", seam, place(), mesh),
     ...pad.screws.flatMap(([x, z]) => x ? sides.flatMap(side => screw(side * x, z)) : screw(x, z)),
   ];
@@ -148,7 +148,7 @@ export function triggers(pad: Pad): Piece[] {
   const back = end - 16;
   const profile: Point[] = [[4, 30], [0, 28], [-2, 24], [-3, 18], [-5, 10], [-5, 6], [-4, 4], [-2, 3], [3, 3], [6, 5], [8, 9], [10, 22], [10, 29]];
   return sides.map(side => {
-    const sections = [-1, -0.82, -0.55, 0, 0.55, 0.82, 1].map(f => {
+    const sections = [-1, -0.76, 0, 0.76, 1].map(f => {
       const round = f ** 6;
       return profile.map(([z, y]): Vec3 => [side * (x + f * 6.2), y + (14 - y) * round * 0.13, back + z + 1.7 * round]);
     });

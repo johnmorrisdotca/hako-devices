@@ -26,7 +26,7 @@ function plug(at: ReturnType<typeof place>, exposed: boolean): Piece[] {
     turned("rubber", [[2.3, 0], [3, 1], [3.3, 3.5], [3.9, 4.1], [3.8, 6], [4.7, 6.8],
       [4.5, 8.4], [5.4, 9.5], [5.7, 12.5]], place(0, 0, -plugLength, 90), { plain: true, weight: 0.5 }, 10, 8),
     sheet("plastic-gloss", circle(5.1, 14), facing.top(0, 7.1, -18), mesh),
-    solid("plastic-light-grey", layer(plugFace, 0, 12, [roundRect(16.8, 7.4, 3.3, 3)]), place(), { plain: true, weight: 0.45 }),
+    solid("plastic-light-grey", layer(plugFace, 0, 12, [roundRect(16.8, 7.4, 3.3, 3)]), place(), { plain: true, weight: 0.45, line: layer(plugFace, 0, 12) }),
     sheet("hole", roundRect(17.1, 7.6, 3.4, 3), place(), mesh),
     bar("plastic-char", 15.6, 1.5, 10.5, 0, place(), mesh),
     ...pinRow.map(x => bar("pad-gold", 1.2, 0.2, 10.2, 0, place(x, 0.75, 0.1), mesh)),
@@ -56,7 +56,7 @@ function socketEnd(seated: boolean): Piece[] {
     place(0, 0, 0, 90), { plain: true, weight: 0.55 }, 12, 10);
   if (seated) return [body];
   return [
-    solid(shell, layer(circle(7.5, 20), 0, 12, [circle(5.9, 20)]), place(), { plain: true, weight: 0.55 }),
+    solid(shell, layer(circle(7.5, 20), 0, 12, [circle(5.9, 20)]), place(), { plain: true, weight: 0.55, line: layer(circle(7.5, 16), 0, 12) }),
     turned(shell, [[7.6, 11.9], [7.6, 18], [7, 21], [4.3, 22], [4.2, 25], [2.3, 26]], place(0, 0, 0, 90), { plain: true }, 14),
     sheet("hole", circle(6.1, 16), place(0, 0, 12, 0, 180), mesh),
     solid("steel", layer(circle(5.8, 16), 1, 12, [circle(5.5, 16)]), place(), mesh),
@@ -82,15 +82,15 @@ export function lead(key: keyof typeof bays, lay?: Lay, state?: DeviceState): Pi
   const { edge, sleeve } = bays[key];
   const { thick, length } = WIRES[key];
   const separated = state?.with?.breakaway === "none";
-  const plugAt = lay?.plug ?? place(136, 7.6, -126, 0, -68);
+  const plugAt = lay?.plug ?? place(124, 7.6, -49, 0, 10);
   const end = joint(plugAt);
-  const free = place(110, 7.3, -97, 0, 120);
+  const free = place(106, 7.3, -99, 0, 133);
   const root = separated ? free : end;
   const nose = new Vector3(0, 0, 1).transformDirection(root);
   const from: Vec3 = [0, sleeve, edge - 16];
   const to = point(root, -25);
   const run = layWire({ from, to, out: [0,-1], into: [nose.x,nose.z], thick, length: length - tailLength - 51,
-    coil: lay?.coil ?? [-22, -168], radius: 48 });
+    coil: lay?.coil ?? [-41, -157], radius: 68 });
   // The straight section through the two mouldings is part of the run.
   if (!separated) run.points.push(point(root, 26), point(plugAt, -plugLength));
   return [

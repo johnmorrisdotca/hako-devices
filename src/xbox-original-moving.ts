@@ -18,6 +18,7 @@ const wired = { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true } as 
 export const ORIGINAL_PLUGS: Record<string, Plug> = {
   [DUKE]: wired,
   [BREAKAWAY]: wired,
+  [UNIT]: { at: [0, 49, 0], into: [0, 1, 0], up: [0, 0, 1] },
 };
 
 export const ORIGINAL_WIRES: Record<string, WireFacts> = {

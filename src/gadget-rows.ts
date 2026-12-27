@@ -41,6 +41,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["dreamcast-controller", "Dreamcast controller", "classics", [140, 146, 80], {}],
   ["xbox-controller-duke", "Xbox Controller (Duke)", "classics", [177.8, 139.7, 68.6], {}],
   ["xbox-breakaway-cable", "Xbox controller breakaway cable", "classics", null, {}],
+  ["xbox-memory-unit", "Xbox Memory Unit (8 MB)", "classics", null, {}],
   ["xbox-360-controller", "Xbox 360 Wireless Controller", "classics", [154, 105, 61.3], { audio: 1 }],
   ["xbox-360-aa-holder", "Xbox 360 AA battery holder", "classics", [34, 51.5, 19.3], {}],
   ["xbox-360-original", "Xbox 360 (original)", "classics", [309, 258, 83], { "usb-a": 3, ethernet: 1, power: 1 }],
