@@ -3,6 +3,7 @@ import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 
 const remote = "wii-remote";
 const nunchuk = "wii-nunchuk";
+const classic = "wii-classic-controller";
 const extension: Plug = { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true };
 const door = "wii-remote-battery-door";
 const strap = "wii-remote-strap";
@@ -21,8 +22,8 @@ export const PAD_PLACES: Record<string, Record<string, Place>> = {
     extension: {
       ...strapPoint,
       at: [0, 16.7, 74.4],
-      takes: [nunchuk],
-      own: true,
+      takes: [nunchuk, classic],
+      controls: true,
       rest: { at: [-70, 236], turn: 180, coil: [-124, 149] },
       sound: "plug",
     },
@@ -39,6 +40,7 @@ export const PAD_PLACES: Record<string, Record<string, Place>> = {
 
 export const PAD_PLUGS: Record<string, Plug> = {
   [nunchuk]: extension,
+  [classic]: extension,
   [door]: back,
   [strap]: strapPoint,
   [rear]: back,
@@ -76,6 +78,7 @@ export const PAD_OPENINGS: Record<string, Record<string, Opening>> = {
 
 export const PAD_PRESSINGS: Record<string, Pressing> = {
   [nunchuk]: { sound: "pad-button" },
+  [classic]: { sound: "pad-button" },
   [remote]: { sound: "pad-button" },
   [door]: { sound: "click-key" },
   [pro]: { sound: "pad-button" },

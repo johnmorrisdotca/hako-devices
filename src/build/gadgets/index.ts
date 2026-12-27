@@ -55,7 +55,7 @@ import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
-export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "nintendo-switch-pro-controller", "switch-pro-rear-cover", "switch-pro-battery", "switch-pro-left-grip", "switch-pro-right-grip", "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-nunchuk"]);
+export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "nintendo-switch-pro-controller", "switch-pro-rear-cover", "switch-pro-battery", "switch-pro-left-grip", "switch-pro-right-grip", "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-nunchuk", "wii-classic-controller"]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,

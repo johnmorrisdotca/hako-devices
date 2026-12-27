@@ -64,26 +64,31 @@ export function extensionSocket(): Piece[] {
   ];
 }
 
-function plug(): Piece[] {
-  const cuff = roundRect(20, 13, 2.3, 3);
+function plug(seated: boolean): Piece[] {
+  const seg = seated ? 2 : 3;
+  const cuff = roundRect(20, 13, 2.3, seg);
   return [
     solid(
       white,
-      skin([atDepth(roundRect(13, 9, 2, 3), -32), atDepth(cuff, -25), atDepth(cuff, -0.5), atDepth(roundRect(19, 12, 2, 3), 0)], 53),
+      skin([atDepth(roundRect(13, 9, 2, seg), -32), atDepth(cuff, -25), atDepth(cuff, -0.5), atDepth(roundRect(19, 12, 2, seg), 0)], 53),
       place(),
       { plain: true, weight: 0.65 },
     ),
-    solid("steel", tub(nose, bore, 8, 7.8), place(), { line: skin([atDepth(nose, 0), atDepth(nose, 8)]), weight: 0.5, plain: true }),
-    sheet("hole", bore, place(0, 0, 0.4), fine),
-    sheet("hole", bore, place(0, 0, 8), { only: "drawing", weight: 0.3 }),
-    ...contacts(3.7),
+    ...(seated
+      ? []
+      : [
+          solid("steel", tub(nose, bore, 8, 7.8), place(), { line: skin([atDepth(nose, 0), atDepth(nose, 8)]), weight: 0.5, plain: true }),
+          sheet("hole", bore, place(0, 0, 0.4), fine),
+          sheet("hole", bore, place(0, 0, 8), { only: "drawing", weight: 0.3 }),
+          ...contacts(3.7),
+        ]),
     ...[-1, 1].flatMap((s) => {
       const side = (s > 0 ? facing.right : facing.left)(s * 10, 0, -12);
       const press = { names: [s > 0 ? "release-right" : "release-left"], travel: 0.8 };
       return [
-        pushed("plastic-white", roundRect(13, 8.4, 1.8, 2), 1.7, 0.55, side, { press, plain: true, weight: 0.55 }, 1),
-        { ...facingOut(bar("steel", 1.4, 3.4, 6.6, 0.15, place(s * 11.5, 0, 2.9), fine, 1), side), press },
-        { ...facingOut(bar("steel", 1.7, 3.3, 1.4, 0.2, place(s * 11.2, 0, 6.2), fine, 1), side), press },
+        pushed("plastic-white", roundRect(13, 8.4, 1.8, seated ? 1 : 2), 1.7, 0.55, side, { press, plain: true, weight: 0.55 }, 1),
+        { ...facingOut(bar("steel", 1.4, 3.4, 6.6, seated ? 0 : 0.15, place(s * 11.5, 0, 2.9), fine, 1), side), press },
+        { ...facingOut(bar("steel", 1.7, 3.3, 1.4, seated ? 0 : 0.2, place(s * 11.2, 0, 6.2), fine, 1), side), press },
       ];
     }),
     turned(
@@ -107,5 +112,5 @@ export function extension(key: string, from: Vec3, lay?: Lay): Piece[] {
   const nose = new Vector3(0, 0, 1).transformDirection(at);
   const to = new Vector3(0, 0, -34).applyMatrix4(at).toArray() as Vec3;
   const wire = layWire({ ...run, from, out: [0, 1], to, into: [nose.x, nose.z], coil: lay?.coil ?? [-65, 95] });
-  return [cable(white, wire, run.thick), ...trailing(plug().map((p) => ({ ...p, at: at.clone().multiply(p.at) })))];
+  return [cable(white, wire, run.thick), ...trailing(plug(!!lay?.plug).map((p) => ({ ...p, at: at.clone().multiply(p.at) })))];
 }

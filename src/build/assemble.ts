@@ -315,8 +315,9 @@ function assembleBase(description: Description, report: FitReport, state?: Devic
   model.seen = art.seen;
   // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
   const guests = guestsOf(key, state).map((guest) => {
-    // A controller put back in its own rail answers to the same presses as the one fitted at rest.
-    const controls = placesOf(key)[guest.place].own && pressingOf(guest.key);
+    // A controller in its own rail or an active extension socket answers to presses on the host.
+    const slot = placesOf(key)[guest.place];
+    const controls = (slot.own || slot.controls) && pressingOf(guest.key);
     const guestState = stateOf({
       wire: state?.wire, sticker: state?.sticker, stickerColour: state?.stickerColour,
       ...(controls ? { pressed: state?.pressed, live: state?.live } : {}),

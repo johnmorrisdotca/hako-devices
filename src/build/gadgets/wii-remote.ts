@@ -313,7 +313,7 @@ export function wiiRemote(_lay?: Lay, state?: DeviceState): Doored {
     const plug = plugOf(slot.takes[0]);
     if (!plug) throw new Error(`Missing part for ${name}`);
     const part = make();
-    const attached = name === "strap" ? { pieces: trailing(part.pieces) } : part;
+    const attached = name === "strap" && state?.wire !== "none" ? { pieces: trailing(part.pieces) } : part;
     fitted(model, seated(slot, plug), attached, name, state, name === "battery" ? key : undefined);
   }
   return model;
