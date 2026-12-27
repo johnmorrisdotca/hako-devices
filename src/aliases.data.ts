@@ -466,6 +466,8 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "commodore-64": ["c64","commodore-c64"],
   "commodore-64-ultimate": ["c64-ultimate","c64u"],
   "thec64": ["the-c64","thec64-maxi","c64-maxi"],
+  "thec64-mini": ["the-c64-mini","c64-mini"],
+  "thea500-mini": ["the-a500-mini","a500-mini"],
   "the-spectrum-2024": ["thespectrum","retro-games-the-spectrum"],
   "commodore-16": ["c16"],
   "commodore-plus-4": ["plus4","commodore-plus4","plus-4"],

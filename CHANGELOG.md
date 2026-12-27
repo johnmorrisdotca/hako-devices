@@ -22,6 +22,16 @@ All notable changes to this project are written here. The format follows
 
 - Drew the 2022 Steam Deck LCD with two clickable trackpads, tilting sticks, four rear buttons and a microSD slot. The US power adapter connects with its full 1.5 m USB-C lead. / 2022年の Steam Deck LCD に、押し込める2枚のトラックパッド、傾けられるスティック、背面の4つのボタンと microSD カードスロットを描きました。米国向けの電源アダプターは1.5メートルの USB-C ケーブルで接続できます。
 
+- Added the THEA500 Mini’s two-button optical mouse. Each button tips down into the shell, with a narrow gap that follows the slope. / THEA500 Mini 付属の2ボタンの光学式マウスを追加しました。左右のボタンはそれぞれ本体に向かって傾き、周囲の細い隙間は本体の傾斜に沿います。
+
+- Both drawings of the THEC64 Mini joystick now show a smooth ball, a tapered shaft and the red collar, even with the stick tilted and plugged in. / THEC64 Mini のジョイスティックを接続して傾けたときも、2種類の線画に丸い握り、先に向かって太くなる軸、根元の赤いリングを描きました。
+
+- Corrected the THEC64 Mini’s Micro-B socket so its chamfers face up and its tongue sits low. Darkened the beige case and narrowed the five stripes. / THEC64 Mini の Micro-B 端子は上側の角を斜めにし、内部の板を下に寄せました。本体のベージュを少し濃くし、5本の色の帯を細くしました。
+
+- Drew the 2022 THEA500 Mini with a wider left Shift key, a single L-shaped Return key, rear vents, a recessed USB-C socket and a thumb recess under the floppy slot. The console is a draft pending a correction to the Return outline. The gamepad awaits a view of its underside. / 2022年の THEA500 Mini は、左の Shift キーを広げ、Return キーを一体のL字形にしました。背面の通気口と奥まった USB-C 端子、フロッピースロット下の指掛けも描きました。本体は Return キーの輪郭に修正が必要なため下書きです。ゲームパッドは底面の写真を待っています。
+
+- Added the 2018 THEC64 Mini with moulded keys, a working power button and two USB sockets. The original red joystick tilts in four directions and has eight pressable buttons. Either port accepts the joystick, the THEA500 Mini mouse or an uncapped USB flash drive. / 2018年の THEC64 Mini に、固定されたキー、押せる電源ボタン、2つの USB 端子を描きました。付属の赤いジョイスティックは4方向に傾き、8つのボタンを押せます。どちらの端子にもジョイスティック、THEA500 Mini のマウス、キャップを外した USB メモリーを差し込めます。
+
 - Corrected the original Xbox controllers’ grip seams, arched memory slots and breakaway plugs. Both drawings show the front sockets, side grilles and controls with up to four pads connected. / 初代 Xbox のコントローラーのグリップの継ぎ目、弧を描くメモリースロット、分離式コードの端子を修正しました。コントローラーを4台まで接続した状態でも、2種類の線画に本体前面の端子、側面の通気口と操作ボタンを描きました。
 
 - Added the original Xbox memory unit with a ribbed grip, five contacts and a removable label. Either slot on each controller accepts the unit. / 初代 Xbox のメモリーユニットに、溝のある持ち手、5つの接点と取り外せるラベルを描きました。どちらのコントローラーでも、上下どちらの差し込み口にも取り付けられます。

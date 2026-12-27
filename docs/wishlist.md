@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2721 machines. 1027 distinct shapes still to build. 1367 entries are already built: the 571 devices in this package, plus the real models those meshes cover. 1687 entries have a sourced size; the other 1034 are `null` on purpose.**
+**2726 machines. 1029 distinct shapes still to build. 1370 entries are already built: the 574 devices in this package, plus the real models those meshes cover. 1688 entries have a sourced size; the other 1038 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **391** | **165** | **195** |
+| **2** | **Game consoles** | **396** | **167** | **196** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Sony | 45 | 19 | 39 |
 |  | Generic | 36 | 0 | 36 |
@@ -40,13 +40,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NEC | 14 | 9 | 2 |
 |  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
+|  | Retro Games | 8 | 2 | 4 |
 |  | Magnavox | 5 | 4 | 1 |
 |  | Commodore | 4 | 0 | 3 |
 |  | Bandai | 3 | 3 | 2 |
 |  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 3 | 0 |
 |  | Sharp | 3 | 3 | 0 |
-|  | Retro Games | 3 | 0 | 3 |
 |  | GCE | 2 | 1 | 2 |
 |  | Mattel | 2 | 1 | 0 |
 |  | Fairchild | 2 | 1 | 1 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2721** | **1027** | **1687** |
+|  | **Total** | **2726** | **1029** | **1688** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (391 machines, 165 shapes to build)
+### Phase 2: Game consoles (396 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -943,9 +943,9 @@ Playdate (2022).
 
 Digital Compact Cassette (DCC) (1992) *built*.
 
-**Retro Games THE** (3 machines, 0 shapes)
+**Retro Games THE** (8 machines, 2 shapes)
 
-THEC64 (2019) *built*, The Spectrum (2024) *built*, THEA1200 (2026) *built*.
+THEC64 Mini (2018) *built*, THEC64 Mini joystick (2018) *built*, THEC64 (2019) *built*, THEA500 Mini (2022), THEA500 Mini gamepad (2022), THEA500 Mini mouse (2022) *built*, The Spectrum (2024) *built*, THEA1200 (2026) *built*.
 
 **SNK Neo Geo** (5 machines, 4 shapes)
 

@@ -43,6 +43,8 @@ export interface Guest {
 export function stateForGuest(slot: Place, key: string, state: DeviceState | undefined): DeviceState | undefined {
   const controls = (slot.own || slot.controls) && pressingOf(key);
   return stateOf({
+    // A fitted flash drive exposes its plug. The cap still belongs to the loose drive.
+    ...(key === "usb-flash-drive" ? { with: { cap: "none" } } : {}),
     wire: state?.wire,
     sticker: state?.sticker,
     stickerColour: state?.stickerColour,
