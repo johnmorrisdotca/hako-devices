@@ -3,7 +3,7 @@
 // its heights on the view from the side in the same picture. No name on any side: only the letters that say which key is which, in plain strokes of our own.
 import * as THREE from "three";
 import { WIRES } from "../../moving.ts";
-import { roundButton } from "../buttons.ts";
+import { stick } from "./controller-stick.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { type Inside, padGeometry, reach, swell } from "../shell.ts";
@@ -128,24 +128,6 @@ const screw = (x: number, z: number): Piece[] => {
   const out = new THREE.Vector3((low(x + 0.5, z) - low(x - 0.5, z)), -1, (low(x, z + 0.5) - low(x, z - 0.5))).normalize();
   const at = new THREE.Matrix4().compose(new THREE.Vector3(x, low(x, z), z), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), out), new THREE.Vector3(1, 1, 1));
   return [sheet("hole", circle(2.4, 12), at, { weight: 0, lift: 0.12, only: "mesh" }), sheet("contact-copper", circle(1.3, 8), at, { weight: 0, lift: 0.2, only: "mesh" })];
-};
-
-/** A stick in its eight-sided opening: the collar round the opening, the dark hollow, the ball it turns on, its stem and its cap. It leans towards the way it is pushed. */
-const stick = (name: string, mat: Material, at: Frame, collar: number, [ball, stem, cap, high]: readonly number[], rings: boolean): Piece[] => {
-  const press: Press = { names: ["up", "down", "left", "right"].map((way) => `${name}-${way}`), travel: 2.2 };
-  const upright = at.clone().multiply(place(0, 0, 0, 90, 0, 0));
-  return [
-    turned("plastic-indigo", [[collar + 2.6, 0], [collar + 1.4, 1.6], [collar, 1.6]], upright, { only: "mesh" }, 8, 8),
-    sheet("hole", circle(collar, 8), at, { weight: 0, lift: 0.1, only: "mesh" }),
-    sheet("plastic-indigo", circle(collar + 2.2, 8), at.clone().multiply(place(0, 0, 1.6)), { weight: 0.4, lift: 0, only: "drawing" }),
-    sheet("hole", circle(collar, 8), at.clone().multiply(place(0, 0, 1.6)), { weight: 0.4, lift: 0, only: "drawing" }),
-    solid(mat, roundButton(cap, 2.6, { dome: rings ? -0.5 : 0.6, edge: 1 }), at.clone().multiply(place(0, 0, high - 2.6)), { weight: 0.8, press, line: roundButton(cap, 2.6, { edge: 0.01, seg: 18 }) }),
-    // the cap's underside, which shows when the stick leans
-    sheet(mat, circle(cap, 28), at.clone().multiply(place(0, 0, high - 2.6, 180, 0, 0)), { weight: 0, lift: 0, only: "mesh", press }),
-    turned(mat, [[ball, 0.2], [ball * 0.86, 2], [stem + 1.2, 3.2], [stem, 4]], upright, { only: "mesh", press }, 24, 14),
-    stud(mat, stem, high - 2.6, 0, at, { weight: 0, only: "mesh", press }, 14),
-    ...(rings ? [2.6, 4.6, 6.4].map((r) => seam([...circle(r, 20), [r, 0]], 0.3, at.clone().multiply(place(0, 0, high - 0.35)), { mat: "pad-ash", weight: 0, only: "mesh", press })) : []),
-  ];
 };
 
 /** The round plug, its shoulder at z = 0 and its nose towards +Z: a barrel with one flat, a round grip in the body's colour and the sleeve the cord leaves through. Its sizes are judged from photographs: nobody states them. */
