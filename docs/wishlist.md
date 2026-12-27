@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2706 machines. 1016 distinct shapes still to build. 1363 entries are already built: the 567 devices in this package, plus the real models those meshes cover. 1682 entries have a sourced size; the other 1024 are `null` on purpose.**
+**2714 machines. 1024 distinct shapes still to build. 1363 entries are already built: the 567 devices in this package, plus the real models those meshes cover. 1684 entries have a sourced size; the other 1030 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -89,7 +89,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **898** | **163** | **740** |
+| **4** | **Apple** | **906** | **171** | **742** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 13 | 64 |
@@ -101,11 +101,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPod | 37 | 6 | 27 |
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 5 | 12 |
+|  | iBook | 26 | 11 | 2 |
 |  | Printer | 26 | 16 | 25 |
 |  | Keyboard | 25 | 22 | 3 |
 |  | Mac mini | 21 | 0 | 20 |
 |  | Workgroup Server | 21 | 0 | 16 |
-|  | iBook | 20 | 5 | 2 |
 |  | Compact Mac | 16 | 0 | 12 |
 |  | AirPods | 14 | 0 | 11 |
 |  | Mouse | 14 | 11 | 4 |
@@ -118,9 +118,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
 |  | Apple TV | 7 | 3 | 6 |
+|  | Camera | 7 | 5 | 2 |
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 2 | 1 |
-|  | Camera | 5 | 3 | 0 |
 |  | eMac | 4 | 0 | 4 |
 |  | Pencil | 4 | 4 | 3 |
 |  | Centris | 3 | 0 | 3 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2706** | **1016** | **1682** |
+|  | **Total** | **2714** | **1024** | **1684** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1185,7 +1185,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (898 machines, 163 shapes to build)
+### Phase 4: Apple (906 machines, 171 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1207,9 +1207,9 @@ Apple TV (1st generation) (2007), Apple TV (2nd generation) (2010), Apple TV (3r
 
 Apple Watch (1st generation) (38 mm) (2015) *built*, Apple Watch (1st generation) (42 mm) (2015) *built*, Apple Watch Series 1 (38 mm) (2016) *built*, Apple Watch Series 1 (42 mm) (2016) *built*, Apple Watch Series 2 (38 mm) (2016) *built*, Apple Watch Series 2 (42 mm) (2016) *built*, Apple Watch Series 3 (38 mm) (2017) *built*, Apple Watch Series 3 (42 mm) (2017) *built*, Apple Watch Series 4 (40 mm) (2018) *built*, Apple Watch Series 4 (44 mm) (2018) *built*, Apple Watch Series 5 (40 mm) (2019) *built*, Apple Watch Series 5 (44 mm) (2019) *built*, Apple Watch SE (40 mm) (2020) *built*, Apple Watch SE (44 mm) (2020) *built*, Apple Watch Series 6 (40 mm) (2020) *built*, Apple Watch Series 6 (44 mm) (2020) *built*, Apple Watch Series 7 (41 mm) (2021) *built*, Apple Watch Series 7 (45 mm) (2021) *built*, Apple Watch SE 2 (40 mm) (2022) *built*, Apple Watch SE 2 (44 mm) (2022) *built*, Apple Watch Series 8 (41 mm) (2022) *built*, Apple Watch Series 8 (45 mm) (2022) *built*, Apple Watch Ultra (49 mm) (2022) *built*, Apple Watch Series 9 (41 mm) (2023) *built*, Apple Watch Series 9 (45 mm) (2023) *built*, Apple Watch Ultra 2 (49 mm) (2023) *built*, Apple Watch Series 10 (42 mm) (2024) *built*, Apple Watch Series 10 (46 mm) (2024) *built*, Apple Watch SE 3 (40 mm) (2025) *built*, Apple Watch SE 3 (44 mm) (2025) *built*, Apple Watch Series 11 (42 mm) (2025) *built*, Apple Watch Series 11 (46 mm) (2025) *built*, Apple Watch Ultra 3 (49 mm) (2025) *built*, Apple Watch Series 12 (42 mm) (2026) *built*, Apple Watch Series 12 (46 mm) (2026) *built*, Apple Watch Ultra 4 (49 mm) (2026) *built*.
 
-**Camera** (5 machines, 3 shapes)
+**Camera** (7 machines, 5 shapes)
 
-QuickTake 150 (1995), QuickTake 200 (1996), iSight (external) (2003), QuickTake 100, QuickTake 100 Plus.
+QuickTake 100 (1994), QuickTake 100 AA cell (1994), QuickTake 100 battery door (1994), QuickTake 150 (1995), QuickTake 200 (1996), iSight (external) (2003), QuickTake 100 Plus.
 
 **Centris** (3 machines, 0 shapes)
 
@@ -1331,9 +1331,9 @@ Xserve (2002), Xserve (Slot Load) (2003), Xserve G4 Cluster Node (2003), Xserve 
 
 eMac (2002) *built*, eMac (ATI Graphics) (2003) *built*, eMac (USB 2.0) (2004) *built*, eMac (2005) *built*.
 
-**iBook** (20 machines, 5 shapes)
+**iBook** (26 machines, 11 shapes)
 
-iBook (1999), iBook (FireWire) (2000), iBook SE (2000), iBook (Dual USB) (2001), iBook (Late 2001), iBook (14.1 LCD) (2002), iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (12-inch) (2002), iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (14-inch) (2002), iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (12-inch) (2002), iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (14-inch) (2002), iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (12-inch) (2003), iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (14-inch) (2003), iBook G4 (2003, 12-inch), iBook G4 (2003, 14-inch), iBook G4 (Early 2004) (12-inch), iBook G4 (Early 2004) (14-inch), iBook G4 (Late 2004) (12-inch), iBook G4 (Late 2004) (14-inch), iBook G4 (Mid 2005) (12-inch), iBook G4 (Mid 2005) (14-inch).
+iBook (1999), iBook G3 AirPort card (1999), iBook G3 RAM shield (1999), iBook G3 battery (1999), iBook G3 battery door (1999), iBook G3 keyboard (1999), iBook G3 power adapter (1999), iBook (FireWire) (2000), iBook SE (2000), iBook (Dual USB) (2001), iBook (Late 2001), iBook (14.1 LCD) (2002), iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (12-inch) (2002), iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (14-inch) (2002), iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (12-inch) (2002), iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (14-inch) (2002), iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (12-inch) (2003), iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (14-inch) (2003), iBook G4 (2003, 12-inch), iBook G4 (2003, 14-inch), iBook G4 (Early 2004) (12-inch), iBook G4 (Early 2004) (14-inch), iBook G4 (Late 2004) (12-inch), iBook G4 (Late 2004) (14-inch), iBook G4 (Mid 2005) (12-inch), iBook G4 (Mid 2005) (14-inch).
 
 **iMac** (68 machines, 0 shapes)
 

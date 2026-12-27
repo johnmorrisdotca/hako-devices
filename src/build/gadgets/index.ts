@@ -36,6 +36,8 @@ import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
 import { APPLE_GADGETS } from "./apple.ts";
+import { IBOOK } from "./ibook.ts";
+import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
 import { DISCS } from "./discs.ts";
@@ -159,6 +161,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  ...IBOOK,
+  ...QUICKTAKE,
   vectrex,
   "vectrex-controller": vectrexController,
   ...SWITCH_PRO_DRAFTS,
