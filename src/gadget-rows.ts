@@ -29,7 +29,6 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["thec64-mini-joystick", "THEC64 Mini joystick", "classics", null, {}],
   ["thea500-mini", "THEA500 Mini", "classics", null, { "usb-a": 3, hdmi: 1, "usb-c": 1 }],
   ["thea500-mini-mouse", "THEA500 Mini mouse", "classics", null, {}],
-  ["thea500-mini-gamepad", "THEA500 Mini gamepad", "classics", null, {}],
   ["playstation-controller", "PlayStation controller (SCPH-1010)", "classics", [145, 83, 47], {}],
   ["dualshock", "DualShock (SCPH-1200)", "classics", [152.4, 95.2, 57.2], {}],
   ["dualsense", "DualSense (CFI-ZCT1W)", "classics", [160, 112.5, 55.3], { "usb-c": 1, audio: 1 }],

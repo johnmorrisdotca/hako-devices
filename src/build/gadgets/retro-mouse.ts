@@ -26,13 +26,13 @@ function mouseShell(fitted: boolean): Piece[] {
 
 function clicks(fitted: boolean): Piece[] {
   return [-1, 1].flatMap((s): Piece[] => {
-    const at = place(11.5 * s, 22.7, -31.7, -77);
-    const shape = { high: 6.1, side: 0.4, front: 0.5, back: 0.5, round: 1.4, dish: -0.1 };
+    const at = place(11.5 * s, 21.5, -31.7, -82);
+    const shape = { high: 9.2, side: 0.4, front: 0.5, back: 0.5, round: 1.4, dish: -0.1 };
     const plain = capGeometry(14.5, 23, shape, true);
     return [
-      sheet("hole", roundRect(15.3, 23.65, 1.6, 2), at, { ...fine, lift: 2.55 }),
-      solid("key-stone", fitted ? plain : capGeometry(14.5, 23, shape), at, {
-        line: plain, weight: 0.75, plain: true, crease: 65,
+      sheet("hole", roundRect(15.3, 23.65, 1.6, 2), at, { ...fine, lift: 5.4 }),
+      solid("key-pebble", fitted ? plain : capGeometry(14.5, 23, shape), at, {
+        line: capGeometry(14.5, 23, { ...shape, high: 3.65 }, true).translate(0, 0, 5.55), weight: 0.75, plain: true, tint: true, crease: 65,
         press: { names: [s < 0 ? "mouse-left" : "mouse-right"], travel: 0.95, tips: { at: [0, -11.5], towards: [0, 1], reach: 23 } },
       }),
     ];

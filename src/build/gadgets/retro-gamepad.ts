@@ -16,31 +16,30 @@ const fine = { only: "mesh", weight: 0 } as const;
 function grips(fitted: boolean): Piece[] {
   const rim = (y: number, inset: number, steps: number) => {
     const half = filleted([
-      [0, -16 + inset], [19 + inset, -16 + inset, 3], [14.5 + inset, -31 + inset, 5],
-      [14.5 + inset, -33 + inset, 4], [55 - inset, -33 + inset, 6],
+      [0, -16 + inset], [19 + inset, -16 + inset, 3], [14.5 + inset, -33 + inset, 5], [55 - inset, -33 + inset, 6],
       [68 - inset, -29 + inset, 12], [74 - inset, -15, 15],
-      [74 - inset, 10, 19], [66 - inset, 24 - inset, 15],
-      [48 - inset, 31 - inset, 16], [18, 34 - inset, 18], [0, 34.5 - inset],
-      [-18, 34 - inset, 18], [-48 + inset, 31 - inset, 16], [-66 + inset, 24 - inset, 15],
-      [-74 + inset, 10, 19], [-74 + inset, -15, 15], [-68 + inset, -29 + inset, 12],
-      [-55 + inset, -33 + inset, 6], [-14.5 - inset, -33 + inset, 4], [-14.5 - inset, -31 + inset, 5],
+      [74 - inset, 9, 19], [67 - inset, 25 - inset, 17],
+      [48 - inset, 32 - inset, 16], [18, 34 - inset, 18], [0, 34.5 - inset],
+      [-18, 34 - inset, 18], [-48 + inset, 32 - inset, 16], [-67 + inset, 25 - inset, 17],
+      [-74 + inset, 9, 19], [-74 + inset, -15, 15], [-68 + inset, -29 + inset, 12],
+      [-55 + inset, -33 + inset, 6], [-14.5 - inset, -33 + inset, 5],
       [-19 - inset, -16 + inset, 3],
     ], steps);
-    return atHeight(half, y);
+    return atHeight(half.map(([x, z]): Point => [x, -z]), y);
   };
   const body = (s: number) => skin([
     rim(0, 4, s), rim(1, 2.3, s), rim(4.5, 0.4, s), rim(8.5, 0, s),
-    ...(s > 1 ? [rim(10.1, 0, s), rim(10.35, 0.3, s), rim(10.6, 0, s)] : []),
+    ...(s > 1 ? [rim(10.1, 0, s), rim(10.35, 0.22, s), rim(10.6, 0, s)] : []),
     rim(18.5, 0, s), rim(20.5, 0.45, s), rim(21.6, 1.6, s),
   ], 42);
   const face = facing.top(0, 21.6, 0);
   return [
-    solid(shell, body(fitted ? 1 : 4), place(), { weight: 1.15, line: body(1), plain: true, crease: 42 }),
+    solid(shell, body(fitted ? 1 : 5), place(), { weight: 1.15, line: body(fitted ? 1 : 2), plain: true, crease: 42 }),
     ...[-1, 1].map((s) => sheet("putty-shade", [
-      [s * 18, 15], [s * 23, 1], [s * 27, -14], [s * 29, -32],
-      [s * 29.5, -32], [s * 27.5, -14], [s * 23.5, 1], [s * 18.5, 15],
-    ], face, { weight: 0.35, lift: 0.08, group: "panels", only: fitted ? 'mesh' : undefined })),
-    sheet("putty", [[-25, -9], [0, -11], [25, -9], [26, -13], [0, -15], [-26, -13]], face, { weight: 0.3, lift: 0.09, only: fitted ? 'mesh' : undefined }),
+      [s * 18.8, 14.5], [s * 23, 1], [s * 27, -14], [s * 29, -31.6],
+      [s * 29.5, -31.6], [s * 27.5, -14], [s * 23.5, 1], [s * 19.3, 14.5],
+    ], face, { weight: 0.35, lift: 0.08, group: "panels", only: fitted ? "mesh" : undefined })),
+    sheet("putty", [[-25, -9], [0, -11], [25, -9], [26, -13], [0, -15], [-26, -13]], face, { weight: 0.3, lift: 0.09, only: fitted ? "mesh" : undefined }),
     ...[-1, 1].map((s) => pushed(trim, roundRect(11, 4.6, 2.3, fitted ? 2 : 3), 2.45, fitted ? 0 : 0.65,
       facing.top(15 * s, 21.6, 11.8), { weight: 0.5, plain: true, press: { names: [s < 0 ? "menu" : "home"], travel: 0.95 } }, 1)),
   ];
@@ -48,9 +47,9 @@ function grips(fitted: boolean): Piece[] {
 
 function direction(fitted: boolean): Piece[] {
   const pivot = facing.top(-47, 21.6, -1);
-  const head: Point[] = filleted([[-5.2, 5.4, 1.9], [-4.2, 1.1, 1.6], [0, -3.5, 2.2], [4.2, 1.1, 1.6], [5.2, 5.4, 1.9], [0, 6.3, 6]], fitted ? 1 : 3);
+  const head: Point[] = filleted([[-5.3, 5.5, 2.1], [-4.8, 0.4, 1.7], [0, -5.25, 2.2], [4.8, 0.4, 1.7], [5.3, 5.5, 2.1], [0, 6.1, 6]], fitted ? 1 : 3);
   const tiles = [0, 90, 180, 270].map((angle) => {
-    const at = place(0, 0, 0, 0, 0, angle).multiply(place(0, 7.3, 0));
+    const at = place(0, 0, 0, 0, 0, angle).multiply(place(0, 7.0, 0));
     const key = pushed(trim, head, 3.4, fitted ? 0 : 0.65, place(), {}, 1);
     return { key, at };
   });
@@ -65,7 +64,7 @@ function direction(fitted: boolean): Piece[] {
 
 function action(fitted: boolean): Piece[] {
   const buttons = [
-    ["x", "button-jade", -11.2, 0], ["y", "button-yellow", 0, -11.2],
+    ["x", "button-green", -11.2, 0], ["y", "button-yellow", 0, -11.2],
     ["a", "button-red", 0, 11.2], ["b", "button-blue", 11.2, 0],
   ] as const;
   return [

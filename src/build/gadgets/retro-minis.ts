@@ -90,7 +90,7 @@ function stripes(): Piece[] {
     sheet("pill-dusk", roundRect(50, 5.6, 2.8, 5), band(-64, -38.55), { weight: 0.4, lift: 0.12 }),
     ...colours.map((mat, i) => sheet(mat, roundRect(45 - Math.abs(2 - i), 0.74, 0, 1), band(-64, -40.35 + i * 0.9), { weight: 0, tint: true, lift: 0.19 })),
     sheet("pill-dusk", roundRect(13.2, 5.6, 2.8, 5), band(74, -38.55), { weight: 0.4, lift: 0.12 }),
-    turned("led-ruby", [[0, 36.3], [1.45, 36.3], [1.35, 37], [0.9, 37.45], [0, 37.65]], place(77.5, 0, -38.55), { weight: 0.28, plain: true }, 16, 10),
+    turned("led-ruby", [[0, 36.3], [1.45, 36.3], [1.35, 37], [0.9, 37.45], [0, 37.65]], place(77.5, 0, -38.55), { weight: 0.28, plain: true, tint: true, colour: "#d3201c", line: sheet("led-ruby", circle(1.95, 10), place()).mesh.rotateX(-Math.PI / 2).translate(0, 37.6, 0) }, 16, 10),
   ];
 }
 
@@ -132,22 +132,26 @@ export function theC64Mini(_lay?: Lay, state?: DeviceState): Gadget {
 // THEA500 Mini. The ComputerBase case measures 210 by 145 mm. The other
 // dimensions are estimates from the side and back, with the kit's USB-A
 // sockets as a second scale. The 1987 layout supplies the key groupings.
-const slope500 = place(0, 28.1, -8.4, -76.2);
+const slope500 = place(0, 28.2, -8.4, -76.2);
 const cream = "plastic-stone";
 
 function wedge(compact: boolean): Piece[] {
   const lower = (steps: number) => sweptSide(filleted([
     [-72.5, 13], [-72.5, 8.5, 0.55], [-69, 2.3, 2.3], [69, 2.3, 1], [72, 5.5, 1],
-    [5, 21.5], [1, 13],
+    [2.5, 22.2], [-1.5, 13],
   ], steps), 204, 1.4, steps);
   const upper = (steps: number) => sweptSide(filleted([
-    [-72.5, 13.3], [-72.5, 18.4, 0.9], [-70, 18.6], [-58, 29.5, 0.8],
-    [-7, 31.9, 1], [5, 24.8, 0.65], [72.5, 8.23, 2],
-    [72.5, 5.6, 1], [5, 21.6], [1, 13.3],
+    [-72.5, 13.3], [-72.5, 18.4, 0.9], [-9.3, 18.4],
+    [-7, 31.9, 1], [2.5, 25.5, 0.65], [72.5, 8.23, 2],
+    [72.5, 5.6, 1], [2.5, 22.3], [-1.5, 13.3],
   ], steps), 210, 1.2, steps);
+  const hood = (steps: number) => sweptSide(filleted([
+    [-70, 18.2], [-58, 29.5, 0.8], [-7.4, 31.9, 0.65], [-7.4, 18.2],
+  ], steps), 204.5, 0.8, steps);
   return [
-    solid(cream, lower(compact ? 2 : 3), place(), { weight: 0.9, plain: true, line: lower(2) }),
-    solid(cream, upper(compact ? 2 : 4), place(), { weight: 1.3, plain: compact, crease: 35, line: upper(2) }),
+    solid(cream, hood(compact ? 1 : 3), place(), { weight: 0.85, plain: true, tint: true, crease: 32, line: hood(1) }),
+    solid(cream, lower(compact ? 2 : 3), place(), { weight: 0.9, plain: true, tint: true, line: lower(2) }),
+    solid(cream, upper(compact ? 2 : 4), place(), { weight: 1.3, plain: true, tint: true, crease: 35, line: upper(2) }),
     ...[-92, 92].flatMap((x) => [-62, 62].map((z) =>
       turned("key-chalk", [[0, 0], [4.9, 0], [5.5, 0.8], [5.5, 2.5], [0, 2.5]], place(x, 0, z), fine, 10))),
     ...[-62, -31, 0, 31, 62].flatMap((x) => [-53, -31, -9].map((z) =>
@@ -186,8 +190,8 @@ function keys500(compact: boolean): Piece[] {
   const at = slope500.clone().multiply(place(0, 0, 0.19));
   return [
     ...wells.map((outline) => sheet(shade, outline, at, { weight: 0, lift: 0.05, only: "mesh" })),
-    ...moulded(layout, cap("key-chalk"), 8.5, 4.1, at, compact).map((row) => ({ ...row, plain: true })),
-    ...["led-ruby", "led-green"].map((mat, i) => sheet(mat as Material, roundRect(7.1, 1.25, 0, 1),
+    ...moulded(layout, cap("key-chalk"), 8.5, 4.35, at, compact).map((row) => ({ ...row, plain: true })),
+    ...(["led-ruby", "led-green"] as const).map((mat, i) => sheet(mat, roundRect(7.1, 1.25, 0, 1),
       at.clone().multiply(place(92, -15.6 - i * 3.9, 0)), { weight: 0.35, lift: 0.12, tint: true })),
   ];
 }
@@ -196,15 +200,16 @@ function connections(compact: boolean): Piece[] {
   const back = (x: number, y: number) => facing.back(x, y, -73.2);
   const side = (z: number, y: number) => facing.right(105, y, z);
   return [
-    pushed(cream, plate(-62, -7.7, 62, 4.5, [4, 4, 0.6, 0.6], 2), 0.8, 0.25, facing.back(0, 13, -72.5), { weight: 0.55, plain: true }, 1),
+    pushed(cream, plate(-62, -7.7, 62, 4.5, [4, 4, 0.6, 0.6], 2), 0.8, 0.25, facing.back(0, 13, -72.5), { weight: 0.55, plain: true, tint: true }, 1),
     ...A500_PORTS.flatMap((x) => usbSocket(back(x, 13), "key-chalk")),
     ...hdmiSocket(back(14, 11.8)), ...socketC(back(35.5, 10.6)),
-    ...button("power", 0.7, cream, 4.25, 1.25, back(53.5, 13), { dome: 0.35, edge: 0.45, seg: compact ? 8 : 14 }).map((piece) => ({ ...piece, plain: true })),
+    ...button("power", 0.7, cream, 4.25, 1.25, back(53.5, 13), { dome: 0.35, edge: 0.45, seg: compact ? 8 : 14 }).map((piece) => ({ ...piece, plain: true, tint: true })),
     // The moulded disk mouth and eject nub have no moving mechanism.
-    sheet("hole", roundRect(42.5, 2.65, 0, 1), side(-32, 20.9), { lift: 0.15, weight: 0.5 }),
-    sheet(shade, roundRect(13, 3.8, 0.6, 2), side(-32, 18.6), { lift: 0.17, weight: 0.35 }),
+    sheet("hole", roundRect(42.5, 2.65, 0, 1), facing.right(102.25, 20.9, -32), { lift: 0.15, weight: 0.5 }),
+    sheet("putty", roundRect(15.2, 8.5, 0.5, 1), facing.right(102.25, 26.6, -32), { ...fine, lift: 0.09 }),
+    sheet(shade, roundRect(13, 2.6, 0.6, 2), side(-32, 17.1), { lift: 0.17, weight: 0.35 }),
     sheet("hole", roundRect(8.5, 3.6, 0.8, 1), side(-50, 14.2), { lift: 0.12, weight: 0.35 }),
-    pushed(cream, roundRect(7.3, 2.4, 0.4, 2), 1.7, 0.3, side(-50, 14.2), { weight: 0.55, plain: true }, 1),
+    pushed(cream, roundRect(7.3, 2.4, 0.4, 2), 1.7, 0.3, side(-50, 14.2), { weight: 0.55, plain: true, tint: true }, 1),
   ];
 }
 

@@ -124,7 +124,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "thec64-mini-joystick": miniJoystick,
   "thea500-mini": theA500Mini,
   "thea500-mini-mouse": miniMouse,
-  "thea500-mini-gamepad": miniGamepad,
   "playstation-controller": playstationController,
   dualshock,
   dualsense,
@@ -169,6 +168,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  "thea500-mini-gamepad": miniGamepad,
   vectrex,
   "vectrex-controller": vectrexController,
   ...SWITCH_PRO_DRAFTS,
