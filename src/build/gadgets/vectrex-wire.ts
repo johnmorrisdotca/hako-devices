@@ -1,15 +1,15 @@
 import { CatmullRomCurve3, type Matrix4, Vector3 } from "three";
-import { VECTREX_PLACES, VECTREX_WIRES } from "../../vectrex-moving.ts";
+import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, VECTREX_WIRES } from "../../vectrex-moving.ts";
+import { turnedOpen } from "../doors.ts";
 import type { Vec3 } from "../kit.ts";
 import { type Lay, seated } from "../placing.ts";
-import { cable, type Piece, place, trailing } from "../solid.ts";
+import { cable, type Cable, type Piece, place, trailing } from "../solid.ts";
 import { type Laid, layWire, wireLength } from "../wire.ts";
 import { plug } from "./vectrex-ports.ts";
-import { VECTREX_PLUGS } from "../../vectrex-moving.ts";
 
 const run = VECTREX_WIRES["vectrex-controller"];
 const sleeve: Vec3 = [0, 23, -26];
-const curls = { across: 17.5, pitch: 5.7, ends: 43 };
+const curls = { across: 17.5, pitch: 6.4, ends: 43 };
 const tip = (at: Matrix4) => new Vector3(20, 0, -13).applyMatrix4(at).toArray();
 
 export function lead(lay?: Lay): Piece[] {
@@ -31,14 +31,14 @@ function wound(frame: Matrix4, at: Matrix4): Laid {
   const elbow = end.clone().add(new Vector3(-12, 0, 0));
   const path = (slack: number) => {
     const loop: Vec3[] = [
-      sleeve, [0, 30, -33], [-18, 30, -23], [-53, 30, -22],
-      [-69 - slack, 30, -8], [-67 - slack, 30, 12], [-47, 30, 16 + slack],
-      [10, 30, 16 + slack], [42, 30, 3 + slack], [28, 30, -10], elbow.toArray(), end.toArray(),
+      sleeve, [0, 29, -30], [-18, 27, -22], [-53, 27, -22],
+      [-70 - slack, 27, -8], [-67 - slack, 27, 12], [-47, 27, 16 + slack],
+      [10, 27, 16 + slack], [37, 27, 3 + slack], [27, 29, -12], elbow.toArray(), end.toArray(),
     ];
     return new CatmullRomCurve3(loop.map((p) => new Vector3(...p))).getPoints(48).map((p) => p.toArray());
   };
-  let low = 0;
-  let high = 25;
+  let low = -7;
+  let high = 22;
   for (let i = 0; i < 14; i++) {
     const middle = (low + high) / 2;
     if (wireLength(path(middle)) < run.length) low = middle;
@@ -47,10 +47,14 @@ function wound(frame: Matrix4, at: Matrix4): Laid {
   return { points: path((low + high) / 2), coil: null };
 }
 
-export function storedLead(frame: Matrix4): Piece[] {
-  const at = seated(VECTREX_PLACES.vectrex["controller-1"], VECTREX_PLUGS["vectrex-controller"]);
-  return [
-    { ...cable("rubber", wound(frame, at), run.thick, curls), at: frame },
-    ...trailing(plug(at)),
-  ];
+export const storedPanel = place(...VECTREX_PLACES.vectrex.storage.at, -90);
+const socket = seated(VECTREX_PLACES.vectrex["controller-1"], VECTREX_PLUGS["vectrex-controller"]);
+
+export function storedCable(open: number): Cable {
+  const at = turnedOpen(VECTREX_OPENINGS.vectrex.storage, open).multiply(storedPanel);
+  return { ...cable("rubber", wound(at, socket), run.thick, curls), at };
+}
+
+export function storedLead(open: number): Piece[] {
+  return [storedCable(open), ...trailing(plug(socket))];
 }

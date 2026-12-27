@@ -13,7 +13,7 @@ export const VECTREX_PLACES: Record<string, Record<string, Place>> = {
   vectrex: {
     storage: {
       at: [0, 42.9, 114], into: [0, 0, -1], up: [0, 1, 0],
-      takes: [pad], own: true, carried: true, controls: true, sound: "plug",
+      takes: [pad], own: true, refit: true, carried: true, controls: true, sound: "plug",
     },
     "controller-1": socket(65, 1),
     "controller-2": socket(15, -1),

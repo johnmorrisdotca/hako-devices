@@ -110,6 +110,38 @@ test("a cartridge stands in the slot, and only what is outside the machine is bu
   assert.ok(full.svg().length > empty.svg().length);
 });
 
+test("the Vectrex panel leaves its bay for either port and returns with the same lead", () => {
+  const host = "vectrex";
+  const pad = "vectrex-controller";
+  const original = buildDevice(host);
+  const refitted = buildDevice(host, { with: { storage: pad } });
+  assert.deepEqual(refitted.glb().bytes, original.glb().bytes);
+  for (const style of ["thin", "thick"] as const) assert.equal(refitted.svg(style), original.svg(style));
+  const cable = (built: typeof original, count: number) => {
+    assert.equal(built.model.wires.length, count);
+    for (const wire of built.model.wires)
+      assert.ok(Math.abs(wireLength(wire) - WIRES[pad].length) < WIRES[pad].length * 0.02);
+  };
+  cable(buildDevice(pad), 1);
+  cable(buildDevice(host, { with: { storage: "none" } }), 0);
+  for (const storage of [0, 0.5, 1]) {
+    const folded = buildDevice(host, { open: { storage } });
+    cable(folded, 1);
+    assert.deepEqual(folded.model.wires[0].at(-1)?.map(Math.round), [45, 55, 74]);
+  }
+  for (const port of ["controller-1", "controller-2"]) {
+    const withPad = { storage: pad, [port]: pad };
+    cable(buildDevice(host, { with: withPad }), 1);
+    cable(buildDevice(host, { with: withPad, wire: "none" }), 0);
+  }
+  const full = buildDevice(host, { with: {
+    storage: "none", "controller-1": pad, "controller-2": pad, cartridge: "vectrex-cartridge",
+  }, live: true });
+  cable(full, 2);
+  assert.ok(full.glb().bytes.length < 300 * 1024);
+  for (const style of ["thin", "thick"] as const) assert.ok(full.svg(style).length < 14 * 1024);
+});
+
 test("shown without its wire, a device has no wire and no plug and is otherwise itself", () => {
   for (const key of Object.keys(WIRES)) {
     const [full, clean] = [buildDevice(key), buildDevice(key, { wire: "none" })];
@@ -158,7 +190,14 @@ test("an object in a place takes no part away from the drawing of its host", () 
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
-  const hidden: Readonly<Record<string, readonly string[]>> = { "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES };
+  // The Vectrex panel covers the floor, grille and volume knob when stored.
+  // At either socket the exposed bay replaces the panel's feet and stripe.
+  const hidden: Readonly<Record<string, readonly string[]>> = {
+    "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES,
+    "vectrex storage": ["#263144", "#141c2d", "#161f30"],
+    "vectrex controller-1": ["#151e2f", "#282e39"],
+    "vectrex controller-2": ["#151e2f", "#282e39"],
+  };
   for (const host of HOSTS)
     for (const [name, place] of Object.entries(placesOf(host)))
       for (const object of place.takes)
