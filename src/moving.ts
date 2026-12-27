@@ -14,10 +14,8 @@ export { pressingOf } from "./pressings.ts";
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
 export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite"];
-
 /** Whether a device is held in the hand. */
 export const isHeld = (key: string): boolean => HELD_KEYS.includes(key) || (deviceByKey(key)?.tagIds.some((id) => HELD_KINDS.includes(id)) ?? false);
-
 /** How far down the 3D view's camera may go, in degrees from straight above: nearly right round for what is held, and a little under the table's edge for what stands on it. */
 export const lowestView = (held: boolean): number => (held ? 175 : 108);
 
@@ -101,7 +99,6 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
 
 /** The kinds of sound a moving part makes, one for each kind of part. */
 export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray";
-
 type Triple = readonly [number, number, number];
 
 /** Where two things meet, in the millimetres of the one that says it (from the middle of its foot): the point, the way in, and which way is up. The way in and the way up are at right angles and one long. */
@@ -164,7 +161,6 @@ export function coverTravel(open: number) {
 export interface Plug extends Join {
   wired?: boolean;
 }
-
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
   ...PLAYSTATION_PLACES,

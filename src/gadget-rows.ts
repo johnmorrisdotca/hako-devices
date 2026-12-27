@@ -28,7 +28,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["playstation-controller", "PlayStation controller (SCPH-1010)", "classics", [145, 83, 47], {}],
   ["dualshock", "DualShock (SCPH-1200)", "classics", [152.4, 95.2, 57.2], {}],
   ["dualsense", "DualSense (CFI-ZCT1W)", "classics", [160, 112.5, 55.3], { "usb-c": 1, audio: 1 }],
-  ["dualshock-4", "DualShock 4 (CUH-ZCT1)", "classics", [161, 100, 57], { "usb-micro": 1, audio: 1 }],
+  ["dualshock-4", "DualShock 4 (CUH-ZCT1)", "classics", [161, 106.6, 50.9], { "usb-micro": 1, audio: 1 }],
   ["playstation-4-usb-cable", "PlayStation 4 USB charging cable", "classics", null, {}],
   ["nintendo-gamecube-controller", "GameCube controller", "classics", [139.7, 101.6, 63.5], {}],
   ["nintendo-switch-lite", "Nintendo Switch Lite", "classics", [208, 13.9, 91.1], { "usb-c": 1, audio: 1 }],

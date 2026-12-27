@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { DUALSHOCK_WIRES } from "../../dualshock-moving.ts";
 import type { Lay } from "../placing.ts";
-import { bar, cable, facing, inset, type Gadget, type Piece, place, type Point, pushed, roundRect, sheet, solid } from "../solid.ts";
+import { bar, cable, facing, inset, type Gadget, type Piece, place, type Point, roundRect, sheet, solid } from "../solid.ts";
 import { layWire } from "../wire.ts";
 import { detail } from "./playstation-controls.ts";
 import { plugA, tub } from "./usb-parts.ts";

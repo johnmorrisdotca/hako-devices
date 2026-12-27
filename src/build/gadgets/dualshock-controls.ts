@@ -1,9 +1,10 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { roundButton } from "../buttons.ts";
 import { filleted } from "../forms.ts";
 import type { Vec3 } from "../kit.ts";
-import { atDepth, circle, facing, inset, type Piece, place, type Point, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
-import { button, facingOut } from "./controllers.ts";
+import { circle, facing, inset, type Piece, place, type Point, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
+import { facingOut } from "./controllers.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { type Side, sides } from "./dualshock-shell.ts";
 import { seam } from "./parts.ts";
@@ -33,32 +34,40 @@ export function faceKeys(x: number, y: number, z: number, fourth: boolean): Piec
 }
 
 export function centre(y: number, z: number, radius: number): Piece[] {
-  return button("home", 0.85, key, radius, 1.7, top(0, y, z), { edge: 0.65, dome: 0.42, seg: 20 })
-    .map((piece) => ({ ...piece, plain: true }));
+  const at = top(0, y, z);
+  return [
+    sheet("hole", circle(radius + 0.38, 22), at, detail),
+    solid(key, mergeGeometries([
+      roundButton(radius, 1.7, { edge: 0.65, dome: 0.42, seg: 20 }),
+      sheet(key, circle(radius, 20), place(0, 0, 0, 180), { lift: 0 }).mesh.toNonIndexed().rotateX(Math.PI),
+    ]), at, { weight: 0.55, plain: true, press: { names: ["home"], travel: 0.85 } }),
+  ];
 }
 
 /** A separate socket and stick. The cap leads the moving pieces so the
  * four directions use its radius. Travel and centre click are estimates. */
 export function sticks(x: number, y: number, z: number, fourth: boolean): Piece[] {
   const radius = fourth ? 9.4 : 11.6;
-  const high = fourth ? 4.8 : 5.4;
-  const stem = fourth ? 8.2 : 7.4;
+  const high = fourth ? 4.4 : 5.4;
+  const stem = fourth ? 6.7 : 7.4;
   return sides.flatMap((side): Piece[] => {
     const name = side === -1 ? "l" : "r";
-    const press: Press = { names: [name + "-up", name + "-down", name + "-left", name + "-right", name + "3"], travel: 2.7, click: 0.95 };
+    const press: Press = { names: [`${name}-up`, `${name}-down`, `${name}-left`, `${name}-right`, `${name}3`], travel: 2.7, click: 0.95 };
     const cup = top(side * x, y, z);
-    const cap = top(side * x, y + stem, z);
     const lip = fourth ? 11.7 : 13.3;
+    const crown = fourth ? turned("rubber", [
+      [5.1, 0], [8.3, 0.2], [9.2, 0.9], [9.5, 2.1], [9.4, 3.3], [8.8, 4.1],
+      [7.8, high], [6.8, 4.2], [6.2, 3.6], [4.5, 3.2], [0.01, 3.04],
+    ], place(), {}, 24).mesh.rotateX(Math.PI / 2) : roundButton(radius, high, { dome: 1.7, edge: 2.5, seg: 24 });
+    const boot = turned("rubber", [[lip - 0.75, -1.5], [lip - 1.5, 0.2], [lip - 2.7, 1.3], [6.8, 2.1], [4.9, 2.6], [4.9, stem + 0.2]],
+      place(), {}, 20).mesh.rotateX(Math.PI / 2);
+    const line = turned("rubber", [[radius, stem], [radius, stem + high]], place(), {}, 18).mesh.rotateX(Math.PI / 2);
     return [
       sheet("hole", circle(lip, 28), cup, { weight: 0.45 }),
-      solid("rubber", roundButton(radius, high, { dome: fourth ? -1.35 : 1.7, edge: fourth ? 1.5 : 2.5, seg: 24 }), cap, {
-        weight: 0.8, press, plain: true, line: skin([atDepth(circle(radius, 18), 0), atDepth(circle(radius, 18), high)]),
+      solid("rubber", mergeGeometries([boot, crown.translate(0, 0, stem)]), cup, {
+        weight: 0.8, press, plain: true, line,
       }),
-      sheet("rubber", circle(radius, 24), cap.clone().multiply(place(0, 0, 0, 180)), { ...detail, press, lift: 0 }),
-      turned("plastic-black", [[lip - 0.7, -1], [lip - 0.9, 0.2], [lip - 2.1, 1.3], [6.8, 2.1], [4.9, 2.6], [4.9, stem + 0.2]],
-        place(side * x, y, z), { ...detail, press }, 20),
-      ...(fourth ? [turned("matte-black", [[7.7, -0.35], [7.2, 0.04], [6.65, -0.05], [6.15, -0.45]],
-        place(side * x, y + stem + high, z), { ...detail, press }, 24)] : []),
+      turned("rubber", [[4.8, 0], [4.8, stem + 0.5]], place(side * x, y, z), { weight: 0.4, only: "drawing", press, plain: true }, 12, 12),
     ];
   });
 }
@@ -82,14 +91,14 @@ export function shoulders(side: Side, x: number, front: number, pivot: number, f
       ]);
     });
     const press: Press = lower
-      ? { names: [name + "2"], travel: fourth ? 5.4 : 4.2, tips: { at: [0, 0], towards: [0, -1], reach: 16 } }
-      : { names: [name + "1"], travel: 1.25 };
+      ? { names: [`${name}2`], travel: fourth ? 5.4 : 4.2, tips: { at: [0, 0], towards: [0, -1], reach: 16 } }
+      : { names: [`${name}1`], travel: 1.25 };
     const frame = facing.back(side * x, pivot, front).multiply(place(0, 0, 0, lower ? 22 : -12));
-    return facingOut(solid(key, skin(sections, 54), place(), { weight: 0.55, crease: 180, press, plain: true }), frame);
+    return facingOut(solid("plastic-black", skin(sections, 54), place(), { weight: 0.55, crease: 180, press, plain: true }), frame);
   };
   const well = facing.back(side * x, pivot + 4, front);
   return [
-    sheet("hole", roundRect(22.7, 12.8, 4.5, 4), well, { ...detail, lift: 0.13 }),
+    pushed("hole", roundRect(22.7, 12.8, 4.5, 2), 2.1, 0.3, well.multiply(place(0, 0, -2)), detail, 1),
     build(upper, false), build(trigger, true),
   ];
 }

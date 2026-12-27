@@ -37,7 +37,7 @@ const rings: readonly Ring[] = [
 /** Give both skins the same points at the seam. The underside turns further
  * under the grips than it does at the flat bridge. */
 export function shell(pad: Pad) {
-  const edge = outline(pad.plan, 3.2, 9);
+  const edge = outline(pad.plan, 4, 12);
   const inside = within(outlineOf(edge));
   const height = (face: Shell, radius: Shell): Shell => (x, z, d = inside(x, z)) => {
     const rim = pad.rim(x, z);
@@ -72,7 +72,7 @@ export function shell(pad: Pad) {
   }
   // Keep the long rounded edge smooth in the drawing and omit the buried
   // well walls. A coarser skin follows the same height functions.
-  const sketch = worked(outline(pad.plan, 6, 16));
+  const sketch = worked(outline(pad.plan, 5.5, 14));
   const coarse = sketch.flat([[0, 0, 1], [3, 0.25, 1], [9, 0.68, 1]], 10);
   sketch.lift(coarse, top, 1);
   sketch.lift(coarse, under, -1);
@@ -85,7 +85,7 @@ export function shell(pad: Pad) {
   // A narrow dark join runs around the rim. It is broken by each shoulder.
   const strip = (offset: number) => [...edge, edge[0]].map(({ at: [x, z], way: [dx, dz] }): Vec3 =>
     [x - 0.08 * dx, pad.rim(x, z) + offset, z - 0.08 * dz]);
-  pieces.push(solid("hole", surface([strip(-0.22), strip(0.22)]), place(), detail));
+  pieces.push(solid("hole", surface([strip(0.22), strip(-0.22)]), place(), detail));
   return { pieces, top, under };
 }
 
@@ -122,6 +122,6 @@ export function onTable(pieces: Piece[]): Gadget {
 /** A smooth profile along the grip, blending into the shorter middle. */
 export const blend = (middle: readonly Point[], grip: readonly Point[], start: number, span: number): Shell =>
   (x, z) => {
-    const level = curveAt(middle, z);
-    return level + (curveAt(grip, z) - level) * fade((Math.abs(x) - start) / span);
+    const level = curveAt(middle, Math.min(z, middle[middle.length - 1][0] - 0.001));
+    return level + (curveAt(grip, Math.min(z, grip[grip.length - 1][0] - 0.001)) - level) * fade((Math.abs(x) - start) / span);
   };

@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added the 2013 DualShock 4 with a pressable touchpad, a blue light bar on the far edge, twelve speaker holes and two sticks that tilt and click. The separate Micro-USB charging cable fits the controller. / 2013年の DualShock 4 に、押し込めるタッチパッド、奥側の青いライトバー、12個のスピーカー穴、傾けたり押し込んだりできる2本のスティックを描きました。別体の Micro-USB 充電ケーブルをコントローラーに接続できます。
+
 - Redrew the 2002 Power Mac G4 with two mirrored drive doors, four recessed air intakes and a folding side panel. Each optical tray slides out separately. / 2002年の Power Mac G4 を描き直しました。鏡面仕上げのドライブカバーが2枚あり、前面の下部に4つの吸気口があります。側面のパネルは手前に倒せます。光学ドライブのトレイはそれぞれ引き出せます。
 
 - Redrew the Quicksilver Power Mac G4 with curved drive covers, a recessed speaker and a hinged side panel. The upper cover folds down as the optical tray slides out. / Quicksilver の Power Mac G4 を描き直しました。丸みのあるドライブカバー、奥まったスピーカー、開閉式の側面パネルを描きました。光学ドライブのトレイを引き出すと、上のカバーが手前に倒れます。
