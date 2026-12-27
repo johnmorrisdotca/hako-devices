@@ -13,7 +13,7 @@ export const XBOX_PLUGS: Record<string, Plug> = {
 export const XBOX_PLACES: Record<string, Record<string, Place>> = {
   "xbox-360-original": {
     drive: { ...drive, takes: ["xbox-360-hard-drive"], own: true, carried: true, sound: "plug" },
-    disc: { at: [-59, 54, 54], into: [0, -1, 0], up: [0, 0, 1],
+    disc: { at: [-50, 54, 54], into: [0, -1, 0], up: [0, 0, 1],
       takes: ["dvd", "compact-disc", "cd-r"], under: "tray", carried: true, sound: "disc" },
   },
   "xbox-360-controller": {
@@ -27,9 +27,11 @@ export const XBOX_OPENINGS: Record<string, Record<string, Opening>> = {
     // All angles and distances are estimated from the launch hardware.
     drive: { hinge: { at: [-136.6, 42, -124], axis: [0, -1, 0] }, angle: 16, angleFrom: null,
       slide: [-42, 0, 30], release: "release", sound: "plug" },
-    tray: { hinge: { at: [-59, 55, 124], axis: [1, 0, 0] }, angle: 0, angleFrom: null,
+    tray: { hinge: { at: [-50, 55, 124], axis: [1, 0, 0] }, angle: 0, angleFrom: null,
       slide: [0, 0, 141], sound: "tray" },
     usb: { hinge: { at: [120, 42, 124], axis: [0, 1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
+    "memory-1": { hinge: { at: [-70, 28.9, 123], axis: [1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" },
+    "memory-2": { hinge: { at: [-24, 28.9, 123], axis: [1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" },
   },
   "xbox-360-controller": {
     // Press the catch at the shoulder end, lift that end, then pull

@@ -19,7 +19,7 @@ export function vents(): Piece[] {
       for (let i = -2; i <= 2; i++) {
         const a = x + i * 3.8;
         const at = up ? facing.top(a, y(a), -2) : facing.bottom(a, y(a), -2);
-        const row = grid(1, 36, 0, 5.1, { keep: (_, z) => up || Math.abs(z) < 70 || i < 0 });
+        const row = grid(1, 25, 0, 7.5, { keep: (_, z) => up || Math.abs(z) < 70 || i < 0 });
         sides.push(...holes("console-grey", 1.35, row, at));
       }
     }
@@ -27,21 +27,22 @@ export function vents(): Piece[] {
   const rear = facing.back(27, 42, -129);
   const exhaust = [-40, 40].map(x => sheet("console-silver", circle(32, 24, x), rear, { ...mesh, lift: 0.025 }));
   const end = facing.right(right, 42, -3);
-  const grille = roundRect(226, 73, 6, 3);
-  const blank = facing.left(left, 42, 92);
+  const grille = roundRect(239, 74, 11, 4);
+  const blank = facing.left(left, 42, 86.6);
   return [
     ...sides, ...exhaust,
-    ...[-1, 1].flatMap(side => holes("hole", 2.05, grid(25, 5, 6, 4.8, { stagger: true }),
+    ...[-1, 1].flatMap(side => holes("hole", 2.05, grid(20, 4, 7.5, 6, { stagger: true }),
       rear.clone().multiply(place(0, side * 15, 0.06)))),
-    sheet("pad-ash", grille, end, { weight: 0.5, lift: 0.09 }),
-    dots("hole", 2.4, grid(8, 3, 24, 20, { stagger: true }), end, { only: "drawing" }),
-    ...holes("hole", 1.65, grid(36, 11, 6, 6, { stagger: true, keep: (x, y) => Math.abs(x) < 85 || Math.abs(y) < 21 }),
+    sheet("pad-ash", grille, end, { weight: 0.5, lift: 0.09, tint: true, colour: "#596373" }),
+    dots("hole", 2.6, grid(19, 6, 11.8, 11.5, { stagger: true }), facing.right(right + 0.4, 42, -3), { only: "drawing" }),
+    ...holes("hole", 1.9, grid(29, 9, 7.8, 7.6, { stagger: true, keep: (x, y) => Math.abs(x) < 85 || Math.abs(y) < 21 }),
       end.clone().multiply(place(0, 0, 0.1))),
     ...[-1, 1].flatMap(i => [-1, 1].map(j =>
       bar("pad-dove", 17, 7, 1.4, 0, facing.right(right - 0.7, 42 + 26 * i, -3 + 93 * j), mesh, 1))),
-    sheet("pad-ash", roundRect(42, 73, 5, 3), blank, { ...mesh, lift: 0.09 }),
-    ...holes("hole", 1.5, grid(7, 11, 5.5, 6, { stagger: true }), blank.clone().multiply(place(0, 0, 0.1))),
-    ...holes("hole", 1.4, grid(9, 10, 5.7, 6, { stagger: true, keep: (x, y) => Math.abs(x) > 15 || Math.abs(y) > 20 }),
-      facing.left(left - 0.19, 42, 31)),
+    sheet("pad-ash", roundRect(36.8, 74, 8, 4), blank, { ...mesh, lift: 0.09 }),
+    ...holes("hole", 1.5, grid(6, 11, 5.3, 6, { stagger: true, keep: (x, y) => Math.abs(x) < 12 || Math.abs(y) < 25 }), blank.clone().multiply(place(0, 0, 0.1))),
+    ...holes("hole", 1.4, grid(14, 11, 5.7, 6, { stagger: true, keep: (x, y) =>
+      (Math.abs(x - 12) > 16 || Math.abs(y + 18) > 9) && (x < 14 || Math.abs(y) > 17) }),
+      facing.left(left - 0.39, 42, 27)),
   ];
 }

@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Rounded the Xbox 360 controller’s direction pad and extended the grey trim around the grips. Both sticks now pivot at the base. Press the AA holder’s catch before lifting it out. / Xbox 360 コントローラーの十字ボタンに丸みをつけ、グリップの先まで灰色の縁を延ばしました。左右のスティックは根元から傾きます。単3電池ホルダーは留め具を押してから取り外せます。
+
+- Rounded the original Xbox 360’s faceplate and added two inward-opening memory covers. The hard drive clicks into a recessed socket, and the disc’s print moves with its tray. / 初代 Xbox 360 の前面パネルに丸みをつけ、内側に開くメモリースロットのふたを2枚追加しました。ハードディスクは奥まった端子に差し込めます。ディスクの文字はトレイと一緒に動きます。
+
 - Added the original white Xbox 360 with a removable 20 GB hard drive, an inward-opening USB flap and a sliding disc tray. A DVD, CD or CD-R moves with the tray. / 初代の白い Xbox 360 を追加しました。20 GB のハードディスクは取り外せます。USB 端子のふたは内側に開き、DVD、CD、CD-R を載せたトレイは手前に引き出せます。
 
 - Added the white Xbox 360 wireless controller and its AA battery holder. The sticks tilt and click, the triggers move and the holder tips out to expose the contacts. / 白い Xbox 360 ワイヤレス コントローラーと単3電池ホルダーを追加しました。スティックは傾けたり押し込んだりでき、トリガーも動きます。ホルダーを傾けて外すと端子が見えます。

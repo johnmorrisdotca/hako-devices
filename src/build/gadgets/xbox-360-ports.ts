@@ -1,9 +1,10 @@
+import { type DeviceState, openOf } from "../../moving.ts";
 import { bar, circle, dots, facing, type Gadget, grid, type Piece, place, type Point, pushed, roundRect, sheet, solid } from "../solid.ts";
 import { button } from "./controllers.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { arch } from "./label-art-floppies.ts";
 import { netSocket, usbSocket } from "./parts.ts";
-import { front, mesh, usbX, white } from "./xbox-360-case.ts";
+import { ejectX, front, memorySlots, memoryY, mesh, trayX, trayY, usbX, white } from "./xbox-360-case.ts";
 
 const face = (x: number, y: number, z = 0) => facing.front(x, y, front + z);
 const back = (x: number, y: number, z = 0) => facing.back(x, y, -129 - z);
@@ -19,26 +20,30 @@ function power(): Piece[] {
   ];
 }
 
-export function frontPanel(): Piece[] {
-
-  const slots = [-70, -24].flatMap(x => {
-    const at = face(x, 24.5);
-    return [
-      sheet("grey-shade", roundRect(40, 9.5, 4.6, 4), at, { weight: 0.5 }),
-      sheet(white, roundRect(38.8, 8.3, 4, 4), at, { weight: 0.35, lift: 0.2 }),
-    ];
-  });
+export function frontPanel(state?: DeviceState): Piece[] {
+  const slots = memorySlots.flatMap((x, i) => [
+    sheet("grey-shade", roundRect(40.5, 10.3, 5, 4), face(x, memoryY), {
+      ...mesh, holes: [roundRect(38.4, 8.6, 4.2, 4)], lift: 0.02,
+    }),
+    sheet("hole", roundRect(40, 9.8, 4.8, 4), face(x, memoryY, -18.8), mesh),
+    bar("plug-grey", 33, 4.6, 1.2, 0, face(x, memoryY, -18.5), mesh),
+    ...openOf(state, `memory-${i + 1}`) ? [sheet("hole", roundRect(40, 9.8, 4.8, 4), face(x, memoryY, -0.3), { only: "drawing", weight: 0.35 })] : [],
+  ]);
   return [
-    sheet("hole", roundRect(151, 17.6, 7.5, 4), face(-59, 54.5, -17.5), { ...mesh, lift: 0.08 }),
-    ...[-131, 13].map(x => bar("plug-grey", 2.5, 9, 148, 0, place(x, 48.5, 35), mesh)),
+    sheet("hole", roundRect(151, 15.8, 7.5, 4), face(trayX, trayY, -17.5), { ...mesh, lift: 0.08 }),
+    sheet("hole", roundRect(152, 16, 7.6, 4), face(-49, trayY, -0.3), { only: "drawing", weight: 0.45 }),
+    ...[-122, 22].map(x => bar("plug-grey", 2.5, 9, 148, 0, place(x, 48.5, 35), mesh)),
     sheet("hole", roundRect(23, 10, 4.9, 4), face(-105, 24.5), { weight: 0.55 }),
     ...slots,
     ...button("sync", 0.9, white, 4.25, 1.5, face(6, 24.5), { edge: 0.5, seg: 12 }),
     ...power(),
     // The left end of the silver strip is the separate eject switch.
-    pushed("stick-steel", plate(-7.2, -6.2, 7.2, 6.2, [1.2, 1.2, 6, 6], 4), 4, 0.6, face(-125.5, 54),
+    solid("unit-shade", layer(circle(11, 18), -1.5, 0.15, [circle(8.1, 18)]), face(ejectX, trayY), { weight: 0.45, plain: true }),
+    sheet("hole", circle(8, 20), face(ejectX, trayY, -1.3), mesh),
+    pushed("stick-steel", plate(-7.2, -6.2, 7.2, 6.2, [1.2, 1.2, 6, 6], 4), 4, 0.6, face(ejectX, trayY),
       { press: { names: ["eject"], travel: 1.3 }, weight: 0.65, plain: true }, 1),
     sheet("hole", roundRect(17.5, 55, 8.4, 4), face(usbX, 42, -16.9), { ...mesh, lift: 0.09 }),
+    ...openOf(state, "usb") ? [sheet("hole", roundRect(18, 56, 8.6, 4), face(usbX, 42, -0.3), { only: "drawing", weight: 0.4 })] : [],
     ...[30.5, 53.5].flatMap(y => usbSocket(face(usbX, y, -16.6).multiply(place(0, 0, 0, 0, 0, 90)))),
     ...[30.5, 53.5].map(y => sheet("unit-shade", circle(1.2, 10), face(110, y), mesh)),
   ];
@@ -46,7 +51,16 @@ export function frontPanel(): Piece[] {
 
 export function usbFlap(): Gadget {
   return { pieces: [
-    pushed(white, roundRect(16, 54.6, 7.9, 4), 1.6, 0.45, face(usbX, 42, -1.5), { weight: 0.6, plain: true }, 1),
+    pushed(white, roundRect(16, 54.6, 7.9, 3), 1.6, 0.45, face(usbX, 42, -1.5), mesh, 1),
+    sheet(white, roundRect(16, 54.6, 7.9, 4), face(usbX, 42, 0.6), { only: "drawing", weight: 0.55 }),
+  ] };
+}
+
+export function memoryFlap(x: number): Gadget {
+  const cover = roundRect(38.6, 8.8, 4.3, 4);
+  return { pieces: [
+    solid(white, layer(roundRect(38.6, 8.8, 4.3, 3), -1.4, 0), face(x, memoryY), mesh),
+    sheet(white, cover, face(x, memoryY, 0.6), { only: "drawing", weight: 0.45 }),
   ] };
 }
 

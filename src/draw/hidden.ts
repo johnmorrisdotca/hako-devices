@@ -13,6 +13,16 @@ export interface Placed {
   clear: boolean;
 }
 
+/** A panel can carry the caller's print inside a case, like a disc on a sliding tray. */
+export function hiddenPrint(d: Drawing, model: Box, id: string): Flat[][] {
+  const node = model.nodes.get(`print-${id}`);
+  if (!node?.extras?.on) return [];
+  const face = (node.parts.get("print") ?? []).map(shape => ({ shape, at: node.at, clear: false }));
+  const rider = model.nodes.get(node.extras.on as string);
+  const panel = new Set([...rider?.parts.values() ?? []].flat());
+  return hiddenBy(d, face, shapesOf(model).filter(({ shape }) => !panel.has(shape)));
+}
+
 /** Every shape of a mesh, but for the caller's clear print. */
 export const shapesOf = (model: Box): Placed[] => [...model.nodes].flatMap(([, node]) => [...node.parts].flatMap(([mat, shapes]) => (mat === "print" ? [] : shapes.map((shape) => ({ shape, at: node.at, clear: ((MATERIALS[mat] as { alpha?: number }).alpha ?? 1) < 0.7 })))));
 
