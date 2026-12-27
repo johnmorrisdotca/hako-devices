@@ -28,7 +28,8 @@ function sidePort(index: number): Place {
   return {
     at: [100.2, 12.8, C64_PORTS[index]], into: [-1, 0, 0], up: [0, -1, 0],
     takes: accessories, controls: true, sound: "plug",
-    rest: { at: [185 + 165 * index, 145], turn: 0, coil: index ? [320, -105] : [260, 10] },
+    // Keep the first stick's ball clear of a drive in the other port in the drawing.
+    rest: { at: [215 + 135 * index, 145], turn: 0, coil: index ? [320, -105] : [260, 10] },
   };
 }
 

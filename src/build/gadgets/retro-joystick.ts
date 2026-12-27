@@ -69,16 +69,27 @@ function lever(fitted: boolean): Piece[] {
   const z = 6;
   const pivot = facing.top(0, 47, z);
   const press = { ...arms(11), tilt: 0.16 };
-  const ball: Point[] = Array.from({ length: 13 }, (_, i) => {
-    const a = (i - 6) * Math.PI / 12;
+  // Draw the shaft and ball as two convex solids. Their common pivot keeps
+  // the ball on the shaft when it leans, without outlining hidden faces.
+  const ball = (steps: number): Point[] => Array.from({ length: steps + 1 }, (_, i) => {
+    const a = (i / steps - 0.5) * Math.PI;
     return [17.6 * Math.cos(a), 106.4 + 17.6 * Math.sin(a)];
   });
-  const stem = turned("lid-red", [[0, 46], [4.9, 46], [5.1, 59], [7.9, 90.8], ...ball.slice(2).filter((_, i) => !fitted || i % 2 === 0)], place(0, 0, z), { weight: 0.8, press, plain: true }, fitted ? 10 : 22, fitted ? 10 : 16);
+  const at = place(0, 0, z);
+  const control = { weight: 0.7, press, plain: true };
+  // Only the part above the collar shows in the drawing. The long stem
+  // continues down to the pivot inside the boot in the mesh.
+  const shaft = turned("lid-red", [[5.5, 63.5], [7.9, 91.2]], at, control, 14, 14);
+  const knob = turned("lid-red", ball(12), at, control, 22, 20);
+  const boot = turned(trim, [[23, 48], [22, 62]], at, { weight: 0.55, plain: true }, 16, 16);
   return [
-    turned(trim, fitted ? [[24, 48], [22, 51], [22, 62], [8.5, 62], [8.5, 49]] : [[0, 48], [24, 48], [24, 49], [22.7, 50], [21.8, 51], [21.8, 61], [21, 62], [8.5, 62], [8.5, 49], [0, 49]], place(0, 0, z), { weight: 0.55, plain: true }, fitted ? 9 : 20, fitted ? 9 : 14),
-    turned(red, fitted ? [[8.2, 62], [11.7, 62], [11.7, 63.1], [8.2, 63.1]] : [[8.2, 62], [11.7, 62], [11.7, 63.1], [11, 64], [8.2, 64], [8.2, 62]], place(0, 0, z), { weight: 0.45, plain: true, only: fitted ? "mesh" : undefined }, fitted ? 8 : 14, 10),
+    turned(trim, fitted ? [[24, 48], [22, 51], [22, 62], [8.5, 62], [8.5, 49]] : [[0, 48], [24, 48], [24, 49], [22.7, 50], [21.8, 51], [21.8, 61], [21, 62], [8.5, 62], [8.5, 49], [0, 49]], at, { weight: 0.55, plain: true, line: boot.line }, fitted ? 9 : 20),
+    turned(red, fitted ? [[8.2, 62], [11.7, 62], [11.7, 63.1], [8.2, 63.1]] : [[8.2, 62], [11.7, 62], [11.7, 63.1], [11, 64], [8.2, 64], [8.2, 62]], place(0, 0, z), {
+      weight: 0.35, plain: true, tint: true, line: sheet(red, circle(11.7, 16), place()).mesh.rotateX(-Math.PI / 2).translate(0, 64, 0),
+    }, fitted ? 8 : 14),
     sheet("hole", circle(8.45, 20), facing.top(0, 49, z), fine),
-    facingOut(stem, pivot),
+    facingOut(turned("lid-red", [[4.9, 46], [5.1, 59], [7.9, 91.2]], at, { ...control, line: shaft.line }, fitted ? 10 : 22), pivot),
+    facingOut(fitted ? turned("lid-red", ball(6), at, { ...control, line: knob.line }, 10) : knob, pivot),
   ];
 }
 

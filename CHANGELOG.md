@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Both drawings of the THEC64 Mini joystick now show a smooth ball, a tapered shaft and the red collar, even with the stick tilted and plugged in. / THEC64 Mini のジョイスティックを接続して傾けたときも、2種類の線画に丸い握り、先に向かって太くなる軸、根元の赤いリングを描きました。
+
 - Corrected the THEC64 Mini’s Micro-B socket so its chamfers face up and its tongue sits low. Darkened the beige case and narrowed the five stripes. / THEC64 Mini の Micro-B 端子は上側の角を斜めにし、内部の板を下に寄せました。本体のベージュを少し濃くし、5本の色の帯を細くしました。
 
 - Added the 2022 THEA500 Mini with moulded keys, a rear power button, three USB sockets and its two-button optical mouse. The supplied gamepad is a draft pending a view of its underside. / 2022年の THEA500 Mini に、固定されたキー、背面の電源ボタン、3つの USB 端子、2ボタンの光学式マウスを描きました。付属のゲームパッドは底面の写真を待つ下書きです。
