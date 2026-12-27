@@ -220,6 +220,34 @@ test("the GameCube controller has its keys, its triggers and both sticks by name
   assert.equal(pressingOf("dreamcast")?.sound, "pad-button");
 });
 
+test("DualShock 4 sticks turn about their bases and click straight down", () => {
+  const build = (pressed: string[]) => fileOf(buildDevice("dualshock-4", { live: true, pressed }).glb().bytes);
+  const rest = build([]);
+  const tilted = build(["l-right", "r-up"]);
+  const clicked = build(["l3", "r3"]);
+  for (const name of ["l-right", "r-up"]) {
+    const index = rest.keys.findIndex((key) => key.names.includes(name));
+    const key = rest.keys[index];
+    assert.ok(key.lean);
+    const { at, arms } = key.lean;
+    const arm = arms[key.names.indexOf(name)];
+    const before = rest.corners[index];
+    const after = tilted.corners[index];
+    const dot = (a: number[], b: number[]) => a.reduce((sum, value, i) => sum + value * b[i], 0);
+    const height = (point: number[]) => dot(point.map((value, i) => value - at[i]), key.dir);
+    const shift = (i: number) => dot(after[i].map((value, j) => value - before[i][j]), arm);
+    const cap = before.flatMap((p, i) => height(p) > 11 ? [shift(i)] : []);
+    const stem = before.flatMap((p, i) => height(p) > 5 && height(p) < 7 ? [shift(i)] : []);
+    assert.ok(cap.length && cap.every((distance) => distance > 2));
+    assert.ok(stem.length && stem.every((distance) => distance > 0.5 && distance < 2));
+    for (const [i, point] of before.entries()) {
+      const radius = (p: number[]) => Math.hypot(...p.map((value, j) => value - at[j]));
+      assert.ok(Math.abs(radius(point) - radius(after[i])) < 0.02);
+      assert.ok(Math.abs(height(point) - height(clicked.corners[index][i]) - 0.95) < 0.02);
+    }
+  }
+});
+
 test("the Switch sticks can tilt and click independently, also on a reattached controller", () => {
   const host = "nintendo-switch";
   const attached = { "controller-1": "nintendo-switch-joy-con-left", "controller-2": "nintendo-switch-joy-con-right" };

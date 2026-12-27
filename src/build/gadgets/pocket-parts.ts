@@ -49,12 +49,20 @@ export const body = (mat: Material, outline: readonly Point[], z0: number, z1: n
 /** A body of one side view, [across, towards the viewer], standing from y0 to y1. */
 export const upright = (mat: Material, plan: readonly Point[], y0: number, y1: number, how: Eased = {}, more: SolidOptions = {}): Solid => body(mat, plan.map(([x, z]): Point => [x, -z]).reverse(), y0, y1, how, place(0, 0, 0, -90, 0, 0), more);
 
-/** A small screw with a cross in its head, on a face. */
-export const crossScrew = (at: THREE.Matrix4, r = 1.3): Piece[] => [
-  sheet("hole", circle(r, 14), at, { lift: 0.03, weight: 0, only: "mesh" }),
-  sheet("hub-metal", circle(r * 0.8, 14), at, { lift: 0.05, weight: 0, only: "mesh" }),
-  ...[0, 90].map((turn) => sheet("hole", [[-r * 0.5, -0.13], [r * 0.5, -0.13], [r * 0.5, 0.13], [-r * 0.5, 0.13]], at.clone().multiply(place(0, 0, 0, 0, 0, turn)), { lift: 0.07, weight: 0, only: "mesh" })),
-];
+/** A small screw with a cross in its head, on a face. The head and slot
+ * can be sized separately from the recess. */
+export function crossScrew(at: THREE.Matrix4, r = 1.3, head?: { radius: number; mat: Material; rise: number; span: number; width: number }): Piece[] {
+  const face = head ? at.clone().multiply(place(0, 0, head.rise)) : at;
+  const half = (head?.span ?? r) / 2;
+  const w = (head?.width ?? 0.26) / 2;
+  const slot: Point[] = [[-half, -w], [half, -w], [half, w], [-half, w]];
+  const detail = { weight: 0, only: "mesh" } as const;
+  return [
+    sheet("hole", circle(r, head ? 16 : 14), at, { ...detail, lift: head ? 0.06 : 0.03 }),
+    sheet(head?.mat ?? "hub-metal", circle(head?.radius ?? r * 0.8, 14), face, { ...detail, lift: head ? 0.06 : 0.05 }),
+    ...[0, 90].map((turn) => sheet("hole", slot, face.clone().multiply(place(0, 0, 0, 0, 0, turn)), { ...detail, lift: head ? 0.06 : 0.07 })),
+  ];
+}
 
 /** The frame of a place on the right side, `z` its depth behind the face, and on the left side. */
 export const onRight = (x: number, y: number, z: number) => facing.right(x, y, z);

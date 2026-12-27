@@ -53,7 +53,7 @@ export interface Solid {
 export interface Going {
   dir: Vec3;
   pivot?: { at: Vec3; axis: Vec3; angle: number };
-  lean?: { at: Vec3; arms: readonly Vec3[]; reach: number; bends?: true; click?: number };
+  lean?: { at: Vec3; arms: readonly Vec3[]; reach: number; bends?: true; click?: number; tilt?: number };
 }
 
 /** What goes down when it is pressed: its name and its travel in millimetres, back along its own +Z. Solids of one name move together. A direction pad has the names of its four arms and tilts towards one. */
@@ -62,13 +62,15 @@ export interface Press {
   travel: number;
   /** A stick's fifth name presses its centre straight down by this many millimetres. */
   click?: number;
+  /** A stick turns this many radians about its local origin towards the selected arm. */
+  tilt?: number;
   /** A rocker turns this many degrees about its local Y axis through the origin. */
   rock?: number;
   /** A shell that bends down from a line and does not go straight down: a point of that line and the way out from it, on its own face, and how far out the whole travel is reached. What is not out past the line stays. */
   tips?: { at: Point; towards: Point; reach: number };
 }
 
-/** A field of small round holes or studs on a face: rows of points in the face's own plane, facing +Z before `at`. */
+/** Rows of round holes or studs in the face's own plane, facing +Z before `at`. */
 export interface Dots {
   is: "dots";
   mat: Material;
@@ -285,13 +287,10 @@ function outward(g: THREE.BufferGeometry): THREE.BufferGeometry {
   }
   return g;
 }
-
 /** A plan seen from above ([across, away from the viewer]) lifted to a height. */
 export const atHeight = (points: readonly Point[], y: number): Vec3[] => points.map(([x, z]) => [x, y, -z] as Vec3);
-
 /** An outline [x, y] facing the viewer at a depth. */
 export const atDepth = (points: readonly Point[], z: number): Vec3[] => points.map(([x, y]) => [x, y, z] as Vec3);
-
 /** A side outline ([z, y]) at a place across the machine. */
 export const across = (points: readonly Point[], x: number): Vec3[] => points.map(([z, y]) => [x, y, z] as Vec3);
 
@@ -375,13 +374,10 @@ export function turned(mat: Material, profile: readonly Point[], at: THREE.Matri
   const body = (count: number) => skin(profile.map(([r, y]) => circle(Math.max(r, 0.001), count).map(([x, z]) => [x, y, z] as Vec3)), 32);
   return solid(mat, body(seg), at, { weight: 1.6, line: body(drawn), ...more });
 }
-
 /** A round ring lying flat, `r` to the middle of its wire. */
 export const torusRing = (r: number, thick: number, seg = 32): THREE.BufferGeometry => torus(r, thick, seg, 8).rotateX(Math.PI / 2);
-
 /** A round pin or button facing +Z from 0 to `height`, its rim eased by `edge`. */
 export const stud = (mat: Material, r: number, height: number, edge: number, at: THREE.Matrix4 = place(), more: SolidOptions = {}, seg = 28): Solid => pushed(mat, circle(r, seg), height, edge, at, { weight: 0.7, ...more }, 2);
-
 /** An upright rod about its middle. */
 export const rod = (mat: Material, r: number, length: number, at: THREE.Matrix4 = place(), more: SolidOptions = {}, seg = 12): Solid => solid(mat, cyl(r, length, seg), at, { line: cyl(r, length, 10), ...more });
 
@@ -402,6 +398,11 @@ export function downBy(going: Going, by: number, index: number): THREE.Matrix4 {
   if (going.lean?.click && index === going.lean.arms.length) by = going.lean.click;
   if (!going.lean?.arms[index]) return new THREE.Matrix4().makeTranslation(-n.x * by, -n.y * by, -n.z * by);
   const a = new THREE.Vector3(...going.lean.arms[index]);
+  if (going.lean.tilt) {
+    const turn = new THREE.Matrix4().makeRotationAxis(n.cross(a).normalize(), going.lean.tilt);
+    const pivot = new THREE.Vector3(...going.lean.at);
+    return turn.setPosition(pivot.clone().sub(pivot.applyMatrix4(turn)));
+  }
   const k = by / going.lean.reach;
   const c = a.dot(new THREE.Vector3(...going.lean.at));
   // every point goes down by its share of the way out along the arm
@@ -420,7 +421,7 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
       const box = new THREE.Box3().setFromBufferAttribute((pad.line ?? pad.mesh).getAttribute("position") as THREE.BufferAttribute);
       const going: Going = { dir: frame(0, 0, 1, 0) };
       if (names.length > 1) going.lean = { at: frame(0, 0, 0, 1), arms: ARMS.map(([x, y]) => frame(x, y, 0, 0)), reach: Math.max(box.max.x, box.max.y) };
-      if (going.lean && piece.press.click) going.lean.click = piece.press.click;
+      if (going.lean && piece.press.click) going.lean = { ...going.lean, click: piece.press.click, tilt: piece.press.tilt };
       else if (tips) going.lean = { at: frame(tips.at[0], tips.at[1], 0, 1), arms: [frame(tips.towards[0], tips.towards[1], 0, 0)], reach: tips.reach, bends: true };
       const down = names.filter((name) => pressed.includes(name));
       if (rock) {
@@ -460,7 +461,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
     tris: (mesh.index ?? mesh.getAttribute("position")).count / 3,
     dir: short(rest?.going.dir ?? [0, 0, 1]),
     ...(rest?.going.pivot ? { pivot: { at: short(rest.going.pivot.at), axis: short(rest.going.pivot.axis), angle: rest.going.pivot.angle } } : {}),
-    ...(rest?.going.lean ? { lean: { at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short), reach: rest.going.lean.reach, ...(rest.going.lean.bends ? { bends: true } : {}), ...(rest.going.lean.click ? { click: rest.going.lean.click } : {}) } } : {}),
+    ...(rest?.going.lean ? { lean: { ...rest.going.lean, at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short) } } : {}),
     ...(rest?.down.length ? { down: rest.down } : {}),
   }));
   const press = keys.length ? m.node("press", [0, 0, 0], { extras: { press: written } }) : "body";

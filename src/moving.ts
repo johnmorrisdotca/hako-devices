@@ -1,6 +1,7 @@
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
 import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS, APPLE_WIRES } from "./apple-moving.ts";
 import { deviceByKey } from "./catalogue.ts";
+import { DUALSHOCK_PLACES, DUALSHOCK_PLUGS, DUALSHOCK_WIRES } from "./dualshock-moving.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import { NINTENDO_OPENINGS, NINTENDO_PLACES, NINTENDO_PLUGS } from "./nintendo-movement.ts";
@@ -13,10 +14,8 @@ export { pressingOf } from "./pressings.ts";
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
 export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite"];
-
 /** Whether a device is held in the hand. */
 export const isHeld = (key: string): boolean => HELD_KEYS.includes(key) || (deviceByKey(key)?.tagIds.some((id) => HELD_KINDS.includes(id)) ?? false);
-
 /** How far down the 3D view's camera may go, in degrees from straight above: nearly right round for what is held, and a little under the table's edge for what stands on it. */
 export const lowestView = (held: boolean): number => (held ? 175 : 108);
 
@@ -31,6 +30,7 @@ export interface WireFacts {
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES,
+  ...DUALSHOCK_WIRES,
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
   // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
@@ -99,7 +99,6 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
 
 /** The kinds of sound a moving part makes, one for each kind of part. */
 export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray";
-
 type Triple = readonly [number, number, number];
 
 /** Where two things meet, in the millimetres of the one that says it (from the middle of its foot): the point, the way in, and which way is up. The way in and the way up are at right angles and one long. */
@@ -162,10 +161,10 @@ export function coverTravel(open: number) {
 export interface Plug extends Join {
   wired?: boolean;
 }
-
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
   ...PLAYSTATION_PLACES,
+  ...DUALSHOCK_PLACES,
   ...POWER_MAC_PLACES,
   ...APPLE_PLACES,
   ...POCKET_PLACES,
@@ -392,6 +391,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 const PLUGS: Readonly<Record<string, Plug>> = {
   ...NINTENDO_PLUGS,
   ...PLAYSTATION_PLUGS,
+  ...DUALSHOCK_PLUGS,
   ...POWER_MAC_PLUGS,
   ...APPLE_PLUGS,
   ...POCKET_PLUGS,

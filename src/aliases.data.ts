@@ -419,6 +419,8 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "playstation-portal": ["ps-portal","sony-playstation-portal"],
   "playstation-5-pro": ["sony-playstation-5-pro","ps5-pro"],
   "dualsense": ["cfi-zct1w","dual-sense","ps5-controller","ps5-dualsense","playstation-5-controller"],
+  "dualshock-4": ["cuh-zct1","ps4-controller","ps4-dualshock-4","dualshock4"],
+  "dualshock-3": ["cechzc2","cechzc2j","cechzc2u","ps3-dualshock-3","ps3-controller","dualshock3"],
   "playstation-vita-pch-1000": ["ps-vita","psvita","pch-1000","sony-playstation-vita-pch-1000"],
   "playstation-tv-vita-tv": ["vita-tv","sony-playstation-tv-vita-tv"],
   "playstation-vita-pch-2000": ["ps-vita-slim","vita-slim","pch-2000","sony-playstation-vita-pch-2000"],

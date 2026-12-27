@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2668 machines. 1001 distinct shapes still to build. 1340 entries are already built: the 544 devices in this package, plus the real models those meshes cover. 1663 entries have a sourced size; the other 1005 are `null` on purpose.**
+**2672 machines. 1001 distinct shapes still to build. 1344 entries are already built: the 548 devices in this package, plus the real models those meshes cover. 1665 entries have a sourced size; the other 1007 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,9 +30,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **346** | **147** | **173** |
+| **2** | **Game consoles** | **350** | **147** | **175** |
 |  | Nintendo | 139 | 47 | 54 |
-|  | Sony | 41 | 19 | 37 |
+|  | Sony | 45 | 19 | 39 |
 |  | Generic | 36 | 0 | 36 |
 |  | Sega | 30 | 17 | 14 |
 |  | Atari | 18 | 8 | 6 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2668** | **1001** | **1663** |
+|  | **Total** | **2672** | **1001** | **1665** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (346 machines, 147 shapes to build)
+### Phase 2: Game consoles (350 machines, 147 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -1023,13 +1023,13 @@ PlayStation (SCPH-1000) (1994) *built*, PlayStation controller (SCPH-1010) (1994
 
 PlayStation 2 (fat) (2000) *built*, PSX (DESR) (2003), PlayStation 2 Slim (2004).
 
-**Sony PlayStation 3** (3 machines, 2 shapes)
+**Sony PlayStation 3** (5 machines, 2 shapes)
 
-PlayStation 3 (original) (2006) *built*, PlayStation 3 Slim (2009), PlayStation 3 Super Slim (2012).
+PlayStation 3 (original) (2006) *built*, PlayStation 3 USB charging cable (2006) *built*, DualShock 3 (CECHZC2) (2007) *built*, PlayStation 3 Slim (2009), PlayStation 3 Super Slim (2012).
 
-**Sony PlayStation 4** (3 machines, 2 shapes)
+**Sony PlayStation 4** (5 machines, 2 shapes)
 
-PlayStation 4 (original) (2013) *built*, PlayStation 4 Pro (2016), PlayStation 4 Slim (2016).
+DualShock 4 (CUH-ZCT1) (2013) *built*, PlayStation 4 (original) (2013) *built*, PlayStation 4 USB charging cable (2013) *built*, PlayStation 4 Pro (2016), PlayStation 4 Slim (2016).
 
 **Sony PlayStation 5** (8 machines, 5 shapes)
 

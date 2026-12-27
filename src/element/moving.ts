@@ -45,7 +45,7 @@ interface Written {
   tris: number;
   dir: [number, number, number];
   pivot?: { at: [number, number, number]; axis: [number, number, number]; angle: number };
-  lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true; click?: number };
+  lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true; click?: number; tilt?: number };
   down?: string[];
 }
 
@@ -73,8 +73,15 @@ function keysOf(node: Object3D): Key[] {
     const pivot = part.pivot && { axis: new Vector3(...part.pivot.axis), angle: part.pivot.angle };
     const shifts = pivot ? [] : part.names.map((_, j) => {
       const shift = new Float32Array(ids.length * 3);
+      const tilt = part.lean?.tilt;
+      const axis = tilt && arms[j] ? new Vector3().crossVectors(dir, arms[j]).normalize() : undefined;
       ids.forEach((id, k) => {
         p.fromBufferAttribute(at, id).multiplyScalar(mm);
+        if (axis && tilt) {
+          const from = p.sub(about).clone();
+          p.applyAxisAngle(axis, tilt).sub(from).divideScalar(mm).toArray(shift, k * 3);
+          return;
+        }
         const out = part.lean && arms[j] ? arms[j].dot(p.sub(about)) / part.lean.reach : 1;
         // a shell that bends stays where it is on the near side of its line
         const share = part.lean?.bends ? Math.max(0, out) : out;
