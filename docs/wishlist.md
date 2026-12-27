@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2656 machines. 1001 distinct shapes still to build. 1328 entries are already built: the 531 devices in this package, plus the real models those meshes cover. 1660 entries have a sourced size; the other 996 are `null` on purpose.**
+**2665 machines. 1001 distinct shapes still to build. 1337 entries are already built: the 541 devices in this package, plus the real models those meshes cover. 1662 entries have a sourced size; the other 1003 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -89,8 +89,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **889** | **163** | **738** |
-|  | Power Mac | 92 | 0 | 90 |
+| **4** | **Apple** | **898** | **163** | **740** |
+|  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 13 | 64 |
 |  | iMac | 68 | 0 | 66 |
@@ -107,17 +107,18 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Workgroup Server | 21 | 0 | 16 |
 |  | iBook | 20 | 5 | 2 |
 |  | Compact Mac | 16 | 0 | 12 |
+|  | AirPods | 14 | 0 | 11 |
 |  | Mouse | 14 | 11 | 4 |
 |  | AirPort | 13 | 5 | 4 |
 |  | MacBook | 13 | 4 | 13 |
 |  | LC | 12 | 0 | 12 |
 |  | Mac Pro | 12 | 0 | 12 |
-|  | AirPods | 12 | 0 | 11 |
 |  | Quadra | 11 | 0 | 11 |
 |  | Xserve | 11 | 2 | 0 |
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
 |  | Apple TV | 7 | 3 | 6 |
+|  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 2 | 1 |
 |  | Camera | 5 | 3 | 0 |
 |  | eMac | 4 | 0 | 4 |
@@ -129,7 +130,6 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Portable | 2 | 0 | 1 |
 |  | AirTag | 2 | 1 | 2 |
 |  | Remote | 2 | 2 | 0 |
-|  | Vision Pro | 1 | 0 | 0 |
 |  | Scanner | 1 | 1 | 0 |
 | **5** | **Microsoft** | **73** | **39** | **46** |
 |  | Surface Laptop | 17 | 9 | 5 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2656** | **1001** | **1660** |
+|  | **Total** | **2665** | **1001** | **1662** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1185,11 +1185,11 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (889 machines, 163 shapes to build)
+### Phase 4: Apple (898 machines, 163 shapes to build)
 
-**AirPods** (12 machines, 0 shapes)
+**AirPods** (14 machines, 0 shapes)
 
-AirPods (1st generation) (2016) *built*, AirPods (2nd generation) (2019) *built*, AirPods Pro (1st generation) (2019) *built*, AirPods Max (2020) *built*, AirPods (3rd generation) (2021) *built*, AirPods Pro (2nd generation) (2022) *built*, AirPods Pro (2nd generation, USB-C) (2023) *built*, AirPods 4 (2024) *built*, AirPods Max (USB-C) (2024) *built*, AirPods Pro 3 (2025) *built*, AirPods (5th generation) (2026) *built*, AirPods Max (2nd generation) (2026) *built*.
+AirPods (1st generation) (2016) *built*, AirPods (2nd generation) (2019) *built*, AirPods Pro (1st generation) (2019) *built*, AirPods Max (2020) *built*, AirPods Max Ear Cushion (2020) *built*, AirPods Max Headband (2020) *built*, AirPods (3rd generation) (2021) *built*, AirPods Pro (2nd generation) (2022) *built*, AirPods Pro (2nd generation, USB-C) (2023) *built*, AirPods 4 (2024) *built*, AirPods Max (USB-C) (2024) *built*, AirPods Pro 3 (2025) *built*, AirPods (5th generation) (2026) *built*, AirPods Max (2nd generation) (2026) *built*.
 
 **AirPort** (13 machines, 5 shapes)
 
@@ -1283,9 +1283,9 @@ Macintosh Performa 200 (1992) *built*, Macintosh Performa 400 (1992) *built*, Ma
 
 Macintosh Portable (1989) *built*, Macintosh Portable (backlit screen) (1991) *built*.
 
-**Power Mac** (92 machines, 0 shapes)
+**Power Mac** (94 machines, 0 shapes)
 
-Power Macintosh 6100/60 (1994) *built*, Power Macintosh 6100/60AV (1994) *built*, Power Macintosh 7100/66 (1994) *built*, Power Macintosh 7100/66AV (1994) *built*, Power Macintosh 8100/110 (1994) *built*, Power Macintosh 8100/80 (1994) *built*, Power Macintosh 8100/80AV (1994) *built*, Power Macintosh 5200/75 LC (1995) *built*, Power Macintosh 5300/100 LC (1995) *built*, Power Macintosh 6100/66 (1995) *built*, Power Macintosh 6100/66 DOS Compatible (1995) *built*, Power Macintosh 6100/66AV (1995) *built*, Power Macintosh 6200/75 (1995) *built*, Power Macintosh 7100/80 (1995) *built*, Power Macintosh 7100/80AV (1995) *built*, Power Macintosh 7200/75 (1995) *built*, Power Macintosh 7200/90 (1995) *built*, Power Macintosh 7500/100 (1995) *built*, Power Macintosh 8100/100 (1995) *built*, Power Macintosh 8100/100AV (1995) *built*, Power Macintosh 8115/110 (1995) *built*, Power Macintosh 8500/120 (1995) *built*, Power Macintosh 9500/120 (1995) *built*, Power Macintosh 9500/132 (1995) *built*, Power Macintosh 9515/132 (1995) *built*, Power Macintosh 4400/160 (1996) *built*, Power Macintosh 5260/100 (1996) *built*, Power Macintosh 5260/120 (1996) *built*, Power Macintosh 5400/120 (1996) *built*, Power Macintosh 5400/180 (1996) *built*, Power Macintosh 6300/120 (1996) *built*, Power Macintosh 6300/160 (1996) *built*, Power Macintosh 6400/200 (1996) *built*, Power Macintosh 7200/120 (1996) *built*, Power Macintosh 7200/120 PC Compatible (1996) *built*, Power Macintosh 7215/90 (1996) *built*, Power Macintosh 7600/120 (1996) *built*, Power Macintosh 7600/132 (1996) *built*, Power Macintosh 8200/100 (1996) *built*, Power Macintosh 8200/120 (1996) *built*, Power Macintosh 8500/132 (1996) *built*, Power Macintosh 8500/150 (1996) *built*, Power Macintosh 8500/180 (1996) *built*, Power Macintosh 8515/120 (1996) *built*, Power Macintosh 9500/150 (1996) *built*, Power Macintosh 9500/180MP (1996) *built*, Power Macintosh 9500/200 (1996) *built*, Power Macintosh 4400/200 (1997) *built*, Power Macintosh 4400/200 PC Compatible (1997) *built*, Power Macintosh 5400/200 (1997) *built*, Power Macintosh 5500/225 (1997) *built*, Power Macintosh 5500/250 (1997) *built*, Power Macintosh 6500/225 (1997) *built*, Power Macintosh 6500/250 (1997) *built*, Power Macintosh 6500/275 (1997) *built*, Power Macintosh 6500/300 (1997) *built*, Power Macintosh 7220/200 (1997) *built*, Power Macintosh 7220/200 PC Compatible (1997) *built*, Power Macintosh 7300/166 (1997) *built*, Power Macintosh 7300/180 (1997) *built*, Power Macintosh 7300/180 PC Compatible (1997) *built*, Power Macintosh 7300/200 (1997) *built*, Power Macintosh 7600/200 (1997) *built*, Power Macintosh 8600/200 (1997) *built*, Power Macintosh 8600/250 (1997) *built*, Power Macintosh 8600/300 (1997) *built*, Power Macintosh 9600/200 (1997) *built*, Power Macintosh 9600/200MP (1997) *built*, Power Macintosh 9600/233 (1997) *built*, Power Macintosh 9600/300 (1997) *built*, Power Macintosh 9600/350 (1997) *built*, Power Macintosh G3 Desktop (1997) *built*, Power Macintosh G3 Mini Tower (1997) *built*, Twentieth Anniversary Macintosh (1997) *built*, Power Macintosh G3 All-In-One (1998) *built*, Power Mac G4 (AGP Graphics) (1999) *built*, Power Mac G4 (PCI Graphics) (1999) *built*, Power Macintosh G3 (Blue and White) (1999) *built*, Power Mac G4 (Cube) (2000) *built*, Power Mac G4 (Gigabit Ethernet) (2000) *built*, Power Mac G4 (Digital Audio) (2001) *built*, Power Mac G4 (Quicksilver) (2001) *built*, Power Mac G4 (Mirrored Drive Doors) (2002) *built*, Power Mac G4 (Quicksilver 2002) *built*, Power Mac G4 (FW800) (2003) *built*, Power Mac G4 (Mirrored Drive Doors 2003) *built*, Power Mac G5 (2003) *built*, Power Mac G5 (June 2004) *built*, Power Mac G5 (Late 2004) *built*, Developer Transition Kit (2005) *built*, Power Mac G5 (Early 2005) *built*, Power Mac G5 (Late 2005) *built*.
+Power Macintosh 6100/60 (1994) *built*, Power Macintosh 6100/60AV (1994) *built*, Power Macintosh 7100/66 (1994) *built*, Power Macintosh 7100/66AV (1994) *built*, Power Macintosh 8100/110 (1994) *built*, Power Macintosh 8100/80 (1994) *built*, Power Macintosh 8100/80AV (1994) *built*, Power Macintosh 5200/75 LC (1995) *built*, Power Macintosh 5300/100 LC (1995) *built*, Power Macintosh 6100/66 (1995) *built*, Power Macintosh 6100/66 DOS Compatible (1995) *built*, Power Macintosh 6100/66AV (1995) *built*, Power Macintosh 6200/75 (1995) *built*, Power Macintosh 7100/80 (1995) *built*, Power Macintosh 7100/80AV (1995) *built*, Power Macintosh 7200/75 (1995) *built*, Power Macintosh 7200/90 (1995) *built*, Power Macintosh 7500/100 (1995) *built*, Power Macintosh 8100/100 (1995) *built*, Power Macintosh 8100/100AV (1995) *built*, Power Macintosh 8115/110 (1995) *built*, Power Macintosh 8500/120 (1995) *built*, Power Macintosh 9500/120 (1995) *built*, Power Macintosh 9500/132 (1995) *built*, Power Macintosh 9515/132 (1995) *built*, Power Macintosh 4400/160 (1996) *built*, Power Macintosh 5260/100 (1996) *built*, Power Macintosh 5260/120 (1996) *built*, Power Macintosh 5400/120 (1996) *built*, Power Macintosh 5400/180 (1996) *built*, Power Macintosh 6300/120 (1996) *built*, Power Macintosh 6300/160 (1996) *built*, Power Macintosh 6400/200 (1996) *built*, Power Macintosh 7200/120 (1996) *built*, Power Macintosh 7200/120 PC Compatible (1996) *built*, Power Macintosh 7215/90 (1996) *built*, Power Macintosh 7600/120 (1996) *built*, Power Macintosh 7600/132 (1996) *built*, Power Macintosh 8200/100 (1996) *built*, Power Macintosh 8200/120 (1996) *built*, Power Macintosh 8500/132 (1996) *built*, Power Macintosh 8500/150 (1996) *built*, Power Macintosh 8500/180 (1996) *built*, Power Macintosh 8515/120 (1996) *built*, Power Macintosh 9500/150 (1996) *built*, Power Macintosh 9500/180MP (1996) *built*, Power Macintosh 9500/200 (1996) *built*, Power Macintosh 4400/200 (1997) *built*, Power Macintosh 4400/200 PC Compatible (1997) *built*, Power Macintosh 5400/200 (1997) *built*, Power Macintosh 5500/225 (1997) *built*, Power Macintosh 5500/250 (1997) *built*, Power Macintosh 6500/225 (1997) *built*, Power Macintosh 6500/250 (1997) *built*, Power Macintosh 6500/275 (1997) *built*, Power Macintosh 6500/300 (1997) *built*, Power Macintosh 7220/200 (1997) *built*, Power Macintosh 7220/200 PC Compatible (1997) *built*, Power Macintosh 7300/166 (1997) *built*, Power Macintosh 7300/180 (1997) *built*, Power Macintosh 7300/180 PC Compatible (1997) *built*, Power Macintosh 7300/200 (1997) *built*, Power Macintosh 7600/200 (1997) *built*, Power Macintosh 8600/200 (1997) *built*, Power Macintosh 8600/250 (1997) *built*, Power Macintosh 8600/300 (1997) *built*, Power Macintosh 9600/200 (1997) *built*, Power Macintosh 9600/200MP (1997) *built*, Power Macintosh 9600/233 (1997) *built*, Power Macintosh 9600/300 (1997) *built*, Power Macintosh 9600/350 (1997) *built*, Power Macintosh G3 Desktop (1997) *built*, Power Macintosh G3 Mini Tower (1997) *built*, Twentieth Anniversary Macintosh (1997) *built*, Twentieth Anniversary Macintosh Bass Unit (1997) *built*, Twentieth Anniversary Macintosh Speaker Grille (1997) *built*, Power Macintosh G3 All-In-One (1998) *built*, Power Mac G4 (AGP Graphics) (1999) *built*, Power Mac G4 (PCI Graphics) (1999) *built*, Power Macintosh G3 (Blue and White) (1999) *built*, Power Mac G4 (Cube) (2000) *built*, Power Mac G4 (Gigabit Ethernet) (2000) *built*, Power Mac G4 (Digital Audio) (2001) *built*, Power Mac G4 (Quicksilver) (2001) *built*, Power Mac G4 (Mirrored Drive Doors) (2002) *built*, Power Mac G4 (Quicksilver 2002) *built*, Power Mac G4 (FW800) (2003) *built*, Power Mac G4 (Mirrored Drive Doors 2003) *built*, Power Mac G5 (2003) *built*, Power Mac G5 (June 2004) *built*, Power Mac G5 (Late 2004) *built*, Developer Transition Kit (2005) *built*, Power Mac G5 (Early 2005) *built*, Power Mac G5 (Late 2005) *built*.
 
 **PowerBook** (61 machines, 15 shapes)
 
@@ -1315,9 +1315,9 @@ AirPort Time Capsule 802.11n (1st Generation) (2008), AirPort Time Capsule 802.1
 
 Magic Trackpad (1st generation) (2010), Magic Trackpad (2nd generation) (2015), Magic Trackpad (3rd generation) (2024).
 
-**Vision Pro** (1 machines, 0 shapes)
+**Vision Pro** (6 machines, 0 shapes)
 
-Apple Vision Pro (2024) *built*.
+Apple Vision Pro (2024) *built*, Vision Pro Battery (2024) *built*, Vision Pro Light Seal (21W) (2024) *built*, Vision Pro Light Seal Cushion (W) (2024) *built*, Vision Pro Power Cable (2024) *built*, Vision Pro Solo Knit Band (S) (2024) *built*.
 
 **Workgroup Server** (21 machines, 0 shapes)
 

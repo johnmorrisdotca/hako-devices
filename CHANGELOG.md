@@ -14,6 +14,12 @@ All notable changes to this project are written here. The format follows
 
 - Redrew the blue and white Power Macintosh G3 with four open grips, a ribbed front and a sliding CD tray. The right panel folds down with the logic board and card brackets. / 青と白の Power Macintosh G3 を描き直しました。四隅に穴の開いた取っ手があり、前面には細い溝が並びます。CDトレイは手前に引き出せます。右側のパネルを倒すと、基板と拡張カードの取り付け金具も一緒に動きます。
 
+- Redrew the Twentieth Anniversary Macintosh with removable speaker grilles, a curved stand, front controls and a drop-down CD door. A disc fits the spindle, a floppy slides in from the right, and the bass unit connects by cable. The bass unit needs a deeper recess underneath. / Twentieth Anniversary Macintosh に取り外せるスピーカーグリル、曲線を描くスタンド、前面のボタンと下に開くCDドアを描きました。CDは軸に取り付け、フロッピーディスクは右から差し込みます。低音用スピーカーはケーブルでつなぎます。底面のくぼみはさらに深くする必要があります。
+
+- Redrew AirPods Max with domed cups, removable cushions, sliding stems and a wide mesh headband. The 2020 and 2024 models have their own charging ports. The reattached cushion needs a clearer opening in the drawings. / AirPods Max に丸みのあるイヤーカップ、取り外せるクッション、伸縮する支柱と幅広のメッシュ製ヘッドバンドを描きました。2020年版と2024年版では充電端子が異なります。クッションを取り付け直したときの線画は、内側の輪郭の修正が必要です。
+
+- Redrew the first Vision Pro with curved glass, two lenses, pressable controls and a removable Solo Knit Band, light seal and cushion. The battery and cable fit beside the headset. The loose seal needs a clearer outline. / 初代 Vision Pro に曲面ガラス、2枚のレンズ、押せるボタンと取り外せるバンド、遮光パーツ、クッションを描きました。バッテリーとケーブルは本体の横に置けます。遮光パーツ単体の線画は輪郭の修正が必要です。
+
 - Fixed the Switch Lite so its two card covers open independently. The white triggers now have continuous faces and the shoulder buttons follow the corners when pressed. / Switch Lite の2つのカードのふたを別々に開けられるようにしました。白いトリガーの表面を滑らかにし、肩のボタンは押しても本体の角に沿うようにしました。
 
 - Opened the microSD slot under the original Switch stand. A card slides in with its label facing out. Both bare rails now show five screws and two catches each. / 初代 Switch のスタンドの下に microSD カードの差し込み口を設けました。カードはラベルを外側に向けて差し込みます。コントローラーを外すと、左右のレールにそれぞれ5本のねじと2つの留め具が見えます。

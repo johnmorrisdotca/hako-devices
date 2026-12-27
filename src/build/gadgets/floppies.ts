@@ -2,6 +2,7 @@
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, type Making, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
+import type { Lay } from "../placing.ts";
 import { circle, type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
 import { flatCase, laid, layer, mirrored, onSide, plate, SKIN, slot } from "./flat-shell.ts";
 import type { Laying } from "./label-art.ts";
@@ -14,8 +15,13 @@ const inside = (wide: number, thick: number, x: number, y: number, r: number, ho
   ...windows.map((points, i) => sheet(mat, points, place(-wide / 2, 0, thick / 2), { only: "drawing", weight: 0.7, ...(i === 0 && cut ? { holes: [cut] } : {}) })),
 ];
 
+/** A disk entirely inside a drive keeps its case dimensions without a visible label. */
+function enclosedCase(mat: Material, outline: readonly Point[], width: number, half: number): Gadget {
+  return { pieces: [solid(mat, layer(outline, -half, half), place(-width / 2, 0, 0), { only: "mesh" })] };
+}
+
 /** The hard case of 1982 with its sliding metal shutter, the hub on its back. Sizes from ECMA-125, places from a photograph of both sides. */
-export function threeAndAHalf(state?: DeviceState): Doored {
+export function threeAndAHalf(state?: DeviceState, lay?: Lay): Doored {
   const [W, T] = [90, 3.3];
   const mat: Material = "floppy-blue";
   const h = T / 2;
@@ -25,6 +31,7 @@ export function threeAndAHalf(state?: DeviceState): Doored {
   const [X0, X1, Y0] = [9, 70.8, 62.7];
   const top: Point[] = [[W, 87.6], [84, 94], [X1, 94]];
   const outline: Point[] = [...lowRight, ...top, [X1, 93.6], [X0, 93.6], [X0, 94], ...topLeft, ...lowLeft];
+  if (lay?.enclosed) return enclosedCase(mat, outline, W, h);
   // a skin is open at the shutter above and at the label below
   const skin = (high: number): Point[] => [
     ...lowRight, ...top, [X1, Y0 + 1.2], [X1 - 0.4, Y0 + 0.4], [X1 - 1.2, Y0], [X0 + 1.2, Y0], [X0 + 0.4, Y0 + 0.4], [X0, Y0 + 1.2], [X0, 94], ...topLeft, ...lowLeft,
@@ -151,13 +158,14 @@ export function diskCard(): Gadget {
 }
 
 /** The thick disk of 1994 between its two wings, with a rail on each side. Measured on a photograph taken square on; its back is an estimate. */
-export function zipDisk(state?: DeviceState): Doored {
+export function zipDisk(state?: DeviceState, lay?: Lay): Doored {
   const [W, T] = [97, 5.6];
   const h = T / 2;
   const mat: Material = "zip-slate";
   const outline: Point[] = [
     [16.2, 1.1], [16.2, 0], [80.8, 0], [80.8, 1.1], [95.4, 1.1], [96.5, 1.6], [97, 2.7], [97, 90.4], [96.8, 91.4], [96, 92.1], [81.6, 97.4], [80.8, 97.4], [80.8, 98], [79, 98], [79, 97.6], [18, 97.6], [18, 98], [16.2, 98], [16.2, 97.4], [15.4, 97.4], [1, 92.1], [0.2, 91.4], [0, 90.4], [0, 2.7], [0.5, 1.6], [1.6, 1.1],
   ];
+  if (lay?.enclosed) return enclosedCase(mat, outline, W, h);
   const track = plate(18.3, 85.4, 78.7, 97.2, [1.6, 0, 0, 1.6], 3);
   const paper = plate(18.3, 8.1, 78.7, 59.8, [0, 2.8, 2.8, 0], 4);
   const [mid, up] = [48.5, 48];
@@ -227,10 +235,10 @@ export function threeInch(): Gadget {
 }
 
 export const FLOPPIES: Readonly<Record<string, Making>> = {
-  "floppy-disk-3-5-inch": (_lay, state) => threeAndAHalf(state),
+  "floppy-disk-3-5-inch": (lay, state) => threeAndAHalf(state, lay),
   "floppy-disk-5-25-inch": () => fiveAndAQuarter(),
   "floppy-disk-8-inch": () => eightInch(),
   "famicom-disk-card": () => diskCard(),
-  "zip-disk": (_lay, state) => zipDisk(state),
+  "zip-disk": (lay, state) => zipDisk(state, lay),
   "compact-floppy-3-inch": () => threeInch(),
 };
