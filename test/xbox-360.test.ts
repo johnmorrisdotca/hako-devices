@@ -31,11 +31,16 @@ test("the 360 tray carries the disc and its label through the whole slide", () =
 test("refitted packs travel with the release, and removing them leaves their bays empty", () => {
   for (const [key, part] of [[host, "drive"], ["xbox-360-controller", "battery"]]) {
     const fitted = { [part]: placesOf(key)[part].takes[0] };
-    const open = { [part]: 0.5 };
-    const original = buildDevice(key, { open });
-    const restored = buildDevice(key, { open, with: fitted });
-    assert.deepEqual(restored.glb().bytes, original.glb().bytes);
-    const bare = buildDevice(key, { open, with: { [part]: "none" } });
-    assert.ok(!bare.model.nodes.has(`open-${part}`));
+    for (const fraction of [0, 0.5, 1]) {
+      const open = { [part]: fraction };
+      const original = buildDevice(key, { open, live: true });
+      const restored = buildDevice(key, { open, with: fitted, live: true });
+      assert.deepEqual(restored.glb().bytes, original.glb().bytes);
+      const bare = buildDevice(key, { open, with: { [part]: "none" } });
+      assert.ok(!bare.model.nodes.has(`open-${part}`));
+    }
+    const restored = buildDevice(key, { with: fitted });
+    assert.ok(restored.model.nodes.has(`open-${part}`));
+    assert.deepEqual(restored.size, buildDevice(key).size);
   }
 });

@@ -15,7 +15,7 @@ export function xbox360(_lay?: Lay, state?: DeviceState): Doored {
     pieces: [...casework(), ...driveBay(), ...frontPanel(), ...rearPanel(), ...vents()],
     doors: [doorOf(key, "tray", state, opticalTray(state)), doorOf(key, "usb", state, usbFlap())],
   };
-  const fittedState = state?.with?.drive === "xbox-360-hard-drive" ? { ...state, with: undefined } : state;
+  const fittedState = state?.with?.drive === "xbox-360-hard-drive" ? { ...state, live: true, with: undefined } : state;
   fitted(model, place(left, 0, 0), hardDrive(), "drive", fittedState, key);
   for (const door of model.doors ?? []) if (door.name === "drive") door.pressed = state?.pressed;
   return model;
