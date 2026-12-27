@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added the white Wii Remote with a clear A button, an underside trigger, a removable battery door and a wrist strap. The extension socket is at the foot. / 白い Wii リモコンを追加しました。透明なAボタン、裏側のトリガー、取り外せる電池ぶたとストラップを描きました。下端に拡張端子があります。
+
 - Drew the first Switch Pro Controller with offset sticks, curved shoulders, removable grips and a battery under the rear cover. The grip seams and open cover need further work. / 初代 Switch Pro コントローラーに、左右で位置の異なるスティック、曲線に沿った肩ボタン、取り外せるグリップと背面カバーの下の電池を描きました。グリップの継ぎ目と開いたカバーは修正が必要です。
 
 - Redrew the 2002 Power Mac G4 with two mirrored drive doors, four recessed air intakes and a folding side panel. Each optical tray slides out separately. / 2002年の Power Mac G4 を描き直しました。鏡面仕上げのドライブカバーが2枚あり、前面の下部に4つの吸気口があります。側面のパネルは手前に倒せます。光学ドライブのトレイはそれぞれ引き出せます。

@@ -1,6 +1,10 @@
 // The pads lie face up. Distances in mm and travel estimates from the disassembly views.
 import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 
+const remote = "wii-remote";
+const door = "wii-remote-battery-door";
+const strap = "wii-remote-strap";
+const strapPoint: Plug = { at: [0, 0, 0], into: [0, 0, -1], up: [0, 1, 0] };
 const pro = "nintendo-switch-pro-controller";
 const rear = "switch-pro-rear-cover";
 const pack = "switch-pro-battery";
@@ -10,6 +14,10 @@ const back: Plug = { at: [0, 0, 0], into: [0, 1, 0], up: [0, 0, -1] };
 const rearPart = (key: string, at: Place["at"]): Place => ({ ...back, at, takes: [key], own: true, behind: true, sound: "plug" });
 
 export const PAD_PLACES: Record<string, Record<string, Place>> = {
+  [remote]: {
+    battery: rearPart(door, [0, 0, 0]),
+    strap: { ...strapPoint, at: [5, 6.7, 74], takes: [strap], own: true, sound: "plug" },
+  },
   [pro]: {
     left: rearPart(left, [-56, 0, 18]),
     right: rearPart(right, [56, 0, 18]),
@@ -19,6 +27,8 @@ export const PAD_PLACES: Record<string, Record<string, Place>> = {
 };
 
 export const PAD_PLUGS: Record<string, Plug> = {
+  [door]: back,
+  [strap]: strapPoint,
   [rear]: back,
   [pack]: back,
   [left]: back,
@@ -34,6 +44,9 @@ const sleeve = (side: number): Opening => ({
 });
 
 export const PAD_OPENINGS: Record<string, Record<string, Opening>> = {
+  [remote]: {
+    battery: { hinge: { at: [0, 3, -19], axis: [1, 0, 0] }, angle: 92, angleFrom: null, slide: [0, -11, 15], sound: "lid" },
+  },
   [pro]: {
     left: sleeve(-1),
     right: sleeve(1),
@@ -50,5 +63,7 @@ export const PAD_OPENINGS: Record<string, Record<string, Opening>> = {
 };
 
 export const PAD_PRESSINGS: Record<string, Pressing> = {
+  [remote]: { sound: "pad-button" },
+  [door]: { sound: "click-key" },
   [pro]: { sound: "pad-button" },
 };
