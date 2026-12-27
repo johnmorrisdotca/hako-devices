@@ -13,7 +13,7 @@ import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from ".
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS, WII_U_WIRES } from "./wii-u-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
 import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS, MINI_WIRES } from "./retro-minis-moving.ts";
-export { type Pressing, pressingOf } from "./pressings.ts";
+import { PLAYER_OPENINGS, PLAYER_PLACES, PLAYER_PLUGS, PLAYER_WIRES } from "./sony-players-moving.ts"; export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
@@ -34,7 +34,7 @@ export interface WireFacts {
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES,
   ...DUALSHOCK_WIRES, ...ORIGINAL_WIRES,
-  ...Object.fromEntries(Object.entries({ ...WII_U_WIRES, ...IBOOK_WIRES, ...STEAM_WIRES, ...MINI_WIRES }).filter(([key]) => deviceByKey(key))),
+  ...Object.fromEntries(Object.entries({ ...WII_U_WIRES, ...IBOOK_WIRES, ...STEAM_WIRES, ...MINI_WIRES, ...PLAYER_WIRES }).filter(([key]) => deviceByKey(key))),
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
@@ -174,7 +174,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...PLAYSTATION_PLACES,
   ...DUALSHOCK_PLACES,
   ...POWER_MAC_PLACES, ...XBOX_PLACES, ...ORIGINAL_PLACES, ...APPLE_PLACES, ...IBOOK_PLACES, ...QUICKTAKE_PLACES,
-  ...POCKET_PLACES, ...VECTREX_PLACES,
+  ...POCKET_PLACES, ...VECTREX_PLACES, ...PLAYER_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
@@ -342,7 +342,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS, ...PAD_OPENINGS, ...WII_U_OPENINGS, ...STEAM_OPENINGS,
   ...PLAYSTATION_OPENINGS,
   ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS, ...IBOOK_OPENINGS, ...QUICKTAKE_OPENINGS,
-  ...POCKET_OPENINGS, ...VECTREX_OPENINGS,
+  ...POCKET_OPENINGS, ...VECTREX_OPENINGS, ...PLAYER_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
     battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
@@ -395,7 +395,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
-  ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS,
+  ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS, ...PLAYER_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS,
   ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS, ...IBOOK_PLUGS, ...QUICKTAKE_PLUGS,

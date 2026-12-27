@@ -8,6 +8,7 @@ import { STEAM_PRESSINGS } from "./steam-moving.ts";
 import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
+import { PLAYER_PRESSINGS } from "./sony-players-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
 import { VECTREX_PRESSINGS } from "./vectrex-moving.ts";
@@ -76,6 +77,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "atari-lynx": { sound: "pad-button" },
   "atari-jaguar": { sound: "click-key" },
   "atari-2600-four-switch": { sound: "slide-switch" },
+  ...PLAYER_PRESSINGS,
   "sony-tps-l2": { sound: "click-key" },
   "sony-wm-2": { sound: "click-key" },
   "ipod-nano-1st-generation": { sound: "flat-key" },
