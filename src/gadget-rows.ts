@@ -44,7 +44,6 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["wii-u-coin-cell", "Wii U clock battery", "classics", [20, 20, 3.2], {}],
   ["wii-optical-disc", "Wii disc", "classics", [120, 1.2, 120], {}],
   ["nintendo-switch-lite", "Nintendo Switch Lite", "classics", [208, 13.9, 91.1], { "usb-c": 1, audio: 1 }],
-  ["valve-steam-deck-lcd", "Steam Deck (LCD)", "classics", [298, 117, 49], { "usb-c": 1, audio: 1 }],
   ["steam-deck-ac-adapter", "Steam Deck LCD AC adapter (US)", "classics", null, {}],
   ["dreamcast-controller", "Dreamcast controller", "classics", [140, 146, 80], {}],
   ["xbox-controller-duke", "Xbox Controller (Duke)", "classics", [177.8, 139.7, 68.6], {}],

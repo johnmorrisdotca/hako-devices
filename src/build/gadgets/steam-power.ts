@@ -3,14 +3,14 @@
 import { Vector3 } from "three";
 import { STEAM_WIRES } from "../../steam-moving.ts";
 import type { Lay } from "../placing.ts";
-import { bar, cable, circle, facing, type Gadget, place, roundRect, sheet, trailing } from "../solid.ts";
+import { bar, cable, circle, facing, type Gadget, place, pushed, roundRect, sheet, trailing } from "../solid.ts";
 import { layWire } from "../wire.ts";
 import { fine } from "./steam-controls.ts";
 import { plugC } from "./usb-parts.ts";
 
 export function deckAdapter(lay?: Lay): Gadget {
   const run = STEAM_WIRES["steam-deck-ac-adapter"];
-  const at = lay?.plug ?? place(32, 3.4, 55);
+  const at = lay?.plug ?? place(37, 3.4, 55);
   const point = (z: number) => new Vector3(0, 0, z).applyMatrix4(at).toArray();
   const start = point(-27);
   const end = point(0);
@@ -19,7 +19,7 @@ export function deckAdapter(lay?: Lay): Gadget {
     coil: lay?.coil ?? [-63, -62], length: run.length, thick: run.thick,
   });
   return { pieces: [
-    bar("matte-black", 53.23, 28.54, 53.14, 6.5, place(0, 14.27, 0), { plain: true }, 3),
+    pushed("matte-black", roundRect(53.23, 53.14, 6.5, 6), 28.54, 1.1, facing.top(0, 0, 0), { plain: true }, 2),
     bar("rubber", 10.5, 6, 6, 1.6, place(-31.8, 14.27, 0), { plain: true }, 1),
     ...[-6.35, 6.35].flatMap(z => [
       bar("steel", 15.8, 6.35, 1.5, 0.52, place(34.4, 14.27, z), { plain: true }, 1),

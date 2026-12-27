@@ -8,7 +8,7 @@ export const STEAM_WIRES: Record<string, WireFacts> = {
 export const STEAM_PLACES: Record<string, Record<string, Place>> = {
   "valve-steam-deck-lcd": {
     // The labelled face is towards the screen. The last millimetre of the thumb edge shows.
-    "microsd-card": { at: [80, 23.4, 55.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 14, sound: "cartridge" },
+    "microsd-card": { at: [80, 23.4, 55.65], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 13.85, behind: true, sound: "cartridge" },
     power: { at: [54, 28, -58.5], into: [0, 0, 1], up: [0, 1, 0], takes: ["steam-deck-ac-adapter"], rest: { at: [125, -145], turn: 0, coil: [0, -162] }, tucked: true, sound: "plug" },
   },
 };

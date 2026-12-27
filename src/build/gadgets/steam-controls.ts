@@ -12,7 +12,7 @@ type Frame = ReturnType<typeof place>;
 // Each stick has four directions and a separate axial click.
 export function thumb(at: Frame, side: string, stem: Material, radius: number, height: number): Piece[] {
   const press: Press = {
-    names: ["up", "down", "left", "right"].map(way => side + "-" + way).concat(side + "3"),
+    names: ["up", "down", "left", "right"].map(way => `${side}-${way}`).concat(`${side}3`),
     travel: 2.7, tilt: 0.22, click: 0.85,
   };
   const pivot = at.clone().multiply(place(0, 0, -1.5));

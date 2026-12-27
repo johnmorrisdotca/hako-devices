@@ -104,7 +104,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "game-boy-advance-agb-001": gameBoyAdvance,
   "nintendo-switch": nintendoSwitch,
   "nintendo-switch-lite": switchLite,
-  "valve-steam-deck-lcd": steamDeck,
   "steam-deck-ac-adapter": deckAdapter,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
@@ -164,6 +163,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  "valve-steam-deck-lcd": steamDeck,
   vectrex,
   "vectrex-controller": vectrexController,
   ...SWITCH_PRO_DRAFTS,

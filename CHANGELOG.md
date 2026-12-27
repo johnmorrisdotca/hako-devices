@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Drew the 2022 Steam Deck LCD with two clickable trackpads, tilting sticks, four rear buttons and a microSD slot. The US power adapter connects with its full 1.5 m USB-C lead. / 2022年の Steam Deck LCD に、押し込める2枚のトラックパッド、傾けられるスティック、背面の4つのボタンと microSD カードスロットを描きました。米国向けの電源アダプターは1.5メートルの USB-C ケーブルで接続できます。
+
 - Corrected the original Xbox controllers’ grip seams, arched memory slots and breakaway plugs. Both drawings show the front sockets, side grilles and controls with up to four pads connected. / 初代 Xbox のコントローラーのグリップの継ぎ目、弧を描くメモリースロット、分離式コードの端子を修正しました。コントローラーを4台まで接続した状態でも、2種類の線画に本体前面の端子、側面の通気口と操作ボタンを描きました。
 
 - Added the original Xbox memory unit with a ribbed grip, five contacts and a removable label. Either slot on each controller accepts the unit. / 初代 Xbox のメモリーユニットに、溝のある持ち手、5つの接点と取り外せるラベルを描きました。どちらのコントローラーでも、上下どちらの差し込み口にも取り付けられます。
