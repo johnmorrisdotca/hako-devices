@@ -39,7 +39,7 @@ import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
 import { RECORDS } from "./records.ts";
-import { zxSpectrum } from "./spectrum.ts";
+import { theSpectrum, zxSpectrum } from "./spectrum.ts";
 import { chromecast } from "./streaming.ts";
 import { TAPES } from "./tapes.ts";
 import { USB_ADAPTERS } from "./usb-adapters.ts";
@@ -52,6 +52,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
   "zx-spectrum-16k-48k": zxSpectrum,
+  "the-spectrum-2024": theSpectrum,
   "apple-usb-mouse": roundMouse,
   "amazon-kindle": kindle,
   "nintendo-entertainment-system-nes-001": nes,
