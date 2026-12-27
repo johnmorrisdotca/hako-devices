@@ -67,6 +67,48 @@ function dvi(x: number, y: number): Piece[] {
   ];
 }
 
+// The 2002 supply takes the upper right corner. The card bank and
+// connector shield at left fold down, along with the perforated lower sheet.
+export function mirrorSupply(c: Case): Piece[] {
+  const guard = filleted([[27, 35, 4], [98, 35, 20], [98, 394, 20], [-98, 394, 20], [-98, 362, 4], [27, 362, 4]], 3);
+  return [
+    pushed("console-silver", guard, 6, 0, back(0, 0, -6), { plain: true, weight: 1.2 }),
+    ...mains(61, 255, false),
+    ...[310, 334, 358, 286].map((y) => dots("hole", 7.5, grid(3, 1, 22, 20), back(61, y, 0.4), { seg: 7, only: "mesh" })),
+    dots("hole", 7.5, grid(3, 8, 22, 23), back(61, 149, 0.4), { seg: 7, only: "mesh" }),
+    pushed(c.panel, roundRect(33, 9, 4, 2), 2, 0, back(-43, 374), plain),
+  ];
+}
+
+export function mirrorPorts(c: Case): Piece[] {
+  const cover = filleted([[-98, 36, 20], [26, 36, 3], [26, 361, 3], [-98, 361, 3]], 3);
+  const vent = back(-7, 147, 0.4);
+  return [
+    pushed("console-silver", cover, 6, 0, back(0, 0, -6), { weight: 1.15, plain: true }),
+    sheet("hole", plate(-92, 247, 17, 354, 3, 2), back(0, 0), { weight: 0.65 }),
+    bar("alu", 105, 3, 17, 0, back(-38, 247, 8.5), mesh),
+    bar("steel", 5, 108, 18, 0, back(16, 300, 9), mesh),
+    ...[260, 282, 304, 326, 348].flatMap((y) => screw(back(16, y, 18), 1.6)),
+    ...[341, 322, 303, 284, 265].map((y) => bar("steel", 89, 15, 2, 0, back(-41, y, 1), plain)),
+    ...[341, 322, 303, 284].map((y) => dots("hole", 2.2, grid(14, 2, 5.6, 5.6, { stagger: true }), back(-42, y, 2.2), { seg: 4, only: "mesh" })),
+    ...dvi(-62, 265),
+    sheet("hole", roundRect(33, 8, 1, 1), back(-23, 265, 2), { weight: 0.4 }),
+    dots("steel", 0.6, grid(10, 3, 2.4, 2), back(-23, 265, 2.2), { seg: 4, only: "mesh" }),
+    dots("hole", 7.5, grid(3, 8, 20, 23), vent, { seg: 7, only: "mesh" }),
+    ...netSocket(back(-72, 214, 0.4)),
+    ...[195, 183].flatMap((y) => usbSocket(back(-72, y, 0.5), "plastic-white")),
+    ...firewire(-72, 168, 0.4), ...firewire(-72, 155, 0.4),
+    sheet("hole", roundRect(12, 12, 1, 1), back(-49, 117, 0.5), { weight: 0.45 }),
+    ...[[-72, 117], [-72, 97], [-55, 97]].flatMap(([x, y]) => [
+      sheet("alu", circle(6.4, 12), back(x, y, 0.4), mesh),
+      sheet("hole", circle(4.3, 12), back(x, y, 0.5), { weight: 0.45 }),
+    ]),
+    ...screw(back(-17, 235)), ...screw(back(-17, 69)),
+    stud(c.trim, 10, 0.8, 0, back(0, 54), plain, 12),
+    cardSlot(back(0, 54, 1), 8, 2.6),
+  ];
+}
+
 export function supply(c: Case): Piece[] {
   const fixed = filleted([
     [-98, 36, 21], [98, 36, 21], [98, 394, 22], [-98, 394, 22],

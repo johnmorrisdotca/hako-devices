@@ -1,4 +1,4 @@
-import { DRIVE, G3_BLUE, G4_GRAPHITE, G4_QUICKSILVER, SILVER_DRIVE } from "../../power-mac-moving.ts";
+import { DRIVE, G3_BLUE, G4_GRAPHITE, G4_MDD, G4_QUICKSILVER, SILVER_DRIVE } from "../../power-mac-moving.ts";
 import { type DeviceState, openOf } from "../../moving.ts";
 import { type Doored, doorOf, type Making } from "../doors.ts";
 import type { Lay } from "../placing.ts";
@@ -6,6 +6,7 @@ import { ribbedFront, shutter, silverCover, silverFront, tray } from "./power-ma
 import { type Case, frame, panel } from "./power-mac-frame.ts";
 import { chassis, logicBoard } from "./power-mac-inside.ts";
 import { ports, supply } from "./power-mac-rear.ts";
+import { mirrored } from "./power-mac-mdd.ts";
 
 // The translucent blue and white 1999 tower, with the second bay blank.
 const blue: Case = {
@@ -68,4 +69,5 @@ export const POWER_MAC: Readonly<Record<string, Making>> = {
   [G3_BLUE]: g3,
   [G4_GRAPHITE]: g4,
   [G4_QUICKSILVER]: quicksilver,
+  [G4_MDD]: mirrored,
 };

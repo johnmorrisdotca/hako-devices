@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Redrew the 2002 Power Mac G4 with two mirrored drive doors, four recessed air intakes and a folding side panel. Each optical tray slides out separately. / 2002年の Power Mac G4 を描き直しました。鏡面仕上げのドライブカバーが2枚あり、前面の下部に4つの吸気口があります。側面のパネルは手前に倒せます。光学ドライブのトレイはそれぞれ引き出せます。
+
 - Redrew the Quicksilver Power Mac G4 with curved drive covers, a recessed speaker and a hinged side panel. The upper cover folds down as the optical tray slides out. / Quicksilver の Power Mac G4 を描き直しました。丸みのあるドライブカバー、奥まったスピーカー、開閉式の側面パネルを描きました。光学ドライブのトレイを引き出すと、上のカバーが手前に倒れます。
 
 - Redrew the graphite Power Mac G4 with clear grips, a ribbed DVD tray and a Zip drive. The folding side carries the board and its VGA and DVI card. / グラファイト色の Power Mac G4 を描き直しました。透明な取っ手、細い溝のあるDVDトレイ、Zipドライブを描きました。右側のパネルを倒すと、基板とVGA・DVI端子を備えたカードも一緒に動きます。

@@ -5,7 +5,7 @@ import { layer, plate } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
 
 export interface Case {
-  model: "blue" | "graphite" | "silver";
+  model: "blue" | "graphite" | "silver" | "mirror";
   width: number;
   depth: number;
   height: number;
@@ -51,8 +51,11 @@ function grip(c: Case, end: number, top: boolean): Piece {
 function arch(c: Case, end: number, top: boolean): Piece {
   const w = c.width / 2;
   const span = c.depth / 2;
-  const late = c.model === "silver";
-  const points: Point[] = [
+  const late = c.model === "silver" || c.model === "mirror";
+  const points: Point[] = c.model === "mirror" ? [
+    [0, 8], [3, 2], [8, 0], [37, 0], [43, 4], [44, 16],
+    [39, 21], [7, 21], [2, 17],
+  ] : [
     [0, 7], [1, 2], [5, 0], [36, 0], [41, 2], [44, 6],
     [44, 19], [39, 23], [33, 24], [6, 24], [2, 22], [0, 17],
   ];
@@ -61,8 +64,8 @@ function arch(c: Case, end: number, top: boolean): Piece {
     const angle = t * Math.PI / 2;
     const slope = Math.sin(angle);
     const rise = Math.cos(angle);
-    const drop = top ? 61 * (1 - rise) : 58 * Math.max(0, 1 - rise - 0.14) ** 1.42;
-    const offset = late ? 7 * t ** 4 : 4 * t ** 4;
+    const drop = top ? (c.model === "mirror" ? 49 : 61) * (1 - rise) : 58 * Math.max(0, 1 - rise - 0.14) ** 1.42;
+    const offset = c.model === "mirror" ? 2 * t ** 4 : late ? 7 * t ** 4 : 4 * t ** 4;
     return points.map(([z, inset]) => [
       slope * (w - inset * Math.abs(slope)),
       (top ? c.height : 0) + (top ? -1 : 1) * (drop + inset * rise),
@@ -99,7 +102,10 @@ function endWeb(c: Case, s: number, top: boolean, side: number): Piece[] {
     [Z - 56, 26, 6], [Z - 27, 9, 11], [Z - 12, 9, 9], [Z, 26, 9],
     [Z - 6, 49, 6], [Z - 12, 65, 6], [Z - 34, 52, 5],
   ], 2);
-  const web = c.model === "blue" ? outline : filleted([
+  const web = c.model === "mirror" ? filleted([
+    [Z - 69, 27, 4], [Z - 36, 17, 7], [Z - 16, 21, 8], [Z, 35, 10],
+    [Z - 5, 53, 6], [Z - 17, 75, 9], [Z - 50, 53, 8],
+  ], 2) : c.model === "blue" ? outline : filleted([
     [Z - 56, 27, 3], [Z - 22, 9, 9], [Z - 10, 13, 6], [Z, 28, 6],
     [Z - 7, 49, 8], [Z - 16, 66, 3], [Z - 36, 54, 6],
   ], 2);
@@ -107,7 +113,7 @@ function endWeb(c: Case, s: number, top: boolean, side: number): Piece[] {
   const at = place(side * (c.width / 2 - 16), 0, 0, 0, side * 90);
   const outer = place(side * (c.width / 2 - 1), 0, 0, 0, side * 90);
   return [
-    pushed(c.grip, points, 15, 0, at, { weight: 0.65, plain: true, ...(c.model === "blue" ? {} : { group: "webs" }) }),
+    pushed(c.model === "mirror" ? "frosted" : c.grip, points, 15, 0, at, { weight: 0.65, plain: true, ...(c.model === "blue" ? {} : { group: "webs" }) }),
     ...screw(outer.clone().multiply(place(-side * s * (Z - 26), top ? c.height - 39 : 39, -0.5)), c.model === "blue" ? 2.9 : 4.2),
     seam([[-side * s * (Z - 52), top ? c.height - 29 : 29], [-side * s * (Z - 39), top ? c.height - 48 : 48], [-side * s * (Z - 13), top ? c.height - 64 : 64]], 0.65, outer, { mat: c.rim, ...mesh }),
   ];
@@ -116,13 +122,18 @@ function endWeb(c: Case, s: number, top: boolean, side: number): Piece[] {
 function latch(c: Case): Piece[] {
   const x = c.width / 2;
   const y = c.height - 106;
-  const at = facing.right(x - (c.model === "silver" ? 5 : 8), y, 0);
+  const late = c.model === "silver" || c.model === "mirror";
+  const at = facing.right(x - (late ? 5 : 8), y, 0);
   const tab = plate(-27, -27, 27, 53, [26, 3, 3, 26], 4);
   const opening = circle(14.5, 16);
   return [
-    solid(c.model === "silver" ? "steel" : c.grip, layer(tab, 0, 5, [opening]), at, { weight: 0.8, plain: true }),
-    solid(c.ring, layer(circle(18, 16), 4, c.model === "silver" ? 5 : 8, [opening]), at, { weight: 0.7, plain: true }),
-    sheet(c.model === "silver" ? c.trim : c.panel, circle(14, 18), at, { lift: 3.2, weight: 0.4 }),
+    solid(c.model === "mirror" ? "frosted" : late ? "steel" : c.grip, layer(tab, 0, 5, [opening]), at, { weight: 0.8, plain: true }),
+    solid(c.ring, layer(circle(18, 16), 4, late ? 5 : 8, [opening]), at, { weight: 0.7, plain: true }),
+    sheet(late && c.model !== "mirror" ? c.trim : c.panel, circle(14, 18), at, { lift: 3.2, weight: 0.4 }),
+    ...(c.model === "mirror" ? [
+      bar("alu", 4, 5, 44, 0, place(x - 3, y + 43, 0), mesh),
+      bar("alu", 5, 6, 19, 0, place(x - 3, y + 26, 0), mesh),
+    ] : []),
     ...[-22, 22].map((z) => bar(c.trim, 4, 22, 3, 0, place(x - 4, y + 39, z), mesh, 1)),
   ];
 }

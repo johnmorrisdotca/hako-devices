@@ -35,6 +35,11 @@ export function fascia(c: Case, holes: readonly (readonly [number, number])[]): 
   const front = roundRect(201, h, 30, 4);
   const apertures = holes.map(([y, height]) => roundRect(y === ZIP ? 106 : 156, height, 2, 1).map(([x, t]) => [x, y + t - c.height / 2] as const));
   if (c.model === "silver") apertures.push(circle(21, 24, 0, 130 - c.height / 2) as (readonly [number, number])[]);
+  if (c.model === "mirror") {
+    for (const x of [-51, -17, 17, 51]) {
+      apertures.push(roundRect(24, 42, 11, 4).map(([u, v]) => [u + x, v + 103 - c.height / 2] as const));
+    }
+  }
   return [
     solid(c.rim, layer(front, -11, 0, apertures), facing.front(0, c.height / 2, FRONT - 4), { weight: 1.45, plain: true }),
     ...holes.filter(([y]) => y !== ZIP).flatMap(([y, height]) => [
@@ -47,11 +52,11 @@ export function fascia(c: Case, holes: readonly (readonly [number, number])[]): 
 
 export function tray(c: Case, y: number): Gadget {
   const well = facing.top(0, y, FRONT - 69);
-  const rail = roundRect(148, 149, 6, 3);
-  const outer = circle(61, c.model === "blue" ? 28 : 24);
+  const rail = roundRect(148, 149, 6, c.model === "mirror" ? 1 : 3);
+  const outer = circle(61, c.model === "blue" ? 28 : c.model === "mirror" ? 20 : 24);
   return { pieces: [
     solid("tray", layer(rail, -4, 0, [outer]), well, { weight: 0.9, plain: true }),
-    stud("plastic-char", 61, 3.6, 0, facing.top(0, y - 4, FRONT - 69), c.model === "blue" ? plain : mesh, 24),
+    stud("plastic-char", 61, 3.6, 0, facing.top(0, y - 4, FRONT - 69), c.model === "blue" ? plain : mesh, c.model === "mirror" ? 18 : 24),
     sheet("hole", circle(40, 20), well, { ...mesh, lift: -0.3 }),
     sheet("alu-dark", roundRect(13, 62, 2, 2), well, { ...mesh, lift: -0.2 }),
     sheet("black-glass", circle(4, 14), well, { ...mesh, lift: -0.1 }),

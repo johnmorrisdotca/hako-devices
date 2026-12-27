@@ -1,4 +1,5 @@
-import { bar, circle, facing, type Piece, place, sheet, stud, wire } from "../solid.ts";
+import { LOWER, UPPER } from "../../power-mac-moving.ts";
+import { bar, circle, dots, grid, facing, type Piece, place, roundRect, sheet, stud, wire } from "../solid.ts";
 import { mesh, plain, screw } from "./power-mac-frame.ts";
 
 // The drive cage and supply stay in the case. The board and its card
@@ -49,5 +50,53 @@ export function logicBoard(graphite = false, silver = false): Piece[] {
     ...[0, 1, 2, 3].map((i) => stud("alu", 4, 8, 0, at.clone().multiply(place(24 + 12 * i, 218, 7)), mesh, 8)),
     bar("steel", 15, 178, 31, 0, place(81, 252, -177), mesh, 1),
     bar("plastic-white", 10, 60, 18, 0, place(86, 92, 92), mesh, 1),
+  ];
+}
+
+// In the MDD the two optical units sit below the supply. The blue board
+// carries a much larger fin stack and a small fan at the front of the door.
+export function mirrorChassis(): Piece[] {
+  return [
+    bar("steel", 157, 103, 180, 0, place(-7, 344, 97), mesh),
+    ...[LOWER, UPPER].flatMap((y) => [
+      bar("alu-dark", 158, 35, 6, 0, place(-4, y, 35), mesh),
+      bar("steel", 4, 39, 160, 0, place(84, y, 106), mesh),
+      dots("hole", 1.7, grid(8, 4, 5, 5, { stagger: true }), facing.right(86.3, y, 154), { ...mesh, seg: 4 }),
+      bar("alu-dark", 1, 5, 20, 0, place(86.5, y, 64), mesh),
+      bar("steel", 4, 40, 158, 0, place(-82, y, 107), mesh),
+      bar("steel", 160, 2, 166, 0, place(0, y + 21, 105), mesh),
+      bar("steel", 160, 2, 166, 0, place(0, y - 21, 105), mesh),
+    ]),
+    bar("alu-dark", 112, 147, 33, 0, place(-24, 295, -152), mesh),
+    bar("steel", 98, 137, 3, 0, place(-24, 295, -134), mesh),
+    bar("alu", 24, 140, 102, 0, place(-48, 298, -127), mesh),
+    bar("steel", 2, 137, 98, 0, place(-35, 298, -127), mesh),
+    sheet("silk", roundRect(72, 79, 4, 2), facing.right(-33.9, 317, -127), mesh),
+    ...[-168, -87].map((z) => bar("alu-dark", 27, 148, 5, 0, place(-33, 296, z), mesh)),
+    bar("steel", 150, 4, 338, 0, place(-6, 39, 0), mesh),
+    ...[-138, -10].map((z) => bar("alu-dark", 102, 28, 111, 0, place(-12, 58, z), mesh)),
+    ...[0, 1, 2].map((i) => bar("steel", 5, 98, 112, 0, place(-54 + 40 * i, 92, 111), mesh)),
+    wire("wire-black", [[-32, 149, 98], [-15, 118, 64], [-48, 73, 34], [-42, 50, -93]], 2.5, mesh, 8, 5),
+  ];
+}
+
+export function mirrorBoard(): Piece[] {
+  const fan = facing.left(80, 207, 135);
+  return [
+    bar("steel", 4, 347, 377, 0, place(101, 215, 0), mesh),
+    bar("pcb-blue", 3, 302, 277, 0, place(92, 211, -46), plain),
+    ...[264, 283, 302, 321, 340].map((y) => bar("plastic-char", 8, 8, 130, 0, place(86, y, -110), mesh)),
+    bar("pcb-green", 85, 2, 164, 0, place(47, 265, -98), plain),
+    ...[220, 231, 242, 253].map((y) => bar("plastic-char", 10, 7, 132, 0, place(86, y, -110), mesh)),
+    bar("alu-dark", 82, 116, 115, 0, place(49, 147, -94), plain),
+    ...Array.from({ length: 16 }, (_, i) => bar("alu", 79, 119, 2, 0, place(45, 147, -146 + 7 * i), mesh)),
+    ...[220, 231, 242, 253].map((y) => bar("pcb-green", 31, 2, 119, 0, place(72, y, -111), mesh)),
+    ...[-148, -76].map((z) => bar("steel", 3, 4, 13, 0, place(90, 344, z), mesh)),
+    ...[115, 152, 185, 210, 238, 296, 320].map((y) => bar("chip", 4, 17, 16, 0, place(89, y, 34), mesh)),
+    ...[-21, 17, 55].map((z) => bar("chip", 5, 22, 25, 0, place(88, 154, z), mesh)),
+    bar("plastic-char", 18, 61, 59, 0, place(90, 207, 135), mesh),
+    sheet("steel", circle(25, 20), fan, { ...mesh, holes: [circle(22, 20)] }),
+    sheet("steel", circle(14, 16), fan, mesh),
+    ...[0, 45, 90, 135].map((angle) => bar("steel", 50, 1, 1, 0, fan.clone().multiply(place(0, 0, 0.5, 0, 0, angle)), mesh)),
   ];
 }
