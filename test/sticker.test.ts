@@ -62,6 +62,8 @@ const WHOLE: readonly string[] = ["usb-c-hub", "usb-card-reader", "nintendo-ds-n
 
 test("a label in its console lies in front of its cartridge's face, and nothing of it is under the edge of the slot", () => {
   const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) =>
+    // A carried disc is part of its tray. Its travel is checked in xbox-360.test.ts.
+    place.carried ? [] :
     place.takes.filter(hasSticker).flatMap((key) => {
       const state = { with: { [name]: key }, open: 1 };
       const [{ lay }] = guestsOf(host, state);

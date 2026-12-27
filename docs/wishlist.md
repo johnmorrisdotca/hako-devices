@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2672 machines. 1001 distinct shapes still to build. 1344 entries are already built: the 548 devices in this package, plus the real models those meshes cover. 1665 entries have a sourced size; the other 1007 are `null` on purpose.**
+**2675 machines. 1000 distinct shapes still to build. 1348 entries are already built: the 552 devices in this package, plus the real models those meshes cover. 1667 entries have a sourced size; the other 1008 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,14 +30,14 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **350** | **147** | **175** |
+| **2** | **Game consoles** | **353** | **146** | **177** |
 |  | Nintendo | 139 | 47 | 54 |
 |  | Sony | 45 | 19 | 39 |
 |  | Generic | 36 | 0 | 36 |
 |  | Sega | 30 | 17 | 14 |
 |  | Atari | 18 | 8 | 6 |
 |  | NEC | 14 | 9 | 2 |
-|  | Microsoft | 9 | 6 | 4 |
+|  | Microsoft | 12 | 5 | 6 |
 |  | SNK | 8 | 6 | 5 |
 |  | Magnavox | 5 | 4 | 1 |
 |  | Commodore | 4 | 0 | 3 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2672** | **1001** | **1665** |
+|  | **Total** | **2675** | **1000** | **1667** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (350 machines, 147 shapes to build)
+### Phase 2: Game consoles (353 machines, 146 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -811,9 +811,9 @@ Intellivision (1979) *built*, Intellivision II (1983).
 
 Xbox (2001).
 
-**Microsoft Xbox 360** (3 machines, 3 shapes)
+**Microsoft Xbox 360** (6 machines, 2 shapes)
 
-Xbox 360 (original) (2005), Xbox 360 S (2010), Xbox 360 E (2013).
+Xbox 360 (original) (2005) *built*, Xbox 360 20 GB hard drive (2005) *built*, Xbox 360 AA battery holder (2005) *built*, Xbox 360 Wireless Controller (2005) *built*, Xbox 360 S (2010), Xbox 360 E (2013).
 
 **Microsoft Xbox One** (3 machines, 2 shapes)
 

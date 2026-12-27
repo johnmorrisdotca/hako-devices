@@ -12,6 +12,14 @@ All notable changes to this project are written here. The format follows
 
 - Added the 2013 DualShock 4 with a pressable touchpad, a blue light bar on the far edge, twelve speaker holes and two sticks that tilt and click. The separate Micro-USB charging cable fits the controller. / 2013年の DualShock 4 に、押し込めるタッチパッド、奥側の青いライトバー、12個のスピーカー穴、傾けたり押し込んだりできる2本のスティックを描きました。別体の Micro-USB 充電ケーブルをコントローラーに接続できます。
 
+- Rounded the Xbox 360 controller’s direction pad and extended the grey trim around the grips. Both sticks now pivot at the base. Press the AA holder’s catch before lifting it out. / Xbox 360 コントローラーの十字ボタンに丸みをつけ、グリップの先まで灰色の縁を延ばしました。左右のスティックは根元から傾きます。単3電池ホルダーは留め具を押してから取り外せます。
+
+- Rounded the original Xbox 360’s faceplate and added two inward-opening memory covers. The hard drive clicks into a recessed socket, and the disc’s print moves with its tray. / 初代 Xbox 360 の前面パネルに丸みをつけ、内側に開くメモリースロットのふたを2枚追加しました。ハードディスクは奥まった端子に差し込めます。ディスクの文字はトレイと一緒に動きます。
+
+- Added the original white Xbox 360 with a removable 20 GB hard drive, an inward-opening USB flap and a sliding disc tray. A DVD, CD or CD-R moves with the tray. / 初代の白い Xbox 360 を追加しました。20 GB のハードディスクは取り外せます。USB 端子のふたは内側に開き、DVD、CD、CD-R を載せたトレイは手前に引き出せます。
+
+- Added the white Xbox 360 wireless controller and its AA battery holder. The sticks tilt and click, the triggers move and the holder tips out to expose the contacts. / 白い Xbox 360 ワイヤレス コントローラーと単3電池ホルダーを追加しました。スティックは傾けたり押し込んだりでき、トリガーも動きます。ホルダーを傾けて外すと端子が見えます。
+
 - Redrew the 2002 Power Mac G4 with two mirrored drive doors, four recessed air intakes and a folding side panel. Each optical tray slides out separately. / 2002年の Power Mac G4 を描き直しました。鏡面仕上げのドライブカバーが2枚あり、前面の下部に4つの吸気口があります。側面のパネルは手前に倒せます。光学ドライブのトレイはそれぞれ引き出せます。
 
 - Redrew the Quicksilver Power Mac G4 with curved drive covers, a recessed speaker and a hinged side panel. The upper cover folds down as the optical tray slides out. / Quicksilver の Power Mac G4 を描き直しました。丸みのあるドライブカバー、奥まったスピーカー、開閉式の側面パネルを描きました。光学ドライブのトレイを引き出すと、上のカバーが手前に倒れます。

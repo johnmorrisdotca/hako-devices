@@ -143,8 +143,8 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
       return;
     }
     const combined = !!lid.slide && lid.angle !== 0;
-    const [turn, slide] = openingTravel(lid.now, combined);
-    const [builtTurn, builtSlide] = openingTravel(lid.built, combined);
+    const [turn, slide] = openingTravel(lid.now, combined, lid.release);
+    const [builtTurn, builtSlide] = openingTravel(lid.built, combined, lid.release);
     if (lid.slide) lid.node.position.copy(lid.rest).addScaledVector(lid.slide, slide - builtSlide);
     if (lid.angle) lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (turn - builtTurn));
   };

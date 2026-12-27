@@ -48,29 +48,27 @@ export interface Solid {
   /** In a device built to move, a part that is pressed: where it stands when it is up, where it is now (`at` is where the drawing has it), how it goes down, and which of its names are down as it is built. */
   rest?: { at: THREE.Matrix4; to: THREE.Matrix4; going: Going; down: readonly string[] };
 }
-
 /** How a part goes down when it is pressed: along `dir`; one that leans goes down about `at` towards an arm, one for each of its names, by the whole travel `reach` out along it. In the device's millimetres. */
 export interface Going {
   dir: Vec3;
   pivot?: { at: Vec3; axis: Vec3; angle: number };
   lean?: { at: Vec3; arms: readonly Vec3[]; reach: number; bends?: true; click?: number; tilt?: number };
 }
-
 /** What goes down when it is pressed: its name and its travel in millimetres, back along its own +Z. Solids of one name move together. A direction pad has the names of its four arms and tilts towards one. */
 export interface Press {
   names: readonly string[];
   travel: number;
   /** A stick's fifth name presses its centre straight down by this many millimetres. */
   click?: number;
-  /** A stick turns this many radians about its local origin towards the selected arm. */
-  tilt?: number;
+  /** A stick turns about its local origin by this many radians, or by the arc of its travel at the cap rim if true. */
+  tilt?: number | true;
   /** A rocker turns this many degrees about its local Y axis through the origin. */
   rock?: number;
   /** A shell that bends down from a line and does not go straight down: a point of that line and the way out from it, on its own face, and how far out the whole travel is reached. What is not out past the line stays. */
   tips?: { at: Point; towards: Point; reach: number };
 }
 
-/** Rows of round holes or studs in the face's own plane, facing +Z before `at`. */
+/** A field of small round holes or studs on a face: rows of points in the face's own plane, facing +Z before `at`. */
 export interface Dots {
   is: "dots";
   mat: Material;
@@ -118,13 +116,10 @@ export interface Gadget {
   /** Where the caller's own words can go: its first is the main one. */
   prints?: readonly { id: string; at: Vec3; turn: Vec3; w: number; h: number }[];
 }
-
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
-
 /** A place and a turn in degrees, X then Y then Z. */
 export const place = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0): THREE.Matrix4 =>
   new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(rx), rad(ry), rad(rz), "XYZ")), new THREE.Vector3(1, 1, 1));
-
 /** The frame of a face: what is drawn facing +Z, its up along +Y, lies on that face at (x, y, z). On the top, up points away from the viewer; on the bottom, towards them. */
 export const facing = {
   front: (x: number, y: number, z: number) => place(x, y, z),
@@ -137,10 +132,8 @@ export const facing = {
 
 export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split" | "tint" | "pen" | "colour" | "cordOf">>;
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
-
 /** The cord and the plug of a device: they trail off it. */
 export const trailing = (pieces: readonly Piece[]): Piece[] => pieces.map((piece) => (piece.is === "lit" ? piece : { ...piece, trails: true }));
-
 /** A laid wire as a piece, `thick` across. */
 export const cable = (mat: Material, wire: Laid, thick: number, curls?: Curls): Cable => ({ is: "cable", mat, points: wire.points, coil: wire.coil, r: thick / 2, curls, at: place(), trails: true });
 
@@ -415,14 +408,15 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
     ...gadget,
     pieces: pieces.map((piece) => {
       if (piece.is !== "solid" || !piece.press) return piece;
-      const { names, travel, tips, rock } = piece.press;
+      const { names, travel, tips, rock, tilt } = piece.press;
       const pad = names.length > 1 ? ((pieces.find((each) => each.is === "solid" && each.press?.names.join() === names.join()) as Solid | undefined) ?? piece) : piece;
       const frame = (x: number, y: number, z: number, w: 0 | 1) => new THREE.Vector4(x, y, z, w).applyMatrix4(pad.at).toArray().slice(0, 3) as Vec3;
       const box = new THREE.Box3().setFromBufferAttribute((pad.line ?? pad.mesh).getAttribute("position") as THREE.BufferAttribute);
       const going: Going = { dir: frame(0, 0, 1, 0) };
       if (names.length > 1) going.lean = { at: frame(0, 0, 0, 1), arms: ARMS.map(([x, y]) => frame(x, y, 0, 0)), reach: Math.max(box.max.x, box.max.y) };
-      if (going.lean && piece.press.click) going.lean = { ...going.lean, click: piece.press.click, tilt: piece.press.tilt };
-      else if (tips) going.lean = { at: frame(tips.at[0], tips.at[1], 0, 1), arms: [frame(tips.towards[0], tips.towards[1], 0, 0)], reach: tips.reach, bends: true };
+      if (going.lean && piece.press.click) going.lean.click = piece.press.click;
+      if (going.lean && tilt) going.lean.tilt = tilt === true ? travel / going.lean.reach : tilt;
+      if (tips) going.lean = { at: frame(tips.at[0], tips.at[1], 0, 1), arms: [frame(tips.towards[0], tips.towards[1], 0, 0)], reach: tips.reach, bends: true };
       const down = names.filter((name) => pressed.includes(name));
       if (rock) {
         going.pivot = { at: frame(0, 0, 0, 1), axis: frame(0, 1, 0, 0), angle: rad(rock) };

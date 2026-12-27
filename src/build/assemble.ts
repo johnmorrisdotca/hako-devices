@@ -12,7 +12,7 @@ import * as drawNas from "../draw/nas.ts";
 import { nucBody as drawNucBody } from "../draw/nuc.ts";
 import * as drawPc from "../draw/pc.ts";
 import { drawSlabBody } from "../draw/slab-body.ts";
-import { hiddenBy, shapesOf } from "../draw/hidden.ts";
+import { hiddenBy, hiddenPrint, shapesOf } from "../draw/hidden.ts";
 import { gadgetDrawing } from "../draw/solid.ts";
 import * as drawTablets from "../draw/tablets.ts";
 import { SLAB_ROWS } from "../slab-rows.ts";
@@ -373,11 +373,16 @@ function finish(description: Description, report: FitReport, art: Art): Built {
   const { model, paint } = art;
   const { core } = extent(model);
   const size = core.getSize(new THREE.Vector3());
-  const prints = (): [THREE.Matrix4, number, number, string][] => {
+  const printWords = (d: Drawing) => {
     const print = description.print;
-    if (print === undefined) return [];
+    if (print === undefined) return;
     const words = typeof print === "string" ? { [model.prints[0]?.id ?? ""]: print } : print;
-    return model.prints.flatMap((face): [THREE.Matrix4, number, number, string][] => (typeof words[face.id] === "string" ? [[face.world, face.w, face.h, words[face.id]]] : []));
+    for (const face of model.prints) {
+      const text = words[face.id];
+      if (typeof text !== "string") continue;
+      const layer = model.nodes.get(`print-${face.id}`)?.extras?.on ? COVER + 8 : 8;
+      d.without(hiddenPrint(d, model, face.id), () => d.text(face.world, face.w, face.h, text, layer));
+    }
   };
   const metrics = () => measure(model);
   return {
@@ -389,7 +394,7 @@ function finish(description: Description, report: FitReport, art: Art): Built {
     svg: (style = DEFAULT_STYLE) => {
       const d = new Drawing(model, STYLES[style]);
       paint(d);
-      for (const [world, w, h, words] of prints()) d.text(world, w, h, words);
+      printWords(d);
       return plantMetrics(d.svg(), metrics());
     },
     metrics,
