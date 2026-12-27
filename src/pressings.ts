@@ -1,4 +1,5 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
+import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
 import type { SoundKind } from "./moving.ts";
 import { NINTENDO_PRESSINGS } from "./nintendo-movement.ts";
@@ -36,6 +37,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...ORIGINAL_PRESSINGS,
   ...XBOX_PRESSINGS,
   ...APPLE_PRESSINGS,
+  ...IBOOK_PRESSINGS,
   ...POCKET_PRESSINGS,
   ...VECTREX_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
