@@ -1,5 +1,5 @@
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
-import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS, APPLE_WIRES } from "./apple-moving.ts"; import { IBOOK_OPENINGS, IBOOK_PLACES, IBOOK_PLUGS, IBOOK_WIRES } from "./ibook-moving.ts";
+import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS, APPLE_WIRES } from "./apple-moving.ts"; import { IBOOK_OPENINGS, IBOOK_PLACES, IBOOK_PLUGS, IBOOK_WIRES } from "./ibook-moving.ts"; import { QUICKTAKE_OPENINGS, QUICKTAKE_PLACES, QUICKTAKE_PLUGS } from "./quicktake-moving.ts";
 import { deviceByKey } from "./catalogue.ts";
 import { DUALSHOCK_PLACES, DUALSHOCK_PLUGS, DUALSHOCK_WIRES } from "./dualshock-moving.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
@@ -17,7 +17,7 @@ export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
-export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite"];
+export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "apple-quicktake-100", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite"];
 /** Whether a device is held in the hand. */
 export const isHeld = (key: string): boolean => HELD_KEYS.includes(key) || (deviceByKey(key)?.tagIds.some((id) => HELD_KINDS.includes(id)) ?? false);
 /** How far down the 3D view's camera may go, in degrees from straight above: nearly right round for what is held, and a little under the table's edge for what stands on it. */
@@ -173,7 +173,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES, ...PAD_PLACES, ...WII_U_PLACES,
   ...PLAYSTATION_PLACES,
   ...DUALSHOCK_PLACES,
-  ...POWER_MAC_PLACES, ...XBOX_PLACES, ...ORIGINAL_PLACES, ...APPLE_PLACES, ...IBOOK_PLACES,
+  ...POWER_MAC_PLACES, ...XBOX_PLACES, ...ORIGINAL_PLACES, ...APPLE_PLACES, ...IBOOK_PLACES, ...QUICKTAKE_PLACES,
   ...POCKET_PLACES, ...VECTREX_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
@@ -341,7 +341,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS, ...PAD_OPENINGS, ...WII_U_OPENINGS,
   ...PLAYSTATION_OPENINGS,
-  ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS, ...IBOOK_OPENINGS,
+  ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS, ...IBOOK_OPENINGS, ...QUICKTAKE_OPENINGS,
   ...POCKET_OPENINGS, ...VECTREX_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
@@ -398,7 +398,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS,
-  ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS, ...IBOOK_PLUGS,
+  ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS, ...IBOOK_PLUGS, ...QUICKTAKE_PLUGS,
   ...POCKET_PLUGS, ...VECTREX_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },

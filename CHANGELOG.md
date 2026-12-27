@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Drew the 1994 QuickTake 100 with a sliding lens cover, five buttons, a hinged battery door and three removable AA cells. The open side cover still overlaps the power socket. / 1994年の QuickTake 100 を描きました。レンズカバーは横にスライドし、ボタンは5つあります。電池ぶたは開閉でき、単3形電池を3本取り外せます。側面のカバーを開いても、電源端子の一部が隠れます。
+
 - Drew the 1999 Blueberry iBook with a folding handle, a removable keyboard and battery, and a sliding CD tray. The loaded tray and charging lead need further work. / 1999年のブルーベリー色の iBook を描きました。取っ手は折りたためます。キーボードとバッテリーは取り外せます。CDトレイは横に引き出せます。ディスクを載せたトレイと充電コードは修正が必要です。
 
 - Corrected the original Xbox controllers’ grip seams, arched memory slots and breakaway plugs. Both drawings show the front sockets, side grilles and controls with up to four pads connected. / 初代 Xbox のコントローラーのグリップの継ぎ目、弧を描くメモリースロット、分離式コードの端子を修正しました。コントローラーを4台まで接続した状態でも、2種類の線画に本体前面の端子、側面の通気口と操作ボタンを描きました。
