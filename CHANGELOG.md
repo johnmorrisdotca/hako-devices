@@ -6,6 +6,16 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Corrected the original Xbox controllers’ grip seams, arched memory slots and breakaway plugs. Both drawings show the front sockets, side grilles and controls with up to four pads connected. / 初代 Xbox のコントローラーのグリップの継ぎ目、弧を描くメモリースロット、分離式コードの端子を修正しました。コントローラーを4台まで接続した状態でも、2種類の線画に本体前面の端子、側面の通気口と操作ボタンを描きました。
+
+- Added the original Xbox memory unit with a ribbed grip, five contacts and a removable label. Either slot on each controller accepts the unit. / 初代 Xbox のメモリーユニットに、溝のある持ち手、5つの接点と取り外せるラベルを描きました。どちらのコントローラーでも、上下どちらの差し込み口にも取り付けられます。
+
+- Added the original Xbox with a stepped X on the lid, four wired controller sockets and a sliding tray. The DVD, label and printed text move with the tray. / 初代 Xbox に、段差のあるX字形の天板、4つの有線コントローラー端子と引き出し式トレイを描きました。DVD、ラベル、印刷した文字はトレイと一緒に動きます。
+
+- Added the smaller Xbox Controller S with a raised cross on a circular pad, a curved grip seam and four small buttons on the outer edges. Its two stacked memory slots and breakaway lead fit the same accessories as the first controller. / 小型の Xbox コントローラー S に、円形の台に載った十字ボタン、グリップの曲線に沿った継ぎ目と、左右に分かれた4つの小さなボタンを描きました。上下2つの差し込み口と分離式コードは、初代のコントローラーと同じ周辺機器に対応します。
+
+- Added the original Xbox Duke controller with a four-lobed direction pad, two tilting sticks, triggers and a detachable breakaway lead. Both memory slots accept the original unit. / 初代 Xbox の大型コントローラーに、四方向に盛り上がった方向パッド、傾けられる2本のスティック、トリガーと分離できるコードを描きました。2つの差し込み口には、どちらも初代のメモリーユニットを取り付けられます。
+
 - Rounded the DualShock 4 stick housings, joined the grip seams and recessed the Micro-USB socket. The stems now pivot with the caps. The edges under the triggers and the screw seats still need a check. / DualShock 4 のスティックの付け根を丸くし、グリップの継ぎ目を側面までつなげ、Micro-USB 端子を奥に収めました。スティックは軸ごと傾きます。トリガーの下の縁とねじの座面は確認待ちです。
 
 - Drew the 2007 DualShock 3 with two tilting sticks, four status lights and a separate Mini-USB charging cable. The controller awaits a check of the left grip seam. / 2007年の DualShock 3 に、傾けられる2本のスティック、4個の表示灯、別体の Mini-USB 充電ケーブルを描きました。コントローラーの左グリップの継ぎ目は確認待ちです。
