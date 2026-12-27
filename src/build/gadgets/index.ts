@@ -1,6 +1,8 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
+import { theC64Mini } from "./retro-minis.ts";
+import { miniJoystick } from "./retro-joystick.ts";
 import { CALCULATOR_GADGETS } from "./calculators.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
@@ -65,6 +67,7 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "wii-u-pro-controller", "wii-u-gamepad",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
   "vectrex-controller",
+  "thec64-mini-joystick",
 ]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
@@ -115,6 +118,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "amiga-1000": amiga1000,
   "amiga-1000-keyboard": amigaKeyboard,
   "amiga-1000-mouse": amigaMouse,
+  "thec64-mini": theC64Mini,
+  "thec64-mini-joystick": miniJoystick,
   "playstation-controller": playstationController,
   dualshock,
   dualsense,
