@@ -2,6 +2,7 @@ import { APPLE_PRESSINGS } from "./apple-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
 import type { SoundKind } from "./moving.ts";
 import { NINTENDO_PRESSINGS } from "./nintendo-movement.ts";
+import { STEAM_PRESSINGS } from "./steam-moving.ts";
 import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
@@ -28,6 +29,7 @@ const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter"
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...NINTENDO_PRESSINGS,
+  ...STEAM_PRESSINGS,
   ...PAD_PRESSINGS,
   ...WII_U_PRESSINGS,
   ...PLAYSTATION_PRESSINGS,

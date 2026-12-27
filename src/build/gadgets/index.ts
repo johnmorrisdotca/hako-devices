@@ -48,6 +48,8 @@ import { leftJoyCon, rightJoyCon } from "./joy-con.ts";
 import { joyGrip, joyPair } from "./joy-con-grip.ts";
 import { nintendoSwitch } from "./switch.ts";
 import { switchLite } from "./switch-lite.ts";
+import { steamDeck } from "./steam-deck.ts";
+import { deckAdapter } from "./steam-power.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
@@ -61,6 +63,7 @@ import { vectrex, vectrexController } from "./vectrex.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
+  "valve-steam-deck-lcd",
   "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
   "wii-u-pro-controller", "wii-u-gamepad",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
@@ -101,6 +104,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "game-boy-advance-agb-001": gameBoyAdvance,
   "nintendo-switch": nintendoSwitch,
   "nintendo-switch-lite": switchLite,
+  "valve-steam-deck-lcd": steamDeck,
+  "steam-deck-ac-adapter": deckAdapter,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,
