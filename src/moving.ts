@@ -31,6 +31,7 @@ export interface WireFacts {
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES,
+  "wii-nunchuk": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/MAA-RVL-A-F-JPN.pdf#page=4", thick: 3.1, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
   // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
@@ -51,7 +52,6 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   "usb-c-hdmi-adapter": { length: 110, lengthFrom: null, thick: 3.6, thickFrom: null },
   "usb-c-hub": { length: 150, lengthFrom: null, thick: 4, thickFrom: null },
 };
-
 /** The ways a label can be shown. */
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];

@@ -103,9 +103,9 @@ function plug(): Piece[] {
 // The cord starts at the end of the strain relief. The entire plug is part of the trail.
 export function extension(key: string, from: Vec3, lay?: Lay): Piece[] {
   const run = WIRES[key];
-  const at = lay?.plug ?? place(58, 7, -112, 0, 150, 0);
+  const at = lay?.plug ?? place(58, 7, 102, 0, -145, 0);
   const nose = new Vector3(0, 0, 1).transformDirection(at);
   const to = new Vector3(0, 0, -34).applyMatrix4(at).toArray() as Vec3;
-  const wire = layWire({ ...run, from, out: [0, -1], to, into: [nose.x, nose.z], coil: lay?.coil ?? [-44, -115] });
+  const wire = layWire({ ...run, from, out: [0, 1], to, into: [nose.x, nose.z], coil: lay?.coil ?? [-65, 95] });
   return [cable(white, wire, run.thick), ...trailing(plug().map((p) => ({ ...p, at: at.clone().multiply(p.at) })))];
 }
