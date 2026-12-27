@@ -7,8 +7,8 @@ import { NINTENDO_OPENINGS, NINTENDO_PLACES, NINTENDO_PLUGS } from "./nintendo-m
 import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
+import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
 export { pressingOf } from "./pressings.ts";
-
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
@@ -166,7 +166,7 @@ export interface Plug extends Join {
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
   ...PLAYSTATION_PLACES,
-  ...POWER_MAC_PLACES,
+  ...POWER_MAC_PLACES, ...XBOX_PLACES,
   ...APPLE_PLACES,
   ...POCKET_PLACES,
   "messagepad-original-model": {
@@ -335,7 +335,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS,
   ...PLAYSTATION_OPENINGS,
-  ...POWER_MAC_OPENINGS,
+  ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS,
   ...APPLE_OPENINGS,
   ...POCKET_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
@@ -392,7 +392,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
 const PLUGS: Readonly<Record<string, Plug>> = {
   ...NINTENDO_PLUGS,
   ...PLAYSTATION_PLUGS,
-  ...POWER_MAC_PLUGS,
+  ...POWER_MAC_PLUGS, ...XBOX_PLUGS,
   ...APPLE_PLUGS,
   ...POCKET_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },

@@ -18,6 +18,7 @@ import { famicom, nes } from "./consoles-early.ts";
 import { dreamcast } from "./consoles-dreamcast.ts";
 import { gamecube } from "./consoles-gamecube.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
+import { aaHolder, xbox360Controller } from "./xbox-360.ts";
 import { pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
@@ -54,7 +55,7 @@ import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
-export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense"]);
+export const FROM_ABOVE: ReadonlySet<string> = new Set(["dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "xbox-360-controller"]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
@@ -66,6 +67,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-entertainment-system-nes-001": nes,
   "family-computer-famicom": famicom,
   "super-famicom": superFamicom,
+  "xbox-360-controller": xbox360Controller,
+  "xbox-360-aa-holder": aaHolder,
   "xbox-one": xboxOne,
   "xbox-series-x": xboxTower,
   "xbox-series-s": xboxSlab,

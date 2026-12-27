@@ -4,6 +4,7 @@ import { NINTENDO_PRESSINGS } from "./nintendo-movement.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
+import { XBOX_PRESSINGS } from "./xbox-moving.ts";
 
 /** A keyboard's keys for a calculator's: the number pad and the signs. */
 const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
@@ -17,6 +18,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...NINTENDO_PRESSINGS,
   ...PLAYSTATION_PRESSINGS,
   ...POWER_MAC_PRESSINGS,
+  ...XBOX_PRESSINGS,
   ...APPLE_PRESSINGS,
   ...POCKET_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
