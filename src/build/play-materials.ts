@@ -17,6 +17,8 @@ export const PLAY_MATERIALS = {
   "plug-grey": { color: "#3a3a3b", metal: 0, rough: 0.7 },
   "pad-blue": { color: "#0e2f8c", metal: 0, rough: 0.35 },
   "pad-green": { color: "#0f6a34", metal: 0, rough: 0.35 },
+  "pad-lime": { color: "#518100", metal: 0, rough: 0.18, alpha: 0.66 },
+  "pad-lime-ink": { color: "#e1f78a", metal: 0, rough: 0.4 },
   "pad-yellow": { color: "#dd9a00", metal: 0, rough: 0.35 },
   // the lighter green and blue of the keys of the white pad of 1998
   "pad-mint": { color: "#4fa878", metal: 0, rough: 0.35 },

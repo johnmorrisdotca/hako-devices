@@ -7,11 +7,14 @@ import { chain, cut, mended, outlineOf, type Post, posts, type Ring, type Shell,
 import { facingOut } from "./controllers.ts";
 import { curveAt, ease, part } from "./controllers-gamecube.ts";
 
+// Hand trace of Evan-Amos's front.jpg. Level the shoulders, centre each
+// row on the grip bisector and scale the near and far widths to 154 mm.
+// The shoulder buttons account for the extra 2.5 mm behind the shell.
 const half = [
-  [0, -42, 0], [16, -42.6, -5], [29, -47.2, -26], [39, -50, 0],
-  [53, -46.8, 21], [60.5, -41.5, 51], [67, -29, 69], [73, -6, 80],
-  [77, 24, 90], [75, 43, 110], [68, 51.7, 157], [63, 52.5, 180],
-  [55, 49.5, 214], [40, 33.5, 231], [29, 23.6, 211], [18, 19.5, 189], [0, 18.5, 180],
+  [0, -42, 0], [15, -42.5, -5], [23, -44.5, -24], [32, -48.7, -15], [39, -50, 0],
+  [50, -48.1, 19], [59, -43.8, 36], [64, -37.3, 62], [70, -21, 73],
+  [75, 0, 81], [77, 24, 90], [75.6, 39, 104], [71, 49, 133], [64.4, 52.6, 180],
+  [57, 50.4, 207], [47, 42.2, 227], [36, 29.4, 224], [26, 21.6, 201], [15, 18.8, 185], [0, 18.5, 180],
 ] as const;
 const right = posts(half, 4.25, 13);
 const rimPosts: Post[] = [...right, ...right.slice(1, -1).reverse().map(({ at, way }): Post =>
@@ -74,22 +77,23 @@ function mould() {
 
 // The grey insert turns under the arch between the grip tips.
 function trim(): Piece {
-  const arc = right.slice(right.findIndex(({ at }) => at[1] > 51 && at[0] < 65));
+  const arc = right.slice(right.findIndex(({ at }) => at[1] > 52 && at[0] < 66));
   const span = [...arc, ...arc.slice(0, -1).reverse().map(({ at, way }): Post =>
     ({ at: [-at[0], at[1]], way: [-way[0], way[1]] }))];
   const sections = span.map(({ at: [x, z], way: [u, v] }) => {
-    const width = 4 + 7 * part((63 - Math.abs(x)) / 20);
-    return [0, 0.3, 1.1, 2.6, 4.5, 6.6, 8].map((d): Vec3 => {
-      const r = d * width / 8;
+    const width = 5.5 + 7.5 * ease(part((66 - Math.abs(x)) / 23));
+    return [-3.4, -2.3, -1, 0, 0.3, 1.1, 2.6, 4.5, 6.6, 8].map((d): Vec3 => {
+      const r = d < 0 ? -d * part((66 - Math.abs(x)) / 18) : d * width / 8;
       const [a, b] = [x + r * u, z + r * v];
-      return [a - 0.14 * u, under(a, b, r) - 0.28 * part(d), b - 0.14 * v];
+      const height = d < 0 ? over(a, b, r) + 0.35 : Math.max(0, under(a, b, r) - 0.4 * part(d));
+      return [a - 0.22 * u, height, Math.min(52.6, b - 0.22 * v)];
     });
   });
   return solid("pad-ash", skin(sections, 65, [false, false]), place(), { weight: 0.5, crease: 180, plain: true });
 }
 
 const shell = mould();
-const screws: Point[] = [[21, -35], [58, -5], [67, 41]];
+const screws: Point[] = [[21, -35], [58, -5], [63, 36]];
 const screwWells = () => sides.flatMap(side => screws.map(([x, z]) => {
   const a = side * x;
   return sheet("hole", circle(2.45, 12), facing.bottom(a, belly(a, z) + 0.3, z), { only: "mesh", weight: 0, lift: 0.28 });

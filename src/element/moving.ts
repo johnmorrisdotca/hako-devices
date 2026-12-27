@@ -45,7 +45,7 @@ interface Written {
   tris: number;
   dir: [number, number, number];
   pivot?: { at: [number, number, number]; axis: [number, number, number]; angle: number };
-  lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true; click?: number };
+  lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true; click?: number; tilt?: true };
   down?: string[];
 }
 
@@ -73,8 +73,14 @@ function keysOf(node: Object3D): Key[] {
     const pivot = part.pivot && { axis: new Vector3(...part.pivot.axis), angle: part.pivot.angle };
     const shifts = pivot ? [] : part.names.map((_, j) => {
       const shift = new Float32Array(ids.length * 3);
+      const axis = part.lean?.tilt && arms[j] ? dir.clone().cross(arms[j]) : null;
       ids.forEach((id, k) => {
         p.fromBufferAttribute(at, id).multiplyScalar(mm);
+        if (axis && part.lean) {
+          const turned = p.clone().sub(about).applyAxisAngle(axis, part.travel / part.lean.reach);
+          turned.add(about).sub(p).divideScalar(mm).toArray(shift, k * 3);
+          return;
+        }
         const out = part.lean && arms[j] ? arms[j].dot(p.sub(about)) / part.lean.reach : 1;
         // a shell that bends stays where it is on the near side of its line
         const share = part.lean?.bends ? Math.max(0, out) : out;
@@ -136,8 +142,8 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
       return;
     }
     const combined = !!lid.slide && lid.angle !== 0;
-    const [turn, slide] = openingTravel(lid.now, combined);
-    const [builtTurn, builtSlide] = openingTravel(lid.built, combined);
+    const [turn, slide] = openingTravel(lid.now, combined, lid.release);
+    const [builtTurn, builtSlide] = openingTravel(lid.built, combined, lid.release);
     if (lid.slide) lid.node.position.copy(lid.rest).addScaledVector(lid.slide, slide - builtSlide);
     if (lid.angle) lid.node.quaternion.setFromAxisAngle(lid.axis, lid.angle * (turn - builtTurn));
   };

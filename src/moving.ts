@@ -135,7 +135,6 @@ export interface Place extends Join {
   holds?: string;
   sound?: SoundKind;
 }
-
 /** A part that opens. It turns about a hinge: a point, the axis it turns round (one long), and the degrees it has turned when it is fully open. An angle nobody states is an estimate: its page is null. */
 export interface Opening {
   hinge: { at: Triple; axis: Triple };
@@ -145,16 +144,18 @@ export interface Opening {
   slide?: Triple;
   /** A sliding cover can lift away after its short run along the case. */
   lift?: Triple;
-  /** The catch held down while the cover slides. */
+  /** The catch depressed before the cover slides or tips. */
   release?: string;
   /** The cover that must clear this part first. */
   after?: string;
   sound?: SoundKind;
 }
-
-export const openingTravel = (open: number, combined: boolean) => combined ? [Math.min(1, 4 * open), Math.max(0, (4 * open - 1) / 3)] : [open, open];
-
-/** A sliding catch goes down first, stays down along the rail and springs back as the cover lifts. */
+export function openingTravel(open: number, combined: boolean, release?: string) {
+  if (!combined) return [open, open];
+  const turn = release ? Math.max(0, (open - 0.1) / 0.15) : 4 * open;
+  return [Math.min(1, turn), Math.max(0, (4 * open - 1) / 3)];
+}
+/** A catch goes down first, stays down along the rail and springs back as the cover lifts. */
 export function coverTravel(open: number) {
   const slide = Math.min(1, Math.max(0, (open - 0.1) / 0.2));
   const lift = Math.max(0, (open - 0.3) / 0.7);
@@ -164,7 +165,6 @@ export function coverTravel(open: number) {
 export interface Plug extends Join {
   wired?: boolean;
 }
-
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
   ...PLAYSTATION_PLACES,
