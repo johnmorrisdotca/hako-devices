@@ -102,7 +102,8 @@ export function xbox360Controller(_lay?: Lay, state?: DeviceState): Doored {
     pieces: [...padShell(), ...shoulders(), ...sockets(), ...controls(), ...direction(),
       ...stick(-46, -28.5, -1), ...stick(22.5, -4.5, 1), ...batteryBay()],
   };
-  fitted(model, place(0, 0, -11), aaHolder(), "battery", state, "xbox-360-controller");
+  const fittedState = state?.with?.battery === "xbox-360-aa-holder" ? { ...state, with: undefined } : state;
+  fitted(model, place(0, 0, -11), aaHolder(), "battery", fittedState, "xbox-360-controller");
   for (const door of model.doors ?? []) {
     door.behind = true;
     door.pressed = state?.pressed;

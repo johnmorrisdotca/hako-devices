@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added the original white Xbox 360 with a removable 20 GB hard drive, an inward-opening USB flap and a sliding disc tray. A DVD, CD or CD-R moves with the tray. / 初代の白い Xbox 360 を追加しました。20 GB のハードディスクは取り外せます。USB 端子のふたは内側に開き、DVD、CD、CD-R を載せたトレイは手前に引き出せます。
+
 - Added the white Xbox 360 wireless controller and its AA battery holder. The sticks tilt and click, the triggers move and the holder tips out to expose the contacts. / 白い Xbox 360 ワイヤレス コントローラーと単3電池ホルダーを追加しました。スティックは傾けたり押し込んだりでき、トリガーも動きます。ホルダーを傾けて外すと端子が見えます。
 
 - Redrew the 2002 Power Mac G4 with two mirrored drive doors, four recessed air intakes and a folding side panel. Each optical tray slides out separately. / 2002年の Power Mac G4 を描き直しました。鏡面仕上げのドライブカバーが2枚あり、前面の下部に4つの吸気口があります。側面のパネルは手前に倒せます。光学ドライブのトレイはそれぞれ引き出せます。

@@ -18,7 +18,7 @@ import { famicom, nes } from "./consoles-early.ts";
 import { dreamcast } from "./consoles-dreamcast.ts";
 import { gamecube } from "./consoles-gamecube.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
-import { aaHolder, xbox360Controller } from "./xbox-360.ts";
+import { aaHolder, hardDrive, xbox360, xbox360Controller } from "./xbox-360.ts";
 import { pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
@@ -69,6 +69,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "super-famicom": superFamicom,
   "xbox-360-controller": xbox360Controller,
   "xbox-360-aa-holder": aaHolder,
+  "xbox-360-original": xbox360,
+  "xbox-360-hard-drive": hardDrive,
   "xbox-one": xboxOne,
   "xbox-series-x": xboxTower,
   "xbox-series-s": xboxSlab,

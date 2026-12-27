@@ -48,6 +48,7 @@ export function guestsOf(host: string, state: DeviceState | undefined): Guest[] 
     if (key === "none") return [];
     const plug = plugOf(key);
     if (!plug || !place.takes.includes(key)) throw new Error(`"${key}" does not go into the place "${name}" of "${host}": it takes ${place.takes.join(", ")}.`);
+    if (place.carried) return [];
     const covered = !!place.enclosed || (place.under !== undefined && !place.window && openOf(state, place.under) <= 0);
     if (!plug.wired || !place.rest) return [{ place: name, key, frame: seated(place, plug), lay: { sunk: place.depth, ...(place.enclosed ? { enclosed: true } : {}) }, under: place.under !== undefined, covered, window: place.window === true, behind: place.behind === true, tucked: false }];
     const frame = moved(place.rest.at[0], 0, place.rest.at[1]).multiply(turnY(place.rest.turn));

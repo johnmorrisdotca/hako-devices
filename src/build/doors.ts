@@ -84,6 +84,14 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
     const own = gadgetMesh(new Box("door"), panel(door));
     const parts = [...(own.nodes.get("body")?.parts ?? [])];
     for (const [mat, shapes] of parts) for (const shape of shapes) m.add(mat, shape, [-at[0], -at[1], -at[2]], [0, 0, 0], { node });
+    // A label carried by the panel keeps its inks and its own node.
+    const sticker = own.nodes.get("sticker");
+    if (sticker) {
+      const label = m.node("sticker", [0, 0, 0], { extras: { on: node } });
+      for (const [mat, colour] of own.tints) m.tints.set(mat, colour);
+      for (const [mat, shapes] of sticker.parts) for (const shape of shapes) m.add(mat, shape, undefined, undefined, { node: label });
+      parts.push(...sticker.parts);
+    }
     const keys = own.nodes.get("press");
     if (keys) {
       const buttons = m.node("press", [0, 0, 0], { extras: { ...keys.extras, on: node } });

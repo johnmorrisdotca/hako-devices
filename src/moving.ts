@@ -127,6 +127,8 @@ export interface Place extends Join {
   enclosed?: boolean;
   /** The part that covers the place while it is shut. */
   under?: string;
+  /** The host builds the guest into its moving panel at the shut position. */
+  carried?: boolean;
   /** That part has a window: what is in the place shows through it while it is shut. */
   window?: boolean;
   /** The part that something in the place holds open: a door over a slot, for as long as a cartridge stands in it. */
@@ -166,8 +168,7 @@ export interface Plug extends Join {
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...NINTENDO_PLACES,
   ...PLAYSTATION_PLACES,
-  ...POWER_MAC_PLACES, ...XBOX_PLACES,
-  ...APPLE_PLACES,
+  ...POWER_MAC_PLACES, ...XBOX_PLACES, ...APPLE_PLACES,
   ...POCKET_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
@@ -335,8 +336,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS,
   ...PLAYSTATION_OPENINGS,
-  ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS,
-  ...APPLE_OPENINGS,
+  ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...APPLE_OPENINGS,
   ...POCKET_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
