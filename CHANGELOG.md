@@ -10,6 +10,18 @@ All notable changes to this project are written here. The format follows
 
 - Drew the 1999 Blueberry iBook with a folding handle, a removable keyboard and battery, and a sliding CD tray. The loaded tray and charging lead need further work. / 1999年のブルーベリー色の iBook を描きました。取っ手は折りたためます。キーボードとバッテリーは取り外せます。CDトレイは横に引き出せます。ディスクを載せたトレイと充電コードは修正が必要です。
 
+- Framed the whole Steam Controller USB cable in both drawings and the 3D view. The plug contacts still need a close photograph. / Steam Controller の USB ケーブル全体を2種類の線画と3D表示に収めました。プラグの接点を確認するには接写が必要です。
+
+- Removed the inset from the Steam Controller receiver and added the narrow joint between its two case halves. / Steam Controller のレシーバーの端面のくぼみを取り除き、ケースの上下を分ける細い継ぎ目を描きました。
+
+- Corrected the Steam Controller’s AA polarity and contacts, curved the cover around both paddles and seated its catch. / Steam Controller の単3電池の向きと接点を直し、背面カバーの両端を曲げてパドルを外側に取り付け、留め具の隙間をなくしました。
+
+- Routed the Steam Deck adapter lead around the case and added the casing seam, blade panel and holes in both blades. / Steam Deck の電源アダプターのケーブルを本体の外側に回し、ケースの継ぎ目、プラグの台座と両方の刃の穴を描きました。
+
+- Drew the 2015 Steam Controller with two clickable pads, a tilting stick and a removable back with two paddles. Its USB lead connects to the controller or the receiver dock. / 2015年の Steam Controller に、押し込める2枚のパッド、傾けられるスティックと、2つのパドルが付いた取り外せる背面カバーを描きました。USB ケーブルはコントローラー本体にもレシーバーの台にも接続できます。
+
+- Drew the 2022 Steam Deck LCD with two clickable trackpads, tilting sticks, four rear buttons and a microSD slot. The US power adapter connects with its full 1.5 m USB-C lead. / 2022年の Steam Deck LCD に、押し込める2枚のトラックパッド、傾けられるスティック、背面の4つのボタンと microSD カードスロットを描きました。米国向けの電源アダプターは1.5メートルの USB-C ケーブルで接続できます。
+
 - Corrected the original Xbox controllers’ grip seams, arched memory slots and breakaway plugs. Both drawings show the front sockets, side grilles and controls with up to four pads connected. / 初代 Xbox のコントローラーのグリップの継ぎ目、弧を描くメモリースロット、分離式コードの端子を修正しました。コントローラーを4台まで接続した状態でも、2種類の線画に本体前面の端子、側面の通気口と操作ボタンを描きました。
 
 - Added the original Xbox memory unit with a ribbed grip, five contacts and a removable label. Either slot on each controller accepts the unit. / 初代 Xbox のメモリーユニットに、溝のある持ち手、5つの接点と取り外せるラベルを描きました。どちらのコントローラーでも、上下どちらの差し込み口にも取り付けられます。

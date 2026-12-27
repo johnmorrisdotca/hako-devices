@@ -1320,6 +1320,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "samsung-galaxy-tab-s12-ultra": ["galaxy-tab-s12-ultra"],
   "samsung-galaxy-tab-s12-plus": ["galaxy-tab-s12-plus"],
   "valve-steam-deck-lcd": ["steam-deck","steam-deck-original","steam-deck-lcd"],
+  "steam-controller": ["steam-controller-2015","valve-steam-controller"],
   "valve-steam-deck-oled": ["steam-deck-oled"],
   "nvidia-jetson-tk1": ["jetson-tk1"],
   "nvidia-jetson-tx1": ["jetson-tx1"],

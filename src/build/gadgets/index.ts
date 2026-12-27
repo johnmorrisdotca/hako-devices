@@ -50,6 +50,11 @@ import { leftJoyCon, rightJoyCon } from "./joy-con.ts";
 import { joyGrip, joyPair } from "./joy-con-grip.ts";
 import { nintendoSwitch } from "./switch.ts";
 import { switchLite } from "./switch-lite.ts";
+import { steamDeck } from "./steam-deck.ts";
+import { deckAdapter } from "./steam-power.ts";
+import { steamController } from "./steam-controller.ts";
+import { batteryCover } from "./steam-batteries.ts";
+import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
@@ -63,6 +68,8 @@ import { vectrex, vectrexController } from "./vectrex.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
+  "valve-steam-deck-lcd",
+  "steam-controller",
   "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
   "wii-u-pro-controller", "wii-u-gamepad",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
@@ -103,6 +110,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "game-boy-advance-agb-001": gameBoyAdvance,
   "nintendo-switch": nintendoSwitch,
   "nintendo-switch-lite": switchLite,
+  "steam-deck-ac-adapter": deckAdapter,
+  "steam-controller-battery-cover": batteryCover,
+  "steam-controller-aa-cell": aaCell,
+  "steam-controller-receiver": receiver,
   "master-system-original": masterSystem,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,
@@ -163,6 +174,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   ...IBOOK,
   ...QUICKTAKE,
+  "steam-controller-usb-cable": controllerCable,
+  "steam-controller-extension": extension,
+  "steam-controller": steamController,
+  "valve-steam-deck-lcd": steamDeck,
   vectrex,
   "vectrex-controller": vectrexController,
   ...SWITCH_PRO_DRAFTS,

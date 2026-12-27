@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2714 machines. 1024 distinct shapes still to build. 1363 entries are already built: the 567 devices in this package, plus the real models those meshes cover. 1684 entries have a sourced size; the other 1030 are `null` on purpose.**
+**2721 machines. 1027 distinct shapes still to build. 1367 entries are already built: the 571 devices in this package, plus the real models those meshes cover. 1687 entries have a sourced size; the other 1034 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **384** | **162** | **192** |
+| **2** | **Game consoles** | **391** | **165** | **195** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Sony | 45 | 19 | 39 |
 |  | Generic | 36 | 0 | 36 |
@@ -38,6 +38,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
 |  | NEC | 14 | 9 | 2 |
+|  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
 |  | Magnavox | 5 | 4 | 1 |
 |  | Commodore | 4 | 0 | 3 |
@@ -49,7 +50,6 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | GCE | 2 | 1 | 2 |
 |  | Mattel | 2 | 1 | 0 |
 |  | Fairchild | 2 | 1 | 1 |
-|  | Valve | 2 | 1 | 0 |
 |  | ASUS | 2 | 2 | 0 |
 |  | Tiger Electronics | 2 | 2 | 0 |
 |  | Bandai / Apple | 1 | 1 | 0 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2714** | **1024** | **1684** |
+|  | **Total** | **2721** | **1027** | **1687** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (384 machines, 162 shapes to build)
+### Phase 2: Game consoles (391 machines, 165 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -1055,9 +1055,13 @@ Game.com (1997).
 
 R-Zone (1995).
 
-**Valve Steam Deck** (2 machines, 1 shapes)
+**Valve Steam Controller** (6 machines, 3 shapes)
 
-Steam Deck (LCD) (2022), Steam Deck (OLED) (2023).
+Steam Controller (2015), Steam Controller AA cell (2015) *built*, Steam Controller USB cable (2015), Steam Controller battery cover (2015) *built*, Steam Controller receiver dock (2015), Steam Controller wireless receiver (2015) *built*.
+
+**Valve Steam Deck** (3 machines, 1 shapes)
+
+Steam Deck (LCD) (2022), Steam Deck LCD AC adapter (US) (2022) *built*, Steam Deck (OLED) (2023).
 
 **iQue Nintendo 64** (1 machines, 1 shapes)
 

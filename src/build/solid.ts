@@ -110,6 +110,7 @@ export type Piece = Solid | Dots | Lit | Cable;
 
 export interface Gadget {
   pieces: readonly Piece[];
+  frameWire?: boolean;
   /** Its label, which can be plain or left off. */
   sticker?: Label;
   /** Where the caller's own words can go: its first is the main one. */
@@ -443,6 +444,7 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
 }
 /** One machine's mesh from its solids. In a device built to move, what is pressed is one node, `press`, and beside it is written which of its triangles are which key and how each goes down. */
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
+  if (gadget.frameWire) m.frameWire = true;
   const trail = gadget.pieces.some((piece) => piece.is !== "lit" && piece.trails) ? m.node("trail", [0, 0, 0]) : "body";
   const label = gadget.pieces.some((piece) => piece.is === "solid" && piece.sticker) ? m.node("sticker", [0, 0, 0]) : "body";
   const keys = gadget.pieces.filter((piece): piece is Solid => piece.is === "solid" && piece.rest !== undefined && piece.only !== "drawing");
