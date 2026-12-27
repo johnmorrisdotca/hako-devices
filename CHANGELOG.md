@@ -16,6 +16,12 @@ All notable changes to this project are written here. The format follows
 
 - Added the original Xbox Duke controller with a four-lobed direction pad, two tilting sticks, triggers and a detachable breakaway lead. Both memory slots accept the original unit. / 初代 Xbox の大型コントローラーに、四方向に盛り上がった方向パッド、傾けられる2本のスティック、トリガーと分離できるコードを描きました。2つの差し込み口には、どちらも初代のメモリーユニットを取り付けられます。
 
+- Drew the black Wii U console, the vertical stands, the power supply and the clock battery drawer. The front flap covers the SD card and two USB ports. The drive takes Wii U and Wii discs. The open drawer and the SD card outline need review. / 黒い Wii U 本体、縦置きスタンド、電源アダプター、時計用電池の引き出しを描きました。前面のふたの内側に SD カードと USB 端子が2つあります。Wii U と Wii のディスクを入れられます。開いた引き出しと SD カードの輪郭は確認待ちです。
+
+- Drew the Wii U GamePad with its touch screen, stylus, removable battery, charging cradle and play stand. The rear bar and trigger seats need review. / Wii U GamePad のタッチ画面、タッチペン、取り外せる電池、充電スタンドとプレイスタンドを描きました。背面のバーとボタンの取り付け部分は確認待ちです。
+
+- Drew the black Wii U Pro Controller with two upper sticks, a removable battery and cover, and a separate two-metre charging lead. The trigger lettering needs a check. / 黒い Wii U PRO コントローラーに、上側の2本のスティック、取り外せる電池とふた、別体の2メートルの充電ケーブルを描きました。背面ボタンの文字は確認待ちです。
+
 - Rounded the DualShock 4 stick housings, joined the grip seams and recessed the Micro-USB socket. The stems now pivot with the caps. The edges under the triggers and the screw seats still need a check. / DualShock 4 のスティックの付け根を丸くし、グリップの継ぎ目を側面までつなげ、Micro-USB 端子を奥に収めました。スティックは軸ごと傾きます。トリガーの下の縁とねじの座面は確認待ちです。
 
 - Drew the 2007 DualShock 3 with two tilting sticks, four status lights and a separate Mini-USB charging cable. The controller awaits a check of the left grip seam. / 2007年の DualShock 3 に、傾けられる2本のスティック、4個の表示灯、別体の Mini-USB 充電ケーブルを描きました。コントローラーの左グリップの継ぎ目は確認待ちです。

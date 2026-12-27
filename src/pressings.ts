@@ -6,6 +6,7 @@ import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
+import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
 
 import { ORIGINAL_PRESSINGS } from "./xbox-original-moving.ts";
@@ -27,6 +28,7 @@ const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...NINTENDO_PRESSINGS,
   ...PAD_PRESSINGS,
+  ...WII_U_PRESSINGS,
   ...PLAYSTATION_PRESSINGS,
   ...DUALSHOCK_PRESSINGS,
   ...POWER_MAC_PRESSINGS,

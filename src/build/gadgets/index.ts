@@ -22,6 +22,7 @@ import { ORIGINAL_XBOX } from "./xbox-original.ts";
 import { aaHolder, hardDrive, xbox360, xbox360Controller } from "./xbox-360.ts";
 import { pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
+import { WII_U, WII_U_DRAFTS } from "./wii-u.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { PLAYSTATION } from "./playstation.ts";
@@ -60,6 +61,7 @@ import { USB_STICKS } from "./usb-sticks.ts";
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
+  "wii-u-pro-controller", "wii-u-gamepad",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
 ]);
 
@@ -82,6 +84,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "xbox-series-x": xboxTower,
   "xbox-series-s": xboxSlab,
   "wii-rvl-001": wii,
+  ...WII_U,
   "nintendo-gamecube": gamecube,
   dreamcast,
   "playstation-2-fat": ps2,
@@ -155,6 +158,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
 export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   ...SWITCH_PRO_DRAFTS,
+  ...WII_U_DRAFTS,
   ...WII_DRAFTS,
   "game-boy-advance-battery-door": advanceDoor,
   "nintendo-switch-joy-con-left": leftJoyCon,
