@@ -4,6 +4,8 @@ import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 // above a blank bay. The travel and the hinge positions are estimates.
 export const G3_BLUE = "power-macintosh-g3-blue-and-white";
 export const G4_GRAPHITE = "power-mac-g4-agp-graphics";
+export const G4_QUICKSILVER = "power-mac-g4-quicksilver";
+export const SILVER_DRIVE = 300;
 export const ZIP = 266;
 export const TRAVEL = 138;
 export const FRONT = 201;
@@ -25,8 +27,13 @@ function disc(y: number, name: string, dvd: boolean): Place {
   };
 }
 
+function flap(y: number): Opening {
+  return { hinge: { at: [0, y - 17, FRONT], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" };
+}
+
 export const POWER_MAC_OPENINGS: Record<string, Record<string, Opening>> = {
   [G3_BLUE]: { side, tray: tray(DRIVE) },
+  [G4_QUICKSILVER]: { side, cover: flap(SILVER_DRIVE), tray: tray(SILVER_DRIVE) },
   [G4_GRAPHITE]: {
     side, tray: tray(DRIVE),
     zip: { hinge: { at: [0, ZIP + 4, FRONT - 2], axis: [1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" },
@@ -34,6 +41,7 @@ export const POWER_MAC_OPENINGS: Record<string, Record<string, Opening>> = {
 };
 export const POWER_MAC_PLACES: Record<string, Record<string, Place>> = {
   [G3_BLUE]: { disc: disc(DRIVE, "tray", false) },
+  [G4_QUICKSILVER]: { disc: disc(SILVER_DRIVE, "tray", true) },
   [G4_GRAPHITE]: {
     disc: disc(DRIVE, "tray", true),
     // The disk is fully inside the drive. Its shutter goes in first.
@@ -48,5 +56,6 @@ export const POWER_MAC_PLUGS: Record<string, Plug> = {
 };
 export const POWER_MAC_PRESSINGS: Record<string, Pressing> = {
   [G3_BLUE]: { sound: "click-key" },
+  [G4_QUICKSILVER]: { sound: "click-key" },
   [G4_GRAPHITE]: { sound: "click-key" },
 };

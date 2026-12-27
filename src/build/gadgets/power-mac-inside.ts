@@ -3,9 +3,9 @@ import { mesh, plain, screw } from "./power-mac-frame.ts";
 
 // The drive cage and supply stay in the case. The board and its card
 // brackets turn with the right wall, even when the wall is part way down.
-export function chassis(height: number): Piece[] {
+export function chassis(height: number, silver = false): Piece[] {
   const h = height - 36;
-  const fan = facing.right(-73, 164, -36);
+  const fan = facing.right(-73, silver ? 197 : 164, silver ? -118 : -36);
   return [
     bar("steel", 159, 109, 179, 0, place(-4, h - 56, -101), mesh, 1),
     ...[-1, 1].map((s) => bar("alu-dark", 5, 95, 192, 0, place(s * 82, h - 63, 95), mesh, 1)),
@@ -25,24 +25,24 @@ export function chassis(height: number): Piece[] {
   ];
 }
 
-export function logicBoard(graphite = false): Piece[] {
+export function logicBoard(graphite = false, silver = false): Piece[] {
   const at = facing.left(98, 0, 0);
   const chip = (y: number, z: number, w: number, h: number) => bar("chip", 3, h, w, 0, place(89, y, z), mesh);
   return [
     bar("steel", 4, 347, 377, 0, place(101, 215, 0), mesh, 1),
     bar("pcb-green", 3, 295, 326, 0, place(92, 205, -22), plain),
     ...[70, 340].flatMap((y) => [-168, 121].flatMap((z) => screw(facing.left(90.5, y, z), 3))),
-    ...[112, 98, 84, 70].flatMap((z) => [
+    ...(silver ? [111, 97, 83] : [112, 98, 84, 70]).flatMap((z) => [
       bar("plastic-char", 8, 133, 8, 0, place(87, 246, z), graphite ? mesh : plain),
       bar("pcb-green", 28, 131, 2, 0, place(70, 246, z), mesh),
       ...[190, 302].map((y) => bar("plastic-white", 12, 6, 9, 0, place(84, y, z), mesh)),
     ]),
-    ...[75, 94, 113, 132].map((y) => bar("plastic-white", 10, 8, 132, 0, place(86, y, -109), graphite ? mesh : plain)),
-    bar("pcb-green", 86, 2, 161, 0, place(45, graphite ? 158 : 132, -96), plain),
-    bar("steel", 1, 18, 134, 0, place(3, graphite ? 157 : 131, -111), mesh),
-    bar("chip", 31, 4, 33, 0, place(54, graphite ? 161 : 135, -104), mesh),
-    bar("steel", 6, 60, 62, 0, place(86, 164, 4), mesh),
-    ...Array.from({ length: 10 }, (_, i) => bar("alu", graphite ? 43 : 27, 58, 2, 0, place(graphite ? 62 : 70, 164, -23 + i * 6), mesh)),
+    ...(silver ? [90, 109, 128, 147, 166] : [75, 94, 113, 132]).map((y) => bar("plastic-white", 10, 8, 132, 0, place(86, y, -109), graphite ? mesh : plain)),
+    bar("pcb-green", 86, 2, 161, 0, place(45, silver ? 166 : graphite ? 158 : 132, -96), plain),
+    bar("steel", 1, 18, 134, 0, place(3, silver ? 165 : graphite ? 157 : 131, -111), mesh),
+    bar("chip", 31, 4, 33, 0, place(54, silver ? 169 : graphite ? 161 : 135, -104), mesh),
+    bar("steel", 6, silver ? 107 : 60, silver ? 97 : 62, 0, place(86, silver ? 267 : 164, silver ? -55 : 4), mesh),
+    ...Array.from({ length: 10 }, (_, i) => bar("alu", graphite ? 43 : 27, silver ? 105 : 58, 2, 0, place(graphite ? 62 : 70, silver ? 267 : 164, silver ? -98 + i * 9 : -23 + i * 6), mesh)),
     ...[[-60, 234, 33], [-99, 202, 30], [9, 254, 34], [40, 200, 18], [-30, 289, 21]].map(([z, y, w]) => chip(y, z, w, w)),
     ...[209, 221, 233, 245, 257, 269, 281].map((y) => chip(y, -131, 24, 7)),
     ...[155, 171, 187].map((y) => bar("plastic-char", 10, 8, 55, 0, place(85, y, -145), mesh)),

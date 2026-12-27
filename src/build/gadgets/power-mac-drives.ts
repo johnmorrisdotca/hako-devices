@@ -1,4 +1,4 @@
-import { DRIVE, FRONT, ZIP } from "../../power-mac-moving.ts";
+import { DRIVE, FRONT, SILVER_DRIVE, ZIP } from "../../power-mac-moving.ts";
 import type { Material } from "../kit.ts";
 import { bar, circle, dots, facing, type Gadget, grid, type Piece, place, pushed, roundRect, sheet, solid, stud, turned } from "../solid.ts";
 import { layer, plate } from "./flat-shell.ts";
@@ -34,6 +34,7 @@ export function fascia(c: Case, holes: readonly (readonly [number, number])[]): 
   const h = c.height - 64;
   const front = roundRect(201, h, 30, 4);
   const apertures = holes.map(([y, height]) => roundRect(y === ZIP ? 106 : 156, height, 2, 1).map(([x, t]) => [x, y + t - c.height / 2] as const));
+  if (c.model === "silver") apertures.push(circle(21, 24, 0, 130 - c.height / 2) as (readonly [number, number])[]);
   return [
     solid(c.rim, layer(front, -11, 0, apertures), facing.front(0, c.height / 2, FRONT - 4), { weight: 1.45, plain: true }),
     ...holes.filter(([y]) => y !== ZIP).flatMap(([y, height]) => [
@@ -60,10 +61,10 @@ export function tray(c: Case, y: number): Gadget {
     ...(c.model === "blue" ? [
       bar(c.face, 153, 14, 5, 0, facing.front(0, y, FRONT - 2.5), { weight: 0.8, plain: true }, 1),
       slats(c.trim, 51, 2.9, 0.42, 12, 0, facing.front(0, y, FRONT + 0.25), mesh),
-    ] : [
+    ] : c.model === "graphite" ? [
       pushed(c.face, roundRect(161, 38, 2, 2), 3, 0.45, facing.front(0, y, FRONT - 3), { weight: 0.85, plain: true }, 1),
       slats(c.trim, 53, 2.9, 0.6, 36, 0, facing.front(0, y, FRONT + 0.12), mesh),
-    ]),
+    ] : [bar("tray", 153, 11, 3, 0, place(0, y, FRONT - 9), plain)]),
   ] };
 }
 
@@ -112,5 +113,35 @@ export function ribbedFront(c: Case): Piece[] {
     ...button(zip ? "steel" : "plastic-white", "reset", -7, 120, 3.4),
     ...button(zip ? "steel" : "plastic-white", "programmer", 7, 120, 3.4),
     ...button(zip ? "steel" : "plastic-white", "eject", 0, DRIVE - 13, 2.8, zip ? FRONT + 0.4 : FRONT),
+  ];
+}
+
+// The upper cover is spring-loaded. The lower one is a blank in this model.
+export function silverCover(c: Case, y: number): Gadget {
+  const at = facing.front(0, y, FRONT + 0.3);
+  const outline = roundRect(158, 31, 15, 4);
+  return { pieces: [
+    pushed(c.face, outline, 3.5, 0, at, { plain: true, weight: 0.8 }),
+    pushed(c.trim, roundRect(154, 29, 14, 3), 1, 0, at.clone().multiply(place(0, 0, -0.5)), mesh),
+  ] };
+}
+
+export function silverFront(c: Case): Piece[] {
+  const frame = (y: number) => {
+    const at = facing.front(0, y, FRONT - 4);
+    return solid(c.trim, layer(roundRect(166, 38, 18, 4), 0, 2, [roundRect(160, 34, 16, 4)]), at, { plain: true, weight: 0.65 });
+  };
+  const speaker = facing.front(0, 130, FRONT - 4);
+  return [
+    ...fascia(c, [[SILVER_DRIVE, 19]]),
+    frame(SILVER_DRIVE), frame(SILVER_DRIVE - 45),
+    ...silverCover(c, SILVER_DRIVE - 45).pieces,
+    solid("steel", layer(circle(25, 24), 0, 2.5, [circle(21, 24)]), speaker, plain),
+    solid("alu-dark", layer(circle(21, 24), -14, 1, [circle(17, 24)]), speaker, { ...plain, weight: 0.7 }),
+    stud("plastic-char", 20, 3, 0, facing.front(0, 130, FRONT - 20), mesh, 20),
+    turned("steel", [[0, 0], [5, 0], [7, -1], [14, -5], [18, -5]], speaker.clone().multiply(place(0, 0, -10, 90)), mesh, 16),
+    ...button(c.face, "power", 0, 204, 6.6, FRONT - 4),
+    ...button(c.face, "reset", 0, 186, 3.5, FRONT - 4),
+    ...button(c.face, "programmer", 0, 175, 1.7, FRONT - 4),
   ];
 }

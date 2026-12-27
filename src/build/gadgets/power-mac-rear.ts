@@ -75,8 +75,10 @@ export function supply(c: Case): Piece[] {
   return [
     pushed(c.model === "blue" ? c.trim : c.rim, fixed, 6, 0, back(0, 0, -6), { weight: 1.25, plain: true }, 1),
     ...fan(c, 33, 318),
-    ...mains(16, 250, false), ...mains(54, 250, true),
-    bar("button-red", 9, 12, 1, 0, back(35, 250, 1), mesh),
+    ...(c.model === "silver" ? mains(28, 250, false) : [
+      ...mains(16, 250, false), ...mains(54, 250, true),
+      bar("button-red", 9, 12, 1, 0, back(35, 250, 1), mesh),
+    ]),
     ...screw(back(1, 365)), ...screw(back(64, 222)),
     dots("hole", 2.8, grid(10, 17, 7.6, 7.6, { stagger: true, keep: (x, y) => x > -12 || y > 52 || x + y > 28 }), back(50, 136, 0.4), { seg: 4, only: "mesh" }),
     stud(c.trim, 10, 0.8, 0, back(0, 58), plain, 16),
@@ -89,6 +91,7 @@ export function ports(c: Case): Piece[] {
   const cover = filleted([
     [-98, 76, 4], [30, 76, 7], [30, 179, 6], [-17, 222, 8], [-17, 366, 7], [-98, 376, 4],
   ], 4);
+  if (c.model === "silver") return silverPorts(c, cover);
   const io = back(-55, 257);
   const blue = c.model === "blue";
   return [
@@ -106,5 +109,25 @@ export function ports(c: Case): Piece[] {
     ...video(-59, 158, blue ? "plastic-char" : "plastic-blue"),
     ...(blue ? [] : dvi(-22, 158)),
     ...[139, 120, 101].map((y) => sheet("alu-dark", roundRect(74, 3, 1, 1), back(-39, y, 2), { ...mesh, lift: 0.1 })),
+  ];
+}
+
+// The Quicksilver has five brackets. The audio sockets are above the
+// Ethernet jack and the stacked FireWire pair, with the USB pair below.
+function silverPorts(c: Case, cover: Point[]): Piece[] {
+  return [
+    pushed(c.rim, cover, 6, 0, back(0, 0, -6), { plain: true, weight: 1 }),
+    pushed("steel", roundRect(63, 181, 4, 2), 1, 0, back(-55, 257), plain),
+    ...[330, 315].map((y) => sheet("hole", circle(4, 12), back(-73, y, 1), { weight: 0.45 })),
+    sheet("hole", roundRect(12, 12, 0.5, 1), back(-42, 320, 1), { weight: 0.4 }),
+    ...netSocket(back(-72, 259, 1)),
+    ...firewire(-72, 239, 1), ...firewire(-72, 224, 1),
+    ...[-76, -67].flatMap((x) => usbSocket(back(x, 202, 1).multiply(place(0, 0, 0, 0, 0, 90)), "plastic-white")),
+    dots("hole", 1.8, grid(5, 13, 5.2, 5.2, { stagger: true }), back(-40, 265, 1.4), { seg: 4, only: "mesh" }),
+    sheet("hole", plate(-90, 81, 11, 176, 3, 2), back(0, 0), { weight: 0.55 }),
+    ...[166, 147, 128, 109, 90].map((y) => bar("steel", 91, 15, 1.5, 0, back(-41, y, 0.9), plain)),
+    ...video(-23, 166, "plastic-char"),
+    ...dvi(-62, 166),
+    ...[147, 128, 109, 90].map((y) => sheet("alu-dark", roundRect(74, 3, 1, 1), back(-39, y, 2), { ...mesh, lift: 0.1 })),
   ];
 }

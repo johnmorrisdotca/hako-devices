@@ -1,8 +1,8 @@
-import { DRIVE, G3_BLUE, G4_GRAPHITE } from "../../power-mac-moving.ts";
-import type { DeviceState } from "../../moving.ts";
+import { DRIVE, G3_BLUE, G4_GRAPHITE, G4_QUICKSILVER, SILVER_DRIVE } from "../../power-mac-moving.ts";
+import { type DeviceState, openOf } from "../../moving.ts";
 import { type Doored, doorOf, type Making } from "../doors.ts";
 import type { Lay } from "../placing.ts";
-import { ribbedFront, shutter, tray } from "./power-mac-drives.ts";
+import { ribbedFront, shutter, silverCover, silverFront, tray } from "./power-mac-drives.ts";
 import { type Case, frame, panel } from "./power-mac-frame.ts";
 import { chassis, logicBoard } from "./power-mac-inside.ts";
 import { ports, supply } from "./power-mac-rear.ts";
@@ -44,7 +44,28 @@ function g4(_lay?: Lay, state?: DeviceState): Doored {
   };
 }
 
+const silver: Case = {
+  model: "silver",
+  width: 226, depth: 467, height: 432,
+  panel: "pale-glass", grip: "frosted", rim: "case-silver", face: "console-silver",
+  trim: "plastic-mid-grey", ring: "plastic-white",
+};
+
+function quicksilver(_lay?: Lay, state?: DeviceState): Doored {
+  const cover = doorOf(G4_QUICKSILVER, "cover", state, silverCover(silver, SILVER_DRIVE));
+  cover.open = Math.max(cover.open, Math.min(openOf(state, "tray") * 4, 1));
+  return {
+    pieces: [...frame(silver), ...chassis(silver.height, true), ...silverFront(silver), ...supply(silver)],
+    doors: [
+      doorOf(G4_QUICKSILVER, "side", state, { pieces: [...panel(silver, 1), ...logicBoard(true, true), ...ports(silver)] }),
+      cover,
+      doorOf(G4_QUICKSILVER, "tray", state, tray(silver, SILVER_DRIVE)),
+    ],
+  };
+}
+
 export const POWER_MAC: Readonly<Record<string, Making>> = {
   [G3_BLUE]: g3,
   [G4_GRAPHITE]: g4,
+  [G4_QUICKSILVER]: quicksilver,
 };

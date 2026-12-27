@@ -45,7 +45,7 @@ export const DESK_ROWS: readonly (readonly [string, string, "next" | "desktops" 
 
   ["power-mac-g5-2003", "Power Mac G5, 2003 to 2005", "classic-macs", [206, 475, 511], { "usb-a": 3, audio: 2, ethernet: 1, power: 1, pcie: 3 }],
   ["power-mac-g4-mirrored-drive-doors", "Power Mac G4, Mirrored Drive Doors, 2002 to 2003", "classic-macs", [227, 468, 432], { power: 1 }],
-  ["power-mac-g4-quicksilver", "Power Mac G4, Quicksilver, 2001 and 2002", "classic-macs", [226, 467, 432], { power: 1 }],
+  ["power-mac-g4-quicksilver", "Power Mac G4, Quicksilver, 2001 and 2002", "classic-macs", [226, 467, 432], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
   ["power-mac-g4-agp-graphics", "Power Mac G4, graphite, 1999 to 2001", "classic-macs", [226.1, 467.4, 431.8], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
   ["power-mac-g4-cube", "Power Mac G4 Cube, 2000", "classic-macs", [195.6, 195.6, 248.9], { "usb-a": 2, ethernet: 1, power: 1 }],
   ["emac-2002", "eMac, 2002 to 2005", "classic-macs", [406, 433, 406], { power: 1 }],

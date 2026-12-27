@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Redrew the Quicksilver Power Mac G4 with curved drive covers, a recessed speaker and a hinged side panel. The upper cover folds down as the optical tray slides out. / Quicksilver の Power Mac G4 を描き直しました。丸みのあるドライブカバー、奥まったスピーカー、開閉式の側面パネルを描きました。光学ドライブのトレイを引き出すと、上のカバーが手前に倒れます。
+
 - Redrew the graphite Power Mac G4 with clear grips, a ribbed DVD tray and a Zip drive. The folding side carries the board and its VGA and DVI card. / グラファイト色の Power Mac G4 を描き直しました。透明な取っ手、細い溝のあるDVDトレイ、Zipドライブを描きました。右側のパネルを倒すと、基板とVGA・DVI端子を備えたカードも一緒に動きます。
 
 - Redrew the blue and white Power Macintosh G3 with four open grips, a ribbed front and a sliding CD tray. The right panel folds down with the logic board and card brackets. / 青と白の Power Macintosh G3 を描き直しました。四隅に穴の開いた取っ手があり、前面には細い溝が並びます。CDトレイは手前に引き出せます。右側のパネルを倒すと、基板と拡張カードの取り付け金具も一緒に動きます。

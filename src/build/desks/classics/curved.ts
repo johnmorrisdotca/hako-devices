@@ -52,13 +52,6 @@ function curvedTower({ shell, panel, handles, front }: Curved): DeskSpec {
   };
 }
 
-export const G4_QUICKSILVER = curvedTower({
-  shell: "alu",
-  panel: "alu",
-  handles: "clear",
-  front: (f) => [f.mark("shell", 0, 300, 136, 38, { r: 19, mat: "shell-silver" }), f.mark("shell", 0, 248, 136, 38, { r: 19, mat: "shell-silver" }), f.round("key", 0, 196, 12), f.round("light", 0, 176, 2), f.round("slot", 0, 112, 36)],
-});
-
 export const G4_MDD = curvedTower({
   shell: "alu",
   panel: "alu",

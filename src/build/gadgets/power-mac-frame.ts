@@ -5,7 +5,7 @@ import { layer, plate } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
 
 export interface Case {
-  model: "blue" | "graphite";
+  model: "blue" | "graphite" | "silver";
   width: number;
   depth: number;
   height: number;
@@ -51,6 +51,7 @@ function grip(c: Case, end: number, top: boolean): Piece {
 function arch(c: Case, end: number, top: boolean): Piece {
   const w = c.width / 2;
   const span = c.depth / 2;
+  const late = c.model === "silver";
   const points: Point[] = [
     [0, 7], [1, 2], [5, 0], [36, 0], [41, 2], [44, 6],
     [44, 19], [39, 23], [33, 24], [6, 24], [2, 22], [0, 17],
@@ -61,14 +62,15 @@ function arch(c: Case, end: number, top: boolean): Piece {
     const slope = Math.sin(angle);
     const rise = Math.cos(angle);
     const drop = top ? 61 * (1 - rise) : 58 * Math.max(0, 1 - rise - 0.14) ** 1.42;
+    const offset = late ? 7 * t ** 4 : 4 * t ** 4;
     return points.map(([z, inset]) => [
       slope * (w - inset * Math.abs(slope)),
       (top ? c.height : 0) + (top ? -1 : 1) * (drop + inset * rise),
-      end * (span - z - 4 * t ** 4),
+      end * (span - z - offset),
     ]);
   };
   const sections = Array.from({ length: 19 }, (_, i) => section(i - 9));
-  return solid(c.grip, skin(sections, 52), place(), { line: skin(sections.filter((_, i) => i % 3 === 0), 52), weight: 1.25, plain: true });
+  return solid(c.grip, skin(sections, 52), place(), { line: skin(sections.filter((_, i) => i % (late ? 2 : 3) === 0 || i === 9), 52), weight: 1.25, plain: true });
 }
 
 // The upper and lower edges of the side panel dip between the handles.
@@ -114,13 +116,13 @@ function endWeb(c: Case, s: number, top: boolean, side: number): Piece[] {
 function latch(c: Case): Piece[] {
   const x = c.width / 2;
   const y = c.height - 106;
-  const at = facing.right(x - 8, y, 0);
+  const at = facing.right(x - (c.model === "silver" ? 5 : 8), y, 0);
   const tab = plate(-27, -27, 27, 53, [26, 3, 3, 26], 4);
   const opening = circle(14.5, 16);
   return [
-    solid(c.grip, layer(tab, 0, 5, [opening]), at, { weight: 0.8, plain: true }),
-    solid(c.ring, layer(circle(18, 16), 4, 8, [opening]), at, { weight: 0.7, plain: true }),
-    sheet(c.panel, circle(14, 18), at, { lift: 3.2, weight: 0.4 }),
+    solid(c.model === "silver" ? "steel" : c.grip, layer(tab, 0, 5, [opening]), at, { weight: 0.8, plain: true }),
+    solid(c.ring, layer(circle(18, 16), 4, c.model === "silver" ? 5 : 8, [opening]), at, { weight: 0.7, plain: true }),
+    sheet(c.model === "silver" ? c.trim : c.panel, circle(14, 18), at, { lift: 3.2, weight: 0.4 }),
     ...[-22, 22].map((z) => bar(c.trim, 4, 22, 3, 0, place(x - 4, y + 39, z), mesh, 1)),
   ];
 }
