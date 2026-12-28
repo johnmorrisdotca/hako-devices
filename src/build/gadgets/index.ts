@@ -90,6 +90,7 @@ import { kindle } from "./readers.ts";
 import { RECORDS } from "./records.ts";
 import { theSpectrum, zxSpectrum } from "./spectrum.ts";
 import { chromecast } from "./streaming.ts";
+import { NAS_GADGETS } from "./nas-tower.ts";
 import { TAPES } from "./tapes.ts";
 import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
@@ -107,6 +108,7 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
 ]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
+  ...NAS_GADGETS,
   ...GOPROS,
   ...GOPROS_5,
   ...GOPROS_4,

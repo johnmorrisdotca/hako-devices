@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2821 machines. 961 distinct shapes still to build. 1623 entries are already built: the 756 devices in this package, plus the real models those meshes cover. 1771 entries have a sourced size; the other 1050 are `null` on purpose.**
+**2821 machines. 937 distinct shapes still to build. 1647 entries are already built: the 780 devices in this package, plus the real models those meshes cover. 1771 entries have a sourced size; the other 1050 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -296,13 +296,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Kindle | 4 | 3 | 2 |
 |  | Nook | 2 | 2 | 2 |
 |  | eReader | 1 | 1 | 0 |
-| **19** | **NAS** | **54** | **54** | **25** |
+| **19** | **NAS** | **54** | **30** | **25** |
 |  | TS series | 25 | 25 | 0 |
-|  | DiskStation | 24 | 24 | 24 |
+|  | DiskStation | 24 | 0 | 24 |
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2821** | **961** | **1771** |
+|  | **Total** | **2821** | **937** | **1771** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -2046,7 +2046,7 @@ Nook 1st Edition (2009), Nook 1st Edition Wi-Fi (2010).
 
 Kobo eReader (2010).
 
-### Phase 19: NAS (54 machines, 54 shapes to build)
+### Phase 19: NAS (54 machines, 30 shapes to build)
 
 **Drobo** (1 machines, 1 shapes)
 
@@ -2064,6 +2064,6 @@ TS-133, TS-216G, TS-230, TS-231K, TS-233, TS-251A, TS-251D, TS-253D, TS-262, TS-
 
 TVS-872XT, TVS-h674, TVS-h874.
 
-**Synology DiskStation** (24 machines, 24 shapes)
+**Synology DiskStation** (24 machines, 0 shapes)
 
-DS1019+, DS118, DS119j, DS120j, DS1520+, DS1618+, DS1621+, DS1621xs+, DS1819+, DS218, DS218+, DS218j, DS218play, DS220+, DS220j, DS2419+, DS418, DS418j, DS420+, DS420j, DS620slim, DS718+, DS720+, DS920+.
+DS1019+ *built*, DS118 *built*, DS119j *built*, DS120j *built*, DS1520+ *built*, DS1618+ *built*, DS1621+ *built*, DS1621xs+ *built*, DS1819+ *built*, DS218 *built*, DS218+ *built*, DS218j *built*, DS218play *built*, DS220+ *built*, DS220j *built*, DS2419+ *built*, DS418 *built*, DS418j *built*, DS420+ *built*, DS420j *built*, DS620slim *built*, DS718+ *built*, DS720+ *built*, DS920+ *built*.
