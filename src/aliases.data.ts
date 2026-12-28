@@ -168,6 +168,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "magnavox-odyssey2-philips-videopac-g7000": ["odyssey2-philips-videopac-g7000"],
   "intellivision": ["mattel-intellivision"],
   "intellivision-ii": ["mattel-intellivision-ii"],
+  "intellivision-cartridge": ["mattel-intellivision-cartridge"],
   "xbox": ["original-xbox","xbox-original","microsoft-xbox"],
   "xbox-360-original": ["xbox-360","microsoft-xbox-360-original"],
   "xbox-360-s": ["xbox-360-slim","microsoft-xbox-360-s"],

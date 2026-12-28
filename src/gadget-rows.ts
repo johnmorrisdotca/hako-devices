@@ -122,6 +122,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["sg-1000-cartridge", "SG-1000 cartridge", "classics", [82, 20, 106], {}],
   ["sg-1000", "SG-1000", "classics", null, {}],
   ["sg-1000-joystick", "SG-1000 SJ-200 joystick", "classics", null, {}],
+  ["intellivision-cartridge", "Intellivision cartridge", "classics", null, {}],
+  ["intellivision-hand-controller", "Intellivision hand controller", "classics", null, {}],
   ["neo-geo-aes-cartridge", "Neo Geo AES cartridge", "classics", [190.5, 31.75, 146], {}],
   ["neo-geo-pocket-cartridge", "Neo Geo Pocket cartridge", "classics", [55, 8.7, 45], {}],
   ["virtual-boy-cartridge", "Virtual Boy cartridge", "classics", [75.8, 6.6, 68.4], {}],

@@ -86,6 +86,8 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "atari-jaguar": TAG_SETS[3],
   "atari-lynx": TAG_SETS[5],
   "intellivision": TAG_SETS[3],
+  "intellivision-cartridge": TAG_SETS[4],
+  "intellivision-hand-controller": TAG_SETS[6],
   "xbox": TAG_SETS[3],
   "xbox-controller-duke": TAG_SETS[6],
   "xbox-controller-s": TAG_SETS[6],
