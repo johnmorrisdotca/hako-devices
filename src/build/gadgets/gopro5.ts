@@ -101,7 +101,7 @@ function portDoor(skin: Material): Gadget {
 
 function hero(key: string, skin: Material, mark: Material, lit: Material = "lcd-dark") {
   return (_lay?: Lay, state?: DeviceState): Doored => {
-    const model: Doored = { pieces: [...shell(skin), ...front(skin, mark, lit), ...rear(), ...keys(), ...ports(), sheet("hole", circle(0.55, 8), facing.top(4, H, -3), { weight: 0.3, lift: 0.05 })] };
+    const model: Doored = { pieces: [...shell(skin), ...front(skin, mark, lit), ...rear(), ...keys(), ...ports(), sheet("hole", circle(0.55, 8), facing.top(-5.6, H, -3), { weight: 0.3, lift: 0.05 })] };
     hatch(model, key, state, door(skin), false);
     const cover = portDoor(skin);
     if (opens(state, "port-door")) model.doors = [...(model.doors ?? []), doorOf(key, "port-door", state, cover)];

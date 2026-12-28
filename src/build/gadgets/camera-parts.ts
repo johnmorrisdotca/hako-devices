@@ -74,7 +74,7 @@ export function hatch(model: Doored, key: string, state: DeviceState | undefined
 }
 
 /** A camera's own flat battery: it lies along x with its contacts at the +x end, a band round it and a tab to pull at the other end. No label of a maker's is copied. */
-export function packOf(key: string, shell: Material, band: Material, tab: Material = "plastic-grey"): Gadget {
+export function packOf(key: string, shell: Material, band: Material, tab: Material = "plastic-grey", contacts = 4): Gadget {
   const [long, thick, wide] = PACKS[key];
   const top = facing.top(0, thick, 0);
   return { pieces: [
@@ -82,7 +82,7 @@ export function packOf(key: string, shell: Material, band: Material, tab: Materi
     sheet(band, roundRect(long * 0.42, wide - 2.4, 1, 3), top, { weight: 0.6, lift: 0.05 }),
     sheet("plastic-white", roundRect(long * 0.04, wide - 9, 0.3, 2), top, { weight: 0, lift: 0.1 }),
     sheet("hole", roundRect(wide - 8, thick - 6, 0.6, 2), facing.right(long / 2, thick / 2, 0), { weight: 0.5, lift: 0.03 }),
-    ...[-7.5, -2.5, 2.5, 7.5].map((z) => sheet("pad-gold", roundRect(2.6, thick - 7.4, 0.3, 1), facing.right(long / 2, thick / 2, z), { weight: 0.35, lift: 0.08 })),
+    ...Array.from({ length: contacts }, (_, i) => (i - (contacts - 1) / 2) * 5 * (4 / contacts)).map((z) => sheet("pad-gold", roundRect(2.6, thick - 7.4, 0.3, 1), facing.right(long / 2, thick / 2, z), { weight: 0.35, lift: 0.08 })),
     body(tab, roundRect(8, 1.4, 0.6, 3), 0, 2.2, { front: 0.4, steps: 1 }, facing.left(-long / 2, thick - 3, 0), fine),
   ] };
 }

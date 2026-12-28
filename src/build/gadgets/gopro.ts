@@ -162,12 +162,12 @@ function gopro(maker: Gopro) {
   };
 }
 
-/** The flat batteries, each as it is on its own: the HERO5 to 8's, the HERO9's, and the later long-life ones, which are white. */
+/** The flat batteries, each as it is on its own: the HERO5 to 8's, the HERO9's, the white long-life one of the HERO9 to 12 and the black one of the HERO13, with its five contacts. */
 export const GOPRO_PACKS: Readonly<Record<string, () => Gadget>> = {
   "gopro-hero5-battery": () => packOf("gopro-hero5-battery", "matt-black", "band-grey"),
   "gopro-hero9-battery": () => packOf("gopro-hero9-battery", "matt-black", "switch-turquoise"),
   "gopro-enduro-battery": () => packOf("gopro-enduro-battery", "plastic-white", "plastic-grey"),
-  "gopro-hero13-battery": () => packOf("gopro-hero13-battery", "plastic-white", "console-night"),
+  "gopro-hero13-battery": () => packOf("gopro-hero13-battery", "matt-black", "switch-turquoise", "plastic-charcoal", 5),
 };
 
 /** The HERO9 to 13 differ in their mark, the flecks of the 12 and the taller screen and fins of the 13. */
