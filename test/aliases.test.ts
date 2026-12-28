@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "vitest";
 import { aliasProblems, readAliases } from "../scripts/wishlist-read.ts";
 import { aliasesOf, catalogue, findMachine } from "../src/index.ts";
+import { lineOf, tagsOf, yearOf } from "../src/tags.ts";
 import { ALIAS_DATA } from "../src/aliases.data.ts";
 
 const raw = (): { key: string; aliases: string[] }[] => JSON.parse(readFileSync("data/wishlist.json", "utf8"));
@@ -73,4 +74,13 @@ test("the well-known nicknames find their machines", () => {
     n64: "nintendo-64",
   };
   for (const [alias, key] of Object.entries(nicknames)) assert.equal(findMachine(alias)?.key, key, alias);
+});
+
+test("a name every object has is no machine", () => {
+  for (const key of ["constructor", "toString", "__proto__"]) {
+    assert.deepEqual(aliasesOf(key), []);
+    assert.equal(lineOf(key), null);
+    assert.equal(yearOf(key), null);
+    assert.deepEqual(Object.values(tagsOf(key)).flat(), []);
+  }
 });

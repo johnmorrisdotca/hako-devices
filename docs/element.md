@@ -30,6 +30,12 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 | `fireflies` | Three little lights drifting round it |
 | `no-ground` | No pool of light under it |
 | `flipped` | Turned half a turn, its screen's picture too |
+| `with` | What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge` (see [Things in its places](#things-in-its-places-and-its-wire)) |
+| `wire` | `none` shows a wired device without its wire; `full` is the default |
+| `sticker` | The label of a cartridge: `art` is its picture and the default, `plain` an empty one, `plain: #2f6fb0` an empty one in a colour, `none` takes it off (see [Its label](#its-label)) |
+| `open` | How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name (see [What opens](#what-opens)) |
+| `pressed` | The keys and buttons that are held down, by name: `shift, a` (see [What is pressed](#what-is-pressed)) |
+| `sound` | The small sounds of its moving parts; silent without it (see [Sound](#sound)) |
 | `body-colour` | `#rrggbb`: the body of the mesh in this colour, in the 3D view. A tint, not a drawing of that colour: [what colours a machine came in](assets.md#what-colours-a-machine-came-in) |
 
 ## What it says
@@ -38,9 +44,133 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 
 The parts you can style are `frame`, `figure`, `drawing`, `canvas`, `tilt` and `ruler`, with `::part()`. The element has no background of its own.
 
+## Things in its places, and its wire
+
+A device with named places can be shown with objects in them. `with` is a list of `place: object` pairs, separated by commas:
+
+```html
+<hako-device key="super-nintendo-entertainment-system-sns-001" with="controller-1: snes-controller, cartridge: snes-cartridge"></hako-device>
+```
+
+| Device | Places | What goes in |
+| --- | --- | --- |
+| `super-nintendo-entertainment-system-sns-001` | `controller-1`, `controller-2` | `snes-controller`: it lies on the table in front of the console, its plug in the socket and its whole cord between them, the slack in a coil |
+| | `cartridge` | `snes-cartridge`, its label to the front. The door over the slot is down while it stands there |
+| `nintendo-64` | `cartridge` | `nintendo-64-cartridge`, its label to the front |
+| `playstation-scph-1000` | `controller-1`, `controller-2` | `playstation-controller` or `dualshock`: it lies on the table in front of the console, its plug in the socket under the memory card's slot, the slack of its cord in a coil |
+| | `disc` | `compact-disc`, on the hub under the lid: it shows with `open` |
+| `dreamcast-controller` | `memory-unit-1`, `memory-unit-2` | `dreamcast-vmu`: it goes into the bay at the far end, plug first and without its cap. `memory-unit-1` is the upper slot, where its screen lies under the window; `memory-unit-2` is the lower one. A line drawing shows only the screen in the window |
+| `dreamcast` | `controller-1` to `controller-4` | `dreamcast-controller`: it lies on the table in front of the console, its plug in one of the four sockets; its cord leaves it at the player's end and comes round to the console, the slack in a coil |
+| | `disc` | `gd-rom`, on the hub under the lid: it shows with `open` |
+| `nintendo-gamecube` | `controller-1` to `controller-4` | `nintendo-gamecube-controller`: it lies on the table in front of the console, its plug in one of the four sockets, the slack of its cord in a coil |
+| | `disc` | `gamecube-game-disc`, on the hub under the lid: it shows with `open` |
+| | `memory-card-1`, `memory-card-2` | `gamecube-memory-card`, in one of the two slots under the sockets, its label up, 25 mm deep (an estimate) |
+| `super-famicom` | `cartridge` | `super-famicom-cartridge`, its label to the front. The door over the slot is down while it stands there |
+| `nintendo-entertainment-system-nes-001` | `cartridge` | `nes-cartridge`, lying in the bay with its label up. The flap shuts over it, so it shows with `open="1"` |
+| `family-computer-famicom` | `cartridge` | `famicom-cartridge`, its label to the front. The red door is open while it stands there |
+| | `controller-1`, `controller-2` | `famicom-controller-1`, `famicom-controller-2`. The console has its own two in their bays from the start: `controller-1: none` takes one out, and the object of that name takes its place |
+| `amiga-1000` | `keyboard` | `amiga-1000-keyboard`: it lies in front of the case, and its wound cord runs under the case to the socket at the back |
+| | `garage` | `amiga-1000-keyboard` again: pushed into the room under the case, where it is kept |
+| | `mouse` | `amiga-1000-mouse`: it lies at the right, its plug in the first socket on the right side |
+| `game-boy-dmg-01`, `game-boy-pocket-mgb-001`, `game-boy-color-cgb-001` | `cartridge` | `game-boy-cartridge`: it goes into the back with its label outwards, so a drawing, which looks at the front, shows only its top edge |
+| `game-boy-advance-agb-001`, `game-gear` | `cartridge` | `game-boy-advance-cartridge`, `game-gear-cartridge`: each goes into the back with its label outwards |
+| `mega-drive-genesis-model-1` | `cartridge` | `mega-drive-cartridge`, its label to the front |
+| `master-system-original` | `cartridge` | `master-system-cartridge`: the strip on its top end is read from the front |
+| `atari-2600-four-switch`, `atari-7800` | `cartridge` | `atari-2600-cartridge`: its picture faces the back, and the strip on its end is read from the front |
+| `vinyl-single-7-inch` | `adapter` | `record-adapter-45-rpm`, in the large hole of the record |
+
+A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.
+
+```html
+<hako-device key="snes-controller" wire="none"></hako-device>
+```
+
+With neither attribute nothing changes and nothing more is loaded: the device is its shipped drawing and mesh. With one of them the element loads the builder (the same chunk a `build` description uses, with three.js) and makes the drawing and the mesh of that state in the page; no file is shipped for a state. A place the device does not have, or an object that does not fit it, is an error the element reports with `hako-error`, and it says which places there are. In code: `buildDevice(key, { with: { "controller-1": "snes-controller" }, wire: "none" })` from `@johnmorrisdotca/hako-devices/build`.
+
+The picture is framed on the device and the objects in its places, not on their wires, and a wire never changes the side a device is seen from: it only moves the camera back a little.
+
+## Its label
+
+A cartridge carries a label with a small picture of our own: no real game, maker or character is on it. `sticker` says what is there.
+
+```html
+<hako-device key="game-boy-cartridge" sticker="plain: #2f6fb0" print="HELLO"></hako-device>
+```
+
+- `art`, or nothing: the picture.
+- `plain`: an empty label, cream, or in the colour you name after it (`#rrggbb`). `print` writes your own words on it.
+- `none`: no label. The shallow recess it lay in is there, as on the real one.
+
+It goes for the 3D view and both drawings, and for a cartridge that stands in a console. A device with no label takes no notice. In code: `buildDevice("game-boy-cartridge", { sticker: "plain", stickerColour: "#2f6fb0" })`.
+
+## What opens
+
+A part that opens on the real device opens here, with its inside drawn. `open` says how far, from 0 (shut) to 1 (fully open); the attribute alone means fully open, and a device with several such parts names them (`open="lid: 1, tray: 0"`).
+
+```html
+<hako-device key="playstation-scph-1000" open="1" with="disc: compact-disc"></hako-device>
+```
+
+| Device | Opens | Its inside | Places under it |
+| --- | --- | --- | --- |
+| `playstation-scph-1000` | `lid`: the round lid turns up about its back edge, by about 55 degrees (an estimate: nobody states the angle) | the well, the drive's black plate, the hub and the lens in its slot | `disc` takes `compact-disc`, its printed side up: `sticker` says what is printed on it |
+| `dreamcast` | `lid`: the round lid with its tail turns up about the back edge, by about 60 degrees (an estimate: nobody states the angle) | the ledge the lid rests on and the round well in it (its depth is an estimate), with the tray and its two hollows for a finger, the drive's black plate, the hub and the lens in its slot; inside the lid its rim; a disc in the place `disc` lies on the hub |
+| `nintendo-gamecube` | `lid`: the square lid with the round black plate turns up about its back edge, by about 60 degrees (an estimate: nobody states the angle) | the ledge the lid's rim rests on and the round well in it, about 20 mm deep (an estimate), with the drive's round black plate, the hub and the lens in its slot at the bottom; inside the lid its rim and the round clamp; a disc in the place `disc` lies on the hub |
+| `family-computer-famicom` | `door`: the red band folds right over about its back edge and lies in front of the vents (180 degrees) | the well with its long connector | `cartridge`, which holds the door open |
+| `nintendo-entertainment-system-nes-001` | `door`: the flap turns up about its top back edge, by about 100 degrees | the bay and the mouth of the tray | `cartridge` |
+| `super-famicom` | `door`: the strip over the slot goes down into it about its back edge, by about 82 degrees | the well with its connector | `cartridge`, which holds the door open |
+| `super-nintendo-entertainment-system-sns-001` | `door`: the strip over the slot goes down into it about its front edge, by about 88 degrees | the well with its connector | `cartridge`, which holds the door open |
+
+How far a console's door goes is an estimate: nobody states it. The Famicom's and the NES's doors are drawn from photographs of open ones; which edge the Super Famicom's and the SNES's turn about, and how deep their wells are, is judged from the shut machine.
+
+With `open` set, even to 0, the device is built in the page with its lid as a part of its own, so in the 3D view a press on the lid opens it and a second press shuts it. The lid moves for a little under half a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. The element changes its own `open` attribute when the reader presses, so a page can read it. What lies in a place under a shut lid is in the 3D model and is left out of the drawing. The direction the device is seen from is the same shut, half open and open, and the same as with nothing set: the view is framed once, on the device with its lid shut and fully open, so nothing turns or jumps while the lid moves.
+
+## What is pressed
+
+A key, a button or a direction pad goes down when it is pressed. `pressed` names the ones that are held down, with commas between them; the attribute alone, with no name, builds the device ready to be pressed.
+
+```html
+<hako-device key="macintosh-keyboard" pressed="shift, a"></hako-device>
+```
+
+| Device | Names | How far |
+| --- | --- | --- |
+| `macintosh-keyboard` | every key: a letter is its letter (`a`), a digit its digit (`1`), and the others are `backquote`, `minus`, `equal`, `backspace`, `tab`, `bracket-left`, `bracket-right`, `backslash`, `caps-lock`, `semicolon`, `quote`, `return`, `shift`, `comma`, `period`, `slash`, `shift-right`, `option`, `command`, `space`, `enter`, `option-right` | 3.5 mm (an estimate: nobody states it) |
+| `apple-usb-mouse` | `left`, its one button: the far end of its top | it tips down 1 mm at the far end (an estimate) |
+| `snes-controller` | `a`, `b`, `x`, `y`, `l`, `r`, `start`, `select`; `up`, `down`, `left`, `right` lean the cross towards that arm | 1 to 1.5 mm |
+| `playstation-controller` | `up`, `down`, `left`, `right`, four keys of their own; `triangle`, `circle`, `cross`, `square`; `l1`, `l2`, `r1`, `r2`; `start`, `select` | 1 to 1.5 mm (estimates) |
+| `dualshock` | the fourteen of `playstation-controller`; `l3`, `r3`, a stick pushed down (it does not lean); `analog`, the key between the sticks | 1 to 1.5 mm (estimates) |
+| `dreamcast-controller` | `a`, `b`, `x`, `y`, `start`; `l`, `r`, the two triggers, which turn about their upper edge into the hollows behind them; `up`, `down`, `left`, `right` lean the cross towards that arm; `stick-up`, `stick-down`, `stick-left`, `stick-right` lean the stick that way | 0.8 to 1.2 mm, the triggers 9 mm at their lower edge (estimates) |
+| `nintendo-gamecube-controller` | `a`, `b`, `x`, `y`, `z`, `start`; `l`, `r`, the two triggers; `up`, `down`, `left`, `right` lean the cross towards that arm; `stick-up`, `stick-down`, `stick-left`, `stick-right` and `c-up`, `c-down`, `c-left`, `c-right` lean a stick that way | 0.8 to 1.5 mm, the triggers 5 mm, the sticks 2.2 mm at the rim of the cap (estimates) |
+| `nintendo-gamecube` | `power`, `reset`, `open`, the three round keys on its top | 1.5 mm (an estimate) |
+| `dreamcast` | `power`, `open`, the two round keys at the front of its top | 1.5 mm (an estimate) |
+| `amiga-1000-keyboard` | every key, named as on the Macintosh Keyboard, and also `escape`, `f1` to `f10`, `delete`, `help`, `control`, `alt`, `alt-right`, `amiga`, `amiga-right`, `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, and on the pad `numpad0` to `numpad9`, `numpad-decimal`, `numpad-subtract`, `numpad-enter` | 4 mm (the keyboard's own drawing, quoted by the Deskthority wiki) |
+| `amiga-1000-mouse` | `left`, `right` | 1 mm (an estimate) |
+| `amiga-1000` | `eject`, the key of the disk drive | 3 mm (an estimate) |
+
+With `pressed` set, even to nothing, the device is built in the page with its keys as parts that move. In the 3D view a key is down for as long as the reader holds it with the pointer, and the device does not turn under that press. A keyboard's keys also go down with the reader's own keys while it is in view (typing A presses A), though not while the reader writes in a field of the page. The element changes its own `pressed` attribute, so a page can read it. A key goes down in a twentieth of a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. All keys of one material are one mesh, and a key is a run of its triangles, so a keyboard is drawn in one call however many keys it has. In the drawing a pressed key is lower by its travel and its foot stays in the well. The direction the device is seen from and the box it is framed on are the same whatever is down.
+
+`hako-move` (below) says `press` and `release` with the key's name, and `detail.sound` is the kind of sound the device's keys make: `click-key`, `mouse-button` or `pad-button`.
+
+Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press` or `release`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
+
+## Sound
+
+The package is silent. With `sound`, the element plays a small sound for each `hako-move` that has one: a key going down and, lighter, coming up, a mouse button, a controller button, a lid, a thing going into a place.
+
+```html
+<hako-device key="macintosh-keyboard" pressed sound></hako-device>
+```
+
+The sounds are short takes made for this package, one to four for each part and each way it moves; one is picked each time and played a little differently. None is a maker's own sound, and they are under the package's MIT licence like the rest. Most are a third of a second or less; the longest, a disc tray sliding, is just over a second. The file that holds them (about 155 KB) is fetched only by an element with `sound`, when its first part moves. Nothing sounds before the reader has pressed something on the page, and a device that only turns never sounds. A page that wants its own sounds leaves `sound` off and listens to `hako-move`.
+
+Without the attribute nothing changes: the device is its shipped drawing and mesh, shut. In code: `buildDevice("playstation-scph-1000", { open: 1, with: { disc: "compact-disc" } })`, and `{ live: true }` for the shut device with its moving parts.
+
 ## Keys and touch
 
 Drag turns it and a finger still scrolls the page up and down. These are the element's own hands, for a page that adds none; [the family's view controls](#the-familys-view-controls) can take them over. Once it has the focus the wheel and a pinch zoom. Arrow keys turn it, `+` and `-` zoom, Home, `0` or a double-click put it back. On a phone leaning it turns the view a little; where a browser must ask first, a "Tilt to turn" button asks. Under `prefers-reduced-motion` nothing turns by itself and the crossfade is a short fade. The 3D canvas is held to a pixel budget (`pixelRatioFor`: a ratio of 2 at most, 4096 pixels on a side and 6 million in all), and it draws only while something moves, never out of sight or in a hidden tab.
+
+A device that is held in the hand (a phone, a tablet, a handheld console, a controller, a calculator, a music player, a watch, a mouse) turns nearly right round, to 175 degrees from straight above, so that its underside can be seen. While the view is from below, the pool of light on the ground is not drawn. A device that stands on a table stops a little under its edge, at 108 degrees, as it always has.
 
 ## The family's view controls
 

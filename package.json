@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/hako-devices",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "Hako Devices 箱: line drawings and 3D views of Raspberry Pis, Macs, PCs, phones, tablets, game consoles, NAS boxes and classic machines, as a web component, with tags to filter 2,200+ machines by CPU, brand and more, and a typed way to assemble machines from parts. No logos. three.js is a peer dependency.",
   "keywords": [
     "device-catalog",
@@ -135,6 +135,7 @@
     "family:readme": "kazoku-family-readme",
     "machines": "node scripts/make-machines.ts",
     "revisions": "node scripts/build-revisions.ts",
+    "sounds": "node scripts/make-sounds.ts",
     "docs:site": "pnpm build && kazoku-docs-site build",
     "docs:check": "pnpm build && kazoku-docs-site check",
     "size": "kazoku-docs-site size"

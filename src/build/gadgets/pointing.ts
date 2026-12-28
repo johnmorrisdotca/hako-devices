@@ -2,6 +2,7 @@
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Vec3 } from "../kit.ts";
 import { type CapLayout, caps } from "../caps.ts";
+import { facingOut } from "./controllers.ts";
 import { atHeight, bar, circle, type Gadget, facing, inset, moveAll, place, type Point, roundRect, sheet, skin, solid, stud, surface, torusRing, turned, wire } from "../solid.ts";
 
 const { cos, PI, sin } = Math;
@@ -18,13 +19,15 @@ export function macKeyboard(): Gadget {
     across: 14.5,
     mat: "key-taupe",
     shape: { high: 11, side: 2.9, front: 3.6, back: 1.4, dish: 0.9, lean: 0.8, round: 1.2 },
+    // how far a key goes down is an estimate: nobody states it for this keyboard
+    travel: 3.5,
     rows: [
-      { y: 38.1, keys: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5] },
-      { y: 19.05, keys: [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
-      { y: 0, keys: [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.75] },
-      { y: -19.05, keys: [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25] },
-      { y: -38.1, from: 0.75, keys: [1, 1.5, -8, 1.5, 1] },
-      { y: -38.1, from: 3.25, keys: [8], shape: { high: 10.5, side: 2.2, front: 3.4, back: 2.6, dish: -0.8, round: 1.2 } },
+      { y: 38.1, keys: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5], names: ["backquote", ..."1234567890", "minus", "equal", "backspace"] },
+      { y: 19.05, keys: [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], names: ["tab", ..."qwertyuiop", "bracket-left", "bracket-right", "backslash"] },
+      { y: 0, keys: [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.75], names: ["caps-lock", ..."asdfghjkl", "semicolon", "quote", "return"] },
+      { y: -19.05, keys: [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25], names: ["shift", ..."zxcvbnm", "comma", "period", "slash", "shift-right"] },
+      { y: -38.1, from: 0.75, keys: [1, 1.5, -8, 1.5, 1], names: ["option", "command", "enter", "option-right"] },
+      { y: -38.1, from: 3.25, keys: [8], shape: { high: 10.5, side: 2.2, front: 3.4, back: 2.6, dish: -0.8, round: 1.2 }, names: ["space"] },
     ],
   };
   const plan = roundRect(W, D, 11, 5);
@@ -105,6 +108,7 @@ export function roundMouse(): Gadget {
     const share = Math.min(0.995, Math.hypot(x, y + half));
     return on(share, Math.atan2(y + half, x), 0.12);
   });
+  const top = solid("frosted", mergeGeometries(white), place(), { weight: 1.2 });
   const lathe: Point[] = [[0, 0.8], [26, 0.8], [30, 1.2], [34.4, 3], [36.2, 4.7], [35.4, 4.9], [0.01, 4.9]];
   return {
     pieces: [
@@ -113,7 +117,8 @@ export function roundMouse(): Gadget {
       turned("plastic-white", [[27.5, 10], [27, 15], [23, 20], [15, 24], [6, 26], [0, 26]], place(), { only: "mesh" }, 32),
       turned("plastic-platinum", lathe, place(), { weight: 1.2 }, 40, 28),
       solid("frosted-teal", mergeGeometries(green), place(), { weight: 1.2 }),
-      solid("frosted", mergeGeometries(white), place(), { weight: 1.2 }),
+      // its one button is the far end of the top, which bends down from the middle of the button's edge: how far is an estimate
+      { ...top, split: (at) => [{ ...facingOut({ ...top, at }, at.clone().multiply(facing.top(0, 0, 0))), press: { names: ["left"], travel: 1, tips: { at: [0, 0.26 * R], towards: [0, 1], reach: 0.74 * R } } }] },
       solid("band-grey", surface([strip(-0.008), strip(0.008)]), place(), { weight: 0.5 }),
       sheet("band-grey", roundRect(6, 0.9, 0.4, 2), place(0, 22.4, -27.4, -52, 0, 0), { weight: 0.4 }),
       solid("frosted", torusRing(7.4, 0.55), place(0, 29.5, 0), { weight: 0.7 }),

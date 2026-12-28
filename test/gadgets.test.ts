@@ -5,18 +5,22 @@ import { buildDevice } from "../src/build/index.ts";
 import { capGeometry, capsOf } from "../src/build/caps.ts";
 import { GADGETS } from "../src/build/gadgets/index.ts";
 import { atHeight, circle, inset, type Point, pushed, roundRect, skin, solid, surface } from "../src/build/solid.ts";
+import { crossPad, roundButton } from "../src/build/buttons.ts";
 import { Box } from "../src/build/kit.ts";
 import { Drawing } from "../src/draw/drawing.ts";
 import { gadgetDrawing } from "../src/draw/solid.ts";
 import { DEVICES } from "../src/index.ts";
 import { gadgetMesh, place } from "../src/build/solid.ts";
-import { GADGET_ROWS } from "../src/gadget-rows.ts";
+import { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS, GADGET_ROWS } from "../src/gadget-rows.ts";
 
 /** The size each machine is listed with. */
 const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
 
 /** Listed without what the drawing also shows: a cord, an aerial, a lid or a stand standing open. The number is the side that differs: width, depth or height. */
-const LONGER: Readonly<Record<string, readonly number[]>> = { "apple-usb-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2] };
+const LONGER: Readonly<Record<string, readonly number[]>> = { "game-boy-advance-agb-001": [1], "apple-usb-mouse": [1], "amiga-1000-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2], "snes-controller": [2], "super-famicom-controller": [2], "famicom-controller-1": [2], "famicom-controller-2": [2] };
+
+// Nintendo lists the case thickness separately from the depth over the sticks and triggers.
+const OVER_STICKS: Readonly<Record<string, number>> = { "nintendo-switch": 28.4, "nintendo-switch-joy-con-grip": 49.1, "nintendo-switch-lite": 28.4 };
 
 const volume = (g: THREE.BufferGeometry) => {
   const p = g.getAttribute("position");
@@ -37,7 +41,12 @@ test("a mesh made of solids is the size of its row", () => {
     if (!size) continue;
     const built = buildDevice(key);
     size.forEach((of, side) => {
-      if (LONGER[key]?.includes(side)) assert.ok(built.size[side] > of, `${key} side ${side}`);
+      // Sony excludes projections. The Vita’s sticks and rear camera add 7.3 mm.
+      if (key === "playstation-vita-pch-1000" && side === 1) of += 7.3;
+      // The first PSP has a raised analogue disc and battery release.
+      if (key === "psp-psp-1000" && side === 1) of += 1.9;
+      if (side === 1 && OVER_STICKS[key]) assert.equal(built.size[side], OVER_STICKS[key], key);
+      else if (LONGER[key]?.includes(side)) assert.ok(built.size[side] > of, `${key} side ${side}`);
       else assert.ok(Math.abs(built.size[side] - of) <= Math.max(1.6, of * 0.06), `${key} side ${side}: mesh ${built.size[side]}, listed ${of}`);
     });
   }
@@ -75,6 +84,27 @@ test("a cap is as wide as its key and as high as its shape, and rows leave gaps 
   assert.deepEqual(placed.map(({ x, w }) => [x, w]), [[-15, 9], [10, 19]]);
 });
 
+test("a direction pad and a round button stand on their face, right side out, as wide as asked", () => {
+  for (const [g, w, high] of [[crossPad(20, 7, 3, { rise: 0.5 }), 20, 3.5], [roundButton(5, 3, { dome: -0.4 }), 10, 3], [roundButton(5, 3, { dome: 0.4 }), 10, 3.4]] as const) {
+    g.computeBoundingBox();
+    const { min, max } = g.boundingBox ?? new THREE.Box3();
+    assert.ok(Math.abs(max.x - min.x - w) < 0.01 && Math.abs(min.z) < 0.01 && Math.abs(max.z - high) < 0.06, `${max.toArray()}`);
+    assert.ok(volume(g) > 0);
+  }
+});
+
+test("a controller names every button once, and each goes down by less than it stands out", () => {
+  const presses = new Map<string, number>();
+  for (const piece of GADGETS["nes-controller"]().pieces) if (piece.is === "solid" && piece.press) for (const name of piece.press.names) presses.set(name, piece.press.travel);
+  assert.deepEqual([...presses.keys()].sort(), ["a", "b", "down", "left", "right", "select", "start", "up"]);
+  assert.ok([...presses.values()].every((travel) => travel > 0 && travel < 3));
+});
+
+test("a cord that trails off a device is in its mesh and left out of its size and its view", () => {
+  const { size, glb } = buildDevice("nes-controller");
+  assert.ok(size[1] < 54 && glb().size[1] > 100, `${size} ${glb().size}`);
+});
+
 test("in a drawing a hidden solid is left out and a nearer one is drawn over a farther one", () => {
   const block = (mat: "gold" | "steel" | "plastic-white", w: number, z: number) => pushed(mat, roundRect(w, w, 0), 5, 0, place(0, w / 2, z));
   const draw = (pieces: ReturnType<typeof block>[]) => {
@@ -94,4 +124,26 @@ test("a surface looks one way, and a solid's defaults are a detail's", () => {
   const g = surface([[[0, 0, 0], [1, 0, 0]], [[0, 1, 0], [1, 1, 0]]]);
   assert.ok(g.getAttribute("normal").getZ(0) > 0.99);
   assert.equal(solid("steel", g).weight, 0.8);
+});
+
+test("a part that comes off and the place it goes into are both on the list, and each says a way in and a way up at right angles", () => {
+  const known = new Set(GADGET_ROWS.map(([key]) => key));
+  for (const key of Object.keys(GADGET_PLUGS)) assert.ok(known.has(key), key);
+  for (const key of Object.keys(GADGET_PLACES)) assert.ok(DEVICES.some((device) => device.key === key), key);
+  for (const { into, up } of [...Object.values(GADGET_PLUGS), ...Object.values(GADGET_PLACES).flatMap((places) => Object.values(places))]) {
+    assert.equal(Math.hypot(...into), 1);
+    assert.equal(Math.hypot(...up), 1);
+    assert.equal(into[0] * up[0] + into[1] * up[1] + into[2] * up[2], 0);
+  }
+});
+
+test("a lid that opens is a group of its machine's own solids, and its hinge has a direction and an angle", () => {
+  for (const [key, lids] of Object.entries(GADGET_LIDS)) {
+    const groups = new Set(GADGETS[key]().pieces.map((piece) => ("group" in piece ? piece.group : undefined)));
+    for (const [name, { axis, turn }] of Object.entries(lids)) {
+      assert.ok(groups.has(name), `${key} ${name}`);
+      assert.equal(Math.hypot(...axis), 1);
+      assert.ok(Math.abs(turn) > 0 && Math.abs(turn) <= 180);
+    }
+  }
 });

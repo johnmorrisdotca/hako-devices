@@ -2,8 +2,28 @@
 // a small PC by its product name. A machine that does not say gets its family's plain key or `unknown`, never a guess. Pure: any odd input gives `unknown`, never an exception.
 // The tables below are facts about what machines report: product names as plain words.
 
+/**
+ * The small screen found on a board: a touch panel, an OLED, or `""` for none.
+ *
+ * @example
+ * ```ts
+ * import type { PanelFace } from "@johnmorrisdotca/hako-devices";
+ * const panel: PanelFace = "oled";
+ * console.log(panel); // oled
+ * ```
+ */
 export type PanelFace = "pitft" | "oled" | "";
 
+/**
+ * What a program can read about the machine it runs on, for `deviceKeyOf`.
+ *
+ * @example
+ * ```ts
+ * import { deviceKeyOf, type DeviceFacts } from "@johnmorrisdotca/hako-devices";
+ * const facts: Partial<DeviceFacts> = { platform: "linux", model: "Raspberry Pi 5 Model B Rev 1.0" };
+ * console.log(deviceKeyOf(facts)); // pi5
+ * ```
+ */
 export interface DeviceFacts {
   /** `darwin`, `linux` or anything else. */
   platform: string;
@@ -22,7 +42,17 @@ export interface DeviceFacts {
 
 const text = (value: unknown): string => (typeof value === "string" ? value.replace(/\0/g, " ").trim() : "");
 
-/** A panel's word: one of the two screens, else "". */
+/**
+ * A panel's word: one of the two screens, else "".
+ *
+ * @param value Anything.
+ * @returns `"pitft"`, `"oled"`, or `""` for anything else.
+ * @example
+ * ```ts
+ * import { cleanPanelFace } from "@johnmorrisdotca/hako-devices";
+ * console.log(cleanPanelFace(" PiTFT ")); // pitft
+ * ```
+ */
 export function cleanPanelFace(value: unknown): PanelFace {
   const word = text(value).toLowerCase();
   return word === "pitft" || word === "oled" ? word : "";
@@ -30,7 +60,18 @@ export function cleanPanelFace(value: unknown): PanelFace {
 
 type PiBoard = "zero" | "zero-w" | "1b-plus" | "2b" | "3a-plus" | "3b-plus" | "3" | "4" | "400" | "5" | "500" | "cm4";
 
-/** The board from a model line, as exactly as the line says; "3" is the plain answer for an older or a smaller board with no picture of its own. Null when it is not one. */
+/**
+ * The board from a model line, as exactly as the line says; "3" is the plain answer for an older or a smaller board with no picture of its own. Null when it is not one.
+ *
+ * @param model The model line of `/proc/device-tree/model`.
+ * @returns A short board name such as `"4"` or `"zero-w"`, or `null` when the line is not a Raspberry Pi's.
+ * @example
+ * ```ts
+ * import { piBoard } from "@johnmorrisdotca/hako-devices";
+ * console.log(piBoard("Raspberry Pi 4 Model B Rev 1.4")); // 4
+ * console.log(piBoard("a toaster")); // null
+ * ```
+ */
 export function piBoard(model: string): PiBoard | null {
   const line = text(model);
   if (!/^Raspberry Pi\b/i.test(line)) return null;
@@ -67,7 +108,19 @@ const PI_KEYS: Record<PiBoard, string> = {
 /** The boards that keep their own picture whatever a panel says. */
 const NO_HAT_PICTURE: readonly PiBoard[] = ["zero", "zero-w", "400", "500", "5"];
 
-/** A board's key from its model line and the screen found on it. */
+/**
+ * A board's key from its model line and the screen found on it.
+ *
+ * @param model The model line of `/proc/device-tree/model`.
+ * @param panel The screen found on the board, `"pitft"` or `"oled"`. Some boards keep their own picture whatever it says.
+ * @returns A catalogue key, or `null` when the line is not a Raspberry Pi's.
+ * @example
+ * ```ts
+ * import { piKey } from "@johnmorrisdotca/hako-devices";
+ * console.log(piKey("Raspberry Pi 4 Model B Rev 1.4")); // pi4
+ * console.log(piKey("Raspberry Pi 4 Model B Rev 1.4", "pitft")); // pi4-pitft
+ * ```
+ */
 export function piKey(model: string, panel: unknown = ""): string | null {
   const board = piBoard(model);
   if (!board) return null;
@@ -82,7 +135,17 @@ export function piKey(model: string, panel: unknown = ""): string | null {
 /** A NAS series' picture: its bays. A number is its series then a two-digit year (DS1515+ is series 15). A 6- or 8-bay shows the 5-bay one; a series not listed the 4-bay one. */
 const SERIES_BAYS: Readonly<Record<string, number>> = { "1": 1, "2": 2, "3": 2, "4": 4, "6": 5, "7": 2, "8": 5, "9": 4, "10": 5, "15": 5, "16": 5, "18": 5 };
 
-/** A NAS's key from its model name ("DS923+", "RS820RP+"), with or without its maker's name; null when it is not one. */
+/**
+ * A NAS's key from its model name ("DS923+", "RS820RP+"), with or without its maker's name; null when it is not one.
+ *
+ * @param name A model name such as `"DS923+"`, with or without the maker's name.
+ * @returns A catalogue key by the number of bays, or `null` when the name is not a DS or RS model.
+ * @example
+ * ```ts
+ * import { nasKey } from "@johnmorrisdotca/hako-devices";
+ * console.log(nasKey("DS923+"), nasKey("toaster")); // nas-4bay null
+ * ```
+ */
 export function nasKey(name: string): string | null {
   const model = text(name).replace(/^synology\s+/i, "").toUpperCase();
   if (!/^(DS|RS)\d{2,4}[A-Z+]*$/.test(model)) return null;
@@ -124,7 +187,17 @@ const MAC_LISTS: readonly (readonly [readonly string[], string])[] = [
   [["Mac14,7", "Mac14,15", "Mac15,13", "Mac16,13"], "macbook"],
 ];
 
-/** A desktop or laptop's key by its hardware identifier, exactly as listed; else by its prefix; an identifier nobody has listed yet shows the small desktop. */
+/**
+ * A desktop or laptop's key by its hardware identifier, exactly as listed; else by its prefix; an identifier nobody has listed yet shows the small desktop.
+ *
+ * @param macModel A hardware identifier, as `sysctl hw.model` gives it.
+ * @returns A catalogue key. An identifier that is not listed gets a plain Mac by its prefix.
+ * @example
+ * ```ts
+ * import { macKey } from "@johnmorrisdotca/hako-devices";
+ * console.log(macKey("Mac13,1")); // mac-studio
+ * ```
+ */
 export function macKey(macModel: string): string {
   const id = text(macModel);
   const listed = MAC_LISTS.find(([list]) => list.includes(id));
@@ -207,7 +280,17 @@ const NUC_BODY_CODES: readonly [RegExp, string][] = [
   [/\b(CM8|CM11|B?ELM1)/, "nuc-compute-element"],
 ];
 
-/** A PC's key by its product name: a NUC by its product code, one whose code is not known the plain small PC, else `unknown`. */
+/**
+ * A PC's key by its product name: a NUC by its product code, one whose code is not known the plain small PC, else `unknown`.
+ *
+ * @param dmiProduct The product name in `/sys/class/dmi/id/product_name`.
+ * @returns The key of the NUC it names, `"nuc"` for a NUC whose code is not listed, else `"unknown"`.
+ * @example
+ * ```ts
+ * import { pcKey } from "@johnmorrisdotca/hako-devices";
+ * console.log(pcKey("NUC8i5BEH"), pcKey("OptiPlex")); // nuc-bean-canyon-tall unknown
+ * ```
+ */
 export function pcKey(dmiProduct: string): string {
   const name = text(dmiProduct).toUpperCase();
   const found = NUC_BODY_CODES.find(([code]) => code.test(name));
@@ -215,7 +298,18 @@ export function pcKey(dmiProduct: string): string {
   return /\bR?NUC/.test(name) ? "nuc" : "unknown";
 }
 
-/** One key for a machine. Order: a board, a NAS someone named, a Mac (not in a container), a small PC, else `unknown`. */
+/**
+ * One key for a machine. Order: a board, a NAS someone named, a Mac (not in a container), a small PC, else `unknown`.
+ *
+ * @param facts What is known of the machine. Every field may be left out.
+ * @returns One key, `"unknown"` when nothing tells, also for `null` or `undefined`.
+ * @example
+ * ```ts
+ * import { deviceKeyOf } from "@johnmorrisdotca/hako-devices";
+ * console.log(deviceKeyOf({ platform: "darwin", macModel: "Mac16,10" })); // mac-mini
+ * console.log(deviceKeyOf(null)); // unknown
+ * ```
+ */
 export function deviceKeyOf(facts: Partial<DeviceFacts> | null | undefined): string {
   const f = facts ?? {};
   const board = piKey(text(f.model), f.panel) ?? piKey(text(f.toldModel), f.panel);

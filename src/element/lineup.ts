@@ -19,8 +19,16 @@ const LINEUP_CSS = `
 
 let lineupSheet: CSSStyleSheet | null = null;
 
-/** Machines side by side at true relative size on one shared baseline: `<hako-lineup keys="pi-zero,pi5,nas-2bay" unit="1.5px/mm" ruler labels>`. What does not fit wraps onto
- * another row on the same scale, so nothing is ever out of sight. */
+/**
+ * Machines side by side at true relative size on one shared baseline: `<hako-lineup keys="pi-zero,pi5,nas-2bay" unit="1.5px/mm" ruler labels>`. What does not fit wraps onto
+ * another row on the same scale, so nothing is ever out of sight.
+ *
+ * @example
+ * ```ts
+ * import { HakoLineup } from "@johnmorrisdotca/hako-devices/element";
+ * console.log(HakoLineup.observedAttributes.join()); // keys,unit,style,drawing-style,assets,mode,ruler,labels
+ * ```
+ */
 export class HakoLineup extends HTMLBase {
   static readonly observedAttributes = ["keys", "unit", "style", "drawing-style", "assets", "mode", "ruler", "labels"];
 

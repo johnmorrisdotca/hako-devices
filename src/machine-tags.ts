@@ -8,7 +8,15 @@ type TagWords = Readonly<Record<HakoLanguage, string>> & {
   readonly search: Readonly<Record<HakoLanguage, readonly string[]>>;
 };
 
-/** The names, readings and search words for the machine-kind tags. */
+/**
+ * The names, readings and search words for the machine-kind tags.
+ *
+ * @example
+ * ```ts
+ * import { TAGS } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(TAGS.find((tag) => tag.id === "laptop")?.en); // Laptop
+ * ```
+ */
 export const TAGS = [
   { id: "computer", en: "Computer", ja: "コンピューター", fr: "Ordinateur", reading: "こんぴゅーたー",
     search: { en: ["computers"], ja: ["コンピュータ", "パソコン"], fr: ["ordinateurs"] } },
@@ -54,6 +62,30 @@ export const TAGS = [
     search: { en: ["home consoles", "home video game console"], ja: ["据え置き型ゲーム機"], fr: ["consoles de salon"] } },
   { id: "hybrid-console", en: "Hybrid console", ja: "ハイブリッドゲーム機", fr: "Console hybride", reading: "はいぶりっどげーむき", parent: "game-console",
     search: { en: ["hybrid consoles"], ja: ["ハイブリッド型ゲーム機"], fr: ["consoles hybrides"] } },
+  { id: "game-accessory", en: "Game accessory", ja: "ゲーム周辺機器", fr: "Accessoire de jeu", reading: "げーむしゅうへんきき",
+    search: { en: ["game accessories", "console accessory"], ja: ["ゲームアクセサリー"], fr: ["accessoires de jeu", "accessoire de console"] } },
+  { id: "game-controller", en: "Game controller", ja: "ゲームコントローラー", fr: "Manette de jeu", reading: "げーむこんとろーらー", parent: "game-accessory",
+    search: { en: ["game controllers", "gamepad", "joypad"], ja: ["コントローラー", "ゲームパッド"], fr: ["manettes de jeu", "manette"] } },
+  { id: "game-cartridge", en: "Game cartridge", ja: "ゲームカートリッジ", fr: "Cartouche de jeu", reading: "げーむかーとりっじ", parent: "game-accessory",
+    search: { en: ["game cartridges", "game pak", "cart"], ja: ["カセット", "ロムカセット"], fr: ["cartouches de jeu", "cassette de jeu"] } },
+  { id: "game-card", en: "Game card", ja: "ゲームカード", fr: "Carte de jeu", reading: "げーむかーど", parent: "game-accessory",
+    search: { en: ["game cards", "cartridge card"], ja: ["カード型ソフト"], fr: ["cartes de jeu", "carte Nintendo Switch"] } },
+  { id: "recording-media", en: "Recording media", ja: "記録メディア", fr: "Support d’enregistrement", reading: "きろくめでぃあ",
+    search: { en: ["storage media", "removable media"], ja: ["記録媒体"], fr: ["supports d’enregistrement", "support d'enregistrement", "support amovible"] } },
+  { id: "disc", en: "Disc", ja: "ディスク", fr: "Disque optique", reading: "でぃすく", parent: "recording-media",
+    search: { en: ["discs", "optical disc"], ja: ["光ディスク", "円盤"], fr: ["disques optiques", "disque"] } },
+  { id: "record", en: "Record", ja: "レコード", fr: "Disque phonographique", reading: "れこーど", parent: "recording-media",
+    search: { en: ["records", "vinyl", "gramophone record"], ja: ["レコード盤", "アナログ盤"], fr: ["disques phonographiques", "vinyle"] } },
+  { id: "floppy-disk", en: "Floppy disk", ja: "フロッピーディスク", fr: "Disquette", reading: "ふろっぴーでぃすく", parent: "recording-media",
+    search: { en: ["floppy", "diskette", "floppy disks"], ja: ["フロッピー", "磁気ディスク"], fr: ["disquettes", "disque souple"] } },
+  { id: "tape-cassette", en: "Tape cassette", ja: "カセットテープ", fr: "Cassette", reading: "かせっとてーぷ", parent: "recording-media",
+    search: { en: ["cassettes", "video tape", "audio tape"], ja: ["カセット", "ビデオテープ"], fr: ["cassettes", "cassette audio", "cassette vidéo"] } },
+  { id: "memory-card", en: "Memory card", ja: "メモリーカード", fr: "Carte mémoire", reading: "めもりーかーど", parent: "recording-media",
+    search: { en: ["memory cards", "flash card", "save card"], ja: ["メモリカード", "SDカード"], fr: ["cartes mémoire", "carte de sauvegarde"] } },
+  { id: "usb-stick", en: "USB stick", ja: "USBメモリ", fr: "Clé USB", reading: "ゆーえすびーめもり", parent: "recording-media",
+    search: { en: ["USB flash drive", "thumb drive", "pen drive"], ja: ["USBメモリー", "USBフラッシュドライブ"], fr: ["clés USB", "clé à mémoire"] } },
+  { id: "usb-adapter", en: "USB adapter", ja: "USBアダプター", fr: "Adaptateur USB", reading: "ゆーえすびーあだぷたー", parent: "peripheral",
+    search: { en: ["USB adapters", "dongle", "USB hub"], ja: ["USB変換アダプター", "ドングル", "USBハブ"], fr: ["adaptateurs USB"] } },
   { id: "peripheral", en: "Peripheral", ja: "周辺機器", fr: "Périphérique", reading: "しゅうへんきき",
     search: { en: ["peripherals", "computer accessory"], ja: ["パソコン周辺機器"], fr: ["périphériques", "accessoire informatique"] } },
   { id: "display", en: "Display", ja: "ディスプレイ", fr: "Écran", reading: "でぃすぷれい", parent: "peripheral",
@@ -82,10 +114,28 @@ export const TAGS = [
     search: { en: ["other devices", "unclassified device"], ja: ["分類なし"], fr: ["autres appareils", "appareil non classé"] } },
 ] as const satisfies readonly TagWords[];
 
-/** A stable ID used on catalogue entries, in filters and in the machine list. */
+/**
+ * A stable ID used on catalogue entries, in filters and in the machine list.
+ *
+ * @example
+ * ```ts
+ * import type { MachineTagId } from "@johnmorrisdotca/hako-devices/tags";
+ * const id: MachineTagId = "mini-pc";
+ * console.log(id); // mini-pc
+ * ```
+ */
 export type MachineTagId = (typeof TAGS)[number]["id"];
 
-/** A machine-kind definition and its search words in each catalogue language. */
+/**
+ * A machine-kind definition and its search words in each catalogue language.
+ *
+ * @example
+ * ```ts
+ * import { TAGS, type MachineTag } from "@johnmorrisdotca/hako-devices/tags";
+ * const tag: MachineTag = TAGS[1];
+ * console.log(tag.id, tag.parent); // desktop computer
+ * ```
+ */
 export type MachineTag = Omit<TagWords, "id" | "parent"> & {
   readonly id: MachineTagId;
   readonly parent?: MachineTagId;

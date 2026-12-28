@@ -23,3 +23,7 @@ export interface DrawnRecord {
 export const DRAWN_FROM = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "drawn-from.json");
 
 export const readDrawnFrom = (): Record<string, DrawnRecord> => JSON.parse(readFileSync(DRAWN_FROM, "utf8")) as Record<string, DrawnRecord>;
+
+/** The licence of each photograph's page, so the share-alike ones can be listed at any time. `not stated` where its page gives none. */
+export const PHOTO_LICENCES = join(dirname(DRAWN_FROM), "photo-licences.json");
+export const readPhotoLicences = (): Record<string, string> => JSON.parse(readFileSync(PHOTO_LICENCES, "utf8")) as Record<string, string>;

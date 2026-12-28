@@ -9,8 +9,25 @@ import { RENAMED_IDS } from "./renamed.ts";
 import { SLAB_ROWS } from "./slab-rows.ts";
 import { DRAWN_TAG_IDS } from "./wishlist.data.ts";
 
+/**
+ * The id of a family of built devices.
+ * @example
+ * ```ts
+ * import { deviceByKey, type FamilyId } from "@johnmorrisdotca/hako-devices";
+ * const family: FamilyId | undefined = deviceByKey("pi4")?.family;
+ * console.log(family); // pi-boards
+ * ```
+ */
 export type FamilyId = "pi-boards" | "pi-dressed" | "desktops" | "next" | "classic-macs" | "laptops" | "tablets-phones" | "pcs" | "nas" | "classics" | "other" | "clients";
 
+/**
+ * The families of built devices, with their titles.
+ * @example
+ * ```ts
+ * import { FAMILIES } from "@johnmorrisdotca/hako-devices";
+ * console.log(FAMILIES[0].title); // Single-board computers
+ * ```
+ */
 export const FAMILIES: readonly { id: FamilyId; title: string }[] = [
   { id: "pi-boards", title: "Single-board computers" },
   { id: "pi-dressed", title: "Boards with hats and cases" },
@@ -26,6 +43,15 @@ export const FAMILIES: readonly { id: FamilyId; title: string }[] = [
   { id: "clients", title: "Things that connect" },
 ];
 
+/**
+ * A kind of port or socket.
+ * @example
+ * ```ts
+ * import type { PortKind } from "@johnmorrisdotca/hako-devices";
+ * const kind: PortKind = "usb-c";
+ * console.log(kind); // usb-c
+ * ```
+ */
 export type PortKind =
   | "usb-a"
   | "usb-c"
@@ -47,11 +73,29 @@ export type PortKind =
   | "lightning"
   | "dock-30";
 
+/**
+ * How many ports of one kind a device has.
+ * @example
+ * ```ts
+ * import { deviceByKey, type Port } from "@johnmorrisdotca/hako-devices";
+ * const port: Port | undefined = deviceByKey("pi4")?.ports[0];
+ * console.log(port?.kind, port?.count); // usb-a 4
+ * ```
+ */
 export interface Port {
   kind: PortKind;
   count: number;
 }
 
+/**
+ * A built device: its name, family, size in millimetres, ports and the parts it is assembled from.
+ * @example
+ * ```ts
+ * import { deviceByKey, type Device } from "@johnmorrisdotca/hako-devices";
+ * const pi: Device | undefined = deviceByKey("pi4");
+ * console.log(pi?.name, pi?.size?.join("x")); // Raspberry Pi 4 85x56x17
+ * ```
+ */
 export interface Device {
   key: string;
   name: string;
@@ -74,6 +118,14 @@ const ZERO = ports({ "hdmi-mini": 1, "usb-micro": 2, "sd-card": 1 });
 const device = (key: string, name: string, family: FamilyId, size: Size | null, portList: readonly Port[], parts: Description): Device => ({ key, name, family, size, ports: portList, parts, status: "built", tagIds: DRAWN_TAG_IDS[key] ?? [] });
 const whole = (key: string, name: string, family: FamilyId, size: Size | null, portList: readonly Port[]): Device => device(key, name, family, size, portList, { base: key });
 
+/**
+ * Every device that has a mesh of its own.
+ * @example
+ * ```ts
+ * import { DEVICES } from "@johnmorrisdotca/hako-devices";
+ * console.log(DEVICES.some((device) => device.key === "pi4")); // true
+ * ```
+ */
 export const DEVICES: readonly Device[] = [
   device("pi-zero-bare", "Raspberry Pi Zero 2 W", "pi-boards", [65, 30, 5], ZERO, { board: "pi-zero-2w" }),
   device("pi-zero-w", "Raspberry Pi Zero W", "pi-boards", [65, 30, 5], ZERO, { board: "pi-zero-w" }),
@@ -217,7 +269,10 @@ export const DEVICES: readonly Device[] = [
   whole("nas-rack", "Rack NAS", "nas", [482, 460, 44], ports({ "usb-a": 2, ethernet: 4, power: 2 })),
 
   whole("game-boy-dmg-01", "Game Boy (DMG-01)", "classics", [90, 32, 148], ports({ audio: 1 })),
-  whole("nokia-3310", "Nokia 3310", "classics", [48, 22, 113], []),
+  whole("nokia-3310", "Nokia 3310", "classics", [48, 22, 113], ports({ audio: 1, power: 1 })),
+  whole("nokia-3310-front-cover", "Nokia 3310 front cover", "classics", null, []),
+  whole("nokia-3310-back-cover", "Nokia 3310 back cover", "classics", null, []),
+  whole("nokia-3310-battery", "Nokia 3310 BMC-3 battery", "classics", null, []),
   whole("nokia-3210", "Nokia 3210", "classics", [50.8, 22.5, 123.8], []),
   whole("nokia-5110", "Nokia 5110", "classics", [43.9, 31, 132], []),
   whole("dynatac-8000x", "DynaTAC 8000X", "classics", [80, 40, 195], []),
@@ -228,7 +283,7 @@ export const DEVICES: readonly Device[] = [
   whole("pilot-1000", "Pilot 1000", "classics", [80, 18, 120], []),
   whole("palm-v", "Palm V", "classics", [80, 10, 115], []),
   whole("visor-deluxe", "Visor Deluxe", "classics", [76.2, 17.8, 121.9], []),
-  whole("messagepad-original-model", "MessagePad", "classics", [114.3, 19.1, 184.8], []),
+  whole("messagepad-original-model", "MessagePad", "classics", [114, 24, 182], []),
   whole("bold-9900", "BlackBerry Bold 9900", "classics", [66, 10.5, 115], []),
   whole("curve-8520", "BlackBerry Curve 8520", "classics", [60, 13.9, 109], []),
   whole("curve-8300", "BlackBerry Curve 8300", "classics", [60, 15.5, 107], []),
@@ -236,17 +291,23 @@ export const DEVICES: readonly Device[] = [
   whole("xbox-series-x", "Xbox Series X", "classics", [151, 151, 301], ports({ "usb-a": 3, hdmi: 1, ethernet: 1, power: 1 })),
   whole("playstation-2-fat", "PlayStation 2 (fat)", "classics", [302.3, 182.9, 78.7], ports({ "usb-a": 2, power: 1 })),
   whole("amiga-500", "Amiga 500", "classics", [474, 330, 62], ports({ power: 1 })),
+  whole("amiga-1200", "Amiga 1200", "classics", [470, 241, 76], ports({ power: 1 })),
+  whole("thea1200", "THEA1200", "classics", [470, 241, 76], ports({ "usb-a": 4, "usb-c": 1, hdmi: 1 })),
+  whole("amiga-600", "Amiga 600", "classics", [350, 240, 75], ports({ power: 1 })),
   whole("zx-spectrum-16k-48k", "ZX Spectrum 16K/48K", "classics", [233, 144, 30], ports({ audio: 2, power: 1 })),
-  whole("commodore-64", "Commodore 64", "classics", [402, 205, 74], ports({ power: 1 })),
-  whole("dreamcast", "Dreamcast", "classics", [190, 195.8, 75.5], ports({ audio: 1, power: 1 })),
-  whole("hp-12c", "HP-12C", "classics", [128, 79, 15], []),
-  whole("hp-15c", "HP-15C", "classics", [128, 79, 15], []),
-  whole("hp-35", "HP-35", "classics", [81, 33, 150], []),
-  whole("ti-83", "TI-83", "classics", [88.9, 25.4, 185.4], []),
-  whole("ti-84-plus", "TI-84 Plus", "classics", [90, 24, 180], []),
-  whole("ti-30", "TI-30", "classics", [76, 22, 148], []),
-  whole("casio-fx-82", "Casio fx-82", "classics", [78, 14, 160], []),
-  whole("curta-type-i", "Curta Type I", "classics", [50, 50, 80], []),
+  whole("the-spectrum-2024", "The Spectrum", "classics", [232, 144, 33], ports({ "usb-a": 4, hdmi: 1, "usb-c": 1 })),
+  whole("commodore-128", "Commodore 128", "classics", [431, 324, 63], ports({ power: 1 })),
+  whole("commodore-pet-2001", "Commodore PET 2001", "classics", [444.5, 482.6, 406.4], ports({ power: 1 })),
+  whole("commodore-sx-64", "Commodore SX-64", "classics", [394, 620, 218], ports({ power: 1 })),
+  whole("commodore-sx-64-keyboard", "Commodore SX-64 keyboard", "classics", [368, 180, 46], []),
+  whole("commodore-vic-20", "Commodore VIC-20", "classics", [402, 205, 82], ports({ power: 1 })),
+  whole("commodore-64", "Commodore 64", "classics", [402, 205, 82], ports({ power: 1 })),
+  whole("commodore-64c", "Commodore 64C", "classics", [412, 239, 68], ports({ power: 1 })),
+  whole("commodore-64c-ultimate", "Commodore 64C Ultimate", "classics", [412, 239, 68], ports({ power: 1, hdmi: 1, ethernet: 1, "usb-a": 2 })),
+  whole("thec64", "THEC64", "classics", [402, 205, 82], ports({ "usb-a": 4, hdmi: 1, "usb-micro": 1 })),
+  whole("commodore-64-ultimate", "Commodore 64 Ultimate", "classics", [402, 205, 82], ports({ power: 1, hdmi: 1, ethernet: 1, "usb-a": 2 })),
+  whole("dreamcast", "Dreamcast", "classics", [190, 195.8, 75.5], []),
+  whole("curta-type-i", "Curta Type I", "classics", [53, 53, 105], []),
   whole("game-boy-pocket-mgb-001", "Game Boy Pocket (MGB-001)", "classics", [77.6, 25.3, 127.6], []),
   whole("game-boy-color-cgb-001", "Game Boy Color (CGB-001)", "classics", [80, 28, 132], []),
   whole("nintendo-gamecube", "Nintendo GameCube", "classics", [150, 161, 110], []),
@@ -260,30 +321,29 @@ export const DEVICES: readonly Device[] = [
   whole("game-gear", "Game Gear", "classics", [210, 38, 113], []),
   whole("saturn-model-1", "Saturn (model 1)", "classics", [260, 230, 83], []),
   whole("atari-2600-four-switch", "Atari 2600 (four-switch)", "classics", [346, 232, 89], []),
-  whole("atari-5200-four-port", "Atari 5200 (four-port)", "classics", [381, 330, 108], []),
-  whole("atari-7800", "Atari 7800", "classics", [298, 229, 89], []),
+  whole("atari-5200-four-port", "Atari 5200 (four-port)", "classics", [381, 345, 106], []),
+  whole("atari-7800", "Atari 7800", "classics", [298, 211, 84], []),
+  whole("amiga-cd32", "Amiga CD32", "classics", [311, 212, 81], []),
   whole("atari-lynx", "Atari Lynx", "classics", [273, 38, 108], []),
-  whole("atari-jaguar", "Atari Jaguar", "classics", [241.3, 254, 57.2], []),
+  whole("atari-jaguar", "Atari Jaguar", "classics", [241.3, 254, 63.5], []),
   whole("intellivision", "Intellivision", "classics", [406, 229, 76], []),
   whole("pc-engine", "PC Engine", "classics", [140, 135, 40.4], []),
-  whole("turbografx-16", "TurboGrafx-16", "classics", [305, 178, 76], []),
+  whole("turbografx-16", "TurboGrafx-16", "classics", [305, 178, 45], []),
   whole("playstation-scph-1000", "PlayStation (SCPH-1000)", "classics", [270, 188, 60], []),
   whole("playstation-3-original", "PlayStation 3 (original)", "classics", [325, 274, 98], []),
   whole("psp-psp-1000", "PSP (PSP-1000)", "classics", [170, 23, 74], []),
   whole("playstation-vita-pch-1000", "PlayStation Vita (PCH-1000)", "classics", [182, 18.6, 83.55], []),
   whole("xbox-one", "Xbox One", "classics", [333, 274, 79], []),
   whole("xbox-series-s", "Xbox Series S", "classics", [151, 65, 275], []),
-  whole("sony-tps-l2", "Sony Walkman TPS-L2", "classics", [136, 28, 89], ports({ audio: 2, power: 1 })),
-  whole("sony-wm-2", "Sony Walkman WM-2", "classics", [80, 30, 109], ports({ audio: 2 })),
 
   whole("nintendo-64", "Nintendo 64", "classics", [260, 190, 73], ports({ power: 1 })),
+  whole("nintendo-64-controller", "Nintendo 64 controller", "classics", [160, 152.6, 66.7], []),
   whole("game-boy-advance-agb-001", "Game Boy Advance (AGB-001)", "classics", [144.5, 24.5, 82], ports({ audio: 1 })),
   whole("nintendo-ds-ntr-001", "Nintendo DS (NTR-001)", "classics", [148.7, 84.7, 28.9], ports({ audio: 1 })),
-  whole("nintendo-switch", "Nintendo Switch", "classics", [238, 14, 102], ports({ "usb-c": 1, audio: 1 })),
+  whole("nintendo-switch", "Nintendo Switch", "classics", [239, 13.9, 102], ports({ "usb-c": 1, audio: 1 })),
   whole("playstation-4-original", "PlayStation 4 (original)", "classics", [304.8, 274.3, 53.1], ports({ "usb-a": 2, hdmi: 1, ethernet: 1, power: 1 })),
   whole("playstation-5", "PlayStation 5", "classics", [104, 260, 390], ports({ "usb-c": 1, "usb-a": 3, hdmi: 1, ethernet: 1, power: 1 })),
   whole("apple-tv-4k-1st-generation", "Apple TV 4K", "classics", [98, 98, 35], ports({ hdmi: 1, ethernet: 1, power: 1 })),
-  whole("ipod-nano-1st-generation", "iPod nano (1st generation)", "classics", [41, 6.9, 89], ports({ audio: 1 })),
   whole("airpods-1", "AirPods (1st generation), in their case", "classics", [44.3, 21.3, 53.5], []),
   whole("airpods-pro-1", "AirPods Pro (1st generation), in their case", "classics", [60.6, 21.7, 45.2], []),
   whole("airpods-max", "AirPods Max", "classics", [168.6, 83.4, 187.3], []),
@@ -305,7 +365,14 @@ export const DEVICES: readonly Device[] = [
   whole("client-browser", "Browser", "clients", null, []),
 ];
 
-/** The same machine in its other colours: a page can offer them as a choice. Each key is a device of its own. */
+/**
+ * The same machine in its other colours: a page can offer them as a choice. Each key is a device of its own.
+ * @example
+ * ```ts
+ * import { FINISHES } from "@johnmorrisdotca/hako-devices";
+ * console.log(FINISHES["macbook-pro-14"].map((one) => one.finish).join()); // Black,Silver
+ * ```
+ */
 export const FINISHES: Readonly<Record<string, readonly { key: string; finish: string }[]>> = {
   "macbook-air-13": [
     { key: "macbook-air-13", finish: "Midnight" },
@@ -324,7 +391,17 @@ export const FINISHES: Readonly<Record<string, readonly { key: string; finish: s
 const BY_KEY = new Map(DEVICES.map((entry) => [entry.key, entry]));
 for (const [old, now] of Object.entries(RENAMED_IDS)) BY_KEY.set(old, BY_KEY.get(now)!);
 
-/** A built device by its key. */
+/**
+ * A built device by its key.
+ * @param key A built device's key, or the old key of a renamed one.
+ * @returns The device, or `undefined`. A covered or a planned machine is not found here: see `meshOf`.
+ * @example
+ * ```ts
+ * import { deviceByKey } from "@johnmorrisdotca/hako-devices";
+ * console.log(deviceByKey("mac-studio")?.key); // mac-studio
+ * console.log(deviceByKey("apple-tv-hd")); // undefined
+ * ```
+ */
 export const deviceByKey = (key: string): Device | undefined => BY_KEY.get(key);
 
 const SLAB_WIDTHS: Record<string, number> = {
@@ -351,7 +428,17 @@ const SLAB_WIDTHS: Record<string, number> = {
 for (const [key, , [across]] of SLAB_ROWS) SLAB_WIDTHS[key] = across;
 const BAYS: Readonly<Record<string, number>> = { "nas-1bay": 1, "nas-2bay": 2, "nas-4bay": 4, "nas-5bay": 5, "nas-rack": 4 };
 
-/** What the fit check needs to know of a whole device. */
+/**
+ * What the fit check needs to know of a whole device.
+ * @param key A device's key.
+ * @returns Its size, drive bays and width for a stand, or `undefined` when the key is not a whole device that can be a `base`.
+ * @example
+ * ```ts
+ * import { baseInfo } from "@johnmorrisdotca/hako-devices";
+ * console.log(baseInfo("nas-4bay")?.bays?.count); // 4
+ * console.log(baseInfo("pi4")); // undefined
+ * ```
+ */
 export function baseInfo(key: string): BaseInfo | undefined {
   const entry = BY_KEY.get(key);
   if (!entry || entry.parts.base === undefined) return undefined;
@@ -362,10 +449,26 @@ export function baseInfo(key: string): BaseInfo | undefined {
   };
 }
 
-/** Does this machine go together? Pure: a form can ask on every change. */
+/**
+ * Does this machine go together? Pure: a form can ask on every change.
+ * @param description The machine to check.
+ * @returns The report: `ok`, each issue, the stacking header, the turn and the size.
+ * @example
+ * ```ts
+ * import { check } from "@johnmorrisdotca/hako-devices";
+ * console.log(check({ board: "pi3b", hat: "poe-plus" }).issues[0].code); // no-poe-pins
+ * ```
+ */
 export const check = (description: Description): FitReport => checkWith(description, baseInfo);
 
-/** Real machines people have put together, ready to use or start from. */
+/**
+ * Real machines people have put together, ready to use or start from.
+ * @example
+ * ```ts
+ * import { check, PRESETS } from "@johnmorrisdotca/hako-devices";
+ * console.log(PRESETS.every((preset) => check(preset.description).ok)); // true
+ * ```
+ */
 export const PRESETS: readonly { id: string; name: string; description: Description }[] = [
   { id: "pi4-armor-pitft", name: 'Pi 4 in a finned case with a 2.8" touch screen', description: { board: "pi4", case: "armor", hat: "pitft-28" } },
   { id: "pi3-oled", name: "Pi 3 B with an OLED bonnet", description: { board: "pi3b", hat: "oled-bonnet" } },

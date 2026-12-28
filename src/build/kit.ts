@@ -3,162 +3,11 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import type { Vec3 } from "../framing.ts";
+import { isFlat, trailing, type Vec3 } from "../framing.ts";
+import type { Material } from "./materials.ts";
 
 export type { Vec3 };
-
-export interface MaterialSpec {
-  /** sRGB. */
-  color: string;
-  metal: number;
-  rough: number;
-  /** A lit part's glow and its strength. */
-  glow?: string;
-  strength?: number;
-  /** Below 1 the material blends. */
-  alpha?: number;
-  /** A normal pattern the viewer makes in code. "line" is a fine brush along the face. */
-  brush?: "line";
-}
-
-/** Every material a device may use. The viewer reads the `led-` names. */
-export const MATERIALS = {
-  alu: { color: "#c9cdd3", metal: 1, rough: 0.3 },
-  "alu-dark": { color: "#5d6168", metal: 1, rough: 0.36 },
-  steel: { color: "#a4aab2", metal: 1, rough: 0.26 },
-  gold: { color: "#d8ab4e", metal: 1, rough: 0.28 },
-  hole: { color: "#030405", metal: 0, rough: 0.95 },
-  "black-glass": { color: "#040507", metal: 0, rough: 0.05 },
-  "plastic-black": { color: "#111317", metal: 0, rough: 0.55 },
-  "plastic-char": { color: "#1d2026", metal: 0, rough: 0.62 },
-  "plastic-gloss": { color: "#0a0b0d", metal: 0, rough: 0.14 },
-  "plastic-grey": { color: "#3a3f47", metal: 0, rough: 0.5 },
-  "plastic-white": { color: "#e9e8e2", metal: 0, rough: 0.48 },
-  tray: { color: "#18191c", metal: 0, rough: 0.5 },
-  "matte-black": { color: "#141517", metal: 0, rough: 0.72 },
-  rubber: { color: "#0c0d0f", metal: 0, rough: 0.92 },
-  "pcb-green": { color: "#1f6c40", metal: 0, rough: 0.5 },
-  "pcb-blue": { color: "#1f55b8", metal: 0, rough: 0.5 },
-  // a display's thin metal frame, silver going beige
-  "frame-beige": { color: "#cbc3ad", metal: 0.55, rough: 0.38 },
-  "case-matte": { color: "#141517", metal: 0, rough: 0.82 },
-  "case-black": { color: "#0e0f11", metal: 0.45, rough: 0.5 },
-  "pcb-black": { color: "#0d1014", metal: 0, rough: 0.85 },
-  silk: { color: "#e8eee8", metal: 0, rough: 0.7 },
-  chip: { color: "#16171a", metal: 0, rough: 0.42 },
-  smd: { color: "#9b7a4e", metal: 0, rough: 0.5 },
-  "usb-blue": { color: "#2160d8", metal: 0, rough: 0.42 },
-  "usb-amber": { color: "#d9a21f", metal: 0, rough: 0.42 },
-  "lid-red": { color: "#9d2428", metal: 0, rough: 0.4 },
-  key: { color: "#131417", metal: 0, rough: 0.55 },
-  // the caps of the early home computers, and the shade of a groove in a beige case
-  "key-brown": { color: "#241f1b", metal: 0, rough: 0.55 },
-  "key-tan": { color: "#575042", metal: 0, rough: 0.55 },
-  "beige-shade": { color: "#5c543f", metal: 0, rough: 0.7 },
-  "plastic-tan": { color: "#8f8466", metal: 0, rough: 0.6 },
-  // a light grey handheld: its case, the shade of its grooves, the window over its screen, the screen, and its buttons
-  "plastic-light-grey": { color: "#8d8a86", metal: 0, rough: 0.6 },
-  "grey-shade": { color: "#5c5a57", metal: 0, rough: 0.7 },
-  "lens-grey": { color: "#4a4954", metal: 0, rough: 0.3 },
-  "lcd-olive": { color: "#5f6a1c", metal: 0, rough: 0.3 },
-  "button-magenta": { color: "#8e1648", metal: 0, rough: 0.35 },
-  "stripe-blue": { color: "#232a7a", metal: 0, rough: 0.5 },
-  "rubber-grey": { color: "#444348", metal: 0, rough: 0.85 },
-  // a charcoal console and the shade of its hollows
-  "plastic-charcoal": { color: "#2b2b2d", metal: 0, rough: 0.72 },
-  "charcoal-shade": { color: "#171719", metal: 0, rough: 0.8 },
-  "slider-purple": { color: "#4a2e7b", metal: 0, rough: 0.5 },
-  "slider-purple-dark": { color: "#3a2463", metal: 0, rough: 0.55 },
-  "slider-purple-light": { color: "#5f3e96", metal: 0, rough: 0.5 },
-  "plastic-mid-grey": { color: "#767471", metal: 0, rough: 0.62 },
-  // a keyboard computer's pale deck
-  "deck-white": { color: "#ebe9e4", metal: 0, rough: 0.5 },
-  "deck-well": { color: "#c9c7c1", metal: 0, rough: 0.6 },
-  "band-grey": { color: "#8d9096", metal: 0, rough: 0.46 },
-  // shells in their colours
-  "shell-dark-blue": { color: "#2d333b", metal: 0.9, rough: 0.38 },
-  "shell-sand": { color: "#d9d0bf", metal: 0.5, rough: 0.4 },
-  "shell-graphite": { color: "#28292d", metal: 0.9, rough: 0.4 },
-  "shell-blue": { color: "#7f9fc4", metal: 0.4, rough: 0.42 },
-  "shell-violet": { color: "#a79cc2", metal: 0.4, rough: 0.42 },
-  "shell-silver": { color: "#d3d5d8", metal: 0.9, rough: 0.34 },
-  "shell-deep-blue": { color: "#5b84b4", metal: 0.65, rough: 0.34 },
-  // the plastics and shells of the older Macs
-  clear: { color: "#dfe7ee", metal: 0, rough: 0.08, alpha: 0.22 },
-  "plastic-beige": { color: "#b3a988", metal: 0, rough: 0.55 },
-  "plastic-platinum": { color: "#bdb9aa", metal: 0, rough: 0.5 },
-  "plastic-graphite": { color: "#3c4148", metal: 0.1, rough: 0.3 },
-  "plastic-bondi": { color: "#2f7d8c", metal: 0.1, rough: 0.28 },
-  "plastic-blue": { color: "#3f6fb0", metal: 0.1, rough: 0.3 },
-  "shell-space-grey": { color: "#4a4b50", metal: 0.9, rough: 0.42 },
-  "shell-titanium": { color: "#8c8a85", metal: 0.9, rough: 0.42 },
-  "shell-midnight-green": { color: "#3c4a44", metal: 0.85, rough: 0.42 },
-  "shell-orange": { color: "#c9652c", metal: 0.85, rough: 0.42 },
-  "shell-orange-panel": { color: "#d4835a", metal: 0.1, rough: 0.5 },
-  "front-glass": { color: "#030406", metal: 0, rough: 0.62 },
-  "pale-glass": { color: "#d6d8da", metal: 0, rough: 0.14 },
-  /** A green-grey LCD, as on the older candybar phones. */
-  "lcd-grey": { color: "#8d9a84", metal: 0, rough: 0.42 },
-  "epaper-white": { color: "#efefe9", metal: 0, rough: 0.6 },
-  "fpc-orange": { color: "#c98a2b", metal: 0.1, rough: 0.5 },
-  "tv-frame": { color: "#1a1b1e", metal: 0.7, rough: 0.42 },
-  "browser-bar": { color: "#2a3342", metal: 0, rough: 0.45 },
-  bezel: { color: "#08090b", metal: 0, rough: 0.34 },
-  "wire-red": { color: "#c8242a", metal: 0, rough: 0.55 },
-  "wire-black": { color: "#17181b", metal: 0, rough: 0.55 },
-  "wire-blue": { color: "#2a5fc4", metal: 0, rough: 0.55 },
-  // Lights the viewer breathes (led-power), flickers (led-disk) or leaves alone.
-  "led-power": { color: "#000000", metal: 0, rough: 0.3, glow: "#3ee07a", strength: 2 },
-  "led-disk": { color: "#000000", metal: 0, rough: 0.3, glow: "#3ee07a", strength: 2 },
-  "led-white": { color: "#000000", metal: 0, rough: 0.3, glow: "#f4f7ff", strength: 2 },
-  "led-blue": { color: "#000000", metal: 0, rough: 0.3, glow: "#4aa8ff", strength: 2 },
-  "led-amber": { color: "#000000", metal: 0, rough: 0.3, glow: "#fbbf24", strength: 2 },
-  "led-red": { color: "#000000", metal: 0, rough: 0.3, glow: "#ff4b4b", strength: 2 },
-  "led-warm": { color: "#000000", metal: 0, rough: 0.3, glow: "#fbbf24", strength: 5 },
-  // A face the viewer paints at run time: black until it is painted.
-  "screen-face": { color: "#000000", metal: 0, rough: 0.25, glow: "#000000", strength: 1 },
-  // A face for the caller's own print: clear until it is painted, in any viewer.
-  print: { color: "#000000", metal: 0, rough: 0.5, alpha: 0 },
-  /** Silver with a fine brush. The lines are a normal map the viewer makes in code, not a picture. */
-  "brushed-silver": { color: "#c5c8cc", metal: 1, rough: 0.38, brush: "line" },
-  /** A flat plastic with no shine. */
-  "matte-plastic": { color: "#2a2c31", metal: 0, rough: 0.86 },
-  /** A dark glass screen. */
-  "screen-glass": { color: "#07080b", metal: 0, rough: 0.04 },
-  /** Milky plastic the inside shows through, and the same in sea green. */
-  frosted: { color: "#a3b6bc", metal: 0, rough: 0.34, alpha: 0.85 },
-  "frosted-teal": { color: "#04606e", metal: 0, rough: 0.2, alpha: 0.92 },
-  /** The key caps of the early Macs, greyer and darker than their cases. */
-  "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
-  /** The warm beige of their first cases. */
-  "case-beige": { color: "#a6966b", metal: 0, rough: 0.62 },
-  /** The two greys of the first home consoles, and the warmer white of their neighbours. */
-  "console-pale": { color: "#8f8d86", metal: 0, rough: 0.62 },
-  "console-grey": { color: "#4f4a49", metal: 0, rough: 0.62 },
-  "console-silver": { color: "#a3a3a2", metal: 0, rough: 0.5 },
-  "console-mist": { color: "#70706f", metal: 0, rough: 0.5 },
-  "console-stone": { color: "#636362", metal: 0, rough: 0.55 },
-  "console-slate": { color: "#4f4f4f", metal: 0, rough: 0.55 },
-  "console-lead": { color: "#626261", metal: 0, rough: 0.45 },
-  "console-key": { color: "#4b4b4b", metal: 0, rough: 0.5 },
-  "console-white": { color: "#b5b4b1", metal: 0, rough: 0.55 },
-  "console-cream": { color: "#b9b4a6", metal: 0, rough: 0.55 },
-  "console-red": { color: "#580a13", metal: 0, rough: 0.3 },
-  "lcd-dark": { color: "#2a2b29", metal: 0, rough: 0.4 },
-  "lcd-pale": { color: "#66746a", metal: 0, rough: 0.35 },
-  "case-grape": { color: "#40346b", metal: 0, rough: 0.45 },
-  "case-silver": { color: "#7f8183", metal: 0.1, rough: 0.5 },
-  "case-ink": { color: "#1f212b", metal: 0, rough: 0.45 },
-  "case-dusk": { color: "#191b20", metal: 0, rough: 0.62 },
-  "console-coal": { color: "#131313", metal: 0, rough: 0.8 },
-  "console-blue": { color: "#0b3a8c", metal: 0, rough: 0.5 },
-  "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
-  "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
-  "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
-  "rubber-ash": { color: "#575c66", metal: 0, rough: 0.8 },
-} as const satisfies Record<string, MaterialSpec>;
-
-export type Material = keyof typeof MATERIALS;
+export { MATERIALS, type Material, type MaterialSpec } from "./materials.ts";
 
 const deg = (d: number) => (d * Math.PI) / 180;
 
@@ -168,6 +17,8 @@ interface BoxNode {
   linear: THREE.Matrix4;
   uv: boolean;
   parts: Map<Material, THREE.BufferGeometry[]>;
+  /** What a view needs to know to move the node: written into the file with it. */
+  extras?: Readonly<Record<string, unknown>>;
 }
 
 export interface PrintFace {
@@ -190,6 +41,18 @@ export class Box {
   readonly name: string;
   readonly nodes = new Map<string, BoxNode>();
   readonly prints: PrintFace[] = [];
+  /** The middle line of each cord drawn into it, in the device's millimetres, as it was laid. */
+  readonly wires: Vec3[][] = [];
+  /** Colours in place of a material's own, as #rrggbb: a plain label's. */
+  readonly tints = new Map<Material, string>();
+  /** Looked at from above whatever its height: a thing whose face is its top, such as a controller with grips that hang down. */
+  seen?: "above";
+  /** A loose cable is itself the subject, including the coil and both ends. */
+  frameWire?: boolean;
+  /** The room the parts that swing take, shut and fully open. The view is framed on both, and its side is decided on the shut device, so that nothing turns or jumps while a part moves. */
+  readonly swung = { shut: new THREE.Box3(), open: new THREE.Box3() };
+  /** The room the parts that are pressed take while they are up: the view is framed on it too, so that a key going down moves nothing else. */
+  readonly rest = new THREE.Box3();
   /** What a device's drawing reads for the same numbers as its mesh. */
   lidFrame?: THREE.Matrix4;
   lidLength?: number;
@@ -218,12 +81,12 @@ export class Box {
   }
 
   /** A node of its own, placed at `at`; parts added with { node } are drawn around that point. Returns its name, made unique. */
-  node(name: string, at: Vec3, { uv = false }: { uv?: boolean } = {}): string {
+  node(name: string, at: Vec3, { uv = false, extras }: { uv?: boolean; extras?: Readonly<Record<string, unknown>> } = {}): string {
     let id = name;
     for (let n = 2; this.nodes.has(id); n++) id = `${name}-${n}`;
     const point = new THREE.Vector3(...at).applyMatrix4(this.frame);
     const linear = new THREE.Matrix4().extractRotation(this.frame);
-    this.nodes.set(id, { at: [point.x, point.y, point.z], linear, uv, parts: new Map() });
+    this.nodes.set(id, { at: [point.x, point.y, point.z], linear, uv, parts: new Map(), ...(extras ? { extras } : {}) });
     return id;
   }
 
@@ -250,8 +113,36 @@ export class Box {
     return this;
   }
 
-  /** A face for the caller's print: clear until painted, `w` along its text and `h` up it, looking along `turn` (a plane faces +Z before turning). */
-  printFace(id: string, at: Vec3, turn: Vec3, w: number, h: number, frame?: THREE.Matrix4): this {
+  /** Notes where a part that goes down when it is pressed stands when it is up: `shape` placed by `frame`. */
+  rests(shape: THREE.BufferGeometry, frame: THREE.Matrix4): this {
+    this.rest.union(new THREE.Box3().setFromBufferAttribute(shape.clone().applyMatrix4(this.frame.clone().multiply(frame)).getAttribute("position") as THREE.BufferAttribute));
+    return this;
+  }
+
+  /** A direction of the frame in force, as a node made in it has it. */
+  turned(direction: Vec3): Vec3 {
+    return new THREE.Vector3(...direction).applyMatrix4(new THREE.Matrix4().extractRotation(this.frame)).toArray();
+  }
+
+  /** Notes the room of a part that turns about a hinge (`at`, `axis`): `shapes` are the part as it is built, and `shut` and `open` the turns, in radians, that carry it from there to each end of its way. */
+  swing(shapes: readonly THREE.BufferGeometry[], at: Vec3, axis: Vec3, shut: number, open: number): this {
+    const about = (turn: number) => new THREE.Matrix4().makeTranslation(...at).multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...axis), turn)).multiply(new THREE.Matrix4().makeTranslation(-at[0], -at[1], -at[2]));
+    return this.roams(shapes, about(shut), about(open));
+  }
+  /** The same for any move: what carries the part from where it is built to each end of its way. */
+  roams(shapes: readonly THREE.BufferGeometry[], shut: THREE.Matrix4, open: THREE.Matrix4): this {
+    for (const [move, room] of [[shut, this.swung.shut], [open, this.swung.open]] as const)
+      for (const shape of shapes) room.union(new THREE.Box3().setFromBufferAttribute(shape.clone().applyMatrix4(this.frame.clone().multiply(move)).getAttribute("position") as THREE.BufferAttribute));
+    return this;
+  }
+
+  cord(points: readonly Vec3[]): this {
+    this.wires.push(points.map((p) => new THREE.Vector3(...p).applyMatrix4(this.frame).toArray()));
+    return this;
+  }
+
+  /** A face for the caller's print: clear until painted, `w` along its text and `h` up it, looking along `turn` (a plane faces +Z before turning). `extras` say which part it moves with. */
+  printFace(id: string, at: Vec3, turn: Vec3, w: number, h: number, frame?: THREE.Matrix4, extras?: Readonly<Record<string, unknown>>): this {
     const local = new THREE.Matrix4().compose(
       new THREE.Vector3(...at),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(deg(turn[0]), deg(turn[1]), deg(turn[2]), "XYZ")),
@@ -259,7 +150,7 @@ export class Box {
     );
     if (frame) local.premultiply(frame);
     const point = new THREE.Vector3().setFromMatrixPosition(local);
-    const node = this.node(`print-${id}`, [point.x, point.y, point.z], { uv: true });
+    const node = this.node(`print-${id}`, [point.x, point.y, point.z], { uv: true, extras });
     const plain = new THREE.PlaneGeometry(w, h);
     plain.applyMatrix4(new THREE.Matrix4().extractRotation(local));
     this.add("print", plain, [0, 0, 0], [0, 0, 0], { node });
@@ -468,6 +359,12 @@ export function seeded(seed: number): () => number {
 
 export interface Extent {
   bounds: THREE.Box3;
+  /** The same without a cord that trails off it: the device itself. */
+  core: THREE.Box3;
+  /** What the view is framed on. */
+  view: { min: Vec3; max: Vec3; flat: boolean };
+  /** Whether it has parts that swing: the view is then framed on more than what is built. */
+  swings: boolean;
   /** The point the mesh is centred on: the middle of its footprint, on the ground. */
   centre: THREE.Vector3;
   /** The screen's middle when it has one. */
@@ -490,8 +387,17 @@ export function extent(model: Box): Extent {
     return bounds;
   };
   const bounds = boundsOf(() => true);
-  const centre = new THREE.Vector3((bounds.min.x + bounds.max.x) / 2, bounds.min.y, (bounds.min.z + bounds.max.z) / 2);
+  const core = model.nodes.has("trail") ? boundsOf((name) => !/^trail(-\d+)?$/.test(name)) : bounds;
+  if (!model.rest.isEmpty()) for (const box of [bounds, core]) box.union(model.rest);
+  const centre = new THREE.Vector3((core.min.x + core.max.x) / 2, bounds.min.y, (core.min.z + core.max.z) / 2);
   const hasScreen = [...model.nodes.keys()].some((name) => name.startsWith("screen-"));
   const screen = hasScreen ? boundsOf((name) => name.startsWith("screen-")).getCenter(new THREE.Vector3()) : null;
-  return { bounds, centre, screen };
+  // with parts that swing, the box to frame holds them shut and open, and the side it is seen from is the shut device's
+  const swings = !model.swung.open.isEmpty();
+  const still = swings ? boundsOf((name) => !/^(trail|open)(-|$)/.test(name) && !model.nodes.get(name)?.extras?.on).union(model.swung.shut) : core;
+  const room = swings ? still.clone().union(model.swung.open) : core;
+  // Give both ends of a loose lead room for the thick outline at the edge.
+  const frame = model.frameWire ? bounds.clone().expandByScalar(0.04 * bounds.getSize(new THREE.Vector3()).length()) : room;
+  const view = { ...trailing(frame.min.toArray(), frame.max.toArray(), bounds.clone().union(frame).min.toArray(), bounds.clone().union(frame).max.toArray()), flat: model.seen === "above" || isFlat(still.min.toArray(), still.max.toArray()) };
+  return { bounds, core, view, centre, screen, swings };
 }

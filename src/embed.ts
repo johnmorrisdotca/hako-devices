@@ -7,9 +7,38 @@ import { COMING_SOON_SVG } from "./placeholder.ts";
 import { cleanStyle } from "./styles.ts";
 import { attributesFromOptions, deviceToParams, type DeviceOptions } from "./attrs.ts";
 
+/**
+ * The ways `embedCode` can write a device.
+ *
+ * @example
+ * ```ts
+ * import { EMBED_KINDS } from "@johnmorrisdotca/hako-devices/embed";
+ * console.log(EMBED_KINDS.join()); // element,iframe,module,svg,data
+ * ```
+ */
 export const EMBED_KINDS = ["element", "iframe", "module", "svg", "data"] as const;
+/**
+ * One way to put a device in a page.
+ *
+ * @example
+ * ```ts
+ * import type { EmbedKind } from "@johnmorrisdotca/hako-devices/embed";
+ * const kind: EmbedKind = "iframe";
+ * console.log(kind); // iframe
+ * ```
+ */
 export type EmbedKind = (typeof EMBED_KINDS)[number];
 
+/**
+ * Where the code from `embedCode` loads things from.
+ *
+ * @example
+ * ```ts
+ * import { embedCode, type EmbedSettings } from "@johnmorrisdotca/hako-devices/embed";
+ * const settings: EmbedSettings = { site: "https://example.com/hako/" };
+ * console.log(embedCode({ key: "pi4" }, "iframe", settings).includes("https://example.com/hako/embed.html")); // true
+ * ```
+ */
 export interface EmbedSettings {
   /** The address of the published demo, where `embed.html` is. */
   site?: string;
@@ -17,7 +46,25 @@ export interface EmbedSettings {
   cdn?: string;
 }
 
+/**
+ * The published demo, where `embed.html` is. The default `site` of `embedCode`.
+ *
+ * @example
+ * ```ts
+ * import { SITE } from "@johnmorrisdotca/hako-devices/embed";
+ * console.log(SITE); // https://johnmorrisdotca.github.io/hako-devices/
+ * ```
+ */
 export const SITE = "https://johnmorrisdotca.github.io/hako-devices/";
+/**
+ * The package on jsDelivr, at the newest 1.x release. The default `cdn` of `embedCode`.
+ *
+ * @example
+ * ```ts
+ * import { CDN } from "@johnmorrisdotca/hako-devices/embed";
+ * console.log(CDN); // https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hako-devices@1
+ * ```
+ */
 export const CDN = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hako-devices@1";
 
 const esc = (value: string): string => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -51,7 +98,20 @@ function drawingOf(options: DeviceOptions): string {
   }
 }
 
-/** The text of one embed. The `module` one imports the package; the `data` one is a `data:image/svg+xml` address for an `<img>`. */
+/**
+ * The text of one embed. The `module` one imports the package; the `data` one is a `data:image/svg+xml` address for an `<img>`.
+ *
+ * @param options The device and its look.
+ * @param kind Which of `EMBED_KINDS` to write.
+ * @param settings Where the page loads from.
+ * @returns The text to paste. For `"svg"` and `"data"`, a key with no built device of its own gives the "Coming soon" picture.
+ * @example
+ * ```ts
+ * import { embedCode } from "@johnmorrisdotca/hako-devices/embed";
+ * console.log(embedCode({ key: "pi4" }).includes("<hako-device")); // true
+ * console.log(embedCode({ key: "pi4" }, "data").startsWith("data:image/svg+xml")); // true
+ * ```
+ */
 export function embedCode(options: DeviceOptions, kind: EmbedKind = "element", settings: EmbedSettings = {}): string {
   const site = settings.site ?? SITE;
   const cdn = settings.cdn ?? CDN;

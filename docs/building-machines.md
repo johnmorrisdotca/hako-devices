@@ -10,7 +10,8 @@ A reader who owned the machine would recognise it, from the front and from behin
 - **The right details in the right places.** Buttons on the right edge, ports on the right side, cameras in the right corner and the right number of lenses. Only what you can back up: a plain back is better than an invented one.
 - **The real differences between models.** Two models get one drawing only when their bodies truly match, front and back.
 - **Every look working.** The 3D view, and the `thin` and `thick` drawings.
-- **No logos, marks or printed names**, ever. A strong shape is enough.
+- **No logos, marks or printed names**, ever. A strong shape is enough. [What may be drawn on a device](#what-may-be-drawn-on-a-device) says what is allowed: button letters, and label art of our own.
+- **It works like the real one.** What comes off comes off, what opens opens, and what is pressed goes down: see [Parts that come off, open and move](#parts-that-come-off-open-and-move).
 
 ## The one rule about facts
 
@@ -32,6 +33,68 @@ A reader who owned the machine would recognise it, from the front and from behin
 
 Be careful with other sites' files even for reference. "Creative Commons" comes in kinds with very different terms: read the licence, not just the badge. Check for a separate notice restricting the file, such as Sketchfab's NoAI tag. A repository with no licence means all rights reserved. Some uploads are copies of another person's work under a new name.
 
+## What may be drawn on a device
+
+- **Letters and simple shapes on keys and buttons** (A, B, X, Y, L, R, a triangle, a cross), and the plain words that name a button (SELECT, START, PLAY, EJECT, POWER). They say which button it is. Draw them as outlines in plain lettering of our own, never as text and never in the maker's lettering.
+- **Label art of our own** on cartridges, discs, tapes, cards and cases: a tribute to the kind of game, film or music and to its time, drawn here from scratch in flat shapes. Different art on each one.
+- **Not:** a maker's name or logo, the picture on a home button, a copy or tracing of a real label, box or title screen, or a named character. This package is free for anybody to use again, so what is in it has to be ours to give. When a tribute comes close to a real one, ask before you send it.
+
+## Parts that come off, open and move
+
+A device here works like the real one. These rules hold for every new device. The ones drawn before the rules are being brought up to them shape by shape: shut, with nothing pressed and nothing put in, stays the default, so a page that uses one today does not change.
+
+### What comes off is an object of its own
+
+Controllers, cartridges, cards, discs, tapes, memory cards, removable drives, battery doors and labels.
+
+- It has its own row, key, page, 3D view and both line drawings, and it is drawn on every side, the ones that are hidden when it is plugged in included: the contacts of a cartridge, the plug and the back of a controller.
+- The device it goes into has named places (`controller-1`, `cartridge`, `card`, `disc`, `memory-card-1`), each with a position and a direction. The object has the point that goes there. Both are data. Sizes are real, so it fits without scaling.
+- A device is shown empty unless the page asks for more. The empty slot, socket, bay or dock is drawn properly.
+- Controllers that dock in their console come out as well: the Famicom's, the Intellivision's, the Switch's Joy-Cons, the Atari 5200's.
+- A label is a part of its own that can be left out or taken off. The option is `sticker`: `art` (the default), `plain` (empty, ready for `print`) or `none`. What is under the label is drawn.
+
+### A wire is a whole wire
+
+- A wired controller has its real wire: real length and thickness, from the strain relief to the real plug. No short stubs.
+- On its own it lies in a loose coil beside the controller, and the picture stays framed on the controller. Plugged in, the same wire runs to its socket with the rest left slack: never stretched, never cut to fit.
+- The option is `wire`: `full` (the default) or `none`, which shows the controller clean, with only the strain relief where the wire begins.
+- The length is data with its source. One that no source states is marked as an estimate. A test compares it with the wire that is drawn.
+
+### What opens, opens
+
+Disc lids and trays, the doors of CD, MiniDisc and cassette players, slot flaps, clamshells, battery and expansion doors, the shutter of a floppy disk, a disc case, a USB stick's cover.
+
+- The option is `open`, from 0 (shut, the default) to 1, about the real hinge or along the real rail, by the real angle or distance.
+- The inside is drawn: the spindle and its clamp, the lens on its rail, the well for the disc, the hubs of a cassette player. Nothing opens onto a blank wall.
+- An open lid shows what is in its place, and that can be taken out.
+
+### What is pressed, goes down
+
+Every key of a keyboard, the buttons and wheel of a mouse, the buttons, direction pad, sticks and triggers of a controller, and the switches of any device.
+
+- The option is `pressed`, a list of names (`shift`, `a`, `left`, `start`). The element sends an event with the name when one is pressed. Typing on the reader's own keyboard presses the keys of a keyboard on the page.
+- Each has its own name and its real travel as data, and the well under it is drawn, so no hole shows when it is down.
+- The keys of a keyboard share one shape and move as one set, never as a hundred objects.
+
+### What moves makes a sound
+
+A key, a button, a switch or a wheel, a lid on its catch, a cartridge pushed home.
+
+- The kind of sound is data beside the part's name and travel: a soft key, a clicking key, a mouse button, a controller button, a lid, a cartridge.
+- Sounds are made in the browser by our own code, short and quiet: no recordings, and no start-up chime or other sound that belongs to a maker.
+- The option is `sound`. The package is silent unless the page asks for it, and nothing sounds before the reader has pressed something.
+
+### For all of them
+
+- **Shared code, written once.** The options are the same on every device. Until one is described in [The element](element.md), build the part, its hinge, place or travel as data and leave the option alone. Do not write a private version of it.
+- **Quiet for a reader who asks for less motion:** the part is simply in its new place.
+- **The line drawings follow the same options** as the 3D view.
+- **The limits stay:** 300 KB for a mesh, 14 KB for a drawing, the same bytes on every build.
+
+## Which things belong here
+
+Not only the machine. For every device ask what went with it, and list it too: its controllers and light guns, its cartridges, discs, tapes and cards, its memory cards. For computers: keyboards, mice, memory modules, storage drives in every size (each M.2 length is a row of its own), graphics cards, USB sticks and adapters. Things that share a body share one mesh, with the length, notches or colours as data.
+
 ## Shapes a box cannot make
 
 These helpers are in `src/build/kit.ts`. Run `pnpm machines` after a machine starts using one, the same as any other body.
@@ -49,6 +112,16 @@ A machine whose side view is a curve is a description in `src/build/shaped/`, on
 - `onFace(face, at, frame)` puts marks on a sloping face; give it the slope's frame.
 - `onFront(x, y, z, turn)` is the frame of a part lying on an upright front face, a round key or a leaning slot.
 - A `side` piece's `ends` gives its left and right end their own rounding, for a case with one large corner. `fine: true` draws a small part that sits on a body with the thin line, so the thick drawing does not fill up.
+- A `turned` piece with a large circle gives `sides: 64`, so the drawing shows a round and not a polygon; `fine: true` draws it with the thin line when it sits on a body.
+- A `pad` piece is a hand-held body drawn from above, for a controller or anything with grips: its outline as `[x, z]` points, of any shape, and two functions `top(x, z, d)` and `bottom(x, z, d)` giving its height over and under every place, where `d` is how far in from the outline that place is. `swell(d, r)` rises from 0 at the rim to 1 at `r` in from it, a rounded edge; add a fall towards the tips of the grips. The two functions must agree at the rim. Trace the outline on a photograph from straight above. A controller whose grips hang down is taller than a low thing, and would be looked at from the side: give its description `seen: "above"`, and its drawing and its 3D view look at its keys from above, as they do for a flat controller. `cell` is the grid the mesh is cut from (3 mm is smooth, about 150 KB for a large controller), and `inset` is where the drawing ends the rounded edge.
+- `src/build/controls.ts` has the parts controllers share, each standing on the height of its face: `roundButton` (a dome, or a dish with a negative `dome`), `directionPad`, `thumbStick` and `cordEnd` (a short clean piece of cord and its sleeve).
+- A wired device has its whole cord. Its length and thickness are data in `WIRES` (`src/moving.ts`), each with the page that states it, or `null` when nobody states it and the number is an estimate. `layWire` (`src/build/wire.ts`) lays the cord on the table from where it leaves the device to the back of its plug, at exactly that length, the rest in a loose coil (or in one bow when there is too little for a turn), and a `wire` piece draws it: a small tube in the mesh, one line in the drawing. The wire and the plug go in the description's `trail`: a part of their own in the mesh, behind everything else in the drawing, left out of the size and of the view, and left out when the device is shown without its wire. The sleeve the cord leaves through stays with the body. A piece with `only: "mesh"` is left out of the drawing and a `loft` with `plain: true` is drawn as one outline, which keeps a small plug cheap. `test/wire.test.ts` holds the length. A cord wound like a telephone's gives its `cable` piece `curls` (how far across a curl is, how far from one to the next, and the straight piece at each end): `curled` in `src/build/wire.ts` winds it round the same run, so its length in the data is that of the cord as it lies, and the drawing shows it as a zigzag. A place whose object's cord runs under or behind the device says `tucked`, and the drawing paints that cord under the device.
+- A device can have places, and an object a point that goes into one: `{ at, into, up }` in each one's own millimetres, in `src/moving.ts` (`placesOf`, `plugOf`). `build(description, state)` and `buildDevice(key, state)` take a `DeviceState`: `with` names what is in which place and `wire: "none"` leaves every wire out. `src/build/placing.ts` works out the frame that lays the object's point on the place (`seated`), and each object is built after the device inside that frame, in the mesh and in the drawing (`Drawing.over` keeps it in front). An object on a wire stays on the table at the place's `rest`; its maker receives a `Lay` that says where its plug has gone and where its cord coils, and a `cable` piece (`src/build/solid.ts`) is the cord. An object that stands in a slot is told how much of it is inside (`sunk`) and leaves that out. A state that says nothing (`stateOf`) is no state: the device is built exactly as before, and `test/places.test.ts` compares the bytes.
+- A part that opens is data in `src/moving.ts` (`openingsOf`: its hinge, a point and an axis, and the angle when fully open, with the page that states it or `null` for an estimate) and a second form of the device in `SHAPED_LIVE` (`src/build/shaped/index.ts`), a function of the state: the same pieces, the inside that shows when it is open, and the part itself in the description's `parts`, turned by `openOf(state, name)`. A part in `parts` is a node of its own in the mesh (`open-<name>`), with what a view needs to move it in the node's `extras`, and `swing` says how far it is from shut and from fully open, so that the view is framed on the whole of its way and the side the device is seen from is the shut device's. With no state the device is its plain description, so its files do not change. For the inside: a `turned` piece with `hollow` is a round well seen from inside, and a `plate` takes a `hole`. A place can say which part it lies `under`. `test/open.test.ts` holds it.
+- A key or button of a device of solids says so on its solid: `press: { names, travel }` (`src/build/solid.ts`), pressed back along the solid's own +Z. A direction pad has the names of its four arms and leans towards the one pressed; `tips` makes a shell bend down from a line instead (the round mouse's top). A keyboard's rows stay one solid each, and a row with `names` gives its keys one by one through `split`, which is taken only when the device is built to move (`moving`), so a device with nothing set keeps its files. Built to move, the pressed parts are one node, `press`, with each key's triangles, way down and travel written beside it for the view. What the keys sound like, and the names a reader's own keyboard presses, are in `src/moving.ts` (`pressingOf`). A travel nobody states is an estimate and is said to be one in the code and in `docs/element.md`.
+- A new device also needs the compiled package for its sheet: `npx tsc -p tsconfig.json` once before `one.sh`. A new type needs a kind in `demo/gallery-model.ts`, or the demo page stops.
+- A `plate` piece is an upright solid with any outline from above, hollows and all: its `[x, z]` points, two heights, and `edge` to round its top and bottom edges. Use it where a rounded rectangle will not do, such as a block with a round bite taken out of it.
+- A mark with `deep` is a plain rectangle that stands that far out of its face: a row of them is a row of ribs in the mesh, and thin lines in the drawing.
 - A `relief` piece is a body drawn from above: its outline as `[x, z]` points, all in sight of its middle, and a function giving its height at every place, so the whole top is one surface (`reliefLoops` and `reliefGeometry` in `src/build/shell.ts`). The last `round` of the way to the rim rolls down to an upright wall. `onRelief(top, x, z)` is the frame of a part lying on that surface.
 
 ## The steps
@@ -58,11 +131,11 @@ A machine whose side view is a curve is a description in `src/build/shaped/`, on
 3. **Sort models into bodies.** Models that truly share a body share a mesh. Mark the others `Covered by the built mesh <key>` in their notes, with status `built`.
 4. **Write a body as data.** Keep what differs between models in a table of numbers, with a comment saying where they came from. `PRO_CAMERAS` in `src/build/tablets.ts` and the specs in `src/build/machines.ts` are the pattern. A new shape of code is the exception.
 5. **Add the device.** A `whole(...)` line in `src/catalogue.ts`, an entry in `src/build/assemble.ts`, and its wishlist row, with its `aliases`: the other names people call it by (a maker prefix swapped, a model number, a well-known nickname), lowercase kebab-case, none of them another machine's key or alias. [Aliases](machines.md#aliases) has the rules. An empty list is fine. Run `pnpm wishlist` (it refuses a bad alias), then `pnpm machines`: the [machine list as JSON](machines.md) is regenerated and published with every new machine, and `pnpm check` fails until you have run it.
-6. **Look at it beside the real thing.** Run `pnpm site`, then `PORT=<a free port> node scripts/dev.ts`, and show it with `<hako-device key="your-key" spin="off" flipped>` to see the back. Compare the front, the back and the sides with your pictures. Fix what is off, and do this for every body, not a sample.
+6. **Look at it beside the real thing.** Put the photographs in a row and your device under them at the same angles, then both line drawings. Compare the outline first, then part by part, then the colours: pale plastics come out nearly white in our light and need a darker number. Run `pnpm site`, then `PORT=<a free port> node scripts/dev.ts`, and show it with `<hako-device key="your-key" spin="off" flipped>` to see the back. Compare the front, the back and the sides with your pictures. Fix what is off, and do this for every body, not a sample.
 7. **Check it.** `pnpm verify` runs everything. A mesh stays under 300 KB. Commit `data/machines.json` with the machine: it fails the check if it is stale.
 8. **Send it.** One line per pull request, with a line in `CHANGELOG.md`, the sources, and pictures of what you built. Name anything you drew from thin evidence.
 
-Finish fewer machines properly rather than many roughly, and say what is left.
+Finish fewer machines properly rather than many roughly, and say what is left. After two rounds of fixing, a device that still looks wrong goes on a list with what would help (usually a photograph from one more side), and you take the next one.
 
 ## Mistakes already made here
 
@@ -93,7 +166,7 @@ Then build:
 ```text
 Build a product line in the hako-devices library. Read AGENTS.md, CONTRIBUTING.md, NOTICE.md and docs/building-machines.md first, and follow the last one's steps and rules exactly.
 Line: <the product line>. Research: <the file, if there is one; check at least 15 of its facts against their sources before trusting it>.
-Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model, or follow the device's outline on them, and record which in data/drawn-from.json: no photograph shipped, no logos, no third-party models. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
+Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model, or follow the device's outline on them, and record which in data/drawn-from.json: no photograph shipped, no logos, no third-party models. Follow "What may be drawn on a device" and "Parts that come off, open and move": list what goes with each device too, draw each on every side, and give lids, keys and buttons their hinge, place and travel as data. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
 ```
 
 ## Not sure where to start?

@@ -1,0 +1,206 @@
+import assert from "node:assert/strict";
+import { test } from "vitest";
+import { buildDevice } from "../src/build/index.ts";
+import { turnedOpen } from "../src/build/doors.ts";
+import { Vector3 } from "three";
+import { extent } from "../src/build/kit.ts";
+import { stateFrom } from "../src/element/attributes.ts";
+import { frameFor } from "../src/framing.ts";
+import { movesBetween, openWords } from "../src/element/moves.ts";
+import { openingsOf, openOf, placesOf, settled, stateOf } from "../src/moving.ts";
+
+const PLAYSTATION = "playstation-scph-1000";
+const jsonOf = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true))));
+const node = (attributes: Record<string, string>) => ({ getAttribute: (name: string) => attributes[name] ?? null }) as unknown as Element;
+
+test("how far a part is open: one number for all, or a number by name, kept between 0 and 1", () => {
+  assert.equal(openOf(undefined, "lid"), 0);
+  assert.equal(openOf({ open: 0.4 }, "lid"), 0.4);
+  assert.equal(openOf({ open: { lid: 1 } }, "lid"), 1);
+  assert.equal(openOf({ open: { lid: 1 } }, "tray"), 0);
+  assert.equal(openOf({ open: 7 }, "lid"), 1);
+  assert.equal(openOf({ open: Number.NaN }, "lid"), 0);
+});
+
+test("the launch PS5 plates lift at the rear before sliding down, even with the stand and disc fitted", () => {
+  const key = "playstation-5";
+  for (const [name, sign] of [["left", -1], ["right", 1]] as const) {
+    const plate = openingsOf(key)[name];
+    const corner = new Vector3(sign * 30, 365, -128);
+    const at = (open: number) => corner.clone().applyMatrix4(turnedOpen(plate, open));
+    const lifted = at(0.25);
+    assert.ok(sign * (lifted.x - corner.x) > 10);
+    assert.ok(Math.abs(lifted.y - corner.y) < 1);
+    assert.ok(at(0.5).y < lifted.y && at(1).y < at(0.5).y);
+  }
+  const withBoth = { stand: "playstation-5-stand", disc: "blu-ray-disc" };
+  const built = buildDevice(key, { live: true, with: withBoth });
+  assert.ok(built.glb().bytes.length < 300 * 1024);
+  assert.ok(built.svg().length < 14 * 1024 && built.svg("thick").length < 14 * 1024);
+});
+
+test("the 3310 releases the catch and slides its back up before lifting the battery from the foot", () => {
+  const key = "nokia-3310";
+  const { back, battery } = openingsOf(key);
+  const foot = new Vector3(0, 5.6, -11);
+  const at = (open: number) => foot.clone().applyMatrix4(turnedOpen(back, open));
+  assert.ok(at(0.2).y > foot.y && at(0.2).z === foot.z);
+  assert.ok(at(0.5).z < foot.z && at(1).z < at(0.5).z);
+  const top = new Vector3(...battery.hinge.at);
+  const lift = turnedOpen(battery, 0.25);
+  assert.ok(top.clone().applyMatrix4(lift).distanceTo(top) < 0.001);
+  assert.ok(new Vector3(0, 30, -6).applyMatrix4(lift).z < -6);
+
+  const sliding = buildDevice(key, { live: true, open: { back: 0.2 } });
+  const catchKey = jsonOf(sliding.glb().bytes).nodes.find((part: { extras?: { on?: string } }) => part.extras?.on === "open-back").extras.press[0];
+  assert.deepEqual(catchKey.down, ["release"]);
+  assert.deepEqual(settled(key, { open: 0.5 })?.open, { front: 0.5, back: 1, battery: 0 });
+  assert.deepEqual(settled(key, { open: { battery: 1 } })?.open, { front: 0, back: 1, battery: 1 });
+  assert.equal(openOf(settled(key, { open: { battery: 1 }, with: { back: "none" } }), "back"), 0);
+  assert.equal(openWords(key, { open: 1 }, "back", 0), "back: 0, front: 1, battery: 0");
+});
+
+test("every part that opens turns about an axis one long, and an angle nobody states is marked as an estimate", () => {
+  const { lid } = openingsOf(PLAYSTATION);
+  assert.equal(Math.hypot(...lid.hinge.axis), 1);
+  assert.ok(lid.angle > 0 && lid.angle <= 180);
+  assert.equal(lid.angleFrom, null);
+  assert.deepEqual(openingsOf("pi4"), {});
+  assert.equal(placesOf(PLAYSTATION).disc.under, "lid");
+});
+
+test("a part that slides: shut it is built as before, open it stands a stated distance further, and nothing turns", () => {
+  for (const [key, name] of Object.entries({ "usb-stick-slider": "plug", "floppy-disk-3-5-inch": "shutter", "zip-disk": "shutter", minidisc: "shutter" })) {
+    const part = openingsOf(key)[name];
+    assert.equal(part.angle, 0, key);
+    assert.ok(Math.hypot(...(part.slide ?? [0, 0, 0])) > 5, key);
+    const [plain, shut, open] = [buildDevice(key), buildDevice(key, { open: 0 }), buildDevice(key, { open: 1 })];
+    assert.equal(shut.svg(), plain.svg(), key);
+    assert.notEqual(open.svg(), plain.svg(), key);
+    const written = (built: typeof shut) => jsonOf(built.glb().bytes).nodes.find((each: { name: string }) => each.name === `open-${name}`)?.extras.open;
+    assert.equal(written(plain), undefined, key);
+    assert.deepEqual([written(open).at, written(open).slide], [1, part.slide], key);
+  }
+});
+
+test("the open attribute: alone it is fully open, a number is that far, names give each part its own, and at 0 the device is still built to move", () => {
+  assert.deepEqual(stateFrom(node({ open: "" })), { open: 1, live: true });
+  assert.deepEqual(stateFrom(node({ open: "0.5" })), { open: 0.5, live: true });
+  assert.deepEqual(stateFrom(node({ open: "0" })), { live: true });
+  assert.deepEqual(stateFrom(node({ open: "lid: 1, tray: 0" })), { open: { lid: 1, tray: 0 }, live: true });
+  assert.equal(stateOf({ open: 0 }), undefined);
+  assert.equal(openWords(PLAYSTATION, { open: 1 }, "lid", 0), "0");
+});
+
+test("a shut PlayStation built to move has its lid as a part of its own, with its hinge beside it, and looks as before from outside", () => {
+  const [plain, live] = [buildDevice(PLAYSTATION), buildDevice(PLAYSTATION, { live: true })];
+  assert.ok(!plain.model.nodes.has("open-lid"));
+  const lid = jsonOf(live.glb().bytes).nodes.find((each: { name: string }) => each.name === "open-lid");
+  assert.deepEqual(lid.extras, { open: { name: "lid", axis: [-1, 0, 0], angle: 55, at: 0, sound: "lid" } });
+  assert.deepEqual(live.size, plain.size);
+  assert.ok(live.glb().bytes.length < 300 * 1024);
+});
+
+test("an open lid stands up behind the well, and the device is seen from the same side and framed on the same box, shut or open", () => {
+  const [shut, open] = [buildDevice(PLAYSTATION, { live: true }), buildDevice(PLAYSTATION, { open: 1 })];
+  const top = (built: typeof shut) => extent(built.model).bounds.max.y;
+  assert.ok(Math.abs(top(shut) - 60) < 0.5, `${top(shut)}`);
+  // a lid 170 mm across, turned up 55 degrees about its back edge
+  assert.ok(Math.abs(top(open) - (54 + 170 * Math.sin((55 * Math.PI) / 180))) < 6, `${top(open)}`);
+  assert.notEqual(open.svg(), shut.svg());
+  const [was, is, plain] = [extent(shut.model).view, extent(open.model).view, extent(buildDevice(PLAYSTATION).model).view];
+  assert.equal(is.flat, plain.flat);
+  assert.equal(was.flat, plain.flat);
+  for (let i = 0; i < 3; i++) assert.ok(Math.abs(was.min[i] - is.min[i]) < 0.01 && Math.abs(was.max[i] - is.max[i]) < 0.01, `${was.min} ${is.min} ${was.max} ${is.max}`);
+  // the direction the camera looks from is the same in every state, and the same as for the device with nothing set
+  const direction = (built: typeof shut) => {
+    const { view, screen } = extent(built.model);
+    const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, 320 / 220, view.flat);
+    return f.position.map((v, i) => (v - f.target[i]) / f.distance);
+  };
+  const first = direction(buildDevice(PLAYSTATION));
+  for (const state of [{ live: true }, { open: 0.5 }, { open: 1 }, { open: 1, with: { disc: "compact-disc" } }]) for (const [i, v] of direction(buildDevice(PLAYSTATION, state)).entries()) assert.ok(Math.abs(v - first[i]) < 1e-9, JSON.stringify(state));
+  assert.deepEqual(jsonOf(open.glb().bytes).scenes[0].extras.view.flat, plain.flat);
+  assert.equal(jsonOf(buildDevice(PLAYSTATION).glb().bytes).scenes[0].extras, undefined);
+  assert.ok(open.svg().length < 17 * 1024, `${open.svg().length}`);
+});
+
+test("a disc under a shut lid is in the mesh and not in the drawing; under an open lid it shows", () => {
+  const disc = { disc: "compact-disc" };
+  const [empty, shut, open] = [buildDevice(PLAYSTATION, { live: true }), buildDevice(PLAYSTATION, { live: true, with: disc }), buildDevice(PLAYSTATION, { open: 1, with: disc })];
+  assert.equal(shut.svg(), empty.svg());
+  assert.ok(shut.glb().triangles > empty.glb().triangles);
+  assert.notEqual(open.svg(), buildDevice(PLAYSTATION, { open: 1 }).svg());
+  assert.throws(() => buildDevice(PLAYSTATION, { with: { disc: "snes-cartridge" } }), /does not go into the place "disc"/);
+  // at every angle the lid is painted after the disc, which it may reach over: the drawing with a disc is the one without, with the disc put in before the lid
+  for (const amount of [0.25, 0.5, 0.75, 1]) {
+    const [without, withDisc] = [buildDevice(PLAYSTATION, { open: amount }).svg(), buildDevice(PLAYSTATION, { open: amount, with: disc }).svg()];
+    let [head, tail] = [0, 0];
+    while (without[head] === withDisc[head]) head++;
+    while (without[without.length - 1 - tail] === withDisc[withDisc.length - 1 - tail] && tail < without.length - head) tail++;
+    assert.ok(withDisc.length > without.length && head + tail >= without.length - 40, `${amount}: ${head} ${tail} ${without.length}`);
+    assert.ok(tail > 300 && without.slice(without.length - tail).includes("<path"), `${amount}: the lid is not painted after the disc (${tail})`);
+  }
+});
+
+test("what a page hears when a state changes: the lid, then what went in or out, then keys", () => {
+  assert.deepEqual(movesBetween(PLAYSTATION, undefined, { open: 1 }), [{ kind: "open", name: "lid", sound: "lid" }]);
+  assert.deepEqual(movesBetween(PLAYSTATION, { open: 1 }, { live: true }), [{ kind: "shut", name: "lid", sound: "lid" }]);
+  assert.deepEqual(movesBetween(PLAYSTATION, { open: 1 }, { open: 1, with: { disc: "compact-disc" } }), [{ kind: "in", name: "disc", sound: "disc" }]);
+  assert.deepEqual(movesBetween(PLAYSTATION, { open: 1 }, { open: 1 }), []);
+  assert.deepEqual(movesBetween("pi4", undefined, { pressed: ["a"] }), [{ kind: "press", name: "a", sound: null }]);
+});
+
+test("each Switch keeps its game-card flap and microSD cover independently movable", () => {
+  const withCards = { card: "nintendo-switch-game-card", "microsd-card": "microsd-card" };
+  for (const [key, cover] of [["nintendo-switch", "stand"], ["nintendo-switch-lite", "sd"]]) {
+    assert.equal(placesOf(key).card.under, "card");
+    assert.equal(placesOf(key)["microsd-card"].under, cover);
+    for (const [card, sd] of [[0, 0], [1, 0], [0, 1], [0.5, 0.5], [1, 1]]) {
+      const built = buildDevice(key, { live: true, open: { card, [cover]: sd }, with: withCards });
+      const nodes = jsonOf(built.glb().bytes).nodes;
+      const opened = (name: string) => nodes.find((part: { name: string }) => part.name === `open-${name}`)?.extras.open.at;
+      assert.deepEqual([opened("card"), opened(cover)], [card, sd], key);
+    }
+  }
+});
+
+test("the doors over the slots of consoles: shut a console looks as it does with nothing set, a cartridge holds its door open, and nothing turns the view", () => {
+  const consoles = { "family-computer-famicom": "famicom-cartridge", "super-famicom": "super-famicom-cartridge", "super-nintendo-entertainment-system-sns-001": "snes-cartridge", "nintendo-entertainment-system-nes-001": "nes-cartridge" };
+  for (const [key, cartridge] of Object.entries(consoles)) {
+    const { door } = openingsOf(key);
+    assert.equal(Math.hypot(...door.hinge.axis), 1, key);
+    const [plain, shut, open] = [buildDevice(key), buildDevice(key, { live: true }), buildDevice(key, { open: 1 })];
+    for (let i = 0; i < 3; i++) assert.ok(Math.abs(plain.size[i] - shut.size[i]) < 1.5, `${key}: ${plain.size} ${shut.size}`);
+    assert.notEqual(shut.svg(), open.svg(), key);
+    const written = (built: typeof shut) => jsonOf(built.glb().bytes).nodes.find((each: { name: string }) => each.name === "open-door")?.extras.open;
+    assert.equal(written(plain), undefined, key);
+    assert.deepEqual([written(shut).at, written(open).at], [0, 1], key);
+    for (const built of [shut, open]) {
+      assert.equal(extent(built.model).view.flat, extent(plain.model).view.flat, key);
+      assert.ok(built.glb().bytes.length < 300 * 1024, key);
+    }
+    const inside = buildDevice(key, { with: { cartridge } });
+    const holds = placesOf(key).cartridge.holds === "door";
+    assert.equal(holds, key !== "nintendo-entertainment-system-nes-001");
+    // without `open`, the cartridge of the NES is out of sight under its flap
+    assert.equal(written(inside)?.at, holds ? 1 : undefined, key);
+    if (holds) assert.equal(buildDevice(key, { open: 0, with: { cartridge } }).svg(), inside.svg(), key);
+  }
+  assert.deepEqual(stateFrom(node({ key: "super-famicom", with: "cartridge: super-famicom-cartridge" })), { with: { cartridge: "super-famicom-cartridge" }, open: { door: 1 } });
+});
+
+test("a caller's words on the flap of the NES turn with it", () => {
+  const nodes = (state: Parameters<typeof buildDevice>[1]) => jsonOf(buildDevice("nintendo-entertainment-system-nes-001", state).glb().bytes).nodes as { name: string; translation: number[]; extras?: { on?: string } }[];
+  const [shut, open] = [{ live: true }, { open: 1 }].map((state) => nodes(state).find((each) => each.name.startsWith("print-")));
+  assert.equal(shut?.extras?.on, "open-door");
+  assert.ok((open?.translation[1] ?? 0) > (shut?.translation[1] ?? 0));
+});
+
+test("what stands in a console is cut where a wall or a door is before it", () => {
+  const nes = "nintendo-entertainment-system-nes-001";
+  const cut = (state: Parameters<typeof buildDevice>[1]) => buildDevice(nes, state).svg().match(/<clipPath id="(cut-[a-z0-9]+)"/g)?.length ?? 0;
+  assert.equal(cut(undefined), 0);
+  assert.ok(cut({ open: 1, with: { cartridge: "nes-cartridge" } }) >= 1);
+  assert.equal(buildDevice(nes, { with: { cartridge: "nes-cartridge" } }).svg(), buildDevice(nes).svg());
+});

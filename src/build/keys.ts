@@ -219,7 +219,7 @@ function capRing(x0: number, y0: number, x1: number, y1: number, r: number, seg:
 }
 
 /** One tall cap standing on z = 0 and facing +Z: a foot, a shoulder a little under the top, and the top, dished when the shape says so. */
-function tallCap(key: PlacedKey, shape: CapShape): THREE.BufferGeometry {
+export function tallCap(key: PlacedKey, shape: CapShape): THREE.BufferGeometry {
   const id = [key.w, key.h, key.lean ?? 0, key.rise ?? 0, shape.height, ...shape.inset, shape.round ?? 1.2, shape.dish ?? 0].join(",");
   const kept = tallCaps.get(id);
   if (kept) return kept;

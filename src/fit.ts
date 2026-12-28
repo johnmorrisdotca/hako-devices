@@ -22,10 +22,28 @@ import {
   STANDS,
 } from "./parts.ts";
 
-/** Text to print on a device, at the caller's own risk: one string for its main area, or by area ("lid", "front", "side", "board"). */
+/**
+ * Text to print on a device, at the caller's own risk: one string for its main area, or by area ("lid", "front", "side", "board").
+ *
+ * @example
+ * ```ts
+ * import type { Print } from "@johnmorrisdotca/hako-devices";
+ * const print: Print = { side: "Backup" };
+ * console.log(print.side); // Backup
+ * ```
+ */
 export type Print = string | Readonly<Record<string, string>>;
 
-/** One machine. Either a `board` with what goes on it, or a `base` (a whole device from the catalogue) with what goes on that. */
+/**
+ * One machine. Either a `board` with what goes on it, or a `base` (a whole device from the catalogue) with what goes on that.
+ *
+ * @example
+ * ```ts
+ * import { check, type Description } from "@johnmorrisdotca/hako-devices";
+ * const machine: Description = { board: "pi4", case: "armor", hat: "pitft-28" };
+ * console.log(check(machine).ok); // true
+ * ```
+ */
 export interface Description {
   board?: BoardId;
   case?: CaseId;
@@ -47,6 +65,16 @@ export interface Description {
   turn?: 0 | 180;
 }
 
+/**
+ * What a fit issue is about.
+ *
+ * @example
+ * ```ts
+ * import type { FitCode } from "@johnmorrisdotca/hako-devices";
+ * const code: FitCode = "no-poe-pins";
+ * console.log(code); // no-poe-pins
+ * ```
+ */
 export type FitCode =
   | "nothing"
   | "board-and-base"
@@ -74,6 +102,16 @@ export type FitCode =
   | "drive-wrong-bay"
   | "part-on-base";
 
+/**
+ * One thing the fit check found, with a sentence that says it.
+ *
+ * @example
+ * ```ts
+ * import { check, type FitIssue } from "@johnmorrisdotca/hako-devices";
+ * const issue: FitIssue = check({ base: "nas-4bay", hat: "poe-plus" }).issues[0];
+ * console.log(issue.level, issue.code); // error part-on-base
+ * ```
+ */
 export interface FitIssue {
   code: FitCode;
   /** "error" stops the build. "warning" builds, but something is off. "note" says what the check decided. */
@@ -81,6 +119,16 @@ export interface FitIssue {
   message: string;
 }
 
+/**
+ * The result of the fit check. `ok` is false when any issue is an error.
+ *
+ * @example
+ * ```ts
+ * import { check, type FitReport } from "@johnmorrisdotca/hako-devices";
+ * const report: FitReport = check({ board: "pi4", case: "armor", hat: "pitft-28" });
+ * console.log(report.ok, report.turn); // true 180
+ * ```
+ */
 export interface FitReport {
   ok: boolean;
   issues: readonly FitIssue[];
@@ -94,6 +142,16 @@ export interface FitReport {
 const has = <T extends object>(table: T, key: unknown): key is keyof T => typeof key === "string" && Object.hasOwn(table, key);
 const overlaps = (a: Rect, b: Rect) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 
+/**
+ * What the fit check needs to know of a whole device.
+ *
+ * @example
+ * ```ts
+ * import { baseInfo, type BaseInfo } from "@johnmorrisdotca/hako-devices";
+ * const nas: BaseInfo | undefined = baseInfo("nas-2bay");
+ * console.log(nas?.bays?.type); // bay-35
+ * ```
+ */
 export interface BaseInfo {
   /** The device's own size. */
   size: Size | null;
@@ -103,10 +161,31 @@ export interface BaseInfo {
   slabWidth?: number;
 }
 
-/** What a base needs saying about itself, handed in so the core keeps one table of them (catalogue.ts). */
+/**
+ * What a base needs saying about itself, handed in so the core keeps one table of them (catalogue.ts).
+ *
+ * @example
+ * ```ts
+ * import { baseInfo, checkWith, type BaseLookup } from "@johnmorrisdotca/hako-devices";
+ * const bases: BaseLookup = baseInfo;
+ * console.log(checkWith({ base: "nas-2bay" }, bases).ok); // true
+ * ```
+ */
 export type BaseLookup = (key: string) => BaseInfo | undefined;
 
-/** Checks one description. `bases` looks up whole devices: pass the catalogue's `baseInfo` (the root entry's `check` does that for you). */
+/**
+ * Checks one description, looking whole devices up with `bases`. `check` does the same with the catalogue's `baseInfo`.
+ *
+ * @param description The machine to check.
+ * @param bases Gives what is known of a whole device, or `undefined` for a key it does not know.
+ * @returns The report.
+ * @example
+ * ```ts
+ * import { checkWith } from "@johnmorrisdotca/hako-devices";
+ * const report = checkWith({ base: "my-box" }, () => ({ size: [10, 20, 30] }));
+ * console.log(report.size?.join()); // 10,20,30
+ * ```
+ */
 export function checkWith(description: Description, bases: BaseLookup): FitReport {
   const issues: FitIssue[] = [];
   const fail = (code: FitCode, message: string) => issues.push({ code, level: "error", message });

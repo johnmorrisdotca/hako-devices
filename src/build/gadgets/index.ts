@@ -1,33 +1,207 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
-import type { Gadget } from "../solid.ts";
+import type { Making } from "../doors.ts";
+import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
+import { theA500Mini, theC64Mini } from "./retro-minis.ts";
+import { miniJoystick } from "./retro-joystick.ts";
+import { miniMouse } from "./retro-mouse.ts";
+import { miniGamepad } from "./retro-gamepad.ts";
+import { CALCULATOR_GADGETS } from "./calculators.ts";
+import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
+import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
+import { atari2600Cartridge, atari7800Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
+import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./cartridges-sega.ts";
+import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
+import { intellivision } from "./consoles-american.ts";
+import { atari2600 } from "./atari-2600.ts";
+import { atariJaguar } from "./atari-jaguar.ts";
+import { atariLynx } from "./atari-lynx.ts";
+import { atari5200, atari7800 } from "./consoles-atari.ts";
+import { amigaCd32 } from "./consoles-commodore.ts";
 import { famicom, nes } from "./consoles-early.ts";
+import { dreamcast } from "./consoles-dreamcast.ts";
+import { gamecube } from "./consoles-gamecube.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
+import { ORIGINAL_XBOX } from "./xbox-original.ts";
+import { aaHolder, hardDrive, xbox360, xbox360Controller } from "./xbox-360.ts";
+import { pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
+import { WII_U, WII_U_DRAFTS } from "./wii-u.ts";
+import { masterSystem, saturn } from "./consoles-sega.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
-import { gameGear } from "./handhelds-wide.ts";
+import { PLAYSTATION } from "./playstation.ts";
+import { POWER_MAC } from "./power-mac.ts";
+import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
+import { dreamcastController } from "./controllers-dreamcast.ts";
+import { dualsense } from "./controllers-dualsense.ts";
+import { dualshock3, dualshock4, ps3Cable, ps4Cable } from "./dualshock-pads.ts";
+import { gamecubeController } from "./controllers-gamecube.ts";
+import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts";
+import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
+import { dualshock, playstationController } from "./controllers-sony.ts";
+import { APPLE_GADGETS } from "./apple.ts";
+import { IBOOK } from "./ibook.ts";
+import { QUICKTAKE } from "./quicktake.ts";
+import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
+import { DISC_SHELLS } from "./disc-shells.ts";
+import { DISCS } from "./discs.ts";
+import { FLOPPIES } from "./floppies.ts";
+import { GAME_CARDS } from "./game-cards.ts";
 import { gameBoyColor, gameBoyPocket } from "./handhelds.ts";
+import { gameGear } from "./handhelds-wide.ts";
+import { advanceDoor, gameBoyAdvance } from "./game-boy-advance.ts";
+import { leftJoyCon, rightJoyCon } from "./joy-con.ts";
+import { joyGrip, joyPair } from "./joy-con-grip.ts";
+import { nintendoSwitch } from "./switch.ts";
+import { switchLite } from "./switch-lite.ts";
+import { steamDeck } from "./steam-deck.ts";
+import { deckAdapter } from "./steam-power.ts";
+import { steamController } from "./steam-controller.ts";
+import { batteryCover } from "./steam-batteries.ts";
+import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
+import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
+import { RECORDS } from "./records.ts";
+import { theSpectrum, zxSpectrum } from "./spectrum.ts";
 import { chromecast } from "./streaming.ts";
+import { TAPES } from "./tapes.ts";
+import { USB_ADAPTERS } from "./usb-adapters.ts";
+import { USB_STICKS } from "./usb-sticks.ts";
+import { vectrex, vectrexController } from "./vectrex.ts";
 
-export const GADGETS: Readonly<Record<string, () => Gadget>> = {
+/** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
+export const FROM_ABOVE: ReadonlySet<string> = new Set([
+  "valve-steam-deck-lcd",
+  "steam-controller",
+  "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
+  "wii-u-pro-controller", "wii-u-gamepad",
+  "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
+  "vectrex-controller",
+  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse",
+]);
+
+export const GADGETS: Readonly<Record<string, Making>> = {
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
+  "zx-spectrum-16k-48k": zxSpectrum,
+  "the-spectrum-2024": theSpectrum,
   "apple-usb-mouse": roundMouse,
   "amazon-kindle": kindle,
   "nintendo-entertainment-system-nes-001": nes,
   "family-computer-famicom": famicom,
   "super-famicom": superFamicom,
+  ...ORIGINAL_XBOX,
+  "xbox-360-controller": xbox360Controller,
+  "xbox-360-aa-holder": aaHolder,
+  "xbox-360-original": xbox360,
+  "xbox-360-hard-drive": hardDrive,
   "xbox-one": xboxOne,
   "xbox-series-x": xboxTower,
   "xbox-series-s": xboxSlab,
   "wii-rvl-001": wii,
+  ...WII_U,
+  "nintendo-gamecube": gamecube,
+  dreamcast,
   "playstation-2-fat": ps2,
   "playstation-4-original": ps4,
+  ...PLAYSTATION,
+  ...POWER_MAC,
   "game-boy-pocket-mgb-001": gameBoyPocket,
   "game-boy-color-cgb-001": gameBoyColor,
   "nintendo-ds-ntr-001": nintendoDs,
   "nintendo-3ds-ctr-001": nintendo3ds,
   "game-gear": gameGear,
+  "game-boy-advance-agb-001": gameBoyAdvance,
+  "nintendo-switch": nintendoSwitch,
+  "nintendo-switch-lite": switchLite,
+  "steam-deck-ac-adapter": deckAdapter,
+  "steam-controller-battery-cover": batteryCover,
+  "steam-controller-aa-cell": aaCell,
+  "steam-controller-receiver": receiver,
+  "master-system-original": masterSystem,
+  "saturn-model-1": saturn,
+  "pc-engine": pcEngine,
+  "turbografx-16": turboGrafx,
+  intellivision,
+  "atari-2600-four-switch": atari2600,
+  "atari-jaguar": atariJaguar,
+  "atari-lynx": atariLynx,
+  "atari-5200-four-port": atari5200,
+  "atari-7800": atari7800,
+  "amiga-cd32": amigaCd32,
+  "amiga-1000": amiga1000,
+  "amiga-1000-keyboard": amigaKeyboard,
+  "amiga-1000-mouse": amigaMouse,
+  "thec64-mini": theC64Mini,
+  "thec64-mini-joystick": miniJoystick,
+  "thea500-mini-mouse": miniMouse,
+  "playstation-controller": playstationController,
+  dualshock,
+  dualsense,
+  "dualshock-4": dualshock4,
+  "playstation-4-usb-cable": ps4Cable,
+  "dualshock-3": dualshock3,
+  "playstation-3-usb-cable": ps3Cable,
+  "nintendo-gamecube-controller": gamecubeController,
+  ...NINTENDO_PADS,
+  "dreamcast-controller": dreamcastController,
+  "nes-controller": nesController,
+  "snes-controller": snesController,
+  "super-famicom-controller": superFamicomController,
+  "famicom-controller-1": famicomControllerOne,
+  "famicom-controller-2": famicomControllerTwo,
+  "super-famicom-cartridge": superFamicomCartridge,
+  "game-boy-cartridge": gameBoyCartridge,
+  "famicom-cartridge": famicomCartridge,
+  "nes-cartridge": nesCartridge,
+  "snes-cartridge": snesCartridge,
+  "nintendo-64-cartridge": n64Cartridge,
+  "mega-drive-cartridge": megaDriveCartridge,
+  "master-system-cartridge": masterSystemCartridge,
+  "game-gear-cartridge": gameGearCartridge,
+  "atari-2600-cartridge": atari2600Cartridge,
+  "game-boy-advance-cartridge": gameBoyAdvanceCartridge,
+  "atari-7800-cartridge": atari7800Cartridge,
+  ...CLASSIC_CARTRIDGES,
+  ...DISCS,
+  ...GAME_CARDS,
+  ...DISC_SHELLS,
+  ...TAPES,
+  ...RECORDS,
+  ...FLOPPIES,
+  ...MEMORY_CARDS,
+  ...USB_STICKS,
+  ...USB_ADAPTERS,
+  ...CALCULATOR_GADGETS,
+  ...POCKET_GADGETS,
+  ...APPLE_GADGETS,
+};
+
+/** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
+export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
+  ...IBOOK,
+  ...QUICKTAKE,
+  "steam-controller-usb-cable": controllerCable,
+  "steam-controller-extension": extension,
+  "steam-controller": steamController,
+  "valve-steam-deck-lcd": steamDeck,
+  "thea500-mini": theA500Mini,
+  "thea500-mini-gamepad": miniGamepad,
+  vectrex,
+  "vectrex-controller": vectrexController,
+  ...SWITCH_PRO_DRAFTS,
+  ...WII_U_DRAFTS,
+  ...WII_DRAFTS,
+  "game-boy-advance-battery-door": advanceDoor,
+  "nintendo-switch-joy-con-left": leftJoyCon,
+  "nintendo-switch-joy-con-right": rightJoyCon,
+  "nintendo-switch-joy-con": joyPair,
+  "nintendo-switch-joy-con-grip": joyGrip,
+};
+
+/** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
+export const OBJECTS: Readonly<Record<string, Making>> = {
+  ...POCKET_OBJECTS,
+  ...DRAFT_GADGETS,
 };

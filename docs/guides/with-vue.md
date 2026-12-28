@@ -43,7 +43,7 @@ onMounted(() => {
 </html>
 ```
 
-```ts
+```ts no-check
 import { createApp } from "vue";
 import DeviceView from "./DeviceView.vue";
 

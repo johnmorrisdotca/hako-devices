@@ -225,9 +225,10 @@ test.describe("on a 5K screen", () => {
 
 test.describe("on a 5120 x 2880 window at a scale of 2, with three 3D views", () => {
   test.use({ viewport: { width: 5120, height: 2880 }, deviceScaleFactor: 2 });
+  // a hosted runner draws this window in software, and the same page takes it from two minutes to over five; the time covers opening the window too
+  test.describe.configure({ timeout: process.env.CI ? 900_000 : 300_000 });
 
   test("each canvas stays inside its pixel budget, and the large one fills it", async ({ page }) => {
-    test.setTimeout(300_000);
     await page.goto(URL);
     await bar(page).evaluate((node) => (node as Bar).pause());
     await reach3d(page);
@@ -243,7 +244,7 @@ test.describe("on a 5120 x 2880 window at a scale of 2, with three 3D views", ()
       }
     });
     const views = page.locator('hako-device#hero, [data-testid="more-3d"]');
-    await expect.poll(() => page.locator('[data-testid="more-3d"][data-view="3d"]').count(), { timeout: 240_000 }).toBe(2);
+    await expect.poll(() => page.locator('[data-testid="more-3d"][data-view="3d"]').count(), { timeout: process.env.CI ? 700_000 : 240_000 }).toBe(2);
     expect((await usage(page)).contexts).toBe(3);
     const size = (view: ReturnType<Page["locator"]>) =>
       view.evaluate((node) => {

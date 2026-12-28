@@ -9,6 +9,15 @@ import { LINE_DATA, TAG_DATA, YEAR_DATA } from "./tags.data.ts";
 
 export { type MachineTag, type MachineTagId, TAGS } from "./machine-tags.ts";
 
+/**
+ * The facts a machine can be filtered by, with their titles.
+ *
+ * @example
+ * ```ts
+ * import { FACETS } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(FACETS[0].id, FACETS[0].title); // maker Brand
+ * ```
+ */
 export const FACETS = [
   { id: "maker", title: "Brand" },
   { id: "type", title: "Type" },
@@ -28,14 +37,72 @@ export const FACETS = [
   { id: "parts", title: "Parts" },
 ] as const;
 
+/**
+ * The id of a sourced or derived fact.
+ *
+ * @example
+ * ```ts
+ * import type { FacetId } from "@johnmorrisdotca/hako-devices/tags";
+ * const facet: FacetId = "cpu";
+ * console.log(facet); // cpu
+ * ```
+ */
 export type FacetId = (typeof FACETS)[number]["id"];
+/**
+ * A machine's values by facet. A fact nobody has sourced is absent.
+ *
+ * @example
+ * ```ts
+ * import { tagsOf, type Tags } from "@johnmorrisdotca/hako-devices/tags";
+ * const tags: Tags = tagsOf("pi4");
+ * console.log(tags.cpu?.join()); // Cortex-A72
+ * ```
+ */
 export type Tags = Partial<Record<FacetId, readonly string[]>>;
-/** The sourced facets and the derived machine kinds available in the picker. */
+/**
+ * The sourced facets and the derived machine kinds available in the picker.
+ *
+ * @example
+ * ```ts
+ * import { FILTER_FACETS } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(FILTER_FACETS.at(-1)?.title); // Device kind
+ * ```
+ */
 export const FILTER_FACETS = [...FACETS, { id: "tag", title: "Device kind" }] as const;
 
+/**
+ * A facet of the picker: one of `FACETS`, or `"tag"` for the kind of machine.
+ *
+ * @example
+ * ```ts
+ * import type { FilterFacetId } from "@johnmorrisdotca/hako-devices/tags";
+ * const facet: FilterFacetId = "tag";
+ * console.log(facet); // tag
+ * ```
+ */
 export type FilterFacetId = (typeof FILTER_FACETS)[number]["id"];
+/**
+ * The values picked in each facet.
+ *
+ * @example
+ * ```ts
+ * import { matchesPicks, type Picks } from "@johnmorrisdotca/hako-devices/tags";
+ * const picks: Picks = { maker: ["Raspberry Pi"], tag: ["single-board-computer"] };
+ * console.log(matchesPicks("pi4", picks)); // true
+ * ```
+ */
 export type Picks = Partial<Record<FilterFacetId, readonly string[]>>;
 
+/**
+ * What `findMachines` filters by. `tag` takes one kind or several.
+ *
+ * @example
+ * ```ts
+ * import { findMachines, type MachineSearchPicks } from "@johnmorrisdotca/hako-devices/tags";
+ * const picks: MachineSearchPicks = { tag: "laptop", maker: ["Apple"] };
+ * console.log(findMachines("", picks).length > 0); // true
+ * ```
+ */
 export type MachineSearchPicks = Tags & { tag?: MachineTagId | readonly MachineTagId[] };
 
 const PART_WORDS: readonly [keyof NonNullable<ReturnType<typeof deviceByKey>>["parts"], string][] = [
@@ -45,9 +112,19 @@ const PART_WORDS: readonly [keyof NonNullable<ReturnType<typeof deviceByKey>>["p
   ["cooler", "Cooler"],
 ];
 
-/** What a machine is tagged with. A fact with no source is simply absent. A built device also says its ports and parts. */
+/**
+ * What a machine is tagged with. A fact with no source is simply absent. A built device also says its ports and parts.
+ *
+ * @param key A machine's catalogue key.
+ * @returns Its values by facet. A built device also lists its ports and parts. An empty object when nothing is known.
+ * @example
+ * ```ts
+ * import { tagsOf } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(tagsOf("pi4").maker?.join()); // Raspberry Pi
+ * ```
+ */
 export function tagsOf(key: string): Tags {
-  const tags: Tags = TAG_DATA[key] ?? {};
+  const tags: Tags = (Object.hasOwn(TAG_DATA, key) ? TAG_DATA[key] : undefined) ?? {};
   const device = deviceByKey(key);
   if (!device) return tags;
   const ports = [...new Set(device.ports.map((port) => port.kind))];
@@ -55,7 +132,17 @@ export function tagsOf(key: string): Tags {
   return { ...tags, ...(ports.length ? { ports } : {}), ...(parts.length ? { parts } : {}) };
 }
 
-/** The machine-kind IDs for a key or alias, with broader tags included. */
+/**
+ * The machine-kind IDs for a key or alias, with broader tags included.
+ *
+ * @param key A key or an alias.
+ * @returns The kinds of the machine, or an empty list for a name on no list.
+ * @example
+ * ```ts
+ * import { tagIdsOf } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(tagIdsOf("pi4").join()); // computer,single-board-computer
+ * ```
+ */
 export const tagIdsOf = (key: string): readonly MachineTagId[] => findMachine(key)?.tagIds ?? [];
 
 function filterValues(key: string): Picks {
@@ -69,10 +156,32 @@ const passes = (values: Picks, picks: Picks, skip?: FilterFacetId): boolean =>
     return wanted.some((value) => values[id]?.includes(value));
   });
 
-/** Whether a machine has what was picked. */
+/**
+ * Whether a machine has what was picked.
+ *
+ * @param key A machine's catalogue key.
+ * @param picks The values picked. Any value of a facet will do, and every picked facet must pass.
+ * @returns Whether the machine passes.
+ * @example
+ * ```ts
+ * import { matchesPicks } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(matchesPicks("pi4", { maker: ["Apple"] })); // false
+ * ```
+ */
 export const matchesPicks = (key: string, picks: Picks): boolean => passes(filterValues(key), picks);
 
-/** How many of these machines each value would show, given what is picked in the other facets, so a facet's own choices stay on offer. */
+/**
+ * How many of these machines each value would show, given what is picked in the other facets, so a facet's own choices stay on offer.
+ *
+ * @param keys The machines to count.
+ * @param picks What is picked now. A facet's own picks are ignored when counting it.
+ * @returns For each facet, how many machines have each value.
+ * @example
+ * ```ts
+ * import { facetCounts } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(facetCounts(["pi4", "pi5", "mac-studio"], {}).maker.get("Raspberry Pi")); // 2
+ * ```
+ */
 export function facetCounts(keys: readonly string[], picks: Picks): Record<FilterFacetId, Map<string, number>> {
   const counts = Object.fromEntries(FILTER_FACETS.map(({ id }) => [id, new Map<string, number>()])) as Record<FilterFacetId, Map<string, number>>;
   for (const key of new Set(keys)) {
@@ -95,9 +204,20 @@ function searchIndex() {
 }
 let machineIndex: ReturnType<typeof searchIndex> | undefined;
 
-/** Find built and planned machines by name, key, alias or a kind in any of the
+/**
+ * Find built and planned machines by name, key, alias or a kind in any of the
  * catalogue's languages. A blank query browses the catalogue. Picks match any
- * value within a facet and all picked facets. */
+ * value within a facet and all picked facets.
+ *
+ * @param text What was typed: a name, a key, an alias or a kind of machine. Blank browses the list.
+ * @param options The picks to filter by: facets, and `tag` for the kind.
+ * @returns The matches, exact names first.
+ * @example
+ * ```ts
+ * import { findMachines } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(findMachines("trash can")[0].key); // mac-pro-late-2013
+ * ```
+ */
 export function findMachines(text = "", { tag, ...facts }: MachineSearchPicks = {}): CatalogueEntry[] {
   const picks: Picks = typeof tag === "string" ? { ...facts, tag: [tag] } : { ...facts, tag };
   machineIndex ??= searchIndex();
@@ -107,13 +227,42 @@ export function findMachines(text = "", { tag, ...facts }: MachineSearchPicks = 
   return searchRows(rows, text).map(({ entry }) => entry);
 }
 
-/** The product line of a drawn device, such as "Power Mac" or "iPhone", or null for a key that is not a drawn device. The other machines carry theirs on their row of the list (`headingOf`). */
-export const lineOf = (key: string): string | null => LINE_DATA[key] ?? null;
+/**
+ * The product line of a drawn device, such as "Power Mac" or "iPhone", or null for a key that is not a drawn device. The other machines carry theirs on their row of the list (`headingOf`).
+ *
+ * @param key A drawn device's key.
+ * @returns Its product line, or `null` for a key that is not a drawn device.
+ * @example
+ * ```ts
+ * import { lineOf } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(lineOf("pi4"), lineOf("nothing")); // Raspberry Pi null
+ * ```
+ */
+export const lineOf = (key: string): string | null => (Object.hasOwn(LINE_DATA, key) ? LINE_DATA[key] : undefined) ?? null;
 
-/** The year a machine came out, or null where no sure year is known. */
-export const yearOf = (key: string): number | null => YEAR_DATA[key] ?? null;
+/**
+ * The year a machine came out, or null where no sure year is known.
+ *
+ * @param key A machine's catalogue key.
+ * @returns The year it came out, or `null` where no sure year is known.
+ * @example
+ * ```ts
+ * import { yearOf } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(yearOf("pi4"), yearOf("nothing")); // 2019 null
+ * ```
+ */
+export const yearOf = (key: string): number | null => (Object.hasOwn(YEAR_DATA, key) ? YEAR_DATA[key] : undefined) ?? null;
 
-/** A span of years, both ends included. Leave an end out for no limit on that side. */
+/**
+ * A span of years, both ends included. Leave an end out for no limit on that side.
+ *
+ * @example
+ * ```ts
+ * import { inYears, type YearRange } from "@johnmorrisdotca/hako-devices/tags";
+ * const range: YearRange = { from: 2019, to: 2020 };
+ * console.log(inYears("pi4", range)); // true
+ * ```
+ */
 export interface YearRange {
   from?: number | null;
   to?: number | null;
@@ -121,7 +270,18 @@ export interface YearRange {
 
 const limit = (year: number | null | undefined): number | null => (typeof year === "number" && Number.isFinite(year) ? year : null);
 
-/** Whether a machine came out in these years. With a limit set, a machine of unknown year is left out, because nothing says it belongs; with no limit, every machine passes. */
+/**
+ * Whether a machine came out in these years. With a limit set, a machine of unknown year is left out, because nothing says it belongs; with no limit, every machine passes.
+ *
+ * @param key A machine's catalogue key.
+ * @param options The first and last year, both included. Either may be left out.
+ * @returns Whether it came out then. With a limit set, a machine of unknown year does not pass.
+ * @example
+ * ```ts
+ * import { inYears } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(inYears("pi4", { from: 2020 })); // false
+ * ```
+ */
 export function inYears(key: string, { from, to }: YearRange): boolean {
   const start = limit(from);
   const end = limit(to);
@@ -130,7 +290,18 @@ export function inYears(key: string, { from, to }: YearRange): boolean {
   return year !== null && (start === null || year >= start) && (end === null || year <= end);
 }
 
-/** The first and last year among these machines, or null when none has a year. */
+/**
+ * The first and last year among these machines, or null when none has a year.
+ *
+ * @param keys The machines to look at.
+ * @returns The first and last year among them, or `null` when none has a year.
+ * @example
+ * ```ts
+ * import { yearSpan } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(JSON.stringify(yearSpan(["pi4", "pi5"]))); // {"from":2019,"to":2023}
+ * console.log(yearSpan([])); // null
+ * ```
+ */
 export function yearSpan(keys: readonly string[]): { from: number; to: number } | null {
   const years = keys.map(yearOf).filter((year): year is number => year !== null);
   return years.length ? { from: Math.min(...years), to: Math.max(...years) } : null;
@@ -143,7 +314,18 @@ const sizeOf = (value: string): number => {
   return Number(amount) * (BYTES[unit] ?? 1);
 };
 
-/** A facet's values in the order a reader expects: sizes and years as numbers, the rest with the commonest first. */
+/**
+ * A facet's values in the order a reader expects: sizes and years as numbers, the rest with the commonest first.
+ *
+ * @param facet Which facet the values belong to.
+ * @param counts Each value with its number of machines, as `facetCounts` gives it.
+ * @returns The values in reading order: sizes, weights and years from small to large, others commonest first.
+ * @example
+ * ```ts
+ * import { facetOrder } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(facetOrder("ram", new Map([["1 GB", 1], ["512 MB", 2]])).join()); // 512 MB,1 GB
+ * ```
+ */
 export function facetOrder(facet: FilterFacetId, counts: ReadonlyMap<string, number>): string[] {
   const values = [...counts.keys()];
   if (facet === "ram") return values.sort((a, b) => sizeOf(a) - sizeOf(b));

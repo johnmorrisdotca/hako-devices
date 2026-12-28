@@ -1,9 +1,12 @@
 // The line drawings: dark gradient faces, a light outline, small glowing lights, a soft halo and shadow. Each is made from simple solids placed where the device's 3D parts
 // are, seen from the very camera the 3D view starts from (framing.ts), so the drawing turns into the device without a jump. `within` places a part, as Box.within does.
 import * as THREE from "three";
-import { FOV_DEG, frameFor } from "../framing.ts";
 import { type Box, extent, type Vec3 } from "../build/kit.ts";
+import type { Laid } from "../build/wire.ts";
+import { FOV_DEG, frameFor } from "../framing.ts";
 import { type DrawingStyle, inStyle, STYLES } from "../styles.ts";
+import { type Item, sorted } from "./order.ts";
+import { packed, tight } from "./packed.ts";
 
 export const W = 320;
 export const H = 220;
@@ -25,23 +28,6 @@ const DEFS = `<defs>
 const n = (v: number) => (Math.round(v * 10) / 10).toString();
 type Point = [number, number];
 const path = (pts: Point[]) => `M${pts.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}Z`;
-
-/** A closed shape as short as it can be written: the first point, then each step from the one before, a tenth of a pixel fine. */
-function tight(pts: Point[]): string {
-  let x = Math.round(pts[0][0] * 10);
-  let y = Math.round(pts[0][1] * 10);
-  let d = `M${x / 10} ${y / 10}l`;
-  for (let i = 1; i < pts.length; i++) {
-    const nx = Math.round(pts[i][0] * 10);
-    const ny = Math.round(pts[i][1] * 10);
-    const dx = `${(nx - x) / 10}`.replace(/^(-?)0\./, "$1.");
-    const dy = `${(ny - y) / 10}`.replace(/^(-?)0\./, "$1.");
-    d += `${i > 1 && !dx.startsWith("-") ? " " : ""}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
-    x = nx;
-    y = ny;
-  }
-  return `${d}z`;
-}
 
 /** The convex hull of points on the picture (Andrew's monotone chain). */
 function hull(points: Point[]): Point[] {
@@ -82,26 +68,42 @@ const attrs = ({ fill = "none", stroke, sw, opacity, dash }: ShapeStyle) =>
 
 const xmlText = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/**
+ * One line drawing of a mesh, seen from the camera its 3D view starts from. Add shapes to it, then `svg()` writes the text.
+ *
+ * @param model The mesh that sets the camera and the shadow.
+ * @param style The settings of the drawing style.
+ * @example
+ * ```ts
+ * import { buildDevice, Drawing } from "@johnmorrisdotca/hako-devices/build";
+ * const drawing = new Drawing(buildDevice("pi4").model);
+ * drawing.box(-10, 10, 0, 5, -10, 10);
+ * console.log(drawing.svg().startsWith("<svg")); // true
+ * ```
+ */
 export class Drawing {
   readonly camera: THREE.PerspectiveCamera;
   readonly eye: THREE.Vector3;
   readonly bounds: THREE.Box3;
   readonly style: DrawingStyle;
-  private items: { layer: number; depth: number; svg: string }[] = [];
+  /** Written in fewer bytes (packed.ts), for a machine with very many keys. */
+  packed = false;
+  private items: Item[] = [];
   private frame = new THREE.Matrix4();
+  private lift = 0;
 
   /** A drawing of `model`, seen from the camera its 3D view starts from, in a style. */
   constructor(model: Box, style: DrawingStyle = STYLES.thin) {
     this.style = style;
-    const { bounds, screen } = extent(model);
-    const f = frameFor(bounds.min.toArray(), bounds.max.toArray(), screen ? screen.toArray() : null, W / H);
+    const { core, view, screen } = extent(model);
+    const f = frameFor(view.min, view.max, screen ? screen.toArray() : null, W / H, view.flat);
     this.camera = new THREE.PerspectiveCamera(FOV_DEG, W / H, 1, 1e6);
     this.camera.position.set(...f.position);
     this.camera.lookAt(new THREE.Vector3(...f.target));
     this.camera.updateMatrixWorld();
     this.camera.updateProjectionMatrix();
     this.eye = this.camera.position.clone();
-    this.bounds = bounds;
+    this.bounds = core;
   }
 
   /** Everything `draw` adds is placed by `frame` (a turn round the upright axis and a move, for the solids), inside any frame already in force. */
@@ -115,6 +117,41 @@ export class Drawing {
     }
   }
 
+  /** The layer every cord is drawn at while it is set, whatever else is in force: under the device, for the cord of an object that runs under it. */
+  cordsAt: number | null = null;
+
+  /** Everything `draw` adds lies `by` layers over what it would: an object put into a device is drawn over the device. */
+  over<T>(by: number, draw: () => T): T {
+    const before = this.lift;
+    this.lift = before + by;
+    try {
+      return draw();
+    } finally {
+      this.lift = before;
+    }
+  }
+
+  /** Everything `draw` adds as one, without what lies inside `loops`: closed runs of points on the picture where something stands before it. */
+  without(loops: readonly (readonly (readonly [number, number])[])[], draw: () => void): void {
+    if (loops.length === 0) {
+      draw();
+      return;
+    }
+    const before = this.items;
+    this.items = [];
+    try {
+      draw();
+    } finally {
+      const own = this.items;
+      this.items = before;
+      const cut = loops.map((loop) => `M${loop.map((p) => p.map(n).join(" ")).join("L")}z`).join("");
+      // named by what it cuts, since several drawings can stand on one page
+      const name = `cut-${[...cut].reduce((sum, c) => (Math.imul(sum, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36)}`;
+      const svg = `<clipPath id="${name}"><path clip-rule="evenodd" d="M0 0H${W}V${H}H0z${cut}"/></clipPath><g clip-path="url(#${name})">${sorted(own).join("")}</g>`;
+      if (own.length) this.items.push({ layer: Math.min(...own.map((item) => item.layer)), depth: 0, svg });
+    }
+  }
+
   /** The frame in force, for a part that works out its own outline. */
   placement(): THREE.Matrix4 {
     return this.frame.clone();
@@ -122,7 +159,7 @@ export class Drawing {
 
   /** Markup already in the picture's own pixels, at a layer. */
   ink(svg: string, layer: number): this {
-    this.items.push({ layer, depth: 0, svg });
+    this.items.push({ layer: layer + this.lift, depth: 0, svg });
     return this;
   }
 
@@ -145,7 +182,7 @@ export class Drawing {
   }
 
   private push(layer: number, ref: Vec3, svg: string): void {
-    this.items.push({ layer, depth: this.depth(ref), svg });
+    this.items.push({ layer: layer + this.lift, depth: this.depth(ref), svg });
   }
 
   /** An upright solid: `outline` is its plan ([x, z] points, convex) from y0 to y1. The faces towards the viewer are filled, its outline drawn. */
@@ -305,6 +342,15 @@ export class Drawing {
     return this;
   }
 
+  /** Many lines through points as one path, each step written from the one before: the strokes of the signs on keys. */
+  strokes(runs: Vec3[][], style: ShapeStyle, layer = 1): this {
+    if (runs.length === 0) return this;
+    const all = runs.flat();
+    const centre = all.reduce((s, p) => s.map((v, i) => v + p[i] / all.length) as Vec3, [0, 0, 0] as Vec3);
+    this.push(layer, centre, `<path d="${runs.map((run) => tight(run.map((p) => this.at(p))).slice(0, -1)).join("")}" ${attrs(style)}/>`);
+    return this;
+  }
+
   /** A small round mark, cheap in bytes: an SVG circle at c, `r` millimetres across as seen along X. */
   dot(c: Vec3, r: number, style: ShapeStyle, layer = 1): this {
     const [x, y] = this.at(c);
@@ -327,6 +373,60 @@ export class Drawing {
     if (normal && !this.facing(centre, normal)) return this;
     const pts = points.map((p) => this.at(p));
     this.push(layer, centre, `<path d="M${pts.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}" ${attrs(style)}/>`);
+    return this;
+  }
+
+  /** A cord through points, `r` thick in millimetres: a dark line with a light edge and a fine light line along its middle, which tells the turns of a coil apart; written once and used for all three. Its coil is written as curves, half a turn each: `coil` says which points go round it, how many make half a turn and the angle from one to the next. */
+  cord(points: Vec3[], r: number, dark: string, layer = 1, coil: Laid["coil"] = null): this {
+    const [a, b] = [this.at(points[0]), this.at([points[0][0] + 1, points[0][1], points[0][2]])];
+    const px = Math.max(2.6, 2 * r * Math.hypot(a[0] - b[0], a[1] - b[1]));
+    const seen = points.map((p) => this.at(p));
+    // Tiny turns on a fitted controller need only pixel precision.
+    // Round the absolute points so errors never accumulate along the lead.
+    const unit = coil?.spring && px <= 2.6 ? 10 : 1;
+    const tenths = (i: number, by: Point = [0, 0]): Point => [
+      Math.round((seen[i][0] + by[0]) * 10 / unit) * unit, Math.round((seen[i][1] + by[1]) * 10 / unit) * unit,
+    ];
+    // how far a curve's handle reaches along the cord at a point, for the part of a turn it spans
+    const reach = coil ? ((4 / 3) * Math.tan((coil.per * coil.step) / 4)) / (2 * Math.sin(coil.step)) : 0;
+    const handle = (i: number, way: number): Point => [(seen[i + 1][0] - seen[i - 1][0]) * reach * way, (seen[i + 1][1] - seen[i - 1][1]) * reach * way];
+    let at = tenths(0);
+    let d = `M${at[0] / 10} ${at[1] / 10}`;
+    let last = "";
+    const step = (kind: string, to: Point[]) => {
+      to.forEach(([x, y], k) => {
+        const [dx, dy] = [`${(x - at[0]) / 10}`.replace(/^(-?)0\./, "$1."), `${(y - at[1]) / 10}`.replace(/^(-?)0\./, "$1.")];
+        d += `${k === 0 && kind !== last ? kind : dx.startsWith("-") ? "" : " "}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
+      });
+      at = to[to.length - 1];
+      last = kind === "c" ? "" : kind;
+    };
+    // a point of a straight or gently bent run is written only where leaving it out would move the line by a third of a pixel
+    const needed = (from: number, i: number, to: number) => {
+      const [p, q, o] = [seen[from], seen[to], seen[i]];
+      const long = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      return long < 1e-6 || Math.abs((q[0] - p[0]) * (p[1] - o[1]) - (p[0] - o[0]) * (q[1] - p[1])) / long > 0.3;
+    };
+    let kept = 0;
+    for (let i = 1; i < seen.length; ) {
+      if (coil && i > coil.from && i <= coil.to) {
+        const end = i + coil.per - 1;
+        step(i === coil.from + 1 ? "c" : "s", [...(i === coil.from + 1 ? [tenths(i - 1, handle(i - 1, 1))] : []), tenths(end, handle(end, -1)), tenths(end)]);
+        i = end + 1;
+        kept = end;
+      } else {
+        const fixed = i === seen.length - 1 || i === coil?.from;
+        if (fixed || Array.from({ length: i - kept }, (_, k) => kept + 1 + k).some((between) => needed(kept, between, i + 1))) {
+          step("l", [tenths(i)]);
+          kept = i;
+        }
+        i++;
+      }
+    }
+    let hash = 0;
+    for (let i = 0; i < d.length; i++) hash = (Math.imul(hash, 31) + d.charCodeAt(i)) >>> 0;
+    const id = `w${(hash % 46656).toString(36)}`;
+    this.push(this.cordsAt === null ? layer : this.cordsAt - this.lift, points[0], `<path id="${id}" d="${d}"/><use href="#${id}" stroke="${LINE}" stroke-width="${n(px + 1)}"/><use href="#${id}" stroke="${dark}" stroke-width="${n(px)}"/><use href="#${id}" stroke="${LINE}" stroke-width=".5"/>`);
     return this;
   }
 
@@ -362,7 +462,7 @@ export class Drawing {
     const [bx, by] = ch(0, -1);
     const f = (v: number) => (Math.round(v * 1000) / 1000).toString();
     this.items.push({
-      layer,
+      layer: layer + this.lift,
       depth: this.eye.distanceTo(centre),
       svg: `<text transform="matrix(${f(ax - ox)} ${f(ay - oy)} ${f(bx - ox)} ${f(by - oy)} ${f(ox)} ${f(oy)})" font-family="system-ui,sans-serif" font-size="${f(size)}" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#dfe6f0" opacity=".85">${xmlText(words)}</text>`,
     });
@@ -383,8 +483,8 @@ export class Drawing {
     const xs = foot.map((p) => p[0]);
     const ys = foot.map((p) => p[1]);
     const shadow = `<ellipse cx="${n((Math.min(...xs) + Math.max(...xs)) / 2)}" cy="${n(Math.max(...ys) - 4)}" rx="${n((Math.max(...xs) - Math.min(...xs)) * 0.45)}" ry="9" fill="#000" opacity=".55" filter="url(#soft)"/>`;
-    const body = [...this.items].sort((a, c) => a.layer - c.layer || c.depth - a.depth).map((item) => item.svg);
-    const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" stroke-linejoin="round" stroke-linecap="round">${DEFS}<ellipse cx="160" cy="110" rx="150" ry="100" fill="url(#halo)"/>${shadow}${body.join("")}</svg>\n`;
+    const body = sorted(this.items);
+    const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" stroke-linejoin="round" stroke-linecap="round">${DEFS}<ellipse cx="160" cy="110" rx="150" ry="100" fill="url(#halo)"/>${shadow}${(this.packed ? packed(body) : body).join("")}</svg>\n`;
     return inStyle(text, this.style);
   }
 }

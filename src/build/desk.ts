@@ -1,11 +1,14 @@
 // Desktop machines described as data: one list of pieces for a machine's mesh and for its drawing (draw/desk.ts), so the two can never disagree. A piece is plain geometry placed in
 // millimetres: x across, y up from the desk, z towards the viewer. A mark on a back face gives x as seen from behind, as a picture of the back is measured. No mark or logo.
 import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { seam } from "./gadgets/parts.ts";
 import { perforation } from "./macs.ts";
 import { type CapShape, type KeyLayout, placeCaps } from "./keys.ts";
-import { type Box, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
+import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
-import { type Height, reliefGeometry, reliefLoops, sweptSide } from "./shell.ts";
+import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, seamGeometry, sweptSide } from "./shell.ts";
+import { type Laid, wireGeometry } from "./wire.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -47,32 +50,73 @@ export interface Mark {
   mat?: Material;
   /** A round mark's sides, when a field of them must stay small. */
   seg?: number;
+  /** Drawn as one thin line for each of its columns, which costs a drawing far fewer bytes than a shape each. */
+  ribs?: boolean;
+  /** How many lines the drawing of a ribbed or grooved field shows, evenly spread over it, when all of them would lie too close. */
+  lines?: number;
   /** Sits over other marks on its face. */
   over?: number;
-  /** Only its outline, this wide: a groove or a step round a panel. */
+  /** Only its outline, this wide: a groove or a step round a panel, or, with `tint`, a coloured line. */
   line?: number;
+  /** Its drawing is painted in its own colour: a stripe. */
+  tint?: boolean;
+  /** A plain rectangle that stands this far out of its face: a rib or a bar. Its drawing is the flat mark's. */
+  deep?: number;
 }
 
-export type Piece =
+export type Piece = Shape & {
+  /** In the mesh only, when it is too fine for a drawing, or in the drawing only. */
+  only?: "mesh" | "drawing";
+};
+
+type Shape =
   | { is: "block"; mat: Material; x?: number; z?: number; w: number; d: number; r?: number; y0: number; y1: number; edge?: number; fine?: boolean; frame?: THREE.Matrix4 }
-  | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; frame?: THREE.Matrix4 }
-  /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. */
-  | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; fine?: boolean; frame?: THREE.Matrix4 }
+  /** `plain`: in the drawing one outline and one tone, for a part too small for more. `faces`: its drawing shows each flat side between two rings, and both ends, as a face of its own: for a body whose flat sides lean. */
+  | { is: "loft"; mat: Material; rings: readonly Ring[]; fine?: boolean; plain?: boolean; faces?: boolean; frame?: THREE.Matrix4 }
+  /** `smooth` says the outline is a curve: its ends are rounded by `edge` in `round` steps (`ends`: the left and the right end each by its own), sharp again under the height `sharp`, and its drawing shows creases and its far edge, not every step. `tray` says it is the shallow lower half of a case: list it after the upper half, and its drawing leaves out its covered top and takes a lighter line, so that a heavy style does not fill it. */
+  | { is: "side"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; w: number; edge?: number; ends?: readonly [number, number]; round?: number; smooth?: boolean; sharp?: number; tray?: boolean; fine?: boolean; frame?: THREE.Matrix4 }
   /** A body drawn from above: its outline [x, z] and its height at every place, the last `round` of the way to the rim falling in a quarter circle to a wall that stands on `y0`. */
   | { is: "relief"; mat: Material; plan: readonly (readonly [number, number])[]; top: Height; y0: number; round: number; rings?: number; frame?: THREE.Matrix4 }
+  /** A hand-held body drawn from above: its outline [x, z], of any shape, and its height over and under every place, given how far in from the outline that place is (`swell` rounds the edge). `top` and `bottom` agree at the outline. `inset` is where the drawing ends the rounded edge, and `seam` the colour of a thin ridge round the rim. */
+  | { is: "pad"; mat: Material; plan: readonly (readonly [number, number])[]; top: Inside; bottom: Inside; inset: number; cell?: number; seam?: Material; fine?: boolean; frame?: THREE.Matrix4 }
+  /** An upright solid with any outline from above: `plan` is its [x, z] points, hollows and all, and `edge` rounds its top and bottom edges. `hole` is cut right through it; the drawing leaves the hole to what is drawn in it. `every`: its drawing takes only every so many of the points, for a ribbed or a small round outline. */
+  | { is: "plate"; mat: Material; plan: readonly (readonly [number, number])[]; hole?: readonly (readonly [number, number])[]; y0: number; y1: number; edge?: number; every?: number; fine?: boolean; frame?: THREE.Matrix4 }
   /** A keyboard's tall caps on the plane of `frame`: x across, y towards the back row, the caps rising along +Z. */
   | { is: "keys"; layout: KeyLayout; cap: CapShape; frame: THREE.Matrix4 }
-  | { is: "turned"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; z?: number; seg?: number; rims?: readonly number[]; frame?: THREE.Matrix4 }
+  /** A shape turned round an upright axis: its outline [radius, height]. `rims` are heights the drawing marks with a circle; `sides` is how many points the drawing gives a circle (20; 64 for a large one), `fine` its thin line.
+   * `hollow`: a round well seen from inside, its outline from the rim down the wall and across the floor: its faces look inward, and the drawing shows the far wall and the floor. */
+  | { is: "turned"; mat: Material; points: readonly (readonly [number, number])[]; x?: number; z?: number; seg?: number; rims?: readonly number[]; sides?: number; fine?: boolean; hollow?: boolean; frame?: THREE.Matrix4 }
   | { is: "tube"; mat: Material; points: readonly Vec3[]; r: number; drawn?: number; frame?: THREE.Matrix4 }
+  /** A cord lying on the table, through the points of build/wire.ts, `r` thick: one small tube in the mesh and one line in the drawing. */
+  | { is: "wire"; mat: Material; points: readonly Vec3[]; coil?: Laid["coil"]; r: number; frame?: THREE.Matrix4 }
   /** A strip of colour following a rounded plan's back side, wrapping its corners, `half` either side of the middle. */
   | { is: "wrap"; mat: Material; w: number; d: number; r: number; half: number; y0: number; y1: number; frame?: THREE.Matrix4 }
   /** A band of perforations round a foot, the viewer's to paint: [across, down, dot %]. */
   | { is: "band"; mat: Material; r0: number; r1: number; y0: number; y1: number; holes: readonly [number, number, number]; frame?: THREE.Matrix4 }
+  /** Small signs lying on a top: the letter of a key, the arrow of a pad. Each is lines through [x, z] points, `thick` wide, at the height `y` (a height at every place, for a domed key). The drawing writes them all as one path. */
+  | { is: "signs"; marks: readonly Sign[]; thick: number; frame?: THREE.Matrix4 }
   | { is: "screen"; at: Vec3; w: number; h: number; radius?: number; kind?: ScreenKind; frame?: THREE.Matrix4 }
   | ({ is: "mark" } & Mark);
 
+export interface Sign {
+  mat: Material;
+  lines: readonly (readonly (readonly [number, number])[])[];
+  y: number | Height;
+}
+
+/** The layer of a drawing the parts that move are painted on: over the device and over what lies in a place under such a part, and under everything else that is put into the device. */
+export const COVER = 900;
+
 export interface DeskSpec {
   pieces: readonly Piece[];
+  /** The cord and its plug, which trail off the device: in a node of their own, behind everything in the drawing, and left out of the size and of the view. A device shown without its wire leaves them out. */
+  trail?: readonly Piece[];
+  /** "above" for a thing that is looked at from above whatever its height, because its face is its top: a controller whose grips hang down. Left out, a low thing is seen from above and a tall one from the side. */
+  seen?: "above";
+  /** The parts that move, each a part of its own in the mesh (the node `node`, about the point `at`, with what a view needs to move it), drawn after everything else. Its pieces are given as they stand now; `swing` is the turn about `axis`, in radians, that carries a hinged part from there to shut and to fully open. */
+  parts?: readonly { node: string; at: Vec3; extras: Readonly<Record<string, unknown>>; pieces: readonly Piece[]; swing?: { axis: Vec3; shut: number; open: number } }[];
+  /** Its drawing is written in fewer bytes: for a machine with very many keys. */
+  packed?: boolean;
   /** Where the caller's own words can go: its first is the main one. */
   prints?: readonly { id: string; at: Vec3; turn: Vec3; w: number; h: number; frame?: THREE.Matrix4 }[];
 }
@@ -331,6 +375,29 @@ function wrapStrip(w: number, d: number, r: number, half: number, y0: number, y1
   return creased(g);
 }
 
+/** The lines of a sign as flat ribbons, a hair over the top they lie on: a point every millimetre, so a ribbon follows a dome. */
+function signGeometry(sign: Sign, thick: number): THREE.BufferGeometry {
+  const ribbons = sign.lines.map((line) => {
+    const fine = line.flatMap(([x, z], i) => {
+      if (i === 0) return [[x, -z] as const];
+      const [px, pz] = line[i - 1];
+      const steps = Math.max(1, Math.ceil(Math.hypot(x - px, z - pz)));
+      return Array.from({ length: steps }, (_, k) => [px + ((x - px) * (k + 1)) / steps, -(pz + ((z - pz) * (k + 1)) / steps)] as const);
+    });
+    const g = seam(fine, thick, new THREE.Matrix4()).mesh.toNonIndexed();
+    const at = g.getAttribute("position");
+    for (let i = 0; i < at.count; i++) {
+      const [x, z] = [at.getX(i), -at.getY(i)];
+      at.setXYZ(i, x, (typeof sign.y === "number" ? sign.y : sign.y(x, z)) + 0.1, z);
+    }
+    g.deleteAttribute("normal");
+    return g;
+  });
+  const all = mergeGeometries(ribbons);
+  all.computeVertexNormals();
+  return all;
+}
+
 function markMesh(m: Box, mark: Mark) {
   const turn = FACE_TURN[mark.face];
   if (mark.kind === "perf" && mark.holes) {
@@ -358,23 +425,52 @@ function markMesh(m: Box, mark: Mark) {
     else if (mark.r) {
       const g = new THREE.ShapeGeometry(roundedSquare(mark.w, mark.h, Math.min(mark.r, Math.min(mark.w, mark.h) / 2 - 0.01), 3));
       m.add(material, g, at, turn);
-    } else m.add(material, new THREE.PlaneGeometry(mark.w, mark.h), at, turn);
+    } else if (mark.deep) m.add(material, new THREE.BoxGeometry(mark.w, mark.h, mark.deep), facePoint(mark.face, mark.at, x, y, mark.deep / 2), turn);
+    else m.add(material, new THREE.PlaneGeometry(mark.w, mark.h), at, turn);
   });
 }
 
 /** One machine's mesh from its pieces. */
 export function deskMesh(m: Box, spec: DeskSpec) {
   const flat = new THREE.Matrix4();
+  if (spec.trail?.length) {
+    // a node of its own keeps no frame: each piece is placed by hand
+    const trail = new KitBox("trail");
+    deskMesh(trail, { pieces: spec.trail });
+    const node = m.node("trail", [0, 0, 0]);
+    for (const [mat, list] of trail.nodes.get("body")?.parts ?? []) for (const g of list) m.add(mat, g, [0, 0, 0], [0, 0, 0], { node });
+    for (const wire of trail.wires) m.cord(wire);
+  }
+  for (const part of spec.parts ?? []) {
+    const own = deskMesh(new KitBox(part.node), { pieces: part.pieces });
+    const node = m.node(part.node, part.at, { extras: part.extras });
+    if (part.swing) m.swing([...(own.nodes.get("body")?.parts.values() ?? [])].flat(), part.at, part.swing.axis, part.swing.shut, part.swing.open);
+    for (const [mat, list] of own.nodes.get("body")?.parts ?? []) for (const g of list) m.add(mat, g, [-part.at[0], -part.at[1], -part.at[2]], [0, 0, 0], { node });
+  }
   for (const piece of spec.pieces) {
+    if (piece.only === "drawing") continue;
     m.within(piece.frame ?? flat, () => {
-      if (piece.is === "block") {
+      if (piece.is === "wire") {
+        m.add(piece.mat, wireGeometry(piece.points, piece.r));
+        m.cord(piece.points);
+      } else if (piece.is === "block") {
         const { w, d, r = 0, y0, y1, x = 0, z = 0, edge = 0 } = piece;
         if (r > 0) m.add(piece.mat, slab(roundedSquare(w, d, Math.min(r, Math.min(w, d) / 2 - 0.01), r > 8 ? 8 : 4), y1 - y0, Math.min(edge || 0.8, (y1 - y0) / 2 - 0.01), { curve: r > 8 ? 8 : 4, bevelSeg: edge > 2 ? 3 : 1 }), [x, y0, z]);
         else m.add(piece.mat, new THREE.BoxGeometry(w, y1 - y0, d), [x, (y0 + y1) / 2, z]);
       } else if (piece.is === "loft") m.add(piece.mat, ringGeometry(piece.rings));
       else if (piece.is === "relief") m.add(piece.mat, reliefGeometry(reliefLoops(piece.plan, piece.top, piece.round, piece.rings, 8), piece.top, piece.y0));
+      else if (piece.is === "pad") {
+        m.add(piece.mat, padGeometry(piece.plan, piece.top, piece.bottom, piece.cell));
+        if (piece.seam) m.add(piece.seam, seamGeometry(piece.plan, piece.top));
+      }
+      else if (piece.is === "plate") {
+        const shape = new THREE.Shape(piece.plan.map(([x, z]) => new THREE.Vector2(x, -z)));
+        if (piece.hole) shape.holes.push(new THREE.Path(piece.hole.map(([x, z]) => new THREE.Vector2(x, -z))));
+        m.add(piece.mat, slab(shape, piece.y1 - piece.y0, piece.edge ?? 0, { curve: 1, bevelSeg: 3 }), [0, piece.y0, 0]);
+      }
       else if (piece.is === "side") m.add(piece.mat, piece.smooth ? sweptSide(piece.points, piece.w, piece.edge ?? 0, piece.round, piece.sharp, piece.ends) : sideGeometry(piece.points, piece.w, piece.edge ?? 0), [piece.x ?? 0, 0, 0]);
       else if (piece.is === "keys") placeCaps(m, piece.layout, piece.cap);
+      else if (piece.is === "signs") for (const sign of piece.marks) m.add(sign.mat, signGeometry(sign, piece.thick));
       else if (piece.is === "turned") {
         // its faces look outward only when the outline climbs on its outer side
         let area = 0;
@@ -382,7 +478,7 @@ export function deskMesh(m: Box, spec: DeskSpec) {
           const [r1, y1] = piece.points[(i + 1) % piece.points.length];
           area += r0 * y1 - r1 * y0;
         });
-        const climbing = area > 0 ? piece.points : [...piece.points].reverse();
+        const climbing = area > 0 !== Boolean(piece.hollow) ? piece.points : [...piece.points].reverse();
         const g = new THREE.LatheGeometry(climbing.map(([r, y]) => new THREE.Vector2(r, y)), piece.seg ?? 40);
         g.deleteAttribute("uv");
         m.add(piece.mat, g, [piece.x ?? 0, 0, piece.z ?? 0]);
