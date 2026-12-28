@@ -291,7 +291,7 @@
   "macintosh-performa-5200cd": [{"revision":1,"version":"0.4.0","hash":"a2e06e09f5101871"}],
   "macintosh-performa-5400-160": [{"revision":1,"version":"0.4.0","hash":"e2a2bfd23c4f170f"}],
   "macintosh-performa-6400-180": [{"revision":1,"version":"0.4.0","hash":"a3f658ab3f9a6a24"}],
-  "macintosh-portable": [{"revision":1,"version":"0.4.0","hash":"8a4b892280b7e5bd"}],
+  "macintosh-portable": [{"revision":1,"version":"0.4.0","hash":"8a4b892280b7e5bd"},{"revision":2,"version":"next","hash":"1558ba139fabd524"}],
   "macintosh-quadra-800": [{"revision":1,"version":"0.4.0","hash":"5045558b2d06e3f0"}],
   "macintosh-quadra-900": [{"revision":1,"version":"0.4.0","hash":"1fdbf71dcb0f6a73"}],
   "macintosh-se": [{"revision":1,"version":"0.4.0","hash":"ec3a4220e680c427"}],

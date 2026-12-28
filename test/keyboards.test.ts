@@ -7,6 +7,7 @@ import { LAPTOPS } from "../src/build/laptop-models.ts";
 import { NUC_BODIES } from "../src/build/nuc-bodies.ts";
 import { piKeys } from "../src/build/pi/keyboards.ts";
 import { DEVICES } from "../src/catalogue.ts";
+import { DESKS } from "../src/build/desks/index.ts";
 import { SHAPED } from "../src/build/shaped/index.ts";
 import { pressingOf } from "../src/moving.ts";
 
@@ -14,6 +15,7 @@ import { pressingOf } from "../src/moving.ts";
 const KEYBOARDS: Readonly<Record<string, number>> = {
   "amiga-500": 96, "amiga-600": 78, "amiga-1200": 96, thea1200: 96, "amiga-1000-keyboard": 89,
   "commodore-64": 66, "commodore-64c": 66, "commodore-64c-ultimate": 66, "commodore-64-ultimate": 66, thec64: 66, "commodore-vic-20": 66,
+  "macintosh-portable": 64,
   "commodore-pet-2001": 78,
   "commodore-128": 92, "commodore-sx-64": 66, "commodore-sx-64-keyboard": 66,
   // every laptop: the keys its row's layout has, the touch strip left out
@@ -53,7 +55,7 @@ for (const [key, count] of Object.entries(KEYBOARDS))
   });
 
 test("no keyboard laid out as data has a key without a name", () => {
-  for (const [key, spec] of Object.entries(SHAPED))
+  for (const [key, spec] of Object.entries({ ...SHAPED, ...DESKS }))
     for (const piece of spec.pieces)
       if (piece.is === "keys") assert.deepEqual(keyPlacements(piece.layout).filter((each) => !each.name).length, 0, key);
 });

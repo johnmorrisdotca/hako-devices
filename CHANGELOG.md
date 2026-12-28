@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 - The laptops are drawn again: every key is a cap of its own above the deck or a black tray, laid out as on that machine, and goes down when it is clicked, touched or typed. / ノートパソコンを描き直しました。キーは一つずつ、本体の面や黒いくぼみから少し高く出ていて、実物と同じ並びです。クリックやタッチ、手元のキーボードの操作で沈みます。
 - The Raspberry Pi 400 and 500 have their own key layouts, keys that can be told apart from the deck, a red foot on the 400, and keys that go down. / Raspberry Pi 400 と 500 は、実物どおりのキー配列になり、キーが見分けやすくなりました。400 の底は赤です。キーは押すと沈みます。
 - Every key of the Commodore PET 2001 goes down, and its tape deck's five keys are keys of their own. / Commodore PET 2001 のキーが一つずつ沈むようになり、テープ装置の5つのボタンも別々のキーになりました。
+- The Macintosh Portable has its own keys, ball and slits, and every key goes down. / Macintosh Portable のキー、ボール、通気の溝を描き直し、キーが一つずつ沈むようになりました。
 
 ## [1.12.1] - 2026-12-28
 

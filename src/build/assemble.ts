@@ -203,7 +203,8 @@ const BASE_ART: Record<string, BaseArt> = {
   "client-browser": plain(clients.clientBrowser, drawClients.clientBrowser),
   ...Object.fromEntries(Object.entries(NUC_BODIES).map(([key, body]): [string, BaseArt] => [key, { mesh: (m, { state }) => void nucBody(m, body, state), draw: (d, m, { state }) => void drawNucBody(d, m, body, state?.pressed) }])),
   ...Object.fromEntries(Object.entries(MACHINES).map(([key, spec]) => [key, plain((m) => machine(m, spec), (d) => drawMachines.machine(d, spec))])),
-  ...Object.fromEntries(Object.entries(DESKS).map(([key, spec]) => [key, plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
+  // one with a keyboard is handed its state, so that its keys can go down
+  ...Object.fromEntries(Object.entries(DESKS).map(([key, spec]) => [key, spec.pieces.some((piece) => piece.is === "keys") ? deskArt(spec) : plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
   ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, deskArt(spec, SHAPED_LIVE[key])])),
   ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, { ...gadgetArt(make), seen: FROM_ABOVE.has(key) ? ("above" as const) : undefined }])),
 };

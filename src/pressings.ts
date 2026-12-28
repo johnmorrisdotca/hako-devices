@@ -59,7 +59,10 @@ const PET_KEYS = {
   ...{ Slash: "question", Period: "point", Semicolon: "colon", Quote: "quote", Backspace: "insert-delete", Delete: "insert-delete", Home: "clear-home", Escape: "run-stop", Tab: "reverse" },
   ...{ ArrowUp: "cursor-down", ArrowDown: "cursor-down", ArrowLeft: "cursor-right", ArrowRight: "cursor-right" },
 };
+/** The Macintosh Portable's: one command and one option key, and an enter key beside the space bar. */
+const PORTABLE_KEYS = { Escape: "esc", ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter", Backspace: "delete" };
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "macintosh-portable": { sound: "click-key", typed: PORTABLE_KEYS },
   "commodore-pet-2001": { sound: "click-key", typed: PET_KEYS },
   pi400: { sound: "click-key", typed: PI_KEYS },
   pi500: { sound: "click-key", typed: PI_KEYS },
