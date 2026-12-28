@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Drew 25 more laptop bodies, which cover 89 more MacBook, MacBook Air and MacBook Pro models from 2006 to 2025: the white polycarbonate, aluminium unibody, Retina, USB-C and wedge-shaped Air machines, each with its own keyboard layout, keys that go down, trackpad and sockets. / ノートパソコンを25種類追加しました。2006年から2025年までの MacBook、MacBook Air、MacBook Pro の89機種に対応します。白いポリカーボネート、アルミのユニボディ、Retina、USB-C、くさび形の Air など、それぞれのキー配列、押せるキー、トラックパッド、端子を描いています。
+
 ### Changed
 
 - Every key of the Amiga 500, 600 and 1200, TheA1200 and the Commodore keyboards (VIC-20, 64, 64C, 128, SX-64, TheC64 and the Ultimate remakes) now goes down when it is clicked, touched or typed. / Amiga 500・600・1200、TheA1200 と、コモドールのキーボード（VIC-20、64、64C、128、SX-64、TheC64、Ultimate の復刻版）のキーが、クリックやタッチ、手元のキーボードの操作で一つずつ沈むようになりました。

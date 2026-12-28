@@ -1,6 +1,6 @@
 // The drawing of a laptop (build/laptop.ts), from the same numbers: the base, every key as its side and its top, the pad, the open lid and a picture on it. No mark.
 import * as THREE from "three";
-import type { Box, Material, Vec3 } from "../build/kit.ts";
+import { type Box, type Material, roundedSquare, type Vec3 } from "../build/kit.ts";
 import { type LaptopSpec, laptopPlan } from "../build/laptop.ts";
 import { type Drawing, type SolidStyle, X } from "./drawing.ts";
 import { homePicture } from "./pictures.ts";
@@ -25,8 +25,15 @@ const CAPS: Partial<Record<Material, readonly [string, string]>> = {
 };
 
 export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: readonly string[] = []) {
-  const { w, d: depth, lid, base, keys, board, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
-  d.rounded(0, 0, w, depth, s.radius, 0, base, SHELLS[s.shell] ?? SILVER, 4);
+  const { w, d: depth, low, lid, base, keys, board, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
+  const shell = SHELLS[s.shell] ?? SILVER;
+  if (s.taper === undefined) d.rounded(0, 0, w, depth, s.radius, 0, base, shell, 4);
+  else {
+    const plan = roundedSquare(w, depth, s.radius, 4).getPoints(4);
+    const top = plan.map((p): Vec3 => [p.x, base, p.y]);
+    d.hullOf([...top, ...plan.map((p): Vec3 => [p.x, low(p.y), p.y])], { fill: shell.front, stroke: LINE, sw: 2 }, 0);
+    d.flat(top, [0, 1, 0], { fill: shell.top, stroke: LINE, sw: 1.2 }, 0.5);
+  }
   const up: Vec3 = [0, 0, -1];
   if (s.keys.well === "tray") d.rect([0, base + 0.1, board.z], X, up, board.w + 4, board.d + 4, { fill: "#05080e", stroke: LINE, sw: 0.6 }, 1, 3);
   if (s.keys.well === "recess") d.rect([0, base + 0.1, board.z], X, up, board.w + 6, board.d + 6, { stroke: LINE, sw: 0.6 }, 1, 4);

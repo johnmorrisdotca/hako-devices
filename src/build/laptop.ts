@@ -35,6 +35,8 @@ export interface LaptopSpec {
   /** The corner of the plan. */
   radius: number;
   shell: Material;
+  /** A wedge: how thick the base is at its front edge, where it thins towards the reader. */
+  taper?: number;
   /** How thick the lid is, and how far it stands open from shut, in degrees. */
   lid?: number;
   open?: number;
@@ -78,21 +80,29 @@ export function laptopPlan(s: LaptopSpec) {
   const frame = new THREE.Matrix4()
     .makeTranslation(0, base + 0.4, -d / 2 + 3)
     .multiply(new THREE.Matrix4().makeRotationX((-open * Math.PI) / 180));
-  return { w, d, h, lid, base, keys, board: { w: board.w, d: board.d, z: back + board.d / 2 }, L, sw, sh, sz: chin + sh / 2, frame, rise: s.keys.rise ?? 1.8, travel: s.keys.travel ?? 1.6, pad: { ...s.pad, z: d / 2 - s.pad.d / 2 - (s.pad.gap ?? 8) } };
+  const lift = s.taper === undefined ? 0 : base - s.taper;
+  /** How far the underside stands above the desk at `z`. */
+  const low = (z: number) => (lift * (z + d / 2)) / d;
+  return { w, d, h, low, lid, base, keys, board: { w: board.w, d: board.d, z: back + board.d / 2 }, L, sw, sh, sz: chin + sh / 2, frame, rise: s.keys.rise ?? 1.8, travel: s.keys.travel ?? 1.6, pad: { ...s.pad, z: d / 2 - s.pad.d / 2 - (s.pad.gap ?? 8) } };
 }
 
 /** A laptop's mesh. With a state that is live or has keys pressed, every key is a part of its own. */
 export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
-  const { w, d, lid, base, keys, board, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
+  const { w, d, low, lid, base, keys, board, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
   const edge = Math.min(3.2, base * 0.24);
-  m.add(s.shell, slab(roundedSquare(w, d, s.radius, 8), base, edge, { curve: 8, bevelSeg: 3 }), [0, 0, 0]);
+  const body = slab(roundedSquare(w, d, s.radius, 8), base, edge, { curve: 8, bevelSeg: 3 });
+  if (s.taper !== undefined) {
+    const at = body.getAttribute("position");
+    for (let i = 0; i < at.count; i++) at.setY(i, base - (base - at.getY(i)) * (1 - low(at.getZ(i)) / base));
+  }
+  m.add(s.shell, body, [0, 0, 0]);
   for (const [x, z] of [
     [-w / 2 + 24, -d / 2 + 22],
     [w / 2 - 24, -d / 2 + 22],
     [-w / 2 + 24, d / 2 - 22],
     [w / 2 - 24, d / 2 - 22],
   ])
-    m.add("rubber", cyl(5, 1, 14), [x, -0.3, z]);
+    m.add("rubber", cyl(5, 1, 14), [x, low(z) - 0.3, z]);
   const top = base;
   const well = s.keys.well;
   if (well === "tray") m.add("hole", rbox(board.w + 4, 0.3, board.d + 4, 3, 1), [0, top + 0.02, board.z]);
@@ -115,18 +125,20 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   m.add("hole", rbox(pad.w + 1.2, 0.2, pad.d + 1.2, 5, 2), [0, top + 0.02, pad.z]);
   m.add(s.shell, rbox(pad.w, 0.3, pad.d, 4.5, 2), [0, top + 0.06, pad.z]);
   if (pad.button) m.add("hole", plane(pad.w, 0.8), [0, top + 0.23, pad.z + pad.d / 2 - 13], [-90, 0, 0]);
-  m.add("hole", rbox(48, Math.min(3, base * 0.3), 2, 1, 2), [0, base - Math.min(1.6, base * 0.16), d / 2 - 0.5]);
+  const lip = base - low(d / 2);
+  m.add("hole", rbox(48, Math.min(3, lip * 0.3), 2, Math.min(1, lip * 0.14), 2), [0, base - Math.min(1.6, lip * 0.16), d / 2 - 0.5]);
   for (const [face, ports] of [
     [-w / 2, s.left],
     [w / 2, s.right],
   ] as const)
     for (const [kind, from] of ports ?? []) {
       const z = -d / 2 + from;
-      if (kind === "jack" || kind === "power") m.add("hole", disc(kind === "jack" ? 1.8 : 3, 14), [face + Math.sign(face) * 0.06, base / 2, z], [0, Math.sign(face) * 90, 0]);
+      const middle = (base + low(z)) / 2;
+      if (kind === "jack" || kind === "power") m.add("hole", disc(kind === "jack" ? 1.8 : 3, 14), [face + Math.sign(face) * 0.06, middle, z], [0, Math.sign(face) * 90, 0]);
       else {
         const [along, up] = MOUTHS[kind];
-        const tall = Math.min(up, base - 3);
-        m.add("hole", rbox(1, tall, along, Math.min(tall, along) / 2 - 0.1, 2), [face - Math.sign(face) * 0.4, base / 2, z]);
+        const tall = Math.max(1.2, Math.min(up, base - low(z) - 3));
+        m.add("hole", rbox(1, tall, along, Math.min(tall, along) / 2 - 0.1, 2), [face - Math.sign(face) * 0.4, middle, z]);
       }
     }
   // the lid, drawn closed and turned open about the hinge
