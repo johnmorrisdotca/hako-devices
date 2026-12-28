@@ -1,4 +1,5 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
+import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
@@ -11,6 +12,7 @@ import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
+import { SG_PRESSINGS } from "./sega-moving.ts";
 import { VECTREX_PRESSINGS } from "./vectrex-moving.ts";
 import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
@@ -93,7 +95,7 @@ const phones = {
   "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
 };
 /** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
-const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-|^(nokia-xr20|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
+const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-|^ipad-(air-13-inch|mini-a20)|^(nokia-xr20|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...slabKeys,
   ...phones,
@@ -120,6 +122,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...QUICKTAKE_PRESSINGS,
   ...POCKET_PRESSINGS,
   ...VECTREX_PRESSINGS,
+  ...CAMERA_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },
@@ -133,6 +136,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "siri-remote-1st-generation": { sound: "pad-button" },
   "siri-remote-2nd-generation": { sound: "pad-button" },
   ...MINI_PRESSINGS,
+  ...SG_PRESSINGS,
   "amiga-1000": { sound: "desk-key" },
   "amiga-1000-keyboard": { sound: "desk-key", typed: AMIGA_KEYS },
   "amiga-1000-mouse": { sound: "old-mouse" },

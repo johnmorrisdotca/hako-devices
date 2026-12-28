@@ -90,6 +90,8 @@ export function masterSystemCartridge(lay?: Lay): Gadget {
   return {
     pieces: [
       ...shell(BODY, SHADE, made, DIP, mouth, 15, sunk),
+      // the dark at the bottom of the three grooves below the label
+      ...[46.6, 48.9, 51.2].filter((y) => y > sunk).map((y) => sheet("hole", moved(roundRect(2 * W - 2, 0.5, 0.2, 1), 0, y), facing.front(0, 0, F - 0.8), { weight: 0, lift: 0.05, only: "mesh" })),
       // twenty-five contacts on each side of the board
       ...board([[-31.75, 31.75]], 0, 5.4, 15, 2.54, sunk),
       sheet(SHADE, moved(roundRect(2 * LABEL.half, H - 0.7 - LABEL.y0, 0.8, 2), 0, middle), facing.front(0, 0, F), { weight: 0.7, only: "drawing" }),

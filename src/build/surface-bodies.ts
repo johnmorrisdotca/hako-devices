@@ -1,0 +1,29 @@
+// Microsoft's Surface tablets, their kickstands closed. Sizes are the ones Microsoft states; where things are is read from photographs and from the labelled pictures on Microsoft's feature pages (data/drawn-from.json). No marks.
+import type { SlabBody } from "./slab-body.ts";
+
+export const SURFACE_BODIES: readonly SlabBody[] = [
+  // 2015: the first 12.3 inch Surface Pro.
+  { key: "surface-pro-4", shell: "shell-silver", r: 8, edge: 1.2, wide: true, screen: [259.95, 173.3, 14.05, 0.8], front: { camera: [146, 5.8, 1.4] }, back: { rise: 0.3, lenses: [[146, 9, 2.6]], patches: [[0.8, 101, 290.5, 0.6, 0.2, "alu-dark"]] }, left: [["jack", 12, 3.5]], right: [["mini-dp", 46], ["usb-a", 68], ["surface-connect", 130]], top: [["button", 20, 11, "power"], ["button", 45, 22, "volume"]] },
+  // 2017: the fifth Surface Pro, the Pro 4's body.
+  { key: "surface-pro-2017", shell: "shell-silver", r: 8, edge: 1.2, wide: true, screen: [259.95, 173.3, 14.05, 0.8], front: { camera: [146, 5.8, 1.4] }, back: { rise: 0.3, lenses: [[146, 9, 2.6]], patches: [[0.8, 101, 290.5, 0.6, 0.2, "alu-dark"]] }, left: [["jack", 12, 3.5]], right: [["mini-dp", 46], ["usb-a", 68], ["surface-connect", 130]], top: [["button", 20, 11, "power"], ["button", 45, 22, "volume"]] },
+  // 2018: the Pro 6, here in its black.
+  { key: "surface-pro-6", shell: "shell-graphite", r: 8, edge: 1.2, wide: true, screen: [259.95, 173.3, 14.05, 0.8], front: { camera: [146, 5.8, 1.4] }, back: { rise: 0.3, lenses: [[146, 9, 2.6]], patches: [[0.8, 101, 290.5, 0.6, 0.2, "alu-dark"]] }, left: [["jack", 12, 3.5]], right: [["mini-dp", 46], ["usb-a", 68], ["surface-connect", 130]], top: [["button", 20, 11, "power"], ["button", 45, 22, "volume"]] },
+  // 2019: USB-C in place of Mini DisplayPort.
+  { key: "surface-pro-7", shell: "shell-silver", r: 8, edge: 1.2, wide: true, screen: [259.95, 173.3, 14.05, 0.8], front: { camera: [146, 5.8, 1.4] }, back: { rise: 0.3, lenses: [[146, 9, 2.6]], patches: [[0.8, 101, 290.5, 0.6, 0.2, "alu-dark"]] }, left: [["jack", 12, 3.5]], right: [["usb-c", 46], ["usb-a", 68], ["surface-connect", 130]], top: [["button", 20, 11, "power"], ["button", 45, 22, "volume"]] },
+  // 2021: the Pro 7+, here in black.
+  { key: "surface-pro-7-plus", shell: "shell-graphite", r: 8, edge: 1.2, wide: true, screen: [259.95, 173.3, 14.05, 0.8], front: { camera: [146, 5.8, 1.4] }, back: { rise: 0.3, lenses: [[146, 9, 2.6]], patches: [[0.8, 101, 290.5, 0.6, 0.2, "alu-dark"]] }, left: [["jack", 12, 3.5]], right: [["usb-c", 46], ["usb-a", 68], ["surface-connect", 130]], top: [["button", 20, 11, "power"], ["button", 45, 22, "volume"]] },
+  // 2021: the first 13 inch body, with the headphone socket.
+  { key: "surface-pro-8", shell: "shell-silver", r: 8, edge: 1.4, wide: true, screen: [274.74, 183.16, 12.42, 3], front: { camera: [143.5, 5, 1.4] }, back: { rise: 0.3, lenses: [[130, 8.5, 3.2]], mics: [[139, 8.5, 0.6]], patches: [[0.8, 104, 285.4, 0.6, 0.2, "alu-dark"]] }, left: [["button", 32, 22, "volume"], ["jack", 60, 3.5]], right: [["button", 34, 11, "power"], ["usb-c", 70], ["usb-c", 88], ["surface-connect", 130]] },
+  // 2022: no headphone socket, the keys moved to the top; here in sapphire.
+  { key: "surface-pro-9", shell: "shell-deep-blue", r: 8, edge: 1.4, wide: true, screen: [274.74, 183.16, 12.42, 3], front: { camera: [143.5, 5, 1.4] }, back: { rise: 0.3, lenses: [[130, 8.5, 3.2]], mics: [[139, 8.5, 0.6]], patches: [[0.8, 104, 285.4, 0.6, 0.2, "alu-dark"]] }, left: [["usb-c", 70], ["usb-c", 94]], right: [["surface-connect", 84]], top: [["button", 22, 11, "power"], ["button", 48, 22, "volume"]] },
+  // 2024: the Pro 9's body, here in black.
+  { key: "surface-pro-10", shell: "shell-graphite", r: 8, edge: 1.4, wide: true, screen: [274.74, 183.16, 12.42, 3], front: { camera: [143.5, 5, 1.4] }, back: { rise: 0.3, lenses: [[130, 8.5, 3.2]], mics: [[139, 8.5, 0.6]], patches: [[0.8, 104, 285.4, 0.6, 0.2, "alu-dark"]] }, left: [["usb-c", 70], ["usb-c", 94]], right: [["surface-connect", 84]], top: [["button", 22, 11, "power"], ["button", 48, 22, "volume"]] },
+  // 2024: the same body again, here in dune.
+  { key: "surface-pro-11th-edition", shell: "shell-sand", r: 8, edge: 1.4, wide: true, screen: [274.74, 183.16, 12.42, 3], front: { camera: [143.5, 5, 1.4] }, back: { rise: 0.3, lenses: [[130, 8.5, 3.2]], mics: [[139, 8.5, 0.6]], patches: [[0.8, 104, 285.4, 0.6, 0.2, "alu-dark"]] }, left: [["usb-c", 70], ["usb-c", 94]], right: [["surface-connect", 84]], top: [["button", 22, 11, "power"], ["button", 48, 22, "volume"]] },
+  // 2019: the thin Pro X, black.
+  { key: "surface-pro-x-1st-generation", shell: "shell-graphite", r: 9, edge: 1, wide: true, screen: [274.74, 183.16, 12.42, 3], front: { camera: [143.5, 5, 1.4] }, back: { rise: 0.3, lenses: [[135, 9, 3]], patches: [[0.8, 104, 285.4, 0.6, 0.2, "alu-dark"]] }, left: [["button", 36, 22, "volume"], ["usb-c", 72], ["usb-c", 94]], right: [["button", 36, 11, "power"], ["surface-connect", 100]] },
+  // 2020: the same body in platinum.
+  { key: "surface-pro-x-2nd-generation", shell: "shell-silver", r: 9, edge: 1, wide: true, screen: [274.74, 183.16, 12.42, 3], front: { camera: [143.5, 5, 1.4] }, back: { rise: 0.3, lenses: [[135, 9, 3]], patches: [[0.8, 104, 285.4, 0.6, 0.2, "alu-dark"]] }, left: [["button", 36, 22, "volume"], ["usb-c", 72], ["usb-c", 94]], right: [["button", 36, 11, "power"], ["surface-connect", 100]] },
+  // 2013: the second Surface with Windows RT, silver.
+  { key: "surface-2", shell: "shell-silver", r: 7, edge: 1, wide: true, screen: [234.66, 132, 20.2, 0.6], front: { camera: [137, 6.5, 1.4] }, back: { rise: 0.3, lenses: [[137, 16, 3]], patches: [[0.8, 86, 272.9, 0.6, 0.2, "alu-dark"], [14, 2, 246, 7, 1, "shell-cool-grey"]] }, left: [["jack", 24, 3.5], ["button", 48, 20, "volume"]], right: [["micro-hdmi", 62], ["usb-a", 82], ["surface-connect", 128]], top: [["button", 244, 16, "power"]] },
+];
