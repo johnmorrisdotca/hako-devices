@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2808 machines. 1000 distinct shapes still to build. 1561 entries are already built: the 694 devices in this package, plus the real models those meshes cover. 1760 entries have a sourced size; the other 1048 are `null` on purpose.**
+**2810 machines. 1000 distinct shapes still to build. 1563 entries are already built: the 696 devices in this package, plus the real models those meshes cover. 1761 entries have a sourced size; the other 1049 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **477** | **167** | **261** |
+| **2** | **Game consoles** | **479** | **167** | **262** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
@@ -43,7 +43,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
 |  | Retro Games | 8 | 2 | 4 |
-|  | Insta360 | 6 | 0 | 3 |
+|  | Insta360 | 8 | 0 | 4 |
 |  | Magnavox | 5 | 4 | 1 |
 |  | Commodore | 4 | 0 | 3 |
 |  | Apple | 4 | 0 | 2 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2808** | **1000** | **1760** |
+|  | **Total** | **2810** | **1000** | **1761** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -680,7 +680,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (477 machines, 167 shapes to build)
+### Phase 2: Game consoles (479 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -834,9 +834,9 @@ GoPro HERO3 Black (2012) *built*, GoPro HERO3+ Black (2013) *built*, GoPro HERO3
 
 INTV Super Pro System (Intellivision III) (1985).
 
-**Insta360** (6 machines, 0 shapes)
+**Insta360** (8 machines, 0 shapes)
 
-Insta360 ONE X (2018) *built*, Insta360 ONE X2 (2020) *built*, Insta360 X3 (2022) *built*, Insta360 ONE X battery *built*, Insta360 ONE X2 battery *built*, Insta360 X3 battery *built*.
+Insta360 ONE X (2018) *built*, Insta360 ONE X2 (2020) *built*, Insta360 X3 (2022) *built*, Insta360 X4 (2024) *built*, Insta360 ONE X battery *built*, Insta360 ONE X2 battery *built*, Insta360 X3 battery *built*, Insta360 X4 battery *built*.
 
 **Iomega Floppy disks** (1 machines, 0 shapes)
 

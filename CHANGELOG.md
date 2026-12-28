@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the Insta360 X4 with its battery: the four keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 X4 とその電池を描きました。4つのボタンが押せて、端子のふたが開き、横のふたが付いた電池を引き出せます。
 - Drew the Insta360 ONE X with its battery: both front keys press, the battery door opens and the battery comes out. / Insta360 ONE X とその電池を描きました。前の2つのボタンが押せて、電池ぶたが開き、電池を取り出せます。
 - Drew the Insta360 ONE X2 with its battery: the shutter and power keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 ONE X2 とその電池を描きました。シャッターボタンと電源ボタンが押せて、端子のふたが開き、横のふたが付いた電池を引き出せます。
 - Drew the Insta360 X3 with its battery: the four keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 X3 とその電池を描きました。4つのボタンが押せて、端子のふたが開き、横のふたが付いた電池を引き出せます。

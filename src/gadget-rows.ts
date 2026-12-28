@@ -243,6 +243,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["insta360-one-x2-battery", "Insta360 ONE X2 battery", "classics", null, {}],
   ["insta360-one-x", "Insta360 ONE X", "classics", [48, 28, 115], {}],
   ["insta360-one-x-battery", "Insta360 ONE X battery", "classics", null, {}],
+  ["insta360-x4", "Insta360 X4", "classics", [46, 37.6, 123.6], {}],
+  ["insta360-x4-battery", "Insta360 X4 battery", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

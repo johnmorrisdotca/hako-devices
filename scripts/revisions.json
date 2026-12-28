@@ -208,6 +208,8 @@
   "insta360-one-x2-battery": [{"revision":1,"version":"next","hash":"38b2d6c05ae851f2"}],
   "insta360-x3": [{"revision":1,"version":"next","hash":"2378545361e0c26d"}],
   "insta360-x3-battery": [{"revision":1,"version":"next","hash":"0a15b5aa430cc643"}],
+  "insta360-x4": [{"revision":1,"version":"next","hash":"ccfddbe654a3d175"}],
+  "insta360-x4-battery": [{"revision":1,"version":"next","hash":"4495040454aaabdf"}],
   "intellivision": [{"revision":1,"version":"0.16.0","hash":"5111e0cd83c20d75"},{"revision":2,"version":"1.12.0","hash":"4a81eb7a9e69f119"}],
   "ipad": [{"revision":1,"version":"0.1.0","hash":"e4598f732b5cc4b8"}],
   "ipad-1st-generation": [{"revision":1,"version":"0.10.0","hash":"2bc6ec73fce44fc4"}],
