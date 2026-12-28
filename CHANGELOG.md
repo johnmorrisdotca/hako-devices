@@ -22,6 +22,8 @@ All notable changes to this project are written here. The format follows
 - The Macintosh Portable has its own keys, ball and slits, and every key goes down. / Macintosh Portable のキー、ボール、通気の溝を描き直し、キーが一つずつ沈むようになりました。
 - The keys of the BlackBerry Bold 9900, Curve 8300 and 8520, the Nokia 3210 and 5110, the DynaTAC, StarTAC, RAZR V3 and Palm V are domed caps that stand out from the face and go down when pressed; the BlackBerrys and Nokias have the key shapes and layout of the real ones. / BlackBerry Bold 9900、Curve 8300・8520、Nokia 3210・5110、DynaTAC、StarTAC、RAZR V3、Palm V のキーは、表面から丸く盛り上がり、押すと沈みます。BlackBerry と Nokia は、実物に合わせた形と並びです。
 - The line drawings of those phones and the Palm V no longer hide the screen or the keys behind the face plate. / これらの電話と Palm V の線画で、画面やキーが前面のパネルに隠れなくなりました。
+- The Nokia 3210 and 5110 are drawn again from straight photographs, with smooth keys of the real shapes, the speaker openings, the screen surround and the curve of the body. The 5110's battery slides off the back and can be put in again. / Nokia 3210 と 5110 を、正面から撮った写真をもとに描き直しました。キーは実物と同じ形でなめらかになり、受話口の穴、画面の周り、本体の曲線も実物に合わせています。5110 の電池は、背面からスライドして外せて、付け直せます。
+- The key corners and domed buttons of the BlackBerrys, the RAZR V3 and the Palm V are smooth, the bars between the Bold 9900's rows are single curves, and the BlackBerrys' call, back and end keys carry their signs. / BlackBerry、RAZR V3、Palm V のキーの角と丸いボタンがなめらかになりました。Bold 9900 の列の間のバーは一本の曲線になり、BlackBerry の通話、戻る、終話キーに記号が付きました。
 
 ## [1.12.1] - 2026-12-28
 

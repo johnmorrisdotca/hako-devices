@@ -63,6 +63,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "razr-v3-shut": TAG_SETS[1],
   "startac": TAG_SETS[1],
   "nokia-5110": TAG_SETS[1],
+  "nokia-5110-battery": TAG_SETS[2],
   "nokia-3210": TAG_SETS[1],
   "nokia-3310": TAG_SETS[1],
   "nokia-3310-front-cover": TAG_SETS[2],

@@ -51,9 +51,9 @@ for (const [key, count] of Object.entries(KEYBOARDS))
     for (const name of new Set(keys.flatMap((each) => each.names).filter((each) => /^[a-z0-9]$/.test(each)))) assert.ok(keys.some((each) => each.names.includes(name) && each.ink) || keys.filter((each) => each.names.includes(name)).length > 1, name);
     assert.ok(pressingOf(key)?.typed);
     assert.ok(live.glb().bytes.length <= 300 * 1024, `${live.glb().bytes.length}`);
-    // at rest the drawing is the same, and a key that is held changes it
+    // at rest the drawing is the same, but for a device with a part that opens, which is framed to hold it open; a key that is held changes it
     const plain = buildDevice(key);
-    assert.equal(live.svg(), plain.svg());
+    if (![...live.model.nodes.keys()].some((name) => name.startsWith("open-"))) assert.equal(live.svg(), plain.svg());
     const held = buildDevice(key, { pressed: [keys[0].names[0]] }).svg();
     assert.notEqual(held, plain.svg());
     assert.ok(held.length <= 14 * 1024 + 512, `${held.length}`);

@@ -56,6 +56,10 @@ const SIGNS: Readonly<Record<string, readonly (readonly Point[])[]>> = {
   star: [[[0, 0.4], [0, -0.4]], [[-0.35, 0.2], [0.35, -0.2]], [[0.35, 0.2], [-0.35, -0.2]]],
   home: [[[-0.5, 0], [0, 0.45], [0.5, 0]], [[-0.34, 0.1], [-0.34, -0.42], [0.34, -0.42], [0.34, 0.1]]],
   semicolon: [[[-0.05, 0.12], [0.05, 0.12]], [[0.04, -0.34], [-0.08, -0.62]]],
+  // a telephone's receiver as it is lifted, the same laid down over the power sign, and the arrow that turns back
+  handset: [[[-0.8, 0.28], [-0.72, -0.12], [-0.38, -0.14], [0.38, -0.14], [0.72, -0.12], [0.8, 0.28]]],
+  hangup: [[[-0.8, 0.14], [-0.72, 0.46], [-0.2, 0.52], [0.2, 0.52], [0.72, 0.46], [0.8, 0.14]], arc(0, -0.2, 0.26, 130, 410), [[0, 0.14], [0, -0.16]]],
+  uturn: [[[-0.6, 0.22], [0.2, 0.22], ...arc(0.2, -0.04, 0.26, 90, -90), [-0.34, -0.3]], [[-0.32, 0.44], [-0.6, 0.22], [-0.32, 0]]],
 };
 
 /** The two signs of a key that has two, the one had with Shift first. */
@@ -136,7 +140,7 @@ const PHONE: Words = {
 const THUMB_SIGNS = { q: "#", w: "1", e: "2", r: "3", t: "(", y: ")", u: "@underscore", i: "-", o: "+", p: "@at", a: "@asterisk", s: "4", d: "5", f: "6", g: "/", h: ":", j: "@semicolon", k: "'", l: '"', z: "7", x: "8", c: "9", v: "?", b: "!", n: ",", m: "." };
 const THUMBS: Words = {
   ...Object.fromEntries(Object.entries(THUMB_SIGNS).map(([name, sign]) => [name, [{ says: name.toUpperCase(), at: [0.55, -0.75], high: 2.5 }, { says: sign, at: [-0.75, 0.9], high: 1.6 }] satisfies Mark[]])),
-  delete: one("DEL", 1.7), alt: one("ALT", 1.7), dollar: one("@dollar", 2.6), enter: one("@enter", 2.4), shift: one("@shift", 2.6), "shift-right": one("@shift", 2.6), sym: one("SYM", 1.6), 0: one("0", 2.6), back: one("@enter", 2.2), menu: one(":", 2.2),
+  delete: one("DEL", 1.7), alt: one("ALT", 1.7), dollar: one("@dollar", 2.6), enter: one("@enter", 2.4), shift: one("@shift", 2.6), "shift-right": one("@shift", 2.6), sym: one("SYM", 1.6), 0: one("0", 2.6), back: one("@uturn", 2.6), call: one("@handset", 2.8), end: one("@hangup", 2.8),
 };
 /** The first Kindle's small keys. */
 const READER: Words = {
