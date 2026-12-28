@@ -1,5 +1,5 @@
 // The keyboards of the laptops, row by row, as they are laid out on the real ones: each key's name and its width in key pitches.
-// Every row of a laptop is 14.5 pitches wide, of a Raspberry Pi's keyboard computer 15. `name:width` sets a width (1 where left out), `@arrows` is the cursor cluster of three pitches, `=strip:n` a flush touch strip
+// Every row of a laptop is 14.5 pitches wide, of the Pi's keyboard computer 15. `name:width` sets a width (1 where left out), `@arrows` is the cursor cluster of three pitches, `=strip:n` a flush touch strip
 // and `_:n` bare deck.
 
 export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "pi400" | "pi500";
@@ -27,7 +27,7 @@ const PI = [
   "tab:1.5 q w e r t y u i o p bracket-left bracket-right backslash:1.5",
   "caps-lock:1.75 a s d f g h j k l semicolon quote enter:2.25",
   "shift:2.25 z x c v b n m comma period slash shift-right:2.75",
-  "control:1.25 fn raspberry:1.25 alt:1.25 space:4.75 alt-right:1.25 control-right:1.25 @arrows",
+  "control:1.25 fn pi:1.25 alt:1.25 space:4.75 alt-right:1.25 control-right:1.25 @arrows",
 ];
 /** Fourteen keys share the fifteen pitches of the top row. */
 const spread = (names: string) => names.split(" ").map((name) => `${name}:${15 / 14}`).join(" ");

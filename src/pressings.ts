@@ -50,8 +50,8 @@ const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "a
 const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
 const laptops = Object.fromEntries(Object.entries(LAPTOPS).map(([key, { keys }]) => [key, { sound: "click-key" as const, typed: LAPTOP_KEYS_BY_LAYOUT[keys.layout] ?? MAC_LAPTOP_KEYS }]));
 const nucLaptops = Object.fromEntries(["nuc-queens-county", "nuc-king-county", "nuc-bishop-county", "nuc-p14e"].map((key) => [key, { sound: "click-key" as const, typed: PC_LAPTOP_KEYS }]));
-/** The Raspberry Pi's own key in the place of the command key, and both halves of each pair. */
-const PI_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control-right", AltLeft: "alt", AltRight: "alt-right", MetaLeft: "raspberry", NumpadEnter: "enter" };
+/** The Pi's own key in the place of the command key, and both halves of each pair. */
+const PI_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control-right", AltLeft: "alt", AltRight: "alt-right", MetaLeft: "pi", NumpadEnter: "enter" };
 /** The PET's digits are on its pad; its keys for the cursor serve two arrows each. */
 const PET_KEYS = {
   ...Object.fromEntries([...Array(10).keys()].map((n) => [`Numpad${n}`, String(n)])),
@@ -61,7 +61,28 @@ const PET_KEYS = {
 };
 /** The Macintosh Portable's: one command and one option key, and an enter key beside the space bar. */
 const PORTABLE_KEYS = { Escape: "esc", ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter", Backspace: "delete" };
+/** A BlackBerry's digits are on its letters; Escape is its back key. */
+const BLACKBERRY_KEYS = {
+  ...Object.fromEntries(["w", "e", "r", "s", "d", "f", "z", "x", "c"].flatMap((name, i) => [[`Digit${i + 1}`, name], [`Numpad${i + 1}`, name]])),
+  ...{ Numpad0: "0", ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "alt", AltRight: "alt", NumpadEnter: "enter", Backspace: "delete", Escape: "back", Home: "menu", End: "end" },
+};
+/** A keyboard's number pad for a phone's, with Enter for its main key. */
+const PHONE_KEYS = {
+  ...Object.fromEntries([...Array(10).keys()].map((n) => [`Numpad${n}`, String(n)])),
+  ...{ NumpadMultiply: "star", NumpadDivide: "hash", Enter: "navi", NumpadEnter: "navi", Backspace: "c", ArrowUp: "up", ArrowDown: "down" },
+};
+const FLIP_KEYS = { ...PHONE_KEYS, Enter: "send", NumpadEnter: "send", Escape: "end", Backspace: "clr" };
+const phones = {
+  ...Object.fromEntries(["bold-9900", "curve-8300", "curve-8520"].map((key) => [key, { sound: "click-key" as const, typed: BLACKBERRY_KEYS }])),
+  "nokia-3210": { sound: "rubber-key" as const, typed: PHONE_KEYS },
+  "nokia-5110": { sound: "rubber-key" as const, typed: PHONE_KEYS },
+  "dynatac-8000x": { sound: "click-key" as const, typed: { ...FLIP_KEYS, Enter: "snd", NumpadEnter: "snd" } },
+  startac: { sound: "click-key" as const, typed: FLIP_KEYS },
+  "razr-v3": { sound: "click-key" as const, typed: { ...FLIP_KEYS, Enter: "select", NumpadEnter: "select", Backspace: "clear", ArrowLeft: "soft-left", ArrowRight: "soft-right" } },
+  "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
+};
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...phones,
   "macintosh-portable": { sound: "click-key", typed: PORTABLE_KEYS },
   "commodore-pet-2001": { sound: "click-key", typed: PET_KEYS },
   pi400: { sound: "click-key", typed: PI_KEYS },

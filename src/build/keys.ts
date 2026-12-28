@@ -1,8 +1,8 @@
-// One key builder. A layout is data: rows of unit widths, a gap, and an optional smile, in the spirit of a keyboard-layout file. The cap shape is built once per profile and scaled onto each key. No letters.
-// A keypad's caps are a millimetre high (placeKeys). A keyboard's stand tall, taper to their tops and lean row by row (placeCaps).
+// One key builder. A layout is data: rows of unit widths, a gap, and an optional smile, in the spirit of a keyboard-layout file. No letters.
+// A keyboard's caps stand tall, taper to their tops and lean row by row (placeCaps).
 import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import { type Box, box, type Material } from "./kit.ts";
+import type { Box, Material } from "./kit.ts";
 
 export type CapProfile = "flat" | "domed" | "dished" | "sculpted";
 export type CapStuff = "rubber" | "plastic" | "metal";
@@ -68,58 +68,6 @@ export interface PlacedKey {
 }
 
 const PROFILES: readonly CapProfile[] = ["flat", "domed", "dished", "sculpted"];
-const STUFF: Readonly<Record<CapStuff, Material>> = { rubber: "rubber", plastic: "plastic-grey", metal: "alu" };
-
-const caps = new Map<CapProfile, THREE.BufferGeometry>();
-
-function heightAt(profile: CapProfile, x: number, y: number): number {
-  const r = Math.min(1, Math.hypot(x / 0.5, y / 0.5));
-  const rim = r > 0.78 ? 0.08 * ((r - 0.78) / 0.22) : 0;
-  if (profile === "flat") return 0.16 - rim;
-  if (profile === "domed") return 0.1 + 0.18 * Math.max(0, 1 - r * r) - rim;
-  if (profile === "dished") return 0.26 - 0.12 * Math.max(0, 1 - r * r) - rim;
-  return 0.08 + 0.2 * (y + 0.5) + 0.05 * Math.max(0, 1 - r * r) - rim;
-}
-
-/** A unit cap, one millimetre across, facing up the Z axis. Built once. */
-function unitCap(profile: CapProfile): THREE.BufferGeometry {
-  const kept = caps.get(profile);
-  if (kept) return kept;
-  const cols = 6;
-  const rows = 4;
-  const pos: number[] = [];
-  const idx: number[] = [];
-  const id = (i: number, j: number, front: boolean) => (front ? 0 : (cols + 1) * (rows + 1)) + j * (cols + 1) + i;
-  for (const front of [true, false]) {
-    for (let j = 0; j <= rows; j++) {
-      for (let i = 0; i <= cols; i++) {
-        const x = -0.5 + i / cols;
-        const y = -0.5 + j / rows;
-        pos.push(x, y, front ? heightAt(profile, x, y) : -0.12);
-      }
-    }
-  }
-  const quad = (a: number, b: number, c: number, d: number) => idx.push(a, b, c, a, c, d);
-  for (const front of [true, false]) {
-    for (let j = 0; j < rows; j++) {
-      for (let i = 0; i < cols; i++) {
-        const a = id(i, j, front);
-        const b = id(i + 1, j, front);
-        const c = id(i + 1, j + 1, front);
-        const d = id(i, j + 1, front);
-        if (front) quad(a, b, c, d);
-        else quad(a, d, c, b);
-      }
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  caps.set(profile, g);
-  return g;
-}
-
 function isProfile(value: unknown): value is CapProfile {
   return typeof value === "string" && PROFILES.includes(value as CapProfile);
 }
@@ -143,7 +91,8 @@ export function parseLayout(raw: unknown): KeyLayout {
     if (item.profile !== undefined && !isProfile(item.profile)) throw new Error(`row ${index} has a bad profile`);
     if (item.stuff !== undefined && !isStuff(item.stuff)) throw new Error(`row ${index} has a bad material`);
     const tall = { ...(typeof item.x === "number" ? { x: item.x } : {}), ...(typeof item.lean === "number" ? { lean: item.lean } : {}), ...(typeof item.rise === "number" ? { rise: item.rise } : {}), ...(typeof item.material === "string" ? { material: item.material } : {}) };
-    return { y: item.y, h: item.h, gap: item.gap, keys: item.keys, smile: item.smile, profile: item.profile, stuff: item.stuff, ...tall };
+    if (item.names !== undefined && item.names.length !== item.keys.length) throw new Error(`row ${index} needs a name for every key`);
+    return { y: item.y, h: item.h, gap: item.gap, keys: item.keys, smile: item.smile, profile: item.profile, stuff: item.stuff, ...tall, ...(item.names ? { names: item.names } : {}) };
   });
   return { u: body.u, rows, frets: Array.isArray(body.frets) ? (body.frets as KeyFret[]) : undefined };
 }
@@ -185,14 +134,6 @@ export function layoutProblems(layout: KeyLayout, bodyWidth: number): string[] {
     }
   }
   return problems;
-}
-
-/** Puts the layout on a body. One cap mesh per profile, scaled onto each key. */
-export function placeKeys(target: Box, layout: KeyLayout, z: number): void {
-  for (const key of keyPlacements(layout)) {
-    target.add(STUFF[key.stuff], unitCap(key.profile), [key.x, key.y, z], [0, 0, 0], { scale: [key.w, key.h, 1.6] });
-  }
-  for (const fret of layout.frets ?? []) target.add("alu", box(fret.w, fret.h, 0.3), [0, fret.y, z + 0.15]);
 }
 
 /** The four corners of a tall cap's top, from its front left round to its back left, around the key's own middle: the mesh and the drawing both read it. */

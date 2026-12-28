@@ -13,6 +13,8 @@ All notable changes to this project are written here. The format follows
 - The Raspberry Pi 400 and 500 have their own key layouts, keys that can be told apart from the deck, a red foot on the 400, and keys that go down. / Raspberry Pi 400 と 500 は、実物どおりのキー配列になり、キーが見分けやすくなりました。400 の底は赤です。キーは押すと沈みます。
 - Every key of the Commodore PET 2001 goes down, and its tape deck's five keys are keys of their own. / Commodore PET 2001 のキーが一つずつ沈むようになり、テープ装置の5つのボタンも別々のキーになりました。
 - The Macintosh Portable has its own keys, ball and slits, and every key goes down. / Macintosh Portable のキー、ボール、通気の溝を描き直し、キーが一つずつ沈むようになりました。
+- The keys of the BlackBerry Bold 9900, Curve 8300 and 8520, the Nokia 3210 and 5110, the DynaTAC, StarTAC, RAZR V3 and Palm V are domed caps that stand out from the face and go down when pressed; the BlackBerrys and Nokias have the key shapes and layout of the real ones. / BlackBerry Bold 9900、Curve 8300・8520、Nokia 3210・5110、DynaTAC、StarTAC、RAZR V3、Palm V のキーは、表面から丸く盛り上がり、押すと沈みます。BlackBerry と Nokia は、実物に合わせた形と並びです。
+- The line drawings of those phones and the Palm V no longer hide the screen or the keys behind the face plate. / これらの電話と Palm V の線画で、画面やキーが前面のパネルに隠れなくなりました。
 
 ## [1.12.1] - 2026-12-28
 

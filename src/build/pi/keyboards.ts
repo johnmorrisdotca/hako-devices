@@ -1,4 +1,4 @@
-// The computers inside a keyboard: 286 by 122 by 23 mm from their published drawing: white keys on a white deck, a band round the foot (raspberry red on the 400), the deck
+// The computers inside a keyboard: 286 by 122 by 23 mm from their published drawing: white keys on a white deck, a band round the foot (red on the 400), the deck
 // sloping up to the back, and the sockets in a row along the back. Every key goes down in the live view. No mark on any key.
 import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
@@ -73,7 +73,7 @@ const SOCKETS: readonly (readonly [number, number, number])[] = [
 /** The keyboard computer of 2020. */
 export function pi400(m: Box, state?: DeviceState) {
   keyboardComputer(m, {
-    band: "raspberry",
+    band: "foot-red",
     layout: "pi400",
     lights: [
       [92, "led-power"],

@@ -4,6 +4,7 @@ import { buildDevice } from "../src/build/index.ts";
 import { keyPlacements } from "../src/build/keys.ts";
 import { laptopKeys } from "../src/build/laptop-keys.ts";
 import { LAPTOPS } from "../src/build/laptop-models.ts";
+import { MACHINES } from "../src/build/machines.ts";
 import { NUC_BODIES } from "../src/build/nuc-bodies.ts";
 import { piKeys } from "../src/build/pi/keyboards.ts";
 import { DEVICES } from "../src/catalogue.ts";
@@ -16,6 +17,7 @@ const KEYBOARDS: Readonly<Record<string, number>> = {
   "amiga-500": 96, "amiga-600": 78, "amiga-1200": 96, thea1200: 96, "amiga-1000-keyboard": 89,
   "commodore-64": 66, "commodore-64c": 66, "commodore-64c-ultimate": 66, "commodore-64-ultimate": 66, thec64: 66, "commodore-vic-20": 66,
   "macintosh-portable": 64,
+  "bold-9900": 40, "curve-8300": 40, "curve-8520": 40, "nokia-3210": 16, "nokia-5110": 17, "dynatac-8000x": 21, startac: 19, "razr-v3": 19, "palm-v": 7,
   "commodore-pet-2001": 78,
   "commodore-128": 92, "commodore-sx-64": 66, "commodore-sx-64-keyboard": 66,
   // every laptop: the keys its row's layout has, the touch strip left out
@@ -58,6 +60,12 @@ test("no keyboard laid out as data has a key without a name", () => {
   for (const [key, spec] of Object.entries({ ...SHAPED, ...DESKS }))
     for (const piece of spec.pieces)
       if (piece.is === "keys") assert.deepEqual(keyPlacements(piece.layout).filter((each) => !each.name).length, 0, key);
+});
+
+test("no key on the front of a phone or a handheld is a flat mark", () => {
+  // the 3310 is drawn as a gadget, with keys of its own; a key past the side is on the side
+  for (const [key, { size, marks }] of Object.entries(MACHINES))
+    if (key !== "nokia-3310") assert.deepEqual(marks.filter((mark) => mark.kind === "key" && mark.face === "front" && Math.abs(mark.x) <= size[0] / 2), [], key);
 });
 
 test("every laptop has keys that are pressed", () => {
