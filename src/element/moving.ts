@@ -4,6 +4,7 @@
 import { type BufferAttribute, type Camera, type Intersection, type Mesh, type Object3D, Raycaster, Vector2, Vector3 } from "three";
 import { coverTravel, type DeviceState, openingTravel, openOf, type Pressing } from "../moving.ts";
 import { foldingLead } from "./vectrex.ts";
+import { n95OtherEnd } from "../handheld-moving.ts";
 
 interface Lid {
   node: Object3D;
@@ -137,6 +138,7 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   // the caller's words on a lid go with it
   for (const rider of riders) lids.find((lid) => lid.node.name === rider.userData.on)?.node.attach(rider);
   const lead = lids.some((lid) => lid.name === "storage") ? foldingLead(stage.device) : undefined;
+  const twoWay = lids.some(lid => lid.name === "keypad") && lids.some(lid => lid.name === "media");
   const place = (lid: Lid) => {
     if (lid.name === "storage") lead?.(lid.now);
     if (lid.slide && lid.lift) {
@@ -172,6 +174,7 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     let moved = false;
     for (const lid of lids) {
       if (lid.now === lid.goal) continue;
+      if (twoWay && lid.goal > 0 && lids.some(other => other.name === n95OtherEnd("nokia-n95", lid.name) && other.now > 0)) continue;
       // Wait for the cover on the way out and for its contents on the way in.
       if (lids.some(other => (lid.after === other.name && other.now < 1) || (other.after === lid.name && other.now > 0))) continue;
       const by = dt / LID_SECONDS;

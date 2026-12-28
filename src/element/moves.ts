@@ -1,5 +1,6 @@
 // What a device's moving parts tell the page, and how the element's `open` attribute is written. Nothing here needs three.js: the element reads it before any 3D view is made.
 import { type DeviceState, openingsOf, openOf, placesOf, pressingOf, type SoundKind } from "../moving.ts";
+import { n95OtherEnd } from "../handheld-moving.ts";
 
 /** What `hako-move` says: a part of the device has started to move. */
 export interface MoveDetail {
@@ -37,7 +38,8 @@ export function openWords(key: string, state: DeviceState | undefined, name: str
   const openings = openingsOf(key);
   const names = Object.keys(openings);
   return names.length < 2 ? String(value) : names.map((each) => {
-    const amount = each === name ? value : openings[each].after === name && value < 1 ? 0 : openOf(state, each);
+    const opposite = value > 0 && each === n95OtherEnd(key, name);
+    const amount = each === name ? value : opposite || (openings[each].after === name && value < 1) ? 0 : openOf(state, each);
     return `${each}: ${amount}`;
   }).join(", ");
 }

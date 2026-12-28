@@ -8,6 +8,7 @@ import { tpsL2, wm2 } from "./cassette-players.ts";
 import { nano2005 } from "./players-pocket.ts";
 import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
 import { egg, eggChain, eggDoor, lr44 } from "./tamagotchi.ts";
+import { n95, n95Back, n95Battery } from "./nokia-n95.ts";
 
 export const POCKET_OBJECTS: Readonly<Record<string, Making>> = {
   "messagepad-stylus": messagePadPen,
@@ -38,6 +39,9 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   "tamagotchi-chain": eggChain,
   "tamagotchi-battery-door": eggDoor,
   "tamagotchi-lr44": lr44,
+  "nokia-n95": n95,
+  "nokia-n95-back-cover": n95Back,
+  "nokia-n95-battery": n95Battery,
   "messagepad-original-model": messagePad,
   "palm-iii": palmIII,
   "pilot-1000": pilot1000,
