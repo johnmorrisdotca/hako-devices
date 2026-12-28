@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- The second, USB-C and Pro Apple Pencils and the AirTag's leather key ring are here. The end of the USB-C Pencil slides open. / Apple Pencil（第2世代、USB-C、Pro）と AirTag のレザーキーリングを追加しました。USB-C の Apple Pencil は、端をスライドして開けられます。
 - The Intellivision cartridge and hand controller are here. The cartridge goes into the right side of the console; the controller's keys, disc and side buttons press. / Intellivision のカートリッジとハンドコントローラーを追加しました。カートリッジは本体の右側に差し込めます。コントローラーの数字ボタン、ディスク、側面のボタンが押せます。
 - The SG-1000 is here, with its stick wired into it. A cartridge goes into the slot, the red key and the stick's buttons press and the stick tilts. The SG-1000 cartridge now has its back. / SG-1000 と、本体につながったジョイスティックを追加しました。カートリッジをスロットに差し込めます。赤いボタンとジョイスティックのボタンが押せて、スティックも傾きます。SG-1000 のカートリッジに背面を描き足しました。
 - The GoPro HD HERO and HERO2 now have their sockets and backs, the door over the battery comes off and the battery comes out. The HERO4 and HERO5 Session now have their screen on top, their back button and a side door that opens. / GoPro HD HERO と HERO2 に、端子と背面を描き足しました。バッテリーカバーを外して、バッテリーを取り出せます。HERO4 Session と HERO5 Session には、上の画面、背面のボタン、開く側面のカバーを描き足しました。

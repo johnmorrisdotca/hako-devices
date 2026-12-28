@@ -30,6 +30,7 @@ import { WII_U, WII_U_DRAFTS } from "./wii-u.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
 import { sg1000, sg1000Joystick } from "./consoles-sg.ts";
 import { intellivisionCartridge, intellivisionController } from "./intellivision-parts.ts";
+import { airTagKeyRing, pencil2, pencilUsbC } from "./apple-pencils.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { PLAYSTATION } from "./playstation.ts";
 import { POWER_MAC } from "./power-mac.ts";
@@ -152,6 +153,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "master-system-original": masterSystem,
   "sg-1000": sg1000,
   "sg-1000-joystick": sg1000Joystick,
+  "apple-pencil-2nd-generation": pencil2,
+  "apple-pencil-pro": pencil2,
+  "apple-pencil-usb-c": pencilUsbC,
+  "apple-airtag-key-ring": airTagKeyRing,
   "intellivision-cartridge": intellivisionCartridge,
   "intellivision-hand-controller": intellivisionController,
   "saturn-model-1": saturn,

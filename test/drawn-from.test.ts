@@ -18,7 +18,7 @@ test("every record names a drawn device, its method and the pages of its photogr
   for (const [key, record] of Object.entries(drawn)) {
     assert.ok(meshes.has(key), `${key} is not a drawn device`);
     assert.ok(METHODS.includes(record.method), `${key}: ${record.method}`);
-    for (const page of record.photos) assert.ok(page === "from the owner, page not known" || new URL(page).protocol === "https:" || new URL(page).protocol === "http:", `${key}: ${page}`);
+    for (const page of record.photos) assert.ok(page === "from the owner, page not known" || page === "a photograph taken for this drawing" || new URL(page).protocol === "https:" || new URL(page).protocol === "http:", `${key}: ${page}`);
     assert.equal(record.photos.length === 0, record.method === "no-picture", `${key}: ${record.method} with ${record.photos.length} photographs`);
     assert.equal((record.traced ?? []).length > 0, record.method === "traced", `${key}: name the traced views, and only for "traced"`);
   }

@@ -1,5 +1,5 @@
 // The places, the cord and the keys of older consoles and of what goes with them: the SG-1000 with the stick wired into it, and the Intellivision's cartridge.
-import type { Place, Plug, Pressing, WireFacts } from "./moving.ts";
+import type { Opening, Place, Plug, Pressing, WireFacts } from "./moving.ts";
 
 const stick = "sg-1000-joystick";
 
@@ -8,10 +8,12 @@ export const CLASSIC_WIRES: Record<string, WireFacts> = { [stick]: { length: 100
 export const CLASSIC_PLUGS: Record<string, Plug> = {
   [stick]: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "sg-1000-cartridge": { at: [0, 28, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "apple-airtag-1st-generation": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "intellivision-cartridge": { at: [0, 52, 0], into: [0, -1, 0], up: [0, 0, 1] },
 };
 export const CLASSIC_PLACES: Record<string, Record<string, Place>> = {
   // The way in on the right of the machine, the cartridge lying on its back with its name up.
+  "apple-airtag-key-ring": { tag: { at: [0, 0.3, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["apple-airtag-1st-generation"], own: true, sound: "lid" } },
   intellivision: { cartridge: { at: [199.8, 19.2, 1], into: [-1, 0, 0], up: [0, 1, 0], takes: ["intellivision-cartridge"], depth: 52, sound: "cartridge" } },
   "sg-1000": {
     cartridge: { at: [0, 41.6, -31.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" },
@@ -20,3 +22,5 @@ export const CLASSIC_PLACES: Record<string, Record<string, Place>> = {
   },
 };
 export const CLASSIC_PRESSINGS: Record<string, Pressing> = { "sg-1000": { sound: "click-key" }, [stick]: { sound: "pad-button" }, "intellivision-hand-controller": { sound: "rubber-key" } };
+/** The end of the USB-C Pencil slides down its rail; nobody states how far, judged from the maker's picture. */
+export const CLASSIC_OPENINGS: Record<string, Record<string, Opening>> = { "apple-pencil-usb-c": { cap: { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -9, 0], sound: "lid" } } };

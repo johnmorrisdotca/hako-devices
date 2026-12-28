@@ -1139,6 +1139,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "apple-pencil-1st-generation": ["apple-pencil-1st-gen","apple-pencil-gen-1"],
   "apple-pencil-2nd-generation": ["apple-pencil-2nd-gen","apple-pencil-gen-2"],
   "apple-airtag-1st-generation": ["airtag-1st-generation","apple-airtag-1st-gen","apple-airtag-gen-1"],
+  "apple-airtag-key-ring": ["airtag-key-ring"],
   "apple-airtag-2nd-generation": ["airtag-2nd-generation","apple-airtag-2nd-gen","apple-airtag-gen-2"],
   "apple-remote-1st-generation": ["apple-remote-1st-gen","apple-remote-gen-1"],
   "apple-remote-2nd-generation": ["apple-remote-2nd-gen","apple-remote-gen-2"],

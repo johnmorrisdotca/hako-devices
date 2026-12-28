@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2820 machines. 972 distinct shapes still to build. 1611 entries are already built: the 744 devices in this package, plus the real models those meshes cover. 1770 entries have a sourced size; the other 1050 are `null` on purpose.**
+**2821 machines. 969 distinct shapes still to build. 1615 entries are already built: the 748 devices in this package, plus the real models those meshes cover. 1771 entries have a sourced size; the other 1050 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -96,7 +96,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **146** | **748** |
+| **4** | **Apple** | **907** | **143** | **749** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -129,13 +129,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 2 | 1 |
 |  | eMac | 4 | 0 | 4 |
-|  | Pencil | 4 | 3 | 3 |
+|  | Pencil | 4 | 0 | 4 |
 |  | Centris | 3 | 0 | 3 |
 |  | HomePod | 3 | 1 | 1 |
 |  | Network Server | 3 | 1 | 3 |
 |  | Trackpad | 3 | 3 | 0 |
+|  | AirTag | 3 | 0 | 2 |
 |  | Portable | 2 | 0 | 1 |
-|  | AirTag | 2 | 0 | 2 |
 |  | Remote | 2 | 1 | 1 |
 |  | Scanner | 1 | 1 | 0 |
 | **5** | **Microsoft** | **73** | **30** | **46** |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2820** | **972** | **1770** |
+|  | **Total** | **2821** | **969** | **1771** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1252,7 +1252,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 146 shapes to build)
+### Phase 4: Apple (907 machines, 143 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1262,9 +1262,9 @@ AirPods (1st generation) (2016) *built*, AirPods (2nd generation) (2019) *built*
 
 AirPort Base Station (Graphite) (1999), AirPort Base Station (Dual Ethernet) (2001), AirPort Extreme Base Station (Modem and PoE/UL2043 models) (2003), AirPort Extreme Base Station (no modem) (2003), AirPort Express (2004), AirPort Extreme 802.11n (1st Generation) (2007), AirPort Express 802.11n (1st Generation) (2008), AirPort Extreme 802.11n (2nd Generation) (2009), AirPort Extreme 802.11n (3rd Generation) (2009), AirPort Extreme 802.11n (4th Generation) (2009), AirPort Extreme 802.11n (5th Generation) (2011), AirPort Express 802.11n (2nd Generation) (2012), AirPort Extreme 802.11ac (2013).
 
-**AirTag** (2 machines, 0 shapes)
+**AirTag** (3 machines, 0 shapes)
 
-AirTag (1st generation) (2021) *built*, AirTag (2nd generation) (2026).
+AirTag (1st generation) (2021) *built*, AirTag leather key ring (2021) *built*, AirTag (2nd generation) (2026).
 
 **Apple TV** (7 machines, 3 shapes)
 
@@ -1338,9 +1338,9 @@ Lisa Mouse (1983), Apple Mouse II (1984), Apple Mouse (A2M4015) (1985), Apple De
 
 Network Server 500/132 (1996), Network Server 700/150 (1996), Network Server 700/200 (1996).
 
-**Pencil** (4 machines, 3 shapes)
+**Pencil** (4 machines, 0 shapes)
 
-Apple Pencil (1st generation) (2015) *built*, Apple Pencil (2nd generation) (2018), Apple Pencil (USB-C) (2023), Apple Pencil Pro (2024).
+Apple Pencil (1st generation) (2015) *built*, Apple Pencil (2nd generation) (2018) *built*, Apple Pencil (USB-C) (2023) *built*, Apple Pencil Pro (2024) *built*.
 
 **Performa** (71 machines, 0 shapes)
 
