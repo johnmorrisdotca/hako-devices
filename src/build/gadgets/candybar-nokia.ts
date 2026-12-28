@@ -183,7 +183,7 @@ export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   // 2001. 105.5 x 47.5 x 22.5 mm. A sports case of orange rubber with a dark inlay, a silver face and bent keys.
   "nokia-5210": {
     size: [47.5, 22.5, 105.5],
-    from: [285, 118, 1422, 560],
+    from: [285, 118, 1422, 580],
     half: [[285, 118], [420, 122], [516, 140], [545, 182], [558, 320], [566, 450], [575, 640], [570, 760], [560, 900], [546, 1100], [532, 1300], [515, 1390], [440, 1418], [285, 1422]],
     shell: "newton-latch",
     cap: "console-silver",

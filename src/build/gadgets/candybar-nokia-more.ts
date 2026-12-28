@@ -5,7 +5,7 @@ import type { Candybar } from "./candybar.ts";
 function sixty(shell: Candybar["shell"], trim: Candybar["shell"]): Candybar {
   return {
     size: [47, 21, 129],
-    from: [422, 165, 1364, 452],
+    from: [422, 165, 1364, 466],
     half: [[422, 165], [500, 170], [546, 196], [590, 260], [616, 360], [632, 500], [638, 700], [642, 900], [650, 1100], [655, 1250], [652, 1320], [630, 1352], [560, 1360], [422, 1364]],
     shell,
     cap: trim,

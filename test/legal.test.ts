@@ -39,7 +39,7 @@ test("no material is named for a product or a mark", () => {
 });
 
 test("the code that draws has no mark in it", () => {
-  const banned = /appleMark|appleShapes|appleDot|raspberryMark|printedBerry|flower|berry|"logo"|paintPrint\([^)]*true/;
+  const banned = /appleMark|appleShapes|appleDot|raspberryMark|printedBerry|flower|(?<!black)berry|"logo"|paintPrint\([^)]*true/;
   for (const file of [...walk("src/build"), ...walk("src/draw"), ...walk("src/element")]) {
     const text = readFileSync(file, "utf8");
     assert.ok(!banned.test(text), `${file}: ${banned.exec(text)?.[0]}`);

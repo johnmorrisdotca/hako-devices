@@ -5,7 +5,7 @@ export const SIEMENS_BARS: Readonly<Record<string, Candybar>> = {
   // 2002. 101 x 42 x 18 mm. An egg of a phone: a blue oval face in a pale frame, a wide four-way key, and keys that follow the curve of the foot.
   "siemens-s55": {
     size: [42, 18, 101],
-    from: [515, 70, 1466, 622],
+    from: [515, 70, 1466, 642],
     half: [[515, 70], [620, 80], [702, 110], [762, 172], [802, 260], [826, 360], [836, 500], [830, 700], [816, 850], [800, 1000], [782, 1150], [766, 1300], [748, 1400], [680, 1458], [515, 1466]],
     shell: "shell-blue",
     cap: "console-white",
