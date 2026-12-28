@@ -185,6 +185,19 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["rimm-rdram", "RDRAM RIMM", "classics", [133.35, 7, 32.6], {}],
   ["dimm-heat-spreader", "DIMM with a heat spreader", "classics", [133.35, 7.8, 42], {}],
   ["m-2-ssd-heat-sink", "M.2 SSD with a heat sink", "classics", [80, 7.8, 22], {}],
+  ["aa-battery", "AA battery", "classics", [14.5, 14.5, 50.5], {}],
+  ["aaa-battery", "AAA battery", "classics", [10.5, 10.5, 44.5], {}],
+  ["c-battery", "C battery", "classics", [26.2, 26.2, 50], {}],
+  ["d-battery", "D battery", "classics", [34.2, 34.2, 61.5], {}],
+  ["9v-battery", "9 volt battery", "classics", [26.5, 17.5, 48.5], {}],
+  ["cr123a-battery", "CR123A battery", "classics", [17, 17, 34.5], {}],
+  ["18650-battery", "18650 battery", "classics", [18.6, 18.6, 65.2], {}],
+  ["cr2032-battery", "CR2032 button cell", "classics", [20, 20, 3.2], {}],
+  ["cr2025-battery", "CR2025 button cell", "classics", [20, 20, 2.5], {}],
+  ["cr1616-battery", "CR1616 button cell", "classics", [16, 16, 1.6], {}],
+  ["lr44-battery", "LR44 button cell", "classics", [11.6, 11.6, 5.4], {}],
+  ["apple-airtag-battery-cover", "AirTag battery cover", "classics", null, {}],
+  ["apple-remote-battery-drawer", "Apple Remote battery drawer", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

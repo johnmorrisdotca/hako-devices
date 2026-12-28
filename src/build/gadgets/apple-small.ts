@@ -1,8 +1,14 @@
 // Apple's small round and long things: the AirTag lying on its white face, the first Pencil standing on its cap and the HomePod mini.
 import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import type { DeviceState } from "../../moving.ts";
+import type { Doored, Making } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
-import { type Gadget, type Piece, type Point, place, type SolidOptions, solid } from "../solid.ts";
+import type { Lay } from "../placing.ts";
+import { bar, type Gadget, type Piece, type Point, place, type SolidOptions, solid } from "../solid.ts";
+import { buttonCell } from "./batteries.ts";
+import { fitted } from "./organiser-parts.ts";
+import { ribbons } from "./parts.ts";
 
 /** A shape turned on a lathe about the upright axis, from its (radius, height) profile going up. */
 const turned = (mat: Material, profile: readonly Point[], more: SolidOptions = {}, seg = 48): Piece => {
@@ -14,14 +20,34 @@ const turned = (mat: Material, profile: readonly Point[], more: SolidOptions = {
   return solid(mat, lathe(seg), place(), { line: lathe(24), weight: 1.2, ...more });
 };
 
-/** The tracker of 2021: a white dome under, a polished steel disc on top and the white ring between them. */
-export function airTag(): Gadget {
-  return {
+const TAG = "apple-airtag-1st-generation";
+
+/** The tracker's steel back, which twists off: its dome, the three lugs that lock it and the three springs that touch the cell. */
+export function airTagCover(): Gadget {
+  const under = 0.95;
+  return { pieces: [
+    turned("steel", [[0, under], [12.7, under], [12.2, under + 0.7], [10.4, under + 1.4], [7, under + 1.9], [3.5, under + 2.1], [0, under + 2.15]], { weight: 1.2 }),
+    ...[30, 150, 270].flatMap((deg) => {
+      const [c, s] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
+      return [
+        bar("steel", 4.2, under, 1.1, 0.2, place(10.9 * s, under / 2, 10.9 * c, 0, deg), { weight: 0.5, plain: true }),
+        bar("steel", 1.8, 0.35, 4, 0.1, place(6.6 * s, under - 0.3, 6.6 * c, -9, deg), { weight: 0.4, plain: true }),
+      ];
+    }),
+  ] };
+}
+
+/** The tracker of 2021: a white dome under, a polished steel disc on top and the white ring between them. The disc turns and lifts off the button cell beneath it. */
+export function airTag(_lay?: Lay, state?: DeviceState): Doored {
+  const model: Doored = {
     pieces: [
-      turned("plastic-white", [[0, 0], [7, 0.12], [11.5, 0.6], [14.2, 1.6], [15.6, 2.9], [15.95, 4.1], [15.7, 5.2], [14.7, 5.95], [13.3, 6.15], [12.6, 5.9]]),
-      turned("steel", [[12.7, 5.85], [12.2, 6.55], [10.4, 7.25], [7, 7.75], [3.5, 7.95], [0, 8]], { weight: 0.9 }),
+      turned("plastic-white", [[0, 0], [7, 0.12], [11.5, 0.6], [14.2, 1.6], [15.6, 2.9], [15.95, 4.1], [15.7, 5.2], [14.7, 5.95], [13.3, 6.15], [12.6, 5.9], [11.5, 5.75], [11.3, 2.6], [0, 2.6]]),
+      ...[0, 180].map((deg) => bar("steel", 3.2, 0.3, 2, 0, place(0, 2.7, deg ? -7 : 7), { weight: 0.3 })),
     ],
   };
+  fitted(model, place(0, 4.9, 0), airTagCover(), "back", state, TAG);
+  fitted(model, place(0, 2.65, 0), buttonCell("cr2032"), "battery", state, TAG);
+  return model;
 }
 
 /** The first Pencil of 2015 with its cap on: the cap, the polished band, the long round body and the pointed tip. The lengths are measured on a photograph taken from above. */
@@ -56,34 +82,15 @@ export function homePodMini(): Gadget {
       const angle = (2 * Math.PI * k) / count + way * t;
       return [(radius(y) + out) * Math.cos(angle), y, (radius(y) + out) * Math.sin(angle)];
     });
-  // the threads of the mesh are flat strips lying on the ball, two triangles a step
-  const strips: number[] = [];
-  const normals: number[] = [];
   const outwards = ([x, y, z]: Vec3) => new THREE.Vector3(x / R ** 2, (y - middle) / up ** 2, z / R ** 2).normalize();
-  for (const way of [1, -1] as const)
-    for (let k = 0; k < 80; k++) {
-      const line = thread(k, way, 80, 26, 0.25);
-      const sides = line.map((at, i) => {
-        const along = new THREE.Vector3(...line[Math.min(i + 1, line.length - 1)]).sub(new THREE.Vector3(...line[Math.max(i - 1, 0)]));
-        const across = outwards(at).cross(along).setLength(0.42);
-        return [-1, 1].map((side) => new THREE.Vector3(...at).addScaledVector(across, side));
-      });
-      for (let i = 0; i + 1 < line.length; i++)
-        for (const [n, side] of [[i, 0], [i + 1, 0], [i + 1, 1], [i, 0], [i + 1, 1], [i, 1]]) {
-          strips.push(...sides[n][side].toArray());
-          normals.push(...outwards(line[n]).toArray());
-        }
-    }
-  const mesh = new THREE.BufferGeometry();
-  mesh.setAttribute("position", new THREE.Float32BufferAttribute(strips, 3));
-  mesh.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  const mesh = ([1, -1] as const).flatMap((way) => Array.from({ length: 80 }, (_, k) => thread(k, way, 80, 26, 0.25)));
   // the drawing has a coarser net, on the side that faces the reader
   const lines = ([1, -1] as const).flatMap((way) => Array.from({ length: 36 }, (_, k) => thread(k, way, 36, 13, 0.4)));
   const room = new THREE.SphereGeometry(1, 16, 10).scale(R + 1.5, up, R + 1.5).translate(0, middle, 0);
   return {
     pieces: [
       turned("band-grey", [[0, 0], [radius(foot) - 2.5, 0], [radius(foot) - 0.6, 0.8], ...ball, [rim - 0.5, top + 0.1], [rim - 1.4, top - 0.2], [rim - 1.6, top - 1.2]], { weight: 1.4 }),
-      solid("deck-well", mesh, place(), { only: "mesh", weight: 0, line: mesh }),
+      ribbons("deck-well", mesh, 0.84, outwards, { only: "mesh" }),
       solid("steel", room, place(), { only: "drawing", weight: 0, colour: "#66758d", pen: { lines, thick: 0.3, from: [0, middle, 0] } }),
       // the touch surface, a little sunk, with the light in its middle
       turned("pale-glass", [[rim - 1.6, top - 1.2], [0, top - 1.1]], { weight: 0.9 }),
@@ -92,7 +99,8 @@ export function homePodMini(): Gadget {
   };
 }
 
-export const APPLE_SMALL: Readonly<Record<string, () => Gadget>> = {
+export const APPLE_SMALL: Readonly<Record<string, Making>> = {
+  "apple-airtag-battery-cover": airTagCover,
   "apple-airtag-1st-generation": airTag,
   "apple-pencil-1st-generation": pencil,
   "homepod-mini": homePodMini,

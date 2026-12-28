@@ -37,6 +37,7 @@ const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
   "Paper media": ["paper-media"],
   "Memory module": ["memory-module"],
   "Storage drive": ["storage-drive"],
+  "Battery": ["battery"],
   "USB adapter": ["usb-adapter"],
   "Microcontroller board": ["microcontroller-board"],
   "Mini PC": ["mini-pc"],

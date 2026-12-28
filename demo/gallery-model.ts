@@ -53,6 +53,7 @@ export const KINDS: readonly Kind[] = [
   { id: "game-controllers", title: "Game controllers and accessories", types: ["Game controller", "Game accessory"] },
   { id: "media", title: "Cartridges, discs and tapes", types: ["Game cartridge", "Game card", "Disc", "Record", "Floppy disk", "Tape cassette", "Memory card", "USB stick", "Disc case", "Open reel", "Paper media"] },
   { id: "computer-parts", title: "Computer parts", types: ["Memory module", "Storage drive"] },
+  { id: "batteries", title: "Batteries", types: ["Battery"] },
   { id: "home-computers", title: "Retro home computers", types: ["Home computer"] },
   { id: "calculators", title: "Calculators", types: ["Calculator"] },
   { id: "nas", title: "NAS boxes and servers", types: ["NAS", "Server"] },

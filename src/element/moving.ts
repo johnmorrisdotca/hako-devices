@@ -134,8 +134,17 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     if (node.userData.press) keys.push(...keysOf(node));
     if (node.userData.on) riders.push(node);
   });
-  // the caller's words on a lid go with it
-  for (const rider of riders) lids.find((lid) => lid.node.name === rider.userData.on)?.node.attach(rider);
+  // the caller's words on a lid go with it, and so does a part that is carried by another and moves on it: its way is then measured in the carrier's own scale
+  for (const rider of riders) {
+    const host = lids.find((lid) => lid.node.name === rider.userData.on)?.node;
+    if (!host) continue;
+    host.attach(rider);
+    const carried = lids.find((lid) => lid.node === rider);
+    if (!carried) continue;
+    carried.rest.copy(rider.position);
+    carried.slide?.divide(host.scale);
+    carried.lift?.divide(host.scale);
+  }
   const lead = lids.some((lid) => lid.name === "storage") ? foldingLead(stage.device) : undefined;
   const place = (lid: Lid) => {
     if (lid.name === "storage") lead?.(lid.now);

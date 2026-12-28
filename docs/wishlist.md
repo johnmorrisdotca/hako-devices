@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2749 machines. 1024 distinct shapes still to build. 1398 entries are already built: the 602 devices in this package, plus the real models those meshes cover. 1714 entries have a sourced size; the other 1035 are `null` on purpose.**
+**2762 machines. 1024 distinct shapes still to build. 1411 entries are already built: the 615 devices in this package, plus the real models those meshes cover. 1725 entries have a sourced size; the other 1037 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,9 +30,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **419** | **167** | **219** |
+| **2** | **Game consoles** | **432** | **167** | **230** |
 |  | Nintendo | 165 | 63 | 64 |
-|  | Generic | 55 | 0 | 55 |
+|  | Generic | 66 | 0 | 66 |
 |  | Sony | 45 | 19 | 39 |
 |  | Sega | 30 | 17 | 14 |
 |  | Atari | 18 | 8 | 6 |
@@ -43,6 +43,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Retro Games | 8 | 2 | 4 |
 |  | Magnavox | 5 | 4 | 1 |
 |  | Commodore | 4 | 0 | 3 |
+|  | Apple | 4 | 0 | 2 |
 |  | Bandai | 3 | 3 | 2 |
 |  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 3 | 0 |
@@ -50,7 +51,6 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | GCE | 2 | 1 | 2 |
 |  | Mattel | 2 | 1 | 0 |
 |  | Fairchild | 2 | 1 | 1 |
-|  | Apple | 2 | 0 | 2 |
 |  | ASUS | 2 | 2 | 0 |
 |  | Tiger Electronics | 2 | 2 | 0 |
 |  | Bandai / Apple | 1 | 1 | 0 |
@@ -298,7 +298,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2749** | **1024** | **1714** |
+|  | **Total** | **2762** | **1024** | **1725** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -676,7 +676,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (419 machines, 167 shapes to build)
+### Phase 2: Game consoles (432 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -686,9 +686,13 @@ ROG Ally (2023), ROG Ally X (2024).
 
 Analogue Pocket (2021).
 
-**Apple Remote** (2 machines, 0 shapes)
+**Apple AirTag** (1 machines, 0 shapes)
 
-Siri Remote (1st generation) (2015) *built*, Siri Remote (2nd generation) (2021) *built*.
+AirTag battery cover (2021) *built*.
+
+**Apple Remote** (3 machines, 0 shapes)
+
+Apple Remote battery drawer (2005) *built*, Siri Remote (1st generation) (2015) *built*, Siri Remote (2nd generation) (2021) *built*.
 
 **Atari 2600** (6 machines, 3 shapes)
 
@@ -761,6 +765,10 @@ Vectrex (1982).
 **GCE Vectrex** (2 machines, 1 shapes)
 
 Vectrex cartridge (1982) *built*, Vectrex controller (1982).
+
+**Generic Batteries** (11 machines, 0 shapes)
+
+D battery (1898) *built*, AA battery (1907) *built*, AAA battery (1911) *built*, 9 volt battery (1956) *built*, 18650 battery *built*, C battery *built*, CR123A battery *built*, CR1616 button cell *built*, CR2025 button cell *built*, CR2032 button cell *built*, LR44 button cell *built*.
 
 **Generic Disc cases** (1 machines, 0 shapes)
 

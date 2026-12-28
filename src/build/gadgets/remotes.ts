@@ -1,8 +1,13 @@
 // Small hand remotes, standing on their lower edge with the keys to the viewer. Every key stands out of its face and goes down when pressed.
+import type { DeviceState } from "../../moving.ts";
+import { doorOf, type Doored, type Making, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
-import { circle, facing, type Gadget, type Piece, type Point, place, roundRect, sheet, solid } from "../solid.ts";
+import type { Lay } from "../placing.ts";
+import { bar, circle, facing, type Gadget, moveAll, type Piece, type Point, place, roundRect, sheet, solid } from "../solid.ts";
+import { buttonCell } from "./batteries.ts";
 import { letter } from "./controllers.ts";
 import { layer, plate } from "./flat-shell.ts";
+import { fitted } from "./organiser-parts.ts";
 import { seam } from "./parts.ts";
 
 /** A key standing `high` out of the face at `z`, in its well, with what is marked on it: lines that go down with it. */
@@ -33,13 +38,29 @@ const MIC = [[[0, -0.2], [0, 1.9]], [[-1.3, 0.4], [-1.1, -0.7], [0, -1.2], [1.1,
 /** A body: a flat slab with the corners of its face rounded and its edges eased. */
 const slab = (mat: Material, outline: readonly Point[], z0: number, z1: number, edge: readonly [number, number] = [0.9, 0.9]): Piece => solid(mat, layer(outline, z0, z1, [], edge), place(), { weight: 1.5 });
 
-/** The white remote of 2005: a black end that sends, a ring round one key and the menu key under it. Traced from a photograph taken straight on. */
-export function appleRemote(): Gadget {
+const REMOTE = "apple-remote-1st-generation";
+
+/** The drawer in the foot of the white remote, in the remote's own millimetres: its end, two arms and the floor under its button cell. */
+const drawer = (): Piece[] => [
+  solid("plastic-white", layer(plate(-11.6, -0.06, 11.6, 2.1, 0.3), -2.9, 2.9, [], [0.25, 0.25]), place(), { weight: 0.9 }),
+  ...[-1, 1].map((s) => bar("card-ash", 1.3, 17, 4.2, 0.2, place(s * 10.9, 10.4, -0.2), { weight: 0.6 })),
+  solid("card-ash", layer(plate(-10.4, 2, 10.4, 15, [0.2, 0.2, 9, 9]), -2.3, -1.65), place(), { weight: 0.6 }),
+  ...[-5, 5].map((x) => bar("steel", 2.4, 3, 0.4, 0, place(x, 10, -1.55), { weight: 0.3 })),
+];
+
+/** The drawer on its own, lying flat with its open face up. */
+export const appleRemoteDrawer = (): Gadget => ({ pieces: moveAll(place(0, 2.9, 11, -90), drawer()) });
+
+/** The white remote of 2005: a black end that sends, a ring round one key and the menu key under it. Traced from a photograph taken straight on. Its button cell is in a drawer that slides out of the foot. */
+export function appleRemote(_lay?: Lay, state?: DeviceState): Doored {
   const [W, H, T] = [32, 83, 8];
   const z = T / 2;
   const [ring, menu] = [62.9, 40.5];
-  return {
+  const model: Doored = {
     pieces: [
+      // the drawer's mouth and the pin hole that lets it go
+      sheet("hole", roundRect(23.4, 5.9, 0.4, 2), facing.bottom(0, -0.01, 0), { weight: 0.5, lift: 0.02 }),
+      sheet("hole", circle(0.6, 12), facing.bottom(13.6, 0, 0), { weight: 0.3, lift: 0.03 }),
       slab("plastic-white", plate(-W / 2, 0, W / 2, 79.8, [1.4, 0.2, 0.2, 1.4]), -z, z),
       slab("black-glass", plate(-W / 2, 79.8, W / 2, H, [0.2, 0.7, 0.7, 0.2]), -z, z, [0.5, 0.5]),
       ...key("up", sector(0, ring, 7.3, 11.6, 46, 134), z, "plastic-white", "card-ash", moved(0, ring + 9.4, PLUS)),
@@ -51,6 +72,14 @@ export function appleRemote(): Gadget {
       letter("card-ash", "MENU", 1.9, 0.4, place(0, menu, z + 0.85), { only: "mesh", press: { names: ["menu"], travel: 0.5 } }),
     ],
   };
+  fitted(model, place(), { pieces: drawer() }, "drawer", state, REMOTE);
+  // the cell lies flat in the drawer, goes out with it and then lifts out of it
+  if (state?.with?.battery === undefined) {
+    const pieces = moveAll(place(0, 13, -1.6, 90), buttonCell("cr2032").pieces);
+    if (opens(state, "drawer") || opens(state, "battery")) model.doors = [...(model.doors ?? []), { ...doorOf(REMOTE, "battery", state, { pieces }), on: model.doors?.find((door) => door.name === "drawer") }];
+    else model.pieces = [...model.pieces, ...pieces.map((piece) => (piece.is === "solid" ? { ...piece, gives: "battery" } : piece))];
+  }
+  return model;
 }
 
 /** The first Siri Remote of 2015: black glass, a touch surface above and keys below, on an aluminium back. Traced from a photograph taken straight on. */
@@ -104,7 +133,8 @@ export function siriRemote2(): Gadget {
   };
 }
 
-export const REMOTES: Readonly<Record<string, () => Gadget>> = {
+export const REMOTES: Readonly<Record<string, Making>> = {
+  "apple-remote-battery-drawer": appleRemoteDrawer,
   "apple-remote-1st-generation": appleRemote,
   "siri-remote-1st-generation": siriRemote1,
   "siri-remote-2nd-generation": siriRemote2,
