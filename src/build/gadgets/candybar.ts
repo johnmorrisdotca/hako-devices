@@ -12,7 +12,7 @@ import { body } from "./pocket-parts.ts";
 export type Box4 = readonly [x0: number, y0: number, x1: number, y1: number, r?: number];
 
 /** The signs of the keys, each drawn here: the two handsets, the dash and dots of the keys under the screen, arrows, and the rest. */
-export type Sign = "send" | "end" | "c" | "dash" | "dot" | "up" | "down" | "left" | "right" | "power" | "menu" | "slash" | "backslash";
+export type Sign = "send" | "end" | "c" | "dash" | "dot" | "up" | "down" | "left" | "right" | "power" | "menu" | "slash" | "backslash" | "back" | "enter" | "shift" | "space" | "home" | "calendar" | "book" | "letter";
 
 export interface Cap {
   /** Its middle, width and height in the photograph, or its outline. */
@@ -40,8 +40,8 @@ export interface Numbers {
   r?: number;
   /** Letters beside the digit, under it, over it or none. */
   letters?: "beside" | "under" | "over" | "none";
-  /** Outlines for keys that are not ovals: four for the left column and four for the middle, in pixels; the right column is the left one turned over. */
-  shapes?: { left: readonly (readonly Point[])[]; middle: readonly (readonly Point[])[] };
+  /** Outlines for keys that are not ovals, in pixels: four for the left column and four for the middle, the right column being the left one turned over; or one for each key. */
+  shapes?: { left: readonly (readonly Point[])[]; middle: readonly (readonly Point[])[] } | { each: readonly (readonly Point[])[] };
   mat?: Material;
   ink?: Material;
   high?: number;
@@ -49,7 +49,26 @@ export interface Numbers {
   print?: number;
 }
 
+/** A keyboard of letters. Each entry of `rows` is [y, x of its first key, x of its last, keys]; a key is `name`, `name:sign above it`, and `*3` for one three keys wide. */
+export interface Board {
+  w: number;
+  h: number;
+  r?: number;
+  mat?: Material;
+  ink?: Material;
+  /** The colour of the second sign, over the letter. */
+  alt?: Material;
+  /** How much lower the keys at the ends of a row stand than the middle ones, in pixels, and how far they lean, in degrees. */
+  bow?: number;
+  lean?: number;
+  high?: number;
+  /** The height of a letter in millimetres. */
+  print?: number;
+  rows: readonly (readonly [y: number, x0: number, x1: number, keys: string])[];
+}
+
 export interface Candybar {
+  board?: Board;
   /** Width, depth and height of the body, in millimetres. */
   size: readonly [number, number, number];
   /** The photograph: the pixel of the middle line, of the top and foot of the body, and its widest width in pixels. */
@@ -112,6 +131,14 @@ const SIGNS: Readonly<Record<Sign, (s: number) => Point[][]>> = {
   slash: (s) => [[[-0.5 * s, -0.8 * s], [0.5 * s, 0.8 * s]]],
   backslash: (s) => [[[-0.5 * s, 0.8 * s], [0.5 * s, -0.8 * s]]],
   power: (s) => [arc(0.8 * s, 120, 420, 10), [[0, 1.05 * s], [0, 0.15 * s]]],
+  back: (s) => [[[0.9 * s, 0], [-0.9 * s, 0]], [[-0.25 * s, 0.6 * s], [-0.9 * s, 0], [-0.25 * s, -0.6 * s]]],
+  enter: (s) => [[[0.8 * s, 0.7 * s], [0.8 * s, -0.15 * s], [-0.8 * s, -0.15 * s]], [[-0.3 * s, 0.35 * s], [-0.8 * s, -0.15 * s], [-0.3 * s, -0.65 * s]]],
+  shift: (s) => PHONE_SIGNS.shift(1.6 * s),
+  space: (s) => PHONE_SIGNS.space(1.8 * s),
+  home: (s) => [[[-0.9 * s, 0], [0, 0.8 * s], [0.9 * s, 0]], [[-0.6 * s, 0.1 * s], [-0.6 * s, -0.7 * s], [0.6 * s, -0.7 * s], [0.6 * s, 0.1 * s]]],
+  calendar: (s) => [roundRect(1.7 * s, 1.4 * s, 0.15 * s, 2).concat([[0.85 * s, 0.55 * s]]), [[-0.85 * s, 0.25 * s], [0.85 * s, 0.25 * s]], [[-0.28 * s, 0.25 * s], [-0.28 * s, -0.7 * s]], [[0.28 * s, 0.25 * s], [0.28 * s, -0.7 * s]]],
+  book: (s) => [[[-0.6 * s, 0.8 * s], [0.6 * s, 0.8 * s], [0.6 * s, -0.8 * s], [-0.6 * s, -0.8 * s], [-0.6 * s, 0.8 * s]], arc(0.3 * s, 0, 360)],
+  letter: (s) => [[[-0.9 * s, 0.6 * s], [0.9 * s, 0.6 * s], [0.9 * s, -0.6 * s], [-0.9 * s, -0.6 * s], [-0.9 * s, 0.6 * s], [0, -0.05 * s], [0.9 * s, 0.6 * s]]],
   menu: (s) => [[[-0.8 * s, 0.45 * s], [0.8 * s, 0.45 * s]], [[-0.8 * s, 0], [0.8 * s, 0]], [[-0.8 * s, -0.45 * s], [0.8 * s, -0.45 * s]]],
 };
 
@@ -121,12 +148,18 @@ const inkOn = (mat: Material): Material => (PALE.has(mat) ? "case-ink" : "calc-p
 
 const LETTERS = ["", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"];
 const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "star", "0", "hash"];
+const boardKeys = (board: Board) => board.rows.flatMap(([y, x0, x1, keys]) => keys.split(" ").map((token, i, all) => {
+  const [, name, alt, wide] = /^([^:*]+|[:*])(?::(.+?))?(?:\*([\d.]+))?$/.exec(token) ?? ["", token];
+  return { name, alt, wide: Number(wide ?? 1), y, x: all.length > 1 ? x0 + ((x1 - x0) * i) / (all.length - 1) : (x0 + x1) / 2 };
+}));
+/** What is printed on a key whose name is not its sign. */
+const PRINTED: Readonly<Record<string, string>> = { comma: ",", period: ".", at: "@", apostrophe: "'", question: "?", dollar: "$" };
 const ARM_NAMES = { bar: ["navi"], rocker: ["up", "down"], pad: ["up", "down", "left", "right", "navi"], stick: ["up", "down", "left", "right"] } as const;
 
 /** The names of every key a row has: what a test counts and a page presses. */
 export function candyKeys(row: Candybar): string[] {
   return [...new Set([
-    ...Object.keys(row.keys), ...(row.numbers ? DIGITS : []), ...(row.nav ? ARM_NAMES[row.nav.kind] : []), ...(row.sides ?? []).map(([, name]) => name), ...(row.power ? ["power"] : []),
+    ...Object.keys(row.keys), ...(row.numbers ? DIGITS : []), ...(row.board ? boardKeys(row.board).map((key) => key.name) : []), ...(row.nav ? ARM_NAMES[row.nav.kind] : []), ...(row.sides ?? []).map(([, name]) => name), ...(row.power ? ["power"] : []),
   ])];
 }
 
@@ -190,7 +223,7 @@ export function candybar(row: Candybar): Gadget {
     return out;
   };
 
-  const capOutline = (cap: Cap): Point[] => {
+  const capOutline = (cap: Cap, seg = 4): Point[] => {
     if (cap.poly) return smooth(px(cap.poly), 2);
     const [x, y, w, h] = cap.at ?? [mid, top, 1, 1];
     const [cx, cy] = one(x, y);
@@ -198,7 +231,7 @@ export function candybar(row: Candybar): Gadget {
     const r = cap.r ?? 0.3;
     if (r >= 0.5) return oval(cx, cy, a, b, 22, -(cap.turn ?? 0));
     const t = (-(cap.turn ?? 0) * Math.PI) / 180;
-    return roundRect(a * 2, b * 2, Math.min(a, b) * 2 * r, 4).map(([u, v]): Point => [cx + u * Math.cos(t) - v * Math.sin(t), cy + u * Math.sin(t) + v * Math.cos(t)]);
+    return roundRect(a * 2, b * 2, Math.min(a, b) * 2 * r, seg).map(([u, v]): Point => [cx + u * Math.cos(t) - v * Math.sin(t), cy + u * Math.sin(t) + v * Math.cos(t)]);
   };
   const size = (outline_: readonly Point[]) => {
     const xs = outline_.map(([x]) => x);
@@ -230,8 +263,10 @@ export function candybar(row: Candybar): Gadget {
     const ink = n.ink ?? row.ink ?? inkOn(mat);
     return DIGITS.map((name, i) => {
       const [r, c] = [Math.floor(i / 3), i % 3];
-      const own = n.shapes && (c === 1 ? n.shapes.middle[r] : n.shapes.left[r]);
-      const shape = own ? smooth(px(c === 2 ? own.map(([x, y]): Point => [2 * mid - x, y]) : own), 2) : capOutline({ at: [n.x[c], n.y[r] + (c === 1 ? 0 : typeof n.drop === "number" ? n.drop : (n.drop?.[r] ?? 0)), n.w, n.h], r: n.r ?? 0.45, turn: (c - 1) * (n.lean ?? 0) });
+      const each = n.shapes && "each" in n.shapes ? n.shapes.each[i] : undefined;
+      const column = n.shapes && !("each" in n.shapes) ? (c === 1 ? n.shapes.middle[r] : n.shapes.left[r]) : undefined;
+      const own = each ?? (c === 2 ? column?.map(([x, y]): Point => [2 * mid - x, y]) : column);
+      const shape = own ? smooth(px(own), 2) : capOutline({ at: [n.x[c], n.y[r] + (c === 1 ? 0 : typeof n.drop === "number" ? n.drop : (n.drop?.[r] ?? 0)), n.w, n.h], r: n.r ?? 0.45, turn: (c - 1) * (n.lean ?? 0) });
       const w = n.w * across;
       const h = n.h * up;
       const high = n.print ?? Math.min(2.8, h * 0.62, w * 0.34);
@@ -248,6 +283,28 @@ export function candybar(row: Candybar): Gadget {
       else if (style === "under") says = [{ word: name, high, thick: high * 0.14, at: [0, h * 0.16] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, -h * 0.24] }];
       else says = [{ word: name, high, thick: high * 0.14 }];
       return key(name, shape, { mat, ink, says, high: n.high ?? 1.1 });
+    });
+  };
+
+  const letters = (): PhoneKey[] => {
+    const b = row.board;
+    if (!b) return [];
+    const mat = b.mat ?? row.cap ?? "console-night";
+    const ink = b.ink ?? row.ink ?? inkOn(mat);
+    const reach = Math.max(1, ...boardKeys(b).map((each) => Math.abs(each.x - mid)));
+    const high = b.print ?? Math.min(2.2, b.h * up * 0.5);
+    return boardKeys(b).map((each) => {
+      const off = (each.x - mid) / reach;
+      const wide = each.wide * b.w;
+      const shape = capOutline({ at: [each.x, each.y + (b.bow ?? 0) * off * off, wide, b.h], r: b.r ?? 0.3, turn: (b.lean ?? 0) * off }, 2);
+      const [w, h] = [wide * across, b.h * up];
+      const at: [number, number] = each.alt ? [0, -h * 0.15] : [0, 0];
+      const sign = ({ delete: "back", enter: "enter", shift: "shift", "shift-right": "shift", space: "space" } as const)[each.name as "delete"];
+      const label = PRINTED[each.name] ?? (each.name.length === 1 ? each.name.toUpperCase() : each.name);
+      const main: Says = sign ? { lines: SIGNS[sign](Math.min(1.1, w * 0.28, h * 0.4)), thick: Math.max(0.2, high * 0.12), at }
+        : { word: label, high: label.length === 1 ? high : Math.min(high * 0.75, (w * 1.2) / label.length), thick: high * 0.14, at };
+      const over: Says[] = each.alt ? [{ word: each.alt, high: high * 0.62, ink: b.alt ?? ink, at: [0, h * 0.25], only: "mesh" }] : [];
+      return key(each.name, shape, { mat, ink, says: [main, ...over], high: b.high ?? 0.9, drawn: capOutline({ at: [each.x, each.y + (b.bow ?? 0) * off * off, wide, b.h], r: 0, turn: (b.lean ?? 0) * off }, 1) });
     });
   };
 
@@ -340,6 +397,7 @@ export function candybar(row: Candybar): Gadget {
       ...press(named),
       ...nav(),
       ...press(digits()),
+      ...press(letters()),
       ...sides,
       ...power(),
       ...antenna(),

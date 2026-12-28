@@ -223,6 +223,10 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["nokia-1110", "Nokia 1110", "classics", [44, 17, 104], { power: 1 }],
   ["nokia-5210", "Nokia 5210", "classics", [47.5, 22.5, 105.5], { power: 1 }],
   ["nokia-3510", "Nokia 3510", "classics", [50, 22.8, 119], { power: 1 }],
+  ["nokia-3110", "Nokia 3110", "classics", [45, 21, 136], { power: 1 }],
+  ["nokia-6600", "Nokia 6600", "classics", [58, 24, 109], { power: 1 }],
+  ["nokia-3650", "Nokia 3650", "classics", [57, 26, 130], { power: 1 }],
+  ["nokia-e71", "Nokia E71", "classics", [57, 10, 114], { power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

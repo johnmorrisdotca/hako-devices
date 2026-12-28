@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2783 machines. 953 distinct shapes still to build. 1583 entries are already built: the 716 devices in this package, plus the real models those meshes cover. 1780 entries have a sourced size; the other 1003 are `null` on purpose.**
+**2783 machines. 949 distinct shapes still to build. 1587 entries are already built: the 720 devices in this package, plus the real models those meshes cover. 1780 entries have a sourced size; the other 1003 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,8 +10,8 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **229** | **157** | **108** |
-|  | Nokia | 58 | 39 | 45 |
+| **1** | **Retro phones and PDAs** | **229** | **153** | **108** |
+|  | Nokia | 58 | 35 | 45 |
 |  | Palm | 48 | 30 | 16 |
 |  | BlackBerry | 32 | 17 | 11 |
 |  | Motorola | 15 | 10 | 6 |
@@ -300,7 +300,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2783** | **953** | **1780** |
+|  | **Total** | **2783** | **949** | **1780** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -352,7 +352,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (229 machines, 157 shapes to build)
+### Phase 1: Retro phones and PDAs (229 machines, 153 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -514,17 +514,17 @@ Timeport L7089 (1999).
 
 V70 (2002).
 
-**Nokia Candybar** (28 machines, 9 shapes)
+**Nokia Candybar** (28 machines, 6 shapes)
 
-Nokia 1011 (1992), Nokia 2110 (1994), Nokia 3110 (1997), Nokia 6110 (1997) *built*, Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000) *built*, Nokia 8250 (2000), Nokia 3330 (2001), Nokia 5210 (2001) *built*, Nokia 6310 (2001), Nokia 8310 (2001) *built*, Nokia 3410 (2002) *built*, Nokia 3510 (2002) *built*, Nokia 6310i (2002), Nokia 1100 (2003) *built*, Nokia 3650 (2003), Nokia 6230 (2003), Nokia 6600 (2003), Nokia 7610 (2004), Nokia 1110 (2005) *built*, Nokia 6300 (2007) *built*.
+Nokia 1011 (1992), Nokia 2110 (1994), Nokia 3110 (1997) *built*, Nokia 6110 (1997) *built*, Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000) *built*, Nokia 8250 (2000), Nokia 3330 (2001), Nokia 5210 (2001) *built*, Nokia 6310 (2001), Nokia 8310 (2001) *built*, Nokia 3410 (2002) *built*, Nokia 3510 (2002) *built*, Nokia 6310i (2002), Nokia 1100 (2003) *built*, Nokia 3650 (2003) *built*, Nokia 6230 (2003), Nokia 6600 (2003) *built*, Nokia 7610 (2004), Nokia 1110 (2005) *built*, Nokia 6300 (2007) *built*.
 
 **Nokia Communicator** (5 machines, 5 shapes)
 
 Nokia 9000 Communicator (1996), Nokia 9110 Communicator (1998), Nokia 9210 Communicator (2000), Nokia 9500 Communicator (2004), Nokia E90 Communicator (2007).
 
-**Nokia Eseries** (1 machines, 1 shapes)
+**Nokia Eseries** (1 machines, 0 shapes)
 
-Nokia E71 (2008).
+Nokia E71 (2008) *built*.
 
 **Nokia Fashion** (2 machines, 2 shapes)
 
