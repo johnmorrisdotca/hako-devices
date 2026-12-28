@@ -139,6 +139,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "so-dimm-ddr4": TAG_SETS[14],
   "m-2-ssd-2280": TAG_SETS[15],
   "m-2-ssd-2230": TAG_SETS[15],
+  "ssd-2-5-inch": TAG_SETS[15],
   "smartmedia-card": TAG_SETS[8],
   "memory-stick": TAG_SETS[8],
   "usb-flash-drive": TAG_SETS[16],

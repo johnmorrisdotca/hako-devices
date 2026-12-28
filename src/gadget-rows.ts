@@ -164,6 +164,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["so-dimm-ddr4", "DDR4 SO-DIMM", "classics", [69.6, 2.3, 30], {}],
   ["m-2-ssd-2280", "M.2 SSD (2280)", "classics", [80, 3, 22], {}],
   ["m-2-ssd-2230", "M.2 SSD (2230)", "classics", [30, 3, 22], {}],
+  ["ssd-2-5-inch", "2.5-inch SATA SSD", "classics", [100, 7, 69.85], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
