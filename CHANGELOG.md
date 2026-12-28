@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the Insta360 ONE X2 with its battery: the shutter and power keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 ONE X2 とその電池を描きました。シャッターボタンと電源ボタンが押せて、端子のふたが開き、横のふたが付いた電池を引き出せます。
 - Drew the Insta360 X3 with its battery: the four keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 X3 とその電池を描きました。4つのボタンが押せて、端子のふたが開き、横のふたが付いた電池を引き出せます。
 - Drew the DJI Osmo Action 3, Action 4 and Action 5 Pro with their battery: the shutter and quick-switch keys press, both doors open and the battery comes out. / DJI Osmo Action 3・Action 4・Action 5 Pro とその電池を描きました。シャッターボタンとクイックスイッチが押せて、2つのふたが開き、電池を取り出せます。
 - Drew the GoPro HERO3 Black, HERO3+ Black, HERO4 Black and HERO4 Silver with their batteries, and the clear waterproof case: a camera goes into the case, its keys press and its back swings down. / GoPro HERO3 Black・HERO3+ Black・HERO4 Black・HERO4 Silver とその電池、透明の防水ケースを描きました。ケースにカメラを入れられて、ボタンが押せて、背面のふたが開きます。

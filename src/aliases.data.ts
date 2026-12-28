@@ -1141,6 +1141,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "apple-remote-1st-generation": ["apple-remote-1st-gen","apple-remote-gen-1"],
   "apple-remote-2nd-generation": ["apple-remote-2nd-gen","apple-remote-gen-2"],
   "apple-quicktake-100": ["quicktake-100"],
+  "insta360-one-x2": ["insta360-x2"],
   "gopro-hero3-black": ["gopro-hero3"],
   "gopro-hero-2018": ["gopro-hero-2018-edition"],
   "apple-quicktake-100-plus": ["quicktake-100-plus"],

@@ -48,6 +48,12 @@ const x3: Hatch = {
   more: { "port-door": { hinge: { at: [-23.2, 82.3, 0], axis: [0, 0, -1] }, angle: 110, angleFrom: null, sound: "lid" } },
 };
 
+/** The ONE X2: the same arrangement on its own places. */
+const x2: Hatch = {
+  battery: "insta360-one-x2-battery", end: [14.2, 37.8, 0], into: [1, 0, 0], up: [0, 0, -1], out: [-46, 0, 0], behind: true,
+  more: { "port-door": { hinge: { at: [-23.3, 88.7, 0], axis: [0, 0, -1] }, angle: 110, angleFrom: null, sound: "lid" } },
+};
+
 export const HATCHES: Readonly<Record<string, Hatch>> = {
   "dji-osmo-action-3": osmo,
   "dji-osmo-action-4": osmo,
@@ -67,6 +73,7 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
   "gopro-hero12-black": gopro9("gopro-enduro-battery"),
   "gopro-hero13-black": gopro9("gopro-hero13-battery"),
   "insta360-x3": x3,
+  "insta360-one-x2": x2,
 };
 
 /** The size of each battery, as it lies on its own: long, thick and wide. None is stated by a maker's page that was found, so they are estimates from the openings they go into. */
@@ -79,16 +86,17 @@ export const PACKS: Readonly<Record<string, Triple>> = {
   "gopro-enduro-battery": [37.8, 13.8, 34],
   "gopro-hero13-battery": [37.8, 13.8, 34],
   "insta360-x3-battery": [56, 13.6, 34.6],
+  "insta360-one-x2-battery": [59.6, 13, 37.4],
 };
 
-/** Batteries that carry their own door, on their +z face, and go in by the other. */
-const DOORED = ["insta360-x3-battery"];
+/** Batteries that carry their own door, on their +z face, and go in by the other: where that face is. */
+const DOORED: Readonly<Record<string, number>> = { "insta360-x3-battery": -16, "insta360-one-x2-battery": -17 };
 
 /** The clear case, and the cameras that go into it from behind. */
 const HOUSING = "gopro-hero-housing";
 const HOUSED = ["gopro-hero3-black", "gopro-hero3-plus-black", "gopro-hero4-black", "gopro-hero4-silver"];
 
-export const CAMERA_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries([...HOUSED.map((key): [string, Plug] => [key, { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] }]), ...Object.entries(PACKS).map(([key, [long, thick, wide]]): [string, Plug] => [key, DOORED.includes(key) ? { at: [0, thick / 2, -wide / 2 + 1.3], into: [0, 0, -1], up: [0, 1, 0] } : { at: [long / 2, thick / 2, 0], into: [1, 0, 0], up: [0, 1, 0] }])]);
+export const CAMERA_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries([...HOUSED.map((key): [string, Plug] => [key, { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] }]), ...Object.entries(PACKS).map(([key, [long, thick]]): [string, Plug] => [key, key in DOORED ? { at: [0, thick / 2, DOORED[key]], into: [0, 0, -1], up: [0, 1, 0] } : { at: [long / 2, thick / 2, 0], into: [1, 0, 0], up: [0, 1, 0] }])]);
 
 export const CAMERA_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = Object.fromEntries([...Object.entries(HATCHES).map(([key, { battery, hinge, end, into, up, behind }]): [string, Record<string, Place>] => [
   key, { battery: { at: end, into, up, takes: [battery], own: true, refit: true, ...(hinge ? { under: "battery-door" } : {}), behind, sound: hinge ? "plug" : "battery-door" } },

@@ -605,6 +605,8 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "dji-osmo-action-5-pro": TAG_SETS[2],
   "insta360-x3": TAG_SETS[2],
   "insta360-x3-battery": TAG_SETS[40],
+  "insta360-one-x2": TAG_SETS[2],
+  "insta360-one-x2-battery": TAG_SETS[40],
   "dji-osmo-action-4": TAG_SETS[2],
   "dji-osmo-action-3": TAG_SETS[2],
   "dji-osmo-action-battery": TAG_SETS[40],

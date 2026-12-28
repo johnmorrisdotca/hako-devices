@@ -239,6 +239,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["dji-osmo-action-battery", "DJI Osmo Action battery (3 to 5 Pro)", "classics", null, {}],
   ["insta360-x3", "Insta360 X3", "classics", [46, 33.1, 114], {}],
   ["insta360-x3-battery", "Insta360 X3 battery", "classics", null, {}],
+  ["insta360-one-x2", "Insta360 ONE X2", "classics", [46.2, 29.8, 113], {}],
+  ["insta360-one-x2-battery", "Insta360 ONE X2 battery", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

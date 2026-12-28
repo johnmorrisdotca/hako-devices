@@ -1,5 +1,6 @@
-// The Insta360 X3, 46 by 33.1 by 114 mm as its maker states it: a dome lens near the top of each face, a screen and two keys on the front, knurled sides with the doors and two more keys. Its battery carries the
-// door of its own room and comes out of the left side with it. Outlines follow photographs of an X3, one of them with the battery out; travel and the battery's size are estimates.
+// The Insta360 X3, 46 by 33.1 by 114 mm as its maker states it, and the ONE X2, 46.2 by 29.8 by 113 mm: a dome lens near the top of each face, knurled sides, and on the front a tall screen with two keys (X3)
+// or a round screen over one key (X2). The battery of each carries the door of its own room and comes out of the left side with it. Outlines follow photographs of each, one of each with the battery out; travel
+// and the batteries' sizes are estimates, and so is the thickness of the X2's body under its domes.
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
@@ -155,11 +156,127 @@ function x3(_lay?: unknown, state?: DeviceState): Doored {
   return model;
 }
 
+/** The ONE X2: half its width, its height, half the thickness under the domes, and the grey band's reach; then the room of its battery. */
+const [W2, H2, D2, BAND2] = [23.1, 113, 10.8, 8.2];
+const [IN2, FLOOR2, ROOF2, BAY2] = [14.2, 10, 65.6, 5.4];
+
+const outline2 = plate(-W2, 0, W2, H2, 8, 6);
+const notched2: Point[] = [...outline2.slice(0, 21), [-W2, ROOF2], [IN2, ROOF2], [IN2, FLOOR2], [-W2, FLOOR2], ...outline2.slice(21)];
+
+/** A face of the X2: the dark grey plate inside its black rim, on the face at z = D2, and the lens. */
+const face2 = (): Piece[] => [
+  sheet("plastic-charcoal", plate(-20, 2.6, 20, 110.4, 6.4, 6), place(0, 0, D2), { weight: 0.6, lift: 0.05 }),
+  ...lensAt(0, 91.1, D2 + 0.05, 9.5, 4, "rubber-grey"),
+];
+
+function body2(): Piece[] {
+  const side = 2 * BAND2 - 0.6;
+  return [
+    body("matte-black", outline2, -D2, -BAND2, { back: 0.9, steps: 2 }, place(), main),
+    body("rubber-grey", outline2, -BAND2, -BAY2, {}, place(), fine),
+    body("rubber-grey", notched2, -BAY2, BAY2, {}, place(), fine),
+    body("rubber-grey", outline2, BAY2, BAND2, {}, place(), fine),
+    body("matte-black", outline2, BAND2, D2, { front: 0.9, steps: 2 }, place(), main),
+    sheet("matte-black", roundRect(2 * BAY2, ROOF2 - FLOOR2, 0.6, 2), facing.left(IN2, (FLOOR2 + ROOF2) / 2, 0), { weight: 0.4, lift: 0.02 }),
+    knurl(facing.right(W2, 56.5, 0), side, 96),
+    knurl(facing.left(-W2, 97.6, 0), side, 15),
+    knurl(facing.top(0, H2, 0), 29, side),
+    sheet("steel", circle(4.4, 28), facing.bottom(0, 0, 0), { weight: 0.5, lift: 0.04 }),
+    sheet("hole", circle(3.2, 24), facing.bottom(0, 0, 0), { weight: 0.3, lift: 0.08 }),
+  ];
+}
+
+function front2(): Piece[] {
+  const press = { names: ["shutter"], travel: 0.6 };
+  return [
+    ...face2(),
+    sheet("hole", circle(14.3, 48), place(0, 53.5, D2), { weight: 0.7, lift: 0.09 }),
+    sheet("black-glass", circle(13.7, 48), place(0, 53.5, D2), { weight: 0.3, lift: 0.13 }),
+    ...holes(place(0, 0, D2), [[0, 75.2]], 0.6),
+    sheet("hole", circle(6.1, 32), place(0, 21.9, D2), { weight: 0.5, lift: 0.09 }),
+    stud("plastic-charcoal", 5.3, 0.45, 0.25, place(0, 21.9, D2 + 0.05), { ...fine, press }, 32),
+    sheet("plastic-white", roundRect(6.4, 1.2, 0.6, 3), place(0, 9.6, D2), { weight: 0.3, lift: 0.09 }),
+  ];
+}
+
+function back2(): Piece[] {
+  return [
+    ...moveAll(place(0, 0, 0, 0, 180, 0), face2()),
+    ...holes(facing.back(0, 0, -D2), [[0, 75.6], [0, 10.1]], 0.55),
+    boxMark("band-grey", facing.back(0, 49, -D2 - 0.05), 7),
+    sheet("switch-turquoise", roundRect(6.4, 1.2, 0.6, 3), facing.back(0, 22.6, -D2), { weight: 0.3, lift: 0.09 }),
+  ];
+}
+
+/** The round microphone in its dimple, high on each side. */
+const mic2 = (at: ReturnType<typeof place>): Piece[] => [
+  sheet("plastic-grey", circle(1.9, 16), at, { weight: 0.4, lift: 0.08 }),
+  sheet("hole", circle(0.6, 8), at, { weight: 0.3, lift: 0.12 }),
+];
+
+/** The right side: the microphone, the speaker's oval with its row of holes, and the key for power. */
+function right2(): Piece[] {
+  const at = (y: number) => facing.right(W2, y, 0);
+  return [
+    ...mic2(at(103)),
+    sheet("plastic-charcoal", roundRect(8.4, 17.6, 4.2, 6), at(74.6), { weight: 0.55, lift: 0.07 }),
+    groove(at(74.6), 2.6, 10.4, 1.3),
+    ...holes(at(74.6), Array.from({ length: 6 }, (_, i): Point => [0, (i - 2.5) * 1.45]), 0.42),
+    ...squareKey("power", at(51.2), 9, 10.4, 0.6, { lines: powerSign(0, -0.3, 2), thick: 0.45, mat: "plastic-white" }, "plastic-charcoal", 0.45),
+  ];
+}
+
+/** The left side above the battery: the microphone, the socket under its door, and the flat bars under each door. */
+function left2(): Piece[] {
+  const at = (y: number) => facing.left(-W2, y, 0);
+  return [
+    ...mic2(at(103)),
+    sheet("hole", roundRect(10, 14.6, 1.4, 3), at(79.4), { weight: 0.3, lift: 0.05 }),
+    sheet("steel", roundRect(3.4, 9, 1.6, 3), at(79.4), { ...detail, lift: 0.08 }),
+    ...[68.9, 5.9].map((y) => sheet("plastic-grey", roundRect(13, 2.6, 0.5, 2), at(y), { weight: 0.5, lift: 0.1 })),
+  ];
+}
+
+function portDoor2(): Gadget {
+  return { pieces: [
+    bar("rubber-grey", 0.5, 18.4, 13, 0.2, place(-W2 - 0.02, 79.5, 0), fine, 1),
+    knurl(facing.left(-W2 - 0.27, 79.5, 0), 11.6, 17),
+    groove(facing.left(-W2 - 0.27, 79.5, 0), 12.8, 18.2, 0.8),
+    ...catchOf(facing.left(-W2 - 0.3, 75.4, 0), 5.6, 2.2, true),
+  ] };
+}
+
+/** The X2's battery, as it lies on its own, after the photograph with it half out: its print is left as plain lines. */
+function x2Pack(): Gadget {
+  const face = place(0, 6.5, 20.4);
+  return { pieces: [
+    body("matt-black", roundRect(55, 10, 1, 3), -17, 17, { back: 0.5, steps: 1 }, place(0, 6.5, 0), main),
+    body("switch-turquoise", roundRect(58.6, 12.4, 2, 4), 17, 18.6, {}, place(0, 6.5, 0), fine),
+    body("rubber-grey", roundRect(59.6, 13, 1.6, 4), 18.6, 20.4, { front: 0.4, steps: 1 }, place(0, 6.5, 0), main),
+    knurl(face, 57, 11),
+    groove(face, 58.6, 12, 1.2),
+    ...[19, -19.4].flatMap((x) => catchOf(place(x, 6.5, 20.4), 5.6, 2.2, false)),
+    strokes("band-grey", [-9, -5, -1, 3, 7].map((z, i): Point[] => [[-20, z], [i % 2 ? 12 : 20, z]]), 0.6, facing.top(0, 11.5, 0), { ...detail }, 0.05),
+  ] };
+}
+
+function x2(_lay?: unknown, state?: DeviceState): Doored {
+  const key = "insta360-one-x2";
+  const model: Doored = { pieces: [...body2(), ...front2(), ...back2(), ...right2(), ...left2()] };
+  const cover = portDoor2();
+  if (opens(state, "port-door")) model.doors = [{ ...doorOf(key, "port-door", state, cover), behind: true }];
+  else model.pieces = [...model.pieces, ...cover.pieces];
+  loadPack(model, key, INSTA360_PACKS[HATCHES[key].battery](), state);
+  return model;
+}
+
 export const INSTA360_PACKS: Readonly<Record<string, () => Gadget>> = {
   "insta360-x3-battery": x3Pack,
+  "insta360-one-x2-battery": x2Pack,
 };
 
 export const INSTA360S = {
   "insta360-x3": x3,
+  "insta360-one-x2": x2,
   ...INSTA360_PACKS,
 };
