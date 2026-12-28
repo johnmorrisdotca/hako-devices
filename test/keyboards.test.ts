@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
+import { candyKeys } from "../src/build/gadgets/candybar.ts";
+import { CANDYBARS } from "../src/build/gadgets/candybars.ts";
 import { buildDevice } from "../src/build/index.ts";
 import { keyPlacements } from "../src/build/keys.ts";
 import { laptopKeys } from "../src/build/laptop-keys.ts";
@@ -20,6 +22,8 @@ const KEYBOARDS: Readonly<Record<string, number>> = {
   "bold-9900": 40, "curve-8300": 40, "curve-8520": 40, "nokia-3210": 16, "nokia-5110": 17, "dynatac-8000x": 21, startac: 19, "razr-v3": 19, "palm-v": 7,
   "commodore-pet-2001": 78,
   "commodore-128": 92, "commodore-sx-64": 66, "commodore-sx-64-keyboard": 66,
+  // every phone with keys that is one bar: the keys its row has
+  ...Object.fromEntries(Object.entries(CANDYBARS).map(([key, row]) => [key, candyKeys(row).length])),
   // every laptop: the keys its row's layout has, the touch strip left out
   ...Object.fromEntries(Object.entries(LAPTOPS).map(([key, { keys }]) => [key, laptopKeys(keys).keys.filter((each) => !each.strip).length])),
   pi400: piKeys("pi400").keys.length, pi500: piKeys("pi500").keys.length,

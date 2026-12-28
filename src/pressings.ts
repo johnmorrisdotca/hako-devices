@@ -76,7 +76,11 @@ const PHONE_KEYS = {
   ...{ NumpadMultiply: "star", NumpadDivide: "hash", Enter: "navi", NumpadEnter: "navi", Backspace: "c", ArrowUp: "up", ArrowDown: "down" },
 };
 const FLIP_KEYS = { ...PHONE_KEYS, Enter: "send", NumpadEnter: "send", Escape: "end", Backspace: "clr" };
+/** The phones with keys that are one bar: the number pad, Enter for the key under the screen, and Home and End for the two handsets. */
+const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", "nokia-8310", "nokia-6210", "nokia-6300", "nokia-1110", "nokia-5210", "nokia-3510"];
+const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
 const phones = {
+  ...Object.fromEntries(CANDYBARS.map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   ...Object.fromEntries(["bold-9900", "curve-8300", "curve-8520"].map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
   "nokia-3210": { sound: "phone-key" as const, typed: PHONE_KEYS },
   "nokia-5110": { sound: "phone-key" as const, typed: PHONE_KEYS },

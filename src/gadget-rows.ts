@@ -214,6 +214,15 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["yubikey-5-nano", "YubiKey 5 Nano", "classics", [13, 12, 3.1], {}],
   ["msata-ssd", "mSATA SSD", "classics", [50.95, 2.3, 29.85], {}],
   ["sega-my-card", "Sega My Card", "classics", [54, 2, 85.5], {}],
+  ["nokia-6110", "Nokia 6110", "classics", [47, 28, 130], { power: 1 }],
+  ["nokia-3410", "Nokia 3410", "classics", [49, 22.5, 115], { power: 1 }],
+  ["nokia-1100", "Nokia 1100", "classics", [46, 20, 106], { power: 1 }],
+  ["nokia-8310", "Nokia 8310", "classics", [43, 20, 97], { power: 1 }],
+  ["nokia-6210", "Nokia 6210", "classics", [47, 19, 130], { power: 1 }],
+  ["nokia-6300", "Nokia 6300", "classics", [43.6, 11.7, 106.4], { power: 1 }],
+  ["nokia-1110", "Nokia 1110", "classics", [44, 17, 104], { power: 1 }],
+  ["nokia-5210", "Nokia 5210", "classics", [47.5, 22.5, 105.5], { power: 1 }],
+  ["nokia-3510", "Nokia 3510", "classics", [50, 22.8, 119], { power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
