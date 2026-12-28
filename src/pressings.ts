@@ -90,8 +90,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "atari-lynx": { sound: "pad-button" },
   "atari-jaguar": { sound: "click-key" },
   "atari-2600-four-switch": { sound: "slide-switch" },
-  "sony-tps-l2": { sound: "click-key" },
-  "sony-wm-2": { sound: "click-key" },
+  "sony-tps-l2": { sound: "tape-key" },
+  "sony-wm-2": { sound: "tape-key" },
   "ipod-nano-1st-generation": { sound: "flat-key" },
 };
 

@@ -34,6 +34,18 @@ const LOUD: Readonly<Record<SoundKind, number>> = {
   plug: 0.7,
   disc: 0.5,
   tray: 0.8,
+  "tape-key": 0.9,
+  flip: 0.8,
+  "laptop-lid": 0.8,
+  "card-click": 0.6,
+  "memory-clip": 0.8,
+  "battery-door": 0.7,
+  stylus: 0.5,
+  magnet: 0.6,
+  "usb-plug": 0.7,
+  "office-mouse": 0.65,
+  "ball-roll": 0.35,
+  floppy: 0.85,
 };
 
 /** How loud the loudest sound is, of all a page's sound can be. */
@@ -63,7 +75,7 @@ export interface KindTakes extends Takes {
 const BIG: readonly (readonly [RegExp, BigKey])[] = [
   [/^space/, "space"],
   [/^(enter|return)/, "enter"],
-  [/^(backspace|delete|del|inst-del|rubout)/, "backspace"],
+  [/^(backspace|delete|del|insert-delete|rubout)/, "backspace"],
   [/^(shift|caps|tab|control|ctrl)/, "shift"],
 ];
 
@@ -74,7 +86,9 @@ export const bigKeyOf = (name: string): BigKey | undefined => BIG.find(([names])
 export function takeOf(from: KindTakes, kind: SoundKind, move: Pick<MoveDetail, "kind" | "name">, pick = 0, vary = 0): Take | null {
   const light = move.kind === "release" || move.kind === "open" || move.kind === "out";
   const big = bigKeyOf(move.name);
-  const takes = ((big && from.big?.[big]) ?? from)[light ? "up" : "down"];
+  const way = light ? "up" : "down";
+  const own = big && from.big?.[big]?.[way];
+  const takes = own?.length ? own : from[way];
   if (takes.length === 0) return null;
   return { clip: takes[Math.min(takes.length - 1, Math.floor(pick * takes.length))], loud: LOUD[kind] * (light ? 0.55 : 1) * (1 + 0.1 * vary), rate: 1 + 0.03 * vary };
 }

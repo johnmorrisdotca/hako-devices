@@ -17,7 +17,7 @@ const lift = (slide: Opening["slide"], after?: string): Opening => ({
 });
 export const IBOOK_OPENINGS: Record<string, Record<string, Opening>> = {
   "ibook-1999": {
-    lid: { hinge: { at: ibookHinge, axis }, angle: -115, angleFrom: null, sound: "lid" },
+    lid: { hinge: { at: ibookHinge, axis }, angle: -115, angleFrom: null, sound: "laptop-lid" },
     handle: { hinge: { at: ibookGrip, axis }, angle: -94, angleFrom: null, sound: "lid" },
     tray: { ...lift([136, 0, 0]), sound: "tray" },
     "battery-door": { ...lift([0, -24, 0]), sound: "lid" },

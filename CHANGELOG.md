@@ -8,7 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- Keys and mice sound like what they are: 16 new kinds of sound, among them home computer, mechanical, laptop, phone and calculator keys, and older and quieter mice. Each kind is a small file, fetched when it is first heard. / キーやマウスが、機器に合わせた音で鳴るようになりました。新しい音は16種類で、昔のパソコン、メカニカルキーボード、ノートパソコン、電話、電卓のキーの音や、古いマウス、静かなマウスの音などがあります。音は種類ごとの小さなファイルに分かれていて、初めて鳴らすときに読み込みます。
+- Keys and mice sound like what they are: 28 new kinds of sound, among them home computer, mechanical, laptop, phone and calculator keys, older and quieter mice, battery doors, memory cards, floppy disks, pens and the keys of a cassette player. On nine keyboards the space bar, Enter, Backspace and Shift each sound different. Each kind is a small file, fetched when it is first heard. / キーやマウスが、機器に合わせた音で鳴るようになりました。新しい音は28種類で、昔のパソコン、メカニカルキーボード、ノートパソコン、電話、電卓のキーの音や、古いマウス、静かなマウス、電池ぶた、メモリーカード、フロッピーディスク、ペン、カセットプレーヤーのボタンの音などがあります。9種類のキーボードでは、スペース、Enter、Backspace、Shift の音がそれぞれ違います。音は種類ごとの小さなファイルに分かれていて、初めて鳴らすときに読み込みます。
 - The demo shows which devices make a sound, open, or have keys to press. A family with a device that makes a sound is marked too. "With sound" lists only those that make a sound, and Large view fills the window with the device. / デモの一覧で、音が出る機器、開閉できる機器、キーやボタンを押せる機器に印が付くようになりました。音が出る機器のあるシリーズにも印が付きます。「音あり」を押すと音が出る機器だけが並び、「大きく表示」を押すと機器が画面いっぱいに表示されます。
 
 ### Changed

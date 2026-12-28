@@ -41,7 +41,7 @@ export const WII_U_PLACES: Record<string, Record<string, Place>> = {
       enclosed: true, carried: true, sound: "disc",
     },
     "sd-card": {
-      at: [-8, 11.2, 123.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], under: "flap", sound: "cartridge",
+      at: [-8, 11.2, 123.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], under: "flap", sound: "card-click",
     },
     battery: { at: [85, 7, 101], into: [-1, 0, 0], up: [0, 1, 0], takes: ["wii-u-battery-drawer"], own: true, refit: true, sound: "plug" },
     power: {
@@ -103,11 +103,11 @@ export const WII_U_OPENINGS: Record<string, Record<string, Opening>> = {
   "wii-u": {
     flap: { hinge: { at: [14, 4.2, 133], axis: [1, 0, 0] }, angle: 94, angleFrom: null, sound: "lid" },
     disc: { hinge: { at: [9, 32, 68], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, 101], sound: "disc" },
-    battery: { hinge: { at: [85, 7, 101], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [34, 0, 0], sound: "slide-switch" },
+    battery: { hinge: { at: [85, 7, 101], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [34, 0, 0], sound: "battery-door" },
   },
   "wii-u-gamepad": {
     volume: { hinge: { at: [58, 26, -66], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [12, 0, 0], sound: "slide-switch" },
-    pen: { hinge: { at: [82, 11, -66], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -93], sound: "plug" },
+    pen: { hinge: { at: [82, 11, -66], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -93], sound: "stylus" },
     door: {
       hinge: { at: [0, 15, -21], axis: [1, 0, 0] }, angle: 25, angleFrom: null,
       slide: [0, -22, 73], sound: "lid",

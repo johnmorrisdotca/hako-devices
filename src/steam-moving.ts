@@ -20,7 +20,7 @@ const cell = (side: number): Place => ({
 export const STEAM_PLACES: Record<string, Record<string, Place>> = {
   "steam-controller": {
     usb: port(29.5, -55.5),
-    cover: { at: [0, 16.3, -5], into: [0, 1, 0], up: [0, 0, -1], takes: ["steam-controller-battery-cover"], own: true, refit: true, behind: true, sound: "plug" },
+    cover: { at: [0, 16.3, -5], into: [0, 1, 0], up: [0, 0, -1], takes: ["steam-controller-battery-cover"], own: true, refit: true, behind: true, sound: "battery-door" },
     "cell-1": cell(-1),
     "cell-2": cell(1),
   },
@@ -30,7 +30,7 @@ export const STEAM_PLACES: Record<string, Record<string, Place>> = {
   },
   "valve-steam-deck-lcd": {
     // The labelled face is towards the screen. The last millimetre of the thumb edge shows.
-    "microsd-card": { at: [80, 23.4, 55.65], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 13.85, behind: true, sound: "cartridge" },
+    "microsd-card": { at: [80, 23.4, 55.65], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 13.85, behind: true, sound: "card-click" },
     power: { at: [54, 28, -58.5], into: [0, 0, 1], up: [0, 1, 0], takes: ["steam-deck-ac-adapter"], rest: { at: [125, -145], turn: 0, coil: [0, -162] }, tucked: true, sound: "plug" },
   },
 };

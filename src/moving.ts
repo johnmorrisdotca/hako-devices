@@ -100,7 +100,7 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
   return Object.keys(out).length ? out : undefined;
 }
 /** The kinds of sound a moving part makes, one for each kind of part. */
-export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "desk-key" | "spring-key" | "tactile-key" | "dome-key" | "laptop-key" | "thin-key" | "old-laptop-key" | "metal-board-key" | "thumb-key" | "phone-key" | "metal-pad-key" | "calculator-key" | "old-mouse" | "shell-mouse" | "quiet-mouse" | "trackpad" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray";
+export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "desk-key" | "spring-key" | "tactile-key" | "dome-key" | "laptop-key" | "thin-key" | "old-laptop-key" | "metal-board-key" | "thumb-key" | "phone-key" | "metal-pad-key" | "calculator-key" | "old-mouse" | "shell-mouse" | "quiet-mouse" | "trackpad" | "office-mouse" | "ball-roll" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray" | "tape-key" | "flip" | "laptop-lid" | "card-click" | "memory-clip" | "battery-door" | "stylus" | "magnet" | "usb-plug" | "floppy";
 type Triple = readonly [number, number, number];
 
 /** Where two things meet, in the millimetres of the one that says it (from the middle of its foot): the point, the way in, and which way is up. The way in and the way up are at right angles and one long. */
@@ -176,24 +176,24 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...POWER_MAC_PLACES, ...XBOX_PLACES, ...ORIGINAL_PLACES, ...APPLE_PLACES, ...IBOOK_PLACES, ...QUICKTAKE_PLACES,
   ...POCKET_PLACES, ...VECTREX_PLACES,
   "messagepad-original-model": {
-    stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
-    battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
+    stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "stylus" },
+    battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "battery-door" },
     pack: { at: [-14.5,4,-14.4], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-pack"], under: "battery", own: true, behind: true, sound: "plug" },
     ports: { at: [46.5,5,-8.5], into: [-1,0,0], up: [0,1,0], takes: ["messagepad-port-cover"], own: true, sound: "plug" },
   },
   "palm-iii": {
-    stylus: { at: [34.4,15,-10.8], into: [0,-1,0], up: [0,0,1], takes: ["palm-iii-stylus"], own: true, behind: true, sound: "plug" },
-    battery: { at: [0,16,-14.5], into: [0,0,1], up: [0,1,0], takes: ["palm-iii-battery-door"], own: true, behind: true, sound: "plug" },
+    stylus: { at: [34.4,15,-10.8], into: [0,-1,0], up: [0,0,1], takes: ["palm-iii-stylus"], own: true, behind: true, sound: "stylus" },
+    battery: { at: [0,16,-14.5], into: [0,0,1], up: [0,1,0], takes: ["palm-iii-battery-door"], own: true, behind: true, sound: "battery-door" },
     cover: { at: [0,1,1.5], into: [0,0,-1], up: [0,1,0], takes: ["palm-iii-cover"], own: true, sound: "plug" },
   },
   "pilot-1000": {
-    stylus: { at: [36.5,17.6,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-stylus"], depth: 102.4, own: true, sound: "plug" },
-    battery: { at: [-13,21,-16.5], into: [1,0,0], up: [0,1,0], takes: ["pilot-1000-battery-door"], own: true, behind: true, sound: "plug" },
+    stylus: { at: [36.5,17.6,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-stylus"], depth: 102.4, own: true, sound: "stylus" },
+    battery: { at: [-13,21,-16.5], into: [1,0,0], up: [0,1,0], takes: ["pilot-1000-battery-door"], own: true, behind: true, sound: "battery-door" },
     memory: { at: [0.4,72,-16.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-memory-door"], own: true, behind: true, sound: "plug" },
   },
   "visor-deluxe": {
-    stylus: { at: [33.6,16,-12.9], into: [0,-1,0], up: [0,0,1], takes: ["visor-stylus"], own: true, behind: true, sound: "plug" },
-    battery: { at: [0,5,-17.8], into: [0,0,1], up: [0,1,0], takes: ["visor-battery-door"], own: true, behind: true, sound: "plug" },
+    stylus: { at: [33.6,16,-12.9], into: [0,-1,0], up: [0,0,1], takes: ["visor-stylus"], own: true, behind: true, sound: "stylus" },
+    battery: { at: [0,5,-17.8], into: [0,0,1], up: [0,1,0], takes: ["visor-battery-door"], own: true, behind: true, sound: "battery-door" },
     springboard: { at: [0,76,-17.8], into: [0,-1,0], up: [0,0,1], takes: ["visor-springboard-cover"], own: true, behind: true, sound: "plug" },
     cover: { at: [0,0,2.7], into: [0,0,-1], up: [0,1,0], takes: ["visor-screen-cover"], sound: "plug" },
   },
@@ -273,12 +273,12 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   },
   // cards lie in the slots with their label up
   "usb-c-hub": {
-    "sd-card": { at: [3, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "cartridge" },
-    "microsd-card": { at: [29, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, sound: "cartridge" },
+    "sd-card": { at: [3, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "card-click" },
+    "microsd-card": { at: [29, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
   },
   "usb-card-reader": {
-    "compactflash-card": { at: [-26, 11.6, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], depth: 24, sound: "cartridge" },
-    "sd-card": { at: [23.5, 11.8, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "cartridge" },
+    "compactflash-card": { at: [-26, 11.6, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], depth: 24, sound: "card-click" },
+    "sd-card": { at: [23.5, 11.8, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "card-click" },
   },
   "vinyl-single-7-inch": {
     adapter: { at: [0, 87.3, 0], into: [0, 0, -1], up: [0, 1, 0], takes: ["record-adapter-45-rpm"], sound: "plug" },
@@ -301,7 +301,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     cartridge: { at: [0, 86, -13.4], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-gear-cartridge"], depth: 41.2, behind: true, sound: "cartridge" },
   },
   "game-boy-advance-agb-001": {
-    battery: { at: [0, 2.7, -16.8], into: [0, 0, 1], up: [0, 1, 0], takes: ["game-boy-advance-battery-door"], own: true, behind: true, sound: "plug" },
+    battery: { at: [0, 2.7, -16.8], into: [0, 0, 1], up: [0, 1, 0], takes: ["game-boy-advance-battery-door"], own: true, behind: true, sound: "battery-door" },
     cartridge: { at: [0, 82, -6], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-advance-cartridge"], depth: 28.4, behind: true, sound: "cartridge" },
   },
   "game-boy-dmg-01": {
@@ -345,26 +345,26 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...POCKET_OPENINGS, ...VECTREX_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
-    battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
+    battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "battery-door" },
     card: { hinge: { at: [-94, 54, -17], axis: [0, -1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
   },
   // The travel of the removable panels and the hinge stops on these four handhelds are estimates.
   "messagepad-original-model": {
-    battery: { hinge: { at: [-14.5,0,-17], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-75,0], sound: "slide-switch" },
+    battery: { hinge: { at: [-14.5,0,-17], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-75,0], sound: "battery-door" },
     ports: { hinge: { at: [46.5,5,-8.5], axis: [0,0,1] }, angle: -103, angleFrom: null, sound: "lid" },
   },
   "palm-iii": {
-    battery: { hinge: { at: [0,28,-14.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-26], sound: "slide-switch" },
+    battery: { hinge: { at: [0,28,-14.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-26], sound: "battery-door" },
     cover: { hinge: { at: [0,113,-6], axis: [-1,0,0] }, angle: 197, angleFrom: null, sound: "lid" },
     port: { hinge: { at: [0,4,-14], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,7.7,0], sound: "slide-switch" },
     contrast: { hinge: { at: [-33,56,-11.1], axis: [0,0,1] }, angle: 105, angleFrom: null, sound: "wheel" },
   },
   "pilot-1000": {
-    battery: { hinge: { at: [-13,21,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [-54,0,0], sound: "slide-switch" },
+    battery: { hinge: { at: [-13,21,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [-54,0,0], sound: "battery-door" },
     memory: { hinge: { at: [0.4,72,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
   },
   "visor-deluxe": {
-    battery: { hinge: { at: [0,19,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-25], sound: "slide-switch" },
+    battery: { hinge: { at: [0,19,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-25], sound: "battery-door" },
     springboard: { hinge: { at: [0,76,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
   },
   // the round lid turns up about its back edge; how far is judged from a photograph of an open one (about 55 degrees), since nobody states it

@@ -53,7 +53,7 @@ export const POWER_MAC_PLACES: Record<string, Record<string, Place>> = {
   [G4_GRAPHITE]: {
     disc: disc(DRIVE, "tray", true),
     // The disk is fully inside the drive. Its shutter goes in first.
-    zip: { at: [0, ZIP, FRONT - 108], into: [0, 0, -1], up: [0, 1, 0], takes: ["zip-disk"], enclosed: true, sound: "cartridge" },
+    zip: { at: [0, ZIP, FRONT - 108], into: [0, 0, -1], up: [0, 1, 0], takes: ["zip-disk"], enclosed: true, sound: "floppy" },
   },
 };
 export const POWER_MAC_PLUGS: Record<string, Plug> = {

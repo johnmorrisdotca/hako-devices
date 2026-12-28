@@ -66,10 +66,10 @@ test("a key coming up, a lid opening and a thing taken out have takes of their o
 });
 
 test("a keyboard's big keys have sounds of their own where they were made, and a letter's where not", () => {
-  for (const [name, big] of [["space", "space"], ["return", "enter"], ["enter-2", "enter"], ["backspace", "backspace"], ["delete", "backspace"], ["shift-right", "shift"], ["caps-lock", "shift"], ["tab", "shift"], ["a", undefined], ["f1", undefined]] as const) assert.equal(bigKeyOf(name), big, name);
+  for (const [name, big] of [["space", "space"], ["return", "enter"], ["enter-2", "enter"], ["backspace", "backspace"], ["delete", "backspace"], ["insert-delete", "backspace"], ["shift-right", "shift"], ["caps-lock", "shift"], ["tab", "shift"], ["a", undefined], ["f1", undefined]] as const) assert.equal(bigKeyOf(name), big, name);
   const takes: KindTakes = { down: ["letter"], up: ["letter up"], big: { space: { down: ["bar"], up: [] } } };
   assert.equal(takeOf(takes, "desk-key", { kind: "press", name: "space" })?.clip, "bar");
-  assert.equal(takeOf(takes, "desk-key", { kind: "release", name: "space" }), null);
+  assert.equal(takeOf(takes, "desk-key", { kind: "release", name: "space" })?.clip, "letter up");
   assert.equal(takeOf(takes, "desk-key", { kind: "press", name: "return" })?.clip, "letter");
 });
 
