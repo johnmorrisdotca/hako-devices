@@ -5,6 +5,7 @@ import { FOV_DEG, frameFor } from "../framing.ts";
 import { type Box, extent, type Vec3 } from "../build/kit.ts";
 import type { Laid } from "../build/wire.ts";
 import { type DrawingStyle, inStyle, STYLES } from "../styles.ts";
+import { type Item, sorted } from "./order.ts";
 import { packed, tight } from "./packed.ts";
 
 export const W = 320;
@@ -67,15 +68,19 @@ const attrs = ({ fill = "none", stroke, sw, opacity, dash }: ShapeStyle) =>
 
 const xmlText = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-interface Item {
-  layer: number;
-  depth: number;
-  svg: string;
-}
-
-/** What is painted first comes first: the lower layer, and the farther of one layer. */
-const sorted = (items: readonly Item[]): string[] => [...items].sort((a, c) => a.layer - c.layer || c.depth - a.depth).map((item) => item.svg);
-
+/**
+ * One line drawing of a mesh, seen from the camera its 3D view starts from. Add shapes to it, then `svg()` writes the text.
+ *
+ * @param model The mesh that sets the camera and the shadow.
+ * @param style The settings of the drawing style.
+ * @example
+ * ```ts
+ * import { buildDevice, Drawing } from "@johnmorrisdotca/hako-devices/build";
+ * const drawing = new Drawing(buildDevice("pi4").model);
+ * drawing.box(-10, 10, 0, 5, -10, 10);
+ * console.log(drawing.svg().startsWith("<svg")); // true
+ * ```
+ */
 export class Drawing {
   readonly camera: THREE.PerspectiveCamera;
   readonly eye: THREE.Vector3;

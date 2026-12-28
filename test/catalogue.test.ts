@@ -76,6 +76,8 @@ test("a group's picture takes up to four, the first in front; a sample shows the
   for (const place of rest) assert.ok(front.order > place.order);
   assert.deepEqual(groupSample([1, 2, 3, 4, 5, 6, 7]), [1, 3, 5, 7]);
   assert.deepEqual(groupSample([1, 1, 2]), [1, 2]);
+  assert.deepEqual(groupSample([1, 2, 3], 1), [1]);
+  assert.deepEqual(groupSample([1, 2, 3], 0), []);
 });
 
 test("every colour of a machine is a device of its own", () => {

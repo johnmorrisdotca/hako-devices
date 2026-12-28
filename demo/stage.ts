@@ -72,7 +72,7 @@ export function createStage(startStyle: () => string) {
   labelPanel();
   panel.generate = ({ kind }) => {
     const one = asKind(kind);
-    return embedCode(optionsNow(one === "svg" || one === "data"), one);
+    return embedCode(optionsNow(one === "svg" || one === "data" || one === "module"), one);
   };
   function drawEmbed() {
     const query = deviceToParams(optionsNow(false)).toString();

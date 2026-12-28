@@ -7,7 +7,7 @@ description: Angular で要素を使い、ビルドして開けるページを�
 
 タグを使うコンポーネントに `CUSTOM_ELEMENTS_SCHEMA` を追加します。`ngOnInit` はサーバーサイドレンダリング（SSR）でも実行されるので、インポートはブラウザーのときだけ行います。下のファイルは `examples/angular/` にあるものと同じ内容です。
 
-```ts
+```ts no-check
 import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, OnInit } from "@angular/core";
 
 @Component({
@@ -25,7 +25,7 @@ export class DeviceViewComponent implements OnInit {
 }
 ```
 
-```ts
+```ts no-check
 import "@angular/compiler";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { provideZonelessChangeDetection } from "@angular/core";

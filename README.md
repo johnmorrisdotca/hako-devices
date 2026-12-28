@@ -175,9 +175,9 @@ import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
 
 ## No logos, and a word on trademarks / ロゴなし・商標について
 
-**No mesh or drawing carries a logo, a mark or brand printing.** There is a neutral `print` option, so you can paint your own words on a device at your own risk:
+**No mesh or drawing carries a logo, a mark or brand printing.** Letters on keys and buttons only say which button it is. There is a neutral `print` option, so you can paint your own words on a device at your own risk:
 
-**メッシュにも線画にも、ロゴ、マーク、ブランド表記は入っていません。** 特定のブランドに結びつかない `print` オプションで、自己責任で機器に好きな文字を入れられます。
+**メッシュにも線画にも、ロゴ、マーク、ブランド表記は入っていません。** キーやボタンの文字は、それぞれを見分けるためだけのものです。特定のブランドに結びつかない `print` オプションで、自己責任で機器に好きな文字を入れられます。
 
 ```html
 <hako-device key="mac-studio" print="Studio One"></hako-device>

@@ -37,7 +37,7 @@ Svelte passes the `device` attribute straight through. `onMount` never runs on t
 </html>
 ```
 
-```ts
+```ts no-check
 import { mount } from "svelte";
 import DeviceView from "./DeviceView.svelte";
 

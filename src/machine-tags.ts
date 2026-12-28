@@ -8,7 +8,15 @@ type TagWords = Readonly<Record<HakoLanguage, string>> & {
   readonly search: Readonly<Record<HakoLanguage, readonly string[]>>;
 };
 
-/** The names, readings and search words for the machine-kind tags. */
+/**
+ * The names, readings and search words for the machine-kind tags.
+ *
+ * @example
+ * ```ts
+ * import { TAGS } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(TAGS.find((tag) => tag.id === "laptop")?.en); // Laptop
+ * ```
+ */
 export const TAGS = [
   { id: "computer", en: "Computer", ja: "コンピューター", fr: "Ordinateur", reading: "こんぴゅーたー",
     search: { en: ["computers"], ja: ["コンピュータ", "パソコン"], fr: ["ordinateurs"] } },
@@ -106,10 +114,28 @@ export const TAGS = [
     search: { en: ["other devices", "unclassified device"], ja: ["分類なし"], fr: ["autres appareils", "appareil non classé"] } },
 ] as const satisfies readonly TagWords[];
 
-/** A stable ID used on catalogue entries, in filters and in the machine list. */
+/**
+ * A stable ID used on catalogue entries, in filters and in the machine list.
+ *
+ * @example
+ * ```ts
+ * import type { MachineTagId } from "@johnmorrisdotca/hako-devices/tags";
+ * const id: MachineTagId = "mini-pc";
+ * console.log(id); // mini-pc
+ * ```
+ */
 export type MachineTagId = (typeof TAGS)[number]["id"];
 
-/** A machine-kind definition and its search words in each catalogue language. */
+/**
+ * A machine-kind definition and its search words in each catalogue language.
+ *
+ * @example
+ * ```ts
+ * import { TAGS, type MachineTag } from "@johnmorrisdotca/hako-devices/tags";
+ * const tag: MachineTag = TAGS[1];
+ * console.log(tag.id, tag.parent); // desktop computer
+ * ```
+ */
 export type MachineTag = Omit<TagWords, "id" | "parent"> & {
   readonly id: MachineTagId;
   readonly parent?: MachineTagId;

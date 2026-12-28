@@ -59,10 +59,28 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
 ${drawnLines}
 };
 
+/**
+ * The real machines that a built mesh draws.
+ *
+ * @example
+ * \`\`\`ts
+ * import { COVERED } from "@johnmorrisdotca/hako-devices";
+ * console.log(COVERED.every((machine) => machine.status === "built")); // true
+ * \`\`\`
+ */
 export const COVERED: readonly CoveredDevice[] = [
 ${coveredLines}
 ];
 
+/**
+ * The machines still to be drawn. Each has a name and a family, and no shape.
+ *
+ * @example
+ * \`\`\`ts
+ * import { PLANNED } from "@johnmorrisdotca/hako-devices";
+ * console.log(PLANNED.every((machine) => machine.status === "planned")); // true
+ * \`\`\`
+ */
 export const PLANNED: readonly PlannedDevice[] = [
 ${plannedLines}
 ];

@@ -37,7 +37,7 @@ Svelte は `device` 属性をそのまま要素に渡します。`onMount` は�
 </html>
 ```
 
-```ts
+```ts no-check
 import { mount } from "svelte";
 import DeviceView from "./DeviceView.svelte";
 

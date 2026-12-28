@@ -5,7 +5,7 @@ order: 3
 description: Bundle the element with Vite or with webpack, with no CDN.
 ---
 
-Install the package and three.js (`npm install @johnmorrisdotca/hako-devices three`). Import the element once. A page that only shows the line drawing never loads three.js. Each file below is in `examples/`, word for word.
+Install the package and three.js (`npm install @johnmorrisdotca/hako-devices three`). Import the element once. A page that only shows the line drawing never loads three.js. Each file below is in `examples/`, word for word. A bundler does not copy the drawings and models: [copy them yourself and say where they are](troubleshooting.md).
 
 ## Vite
 
@@ -24,7 +24,7 @@ Install the package and three.js (`npm install @johnmorrisdotca/hako-devices thr
 </html>
 ```
 
-```ts
+```ts no-run
 import "@johnmorrisdotca/hako-devices/element";
 import { deviceByKey } from "@johnmorrisdotca/hako-devices";
 
@@ -36,7 +36,7 @@ if (device) device.setAttribute("print", deviceByKey("pi4")?.name ?? "");
 
 The same import works in webpack 5. The config below is the whole of it.
 
-```js
+```js no-run
 import "@johnmorrisdotca/hako-devices/element";
 
 const device = document.createElement("hako-device");

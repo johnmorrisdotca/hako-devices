@@ -4,6 +4,16 @@ import type { Description } from "./fit.ts";
 import type { Painter } from "./element/scene.ts";
 import type { StyleName } from "./styles.ts";
 
+/**
+ * The props of `HakoDevice`. They are the element's attributes in camel case, with `device` for `key` and `drawingStyle` for `style`.
+ *
+ * @example
+ * ```ts
+ * import type { HakoDeviceProps } from "@johnmorrisdotca/hako-devices/react";
+ * const props: HakoDeviceProps = { device: "pi4", drawingStyle: "thick" };
+ * console.log(props.device); // pi4
+ * ```
+ */
 export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
   /** A device by its catalogue key. */
   device?: string;
@@ -41,6 +51,19 @@ export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "styl
 
 type ElementWithScreen = HTMLElement & { screen: Painter | null };
 
+/**
+ * `<hako-device>` as a React component. It loads the element in the browser, after the first render.
+ *
+ * @param options The `HakoDeviceProps`. Other HTML attributes are passed to the element.
+ * @returns The `<hako-device>` React element, never `null` or `undefined`.
+ * @example
+ * ```ts
+ * import { createElement } from "react";
+ * import { renderToStaticMarkup } from "react-dom/server";
+ * import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
+ * console.log(renderToStaticMarkup(createElement(HakoDevice, { device: "pi4" }))); // <hako-device device="pi4"></hako-device>
+ * ```
+ */
 export function HakoDevice({ device, build, drawingStyle, mode, assets, spin, way, label, print, scale, unit, ruler, fireflies, noGround, flipped, sound, screen, ref, ...rest }: HakoDeviceProps) {
   const own = useRef<ElementWithScreen | null>(null);
   useEffect(() => {
