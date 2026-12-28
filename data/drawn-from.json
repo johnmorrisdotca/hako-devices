@@ -292,6 +292,7 @@
   "record-adapter-45-rpm": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:CapitolRecord45Small.jpg"]},
   "rimm-rdram": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:RAMBUS-Memory.jpg","https://commons.wikimedia.org/wiki/File:Opened_Toshiba-RDRAM-64MB.jpg"]},
   "rpi-pico": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_top_and_bottom_composite.jpg"]},
+  "samsung-e250": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Samsung_SGH-E250_(Silver)_-_Front_(Open).jpg","https://commons.wikimedia.org/wiki/File:Samsung_SGH-E250_(Silver)_-_Front_(Closed).jpg","https://commons.wikimedia.org/wiki/File:Samsung_SGH-E250_(Silver)_-_Back_(Closed).jpg"]},
   "samsung-galaxy-note-4": {"method":"traced","traced":["back"],"photos":["https://commons.wikimedia.org/wiki/File:Backside_of_Samsung_Galaxy_Note_4_black.jpg","https://commons.wikimedia.org/wiki/File:Galaxy_Note_4_on_White_Table_1.jpg"]},
   "samsung-galaxy-note-ii": {"method":"traced","traced":["back"],"photos":["https://commons.wikimedia.org/wiki/File:Galaxynotell.jpg","https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Note_II_-_Front.jpg"]},
   "samsung-galaxy-note7": {"method":"traced","traced":["front","back"],"photos":["https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Note_7_rear.jpg","https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Note_7_face_20161010.jpg"]},

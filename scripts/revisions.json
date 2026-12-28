@@ -619,6 +619,7 @@
   "rpi-zero": [{"revision":1,"version":"0.1.0","hash":"e5ac5dde0b5baec3"}],
   "rpi-zero-2-wh": [{"revision":1,"version":"0.1.0","hash":"2effc4b2f1a53576"}],
   "rpi-zero-wh": [{"revision":1,"version":"0.1.0","hash":"e9159b4b98010cbf"}],
+  "samsung-e250": [{"revision":1,"version":"next","hash":"ad05e7c046bf1407"}],
   "samsung-galaxy-note-4": [{"revision":1,"version":"next","hash":"5edf22cc3a7975c0"}],
   "samsung-galaxy-note-ii": [{"revision":1,"version":"next","hash":"c0110a6312b2fe17"}],
   "samsung-galaxy-note7": [{"revision":1,"version":"next","hash":"e8225fc7d8a1c5bd"}],

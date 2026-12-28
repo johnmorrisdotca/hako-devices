@@ -25,6 +25,7 @@ All notable changes to this project are written here. The format follows
 - Drew the Sony Ericsson W580i, the first sliding phone here: the screen goes up off the number keys. / スライド式携帯の第一弾、Sony Ericsson W580i を描きました。画面側が上に動き、数字キーが現れます。
 - Drew the Sony Ericsson W595, a sliding phone, with its camera behind. / スライド式の Sony Ericsson W595 を描きました。背面のカメラも描いています。
 - Drew the Sony Ericsson Z710i, a folding phone with a camera and a screen outside. / 折りたたみ携帯の Sony Ericsson Z710i を描きました。外側にカメラと画面があります。
+- Drew the Samsung SGH-E250, a sliding phone. / スライド式携帯の Samsung SGH-E250 を描きました。
 - Drew the ThinkPad X220 and X230, each with its own keyboard, the red pointing stick and the buttons under the space bar, hinges and sockets, and a battery pack that slides out of the back. / ThinkPad X220 と X230 を描きました。それぞれのキーボード、赤いポインティングスティックとスペースキーの下のボタン、ヒンジ、端子を描いています。背面のバッテリーは取り外せます。
 
 ### Changed
