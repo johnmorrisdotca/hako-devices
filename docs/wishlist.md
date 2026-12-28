@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2782 machines. 964 distinct shapes still to build. 1571 entries are already built: the 704 devices in this package, plus the real models those meshes cover. 1777 entries have a sourced size; the other 1005 are `null` on purpose.**
+**2782 machines. 961 distinct shapes still to build. 1574 entries are already built: the 707 devices in this package, plus the real models those meshes cover. 1778 entries have a sourced size; the other 1004 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,13 +10,13 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **228** | **166** | **106** |
+| **1** | **Retro phones and PDAs** | **228** | **165** | **106** |
 |  | Nokia | 57 | 47 | 43 |
 |  | Palm | 48 | 30 | 16 |
 |  | BlackBerry | 32 | 17 | 11 |
 |  | Motorola | 15 | 10 | 6 |
 |  | Handspring | 13 | 6 | 3 |
-|  | Sony Ericsson | 13 | 12 | 13 |
+|  | Sony Ericsson | 13 | 11 | 13 |
 |  | Siemens | 11 | 11 | 4 |
 |  | Danger | 9 | 8 | 2 |
 |  | Apple | 8 | 3 | 4 |
@@ -173,13 +173,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Fire TV | 12 | 12 | 0 |
 |  | Chromecast | 7 | 6 | 1 |
 |  | Shield TV | 5 | 5 | 0 |
-| **9** | **Android phones and tablets** | **190** | **129** | **153** |
+| **9** | **Android phones and tablets** | **190** | **127** | **154** |
 |  | Pixel | 39 | 12 | 28 |
 |  | Galaxy Tab S | 33 | 33 | 33 |
 |  | Galaxy S | 25 | 2 | 23 |
 |  | Galaxy Tab A | 21 | 21 | 19 |
 |  | Galaxy Tab | 19 | 19 | 17 |
-|  | Nexus | 12 | 7 | 6 |
+|  | Nexus | 12 | 6 | 7 |
 |  | Galaxy Tab Active | 7 | 7 | 5 |
 |  | Galaxy Z | 6 | 6 | 0 |
 |  | Galaxy Note | 5 | 2 | 3 |
@@ -188,7 +188,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | G series | 4 | 4 | 4 |
 |  | C series | 3 | 3 | 3 |
 |  | razr | 2 | 2 | 2 |
-|  | XR series | 2 | 1 | 2 |
+|  | XR series | 2 | 0 | 2 |
 |  | edge | 1 | 0 | 1 |
 |  | 5 series | 1 | 1 | 1 |
 |  | X series | 1 | 0 | 1 |
@@ -300,7 +300,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2782** | **964** | **1777** |
+|  | **Total** | **2782** | **961** | **1778** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -352,7 +352,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (228 machines, 166 shapes to build)
+### Phase 1: Retro phones and PDAs (228 machines, 165 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -674,9 +674,9 @@ Sony Ericsson T68i (2002), Sony Ericsson T610 (2003).
 
 Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
-**Sony Ericsson Xperia** (3 machines, 3 shapes)
+**Sony Ericsson Xperia** (3 machines, 2 shapes)
 
-Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
+Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
 ### Phase 2: Game consoles (446 machines, 167 shapes to build)
 
@@ -1552,11 +1552,11 @@ Shield TV (2015), Shield TV Pro (2015), Shield TV (2017), Shield TV (2019), Shie
 
 Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010), Roku XD (2050) (2010), Roku XDS (2100) (2010), Roku 2 HD (3000) (2011), Roku 2 XD (3050) (2011), Roku 2 XS (3100) (2011), Roku LT (2400) (2011), Roku HD (2500) (2012), Roku LT (2450) (2012), Roku Streaming Stick, MHL (3400, 3420) (2012), Roku 1, SE (2710) (2013), Roku 2 (2720) (2013), Roku 3 (4200) (2013), Roku LT (2700) (2013), Roku Streaming Stick, HDMI (3500) (2014), Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016), Roku Express+ (3710) (2016), Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016), Roku Ultra (4640) (2016), Roku Express (3900) (2017), Roku Express+ (3910) (2017), Roku Streaming Stick (3800) (2017), Roku Streaming Stick+ (3810) (2017), Roku Ultra (4660) (2017), Roku Premiere (3920) (2018), Roku Premiere+ (3921) (2018), Roku Ultra (4661) (2018), Roku Express+ (3931) (2019), Roku Express, SE, LE (3930) (2019), Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020), Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021), Roku Express 4K+ (3941) (2021), Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021), Roku Streaming Stick 4K+ (3821) (2021), Roku Ultra LT (4801) (2021), Roku Express (3960) (2022), Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025), Roku Streaming Stick Plus (3830) (2025).
 
-### Phase 9: Android phones and tablets (190 machines, 129 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 127 shapes to build)
 
-**Google Nexus** (12 machines, 7 shapes)
+**Google Nexus** (12 machines, 6 shapes)
 
-Nexus One (2010) *built*, Nexus S (2010) *built*, Galaxy Nexus (2011), Nexus 10 (2012), Nexus 4 (2012) *built*, Nexus 7 (2012), Nexus 5 (2013) *built*, Nexus 7 (2013), Nexus 6 (2014), Nexus 9 (2014), Nexus 5X (2015), Nexus 6P (2015) *built*.
+Nexus One (2010) *built*, Nexus S (2010) *built*, Galaxy Nexus (2011) *built*, Nexus 10 (2012), Nexus 4 (2012) *built*, Nexus 7 (2012), Nexus 5 (2013) *built*, Nexus 7 (2013), Nexus 6 (2014), Nexus 9 (2014), Nexus 5X (2015), Nexus 6P (2015) *built*.
 
 **Google Pixel** (39 machines, 12 shapes)
 
@@ -1590,9 +1590,9 @@ Nokia G10, Nokia G20, Nokia G22, Nokia G50.
 
 Nokia X30 5G *built*.
 
-**Nokia XR series** (2 machines, 1 shapes)
+**Nokia XR series** (2 machines, 0 shapes)
 
-Nokia XR20, Nokia XR21 *built*.
+Nokia XR20 *built*, Nokia XR21 *built*.
 
 **Samsung Galaxy Note** (5 machines, 2 shapes)
 

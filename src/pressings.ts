@@ -86,7 +86,7 @@ const phones = {
   "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
 };
 /** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
-const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
+const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-|^(nokia-xr20|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...slabKeys,
   ...phones,

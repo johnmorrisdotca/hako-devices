@@ -164,4 +164,7 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["samsung-galaxy-note-ii", "Galaxy Note II, 2012", [80.5, 151.1, 9.4], { "micro-usb": 1, audio: 1 }],
   ["samsung-galaxy-note-4", "Galaxy Note 4, 2014", [78.6, 153.5, 8.5], { "micro-usb": 1, audio: 1 }],
   ["samsung-galaxy-note7", "Galaxy Note7, 2016", [73.5, 153.5, 7.9], { "usb-c": 1, audio: 1 }],
+  ["google-galaxy-nexus", "Galaxy Nexus, 2011", [67.94, 135.5, 8.94], { "micro-usb": 1, audio: 1 }],
+  ["sony-ericsson-xperia-x10", "Xperia X10, 2010", [63, 119, 13], { "micro-usb": 1, audio: 1 }],
+  ["nokia-xr20", "Nokia XR20, 2021", [81.5, 171.64, 10.64], { "usb-c": 1, audio: 1 }],
 ];

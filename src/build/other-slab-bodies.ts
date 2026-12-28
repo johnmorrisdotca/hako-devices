@@ -1,0 +1,12 @@
+// Slab phones of other makers. Sizes are from each model's Wikipedia infobox. Places are read off photographs of Wikimedia Commons (data/drawn-from.json); the rise of a camera and
+// the places of sockets are estimates. No marks.
+import type { SlabBody } from "./slab-body.ts";
+
+export const OTHER_SLAB_BODIES: readonly SlabBody[] = [
+  // 135.5 x 67.94 x 8.94 mm. A dimpled dark back with a silver-ringed pill holding the camera and the flash, a speaker slot low down.
+  { key: "google-galaxy-nexus", shell: "shell-graphite", r: 12, edge: 3.6, screen: [57.9, 102.94, 16, 0.6], front: { camera: [48, 7, 1.6], receiver: [12, 1.5, 7] }, back: { plateau: [27.53, 10.95, 13.39, 24.2, 6.82, 1.1, "shell-silver", [29.04, 12.48, 10.36, 21.14]], rise: 1.6, lenses: [[34.1, 18.34, 4.29]], flash: [[34.1, 28.02, 2.27]], slots: [[30.56, 124.8, 7.32, 1.02, 0.51, "alu-dark"], [30.56, 127.35, 7.32, 1.02, 0.51, "alu-dark"]], panels: [[2, 131.5, "leather-black", 2, 10]] }, left: [["button", 32.52, 18.97]], right: [["button", 40.65, 9.49]], top: [], bottom: [["jack", 16.98], ["micro-usb", 33.97]] },
+  // 119 x 63 x 13 mm. Luster white: a plain back with a lens and flash high in the middle; a chrome bar of three keys under the picture.
+  { key: "sony-ericsson-xperia-x10", shell: "shell-silver", r: 9, edge: 5, face: "plastic-white", screen: [52.1, 89.6, 10, 0.6], front: { camera: [45.19, 5.13, 1.86], receiver: [10.63, 1.62, 2.43], key: [111.98, 46.52, 3.24, 1.33] }, back: { rise: 0.8, lenses: [[30.2, 22.79, 4.22]], flash: [[29.88, 33.23, 2.27]], panels: [[1, 117, "glass-white", 1, 8]] }, left: [], right: [["button", 26.18, 20.23], ["button", 85.68, 9.52, "camera"]], top: [["jack", 18.9], ["micro-usb", 42.84]], bottom: [] },
+  // 171.64 x 81.5 x 10.64 mm. A thick granite-grey rugged back with a squircle camera block holding two lenses over two flashes; a key for the assistant on the left edge.
+  { key: "nokia-xr20", shell: "shell-granite", r: 13, edge: 3, screen: [76.8, 162.5, 4.4, 8], front: { camera: [40.75, 11.78, 1.35], receiver: [30.31, 1.68, 2.69] }, back: { plateau: [25.26, 21.2, 31.32, 30.63, 9.43, 1.4, "black-glass"], rise: 1.7, lenses: [[35.02, 30.29, 3.03], [47.15, 30.29, 3.03]], flash: [[35.02, 42.41, 2.69], [47.15, 42.41, 2.69]] }, left: [["button", 70.37, 17.16, "assistant"]], right: [["button", 53.21, 24.03], ["button", 84.1, 15.1]], top: [["jack", 24.45]], bottom: [["usb-c", 40.75]] },
+];
