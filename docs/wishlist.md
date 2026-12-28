@@ -14,9 +14,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Nokia | 59 | 32 | 48 |
 |  | Palm | 48 | 29 | 16 |
 |  | BlackBerry | 32 | 13 | 14 |
-|  | Motorola | 17 | 9 | 8 |
+|  | Motorola | 16 | 9 | 7 |
+|  | Sony Ericsson | 14 | 9 | 14 |
 |  | Handspring | 13 | 6 | 3 |
-|  | Sony Ericsson | 13 | 9 | 13 |
 |  | Siemens | 11 | 7 | 6 |
 |  | Danger | 9 | 8 | 2 |
 |  | Apple | 8 | 3 | 4 |
@@ -474,9 +474,9 @@ Motorola Droid (2009).
 
 DynaTAC 8000X (1983) *built*.
 
-**Motorola Flip** (2 machines, 0 shapes)
+**Motorola Flip** (1 machines, 0 shapes)
 
-Motorola V500 (2003) *built*, Motorola KRZR K1 (2006) *built*.
+Motorola KRZR K1 (2006) *built*.
 
 **Motorola MicroTAC** (1 machines, 1 shapes)
 
@@ -665,6 +665,10 @@ Siemens SL45 (2001) *built*, Siemens SL55 (2003).
 **Siemens SX** (1 machines, 1 shapes)
 
 Siemens SX1 (2003).
+
+**Sony Ericsson Flip** (1 machines, 0 shapes)
+
+Sony Ericsson Z530i (2006) *built*.
 
 **Sony Ericsson K series** (3 machines, 3 shapes)
 

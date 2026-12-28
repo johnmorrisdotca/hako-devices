@@ -12,47 +12,6 @@ const waves = ([890, 950, 1007, 1062] as const).flatMap((y) => {
 });
 
 export const MOTOROLA_FOLDS: Readonly<Record<string, Folding>> = {
-  // 2003. 89 x 49 x 24.8 mm. A silver shell with a stub of an aerial, a small blue screen and a camera outside, a round pad with a blue key in it.
-  "motorola-v500": {
-    wide: [49, 46.5],
-    hinge: [["console-silver", -24.5, -15.5], ["console-silver", -15.2, 15.2], ["console-silver", 15.5, 24.5]],
-    base: {
-      from: [345, 662, 1312, 400],
-      half: [[345, 664], [470, 668], [510, 690], [532, 720], [544, 780], [546, 900], [541, 1050], [527, 1150], [500, 1232], [460, 1282], [400, 1306], [345, 1312]],
-      shell: "console-silver",
-      ink: "console-blue",
-      antenna: [489, 46, 130, "matt-black"],
-      plates: [["brushed-silver", [[345, 700], [470, 706], [510, 730], [524, 800], [522, 1050], [505, 1170], [470, 1230], [420, 1262], [345, 1270]], 0.25]],
-      holes: [[339, 1198, 351, 1210, 6]],
-      keys: {
-        "soft-left": { at: [262, 745, 80, 52], r: 0.4, sign: "dot", ink: "console-blue", high: 0.6 },
-        menu: { at: [355, 736, 62, 46], r: 0.4, sign: "menu", ink: "case-ink", high: 0.6 },
-        "soft-right": { at: [450, 745, 80, 52], r: 0.4, sign: "dot", ink: "console-blue", high: 0.6 },
-        end: { at: [235, 822, 56, 74], r: 0.25, sign: "end", ink: "button-red", high: 0.7 },
-        send: { at: [468, 825, 56, 74], r: 0.25, sign: "send", ink: "console-green", high: 0.7 },
-      },
-      nav: { kind: "pad", at: [352, 826, 140, 136], r: 0.5, mid: "button-blue", ink: "case-ink" },
-      numbers: { x: [235, 342, 450], y: [935, 993, 1048, 1116], drop: [-22, -12, -6, -10], w: 80, h: 50, r: 0.2, print: 2.3, high: 0.7 },
-      sides: [["left", "volume-up", 800, 70], ["left", "volume-down", 880, 70], ["right", "camera", 830, 70]],
-      back: { seam: 0.7 },
-    },
-    part: {
-      from: [361, -5, 598, 378],
-      half: [[361, -5], [430, 0], [500, 40], [534, 90], [548, 150], [550, 450], [540, 540], [500, 578], [470, 586], [468, 598], [361, 598]],
-      shell: "console-silver",
-      plates: [["screen-glass", [[361, 120], [455, 122], [512, 140], [524, 200], [520, 478], [500, 522], [361, 532]], 0.25]],
-      marks: [["sheen-gold", [247, 75, 273, 101, 13]], ["sheen-gold", [449, 75, 475, 101, 13]], ["sheen-gold", [215, 532, 241, 558, 13]], ["sheen-gold", [472, 536, 498, 562, 13]], ["brushed-silver", [329, 23, 393, 87, 32]]],
-      holes: [[283, 15, 297, 90, 7], [425, 15, 439, 90, 7]],
-      lcd: [245, 192, 480, 495, 4],
-      screen: "lit",
-      keys: {},
-    },
-    outer: {
-      from: [386, 345, 1210, 515],
-      plates: [["brushed-silver", 234, 350, 532, 1118, 140], ["screen-glass", 240, 530, 526, 686, 12], ["case-silver", 302, 940, 392, 1030, 45], ["case-silver", 268, 388, 344, 448, 30]],
-      camera: [388, 438, 46],
-    },
-  },
   // 2005. 87 x 49 x 20 mm. A round black pebble with a silver hinge cap, keys in a flat black face with silver waves between the rows.
   "pebl-u6": {
     wide: [49, 47.5],
@@ -77,6 +36,7 @@ export const MOTOROLA_FOLDS: Readonly<Record<string, Folding>> = {
       nav: { kind: "pad", at: [337, 828, 124, 126], r: 0.5, mat: "case-black", ink: "calc-print-white" },
       numbers: { x: [228, 335, 432], y: [921, 979, 1037, 1095], mat: "case-black", ink: "calc-print-white", w: 84, h: 42, r: 0.3, print: 2.3, high: 0.4 },
       sides: [["left", "volume-up", 800, 60], ["left", "volume-down", 870, 60], ["right", "camera", 830, 70]],
+      back: { plates: [["plastic-black", 0.36, 0.09, 0.66, 0.135, 2], ["sheen-gold", 0.41, 0.31, 0.62, 0.42, 5], ["matte-black", 0.28, 0.84, 0.56, 0.87, 1.2]] },
     },
     part: {
       from: [355, 12, 606, 372],
@@ -104,6 +64,7 @@ export const MOTOROLA_FOLDS: Readonly<Record<string, Folding>> = {
       from: [394, 632, 1278, 312],
       half: [[394, 634], [500, 636], [535, 645], [543, 690], [540, 900], [546, 1080], [548, 1190], [532, 1248], [480, 1270], [394, 1278]],
       shell: "shell-silver",
+      rear: "case-black",
       ink: "calc-print-white",
       round: [2, 3.5],
       plates: [
@@ -123,7 +84,7 @@ export const MOTOROLA_FOLDS: Readonly<Record<string, Folding>> = {
       nav: { kind: "pad", at: [391, 748, 138, 138], r: 0.5, mat: "shell-silver", mid: "case-silver", ink: "calc-print-white" },
       numbers: { x: [306, 405, 488], y: [859, 908, 958, 1008], mat: "black-glass", ink: "calc-print-white", w: 76, h: 38, r: 0.15, print: 2.3, high: 0.4 },
       sides: [["left", "volume-up", 730, 60], ["left", "volume-down", 800, 60], ["right", "camera", 760, 70]],
-      back: { seam: 0.74 },
+      back: { seam: 0.72, plates: [["brushed-silver", 0.27, 0.07, 0.63, 0.115, 1], ["case-silver", 0.35, 0.33, 0.62, 0.43, 6], ["matte-black", 0.26, 0.885, 0.64, 0.91, 0.8]] },
     },
     part: {
       from: [377, 40, 548, 310],
