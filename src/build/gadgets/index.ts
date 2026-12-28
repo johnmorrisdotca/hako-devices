@@ -72,6 +72,8 @@ import { GOPROS } from "./gopro.ts";
 import { housing } from "./gopro-housing.ts";
 import { GOPROS_4 } from "./gopro4.ts";
 import { GOPROS_5 } from "./gopro5.ts";
+import { GOPROS_EARLY } from "./gopro-early.ts";
+import { GOPRO_MAX } from "./gopro-max.ts";
 import { OSMOS } from "./osmo-action.ts";
 import { INSTA360S } from "./insta360.ts";
 import { INSTA360_ONES } from "./insta360-one.ts";
@@ -102,6 +104,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...GOPROS,
   ...GOPROS_5,
   ...GOPROS_4,
+  ...GOPROS_EARLY,
+  ...GOPRO_MAX,
   ...OSMOS,
   ...INSTA360S,
   ...INSTA360_ONES,

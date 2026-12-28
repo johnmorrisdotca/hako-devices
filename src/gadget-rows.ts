@@ -245,6 +245,12 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["insta360-one-x-battery", "Insta360 ONE X battery", "classics", null, {}],
   ["insta360-x4", "Insta360 X4", "classics", [46, 37.6, 123.6], {}],
   ["insta360-x4-battery", "Insta360 X4 battery", "classics", null, {}],
+  ["gopro-hd-hero", "GoPro HD HERO", "classics", [60, 30, 42], {}],
+  ["gopro-hd-hero2", "GoPro HD HERO2", "classics", [60, 30, 42], {}],
+  ["gopro-hero4-session", "GoPro HERO4 Session", "classics", [38, 38, 38], {}],
+  ["gopro-hero5-session", "GoPro HERO5 Session", "classics", [38, 36, 38], {}],
+  ["gopro-max", "GoPro MAX", "classics", [64, 41, 69], {}],
+  ["dji-osmo-action", "DJI Osmo Action", "classics", [65, 35, 42], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

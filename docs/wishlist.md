@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2810 machines. 998 distinct shapes still to build. 1567 entries are already built: the 700 devices in this package, plus the real models those meshes cover. 1761 entries have a sourced size; the other 1049 are `null` on purpose.**
+**2816 machines. 998 distinct shapes still to build. 1573 entries are already built: the 706 devices in this package, plus the real models those meshes cover. 1767 entries have a sourced size; the other 1049 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,12 +30,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **479** | **167** | **262** |
+| **2** | **Game consoles** | **485** | **167** | **268** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
 |  | Sega | 31 | 17 | 15 |
-|  | GoPro | 21 | 0 | 11 |
+|  | GoPro | 26 | 0 | 16 |
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
 |  | NEC | 14 | 9 | 2 |
@@ -45,9 +45,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Retro Games | 8 | 2 | 4 |
 |  | Insta360 | 8 | 0 | 4 |
 |  | Magnavox | 5 | 4 | 1 |
+|  | DJI | 5 | 0 | 4 |
 |  | Commodore | 4 | 0 | 3 |
 |  | Apple | 4 | 0 | 2 |
-|  | DJI | 4 | 0 | 3 |
 |  | Bandai | 3 | 3 | 2 |
 |  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 3 | 0 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2810** | **998** | **1761** |
+|  | **Total** | **2816** | **998** | **1767** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -680,7 +680,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (479 machines, 167 shapes to build)
+### Phase 2: Game consoles (485 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -750,9 +750,9 @@ Coleco Telstar (1976).
 
 Commodore 64 cartridge (1982) *built*, Commodore SX-64 keyboard (1984) *built*, Commodore 64 Ultimate (2025) *built*, Commodore 64C Ultimate (2026) *built*.
 
-**DJI Osmo Action** (4 machines, 0 shapes)
+**DJI Osmo Action** (5 machines, 0 shapes)
 
-DJI Osmo Action 3 (2022) *built*, DJI Osmo Action 4 (2023) *built*, DJI Osmo Action 5 Pro (2024) *built*, DJI Osmo Action battery (3 to 5 Pro) *built*.
+DJI Osmo Action (2019) *built*, DJI Osmo Action 3 (2022) *built*, DJI Osmo Action 4 (2023) *built*, DJI Osmo Action 5 Pro (2024) *built*, DJI Osmo Action battery (3 to 5 Pro) *built*.
 
 **Entex Adventure Vision** (1 machines, 1 shapes)
 
@@ -822,9 +822,13 @@ Software key for the parallel port (1990) *built*, USB memory card reader (2004)
 
 USB flash drive (2000) *built*, USB flash drive cap (2000) *built*, USB stick with a swivel cover (2005) *built*, USB stick with a sliding plug (2006) *built*.
 
-**GoPro HERO** (21 machines, 0 shapes)
+**GoPro HERO** (25 machines, 0 shapes)
 
-GoPro HERO3 Black (2012) *built*, GoPro HERO3+ Black (2013) *built*, GoPro HERO3+ and HERO4 waterproof case (2013) *built*, GoPro HERO4 Black (2014) *built*, GoPro HERO4 Silver (2014) *built*, GoPro HERO5 Black (2016) *built*, GoPro HERO6 Black (2017) *built*, GoPro HERO (2018) *built*, GoPro HERO7 Black (2018) *built*, GoPro HERO8 Black (2019) *built*, GoPro HERO9 Black (2020) *built*, GoPro HERO10 Black (2021) *built*, GoPro HERO11 Black (2022) *built*, GoPro HERO12 Black (2023) *built*, GoPro HERO13 Black (2024) *built*, GoPro Enduro battery (HERO9 to 12) *built*, GoPro HERO13 battery *built*, GoPro HERO3 battery *built*, GoPro HERO4 battery *built*, GoPro HERO5 to HERO8 battery *built*, GoPro HERO9 battery *built*.
+GoPro HD HERO (2010) *built*, GoPro HD HERO2 (2011) *built*, GoPro HERO3 Black (2012) *built*, GoPro HERO3+ Black (2013) *built*, GoPro HERO3+ and HERO4 waterproof case (2013) *built*, GoPro HERO4 Black (2014) *built*, GoPro HERO4 Silver (2014) *built*, GoPro HERO4 Session (2015) *built*, GoPro HERO5 Black (2016) *built*, GoPro HERO5 Session (2016) *built*, GoPro HERO6 Black (2017) *built*, GoPro HERO (2018) *built*, GoPro HERO7 Black (2018) *built*, GoPro HERO8 Black (2019) *built*, GoPro HERO9 Black (2020) *built*, GoPro HERO10 Black (2021) *built*, GoPro HERO11 Black (2022) *built*, GoPro HERO12 Black (2023) *built*, GoPro HERO13 Black (2024) *built*, GoPro Enduro battery (HERO9 to 12) *built*, GoPro HERO13 battery *built*, GoPro HERO3 battery *built*, GoPro HERO4 battery *built*, GoPro HERO5 to HERO8 battery *built*, GoPro HERO9 battery *built*.
+
+**GoPro MAX** (1 machines, 0 shapes)
+
+GoPro MAX (2019) *built*.
 
 **Goldstar 3DO** (1 machines, 1 shapes)
 

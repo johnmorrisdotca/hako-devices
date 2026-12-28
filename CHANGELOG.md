@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the GoPro HD HERO and HERO2, the HERO4 and HERO5 Session, the GoPro MAX and the first DJI Osmo Action: their buttons press. / GoPro HD HERO・HERO2・HERO4 Session・HERO5 Session・GoPro MAX と、初代の DJI Osmo Action を描きました。ボタンが押せます。
 - Drew the iPad Air 13-inch (M2, M3 and M4) and the iPad mini (A20 Pro) from Apple's dimensional drawings: the power key and the volume keys press. / 13インチの iPad Air（M2・M3・M4）と iPad mini（A20 Pro）を、Apple の寸法図から描きました。電源ボタンと音量ボタンが押せます。
 - Drew the Insta360 X4 with its battery: the four keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 X4 とその電池を描きました。4つのボタンが押せて、端子のふたが開き、横のふたが付いた電池を引き出せます。
 - Drew the Insta360 ONE X with its battery: both front keys press, the battery door opens and the battery comes out. / Insta360 ONE X とその電池を描きました。前の2つのボタンが押せて、電池ぶたが開き、電池を取り出せます。

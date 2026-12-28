@@ -128,11 +128,54 @@ function action(key: string, { skin, lens, shutter, mics }: Look) {
   };
 }
 
+/** The first Osmo Action, 65 by 42 by 35 mm with its lens: grey, the small front screen on the left, the lens's knurled ring rising past the top on the right with the microphone's grille under it, the shutter
+ * and the power key on top and the quick-switch key on the right. Places follow photographs of one. Its battery door does not open: no photograph shows it open. */
+function first(): Gadget {
+  const [w, h] = [65, 42];
+  const [back, face] = [-17.5, 10];
+  const [x, y, r] = [16.6, 27.6, 15.2];
+  const ribs = Array.from({ length: 36 }, (_, i): Point[] => {
+    const a = (i * Math.PI) / 18;
+    return [[(r - 1.6) * Math.cos(a), (r - 1.6) * Math.sin(a)], [(r - 0.2) * Math.cos(a), (r - 0.2) * Math.sin(a)]];
+  });
+  const power = facing.top(20, h, -3);
+  const off = { names: ["power"], travel: 0.4 };
+  const shot = facing.top(-17, h, -3);
+  const press = { names: ["shutter"], travel: 0.7 };
+  const side = facing.right(w / 2, 30, -4);
+  const quick = { names: ["quick-switch"], travel: 0.5 };
+  return { pieces: [
+    body("console-ash", plate(-w / 2, 0, w / 2, h, 5, 6), back, face, { back: 1.4, front: 1.6, steps: 3 }, place(), main),
+    ...screenOff(place(-14.6, 21.4, face + 0.05), 29, 33, 3, 2.6),
+    stud("alu-dark", r, 7.5, 0.7, place(x, y, face), main, 44),
+    strokes("case-matte", ribs, 0.7, place(x, y, face + 7.5), { weight: 0 }, 0.04),
+    sheet("plastic-black", circle(r - 2, 40), place(x, y, face + 7.5), { weight: 0.5, lift: 0.08 }),
+    ...lensAt(x, y, face + 7, 6.6, 0.8),
+    // the name plate, left blank, and the microphone's grille under the lens
+    sheet("matte-black", roundRect(21, 3.4, 0.8, 2), place(17, 10.6, face), { weight: 0.5, lift: 0.04 }),
+    ...Array.from({ length: 15 }, (_, i) => sheet("hole", roundRect(0.75, 3.8, 0.3, 1), place(7.2 + i * 1.4, 5.8, face), { weight: 0.3, lift: 0.04 })),
+    boxMark("band-grey", place(-24.5, 6.2, face + 0.2), 3.6),
+    ...screenOff(facing.back(0, 21, back), 62, 39, 3.4, 4.4),
+    sheet("hole", circle(6, 28), shot, { weight: 0.4, lift: 0.03 }),
+    stud("case-matte", 5.4, 0.9, 0.35, shot, { ...fine, press }, 28),
+    sheet("button-red", circle(1.1, 16), shot.clone().multiply(place(0, 0, 0.93)), { weight: 0, lift: 0.02, press }),
+    sheet("hole", roundRect(3, 1.2, 0.6, 2), facing.top(-4, h, -3), { weight: 0.3, lift: 0.04 }),
+    sheet("hole", circle(0.4, 8), facing.top(8, h, -3), { weight: 0.3, lift: 0.04 }),
+    ...squareKey("power", power, 9.6, 10, 0.6, null),
+    strokes("band-grey", powerSign(0, -0.4, 2), 0.4, power, { press: off, weight: 0 }, 0.63),
+    ...squareKey("quick-switch", side, 9, 10, 0.6, null),
+    strokes("band-grey", ["Q", "S"].flatMap((name, i) => STROKES[name].map((line) => line.map(([u, v]): Point => [u * 2.8 + (i - 0.5) * 2.4, v * 2.8]))), 0.34, side, { press: quick, weight: 0 }, 0.63),
+    sheet("matte-black", roundRect(14, 16, 1.6, 3), facing.right(w / 2, 12, -4), { weight: 0.45, lift: 0.04 }),
+    sheet("matte-black", roundRect(14, 30, 1.6, 3), facing.left(-w / 2, 20, -4), { weight: 0.45, lift: 0.04 }),
+  ] };
+}
+
 export const OSMO_PACKS: Readonly<Record<string, () => Gadget>> = {
   "dji-osmo-action-battery": () => packOf("dji-osmo-action-battery", "matt-black", "plastic-charcoal"),
 };
 
 export const OSMOS = {
+  "dji-osmo-action": first,
   "dji-osmo-action-3": action("dji-osmo-action-3", { skin: "console-ash", lens: "player-orange", shutter: "player-orange", mics: () => slots([20, 24], 6, -3) }),
   "dji-osmo-action-4": action("dji-osmo-action-4", { skin: "case-matte", lens: "pad-gold", shutter: "button-red", mics: () => holes(facing.top(22, H, -5), gridOf(4, 2, 2.4), 0.6) }),
   "dji-osmo-action-5-pro": action("dji-osmo-action-5-pro", { skin: "case-matte", lens: "button-red", shutter: "button-red", mics: () => slots([17.8, 20.6, 23.4, 26.2], 3.2, -7.4) }),

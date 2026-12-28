@@ -109,6 +109,9 @@ const DOORED: Readonly<Record<string, number>> = { "insta360-x3-battery": -16, "
 const HOUSING = "gopro-hero-housing";
 const HOUSED = ["gopro-hero3-black", "gopro-hero3-plus-black", "gopro-hero4-black", "gopro-hero4-silver"];
 
+/** Cameras with keys and nothing that opens. */
+const KEYED = ["dji-osmo-action", "gopro-hd-hero", "gopro-hd-hero2", "gopro-hero4-session", "gopro-hero5-session", "gopro-max"];
+
 export const CAMERA_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries([...HOUSED.map((key): [string, Plug] => [key, { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] }]), ...Object.entries(PACKS).map(([key, [long, thick]]): [string, Plug] => [key, key in DOORED ? { at: [0, thick / 2, DOORED[key]], into: [0, 0, -1], up: [0, 1, 0] } : { at: [long / 2, thick / 2, 0], into: [1, 0, 0], up: [0, 1, 0] }])]);
 
 export const CAMERA_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = Object.fromEntries([...Object.entries(HATCHES).map(([key, { battery, hinge, end, into, up, behind }]): [string, Record<string, Place>] => [
@@ -123,7 +126,7 @@ export const CAMERA_OPENINGS: Readonly<Record<string, Readonly<Record<string, Op
   },
 ]), [HOUSING, { "back-door": { hinge: { at: [0, 8, -17], axis: [1, 0, 0] }, angle: -105, angleFrom: null, sound: "lid" } }] as [string, Record<string, Opening>]]);
 
-export const CAMERA_PRESSINGS: Readonly<Record<string, Pressing>> = Object.fromEntries([...Object.keys(HATCHES), HOUSING].map((key) => [key, { sound: "click-key" }]));
+export const CAMERA_PRESSINGS: Readonly<Record<string, Pressing>> = Object.fromEntries([...Object.keys(HATCHES), HOUSING, ...KEYED].map((key) => [key, { sound: "click-key" }]));
 
 /** The cameras are held in the hand, so a reader may turn them right round. */
-export const CAMERA_KEYS: readonly string[] = [...Object.keys(HATCHES), HOUSING, ...Object.keys(PACKS)];
+export const CAMERA_KEYS: readonly string[] = [...Object.keys(HATCHES), HOUSING, ...KEYED, ...Object.keys(PACKS)];
