@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2790 machines. 934 distinct shapes still to build. 1612 entries are already built: the 745 devices in this package, plus the real models those meshes cover. 1794 entries have a sourced size; the other 996 are `null` on purpose.**
+**2791 machines. 934 distinct shapes still to build. 1613 entries are already built: the 746 devices in this package, plus the real models those meshes cover. 1795 entries have a sourced size; the other 996 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,7 +10,7 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **236** | **138** | **122** |
+| **1** | **Retro phones and PDAs** | **237** | **138** | **123** |
 |  | Nokia | 59 | 32 | 48 |
 |  | Palm | 48 | 29 | 16 |
 |  | BlackBerry | 32 | 13 | 14 |
@@ -22,12 +22,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Apple | 8 | 3 | 4 |
 |  | Ericsson | 8 | 8 | 0 |
 |  | Psion | 6 | 6 | 2 |
+|  | Samsung | 2 | 0 | 2 |
 |  | Compaq | 1 | 1 | 0 |
 |  | IBM | 1 | 1 | 1 |
 |  | Kyocera | 1 | 1 | 1 |
 |  | Qualcomm | 1 | 1 | 0 |
 |  | Sharp | 1 | 1 | 0 |
-|  | Samsung | 1 | 0 | 1 |
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
@@ -301,7 +301,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2790** | **934** | **1794** |
+|  | **Total** | **2791** | **934** | **1795** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -353,7 +353,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (236 machines, 138 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 138 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -639,9 +639,9 @@ Psion Series 7 (2000).
 
 Qualcomm pdQ 800 (1998).
 
-**Samsung Slider** (1 machines, 0 shapes)
+**Samsung Slider** (2 machines, 0 shapes)
 
-Samsung SGH-E250 (2006) *built*.
+Samsung SGH-E250 (2006) *built*, Samsung SGH-E900 (2006) *built*.
 
 **Sharp Zaurus** (1 machines, 1 shapes)
 

@@ -34,5 +34,46 @@ export const SAMSUNG_FOLDS: Readonly<Record<string, Folding>> = {
       nav: { kind: "pad", at: [309, 646, 124, 108], r: 0.15, mat: "shell-titanium", mid: "console-night", ink: "case-ink" },
       sides: [["left", "volume-up", 260, 55], ["left", "volume-down", 320, 55]],
     },
+    under: {
+      from: [235, 45, 528, 240],
+      plates: [["case-silver", 145, 55, 325, 138, 14], ["black-glass", 187, 66, 223, 99, 6]],
+      camera: [166, 82, 12],
+    },
+  },
+  // 2006. 93 x 45 x 16.5 mm. A glossy black slider: a silver-framed square pad under the screen, silver bars between the columns of number keys, a camera, a mirror and a light on the back of the upper half.
+  "samsung-e900": {
+    wide: 45,
+    base: {
+      from: [400, 320, 1080, 362],
+      half: [[400, 320], [545, 323], [572, 360], [578, 600], [576, 950], [566, 1045], [525, 1072], [400, 1080]],
+      shell: "case-black",
+      plates: [["brushed-silver", [[334, 818], [346, 818], [346, 996], [334, 996]], 0.2], ["brushed-silver", [[455, 818], [467, 818], [467, 996], [455, 996]], 0.2]],
+      keys: {},
+      numbers: { x: [286, 401, 507], y: [815, 877, 938, 998], w: 92, h: 50, r: 0.12, mat: "black-glass", ink: "console-silver", print: 2.1, high: 0.4 },
+      back: { seam: 0.81, plates: [["case-silver", 0.45, 0.885, 0.69, 0.893, 0.4], ["case-silver", 0.45, 0.912, 0.69, 0.92, 0.4], ["case-silver", 0.45, 0.939, 0.69, 0.947, 0.4]] },
+    },
+    part: {
+      from: [395, 18, 772, 368],
+      half: [[395, 18], [555, 20], [576, 45], [580, 300], [578, 600], [574, 740], [545, 762], [480, 772], [395, 774]],
+      shell: "case-black",
+      plates: [["black-glass", [[395, 52], [548, 56], [554, 300], [548, 700], [520, 740], [395, 750]], 0.2]],
+      marks: [["brushed-silver", [352, 36, 448, 52, 8]]],
+      lcd: [280, 132, 529, 466, 3],
+      screen: "lit",
+      keys: {
+        "soft-left": { at: [300, 566, 70, 36], r: 0.4, sign: "dot", mat: "black-glass", ink: "console-silver", high: 0.35 },
+        "soft-right": { at: [514, 563, 70, 36], r: 0.4, sign: "dot", mat: "black-glass", ink: "console-silver", high: 0.35 },
+        send: { at: [304, 705, 70, 44], r: 0.3, sign: "send", mat: "black-glass", ink: "console-silver", high: 0.35 },
+        end: { at: [512, 705, 70, 44], r: 0.3, sign: "end", mat: "black-glass", ink: "console-silver", high: 0.35 },
+      },
+      nav: { kind: "pad", at: [409, 632, 142, 134], r: 0.18, mat: "brushed-silver", mid: "shell-titanium", ink: "case-ink" },
+      sides: [["left", "volume-up", 330, 55], ["left", "volume-down", 400, 55]],
+    },
+    under: {
+      from: [315, 22, 478, 222],
+      plates: [["case-black", 233, 24, 402, 108, 18], ["brushed-silver", 296, 30, 347, 80, 8]],
+      camera: [266, 50, 15],
+      flash: [373, 60, 14],
+    },
   },
 };

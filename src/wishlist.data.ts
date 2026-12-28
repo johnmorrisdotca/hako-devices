@@ -798,6 +798,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "samsung-galaxy-note-4": TAG_SETS[1],
   "samsung-galaxy-note7": TAG_SETS[1],
   "samsung-e250": TAG_SETS[1],
+  "samsung-e900": TAG_SETS[1],
   "motorola-krzr-k1": TAG_SETS[1],
   "amazon-kindle": TAG_SETS[45],
   "lenovo-thinkpad-x220": TAG_SETS[29],

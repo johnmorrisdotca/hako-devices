@@ -37,6 +37,7 @@ export const FOLDS: Readonly<Record<string, Fold>> = {
   "sony-ericsson-z710": { d: 23, h: 88, barrel: 6, lid: 10, tall: 70, angle: 158 },
   "sony-ericsson-w580": { d: 14, h: 99, part: 6.5, from: 0, tall: 99, travel: 36 },
   "samsung-e250": { d: 13.5, h: 99.5, part: 6.2, from: 0, tall: 99.5, travel: 40 },
+  "samsung-e900": { d: 15.6, h: 93, part: 7, from: 0, tall: 93, travel: 36 },
   "sony-ericsson-w595": { d: 13, h: 100, part: 6, from: 0, tall: 100, travel: 33 },
 };
 

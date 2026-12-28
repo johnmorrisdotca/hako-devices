@@ -21,6 +21,8 @@ export interface Folding {
   hinge?: readonly (readonly [mat: Material, from: number, to: number])[];
   /** What the face that is outside when shut carries: the back of a flip's lid, or the front of a slider. */
   outer?: Face;
+  /** What the back of a sliding half carries, seen from behind once it is up: a camera, a mirror, a light. */
+  under?: Face;
 }
 
 /** A face as a straight photograph of the shut phone shows it: the pixel of its middle line, of the top and foot of the lid, and the lid's width. */
@@ -97,6 +99,8 @@ export function folding(key: string, fold: Fold, row: Folding, state?: DeviceSta
   } else {
     part = half({ ...row.part, blind: true }, own, fold.part, fold.tall, fold.from, face + CLEAR + fold.part);
     if (row.outer) part = [...part, ...outside(row.outer, own, low, high, face + CLEAR + fold.part)];
+    // turned about the upright, so that its photograph's left is the phone's right
+    if (row.under) part = [...part, ...moveAll(place(0, 0, face + CLEAR, 0, 180), outside(row.under, own, low, high, 0))];
   }
   if (hinged && fold.lies) {
     const lying = place(0, fold.d / 2, fold.h / 2, -90);

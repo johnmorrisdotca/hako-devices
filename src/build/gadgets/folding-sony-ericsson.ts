@@ -75,6 +75,11 @@ export const SONY_ERICSSON_FOLDS: Readonly<Record<string, Folding>> = {
       nav: { kind: "pad", at: [295, 822, 108, 118], r: 0.5, mat: "brushed-silver", mid: "shell-orange", ink: "case-ink" },
       sides: [["left", "volume-up", 430, 55], ["left", "volume-down", 495, 55]],
     },
+    under: {
+      from: [266, 190, 528, 162],
+      plates: [["shell-orange", 187, 194, 341, 336, 14], ["black-glass", 232, 207, 310, 236, 10]],
+      camera: [297, 221, 8],
+    },
   },
   // 2008. 100 x 47 x 14 mm. A sandy gold slider: two curved pods of keys about a round one, hexagonal number keys, a camera and the music key panel behind.
   "sony-ericsson-w595": {
@@ -105,6 +110,10 @@ export const SONY_ERICSSON_FOLDS: Readonly<Record<string, Folding>> = {
       },
       nav: { kind: "pad", at: [293, 685, 116, 120], r: 0.5, mat: "case-silver", mid: "console-night", ink: "case-ink" },
       sides: [["right", "volume-up", 468, 55], ["right", "volume-down", 530, 55]],
+    },
+    under: {
+      from: [243, 35, 592, 265],
+      plates: [["sheen-gold", 118, 62, 368, 206, 10], ["console-gold", 184, 48, 302, 112, 12], ["matte-black", 228, 62, 258, 69, 2]],
     },
   },
   // 2006. 88 x 48 x 24.5 mm. A champagne shell with a camera in a ringed boss and a mirror by it, a pale-framed screen outside, keys with keys on both sides.

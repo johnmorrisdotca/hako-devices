@@ -252,6 +252,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["sony-ericsson-w595", "Sony Ericsson W595", "classics", [47, 14, 100], { power: 1 }],
   ["sony-ericsson-z710", "Sony Ericsson Z710i", "classics", [48, 24.5, 88], { power: 1 }],
   ["samsung-e250", "Samsung SGH-E250", "classics", [49.5, 14.1, 99.5], { power: 1 }],
+  ["samsung-e900", "Samsung SGH-E900", "classics", [45, 16.5, 93], { power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
