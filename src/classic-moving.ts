@@ -9,6 +9,7 @@ export const CLASSIC_PLUGS: Record<string, Plug> = {
   [stick]: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "sg-1000-cartridge": { at: [0, 28, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "apple-airtag-1st-generation": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "sega-my-card": { at: [0, 40, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "32x": { at: [0, 38, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "intellivision-cartridge": { at: [0, 52, 0], into: [0, -1, 0], up: [0, 0, 1] },
 };
