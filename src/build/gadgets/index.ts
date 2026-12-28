@@ -95,6 +95,7 @@ import { TAPES } from "./tapes.ts";
 import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 import { vectrex, vectrexController } from "./vectrex.ts";
+import { GAME_AND_WATCH_GADGETS } from "./game-and-watch.ts";
 import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
 import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
 
@@ -113,6 +114,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...NAS_GADGETS,
   ...SQUARE_BOX_GADGETS,
   ...CAST_PUCK_GADGETS,
+  ...GAME_AND_WATCH_GADGETS,
   ...GOPROS,
   ...GOPROS_5,
   ...GOPROS_4,

@@ -286,6 +286,16 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["google-chromecast-3rd-generation", "Chromecast (3rd generation)", "classics", [51.9, 51.9, 13.8], {"hdmi": 1, "usb-micro": 1}],
   ["google-chromecast-ultra", "Chromecast Ultra", "classics", [58.2, 58.2, 13.7], {"hdmi": 1, "usb-micro": 1}],
   ["google-chromecast-audio", "Chromecast Audio", "classics", null, {"audio": 1, "usb-micro": 1}],
+  ["game-and-watch-parachute-pr-21", "Game & Watch Parachute (PR-21)", "classics", null, {}],
+  ["game-and-watch-octopus-oc-22", "Game & Watch Octopus (OC-22)", "classics", null, {}],
+  ["game-and-watch-popeye-pp-23", "Game & Watch Popeye (PP-23)", "classics", null, {}],
+  ["game-and-watch-chef-fp-24", "Game & Watch Chef (FP-24)", "classics", null, {}],
+  ["game-and-watch-mickey-mouse-mc-25", "Game & Watch Mickey Mouse (MC-25)", "classics", null, {}],
+  ["game-and-watch-egg-eg-26", "Game & Watch Egg (EG-26)", "classics", null, {}],
+  ["game-and-watch-fire-fr-27", "Game & Watch Fire (FR-27)", "classics", null, {}],
+  ["game-and-watch-turtle-bridge-tl-28", "Game & Watch Turtle Bridge (TL-28)", "classics", null, {}],
+  ["game-and-watch-fire-attack-id-29", "Game & Watch Fire Attack (ID-29)", "classics", null, {}],
+  ["game-and-watch-snoopy-tennis-sp-30", "Game & Watch Snoopy Tennis (SP-30)", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
