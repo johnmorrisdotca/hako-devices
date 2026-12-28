@@ -266,3 +266,24 @@ export function tallCap(key: PlacedKey, shape: CapShape): THREE.BufferGeometry {
 export function placeCaps(target: Box, layout: KeyLayout, shape: CapShape): void {
   for (const key of keyPlacements(layout)) target.add(key.material ?? shape.material, tallCap(key, shape), [key.x, key.y, 0]);
 }
+
+/** A keyboard of a machine that is built to move: each key with a name is written into the node `press`, with how it goes down beside it (as build/solid.ts writes them), and one that is pressed is down by its travel. */
+export function pressCaps(m: Box, piece: { layout: KeyLayout; cap: CapShape; frame: THREE.Matrix4 }, pressed: readonly string[], keys: { node?: string; written: object[] }) {
+  const { layout, cap, frame } = piece;
+  const travel = cap.travel ?? 3.5;
+  const dir = m.within(frame, () => m.turned([0, 0, 1])).map((each) => Math.round(each * 1000) / 1000);
+  for (const key of keyPlacements(layout)) {
+    const mat = key.material ?? cap.material;
+    const shape = tallCap(key, cap);
+    const at = frame.clone().multiply(new THREE.Matrix4().makeTranslation(key.x, key.y, 0));
+    if (!key.name) {
+      m.add(mat, shape, [0, 0, 0], [0, 0, 0], { frame: at });
+      continue;
+    }
+    keys.node ??= m.node("press", [0, 0, 0], { extras: { press: keys.written } });
+    const down = pressed.includes(key.name);
+    keys.written.push({ names: [key.name], travel, mat, tris: shape.getAttribute("position").count / 3, dir, ...(down ? { down: [key.name] } : {}) });
+    m.add(mat, shape, [0, 0, 0], [0, 0, 0], { node: keys.node, frame: down ? at.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -travel)) : at });
+    m.rests(shape, at);
+  }
+}

@@ -1,4 +1,5 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
+import { LAPTOPS } from "./build/laptop-models.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
@@ -41,7 +42,17 @@ const C128_KEYS = { ...COMMODORE_KEYS, Escape: "escape", Tab: "tab", AltLeft: "a
 const AMIGA_KEYS = { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" };
 const commodores = Object.fromEntries(["commodore-vic-20", "commodore-64", "commodore-64c", "commodore-64c-ultimate", "commodore-64-ultimate", "thec64", "commodore-sx-64", "commodore-sx-64-keyboard"].map((key) => [key, { sound: "click-key" as const, typed: COMMODORE_KEYS }]));
 const amigas = Object.fromEntries(["amiga-500", "amiga-600", "amiga-1200", "thea1200"].map((key) => [key, { sound: "click-key" as const, typed: AMIGA_KEYS }]));
+/** The reader's keys on a Mac laptop: its two option and command keys, and Return. */
+const MAC_LAPTOP_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command-right", Enter: "return", NumpadEnter: "return", Backspace: "delete" };
+/** The older ones have an Enter key too, right of the space bar. */
+const OLD_MAC_LAPTOP_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "enter" };
+const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "alt", MetaLeft: "meta", NumpadEnter: "enter" };
+const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
+const laptops = Object.fromEntries(Object.entries(LAPTOPS).map(([key, { keys }]) => [key, { sound: "click-key" as const, typed: LAPTOP_KEYS_BY_LAYOUT[keys.layout] ?? MAC_LAPTOP_KEYS }]));
+const nucLaptops = Object.fromEntries(["nuc-queens-county", "nuc-king-county", "nuc-bishop-county", "nuc-p14e"].map((key) => [key, { sound: "click-key" as const, typed: PC_LAPTOP_KEYS }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...laptops,
+  ...nucLaptops,
   ...commodores,
   ...amigas,
   "commodore-128": { sound: "click-key", typed: C128_KEYS },

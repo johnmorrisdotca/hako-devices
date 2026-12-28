@@ -2,9 +2,10 @@
 // millimetres: x across, y up from the desk, z towards the viewer. A mark on a back face gives x as seen from behind, as a picture of the back is measured. No mark or logo.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { sideGeometry } from "./desk-side.ts";
 import { seam } from "./gadgets/parts.ts";
 import { perforation } from "./macs.ts";
-import { type CapShape, type KeyLayout, keyPlacements, placeCaps, tallCap } from "./keys.ts";
+import { type CapShape, type KeyLayout, placeCaps, pressCaps } from "./keys.ts";
 import type { DeviceState } from "../moving.ts";
 import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
@@ -288,7 +289,7 @@ export function ringGeometry(rings: readonly Ring[], corner = 6): THREE.BufferGe
 }
 
 /** Smooth normals across gentle bends, a crease at a sharp one: the same as `slab`. */
-function creased(g: THREE.BufferGeometry, smooth = Infinity): THREE.BufferGeometry {
+export function creased(g: THREE.BufferGeometry, smooth = Infinity): THREE.BufferGeometry {
   const pos = g.getAttribute("position");
   const faces = pos.count / 3;
   const keyOf = (i: number) => `${Math.round(pos.getX(i) * 100)},${Math.round(pos.getY(i) * 100)},${Math.round(pos.getZ(i) * 100)}`;
@@ -322,33 +323,6 @@ function creased(g: THREE.BufferGeometry, smooth = Infinity): THREE.BufferGeomet
     }
   g.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
   return g;
-}
-
-/** A side outline ([z, y], seen from the right) pushed across x, `w` wide, centred on `x`. */
-function sideGeometry(points: readonly (readonly [number, number])[], w: number, edge: number): THREE.BufferGeometry {
-  const shape = new THREE.Shape();
-  points.forEach(([z, y], i) => {
-    if (i === 0) shape.moveTo(z, y);
-    else shape.lineTo(z, y);
-  });
-  shape.closePath();
-  const g = new THREE.ExtrudeGeometry(shape, { depth: w - 2 * edge, bevelEnabled: edge > 0, bevelThickness: edge, bevelSize: edge, bevelOffset: -edge, bevelSegments: 1, curveSegments: 1 });
-  // the outline's first axis is z and its second y, and its own depth runs across x
-  g.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, -w / 2 + edge, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1));
-  g.deleteAttribute("uv");
-  g.deleteAttribute("normal");
-  const flat = g.index ? g.toNonIndexed() : g;
-  const count = flat.getAttribute("position").count;
-  const positions = flat.getAttribute("position");
-  // the matrix above mirrors the shape, so each triangle turns the other way round
-  for (let i = 0; i < count; i += 3) {
-    const x = positions.getX(i + 1);
-    const y = positions.getY(i + 1);
-    const z = positions.getZ(i + 1);
-    positions.setXYZ(i + 1, positions.getX(i + 2), positions.getY(i + 2), positions.getZ(i + 2));
-    positions.setXYZ(i + 2, x, y, z);
-  }
-  return creased(flat);
 }
 
 /** A strip on the back of a rounded plan, a hair proud of it, from `half` left of the middle round to `half` right of it, following the corners. */
@@ -429,27 +403,6 @@ function markMesh(m: Box, mark: Mark) {
     } else if (mark.deep) m.add(material, new THREE.BoxGeometry(mark.w, mark.h, mark.deep), facePoint(mark.face, mark.at, x, y, mark.deep / 2), turn);
     else m.add(material, new THREE.PlaneGeometry(mark.w, mark.h), at, turn);
   });
-}
-
-/** A keyboard of a machine that is built to move: each key with a name is written into the node `press`, with how it goes down beside it (as build/solid.ts writes them), and one that is pressed is down by its travel. */
-function pressCaps(m: Box, piece: Extract<Piece, { is: "keys" }>, pressed: readonly string[], keys: { node?: string; written: object[] }) {
-  const { layout, cap, frame } = piece;
-  const travel = cap.travel ?? 3.5;
-  const dir = m.within(frame, () => m.turned([0, 0, 1])).map((each) => Math.round(each * 1000) / 1000);
-  for (const key of keyPlacements(layout)) {
-    const mat = key.material ?? cap.material;
-    const shape = tallCap(key, cap);
-    const at = frame.clone().multiply(new THREE.Matrix4().makeTranslation(key.x, key.y, 0));
-    if (!key.name) {
-      m.add(mat, shape, [0, 0, 0], [0, 0, 0], { frame: at });
-      continue;
-    }
-    keys.node ??= m.node("press", [0, 0, 0], { extras: { press: keys.written } });
-    const down = pressed.includes(key.name);
-    keys.written.push({ names: [key.name], travel, mat, tris: shape.getAttribute("position").count / 3, dir, ...(down ? { down: [key.name] } : {}) });
-    m.add(mat, shape, [0, 0, 0], [0, 0, 0], { node: keys.node, frame: down ? at.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -travel)) : at });
-    m.rests(shape, at);
-  }
 }
 
 /** One machine's mesh from its pieces. With a state that is live or has keys pressed, its named keys are parts of their own. */

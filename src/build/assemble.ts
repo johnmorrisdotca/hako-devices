@@ -7,7 +7,6 @@ import * as drawClients from "../draw/clients.ts";
 import * as drawHats from "../draw/hats.ts";
 import * as drawMachines from "../draw/machines.ts";
 import { deskDrawing } from "../draw/desk.ts";
-import * as drawMacs from "../draw/macs.ts";
 import * as drawNas from "../draw/nas.ts";
 import { nucBody as drawNucBody } from "../draw/nuc.ts";
 import * as drawPc from "../draw/pc.ts";
@@ -30,12 +29,13 @@ import { DESKS } from "./desks/index.ts";
 import { FROM_ABOVE, GADGETS, OBJECTS } from "./gadgets/index.ts";
 import { type Glb, toGlb } from "./glb.ts";
 import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
-import * as laptops from "./laptops.ts";
+import { laptop, type LaptopSpec } from "./laptop.ts";
+import { LAPTOPS } from "./laptop-models.ts";
+import { laptopDrawing } from "../draw/laptop.ts";
 import { MACHINES, machine } from "./machines.ts";
 import { doorDrawing, doorMesh, type Doored, type Making } from "./doors.ts";
 import { gadgetMesh, moving } from "./solid.ts";
 import { stuck } from "./sticker.ts";
-import * as macs from "./macs.ts";
 import * as nas from "./nas.ts";
 import { nucBody } from "./nuc.ts";
 import { NUC_BODIES } from "./nuc-bodies.ts";
@@ -112,6 +112,7 @@ const plain = (mesh: (m: Box) => unknown, draw: (d: Drawing, m: Box) => unknown)
     draw(d, m);
   },
 });
+const laptopArt = (spec: LaptopSpec): BaseArt => ({ mesh: (m, { state }) => void laptop(m, spec, state), draw: (d, m, { state }) => void laptopDrawing(d, m, spec, state?.pressed) });
 const nasArt = (bays: number): BaseArt => ({
   mesh: (m, { drives }) => {
     nas.nas(m, bays, drives);
@@ -161,14 +162,7 @@ const bodyArt = (body: SlabBody): BaseArt => {
 };
 
 const BASE_ART: Record<string, BaseArt> = {
-  macbook: plain(macs.macbook, drawMacs.macbook),
-  "macbook-air-13": plain(laptops.macbookAir13, drawMacs.macbookAir13),
-  "macbook-pro-14": plain(laptops.macbookPro14, drawMacs.macbookPro14),
-  "macbook-pro-16": plain(laptops.macbookPro16, drawMacs.macbookPro16),
-  "macbook-air-13-silver": plain(laptops.macbookAir13Silver, drawMacs.macbookAir13Silver),
-  "macbook-pro-14-silver": plain(laptops.macbookPro14Silver, drawMacs.macbookPro14Silver),
-  "macbook-pro-16-black": plain(laptops.macbookPro16Black, drawMacs.macbookPro16Black),
-  "macbook-pro-17-inch": plain(laptops.macbookPro17, drawMacs.macbookPro17),
+  ...Object.fromEntries(Object.entries(LAPTOPS).map(([key, spec]) => [key, laptopArt(spec)])),
   "ipad-mini": slabArt(tablets.ipadMini, drawTablets.ipadMini),
   ipad: slabArt(tablets.ipadPlain, drawTablets.ipadPlain),
   "ipad-air": slabArt(tablets.ipadAir, drawTablets.ipadAir),
@@ -207,7 +201,7 @@ const BASE_ART: Record<string, BaseArt> = {
   "client-android-phone": { mesh: (m, { stand }) => void clients.clientAndroidPhone(m, stand), draw: (d, m) => void drawClients.clientAndroidPhone(d, m) },
   "client-computer": plain(clients.clientComputer, drawClients.clientComputer),
   "client-browser": plain(clients.clientBrowser, drawClients.clientBrowser),
-  ...Object.fromEntries(Object.entries(NUC_BODIES).map(([key, body]) => [key, plain((m) => nucBody(m, body), (d, m) => drawNucBody(d, m, body))])),
+  ...Object.fromEntries(Object.entries(NUC_BODIES).map(([key, body]): [string, BaseArt] => [key, { mesh: (m, { state }) => void nucBody(m, body, state), draw: (d, m, { state }) => void drawNucBody(d, m, body, state?.pressed) }])),
   ...Object.fromEntries(Object.entries(MACHINES).map(([key, spec]) => [key, plain((m) => machine(m, spec), (d) => drawMachines.machine(d, spec))])),
   ...Object.fromEntries(Object.entries(DESKS).map(([key, spec]) => [key, plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
   ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, deskArt(spec, SHAPED_LIVE[key])])),
