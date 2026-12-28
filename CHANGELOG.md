@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Drew a SIM card in its frame, a punched card, a CD jewel case whose lid opens, DDR4 desktop and laptop memory modules, M.2 SSDs (2230 and 2280), a 2.5-inch SSD, the Raspberry Pi Pico, the xD-Picture Card, a 7-inch open reel tape, the first AirTag and Apple Pencil, the HomePod mini, and the Apple Remote and first two Siri Remotes with keys that press. / 台紙付きのSIMカード、パンチカード、ふたが開くCDケース、DDR4メモリー（デスクトップ用とノートパソコン用）、M.2 SSD（2230と2280）、2.5インチSSD、Raspberry Pi Pico、xDピクチャーカード、7インチのオープンリールテープ、初代のAirTagとApple Pencil、HomePod mini、そしてキーが押せるApple RemoteとSiri Remote（第1世代と第2世代）を描きました。
+- Added the types disc case, open reel, paper media, memory module and storage drive, and a computer parts group in the demo. / ディスクケース、オープンリール、紙の記録媒体、メモリーモジュール、ストレージドライブの種類と、デモの「パソコンの部品」グループを追加しました。
+
 ## [1.12.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
