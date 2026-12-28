@@ -262,6 +262,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["dji-osmo-action", "DJI Osmo Action", "classics", [65, 35, 42], {}],
   ["sg-1000-ii", "SG-1000 II", "classics", null, {}],
   ["sega-mark-iii", "Sega Mark III", "classics", [318, 145, 52], {}],
+  ["mega-drive-genesis-model-2", "Mega Drive / Genesis (model 2)", "classics", null, {}],
+  ["genesis-3", "Genesis 3", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

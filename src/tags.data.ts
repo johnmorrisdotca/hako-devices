@@ -5550,6 +5550,8 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "game-gear-cartridge": "Game Gear",
   "mega-drive-genesis-model-1": "Genesis",
   "mega-drive-cartridge": "Genesis",
+  "mega-drive-genesis-model-2": "Genesis",
+  "genesis-3": "Genesis",
   "sega-mark-iii": "Master System",
   "master-system-original": "Master System",
   "master-system-cartridge": "Master System",
