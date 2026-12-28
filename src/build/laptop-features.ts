@@ -1,5 +1,7 @@
 // The parts some laptops have beyond the plain ones (laptop.ts): their sockets down each side, a pointing stick between the letters, two blocks for hinges, the red
 // lines of the buttons under the space bar and the small plates set into the deck. The same places serve the drawing (draw/laptop.ts).
+import * as THREE from "three";
+import type { Pack } from "../laptop-moving.ts";
 import { box, type Box, cyl, disc, type Material, rbox } from "./kit.ts";
 import type { LaptopKey } from "./laptop-keys.ts";
 
@@ -117,4 +119,23 @@ export function stick(m: Box, at: readonly [number, number], top: number, rise: 
   m.add("hole", cyl(4.6, 0.6, 18), [at[0], top + rise * 0.5, at[1]]);
   m.add(material, cyl(3.9, 2.2, 18), [at[0], top + rise + 0.2, at[1]]);
   m.add(material, cyl(3, 0.8, 18), [at[0], top + rise + 1.6, at[1]]);
+}
+
+/** The outline of a base with a bay cut into its back for a battery pack. The shape's +y is the back of the laptop. */
+export function bayShape(w: number, d: number, r: number, pack: Pack, seg = 6): THREE.Shape {
+  const points: [number, number][] = [];
+  [
+    [1, 1, 0],
+    [-1, 1, 90],
+    [-1, -1, 180],
+    [1, -1, 270],
+  ].forEach(([sx, sy, start], i) => {
+    for (let k = 0; k <= seg; k++) {
+      const a = ((start + (90 * k) / seg) * Math.PI) / 180;
+      points.push([sx * (w / 2 - r) + r * Math.cos(a), sy * (d / 2 - r) + r * Math.sin(a)]);
+    }
+    const [left, right] = [pack.x - pack.w / 2, pack.x + pack.w / 2];
+    if (i === 0) points.push([right, d / 2], [right, d / 2 - pack.d], [left, d / 2 - pack.d], [left, d / 2]);
+  });
+  return new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
 }

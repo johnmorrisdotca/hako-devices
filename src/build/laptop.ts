@@ -2,9 +2,10 @@
 // or a dark tray, and in the live view each key goes down. No marks. The screens are painted by the viewer (screens.ts).
 import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
+import type { Pack } from "../laptop-moving.ts";
 import { placeKeys } from "./key-caps.ts";
 import { type Box, cyl, disc, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
-import { type Hinges, hinges, type Plate, type Port, type RearPort, rearPorts, sidePorts, stick, stickAt } from "./laptop-features.ts";
+import { bayShape, type Hinges, hinges, type Plate, type Port, type RearPort, rearPorts, sidePorts, stick, stickAt } from "./laptop-features.ts";
 
 export type { Port };
 import { type KeyboardSize, type LaptopKey, laptopKeys } from "./laptop-keys.ts";
@@ -48,6 +49,8 @@ export interface LaptopSpec {
   left?: readonly Port[];
   right?: readonly Port[];
   rear?: readonly RearPort[];
+  /** A battery pack that slides out of a bay in the back. */
+  pack?: Pack;
   /** The picture, and from the hinge to its lower edge. Left out: the margin above it is the margin beside it. */
   screen: readonly [number, number];
   chin?: number;
@@ -83,19 +86,22 @@ export function laptopPlan(s: LaptopSpec) {
 export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   const { w, d, low, lid, base, keys, board, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
   const edge = Math.min(3.2, base * 0.24);
-  const body = slab(roundedSquare(w, d, s.radius, 8), base, edge, { curve: 8, bevelSeg: 3 });
+  // over a bay the deck is a plate of its own
+  const tall = s.pack ? base - 3 : base;
+  const body = slab(s.pack ? bayShape(w, d, s.radius, s.pack) : roundedSquare(w, d, s.radius, 8), tall, s.pack ? Math.min(edge, 2) : edge, { curve: 8, bevelSeg: s.pack ? 2 : 3 });
   if (s.taper !== undefined) {
     const at = body.getAttribute("position");
-    for (let i = 0; i < at.count; i++) at.setY(i, base - (base - at.getY(i)) * (1 - low(at.getZ(i)) / base));
+    for (let i = 0; i < at.count; i++) at.setY(i, tall - (tall - at.getY(i)) * (1 - low(at.getZ(i)) / tall));
   }
   m.add(s.shell, body, [0, 0, 0]);
+  if (s.pack) m.add(s.shell, slab(roundedSquare(w, d, s.radius, 5), 3.2, 1.2, { curve: 5, bevelSeg: 1 }), [0, base - 3.2, 0]);
   for (const [x, z] of [
     [-w / 2 + 24, -d / 2 + 22],
     [w / 2 - 24, -d / 2 + 22],
     [-w / 2 + 24, d / 2 - 22],
     [w / 2 - 24, d / 2 - 22],
   ])
-    m.add("rubber", cyl(5, 1, 14), [x, low(z) - 0.3, z]);
+    if (!s.pack || z > 0 || Math.abs(x - s.pack.x) > s.pack.w / 2 + 5) m.add("rubber", cyl(5, 1, 14), [x, low(z) - 0.3, z]);
   const top = base;
   const well = s.keys.well;
   if (s.deck) m.add(s.deck, rbox(w - 4, 0.12, d - 4, s.radius - 1.5, 2), [0, top, 0]);

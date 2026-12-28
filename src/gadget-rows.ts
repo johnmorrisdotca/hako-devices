@@ -185,6 +185,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["rimm-rdram", "RDRAM RIMM", "classics", [133.35, 7, 32.6], {}],
   ["dimm-heat-spreader", "DIMM with a heat spreader", "classics", [133.35, 7.8, 42], {}],
   ["m-2-ssd-heat-sink", "M.2 SSD with a heat sink", "classics", [80, 7.8, 22], {}],
+  ["lenovo-thinkpad-x220-battery", "ThinkPad X220 and X230 battery", "classics", [213, 43, 17], {}],
   ["aa-battery", "AA battery", "classics", [14.5, 14.5, 50.5], {}],
   ["aaa-battery", "AAA battery", "classics", [10.5, 10.5, 44.5], {}],
   ["c-battery", "C battery", "classics", [26.2, 26.2, 50], {}],

@@ -725,6 +725,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "amazon-kindle": TAG_SETS[45],
   "lenovo-thinkpad-x220": TAG_SETS[29],
   "lenovo-thinkpad-x230": TAG_SETS[29],
+  "lenovo-thinkpad-x220-battery": TAG_SETS[2],
 };
 
 /**

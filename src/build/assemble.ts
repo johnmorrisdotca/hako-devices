@@ -30,6 +30,7 @@ import { FROM_ABOVE, GADGETS, OBJECTS } from "./gadgets/index.ts";
 import { type Glb, toGlb } from "./glb.ts";
 import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
 import { laptop, type LaptopSpec } from "./laptop.ts";
+import { packDrawing, packMesh } from "./laptop-battery.ts";
 import { LAPTOPS } from "./laptop-models.ts";
 import { laptopDrawing } from "../draw/laptop.ts";
 import { MACHINES, machine } from "./machines.ts";
@@ -112,7 +113,10 @@ const plain = (mesh: (m: Box) => unknown, draw: (d: Drawing, m: Box) => unknown)
     draw(d, m);
   },
 });
-const laptopArt = (spec: LaptopSpec): BaseArt => ({ mesh: (m, { state }) => void laptop(m, spec, state), draw: (d, m, { state }) => void laptopDrawing(d, m, spec, state?.pressed) });
+const laptopArt = (key: string, spec: LaptopSpec): BaseArt => ({
+  mesh: (m, { state }) => void packMesh(laptop(m, spec, state), key, spec, state),
+  draw: (d, m, { state }) => void packDrawing(laptopDrawing(d, m, spec, state?.pressed), m, key, spec, state),
+});
 const nasArt = (bays: number): BaseArt => ({
   mesh: (m, { drives }) => {
     nas.nas(m, bays, drives);
@@ -162,7 +166,7 @@ const bodyArt = (body: SlabBody): BaseArt => {
 };
 
 const BASE_ART: Record<string, BaseArt> = {
-  ...Object.fromEntries(Object.entries(LAPTOPS).map(([key, spec]) => [key, laptopArt(spec)])),
+  ...Object.fromEntries(Object.entries(LAPTOPS).map(([key, spec]) => [key, laptopArt(key, spec)])),
   "ipad-mini": slabArt(tablets.ipadMini, drawTablets.ipadMini),
   ipad: slabArt(tablets.ipadPlain, drawTablets.ipadPlain),
   "ipad-air": slabArt(tablets.ipadAir, drawTablets.ipadAir),

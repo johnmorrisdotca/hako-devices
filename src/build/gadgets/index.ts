@@ -43,6 +43,8 @@ import { APPLE_GADGETS } from "./apple.ts";
 import { IBOOK } from "./ibook.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
+import { PACKS } from "../../laptop-moving.ts";
+import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
 import { DISCS } from "./discs.ts";
 import { FLOPPIES } from "./floppies.ts";
@@ -196,6 +198,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
   ...APPLE_GADGETS,
+  "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
 };
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
