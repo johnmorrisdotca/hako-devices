@@ -249,6 +249,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["pebl-u6", "PEBL U6", "classics", [49, 20, 87], { power: 1 }],
   ["sony-ericsson-z530", "Sony Ericsson Z530i", "classics", [47, 24, 90], { power: 1 }],
   ["sony-ericsson-w580", "Sony Ericsson W580i", "classics", [47, 14, 99], { power: 1 }],
+  ["sony-ericsson-w595", "Sony Ericsson W595", "classics", [47, 14, 100], { power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

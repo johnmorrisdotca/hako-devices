@@ -76,4 +76,35 @@ export const SONY_ERICSSON_FOLDS: Readonly<Record<string, Folding>> = {
       sides: [["left", "volume-up", 430, 55], ["left", "volume-down", 495, 55]],
     },
   },
+  // 2008. 100 x 47 x 14 mm. A sandy gold slider: two curved pods of keys about a round one, hexagonal number keys, a camera and the music key panel behind.
+  "sony-ericsson-w595": {
+    wide: 47,
+    base: {
+      from: [298, 350, 1050, 350],
+      half: [[298, 350], [440, 352], [462, 370], [468, 600], [467, 1018], [445, 1048], [298, 1052]],
+      shell: "shell-titanium",
+      holes: [[424, 908, 438, 922, 7]],
+      keys: {},
+      numbers: { x: [212, 293, 374], y: [843, 888, 934, 981], w: 74, h: 33, r: 0.3, mat: "case-silver", ink: "calc-print-white", print: 2.1, high: 0.6 },
+      back: { camera: [0.23, 0.09, 3.6], seam: 0.81, plates: [["matte-black", 0.57, 0.052, 0.78, 0.074, 0.8], ["case-silver", 0.69, 0.17, 0.84, 0.44, 3.4]] },
+    },
+    part: {
+      from: [305, 132, 812, 346],
+      half: [[305, 132], [450, 134], [470, 152], [473, 450], [470, 700], [466, 795], [450, 812], [305, 815]],
+      shell: "shell-titanium",
+      holes: [[275, 173, 325, 182, 4], [199, 173, 211, 185, 6]],
+      lcd: [170, 222, 424, 562, 4],
+      screen: "lit",
+      keys: {
+        "soft-left": { at: [198, 645, 62, 24], r: 0.4, sign: "dash", mat: "case-silver", high: 0.5 },
+        send: { at: [187, 685, 46, 42], r: 0.35, sign: "send", mat: "console-night", high: 0.5 },
+        activity: { at: [200, 721, 62, 24], r: 0.4, sign: "menu", mat: "case-silver", high: 0.5 },
+        "soft-right": { at: [388, 646, 62, 24], r: 0.4, sign: "dash", mat: "case-silver", high: 0.5 },
+        end: { at: [399, 686, 46, 42], r: 0.35, sign: "end", mat: "console-night", high: 0.5 },
+        c: { at: [384, 722, 62, 24], r: 0.4, sign: "c", mat: "case-silver", high: 0.5 },
+      },
+      nav: { kind: "pad", at: [293, 685, 116, 120], r: 0.5, mat: "case-silver", mid: "console-night", ink: "case-ink" },
+      sides: [["right", "volume-up", 468, 55], ["right", "volume-down", 530, 55]],
+    },
+  },
 };
