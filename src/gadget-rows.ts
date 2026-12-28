@@ -168,6 +168,9 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["rpi-pico", "Raspberry Pi Pico", "classics", [51, 3.6, 21], {}],
   ["xd-picture-card", "xD-Picture Card", "classics", [25, 1.78, 20], {}],
   ["open-reel-tape-7-inch", "Open reel tape (7-inch)", "classics", [178, 10, 178], {}],
+  ["apple-airtag-1st-generation", "AirTag (1st generation)", "classics", [31.9, 31.9, 8], {}],
+  ["apple-pencil-1st-generation", "Apple Pencil (1st generation)", "classics", [8.9, 8.9, 175.8], {}],
+  ["homepod-mini", "HomePod mini", "classics", [97.9, 97.9, 84.3], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

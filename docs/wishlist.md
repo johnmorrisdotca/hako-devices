@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2736 machines. 1028 distinct shapes still to build. 1381 entries are already built: the 585 devices in this package, plus the real models those meshes cover. 1699 entries have a sourced size; the other 1037 are `null` on purpose.**
+**2736 machines. 1025 distinct shapes still to build. 1384 entries are already built: the 588 devices in this package, plus the real models those meshes cover. 1700 entries have a sourced size; the other 1036 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -91,7 +91,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **171** | **742** |
+| **4** | **Apple** | **906** | **168** | **743** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 13 | 64 |
@@ -124,13 +124,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 2 | 1 |
 |  | eMac | 4 | 0 | 4 |
-|  | Pencil | 4 | 4 | 3 |
+|  | Pencil | 4 | 3 | 3 |
 |  | Centris | 3 | 0 | 3 |
-|  | HomePod | 3 | 2 | 0 |
+|  | HomePod | 3 | 1 | 1 |
 |  | Network Server | 3 | 1 | 3 |
 |  | Trackpad | 3 | 3 | 0 |
 |  | Portable | 2 | 0 | 1 |
-|  | AirTag | 2 | 1 | 2 |
+|  | AirTag | 2 | 0 | 2 |
 |  | Remote | 2 | 2 | 0 |
 |  | Scanner | 1 | 1 | 0 |
 | **5** | **Microsoft** | **73** | **39** | **46** |
@@ -297,7 +297,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2736** | **1028** | **1699** |
+|  | **Total** | **2736** | **1025** | **1700** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1215,7 +1215,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 171 shapes to build)
+### Phase 4: Apple (906 machines, 168 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1225,9 +1225,9 @@ AirPods (1st generation) (2016) *built*, AirPods (2nd generation) (2019) *built*
 
 AirPort Base Station (Graphite) (1999), AirPort Base Station (Dual Ethernet) (2001), AirPort Extreme Base Station (Modem and PoE/UL2043 models) (2003), AirPort Extreme Base Station (no modem) (2003), AirPort Express (2004), AirPort Extreme 802.11n (1st Generation) (2007), AirPort Express 802.11n (1st Generation) (2008), AirPort Extreme 802.11n (2nd Generation) (2009), AirPort Extreme 802.11n (3rd Generation) (2009), AirPort Extreme 802.11n (4th Generation) (2009), AirPort Extreme 802.11n (5th Generation) (2011), AirPort Express 802.11n (2nd Generation) (2012), AirPort Extreme 802.11ac (2013).
 
-**AirTag** (2 machines, 1 shapes)
+**AirTag** (2 machines, 0 shapes)
 
-AirTag (1st generation) (2021), AirTag (2nd generation) (2026).
+AirTag (1st generation) (2021) *built*, AirTag (2nd generation) (2026).
 
 **Apple TV** (7 machines, 3 shapes)
 
@@ -1253,9 +1253,9 @@ Apple Lisa (1983) *built*, Apple Lisa 2 (1984) *built*, Macintosh 128K (1984) *b
 
 AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome Monitor (1989), Macintosh Portrait Display (1989), Two-Page Monochrome Display (1989), Macintosh 12-inch Monochrome Display (1990), Macintosh 12-inch RGB Display (1990), Macintosh 16-inch Color Display (1991), Macintosh 21-inch Color Display (1991), Macintosh Color Display (1992), Performa Display (1992), Apple AudioVision 14 Display (1993), Apple Basic Color Monitor (1993), Apple Color Plus 14" Display (1993), Apple Multiple Scan 15 Display (1994), Apple Multiple Scan 17 Display (1994), Apple Multiple Scan 20 Display (1994), Apple Multiple Scan 14 Display (1995), Apple Multiple Scan 1705 Display (1995), AppleVision 1710 Display (1995), AppleVision 1710AV Display (1995), Apple Multiple Scan 15AV Display (1996), Apple ColorSync AV/AppleVision 750AV Display (1997), Apple ColorSync/AppleVision 750 Display (1997), Apple Multiple Scan 720 Display (1997), Apple Studio Display (15-inch LCD) (1998), Apple Cinema Display (22-inch, polycarbonate) (1999), Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000), Apple Cinema Display (20-inch, polycarbonate) (2002), Apple Cinema HD Display (23-inch, polycarbonate) (2002), Apple Cinema Display (20-inch, aluminum) (2004), Apple Cinema HD Display (23-inch, aluminum) (2004), Apple Cinema HD Display (30-inch, aluminum) (2004), LED Cinema Display (24-inch) (2008), LED Cinema Display (27-inch) (2010), Apple Thunderbolt Display (2011), Pro Display XDR (2019), Studio Display (2022).
 
-**HomePod** (3 machines, 2 shapes)
+**HomePod** (3 machines, 1 shapes)
 
-HomePod (1st generation) (2018), HomePod mini (2020), HomePod (2nd generation) (2023).
+HomePod (1st generation) (2018), HomePod mini (2020) *built*, HomePod (2nd generation) (2023).
 
 **Keyboard** (25 machines, 22 shapes)
 
@@ -1301,9 +1301,9 @@ Lisa Mouse (1983), Apple Mouse II (1984), Apple Mouse (A2M4015) (1985), Apple De
 
 Network Server 500/132 (1996), Network Server 700/150 (1996), Network Server 700/200 (1996).
 
-**Pencil** (4 machines, 4 shapes)
+**Pencil** (4 machines, 3 shapes)
 
-Apple Pencil (1st generation) (2015), Apple Pencil (2nd generation) (2018), Apple Pencil (USB-C) (2023), Apple Pencil Pro (2024).
+Apple Pencil (1st generation) (2015) *built*, Apple Pencil (2nd generation) (2018), Apple Pencil (USB-C) (2023), Apple Pencil Pro (2024).
 
 **Performa** (71 machines, 0 shapes)
 
