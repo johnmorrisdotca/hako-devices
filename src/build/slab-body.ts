@@ -14,7 +14,7 @@ export type Plateau = readonly [x: number, y: number, w: number, h: number, r: n
 /** A band of another material across the back: from the top, its height, its material, how far in from the sides it stops and its corner radius. */
 export type BackPanel = readonly [y: number, h: number, material: Material, inset?: number, r?: number];
 
-export type EdgeKind = "button" | "round" | "switch" | "tray" | "lightning" | "usb-c" | "dock-30" | "jack" | "micro-usb" | "grille" | "control";
+export type EdgeKind = "button" | "round" | "switch" | "tray" | "lightning" | "usb-c" | "dock-30" | "jack" | "micro-usb" | "grille" | "control" | "usb-a" | "mini-dp" | "micro-hdmi" | "surface-connect";
 
 /**
  * One thing on an edge: its kind, its middle measured along the edge, and its length (a round button's or a jack's, its width across). Down the left and right edges from the top; across the top and bottom
@@ -85,7 +85,7 @@ export interface SlabBody {
 }
 
 /** The opening of each kind of socket, from the standard it follows: its length along the edge and its width. */
-const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8] };
+const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8], "usb-a": [12.5, 5], "mini-dp": [7.5, 4.6], "micro-hdmi": [6.4, 2.8], "surface-connect": [20, 2.4] };
 
 const upright: Vec3 = [90, 0, 0];
 

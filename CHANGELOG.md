@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew 12 Microsoft Surface tablets with their kickstands closed (Surface 2, the Pro 4 to the 11th edition and both Pro X): their side buttons press. / Microsoft の Surface を12機種（Surface 2、Pro 4 から第11世代まで、Pro X の2機種）、キックスタンドを閉じた形で描きました。側面のボタンが押せます。
 - Drew 16 Samsung Galaxy Tab tablets from photographs, from the first Tab to the S8 Ultra: their side buttons press. / Samsung の Galaxy Tab を、初代から S8 Ultra まで16機種、写真をもとに描きました。側面のボタンが押せます。
 - Drew the GoPro HD HERO and HERO2, the HERO4 and HERO5 Session, the GoPro MAX and the first DJI Osmo Action: their buttons press. / GoPro HD HERO・HERO2・HERO4 Session・HERO5 Session・GoPro MAX と、初代の DJI Osmo Action を描きました。ボタンが押せます。
 - Drew the iPad Air 13-inch (M2, M3 and M4) and the iPad mini (A20 Pro) from Apple's dimensional drawings: the power key and the volume keys press. / 13インチの iPad Air（M2・M3・M4）と iPad mini（A20 Pro）を、Apple の寸法図から描きました。電源ボタンと音量ボタンが押せます。
