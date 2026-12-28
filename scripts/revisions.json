@@ -145,6 +145,7 @@
   "google-chromecast-1st-generation": [{"revision":1,"version":"1.11.0","hash":"d2c06be17d3ac80e"}],
   "google-nexus-7-2012": [{"revision":1,"version":"next","hash":"28d3115abf394765"}],
   "google-nexus-7-2013": [{"revision":1,"version":"next","hash":"252f3f2211909495"}],
+  "google-nexus-9": [{"revision":1,"version":"next","hash":"94268e1fd880e5b0"}],
   "google-pixel-10": [{"revision":1,"version":"1.3.0","hash":"5ea9988f1dc6d83e"}],
   "google-pixel-10-pro": [{"revision":1,"version":"1.3.0","hash":"e885fbb52bbb0f88"}],
   "google-pixel-10-pro-xl": [{"revision":1,"version":"1.3.0","hash":"9a3b61ade8601dd8"}],

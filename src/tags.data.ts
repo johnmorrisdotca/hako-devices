@@ -5973,6 +5973,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "google-pixel-11-pro-xl": "Pixel",
   "google-nexus-7-2012": "Nexus",
   "google-nexus-7-2013": "Nexus",
+  "google-nexus-9": "Nexus",
   "samsung-galaxy-tab-7-0": "Galaxy Tab",
   "samsung-galaxy-tab-7-0-plus": "Galaxy Tab",
   "samsung-galaxy-tab-2-7-0": "Galaxy Tab",

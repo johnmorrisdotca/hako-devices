@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the Nexus 9 from photographs: its side buttons press. / Nexus 9 を写真をもとに描きました。側面のボタンが押せます。
 - Drew the Nexus 7 of 2012 and of 2013, the Galaxy Tab 3 10.1 and the Tab S10 FE from photographs: their side buttons press. / 2012年と2013年の Nexus 7、Galaxy Tab 3 10.1、Galaxy Tab S10 FE を写真をもとに描きました。側面のボタンが押せます。
 - Drew 12 Microsoft Surface tablets with their kickstands closed (Surface 2, the Pro 4 to the 11th edition and both Pro X): their side buttons press. / Microsoft の Surface を12機種（Surface 2、Pro 4 から第11世代まで、Pro X の2機種）、キックスタンドを閉じた形で描きました。側面のボタンが押せます。
 - Drew 16 Samsung Galaxy Tab tablets from photographs, from the first Tab to the S8 Ultra: their side buttons press. / Samsung の Galaxy Tab を、初代から S8 Ultra まで16機種、写真をもとに描きました。側面のボタンが押せます。

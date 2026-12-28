@@ -164,4 +164,5 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["google-nexus-7-2013", "Nexus 7, 2013", [114, 200, 8.65], { "micro-usb": 1, audio: 1 }],
   ["samsung-galaxy-tab-3-10-1", "Galaxy Tab 3 10.1, 2013", [243.1, 176.1, 8], { "micro-usb": 1 }],
   ["samsung-galaxy-tab-s10-fe", "Galaxy Tab S10 FE, 2025", [254.3, 165.8, 6], { "usb-c": 1 }],
+  ["google-nexus-9", "Nexus 9, 2014", [153.68, 228.25, 7.95], { "micro-usb": 1 }],
 ];
