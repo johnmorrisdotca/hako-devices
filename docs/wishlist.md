@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2784 machines. 935 distinct shapes still to build. 1605 entries are already built: the 738 devices in this package, plus the real models those meshes cover. 1788 entries have a sourced size; the other 996 are `null` on purpose.**
+**2786 machines. 934 distinct shapes still to build. 1608 entries are already built: the 741 devices in this package, plus the real models those meshes cover. 1790 entries have a sourced size; the other 996 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,11 +10,11 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **230** | **139** | **116** |
+| **1** | **Retro phones and PDAs** | **232** | **138** | **118** |
 |  | Nokia | 59 | 32 | 48 |
 |  | Palm | 48 | 29 | 16 |
 |  | BlackBerry | 32 | 13 | 14 |
-|  | Motorola | 15 | 10 | 6 |
+|  | Motorola | 17 | 9 | 8 |
 |  | Handspring | 13 | 6 | 3 |
 |  | Sony Ericsson | 13 | 9 | 13 |
 |  | Siemens | 11 | 7 | 6 |
@@ -300,7 +300,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2784** | **935** | **1788** |
+|  | **Total** | **2786** | **934** | **1790** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -352,7 +352,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (230 machines, 139 shapes to build)
+### Phase 1: Retro phones and PDAs (232 machines, 138 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -474,13 +474,17 @@ Motorola Droid (2009).
 
 DynaTAC 8000X (1983) *built*.
 
+**Motorola Flip** (2 machines, 0 shapes)
+
+Motorola V500 (2003) *built*, Motorola KRZR K1 (2006) *built*.
+
 **Motorola MicroTAC** (1 machines, 1 shapes)
 
 MicroTAC (1989).
 
-**Motorola PEBL** (1 machines, 1 shapes)
+**Motorola PEBL** (1 machines, 0 shapes)
 
-PEBL U6 (2005).
+PEBL U6 (2005) *built*.
 
 **Motorola Pagers** (2 machines, 2 shapes)
 

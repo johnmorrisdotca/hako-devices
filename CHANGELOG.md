@@ -20,6 +20,7 @@ All notable changes to this project are written here. The format follows
 - Drew the Galaxy Nexus, Xperia X10 and Nokia XR20, with side buttons that press. / Galaxy Nexus、Xperia X10、Nokia XR20 を描きました。側面のボタンは押せます。
 - Drew the ThinkPad T440p, with its clickpad, round power button, sockets and a battery pack that slides out. / ThinkPad T440p を描きました。クリックパッド、丸い電源ボタン、端子、取り外せるバッテリーを描いています。
 - Drew the Nokia 6131, the first phone here that folds: the lid opens on its hinge, the screen outside shows while it is shut, and every key inside goes down. / 折りたたみ携帯の第一弾、Nokia 6131 を描きました。ふたはヒンジで開き、閉じたときは外側の画面が見えます。内側のキーはすべて押せます。
+- Drew the Motorola V500, PEBL U6 and KRZR K1, which open on their hinges, with keys that press. / 折りたたみ携帯の Motorola V500、PEBL U6、KRZR K1 を描きました。ヒンジで開き、キーは押せます。
 - Drew the ThinkPad X220 and X230, each with its own keyboard, the red pointing stick and the buttons under the space bar, hinges and sockets, and a battery pack that slides out of the back. / ThinkPad X220 と X230 を描きました。それぞれのキーボード、赤いポインティングスティックとスペースキーの下のボタン、ヒンジ、端子を描いています。背面のバッテリーは取り外せます。
 
 ### Changed

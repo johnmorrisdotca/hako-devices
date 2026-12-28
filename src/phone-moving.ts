@@ -31,6 +31,9 @@ export const isHinged = (fold: Fold): fold is Hinged => "barrel" in fold;
 
 export const FOLDS: Readonly<Record<string, Fold>> = {
   "nokia-6131": { d: 20, h: 92, barrel: 5.8, lid: 8, tall: 76, angle: 162 },
+  "motorola-v500": { d: 24.8, h: 89, barrel: 6.5, lid: 10, tall: 74, angle: 158 },
+  "pebl-u6": { d: 20, h: 87, barrel: 5, lid: 8, tall: 75, angle: 160 },
+  "motorola-krzr-k1": { d: 16, h: 103, barrel: 5, lid: 6, tall: 76, angle: 162 },
 };
 
 /** The gap between the face that has the keys and the half that shuts or slides over it. */
