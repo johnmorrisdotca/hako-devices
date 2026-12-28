@@ -17,6 +17,7 @@ export const MOTOROLA_FOLDS: Readonly<Record<string, Folding>> = {
     wide: [49, 47.5],
     hinge: [["brushed-silver", -16, -10], ["brushed-silver", -9.8, 9.8], ["brushed-silver", 10, 16]],
     base: {
+      coarse: 1.8,
       from: [334, 660, 1290, 384],
       half: [[334, 662], [440, 664], [480, 676], [505, 710], [520, 760], [522, 830], [512, 960], [504, 1100], [488, 1180], [455, 1248], [405, 1282], [334, 1290]],
       shell: "case-black",
@@ -39,6 +40,7 @@ export const MOTOROLA_FOLDS: Readonly<Record<string, Folding>> = {
       back: { plates: [["plastic-black", 0.36, 0.09, 0.66, 0.135, 2], ["sheen-gold", 0.41, 0.31, 0.62, 0.42, 5], ["matte-black", 0.28, 0.84, 0.56, 0.87, 1.2]] },
     },
     part: {
+      coarse: 1.8,
       from: [355, 12, 606, 372],
       half: [[355, 12], [430, 24], [490, 55], [525, 100], [540, 165], [541, 320], [533, 520], [520, 578], [495, 602], [355, 606]],
       shell: "case-black",

@@ -4,6 +4,7 @@ import type { Candybar } from "./candybar.ts";
 export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
   // 2008. 114 x 66 x 15 mm. A chrome frame round a black face, a trackball, and four curved rows of keys with metal bars between them.
   "blackberry-bold-9000": {
+    coarse: 1.7,
     size: [66, 15, 114],
     from: [552, 176, 1482, 778],
     half: [[552, 176], [700, 181], [820, 196], [880, 232], [906, 300], [914, 500], [922, 800], [936, 1100], [940, 1300], [916, 1400], [842, 1452], [700, 1478], [552, 1482]],
@@ -41,6 +42,7 @@ export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2008. 109 x 60 x 13.5 mm. A chrome band round a black face, a trackball and curved rows of keys that rise at the ends.
   "blackberry-curve-8900": {
+    coarse: 1.7,
     size: [60, 13.5, 109],
     from: [448, 72, 1450, 778],
     half: [[448, 72], [600, 77], [760, 91], [810, 112], [824, 200], [834, 400], [838, 600], [834, 900], [826, 1150], [816, 1300], [760, 1382], [640, 1432], [448, 1450]],
@@ -107,6 +109,7 @@ export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2009. 109 x 60 x 14 mm. A glossy black body with a chrome rim, a square trackpad and curved rows of keys with metal bars between them.
   "blackberry-bold-9700": {
+    coarse: 1.7,
     size: [60, 14, 109],
     from: [495, 12, 1408, 796],
     half: [[495, 12], [640, 16], [800, 30], [862, 55], [882, 130], [890, 300], [893, 700], [890, 1000], [882, 1200], [862, 1310], [800, 1372], [650, 1402], [495, 1408]],

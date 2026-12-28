@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { facing, type Gadget, lit, type Piece, type Point, place, pushed, roundRect, sheet, solid, turned } from "../solid.ts";
 import type { Material } from "../kit.ts";
 import { rbox } from "../kit.ts";
-import { mirrored, numbered, oval, type PhoneKey, phoneKeys, PHONE_SIGNS, plateOn, type Says, smooth, traced } from "./phone-parts.ts";
+import { mirrored, numbered, oval, type PhoneKey, phoneKeys, PHONE_SIGNS, plateOn, type Says, traced, traceShape } from "./phone-parts.ts";
 import { body } from "./pocket-parts.ts";
 
 /** A box of the photograph: left, top, right and foot, and the radius of its corners, in pixels. */
@@ -107,6 +107,8 @@ export interface Candybar {
   sides?: readonly (readonly [side: "left" | "right", name: string, y: number, long: number])[];
   /** A key on the top: its middle across and its width. */
   power?: readonly [x: number, w: number];
+  /** Curves cut more coarsely, where the model or the drawing is near its limit: how many times. */
+  coarse?: number;
   /** A half of a folding or sliding phone that has no sockets of its own. */
   blind?: boolean;
   /** The antenna's stub over the top: its middle across, its width and how far it stands over the top. */
@@ -195,7 +197,11 @@ export function candybar(row: Candybar): Gadget {
   const face = depth / 2 - 1.15;
   const rear = -depth / 2;
   const halved = (points: readonly Point[]) => Math.abs(points[0][0] - mid) < 3 && Math.abs(points[points.length - 1][0] - mid) < 3;
-  const shaped = (points: readonly Point[], per = 2) => smooth(halved(points) ? mirrored(px(points)) : px(points), per);
+  const coarse = row.coarse ?? 1;
+  const curve = (points: readonly Point[], corner?: number, bend = 12, off = 0.06) => traceShape(points, corner, bend * coarse, off * coarse);
+  // a drawing's one line says a key with far fewer points than its cap needs
+  const lined = (points: readonly Point[], corner?: number): Point[] => curve(px(points), corner, 30, 0.16);
+  const shaped = (points: readonly Point[]) => curve(halved(points) ? mirrored(px(points)) : px(points), 0.08, 10, 0.05);
   const outline = shaped(row.half);
   const [front, round] = row.round ?? [2.2, Math.min(4, depth * 0.22)];
   const boxed = ([x0, y0, x1, y1, r = 6]: Box4, seg = 4): Point[] => {
@@ -235,7 +241,7 @@ export function candybar(row: Candybar): Gadget {
   };
 
   const capOutline = (cap: Cap, seg = 4): Point[] => {
-    if (cap.poly) return smooth(px(cap.poly), 2);
+    if (cap.poly) return curve(px(cap.poly), cap.r);
     const [x, y, w, h] = cap.at ?? [mid, top, 1, 1];
     const [cx, cy] = one(x, y);
     const [a, b] = [(w * across) / 2, (h * up) / 2];
@@ -264,7 +270,7 @@ export function candybar(row: Candybar): Gadget {
     const ink = cap.ink ?? (cap.sign === "send" ? "calc-print-leaf" : cap.sign === "end" ? "calc-print-red" : (row.ink ?? inkOn(mat)));
     const s = Math.min(w * 0.26, h * 0.5, 1.8);
     const says: Says[] = cap.sign ? [{ lines: SIGNS[cap.sign](s), thick: Math.max(0.3, s * (cap.sign === "send" || cap.sign === "end" ? 0.36 : 0.24)) }] : cap.word ? [{ word: cap.word, high: Math.min(2.4, h * 0.55, (w * 1.1) / cap.word.length), thick: 0.28 }] : [];
-    return key(name, shape, { mat, ink, says, high: cap.high ?? 1.1 });
+    return key(name, shape, { mat, ink, says, high: cap.high ?? 1.1, drawn: cap.poly && lined(cap.poly, cap.r) });
   });
 
   const digits = (): PhoneKey[] => {
@@ -277,7 +283,7 @@ export function candybar(row: Candybar): Gadget {
       const each = n.shapes && "each" in n.shapes ? n.shapes.each[i] : undefined;
       const column = n.shapes && !("each" in n.shapes) ? (c === 1 ? n.shapes.middle[r] : n.shapes.left[r]) : undefined;
       const own = each ?? (c === 2 ? column?.map(([x, y]): Point => [2 * mid - x, y]) : column);
-      const shape = own ? smooth(px(own), 2) : capOutline({ at: [n.x[c], n.y[r] + (c === 1 ? 0 : typeof n.drop === "number" ? n.drop : (n.drop?.[r] ?? 0)), n.w, n.h], r: n.r ?? 0.45, turn: (c - 1) * (n.lean ?? 0) });
+      const shape = own ? curve(px(own)) : capOutline({ at: [n.x[c], n.y[r] + (c === 1 ? 0 : typeof n.drop === "number" ? n.drop : (n.drop?.[r] ?? 0)), n.w, n.h], r: n.r ?? 0.45, turn: (c - 1) * (n.lean ?? 0) });
       const w = n.w * across;
       const h = n.h * up;
       const high = n.print ?? Math.min(2.8, h * 0.62, w * 0.34);
@@ -294,7 +300,7 @@ export function candybar(row: Candybar): Gadget {
       else if (style === "under") says = [{ word: name, high, thick: high * 0.14, at: [0, h * 0.16] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, -h * 0.24] }];
       else says = [{ word: name, high, thick: high * 0.14 }];
       if (n.fine && letters) says[1] = { ...says[1], only: "mesh" };
-      return key(name, shape, { mat, ink, says, high: n.high ?? 1.1 });
+      return key(name, shape, { mat, ink, says, high: n.high ?? 1.1, drawn: own && lined(own) });
     });
   };
 
