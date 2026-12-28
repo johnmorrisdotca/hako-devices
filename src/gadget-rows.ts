@@ -236,6 +236,11 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["siemens-sl45", "Siemens SL45", "classics", [46, 17, 105], { power: 1 }],
   ["siemens-c35", "Siemens C35", "classics", [46, 21, 118], { power: 1 }],
   ["siemens-me45", "Siemens ME45", "classics", [46, 21, 109], { power: 1 }],
+  ["nokia-6310", "Nokia 6310", "classics", [47, 21, 129], { power: 1 }],
+  ["nokia-6310i", "Nokia 6310i", "classics", [47, 21, 129], { power: 1 }],
+  ["nokia-2110", "Nokia 2110", "classics", [56, 25, 148], { power: 1 }],
+  ["nokia-3330", "Nokia 3330", "classics", [48, 22, 113], { power: 1 }],
+  ["treo-650", "Treo 650", "classics", [58, 23, 112], { power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

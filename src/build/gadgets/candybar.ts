@@ -38,6 +38,8 @@ export interface Numbers {
   drop?: number | readonly [number, number, number, number];
   lean?: number;
   r?: number;
+  /** The letters of an older phone, from 0 to 9, where they are not the present ones. */
+  abc?: readonly string[];
   /** Letters beside the digit, under it, over it or none. */
   letters?: "beside" | "under" | "over" | "none";
   /** Outlines for keys that are not ovals, in pixels: four for the left column and four for the middle, the right column being the left one turned over; or one for each key. */
@@ -63,6 +65,8 @@ export interface Board {
   bow?: number;
   lean?: number;
   high?: number;
+  /** Keys in another colour: the cap, its writing and their names. */
+  other?: readonly [mat: Material, ink: Material, names: string];
   /** The height of a letter in millimetres. */
   print?: number;
   rows: readonly (readonly [y: number, x0: number, x1: number, keys: string, bow?: number])[];
@@ -273,11 +277,11 @@ export function candybar(row: Candybar): Gadget {
       const high = n.print ?? Math.min(2.8, h * 0.62, w * 0.34);
       const small = high * 0.58;
       const style = n.letters ?? "beside";
-      const letters = name >= "2" && name <= "9" ? LETTERS[Number(name) - 1] : "";
+      const letters = n.abc?.[Number(name)] || (name >= "2" && name <= "9" ? LETTERS[Number(name) - 1] : "");
       let says: Says[];
       if (name === "star") says = [{ lines: PHONE_SIGNS.star(high * 0.8), thick: high * 0.12, at: [-w * 0.15, 0] }, { lines: PHONE_SIGNS.plus(high * 0.65), thick: high * 0.09, at: [w * 0.17, 0] }];
       else if (name === "hash") says = [{ word: "#", high, thick: high * 0.13, at: [-w * 0.15, 0] }, { lines: PHONE_SIGNS.shift(high * 0.8), thick: high * 0.08, at: [w * 0.17, 0] }];
-      else if (name === "0") says = [{ word: "0", high, thick: high * 0.14, at: [-w * 0.1, 0] }, { lines: PHONE_SIGNS.space(high * 0.6), thick: high * 0.09, at: [w * 0.17, -high * 0.2] }];
+      else if (name === "0" && !letters) says = [{ word: "0", high, thick: high * 0.14, at: [-w * 0.1, 0] }, { lines: PHONE_SIGNS.space(high * 0.6), thick: high * 0.09, at: [w * 0.17, -high * 0.2] }];
       else if (name === "1") says = [{ word: "1", high, thick: high * 0.14, at: [-w * 0.17, 0] }, { lines: PHONE_SIGNS.mail(high * 0.62), thick: high * 0.08, at: [w * 0.13, -high * 0.12] }];
       else if (style === "beside") says = numbered(name, letters, w, { high, small: Math.min(small, (w - high * 0.6 - 0.8) / (letters.length * 0.7)) });
       else if (style === "over") says = [{ word: name, high, thick: high * 0.14, at: [0, -h * 0.14] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, h * 0.24] }];
@@ -305,8 +309,10 @@ export function candybar(row: Candybar): Gadget {
       const label = PRINTED[each.name] ?? (each.name.length === 1 ? each.name.toUpperCase() : each.name);
       const main: Says = sign ? { lines: SIGNS[sign](Math.min(1.1, w * 0.28, h * 0.4)), thick: Math.max(0.2, high * 0.12), at }
         : { word: label, high: label.length === 1 ? high : Math.min(high * 0.75, (w * 1.2) / label.length), thick: high * 0.14, at };
-      const over: Says[] = each.alt ? [{ word: each.alt, high: high * 0.62, ink: (/^\d$/.test(each.alt) ? b.num : undefined) ?? b.alt ?? ink, at: [0, h * 0.25], only: "mesh" }] : [];
-      return key(each.name, shape, { mat, ink, says: [main, ...over], high: b.high ?? 0.9, drawn: capOutline({ at: [each.x, low, wide, b.h], r: 0, turn: (b.lean ?? 0) * off }, 1) });
+      const own = b.other?.[2].split(" ").includes(each.name) ? b.other : undefined;
+      const [cap, print] = own ?? [mat, ink];
+      const over: Says[] = each.alt ? [{ word: each.alt, high: high * 0.62, ink: own?.[1] ?? (/^\d$/.test(each.alt) ? b.num : undefined) ?? b.alt ?? ink, at: [0, h * 0.25], only: "mesh" }] : [];
+      return key(each.name, shape, { mat: cap, ink: print, says: [main, ...over], high: b.high ?? 0.9, drawn: capOutline({ at: [each.x, low, wide, b.h], r: 0, turn: (b.lean ?? 0) * off }, 1) });
     });
   };
 

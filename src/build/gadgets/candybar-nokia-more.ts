@@ -1,6 +1,51 @@
 // More Nokia bars, one row each (candybar.ts says how a row is read): the first one-key telephone, the camera phones with a joystick and the round keypad.
 import type { Candybar } from "./candybar.ts";
 
+/** The 6310 and 6310i, in the colour of their cover. */
+function sixty(shell: Candybar["shell"], trim: Candybar["shell"]): Candybar {
+  return {
+    size: [47, 21, 129],
+    from: [422, 165, 1364, 452],
+    half: [[422, 165], [500, 170], [546, 196], [590, 260], [616, 360], [632, 500], [638, 700], [642, 900], [650, 1100], [655, 1250], [652, 1320], [630, 1352], [560, 1360], [422, 1364]],
+    shell,
+    cap: trim,
+    ink: "case-ink",
+    plates: [
+      ["console-silver", [[422, 168], [510, 182], [560, 232], [596, 320], [606, 520], [600, 700], [590, 782], [560, 858], [480, 870], [422, 872]], 0.3],
+      [trim, [[422, 170], [500, 180], [546, 232], [574, 330], [586, 400], [422, 390]], 0.5],
+      [trim, [[422, 630], [570, 640], [575, 690], [540, 740], [500, 752], [422, 752]], 0.5],
+      ["console-silver", [[422, 1248], [555, 1255], [586, 1352], [422, 1355]], 0.35],
+    ],
+    lcd: [262, 396, 582, 630, 24],
+    screen: "palm-pad",
+    holes: [[360, 186, 372, 230, 6], [412, 178, 424, 244, 6], [468, 188, 480, 232, 6]],
+    keys: {
+      "soft-left": { poly: [[275, 662], [372, 664], [382, 688], [336, 736], [300, 730], [280, 690]], sign: "backslash", ink: "console-blue" },
+      "soft-right": { poly: [[568, 662], [472, 664], [460, 688], [508, 736], [544, 730], [564, 690]], sign: "slash", ink: "console-blue" },
+      up: { poly: [[345, 744], [380, 714], [422, 703], [465, 714], [500, 744], [422, 748]], mat: "console-silver", sign: "up", ink: "console-blue" },
+      down: { poly: [[345, 780], [422, 774], [500, 780], [470, 816], [422, 826], [375, 816]], mat: "console-silver", sign: "down", ink: "console-blue" },
+      send: { poly: [[258, 786], [316, 782], [340, 820], [388, 846], [386, 866], [330, 858], [280, 830]], mat: "console-silver", sign: "send", ink: "console-lagoon" },
+      end: { poly: [[586, 786], [530, 782], [506, 820], [458, 846], [460, 866], [516, 858], [566, 830]], mat: "console-silver", sign: "end" },
+    },
+    numbers: {
+      x: [280, 422, 565], y: [920, 1008, 1092, 1178], w: 100, h: 58, print: 2.6,
+      shapes: {
+        left: [
+          [[232, 868], [280, 866], [322, 900], [330, 944], [290, 946], [246, 910]], [[232, 956], [280, 952], [322, 986], [332, 1032], [290, 1030], [246, 996]],
+          [[236, 1044], [282, 1042], [324, 1074], [334, 1116], [292, 1114], [250, 1082]], [[240, 1130], [284, 1128], [328, 1160], [336, 1202], [296, 1200], [254, 1170]],
+        ],
+        middle: [
+          [[356, 912], [422, 902], [496, 912], [482, 940], [422, 958], [370, 940]], [[356, 992], [422, 984], [496, 992], [482, 1020], [422, 1038], [370, 1020]],
+          [[358, 1074], [422, 1066], [496, 1074], [480, 1102], [422, 1120], [372, 1102]], [[360, 1158], [422, 1150], [496, 1158], [480, 1190], [422, 1210], [374, 1190]],
+        ],
+      },
+    },
+    power: [500, 60],
+    sides: [["left", "volume-up", 420, 60], ["left", "volume-down", 492, 60]],
+    back: { seam: 0.2, plates: [[shell, 0.1, 0.22, 0.9, 0.95, 7]] },
+  };
+}
+
 export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
   // 1997. 136 x 45 x 21 mm. A dark blue bar with a stub, one blue key under a curved window, a slanted arrow key.
   "nokia-3110": {
@@ -133,5 +178,58 @@ export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
     power: [650, 60],
     sides: [["right", "volume-up", 150, 96], ["right", "volume-down", 262, 96]],
     back: { camera: [0.5, 0.075, 3.8], flash: [0.36, 0.075, 1.8], seam: 0.14, plates: [["plastic-graphite", 0.08, 0.16, 0.92, 0.9, 3]] },
+  },
+  // 2001. 129 x 47 x 21 mm. A copper body with a silver horseshoe round the screen and bent keys, a silver chin. The 6310i is the same telephone in another colour.
+  "nokia-6310": sixty("shell-orange", "console-mist"),
+  "nokia-6310i": sixty("console-gold", "console-mist"),
+  // 1994. 148 x 56 x 25 mm. A dark grey bar with a long stub: a black bulb round the screen, and the old letters on the keys.
+  "nokia-2110": {
+    size: [56, 25, 148],
+    from: [440, 250, 1390, 424],
+    half: [[440, 250], [560, 255], [620, 272], [648, 312], [652, 500], [650, 900], [648, 1200], [640, 1340], [610, 1380], [560, 1388], [440, 1390]],
+    shell: "plastic-char",
+    cap: "console-night",
+    ink: "calc-print-white",
+    window: ["plastic-gloss", [252, 396, 628, 806, 180]],
+    lcd: [298, 518, 578, 746, 16],
+    screen: "palm-pad",
+    holes: [[400, 332, 412, 344, 6], [423, 332, 435, 344, 6], [446, 332, 458, 344, 6], [400, 356, 412, 368, 6], [423, 356, 435, 368, 6], [446, 356, 458, 368, 6]],
+    keys: {
+      power: { at: [589, 312, 58, 58], r: 0.5, sign: "power", ink: "calc-print-red" },
+      "soft-left": { at: [318, 845, 80, 44], r: 0.5, turn: 12, sign: "dash", ink: "console-lagoon" },
+      "soft-right": { at: [548, 846, 80, 44], r: 0.5, turn: -12, sign: "dash", ink: "console-lagoon" },
+      up: { at: [430, 842, 82, 40], r: 0.4, sign: "up" },
+      down: { at: [430, 896, 82, 40], r: 0.4, sign: "down" },
+      c: { at: [268, 891, 50, 50], r: 0.5, sign: "c" },
+      abc: { at: [598, 892, 52, 52], r: 0.5, word: "abc" },
+      send: { at: [350, 944, 90, 48], r: 0.4, sign: "send" },
+      end: { at: [514, 944, 90, 48], r: 0.4, sign: "end" },
+    },
+    numbers: { x: [316, 431, 548], y: [1017, 1080, 1143, 1206], w: 96, h: 46, r: 0.3, print: 2.8, abc: ["oqz", "", "abc", "def", "ghi", "jkl", "mn", "prs", "tuv", "wxy"] },
+    antenna: [621, 46, 186, "console-night"],
+    sides: [["left", "volume-up", 478, 52], ["left", "volume-down", 540, 52]],
+    back: { seam: 0.24, plates: [["console-ash", 0.08, 0.26, 0.92, 0.96, 6]] },
+  },
+  // 2001. 113 x 48 x 22 mm. The 3310's body with a dark blue horseshoe round a silver face, one wide key, a rocker and oval keys.
+  "nokia-3330": {
+    size: [48, 22, 113],
+    from: [600, 100, 1348, 520],
+    half: [[600, 100], [700, 104], [780, 130], [816, 182], [836, 300], [855, 500], [862, 700], [860, 900], [856, 1100], [845, 1280], [800, 1336], [700, 1348], [600, 1350]],
+    shell: "console-white",
+    cap: "console-silver",
+    ink: "case-ink",
+    plates: [["phone-navy", [[600, 102], [720, 108], [776, 140], [802, 220], [836, 380], [830, 600], [782, 760], [700, 842], [600, 868]], 0.3], ["console-white", [[600, 106], [750, 124], [786, 200], [802, 330], [806, 500], [786, 620], [720, 700], [600, 716]], 0.55]],
+    lcd: [412, 392, 782, 646, 30],
+    screen: "lcd-grey",
+    holes: [[583, 120, 603, 132, 6], [583, 150, 603, 162, 6], [583, 180, 603, 192, 6], [583, 210, 603, 222, 6], [583, 240, 603, 252, 6]],
+    keys: {
+      navi: { poly: [[502, 718], [545, 703], [600, 698], [668, 703], [708, 718], [660, 748], [600, 756], [545, 748]], sign: "dash", ink: "console-lagoon" },
+      c: { poly: [[418, 745], [450, 735], [520, 778], [490, 826], [440, 794]], sign: "c" },
+      up: { poly: [[708, 758], [765, 732], [792, 745], [762, 796], [736, 814]], sign: "up" },
+      down: { poly: [[645, 786], [704, 762], [732, 816], [700, 840], [655, 860]], sign: "down" },
+    },
+    numbers: { x: [450, 610, 765], y: [928, 1022, 1122, 1222], drop: -18, lean: -20, w: 112, h: 66, r: 0.5, print: 2.6 },
+    power: [690, 56],
+    back: { seam: 0.2, plates: [["console-white", 0.12, 0.22, 0.88, 0.92, 9]] },
   },
 };

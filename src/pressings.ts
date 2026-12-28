@@ -77,9 +77,9 @@ const PHONE_KEYS = {
 };
 const FLIP_KEYS = { ...PHONE_KEYS, Enter: "send", NumpadEnter: "send", Escape: "end", Backspace: "clr" };
 /** The phones with keys that are one bar: the number pad, Enter for the key under the screen, and Home and End for the two handsets. */
-const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", "nokia-8310", "nokia-6210", "nokia-6300", "nokia-1110", "nokia-5210", "nokia-3510", "nokia-3110", "nokia-6600", "nokia-3650", "sony-ericsson-t610", "sony-ericsson-t68i", "siemens-s55", "siemens-sl45", "siemens-c35", "siemens-me45"];
+const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", "nokia-8310", "nokia-6210", "nokia-6300", "nokia-1110", "nokia-5210", "nokia-3510", "nokia-3110", "nokia-6600", "nokia-3650", "sony-ericsson-t610", "sony-ericsson-t68i", "siemens-s55", "siemens-sl45", "siemens-c35", "siemens-me45", "nokia-6310", "nokia-6310i", "nokia-2110", "nokia-3330"];
 /** The bars with a whole keyboard, typed with the letters. */
-const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230"];
+const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650"];
 const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
 const phones = {
   ...Object.fromEntries(CANDYBARS.map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
