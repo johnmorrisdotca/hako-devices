@@ -41,7 +41,7 @@ export interface Solid {
   cordOf?: string;
   /** Printed: one flat shape in its material's own colour in the drawing. */
   tint?: boolean;
-  pen?: { lines: readonly (readonly Vec3[])[]; thick: number }; // writing: strokes drawn as lines in the material's colour, not as outlines of the mesh; `line` is then the room it takes
+  pen?: { lines: readonly (readonly Vec3[])[]; thick: number; from?: Vec3 }; // writing: strokes drawn as lines in the material's colour, not as outlines of the mesh; `line` is then the room it takes; `from` is the middle of a round body they lie on, whose far side they are left off
   /** A colour in place of the material's own, as #rrggbb. */
   colour?: string;
   /** The same solid as the keys it is made of, each on its own with its name, placed by `at`: taken in its place in a device built to move. */

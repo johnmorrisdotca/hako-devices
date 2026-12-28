@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2726 machines. 1010 distinct shapes still to build. 1459 entries are already built: the 599 devices in this package, plus the real models those meshes cover. 1692 entries have a sourced size; the other 1034 are `null` on purpose.**
+**2776 machines. 1005 distinct shapes still to build. 1514 entries are already built: the 654 devices in this package, plus the real models those meshes cover. 1743 entries have a sourced size; the other 1033 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,19 +30,21 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **396** | **167** | **196** |
+| **2** | **Game consoles** | **446** | **167** | **244** |
 |  | Nintendo | 165 | 63 | 64 |
+|  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
-|  | Generic | 36 | 0 | 36 |
-|  | Sega | 30 | 17 | 14 |
+|  | Sega | 31 | 17 | 15 |
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
 |  | NEC | 14 | 9 | 2 |
+|  | Yubico | 12 | 0 | 12 |
 |  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
 |  | Retro Games | 8 | 2 | 4 |
 |  | Magnavox | 5 | 4 | 1 |
 |  | Commodore | 4 | 0 | 3 |
+|  | Apple | 4 | 0 | 2 |
 |  | Bandai | 3 | 3 | 2 |
 |  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 3 | 0 |
@@ -58,6 +60,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | INTV | 1 | 1 | 0 |
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | Iomega | 1 | 0 | 1 |
+|  | Fujifilm and Olympus | 1 | 0 | 1 |
+|  | Various | 1 | 0 | 1 |
 |  | Olympus | 1 | 0 | 1 |
 |  | Philips | 1 | 0 | 1 |
 |  | iQue | 1 | 1 | 0 |
@@ -89,7 +93,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **152** | **746** |
+| **4** | **Apple** | **906** | **148** | **748** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -122,14 +126,14 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 2 | 1 |
 |  | eMac | 4 | 0 | 4 |
-|  | Pencil | 4 | 4 | 3 |
+|  | Pencil | 4 | 3 | 3 |
 |  | Centris | 3 | 0 | 3 |
-|  | HomePod | 3 | 2 | 0 |
+|  | HomePod | 3 | 1 | 1 |
 |  | Network Server | 3 | 1 | 3 |
 |  | Trackpad | 3 | 3 | 0 |
 |  | Portable | 2 | 0 | 1 |
-|  | AirTag | 2 | 1 | 2 |
-|  | Remote | 2 | 2 | 0 |
+|  | AirTag | 2 | 0 | 2 |
+|  | Remote | 2 | 1 | 1 |
 |  | Scanner | 1 | 1 | 0 |
 | **5** | **Microsoft** | **73** | **39** | **46** |
 |  | Surface Laptop | 17 | 9 | 5 |
@@ -157,11 +161,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPhone | 1 | 0 | 0 |
 |  | Generic | 1 | 0 | 0 |
 |  | Compute Module | 1 | 0 | 0 |
-| **7** | **Raspberry Pi** | **19** | **11** | **3** |
+| **7** | **Raspberry Pi** | **19** | **10** | **4** |
 |  | Compute Module | 6 | 3 | 0 |
 |  | Model A and B | 4 | 3 | 1 |
 |  | Zero | 4 | 0 | 2 |
-|  | Pico | 4 | 4 | 0 |
+|  | Pico | 4 | 3 | 1 |
 |  | Keyboard computer | 1 | 1 | 0 |
 | **8** | **TV sticks and boxes** | **78** | **77** | **1** |
 |  | Roku players | 54 | 54 | 0 |
@@ -295,7 +299,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2726** | **1010** | **1692** |
+|  | **Total** | **2776** | **1005** | **1743** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +677,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (396 machines, 167 shapes to build)
+### Phase 2: Game consoles (446 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -682,6 +686,14 @@ ROG Ally (2023), ROG Ally X (2024).
 **Analogue Pocket** (1 machines, 1 shapes)
 
 Analogue Pocket (2021).
+
+**Apple AirTag** (1 machines, 0 shapes)
+
+AirTag battery cover (2021) *built*.
+
+**Apple Remote** (3 machines, 0 shapes)
+
+Apple Remote battery drawer (2005) *built*, Siri Remote (1st generation) (2015) *built*, Siri Remote (2nd generation) (2021) *built*.
 
 **Atari 2600** (6 machines, 3 shapes)
 
@@ -743,6 +755,10 @@ Entex Adventure Vision (1982).
 
 Channel F Videocart (1976) *built*, Fairchild Channel F (1976).
 
+**Fujifilm and Olympus xD-Picture Card** (1 machines, 0 shapes)
+
+xD-Picture Card (2002) *built*.
+
 **GCE / Milton Bradley Vectrex** (1 machines, 1 shapes)
 
 Vectrex (1982).
@@ -751,21 +767,41 @@ Vectrex (1982).
 
 Vectrex cartridge (1982) *built*, Vectrex controller (1982).
 
+**Generic Batteries** (11 machines, 0 shapes)
+
+D battery (1898) *built*, AA battery (1907) *built*, AAA battery (1911) *built*, 9 volt battery (1956) *built*, 18650 battery *built*, C battery *built*, CR123A battery *built*, CR1616 button cell *built*, CR2025 button cell *built*, CR2032 button cell *built*, LR44 button cell *built*.
+
+**Generic Disc cases** (1 machines, 0 shapes)
+
+CD jewel case (1982) *built*.
+
 **Generic Floppy disks** (4 machines, 0 shapes)
 
 8-inch floppy disk (1971) *built*, 5.25-inch floppy disk (1976) *built*, 3-inch Compact Floppy Disc (1982) *built*, 3.5-inch floppy disk (1982) *built*.
 
-**Generic Memory cards** (4 machines, 0 shapes)
+**Generic Memory cards** (5 machines, 0 shapes)
 
-CompactFlash card (1994) *built*, SmartMedia card (1995) *built*, SD card (1999) *built*, microSD card (2004) *built*.
+SIM card (1991) *built*, CompactFlash card (1994) *built*, SmartMedia card (1995) *built*, SD card (1999) *built*, microSD card (2004) *built*.
+
+**Generic Memory modules** (12 machines, 0 shapes)
+
+30-pin SIMM (1983) *built*, 72-pin SIMM (1990) *built*, SDRAM DIMM (1996) *built*, RDRAM RIMM (1999) *built*, DDR DIMM (2000) *built*, DDR2 DIMM (2003) *built*, DDR3 DIMM (2007) *built*, DDR4 DIMM (2014) *built*, DDR4 SO-DIMM (2014) *built*, DIMM with a heat spreader (2014) *built*, DDR5 DIMM (2020) *built*, DDR5 SO-DIMM (2020) *built*.
 
 **Generic Optical discs** (8 machines, 0 shapes)
 
 LaserDisc (1978) *built*, Compact disc (CD) (1982) *built*, Mini CD (8 cm) (1988) *built*, Recordable CD (CD-R) (1990) *built*, Video CD (1993) *built*, DVD (1996) *built*, Blu-ray Disc (2006) *built*, HD DVD (2006) *built*.
 
+**Generic Punched cards** (1 machines, 0 shapes)
+
+Punched card (1928) *built*.
+
 **Generic Records** (4 machines, 0 shapes)
 
 78 rpm record (10-inch) (1901) *built*, LP record (12-inch) (1948) *built*, Single record (7-inch) (1949) *built*, Record adapter (45 rpm) *built*.
+
+**Generic Storage drives** (5 machines, 0 shapes)
+
+2.5-inch SATA SSD (2008) *built*, mSATA SSD (2009) *built*, M.2 SSD (2280) (2013) *built*, M.2 SSD (2230) (2019) *built*, M.2 SSD with a heat sink (2019) *built*.
 
 **Generic Tapes** (4 machines, 0 shapes)
 
@@ -983,9 +1019,9 @@ Dreamcast Visual Memory Unit (1998) *built*, Dreamcast Visual Memory Unit cap (1
 
 Pico (1993).
 
-**Sega SG-1000** (4 machines, 3 shapes)
+**Sega SG-1000** (5 machines, 3 shapes)
 
-SC-3000 (1983), SG-1000 (1983), SG-1000 cartridge (1983) *built*, SG-1000 II (1984).
+SC-3000 (1983), SG-1000 (1983), SG-1000 cartridge (1983) *built*, SG-1000 II (1984), Sega My Card (1985) *built*.
 
 **Sega Saturn** (2 machines, 1 shapes)
 
@@ -1062,6 +1098,14 @@ Steam Controller (2015), Steam Controller AA cell (2015) *built*, Steam Controll
 **Valve Steam Deck** (3 machines, 1 shapes)
 
 Steam Deck (LCD) (2022), Steam Deck LCD AC adapter (US) (2022) *built*, Steam Deck (OLED) (2023).
+
+**Various Open reel tape** (1 machines, 0 shapes)
+
+Open reel tape (7-inch) (1948) *built*.
+
+**Yubico YubiKey** (12 machines, 0 shapes)
+
+YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built*, YubiKey 4 Nano (2016) *built*, YubiKey 5 NFC (2018) *built*, YubiKey 5 Nano (2018) *built*, YubiKey 5C (2018) *built*, YubiKey 5C Nano (2018) *built*, YubiKey 5Ci (2019) *built*, YubiKey 5C NFC (2020) *built*, YubiKey Bio (2021) *built*, YubiKey C Bio (2021) *built*.
 
 **iQue Nintendo 64** (1 machines, 1 shapes)
 
@@ -1189,7 +1233,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 152 shapes to build)
+### Phase 4: Apple (906 machines, 148 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1199,9 +1243,9 @@ AirPods (1st generation) (2016) *built*, AirPods (2nd generation) (2019) *built*
 
 AirPort Base Station (Graphite) (1999), AirPort Base Station (Dual Ethernet) (2001), AirPort Extreme Base Station (Modem and PoE/UL2043 models) (2003), AirPort Extreme Base Station (no modem) (2003), AirPort Express (2004), AirPort Extreme 802.11n (1st Generation) (2007), AirPort Express 802.11n (1st Generation) (2008), AirPort Extreme 802.11n (2nd Generation) (2009), AirPort Extreme 802.11n (3rd Generation) (2009), AirPort Extreme 802.11n (4th Generation) (2009), AirPort Extreme 802.11n (5th Generation) (2011), AirPort Express 802.11n (2nd Generation) (2012), AirPort Extreme 802.11ac (2013).
 
-**AirTag** (2 machines, 1 shapes)
+**AirTag** (2 machines, 0 shapes)
 
-AirTag (1st generation) (2021), AirTag (2nd generation) (2026).
+AirTag (1st generation) (2021) *built*, AirTag (2nd generation) (2026).
 
 **Apple TV** (7 machines, 3 shapes)
 
@@ -1227,9 +1271,9 @@ Apple Lisa (1983) *built*, Apple Lisa 2 (1984) *built*, Macintosh 128K (1984) *b
 
 AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome Monitor (1989), Macintosh Portrait Display (1989), Two-Page Monochrome Display (1989), Macintosh 12-inch Monochrome Display (1990), Macintosh 12-inch RGB Display (1990), Macintosh 16-inch Color Display (1991), Macintosh 21-inch Color Display (1991), Macintosh Color Display (1992), Performa Display (1992), Apple AudioVision 14 Display (1993), Apple Basic Color Monitor (1993), Apple Color Plus 14" Display (1993), Apple Multiple Scan 15 Display (1994), Apple Multiple Scan 17 Display (1994), Apple Multiple Scan 20 Display (1994), Apple Multiple Scan 14 Display (1995), Apple Multiple Scan 1705 Display (1995), AppleVision 1710 Display (1995), AppleVision 1710AV Display (1995), Apple Multiple Scan 15AV Display (1996), Apple ColorSync AV/AppleVision 750AV Display (1997), Apple ColorSync/AppleVision 750 Display (1997), Apple Multiple Scan 720 Display (1997), Apple Studio Display (15-inch LCD) (1998), Apple Cinema Display (22-inch, polycarbonate) (1999), Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000), Apple Cinema Display (20-inch, polycarbonate) (2002), Apple Cinema HD Display (23-inch, polycarbonate) (2002), Apple Cinema Display (20-inch, aluminum) (2004), Apple Cinema HD Display (23-inch, aluminum) (2004), Apple Cinema HD Display (30-inch, aluminum) (2004), LED Cinema Display (24-inch) (2008), LED Cinema Display (27-inch) (2010), Apple Thunderbolt Display (2011), Pro Display XDR (2019), Studio Display (2022).
 
-**HomePod** (3 machines, 2 shapes)
+**HomePod** (3 machines, 1 shapes)
 
-HomePod (1st generation) (2018), HomePod mini (2020), HomePod (2nd generation) (2023).
+HomePod (1st generation) (2018), HomePod mini (2020) *built*, HomePod (2nd generation) (2023).
 
 **Keyboard** (25 machines, 22 shapes)
 
@@ -1275,9 +1319,9 @@ Lisa Mouse (1983), Apple Mouse II (1984), Apple Mouse (A2M4015) (1985), Apple De
 
 Network Server 500/132 (1996), Network Server 700/150 (1996), Network Server 700/200 (1996).
 
-**Pencil** (4 machines, 4 shapes)
+**Pencil** (4 machines, 3 shapes)
 
-Apple Pencil (1st generation) (2015), Apple Pencil (2nd generation) (2018), Apple Pencil (USB-C) (2023), Apple Pencil Pro (2024).
+Apple Pencil (1st generation) (2015) *built*, Apple Pencil (2nd generation) (2018), Apple Pencil (USB-C) (2023), Apple Pencil Pro (2024).
 
 **Performa** (71 machines, 0 shapes)
 
@@ -1303,9 +1347,9 @@ Silentype (1979), Apple Dot Matrix Printer (1982), ImageWriter (1983), ImageWrit
 
 Macintosh Quadra 700 (1991) *built*, Macintosh Quadra 900 (1991) *built*, Macintosh Quadra 950 (1992) *built*, Macintosh Quadra 605 (1993) *built*, Macintosh Quadra 610 (1993) *built*, Macintosh Quadra 650 (1993) *built*, Macintosh Quadra 660AV (1993) *built*, Macintosh Quadra 800 (1993) *built*, Macintosh Quadra 840AV (1993) *built*, Macintosh Quadra 610 DOS Compatible (1994) *built*, Macintosh Quadra 630 (1994) *built*.
 
-**Remote** (2 machines, 2 shapes)
+**Remote** (2 machines, 1 shapes)
 
-Apple Remote (1st generation) (2005), Apple Remote (2nd generation) (2009).
+Apple Remote (1st generation) (2005) *built*, Apple Remote (2nd generation) (2009).
 
 **Scanner** (1 machines, 1 shapes)
 
@@ -1463,7 +1507,7 @@ Raspberry Pi 1 B+ (2014) *built*, Raspberry Pi 2 B (2015) *built*, Raspberry Pi 
 
 Five-bay NAS *built*, Four-bay NAS *built*, One-bay NAS *built*, Rack NAS *built*, Two-bay NAS *built*.
 
-### Phase 7: Raspberry Pi (19 machines, 11 shapes to build)
+### Phase 7: Raspberry Pi (19 machines, 10 shapes to build)
 
 **Compute Module** (6 machines, 3 shapes)
 
@@ -1477,9 +1521,9 @@ Raspberry Pi 500+ (2025).
 
 Raspberry Pi 1 Model B (2012), Raspberry Pi 1 Model A (2013), Raspberry Pi 1 Model A+ (2014), Raspberry Pi 2 Model B v1.2 (2016) *built*.
 
-**Pico** (4 machines, 4 shapes)
+**Pico** (4 machines, 3 shapes)
 
-Raspberry Pi Pico (2021), Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024), Raspberry Pi Pico 2 W.
+Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024), Raspberry Pi Pico 2 W.
 
 **Zero** (4 machines, 0 shapes)
 

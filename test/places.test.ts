@@ -167,6 +167,10 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
   const hidden: Readonly<Record<string, readonly string[]>> = {
     "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES,
+    // the well of the tracker is seen only with its steel back off
+    "apple-airtag-1st-generation back": ["#38404f"],
+    // with its cell lifted out the Palm III is drawn a little smaller, too small for one facet by its cover's pin
+    "palm-iii cell-1 open=1": ["#343e4f"],
   };
   for (const host of some)
     for (const [name, place] of Object.entries(placesOf(host)))
@@ -176,7 +180,7 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
           const fitted = settled(host, { wire: "none", open, with: { [name]: object } });
           const alone = buildDevice(host, { wire: "none", open: fitted?.open, ...(place.own ? { with: { [name]: "none" } } : {}) });
           const now = fills(buildDevice(host, fitted).svg());
-          assert.deepEqual([...fills(alone.svg())].filter((fill) => !now.has(fill)), hidden[`${host} ${name}`] ?? [], `${host} ${name} open=${open}`);
+          assert.deepEqual([...fills(alone.svg())].filter((fill) => !now.has(fill)), hidden[`${host} ${name} open=${open}`] ?? hidden[`${host} ${name}`] ?? [], `${host} ${name} open=${open}`);
         }
 });
 

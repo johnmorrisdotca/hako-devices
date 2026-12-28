@@ -39,7 +39,7 @@ export const STEAM_PLUGS: Record<string, Plug> = {
   [cable]: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "steam-controller-receiver": { at: [0, 3.8, 5], into: [0, 0, 1], up: [0, 1, 0] },
   "steam-controller-battery-cover": { at: [0, 10, 0], into: [0, -1, 0], up: [0, 0, 1] },
-  "steam-controller-aa-cell": { at: [0, 7.1, 0], into: [1, 0, 0], up: [0, 1, 0] },
+  "steam-controller-aa-cell": { at: [0, 7.25, 0], into: [1, 0, 0], up: [0, 1, 0] },
   "steam-deck-ac-adapter": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
 };
 

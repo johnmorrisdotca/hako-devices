@@ -2,6 +2,7 @@
 // ours, from the proportions in the Old Organizers photographs. The hinge
 // stops, button travel, battery lift and pen dimensions are estimates.
 import type { DeviceState } from "../../moving.ts";
+import { loadCells } from "./bays.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Vec3 } from "../kit.ts";
@@ -165,6 +166,7 @@ export function palmIII(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: [...front(), ...rear()] };
   fitted(model, place(34.4, 15, -10.8), palmStylus(), "stylus", state);
   fitted(model, place(0, 16, back), palmDoor(), "battery", state, key);
+  loadCells(model, key, state);
   fitted(model, place(0, 1, 1.5), palmCover(), "cover", state, key);
   const shutter = body(shell, plate(-11.2, 0.3, 11.2, 7.7, 0.5, 2), -14.6, -13.4, { back: 0.2 }, place(), { weight: 0.45 });
   for (const [name, pieces] of [["port", [shutter]], ["contrast", contrast()]] as const) {
