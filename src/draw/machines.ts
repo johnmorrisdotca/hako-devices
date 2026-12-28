@@ -1,7 +1,7 @@
 // The drawings of the well-known machines, from the one description their meshes use (build/machines.ts).
 import * as THREE from "three";
 import type { Vec3 } from "../build/kit.ts";
-import { keyPlacements } from "../build/keys.ts";
+import { middleOf, type PadKey, padTop, padTravel } from "../build/machines/pad.ts";
 import { bandPoints, eachMark, type MachineSpec, type Mark, type MarkKind, smileOutline } from "../build/machines.ts";
 import { DARK, HOLE, METAL } from "./common.ts";
 import { type Drawing, type ShapeStyle, type SolidStyle, X, Y } from "./drawing.ts";
@@ -29,12 +29,31 @@ const PAINT: Readonly<Record<string, ShapeStyle>> = {
   "screen-glass": { fill: "#1a1e18", stroke: "#8fa1b8", sw: 0.4 },
   "lcd-grey": { fill: "#8d9a84", stroke: "#8fa1b8", sw: 0.4 },
   "shell-blue": { fill: "#7f9fc4", stroke: "#8fa1b8", sw: 0.5 },
+  "deck-white": { fill: "#dcd8cc", stroke: "#8fa1b8", sw: 0.5 },
+  "lid-red": { fill: "#9d2428", stroke: "#8fa1b8", sw: 0.5 },
 };
 const BLUE: SolidStyle = { top: "#7aa0cc", front: "#3f6fb0", side: "#2c4f86", sw: 1.3 };
 
 function paintOf(mark: Mark): ShapeStyle {
   if (mark.kind === "light") return { fill: "#ff5a4a", stroke: "#8fa1b8", sw: 0.5 };
   return (mark.material && PAINT[mark.material]) || STYLE[mark.kind];
+}
+
+/** The keys of a pad: where each stands on the face, and its top, lower when it is held. */
+function drawPad(d: Drawing, pad: readonly PadKey[], face: number, layer: number, pressed: readonly string[]) {
+  const feet: Vec3[][] = [];
+  const tops = new Map<string, Vec3[][]>();
+  const signs = new Map<string, Vec3[][]>();
+  for (const key of pad) {
+    const z = face + padTop(key) - (pressed.includes(key.name) ? padTravel(key) : 0);
+    const [cx, cy] = middleOf(key.outline);
+    feet.push(key.outline.map(([x, y]) => [x, y, face + (key.out ?? 0)] as Vec3));
+    tops.set(key.mat, [...(tops.get(key.mat) ?? []), key.outline.map(([x, y]) => [cx + (x - cx) * 0.86, cy + (y - cy) * 0.86, z] as Vec3)]);
+    if (key.sign) signs.set(key.sign.mat, [...(signs.get(key.sign.mat) ?? []), key.sign.outline.map(([x, y]) => [x, y, z + 0.05] as Vec3)]);
+  }
+  d.shapes(feet, { fill: "#05080e", stroke: "#8fa1b8", sw: 0.4 }, layer);
+  for (const [mat, shapes] of tops) d.shapes(shapes, PAINT[mat] ?? KEY, layer + 0.1);
+  for (const [mat, shapes] of signs) d.shapes(shapes, PAINT[mat] ?? KEY, layer + 0.2);
 }
 
 function drawFace(d: Drawing, marks: readonly Mark[], thick: number, yShift: number) {
@@ -54,7 +73,7 @@ function drawFace(d: Drawing, marks: readonly Mark[], thick: number, yShift: num
   }
 }
 
-function drawFlip(d: Drawing, spec: MachineSpec) {
+function drawFlip(d: Drawing, spec: MachineSpec, pressed: readonly string[]) {
   const [w, depth, h] = spec.size;
   const hinge = spec.hinge ?? h * 0.55;
   const lean = ((spec.lean ?? 20) * Math.PI) / 180;
@@ -69,6 +88,7 @@ function drawFlip(d: Drawing, spec: MachineSpec) {
   if (spec.antenna) d.cylinder(w / 2 + 0.8, -1, 1.1, hinge - spec.antenna / 2 - 1, hinge + spec.antenna / 2 - 1, undefined, 8);
   const lid = spec.marks.filter((mark) => mark.y - mark.h / 2 >= hinge - 1);
   drawFace(d, spec.marks.filter((mark) => !lid.includes(mark)), lowerT, 0);
+  if (spec.pad) drawPad(d, spec.pad, lowerT / 2, 5, pressed);
   const frame = new THREE.Matrix4().makeTranslation(0, hinge, 0).multiply(new THREE.Matrix4().makeRotationX(-lean));
   d.within(frame, () => {
     d.rounded(0, 0, w, lidT, radius, gap, h - hinge, style, 4);
@@ -77,7 +97,7 @@ function drawFlip(d: Drawing, spec: MachineSpec) {
   return d;
 }
 
-function drawShell(d: Drawing, spec: MachineSpec) {
+function drawShell(d: Drawing, spec: MachineSpec, pressed: readonly string[]) {
   const [w, depth, h] = spec.size;
   const r = Math.min(spec.corner, w / 2 - 0.6, h / 2 - 0.6);
   const style = spec.body === "plastic-blue" ? BLUE : spec.body === "brushed-silver" || spec.body === "shell-silver" ? METAL : undefined;
@@ -87,36 +107,39 @@ function drawShell(d: Drawing, spec: MachineSpec) {
   for (const mark of spec.marks) {
     if (mark.face !== "front") continue;
     const paint = paintOf(mark);
+    // a cover lies under the screen on it, and a screen under what is printed over it
+    const layer = mark.kind === "panel" && mark.h > 36 ? 3 : mark.kind === "screen" || mark.kind === "lcd" || mark.kind === "panel" ? 3.5 : 4;
     eachMark(mark, (x, y) => {
       if (Math.abs(x) > w / 2) {
-        d.rect([Math.sign(x) * (w / 2 + 0.7), y, 0], X, Y, 1.6, mark.h, paint, 4, 0.4);
+        d.rect([Math.sign(x) * (w / 2 + 0.7), y, 0], X, Y, 1.6, mark.h, paint, layer, 0.4);
         return;
       }
       const c: Vec3 = [x, y, depth / 2 + 0.3 + (mark.out ?? 0)];
       if (mark.kind === "panel" && mark.h > 36 && mark.material === "shell-silver") {
         const z = c[2];
-        d.flat(smileOutline(mark.w, mark.h, 6).map(([px, py]) => [x + px, y + py, z] as Vec3), [0, 0, 1], paint, 4);
+        d.flat(smileOutline(mark.w, mark.h, 6).map(([px, py]) => [x + px, y + py, z] as Vec3), [0, 0, 1], paint, layer);
         return;
       }
       const pill = mark.kind === "key" && !mark.round && mark.w > mark.h * 1.4;
       const tall = mark.kind === "key" && !mark.round && mark.h > mark.w * 1.3;
-      if (mark.round) d.circle(c, X, Y, mark.w / 2, paint, 4);
-      else d.rect(c, X, Y, mark.w, mark.h, paint, 4, pill ? mark.h / 2 : tall ? mark.w / 2 : Math.min(mark.w, mark.h) * 0.28);
+      const bow = mark.bow ?? 0;
+      if (bow > 0 && !mark.cols && mark.h < 2 && mark.w > 20) {
+        d.line([...Array(13).keys()].map((i) => [mark.x + (i / 12 - 0.5) * mark.w, mark.y - bow * (1 - (i / 6 - 1) ** 2), c[2]] as Vec3), { stroke: paint.fill, sw: 1.2 }, layer);
+        return;
+      }
+      if (mark.round) d.circle(c, X, Y, mark.w / 2, paint, layer);
+      else d.rect(c, X, Y, mark.w, mark.h, paint, layer, pill ? mark.h / 2 : tall ? mark.w / 2 : Math.min(mark.w, mark.h) * 0.28);
     });
   }
-  if (spec.keyLayout) {
-    for (const key of keyPlacements(spec.keyLayout)) {
-      d.rect([key.x, key.y, depth / 2 + 0.8], X, Y, key.w, key.h, PAINT.alu, 4, Math.min(key.w, key.h) * 0.28);
-    }
-  }
+  if (spec.pad) drawPad(d, spec.pad, depth / 2, 5, pressed);
   return d;
 }
 
-export function machine(d: Drawing, spec: MachineSpec) {
+export function machine(d: Drawing, spec: MachineSpec, pressed: readonly string[] = []) {
   const [w, depth, h] = spec.size;
   const band: ShapeStyle = { stroke: "#8fa1b8", sw: 3 };
-  if (spec.shape === "flip") return drawFlip(d, spec);
-  if (spec.shape === "shell") return drawShell(d, spec);
+  if (spec.shape === "flip") return drawFlip(d, spec, pressed);
+  if (spec.shape === "shell") return drawShell(d, spec, pressed);
   if (spec.shape === "headphones") {
     d.line(bandPoints("headphones", w, depth, h), band, 1);
     for (const side of [-1, 1]) d.rounded(side * (w / 2 - 17), 0, 34, depth, spec.corner, 0, 110, { layer: 2 }, 5);
@@ -157,5 +180,6 @@ export function machine(d: Drawing, spec: MachineSpec) {
       else d.rect(c, X, v, mark.w, mark.h, STYLE[mark.kind], layer, Math.min(mark.w, mark.h) * 0.12);
     });
   });
+  if (spec.pad) drawPad(d, spec.pad, depth / 2, 6, pressed);
   return d;
 }

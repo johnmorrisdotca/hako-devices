@@ -1,9 +1,26 @@
 // The one-off Macs: the Portable, the Twentieth Anniversary Macintosh and the G4 Cube.
+import * as THREE from "three";
 import { lean, type DeskSpec, block, onFace } from "../../desk.ts";
+import type { KeyRow } from "../../keys.ts";
+import { slope } from "../../shaped/commodore-parts.ts";
 import type { Material } from "../../kit.ts";
 import { BEIGE } from "./shared.ts";
 
-/** The Macintosh Portable, from a photograph: the lid stands up, its picture between two square panels; on the deck the keys to the left and the ball to the right, a band of slits behind them. */
+/** The Portable's deck falls this many degrees to the front; the frame of the face at world depth `z`: in it y rises off the deck and z runs down it. */
+const PORTABLE_FALL = 10.2;
+const onSlope = (z: number) => slope({ z, y: 44 + (161 - z) * Math.tan((PORTABLE_FALL * Math.PI) / 180) + 0.3, fall: PORTABLE_FALL });
+/** Its keys: a pitch of 19.4 by 18.4 mm, the row from esc to delete at the back, and the button under the ball. */
+const PORTABLE_KEYS: KeyRow[] = (
+  [
+    ["esc 1 2 3 4 5 6 7 8 9 0 minus equal delete", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5]],
+    ["tab q w e r t y u i o p bracket-left bracket-right backslash", [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+    ["control a s d f g h j k l semicolon quote return", [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.75]],
+    ["shift z x c v b n m comma period slash shift-right", [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25]],
+    ["caps-lock option command backquote space enter arrow-left arrow-right arrow-down arrow-up", [1, 1, 1.75, 1, 4.75, 1, 1, 1, 1, 1]],
+  ] as const
+).map(([names, units], row) => ({ names: names.split(" "), y: -(row * 18.4 + 9.2), x: -44, h: 16.6, gap: 1.8, keys: units.map((unit) => unit * 19.4 - 1.8) }));
+
+/** The Macintosh Portable, from photographs: the lid stands up, its picture between two square recesses; on the slope the keys to the left, the ball and its button to the right, a band of slits behind them. Every key goes down in the live view. */
 export const MAC_PORTABLE: DeskSpec = (() => {
   const W = 387.3;
   const D = 366.5;
@@ -13,19 +30,31 @@ export const MAC_PORTABLE: DeskSpec = (() => {
   const hingeZ = -F + 30;
   const hinge = lean(14, hingeY, hingeZ);
   const f = onFace("front", hingeZ, hinge);
-  const top = onFace("top", 60.4, lean(-10.2, 60, 70));
+  const top = onFace("top", 60.4, lean(-PORTABLE_FALL, 60, 70));
+  const side = onFace("right", W / 2);
+  const flat = (z: number) => onSlope(z).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
+  const cap = { height: 8, inset: [1.8, 1.8, 2.4] as const, round: 1.6, dish: 0.5, travel: 3.5, material: "plastic-platinum" as const };
   return {
+    packed: true,
     pieces: [
       { is: "side", mat: BEIGE, w: W, points: [[F, 0], [-F, 0], [-F, H - 8], [-F + 60, H - 8], [F - 22, 44], [F, 28]] },
+      // the hinge's round bar, the floppy's slot and the joint down the side
+      { is: "tube", mat: BEIGE, points: [[-W / 2 + 12, hingeY - 2, hingeZ], [W / 2 - 12, hingeY - 2, hingeZ]], r: 10 },
+      side.mark("slot", 62, 52, 92, 5, { r: 1.5 }),
+      side.mark("slot", -8, 27, 300, 1.4, { mat: "beige-shade" }),
       { is: "loft", mat: BEIGE, frame: hinge, rings: [{ z: hingeZ, w: W, h: 226, y: hingeY + 113, r: 4 }, { z: hingeZ - 18, w: W, h: 226, y: hingeY + 113, r: 4 }] },
       f.mark("panel", 0, hingeY + 120, 256, 172, { mat: "plastic-grey" }),
       { is: "screen", frame: hinge, at: [0, hingeY + 120, hingeZ + 0.3], w: 244, h: 160, kind: "panel" },
-      f.mark("shell", -158, hingeY + 150, 34, 40, { mat: BEIGE }),
-      f.mark("shell", 158, hingeY + 150, 34, 40, { mat: BEIGE }),
-      // on the deck, lying on its slope
-      top.mark("key", -56, 72, 15, 15, { cols: 14, rows: 5, gap: 3 }),
-      top.mark("shell", 136, 74, 80, 80, { r: 4, mat: "plastic-grey" }),
-      top.round("metal", 136, 70, 42, { over: 1 }),
+      f.mark("shell", -158, hingeY + 150, 34, 40, { mat: "beige-shade" }),
+      f.mark("shell", 158, hingeY + 150, 34, 40, { mat: "beige-shade" }),
+      top.mark("slot", 0, 28, 1.6, 52, { cols: 34, gap: 8.4, mat: "beige-shade" }),
+      // the tray the keys and the ball's plate stand in
+      { ...block("beige-shade", -44, 46, 286, 94, -0.2, 0.4, { r: 2, frame: onSlope(64) }) },
+      { ...block(BEIGE, 141, 36, 76, 70, 0, 2.4, { r: 3, edge: 1, frame: onSlope(64) }) },
+      { is: "turned", mat: "beige-shade", x: 141, z: 34, points: [[22, 2], [22, 3.4], [18, 3.4], [18, 2]], seg: 28, frame: onSlope(64) },
+      { is: "turned", mat: "plastic-white", x: 141, z: 34, points: [[16, 2], [15.4, 7], [13, 11], [8, 14], [0, 15]], seg: 28, frame: onSlope(64) },
+      { is: "keys", layout: { u: 1, rows: PORTABLE_KEYS }, cap, frame: flat(64) },
+      { is: "keys", layout: { u: 1, rows: [{ names: ["button"], y: -83, x: 141, h: 16.6, gap: 0, keys: [76] }] }, cap: { ...cap, travel: 2 }, frame: flat(64) },
     ],
     prints: [{ id: "lid", at: [0, hingeY + 113, hingeZ - 18.3], turn: [0, 180, 0], w: 180, h: 30, frame: hinge }],
   };

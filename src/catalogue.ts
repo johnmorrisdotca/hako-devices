@@ -3,6 +3,7 @@
 import { DESK_ROWS } from "./desk-rows.ts";
 import { type BaseInfo, checkWith, type Description, type FitReport } from "./fit.ts";
 import { GADGET_ROWS } from "./gadget-rows.ts";
+import { LAPTOP_ROWS } from "./laptop-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import type { Size } from "./parts.ts";
 import { RENAMED_IDS } from "./renamed.ts";
@@ -162,6 +163,7 @@ export const DEVICES: readonly Device[] = [
   whole("macbook-pro-14-silver", "MacBook Pro 14-inch, silver", "laptops", [313, 221, 16], ports({ thunderbolt: 3, hdmi: 1, "sd-card": 1, power: 1, audio: 1 })),
   whole("macbook-pro-16-black", "MacBook Pro 16-inch, black", "laptops", [356, 248, 17], ports({ thunderbolt: 3, hdmi: 1, "sd-card": 1, power: 1, audio: 1 })),
   whole("macbook-pro-17-inch", "MacBook Pro 17-inch", "laptops", [392, 265, 25.9], ports({ "usb-a": 3, power: 1, audio: 1, "sd-card": 1 })),
+  ...LAPTOP_ROWS.map(([key, name, size, sockets]) => whole(key, name, "laptops", size, ports(sockets))),
 
   whole("ipad-mini", "iPad mini", "tablets-phones", [195, 135, 6], ports({ "usb-c": 1 })),
   whole("ipad", "iPad", "tablets-phones", [249, 180, 7], ports({ "usb-c": 1 })),

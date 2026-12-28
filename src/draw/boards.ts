@@ -1,7 +1,8 @@
 // The drawings of the boards: the board and the tall parts as solids, the rest as flat shapes on them. No marks.
+import { PI_CAPS, piKeys } from "../build/pi/keyboards.ts";
 import { BLACK, type BoardPoint, GOLD, GREEN, header, HOLE, METAL, part, pcb, piEdges, RED, board } from "./common.ts";
 import { BLUE } from "./common.ts";
-import { type Drawing, NZ, X, Y } from "./drawing.ts";
+import { type Drawing, type SolidStyle, NZ, X, Y } from "./drawing.ts";
 import type { Vec3 } from "../build/kit.ts";
 
 export interface BoardArtContext {
@@ -224,10 +225,9 @@ const FRONT_H = 12.5;
 const BACK_H = 23;
 const deck = (x: number, z: number, lift = 0): Vec3 => [x, FRONT_H + ((BACK_H - FRONT_H) * (D / 2 - z)) / D + lift, z];
 
-/** The keyboard computers: the pale deck on its slope with the band under it, the keys as a grid. */
-function keyboard(d: Drawing, lights: readonly (readonly [number, string])[]) {
-  const low = { top: "#4a5160", front: "#6b7280", side: "#4a5160", sw: 1.4 };
-  d.rounded(0, 0, W, D, 9, 0, 3.4, low, 3);
+/** The keyboard computers: the white deck on its slope with the band under it, every key as its side and its top. */
+function keyboard(d: Drawing, layout: "pi400" | "pi500", lights: readonly (readonly [number, string])[], band: SolidStyle, pressed: readonly string[]) {
+  d.rounded(0, 0, W, D, 9, 0, 3.4, band, 3);
   const corners = [
     [-W / 2, -D / 2],
     [W / 2, -D / 2],
@@ -243,28 +243,36 @@ function keyboard(d: Drawing, lights: readonly (readonly [number, string])[]) {
     { fill: "url(#top)", stroke: "#c8d2e0", sw: 1.8 },
     2,
   );
-  const x0 = -135;
-  const x1 = 135;
-  const zs = [-46.5, -37, -22.4, -7.2, 8, 23.2, 44];
-  const rows: [Vec3, Vec3][] = zs.map((z) => [deck(x0, z, 0.2), deck(x1, z, 0.2)]);
-  const cols: [Vec3, Vec3][] = [];
-  zs.slice(0, -1).forEach((z, r) => {
-    const count = r === 5 ? 9 : 14;
-    const offset = [0, 0, 4.5, 8, 11, 0][r];
-    for (let i = 1; i < count; i++) {
-      const x = x0 + offset + (i * (x1 - x0)) / count;
-      if (r === 5 && x > -60 && x < 50) continue;
-      if (x < x1) cols.push([deck(x, z, 0.2), deck(x, zs[r + 1], 0.2)]);
-    }
-  });
-  d.lines([...rows, ...cols], { stroke: "#8fa1b8", sw: 0.9, opacity: 0.75 }, 3);
-  for (const [x, colour] of lights) d.light(deck(x, -53, 0.2), colour, 1, 5);
+  const board = piKeys(layout);
+  const sides: Vec3[][] = [];
+  const tops: Vec3[][] = [];
+  for (const key of board.keys) {
+    const lift = PI_CAPS.rise - (pressed.includes(key.name) ? PI_CAPS.travel : 0);
+    const at = (inset: number, up: number) =>
+      [
+        [-1, -1],
+        [1, -1],
+        [1, 1],
+        [-1, 1],
+      ].map(([sx, sz]) => deck(key.x + sx * (key.w / 2 - inset), key.z + sz * (key.d / 2 - inset), up));
+    sides.push([...at(0, 0.2), ...at(0.5, lift)]);
+    tops.push(at(0.5, lift));
+  }
+  d.shapes(sides, { fill: "#3a475c", stroke: "#8fa1b8", sw: 0.45 }, 3, true);
+  d.shapes(tops, { fill: "#56657c", stroke: "#c8d2e0", sw: 0.35 }, 3.01);
+  for (const [x, colour] of lights) d.light(deck(x, board.z - board.d / 2 - 2, 0.3), colour, 1, 5);
 }
 
-export const pi400 = (d: Drawing) =>
-  keyboard(d, [
-    [116, GREEN],
-    [122, RED],
-    [128, GREEN],
-  ]);
-export const pi500 = (d: Drawing) => keyboard(d, [[130, GREEN]]);
+export const pi400 = (d: Drawing, pressed: readonly string[] = []) =>
+  keyboard(
+    d,
+    "pi400",
+    [
+      [92, GREEN],
+      [100, RED],
+      [108, GREEN],
+    ],
+    { top: "#7a1f3d", front: "#9c2748", side: "#6a1a34", sw: 1.4 },
+    pressed,
+  );
+export const pi500 = (d: Drawing, pressed: readonly string[] = []) => keyboard(d, "pi500", [[104, GREEN]], { top: "#4a5160", front: "#6b7280", side: "#4a5160", sw: 1.4 }, pressed);

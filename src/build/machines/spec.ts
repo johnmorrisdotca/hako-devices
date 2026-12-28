@@ -1,5 +1,5 @@
-import type { KeyLayout } from "../keys.ts";
 import type { Material, Vec3 } from "../kit.ts";
+import type { PadKey } from "./pad.ts";
 
 export type MarkKind = "screen" | "lcd" | "dark" | "panel" | "slot" | "key" | "light";
 
@@ -47,8 +47,8 @@ export interface MachineSpec {
   chin?: number;
   /** How far each side tucks in at the middle, for a waisted shell. */
   waist?: number;
-  /** A keypad from the shared builder, instead of a hand-drawn grid. */
-  keyLayout?: KeyLayout;
+  /** The keys on the front, which can be pressed. */
+  pad?: readonly PadKey[];
 }
 
 /** Points along the band over the head of a pair of headphones, or round the back of a headset. */

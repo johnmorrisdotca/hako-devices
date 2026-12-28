@@ -3,7 +3,7 @@
 // Commodore PET 2001 (1) by Alexander Svensson, CC BY 2.0, straight from the front; Commodore PET 2001 by Jean-Christophe Benoist, CC BY 3.0, and Commodore PET 2001 Bonami 01 by Prolete, CC0, from
 // above; Commodore Pet Computer by Don DeBold, CC BY 2.0, for the keys and their colours). Its back was only looked at and measured, on a photograph whose licence is not stated (Dave Dunfield's
 // page of his own machines), and the tape deck's parts on a share-alike one (Commodore pet 2001 internal cassette recorder by Parrot of Doom). No photograph of its underside was found: the four
-// feet are an estimate. No name on the band, no badge, no words on a plate and no mark on any key. Its mains lead, which does not come off, is drawn as the grommet it leaves by.
+// feet are an estimate. No name on the band, no badge, no words on a plate and no mark on any key: every key, the tape deck's five too, goes down in the live view. Its mains lead, which does not come off, is drawn as the grommet it leaves by.
 import * as THREE from "three";
 import { block, type DeskSpec, onFace, type Piece, type Ring } from "../desk.ts";
 import { filleted } from "../forms.ts";
@@ -57,13 +57,13 @@ const PITCH = 14.3;
 const GAP = 3.8;
 const [MAIN, PAD, DOWN] = [42 - 5.5 * PITCH, 165 - 2 * PITCH, 72];
 const [PALE, RED, BLUE]: Material[] = ["key-sky", "rainbow-red", "rainbow-blue"];
-const keys = (left: number, index: number, from: number, widths: number[], material?: Material, rows = 1): KeyRow => {
+const keys = (left: number, index: number, from: number, names: string, widths: number[], material?: Material, rows = 1): KeyRow => {
   const units = widths.reduce((sum, width) => sum + width, 0);
-  return { y: -(DOWN + (index + rows / 2) * PITCH), h: rows * PITCH - GAP, gap: GAP, keys: widths.map((width) => width * PITCH - GAP), x: left + (from + units / 2) * PITCH, ...(material ? { material } : {}) };
+  return { names: names.split(" "), y: -(DOWN + (index + rows / 2) * PITCH), h: rows * PITCH - GAP, gap: GAP, keys: widths.map((width) => width * PITCH - GAP), x: left + (from + units / 2) * PITCH, ...(material ? { material } : {}) };
 };
 const ones = (count: number) => Array<number>(count).fill(1);
 const field = (left: number, across: number): Piece => onDeck(0).mark("slot", left + (across * PITCH) / 2, DOWN + 2.5 * PITCH, across * PITCH + 7, 5 * PITCH + 7, { r: 1, mat: "plastic-black" });
-const cap: CapShape = { height: 5, inset: [1.6, 1.6, 1.6], round: 1, dish: 0, material: "key-chalk" };
+const cap: CapShape = { height: 5, inset: [1.6, 1.6, 1.6], round: 1, dish: 0, material: "key-chalk", travel: 3 };
 
 /** The tape deck, let into the left of the deck: its middle, and where it begins and ends down the deck. */
 const TAPE = { x: -128, w: 137, from: 35, to: 177 };
@@ -111,7 +111,12 @@ export const COMMODORE_PET_2001: DeskSpec = {
     block("plastic-char", TAPE.x, TAPE.from + 42, TAPE.w - 22, 62, 3, 12, { edge: 1.5, fine: true, frame: deck }),
     onDeck(12).mark("slot", TAPE.x, TAPE.from + 38, 64, 24, { r: 2, mat: "black-glass" }),
     { ...onDeck(3).mark("shell", TAPE.x, TAPE.from + 82, TAPE.w - 22, 8, { mat: "console-silver" }), only: "mesh" },
-    onDeck(3).mark("key", TAPE.x, TAPE.to - 28, 20, 32, { cols: 5, gap: 2, mat: "key-chalk", deep: 12 }),
+    {
+      is: "keys",
+      layout: { u: 1, rows: [{ y: -(TAPE.to - 28), h: 32, gap: 2, keys: [20, 20, 20, 20, 20], x: TAPE.x, names: ["tape-record", "tape-rewind", "tape-forward", "tape-play", "tape-stop"] }] },
+      cap: { height: 15, travel: 7, inset: [0.6, 0.6, 1.5], round: 1, dish: 0, material: "key-chalk" },
+      frame: deck.clone().multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)),
+    },
     field(MAIN, 11),
     field(PAD, 4),
     {
@@ -119,25 +124,26 @@ export const COMMODORE_PET_2001: DeskSpec = {
       layout: {
         u: 1,
         rows: [
-          keys(MAIN, 0, 0, ones(11), PALE),
-          keys(MAIN, 1, 0, ones(10)),
-          keys(MAIN, 1, 10, [1], PALE),
-          keys(MAIN, 2, 0, ones(10)),
-          keys(MAIN, 3, 0, ones(7)),
-          keys(MAIN, 3, 7, ones(3), PALE),
+          keys(MAIN, 0, 0, "exclamation quote number-sign dollar percent apostrophe ampersand backslash paren-left paren-right arrow-left", ones(11), PALE),
+          keys(MAIN, 1, 0, "q w e r t y u i o p", ones(10)),
+          keys(MAIN, 1, 10, "arrow-up", [1], PALE),
+          keys(MAIN, 2, 0, "a s d f g h j k l colon", ones(10)),
+          keys(MAIN, 3, 0, "z x c v b n m", ones(7)),
+          keys(MAIN, 3, 7, "comma semicolon question", ones(3), PALE),
           // the key for a new line, two rows high
-          keys(MAIN, 2, 10, [1], RED, 2),
-          keys(MAIN, 4, 0, [1], RED),
-          keys(MAIN, 4, 1, [1], BLUE),
-          keys(MAIN, 4, 2, ones(3), PALE),
-          keys(MAIN, 4, 5, [2], RED),
-          keys(MAIN, 4, 7, ones(2), PALE),
-          keys(MAIN, 4, 9, [1], BLUE),
-          keys(MAIN, 4, 10, [1], RED),
-          keys(PAD, 0, 0, [1], RED),
-          keys(PAD, 0, 1, ones(2), BLUE),
-          keys(PAD, 0, 3, [1], RED),
-          ...[1, 2, 3, 4].map((index) => keys(PAD, index, 0, ones(4))),
+          keys(MAIN, 2, 10, "return", [1], RED, 2),
+          keys(MAIN, 4, 0, "shift", [1], RED),
+          keys(MAIN, 4, 1, "reverse", [1], BLUE),
+          keys(MAIN, 4, 2, "at bracket-left bracket-right", ones(3), PALE),
+          keys(MAIN, 4, 5, "space", [2], RED),
+          keys(MAIN, 4, 7, "less-than greater-than", ones(2), PALE),
+          keys(MAIN, 4, 9, "run-stop", [1], BLUE),
+          keys(MAIN, 4, 10, "shift-right", [1], RED),
+          keys(PAD, 0, 0, "clear-home", [1], RED),
+          keys(PAD, 0, 1, "cursor-down cursor-right", ones(2), BLUE),
+          keys(PAD, 0, 3, "insert-delete", [1], RED),
+          // the number pad is where this machine's digits are
+          ...["7 8 9 divide", "4 5 6 multiply", "1 2 3 plus", "0 point minus equal"].map((names, index) => keys(PAD, index + 1, 0, names, ones(4))),
         ],
       },
       cap,

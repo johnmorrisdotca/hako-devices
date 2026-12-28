@@ -1,8 +1,11 @@
-// The computers inside a keyboard: 286 by 122 by 23 mm from their published drawing: pale keys on a pale deck, a thin band round the foot, the deck sloping up to the back,
-// and the sockets in a row along the back. No mark on any key.
+// The computers inside a keyboard: 286 by 122 by 23 mm from their published drawing: white keys on a white deck, a band round the foot (red on the 400), the deck
+// sloping up to the back, and the sockets in a row along the back. Every key goes down in the live view. No mark on any key.
 import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import { box, type Box, disc, rbox, roundedSquare, slab } from "../kit.ts";
+import type { DeviceState } from "../../moving.ts";
+import { placeKeys } from "../key-caps.ts";
+import { box, type Box, disc, type Material, rbox, roundedSquare, slab } from "../kit.ts";
+import { laptopKeys } from "../laptop-keys.ts";
 
 const W = 286;
 const D = 122;
@@ -24,36 +27,27 @@ function shell() {
   return toCreasedNormals(g, (35 * Math.PI) / 180);
 }
 
-const ROWS: { z: number; h: number; keys: number[] }[] = [
-  // the function row is shorter, as on the real ones; the sizes are key widths
-  { z: -44, h: 9.8, keys: Array<number>(15).fill(1) },
-  { z: -30, h: 13.6, keys: [...Array<number>(13).fill(1), 2] },
-  { z: -14.8, h: 13.6, keys: [1.5, ...Array<number>(12).fill(1), 1.5] },
-  { z: 0.4, h: 13.6, keys: [1.75, ...Array<number>(11).fill(1), 2.25] },
-  { z: 15.6, h: 13.6, keys: [2.25, ...Array<number>(10).fill(1), 1.75, 1] },
-  { z: 30.8, h: 13.6, keys: [1, 1, 1, 1, 6, 1, 1, 1, 1, 1] },
-];
+/** The keys of each model, from the back of the deck's slope, in millimetres. */
+export function piKeys(layout: "pi400" | "pi500") {
+  const board = laptopKeys({ u: 18.1, gap: 2.6, layout });
+  const back = -board.d / 2 + 4;
+  return { keys: board.keys.map((key) => ({ ...key, z: back + key.z })), w: board.w, d: board.d, z: back + board.d / 2 };
+}
+/** How high the caps stand on the deck and how far they go down. */
+export const PI_CAPS = { rise: 2.4, travel: 1.9 };
 
 /** One keyboard deck, with its lights over the right-hand keys. The whole deck is drawn on the slope. */
-function keyboardComputer(m: Box, { lights }: { lights: readonly (readonly [number, "led-power" | "led-red"])[] }) {
-  m.add("band-grey", slab(roundedSquare(W, D, 9, 8), 3.6, 0.8, { curve: 8, bevelSeg: 2 }), [0, 0, 0]);
-  m.add("deck-white", shell(), [0, 3, 0]);
+function keyboardComputer(m: Box, { band, layout, lights }: { band: Material; layout: "pi400" | "pi500"; lights: readonly (readonly [number, "led-power" | "led-red"])[] }, state?: DeviceState) {
+  m.add(band, slab(roundedSquare(W, D, 9, 8), 3.6, 0.8, { curve: 8, bevelSeg: 2 }), [0, 0, 0]);
+  m.add("pi-deck", shell(), [0, 3, 0]);
   const middle = (FRONT + BACK) / 2;
   const frame = new THREE.Matrix4().makeTranslation(0, middle, 0).multiply(new THREE.Matrix4().makeRotationX((SLOPE * Math.PI) / 180));
-  const u = 18.1;
-  const cz = 6;
-  ROWS.forEach((row) => {
-    const total = row.keys.reduce((a, b) => a + b, 0) * u;
-    let x = -total / 2;
-    row.keys.forEach((k) => {
-      const kw = k * u;
-      m.add("deck-white", rbox(kw - 2.8, 2.6, row.h, 1.5, 1), [x + kw / 2, 0.7, cz + row.z], [0, 0, 0], { frame });
-      x += kw;
-    });
-  });
+  const board = piKeys(layout);
   // the gap the keys stand in shows as a soft grey well
-  m.add("deck-well", rbox(274, 0.3, 94, 3, 1), [0, 0.03, cz - 6.6], [0, 0, 0], { frame });
-  for (const [x, material] of lights) m.add(material, disc(0.8, 12), [x, 0.08, -53], [-90, 0, 0], { frame });
+  m.add("plastic-light-grey", rbox(board.w + 3, 0.3, board.d + 3, 3, 1), [0, 0.03, board.z], [0, 0, 0], { frame });
+  placeKeys(m, board.keys, frame.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.25, 0)), { ...PI_CAPS, cap: "pi-cap", around: "grey-shade" }, state);
+  // the lights, in the gap the top row leaves behind it
+  for (const [x, material] of lights) m.add(material, disc(0.8, 12), [x, 0.3, board.z - board.d / 2 - 2], [-90, 0, 0], { frame });
   return m;
 }
 
@@ -77,14 +71,16 @@ const SOCKETS: readonly (readonly [number, number, number])[] = [
 ];
 
 /** The keyboard computer of 2020. */
-export function pi400(m: Box) {
+export function pi400(m: Box, state?: DeviceState) {
   keyboardComputer(m, {
+    band: "foot-red",
+    layout: "pi400",
     lights: [
-      [116, "led-power"],
-      [122, "led-red"],
-      [128, "led-power"],
+      [92, "led-power"],
+      [100, "led-red"],
+      [108, "led-power"],
     ],
-  });
+  }, state);
   m.printFace("deck", [0, 13, D / 2 + 0.05], [0, 0, 0], 80, 6);
   back(m, SOCKETS);
   m.add("usb-blue", box(11, 1.8, 0.6), [-14, 10.6, -D / 2 - 0.1]);
@@ -93,8 +89,8 @@ export function pi400(m: Box) {
 }
 
 /** The keyboard computer of 2024. */
-export function pi500(m: Box) {
-  keyboardComputer(m, { lights: [[130, "led-power"]] });
+export function pi500(m: Box, state?: DeviceState) {
+  keyboardComputer(m, { band: "pi-deck", layout: "pi500", lights: [[104, "led-power"]] }, state);
   m.printFace("deck", [0, 13, D / 2 + 0.05], [0, 0, 0], 80, 6);
   back(m, SOCKETS);
   m.add("usb-blue", box(11, 1.8, 0.6), [-32, 10.6, -D / 2 - 0.1]);

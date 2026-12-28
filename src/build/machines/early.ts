@@ -1,4 +1,5 @@
 // Handhelds, organisers, consoles, computers and earbuds: the machines first drawn here, one body each with marks on its face.
+import { palmV } from "./phone-pads.ts";
 import { front, top, type MachineSpec } from "./spec.ts";
 
 export const EARLY: Readonly<Record<string, MachineSpec>> = {
@@ -8,27 +9,22 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 9,
     marks: [front("panel", 0, 84, 38, 34), front("lcd", 0, 85, 30, 22), front("key", 0, 58, 20, 7), front("key", 0, 30, 9, 5, { cols: 3, rows: 4, gap: 3 })],
   },
-  // The museum page gives 80 x 115 x 10 mm, and the same page's inches (4.5 by 3.1 by 0.4, shorter and thinner) name the height, the width and the thickness. A metal slab, a green-grey screen, four round keys, a tall centre rocker and a dark cap. No word.
+  // The museum page gives 80 x 115 x 10 mm, and the same page's inches (4.5 by 3.1 by 0.4, shorter and thinner) name the height, the width and the thickness. A metal slab, a green-grey screen, four round keys, a tall centre rocker and a dark cap, and the four touch marks under the screen. No word.
   "palm-v": {
     size: [80, 10, 115],
     body: "brushed-silver",
     corner: 8,
     shape: "shell",
+    pad: palmV,
     marks: [
       front("screen", 0, 74, 64, 64, { material: "lcd-grey", out: 0.25 }),
       front("slot", 0, 50, 58, 0.6, { material: "plastic-char", out: 0.4 }),
-      front("key", -22, 46, 5, 4, { material: "plastic-black", out: 0.65 }),
-      front("key", -8, 46, 6, 3.4, { material: "plastic-black", out: 0.65 }),
-      front("key", 8, 46, 4.5, 4.5, { round: true, material: "plastic-black", out: 0.65 }),
-      front("key", 22, 46, 5, 4, { material: "plastic-black", out: 0.65 }),
-      front("key", -30, 26, 8, 8, { round: true, material: "plastic-char", out: 0.4 }),
-      front("key", -16, 26, 8, 8, { round: true, material: "plastic-char", out: 0.4 }),
-      front("key", 0, 26, 8, 16, { material: "plastic-black", out: 0.45 }),
-      front("key", 16, 26, 8, 8, { round: true, material: "plastic-char", out: 0.4 }),
-      front("key", 30, 26, 8, 8, { round: true, material: "plastic-char", out: 0.4 }),
+      front("dark", -22, 46, 5, 4, { material: "plastic-black", out: 0.65 }),
+      front("dark", -8, 46, 6, 3.4, { material: "plastic-black", out: 0.65 }),
+      front("dark", 8, 46, 4.5, 4.5, { round: true, material: "plastic-black", out: 0.65 }),
+      front("dark", 22, 46, 5, 4, { material: "plastic-black", out: 0.65 }),
       front("panel", 0, 8, 76, 14, { material: "plastic-black", out: 0.2 }),
       front("slot", -24, 110, 10, 3, { material: "plastic-char", out: 0.35 }),
-      front("key", 22, 110, 8, 4, { material: "plastic-char", out: 0.4 }),
       front("key", 44, 72, 4, 64, { material: "plastic-char", out: 0.2 }),
     ],
   },

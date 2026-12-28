@@ -4,7 +4,8 @@ import { faceFrame } from "../build/nuc-frames.ts";
 import { type BladeBody, type BoardBody, type CardBody, type FaceId, type NucBody, type NucBox, SOCKET_SIZE, type Socket } from "../build/nuc-bodies.ts";
 import { GOLD, HOLE, METAL } from "./common.ts";
 import { type Drawing, type SolidStyle, X, Y, Z } from "./drawing.ts";
-import { macbookNotch } from "./macs.ts";
+import { nucLaptop } from "../build/nuc.ts";
+import { laptopDrawing } from "./laptop.ts";
 
 const LINE = "#8fa1b8";
 const SOLIDS: Partial<Record<Material, SolidStyle>> = {
@@ -160,11 +161,11 @@ function board(d: Drawing, b: BoardBody) {
 }
 
 /** Draws any body of the table. */
-export function nucBody(d: Drawing, model: Box, b: NucBody) {
+export function nucBody(d: Drawing, model: Box, b: NucBody, pressed: readonly string[] = []) {
   if (b.form === "box") box(d, b);
   else if (b.form === "card") card(d, b);
   else if (b.form === "blade") blade(d, b);
   else if (b.form === "board") board(d, b);
-  else macbookNotch(d, model, { w: b.size[0], dz: b.size[1], h: b.size[2], shell: { ...solidOf(b.shell), sw: 1.8 }, keysFill: "#05080e", pad: [130, 80], notch: false });
+  else laptopDrawing(d, model, nucLaptop(b), pressed);
   return d;
 }
