@@ -156,9 +156,9 @@ test("a controller's buttons go down by name, and its direction pad leans toward
 });
 
 test("the page hears each key go down and come up, with the kind of sound the device's keys make", () => {
-  assert.deepEqual(movesBetween(KEYBOARD, { live: true }, { live: true, pressed: ["a"] }), [{ kind: "press", name: "a", sound: "click-key" }]);
-  assert.deepEqual(movesBetween(KEYBOARD, { pressed: ["shift", "a"] }, { pressed: ["shift"] }), [{ kind: "release", name: "a", sound: "click-key" }]);
-  assert.deepEqual(movesBetween(MOUSE, undefined, { pressed: ["left"] }), [{ kind: "press", name: "left", sound: "mouse-button" }]);
+  assert.deepEqual(movesBetween(KEYBOARD, { live: true }, { live: true, pressed: ["a"] }), [{ kind: "press", name: "a", sound: "tactile-key" }]);
+  assert.deepEqual(movesBetween(KEYBOARD, { pressed: ["shift", "a"] }, { pressed: ["shift"] }), [{ kind: "release", name: "a", sound: "tactile-key" }]);
+  assert.deepEqual(movesBetween(MOUSE, undefined, { pressed: ["left"] }), [{ kind: "press", name: "left", sound: "shell-mouse" }]);
   assert.deepEqual(movesBetween(PAD, undefined, { pressed: ["a"] }), [{ kind: "press", name: "a", sound: "pad-button" }]);
   assert.equal(pressingOf("pi4"), undefined);
   assert.equal(pressingOf(KEYBOARD)?.typed?.Enter, "return");

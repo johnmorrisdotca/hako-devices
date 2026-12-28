@@ -80,8 +80,8 @@ Every key of a keyboard, the buttons and wheel of a mouse, the buttons, directio
 
 A key, a button, a switch or a wheel, a lid on its catch, a cartridge pushed home.
 
-- The kind of sound is data beside the part's name and travel: a soft key, a clicking key, a mouse button, a controller button, a lid, a cartridge.
-- Sounds are made in the browser by our own code, short and quiet: no recordings, and no start-up chime or other sound that belongs to a maker.
+- The kind of sound is data beside the part's name and travel: the key or button nearest to the real one (`SoundKind` in `src/moving.ts` lists them), a lid, a cartridge.
+- Sounds are short takes made for this package, in `data/sounds`, named `<kind>-<down|up>-<take>.mp3`, with `-space`, `-enter`, `-backspace` or `-shift` after the kind for a big key; `pnpm sounds` packs them. No hiss, no long tail, and no start-up chime or other sound that belongs to a maker.
 - The option is `sound`. The package is silent unless the page asks for it, and nothing sounds before the reader has pressed something.
 
 ### For all of them

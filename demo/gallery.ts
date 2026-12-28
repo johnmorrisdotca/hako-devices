@@ -4,8 +4,26 @@ import { FILTER_FACETS, facetCounts, facetOrder, type FilterFacetId, type Picks,
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { japanese, t } from "./words.ts";
 import { byId, el, rove, scrollWithin } from "./dom.ts";
-import { allItems, countByKind, drawingKey, facetParam, familiesOf, featuredItems, filtersOn, type Item, isNarrowed, itemById, type Kind, KINDS, offeredItems, pickedItems, readPicks, readYears, realSize, type Show, START, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "./gallery-model.ts";
+import { allItems, countByKind, type Does, doesOf, drawingKey, facetParam, familiesOf, featuredItems, filtersOn, type Item, isNarrowed, itemById, type Kind, KINDS, offeredItems, pickedItems, soundItems, readPicks, readYears, realSize, type Show, START, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "./gallery-model.ts";
 import { yearFilter } from "./year-filter.ts";
+
+const MARKS: readonly (readonly [keyof Does, string, string])[] = [
+  ["sound", "Has sound", "M3 9.5v5h3.5L11 18V6L6.5 9.5zM14 9a4 4 0 0 1 0 6M16.5 6.5a7.5 7.5 0 0 1 0 11"],
+  ["press", "Keys and buttons press", "M5 10h14v9H5zM12 2v5M9.5 4.8 12 7.3l2.5-2.5"],
+  ["open", "Opens", "M4 11v8h16v-8zM4 11 18 4"],
+];
+/** The small marks of what a machine, or any of a family, does. */
+function marksOf(items: readonly Item[], only?: keyof Does): HTMLElement | null {
+  const shown = MARKS.filter(([does]) => (!only || does === only) && items.some((item) => doesOf(item)[does]));
+  if (shown.length === 0) return null;
+  const words = shown.map(([, label]) => t(label)).join(japanese() ? "、" : ", ");
+  const box = el("span", { className: "marks", title: words });
+  box.dataset.testid = "marks";
+  box.setAttribute("role", "img");
+  box.setAttribute("aria-label", words);
+  for (const [does, , path] of shown) box.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24" data-does="${does}" aria-hidden="true"><path d="${path}"/></svg>`);
+  return box;
+}
 
 /** Machines are drawn this many at a time, more as the list is scrolled: the whole list is 2,300. */
 const PAGE = 80;
@@ -20,7 +38,7 @@ export interface GalleryHooks {
 const tagLabels = new Map<string, (typeof TAGS)[number]>(TAGS.map((tag) => [tag.id, tag]));
 const tagTitle = { en: "Device kind", ja: "機器の種類", fr: "Type d’appareil" };
 
-const address = createAddressState({ defaults: { show: "built", style: "thin", pane: "kinds", facet: "maker" } });
+const address = createAddressState({ defaults: { show: "built", style: "thin", pane: "kinds", facet: "maker", sounding: "off" } });
 
 const fileOf = (key: string, style: StyleName, folder = "") => `assets/${folder}${key}${style === "thin" ? "" : `.${style}`}.svg`;
 function drawingImg(key: string, style: StyleName, label: string, folder = "") {
@@ -41,6 +59,7 @@ export function createGallery(hooks: GalleryHooks) {
   const styleRow = byId("gallery-style");
   const kindsTab = byId("gallery-kinds");
   const filtersTab = byId("gallery-filters");
+  const soundButton = byId<HTMLButtonElement>("gallery-sound");
   const refreshRail = rove(railBox);
   const refreshSteps = rove(stepsBox);
   const refreshTiles = rove(grid);
@@ -62,7 +81,8 @@ export function createGallery(hooks: GalleryHooks) {
   const text = () => address.get("q") ?? "";
   const picks = (): Picks => readPicks((name) => address.get(name));
   const yearsNow = () => readYears((name) => address.get(name));
-  const narrowedNow = () => isNarrowed(text(), picks(), yearsNow());
+  const sounding = () => address.get("sounding") === "on";
+  const narrowedNow = () => sounding() || isNarrowed(text(), picks(), yearsNow());
 
   /** The kind in use: the one chosen, else everything when something narrows it, else the home of the machine the address names, else the first row. */
   function kindNow(): string {
@@ -103,9 +123,12 @@ export function createGallery(hooks: GalleryHooks) {
   function kindRow(id: string, title: string, pictures: readonly string[]) {
     const count = el("span", { className: "tile-size" });
     const label = el("span", { className: "tile-name", textContent: t(title) });
-    const node = el("button", { type: "button", className: "fam-chip group-card" }, kindArt(pictures), el("span", { className: "group-words" }, label, count));
+    const art = kindArt(pictures);
+    const node = el("button", { type: "button", className: "fam-chip group-card" }, art, el("span", { className: "group-words" }, label, count));
     node.dataset.testid = "gallery-card";
     node.dataset.group = id;
+    const marks = id === START ? null : marksOf(allItems().filter((item) => item.kind === id), "sound");
+    if (marks) art.append(marks);
     node.addEventListener("click", () => go({ kind: id, family: null }));
     return node;
   }
@@ -228,16 +251,17 @@ export function createGallery(hooks: GalleryHooks) {
       return;
     }
     const box = el("div", { className: "steps-row" });
-    const chip = (label: string, count: number, family: string | null) => {
+    const chip = (label: string, count: number, family: string | null, marks: HTMLElement | null = null) => {
       const node = el("button", { type: "button", className: "fam-chip facet-chip" }, el("span", { textContent: t(label) }), el("span", { className: "fold-count", textContent: String(count) }));
       node.dataset.testid = family === null ? "gallery-family-all" : "gallery-family";
       if (family !== null) node.dataset.family = family;
+      if (marks) node.append(marks);
       node.setAttribute("aria-pressed", String(family === now));
       node.addEventListener("click", () => go({ kind: kindNow(), family }));
       return node;
     };
     box.append(chip("All", members.length, null));
-    for (const [family, count] of families) box.append(chip(family, count, family));
+    for (const [family, count] of families) box.append(chip(family, count, family, marksOf(members.filter((item) => item.family === family), "sound")));
     stepsBox.replaceChildren(box);
     stepsBox.hidden = false;
     refreshSteps();
@@ -262,6 +286,8 @@ export function createGallery(hooks: GalleryHooks) {
     const covered = item.entry !== null && "mesh" in item.entry;
     const note = t(!built ? "Coming soon" : covered ? `Drawn as ${deviceByKey(meshOf(item.key) ?? "")?.name ?? mesh}` : size ? `${size[0]} by ${size[1]} by ${size[2]} mm` : "No real size");
     const node = el("button", { type: "button", className: "fam-chip tile" }, art, name, el("span", { className: "tile-size", textContent: note }));
+    const marks = marksOf([item]);
+    if (marks) art.append(marks);
     node.dataset.testid = item.part ? "part-tile" : "tile";
     node.dataset.key = item.key;
     node.dataset.status = item.status;
@@ -321,9 +347,10 @@ export function createGallery(hooks: GalleryHooks) {
     if (search.value.trim() !== value.trim()) search.value = value;
     const chosen = picks();
     const limits = yearsNow();
-    const offered = yearItems(offeredItems(allItems(), show(), value), limits);
+    const offered = soundItems(yearItems(offeredItems(allItems(), show(), value), limits), sounding());
     const shown = pickedItems(offered, chosen);
-    const narrowed = isNarrowed(value, chosen, limits);
+    const narrowed = sounding() || isNarrowed(value, chosen, limits);
+    soundButton.setAttribute("aria-pressed", String(sounding()));
     const counts = catalogueCounts();
     countNode.textContent = t(narrowed ? `${shown.length} of ${counts.total} match` : `${counts.built} of ${counts.total} built`);
     for (const button of filterRow.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.value === show()));
@@ -356,7 +383,7 @@ export function createGallery(hooks: GalleryHooks) {
       } else renderFamilies(inKind);
     }
     grid.dataset.start = String(kind === START && !everything);
-    const key = [show(), value.trim().toLowerCase(), JSON.stringify(chosen), JSON.stringify(limits), kind, family ?? "", everything].join("|");
+    const key = [show(), sounding(), value.trim().toLowerCase(), JSON.stringify(chosen), JSON.stringify(limits), kind, family ?? "", everything].join("|");
     renderTiles(items, key);
     markCurrent();
   }
@@ -390,6 +417,10 @@ export function createGallery(hooks: GalleryHooks) {
     });
     styleRow.append(button);
   }
+  soundButton.addEventListener("click", () => {
+    address.setMany({ sounding: sounding() ? "off" : "on", kind: null, family: null });
+    render();
+  });
   search.addEventListener("input", () => {
     address.setMany({ q: search.value.trim() === "" ? null : search.value, kind: null, family: null });
     render();

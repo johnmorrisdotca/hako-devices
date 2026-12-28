@@ -1,5 +1,6 @@
 // The gallery's list, with no page: every machine and loose part as one row, the kinds and families they sit in, and what a search and the filters leave. Pure, and tested by test/gallery-model.test.ts.
 import { catalogue, type CatalogueEntry, deviceByKey, headingOf, meshOf, PARTS, type Part } from "../src/index.ts";
+import { openingsOf, placesOf, pressingOf } from "../src/moving.ts";
 import { machineSearchText, searchRows } from "../src/machine-search.ts";
 import { FILTER_FACETS, inYears, lineOf, matchesPicks, type FilterFacetId, type Picks, tagsOf, type YearRange, yearSpan } from "../src/tags.ts";
 
@@ -157,6 +158,21 @@ export const readYear = (raw: string | null): number | null => (raw !== null && 
 export const readYears = (read: (name: string) => string | null): { from: number | null; to: number | null } => ({ from: readYear(read(YEAR_FROM)), to: readYear(read(YEAR_TO)) });
 /** The first and last year of the machines, for the boxes to hint at. */
 export const yearHints = () => yearSpan(allItems().filter((item) => item.part === null).map((item) => item.key));
+
+/** What a machine does when it is touched. Worked out from the lists the element moves by, so it is never out of step with them. */
+export interface Does {
+  press: boolean;
+  open: boolean;
+  sound: boolean;
+}
+const NOTHING: Does = { press: false, open: false, sound: false };
+export function doesOf(item: Item): Does {
+  if (item.part !== null || item.status !== "built") return NOTHING;
+  const pressing = pressingOf(item.key);
+  const openings = Object.values(openingsOf(item.key));
+  return { press: pressing !== undefined, open: openings.length > 0, sound: pressing !== undefined || [...openings, ...Object.values(placesOf(item.key))].some((one) => one.sound !== undefined) };
+}
+export const soundItems = (items: readonly Item[], only: boolean): Item[] => (only ? items.filter((item) => doesOf(item).sound) : [...items]);
 
 /** The drawing's key: its mesh, its own for a part, and null for a machine with no shape yet. */
 export const drawingKey = (item: Item): string | null => (item.part ? item.part.id : meshOf(item.key));

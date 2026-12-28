@@ -30,11 +30,11 @@ export const POCKET_OPENINGS: Record<string, Record<string, Opening>> = {
 };
 
 export const POCKET_PRESSINGS: Record<string, Pressing> = {
-  "nokia-3310": { sound: "rubber-key", typed: {
+  "nokia-3310": { sound: "phone-key", typed: {
     Enter: "navigate", Backspace: "clear", ArrowUp: "up", ArrowDown: "down", NumpadMultiply: "star",
     ...Object.fromEntries(Array.from({ length: 10 }, (_, n) => [`Numpad${n}`, String(n)])),
   } },
-  "nokia-3310-front-cover": { sound: "rubber-key" },
+  "nokia-3310-front-cover": { sound: "phone-key" },
   "nokia-3310-back-cover": { sound: "click-key" },
   "curta-type-i": { sound: "click-key" },
 };

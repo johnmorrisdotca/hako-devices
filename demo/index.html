@@ -28,6 +28,7 @@
               </div>
               <div class="fam-seg" role="group" aria-label="Show" data-say-label="showWhich" id="gallery-filter"></div>
               <div class="fam-seg" role="group" aria-label="Drawing style" data-say-label="lineStyle" id="gallery-style"></div>
+              <button type="button" class="fam-chip sound-only" id="gallery-sound" data-testid="gallery-sound" aria-pressed="false" data-say="withSound">With sound</button>
             </div>
             <div class="picker">
               <div class="rail-list" id="gallery-rail" role="group" aria-label="Kinds of machine" data-say-label="kindsOf"></div>
@@ -45,6 +46,7 @@
               <!-- biome-ignore lint/a11y/useHeadingContent: The stage sets the heading to the selected device name. -->
               <h2 id="device-name" data-testid="device-name"></h2>
               <span class="tag" id="device-status" data-testid="device-status" hidden></span>
+              <button type="button" class="fam-button large-toggle" id="device-large" data-testid="device-large" aria-pressed="false">Large view</button>
             </div>
             <div class="hero-view">
               <hako-device id="hero" key="pi4-pitft" fireflies data-testid="hero-device"></hako-device>

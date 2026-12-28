@@ -39,12 +39,12 @@ const COMMODORE_KEYS = {
 /** The 128 has keys of its own for the arrows, Escape, Tab, Alt and Caps Lock. */
 const C128_KEYS = { ...COMMODORE_KEYS, Escape: "escape", Tab: "tab", AltLeft: "alt", CapsLock: "caps-lock", Pause: "run-stop", ArrowUp: "cursor-up", ArrowDown: "cursor-down", ArrowLeft: "cursor-left", ArrowRight: "cursor-right" };
 const AMIGA_KEYS = { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" };
-const commodores = Object.fromEntries(["commodore-vic-20", "commodore-64", "commodore-64c", "commodore-64c-ultimate", "commodore-64-ultimate", "thec64", "commodore-sx-64", "commodore-sx-64-keyboard"].map((key) => [key, { sound: "click-key" as const, typed: COMMODORE_KEYS }]));
-const amigas = Object.fromEntries(["amiga-500", "amiga-600", "amiga-1200", "thea1200"].map((key) => [key, { sound: "click-key" as const, typed: AMIGA_KEYS }]));
+const commodores = Object.fromEntries(["commodore-vic-20", "commodore-64", "commodore-64c", "commodore-64c-ultimate", "commodore-64-ultimate", "thec64", "commodore-sx-64", "commodore-sx-64-keyboard"].map((key) => [key, { sound: "desk-key" as const, typed: COMMODORE_KEYS }]));
+const amigas = Object.fromEntries(["amiga-500", "amiga-600", "amiga-1200", "thea1200"].map((key) => [key, { sound: "desk-key" as const, typed: AMIGA_KEYS }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...commodores,
   ...amigas,
-  "commodore-128": { sound: "click-key", typed: C128_KEYS },
+  "commodore-128": { sound: "desk-key", typed: C128_KEYS },
   ...NINTENDO_PRESSINGS,
   ...STEAM_PRESSINGS,
   ...PAD_PRESSINGS,
@@ -63,15 +63,15 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },
   "visor-deluxe": { sound: "pad-button" },
-  "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
-  "apple-usb-mouse": { sound: "mouse-button" },
+  "macintosh-keyboard": { sound: "tactile-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
+  "apple-usb-mouse": { sound: "shell-mouse" },
   "zx-spectrum-16k-48k": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
   "the-spectrum-2024": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
   "snes-controller": { sound: "pad-button" },
   ...MINI_PRESSINGS,
-  "amiga-1000": { sound: "click-key" },
-  "amiga-1000-keyboard": { sound: "click-key", typed: AMIGA_KEYS },
-  "amiga-1000-mouse": { sound: "mouse-button" },
+  "amiga-1000": { sound: "desk-key" },
+  "amiga-1000-keyboard": { sound: "desk-key", typed: AMIGA_KEYS },
+  "amiga-1000-mouse": { sound: "old-mouse" },
   "playstation-controller": { sound: "pad-button" },
   dualshock: { sound: "pad-button" },
   dualsense: { sound: "pad-button" },
@@ -80,13 +80,13 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "nintendo-gamecube": { sound: "pad-button" },
   dreamcast: { sound: "pad-button" },
   "dreamcast-vmu": { sound: "pad-button" },
-  "casio-fx-82": { sound: "click-key", typed: CALCULATOR_KEYS },
-  "hp-12c": { sound: "click-key", typed: ENTER_KEYS },
-  "hp-15c": { sound: "click-key", typed: ENTER_KEYS },
-  "hp-35": { sound: "click-key", typed: ENTER_KEYS },
-  "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
-  "ti-83": { sound: "click-key", typed: GRAPHING_KEYS },
-  "ti-84-plus": { sound: "click-key", typed: GRAPHING_KEYS },
+  "casio-fx-82": { sound: "calculator-key", typed: CALCULATOR_KEYS },
+  "hp-12c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-15c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-35": { sound: "calculator-key", typed: ENTER_KEYS },
+  "ti-30": { sound: "calculator-key", typed: CALCULATOR_KEYS },
+  "ti-83": { sound: "dome-key", typed: GRAPHING_KEYS },
+  "ti-84-plus": { sound: "dome-key", typed: GRAPHING_KEYS },
   "atari-lynx": { sound: "pad-button" },
   "atari-jaguar": { sound: "click-key" },
   "atari-2600-four-switch": { sound: "slide-switch" },

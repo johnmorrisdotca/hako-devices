@@ -57,7 +57,7 @@ export const IBOOK_WIRES: Record<string, WireFacts> = {
   "ibook-power-adapter": { length: 1800, thick: 3.7, lengthFrom: null, thickFrom: null },
 };
 const typing: Pressing = {
-  sound: "flat-key",
+  sound: "old-laptop-key",
   typed: {
     ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control",
     MetaLeft: "command", MetaRight: "command", AltLeft: "option", AltRight: "option-right",

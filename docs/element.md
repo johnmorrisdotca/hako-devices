@@ -153,7 +153,7 @@ A key, a button or a direction pad goes down when it is pressed. `pressed` names
 
 With `pressed` set, even to nothing, the device is built in the page with its keys as parts that move. In the 3D view a key is down for as long as the reader holds it with the pointer, and the device does not turn under that press. A keyboard's keys also go down with the reader's own keys while it is in view (typing A presses A), though not while the reader writes in a field of the page. The element changes its own `pressed` attribute, so a page can read it. A key goes down in a twentieth of a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. All keys of one material are one mesh, and a key is a run of its triangles, so a keyboard is drawn in one call however many keys it has. In the drawing a pressed key is lower by its travel and its foot stays in the well. The direction the device is seen from and the box it is framed on are the same whatever is down.
 
-`hako-move` (below) says `press` and `release` with the key's name, and `detail.sound` is the kind of sound the device's keys make: `click-key`, `mouse-button` or `pad-button`.
+`hako-move` (below) says `press` and `release` with the key's name, and `detail.sound` is the kind of sound the device's keys make, for example `desk-key`, `phone-key`, `calculator-key`, `mouse-button` or `pad-button`.
 
 Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press` or `release`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
 
@@ -165,7 +165,9 @@ The package is silent. With `sound`, the element plays a small sound for each `h
 <hako-device key="macintosh-keyboard" pressed sound></hako-device>
 ```
 
-The sounds are short takes made for this package, one to four for each part and each way it moves; one is picked each time and played a little differently. None is a maker's own sound, and they are under the package's MIT licence like the rest. Most are a third of a second or less; the longest, a disc tray sliding, is just over a second. The file that holds them (about 155 KB) is fetched only by an element with `sound`, when its first part moves. Nothing sounds before the reader has pressed something on the page, and a device that only turns never sounds. A page that wants its own sounds leaves `sound` off and listens to `hako-move`.
+Keys do not all sound alike. A home computer's tall keys, a mechanical keyboard, a laptop, a phone, a rubber calculator key and a clicking calculator key each have their own kind, and so do an old mouse, a one-piece mouse, a quiet mouse and a trackpad. A kind can also have takes of its own for the space bar, Enter, Backspace and Shift; where it has none, those keys use the ordinary takes.
+
+The sounds are short takes made for this package, a few for each kind and each way it moves; one is picked each time and played a little differently. None is a maker's own sound, and they are under the package's MIT licence like the rest. Most are a third of a second or less; the longest, a disc tray sliding, is just over a second. Each kind is a file of its own, fetched only by an element with `sound` when a part of that kind first moves. Nothing sounds before the reader has pressed something on the page, and a device that only turns never sounds. A page that wants its own sounds leaves `sound` off and listens to `hako-move`.
 
 Without the attribute nothing changes: the device is its shipped drawing and mesh, shut. In code: `buildDevice("playstation-scph-1000", { open: 1, with: { disc: "compact-disc" } })`, and `{ live: true }` for the shut device with its moving parts.
 
