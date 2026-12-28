@@ -128,4 +128,8 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["google-pixel-6", "Pixel 6, 2021", [74.8, 158.6, 8.9], { "usb-c": 1 }],
   ["google-pixel-6-pro", "Pixel 6 Pro, 2021", [75.9, 163.9, 8.9], { "usb-c": 1 }],
   ["google-pixel-6a", "Pixel 6a, 2022", [71.8, 152.2, 8.9], { "usb-c": 1 }],
+  ["ipad-air-13-inch-m2", "iPad Air 13-inch (M2), 2024", [280.6, 214.9, 6.1], { "usb-c": 1 }],
+  ["ipad-air-13-inch-m3", "iPad Air 13-inch (M3), 2025", [280.6, 214.9, 6.1], { "usb-c": 1 }],
+  ["ipad-air-13-inch-m4", "iPad Air 13-inch (M4), 2026", [280.6, 214.9, 6.1], { "usb-c": 1 }],
+  ["ipad-mini-a20-pro", "iPad mini (A20 Pro), 2026", [195.34, 132.62, 5.4], { "usb-c": 1 }],
 ];

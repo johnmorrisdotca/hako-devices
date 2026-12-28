@@ -17,6 +17,7 @@ import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
 
 import { ORIGINAL_PRESSINGS } from "./xbox-original-moving.ts";
+import { SLAB_ROWS } from "./slab-rows.ts";
 
 export interface Pressing {
   sound: SoundKind;
@@ -84,7 +85,10 @@ const phones = {
   "razr-v3": { sound: "metal-pad-key" as const, typed: { ...FLIP_KEYS, Enter: "select", NumpadEnter: "select", Backspace: "clear", ArrowLeft: "soft-left", ArrowRight: "soft-right" } },
   "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
 };
+/** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
+const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-|^ipad-(air-13-inch|mini-a20)/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...slabKeys,
   ...phones,
   "macintosh-portable": { sound: "tactile-key", typed: PORTABLE_KEYS },
   "commodore-pet-2001": { sound: "calculator-key", typed: PET_KEYS },
