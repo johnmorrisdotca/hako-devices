@@ -453,9 +453,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
   const short = (v: Vec3) => m.turned(v).map((each) => Math.round(each * 1000) / 1000);
   const keyNode = (name: string, pieces: Solid[]) => {
     const written = pieces.map(({ press, rest, mat, mesh, writing }) => ({
-      names: press?.names,
-      travel: press?.travel,
-      mat,
+      ...{ names: press?.names, travel: press?.travel, mat },
       tris: (mesh.index ?? mesh.getAttribute("position")).count / 3,
       ...(writing ? { ink: [writing.mat, writing.mesh.getAttribute("position").count / 3] } : {}),
       dir: short(rest?.going.dir ?? [0, 0, 1]),
