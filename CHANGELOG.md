@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- The GoPro HD HERO and HERO2 now have their sockets and backs, the door over the battery comes off and the battery comes out. The HERO4 and HERO5 Session now have their screen on top, their back button and a side door that opens. / GoPro HD HERO と HERO2 に、端子と背面を描き足しました。バッテリーカバーを外して、バッテリーを取り出せます。HERO4 Session と HERO5 Session には、上の画面、背面のボタン、開く側面のカバーを描き足しました。
 - Drew the Nexus 9 from photographs: its side buttons press. / Nexus 9 を写真をもとに描きました。側面のボタンが押せます。
 - Drew the Nexus 7 of 2012 and of 2013, the Galaxy Tab 3 10.1 and the Tab S10 FE from photographs: their side buttons press. / 2012年と2013年の Nexus 7、Galaxy Tab 3 10.1、Galaxy Tab S10 FE を写真をもとに描きました。側面のボタンが押せます。
 - Drew 12 Microsoft Surface tablets with their kickstands closed (Surface 2, the Pro 4 to the 11th edition and both Pro X): their side buttons press. / Microsoft の Surface を12機種（Surface 2、Pro 4 から第11世代まで、Pro X の2機種）、キックスタンドを閉じた形で描きました。側面のボタンが押せます。

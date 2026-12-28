@@ -20,6 +20,13 @@ export interface Hatch {
   more?: Readonly<Record<string, Opening>>;
 }
 
+/** The HD HERO and HERO2: a door comes straight off the back and the battery comes out behind it. */
+const goproHd: Hatch = { battery: "gopro-hd-hero-battery", hinge: { at: [-3.7, 21, -15], axis: [1, 0, 0] }, swing: 0, slide: [0, 0, -14], end: [19.6, 21, -10.6], into: [1, 0, 0], up: [0, 0, -1], out: [0, 0, -26], behind: true };
+
+/** The HERO4 and HERO5 Session: the battery is sealed in, and a door on the right side, hinged at its front edge, covers the card and the socket. */
+const session: Readonly<Record<string, Opening>> = { "port-door": { hinge: { at: [19.4, 19, 9.1], axis: [0, -1, 0] }, angle: 112, angleFrom: null, sound: "lid" } };
+const SESSIONS = ["gopro-hero4-session", "gopro-hero5-session"];
+
 /** The GoPro body of the HERO9 to 13: the door is the left side, hinged along its top. */
 const gopro9 = (battery: string): Hatch => ({ battery, hinge: { at: [-34.6, 50, -3.85], axis: [0, 0, -1] }, swing: 112, end: [4.9, 29, -5.8], into: [1, 0, 0], up: [0, 0, 1], out: [-44, 0, 0], behind: true });
 
@@ -67,6 +74,8 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
   "dji-osmo-action-3": osmo,
   "dji-osmo-action-4": osmo,
   "dji-osmo-action-5-pro": osmo,
+  "gopro-hd-hero": goproHd,
+  "gopro-hd-hero2": goproHd,
   "gopro-hero3-black": gopro3,
   "gopro-hero3-plus-black": gopro3,
   "gopro-hero4-black": gopro4,
@@ -90,6 +99,7 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
 /** The size of each battery, as it lies on its own: long, thick and wide. None is stated by a maker's page that was found, so they are estimates from the openings they go into. */
 export const PACKS: Readonly<Record<string, Triple>> = {
   "dji-osmo-action-battery": [36, 12.4, 35.6],
+  "gopro-hd-hero-battery": [44, 8, 36],
   "gopro-hero3-battery": [34, 9.6, 30],
   "gopro-hero4-battery": [35.4, 11, 31],
   "gopro-hero5-battery": [36, 13, 30],
@@ -110,7 +120,7 @@ const HOUSING = "gopro-hero-housing";
 const HOUSED = ["gopro-hero3-black", "gopro-hero3-plus-black", "gopro-hero4-black", "gopro-hero4-silver"];
 
 /** Cameras with keys and nothing that opens. */
-const KEYED = ["dji-osmo-action", "gopro-hd-hero", "gopro-hd-hero2", "gopro-hero4-session", "gopro-hero5-session", "gopro-max"];
+const KEYED = ["dji-osmo-action", ...SESSIONS, "gopro-max"];
 
 export const CAMERA_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries([...HOUSED.map((key): [string, Plug] => [key, { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] }]), ...Object.entries(PACKS).map(([key, [long, thick]]): [string, Plug] => [key, key in DOORED ? { at: [0, thick / 2, DOORED[key]], into: [0, 0, -1], up: [0, 1, 0] } : { at: [long / 2, thick / 2, 0], into: [1, 0, 0], up: [0, 1, 0] }])]);
 
@@ -124,7 +134,7 @@ export const CAMERA_OPENINGS: Readonly<Record<string, Readonly<Record<string, Op
     ...(hinge ? { "battery-door": { hinge, angle: swing ?? 0, angleFrom: null, ...(slide ? { slide } : {}), sound: "battery-door" as const } } : {}),
     battery: { hinge: { at: end, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: out, ...(hinge ? { after: "battery-door" } : {}), sound: hinge ? "plug" : "battery-door" },
   },
-]), [HOUSING, { "back-door": { hinge: { at: [0, 8, -17], axis: [1, 0, 0] }, angle: -105, angleFrom: null, sound: "lid" } }] as [string, Record<string, Opening>]]);
+]), [HOUSING, { "back-door": { hinge: { at: [0, 8, -17], axis: [1, 0, 0] }, angle: -105, angleFrom: null, sound: "lid" } }] as [string, Record<string, Opening>], ...SESSIONS.map((key): [string, Record<string, Opening>] => [key, session])]);
 
 export const CAMERA_PRESSINGS: Readonly<Record<string, Pressing>> = Object.fromEntries([...Object.keys(HATCHES), HOUSING, ...KEYED].map((key) => [key, { sound: "click-key" }]));
 

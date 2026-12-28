@@ -642,6 +642,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "gopro-hero4-battery": TAG_SETS[40],
   "gopro-hero3-plus-black": TAG_SETS[2],
   "gopro-hero3-black": TAG_SETS[2],
+  "gopro-hd-hero-battery": TAG_SETS[40],
   "gopro-hero3-battery": TAG_SETS[40],
   "gopro-hero8-black": TAG_SETS[2],
   "gopro-hero-2018": TAG_SETS[2],
