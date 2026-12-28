@@ -132,6 +132,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "sd-card": TAG_SETS[8],
   "microsd-card": TAG_SETS[8],
   "compactflash-card": TAG_SETS[8],
+  "xd-picture-card": TAG_SETS[8],
   "sim-card": TAG_SETS[8],
   "punched-card": TAG_SETS[12],
   "cd-jewel-case": TAG_SETS[13],

@@ -607,6 +607,7 @@
   "xbox-one": [{"revision":1,"version":"0.16.0","hash":"65d885efeb9bd1ed"},{"revision":2,"version":"1.11.0","hash":"c60ec59613ba6b45"}],
   "xbox-series-s": [{"revision":1,"version":"0.16.0","hash":"980bd1249fbc4886"},{"revision":2,"version":"1.11.0","hash":"d0ac659df511f548"},{"revision":3,"version":"1.12.0","hash":"42556b64d448992f"}],
   "xbox-series-x": [{"revision":1,"version":"0.1.0","hash":"985afbe4d39006aa"},{"revision":2,"version":"1.11.0","hash":"aea2e21f599bf6d1"},{"revision":3,"version":"1.12.0","hash":"8575959c8eaa17a1"}],
+  "xd-picture-card": [{"revision":1,"version":"next","hash":"9dcc3a9e12a32d1d"}],
   "zip-disk": [{"revision":1,"version":"1.12.0","hash":"b5d982cfc7ffd393"}],
   "zx-spectrum-16k-48k": [{"revision":1,"version":"0.1.0","hash":"723e44756aa97804"},{"revision":2,"version":"1.12.0","hash":"0fa425f7fbe1e1d1"}]
 }

@@ -1,8 +1,9 @@
-// Flat cards that hold data, standing on their lower edge with the front to the viewer: a SIM card in its frame and a punched card.
+// Flat cards that hold data, standing on their lower edge with the front to the viewer: a SIM card in its frame, a punched card and an xD-Picture Card.
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "../kit.ts";
-import { type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
-import { layer, plate } from "./flat-shell.ts";
+import { type Gadget, inset, type Piece, type Point, place, sheet, solid } from "../solid.ts";
+import { flatCase, laid, layer, mirrored, plate } from "./flat-shell.ts";
+import * as art from "./label-art-memory.ts";
 import { seam } from "./parts.ts";
 
 /** A flat card `wide` across and `thick` through, with what goes right through it. Its outline is given from its lower left corner, and it stands with its middle at 0. */
@@ -109,7 +110,31 @@ export function punchedCard(): Gadget {
   };
 }
 
+/** The camera card of 2002: wider than it is high, with a notch in one side, a rounded foot and eighteen flat contacts on its back. The outline is traced from photographs of the two sides. */
+export function xdCard(): Gadget {
+  const [W, H, T] = [25, 20, 1.78];
+  const h = T / 2;
+  const mat: Material = "card-coal";
+  const outline: Point[] = [[12.6, 0], [16.5, 0.18], [19.7, 0.65], [22.4, 1.45], [24.5, 2.4], [24.75, 3.3], [W, 3.6], [W, H - 0.45], [W - 0.45, H], [0.55, H], [0.1, H - 0.5], [0.1, 13.8], [1.35, 13.8], [1.35, 11.6], [0.1, 11.4], [0.25, 3.3], [0.55, 2.4], [3, 1.35], [5.7, 0.6], [8.9, 0.1]];
+  const field = plate(3.4, 2.7, 21.6, 15.2, 0.8, 4);
+  // the contacts, in a window of the back as it is seen from behind
+  const window = plate(2.8, 11.9, 22.9, 19.1, 0.3, 2);
+  return {
+    pieces: [
+      ...flatCase({ mat, wide: W, thick: T, outline, edge: 0.14, front: { holes: [field] }, back: { holes: [mirrored(window, W)] } }),
+      ...Array.from({ length: 18 }, (_, k) => sheet("contact-gold", plate(2.95 + k * 1.11, 12.1, 2.95 + k * 1.11 + 0.88, 18.9), place(W / 2, 0, -h + 0.35, 0, 180, 0), { only: "mesh", weight: 0, lift: 0.03, tint: true })),
+      sheet("contact-gold", inset(window, 0.25), place(W / 2, 0, -h, 0, 180, 0), { only: "drawing", weight: 0.5 }),
+      // the arrow that goes in first, and the ridge a nail catches on
+      sheet("plastic-white", [[11, 16.7], [15, 16.7], [13, 18.7]], place(-W / 2, 0, h), { weight: 0.4, lift: 0.02, tint: true }),
+      seam([[5.4, 1.75], [19.6, 1.75]], 0.45, place(-W / 2, 0, h), { mat: "hole", weight: 0.4 }),
+    ],
+    sticker: art.clover(17.8, 12.1, 0.6, laid(W, 12.5, 8.95, h)),
+    prints: [{ id: "sticker", at: [0, 8.95, h], turn: [0, 0, 0], w: 16, h: 11 }],
+  };
+}
+
 export const MEDIA_CARDS: Readonly<Record<string, () => Gadget>> = {
   "sim-card": simCard,
   "punched-card": punchedCard,
+  "xd-picture-card": xdCard,
 };
