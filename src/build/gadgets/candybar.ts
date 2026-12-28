@@ -56,15 +56,16 @@ export interface Board {
   r?: number;
   mat?: Material;
   ink?: Material;
-  /** The colour of the second sign, over the letter. */
+  /** The colour of the second sign, over the letter, and of it where it is a digit. */
   alt?: Material;
+  num?: Material;
   /** How much lower the keys at the ends of a row stand than the middle ones, in pixels, and how far they lean, in degrees. */
   bow?: number;
   lean?: number;
   high?: number;
   /** The height of a letter in millimetres. */
   print?: number;
-  rows: readonly (readonly [y: number, x0: number, x1: number, keys: string])[];
+  rows: readonly (readonly [y: number, x0: number, x1: number, keys: string, bow?: number])[];
 }
 
 export interface Candybar {
@@ -148,9 +149,9 @@ const inkOn = (mat: Material): Material => (PALE.has(mat) ? "case-ink" : "calc-p
 
 const LETTERS = ["", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"];
 const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "star", "0", "hash"];
-const boardKeys = (board: Board) => board.rows.flatMap(([y, x0, x1, keys]) => keys.split(" ").map((token, i, all) => {
+const boardKeys = (board: Board) => board.rows.flatMap(([y, x0, x1, keys, bow]) => keys.split(" ").map((token, i, all) => {
   const [, name, alt, wide] = /^([^:*]+|[:*])(?::(.+?))?(?:\*([\d.]+))?$/.exec(token) ?? ["", token];
-  return { name, alt, wide: Number(wide ?? 1), y, x: all.length > 1 ? x0 + ((x1 - x0) * i) / (all.length - 1) : (x0 + x1) / 2 };
+  return { name, alt, wide: Number(wide ?? 1), y, bow: bow ?? board.bow ?? 0, x: all.length > 1 ? x0 + ((x1 - x0) * i) / (all.length - 1) : (x0 + x1) / 2 };
 }));
 /** What is printed on a key whose name is not its sign. */
 const PRINTED: Readonly<Record<string, string>> = { comma: ",", period: ".", at: "@", apostrophe: "'", question: "?", dollar: "$" };
@@ -296,15 +297,16 @@ export function candybar(row: Candybar): Gadget {
     return boardKeys(b).map((each) => {
       const off = (each.x - mid) / reach;
       const wide = each.wide * b.w;
-      const shape = capOutline({ at: [each.x, each.y + (b.bow ?? 0) * off * off, wide, b.h], r: b.r ?? 0.3, turn: (b.lean ?? 0) * off }, 2);
+      const low = each.y + each.bow * off * off;
+      const shape = capOutline({ at: [each.x, low, wide, b.h], r: b.r ?? 0.3, turn: (b.lean ?? 0) * off }, 2);
       const [w, h] = [wide * across, b.h * up];
       const at: [number, number] = each.alt ? [0, -h * 0.15] : [0, 0];
       const sign = ({ delete: "back", enter: "enter", shift: "shift", "shift-right": "shift", space: "space" } as const)[each.name as "delete"];
       const label = PRINTED[each.name] ?? (each.name.length === 1 ? each.name.toUpperCase() : each.name);
       const main: Says = sign ? { lines: SIGNS[sign](Math.min(1.1, w * 0.28, h * 0.4)), thick: Math.max(0.2, high * 0.12), at }
         : { word: label, high: label.length === 1 ? high : Math.min(high * 0.75, (w * 1.2) / label.length), thick: high * 0.14, at };
-      const over: Says[] = each.alt ? [{ word: each.alt, high: high * 0.62, ink: b.alt ?? ink, at: [0, h * 0.25], only: "mesh" }] : [];
-      return key(each.name, shape, { mat, ink, says: [main, ...over], high: b.high ?? 0.9, drawn: capOutline({ at: [each.x, each.y + (b.bow ?? 0) * off * off, wide, b.h], r: 0, turn: (b.lean ?? 0) * off }, 1) });
+      const over: Says[] = each.alt ? [{ word: each.alt, high: high * 0.62, ink: (/^\d$/.test(each.alt) ? b.num : undefined) ?? b.alt ?? ink, at: [0, h * 0.25], only: "mesh" }] : [];
+      return key(each.name, shape, { mat, ink, says: [main, ...over], high: b.high ?? 0.9, drawn: capOutline({ at: [each.x, low, wide, b.h], r: 0, turn: (b.lean ?? 0) * off }, 1) });
     });
   };
 

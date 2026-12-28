@@ -1,0 +1,108 @@
+// The BlackBerry bars with a whole keyboard, one row each (candybar.ts says how a row is read), measured in the pixels of the photograph named in data/drawn-from.json.
+import type { Candybar } from "./candybar.ts";
+
+export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
+  // 2008. 114 x 66 x 15 mm. A chrome frame round a black face, a trackball, and four curved rows of keys with metal bars between them.
+  "blackberry-bold-9000": {
+    size: [66, 15, 114],
+    from: [552, 176, 1482, 778],
+    half: [[552, 176], [700, 181], [820, 196], [880, 232], [906, 300], [914, 500], [922, 800], [936, 1100], [940, 1300], [916, 1400], [842, 1452], [700, 1478], [552, 1482]],
+    shell: "case-silver",
+    rear: "console-night",
+    cap: "console-night",
+    ink: "calc-print-white",
+    round: [1.4, 3],
+    plates: [["plastic-gloss", [[552, 196], [700, 200], [812, 214], [862, 244], [882, 300], [892, 500], [898, 800], [912, 1100], [916, 1290], [896, 1386], [832, 1432], [700, 1454], [552, 1460]], 0.3]],
+    lcd: [208, 360, 888, 818, 6],
+    screen: "lit",
+    holes: [[452, 252, 622, 274, 11], [728, 228, 746, 262, 8]],
+    keys: {
+      send: { poly: [[204, 850], [334, 850], [334, 972], [206, 958]], sign: "send" },
+      menu: { poly: [[346, 852], [498, 852], [498, 978], [346, 972]], sign: "menu" },
+      back: { poly: [[612, 852], [748, 852], [750, 976], [612, 980]], sign: "back" },
+      end: { poly: [[762, 842], [892, 840], [894, 954], [766, 972]], sign: "end" },
+    },
+    nav: { kind: "pad", at: [545, 912, 92, 92], r: 0.5, mat: "alu", mid: "console-night", ink: "case-ink" },
+    board: {
+      w: 66, h: 72, r: 0.2, bow: -32, alt: "calc-print-pale", num: "calc-print-red", print: 1.9,
+      rows: [
+        [1056, 228, 872, "q:# w:1 e:2 r:3 t:( y:) u:_ i:- o:+ p:@"],
+        [1150, 230, 878, "a:* s:4 d:5 f:6 g:/ h:: j:; k:' l:\" delete"],
+        [1240, 224, 878, "alt z:7 x:8 c:9 v:? b:! n:, m:. dollar enter"],
+        [1306, 300, 300, "shift"],
+        [1306, 372, 372, "0"],
+        [1318, 548, 548, "space*3.6"],
+        [1314, 716, 716, "sym"],
+        [1302, 800, 800, "shift-right"],
+      ],
+    },
+    sides: [["right", "volume-up", 420, 80], ["right", "volume-down", 510, 80], ["left", "camera", 780, 60]],
+    back: { camera: [0.5, 0.14, 4], flash: [0.36, 0.14, 1.6], seam: 0.26, plates: [["plastic-char", 0.08, 0.28, 0.92, 0.94, 8]] },
+  },
+  // 2008. 109 x 60 x 13.5 mm. A chrome band round a black face, a trackball and curved rows of keys that rise at the ends.
+  "blackberry-curve-8900": {
+    size: [60, 13.5, 109],
+    from: [448, 72, 1450, 778],
+    half: [[448, 72], [600, 77], [760, 91], [810, 112], [824, 200], [834, 400], [838, 600], [834, 900], [826, 1150], [816, 1300], [760, 1382], [640, 1432], [448, 1450]],
+    shell: "case-silver",
+    rear: "console-night",
+    cap: "console-night",
+    ink: "calc-print-white",
+    round: [1.4, 3],
+    plates: [["plastic-gloss", [[448, 90], [600, 95], [780, 112], [792, 300], [790, 600], [792, 950], [780, 1200], [722, 1292], [600, 1338], [448, 1350]], 0.3]],
+    lcd: [120, 318, 762, 808, 6],
+    screen: "lit",
+    holes: [[340, 150, 540, 182, 15], [656, 136, 678, 184, 9]],
+    keys: {
+      send: { poly: [[96, 872], [230, 872], [230, 958], [96, 944]], sign: "send" },
+      menu: { poly: [[240, 874], [384, 878], [384, 970], [240, 964]], sign: "menu" },
+      back: { poly: [[486, 880], [628, 880], [626, 968], [486, 972]], sign: "back" },
+      end: { poly: [[640, 880], [780, 878], [778, 950], [642, 968]], sign: "end" },
+    },
+    nav: { kind: "pad", at: [432, 925, 96, 96], r: 0.5, mat: "alu", mid: "console-night", ink: "case-ink" },
+    board: {
+      w: 56, h: 74, r: 0.3, bow: -36, alt: "calc-print-pale", num: "calc-print-red", print: 1.9,
+      rows: [
+        [1046, 113, 750, "q:# w:1 e:2 r:3 t:( y:) u:_ i:- o:+ p:@"],
+        [1138, 115, 748, "a:* s:4 d:5 f:6 g:/ h:: j:; k:' l:\" delete"],
+        [1232, 112, 748, "alt z:7 x:8 c:9 v:? b:! n:, m:. dollar enter", -60],
+        [1276, 197, 197, "shift*1.2"],
+        [1290, 272, 272, "0*1.1"],
+        [1304, 430, 430, "space*3.5"],
+        [1300, 575, 575, "sym"],
+        [1290, 668, 668, "shift-right*1.2"],
+      ],
+    },
+    sides: [["right", "volume-up", 380, 70], ["right", "volume-down", 470, 70], ["right", "camera", 640, 60]],
+    back: { camera: [0.5, 0.13, 4], flash: [0.37, 0.13, 1.5], seam: 0.24, plates: [["plastic-char", 0.1, 0.27, 0.9, 0.94, 8]] },
+  },
+  // 2003. 113 x 74 x 20 mm. A wide blue body with a silver face round a grey screen, a wheel on the right edge and oval keys that lean.
+  "blackberry-7230": {
+    size: [74, 20, 113],
+    from: [670, 52, 1372, 862],
+    half: [[670, 52], [800, 57], [950, 78], [1040, 112], [1078, 172], [1098, 300], [1102, 600], [1098, 950], [1080, 1150], [1042, 1260], [990, 1316], [850, 1354], [670, 1374]],
+    shell: "stripe-blue",
+    cap: "console-white",
+    ink: "case-ink",
+    plates: [["console-silver", [[670, 108], [760, 124], [830, 170], [950, 186], [1068, 214], [1076, 300], [1062, 786], [900, 776], [670, 770]], 0.4]],
+    lcd: [344, 282, 1012, 716, 8],
+    screen: "lcd-grey",
+    holes: [[617, 138, 634, 170, 9], [666, 132, 686, 172, 10], [716, 138, 733, 170, 9]],
+    keys: {
+      "0": { at: [490, 1180, 98, 42], r: 0.5, word: "0" },
+      space: { at: [678, 1178, 232, 50], r: 0.5, word: "space" },
+      shift: { at: [868, 1184, 100, 42], r: 0.5, sign: "shift" },
+      light: { poly: [[968, 1180], [1010, 1190], [1008, 1240], [992, 1270], [978, 1230]], sign: "dot" },
+    },
+    board: {
+      w: 54, h: 80, r: 0.5, lean: 28, bow: 20, alt: "case-ink", print: 2.5,
+      rows: [
+        [898, 312, 1050, "q:# w:1 e:2 r:3 t:( y:) u:- i:+ o p"],
+        [992, 312, 1046, "a:* s:4 d:5 f:6 g:/ h:: j:' k:\" l:@ delete"],
+        [1090, 318, 1035, "alt z:7 x:8 c:9 v:? b:! n:, m:. sym enter"],
+      ],
+    },
+    sides: [["right", "wheel", 420, 130], ["right", "back", 560, 70]],
+    back: { seam: 0.2, plates: [["stripe-blue", 0.1, 0.22, 0.9, 0.92, 10]] },
+  },
+};
