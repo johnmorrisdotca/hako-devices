@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2735 machines. 1028 distinct shapes still to build. 1380 entries are already built: the 584 devices in this package, plus the real models those meshes cover. 1698 entries have a sourced size; the other 1037 are `null` on purpose.**
+**2736 machines. 1028 distinct shapes still to build. 1381 entries are already built: the 585 devices in this package, plus the real models those meshes cover. 1699 entries have a sourced size; the other 1037 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **405** | **167** | **205** |
+| **2** | **Game consoles** | **406** | **167** | **206** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Sony | 45 | 19 | 39 |
 |  | Generic | 44 | 0 | 44 |
@@ -59,6 +59,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | Iomega | 1 | 0 | 1 |
 |  | Fujifilm and Olympus | 1 | 0 | 1 |
+|  | Various | 1 | 0 | 1 |
 |  | Olympus | 1 | 0 | 1 |
 |  | Philips | 1 | 0 | 1 |
 |  | iQue | 1 | 1 | 0 |
@@ -296,7 +297,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2735** | **1028** | **1698** |
+|  | **Total** | **2736** | **1028** | **1699** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -674,7 +675,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (405 machines, 167 shapes to build)
+### Phase 2: Game consoles (406 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -1083,6 +1084,10 @@ Steam Controller (2015), Steam Controller AA cell (2015) *built*, Steam Controll
 **Valve Steam Deck** (3 machines, 1 shapes)
 
 Steam Deck (LCD) (2022), Steam Deck LCD AC adapter (US) (2022) *built*, Steam Deck (OLED) (2023).
+
+**Various Open reel tape** (1 machines, 0 shapes)
+
+Open reel tape (7-inch) (1948) *built*.
 
 **iQue Nintendo 64** (1 machines, 1 shapes)
 

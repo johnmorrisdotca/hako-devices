@@ -167,6 +167,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["ssd-2-5-inch", "2.5-inch SATA SSD", "classics", [100, 7, 69.85], {}],
   ["rpi-pico", "Raspberry Pi Pico", "classics", [51, 3.6, 21], {}],
   ["xd-picture-card", "xD-Picture Card", "classics", [25, 1.78, 20], {}],
+  ["open-reel-tape-7-inch", "Open reel tape (7-inch)", "classics", [178, 10, 178], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

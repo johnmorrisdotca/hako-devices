@@ -427,6 +427,7 @@
   "nuc-wilson-canyon-slim": [{"revision":1,"version":"0.3.0","hash":"088057d57721978b"}],
   "nuc-wilson-canyon-tall": [{"revision":1,"version":"0.3.0","hash":"5607f057a4a347b7"}],
   "odyssey-2-cartridge": [{"revision":1,"version":"1.12.0","hash":"a804109301bb0738"}],
+  "open-reel-tape-7-inch": [{"revision":1,"version":"next","hash":"73beee6c6a220bd9"}],
   "palm-iii": [{"revision":1,"version":"0.1.0","hash":"8e7c891ea3e90a28"},{"revision":2,"version":"1.12.0","hash":"9656c6adb7fa7e6e"}],
   "palm-v": [{"revision":1,"version":"0.20.1","hash":"a40c2a2261a5530b"}],
   "parallel-port-dongle": [{"revision":1,"version":"1.12.0","hash":"d0578faaca096880"}],

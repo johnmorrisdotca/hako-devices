@@ -61,6 +61,7 @@ import { batteryCover } from "./steam-batteries.ts";
 import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
 import { BOARDS } from "./boards.ts";
 import { DISC_CASES } from "./disc-cases.ts";
+import { REELS } from "./reels.ts";
 import { SSDS } from "./ssds.ts";
 import { MEDIA_CARDS } from "./media-cards.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
@@ -178,6 +179,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...MEDIA_CARDS,
   ...DISC_CASES,
   ...BOARDS,
+  ...REELS,
   ...SSDS,
   ...USB_STICKS,
   ...USB_ADAPTERS,
