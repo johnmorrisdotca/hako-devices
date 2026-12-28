@@ -175,6 +175,8 @@ export const MATERIALS = {
   "visor-lcd": { color: "#46595a", metal: 0, rough: 0.5 },
   "visor-pad": { color: "#647065", metal: 0, rough: 0.52 },
   "visor-silver": { color: "#a8a7aa", metal: 0.5, rough: 0.42 },
+  /** A clear shell over what is inside it. */
+  "clear-shell": { color: "#c3ced6", metal: 0, rough: 0.05, alpha: 0.45 },
   /** The key caps of the early Macs, greyer and darker than their cases. */
   "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
   /** The warm beige of their first cases. */

@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew eleven Apple mice: the Lisa, Macintosh, Mouse II and IIe, both Desktop Bus mice, the Pro Mouse, the Mighty Mouse and three Magic Mice. Their buttons and tops click. / Appleのマウスを11種描きました。Lisa、Macintosh、Mouse II、Mouse IIe、Desktop Bus Mouseの2種、Pro Mouse、Mighty Mouse、Magic Mouseの3世代です。ボタンや本体の上面はクリックできます。
 - Drew the Nokia 2110, 3330, 6310 and 6310i and the Treo 650, with keys that press. / Nokia 2110、3330、6310、6310i と Treo 650 を描きました。キーは押せます。
 - Drew the Nokia 6230 and the BlackBerry Bold 9700 and Curve 8310, with keys that press. / Nokia 6230 と BlackBerry Bold 9700、Curve 8310 を描きました。キーは押せます。
 - Drew the Sony Ericsson T610 and T68i and the Siemens C35, ME45, S55 and SL45, with keys that press. / Sony Ericsson T610、T68i と Siemens C35、ME45、S55、SL45 を描きました。キーは押せます。

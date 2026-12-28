@@ -1,4 +1,5 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
+import { desktopBusMouse, desktopBusMouseII, lisaMouse, macintoshMouse, magicMouse1, magicMouse2, magicMouse3, mightyMouse, mouseII, mouseIIe, proMouse } from "./apple-mice.ts";
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
 import { theA500Mini, theC64Mini } from "./retro-minis.ts";
@@ -101,6 +102,17 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "zx-spectrum-16k-48k": zxSpectrum,
   "the-spectrum-2024": theSpectrum,
   "apple-usb-mouse": roundMouse,
+  "apple-lisa-mouse": lisaMouse,
+  "apple-macintosh-mouse": macintoshMouse,
+  "apple-mouse-ii": mouseII,
+  "apple-mouse-iie": mouseIIe,
+  "apple-desktop-bus-mouse": desktopBusMouse,
+  "apple-desktop-bus-mouse-ii": desktopBusMouseII,
+  "apple-pro-mouse": proMouse,
+  "apple-mighty-mouse": mightyMouse,
+  "apple-magic-mouse-1st-generation": magicMouse1,
+  "apple-magic-mouse-2nd-generation": magicMouse2,
+  "apple-magic-mouse-3rd-generation": magicMouse3,
   "amazon-kindle": kindle,
   "nintendo-entertainment-system-nes-001": nes,
   "family-computer-famicom": famicom,

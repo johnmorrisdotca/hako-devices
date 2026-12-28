@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2791 machines. 934 distinct shapes still to build. 1613 entries are already built: the 746 devices in this package, plus the real models those meshes cover. 1795 entries have a sourced size; the other 996 are `null` on purpose.**
+**2791 machines. 925 distinct shapes still to build. 1624 entries are already built: the 757 devices in this package, plus the real models those meshes cover. 1803 entries have a sourced size; the other 988 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -94,7 +94,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **148** | **748** |
+| **4** | **Apple** | **906** | **139** | **756** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -113,7 +113,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Workgroup Server | 21 | 0 | 16 |
 |  | Compact Mac | 16 | 0 | 12 |
 |  | AirPods | 14 | 0 | 11 |
-|  | Mouse | 14 | 11 | 4 |
+|  | Mouse | 14 | 2 | 12 |
 |  | AirPort | 13 | 5 | 4 |
 |  | MacBook | 13 | 0 | 13 |
 |  | LC | 12 | 0 | 12 |
@@ -301,7 +301,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2791** | **934** | **1795** |
+|  | **Total** | **2791** | **925** | **1803** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1255,7 +1255,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 148 shapes to build)
+### Phase 4: Apple (906 machines, 139 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1333,9 +1333,9 @@ MacBook Pro (15-inch Glossy) (2006) *built*, MacBook Pro (17-inch) (2006) *built
 
 Macintosh II (1987) *built*, Macintosh IIx (1988) *built*, Macintosh IIci (1989) *built*, Macintosh IIcx (1989) *built*, Macintosh IIfx (1990) *built*, Macintosh IIsi (1990) *built*, Macintosh IIvi (1992) *built*, Macintosh IIvx (1992) *built*.
 
-**Mouse** (14 machines, 11 shapes)
+**Mouse** (14 machines, 2 shapes)
 
-Lisa Mouse (1983), Apple Mouse II (1984), Apple Mouse (A2M4015) (1985), Apple Desktop Bus Mouse (1986), Apple Mouse IIe (1986), Apple USB Mouse (1998) *built*, Apple Pro Mouse (2000), Apple Mighty Mouse (2005), Magic Mouse (1st generation) (2009), Magic Mouse (2nd generation) (2015), Magic Mouse (3rd generation) (2024), Apple Desktop Bus Mouse II, Apple Mouse IIc, Macintosh Mouse.
+Lisa Mouse (1983) *built*, Apple Mouse II (1984) *built*, Apple Mouse (A2M4015) (1985), Apple Desktop Bus Mouse (1986) *built*, Apple Mouse IIe (1986) *built*, Apple USB Mouse (1998) *built*, Apple Pro Mouse (2000) *built*, Apple Mighty Mouse (2005) *built*, Magic Mouse (1st generation) (2009) *built*, Magic Mouse (2nd generation) (2015) *built*, Magic Mouse (3rd generation) (2024) *built*, Apple Desktop Bus Mouse II *built*, Apple Mouse IIc, Macintosh Mouse *built*.
 
 **Network Server** (3 machines, 1 shapes)
 

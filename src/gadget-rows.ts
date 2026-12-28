@@ -253,6 +253,17 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["sony-ericsson-z710", "Sony Ericsson Z710i", "classics", [48, 24.5, 88], { power: 1 }],
   ["samsung-e250", "Samsung SGH-E250", "classics", [49.5, 14.1, 99.5], { power: 1 }],
   ["samsung-e900", "Samsung SGH-E900", "classics", [45, 16.5, 93], { power: 1 }],
+  ["apple-lisa-mouse", "Lisa Mouse", "classics", [63.5, 101.6, 38.1], {}],
+  ["apple-macintosh-mouse", "Macintosh Mouse", "classics", [63.5, 108, 38.1], {}],
+  ["apple-mouse-ii", "Apple Mouse II", "classics", [63.5, 108, 38.1], {}],
+  ["apple-mouse-iie", "Apple Mouse IIe", "classics", [63.5, 108, 38.1], {}],
+  ["apple-desktop-bus-mouse", "Apple Desktop Bus Mouse", "classics", [64, 95, 32], {}],
+  ["apple-desktop-bus-mouse-ii", "Apple Desktop Bus Mouse II", "classics", [62, 101, 35], {}],
+  ["apple-pro-mouse", "Apple Pro Mouse", "classics", [63, 108, 35], {}],
+  ["apple-mighty-mouse", "Apple Mighty Mouse", "classics", [60, 109, 36], {}],
+  ["apple-magic-mouse-1st-generation", "Magic Mouse (1st generation)", "classics", [57.1, 113.5, 21.6], {}],
+  ["apple-magic-mouse-2nd-generation", "Magic Mouse (2nd generation)", "classics", [57.1, 113.5, 21.6], { lightning: 1 }],
+  ["apple-magic-mouse-3rd-generation", "Magic Mouse (3rd generation)", "classics", [57.1, 113.5, 21.6], { "usb-c": 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

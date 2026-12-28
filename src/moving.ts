@@ -17,7 +17,7 @@ export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter", "security-key"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
-export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite"];
+export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "apple-lisa-mouse", "apple-macintosh-mouse", "apple-mouse-ii", "apple-mouse-iie", "apple-desktop-bus-mouse", "apple-desktop-bus-mouse-ii", "apple-pro-mouse", "apple-mighty-mouse", "apple-magic-mouse-1st-generation", "apple-magic-mouse-2nd-generation", "apple-magic-mouse-3rd-generation", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite"];
 /** Whether a device is held in the hand. */
 export const isHeld = (key: string): boolean => key === "apple-quicktake-100" || HELD_KEYS.includes(key) || (deviceByKey(key)?.tagIds.some((id) => HELD_KINDS.includes(id)) ?? false);
 /** How far down the 3D view's camera may go, in degrees from straight above: nearly right round for what is held, and a little under the table's edge for what stands on it. */
