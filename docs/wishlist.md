@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2783 machines. 935 distinct shapes still to build. 1604 entries are already built: the 737 devices in this package, plus the real models those meshes cover. 1787 entries have a sourced size; the other 996 are `null` on purpose.**
+**2784 machines. 935 distinct shapes still to build. 1605 entries are already built: the 738 devices in this package, plus the real models those meshes cover. 1788 entries have a sourced size; the other 996 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,8 +10,8 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **229** | **139** | **115** |
-|  | Nokia | 58 | 32 | 47 |
+| **1** | **Retro phones and PDAs** | **230** | **139** | **116** |
+|  | Nokia | 59 | 32 | 48 |
 |  | Palm | 48 | 29 | 16 |
 |  | BlackBerry | 32 | 13 | 14 |
 |  | Motorola | 15 | 10 | 6 |
@@ -300,7 +300,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2783** | **935** | **1787** |
+|  | **Total** | **2784** | **935** | **1788** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -352,7 +352,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (229 machines, 139 shapes to build)
+### Phase 1: Retro phones and PDAs (230 machines, 139 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -529,6 +529,10 @@ Nokia E71 (2008) *built*.
 **Nokia Fashion** (2 machines, 2 shapes)
 
 Nokia 7600 (2003), Nokia 7280 (2004).
+
+**Nokia Flip** (1 machines, 0 shapes)
+
+Nokia 6131 (2006) *built*.
 
 **Nokia Internet Tablet** (1 machines, 1 shapes)
 

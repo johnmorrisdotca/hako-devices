@@ -66,6 +66,7 @@ import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
 import { CANDYBAR_GADGETS } from "./candybars.ts";
+import { FOLDING_GADGETS } from "./foldings.ts";
 import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
 import { REMOTES } from "./remotes.ts";
@@ -199,6 +200,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
   ...CANDYBAR_GADGETS,
+  ...FOLDING_GADGETS,
   ...APPLE_GADGETS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
   "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),

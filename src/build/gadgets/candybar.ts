@@ -42,6 +42,8 @@ export interface Numbers {
   abc?: readonly string[];
   /** Letters beside the digit, under it, over it or none. */
   letters?: "beside" | "under" | "over" | "none";
+  /** Letters too fine for a drawing that has two halves to show: in the model only. */
+  fine?: boolean;
   /** Outlines for keys that are not ovals, in pixels: four for the left column and four for the middle, the right column being the left one turned over; or one for each key. */
   shapes?: { left: readonly (readonly Point[])[]; middle: readonly (readonly Point[])[] } | { each: readonly (readonly Point[])[] };
   mat?: Material;
@@ -90,8 +92,8 @@ export interface Candybar {
   /** Raised covers on the face: a material and an outline in pixels (a right half when it starts and ends on the middle line), and how high it stands. */
   plates?: readonly (readonly [mat: Material, points: readonly Point[], high?: number])[];
   window?: readonly [mat: Material, box: Box4];
-  /** The screen: a grey display of its own colour, or a lit colour screen. */
-  lcd: Box4;
+  /** The screen: a grey display of its own colour, or a lit colour screen. Left out on a half with none. */
+  lcd?: Box4;
   screen?: Material | "lit";
   /** Openings over the ear. */
   holes?: readonly Box4[];
@@ -105,6 +107,8 @@ export interface Candybar {
   sides?: readonly (readonly [side: "left" | "right", name: string, y: number, long: number])[];
   /** A key on the top: its middle across and its width. */
   power?: readonly [x: number, w: number];
+  /** A half of a folding or sliding phone that has no sockets of its own. */
+  blind?: boolean;
   /** The antenna's stub over the top: its middle across, its width and how far it stands over the top. */
   antenna?: readonly [x: number, w: number, over: number, mat?: Material];
   /** The back, in parts of the width from the left as seen from behind and of the height from the top: a camera, a flash, a speaker, the seam of the cover. */
@@ -209,7 +213,9 @@ export function candybar(row: Candybar): Gadget {
   const middleOf = (box: Box4): Point => one((box[0] + box[2]) / 2, (box[1] + box[3]) / 2);
 
   const screen = (): Piece[] => {
-    const [x, y] = middleOf(row.lcd);
+    const lcd = row.lcd;
+    if (!lcd) return [];
+    const [x, y] = middleOf(lcd);
     let z = stand(x, y);
     const out: Piece[] = [];
     if (row.window) {
@@ -217,10 +223,10 @@ export function candybar(row: Candybar): Gadget {
       out.push(plateOn(mat, boxed(box), z - 0.1, z + 0.4, 0.2, 0.6));
       z += 0.4;
     }
-    const [w, h] = [(row.lcd[2] - row.lcd[0]) * across, (row.lcd[3] - row.lcd[1]) * up];
-    if (row.screen === "lit") out.push(sheet("hole", boxed(row.lcd), place(0, 0, z + 0.02), { weight: 0.4, lift: 0 }), lit(w - 0.4, h - 0.4, place(x, y, z + 0.08), { kind: "phone", radius: 0.3 }));
+    const [w, h] = [(lcd[2] - lcd[0]) * across, (lcd[3] - lcd[1]) * up];
+    if (row.screen === "lit") out.push(sheet("hole", boxed(lcd), place(0, 0, z + 0.02), { weight: 0.4, lift: 0 }), lit(w - 0.4, h - 0.4, place(x, y, z + 0.08), { kind: "phone", radius: 0.3 }));
     else {
-      out.push(sheet(row.screen ?? "lcd-grey", boxed(row.lcd), place(0, 0, z + 0.04), { weight: 0.45, tint: true, lift: 0 }));
+      out.push(sheet(row.screen ?? "lcd-grey", boxed(lcd), place(0, 0, z + 0.04), { weight: 0.45, tint: true, lift: 0 }));
       // the bars for the signal at one side of the display and for the charge at the other, and two lines of words
       for (const s of [-1, 1]) for (let j = 0; j < 4; j++) out.push(sheet("lcd-dark", roundRect(0.7 + 0.22 * j, Math.min(1, h * 0.06), 0.1, 1), place(x + s * (w / 2 - 1.5), y - h * 0.28 + j * h * 0.11, z + 0.07), { weight: 0, only: "mesh", lift: 0 }));
       for (const [dy, part] of [[0.12, 0.5], [-0.05, 0.36]]) out.push(sheet("lcd-dark", roundRect(w * part, h * 0.085, 0.2, 1), place(x, y + h * dy, z + 0.07), { weight: 0, only: "mesh", lift: 0 }));
@@ -287,6 +293,7 @@ export function candybar(row: Candybar): Gadget {
       else if (style === "over") says = [{ word: name, high, thick: high * 0.14, at: [0, -h * 0.14] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, h * 0.24] }];
       else if (style === "under") says = [{ word: name, high, thick: high * 0.14, at: [0, h * 0.16] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, -h * 0.24] }];
       else says = [{ word: name, high, thick: high * 0.14 }];
+      if (n.fine && letters) says[1] = { ...says[1], only: "mesh" };
       return key(name, shape, { mat, ink, says, high: n.high ?? 1.1 });
     });
   };
@@ -411,8 +418,7 @@ export function candybar(row: Candybar): Gadget {
       ...antenna(),
       ...behind(),
       // the plug of the charger and the connector in the foot
-      sheet("hole", oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { weight: 0.4 }),
-      sheet("hole", roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { weight: 0.4 }),
+      ...(row.blind ? [] : [sheet("hole", oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { weight: 0.4 }), sheet("hole", roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { weight: 0.4 })]),
     ],
   };
 }

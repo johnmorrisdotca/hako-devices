@@ -95,6 +95,13 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
       for (const [mat, shapes] of sticker.parts) for (const shape of shapes) m.add(mat, shape, undefined, undefined, { node: label });
       parts.push(...sticker.parts);
     }
+    // A lit screen on the panel keeps its own node, which the viewer paints, and goes with the panel.
+    for (const [name, lit] of own.nodes) {
+      if (!name.startsWith("screen-")) continue;
+      const screen = m.node(name, lit.at, { uv: true, extras: { on: node } });
+      for (const [mat, shapes] of lit.parts) for (const shape of shapes) m.add(mat, shape, undefined, undefined, { node: screen });
+      parts.push(...lit.parts);
+    }
     const keys = own.nodes.get("press");
     if (keys) {
       const buttons = m.node("press", [0, 0, 0], { extras: { ...keys.extras, on: node } });
@@ -117,7 +124,7 @@ export function doorDrawing(d: Drawing, m: Box, doors: readonly Door[]): void {
   }
   const front = doors.filter(door => !door.behind);
   if (!front.length) return;
-  const own = new Set([...m.nodes].filter(([name, node]) => name.startsWith("open-") || (name.startsWith("press") && node.extras?.on)).flatMap(([, node]) => [...node.parts.values()].flat()));
+  const own = new Set([...m.nodes].filter(([name, node]) => name.startsWith("open-") || ((name.startsWith("press") || name.startsWith("screen-")) && node.extras?.on)).flatMap(([, node]) => [...node.parts.values()].flat()));
   const [mine, rest] = [true, false].map((is) => shapesOf(m).filter(({ shape }) => own.has(shape) === is));
   d.over(COVER, () => d.without(hiddenBy(d, mine, rest), () => void gadgetDrawing(d, { pieces: front.flatMap((door) => panel(door).pieces) })));
 }

@@ -241,6 +241,7 @@
   "nokia-5110-battery": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:Nokia_5125_-_back.jpg"]},
   "nokia-5210": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Nokia_5210.jpg"]},
   "nokia-6110": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Nokia_6110_blue-92107.jpg","https://commons.wikimedia.org/wiki/File:Nokia_6110_blue-92108.jpg"]},
+  "nokia-6131": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Nokia_6131_(Gold)_-_Front_(Open).jpg","https://commons.wikimedia.org/wiki/File:Nokia_6131_(Gold)_-_Front_(Closed).jpg","https://commons.wikimedia.org/wiki/File:Nokia_6131_(Gold)_-_Back.jpg","https://commons.wikimedia.org/wiki/File:Nokia_6131_(Gold)_-_Left.jpg"]},
   "nokia-6210": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Nokia_6210.jpg","https://commons.wikimedia.org/wiki/File:Nokia_6210_Denis_Apel_01.jpg"]},
   "nokia-6230": {"method":"traced","traced":["front","back"],"photos":["https://commons.wikimedia.org/wiki/File:Nokia_6230_(Graphite)_-_Front.jpg","https://commons.wikimedia.org/wiki/File:Nokia_6230_(Graphite)_-_Back.jpg"]},
   "nokia-6300": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Nokia_6300-7151.jpg","https://commons.wikimedia.org/wiki/File:Nokia_6300-7154.jpg"]},

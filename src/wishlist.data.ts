@@ -788,6 +788,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "nokia-xr20": TAG_SETS[1],
   "nokia-xr21": TAG_SETS[1],
   "nokia-3410": TAG_SETS[1],
+  "nokia-6131": TAG_SETS[1],
   "samsung-galaxy-note-ii": TAG_SETS[1],
   "samsung-galaxy-note-4": TAG_SETS[1],
   "samsung-galaxy-note7": TAG_SETS[1],
