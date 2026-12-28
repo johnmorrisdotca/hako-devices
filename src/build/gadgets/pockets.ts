@@ -6,6 +6,8 @@ import { pilot1000, pilotDoor, pilotMemory, pilotStylus } from "./pilot-1000.ts"
 import { visorCover, visorDeluxe, visorDoor, visorProtector, visorStylus } from "./visor-deluxe.ts";
 import { tpsL2, wm2 } from "./cassette-players.ts";
 import { nano2005 } from "./players-pocket.ts";
+import { nokia3210 } from "./nokia-3210.ts";
+import { nokia5110, nokia5110Battery } from "./nokia-5110.ts";
 import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
 
 export const POCKET_OBJECTS: Readonly<Record<string, Making>> = {
@@ -26,6 +28,9 @@ export const POCKET_OBJECTS: Readonly<Record<string, Making>> = {
 };
 
 export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
+  "nokia-3210": nokia3210,
+  "nokia-5110": nokia5110,
+  "nokia-5110-battery": nokia5110Battery,
   "nokia-3310": nokia3310,
   "nokia-3310-front-cover": nokiaFront,
   "nokia-3310-back-cover": nokiaBack,

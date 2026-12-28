@@ -21,6 +21,8 @@ export interface PadKey {
   sign?: { outline: Outline; mat: Material };
   /** Whose words are written on it, by its name. */
   legends?: LegendSet;
+  /** The colour of the writing where the cap's own shade does not decide it. */
+  ink?: Material;
 }
 
 export const padTop = ({ out = 0, rise = 1.3, dome = 0.35 }: PadKey): number => out + rise + dome;
@@ -31,9 +33,11 @@ export function rounded(x: number, y: number, w: number, h: number, r = Math.min
   const radius = Math.min(r, w / 2, h / 2);
   const a = (turn * Math.PI) / 180;
   const points: [number, number][] = [];
+  // the rounder the corner, the more points it takes before none of them shows as a corner
+  const steps = Math.max(2, Math.min(7, Math.round(radius * 2)));
   for (const [sx, sy, from] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]])
-    for (let k = 0; k <= 2; k++) {
-      const t = ((from + 45 * k) * Math.PI) / 180;
+    for (let k = 0; k <= steps; k++) {
+      const t = ((from + (90 * k) / steps) * Math.PI) / 180;
       const px = sx * (w / 2 - radius) + radius * Math.cos(t);
       const py = sy * (h / 2 - radius) + radius * Math.sin(t);
       const at: [number, number] = [x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)];
@@ -48,17 +52,19 @@ function padCap(outline: Outline, [cx, cy]: readonly [number, number], rise: num
   let points = outline.map(([x, y]) => [x - cx, y - cy]);
   if (points.reduce((sum, [x, y], i) => sum + x * points[(i + 1) % points.length][1] - points[(i + 1) % points.length][0] * y, 0) < 0) points = points.reverse();
   const inset = points.map(([x, y]) => 1 - Math.min(0.3, edge / Math.hypot(x, y)));
+  // a high dome takes more rings, or its faces show
+  const swell = dome > 0.8 ? [[0.86, 0.4], [0.62, 0.72], [0.34, 0.93]] : [[0.55, 0.75]];
   const rings = [
     points.map(([x, y]) => [x, y, 0]),
     points.map(([x, y], i) => [x * inset[i], y * inset[i], rise]),
-    points.map(([x, y], i) => [x * inset[i] * 0.55, y * inset[i] * 0.55, rise + dome * 0.75]),
+    ...swell.map(([by, up]) => points.map(([x, y], i) => [x * inset[i] * by, y * inset[i] * by, rise + dome * up])),
   ];
   const pos: number[] = [];
   const n = points.length;
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n;
-    for (const [low, high] of [[rings[0], rings[1]], [rings[1], rings[2]]]) pos.push(...low[i], ...low[j], ...high[j], ...low[i], ...high[j], ...high[i]);
-    pos.push(0, 0, rise + dome, ...rings[2][i], ...rings[2][j]);
+    for (let k = 1; k < rings.length; k++) pos.push(...rings[k - 1][i], ...rings[k - 1][j], ...rings[k][j], ...rings[k - 1][i], ...rings[k][j], ...rings[k][i]);
+    pos.push(0, 0, rise + dome, ...rings[rings.length - 1][i], ...rings[rings.length - 1][j]);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -87,7 +93,7 @@ export function placePad(m: Box, pad: readonly PadKey[], face: number, state?: D
     const [wide, tall] = [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
     // the writing of a small key is small: a telephone's key is 10 mm wide, a keyboard's for two thumbs 7 mm tall
     const legend = key.legends && !sign && legendGeometry(name, wide, tall, key.legends, { pad: 0.7, scale: Math.min(1, key.legends === "phone" ? wide / 10 : tall / 7) });
-    if (legend) parts.push({ mat: inkOn(mat), shape: legend, at: [...middleOf(outline), face + padTop(key) + 0.03] as const });
+    if (legend) parts.push({ mat: key.ink ?? inkOn(mat), shape: legend, at: [...middleOf(outline), face + padTop(key) + 0.03] as const });
     for (const part of parts) {
       const at = new THREE.Matrix4().makeTranslation(...part.at);
       if (!moving) {

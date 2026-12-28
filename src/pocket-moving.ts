@@ -17,6 +17,10 @@ export const POCKET_OPENINGS: Record<string, Record<string, Opening>> = {
     front: { hinge: { at: [0, 109, 2], axis: [-1, 0, 0] }, angle: 14, angleFrom: null, slide: [0, -38, 15], sound: "lid" },
     battery: { hinge: { at: [0, 83, -6], axis: [1, 0, 0] }, angle: 18, angleFrom: null, slide: [0, -32, -16], after: "back", sound: "plug" },
   },
+  // The pack slides towards the foot, then lifts clear. The distances are estimates.
+  "nokia-5110": {
+    battery: { hinge: upright, angle: 0, angleFrom: null, slide: [0, -8, 0], lift: [0, -6, -40], sound: "battery-door" },
+  },
   "curta-type-i": {
     ...settings,
     reverse: { hinge: upright, angle: 0, angleFrom: null, slide: [0, -3.3, 0], sound: "slide-switch" },
@@ -41,6 +45,7 @@ export const POCKET_PRESSINGS: Record<string, Pressing> = {
 
 const front = { at: [0, 0, 0], into: [0, 0, -1], up: [0, 1, 0] } as const;
 const back = { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] } as const;
+const pack = { at: [0, 100, -6], into: [0, 1, 0], up: [0, 0, 1] } as const;
 const battery = { at: [0, 53, 0], into: [0, 1, 0], up: [0, 0, 1] } as const;
 
 export const POCKET_PLACES: Record<string, Record<string, Place>> = {
@@ -49,10 +54,14 @@ export const POCKET_PLACES: Record<string, Record<string, Place>> = {
     back: { ...back, takes: ["nokia-3310-back-cover"], own: true, behind: true, sound: "plug" },
     battery: { ...battery, at: [0, 83, -6], takes: ["nokia-3310-battery"], own: true, under: "back", behind: true, sound: "plug" },
   },
+  "nokia-5110": {
+    battery: { ...pack, takes: ["nokia-5110-battery"], own: true, behind: true, sound: "battery-door" },
+  },
 };
 
 export const POCKET_PLUGS: Record<string, Plug> = {
   "nokia-3310-front-cover": front,
   "nokia-3310-back-cover": back,
   "nokia-3310-battery": battery,
+  "nokia-5110-battery": pack,
 };

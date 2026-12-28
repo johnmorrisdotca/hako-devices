@@ -3,6 +3,14 @@ import type { Size } from "./parts.ts";
 import type { PortKind } from "./catalogue.ts";
 
 export const LAPTOP_ROWS: readonly (readonly [string, string, Size, Partial<Record<PortKind, number>>])[] = [
+  ["surface-laptop", "Surface Laptop", [308, 223, 15], { "usb-a": 1, displayport: 1, audio: 1, power: 1 }],
+  ["surface-laptop-3-13-5-inch", "Surface Laptop 3 (13.5-inch)", [308, 224, 15], { "usb-a": 1, "usb-c": 1, audio: 1, power: 1 }],
+  ["surface-laptop-6-13-5-inch", "Surface Laptop 6 (13.5-inch)", [308, 223, 15], { "usb-a": 1, "usb-c": 2, audio: 1, power: 1 }],
+  ["surface-laptop-6-15-inch", "Surface Laptop 6 (15-inch)", [340, 244, 15], { "usb-a": 1, "usb-c": 2, audio: 1, power: 1 }],
+  ["surface-laptop-3-15-inch", "Surface Laptop 3 (15-inch)", [340, 244, 15], { "usb-a": 1, "usb-c": 1, audio: 1, power: 1 }],
+  ["surface-laptop-7th-edition-13-8-inch", "Surface Laptop 7th Edition (13.8-inch)", [301, 220, 18], { "usb-a": 1, "usb-c": 2, audio: 1, power: 1 }],
+  ["surface-laptop-7th-edition-15-inch", "Surface Laptop 7th Edition (15-inch)", [329, 239, 18], { "usb-a": 1, "usb-c": 2, "sd-card": 1, audio: 1, power: 1 }],
+  ["surface-laptop-go", "Surface Laptop Go", [278, 206, 16], { "usb-a": 1, "usb-c": 1, audio: 1, power: 1 }],
   ["macbook-pro-13-inch-2016-four-thunderbolt-3-ports", "MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)", [304, 212, 15], { thunderbolt: 4, audio: 1 }],
   ["macbook-pro-13-inch-2016-two-thunderbolt-3-ports", "MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)", [304, 212, 15], { thunderbolt: 2, audio: 1 }],
   ["macbook-pro-13-inch-2019-two-thunderbolt-3-ports", "MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)", [304, 212, 15], { thunderbolt: 2, audio: 1 }],

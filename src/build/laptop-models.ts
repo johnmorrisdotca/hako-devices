@@ -46,7 +46,24 @@ const AIR_13_M2: Row = {
   left: [["magsafe", 30], ["usbc", 50], ["usbc", 64]], right: [["jack", 32]], screen: [290, 189], notch: 34,
 };
 
+// The Surface Laptop: a thin wedge in a 3:2 shape, keys in a shallow recess, two sockets and a jack on the left and the flat magnetic connector on the right.
+const SURFACE_KEYS = { u: 18.9, gap: 3, layout: "surface", last: "power", top: 16, well: "recess", cap: "plastic-dove-grey", rise: 1.4, travel: 1.4 } as const;
+const SURFACE_13: Row = { size: [308, 223, 14.5], taper: 3, radius: 10, shell: "alu", lid: 4.4, keys: SURFACE_KEYS, pad: { w: 112, d: 76 }, left: [["usba", 34], ["usbc", 52], ["jack", 68]], right: [["connect", 42]], screen: [285.6, 190.4] };
+const SURFACE_15: Row = { ...SURFACE_13, size: [339.5, 244, 14.7], radius: 11, keys: { ...SURFACE_KEYS, top: 22 }, pad: { w: 115, d: 80 }, screen: [317, 211] };
+const SURFACE_138: Row = { ...SURFACE_13, size: [301, 220, 17.5], radius: 12, keys: { ...SURFACE_KEYS, layout: "surface-copilot", cap: "plastic-light-grey" }, left: [["usba", 34], ["usbc", 52], ["usbc", 66]], right: [["jack", 30], ["connect", 52]], screen: [292, 195] };
+const SURFACE_715: Row = { ...SURFACE_138, size: [329, 239, 18.3], keys: { ...SURFACE_138.keys, top: 22 }, pad: { w: 115, d: 80 }, right: [["jack", 30], ["connect", 52], ["sd", 86]], screen: [317, 211] };
+const SURFACE_GO: Row = { size: [278.2, 205.7, 15.7], taper: 2.5, radius: 9, shell: "alu", lid: 4.6, keys: { ...SURFACE_KEYS, u: 17.3, top: 16, cap: "plastic-mid-grey" }, pad: { w: 105, d: 70 }, left: [["usba", 32], ["usbc", 50], ["jack", 64]], right: [["connect", 40]], screen: [262, 175] };
+
 export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
+  // the first Surface Laptop has its palm rest in fabric
+  "surface-laptop": { ...SURFACE_13, deck: "plastic-mid-grey", left: [["usba", 34], ["minidp", 52], ["jack", 68]] },
+  "surface-laptop-3-13-5-inch": SURFACE_13,
+  "surface-laptop-6-13-5-inch": { ...SURFACE_13, left: [["usbc", 34], ["usbc", 48], ["usba", 66], ["jack", 82]] },
+  "surface-laptop-3-15-inch": SURFACE_15,
+  "surface-laptop-6-15-inch": { ...SURFACE_15, left: [["usbc", 34], ["usbc", 48], ["usba", 66], ["jack", 82]] },
+  "surface-laptop-7th-edition-13-8-inch": SURFACE_138,
+  "surface-laptop-7th-edition-15-inch": SURFACE_715,
+  "surface-laptop-go": SURFACE_GO,
   // the 13-inch Air of 2020: half-height function keys, a speaker grille each side
   macbook: {
     size: [304, 215, 11.3], radius: 12, shell: "alu", lid: 3.8,

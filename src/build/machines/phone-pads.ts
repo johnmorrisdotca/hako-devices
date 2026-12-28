@@ -56,7 +56,8 @@ const curve8520Layout = parseLayout({
 });
 /** The keys of the 8520 that carry a digit are a lighter grey. */
 const DIGIT_KEYS = new Set(["w", "e", "r", "s", "d", "f", "z", "x", "c", "0"]);
-const handset = (name: string, x: number, y: number, mat: Material, mark: Material, more: More): PadKey => key(name, rounded(x, y, 7.6, 4.6, 1.8), mat, { ...more, sign: { outline: rounded(x, y, 4.6, 1.1, 0.5), mat: mark } });
+/** The keys that take and end a call: the receiver on each in its own colour. */
+const handset = (name: string, x: number, y: number, mat: Material, ink: Material, more: More): PadKey => key(name, rounded(x, y, 7.6, 4.6, 1.8), mat, { ...more, ink });
 
 export const curve8520: readonly PadKey[] = lettered("thumbs", [
   handset("call", -22.3, 45, "plastic-gloss", "pcb-green", { rise: 0.8, dome: 0.2 }),
@@ -74,46 +75,6 @@ export const curve8300: readonly PadKey[] = lettered("thumbs", [
   key("back", rounded(11.8, 49, 7.6, 4.8, 1.8), "shell-silver", { out: 0.3, rise: 1, dome: 0.3 }),
   handset("end", 20.5, 49.5, "shell-silver", "lid-red", { out: 0.3, rise: 1, dome: 0.3 }),
   ...keyboard(curve8300Layout, () => "shell-silver", { out: 0.4, rise: 1.1, dome: 0.55 }),
-]);
-
-/** The 5110 from a straight photograph, in its pixels: 16 to a millimetre up the phone and 16.3 across. */
-const from5110 = (points: readonly (readonly [number, number])[]): Outline => points.map(([x, y]) => [(x - 765) / 16.3, (2475 - y) / 16] as const);
-const mirror = (points: readonly (readonly [number, number])[]) => points.map(([x, y]) => [1530 - x, y] as const);
-const lower = (points: readonly (readonly [number, number])[], dy: number, dx = 0) => points.map(([x, y]) => [x + dx, y + dy] as const);
-const ONE = [[455, 1700], [470, 1682], [505, 1678], [560, 1697], [605, 1730], [632, 1764], [605, 1782], [548, 1785], [495, 1762], [465, 1732]] as const;
-const TWO = [[665, 1712], [712, 1698], [765, 1696], [818, 1698], [865, 1712], [848, 1750], [810, 1780], [765, 1790], [720, 1780], [682, 1750]] as const;
-const STAR = [[492, 2232], [508, 2200], [548, 2174], [608, 2160], [642, 2166], [632, 2200], [592, 2238], [540, 2260], [505, 2252]] as const;
-const silver = { out: 0.55, rise: 1.1, dome: 0.6 };
-const digit = (name: string, points: readonly (readonly [number, number])[]) => key(name, from5110(points), "shell-silver", silver);
-
-export const nokia5110: readonly PadKey[] = lettered("phone", [
-  key("power", rounded(12.6, 118.6, 5.2, 5.2, 2.6), "shell-silver", { out: 0.3, rise: 0.8, dome: 0.3, sign: { outline: rounded(12.6, 118.6, 2.4, 2.4, 1.2), mat: "lid-red" } }),
-  key("c", from5110([[486, 1468], [512, 1450], [552, 1434], [580, 1440], [608, 1478], [640, 1528], [618, 1537], [560, 1522], [512, 1497]]), "shell-silver", silver),
-  key("navi", from5110([[662, 1408], [705, 1394], [762, 1390], [830, 1394], [864, 1412], [834, 1452], [795, 1488], [745, 1498], [705, 1482], [672, 1442]]), "shell-silver", { ...silver, sign: { outline: rounded(0, 66.2, 8, 0.8, 0.4), mat: "shell-blue" } }),
-  key("up", from5110([[1052, 1392], [1047, 1448], [1000, 1478], [978, 1516], [905, 1522], [918, 1468], [955, 1418], [1000, 1394]]), "shell-silver", silver),
-  key("down", from5110([[900, 1530], [978, 1526], [986, 1562], [1012, 1592], [976, 1622], [920, 1646], [888, 1622], [884, 1575]]), "shell-silver", silver),
-  digit("1", ONE),
-  digit("2", TWO),
-  digit("3", mirror(ONE)),
-  digit("4", lower(ONE, 160, 6)),
-  digit("5", lower(TWO, 160)),
-  digit("6", lower(mirror(ONE), 160, -6)),
-  digit("7", lower(ONE, 316, 12)),
-  digit("8", lower(TWO, 310)),
-  digit("9", lower(mirror(ONE), 316, -12)),
-  digit("star", STAR),
-  digit("0", lower(TWO, 482, 8)),
-  digit("hash", mirror(STAR)),
-]);
-
-const black = { out: 0.3, rise: 1, dome: 0.55 };
-const cover = { out: 0.95, rise: 0.9, dome: 0.5 };
-export const nokia3210: readonly PadKey[] = lettered("phone", [
-  key("c", rounded(-14, 54, 9, 5.8, 2.8, -20), "plastic-black", cover),
-  key("navi", rounded(0, 57, 15.5, 7.2, 3.6), "plastic-black", { ...cover, sign: { outline: rounded(0, 57, 8, 1, 0.5), mat: "shell-blue" } }),
-  key("up", rounded(15.6, 57.6, 5.6, 9, 2.8, -30), "plastic-black", cover),
-  key("down", rounded(11.2, 50, 5.6, 9, 2.8, -30), "plastic-black", cover),
-  ...DIGITS.flatMap((row, r) => row.map((name, c) => key(name, rounded(across(12.8)[c], 41.5 - 9 * r - (c === 1 ? 1 : 0), 10.6, 6.2, 2.6, (1 - c) * -7), "plastic-black", black))),
 ]);
 
 const beige = { out: -0.2, rise: 1.8, dome: 0.3 };
