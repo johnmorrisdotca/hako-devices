@@ -1,4 +1,5 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
+import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
@@ -108,6 +109,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...QUICKTAKE_PRESSINGS,
   ...POCKET_PRESSINGS,
   ...VECTREX_PRESSINGS,
+  ...CAMERA_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },

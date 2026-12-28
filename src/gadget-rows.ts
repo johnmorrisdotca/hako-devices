@@ -212,6 +212,14 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["yubikey-5-nano", "YubiKey 5 Nano", "classics", [13, 12, 3.1], {}],
   ["msata-ssd", "mSATA SSD", "classics", [50.95, 2.3, 29.85], {}],
   ["sega-my-card", "Sega My Card", "classics", [54, 2, 85.5], {}],
+  ["gopro-hero9-black", "GoPro HERO9 Black", "classics", [71, 33.6, 55], {}],
+  ["gopro-hero10-black", "GoPro HERO10 Black", "classics", [71, 33.6, 55], {}],
+  ["gopro-hero11-black", "GoPro HERO11 Black", "classics", [71.8, 33.6, 50.8], {}],
+  ["gopro-hero12-black", "GoPro HERO12 Black", "classics", [71.8, 33.6, 50.8], {}],
+  ["gopro-hero13-black", "GoPro HERO13 Black", "classics", [71.8, 33.6, 50.8], {}],
+  ["gopro-hero9-battery", "GoPro HERO9 battery", "classics", null, {}],
+  ["gopro-enduro-battery", "GoPro Enduro battery (HERO9 to 12)", "classics", null, {}],
+  ["gopro-hero13-battery", "GoPro HERO13 battery", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

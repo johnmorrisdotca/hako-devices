@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2776 machines. 1005 distinct shapes still to build. 1514 entries are already built: the 654 devices in this package, plus the real models those meshes cover. 1743 entries have a sourced size; the other 1033 are `null` on purpose.**
+**2784 machines. 1005 distinct shapes still to build. 1522 entries are already built: the 662 devices in this package, plus the real models those meshes cover. 1748 entries have a sourced size; the other 1036 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **446** | **167** | **244** |
+| **2** | **Game consoles** | **454** | **167** | **249** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
@@ -42,6 +42,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
 |  | Retro Games | 8 | 2 | 4 |
+|  | GoPro | 8 | 0 | 5 |
 |  | Magnavox | 5 | 4 | 1 |
 |  | Commodore | 4 | 0 | 3 |
 |  | Apple | 4 | 0 | 2 |
@@ -299,7 +300,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2776** | **1005** | **1743** |
+|  | **Total** | **2784** | **1005** | **1748** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -677,7 +678,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (446 machines, 167 shapes to build)
+### Phase 2: Game consoles (454 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -814,6 +815,10 @@ Software key for the parallel port (1990) *built*, USB memory card reader (2004)
 **Generic USB sticks** (4 machines, 0 shapes)
 
 USB flash drive (2000) *built*, USB flash drive cap (2000) *built*, USB stick with a swivel cover (2005) *built*, USB stick with a sliding plug (2006) *built*.
+
+**GoPro HERO** (8 machines, 0 shapes)
+
+GoPro HERO9 Black (2020) *built*, GoPro HERO10 Black (2021) *built*, GoPro HERO11 Black (2022) *built*, GoPro HERO12 Black (2023) *built*, GoPro HERO13 Black (2024) *built*, GoPro Enduro battery (HERO9 to 12) *built*, GoPro HERO13 battery *built*, GoPro HERO9 battery *built*.
 
 **Goldstar 3DO** (1 machines, 1 shapes)
 
