@@ -59,7 +59,7 @@ export const MOTOROLA_FOLDS: Readonly<Record<string, Folding>> = {
   // 2006. 103 x 45 x 16 mm. A tall thin shell of pale blue metal and glossy black: the cap under the keys stays out from under the lid.
   "motorola-krzr-k1": {
     wide: 45,
-    hinge: [["shell-silver", -22.5, -14.5], ["shell-silver", -14.2, 14.2], ["shell-silver", 14.5, 22.5]],
+    hinge: [["shell-silver", -20.5, -13.2], ["shell-silver", -13, 13], ["shell-silver", 13.2, 20.5]],
     base: {
       from: [394, 632, 1278, 312],
       half: [[394, 634], [500, 636], [535, 645], [543, 690], [540, 900], [546, 1080], [548, 1190], [532, 1248], [480, 1270], [394, 1278]],

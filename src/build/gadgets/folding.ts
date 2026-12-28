@@ -3,7 +3,7 @@ import { type DeviceState, openOf } from "../../moving.ts";
 import { CLEAR, type Fold, foldPart, foldPlan, isHinged } from "../../phone-moving.ts";
 import { doorOf, type Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
-import { moveAll, type Piece, place, pushed, roundRect, sheet, turned } from "../solid.ts";
+import { circle, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, turned } from "../solid.ts";
 import { type Candybar, candybar } from "./candybar.ts";
 import { oval } from "./phone-parts.ts";
 
@@ -61,6 +61,27 @@ function outside(face: Face, wide: number, low: number, high: number, z: number)
   return out;
 }
 
+/** The outline round some points that has no hollows, anticlockwise. */
+function hull(points: readonly Point[]): Point[] {
+  const turns = (o: Point, a: Point, b: Point): number => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const side = (from: readonly Point[]): Point[] => {
+    const out: Point[] = [];
+    for (const p of from) {
+      while (out.length > 1 && turns(out[out.length - 2], out[out.length - 1], p) <= 0) out.pop();
+      out.push(p);
+    }
+    return out.slice(0, -1);
+  };
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return [...side(sorted), ...side([...sorted].reverse())];
+}
+
+/** A knuckle of the hinge from `from` to `to` across: the barrel round the axis at (z, y), and the neck that fills it down into its half, from `back` to `front` in depth. */
+function knuckle(mat: Material, [from, to]: readonly [number, number], [z, y, r]: readonly [number, number, number], [back, front, foot]: readonly [number, number, number]): Piece {
+  const profile = hull([...circle(r, 28, z, y), [back, foot], [front, foot]]);
+  return pushed(mat, profile, to - from, 0.7, place(to, 0, 0, 0, -90), { weight: 1.2 }, 2);
+}
+
 /** A bar of this size whose keys stand on a face at `z`. Its body is `thick`, behind that face. */
 function half(row: Half, wide: number, thick: number, tall: number, y: number, z: number): Piece[] {
   const depth = thick + 1.15;
@@ -88,13 +109,16 @@ export function folding(key: string, fold: Fold, row: Folding, state?: DeviceSta
   if (hinged) {
     const [y, z] = [fold.h - fold.barrel, face + CLEAR / 2];
     const r = fold.barrel;
-    body = [...body, ...(row.hinge ?? [[row.base.shell, -wide * 0.3, wide * 0.3] as const]).map(([mat, from, to]) => {
-      const long = to - from;
-      return turned(mat, [[0.1, -long / 2], [r * 0.85, -long / 2], [r, -long / 2 + r * 0.2], [r, long / 2 - r * 0.2], [r * 0.85, long / 2], [0.1, long / 2]], place((from + to) / 2, y, z, 0, 0, -90), { weight: 1.2 }, 24, 16);
-    })];
+    // each knuckle grows out of its half: the outer ones out of the half that stays, the middle one out of the lid
+    const knuckles = (row.hinge ?? [[row.base.shell, -wide * 0.3, wide * 0.3] as const]).map(([mat, from, to]) => {
+      const lids = from < 0 && to > 0;
+      const [back, front] = lids ? [face + CLEAR + 0.05, face + CLEAR + fold.lid - 0.4] : [0.4 - fold.d / 2, face - 0.05];
+      return { lids, piece: knuckle(mat, [from, to], [z, y, r], [back, front, tall - 1.8]) };
+    });
+    body = [...body, ...knuckles.filter(({ lids }) => !lids).map(({ piece }) => piece)];
     // drawn open and flat above the hinge, then turned down about it to where it shuts
     const flat = half({ ...row.part, blind: true }, own, fold.lid, fold.tall, y + fold.barrel + 0.2, face);
-    part = moveAll(place(0, y, z).multiply(place(0, 0, 0, 180)).multiply(place(0, -y, -z)), flat);
+    part = [...moveAll(place(0, y, z).multiply(place(0, 0, 0, 180)).multiply(place(0, -y, -z)), flat), ...knuckles.filter(({ lids }) => lids).map(({ piece }) => piece)];
     if (row.outer) part = [...part, ...outside(row.outer, own, low, high, face + CLEAR + fold.lid)];
   } else {
     part = half({ ...row.part, blind: true }, own, fold.part, fold.tall, fold.from, face + CLEAR + fold.part);

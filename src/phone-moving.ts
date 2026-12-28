@@ -30,11 +30,11 @@ export type Fold = Hinged | Sliding;
 export const isHinged = (fold: Fold): fold is Hinged => "barrel" in fold;
 
 export const FOLDS: Readonly<Record<string, Fold>> = {
-  "nokia-6131": { d: 20, h: 92, barrel: 5.8, lid: 8, tall: 76, angle: 162 },
-  "pebl-u6": { d: 20, h: 87, barrel: 5, lid: 8, tall: 75, angle: 160 },
-  "motorola-krzr-k1": { d: 16, h: 103, barrel: 5, lid: 6, tall: 76, angle: 162 },
-  "sony-ericsson-z530": { d: 24, h: 90, barrel: 6, lid: 10, tall: 72, angle: 158 },
-  "sony-ericsson-z710": { d: 23, h: 88, barrel: 6, lid: 10, tall: 70, angle: 158 },
+  "nokia-6131": { d: 20, h: 92, barrel: 5, lid: 8, tall: 76, angle: 162 },
+  "pebl-u6": { d: 20, h: 87, barrel: 4.6, lid: 8, tall: 75, angle: 160 },
+  "motorola-krzr-k1": { d: 16, h: 103, barrel: 4.6, lid: 6, tall: 76, angle: 162 },
+  "sony-ericsson-z530": { d: 24, h: 90, barrel: 5.6, lid: 10, tall: 72, angle: 158 },
+  "sony-ericsson-z710": { d: 23, h: 88, barrel: 5.5, lid: 10, tall: 70, angle: 158 },
   "sony-ericsson-w580": { d: 14, h: 99, part: 6.5, from: 0, tall: 99, travel: 36 },
   "samsung-e250": { d: 13.5, h: 99.5, part: 6.2, from: 0, tall: 99.5, travel: 40 },
   "samsung-e900": { d: 15.6, h: 93, part: 7, from: 0, tall: 93, travel: 36 },

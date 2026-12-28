@@ -6,7 +6,7 @@ export const SONY_ERICSSON_FOLDS: Readonly<Record<string, Folding>> = {
   // 2006. 90 x 47 x 24 mm. A silver shell, round keys on a white face, a small screen and a camera with a round mirror outside.
   "sony-ericsson-z530": {
     wide: [47, 44],
-    hinge: [["console-silver", -23.5, -10], ["console-silver", -9.8, 9.8], ["console-silver", 10, 23.5]],
+    hinge: [["console-silver", -20.5, -10.7], ["console-silver", -10.5, 10.5], ["console-silver", 10.7, 20.5]],
     base: {
       from: [323, 560, 1076, 320],
       half: [[323, 562], [450, 562], [466, 580], [472, 660], [478, 800], [483, 1000], [470, 1045], [430, 1070], [323, 1076]],
@@ -119,7 +119,7 @@ export const SONY_ERICSSON_FOLDS: Readonly<Record<string, Folding>> = {
   // 2006. 88 x 48 x 24.5 mm. A champagne shell with a camera in a ringed boss and a mirror by it, a pale-framed screen outside, keys with keys on both sides.
   "sony-ericsson-z710": {
     wide: [48, 45],
-    hinge: [["shell-titanium", -24, -10.5], ["shell-titanium", -10.3, 10.3], ["shell-titanium", 10.5, 24]],
+    hinge: [["shell-titanium", -18, -9.2], ["shell-titanium", -9, 9], ["shell-titanium", 9.2, 18]],
     base: {
       from: [355, 540, 1078, 308],
       half: [[355, 540], [470, 542], [489, 580], [496, 700], [506, 850], [508, 990], [490, 1042], [440, 1068], [355, 1077]],

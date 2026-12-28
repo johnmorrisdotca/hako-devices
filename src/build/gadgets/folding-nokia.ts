@@ -6,7 +6,7 @@ export const NOKIA_FOLDS: Readonly<Record<string, Folding>> = {
   // 2006. 92 x 48 x 20 mm. A gold and silver shell, a blue-grey bed round a gold key pad, square keys that touch, a small screen outside under a clear ring.
   "nokia-6131": {
     wide: 47.6,
-    hinge: [["sheen-gold", -23.8, -14.5], ["console-silver", -14.3, 14.3], ["sheen-gold", 14.5, 23.8]],
+    hinge: [["sheen-gold", -23, -15.2], ["console-silver", -15, 15], ["sheen-gold", 15.2, 23]],
     base: {
       from: [886, 1085, 2055, 568],
       half: [[886, 1085], [1100, 1087], [1160, 1095], [1170, 1150], [1170, 1500], [1162, 1800], [1148, 1920], [1115, 1990], [1050, 2035], [960, 2052], [886, 2055]],
