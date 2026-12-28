@@ -185,13 +185,11 @@ function shellPhone(m: Box, spec: MachineSpec, state?: DeviceState) {
       }
       const at: Vec3 = [x, y, d / 2 + (mark.out ?? 0)];
       if ((mark.bow ?? 0) > 0 && !mark.cols && mark.h < 2 && mark.w > 20) {
-        const steps = 12;
-        for (let i = 0; i < steps; i++) {
-          const t = (i + 0.5) / steps - 0.5;
-          const fx = mark.x + t * mark.w;
-          const fy = mark.y - (mark.bow ?? 0) * (1 - (2 * t) ** 2);
-          m.add(tone, box(mark.w / steps + 0.6, mark.h, 0.35), [fx, fy, d / 2 + (mark.out ?? 0)]);
-        }
+        // a bar that smiles, in one smooth band
+        const line = Array.from({ length: 25 }, (_, i) => i / 24 - 0.5).map((t) => new THREE.Vector2(t * mark.w, -(mark.bow ?? 0) * (1 - (2 * t) ** 2)));
+        const [over, under] = [1, -1].map((side) => line.map((p) => new THREE.Vector2(p.x, p.y + (side * mark.h) / 2)));
+        const band = new THREE.ExtrudeGeometry(new THREE.Shape([...over, ...under.reverse()]), { depth: 0.35, bevelEnabled: false });
+        m.add(tone, band, [mark.x, mark.y, d / 2 + (mark.out ?? 0) - 0.175]);
         return;
       }
       const cover = mark.kind === "panel" && mark.h > 36;

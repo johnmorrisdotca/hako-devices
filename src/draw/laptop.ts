@@ -35,6 +35,7 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
     d.flat(top, [0, 1, 0], { fill: shell.top, stroke: LINE, sw: 1.2 }, 0.5);
   }
   const up: Vec3 = [0, 0, -1];
+  if (s.deck) d.rect([0, base + 0.05, 0], X, up, w - 4, depth - 4, { fill: PALE.top, stroke: LINE, sw: 0.5 }, 0.8, s.radius - 1.5);
   if (s.keys.well === "tray") d.rect([0, base + 0.1, board.z], X, up, board.w + 4, board.d + 4, { fill: "#05080e", stroke: LINE, sw: 0.6 }, 1, 3);
   if (s.keys.well === "recess") d.rect([0, base + 0.1, board.z], X, up, board.w + 6, board.d + 6, { stroke: LINE, sw: 0.6 }, 1, 4);
   const sides: Vec3[][] = [];

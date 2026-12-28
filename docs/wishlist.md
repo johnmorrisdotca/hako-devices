@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2801 machines. 1005 distinct shapes still to build. 1539 entries are already built: the 679 devices in this package, plus the real models those meshes cover. 1757 entries have a sourced size; the other 1044 are `null` on purpose.**
+**2802 machines. 1000 distinct shapes still to build. 1555 entries are already built: the 688 devices in this package, plus the real models those meshes cover. 1757 entries have a sourced size; the other 1045 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,8 +10,8 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **227** | **166** | **106** |
-|  | Nokia | 56 | 47 | 43 |
+| **1** | **Retro phones and PDAs** | **228** | **166** | **106** |
+|  | Nokia | 57 | 47 | 43 |
 |  | Palm | 48 | 30 | 16 |
 |  | BlackBerry | 32 | 17 | 11 |
 |  | Motorola | 15 | 10 | 6 |
@@ -137,15 +137,15 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | AirTag | 2 | 0 | 2 |
 |  | Remote | 2 | 1 | 1 |
 |  | Scanner | 1 | 1 | 0 |
-| **5** | **Microsoft** | **73** | **39** | **46** |
-|  | Surface Laptop | 17 | 9 | 5 |
+| **5** | **Microsoft** | **73** | **34** | **46** |
+|  | Surface Laptop | 17 | 5 | 5 |
 |  | Surface Pro | 16 | 7 | 14 |
 |  | Zune | 9 | 4 | 9 |
 |  | Surface Book | 6 | 2 | 4 |
 |  | Surface Go | 4 | 1 | 4 |
 |  | Surface Hub | 4 | 4 | 1 |
 |  | Surface | 3 | 3 | 3 |
-|  | Surface Laptop Go | 3 | 1 | 1 |
+|  | Surface Laptop Go | 3 | 0 | 1 |
 |  | Surface Studio | 3 | 1 | 3 |
 |  | Surface Duo | 2 | 2 | 1 |
 |  | Surface Laptop Studio | 2 | 1 | 1 |
@@ -301,7 +301,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2801** | **1005** | **1757** |
+|  | **Total** | **2802** | **1000** | **1757** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -353,7 +353,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (227 machines, 166 shapes to build)
+### Phase 1: Retro phones and PDAs (228 machines, 166 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -515,9 +515,9 @@ Timeport L7089 (1999).
 
 V70 (2002).
 
-**Nokia Candybar** (26 machines, 17 shapes)
+**Nokia Candybar** (27 machines, 17 shapes)
 
-Nokia 1011 (1992), Nokia 2110 (1994), Nokia 3110 (1997), Nokia 6110 (1997), Nokia 5110 (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000), Nokia 8250 (2000), Nokia 3330 (2001), Nokia 5210 (2001), Nokia 6310 (2001), Nokia 8310 (2001), Nokia 3510 (2002), Nokia 6310i (2002), Nokia 1100 (2003), Nokia 3650 (2003), Nokia 6230 (2003), Nokia 6600 (2003), Nokia 7610 (2004), Nokia 1110 (2005), Nokia 6300 (2007).
+Nokia 1011 (1992), Nokia 2110 (1994), Nokia 3110 (1997), Nokia 6110 (1997), Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000), Nokia 8250 (2000), Nokia 3330 (2001), Nokia 5210 (2001), Nokia 6310 (2001), Nokia 8310 (2001), Nokia 3510 (2002), Nokia 6310i (2002), Nokia 1100 (2003), Nokia 3650 (2003), Nokia 6230 (2003), Nokia 6600 (2003), Nokia 7610 (2004), Nokia 1110 (2005), Nokia 6300 (2007).
 
 **Nokia Communicator** (5 machines, 5 shapes)
 
@@ -1409,7 +1409,7 @@ iPhone (1st generation) (2007) *built*, iPhone 3G (2008) *built*, iPhone 3GS (20
 
 iPod (Scroll Wheel) (2001), iPod (Touch Wheel) (2002), iPod (Dock Connector) (2003) *built*, iPod (Click Wheel) (2004) *built*, iPod Special Edition U2 (2004) *built*, iPod mini (1st generation) (2004) *built*, iPod photo (2004) *built*, iPod (5th generation) (2005), iPod mini (2nd generation) (2005) *built*, iPod nano (1st generation) (2005) *built*, iPod shuffle (1st generation) (2005), iPod with color display (2005) *built*, iPod (5th generation, Late 2006), iPod nano (2nd generation) (2006) *built*, iPod shuffle (2nd generation) (2006), iPod classic (2007) *built*, iPod nano (3rd generation) (2007) *built*, iPod touch (1st generation) (2007) *built*, iPod classic (120 GB) (2008) *built*, iPod nano (4th generation) (2008) *built*, iPod touch (2nd generation) (2008) *built*, iPod classic 160 GB (Late 2009) *built*, iPod nano (5th generation) (2009) *built*, iPod shuffle (3rd generation Late 2009), iPod shuffle (3rd generation) (2009), iPod touch (3rd generation) (2009) *built*, iPod nano (6th generation) (2010) *built*, iPod shuffle (4th generation) (2010), iPod touch (4th generation) (2010) *built*, iPod nano (7th generation) (2012) *built*, iPod shuffle (4th generation Late 2012), iPod touch (5th generation) (2012) *built*, iPod touch (5th generation 16 GB, Mid 2013), iPod nano (7th generation Mid 2015) *built*, iPod shuffle (4th generation Mid 2015), iPod touch (6th generation) (2015) *built*, iPod touch (7th generation) (2019) *built*.
 
-### Phase 5: Microsoft (73 machines, 39 shapes to build)
+### Phase 5: Microsoft (73 machines, 34 shapes to build)
 
 **Surface** (3 machines, 3 shapes)
 
@@ -1431,13 +1431,13 @@ Surface Go (2018), Surface Go 2 (2020), Surface Go 3 (2021), Surface Go 4 (2023)
 
 Surface Hub (55-inch) (2015), Surface Hub (84-inch) (2015), Surface Hub 2S (2019), Surface Hub 3 (2023).
 
-**Surface Laptop** (17 machines, 9 shapes)
+**Surface Laptop** (17 machines, 5 shapes)
 
-Surface Laptop (2017), Surface Laptop 2 (2018), Surface Laptop 3 (13.5-inch) (2019), Surface Laptop 3 (15-inch) (2019), Surface Laptop 4 (13.5-inch) (2021), Surface Laptop 4 (15-inch) (2021), Surface Laptop 5 (13.5-inch) (2022), Surface Laptop 5 (15-inch) (2022), Surface Laptop 6 (13.5-inch) (2024), Surface Laptop 6 (15-inch) (2024), Surface Laptop 7th Edition (13.8-inch) (2024), Surface Laptop 7th Edition (15-inch) (2024), Surface Laptop 13-inch (2025), Surface Laptop 8th Edition (13-inch) (2026), Surface Laptop 8th Edition (13.8-inch) (2026), Surface Laptop 8th Edition (15-inch) (2026), Surface Laptop Ultra (2026).
+Surface Laptop (2017) *built*, Surface Laptop 2 (2018) *built*, Surface Laptop 3 (13.5-inch) (2019) *built*, Surface Laptop 3 (15-inch) (2019) *built*, Surface Laptop 4 (13.5-inch) (2021) *built*, Surface Laptop 4 (15-inch) (2021) *built*, Surface Laptop 5 (13.5-inch) (2022) *built*, Surface Laptop 5 (15-inch) (2022) *built*, Surface Laptop 6 (13.5-inch) (2024) *built*, Surface Laptop 6 (15-inch) (2024) *built*, Surface Laptop 7th Edition (13.8-inch) (2024) *built*, Surface Laptop 7th Edition (15-inch) (2024) *built*, Surface Laptop 13-inch (2025), Surface Laptop 8th Edition (13-inch) (2026), Surface Laptop 8th Edition (13.8-inch) (2026), Surface Laptop 8th Edition (15-inch) (2026), Surface Laptop Ultra (2026).
 
-**Surface Laptop Go** (3 machines, 1 shapes)
+**Surface Laptop Go** (3 machines, 0 shapes)
 
-Surface Laptop Go (2020), Surface Laptop Go 2 (2022), Surface Laptop Go 3 (2023).
+Surface Laptop Go (2020) *built*, Surface Laptop Go 2 (2022) *built*, Surface Laptop Go 3 (2023) *built*.
 
 **Surface Laptop SE** (1 machines, 1 shapes)
 

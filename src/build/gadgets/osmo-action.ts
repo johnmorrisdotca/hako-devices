@@ -34,7 +34,6 @@ function shell(skin: Material): Piece[] {
 }
 
 function front(line: Material): Piece[] {
-  const at = place(0, 0, FRONT);
   const ribs = Array.from({ length: 44 }, (_, i): Point[] => {
     const a = (i * Math.PI) / 22;
     return [[12.6 * Math.cos(a), 12.6 * Math.sin(a)], [13.9 * Math.cos(a), 13.9 * Math.sin(a)]];

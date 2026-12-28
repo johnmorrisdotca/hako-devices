@@ -2,7 +2,7 @@
 // Every row of a laptop is 14.5 pitches wide, of the Pi's keyboard computer 15. `name:width` sets a width (1 where left out), `@arrows` is the cursor cluster of three pitches, `=strip:n` a flush touch strip
 // and `_:n` bare deck.
 
-export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "pi400" | "pi500";
+export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "pi400" | "pi500";
 
 export interface LaptopKey {
   name: string;
@@ -31,6 +31,8 @@ const PI = [
 ];
 /** Fourteen keys share the fifteen pitches of the top row. */
 const spread = (names: string) => names.split(" ").map((name) => `${name}:${15 / 14}`).join(" ");
+/** A Surface has fifteen narrower keys along its top. */
+const SURFACE_TOP = `escape ${FUNCTIONS} power delete`.split(" ").map((name) => `${name}:${14.5 / 15}`).join(" ");
 
 interface Layout {
   /** How many pitches a row is, where it is not 14.5. */
@@ -53,6 +55,8 @@ const LAYOUTS: Readonly<Record<LaptopLayout, Layout>> = {
   chiclet: { top: `escape:1.5 ${FUNCTIONS} $last`, topDepth: 0.55, rows: [...MAC, COMMANDS] },
   "chiclet-enter": { top: `escape:1.5 ${FUNCTIONS} $last`, topDepth: 0.55, rows: [...MAC, ENTERS] },
   pc: { top: `escape:1.5 ${FUNCTIONS} delete`, topDepth: 0.55, rows: PC },
+  surface: { top: SURFACE_TOP, topDepth: 0.55, rows: [...PC.slice(0, -1), "control:1.25 fn meta alt space:5.25 alt-right menu @arrows"], tallSides: true },
+  "surface-copilot": { top: SURFACE_TOP, topDepth: 0.55, rows: [...PC.slice(0, -1), "control:1.25 fn meta alt space:5.25 alt-right copilot @arrows"], tallSides: true },
   pi400: { top: spread(`escape f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 num-lock print-screen delete`), topDepth: 0.72, rows: PI, units: 15 },
   pi500: { top: spread(`escape f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 print-screen delete power`), topDepth: 0.72, rows: PI, units: 15 },
 };

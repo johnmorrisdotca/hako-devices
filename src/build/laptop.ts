@@ -10,7 +10,7 @@ import { litScreen } from "./screens.ts";
 
 /** A socket on a side: its kind and how far from the back edge its middle is, in millimetres. */
 export type Port = readonly [PortKind, number];
-export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "card" | "dvi" | "vga" | "firewire" | "ethernet" | "minidp" | "optical" | "lock" | "power";
+export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "card" | "dvi" | "vga" | "firewire" | "ethernet" | "minidp" | "optical" | "lock" | "connect" | "power";
 
 /** A socket's mouth: along the side, up, both in millimetres. */
 const MOUTHS: Readonly<Record<Exclude<PortKind, "jack" | "power">, readonly [number, number]>> = {
@@ -27,6 +27,7 @@ const MOUTHS: Readonly<Record<Exclude<PortKind, "jack" | "power">, readonly [num
   minidp: [8, 4.8],
   optical: [128, 3],
   lock: [3.5, 7],
+  connect: [24, 4.2],
 };
 
 export interface LaptopSpec {
@@ -35,6 +36,8 @@ export interface LaptopSpec {
   /** The corner of the plan. */
   radius: number;
   shell: Material;
+  /** A palm rest of another material than the case: fabric, say. */
+  deck?: Material;
   /** A wedge: how thick the base is at its front edge, where it thins towards the reader. */
   taper?: number;
   /** How thick the lid is, and how far it stands open from shut, in degrees. */
@@ -105,13 +108,14 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     m.add("rubber", cyl(5, 1, 14), [x, low(z) - 0.3, z]);
   const top = base;
   const well = s.keys.well;
+  if (s.deck) m.add(s.deck, rbox(w - 4, 0.12, d - 4, s.radius - 1.5, 2), [0, top, 0]);
   if (well === "tray") m.add("hole", rbox(board.w + 4, 0.3, board.d + 4, 3, 1), [0, top + 0.02, board.z]);
   if (well === "recess") {
     m.add("hole", rbox(board.w + 7, 0.2, board.d + 7, 5, 2), [0, top + 0.02, board.z]);
-    m.add(s.shell, rbox(board.w + 5.8, 0.24, board.d + 5.8, 4.5, 2), [0, top + 0.04, board.z]);
+    m.add(s.deck ?? s.shell, rbox(board.w + 5.8, 0.24, board.d + 5.8, 4.5, 2), [0, top + 0.04, board.z]);
   }
   for (const key of keys) if (key.strip) m.add("black-glass", rbox(key.w, 0.4, key.d, 1.5, 1), [key.x, top + 0.2, key.z]);
-  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: "hole" }), legends: s.keys.layout === "pc" ? "pc" : "mac" }, state);
+  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: "hole" }), legends: s.keys.layout === "pc" ? "pc" : s.keys.layout.startsWith("surface") ? "surface" : "mac" }, state);
   if (s.speakers) {
     const gap = w / 2 - (board.w + 6) / 2;
     if (gap > 12)
@@ -123,7 +127,7 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   }
   // the trackpad, a hair lower than the deck, and the notch for a finger at the front
   m.add("hole", rbox(pad.w + 1.2, 0.2, pad.d + 1.2, 5, 2), [0, top + 0.02, pad.z]);
-  m.add(s.shell, rbox(pad.w, 0.3, pad.d, 4.5, 2), [0, top + 0.06, pad.z]);
+  m.add(s.deck ? "plastic-dove-grey" : s.shell, rbox(pad.w, 0.3, pad.d, 4.5, 2), [0, top + 0.06, pad.z]);
   if (pad.button) m.add("hole", plane(pad.w, 0.8), [0, top + 0.23, pad.z + pad.d / 2 - 13], [-90, 0, 0]);
   const lip = base - low(d / 2);
   m.add("hole", rbox(48, Math.min(3, lip * 0.3), 2, Math.min(1, lip * 0.14), 2), [0, base - Math.min(1.6, lip * 0.16), d / 2 - 0.5]);

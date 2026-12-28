@@ -1,5 +1,5 @@
 // Mobile phones, from the DynaTAC to the BlackBerry.
-import { bold9900, curve8300, curve8520, dynatac, nokia3210, nokia5110, razrV3, startac } from "./phone-pads.ts";
+import { bold9900, curve8300, curve8520, dynatac, razrV3, startac } from "./phone-pads.ts";
 import { back, front, type MachineSpec } from "./spec.ts";
 
 export const PHONES: Readonly<Record<string, MachineSpec>> = {
@@ -78,21 +78,6 @@ export const PHONES: Readonly<Record<string, MachineSpec>> = {
       front("slot", 0, 8, 1.1, 2.2, { cols: 5, rows: 1, gap: 1.5, out: 1.8 }),
     ],
   },
-  // The article's axes are already on the list. The shell is 50.8 mm across and 123.8 mm tall, from a straight-on photograph scaled so the long side is 123.8 mm. The ends are round and the middle is a little narrower. The silver cover's lower edge is a smile. The screen is a large green-grey window in the lower half of that cover. The silver bar, the C key and the rocker sit on the cover. No word.
-  "nokia-3210": {
-    size: [50.8, 22.5, 123.8],
-    body: "plastic-grey",
-    corner: 16,
-    shape: "shell",
-    waist: 2,
-    pad: nokia3210,
-    marks: [
-      front("panel", 0, 84, 46, 72, { material: "shell-silver", out: 0.15 }),
-      front("slot", 0, 114, 3.2, 1.15, { cols: 5, rows: 1, gap: 1.6, out: 1.05 }),
-      front("panel", 0, 74, 36, 26, { material: "bezel", out: 0.9 }),
-      front("lcd", 0, 74, 32, 22, { material: "lcd-grey", out: 1.15 }),
-    ],
-  },
   // The article's axes are already on the list: 66 mm across, 10.5 mm thick, 115 mm tall. A metal band, a black face, a screen, a square pad and four rows of keys between bowed bars. No word.
   "bold-9900": {
     size: [66, 10.5, 115],
@@ -135,20 +120,6 @@ export const PHONES: Readonly<Record<string, MachineSpec>> = {
     marks: [
       front("slot", 0, 102, 14, 1.4, { material: "alu-dark", out: 0.4 }),
       front("screen", 0, 76, 50, 42, { out: 0.35 }),
-    ],
-  },
-  // The article's axes are already on the list. The shell is 43.9 mm across and 132 mm tall, from a straight-on photograph scaled so the shell's long side is 132 mm. A stub antenna of 18 mm stands on the top right. The cover is blue. A screen window, a curved centre key and silver number keys. No word.
-  "nokia-5110": {
-    size: [43.9, 31, 132],
-    body: "plastic-blue",
-    corner: 14,
-    shape: "shell",
-    antenna: 18,
-    pad: nokia5110,
-    marks: [
-      front("dark", -2, 112, 14, 14, { round: true, material: "plastic-black", out: 0.4 }),
-      front("panel", 0, 80, 32, 28, { material: "plastic-black", out: 0.35 }),
-      front("lcd", 0, 81, 24, 18, { material: "pale-glass", out: 0.75 }),
     ],
   },
 };
