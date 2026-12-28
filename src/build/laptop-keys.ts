@@ -1,8 +1,8 @@
 // The keyboards of the laptops, row by row, as they are laid out on the real ones: each key's name and its width in key pitches.
-// Every row is 14.5 pitches wide. `name:width` sets a width (1 where left out), `@arrows` is the cursor cluster of three pitches, `=strip:n` a flush touch strip
+// Every row of a laptop is 14.5 pitches wide, of a Raspberry Pi's keyboard computer 15. `name:width` sets a width (1 where left out), `@arrows` is the cursor cluster of three pitches, `=strip:n` a flush touch strip
 // and `_:n` bare deck.
 
-export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc";
+export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "pi400" | "pi500";
 
 export interface LaptopKey {
   name: string;
@@ -22,7 +22,19 @@ const COMMANDS = "fn control option command:1.25 space:5 command-right:1.25 opti
 const ENTERS = "fn control option command:1.25 space:5 command-right:1.25 enter @arrows";
 const PC = ["backquote 1 2 3 4 5 6 7 8 9 0 minus equal backspace:1.5", MIDDLE[0], "caps-lock:1.75 a s d f g h j k l semicolon quote enter:1.75", MIDDLE[2], "control:1.25 fn meta alt space:5.25 alt-right control-right @arrows"];
 
+const PI = [
+  "backquote 1 2 3 4 5 6 7 8 9 0 minus equal backspace:2",
+  "tab:1.5 q w e r t y u i o p bracket-left bracket-right backslash:1.5",
+  "caps-lock:1.75 a s d f g h j k l semicolon quote enter:2.25",
+  "shift:2.25 z x c v b n m comma period slash shift-right:2.75",
+  "control:1.25 fn raspberry:1.25 alt:1.25 space:4.75 alt-right:1.25 control-right:1.25 @arrows",
+];
+/** Fourteen keys share the fifteen pitches of the top row. */
+const spread = (names: string) => names.split(" ").map((name) => `${name}:${15 / 14}`).join(" ");
+
 interface Layout {
+  /** How many pitches a row is, where it is not 14.5. */
+  units?: number;
   /** The top row, and its depth as a part of a full one. */
   top: string;
   topDepth: number;
@@ -41,6 +53,8 @@ const LAYOUTS: Readonly<Record<LaptopLayout, Layout>> = {
   chiclet: { top: `escape:1.5 ${FUNCTIONS} $last`, topDepth: 0.55, rows: [...MAC, COMMANDS] },
   "chiclet-enter": { top: `escape:1.5 ${FUNCTIONS} $last`, topDepth: 0.55, rows: [...MAC, ENTERS] },
   pc: { top: `escape:1.5 ${FUNCTIONS} delete`, topDepth: 0.55, rows: PC },
+  pi400: { top: spread(`escape f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 num-lock print-screen delete`), topDepth: 0.72, rows: PI, units: 15 },
+  pi500: { top: spread(`escape f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 print-screen delete power`), topDepth: 0.72, rows: PI, units: 15 },
 };
 
 export interface KeyboardSize {
@@ -54,9 +68,9 @@ export interface KeyboardSize {
 
 /** Every key of a keyboard, and how deep the whole of it is. */
 export function laptopKeys({ u, gap, layout, last = "touch-id" }: KeyboardSize): { keys: LaptopKey[]; w: number; d: number } {
-  const { top, topDepth, rows, tallSides = false } = LAYOUTS[layout];
+  const { top, topDepth, rows, tallSides = false, units = 14.5 } = LAYOUTS[layout];
   const keys: LaptopKey[] = [];
-  const width = 14.5 * u;
+  const width = units * u;
   let z = 0;
   for (const [index, row] of [top.replace("$last", last), ...rows].entries()) {
     const depth = index === 0 ? topDepth * u : u;

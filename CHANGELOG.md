@@ -10,6 +10,8 @@ All notable changes to this project are written here. The format follows
 
 - Every key of the Amiga 500, 600 and 1200, TheA1200 and the Commodore keyboards (VIC-20, 64, 64C, 128, SX-64, TheC64 and the Ultimate remakes) now goes down when it is clicked, touched or typed. / Amiga 500・600・1200、TheA1200 と、コモドールのキーボード（VIC-20、64、64C、128、SX-64、TheC64、Ultimate の復刻版）のキーが、クリックやタッチ、手元のキーボードの操作で一つずつ沈むようになりました。
 - The laptops are drawn again: every key is a cap of its own above the deck or a black tray, laid out as on that machine, and goes down when it is clicked, touched or typed. / ノートパソコンを描き直しました。キーは一つずつ、本体の面や黒いくぼみから少し高く出ていて、実物と同じ並びです。クリックやタッチ、手元のキーボードの操作で沈みます。
+- The Raspberry Pi 400 and 500 have their own key layouts, keys that can be told apart from the deck, a red foot on the 400, and keys that go down. / Raspberry Pi 400 と 500 は、実物どおりのキー配列になり、キーが見分けやすくなりました。400 の底は赤です。キーは押すと沈みます。
+- Every key of the Commodore PET 2001 goes down, and its tape deck's five keys are keys of their own. / Commodore PET 2001 のキーが一つずつ沈むようになり、テープ装置の5つのボタンも別々のキーになりました。
 
 ## [1.12.1] - 2026-12-28
 

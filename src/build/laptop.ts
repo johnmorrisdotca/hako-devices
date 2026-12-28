@@ -2,6 +2,7 @@
 // or a dark tray, and in the live view each key goes down. No marks. The screens are painted by the viewer (screens.ts).
 import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
+import { placeKeys } from "./key-caps.ts";
 import { type Box, cyl, disc, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
 import { type KeyboardSize, type LaptopKey, laptopKeys } from "./laptop-keys.ts";
 import { perforation } from "./macs.ts";
@@ -80,40 +81,6 @@ export function laptopPlan(s: LaptopSpec) {
   return { w, d, h, lid, base, keys, board: { w: board.w, d: board.d, z: back + board.d / 2 }, L, sw, sh, sz: chin + sh / 2, frame, rise: s.keys.rise ?? 1.8, travel: s.keys.travel ?? 1.6, pad: { ...s.pad, z: d / 2 - s.pad.d / 2 - (s.pad.gap ?? 8) } };
 }
 
-/** A cap `w` by `d` and `h` high, standing on y = 0: a rounded plan, its sides leaning in to a flat top. */
-function keyCap(w: number, d: number, h: number, r: number): THREE.BufferGeometry {
-  const ring = (inset: number, y: number) => {
-    const points: number[][] = [];
-    const radius = Math.max(0.3, Math.min(r, w / 2, d / 2) - inset);
-    const hw = w / 2 - inset - radius;
-    const hd = d / 2 - inset - radius;
-    for (const [sx, sz, from] of [
-      [1, 1, 0],
-      [-1, 1, 90],
-      [-1, -1, 180],
-      [1, -1, 270],
-    ])
-      for (let k = 0; k <= 2; k++) {
-        const a = ((from + 45 * k) * Math.PI) / 180;
-        points.push([sx * hw + radius * Math.cos(a), y, sz * hd + radius * Math.sin(a)]);
-      }
-    return points;
-  };
-  const low = ring(0, 0);
-  const high = ring(Math.min(0.55, h * 0.45), h);
-  const at: number[] = [];
-  const n = low.length;
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n;
-    at.push(...low[i], ...high[j], ...low[j], ...low[i], ...high[i], ...high[j]);
-    if (i > 0 && i < n - 1) at.push(...high[0], ...high[i + 1], ...high[i]);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(at, 3));
-  g.computeVertexNormals();
-  return g;
-}
-
 /** A laptop's mesh. With a state that is live or has keys pressed, every key is a part of its own. */
 export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   const { w, d, lid, base, keys, board, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
@@ -133,29 +100,8 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     m.add("hole", rbox(board.w + 7, 0.2, board.d + 7, 5, 2), [0, top + 0.02, board.z]);
     m.add(s.shell, rbox(board.w + 5.8, 0.24, board.d + 5.8, 4.5, 2), [0, top + 0.04, board.z]);
   }
-  const cap = s.keys.cap ?? "key";
-  const moving = state?.live || state?.pressed;
-  const written: object[] = [];
-  let node: string | undefined;
-  for (const key of keys) {
-    if (key.strip) {
-      m.add("black-glass", rbox(key.w, 0.4, key.d, 1.5, 1), [key.x, top + 0.2, key.z]);
-      continue;
-    }
-    // the dark gap a cap stands in
-    if (well !== "tray") m.add("hole", plane(key.w + 1.1, key.d + 1.1), [key.x, top + 0.22, key.z], [-90, 0, 0]);
-    const shape = keyCap(key.w, key.d, rise, 1.8);
-    const up = new THREE.Matrix4().makeTranslation(key.x, top + 0.22, key.z);
-    if (!moving) {
-      m.add(cap, shape, [0, 0, 0], [0, 0, 0], { frame: up });
-      continue;
-    }
-    node ??= m.node("press", [0, 0, 0], { extras: { press: written } });
-    const down = state.pressed?.includes(key.name);
-    written.push({ names: [key.name], travel, mat: cap, tris: shape.getAttribute("position").count / 3, dir: m.turned([0, 1, 0]), ...(down ? { down: [key.name] } : {}) });
-    m.add(cap, shape, [0, 0, 0], [0, 0, 0], { node, frame: down ? new THREE.Matrix4().makeTranslation(key.x, top + 0.22 - travel, key.z) : up });
-    m.rests(shape, up);
-  }
+  for (const key of keys) if (key.strip) m.add("black-glass", rbox(key.w, 0.4, key.d, 1.5, 1), [key.x, top + 0.2, key.z]);
+  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "key", ...(well === "tray" ? {} : { around: "hole" }) }, state);
   if (s.speakers) {
     const gap = w / 2 - (board.w + 6) / 2;
     if (gap > 12)

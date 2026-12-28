@@ -50,7 +50,19 @@ const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "a
 const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
 const laptops = Object.fromEntries(Object.entries(LAPTOPS).map(([key, { keys }]) => [key, { sound: "click-key" as const, typed: LAPTOP_KEYS_BY_LAYOUT[keys.layout] ?? MAC_LAPTOP_KEYS }]));
 const nucLaptops = Object.fromEntries(["nuc-queens-county", "nuc-king-county", "nuc-bishop-county", "nuc-p14e"].map((key) => [key, { sound: "click-key" as const, typed: PC_LAPTOP_KEYS }]));
+/** The Raspberry Pi's own key in the place of the command key, and both halves of each pair. */
+const PI_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control-right", AltLeft: "alt", AltRight: "alt-right", MetaLeft: "raspberry", NumpadEnter: "enter" };
+/** The PET's digits are on its pad; its keys for the cursor serve two arrows each. */
+const PET_KEYS = {
+  ...Object.fromEntries([...Array(10).keys()].map((n) => [`Numpad${n}`, String(n)])),
+  ...{ NumpadAdd: "plus", NumpadSubtract: "minus", NumpadMultiply: "multiply", NumpadDivide: "divide", NumpadDecimal: "point", NumpadEnter: "return", Enter: "return", ShiftLeft: "shift", ShiftRight: "shift-right" },
+  ...{ Slash: "question", Period: "point", Semicolon: "colon", Quote: "quote", Backspace: "insert-delete", Delete: "insert-delete", Home: "clear-home", Escape: "run-stop", Tab: "reverse" },
+  ...{ ArrowUp: "cursor-down", ArrowDown: "cursor-down", ArrowLeft: "cursor-right", ArrowRight: "cursor-right" },
+};
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "commodore-pet-2001": { sound: "click-key", typed: PET_KEYS },
+  pi400: { sound: "click-key", typed: PI_KEYS },
+  pi500: { sound: "click-key", typed: PI_KEYS },
   ...laptops,
   ...nucLaptops,
   ...commodores,

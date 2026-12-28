@@ -81,7 +81,11 @@ export const MATERIALS = {
   "button-green-shade": { color: "#062a15", metal: 0, rough: 0.5 },
   "button-blue-shade": { color: "#0c1c57", metal: 0, rough: 0.5 },
   "button-yellow-shade": { color: "#7a5805", metal: 0, rough: 0.5 },
-  // a keyboard computer's pale deck
+  // a keyboard computer's red foot, and its pale deck
+  raspberry: { color: "#b3123f", metal: 0, rough: 0.45 },
+  // and the Raspberry Pi's white, a shade down so that its caps and deck do not wash into each other
+  "pi-deck": { color: "#b9b8b3", metal: 0, rough: 0.65 },
+  "pi-cap": { color: "#d6d5d0", metal: 0, rough: 0.6 },
   "deck-white": { color: "#ebe9e4", metal: 0, rough: 0.5 },
   "deck-well": { color: "#c9c7c1", metal: 0, rough: 0.6 },
   "band-grey": { color: "#8d9096", metal: 0, rough: 0.46 },
