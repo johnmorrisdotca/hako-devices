@@ -108,6 +108,11 @@ export const MATERIALS = {
   "glass-gold": { color: "#b9a478", metal: 0.55, rough: 0.28 },
   "glass-red": { color: "#a3202b", metal: 0.35, rough: 0.2 },
   "glass-purple": { color: "#6c5b8c", metal: 0.35, rough: 0.2 },
+  "glass-frost": { color: "#bac5d3", metal: 0, rough: 0.2 },
+  "glass-coral": { color: "#4a86a6", metal: 0.35, rough: 0.18 },
+  "glass-sky": { color: "#6f9fd2", metal: 0.2, rough: 0.14 },
+  "glass-orchid": { color: "#4d4956", metal: 0.35, rough: 0.2 },
+  "glass-cream": { color: "#cfc7b6", metal: 0.05, rough: 0.3 },
   "leather-black": { color: "#17181a", metal: 0, rough: 0.82 },
   "leather-grey": { color: "#4a4b4e", metal: 0, rough: 0.82 },
   // the plastics and shells of the older Macs

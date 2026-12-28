@@ -69,6 +69,8 @@ export interface SlabBody {
     panels?: readonly BackPanel[];
     /** A fingerprint reader: a ring with the back's own surface in it. */
     reader?: Spot;
+    /** Rounded windows on the back, or on its plateau: a speaker grille, a flash's frame. From the left as seen from behind, from the top, width, height, corner radius and material (a dark hole when none is given). */
+    slots?: readonly (readonly [x: number, y: number, w: number, h: number, r: number, material?: Material])[];
   };
   left?: readonly EdgePart[];
   right?: readonly EdgePart[];
@@ -157,13 +159,16 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
   const at = placer(body, W, H);
   const fromBehind = (x: number, y: number) => at(W - x, y);
   const across = (w: number, h: number): [number, number] => (body.landscape ? [h, w] : [w, h]);
-  const { plateau, rise, lenses, flash, flashPill, lidar, mics, panels, reader } = body.back;
+  const { plateau, rise, lenses, flash, flashPill, lidar, mics, panels, reader, slots } = body.back;
   let face = -t;
   for (const [y, h, material, inset, r] of panels ?? []) {
     const [cx, cy] = at(W / 2, y + h / 2);
     const [pw, ph] = across(W - 2 * (inset ?? Math.min(body.edge ?? 0.6, 1.5)), h);
     add(material, roundedFace(pw, ph, r ?? 0.01, r ? 8 : 1), [cx, cy, face - 0.04], [0, 180, 0]);
   }
+  // what lies flat on the back lies over its bands, not under them
+  if (panels?.length) face = -t - 0.045;
+  const base = face;
   if (plateau) {
     const [x, y, w, h, r, up, material = body.shell] = plateau;
     const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
@@ -178,8 +183,13 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     }
   }
   const onPlateau = (x: number, y: number) => !plateau || (x >= plateau[0] && x <= plateau[0] + plateau[2] && y >= plateau[1] && y <= plateau[1] + plateau[3]);
-  const surface = (x: number, y: number) => (onPlateau(x, y) ? face : -t);
+  const surface = (x: number, y: number) => (onPlateau(x, y) ? face : base);
   const stand = rise === undefined ? 0.45 : rise - (plateau ? plateau[5] : 0);
+  for (const [x, y, w, h, r, material = "hole"] of slots ?? []) {
+    const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
+    const [pw, ph] = across(w, h);
+    add(material, roundedFace(pw, ph, r), [cx, cy, surface(x + w / 2, y + h / 2) - 0.015], [0, 180, 0]);
+  }
   for (const [x, y, r] of lenses) {
     const [cx, cy] = fromBehind(x, y);
     drawLens(add, cx, cy, surface(x, y), r, stand, plateau?.[7] && onPlateau(x, y) ? "alu-dark" : (plateau?.[6] ?? (plateau ? "alu-dark" : "steel")));

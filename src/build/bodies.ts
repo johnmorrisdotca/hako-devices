@@ -1,4 +1,7 @@
 import { GALAXY_BODIES } from "./galaxy-bodies.ts";
+import { GALAXY_NOTE_BODIES } from "./galaxy-note-bodies.ts";
+import { GALAXY_S_EARLY_BODIES } from "./galaxy-s-early-bodies.ts";
+import { GALAXY_S_LATE_BODIES } from "./galaxy-s-late-bodies.ts";
 import { IPAD_BODIES } from "./ipad-bodies.ts";
 import { IPHONE_BODIES } from "./iphone-bodies.ts";
 import { IPOD_BODIES } from "./ipod-bodies.ts";
@@ -12,4 +15,4 @@ import type { SlabBody } from "./slab-body.ts";
 import { WATCH_BODIES } from "./watch-bodies.ts";
 
 // Every phone and tablet that is a row of numbers.
-export const SLAB_BODIES: readonly SlabBody[] = [...IPHONE_BODIES, ...IPAD_BODIES, ...IPOD_BODIES, ...WATCH_BODIES, ...GALAXY_BODIES, ...MOTOROLA_BODIES, ...NOKIA_BODIES, ...PIXEL_BODIES, ...PIXEL_EARLY_BODIES, ...PIXEL_LATE_BODIES, ...NEXUS_BODIES];
+export const SLAB_BODIES: readonly SlabBody[] = [...IPHONE_BODIES, ...IPAD_BODIES, ...IPOD_BODIES, ...WATCH_BODIES, ...GALAXY_BODIES, ...MOTOROLA_BODIES, ...NOKIA_BODIES, ...PIXEL_BODIES, ...PIXEL_EARLY_BODIES, ...PIXEL_LATE_BODIES, ...NEXUS_BODIES, ...GALAXY_S_EARLY_BODIES, ...GALAXY_S_LATE_BODIES, ...GALAXY_NOTE_BODIES];

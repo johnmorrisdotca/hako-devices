@@ -10,6 +10,8 @@ All notable changes to this project are written here. The format follows
 
 - Drew 13 more Pixel phones (Pixel, Pixel XL, 2, 3a, 3a XL, 4a, 5, 8, 8 Pro, 8a, 9, 9 Pro and 9 Pro XL), each with its own back, camera group and colour, and side keys that press. / Pixel をさらに13機種（Pixel、Pixel XL、2、3a、3a XL、4a、5、8、8 Pro、8a、9、9 Pro、9 Pro XL）描きました。背面、カメラの配置、色は機種ごとに違い、側面のキーは押せます。
 - Drew the Nexus One, Nexus S, Nexus 4, Nexus 5 and Nexus 6P. / Nexus One、Nexus S、Nexus 4、Nexus 5、Nexus 6P を描きました。
+- Drew 15 Galaxy S phones (S, S II, S III, S4, S5, S6, S8, S10, S20, S21, S22, S23, S24, S24+ and S24 Ultra), each with its own camera group and colour, and side buttons that press. / Galaxy S を15機種（S、S II、S III、S4、S5、S6、S8、S10、S20、S21、S22、S23、S24、S24+、S24 Ultra）描きました。カメラの配置と色は機種ごとに違い、側面のボタンは押せます。
+- Drew the Galaxy Note II, Note 4 and Note7. / Galaxy Note II、Note 4、Note7 を描きました。
 - Drew the ThinkPad T440p, with its clickpad, round power button, sockets and a battery pack that slides out. / ThinkPad T440p を描きました。クリックパッド、丸い電源ボタン、端子、取り外せるバッテリーを描いています。
 - Drew the ThinkPad X220 and X230, each with its own keyboard, the red pointing stick and the buttons under the space bar, hinges and sockets, and a battery pack that slides out of the back. / ThinkPad X220 と X230 を描きました。それぞれのキーボード、赤いポインティングスティックとスペースキーの下のボタン、ヒンジ、端子を描いています。背面のバッテリーは取り外せます。
 
