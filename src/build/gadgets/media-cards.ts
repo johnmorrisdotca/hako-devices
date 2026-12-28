@@ -1,4 +1,5 @@
-// Flat cards that hold data, standing on their lower edge with the front to the viewer: a SIM card in its frame.
+// Flat cards that hold data, standing on their lower edge with the front to the viewer: a SIM card in its frame and a punched card.
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "../kit.ts";
 import { type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
 import { layer, plate } from "./flat-shell.ts";
@@ -64,6 +65,51 @@ export function simCard(): Gadget {
   };
 }
 
+/** The rows of a column that hold a character: 12 and 11 are rows 0 and 1 here, the digits 0 to 9 rows 2 to 11. */
+const punches = (character: string): number[] => {
+  if (character >= "0" && character <= "9") return [Number(character) + 2];
+  const at = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(character);
+  if (at < 0) return [];
+  return at < 9 ? [0, at + 3] : at < 18 ? [1, at - 6] : [2, at - 14];
+};
+
+/** The card of 1928: eighty columns, ten rows of digits and two above them, rectangular holes and a cut corner. Its rows and columns are measured on photographs; what is punched in it is our own line. */
+export function punchedCard(): Gadget {
+  const [W, H, T] = [187.325, 82.55, 0.18];
+  const face = place(-W / 2, 0, T / 2);
+  const x = (column: number) => 5.9 + column * 2.22;
+  const y = (row: number) => H - 6.25 - row * 6.35;
+  const text = "HAKO 0123456789 ABCDEFGHIJKLMNOPQR  80";
+  const punched = [...text].flatMap((character, column) => punches(character).map((row) => [column, row] as const));
+  const holes = punched.map(([column, row]) => plate(x(column) - 0.7, y(row) - 1.6, x(column) + 0.7, y(row) + 1.6));
+  const open = (column: number, row: number) => !punched.some(([c, r]) => c === column && r === row);
+  const columns = Array.from({ length: 80 }, (_, k) => k);
+  // one flat piece of many small marks
+  const marks = (boxes: readonly (readonly [number, number, number, number])[], mat: Material): Piece =>
+    solid(mat, mergeGeometries(boxes.map(([cx, cy, w, h]) => sheet(mat, [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]], place(), { lift: 0.03 }).mesh)), face, { only: "mesh", weight: 0, tint: true });
+  const digit = (row: number) => marks(columns.filter((column) => open(column, row)).map((column) => [x(column), y(row), 0.75, 2.4] as const), "card-slate");
+  /** The parts of a row between its holes, for the drawing. */
+  const rules = (row: number): Piece[] => {
+    const cuts = [-1, ...columns.filter((column) => !open(column, row)), 80];
+    return cuts.slice(0, -1).flatMap((from, i) => (cuts[i + 1] - from < 2 ? [] : [seam([[x(from + 1) - 0.6, y(row)], [x(cuts[i + 1] - 1) + 0.6, y(row)]], 0.3, face, { mat: "card-slate", weight: 0.35, only: "drawing" })]));
+  };
+  // three round corners and the top left one cut off
+  const round = plate(0, 0, W, H, 3.2, 5);
+  const outline: Point[] = [...round.slice(0, 12), [6.6, H], [0, H - 9.8], ...round.slice(18)];
+  return {
+    pieces: [
+      card("cream", W, T, outline, holes),
+      ...Array.from({ length: 10 }, (_, k) => digit(k + 2)),
+      ...Array.from({ length: 10 }, (_, k) => rules(k + 2)).flat(),
+      // the column numbers under the rows of noughts and of nines, and the characters printed along the top
+      marks([y(2) - 2.6, y(11) - 2.6].flatMap((at) => columns.map((column) => [x(column), at, 0.9, 0.9] as const)), "card-ash"),
+      marks([...text].flatMap((character, column) => (character === " " ? [] : [[x(column), H - 2.4, 1.3, 2] as const])), "card-ink"),
+      seam([[5, H - 0.9], [150, H - 0.9]], 0.25, face, { mat: "card-ash", weight: 0, only: "drawing", tint: true }),
+    ],
+  };
+}
+
 export const MEDIA_CARDS: Readonly<Record<string, () => Gadget>> = {
   "sim-card": simCard,
+  "punched-card": punchedCard,
 };
