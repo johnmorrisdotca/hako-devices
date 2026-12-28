@@ -157,6 +157,7 @@ A key, a button or a direction pad goes down when it is pressed. `pressed` names
 | `bold-9900`, `curve-8300`, `curve-8520` | the letters, `delete`, `alt`, `dollar`, `enter`, `shift`, `0`, `space`, `sym`, `shift-right`, `call`, `menu`, `back`, `end`, and `trackpad` (`trackball` on the 8300); the digits of a keyboard press the letters that carry them | 1 mm or less (estimates) |
 | `nokia-3210`, `nokia-5110` | `0` to `9`, `star`, `hash`, `navi`, `c`, `up`, `down`, and `power` on the 5110 | about 1 mm (estimates) |
 | `dynatac-8000x`, `startac`, `razr-v3` | `0` to `9`, `star`, `hash`, and each phone's other keys by name (`snd`, `send`, `end`, `clear`, `nav`, `select` and the rest) | under 1.2 mm (estimates) |
+| `google-…`, `samsung-…` and `surface-…` phones and tablets drawn as slabs | `power`, `volume-up`, `volume-down` (the side keys that each has) | 0.35 mm (an estimate) |
 | `palm-v` | `calendar`, `address`, `todo`, `memo`, `up`, `down`, `power` | 0.6 mm (estimate) |
 | `amiga-1000` | `eject`, the key of the disk drive | 3 mm (an estimate) |
 

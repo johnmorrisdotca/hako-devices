@@ -276,3 +276,15 @@ test("the Switch sticks can tilt and click independently, also on a reattached c
     assert.notDeepEqual(build(["zl"]).glb().bytes, build([]).glb().bytes);
   }
 });
+
+test("a phone's side keys are its power key and the two ends of its volume rocker, and a phone with nothing set is built as before", () => {
+  const [plain, live, held] = [buildDevice("google-pixel-8"), buildDevice("google-pixel-8", { live: true }), buildDevice("google-pixel-8", { pressed: ["volume-up"] })];
+  assert.ok(!plain.model.nodes.has("press"));
+  const [up, down] = [fileOf(live.glb().bytes), fileOf(held.glb().bytes)];
+  assert.deepEqual(up.keys.map((key) => key.names[0]).sort(), ["power", "volume-down", "volume-up"]);
+  for (const [i, key] of down.keys.entries()) {
+    const gone = [0, 1, 2].map((c) => middle(down.corners[i])[c] - middle(up.corners[i])[c]);
+    const pressed = key.names[0] === "volume-up";
+    for (let c = 0; c < 3; c++) assert.ok(Math.abs(gone[c] - (pressed ? -key.dir[c] * key.travel : 0)) < 0.02, `${key.names} ${gone}`);
+  }
+});

@@ -99,6 +99,17 @@ export const MATERIALS = {
   "shell-violet": { color: "#a79cc2", metal: 0.4, rough: 0.42 },
   "shell-silver": { color: "#d3d5d8", metal: 0.9, rough: 0.34 },
   "shell-deep-blue": { color: "#5b84b4", metal: 0.65, rough: 0.34 },
+  // the backs of phones: glossy glass and soft plastic in their makers' colours, a shade down so that the pale ones do not wash out
+  "glass-white": { color: "#c9ccce", metal: 0, rough: 0.16 },
+  "glass-blue": { color: "#3d66a8", metal: 0.2, rough: 0.14 },
+  "glass-navy": { color: "#202b4a", metal: 0.25, rough: 0.14 },
+  "glass-rose": { color: "#cda8a6", metal: 0.1, rough: 0.2 },
+  "glass-mint": { color: "#a9c1ab", metal: 0.1, rough: 0.35 },
+  "glass-gold": { color: "#b9a478", metal: 0.55, rough: 0.28 },
+  "glass-red": { color: "#a3202b", metal: 0.35, rough: 0.2 },
+  "glass-purple": { color: "#6c5b8c", metal: 0.35, rough: 0.2 },
+  "leather-black": { color: "#17181a", metal: 0, rough: 0.82 },
+  "leather-grey": { color: "#4a4b4e", metal: 0, rough: 0.82 },
   // the plastics and shells of the older Macs
   clear: { color: "#dfe7ee", metal: 0, rough: 0.08, alpha: 0.22 },
   "plastic-beige": { color: "#b3a988", metal: 0, rough: 0.55 },
