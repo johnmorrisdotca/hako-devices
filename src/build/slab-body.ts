@@ -55,8 +55,8 @@ export interface SlabBody {
     receiver?: readonly [w: number, h: number, y: number];
     /** A home key that is a rounded bar or square: its middle from the top, width, height and corner radius. */
     key?: readonly [y: number, w: number, h: number, r: number];
-    /** More speaker slots on the face: width, height and middle from the top, in the middle across. */
-    speakers?: readonly (readonly [w: number, h: number, y: number])[];
+    /** More speaker slots on the face: width, height, middle from the top and, when not in the middle across, middle from the left. */
+    speakers?: readonly (readonly [w: number, h: number, y: number, x?: number])[];
   };
   back: {
     plateau?: Plateau;
@@ -139,10 +139,10 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
     add("steel", roundedFace(w, h, key[3], 8), [cx, cy, 0.16]);
     add("black-glass", roundedFace(w - 0.9, h - 0.9, key[3] - 0.45, 8), [cx, cy, 0.18]);
   }
-  for (const [w, h, y] of speakers ?? []) {
+  for (const [w, h, y, u = W / 2] of speakers ?? []) {
     const [pw, ph] = across(w, h);
-    const [x, yy] = at(W / 2, y);
-    add("alu-dark", roundedFace(pw, ph, h / 2), [x, yy, 0.22]);
+    const [x, yy] = at(u, y);
+    add("alu-dark", roundedFace(pw, ph, Math.min(w, h) / 2), [x, yy, 0.22]);
   }
   if (camera) {
     const [x, y] = at(camera[0], camera[1]);

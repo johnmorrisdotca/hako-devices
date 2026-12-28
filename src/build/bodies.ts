@@ -6,8 +6,9 @@ import { IPOD_BODIES } from "./ipod-bodies.ts";
 import { MOTOROLA_BODIES } from "./motorola-bodies.ts";
 import { NOKIA_BODIES } from "./nokia-bodies.ts";
 import { PIXEL_BODIES } from "./pixel-bodies.ts";
+import { SAMSUNG_TAB_BODIES } from "./samsung-tab-bodies.ts";
 import type { SlabBody } from "./slab-body.ts";
 import { WATCH_BODIES } from "./watch-bodies.ts";
 // Every phone and tablet that is a row of numbers.
 
-export const SLAB_BODIES: readonly SlabBody[] = [...IPHONE_BODIES, ...IPAD_BODIES, ...IPOD_BODIES, ...WATCH_BODIES, ...GALAXY_BODIES, ...MOTOROLA_BODIES, ...NOKIA_BODIES, ...PIXEL_BODIES, ...IPAD_LATE_BODIES];
+export const SLAB_BODIES: readonly SlabBody[] = [...IPHONE_BODIES, ...IPAD_BODIES, ...IPOD_BODIES, ...WATCH_BODIES, ...GALAXY_BODIES, ...MOTOROLA_BODIES, ...NOKIA_BODIES, ...PIXEL_BODIES, ...IPAD_LATE_BODIES, ...SAMSUNG_TAB_BODIES];
