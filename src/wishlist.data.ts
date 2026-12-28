@@ -135,6 +135,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "punched-card": TAG_SETS[12],
   "cd-jewel-case": TAG_SETS[13],
   "dimm-ddr4": TAG_SETS[14],
+  "so-dimm-ddr4": TAG_SETS[14],
   "smartmedia-card": TAG_SETS[8],
   "memory-stick": TAG_SETS[8],
   "usb-flash-drive": TAG_SETS[15],

@@ -115,6 +115,22 @@ export const ddr4Dimm = (): Gadget => {
   });
 };
 
+/** The laptop memory of 2014: half as long, 260 contacts, four chips to a side of the key. Traced from a straight photograph. */
+export const ddr4SoDimm = (): Gadget => {
+  const chips: Area[] = [5.6, 17.8, 43.2, 55.7].flatMap((x): Area[] => [[x, 18.4, x + 7.5, 29.2], [x, 6.8, x + 7.5, 17.7]]);
+  return stick({
+    long: 69.6, high: 30, rise: 0.25, notch: [38.4, 1.2, 4.2], latches: [[18, 22.2]], latchDeep: 1.6,
+    holes: [[1.8, 6.05, 1], [67.8, 6.05, 1]], contacts: [[1.3, 72], [39.5, 58]], pitch: 0.5, finger: [0.33, 2.5], chips,
+    parts: [
+      ...[4, 6.4, 8.1, 9.9, 13.3, 16.3, 18, 20.1, 45.7, 49.2, 51.3, 53.3, 56.4, 59.4, 61, 63.4].map((x, k): Area => [x, 4.3, x + (k % 3 ? 1.1 : 1.8), 5.7]),
+      [33.4, 8, 34.6, 10.4], [36, 8, 37.2, 10.4], [36, 11, 37.2, 12.6], [31.3, 23, 32.4, 24.8], [39.6, 23.6, 40.4, 25], [3.2, 25, 4.4, 26], [64.6, 25, 65.8, 26],
+    ],
+    traces: row(5, (k): Point[] => [[30 + k * 1.2, 3.2], [30 + k * 1.2, 9 + k], [33 + k, 14 + k], [33 + k, 22]]),
+    label: [7.6, 12.2, 61.8, 21], colours: ["#8e3b5c", "#e8a23a"],
+  });
+};
+
 export const BOARDS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   "dimm-ddr4": ddr4Dimm,
+  "so-dimm-ddr4": ddr4SoDimm,
 };

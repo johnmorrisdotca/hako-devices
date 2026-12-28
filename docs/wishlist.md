@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2730 machines. 1029 distinct shapes still to build. 1374 entries are already built: the 578 devices in this package, plus the real models those meshes cover. 1692 entries have a sourced size; the other 1038 are `null` on purpose.**
+**2731 machines. 1029 distinct shapes still to build. 1375 entries are already built: the 579 devices in this package, plus the real models those meshes cover. 1693 entries have a sourced size; the other 1038 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,10 +30,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **400** | **167** | **200** |
+| **2** | **Game consoles** | **401** | **167** | **201** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Sony | 45 | 19 | 39 |
-|  | Generic | 40 | 0 | 40 |
+|  | Generic | 41 | 0 | 41 |
 |  | Sega | 30 | 17 | 14 |
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
@@ -295,7 +295,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2730** | **1029** | **1692** |
+|  | **Total** | **2731** | **1029** | **1693** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -673,7 +673,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (400 machines, 167 shapes to build)
+### Phase 2: Game consoles (401 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -763,9 +763,9 @@ CD jewel case (1982) *built*.
 
 SIM card (1991) *built*, CompactFlash card (1994) *built*, SmartMedia card (1995) *built*, SD card (1999) *built*, microSD card (2004) *built*.
 
-**Generic Memory modules** (1 machines, 0 shapes)
+**Generic Memory modules** (2 machines, 0 shapes)
 
-DDR4 DIMM (2014) *built*.
+DDR4 DIMM (2014) *built*, DDR4 SO-DIMM (2014) *built*.
 
 **Generic Optical discs** (8 machines, 0 shapes)
 
