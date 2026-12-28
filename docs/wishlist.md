@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2783 machines. 937 distinct shapes still to build. 1601 entries are already built: the 734 devices in this package, plus the real models those meshes cover. 1786 entries have a sourced size; the other 997 are `null` on purpose.**
+**2783 machines. 935 distinct shapes still to build. 1604 entries are already built: the 737 devices in this package, plus the real models those meshes cover. 1787 entries have a sourced size; the other 996 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,10 +10,10 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **229** | **141** | **114** |
-|  | Nokia | 58 | 33 | 47 |
+| **1** | **Retro phones and PDAs** | **229** | **139** | **115** |
+|  | Nokia | 58 | 32 | 47 |
 |  | Palm | 48 | 29 | 16 |
-|  | BlackBerry | 32 | 14 | 13 |
+|  | BlackBerry | 32 | 13 | 14 |
 |  | Motorola | 15 | 10 | 6 |
 |  | Handspring | 13 | 6 | 3 |
 |  | Sony Ericsson | 13 | 9 | 13 |
@@ -300,7 +300,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2783** | **937** | **1786** |
+|  | **Total** | **2783** | **935** | **1787** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -352,7 +352,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (229 machines, 141 shapes to build)
+### Phase 1: Retro phones and PDAs (229 machines, 139 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -386,13 +386,13 @@ BlackBerry 8700 (2005).
 
 BlackBerry 8800 (2007), BlackBerry 8820 (2007).
 
-**BlackBerry Bold** (3 machines, 1 shapes)
+**BlackBerry Bold** (3 machines, 0 shapes)
 
-BlackBerry Bold 9000 (2008) *built*, BlackBerry Bold 9700 (2009), BlackBerry Bold 9900 (2011) *built*.
+BlackBerry Bold 9000 (2008) *built*, BlackBerry Bold 9700 (2009) *built*, BlackBerry Bold 9900 (2011) *built*.
 
 **BlackBerry Curve** (5 machines, 0 shapes)
 
-BlackBerry Curve 8300 (2007) *built*, BlackBerry Curve 8310 (2007), BlackBerry Curve 8320 (2007), BlackBerry Curve 8520 (2009) *built*, BlackBerry Curve 8900 (2009) *built*.
+BlackBerry Curve 8300 (2007) *built*, BlackBerry Curve 8310 (2007) *built*, BlackBerry Curve 8320 (2007), BlackBerry Curve 8520 (2009) *built*, BlackBerry Curve 8900 (2009) *built*.
 
 **BlackBerry Pager** (4 machines, 2 shapes)
 
@@ -514,9 +514,9 @@ Timeport L7089 (1999).
 
 V70 (2002).
 
-**Nokia Candybar** (28 machines, 4 shapes)
+**Nokia Candybar** (28 machines, 3 shapes)
 
-Nokia 1011 (1992), Nokia 2110 (1994) *built*, Nokia 3110 (1997) *built*, Nokia 6110 (1997) *built*, Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000) *built*, Nokia 8250 (2000), Nokia 3330 (2001) *built*, Nokia 5210 (2001) *built*, Nokia 6310 (2001) *built*, Nokia 8310 (2001) *built*, Nokia 3410 (2002) *built*, Nokia 3510 (2002) *built*, Nokia 6310i (2002) *built*, Nokia 1100 (2003) *built*, Nokia 3650 (2003) *built*, Nokia 6230 (2003), Nokia 6600 (2003) *built*, Nokia 7610 (2004), Nokia 1110 (2005) *built*, Nokia 6300 (2007) *built*.
+Nokia 1011 (1992), Nokia 2110 (1994) *built*, Nokia 3110 (1997) *built*, Nokia 6110 (1997) *built*, Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000) *built*, Nokia 8250 (2000), Nokia 3330 (2001) *built*, Nokia 5210 (2001) *built*, Nokia 6310 (2001) *built*, Nokia 8310 (2001) *built*, Nokia 3410 (2002) *built*, Nokia 3510 (2002) *built*, Nokia 6310i (2002) *built*, Nokia 1100 (2003) *built*, Nokia 3650 (2003) *built*, Nokia 6230 (2003) *built*, Nokia 6600 (2003) *built*, Nokia 7610 (2004), Nokia 1110 (2005) *built*, Nokia 6300 (2007) *built*.
 
 **Nokia Communicator** (5 machines, 5 shapes)
 

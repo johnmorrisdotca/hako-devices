@@ -241,6 +241,9 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["nokia-2110", "Nokia 2110", "classics", [56, 25, 148], { power: 1 }],
   ["nokia-3330", "Nokia 3330", "classics", [48, 22, 113], { power: 1 }],
   ["treo-650", "Treo 650", "classics", [58, 23, 112], { power: 1 }],
+  ["nokia-6230", "Nokia 6230", "classics", [44, 20, 103], { power: 1 }],
+  ["blackberry-bold-9700", "BlackBerry Bold 9700", "classics", [60, 14, 109], { power: 1 }],
+  ["blackberry-curve-8310", "BlackBerry Curve 8310", "classics", [60, 15.5, 107], { power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
