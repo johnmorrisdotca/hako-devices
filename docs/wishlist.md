@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2821 machines. 962 distinct shapes still to build. 1622 entries are already built: the 755 devices in this package, plus the real models those meshes cover. 1771 entries have a sourced size; the other 1050 are `null` on purpose.**
+**2821 machines. 961 distinct shapes still to build. 1623 entries are already built: the 756 devices in this package, plus the real models those meshes cover. 1771 entries have a sourced size; the other 1050 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,11 +30,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **159** | **268** |
+| **2** | **Game consoles** | **489** | **158** | **268** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
-|  | Sega | 32 | 9 | 15 |
+|  | Sega | 32 | 8 | 15 |
 |  | GoPro | 27 | 0 | 16 |
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2821** | **962** | **1771** |
+|  | **Total** | **2821** | **961** | **1771** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -680,7 +680,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 159 shapes to build)
+### Phase 2: Game consoles (489 machines, 158 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -1026,9 +1026,9 @@ Game Gear (1990) *built*, Game Gear cartridge (1990) *built*.
 
 Mega Drive / Genesis (model 1) (1988) *built*, Mega Drive cartridge (1988) *built*, TeraDrive (1991), Wondermega (1992), Mega Drive / Genesis (model 2) (1993) *built*, Mega Jet (1993), Nomad (1995) *built*, Genesis 3 (1998) *built*.
 
-**Sega Master System** (4 machines, 1 shapes)
+**Sega Master System** (4 machines, 0 shapes)
 
-Sega Mark III (1985) *built*, Master System (original) (1986) *built*, Master System cartridge (1986) *built*, Master System II (1990).
+Sega Mark III (1985) *built*, Master System (original) (1986) *built*, Master System cartridge (1986) *built*, Master System II (1990) *built*.
 
 **Sega Memory cards** (2 machines, 0 shapes)
 

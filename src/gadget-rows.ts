@@ -267,6 +267,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["nomad", "Nomad", "classics", null, {}],
   ["multi-mega-genesis-cdx", "Multi-Mega / Genesis CDX", "classics", null, {}],
   ["32x", "32X", "classics", [210, 115, 100], {}],
+  ["master-system-ii", "Master System II", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

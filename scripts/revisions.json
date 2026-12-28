@@ -406,6 +406,7 @@
   "macintosh-tv": [{"revision":1,"version":"0.4.0","hash":"79493d386201aa20"}],
   "macintosh-xl": [{"revision":1,"version":"0.4.0","hash":"cc9ed789e3c4e230"}],
   "master-system-cartridge": [{"revision":1,"version":"1.12.0","hash":"d5ef94ec96568733"}],
+  "master-system-ii": [{"revision":1,"version":"next","hash":"571ef0c0f716080a"}],
   "master-system-original": [{"revision":1,"version":"0.16.0","hash":"33afa340cdc6c2d4"},{"revision":2,"version":"1.12.0","hash":"e607fc42d2cf2285"}],
   "mega-drive-cartridge": [{"revision":1,"version":"1.12.0","hash":"6c96ec911ba3134f"}],
   "mega-drive-genesis-model-1": [{"revision":1,"version":"0.16.0","hash":"dd470f3898c9d9b7"},{"revision":2,"version":"1.12.0","hash":"3cf1fc7dc0337f39"}],

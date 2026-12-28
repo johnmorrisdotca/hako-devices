@@ -5557,6 +5557,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "sega-mark-iii": "Master System",
   "master-system-original": "Master System",
   "master-system-cartridge": "Master System",
+  "master-system-ii": "Master System",
   "sg-1000": "SG-1000",
   "sg-1000-joystick": "SG-1000",
   "sg-1000-ii": "SG-1000",

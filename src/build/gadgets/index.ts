@@ -30,7 +30,7 @@ import { WII_U, WII_U_DRAFTS } from "./wii-u.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
 import { sg1000, sg1000Joystick } from "./consoles-sg.ts";
 import { cdx, nomad, thirtyTwoX } from "./consoles-sega-portable.ts";
-import { genesisThree, megaDriveTwo } from "./consoles-sega-late.ts";
+import { genesisThree, masterSystemTwo, megaDriveTwo } from "./consoles-sega-late.ts";
 import { markThree, sg1000Two } from "./consoles-sg-wide.ts";
 import { intellivisionCartridge, intellivisionController } from "./intellivision-parts.ts";
 import { airTagKeyRing, pencil2, pencilUsbC } from "./apple-pencils.ts";
@@ -155,6 +155,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "steam-controller-receiver": receiver,
   "master-system-original": masterSystem,
   "sg-1000": sg1000,
+  "master-system-ii": masterSystemTwo,
   nomad,
   "multi-mega-genesis-cdx": cdx,
   "32x": thirtyTwoX,

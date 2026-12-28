@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- The Master System II is here: a cartridge goes in, and the pause key and the power switch press. / Master System II を追加しました。カートリッジが挿せて、ボタンと電源スイッチが押せます。
 - The Genesis Nomad, the CDX / Multi-Mega and the 32X are here: keys press, the CDX's lid opens on its disc, and the 32X goes into the second Mega Drive with a cartridge of its own on top. / Genesis Nomad、Multi-Mega / Genesis CDX、32X を追加しました。ボタンが押せます。CDX はふたが開いてディスクを入れられます。32X は Mega Drive / Genesis（model 2）に挿せて、上にカートリッジを挿せます。
 - The second Mega Drive / Genesis and the Genesis 3 are here: a cartridge goes in and their keys press. / Mega Drive / Genesis（model 2）と Genesis 3 を追加しました。カートリッジが挿せて、本体のボタンが押せます。
 - The Sega Mark III and the SG-1000 II are here: a cartridge goes in, the Mark III also takes a My Card, and their keys press. / Sega Mark III と SG-1000 II を追加しました。カートリッジが挿せて、Mark III には My Card も挿せます。本体のボタンが押せます。
