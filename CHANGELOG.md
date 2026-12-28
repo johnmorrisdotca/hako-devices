@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the Sony Ericsson T610 and T68i and the Siemens S55, with keys that press. / Sony Ericsson T610、T68i と Siemens S55 を描きました。キーは押せます。
 - Drew the BlackBerry 7230, Bold 9000 and Curve 8900, each with its whole keyboard. / BlackBerry 7230、Bold 9000、Curve 8900 を描きました。文字キーもすべて押せます。
 - Drew Nokia phones with keys: the 1100, 1110, 3110, 3410, 3510, 3650, 5210, 6110, 6210, 6300, 6600, 8310 and E71. Each key has its digit, letters or sign and goes down when pressed, and side buttons press too. / キーのある Nokia の携帯電話を描きました（1100、1110、3110、3410、3510、3650、5210、6110、6210、6300、6600、8310、E71）。キーには数字、文字、記号があり、押すと沈みます。側面のボタンも押せます。
 - Drew 13 more Pixel phones (Pixel, Pixel XL, 2, 3a, 3a XL, 4a, 5, 8, 8 Pro, 8a, 9, 9 Pro and 9 Pro XL), each with its own back, camera group and colour, and side keys that press. / Pixel をさらに13機種（Pixel、Pixel XL、2、3a、3a XL、4a、5、8、8 Pro、8a、9、9 Pro、9 Pro XL）描きました。背面、カメラの配置、色は機種ごとに違い、側面のキーは押せます。
