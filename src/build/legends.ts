@@ -7,7 +7,7 @@ import { MATERIALS } from "./materials.ts";
 import type { Point } from "./solid.ts";
 
 /** Which keyboard's words. */
-export type LegendSet = "mac" | "pc" | "pi" | "compact" | "ibook" | "commodore" | "commodore-128" | "pet" | "amiga" | "phone" | "thumbs" | "reader";
+export type LegendSet = "mac" | "pc" | "surface" | "pi" | "compact" | "ibook" | "commodore" | "commodore-128" | "pet" | "amiga" | "phone" | "thumbs" | "reader";
 
 /** A word on a key: its place as a part of the room on the key (-1 left or front, 1 right or back) and its height in millimetres. */
 interface Mark {
@@ -55,6 +55,7 @@ const SIGNS: Readonly<Record<string, readonly (readonly Point[])[]>> = {
   shift: [[[0, 0.48], [-0.4, 0.04], [-0.18, 0.04], [-0.18, -0.44], [0.18, -0.44], [0.18, 0.04], [0.4, 0.04], [0, 0.48]]],
   star: [[[0, 0.4], [0, -0.4]], [[-0.35, 0.2], [0.35, -0.2]], [[0.35, 0.2], [-0.35, -0.2]]],
   home: [[[-0.5, 0], [0, 0.45], [0.5, 0]], [[-0.34, 0.1], [-0.34, -0.42], [0.34, -0.42], [0.34, 0.1]]],
+  menu: [[[-0.34, 0.44], [0.34, 0.44], [0.34, -0.44], [-0.34, -0.44], [-0.34, 0.44]], [[-0.18, 0.2], [0.18, 0.2]], [[-0.18, 0], [0.18, 0]], [[-0.18, -0.2], [0.18, -0.2]]],
   semicolon: [[[-0.05, 0.12], [0.05, 0.12]], [[0.04, -0.34], [-0.08, -0.62]]],
   // a telephone's receiver as it is lifted, the same laid down over the power sign, and the arrow that turns back
   handset: [[[-0.8, 0.28], [-0.72, -0.12], [-0.38, -0.14], [0.38, -0.14], [0.72, -0.12], [0.8, 0.28]]],
@@ -85,6 +86,8 @@ const PC: Readonly<Record<string, readonly Mark[]>> = {
   escape: [middle("Esc")], tab: [low("Tab", -1)], "caps-lock": [low("Caps Lock", -1)], shift: [low("Shift", -1)], "shift-right": [low("Shift", -1)], enter: [low("Enter", -1), { says: "@enter", at: [1, 0], high: 3 }],
   backspace: [middle("@backspace", 3)], delete: [middle("Del")], control: [middle("Ctrl")], "control-right": [middle("Ctrl")], fn: [middle("Fn")], meta: [middle("@meta", 3.6)], alt: [middle("Alt")], "alt-right": [middle("Alt")],
 };
+/** A Surface writes its longer words out; the key with its maker's mark is blank. */
+const SURFACE: Readonly<Record<string, readonly Mark[]>> = { ...PC, "caps-lock": [low("Caps", -1)], enter: [middle("Enter")], backspace: [middle("Backspace", 2.1)], meta: [], menu: [middle("@menu", 3.2)], power: [middle("@power", 2.6)] };
 const PI: Readonly<Record<string, readonly Mark[]>> = { ...PC, "num-lock": [middle("Num", 2.1)], "print-screen": [middle("PrtSc", 2.1)], pi: [], power: [middle("@power", 3.4)] };
 /** One word over another, or a single one, about the middle of the key. */
 const stack = (...words: string[]): Mark[] => words.map((says, i) => ({ says, at: [0, words.length === 1 ? 0 : 0.62 - 1.24 * i], high: words.length === 1 ? 2.6 : 2.2 }));
@@ -147,7 +150,7 @@ const READER: Words = {
   shift: one("@shift", 4.2), delete: one("@backspace", 3.4), period: one(".", 4.4), enter: one("@enter", 3.6), alt: one("ALT", 3.6), space: one("⎵", 4.4), at: one("@at", 4), slash: one("/", 4), home: one("@home", 4.4), sym: one("SYM", 3.6), search: one("SEARCH", 3.6), size: one("aA", 4),
   ...Object.fromEntries([...Array(10).keys()].map((n) => [String(n), one(String(n), 3.4)])),
 };
-const SETS: Readonly<Record<LegendSet, Words>> = { mac: MAC, pc: PC, pi: PI, compact: COMPACT, ibook: IBOOK, commodore: COMMODORE, "commodore-128": C128, pet: PET, amiga: AMIGA, phone: PHONE, thumbs: THUMBS, reader: READER };
+const SETS: Readonly<Record<LegendSet, Words>> = { mac: MAC, pc: PC, surface: SURFACE, pi: PI, compact: COMPACT, ibook: IBOOK, commodore: COMMODORE, "commodore-128": C128, pet: PET, amiga: AMIGA, phone: PHONE, thumbs: THUMBS, reader: READER };
 
 /** The keyboards that write at the back left of each key, not in its middle. */
 const CORNER: ReadonlySet<LegendSet> = new Set<LegendSet>(["amiga", "commodore-128", "compact"]);
