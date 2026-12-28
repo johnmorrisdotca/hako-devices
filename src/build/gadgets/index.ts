@@ -69,6 +69,7 @@ import { REMOTES } from "./remotes.ts";
 import { SECURITY_KEYS } from "./security-keys.ts";
 import { SSDS } from "./ssds.ts";
 import { GOPROS } from "./gopro.ts";
+import { GOPROS_5 } from "./gopro5.ts";
 import { MEDIA_CARDS } from "./media-cards.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
@@ -94,6 +95,7 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   ...GOPROS,
+  ...GOPROS_5,
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
   "zx-spectrum-16k-48k": zxSpectrum,

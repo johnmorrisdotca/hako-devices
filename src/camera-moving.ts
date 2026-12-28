@@ -13,12 +13,27 @@ export interface Hatch {
   out: Triple;
   /** The door is on a side that the drawing does not see. */
   behind?: boolean;
+  /** Other parts of the camera that open. */
+  more?: Readonly<Record<string, Opening>>;
 }
 
 /** The GoPro body of the HERO9 to 13: the door is the left side, hinged along its top. */
 const gopro9 = (battery: string): Hatch => ({ battery, hinge: { at: [-34.6, 50, -3.85], axis: [0, 0, -1] }, swing: 112, end: [4.9, 29, -5.8], into: [1, 0, 0], up: [0, 0, 1], out: [-44, 0, 0], behind: true });
 
+/** The HERO8: the same door on a smaller body. */
+const gopro8: Hatch = { battery: "gopro-hero5-battery", hinge: { at: [-31.9, 47.8, -2.7], axis: [0, 0, -1] }, swing: 112, end: [7.7, 27, -3.1], into: [1, 0, 0], up: [0, 0, 1], out: [-43, 0, 0], behind: true };
+/** The HERO5 to 7: the door is in the bottom and the battery drops out of it; a small door on the right covers the sockets. */
+const gopro5: Hatch = {
+  battery: "gopro-hero5-battery", hinge: { at: [4.4, 0.4, -4.2], axis: [0, 0, 1] }, swing: 100, end: [-11.5, 39.9, -4.2], into: [0, 1, 0], up: [0, 0, 1], out: [0, -42, 0],
+  more: { "port-door": { hinge: { at: [31.4, 7.6, -4], axis: [0, 0, -1] }, angle: 115, angleFrom: null, sound: "lid" } },
+};
+
 export const HATCHES: Readonly<Record<string, Hatch>> = {
+  "gopro-hero5-black": gopro5,
+  "gopro-hero6-black": gopro5,
+  "gopro-hero7-black": gopro5,
+  "gopro-hero-2018": gopro5,
+  "gopro-hero8-black": gopro8,
   "gopro-hero9-black": gopro9("gopro-hero9-battery"),
   "gopro-hero10-black": gopro9("gopro-hero9-battery"),
   "gopro-hero11-black": gopro9("gopro-enduro-battery"),
@@ -28,6 +43,7 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
 
 /** The size of each battery, as it lies on its own: long, thick and wide. None is stated by a maker's page that was found, so they are estimates from the openings they go into. */
 export const PACKS: Readonly<Record<string, Triple>> = {
+  "gopro-hero5-battery": [36, 13, 30],
   "gopro-hero9-battery": [37.8, 13.8, 34],
   "gopro-enduro-battery": [37.8, 13.8, 34],
   "gopro-hero13-battery": [37.8, 13.8, 34],
@@ -39,8 +55,9 @@ export const CAMERA_PLACES: Readonly<Record<string, Readonly<Record<string, Plac
   key, { battery: { at: end, into, up, takes: [battery], own: true, refit: true, under: "battery-door", behind, sound: "plug" } },
 ]));
 
-export const CAMERA_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries(Object.entries(HATCHES).map(([key, { hinge, swing, end, out }]): [string, Record<string, Opening>] => [
+export const CAMERA_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries(Object.entries(HATCHES).map(([key, { hinge, swing, end, out, more }]): [string, Record<string, Opening>] => [
   key, {
+    ...more,
     "battery-door": { hinge, angle: swing, angleFrom: null, sound: "battery-door" },
     battery: { hinge: { at: end, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: out, after: "battery-door", sound: "plug" },
   },
