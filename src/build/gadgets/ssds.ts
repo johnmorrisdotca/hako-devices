@@ -53,7 +53,7 @@ function m2({ long, keys, chips, parts, label: [lx0, ly0, lx1, ly1], colours, si
       specks("smd", parts, face, 0.5),
       ...(sink ? fins() : []),
     ],
-    ...(sink ? {} : { sticker: boardLabel(lw, lh, lain(lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.02), ...colours), prints: [{ id: "sticker", at: [lx0 + lw / 2 - long / 2, ly0 + lh / 2, top + h + 0.12] as [number, number, number], turn: [0, 0, 0] as [number, number, number], w: lw * 0.55, h: lh * 0.5 }] }),
+    ...(sink ? {} : { sticker: boardLabel(lw, lh, lain(lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.06), ...colours), prints: [{ id: "sticker", at: [lx0 + lw / 2 - long / 2, ly0 + lh / 2, top + h + 0.15] as [number, number, number], turn: [0, 0, 0] as [number, number, number], w: lw * 0.55, h: lh * 0.5 }] }),
   };
 }
 
