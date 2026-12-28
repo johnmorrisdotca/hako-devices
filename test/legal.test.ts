@@ -14,7 +14,11 @@ const walk = (folder: string): string[] =>
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 
-test("no brand word is in any mesh's data or any drawing, in any style", () => {
+// in parts, so that no one test grows with the catalogue
+const EVERYTHING = [...DEVICES.map(({ key }) => ({ name: key, build: () => buildDevice(key) })), ...Object.keys(PARTS).map((id) => ({ name: id, build: () => buildPart(id) }))];
+const QUARTERS = Array.from({ length: 4 }, (_, quarter) => ({ quarter: quarter + 1, some: EVERYTHING.filter((_, i) => i % 4 === quarter) }));
+
+test.each(QUARTERS)("no brand word is in any mesh's data or any drawing, in any style ($quarter of 4)", ({ some }) => {
   const each = (name: string, built: ReturnType<typeof buildPart>) => {
     const { bytes } = built.glb();
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -27,8 +31,7 @@ test("no brand word is in any mesh's data or any drawing, in any style", () => {
       assert.ok(!svg.includes("<image"), `${name} ${style} carries a picture`);
     }
   };
-  for (const { key } of DEVICES) each(key, buildDevice(key));
-  for (const id of Object.keys(PARTS)) each(id, buildPart(id));
+  for (const { name, build } of some) each(name, build());
 });
 
 test("no material is named for a product or a mark", () => {

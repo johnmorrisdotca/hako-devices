@@ -39,9 +39,13 @@ test("a state that says nothing is no state: shut, nothing pressed, nothing in i
   assert.deepEqual(stateOf({ with: { cartridge: "snes-cartridge" }, pressed: [] }), { with: { cartridge: "snes-cartridge" } });
 });
 
-test("a device built in its resting state is the device built with no state, byte for byte: its mesh and both drawings", () => {
+// in parts, so that no one test grows with the catalogue
+const RESTING = [...HOSTS, ...Object.keys(WIRES), "macintosh-keyboard", "apple-usb-mouse", "playstation-scph-1000", "nes-controller", "amazon-kindle", "nas-2bay", "pi400"];
+const QUARTERS = Array.from({ length: 4 }, (_, quarter) => ({ quarter: quarter + 1, some: RESTING.filter((_, i) => i % 4 === quarter) }));
+
+test.each(QUARTERS)("a device built in its resting state is the device built with no state, byte for byte: its mesh and both drawings ($quarter of 4)", ({ some }) => {
   const resting = { open: 0, pressed: [], with: {}, wire: "full" } as const;
-  for (const key of [...HOSTS, ...Object.keys(WIRES), "macintosh-keyboard", "apple-usb-mouse", "playstation-scph-1000", "nes-controller", "amazon-kindle", "nas-2bay", "pi400"]) {
+  for (const key of some) {
     const [plain, rested] = [buildDevice(key), buildDevice(key, resting)];
     assert.ok(same(plain.glb().bytes, rested.glb().bytes), `${key}: mesh`);
     assert.equal(rested.svg(), plain.svg(), `${key}: drawing`);
@@ -154,14 +158,17 @@ test("pieces that stand behind each other in a ring are painted before the piece
 // with a controller on the table before it the GameCube is drawn smaller and seen from another height: the black plate on its lid is drawn in another tone, and the smallest shades (a key's rim, a foot) are not the ones they were
 const GAMECUBE_TONES: Readonly<Record<string, readonly string[]>> = { "nintendo-gamecube controller-1": ["#0d121c", "#1e2127"] };
 
-test("an object in a place takes no part away from the drawing of its host", () => {
+// in parts, so that no one test grows with the catalogue
+const SIXTHS = Array.from({ length: 6 }, (_, sixth) => ({ sixth: sixth + 1, some: HOSTS.filter((_, i) => i % 6 === sixth) }));
+
+test.each(SIXTHS)("an object in a place takes no part away from the drawing of its host ($sixth of 6)", ({ some }) => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
   const hidden: Readonly<Record<string, readonly string[]>> = {
     "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES,
   };
-  for (const host of HOSTS)
+  for (const host of some)
     for (const [name, place] of Object.entries(placesOf(host)))
       for (const object of place.takes)
         for (const open of place.under ? [0, 1] : [0]) {
