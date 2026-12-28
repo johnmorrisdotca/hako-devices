@@ -1,5 +1,5 @@
 // What the Commodore 64 and its later cases share: the keyboard, the same in all of them, and the sockets of the right side and of the back. Measured on the public-domain photographs
-// named in commodore-64.ts. The keys are at the standard pitch of 19.05 mm. No mark on any key.
+// named in commodore-64.ts. The keys are at the standard pitch of 19.05 mm. The key with the maker's mark is blank.
 import * as THREE from "three";
 import { onFace, type Piece } from "../desk.ts";
 import type { CapShape, KeyLayout, KeyRow } from "../keys.ts";
@@ -25,19 +25,26 @@ export const row = (at: KeyPlace, index: number, from: number, lean: number, key
 };
 export const ones = (count: number) => Array<number>(count).fill(1);
 
+/** The keys' names, row by row: the same on the 64 and on every later case of the line. */
+export const TOP_NAMES = ["arrow-left", ..."1234567890", "plus", "minus", "pound", "clear-home", "insert-delete"];
+export const SECOND_NAMES = ["control", ..."qwertyuiop", "at", "asterisk", "arrow-up", "restore"];
+export const THIRD_NAMES = ["run-stop", "shift-lock", ..."asdfghjkl", "colon", "semicolon", "equal", "return"];
+export const FOURTH_NAMES = ["commodore", "shift", ..."zxcvbnm", "comma", "period", "slash", "shift-right", "cursor-down", "cursor-right"];
+
 /** Sixty-two keys in four rows and the long bar, and the four wide keys to their right: 66 in all. */
 export const keyboard = (at: KeyPlace, functions: Material): KeyLayout => ({
   u: 1,
   rows: [
-    row(at, 0, 0, 9, ones(16), { rise: 1.5 }),
-    row(at, 1, 0, 5, [1.5, ...ones(13), 1.5], { rise: 0.6 }),
-    row(at, 2, -0.25, 0, [1, 1, ...ones(12), 2]),
-    row(at, 3, -0.25, -6, [1, 1.5, ...ones(10), 1.5, 1, 1], { rise: 0.4 }),
-    row(at, 4, at.bar, -6, [9], { rise: 0.4 }),
-    ...[9, 5, 0, -6].map((lean, index) => row(at, index, 0, lean, [1.5], { x: at.functions, material: functions, rise: index === 0 ? 1.5 : 0.5 })),
+    row(at, 0, 0, 9, ones(16), { rise: 1.5, names: TOP_NAMES }),
+    row(at, 1, 0, 5, [1.5, ...ones(13), 1.5], { rise: 0.6, names: SECOND_NAMES }),
+    row(at, 2, -0.25, 0, [1, 1, ...ones(12), 2], { names: THIRD_NAMES }),
+    row(at, 3, -0.25, -6, [1, 1.5, ...ones(10), 1.5, 1, 1], { rise: 0.4, names: FOURTH_NAMES }),
+    row(at, 4, at.bar, -6, [9], { rise: 0.4, names: ["space"] }),
+    ...[9, 5, 0, -6].map((lean, index) => row(at, index, 0, lean, [1.5], { x: at.functions, material: functions, rise: index === 0 ? 1.5 : 0.5, names: [`f${2 * index + 1}`] })),
   ],
 });
-export const cap = (keys: Material): CapShape => ({ height: 11, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: keys });
+// how far a key goes down is an estimate: 4 mm is what the Amiga 1000's keyboard drawing states, and these switches are of the same kind
+export const cap = (keys: Material, legends: CapShape["legends"] = "commodore"): CapShape => ({ height: 11, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: keys, travel: 4, legends });
 
 /** The outline of a nine-pin socket, wider at its top, `by` mm in from its shell. */
 const dee = (by: number): [number, number][] => [[-8.6, -5.1], [8.6, -5.1], [7.4, 3.4], [5.8, 5.1], [-5.8, 5.1], [-7.4, 3.4]].map(([x, z]) => [x * (1 - by / 8.6), z * (1 - by / 5.1)]);

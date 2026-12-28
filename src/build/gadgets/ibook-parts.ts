@@ -28,7 +28,7 @@ const rows: CapLayout["rows"] = [
   { y: -45, from: 11.5, deep: 9.3, keys: letters(3), names: ["left", "down", "right"] },
   { y: -35.7, from: 12.5, deep: 9.3, keys: [1], names: ["up"] },
 ];
-const layout: CapLayout = { unit, gap: 1.25, across: 14.5, mat: "frosted", shape, rows, travel: 1.8 };
+const layout: CapLayout = { unit, gap: 1.25, across: 14.5, mat: "frosted", shape, rows, travel: 1.8, legends: "ibook" };
 const typing: KeyLayout = {
   u: unit,
   rows: rows.map(row => {

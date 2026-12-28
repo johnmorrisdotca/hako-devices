@@ -1,4 +1,5 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
+import { LAPTOPS } from "./build/laptop-models.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
@@ -30,7 +31,69 @@ const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
 const CALCULATOR_KEYS = { ...ON_A_CALCULATOR, Equal: "equal", Enter: "equal", NumpadEnter: "equal" };
 const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
+/** The reader's keys on the keyboard of the Commodore 64 and its later cases, placed where they sit there: the two cursor keys each serve two arrows. */
+const COMMODORE_KEYS = {
+  ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", Tab: "control", AltLeft: "commodore", MetaLeft: "commodore", Enter: "return", NumpadEnter: "return", Escape: "run-stop",
+  CapsLock: "shift-lock", Backquote: "arrow-left", Minus: "plus", Equal: "minus", Insert: "pound", Home: "clear-home", Backspace: "insert-delete", Delete: "insert-delete", BracketLeft: "at", BracketRight: "asterisk",
+  Backslash: "arrow-up", PageUp: "restore", Semicolon: "colon", Quote: "semicolon", End: "equal", ArrowUp: "cursor-down", ArrowDown: "cursor-down", ArrowLeft: "cursor-right", ArrowRight: "cursor-right",
+};
+/** The 128 has keys of its own for the arrows, Escape, Tab, Alt and Caps Lock. */
+const C128_KEYS = { ...COMMODORE_KEYS, Escape: "escape", Tab: "tab", AltLeft: "alt", CapsLock: "caps-lock", Pause: "run-stop", ArrowUp: "cursor-up", ArrowDown: "cursor-down", ArrowLeft: "cursor-left", ArrowRight: "cursor-right" };
+const AMIGA_KEYS = { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" };
+const commodores = Object.fromEntries(["commodore-vic-20", "commodore-64", "commodore-64c", "commodore-64c-ultimate", "commodore-64-ultimate", "thec64", "commodore-sx-64", "commodore-sx-64-keyboard"].map((key) => [key, { sound: "desk-key" as const, typed: COMMODORE_KEYS }]));
+const amigas = Object.fromEntries(["amiga-500", "amiga-600", "amiga-1200", "thea1200"].map((key) => [key, { sound: "desk-key" as const, typed: AMIGA_KEYS }]));
+/** The reader's keys on a Mac laptop: its two option and command keys, and Return. */
+const MAC_LAPTOP_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command-right", Enter: "return", NumpadEnter: "return", Backspace: "delete" };
+/** The older ones have an Enter key too, right of the space bar. */
+const OLD_MAC_LAPTOP_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "enter" };
+const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "alt", MetaLeft: "meta", NumpadEnter: "enter" };
+const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
+/** A key that hardly moves is thin, and the first aluminium ones have the older, taller keys. */
+const laptopSound = (keys: (typeof LAPTOPS)[string]["keys"]): SoundKind => ((keys.travel ?? 2) < 1 ? "thin-key" : keys.layout === "chiclet-enter" ? "old-laptop-key" : "laptop-key");
+const laptops = Object.fromEntries(Object.entries(LAPTOPS).map(([key, { keys }]) => [key, { sound: laptopSound(keys), typed: LAPTOP_KEYS_BY_LAYOUT[keys.layout] ?? MAC_LAPTOP_KEYS }]));
+const nucLaptops = Object.fromEntries(["nuc-queens-county", "nuc-king-county", "nuc-bishop-county", "nuc-p14e"].map((key) => [key, { sound: "laptop-key" as const, typed: PC_LAPTOP_KEYS }]));
+/** The Pi's own key in the place of the command key, and both halves of each pair. */
+const PI_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control-right", AltLeft: "alt", AltRight: "alt-right", MetaLeft: "pi", NumpadEnter: "enter" };
+/** The PET's digits are on its pad; its keys for the cursor serve two arrows each. */
+const PET_KEYS = {
+  ...Object.fromEntries([...Array(10).keys()].map((n) => [`Numpad${n}`, String(n)])),
+  ...{ NumpadAdd: "plus", NumpadSubtract: "minus", NumpadMultiply: "multiply", NumpadDivide: "divide", NumpadDecimal: "point", NumpadEnter: "return", Enter: "return", ShiftLeft: "shift", ShiftRight: "shift-right" },
+  ...{ Slash: "question", Period: "point", Semicolon: "colon", Quote: "quote", Backspace: "insert-delete", Delete: "insert-delete", Home: "clear-home", Escape: "run-stop", Tab: "reverse" },
+  ...{ ArrowUp: "cursor-down", ArrowDown: "cursor-down", ArrowLeft: "cursor-right", ArrowRight: "cursor-right" },
+};
+/** The Macintosh Portable's: one command and one option key, and an enter key beside the space bar. */
+const PORTABLE_KEYS = { Escape: "esc", ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter", Backspace: "delete" };
+/** A BlackBerry's digits are on its letters; Escape is its back key. */
+const BLACKBERRY_KEYS = {
+  ...Object.fromEntries(["w", "e", "r", "s", "d", "f", "z", "x", "c"].flatMap((name, i) => [[`Digit${i + 1}`, name], [`Numpad${i + 1}`, name]])),
+  ...{ Numpad0: "0", ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "alt", AltRight: "alt", NumpadEnter: "enter", Backspace: "delete", Escape: "back", Home: "menu", End: "end" },
+};
+/** A keyboard's number pad for a phone's, with Enter for its main key. */
+const PHONE_KEYS = {
+  ...Object.fromEntries([...Array(10).keys()].map((n) => [`Numpad${n}`, String(n)])),
+  ...{ NumpadMultiply: "star", NumpadDivide: "hash", Enter: "navi", NumpadEnter: "navi", Backspace: "c", ArrowUp: "up", ArrowDown: "down" },
+};
+const FLIP_KEYS = { ...PHONE_KEYS, Enter: "send", NumpadEnter: "send", Escape: "end", Backspace: "clr" };
+const phones = {
+  ...Object.fromEntries(["bold-9900", "curve-8300", "curve-8520"].map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
+  "nokia-3210": { sound: "phone-key" as const, typed: PHONE_KEYS },
+  "nokia-5110": { sound: "phone-key" as const, typed: PHONE_KEYS },
+  "dynatac-8000x": { sound: "phone-key" as const, typed: { ...FLIP_KEYS, Enter: "snd", NumpadEnter: "snd" } },
+  startac: { sound: "phone-key" as const, typed: FLIP_KEYS },
+  "razr-v3": { sound: "metal-pad-key" as const, typed: { ...FLIP_KEYS, Enter: "select", NumpadEnter: "select", Backspace: "clear", ArrowLeft: "soft-left", ArrowRight: "soft-right" } },
+  "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
+};
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...phones,
+  "macintosh-portable": { sound: "tactile-key", typed: PORTABLE_KEYS },
+  "commodore-pet-2001": { sound: "calculator-key", typed: PET_KEYS },
+  pi400: { sound: "laptop-key", typed: PI_KEYS },
+  pi500: { sound: "laptop-key", typed: PI_KEYS },
+  ...laptops,
+  ...nucLaptops,
+  ...commodores,
+  ...amigas,
+  "commodore-128": { sound: "desk-key", typed: C128_KEYS },
   ...NINTENDO_PRESSINGS,
   ...STEAM_PRESSINGS,
   ...PAD_PRESSINGS,
@@ -49,15 +112,18 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },
   "visor-deluxe": { sound: "pad-button" },
-  "macintosh-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
-  "apple-usb-mouse": { sound: "mouse-button" },
+  "macintosh-keyboard": { sound: "tactile-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
+  "apple-usb-mouse": { sound: "shell-mouse" },
   "zx-spectrum-16k-48k": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
   "the-spectrum-2024": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
   "snes-controller": { sound: "pad-button" },
+  "apple-remote-1st-generation": { sound: "pad-button" },
+  "siri-remote-1st-generation": { sound: "pad-button" },
+  "siri-remote-2nd-generation": { sound: "pad-button" },
   ...MINI_PRESSINGS,
-  "amiga-1000": { sound: "click-key" },
-  "amiga-1000-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" } },
-  "amiga-1000-mouse": { sound: "mouse-button" },
+  "amiga-1000": { sound: "desk-key" },
+  "amiga-1000-keyboard": { sound: "desk-key", typed: AMIGA_KEYS },
+  "amiga-1000-mouse": { sound: "old-mouse" },
   "playstation-controller": { sound: "pad-button" },
   dualshock: { sound: "pad-button" },
   dualsense: { sound: "pad-button" },
@@ -66,18 +132,18 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "nintendo-gamecube": { sound: "pad-button" },
   dreamcast: { sound: "pad-button" },
   "dreamcast-vmu": { sound: "pad-button" },
-  "casio-fx-82": { sound: "click-key", typed: CALCULATOR_KEYS },
-  "hp-12c": { sound: "click-key", typed: ENTER_KEYS },
-  "hp-15c": { sound: "click-key", typed: ENTER_KEYS },
-  "hp-35": { sound: "click-key", typed: ENTER_KEYS },
-  "ti-30": { sound: "click-key", typed: CALCULATOR_KEYS },
-  "ti-83": { sound: "click-key", typed: GRAPHING_KEYS },
-  "ti-84-plus": { sound: "click-key", typed: GRAPHING_KEYS },
+  "casio-fx-82": { sound: "calculator-key", typed: CALCULATOR_KEYS },
+  "hp-12c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-15c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-35": { sound: "calculator-key", typed: ENTER_KEYS },
+  "ti-30": { sound: "calculator-key", typed: CALCULATOR_KEYS },
+  "ti-83": { sound: "dome-key", typed: GRAPHING_KEYS },
+  "ti-84-plus": { sound: "dome-key", typed: GRAPHING_KEYS },
   "atari-lynx": { sound: "pad-button" },
   "atari-jaguar": { sound: "click-key" },
   "atari-2600-four-switch": { sound: "slide-switch" },
-  "sony-tps-l2": { sound: "click-key" },
-  "sony-wm-2": { sound: "click-key" },
+  "sony-tps-l2": { sound: "tape-key" },
+  "sony-wm-2": { sound: "tape-key" },
   "ipod-nano-1st-generation": { sound: "flat-key" },
 };
 

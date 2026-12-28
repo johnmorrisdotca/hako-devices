@@ -21,6 +21,7 @@ export function macKeyboard(): Gadget {
     shape: { high: 11, side: 2.9, front: 3.6, back: 1.4, dish: 0.9, lean: 0.8, round: 1.2 },
     // how far a key goes down is an estimate: nobody states it for this keyboard
     travel: 3.5,
+    legends: "compact",
     rows: [
       { y: 38.1, keys: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5], names: ["backquote", ..."1234567890", "minus", "equal", "backspace"] },
       { y: 19.05, keys: [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], names: ["tab", ..."qwertyuiop", "bracket-left", "bracket-right", "backslash"] },

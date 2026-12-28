@@ -57,7 +57,7 @@ export const APPLE_PLACES: Readonly<Record<string, Readonly<Record<string, Place
   "twentieth-anniversary-macintosh": {
     left: grille(-175), right: grille(175),
     disc: { at: atPanel(0, 82, -6.4), into: [0, -s, -c], up: [0, -c, s], takes: ["compact-disc"], under: "lid", sound: "disc" },
-    floppy: { at: atPanel(126, 93, -21), into: [-1, 0, 0], up: towards, takes: ["floppy-disk-3-5-inch"], enclosed: true, sound: "cartridge" },
+    floppy: { at: atPanel(126, 93, -21), into: [-1, 0, 0], up: towards, takes: ["floppy-disk-3-5-inch"], enclosed: true, sound: "floppy" },
     bass: { at: [550, 0, -172], into: front, up, takes: ["tam-bass-unit"], sound: "plug" },
   },
   "airpods-max": headphones,

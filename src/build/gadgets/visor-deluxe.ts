@@ -3,6 +3,7 @@
 // measured proportions of the ice housing. Depths, lid travel and key travel are estimates.
 import type { DeviceState } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
+import { loadCells } from "./bays.ts";
 import { box } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, solid, stud } from "../solid.ts";
@@ -130,6 +131,7 @@ export function visorDeluxe(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: [...front(), ...rear()] };
   fitted(model, place(33.6, 16, -12.9), visorStylus(), "stylus", state);
   fitted(model, place(0, 5, -17.8), visorDoor(), "battery", state, key);
+  loadCells(model, key, state);
   fitted(model, place(0, 76, -17.8), visorProtector(), "springboard", state, key);
   return model;
 }

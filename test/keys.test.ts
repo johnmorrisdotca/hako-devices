@@ -7,7 +7,7 @@ import { curve8300Layout } from "../src/build/layouts/curve-8300.ts";
 test("the 8300 layout is the file, and it fits a 60 mm body", () => {
   const fromFile = parseLayout(JSON.parse(readFileSync(new URL("../src/build/layouts/curve-8300.json", import.meta.url), "utf8")));
   assert.deepEqual(keyPlacements(fromFile), keyPlacements(curve8300Layout));
-  assert.equal(keyPlacements(curve8300Layout).length, 33);
+  assert.equal(keyPlacements(curve8300Layout).length, 35);
   assert.deepEqual(layoutProblems(curve8300Layout, 60), []);
 });
 

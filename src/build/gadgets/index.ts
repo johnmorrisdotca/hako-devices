@@ -59,6 +59,16 @@ import { deckAdapter } from "./steam-power.ts";
 import { steamController } from "./steam-controller.ts";
 import { batteryCover } from "./steam-batteries.ts";
 import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
+import { BOARDS } from "./boards.ts";
+import { DISC_CASES } from "./disc-cases.ts";
+import { APPLE_SMALL } from "./apple-small.ts";
+import { BATTERIES } from "./batteries.ts";
+import { RAM } from "./ram.ts";
+import { REELS } from "./reels.ts";
+import { REMOTES } from "./remotes.ts";
+import { SECURITY_KEYS } from "./security-keys.ts";
+import { SSDS } from "./ssds.ts";
+import { MEDIA_CARDS } from "./media-cards.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
 import { kindle } from "./readers.ts";
@@ -171,6 +181,16 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...RECORDS,
   ...FLOPPIES,
   ...MEMORY_CARDS,
+  ...MEDIA_CARDS,
+  ...DISC_CASES,
+  ...BOARDS,
+  ...RAM,
+  ...REELS,
+  ...REMOTES,
+  ...APPLE_SMALL,
+  ...BATTERIES,
+  ...SECURITY_KEYS,
+  ...SSDS,
   ...USB_STICKS,
   ...USB_ADAPTERS,
   ...CALCULATOR_GADGETS,

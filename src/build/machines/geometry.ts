@@ -1,7 +1,8 @@
 // Builds the mesh of a well-known machine from its description: one body, marks on its face, and the shapes that are not a block.
 import * as THREE from "three";
 import { type Box, box, cyl, type Material, plate, rbox, roundedSquare, torus, tube, type Vec3 } from "../kit.ts";
-import { placeKeys } from "../keys.ts";
+import type { DeviceState } from "../../moving.ts";
+import { placePad } from "./pad.ts";
 import { bandPoints, type MachineSpec, type Mark, type MarkKind } from "./spec.ts";
 
 const MATERIAL: Readonly<Record<MarkKind, Material>> = { screen: "black-glass", lcd: "pale-glass", dark: "plastic-gloss", panel: "plastic-black", slot: "hole", key: "key", light: "led-red" };
@@ -62,7 +63,7 @@ function faceMarks(m: Box, marks: readonly Mark[], yOf: (y: number) => number, t
 }
 
 /** Two halves on a hinge, the lid leaning back. Mark heights are from the open, flat photograph. */
-function flipPhone(m: Box, spec: MachineSpec) {
+function flipPhone(m: Box, spec: MachineSpec, state?: DeviceState) {
   const [w, , h] = spec.size;
   const hinge = spec.hinge ?? h * 0.55;
   const lean = spec.lean ?? 20;
@@ -78,6 +79,7 @@ function flipPhone(m: Box, spec: MachineSpec) {
   if (spec.antenna) m.add("rubber", cyl(1.1, spec.antenna, 10), [w / 2 + 0.8, hinge - 1, -1]);
   const lidMarks = spec.marks.filter((mark) => mark.y - mark.h / 2 >= hinge - 1);
   faceMarks(m, spec.marks.filter((mark) => !lidMarks.includes(mark)), (y) => y, lowerT);
+  if (spec.pad) placePad(m, spec.pad, lowerT / 2, state);
   const frame = new THREE.Matrix4().makeTranslation(0, hinge, -1.6).multiply(new THREE.Matrix4().makeRotationX((-lean * Math.PI) / 180));
   m.within(frame, () => {
     m.add(spec.body, phoneShell(w, lidH, lidT, radius), [0, lidH / 2, 0]);
@@ -165,7 +167,7 @@ function candyShell(w: number, h: number, d: number, pinch: number): THREE.Buffe
 }
 
 /** One rounded shell, marks on the front, and a stub antenna when the phone has one. The DynaTAC keeps its own shape. */
-function shellPhone(m: Box, spec: MachineSpec) {
+function shellPhone(m: Box, spec: MachineSpec, state?: DeviceState) {
   const [w, d, h] = spec.size;
   const r = Math.min(spec.corner, w / 2 - 0.6);
   m.add(spec.body, spec.waist ? candyShell(w, h, d, spec.waist) : phoneShell(w, h, d, r), [0, h / 2, 0]);
@@ -183,13 +185,11 @@ function shellPhone(m: Box, spec: MachineSpec) {
       }
       const at: Vec3 = [x, y, d / 2 + (mark.out ?? 0)];
       if ((mark.bow ?? 0) > 0 && !mark.cols && mark.h < 2 && mark.w > 20) {
-        const steps = 12;
-        for (let i = 0; i < steps; i++) {
-          const t = (i + 0.5) / steps - 0.5;
-          const fx = mark.x + t * mark.w;
-          const fy = mark.y - (mark.bow ?? 0) * (1 - (2 * t) ** 2);
-          m.add(tone, box(mark.w / steps + 0.6, mark.h, 0.35), [fx, fy, d / 2 + (mark.out ?? 0)]);
-        }
+        // a bar that smiles, in one smooth band
+        const line = Array.from({ length: 25 }, (_, i) => i / 24 - 0.5).map((t) => new THREE.Vector2(t * mark.w, -(mark.bow ?? 0) * (1 - (2 * t) ** 2)));
+        const [over, under] = [1, -1].map((side) => line.map((p) => new THREE.Vector2(p.x, p.y + (side * mark.h) / 2)));
+        const band = new THREE.ExtrudeGeometry(new THREE.Shape([...over, ...under.reverse()]), { depth: 0.35, bevelEnabled: false });
+        m.add(tone, band, [mark.x, mark.y, d / 2 + (mark.out ?? 0) - 0.175]);
         return;
       }
       const cover = mark.kind === "panel" && mark.h > 36;
@@ -205,14 +205,14 @@ function shellPhone(m: Box, spec: MachineSpec) {
       else m.add(tone, box(mark.w, mark.h, thin), at);
     });
   }
-  if (spec.keyLayout) placeKeys(m, spec.keyLayout, d / 2 + 0.7);
+  if (spec.pad) placePad(m, spec.pad, d / 2, state);
   return m;
 }
 
-export function machine(m: Box, spec: MachineSpec) {
+export function machine(m: Box, spec: MachineSpec, state?: DeviceState) {
   const [w, d, h] = spec.size;
-  if (spec.shape === "flip") return flipPhone(m, spec);
-  if (spec.shape === "shell") return shellPhone(m, spec);
+  if (spec.shape === "flip") return flipPhone(m, spec, state);
+  if (spec.shape === "shell") return shellPhone(m, spec, state);
   if (spec.shape === "headphones") {
     for (const side of [-1, 1]) {
       m.add(spec.body, rbox(34, 110, d, spec.corner, 4), [side * (w / 2 - 17), 55, 0]);
@@ -265,5 +265,6 @@ export function machine(m: Box, spec: MachineSpec) {
       else m.add(tone, box(mark.w, mark.h, depth), at);
     });
   }
+  if (spec.pad) placePad(m, spec.pad, d / 2, state);
   return m;
 }

@@ -5,6 +5,7 @@ import { CubicBezierCurve, Vector2 } from "three";
 import { type DeviceState, openOf, placesOf, plugOf } from "../../moving.ts";
 import { cells, hatchPivot } from "../../quicktake-moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
+import { cellAlong } from "./batteries.ts";
 import { heightAt } from "../forms.ts";
 import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
@@ -234,17 +235,7 @@ function portCover(): Gadget {
 
 // An AA cell is upright in its own view. The terminal points along
 // +Z here, so the two ways of seating it preserve the polarity.
-export function quicktakeCell(): Gadget {
-  const at = place(0, 0, 0, 90);
-  const body: Point[] = [[0, -24.2], [6.65, -24.2], [7.25, -23.7], [7.25, 23.2], [6.8, 23.7], [0, 23.7]];
-  return { pieces: [
-    turned("console-white", body, at, { ...fine, weight: 1.1 }, 24, 16),
-    stud("steel", 6.5, 1.05, 0.2, rear(0, 0, -24.2), fine, 20),
-    stud("steel", 6.5, 0.45, 0, f(0, 0, 23.7), fine, 20),
-    stud("steel", 2.6, 1.1, 0.2, f(0, 0, 24.15), fine, 16),
-    turned("band-grey", [[7.27, 20.8], [7.27, 22.5]], at, fine, 20, 16),
-  ] };
-}
+export const quicktakeCell = (): Gadget => ({ pieces: cellAlong("aa", place(0, 0, 0, 90)) });
 
 export function quicktakeHatch(): Gadget {
   const [x, y] = hatchPivot;

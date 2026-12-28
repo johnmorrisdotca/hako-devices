@@ -1,9 +1,9 @@
 {
-  "u": 4.4,
+  "u": 4.9,
   "rows": [
-    { "y": 38, "h": 3.4, "gap": 0.55, "keys": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "profile": "sculpted", "stuff": "metal" },
-    { "y": 32, "h": 3.4, "gap": 0.55, "keys": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "profile": "sculpted", "stuff": "metal" },
-    { "y": 26, "h": 3.4, "gap": 0.55, "keys": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "profile": "sculpted", "stuff": "metal" },
-    { "y": 18, "h": 3.8, "gap": 1.6, "keys": [2, 4.6, 2], "profile": "domed", "stuff": "metal" }
+    { "y": 41, "h": 5.2, "gap": 0.55, "keys": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "smile": 3, "profile": "domed", "stuff": "metal", "names": ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"] },
+    { "y": 34, "h": 5.2, "gap": 0.55, "keys": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "smile": 3, "profile": "domed", "stuff": "metal", "names": ["a", "s", "d", "f", "g", "h", "j", "k", "l", "delete"] },
+    { "y": 27, "h": 5.2, "gap": 0.55, "keys": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "smile": 3, "profile": "domed", "stuff": "metal", "names": ["alt", "z", "x", "c", "v", "b", "n", "m", "dollar", "enter"] },
+    { "y": 19.5, "h": 5.2, "gap": 0.55, "keys": [2, 1.4, 3, 1.4, 2], "smile": 1.6, "profile": "domed", "stuff": "metal", "names": ["shift", "0", "space", "sym", "shift-right"] }
   ]
 }

@@ -3,6 +3,7 @@ import { placesOf, plugOf } from "../../moving.ts";
 import { type Doored, doorOf, opens } from "../doors.ts";
 import { type Lay, seated } from "../placing.ts";
 import { atDepth, bar, circle, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
+import { buttonCell } from "./batteries.ts";
 import { button } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
 import { eased } from "./handhelds-wide.ts";
@@ -129,10 +130,7 @@ function rear(): Piece[] {
   ];
 }
 
-export const coinCell = (): Gadget => ({ pieces: [
-  turned("steel", [[0, 0], [8.7, 0], [8.9, 0.25], [8.9, 0.55], [9.6, 0.7], [10, 1.1], [10, 2.7], [9.65, 3.2], [0, 3.2]], place(), { plain: true }, 36),
-  turned("rubber", [[8.9, 0.3], [9.6, 0.5], [9.6, 0.7], [8.9, 0.62]], place(), fine, 28),
-] });
+export const coinCell = (): Gadget => buttonCell("cr2032");
 
 export function drawer(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: [

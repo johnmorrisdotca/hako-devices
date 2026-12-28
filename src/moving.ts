@@ -12,10 +12,10 @@ import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-m
 import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS, WII_U_WIRES } from "./wii-u-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
-import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS, MINI_WIRES } from "./retro-minis-moving.ts";
+import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS, MINI_WIRES } from "./retro-minis-moving.ts"; import { MEDIA_OPENINGS, MEDIA_PLACES } from "./media-moving.ts"; import { BAY_OPENINGS, BAY_PLACES, CELL_OPENINGS, CELL_PLACES, CELL_PLUGS } from "./cells-moving.ts";
 export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
-export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
+export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter", "security-key"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
 export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite"];
 /** Whether a device is held in the hand. */
@@ -60,7 +60,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "wii-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "xbox-memory-unit", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge", "sg-1000-cartridge", "neo-geo-aes-cartridge", "neo-geo-pocket-cartridge", "virtual-boy-cartridge", "atari-5200-cartridge", "atari-7800-cartridge", "atari-jaguar-cartridge", "colecovision-cartridge", "vectrex-cartridge", "odyssey-2-cartridge", "channel-f-videocart", "commodore-64-cartridge", "playstation-vita-game-card", "compact-cassette", "vhs-cassette", "betamax-cassette", "video8-cassette", "minidv-cassette", "dat-cassette", "microcassette", "digital-compact-cassette", "elcaset", "eight-track-cartridge"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "wii-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "xbox-memory-unit", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge", "sg-1000-cartridge", "neo-geo-aes-cartridge", "neo-geo-pocket-cartridge", "virtual-boy-cartridge", "atari-5200-cartridge", "atari-7800-cartridge", "atari-jaguar-cartridge", "colecovision-cartridge", "vectrex-cartridge", "odyssey-2-cartridge", "channel-f-videocart", "commodore-64-cartridge", "playstation-vita-game-card", "compact-cassette", "vhs-cassette", "betamax-cassette", "video8-cassette", "minidv-cassette", "dat-cassette", "microcassette", "digital-compact-cassette", "elcaset", "eight-track-cartridge", "dimm-ddr4", "so-dimm-ddr4", "simm-30-pin", "simm-72-pin", "dimm-sdram", "dimm-ddr", "dimm-ddr2", "dimm-ddr3", "dimm-ddr5", "so-dimm-ddr5", "rimm-rdram", "dimm-heat-spreader", "m-2-ssd-2280", "m-2-ssd-2230", "ssd-2-5-inch", "xd-picture-card"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
 export interface DeviceState {
@@ -100,7 +100,7 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
   return Object.keys(out).length ? out : undefined;
 }
 /** The kinds of sound a moving part makes, one for each kind of part. */
-export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray";
+export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "desk-key" | "spring-key" | "tactile-key" | "dome-key" | "laptop-key" | "thin-key" | "old-laptop-key" | "metal-board-key" | "thumb-key" | "phone-key" | "metal-pad-key" | "calculator-key" | "old-mouse" | "shell-mouse" | "quiet-mouse" | "trackpad" | "office-mouse" | "ball-roll" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray" | "tape-key" | "flip" | "laptop-lid" | "card-click" | "memory-clip" | "battery-door" | "stylus" | "magnet" | "usb-plug" | "floppy";
 type Triple = readonly [number, number, number];
 
 /** Where two things meet, in the millimetres of the one that says it (from the middle of its foot): the point, the way in, and which way is up. The way in and the way up are at right angles and one long. */
@@ -174,26 +174,26 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...PLAYSTATION_PLACES,
   ...DUALSHOCK_PLACES,
   ...POWER_MAC_PLACES, ...XBOX_PLACES, ...ORIGINAL_PLACES, ...APPLE_PLACES, ...IBOOK_PLACES, ...QUICKTAKE_PLACES,
-  ...POCKET_PLACES, ...VECTREX_PLACES,
+  ...POCKET_PLACES, ...VECTREX_PLACES, ...MEDIA_PLACES, ...CELL_PLACES,
   "messagepad-original-model": {
-    stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "plug" },
-    battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "plug" },
+    stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "stylus" },
+    battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "battery-door" },
     pack: { at: [-14.5,4,-14.4], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-pack"], under: "battery", own: true, behind: true, sound: "plug" },
     ports: { at: [46.5,5,-8.5], into: [-1,0,0], up: [0,1,0], takes: ["messagepad-port-cover"], own: true, sound: "plug" },
   },
   "palm-iii": {
-    stylus: { at: [34.4,15,-10.8], into: [0,-1,0], up: [0,0,1], takes: ["palm-iii-stylus"], own: true, behind: true, sound: "plug" },
-    battery: { at: [0,16,-14.5], into: [0,0,1], up: [0,1,0], takes: ["palm-iii-battery-door"], own: true, behind: true, sound: "plug" },
+    stylus: { at: [34.4,15,-10.8], into: [0,-1,0], up: [0,0,1], takes: ["palm-iii-stylus"], own: true, behind: true, sound: "stylus" },
+    battery: { at: [0,16,-14.5], into: [0,0,1], up: [0,1,0], takes: ["palm-iii-battery-door"], own: true, behind: true, sound: "battery-door" },
     cover: { at: [0,1,1.5], into: [0,0,-1], up: [0,1,0], takes: ["palm-iii-cover"], own: true, sound: "plug" },
   },
   "pilot-1000": {
-    stylus: { at: [36.5,17.6,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-stylus"], depth: 102.4, own: true, sound: "plug" },
-    battery: { at: [-13,21,-16.5], into: [1,0,0], up: [0,1,0], takes: ["pilot-1000-battery-door"], own: true, behind: true, sound: "plug" },
+    stylus: { at: [36.5,17.6,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-stylus"], depth: 102.4, own: true, sound: "stylus" },
+    battery: { at: [-13,21,-16.5], into: [1,0,0], up: [0,1,0], takes: ["pilot-1000-battery-door"], own: true, behind: true, sound: "battery-door" },
     memory: { at: [0.4,72,-16.5], into: [0,-1,0], up: [0,0,1], takes: ["pilot-1000-memory-door"], own: true, behind: true, sound: "plug" },
   },
   "visor-deluxe": {
-    stylus: { at: [33.6,16,-12.9], into: [0,-1,0], up: [0,0,1], takes: ["visor-stylus"], own: true, behind: true, sound: "plug" },
-    battery: { at: [0,5,-17.8], into: [0,0,1], up: [0,1,0], takes: ["visor-battery-door"], own: true, behind: true, sound: "plug" },
+    stylus: { at: [33.6,16,-12.9], into: [0,-1,0], up: [0,0,1], takes: ["visor-stylus"], own: true, behind: true, sound: "stylus" },
+    battery: { at: [0,5,-17.8], into: [0,0,1], up: [0,1,0], takes: ["visor-battery-door"], own: true, behind: true, sound: "battery-door" },
     springboard: { at: [0,76,-17.8], into: [0,-1,0], up: [0,0,1], takes: ["visor-springboard-cover"], own: true, behind: true, sound: "plug" },
     cover: { at: [0,0,2.7], into: [0,0,-1], up: [0,1,0], takes: ["visor-screen-cover"], sound: "plug" },
   },
@@ -273,12 +273,12 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   },
   // cards lie in the slots with their label up
   "usb-c-hub": {
-    "sd-card": { at: [3, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "cartridge" },
-    "microsd-card": { at: [29, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, sound: "cartridge" },
+    "sd-card": { at: [3, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "card-click" },
+    "microsd-card": { at: [29, 6.5, 21], into: [0, 0, -1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
   },
   "usb-card-reader": {
-    "compactflash-card": { at: [-26, 11.6, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], depth: 24, sound: "cartridge" },
-    "sd-card": { at: [23.5, 11.8, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "cartridge" },
+    "compactflash-card": { at: [-26, 11.6, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], depth: 24, sound: "card-click" },
+    "sd-card": { at: [23.5, 11.8, 28.5], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], depth: 24, sound: "card-click" },
   },
   "vinyl-single-7-inch": {
     adapter: { at: [0, 87.3, 0], into: [0, 0, -1], up: [0, 1, 0], takes: ["record-adapter-45-rpm"], sound: "plug" },
@@ -301,7 +301,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
     cartridge: { at: [0, 86, -13.4], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-gear-cartridge"], depth: 41.2, behind: true, sound: "cartridge" },
   },
   "game-boy-advance-agb-001": {
-    battery: { at: [0, 2.7, -16.8], into: [0, 0, 1], up: [0, 1, 0], takes: ["game-boy-advance-battery-door"], own: true, behind: true, sound: "plug" },
+    battery: { at: [0, 2.7, -16.8], into: [0, 0, 1], up: [0, 1, 0], takes: ["game-boy-advance-battery-door"], own: true, behind: true, sound: "battery-door" },
     cartridge: { at: [0, 82, -6], into: [0, -1, 0], up: [0, 0, -1], takes: ["game-boy-advance-cartridge"], depth: 28.4, behind: true, sound: "cartridge" },
   },
   "game-boy-dmg-01": {
@@ -342,29 +342,29 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS, ...PAD_OPENINGS, ...WII_U_OPENINGS, ...STEAM_OPENINGS,
   ...PLAYSTATION_OPENINGS,
   ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS, ...IBOOK_OPENINGS, ...QUICKTAKE_OPENINGS,
-  ...POCKET_OPENINGS, ...VECTREX_OPENINGS,
+  ...POCKET_OPENINGS, ...VECTREX_OPENINGS, ...MEDIA_OPENINGS, ...CELL_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
-    battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "slide-switch" },
+    battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "battery-door" },
     card: { hinge: { at: [-94, 54, -17], axis: [0, -1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
   },
   // The travel of the removable panels and the hinge stops on these four handhelds are estimates.
   "messagepad-original-model": {
-    battery: { hinge: { at: [-14.5,0,-17], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-75,0], sound: "slide-switch" },
+    battery: { hinge: { at: [-14.5,0,-17], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-75,0], sound: "battery-door" },
     ports: { hinge: { at: [46.5,5,-8.5], axis: [0,0,1] }, angle: -103, angleFrom: null, sound: "lid" },
   },
   "palm-iii": {
-    battery: { hinge: { at: [0,28,-14.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-26], sound: "slide-switch" },
+    battery: { hinge: { at: [0,28,-14.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-26], sound: "battery-door" },
     cover: { hinge: { at: [0,113,-6], axis: [-1,0,0] }, angle: 197, angleFrom: null, sound: "lid" },
     port: { hinge: { at: [0,4,-14], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,7.7,0], sound: "slide-switch" },
     contrast: { hinge: { at: [-33,56,-11.1], axis: [0,0,1] }, angle: 105, angleFrom: null, sound: "wheel" },
   },
   "pilot-1000": {
-    battery: { hinge: { at: [-13,21,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [-54,0,0], sound: "slide-switch" },
+    battery: { hinge: { at: [-13,21,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [-54,0,0], sound: "battery-door" },
     memory: { hinge: { at: [0.4,72,-16.5], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
   },
   "visor-deluxe": {
-    battery: { hinge: { at: [0,19,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-25], sound: "slide-switch" },
+    battery: { hinge: { at: [0,19,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,0,-25], sound: "battery-door" },
     springboard: { hinge: { at: [0,76,-17.8], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,50,0], sound: "slide-switch" },
   },
   // the round lid turns up about its back edge; how far is judged from a photograph of an open one (about 55 degrees), since nobody states it
@@ -395,7 +395,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
-  ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS,
+  ...CELL_PLUGS, ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS,
   ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS, ...IBOOK_PLUGS, ...QUICKTAKE_PLUGS,
@@ -463,7 +463,7 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
   // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, which stands in its bay from the start, and the others take nothing until their objects are drawn
   const own = key === "family-computer-famicom" ? "famicom-" : null;
   const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
-  return { ...docks, ...PLACES[key] };
+  return { ...docks, ...PLACES[key], ...BAY_PLACES[key] };
 }
 /** A cartridge can hold a door open. A part behind a sliding cover can only move once the cover has cleared it. */
 export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
@@ -471,15 +471,15 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
   const places = placesOf(key);
   const held = Object.entries(places).flatMap(([name, place]) => (place.holds && (state?.with?.[name] ?? "none") !== "none" ? [place.holds] : []));
   const openings = openingsOf(key);
-  const sequence = Object.entries(openings).find(([, part]) => part.after);
-  if (state && sequence) {
-    const [name, { after }] = sequence;
+  const sequences = Object.entries(openings).filter(([, part]) => part.after);
+  if (state && sequences.length) {
     const open = Object.fromEntries(Object.keys(openings).map(part => [part, openOf(state, part)]));
     // A single fraction runs through the whole removal. A named request
     // for the part underneath first clears the cover in full.
-    if (after && open[name] && state.with?.[name] !== "none" && state.with?.[after] !== "none") {
-      open[after] = typeof state.open === "number" ? Math.min(1, 2 * open[name]) : 1;
-      if (typeof state.open === "number") open[name] = Math.max(0, 2 * open[name] - 1);
+    for (const [name, { after }] of sequences) {
+      if (!after || !openOf(state, name) || state.with?.[name] === "none" || state.with?.[after] === "none") continue;
+      open[after] = typeof state.open === "number" ? Math.min(1, 2 * openOf(state, name)) : 1;
+      if (typeof state.open === "number") open[name] = Math.max(0, 2 * openOf(state, name) - 1);
     }
     // An explicitly refitted part moves with the same door as the original.
     const withParts = { ...state.with };
@@ -495,6 +495,6 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];
 
 /** The parts of a device that open, by name: none for most. */
-export const openingsOf = (key: string): Readonly<Record<string, Opening>> => OPENINGS[key] ?? {};
+export const openingsOf = (key: string): Readonly<Record<string, Opening>> => ({ ...OPENINGS[key], ...BAY_OPENINGS[key] });
 /** The keys of every catalogue device that has places. */
 export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES)])].filter((key) => deviceByKey(key));

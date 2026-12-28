@@ -1,7 +1,8 @@
-// Key caps with height, sloped sides and a hollowed top, laid out from rows of data: one solid a row, so a whole keyboard stays small in the mesh and in the drawing. No letters.
+// Key caps with height, sloped sides and a hollowed top, laid out from rows of data: one solid a row, so a whole keyboard stays small in the mesh and in the drawing.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "./kit.ts";
+import { inkOn, type LegendSet, legendGeometry } from "./legends.ts";
 import { type Solid, type SolidOptions, softNormals, solid } from "./solid.ts";
 
 export interface CapShape {
@@ -32,6 +33,8 @@ export interface CapRow {
   mat?: Material;
   /** What each key is called, left to right: the row can then be pressed key by key. */
   names?: readonly string[];
+  /** The names of keys that are written on but never pressed, as on a small moulded copy. */
+  marks?: readonly string[];
 }
 
 export interface CapLayout {
@@ -45,6 +48,8 @@ export interface CapLayout {
   shape: CapShape;
   /** How far a key goes down, in millimetres. */
   travel?: number;
+  /** Whose words are written on the keys, by their names. */
+  legends?: LegendSet;
   rows: readonly CapRow[];
 }
 
@@ -99,19 +104,43 @@ export function capsOf(layout: CapLayout, row: CapRow): PlacedCap[] {
   return placed;
 }
 
+/** What is written on the caps of a row, each about its own cap's middle and following its hollow. */
+function rowLegends(layout: CapLayout, row: CapRow): { name: string; mesh: THREE.BufferGeometry }[] {
+  const { legends, unit } = layout;
+  const names = row.names ?? row.marks;
+  if (!legends || !names) return [];
+  const { high, side, front, back, dish = 0, lean = 0 } = row.shape ?? layout.shape;
+  const columns = [-1, -0.9, -0.5, 0, 0.5, 0.9, 1];
+  const hollow = (t: number) => {
+    const i = Math.min(5, Math.max(0, columns.findIndex((c) => c >= t) - 1));
+    const [a, b] = [columns[i], columns[i + 1]];
+    return ((b - t) * (1 - a * a) + (t - a) * (1 - b * b)) / (b - a);
+  };
+  return capsOf(layout, row).flatMap(({ x, y, w, d }, k) => {
+    const [tw, td] = [w - 2 * side, d - front - back];
+    const mesh = legendGeometry(names[k], tw, td, legends, { pad: unit * 0.03, scale: Math.min(1, unit / 19.05), top: (u, v) => high + (v / td) * lean - dish * hollow(Math.max(-1, Math.min(1, u / (tw / 2)))) + unit * 0.004 });
+    return mesh ? [{ name: names[k], mesh: mesh.translate(x, y + (front - back) / 2, 0) }] : [];
+  });
+}
+
 /** A keyboard's caps, one solid a row, on a face: +Z out of the keys, +Y towards the back row. A row with names can be had key by key (`split`), still written as one path. */
 export function caps(layout: CapLayout, at: THREE.Matrix4, more: SolidOptions = {}): Solid[] {
-  return layout.rows.map((row, i) => {
+  return layout.rows.flatMap((row, i) => {
     const shape = row.shape ?? layout.shape;
     const each = (plain: boolean) => capsOf(layout, row).map(({ x, y, w, d }) => capGeometry(w, d, shape, plain).translate(...([x, y, 0] as Vec3)));
     const options: SolidOptions = { weight: 0.7, tops: 0.4, crease: 180, ...more };
     const { names } = row;
+    const marks = rowLegends(layout, row);
+    const ink = inkOn(row.mat ?? layout.mat);
     const split =
       names &&
       ((to: THREE.Matrix4) => {
         const lines = each(true);
-        return each(false).map((mesh, k) => solid(row.mat ?? layout.mat, mesh, to, { ...options, line: lines[k], group: `caps-${i}`, press: { names: [names[k]], travel: layout.travel ?? 3 } }));
+        return each(false).map((mesh, k) => solid(row.mat ?? layout.mat, mesh, to, { ...options, line: lines[k], group: `caps-${i}`, press: { names: [names[k]], travel: layout.travel ?? 3 }, writing: marks.filter(({ name }) => name === names[k]).map(({ mesh: lines }) => ({ mat: ink, mesh: lines }))[0] }));
       });
-    return solid(row.mat ?? layout.mat, mergeGeometries(each(false)), at, { ...options, line: mergeGeometries(each(true)), split });
+    const cap = solid(row.mat ?? layout.mat, mergeGeometries(each(false)), at, { ...options, line: mergeGeometries(each(true)), split });
+    if (marks.length === 0) return [cap];
+    // key by key, each carries its own writing
+    return [cap, solid(ink, mergeGeometries(marks.map(({ mesh }) => mesh)), at, { weight: 0, only: "mesh", ...(names ? { split: () => [] } : {}) })];
   });
 }

@@ -30,6 +30,7 @@ export interface Solid {
   only?: "mesh" | "drawing";
   /** The key, button or pad it is a part of. */
   press?: Press;
+  writing?: { mat: Material; mesh: THREE.BufferGeometry }; // on a key, in its own frame: it goes down with it
   /** A cord or its plug, trailing off the device: drawn, but the view is framed on what is left without it. */
   trails?: boolean;
   /** A part of the label (build/sticker.ts): in a node of its own in the mesh. */
@@ -40,7 +41,7 @@ export interface Solid {
   cordOf?: string;
   /** Printed: one flat shape in its material's own colour in the drawing. */
   tint?: boolean;
-  pen?: { lines: readonly (readonly Vec3[])[]; thick: number }; // writing: strokes drawn as lines in the material's colour, not as outlines of the mesh; `line` is then the room it takes
+  pen?: { lines: readonly (readonly Vec3[])[]; thick: number; from?: Vec3 }; // writing: strokes drawn as lines in the material's colour, not as outlines of the mesh; `line` is then the room it takes; `from` is the middle of a round body they lie on, whose far side they are left off
   /** A colour in place of the material's own, as #rrggbb. */
   colour?: string;
   /** The same solid as the keys it is made of, each on its own with its name, placed by `at`: taken in its place in a device built to move. */
@@ -130,7 +131,7 @@ export const facing = {
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
 
-export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "trails" | "split" | "tint" | "pen" | "colour" | "cordOf">>;
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "writing" | "trails" | "split" | "tint" | "pen" | "colour" | "cordOf">>;
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
 /** The cord and the plug of a device: they trail off it. */
 export const trailing = (pieces: readonly Piece[]): Piece[] => pieces.map((piece) => (piece.is === "lit" ? piece : { ...piece, trails: true }));
@@ -451,11 +452,10 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
   // A plug's keys travel with its lead and stay outside the bounds of the handset.
   const short = (v: Vec3) => m.turned(v).map((each) => Math.round(each * 1000) / 1000);
   const keyNode = (name: string, pieces: Solid[]) => {
-    const written = pieces.map(({ press, rest, mat, mesh }) => ({
-      names: press?.names,
-      travel: press?.travel,
-      mat,
+    const written = pieces.map(({ press, rest, mat, mesh, writing }) => ({
+      ...{ names: press?.names, travel: press?.travel, mat },
       tris: (mesh.index ?? mesh.getAttribute("position")).count / 3,
+      ...(writing ? { ink: [writing.mat, writing.mesh.getAttribute("position").count / 3] } : {}),
       dir: short(rest?.going.dir ?? [0, 0, 1]),
       ...(rest?.going.pivot ? { pivot: { at: short(rest.going.pivot.at), axis: short(rest.going.pivot.axis), angle: rest.going.pivot.angle } } : {}),
       ...(rest?.going.lean ? { lean: { ...rest.going.lean, at: short(rest.going.lean.at), arms: rest.going.lean.arms.map(short) } } : {}),
@@ -468,7 +468,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
   for (const piece of gadget.pieces) {
     if (piece.is !== "lit" && piece.only === "drawing") continue;
     if (piece.is === "solid" && piece.rest) {
-      m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], { node: piece.trails ? plug : press, frame: piece.rest.to });
+      for (const { mat, mesh } of [piece, ...(piece.writing ? [piece.writing] : [])]) m.add(mat, mesh, [0, 0, 0], [0, 0, 0], { node: piece.trails ? plug : press, frame: piece.rest.to });
       if (!piece.trails) m.rests(piece.mesh, piece.rest.at);
       continue;
     }

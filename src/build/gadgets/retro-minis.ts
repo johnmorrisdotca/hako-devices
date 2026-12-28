@@ -10,7 +10,7 @@ import { filleted } from "../forms.ts";
 import { keyPlacements, type CapShape, type KeyLayout } from "../keys.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { AMIGA_500 } from "../shaped/amiga-500.ts";
-import { dark, keys } from "../shaped/amiga-parts.ts";
+import { BOTTOM_NAMES, dark, HOME_NAMES, keys } from "../shaped/amiga-parts.ts";
 import { microMouth } from "./dualshock-controls.ts";
 import { socketC } from "./usb-parts.ts";
 import { cap, keyboard, PITCH } from "../shaped/commodore-parts.ts";
@@ -38,7 +38,7 @@ function moulded(layout: KeyLayout, shape: CapShape, pitch: number, height: numb
     const [side, front, back] = shape.inset;
     return {
       y: first.y * scale, deep: deep + gap, from: (first.x - first.w / 2) / PITCH - gap / (2 * pitch),
-      keys: keys.map(({ w }) => (w * scale + gap) / pitch), mat: first.material,
+      keys: keys.map(({ w }) => (w * scale + gap) / pitch), mat: first.material, marks: row.names,
       shape: {
         high: height + (row.rise ?? 0) * scale, side: side * scale, front: front * scale, back: back * scale,
         round: 0.55, lean: (deep - (front + back) * scale) * Math.tan((row.lean ?? 0) * Math.PI / 180),
@@ -46,10 +46,11 @@ function moulded(layout: KeyLayout, shape: CapShape, pitch: number, height: numb
       },
     };
   });
-  const fixed: CapLayout = { unit: pitch, gap, across: 0, mat: shape.material, shape: rows[0].shape, rows };
+  const fixed: CapLayout = { unit: pitch, gap, across: 0, mat: shape.material, shape: rows[0].shape, rows, ...(compact ? {} : { legends: shape.legends }) };
   // Keep the dish and rounded shoulders on the loose console. At the scale
   // of a fitted pair the key outline still gives the taper and the row pitch.
   return caps(fixed, at, { weight: 0.42, tint: true, inner: 0.3 }).map((row, i) => {
+    // a row and its writing, when it is the whole console
     if (!compact) return { ...row, group: row.mat };
     const tops = capsOf(fixed, rows[i]).map(({ x, y, w, d }) =>
       sheet(row.mat, roundRect(w - 0.6, d - 0.6, 0, 1), place(), { lift: rows[i].shape.high }).mesh.translate(x, y, 0));
@@ -206,8 +207,8 @@ function keys500(compact: boolean): Piece[] {
   const layout: KeyLayout = {
     ...original.layout,
     rows: [
-      ...rows.slice(0, 8), rows[10], keys(left, 2, 2.25, Array(11).fill(1)),
-      keys(left, 3, 0, [2.75], dark), keys(left, 3, 2.75, Array(10).fill(1)), ...rows.slice(14),
+      ...rows.slice(0, 8), rows[10], keys(left, 2, 2.25, Array(11).fill(1), { names: HOME_NAMES.slice(0, 11) }),
+      keys(left, 3, 0, [2.75], { ...dark, names: ["shift"] }), keys(left, 3, 2.75, Array(10).fill(1), { names: BOTTOM_NAMES.slice(1) }), ...rows.slice(14),
     ],
   };
   const wells = [
@@ -219,7 +220,7 @@ function keys500(compact: boolean): Piece[] {
   const at = slope500.clone().multiply(place(0, 0, 0.19));
   return [
     ...wells.map((outline) => sheet(shade, outline, at, { weight: 0, lift: 0.05, only: "mesh" })),
-    ...moulded(layout, cap("key-chalk"), 8.5, 4.35, at, compact).map((row) => ({ ...row, plain: true })),
+    ...moulded(layout, cap("key-chalk", "amiga"), 8.5, 4.35, at, compact).map((row) => ({ ...row, plain: true })),
     returnCap(at, compact),
     ...(["led-ruby", "led-green"] as const).map((mat, i) => sheet(mat, roundRect(7.1, 1.25, 0, 1),
       at.clone().multiply(place(92, -15.6 - i * 3.9, 0)), { weight: 0.35, lift: 0.12, tint: true })),

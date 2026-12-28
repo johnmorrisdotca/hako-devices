@@ -1,5 +1,6 @@
 // AGB-001. The face and the battery swell use separate curves. The cartridge
 // fits behind the link socket, with its artwork against the back of the case.
+import { loadCells } from "./bays.ts";
 import { type DeviceState, placesOf } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Lay } from "../placing.ts";
@@ -168,6 +169,7 @@ export function gameBoyAdvance(_lay?: Lay, state?: DeviceState): Doored {
     bar("case-grape", 53, 1.2, 5.5, 0.3, place(0, 22, -13.4), fine, 1),
   ] };
   fitted(model, place(0, 2.7, -16.8), advanceDoor(), "battery", state, key);
+  loadCells(model, key, state);
   const wheel = [
     stud("plastic-black", 7, 2.6, 0.35, front(54.3, 15.5, -3.9), { weight: 0.4 }, 28),
     ...Array.from({ length: 28 }, (_, i) => {

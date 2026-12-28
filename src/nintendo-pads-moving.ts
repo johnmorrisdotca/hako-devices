@@ -73,7 +73,7 @@ export const PAD_OPENINGS: Record<string, Record<string, Opening>> = {
   [strap]: { slider },
   [remote]: {
     slider: { ...slider, hinge: { ...slider.hinge, at: [52, 1.7, 64] } },
-    battery: { hinge: { at: [0, 3, -19], axis: [1, 0, 0] }, angle: 92, angleFrom: null, slide: [0, -11, 15], sound: "lid" },
+    battery: { hinge: { at: [0, 3, -19], axis: [1, 0, 0] }, angle: 92, angleFrom: null, slide: [0, -11, 15], sound: "battery-door" },
   },
   [pro]: {
     left: sleeve(-1),

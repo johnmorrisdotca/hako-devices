@@ -7,7 +7,7 @@
 import * as THREE from "three";
 import type { Material } from "../kit.ts";
 import { type DeskSpec, onFace, onFront, type Piece } from "../desk.ts";
-import { cap, type KeyPlace, ones, PITCH, row, slope } from "./commodore-parts.ts";
+import { cap, FOURTH_NAMES, type KeyPlace, ones, PITCH, row, SECOND_NAMES, slope, THIRD_NAMES, TOP_NAMES } from "./commodore-parts.ts";
 
 const W = 368;
 const H = 127;
@@ -179,12 +179,12 @@ function board(): Piece[] {
       layout: {
         u: 1,
         rows: [
-          row(KEYS, 0, 0, 9, ones(16), { rise: 0.8 }),
-          row(KEYS, 1, 0, 5, [1.5, ...ones(13), 1.5], { rise: 0.4 }),
-          row(KEYS, 2, 0, 0, [...ones(14), 2]),
-          row(KEYS, 3, 0, -6, [1, 1.5, ...ones(10), 1.5, 1, 1], { rise: 0.4 }),
-          row(KEYS, 4, KEYS.bar, -6, [9], { rise: 0.4 }),
-          ...[9, 5, 0, -6].map((lean, index) => row(KEYS, index, 0, lean, [1.5], { x: KEYS.functions, material: "key-dove", rise: index === 0 ? 0.8 : 0.4 })),
+          row(KEYS, 0, 0, 9, ones(16), { rise: 0.8, names: TOP_NAMES }),
+          row(KEYS, 1, 0, 5, [1.5, ...ones(13), 1.5], { rise: 0.4, names: SECOND_NAMES }),
+          row(KEYS, 2, 0, 0, [...ones(14), 2], { names: THIRD_NAMES }),
+          row(KEYS, 3, 0, -6, [1, 1.5, ...ones(10), 1.5, 1, 1], { rise: 0.4, names: FOURTH_NAMES }),
+          row(KEYS, 4, KEYS.bar, -6, [9], { rise: 0.4, names: ["space"] }),
+          ...[9, 5, 0, -6].map((lean, index) => row(KEYS, index, 0, lean, [1.5], { x: KEYS.functions, material: "key-dove", rise: index === 0 ? 0.8 : 0.4, names: [`f${2 * index + 1}`] })),
         ],
       },
       cap: cap("key-chalk"),

@@ -2,7 +2,8 @@
 // published size; where a socket sits comes from looking at photographs of the real thing. Nothing traced, and no mark on anything.
 import * as THREE from "three";
 import { type Box, box, cyl, disc, type Material, rbox, ring, roundedSquare, slab } from "./kit.ts";
-import { laptopNoNotch } from "./laptops.ts";
+import type { DeviceState } from "../moving.ts";
+import { laptop, type LaptopSpec } from "./laptop.ts";
 import { perforation } from "./macs.ts";
 import { faceFrame } from "./nuc-frames.ts";
 import { type BoardBody, type BladeBody, type CardBody, type FaceId, type LaptopBody, type NucBody, type NucBox, type Plate, SOCKET_SIZE, type Socket, type Vent } from "./nuc-bodies.ts";
@@ -225,18 +226,23 @@ function nucBoard(m: Box, b: BoardBody) {
     m.add("gold", ring(1.8, 2.6, 12), [x, deck + 0.05, z], [-90, 0, 0]);
 }
 
-/** A laptop kit: no maker's lid, a plain deck, keys and a 15.6-inch picture. */
-function nucLaptop(m: Box, b: LaptopBody) {
-  const [w, d, h] = b.size;
-  laptopNoNotch(m, { w, d, h, shell: b.shell, screen: b.screen, u: b.u });
+/** A laptop kit as a row of the laptop builder: no maker's lid, a plain deck, the keys of a Windows laptop and a 15.6 or 14 inch picture. */
+export function nucLaptop(b: LaptopBody): LaptopSpec {
+  const [w] = b.size;
+  const u = Math.min(18.5, (w - 40) / 14.5);
+  return {
+    size: b.size, radius: 6, shell: b.shell, lid: 5,
+    keys: { u, gap: 2.8, layout: "pc", top: 16, well: "recess" }, pad: { w: 120, d: 72 },
+    left: [["power", 26], ["usba", 46], ["usbc", 66]], right: [["usba", 46], ["hdmi", 68], ["jack", 86]], screen: b.screen,
+  };
 }
 
 /** Draws any body of the table. */
-export function nucBody(m: Box, b: NucBody) {
+export function nucBody(m: Box, b: NucBody, state?: DeviceState) {
   if (b.form === "box") nucBox(m, b);
   else if (b.form === "card") nucCard(m, b);
   else if (b.form === "blade") nucBlade(m, b);
   else if (b.form === "board") nucBoard(m, b);
-  else nucLaptop(m, b);
+  else laptop(m, nucLaptop(b), state);
   return m;
 }

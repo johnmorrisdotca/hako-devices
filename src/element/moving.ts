@@ -44,6 +44,8 @@ interface Written {
   travel: number;
   mat: string;
   tris: number;
+  /** What is written on it and goes down with it: its ink and its triangles. */
+  ink?: [string, number];
   dir: [number, number, number];
   pivot?: { at: [number, number, number]; axis: [number, number, number]; angle: number };
   lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true; click?: number; tilt?: number };
@@ -59,7 +61,7 @@ function keysOf(node: Object3D): Key[] {
   const mm = node.scale.x * 1000;
   const used = new Map<string, number>();
   const keys: Key[] = [];
-  for (const part of node.userData.press as Written[]) {
+  for (const part of (node.userData.press as Written[]).flatMap((each) => (each.ink ? [each, { ...each, mat: each.ink[0], tris: each.ink[1] }] : [each]))) {
     const mesh = meshes.get(part.mat);
     const from = used.get(part.mat) ?? 0;
     used.set(part.mat, from + part.tris);
@@ -134,8 +136,17 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     if (node.userData.press) keys.push(...keysOf(node));
     if (node.userData.on) riders.push(node);
   });
-  // the caller's words on a lid go with it
-  for (const rider of riders) lids.find((lid) => lid.node.name === rider.userData.on)?.node.attach(rider);
+  // the caller's words on a lid go with it, and so does a part that is carried by another and moves on it: its way is then measured in the carrier's own scale
+  for (const rider of riders) {
+    const host = lids.find((lid) => lid.node.name === rider.userData.on)?.node;
+    if (!host) continue;
+    host.attach(rider);
+    const carried = lids.find((lid) => lid.node === rider);
+    if (!carried) continue;
+    carried.rest.copy(rider.position);
+    carried.slide?.divide(host.scale);
+    carried.lift?.divide(host.scale);
+  }
   const lead = lids.some((lid) => lid.name === "storage") ? foldingLead(stage.device) : undefined;
   const place = (lid: Lid) => {
     if (lid.name === "storage") lead?.(lid.now);

@@ -38,7 +38,13 @@ const LEAN = [9, 5, 0, -6, -6];
 const RISE = [0.8, 0.4, 0, 0.4, 0.4];
 export const keys = (from: number, index: number, first: number, widths: number[], more = {}) => row(at(from), index, first, LEAN[index], widths, { rise: RISE[index], ...more });
 /** A key two rows high. */
-export const tall = (from: number, index: number, first: number, width: number) => keys(from, index, first, [width], { ...dark, y: -(ROWS + (index + 1) * PITCH), h: 2 * PITCH - 1.2, lean: 0, rise: 0.4 });
+export const tall = (from: number, index: number, first: number, width: number, name: string) => keys(from, index, first, [width], { ...dark, y: -(ROWS + (index + 1) * PITCH), h: 2 * PITCH - 1.2, lean: 0, rise: 0.4, names: [name] });
+/** The keys' names, the same as on the Amiga 1000's keyboard: what the three later keyboards share. The two keys with no character on an American keyboard are `number-sign` and `less-than`. */
+export const F_NAMES = [["f1", "f2", "f3", "f4", "f5"], ["f6", "f7", "f8", "f9", "f10"]];
+export const DIGIT_NAMES = [..."1234567890", "minus", "equal", "backslash"];
+export const QWERTY_NAMES = [..."qwertyuiop", "bracket-left", "bracket-right"];
+export const HOME_NAMES = [..."asdfghjkl", "semicolon", "quote", "number-sign"];
+export const BOTTOM_NAMES = ["less-than", ..."zxcvbnm", "comma", "period", "slash"];
 
 /** A socket of the D kind on the tray's back, `long` mm from end to end: its opening, its steel, the dark inside and its rows of pins. */
 export const dsub = (x: number, long: number, pins: number, mat: Material = "hole"): Piece[] => {

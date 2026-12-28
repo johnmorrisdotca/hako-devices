@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2726 machines. 1029 distinct shapes still to build. 1370 entries are already built: the 574 devices in this package, plus the real models those meshes cover. 1688 entries have a sourced size; the other 1038 are `null` on purpose.**
+**2777 machines. 1000 distinct shapes still to build. 1530 entries are already built: the 663 devices in this package, plus the real models those meshes cover. 1743 entries have a sourced size; the other 1034 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,8 +10,8 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **227** | **166** | **106** |
-|  | Nokia | 56 | 47 | 43 |
+| **1** | **Retro phones and PDAs** | **228** | **166** | **106** |
+|  | Nokia | 57 | 47 | 43 |
 |  | Palm | 48 | 30 | 16 |
 |  | BlackBerry | 32 | 17 | 11 |
 |  | Motorola | 15 | 10 | 6 |
@@ -30,19 +30,21 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **396** | **167** | **196** |
+| **2** | **Game consoles** | **446** | **167** | **244** |
 |  | Nintendo | 165 | 63 | 64 |
+|  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
-|  | Generic | 36 | 0 | 36 |
-|  | Sega | 30 | 17 | 14 |
+|  | Sega | 31 | 17 | 15 |
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
 |  | NEC | 14 | 9 | 2 |
+|  | Yubico | 12 | 0 | 12 |
 |  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
 |  | Retro Games | 8 | 2 | 4 |
 |  | Magnavox | 5 | 4 | 1 |
 |  | Commodore | 4 | 0 | 3 |
+|  | Apple | 4 | 0 | 2 |
 |  | Bandai | 3 | 3 | 2 |
 |  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 3 | 0 |
@@ -58,6 +60,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | INTV | 1 | 1 | 0 |
 |  | Milton Bradley | 1 | 1 | 0 |
 |  | Iomega | 1 | 0 | 1 |
+|  | Fujifilm and Olympus | 1 | 0 | 1 |
+|  | Various | 1 | 0 | 1 |
 |  | Olympus | 1 | 0 | 1 |
 |  | Philips | 1 | 0 | 1 |
 |  | iQue | 1 | 1 | 0 |
@@ -89,10 +93,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **171** | **742** |
+| **4** | **Apple** | **906** | **148** | **748** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
-|  | MacBook Pro | 69 | 13 | 64 |
+|  | MacBook Pro | 69 | 2 | 65 |
 |  | iMac | 68 | 0 | 66 |
 |  | PowerBook | 61 | 15 | 60 |
 |  | iPhone | 55 | 0 | 55 |
@@ -100,7 +104,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Display | 38 | 37 | 28 |
 |  | iPod | 37 | 6 | 27 |
 |  | Apple Watch | 36 | 0 | 35 |
-|  | MacBook Air | 28 | 5 | 12 |
+|  | MacBook Air | 28 | 0 | 15 |
 |  | iBook | 26 | 11 | 2 |
 |  | Printer | 26 | 16 | 25 |
 |  | Keyboard | 25 | 22 | 3 |
@@ -110,7 +114,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | AirPods | 14 | 0 | 11 |
 |  | Mouse | 14 | 11 | 4 |
 |  | AirPort | 13 | 5 | 4 |
-|  | MacBook | 13 | 4 | 13 |
+|  | MacBook | 13 | 0 | 13 |
 |  | LC | 12 | 0 | 12 |
 |  | Mac Pro | 12 | 0 | 12 |
 |  | Quadra | 11 | 0 | 11 |
@@ -122,24 +126,24 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 2 | 1 |
 |  | eMac | 4 | 0 | 4 |
-|  | Pencil | 4 | 4 | 3 |
+|  | Pencil | 4 | 3 | 3 |
 |  | Centris | 3 | 0 | 3 |
-|  | HomePod | 3 | 2 | 0 |
+|  | HomePod | 3 | 1 | 1 |
 |  | Network Server | 3 | 1 | 3 |
 |  | Trackpad | 3 | 3 | 0 |
 |  | Portable | 2 | 0 | 1 |
-|  | AirTag | 2 | 1 | 2 |
-|  | Remote | 2 | 2 | 0 |
+|  | AirTag | 2 | 0 | 2 |
+|  | Remote | 2 | 1 | 1 |
 |  | Scanner | 1 | 1 | 0 |
-| **5** | **Microsoft** | **73** | **39** | **46** |
-|  | Surface Laptop | 17 | 9 | 5 |
+| **5** | **Microsoft** | **73** | **34** | **46** |
+|  | Surface Laptop | 17 | 5 | 5 |
 |  | Surface Pro | 16 | 7 | 14 |
 |  | Zune | 9 | 4 | 9 |
 |  | Surface Book | 6 | 2 | 4 |
 |  | Surface Go | 4 | 1 | 4 |
 |  | Surface Hub | 4 | 4 | 1 |
 |  | Surface | 3 | 3 | 3 |
-|  | Surface Laptop Go | 3 | 1 | 1 |
+|  | Surface Laptop Go | 3 | 0 | 1 |
 |  | Surface Studio | 3 | 1 | 3 |
 |  | Surface Duo | 2 | 2 | 1 |
 |  | Surface Laptop Studio | 2 | 1 | 1 |
@@ -157,11 +161,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPhone | 1 | 0 | 0 |
 |  | Generic | 1 | 0 | 0 |
 |  | Compute Module | 1 | 0 | 0 |
-| **7** | **Raspberry Pi** | **19** | **11** | **3** |
+| **7** | **Raspberry Pi** | **19** | **10** | **4** |
 |  | Compute Module | 6 | 3 | 0 |
 |  | Model A and B | 4 | 3 | 1 |
 |  | Zero | 4 | 0 | 2 |
-|  | Pico | 4 | 4 | 0 |
+|  | Pico | 4 | 3 | 1 |
 |  | Keyboard computer | 1 | 1 | 0 |
 | **8** | **TV sticks and boxes** | **78** | **77** | **1** |
 |  | Roku players | 54 | 54 | 0 |
@@ -295,7 +299,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2726** | **1029** | **1688** |
+|  | **Total** | **2777** | **1000** | **1743** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -347,7 +351,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (227 machines, 166 shapes to build)
+### Phase 1: Retro phones and PDAs (228 machines, 166 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -509,9 +513,9 @@ Timeport L7089 (1999).
 
 V70 (2002).
 
-**Nokia Candybar** (26 machines, 17 shapes)
+**Nokia Candybar** (27 machines, 17 shapes)
 
-Nokia 1011 (1992), Nokia 2110 (1994), Nokia 3110 (1997), Nokia 6110 (1997), Nokia 5110 (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000), Nokia 8250 (2000), Nokia 3330 (2001), Nokia 5210 (2001), Nokia 6310 (2001), Nokia 8310 (2001), Nokia 3510 (2002), Nokia 6310i (2002), Nokia 1100 (2003), Nokia 3650 (2003), Nokia 6230 (2003), Nokia 6600 (2003), Nokia 7610 (2004), Nokia 1110 (2005), Nokia 6300 (2007).
+Nokia 1011 (1992), Nokia 2110 (1994), Nokia 3110 (1997), Nokia 6110 (1997), Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000), Nokia 8250 (2000), Nokia 3330 (2001), Nokia 5210 (2001), Nokia 6310 (2001), Nokia 8310 (2001), Nokia 3510 (2002), Nokia 6310i (2002), Nokia 1100 (2003), Nokia 3650 (2003), Nokia 6230 (2003), Nokia 6600 (2003), Nokia 7610 (2004), Nokia 1110 (2005), Nokia 6300 (2007).
 
 **Nokia Communicator** (5 machines, 5 shapes)
 
@@ -673,7 +677,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (396 machines, 167 shapes to build)
+### Phase 2: Game consoles (446 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -682,6 +686,14 @@ ROG Ally (2023), ROG Ally X (2024).
 **Analogue Pocket** (1 machines, 1 shapes)
 
 Analogue Pocket (2021).
+
+**Apple AirTag** (1 machines, 0 shapes)
+
+AirTag battery cover (2021) *built*.
+
+**Apple Remote** (3 machines, 0 shapes)
+
+Apple Remote battery drawer (2005) *built*, Siri Remote (1st generation) (2015) *built*, Siri Remote (2nd generation) (2021) *built*.
 
 **Atari 2600** (6 machines, 3 shapes)
 
@@ -743,6 +755,10 @@ Entex Adventure Vision (1982).
 
 Channel F Videocart (1976) *built*, Fairchild Channel F (1976).
 
+**Fujifilm and Olympus xD-Picture Card** (1 machines, 0 shapes)
+
+xD-Picture Card (2002) *built*.
+
 **GCE / Milton Bradley Vectrex** (1 machines, 1 shapes)
 
 Vectrex (1982).
@@ -751,21 +767,41 @@ Vectrex (1982).
 
 Vectrex cartridge (1982) *built*, Vectrex controller (1982).
 
+**Generic Batteries** (11 machines, 0 shapes)
+
+D battery (1898) *built*, AA battery (1907) *built*, AAA battery (1911) *built*, 9 volt battery (1956) *built*, 18650 battery *built*, C battery *built*, CR123A battery *built*, CR1616 button cell *built*, CR2025 button cell *built*, CR2032 button cell *built*, LR44 button cell *built*.
+
+**Generic Disc cases** (1 machines, 0 shapes)
+
+CD jewel case (1982) *built*.
+
 **Generic Floppy disks** (4 machines, 0 shapes)
 
 8-inch floppy disk (1971) *built*, 5.25-inch floppy disk (1976) *built*, 3-inch Compact Floppy Disc (1982) *built*, 3.5-inch floppy disk (1982) *built*.
 
-**Generic Memory cards** (4 machines, 0 shapes)
+**Generic Memory cards** (5 machines, 0 shapes)
 
-CompactFlash card (1994) *built*, SmartMedia card (1995) *built*, SD card (1999) *built*, microSD card (2004) *built*.
+SIM card (1991) *built*, CompactFlash card (1994) *built*, SmartMedia card (1995) *built*, SD card (1999) *built*, microSD card (2004) *built*.
+
+**Generic Memory modules** (12 machines, 0 shapes)
+
+30-pin SIMM (1983) *built*, 72-pin SIMM (1990) *built*, SDRAM DIMM (1996) *built*, RDRAM RIMM (1999) *built*, DDR DIMM (2000) *built*, DDR2 DIMM (2003) *built*, DDR3 DIMM (2007) *built*, DDR4 DIMM (2014) *built*, DDR4 SO-DIMM (2014) *built*, DIMM with a heat spreader (2014) *built*, DDR5 DIMM (2020) *built*, DDR5 SO-DIMM (2020) *built*.
 
 **Generic Optical discs** (8 machines, 0 shapes)
 
 LaserDisc (1978) *built*, Compact disc (CD) (1982) *built*, Mini CD (8 cm) (1988) *built*, Recordable CD (CD-R) (1990) *built*, Video CD (1993) *built*, DVD (1996) *built*, Blu-ray Disc (2006) *built*, HD DVD (2006) *built*.
 
+**Generic Punched cards** (1 machines, 0 shapes)
+
+Punched card (1928) *built*.
+
 **Generic Records** (4 machines, 0 shapes)
 
 78 rpm record (10-inch) (1901) *built*, LP record (12-inch) (1948) *built*, Single record (7-inch) (1949) *built*, Record adapter (45 rpm) *built*.
+
+**Generic Storage drives** (5 machines, 0 shapes)
+
+2.5-inch SATA SSD (2008) *built*, mSATA SSD (2009) *built*, M.2 SSD (2280) (2013) *built*, M.2 SSD (2230) (2019) *built*, M.2 SSD with a heat sink (2019) *built*.
 
 **Generic Tapes** (4 machines, 0 shapes)
 
@@ -983,9 +1019,9 @@ Dreamcast Visual Memory Unit (1998) *built*, Dreamcast Visual Memory Unit cap (1
 
 Pico (1993).
 
-**Sega SG-1000** (4 machines, 3 shapes)
+**Sega SG-1000** (5 machines, 3 shapes)
 
-SC-3000 (1983), SG-1000 (1983), SG-1000 cartridge (1983) *built*, SG-1000 II (1984).
+SC-3000 (1983), SG-1000 (1983), SG-1000 cartridge (1983) *built*, SG-1000 II (1984), Sega My Card (1985) *built*.
 
 **Sega Saturn** (2 machines, 1 shapes)
 
@@ -1062,6 +1098,14 @@ Steam Controller (2015), Steam Controller AA cell (2015) *built*, Steam Controll
 **Valve Steam Deck** (3 machines, 1 shapes)
 
 Steam Deck (LCD) (2022), Steam Deck LCD AC adapter (US) (2022) *built*, Steam Deck (OLED) (2023).
+
+**Various Open reel tape** (1 machines, 0 shapes)
+
+Open reel tape (7-inch) (1948) *built*.
+
+**Yubico YubiKey** (12 machines, 0 shapes)
+
+YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built*, YubiKey 4 Nano (2016) *built*, YubiKey 5 NFC (2018) *built*, YubiKey 5 Nano (2018) *built*, YubiKey 5C (2018) *built*, YubiKey 5C Nano (2018) *built*, YubiKey 5Ci (2019) *built*, YubiKey 5C NFC (2020) *built*, YubiKey Bio (2021) *built*, YubiKey C Bio (2021) *built*.
 
 **iQue Nintendo 64** (1 machines, 1 shapes)
 
@@ -1189,7 +1233,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 171 shapes to build)
+### Phase 4: Apple (906 machines, 148 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1199,9 +1243,9 @@ AirPods (1st generation) (2016) *built*, AirPods (2nd generation) (2019) *built*
 
 AirPort Base Station (Graphite) (1999), AirPort Base Station (Dual Ethernet) (2001), AirPort Extreme Base Station (Modem and PoE/UL2043 models) (2003), AirPort Extreme Base Station (no modem) (2003), AirPort Express (2004), AirPort Extreme 802.11n (1st Generation) (2007), AirPort Express 802.11n (1st Generation) (2008), AirPort Extreme 802.11n (2nd Generation) (2009), AirPort Extreme 802.11n (3rd Generation) (2009), AirPort Extreme 802.11n (4th Generation) (2009), AirPort Extreme 802.11n (5th Generation) (2011), AirPort Express 802.11n (2nd Generation) (2012), AirPort Extreme 802.11ac (2013).
 
-**AirTag** (2 machines, 1 shapes)
+**AirTag** (2 machines, 0 shapes)
 
-AirTag (1st generation) (2021), AirTag (2nd generation) (2026).
+AirTag (1st generation) (2021) *built*, AirTag (2nd generation) (2026).
 
 **Apple TV** (7 machines, 3 shapes)
 
@@ -1227,9 +1271,9 @@ Apple Lisa (1983) *built*, Apple Lisa 2 (1984) *built*, Macintosh 128K (1984) *b
 
 AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome Monitor (1989), Macintosh Portrait Display (1989), Two-Page Monochrome Display (1989), Macintosh 12-inch Monochrome Display (1990), Macintosh 12-inch RGB Display (1990), Macintosh 16-inch Color Display (1991), Macintosh 21-inch Color Display (1991), Macintosh Color Display (1992), Performa Display (1992), Apple AudioVision 14 Display (1993), Apple Basic Color Monitor (1993), Apple Color Plus 14" Display (1993), Apple Multiple Scan 15 Display (1994), Apple Multiple Scan 17 Display (1994), Apple Multiple Scan 20 Display (1994), Apple Multiple Scan 14 Display (1995), Apple Multiple Scan 1705 Display (1995), AppleVision 1710 Display (1995), AppleVision 1710AV Display (1995), Apple Multiple Scan 15AV Display (1996), Apple ColorSync AV/AppleVision 750AV Display (1997), Apple ColorSync/AppleVision 750 Display (1997), Apple Multiple Scan 720 Display (1997), Apple Studio Display (15-inch LCD) (1998), Apple Cinema Display (22-inch, polycarbonate) (1999), Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000), Apple Cinema Display (20-inch, polycarbonate) (2002), Apple Cinema HD Display (23-inch, polycarbonate) (2002), Apple Cinema Display (20-inch, aluminum) (2004), Apple Cinema HD Display (23-inch, aluminum) (2004), Apple Cinema HD Display (30-inch, aluminum) (2004), LED Cinema Display (24-inch) (2008), LED Cinema Display (27-inch) (2010), Apple Thunderbolt Display (2011), Pro Display XDR (2019), Studio Display (2022).
 
-**HomePod** (3 machines, 2 shapes)
+**HomePod** (3 machines, 1 shapes)
 
-HomePod (1st generation) (2018), HomePod mini (2020), HomePod (2nd generation) (2023).
+HomePod (1st generation) (2018), HomePod mini (2020) *built*, HomePod (2nd generation) (2023).
 
 **Keyboard** (25 machines, 22 shapes)
 
@@ -1251,17 +1295,17 @@ Mac Studio (2022, M1 Max) *built*, Mac Studio (2022, M1 Ultra) *built*, Mac Stud
 
 Mac mini (2005, PowerPC G4) *built*, Mac mini (Early 2006) *built*, Mac mini (Late 2006) *built*, Mac mini (Mid 2007) *built*, Mac mini (Early 2009) *built*, Mac mini (Late 2009) *built*, Mac mini (Mid 2010) *built*, Mac mini Server (Mid 2010) *built*, Mac mini (Mid 2011) *built*, Mac mini Server (Mid 2011) *built*, Mac mini (Late 2012) *built*, Mac mini Server (Late 2012) *built*, Mac mini (Late 2014) *built*, Mac mini (2018) *built*, Developer Transition Kit (2020) *built*, Mac mini (M1, 2020) *built*, Mac mini (2023, M2 Pro) *built*, Mac mini (2023, M2) *built*, Mac mini (2024) *built*, Mac mini (M5 Pro) (2026) *built*, Mac mini (M6) (2026) *built*.
 
-**MacBook** (13 machines, 4 shapes)
+**MacBook** (13 machines, 0 shapes)
 
-MacBook (13-inch, Late 2006), MacBook (13-inch, Mid 2006), MacBook (13-inch, Late 2007), MacBook (Mid 2007), MacBook (13-inch, Aluminum, Late 2008), MacBook (Early 2008 and Late 2008), MacBook (13-inch, Early 2009), MacBook (13-inch, Late 2009), MacBook (13-inch, Mid 2009), MacBook (13-inch, Mid 2010), MacBook (Retina, 12-inch, Early 2015), MacBook (Retina, 12-inch, Early 2016), MacBook (Retina, 12-inch, 2017).
+MacBook (13-inch, Late 2006) *built*, MacBook (13-inch, Mid 2006) *built*, MacBook (13-inch, Late 2007) *built*, MacBook (Mid 2007) *built*, MacBook (13-inch, Aluminum, Late 2008) *built*, MacBook (Early 2008 and Late 2008) *built*, MacBook (13-inch, Early 2009) *built*, MacBook (13-inch, Late 2009) *built*, MacBook (13-inch, Mid 2009) *built*, MacBook (13-inch, Mid 2010) *built*, MacBook (Retina, 12-inch, Early 2015) *built*, MacBook (Retina, 12-inch, Early 2016) *built*, MacBook (Retina, 12-inch, 2017) *built*.
 
-**MacBook Air** (28 machines, 5 shapes)
+**MacBook Air** (28 machines, 0 shapes)
 
-MacBook Air (Early 2008), MacBook Air (Late 2008), MacBook Air (Mid 2009), MacBook Air (11-inch, Late 2010), MacBook Air (13-inch, Late 2010), MacBook Air (11-inch, Mid 2011), MacBook Air (13-inch, Mid 2011), MacBook Air (11-inch, Mid 2012), MacBook Air (13-inch, Mid 2012), MacBook Air (11-inch, Mid 2013), MacBook Air (13-inch, Mid 2013), MacBook Air (11-inch, Early 2014), MacBook Air (13-inch, Early 2014), MacBook Air (11-inch, Early 2015), MacBook Air (13-inch, Early 2015), MacBook Air (13-inch, 2017), MacBook Air (Retina, 13-inch, 2018), MacBook Air (Retina, 13-inch, 2019), MacBook Air (M1, 2020), MacBook Air (Retina, 13-inch, 2020), MacBook Air (M2, 2022) *built*, MacBook Air (15-inch, M2, 2023), MacBook Air (13-inch, M3, 2024) *built*, MacBook Air (15-inch, M3, 2024), MacBook Air (13-inch, M4, 2025) *built*, MacBook Air (15-inch, M4, 2025), MacBook Air (13-inch, M5) (2026) *built*, MacBook Air (15-inch, M5) (2026).
+MacBook Air (Early 2008) *built*, MacBook Air (Late 2008) *built*, MacBook Air (Mid 2009) *built*, MacBook Air (11-inch, Late 2010) *built*, MacBook Air (13-inch, Late 2010) *built*, MacBook Air (11-inch, Mid 2011) *built*, MacBook Air (13-inch, Mid 2011) *built*, MacBook Air (11-inch, Mid 2012) *built*, MacBook Air (13-inch, Mid 2012) *built*, MacBook Air (11-inch, Mid 2013) *built*, MacBook Air (13-inch, Mid 2013) *built*, MacBook Air (11-inch, Early 2014) *built*, MacBook Air (13-inch, Early 2014) *built*, MacBook Air (11-inch, Early 2015) *built*, MacBook Air (13-inch, Early 2015) *built*, MacBook Air (13-inch, 2017) *built*, MacBook Air (Retina, 13-inch, 2018) *built*, MacBook Air (Retina, 13-inch, 2019) *built*, MacBook Air (M1, 2020) *built*, MacBook Air (Retina, 13-inch, 2020) *built*, MacBook Air (M2, 2022) *built*, MacBook Air (15-inch, M2, 2023) *built*, MacBook Air (13-inch, M3, 2024) *built*, MacBook Air (15-inch, M3, 2024) *built*, MacBook Air (13-inch, M4, 2025) *built*, MacBook Air (15-inch, M4, 2025) *built*, MacBook Air (13-inch, M5) (2026) *built*, MacBook Air (15-inch, M5) (2026) *built*.
 
-**MacBook Pro** (69 machines, 13 shapes)
+**MacBook Pro** (69 machines, 2 shapes)
 
-MacBook Pro (15-inch Glossy) (2006), MacBook Pro (17-inch) (2006) *built*, MacBook Pro (Late 2006) (15-inch), MacBook Pro (Late 2006) (17-inch), MacBook Pro (original) (2006), MacBook Pro (Late 2007, 2.4/2.2GHz) (15-inch), MacBook Pro (Late 2007, 2.4/2.2GHz) (17-inch), MacBook Pro (Mid 2007, 2.4/2.2GHz) (15-inch), MacBook Pro (Mid 2007, 2.4/2.2GHz) (17-inch), MacBook Pro (15-inch, Late 2008), MacBook Pro (Early 2008, 15-inch), MacBook Pro (Early 2008, 17-inch), MacBook Pro (13-inch, Mid 2009), MacBook Pro (15-inch, Mid 2009) and (15-inch, 2.53 GHz, Mid 2009), MacBook Pro (17-inch, Early 2009), MacBook Pro (17-inch, Mid 2009), MacBook Pro (13-inch, Mid 2010), MacBook Pro (15-inch, Mid 2010), MacBook Pro (17-inch, Mid 2010), MacBook Pro (13-inch, Early 2011), MacBook Pro (13-inch, Late 2011), MacBook Pro (15-inch, Early 2011), MacBook Pro (15-inch, Late 2011), MacBook Pro (17-inch, Early 2011), MacBook Pro (17-inch, Late 2011), MacBook Pro (13-inch, Mid 2012), MacBook Pro (15-inch, Mid 2012), MacBook Pro (Retina, 13-inch, Late 2012), MacBook Pro (Retina, 15-inch, Mid 2012), MacBook Pro (Retina, 13-inch, Early 2013), MacBook Pro (Retina, 13-inch, Late 2013), MacBook Pro (Retina, 15-inch, Early 2013), MacBook Pro (Retina, 15-inch, Late 2013), MacBook Pro (Retina, 13-inch, Mid 2014), MacBook Pro (Retina, 15-inch, Mid 2014), MacBook Pro (Retina, 13-inch, Early 2015), MacBook Pro (Retina, 15-inch, Mid 2015), MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports), MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports), MacBook Pro (15-inch, 2016), MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports), MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports), MacBook Pro (15-inch, 2017), MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports), MacBook Pro (15-inch, 2018), MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports), MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports), MacBook Pro (15-inch, 2019), MacBook Pro (16-inch, 2019), MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports), MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports), MacBook Pro (13-inch, M1, 2020), MacBook Pro (14-inch, 2021) *built*, MacBook Pro (16-inch, 2021) *built*, MacBook Pro (13-inch, M2, 2022), MacBook Pro (14-inch, 2023) *built*, MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) *built*, MacBook Pro (14-inch, M3, Nov 2023) *built*, MacBook Pro (16-inch, 2023) *built*, MacBook Pro (16-inch, Nov 2023) *built*, MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) *built*, MacBook Pro (14-inch, M4, 2024) *built*, MacBook Pro (16-inch, 2024) *built*, MacBook Pro (14-inch, M5) (2025) *built*, MacBook Pro (14-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro (14-inch, M6) (2026) *built*, MacBook Pro (16-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro with PROLED XDR Display (14-inch) (2026), MacBook Pro with PROLED XDR Display (16-inch) (2026).
+MacBook Pro (15-inch Glossy) (2006) *built*, MacBook Pro (17-inch) (2006) *built*, MacBook Pro (Late 2006) (15-inch) *built*, MacBook Pro (Late 2006) (17-inch) *built*, MacBook Pro (original) (2006) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (15-inch, Late 2008) *built*, MacBook Pro (Early 2008, 15-inch) *built*, MacBook Pro (Early 2008, 17-inch) *built*, MacBook Pro (13-inch, Mid 2009) *built*, MacBook Pro (15-inch, Mid 2009) and (15-inch, 2.53 GHz, Mid 2009) *built*, MacBook Pro (17-inch, Early 2009) *built*, MacBook Pro (17-inch, Mid 2009) *built*, MacBook Pro (13-inch, Mid 2010) *built*, MacBook Pro (15-inch, Mid 2010) *built*, MacBook Pro (17-inch, Mid 2010) *built*, MacBook Pro (13-inch, Early 2011) *built*, MacBook Pro (13-inch, Late 2011) *built*, MacBook Pro (15-inch, Early 2011) *built*, MacBook Pro (15-inch, Late 2011) *built*, MacBook Pro (17-inch, Early 2011) *built*, MacBook Pro (17-inch, Late 2011) *built*, MacBook Pro (13-inch, Mid 2012) *built*, MacBook Pro (15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Late 2012) *built*, MacBook Pro (Retina, 15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Early 2013) *built*, MacBook Pro (Retina, 13-inch, Late 2013) *built*, MacBook Pro (Retina, 15-inch, Early 2013) *built*, MacBook Pro (Retina, 15-inch, Late 2013) *built*, MacBook Pro (Retina, 13-inch, Mid 2014) *built*, MacBook Pro (Retina, 15-inch, Mid 2014) *built*, MacBook Pro (Retina, 13-inch, Early 2015) *built*, MacBook Pro (Retina, 15-inch, Mid 2015) *built*, MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2016) *built*, MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2017) *built*, MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2018) *built*, MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2019) *built*, MacBook Pro (16-inch, 2019) *built*, MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, M1, 2020) *built*, MacBook Pro (14-inch, 2021) *built*, MacBook Pro (16-inch, 2021) *built*, MacBook Pro (13-inch, M2, 2022) *built*, MacBook Pro (14-inch, 2023) *built*, MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) *built*, MacBook Pro (14-inch, M3, Nov 2023) *built*, MacBook Pro (16-inch, 2023) *built*, MacBook Pro (16-inch, Nov 2023) *built*, MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) *built*, MacBook Pro (14-inch, M4, 2024) *built*, MacBook Pro (16-inch, 2024) *built*, MacBook Pro (14-inch, M5) (2025) *built*, MacBook Pro (14-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro (14-inch, M6) (2026) *built*, MacBook Pro (16-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro with PROLED XDR Display (14-inch) (2026), MacBook Pro with PROLED XDR Display (16-inch) (2026).
 
 **Macintosh II** (8 machines, 0 shapes)
 
@@ -1275,9 +1319,9 @@ Lisa Mouse (1983), Apple Mouse II (1984), Apple Mouse (A2M4015) (1985), Apple De
 
 Network Server 500/132 (1996), Network Server 700/150 (1996), Network Server 700/200 (1996).
 
-**Pencil** (4 machines, 4 shapes)
+**Pencil** (4 machines, 3 shapes)
 
-Apple Pencil (1st generation) (2015), Apple Pencil (2nd generation) (2018), Apple Pencil (USB-C) (2023), Apple Pencil Pro (2024).
+Apple Pencil (1st generation) (2015) *built*, Apple Pencil (2nd generation) (2018), Apple Pencil (USB-C) (2023), Apple Pencil Pro (2024).
 
 **Performa** (71 machines, 0 shapes)
 
@@ -1303,9 +1347,9 @@ Silentype (1979), Apple Dot Matrix Printer (1982), ImageWriter (1983), ImageWrit
 
 Macintosh Quadra 700 (1991) *built*, Macintosh Quadra 900 (1991) *built*, Macintosh Quadra 950 (1992) *built*, Macintosh Quadra 605 (1993) *built*, Macintosh Quadra 610 (1993) *built*, Macintosh Quadra 650 (1993) *built*, Macintosh Quadra 660AV (1993) *built*, Macintosh Quadra 800 (1993) *built*, Macintosh Quadra 840AV (1993) *built*, Macintosh Quadra 610 DOS Compatible (1994) *built*, Macintosh Quadra 630 (1994) *built*.
 
-**Remote** (2 machines, 2 shapes)
+**Remote** (2 machines, 1 shapes)
 
-Apple Remote (1st generation) (2005), Apple Remote (2nd generation) (2009).
+Apple Remote (1st generation) (2005) *built*, Apple Remote (2nd generation) (2009).
 
 **Scanner** (1 machines, 1 shapes)
 
@@ -1355,7 +1399,7 @@ iPhone (1st generation) (2007) *built*, iPhone 3G (2008) *built*, iPhone 3GS (20
 
 iPod (Scroll Wheel) (2001), iPod (Touch Wheel) (2002), iPod (Dock Connector) (2003) *built*, iPod (Click Wheel) (2004) *built*, iPod Special Edition U2 (2004) *built*, iPod mini (1st generation) (2004) *built*, iPod photo (2004) *built*, iPod (5th generation) (2005), iPod mini (2nd generation) (2005) *built*, iPod nano (1st generation) (2005) *built*, iPod shuffle (1st generation) (2005), iPod with color display (2005) *built*, iPod (5th generation, Late 2006), iPod nano (2nd generation) (2006) *built*, iPod shuffle (2nd generation) (2006), iPod classic (2007) *built*, iPod nano (3rd generation) (2007) *built*, iPod touch (1st generation) (2007) *built*, iPod classic (120 GB) (2008) *built*, iPod nano (4th generation) (2008) *built*, iPod touch (2nd generation) (2008) *built*, iPod classic 160 GB (Late 2009) *built*, iPod nano (5th generation) (2009) *built*, iPod shuffle (3rd generation Late 2009), iPod shuffle (3rd generation) (2009), iPod touch (3rd generation) (2009) *built*, iPod nano (6th generation) (2010) *built*, iPod shuffle (4th generation) (2010), iPod touch (4th generation) (2010) *built*, iPod nano (7th generation) (2012) *built*, iPod shuffle (4th generation Late 2012), iPod touch (5th generation) (2012) *built*, iPod touch (5th generation 16 GB, Mid 2013), iPod nano (7th generation Mid 2015) *built*, iPod shuffle (4th generation Mid 2015), iPod touch (6th generation) (2015) *built*, iPod touch (7th generation) (2019) *built*.
 
-### Phase 5: Microsoft (73 machines, 39 shapes to build)
+### Phase 5: Microsoft (73 machines, 34 shapes to build)
 
 **Surface** (3 machines, 3 shapes)
 
@@ -1377,13 +1421,13 @@ Surface Go (2018), Surface Go 2 (2020), Surface Go 3 (2021), Surface Go 4 (2023)
 
 Surface Hub (55-inch) (2015), Surface Hub (84-inch) (2015), Surface Hub 2S (2019), Surface Hub 3 (2023).
 
-**Surface Laptop** (17 machines, 9 shapes)
+**Surface Laptop** (17 machines, 5 shapes)
 
-Surface Laptop (2017), Surface Laptop 2 (2018), Surface Laptop 3 (13.5-inch) (2019), Surface Laptop 3 (15-inch) (2019), Surface Laptop 4 (13.5-inch) (2021), Surface Laptop 4 (15-inch) (2021), Surface Laptop 5 (13.5-inch) (2022), Surface Laptop 5 (15-inch) (2022), Surface Laptop 6 (13.5-inch) (2024), Surface Laptop 6 (15-inch) (2024), Surface Laptop 7th Edition (13.8-inch) (2024), Surface Laptop 7th Edition (15-inch) (2024), Surface Laptop 13-inch (2025), Surface Laptop 8th Edition (13-inch) (2026), Surface Laptop 8th Edition (13.8-inch) (2026), Surface Laptop 8th Edition (15-inch) (2026), Surface Laptop Ultra (2026).
+Surface Laptop (2017) *built*, Surface Laptop 2 (2018) *built*, Surface Laptop 3 (13.5-inch) (2019) *built*, Surface Laptop 3 (15-inch) (2019) *built*, Surface Laptop 4 (13.5-inch) (2021) *built*, Surface Laptop 4 (15-inch) (2021) *built*, Surface Laptop 5 (13.5-inch) (2022) *built*, Surface Laptop 5 (15-inch) (2022) *built*, Surface Laptop 6 (13.5-inch) (2024) *built*, Surface Laptop 6 (15-inch) (2024) *built*, Surface Laptop 7th Edition (13.8-inch) (2024) *built*, Surface Laptop 7th Edition (15-inch) (2024) *built*, Surface Laptop 13-inch (2025), Surface Laptop 8th Edition (13-inch) (2026), Surface Laptop 8th Edition (13.8-inch) (2026), Surface Laptop 8th Edition (15-inch) (2026), Surface Laptop Ultra (2026).
 
-**Surface Laptop Go** (3 machines, 1 shapes)
+**Surface Laptop Go** (3 machines, 0 shapes)
 
-Surface Laptop Go (2020), Surface Laptop Go 2 (2022), Surface Laptop Go 3 (2023).
+Surface Laptop Go (2020) *built*, Surface Laptop Go 2 (2022) *built*, Surface Laptop Go 3 (2023) *built*.
 
 **Surface Laptop SE** (1 machines, 1 shapes)
 
@@ -1463,7 +1507,7 @@ Raspberry Pi 1 B+ (2014) *built*, Raspberry Pi 2 B (2015) *built*, Raspberry Pi 
 
 Five-bay NAS *built*, Four-bay NAS *built*, One-bay NAS *built*, Rack NAS *built*, Two-bay NAS *built*.
 
-### Phase 7: Raspberry Pi (19 machines, 11 shapes to build)
+### Phase 7: Raspberry Pi (19 machines, 10 shapes to build)
 
 **Compute Module** (6 machines, 3 shapes)
 
@@ -1477,9 +1521,9 @@ Raspberry Pi 500+ (2025).
 
 Raspberry Pi 1 Model B (2012), Raspberry Pi 1 Model A (2013), Raspberry Pi 1 Model A+ (2014), Raspberry Pi 2 Model B v1.2 (2016) *built*.
 
-**Pico** (4 machines, 4 shapes)
+**Pico** (4 machines, 3 shapes)
 
-Raspberry Pi Pico (2021), Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024), Raspberry Pi Pico 2 W.
+Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024), Raspberry Pi Pico 2 W.
 
 **Zero** (4 machines, 0 shapes)
 

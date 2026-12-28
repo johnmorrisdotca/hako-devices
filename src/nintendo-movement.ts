@@ -23,12 +23,12 @@ export const NINTENDO_PLACES: Record<string, Record<string, Place>> = {
   [tablet]: {
     ...rails(86.5, 96),
     card: card(64.5, 100.6),
-    "microsd-card": { at: [64, 5.4, -3.55], into: [0, 1, 0], up: [0, 0, -1], takes: ["microsd-card"], depth: 11, behind: true, under: "stand", sound: "cartridge" },
+    "microsd-card": { at: [64, 5.4, -3.55], into: [0, 1, 0], up: [0, 0, -1], takes: ["microsd-card"], depth: 11, behind: true, under: "stand", sound: "card-click" },
   },
   [grip]: rails(20.5, 96),
   [lite]: {
     card: card(55, 89.8),
-    "microsd-card": { at: [74, 5.4, -3.55], into: [0, 1, 0], up: [0, 0, -1], takes: ["microsd-card"], depth: 11, behind: true, under: "sd", sound: "cartridge" },
+    "microsd-card": { at: [74, 5.4, -3.55], into: [0, 1, 0], up: [0, 0, -1], takes: ["microsd-card"], depth: 11, behind: true, under: "sd", sound: "card-click" },
   },
 };
 
@@ -45,7 +45,7 @@ const flap = (x: number, y: number): Opening => ({
 
 export const NINTENDO_OPENINGS: Record<string, Record<string, Opening>> = {
   "game-boy-advance-agb-001": {
-    battery: { hinge: { at: [0, 2.7, -16.8], axis: [1, 0, 0] }, angle: -95, angleFrom: null, sound: "lid" },
+    battery: { hinge: { at: [0, 2.7, -16.8], axis: [1, 0, 0] }, angle: -95, angleFrom: null, sound: "battery-door" },
     volume: { hinge: { at: [54.3, 15.5, -2.6], axis: [0, 0, 1] }, angle: 210, angleFrom: null, sound: "wheel" },
   },
   [tablet]: {

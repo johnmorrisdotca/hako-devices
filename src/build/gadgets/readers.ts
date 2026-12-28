@@ -1,6 +1,7 @@
 // Machines for reading books.
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { capGeometry } from "../caps.ts";
+import { inkOn, legendGeometry } from "../legends.ts";
 import { cyl, type Vec3 } from "../kit.ts";
 import { type Gadget, lit, moveAll, place, type Point, pushed, roundRect, sheet, skin, solid, surface } from "../solid.ts";
 
@@ -75,6 +76,10 @@ export function kindle(): Gadget {
   const keys = (list: typeof spots, plain: boolean, grow = 0) =>
     mergeGeometries(list.map(({ x, t, w, h, turn }) => capGeometry(w + grow, h + grow, grow ? { high: 0.12, side: 0, front: 0, back: 0 } : cap, plain).rotateZ((turn * PI) / 180).translate(...v(x, t, 0))));
 
+  // what is written on them stands upright, however the key is turned
+  const names = [..."1234567890", ..."qwertyuiop", ..."asdfghjkl", "delete", "shift", ..."zxcvbnm", "period", "enter", "alt", "space", "at", "slash", "home", "sym", "search", "size"];
+  const writing = mergeGeometries(spots.flatMap(({ x, t, w, h }, i) => legendGeometry(names[i], w, h, "reader", { pad: 0.5, scale: 0.55 })?.translate(...v(x, t, cap.high + 0.05)) ?? []));
+
   // the grey rubber lid on its back follows the round of its left side
   const lid = (x0: number, x1: number, t0: number, t1: number, r: number, out: number) => {
     const flat = Array.from({ length: 9 }, (_, k) => x1 + (ROLL + 0.4 - x1) * (k / 8));
@@ -120,6 +125,7 @@ export function kindle(): Gadget {
       solid("plastic-platinum", cyl(5.4, 7.6, 28).rotateZ(PI / 2), face(118, 141.8, -3.2), { weight: 0.7 }),
       solid("plastic-grey", keys(spots, false, 0.8), place(), { weight: 0, only: "mesh" }),
       ...[spots.slice(0, 10), spots.slice(10, 20), spots.slice(20, 30), spots.slice(30, 40), spots.slice(40)].map((row) => solid("plastic-platinum", keys(row, false), place(), { line: keys(row, true), weight: 0.6, crease: 180 })),
+      solid(inkOn("plastic-platinum"), writing, place(), { weight: 0, only: "mesh" }),
       // its foot: the sockets at the left, the two wings of the volume key in the middle
       sheet("plastic-char", roundRect(33, 7.4, 1.6, 3), foot(29.5), { weight: 0.6 }),
       sheet("hole", roundRect(5.4, 5.4, 2.7, 5), foot(17.6), { weight: 0.5, lift: 0.1 }),

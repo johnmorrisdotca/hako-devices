@@ -12,9 +12,9 @@ export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
   "playstation-3-original": {
     disc: { at: [84, 64, 23], into: [0, -1, 0], up: [0, 0, -1], takes: ["blu-ray-disc"], enclosed: true, sound: "disc" },
     // Estimated seating depths leave each card's grip accessible under the raised cover.
-    "compactflash-card": { at: [-112, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], under: "cards", holds: "cards", sound: "cartridge" },
-    "sd-card": { at: [-66, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], under: "cards", holds: "cards", sound: "cartridge" },
-    "memory-stick": { at: [-33, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["memory-stick"], under: "cards", holds: "cards", sound: "cartridge" },
+    "compactflash-card": { at: [-112, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["compactflash-card"], under: "cards", holds: "cards", sound: "card-click" },
+    "sd-card": { at: [-66, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["sd-card"], under: "cards", holds: "cards", sound: "card-click" },
+    "memory-stick": { at: [-33, 58, 102], into: [0, 0, -1], up: [0, 1, 0], takes: ["memory-stick"], under: "cards", holds: "cards", sound: "card-click" },
   },
   "playstation-5": {
     disc: { at: [26, 84, 47], into: [1, 0, 0], up: [0, 1, 0], takes: ["blu-ray-disc"], sound: "disc" },
@@ -40,7 +40,7 @@ export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
   // The UMD tray pivots out at the lower edge. Travel is estimated.
   "psp-psp-1000": {
     lid: { hinge: { at: [0, 1.6, -10], axis: [-1, 0, 0] }, angle: 38, angleFrom: null, sound: "lid" },
-    battery: { hinge: { at: [58, 37, -12], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [20, 0, -25], sound: "slide-switch" },
+    battery: { hinge: { at: [58, 37, -12], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [20, 0, -25], sound: "battery-door" },
     memory: { hinge: { at: [-83, 24, -10.8], axis: [0, 1, 0] }, angle: -86, angleFrom: null, sound: "lid" },
   },
   // The three small covers swing clear of their sockets. Angles estimated.

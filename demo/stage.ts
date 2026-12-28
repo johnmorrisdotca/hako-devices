@@ -13,7 +13,7 @@ import { byId, el } from "./dom.ts";
 import { japanese, t } from "./words.ts";
 import type { Item } from "./gallery-model.ts";
 
-const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off", wire: "on", sticker: "art" } });
+const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off", wire: "on", sticker: "art", large: "off" } });
 /** The tags already said by the size, ports and parts rows. */
 const SAID = new Set<string>(["ports", "parts"]);
 
@@ -30,6 +30,25 @@ export function createStage(startStyle: () => string) {
   let current: Item | null = null;
   /** The colour the row was drawn for, as the address names it. */
   let colourNow: string | null = null;
+
+  // The large view: the device over the whole window, to press its keys. Escape or the same button goes back.
+  const largeButton = byId<HTMLButtonElement>("device-large");
+  const section = largeButton.closest("section") as HTMLElement;
+  const large = () => address.get("large") === "on";
+  function applyLarge() {
+    section.classList.toggle("is-large", large());
+    largeButton.setAttribute("aria-pressed", String(large()));
+    largeButton.textContent = t(large() ? "Close" : "Large view");
+  }
+  const setLarge = (on: boolean) => {
+    address.set("large", on ? "on" : "off");
+    applyLarge();
+    largeButton.focus();
+  };
+  largeButton.addEventListener("click", () => setLarge(!large()));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && large() && pressingOf(current?.key ?? "")?.typed?.Escape === undefined) setLarge(false);
+  });
 
   const look = () => address.get("look") as "3d" | "drawing";
   const flag = (name: string) => address.get(name) === "on";
@@ -227,6 +246,7 @@ export function createStage(startStyle: () => string) {
 
   new MutationObserver(drawEmbed).observe(hero, { attributes: true, attributeFilter: ["key"] });
   applyAttributes();
+  applyLarge();
   return {
     show(item: Item) {
       current = item;
@@ -251,6 +271,7 @@ export function createStage(startStyle: () => string) {
     /** Writes everything again in the page's language. */
     relabel() {
       labelPanel();
+      applyLarge();
       if (!current) return;
       statusNode.textContent = current.status === "planned" ? t("Coming soon") : "";
       drawColours(current);
@@ -260,6 +281,7 @@ export function createStage(startStyle: () => string) {
     },
     /** Reads the address again after Back or Forward. */
     sync() {
+      applyLarge();
       applyAttributes();
       drawOptions();
       if (current && address.get("colour") !== colourNow) drawColours(current);

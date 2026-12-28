@@ -6,6 +6,35 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-28
+
+### Added
+
+- Keys and mice sound like what they are: 28 new kinds of sound, among them home computer, mechanical, laptop, phone and calculator keys, older and quieter mice, battery doors, memory cards, floppy disks, pens and the keys of a cassette player. On nine keyboards the space bar, Enter, Backspace and Shift each sound different. Each kind is a small file, fetched when it is first heard. / キーやマウスが、機器に合わせた音で鳴るようになりました。新しい音は28種類で、昔のパソコン、メカニカルキーボード、ノートパソコン、電話、電卓のキーの音や、古いマウス、静かなマウス、電池ぶた、メモリーカード、フロッピーディスク、ペン、カセットプレーヤーのボタンの音などがあります。9種類のキーボードでは、スペース、Enter、Backspace、Shift の音がそれぞれ違います。音は種類ごとの小さなファイルに分かれていて、初めて鳴らすときに読み込みます。
+- The demo shows which devices make a sound, open, or have keys to press. A family with a device that makes a sound is marked too. "With sound" lists only those that make a sound, and Large view fills the window with the device. / デモの一覧で、音が出る機器、開閉できる機器、キーやボタンを押せる機器に印が付くようになりました。音が出る機器のあるシリーズにも印が付きます。「音あり」を押すと音が出る機器だけが並び、「大きく表示」を押すと機器が画面いっぱいに表示されます。
+- Drew 25 more laptop bodies, which cover 89 more MacBook, MacBook Air and MacBook Pro models from 2006 to 2025: the white polycarbonate, aluminium unibody, Retina, USB-C and wedge-shaped Air machines, each with its own keyboard layout, keys that go down, trackpad and sockets. / ノートパソコンの本体を25種類追加しました。2006年から2025年までの MacBook、MacBook Air、MacBook Pro の、さらに89機種に対応します。白いポリカーボネート製、アルミのユニボディ、Retina、USB-C、くさび形の Air などのモデルを、それぞれのキー配列、押せるキー、トラックパッド、端子まで描いています。
+- Drew 8 Surface Laptop bodies, which cover 15 models: Surface Laptop to Surface Laptop 7th Edition and the Surface Laptop Go, each with its own keyboard, sockets and keys that go down. The key with the maker's mark is left blank. / Surface Laptop の本体を8種類描きました。初代 Surface Laptop から第7世代までと、Surface Laptop Go シリーズの、合わせて15機種に対応します。それぞれのキー配列、端子、押せるキーを描いています。実機でメーカーのマークが入っているキーは、無地にしています。
+- Drew a SIM card in its frame, a punched card, a CD jewel case whose lid opens, DDR4 desktop and laptop memory modules, M.2 SSDs (2230 and 2280), a 2.5-inch SSD, the Raspberry Pi Pico, the xD-Picture Card, a 7-inch open reel tape, the first AirTag and Apple Pencil, the HomePod mini, and the Apple Remote and first two Siri Remotes with keys that press. / 台紙付きのSIMカード、パンチカード、ふたが開くCDケース、DDR4メモリー（デスクトップ用とノートパソコン用）、M.2 SSD（2230と2280）、2.5インチSSD、Raspberry Pi Pico、xDピクチャーカード、7インチのオープンリールテープ、初代の AirTag と Apple Pencil、HomePod mini、そしてキーが押せる Apple Remote と Siri Remote（第1世代と第2世代）を描きました。
+- Drew ten more memory modules (30-pin and 72-pin SIMMs, SDRAM, DDR, DDR2, DDR3 and DDR5 DIMMs, the DDR5 laptop module, the RDRAM RIMM and a module under a heat spreader) and an M.2 SSD with a heat sink. / さらにメモリー10種（30ピンと72ピンのSIMM、SDRAM・DDR・DDR2・DDR3・DDR5のDIMM、ノートパソコン用のDDR5、RDRAMのRIMM、ヒートスプレッダー付きのモジュール）と、ヒートシンク付きの M.2 SSD を描きました。
+- Drew the standard batteries (AA, AAA, C, D, 9 volt, CR123A, 18650, CR2032, CR2025, CR1616 and LR44) in wrappers of our own, and gave the AirTag its twist-off back and the Apple Remote its battery drawer, each with a cell that lifts out. / 定番の電池（単3形、単4形、単2形、単1形、9V形、CR123A、18650、CR2032、CR2025、CR1616、LR44）を独自のラベルで描きました。AirTag の裏ぶたは回して外せるようにし、Apple Remote には電池トレイを付けました。どちらの電池も取り出せます。
+- The Game Boy Advance, Palm III, Pilot 1000, Visor Deluxe and Wii Remote have their batteries behind the door, each cell lifting out. / ゲームボーイアドバンス、Palm III、Pilot 1000、Visor Deluxe、Wii リモコンの電池ぶたの中に電池を入れました。電池は1本ずつ取り出せます。
+- Drew twelve YubiKey security keys (5 NFC, 5C NFC, 5C, 5 Nano, 5C Nano, 5Ci, Bio, C Bio, 4, 4 Nano, NEO and the first Nano) with touch contacts that press, and added the security key type. / YubiKey のセキュリティキー12種（5 NFC、5C NFC、5C、5 Nano、5C Nano、5Ci、Bio、C Bio、4、4 Nano、NEO、初代Nano）を、押せるタッチ部分付きで描き、「セキュリティキー」という種類を追加しました。
+- Drew the mSATA SSD and the Sega My Card. / mSATA SSD とセガのマイカードを描きました。
+- Added the types disc case, open reel, paper media, memory module and storage drive, and a computer parts group in the demo. / 機器の種類にディスクケース、オープンリール、紙の記録媒体、メモリーモジュール、ストレージドライブを追加し、デモに「パソコンの部品」グループを追加しました。
+
+### Changed
+
+- Every keyboard has its letters: laptops, home computers, the Macintosh keyboards, the Raspberry Pi 400 and 500, the telephones, the BlackBerrys, the first Kindle and TheC64 Mini show the letter, sign or word of each key, in lettering of our own, and it goes down with its key. / どのキーボードのキーにも文字が入りました。ノートパソコン、昔のパソコン、Macintosh のキーボード、Raspberry Pi 400・500、電話、BlackBerry、初代 Kindle、TheC64 Mini のキーに、文字や記号、言葉が付き、キーと一緒に沈みます。字の形は独自に描いたものです。
+- Every key of the Amiga 500, 600 and 1200, TheA1200 and the Commodore keyboards (VIC-20, 64, 64C, 128, SX-64, TheC64 and the Ultimate remakes) now goes down when it is clicked, touched or typed. / Amiga 500・600・1200、TheA1200 と、コモドールのキーボード（VIC-20、64、64C、128、SX-64、TheC64、Ultimate の復刻版）のキーが、クリックやタッチ、手元のキーボードの操作で一つずつ沈むようになりました。
+- The laptops are drawn again: every key is a cap of its own above the deck or a black tray, laid out as on that machine, and goes down when it is clicked, touched or typed. / ノートパソコンを描き直しました。キーは一つ一つが本体の面や黒いくぼみから少し盛り上がっていて、実物と同じ並びです。クリックやタッチ、手元のキーボードの操作で沈みます。
+- The Raspberry Pi 400 and 500 have their own key layouts, keys that can be told apart from the deck, a red foot on the 400, and keys that go down. / Raspberry Pi 400 と 500 は、実物どおりのキー配列になり、キーが本体の面と見分けやすくなりました。400 の底は赤です。キーは押すと沈みます。
+- Every key of the Commodore PET 2001 goes down, and its tape deck's five keys are keys of their own. / Commodore PET 2001 のキーが一つずつ沈むようになり、テープ装置の5つのボタンも、1つずつ別々に押せるようになりました。
+- The Macintosh Portable has its own keys, ball and slits, and every key goes down. / Macintosh Portable のキー、トラックボール、スリットを描き直し、キーが一つずつ沈むようになりました。
+- The keys of the BlackBerry Bold 9900, Curve 8300 and 8520, the Nokia 3210 and 5110, the DynaTAC, StarTAC, RAZR V3 and Palm V are domed caps that stand out from the face and go down when pressed; the BlackBerrys and Nokias have the key shapes and layout of the real ones. / BlackBerry Bold 9900、Curve 8300・8520、Nokia 3210・5110、DynaTAC、StarTAC、RAZR V3、Palm V のキーは、表面から丸く盛り上がり、押すと沈みます。BlackBerry と Nokia は、実物に合わせた形と並びです。
+- The line drawings of those phones and the Palm V no longer hide the screen or the keys behind the face plate. / これらの電話と Palm V の線画で、画面やキーが前面のパネルに隠れなくなりました。
+- The Nokia 3210 and 5110 are drawn again from straight photographs, with smooth keys of the real shapes, the speaker openings, the screen surround and the curve of the body. The 5110's battery slides off the back and can be put in again. / Nokia 3210 と 5110 を、正面から撮った写真をもとに描き直しました。キーは実物と同じ形でなめらかになり、受話口の穴、画面の周り、本体の曲線も実物に合わせています。5110 の電池は、背面からスライドして外せて、付け直せます。
+- The key corners and domed buttons of the BlackBerrys, the RAZR V3 and the Palm V are smooth, the bars between the Bold 9900's rows are single curves, and the BlackBerrys' call, back and end keys carry their signs. / BlackBerry、RAZR V3、Palm V のキーの角と、丸く盛り上がったボタンがなめらかになりました。Bold 9900 のキーの段の間のバーは、それぞれ一本の曲線になり、BlackBerry の通話、戻る、終話キーに記号が付きました。
+
 ## [1.12.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

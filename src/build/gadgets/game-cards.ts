@@ -33,6 +33,26 @@ export function huCard(): Gadget {
   };
 }
 
+/** The black card of 1985, 54 by 85.5 mm and 2 thick: the label above, and below it a flat field with 35 contacts in two rows, at the end that goes in. Traced from a public-domain photograph of its front; its back is plain. */
+export function myCard(): Gadget {
+  const [W, H, T] = [54, 85.5, 2];
+  const h = T / 2;
+  const front = (points: readonly Point[], material: Material, lift: number, weight = 0.5) => sheet(material, points, place(-W / 2, 0, h), { lift, weight });
+  const pads = [{ many: 17, y: 11 }, { many: 18, y: 5 }].flatMap(({ many, y }) => times(many, (k) => {
+    const x = W / 2 + (k - (many - 1) / 2) * 2.6;
+    return plate(x - 0.75, y, x + 0.75, y + 4.2, 0.6, 3);
+  }));
+  return {
+    pieces: [
+      ...flatCase({ mat: "matte-black", wide: W, thick: T, outline: plate(0, 0, W, H, 2.4, 6), edge: 0.25 }),
+      front(plate(2.6, 3.4, 51.4, 29.5, 1, 3), "card-ink", 0.04, 0.6),
+      ...pads.map((points) => front(points, "contact-gold", 0.08, 0.2)),
+    ],
+    sticker: beachHuts(48, 49, 1.4, laid(W, 27, 57.5, h, 0)),
+    prints: [{ id: "sticker", at: [0, 57.5, h], turn: [0, 0, 0], w: 44, h: 42 }],
+  };
+}
+
 /** The card of the two-screen handhelds, 35 mm high with seventeen contacts in a ribbed bay on its back; `tab` is the ear of the later one, which keeps it out of the older machine. Measured on photographs of both sides. */
 function twoScreenCard(mat: Material, shade: Material, tab: boolean, art: typeof snowman): Gadget {
   const [W, H, T] = [33, 35, 3.8];
@@ -123,6 +143,7 @@ export function gameBoyColorCartridge(): Gadget {
 
 export const GAME_CARDS: Readonly<Record<string, () => Gadget>> = {
   hucard: huCard,
+  "sega-my-card": myCard,
   "nintendo-ds-game-card": () => twoScreenCard("card-coal", "card-ink-shade", false, toadstools),
   "nintendo-3ds-game-card": () => twoScreenCard("game-white", "game-white-shade", true, snowman),
   "nintendo-switch-game-card": switchCard,

@@ -3,6 +3,7 @@
 import { DESK_ROWS } from "./desk-rows.ts";
 import { type BaseInfo, checkWith, type Description, type FitReport } from "./fit.ts";
 import { GADGET_ROWS } from "./gadget-rows.ts";
+import { LAPTOP_ROWS } from "./laptop-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import type { Size } from "./parts.ts";
 import { RENAMED_IDS } from "./renamed.ts";
@@ -162,6 +163,7 @@ export const DEVICES: readonly Device[] = [
   whole("macbook-pro-14-silver", "MacBook Pro 14-inch, silver", "laptops", [313, 221, 16], ports({ thunderbolt: 3, hdmi: 1, "sd-card": 1, power: 1, audio: 1 })),
   whole("macbook-pro-16-black", "MacBook Pro 16-inch, black", "laptops", [356, 248, 17], ports({ thunderbolt: 3, hdmi: 1, "sd-card": 1, power: 1, audio: 1 })),
   whole("macbook-pro-17-inch", "MacBook Pro 17-inch", "laptops", [392, 265, 25.9], ports({ "usb-a": 3, power: 1, audio: 1, "sd-card": 1 })),
+  ...LAPTOP_ROWS.map(([key, name, size, sockets]) => whole(key, name, "laptops", size, ports(sockets))),
 
   whole("ipad-mini", "iPad mini", "tablets-phones", [195, 135, 6], ports({ "usb-c": 1 })),
   whole("ipad", "iPad", "tablets-phones", [249, 180, 7], ports({ "usb-c": 1 })),
@@ -274,7 +276,8 @@ export const DEVICES: readonly Device[] = [
   whole("nokia-3310-back-cover", "Nokia 3310 back cover", "classics", null, []),
   whole("nokia-3310-battery", "Nokia 3310 BMC-3 battery", "classics", null, []),
   whole("nokia-3210", "Nokia 3210", "classics", [50.8, 22.5, 123.8], []),
-  whole("nokia-5110", "Nokia 5110", "classics", [43.9, 31, 132], []),
+  whole("nokia-5110", "Nokia 5110", "classics", [47.4, 31, 145], []),
+  whole("nokia-5110-battery", "Nokia 5110 battery", "classics", null, []),
   whole("dynatac-8000x", "DynaTAC 8000X", "classics", [80, 40, 195], []),
   whole("startac", "StarTAC", "classics", [26.9, 20, 93], []),
   whole("razr-v3", "RAZR V3", "classics", [53, 13.9, 160], []),

@@ -117,7 +117,7 @@ for (const [key, pressed] of pads) {
 test("the refitted door keeps its latch and follows the original hinge", () => {
   const withParts = { battery: "wii-remote-battery-door", strap: "wii-remote-strap" };
   for (const open of [0, 0.5, 1]) {
-    const state = { live: true, open, pressed: ["release"] };
+    const state = { live: true, open: { battery: open }, pressed: ["release"] };
     const original = buildDevice(remote, state);
     const fitted = buildDevice(remote, { ...state, with: withParts });
     assert.deepEqual(fitted.glb().bytes, original.glb().bytes);
