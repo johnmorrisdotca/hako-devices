@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
-import { type Gadget, type Piece, type Point, place, type SolidOptions, solid, wire } from "../solid.ts";
+import { type Gadget, type Piece, type Point, place, type SolidOptions, solid } from "../solid.ts";
 
 /** A shape turned on a lathe about the upright axis, from its (radius, height) profile going up. */
 const turned = (mat: Material, profile: readonly Point[], more: SolidOptions = {}, seg = 48): Piece => {
@@ -37,31 +37,57 @@ export function pencil(): Gadget {
   };
 }
 
-/** The small speaker of 2020: a ball of woven cloth, flat under and on top, with a smooth disc on top that is touched. Its outline is traced from a photograph. */
+/** The small speaker of 2020: a ball of fine knitted mesh, a little flattened, flat under and on top, with a glossy disc on top that is touched. Its outline is traced from a photograph. */
 export function homePodMini(): Gadget {
-  const [R, middle, up, top] = [48.6, 40.8, 49.8, 84.3];
+  const [R, middle, up, top, foot] = [48.6, 40.8, 49.8, 84.3, 2.5];
   const radius = (y: number) => R * Math.sqrt(Math.max(0, 1 - ((y - middle) / up) ** 2));
-  const ball: Point[] = Array.from({ length: 29 }, (_, k): Point => {
-    const y = 2.5 + (k / 28) * (top - 2.5);
+  const ball: Point[] = Array.from({ length: 33 }, (_, k): Point => {
+    const y = foot + (k / 32) * (top - foot);
     return [radius(y), y];
   });
   const rim = radius(top);
-  // the weave: threads that run round the ball one way, and as many the other
-  const thread = (k: number, way: 1 | -1, count: number, steps: number): Vec3[] =>
+  // a thread of the mesh, crossing those that run the other way at the same angle all the way up
+  const climb = (y: number) => Math.atanh((y - middle) / up);
+  const [low, high] = [climb(foot + 0.5), climb(top - 0.2)];
+  const thread = (k: number, way: 1 | -1, count: number, steps: number, out: number): Vec3[] =>
     Array.from({ length: steps + 1 }, (_, i): Vec3 => {
-      const y = 4 + (i / steps) * (top - 6);
-      const angle = (2 * Math.PI * k) / count + (way * (y - middle)) / 34;
-      return [(radius(y) + 0.1) * Math.cos(angle), y, (radius(y) + 0.1) * Math.sin(angle)];
+      const t = low + ((high - low) * i) / steps;
+      const y = middle + up * Math.tanh(t);
+      const angle = (2 * Math.PI * k) / count + way * t;
+      return [(radius(y) + out) * Math.cos(angle), y, (radius(y) + out) * Math.sin(angle)];
     });
-  const weave = (count: number, steps: number, more: SolidOptions, thick: number): Piece[] => ([1, -1] as const).flatMap((way) => Array.from({ length: count }, (_, k) => wire("card-ash", thread(k, way, count, steps), thick, more, steps, 3)));
+  // the threads of the mesh are flat strips lying on the ball, two triangles a step
+  const strips: number[] = [];
+  const normals: number[] = [];
+  const outwards = ([x, y, z]: Vec3) => new THREE.Vector3(x / R ** 2, (y - middle) / up ** 2, z / R ** 2).normalize();
+  for (const way of [1, -1] as const)
+    for (let k = 0; k < 80; k++) {
+      const line = thread(k, way, 80, 26, 0.25);
+      const sides = line.map((at, i) => {
+        const along = new THREE.Vector3(...line[Math.min(i + 1, line.length - 1)]).sub(new THREE.Vector3(...line[Math.max(i - 1, 0)]));
+        const across = outwards(at).cross(along).setLength(0.42);
+        return [-1, 1].map((side) => new THREE.Vector3(...at).addScaledVector(across, side));
+      });
+      for (let i = 0; i + 1 < line.length; i++)
+        for (const [n, side] of [[i, 0], [i + 1, 0], [i + 1, 1], [i, 0], [i + 1, 1], [i, 1]]) {
+          strips.push(...sides[n][side].toArray());
+          normals.push(...outwards(line[n]).toArray());
+        }
+    }
+  const mesh = new THREE.BufferGeometry();
+  mesh.setAttribute("position", new THREE.Float32BufferAttribute(strips, 3));
+  mesh.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  // the drawing has a coarser net, on the side that faces the reader
+  const lines = ([1, -1] as const).flatMap((way) => Array.from({ length: 36 }, (_, k) => thread(k, way, 36, 13, 0.4)));
+  const room = new THREE.SphereGeometry(1, 16, 10).scale(R + 1.5, up, R + 1.5).translate(0, middle, 0);
   return {
     pieces: [
-      turned("plastic-white", [[0, 0], [radius(2.5) - 2.5, 0], [radius(2.5) - 0.6, 0.8], ...ball, [rim - 1.2, top - 0.4]], { weight: 1.4 }),
+      turned("band-grey", [[0, 0], [radius(foot) - 2.5, 0], [radius(foot) - 0.6, 0.8], ...ball, [rim - 0.5, top + 0.1], [rim - 1.4, top - 0.2], [rim - 1.6, top - 1.2]], { weight: 1.4 }),
+      solid("deck-well", mesh, place(), { only: "mesh", weight: 0, line: mesh }),
+      solid("steel", room, place(), { only: "drawing", weight: 0, colour: "#66758d", pen: { lines, thick: 0.3, from: [0, middle, 0] } }),
       // the touch surface, a little sunk, with the light in its middle
-      turned("deck-white", [[rim - 1.2, top - 0.4], [rim - 4, top - 1.5], [0, top - 1.5]], { weight: 0.6 }),
-      turned("card-ash", [[7, top - 1.5], [6, top - 1.3], [0, top - 1.3]], { weight: 0.4 }, 24),
-      ...weave(30, 12, { only: "mesh", weight: 0 }, 0.34),
-      ...weave(9, 8, { only: "drawing", weight: 0.3 }, 0.1),
+      turned("pale-glass", [[rim - 1.6, top - 1.2], [0, top - 1.1]], { weight: 0.9 }),
+      turned("deck-white", [[7, top - 1.12], [0, top - 1.05]], { weight: 0.4 }, 24),
     ],
   };
 }

@@ -111,6 +111,21 @@ function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
   };
 }
 
+/** The runs of a stroke that face the reader: all of it, unless it lies round a body. */
+function facingRuns(d: Drawing, line: readonly Vec3[], solid: Solid): (readonly Vec3[])[] {
+  const from = solid.pen?.from;
+  if (!from) return [line];
+  const world = d.placement().multiply(solid.at);
+  const middle = new THREE.Vector3(...from).applyMatrix4(world);
+  const runs: Vec3[][] = [[]];
+  for (const point of line) {
+    const at = new THREE.Vector3(...point).applyMatrix4(world);
+    if (at.clone().sub(middle).normalize().dot(d.eye.clone().sub(at).normalize()) > 0.2) runs[runs.length - 1].push(point);
+    else runs.push([]);
+  }
+  return runs.filter((run) => run.length > 1);
+}
+
 /** Writing, one path for all of it: each stroke a line in its material's own colour. */
 function penUnit(d: Drawing, solids: readonly Solid[]): Unit {
   const [{ mat, colour, pen, at }] = solids;
@@ -122,7 +137,7 @@ function penUnit(d: Drawing, solids: readonly Solid[]): Unit {
   return {
     cover: coverOf(solids.flatMap((solid) => outlineOf(d, solid).triangles)),
     draw: (layer) => {
-      const path = pathOf(solids.flatMap((solid) => (solid.pen?.lines ?? []).map((line) => line.map((point) => see(point, solid.at)))), false, 0.25, true);
+      const path = pathOf(solids.flatMap((solid) => (solid.pen?.lines ?? []).flatMap((line) => facingRuns(d, line, solid)).map((line) => line.map((point) => see(point, solid.at)))), false, 0.25, true);
       const [a, b] = [see([0, 0, 0], at), see([10, 0, 0], at)];
       const wide = Math.max(0.3, Math.round(((pen?.thick ?? 0) / 10) * Math.hypot(b[0] - a[0], b[1] - a[1]) * 20) / 20);
       if (path) d.ink(`<path d="${path}" stroke="${colour ?? spec.glow ?? spec.color}" stroke-width="${wide}"/>`, layer);
