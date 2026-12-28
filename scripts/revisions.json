@@ -1,5 +1,6 @@
 {
   "18650-battery": [{"revision":1,"version":"1.13.0","hash":"9c9f00e6aa09a2de"}],
+  "32x": [{"revision":1,"version":"next","hash":"72d7b134d54d3195"}],
   "9v-battery": [{"revision":1,"version":"1.13.0","hash":"56283b901d235ce5"}],
   "aa-battery": [{"revision":1,"version":"1.13.0","hash":"c9b0b5d0f60f406c"}],
   "aaa-battery": [{"revision":1,"version":"1.13.0","hash":"9c56afda9bb84b55"}],
@@ -419,6 +420,7 @@
   "minidv-cassette": [{"revision":1,"version":"1.12.0","hash":"bb9ec172f4fa7ed9"}],
   "motorola-edge-2025": [{"revision":1,"version":"0.18.0","hash":"b50806c4953de5b6"}],
   "msata-ssd": [{"revision":1,"version":"1.13.0","hash":"1fd44a407a25f2fb"}],
+  "multi-mega-genesis-cdx": [{"revision":1,"version":"next","hash":"090bfe9273228ff6"}],
   "nas-1bay": [{"revision":1,"version":"0.1.0","hash":"19ac7ebd1364454a"}],
   "nas-2bay": [{"revision":1,"version":"0.1.0","hash":"c6c8a018a451310b"}],
   "nas-4bay": [{"revision":1,"version":"0.1.0","hash":"26e7c089664494dd"}],
@@ -453,6 +455,7 @@
   "nokia-5110-battery": [{"revision":1,"version":"1.13.0","hash":"034e37c64ce33377"}],
   "nokia-x30": [{"revision":1,"version":"0.19.0","hash":"14e501b32f6b1bda"}],
   "nokia-xr21": [{"revision":1,"version":"0.19.0","hash":"1fc74f220b8d886f"}],
+  "nomad": [{"revision":1,"version":"next","hash":"56774845c01a1e61"}],
   "nuc": [{"revision":1,"version":"0.1.0","hash":"2cf33fe59650b155"}],
   "nuc-12-slim": [{"revision":1,"version":"0.3.0","hash":"908a36f99d58ae6e"}],
   "nuc-12-tall": [{"revision":1,"version":"0.3.0","hash":"82cd8bd8b5094bd7"}],

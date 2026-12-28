@@ -9,6 +9,7 @@ export const CLASSIC_PLUGS: Record<string, Plug> = {
   [stick]: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "sg-1000-cartridge": { at: [0, 28, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "apple-airtag-1st-generation": { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] },
+  "32x": { at: [0, 38, 0], into: [0, -1, 0], up: [0, 0, 1] },
   "intellivision-cartridge": { at: [0, 52, 0], into: [0, -1, 0], up: [0, 0, 1] },
 };
 export const CLASSIC_PLACES: Record<string, Record<string, Place>> = {
@@ -20,14 +21,20 @@ export const CLASSIC_PLACES: Record<string, Record<string, Place>> = {
     cartridge: { at: [62, 48, -38], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" },
     card: { at: [62, 32.6, 56], into: [0, -0.352, -0.936], up: [0, 0.936, -0.352], takes: ["sega-my-card"], depth: 40, sound: "card-click" },
   },
-  "mega-drive-genesis-model-2": { cartridge: { at: [0, 50.4, -36], into: [0, -1, 0], up: [0, 0, 1], takes: ["mega-drive-cartridge"], depth: 30, sound: "cartridge" } },
+  "mega-drive-genesis-model-2": { cartridge: { at: [0, 50.4, -36], into: [0, -1, 0], up: [0, 0, 1], takes: ["mega-drive-cartridge", "32x"], depth: 30, sound: "cartridge" } },
   "genesis-3": { cartridge: { at: [0, 52.4, -43], into: [0, -1, 0], up: [0, 0, 1], takes: ["mega-drive-cartridge"], depth: 30, sound: "cartridge" } },
+  "multi-mega-genesis-cdx": {
+    cartridge: { at: [0, 48.6, -84], into: [0, -1, 0], up: [0, 0, 1], takes: ["mega-drive-cartridge"], depth: 30, sound: "cartridge" },
+    disc: { at: [0, 43.8, 4], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
+  },
+  nomad: { cartridge: { at: [0, 102, -4], into: [0, -1, 0], up: [0, 0, 1], takes: ["mega-drive-cartridge"], depth: 30, sound: "cartridge" } },
+  "32x": { cartridge: { at: [0, 100, -14], into: [0, -1, 0], up: [0, 0, 1], takes: ["mega-drive-cartridge"], depth: 30, sound: "cartridge" } },
   "sg-1000": {
     cartridge: { at: [0, 41.6, -31.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" },
     // Its cord ends in the left side, near the back.
     joystick: { at: [-130, 15, -68], into: [1, 0, 0], up: [0, 1, 0], takes: [stick], own: true, controls: true, behind: true, rest: { at: [-78, 172], turn: 48, coil: [-245, 52] }, sound: "plug" },
   },
 };
-export const CLASSIC_PRESSINGS: Record<string, Pressing> = { "mega-drive-genesis-model-2": { sound: "click-key" }, "genesis-3": { sound: "click-key" }, "sg-1000-ii": { sound: "click-key" }, "sega-mark-iii": { sound: "click-key" }, "sg-1000": { sound: "click-key" }, [stick]: { sound: "pad-button" }, "intellivision-hand-controller": { sound: "rubber-key" } };
+export const CLASSIC_PRESSINGS: Record<string, Pressing> = { nomad: { sound: "pad-button" }, "multi-mega-genesis-cdx": { sound: "click-key" }, "mega-drive-genesis-model-2": { sound: "click-key" }, "genesis-3": { sound: "click-key" }, "sg-1000-ii": { sound: "click-key" }, "sega-mark-iii": { sound: "click-key" }, "sg-1000": { sound: "click-key" }, [stick]: { sound: "pad-button" }, "intellivision-hand-controller": { sound: "rubber-key" } };
 /** The end of the USB-C Pencil slides down its rail; nobody states how far, judged from the maker's picture. */
-export const CLASSIC_OPENINGS: Record<string, Record<string, Opening>> = { "apple-pencil-usb-c": { cap: { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -9, 0], sound: "lid" } } };
+export const CLASSIC_OPENINGS: Record<string, Record<string, Opening>> = { "multi-mega-genesis-cdx": { lid: { hinge: { at: [0, 49, -62], axis: [-1, 0, 0] }, angle: 70, angleFrom: null, sound: "lid" } }, "apple-pencil-usb-c": { cap: { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -9, 0], sound: "lid" } } };

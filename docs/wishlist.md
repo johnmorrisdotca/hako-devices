@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2821 machines. 965 distinct shapes still to build. 1619 entries are already built: the 752 devices in this package, plus the real models those meshes cover. 1771 entries have a sourced size; the other 1050 are `null` on purpose.**
+**2821 machines. 962 distinct shapes still to build. 1622 entries are already built: the 755 devices in this package, plus the real models those meshes cover. 1771 entries have a sourced size; the other 1050 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,11 +30,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **162** | **268** |
+| **2** | **Game consoles** | **489** | **159** | **268** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
-|  | Sega | 32 | 12 | 15 |
+|  | Sega | 32 | 9 | 15 |
 |  | GoPro | 27 | 0 | 16 |
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2821** | **965** | **1771** |
+|  | **Total** | **2821** | **962** | **1771** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -680,7 +680,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 162 shapes to build)
+### Phase 2: Game consoles (489 machines, 159 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -1010,9 +1010,9 @@ Neo Geo AES (1990), Neo Geo AES cartridge (1990) *built*, Neo Geo CD (front load
 
 Neo Geo Pocket (1998), Neo Geo Pocket cartridge (1998) *built*, Neo Geo Pocket Color (1999).
 
-**Sega 32X** (1 machines, 1 shapes)
+**Sega 32X** (1 machines, 0 shapes)
 
-32X (1994).
+32X (1994) *built*.
 
 **Sega Dreamcast** (3 machines, 0 shapes)
 
@@ -1022,9 +1022,9 @@ Dreamcast (1998) *built*, Dreamcast controller (1998) *built*, GD-ROM (1998) *bu
 
 Game Gear (1990) *built*, Game Gear cartridge (1990) *built*.
 
-**Sega Genesis** (8 machines, 4 shapes)
+**Sega Genesis** (8 machines, 3 shapes)
 
-Mega Drive / Genesis (model 1) (1988) *built*, Mega Drive cartridge (1988) *built*, TeraDrive (1991), Wondermega (1992), Mega Drive / Genesis (model 2) (1993) *built*, Mega Jet (1993), Nomad (1995), Genesis 3 (1998) *built*.
+Mega Drive / Genesis (model 1) (1988) *built*, Mega Drive cartridge (1988) *built*, TeraDrive (1991), Wondermega (1992), Mega Drive / Genesis (model 2) (1993) *built*, Mega Jet (1993), Nomad (1995) *built*, Genesis 3 (1998) *built*.
 
 **Sega Master System** (4 machines, 1 shapes)
 
@@ -1046,9 +1046,9 @@ SC-3000 (1983), SG-1000 (1983) *built*, SG-1000 SJ-200 joystick (1983) *built*, 
 
 Saturn (model 1) (1994) *built*, Saturn (model 2) (1995).
 
-**Sega CD** (3 machines, 3 shapes)
+**Sega CD** (3 machines, 2 shapes)
 
-Mega-CD / Sega CD (model 1) (1991), Mega-CD / Sega CD (model 2) (1993), Multi-Mega / Genesis CDX (1994).
+Mega-CD / Sega CD (model 1) (1991), Mega-CD / Sega CD (model 2) (1993), Multi-Mega / Genesis CDX (1994) *built*.
 
 **Sharp NES and Famicom** (3 machines, 3 shapes)
 

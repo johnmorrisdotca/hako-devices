@@ -1,5 +1,6 @@
 {
   "18650-battery": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:Liion-18650-AA-battery.jpg"]},
+  "32x": {"method":"looked-at","photos":["https://commons.wikimedia.org/wiki/File:Sega-Genesis-32X-01.jpg","https://commons.wikimedia.org/wiki/File:Sega-Genesis-32X-02.jpg","https://commons.wikimedia.org/wiki/File:Sega-Genesis-32X-03.jpg","https://commons.wikimedia.org/wiki/File:Sega-Genesis-32X-04.jpg"]},
   "9v-battery": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:Batteries_comparison_4,5_D_C_AA_AAA_AAAA_A23_9V_CR2032_LR44_matchstick-1.jpeg"]},
   "aa-battery": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:Batteries_comparison_4,5_D_C_AA_AAA_AAAA_A23_9V_CR2032_LR44_matchstick-1.jpeg"]},
   "aaa-battery": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:Batteries_comparison_4,5_D_C_AA_AAA_AAAA_A23_9V_CR2032_LR44_matchstick-1.jpeg"]},
@@ -228,6 +229,7 @@
   "minidisc": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:Sony_Topaz_Yellow_MiniDisc.png","https://commons.wikimedia.org/wiki/File:SONY_MiniDisc.jpg","https://commons.wikimedia.org/wiki/File:TDK_MiniDisc_and_Duracell_Ultra_M3_20070320.jpg","https://commons.wikimedia.org/wiki/File:MiniDisc_(8743839321).jpg","https://commons.wikimedia.org/wiki/File:Sony_MiniDisc_60-8315.jpg"]},
   "minidv-cassette": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:Digital8,_DAT,_%26_MiniDV_vert.jpg"]},
   "msata-ssd": {"method":"traced","traced":["front"],"photos":["from the owner, page not known"]},
+  "multi-mega-genesis-cdx": {"method":"looked-at","photos":["https://commons.wikimedia.org/wiki/File:Genesis-CDX-Console-Set.jpg","https://commons.wikimedia.org/wiki/File:Sega-CDX-BL.jpg","https://commons.wikimedia.org/wiki/File:Sega-CDX-BR.jpg"]},
   "neo-geo-aes-cartridge": {"method":"traced","traced":["front","foot"],"photos":["https://commons.wikimedia.org/wiki/File:Neo-Geo-AES-Cartridge-Front.jpg","https://commons.wikimedia.org/wiki/File:Neo-Geo-AES-Cartridge-Bottom.jpg"]},
   "neo-geo-pocket-cartridge": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:NeoGeoPocketColorFaseleiCart.jpg","https://commons.wikimedia.org/wiki/File:Neo_Geo_Pocket_Flat_Back.jpg"]},
   "nes-cartridge": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:NES-Cartridge.jpg","https://commons.wikimedia.org/wiki/File:Nintendo-NES-Tetris-Cartridge-Board.jpg","https://commons.wikimedia.org/wiki/File:Ducktales_cartridge.jpg","https://commons.wikimedia.org/wiki/File:Nintendo_NES_Cartridges_(17082182711).jpg","https://commons.wikimedia.org/wiki/File:NES_Cleaning_Kit.JPG","https://guide-images.cdn.ifixit.com/igi/hQFqDJfKuBr6eBys.large"]},
@@ -257,6 +259,7 @@
   "nokia-3310-front-cover": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:Nokia_3310_disassembled_(filtered)_(no_border).jpg","https://commons.wikimedia.org/wiki/File:Nokia_3310_blue.jpg"]},
   "nokia-5110": {"method":"traced","photos":["https://commons.wikimedia.org/wiki/File:Nokia_5125_DAMPS.JPG","https://commons.wikimedia.org/wiki/File:Nokia_5125_-_back.jpg"],"traced":["front"]},
   "nokia-5110-battery": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:Nokia_5125_-_back.jpg"]},
+  "nomad": {"method":"looked-at","photos":["https://commons.wikimedia.org/wiki/File:Sega-Nomad-Front.jpg","https://commons.wikimedia.org/wiki/File:Sega-Genesis-Nomad-Console-02.jpg","https://commons.wikimedia.org/wiki/File:Sega-Genesis-Nomad-Console-03.jpg","https://commons.wikimedia.org/wiki/File:Sega-Genesis-Nomad-Console-04.jpg"]},
   "nuc-bishop-county": {"method":"no-picture","photos":[]},
   "nuc-king-county": {"method":"no-picture","photos":[]},
   "nuc-p14e": {"method":"no-picture","photos":[]},
