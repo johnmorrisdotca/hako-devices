@@ -171,6 +171,9 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["apple-airtag-1st-generation", "AirTag (1st generation)", "classics", [31.9, 31.9, 8], {}],
   ["apple-pencil-1st-generation", "Apple Pencil (1st generation)", "classics", [8.9, 8.9, 175.8], {}],
   ["homepod-mini", "HomePod mini", "classics", [97.9, 97.9, 84.3], {}],
+  ["apple-remote-1st-generation", "Apple Remote (1st generation)", "classics", [32, 8, 83], {}],
+  ["siri-remote-1st-generation", "Siri Remote (1st generation)", "classics", [38, 6.4, 124], {}],
+  ["siri-remote-2nd-generation", "Siri Remote (2nd generation)", "classics", [36, 9.1, 140], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
