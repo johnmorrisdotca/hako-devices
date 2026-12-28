@@ -103,7 +103,7 @@ export function createGallery(hooks: GalleryHooks) {
   function kindRow(id: string, title: string, pictures: readonly string[]) {
     const count = el("span", { className: "tile-size" });
     const label = el("span", { className: "tile-name", textContent: t(title) });
-    const node = el("button", { type: "button", className: "group-card" }, kindArt(pictures), el("span", { className: "group-words" }, label, count));
+    const node = el("button", { type: "button", className: "fam-chip group-card" }, kindArt(pictures), el("span", { className: "group-words" }, label, count));
     node.dataset.testid = "gallery-card";
     node.dataset.group = id;
     node.addEventListener("click", () => go({ kind: id, family: null }));
@@ -158,7 +158,7 @@ export function createGallery(hooks: GalleryHooks) {
       const values = facetOrder(id, counts[id]);
       if (values.length === 0) continue;
       const on = chosen[id] ?? [];
-      const node = el("button", { type: "button", className: "group-card facet-row" }, el("span", { className: "group-words" }, el("span", { className: "tile-name", textContent: label }), el("span", { className: "tile-size", textContent: on.length ? on.map((value) => facetLabel(id, value)).join(japanese() ? "、" : ", ") : t(`${values.length} to choose from`) })));
+      const node = el("button", { type: "button", className: "fam-chip group-card facet-row" }, el("span", { className: "group-words" }, el("span", { className: "tile-name", textContent: label }), el("span", { className: "tile-size", textContent: on.length ? on.map((value) => facetLabel(id, value)).join(japanese() ? "、" : ", ") : t(`${values.length} to choose from`) })));
       node.dataset.testid = "gallery-facet";
       node.dataset.facet = id;
       node.setAttribute("aria-pressed", String(id === facet()));
@@ -183,7 +183,7 @@ export function createGallery(hooks: GalleryHooks) {
     box.dataset.testid = "gallery-facets";
     const id = facet();
     if (Object.values(picks()).some((values) => values?.length) || yearsSet(yearsNow()) > 0) {
-      const clear = el("button", { type: "button", className: "facet-clear", textContent: t("Clear filters") });
+      const clear = el("button", { type: "button", className: "fam-button facet-clear", textContent: t("Clear filters") });
       clear.dataset.testid = "facet-clear";
       clear.addEventListener("click", () => {
         address.setMany({ ...Object.fromEntries(FILTER_FACETS.map((one) => [facetParam(one.id), null])), [YEAR_FROM]: null, [YEAR_TO]: null });
@@ -192,7 +192,7 @@ export function createGallery(hooks: GalleryHooks) {
       box.append(clear);
     }
     for (const value of facetOrder(id, counts[id])) {
-      const chip = el("button", { type: "button", className: "facet-chip" }, el("span", { textContent: id === "cores" ? t(`${value} ${value === "1" ? "core" : "cores"}`) : facetLabel(id, value) }), el("span", { className: "fold-count", textContent: String(counts[id].get(value)) }));
+      const chip = el("button", { type: "button", className: "fam-chip facet-chip" }, el("span", { textContent: id === "cores" ? t(`${value} ${value === "1" ? "core" : "cores"}`) : facetLabel(id, value) }), el("span", { className: "fold-count", textContent: String(counts[id].get(value)) }));
       chip.dataset.testid = "facet-chip";
       chip.dataset.facet = id;
       chip.dataset.value = value;
@@ -229,7 +229,7 @@ export function createGallery(hooks: GalleryHooks) {
     }
     const box = el("div", { className: "steps-row" });
     const chip = (label: string, count: number, family: string | null) => {
-      const node = el("button", { type: "button", className: "facet-chip" }, el("span", { textContent: t(label) }), el("span", { className: "fold-count", textContent: String(count) }));
+      const node = el("button", { type: "button", className: "fam-chip facet-chip" }, el("span", { textContent: t(label) }), el("span", { className: "fold-count", textContent: String(count) }));
       node.dataset.testid = family === null ? "gallery-family-all" : "gallery-family";
       if (family !== null) node.dataset.family = family;
       node.setAttribute("aria-pressed", String(family === now));
@@ -261,7 +261,7 @@ export function createGallery(hooks: GalleryHooks) {
     const size = realSize(item);
     const covered = item.entry !== null && "mesh" in item.entry;
     const note = t(!built ? "Coming soon" : covered ? `Drawn as ${deviceByKey(meshOf(item.key) ?? "")?.name ?? mesh}` : size ? `${size[0]} by ${size[1]} by ${size[2]} mm` : "No real size");
-    const node = el("button", { type: "button", className: "tile" }, art, name, el("span", { className: "tile-size", textContent: note }));
+    const node = el("button", { type: "button", className: "fam-chip tile" }, art, name, el("span", { className: "tile-size", textContent: note }));
     node.dataset.testid = item.part ? "part-tile" : "tile";
     node.dataset.key = item.key;
     node.dataset.status = item.status;

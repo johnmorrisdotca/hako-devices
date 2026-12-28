@@ -10,6 +10,11 @@
     "en": "Hako is the Japanese word 箱 for a box.",
     "ja": "Hako（箱）は、日本語で「箱」を意味します。"
   },
+  "credits": {
+    "en": "The 3D models and drawings are this package's own (MIT). Sizes, specifications and colour names of real machines are from their makers' pages, Wikipedia (CC BY-SA 4.0) and other pages.",
+    "ja": "3Dモデルと線画はこのパッケージ独自のものです（MIT）。実際の機器の寸法、仕様、色の名前は、メーカーのページ、Wikipedia（CC BY-SA 4.0）などによります。",
+    "href": "https://github.com/johnmorrisdotca/hako-devices/blob/main/NOTICE.md"
+  },
   "entries": {
     ".": { "en": "The catalogue, the parts and the fit check", "ja": "カタログ、部品、適合チェック" },
     "./build": { "en": "Build a mesh and a line drawing", "ja": "メッシュと線画を作る" },

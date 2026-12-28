@@ -12,9 +12,6 @@ import { t } from "./words.ts";
 
 setAssetBase(new URL("assets/", document.baseURI).href);
 
-const VIEWS = ["gallery", "builder", "lineup", "screen"] as const;
-type View = (typeof VIEWS)[number];
-
 // ------------------------------------------------------------- the gallery and the device on show
 let gallery: ReturnType<typeof createGallery> | null = null;
 const stage = createStage(() => gallery?.style() ?? new URLSearchParams(location.search).get("style") ?? "thin");
@@ -79,37 +76,54 @@ byId("screen-canvas").addEventListener("click", () => {
 byId<HTMLFormElement>("screen-form").addEventListener("submit", (event) => event.preventDefault());
 
 // ------------------------------------------------------------- which view, which device
-const links = new Map(VIEWS.map((view) => [view, document.querySelector<HTMLAnchorElement>(`.links a[data-view="${view}"]`)]));
+const tabs = document.querySelector<HTMLElement>("[data-family-tabs] > [role=tablist]")!;
+const deviceAddress = byId("device-address");
 let shown = "";
-function sync() {
+let chosen = "";
+
+// Give the shared tabs a target inside Browse for old device links, including Back and Forward.
+function nameDevice() {
   const asked = decodeURIComponent(location.hash.slice(1));
-  const view: View = (VIEWS as readonly string[]).includes(asked) ? (asked as View) : "gallery";
-  for (const name of VIEWS) {
-    byId(name).hidden = name !== view;
-    const link = links.get(name);
-    if (name === view) link?.setAttribute("aria-current", "page");
-    else link?.removeAttribute("aria-current");
-  }
+  const item = itemById(asked);
+  deviceAddress.id = item?.id ?? "device-address";
+  return item;
+}
+window.addEventListener("hashchange", nameDevice, true);
+window.addEventListener("popstate", nameDevice, true);
+
+// Keep filters, language and the chosen device when the shared tabs write their address.
+tabs.addEventListener("click", (event) => {
+  const tab = (event.target as Element).closest<HTMLAnchorElement>('[role="tab"]');
+  if (!tab) return;
+  const panel = tab.getAttribute("aria-controls");
+  const hash = panel === "browse" && chosen ? encodeURIComponent(chosen) : panel;
+  tab.setAttribute("href", `${location.search}#${hash}`);
+}, true);
+
+function sync() {
+  const item = nameDevice();
+  const panel = tabs.querySelector('[aria-selected="true"]')?.getAttribute("aria-controls") ?? "browse";
+  const view = panel === "browse" ? "gallery" : panel;
   document.body.dataset.view = view;
   // only the view on the screen has a live device, and leaving takes its WebGL context back; the large one stops by itself when it is out of sight
   builder.setOpen(view === "builder");
   if (view === "screen" && !screenDevice.isConnected) screenHolder.append(screenDevice);
   if (view !== "screen" && screenDevice.isConnected) screenDevice.remove();
-  const item = itemById(asked);
   if (item) {
     if (item.id !== shown) stage.show(item);
     shown = item.id;
-    links.get("gallery")?.setAttribute("href", `#${encodeURIComponent(item.id)}`);
-  } else if (!shown || asked === "") {
+    chosen = item.id;
+  } else if (!shown || location.hash === "") {
     // an address that names nothing is the page as it opens, so Back to it shows what it showed
     const first = itemById(FEATURED[0]);
     if (first && shown !== first.id) stage.show(first);
     shown = FEATURED[0];
-    links.get("gallery")?.setAttribute("href", "#gallery");
+    chosen = "";
   }
   stage.sync();
   gallery?.sync(shown, item ? item.id : null);
 }
+document.addEventListener("family-tab", sync);
 window.addEventListener("hashchange", sync);
 window.addEventListener("popstate", sync);
 sync();

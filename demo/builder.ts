@@ -59,7 +59,7 @@ export function createBuilder() {
   function partChip(slot: ChoiceSlot, id: string | null, name: string, fits: boolean, why: string | null) {
     const art = el("span", { className: "part-art" });
     if (id !== null) art.append(el("img", { src: `assets/parts/${id}.svg`, alt: "", loading: "lazy", decoding: "async", width: 320, height: 220 }));
-    const node = el("button", { type: "button", className: "part-chip", title: t(why ?? name) }, art, el("span", { className: "part-name", textContent: t(name).replace(/^Raspberry /, "") }));
+    const node = el("button", { type: "button", className: "fam-chip part-chip", title: t(why ?? name) }, art, el("span", { className: "part-name", textContent: t(name).replace(/^Raspberry /, "") }));
     node.dataset.testid = "pick-option";
     node.dataset.slot = slot;
     node.dataset.value = id ?? "";
@@ -183,7 +183,7 @@ export function createBuilder() {
   }
   const presetRow = byId("builder-presets");
   for (const preset of PRESETS.filter((entry) => entry.description.board)) {
-    const chip = el("button", { type: "button", className: "chip", textContent: t(preset.name) });
+    const chip = el("button", { type: "button", className: "fam-chip", textContent: t(preset.name) });
     chip.dataset.label = preset.name;
     chip.addEventListener("click", () => applyPreset(preset.description));
     presetRow.append(chip);
