@@ -13,6 +13,7 @@ All notable changes to this project are written here. The format follows
 - Drew the standard batteries (AA, AAA, C, D, 9 volt, CR123A, 18650, CR2032, CR2025, CR1616 and LR44) in wrappers of our own, and gave the AirTag its twist-off back and the Apple Remote its battery drawer, each with a cell that lifts out. / 標準の電池（単3形、単4形、単2形、単1形、9V形、CR123A、18650、CR2032、CR2025、CR1616、LR44）を独自のラベルで描きました。AirTagの裏ぶたは回して外せ、Apple Remoteには電池トレイを付けました。どちらの電池も取り出せます。
 - The Game Boy Advance, Palm III, Pilot 1000, Visor Deluxe and Wii Remote have their batteries behind the door, each cell lifting out. / ゲームボーイアドバンス、Palm III、Pilot 1000、Visor Deluxe、Wiiリモコンの電池ぶたの中に電池を入れました。電池は1本ずつ取り出せます。
 - Drew twelve YubiKey security keys (5 NFC, 5C NFC, 5C, 5 Nano, 5C Nano, 5Ci, Bio, C Bio, 4, 4 Nano, NEO and the first Nano) with touch contacts that press, and added the security key type. / YubiKeyのセキュリティキー12種（5 NFC、5C NFC、5C、5 Nano、5C Nano、5Ci、Bio、C Bio、4、4 Nano、NEO、初代Nano）を、押せるタッチ部分付きで描き、「セキュリティキー」の種類を追加しました。
+- Drew the mSATA SSD and the Sega My Card. / mSATA SSDとセガのマイカードを描きました。
 - Added the types disc case, open reel, paper media, memory module and storage drive, and a computer parts group in the demo. / ディスクケース、オープンリール、紙の記録媒体、メモリーモジュール、ストレージドライブの種類と、デモの「パソコンの部品」グループを追加しました。
 
 ## [1.12.1] - 2026-12-28

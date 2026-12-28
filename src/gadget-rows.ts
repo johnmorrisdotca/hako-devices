@@ -210,6 +210,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["yubikey-nano", "YubiKey Nano", "classics", [13, 12, 3.3], {}],
   ["yubikey-4-nano", "YubiKey 4 Nano", "classics", [13, 12, 3.1], {}],
   ["yubikey-5-nano", "YubiKey 5 Nano", "classics", [13, 12, 3.1], {}],
+  ["msata-ssd", "mSATA SSD", "classics", [50.95, 2.3, 29.85], {}],
+  ["sega-my-card", "Sega My Card", "classics", [54, 2, 85.5], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

@@ -5,8 +5,8 @@ import type { Lay } from "../placing.ts";
 import { circle, facing, type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
 import { type Area, boardLabel, specks } from "./boards.ts";
 import { layer, plate } from "./flat-shell.ts";
+import { box, times } from "./label-art-discs.ts";
 import type { Laying } from "./label-art.ts";
-import { box } from "./label-art-discs.ts";
 import { seam } from "./parts.ts";
 
 // a label is a film: taken off, the drive is as thick as before
@@ -104,7 +104,33 @@ function sata(): Gadget {
   };
 }
 
+/** The mSATA drive: a board 50.95 by 29.85 mm with two screw holes at one end and its contacts and one notch at the other. Traced from a photograph of its front. */
+function msata(): Gadget {
+  const [L, W, T, CHIP] = [50.95, 29.85, 1, 1.2];
+  const h = T / 2;
+  const base = place(-L / 2, 0, 0);
+  const face = place(-L / 2, 0, h);
+  const outline: Point[] = [[0, 0.8], [0.8, 0], [L, 0], [L, 9.9], [L - 3.2, 9.9], [L - 3.2, 12.2], [L, 12.2], [L, 27.55], [L - 3.2, 27.55], [L - 3.2, W], [0.8, W], [0, W - 0.8]];
+  const screws: readonly Point[] = [[2.85, 2.9], [2.85, W - 2.9]];
+  const holes = screws.map(([x, y]) => circle(1.3, 14, x, y));
+  const pads = times(34, (k) => 2.9 + k * 0.72).filter((y) => y < 9.5 || (y > 12.6 && y < 27));
+  const chips: readonly Area[] = [[11, 4, 23.5, 26], [26, 1, 44, 28.8]];
+  const [lx0, ly0, lx1, ly1] = [10, 3, 40, 26];
+  return {
+    pieces: [
+      solid("pcb-blue", layer(outline, -h, h, holes), base, { weight: 1.4, line: layer(outline, -h, h) }),
+      ...screws.flatMap(([x, y]) => [sheet("contact-gold", circle(2.7, 20, x, y), face, { holes: [circle(1.3, 14, x, y)], lift: 0.02, weight: 0.4 }), sheet("hole", circle(1.3, 14, x, y), face, { lift: 0.02, weight: 0.4, only: "drawing" })]),
+      ...pads.map((y) => sheet("contact-gold", box(L - 2.9, y - 0.25, L - 0.3, y + 0.25), face, { lift: 0.02, weight: 0.2, tint: true })),
+      ...chips.map(([x0, y0, x1, y1]) => solid("chip", layer(plate(x0, y0, x1, y1, 0.3, 2), 0, CHIP, [], [0, 0.15]), face, { weight: 0.8, line: layer(box(x0, y0, x1, y1), 0, CHIP) })),
+      specks("smd", [...many(8, (k) => [45.4, 7 + k * 2.3, 46.9, 8.1 + k * 2.3]), ...many(5, (k) => [6.2, 7 + k * 3.4, 7.4, 8.8 + k * 3.4])], face, 0.5),
+    ],
+    sticker: boardLabel(lx1 - lx0, ly1 - ly0, lain((lx0 + lx1) / 2 - L / 2, (ly0 + ly1) / 2, h + CHIP + 0.06), "#14181f", "#c2452e"),
+    prints: [{ id: "sticker", at: [(lx0 + lx1) / 2 - L / 2, (ly0 + ly1) / 2, h + CHIP + 0.15], turn: [0, 0, 0], w: 18, h: 11 }],
+  };
+}
+
 export const SSDS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   ...Object.fromEntries(Object.entries(M2S).map(([key, spec]) => [key, () => m2(spec)])),
   "ssd-2-5-inch": sata,
+  "msata-ssd": msata,
 };
