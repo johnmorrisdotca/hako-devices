@@ -18,6 +18,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The black glass around the screen of the phones, iPads, iPods and watches now looks black, not middle grey. The white fronts of the silver iPads, iPod touch 5th and 6th, iPod nano 7th, Galaxy S4 and Galaxy S5 are drawn white, and the Galaxy Note7's front is blue. / スマートフォン、iPad、iPod、時計の画面のまわりの黒いガラスが、灰色ではなく黒く見えるようになりました。シルバーの iPad、iPod touch 第5・第6世代、iPod nano 第7世代、Galaxy S4、Galaxy S5 の白い前面は白に、Galaxy Note7 の前面は青にしました。
 - The sockets and sizes of the two Surface Laptop 6 models now follow the maker's documents. / Surface Laptop 6 の2機種の端子とサイズを、メーカーの資料に合わせました。
 
 ## [1.13.0] - 2026-12-28

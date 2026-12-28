@@ -128,7 +128,7 @@ export const MATERIALS = {
   "shell-midnight-green": { color: "#3c4a44", metal: 0.85, rough: 0.42 },
   "shell-orange": { color: "#c9652c", metal: 0.85, rough: 0.42 },
   "shell-orange-panel": { color: "#d4835a", metal: 0.1, rough: 0.5 },
-  "front-glass": { color: "#030406", metal: 0, rough: 0.62 },
+  "front-glass": { color: "#030406", metal: 0, rough: 0.2 },
   "pale-glass": { color: "#d6d8da", metal: 0, rough: 0.14 },
   /** A green-grey LCD, as on the older candybar phones. */
   "lcd-grey": { color: "#8d9a84", metal: 0, rough: 0.42 },

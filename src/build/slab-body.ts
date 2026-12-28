@@ -34,7 +34,7 @@ export interface SlabBody {
   edge?: number;
   /** Stands long side down: the top of the slab as it is held is on the left, seen from the front. */
   landscape?: boolean;
-  /** The plate in front of the picture, when it is not black glass: the plastic of an iPod's face. */
+  /** The plate in front of the picture, when it is not black glass: a white or coloured front, the plastic of an iPod's face. */
   face?: Material;
   /** The picture: width, height, from the top of the slab to its top edge, its corner radius, and how far right of the middle it sits when it is not centred. */
   screen: readonly [w: number, h: number, top: number, r: number, across?: number];
@@ -102,6 +102,8 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
   const at = placer(body, W, H);
   const across = (w: number, h: number): [number, number] => (body.landscape ? [h, w] : [w, h]);
   const { home, wheel, notch, island, camera, receiver, key, speakers } = body.front;
+  // the middle of a home button is the colour of the front
+  const button: Material = body.face ?? "black-glass";
   if (wheel) {
     const [x, y] = at(W / 2, wheel[0]);
     add("alu-dark", disc(wheel[1] + 0.35, 48), [x, y, 0.15]);
@@ -112,7 +114,7 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
   if (home) {
     const [x, y] = at(W / 2, home[0]);
     add("steel", disc(home[1], 28), [x, y, 0.16]);
-    add("black-glass", disc(home[1] - 0.4, 28), [x, y, 0.18]);
+    add(button, disc(home[1] - 0.4, 28), [x, y, 0.18]);
   }
   if (notch) {
     const [w, h] = across(notch[0], notch[1] + 2);
@@ -133,7 +135,7 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
     const [cx, cy] = at(W / 2, key[0]);
     const [w, h] = across(key[1], key[2]);
     add("steel", roundedFace(w, h, key[3], 8), [cx, cy, 0.16]);
-    add("black-glass", roundedFace(w - 0.9, h - 0.9, key[3] - 0.45, 8), [cx, cy, 0.18]);
+    add(button, roundedFace(w - 0.9, h - 0.9, key[3] - 0.45, 8), [cx, cy, 0.18]);
   }
   for (const [w, h, y] of speakers ?? []) {
     const [pw, ph] = across(w, h);
