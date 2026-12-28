@@ -67,9 +67,9 @@ function front(): Piece[] {
     ...lens(),
     ...screenOff(place(0, 46.5, D), 43, 57, 2, 1.2),
     boxMark("band-grey", place(0, 21.2, D + 0.14), 3.6),
-    ...[["shutter", -10.5], ["mode", 10.5]].map(([name, x]) => stud("case-matte", 3.2, 0.4, 0.2, face(x as number), { ...fine, press: press(name as string) }, 24)),
+    ...[["shutter", -10.5], ["lens", 10.5]].map(([name, x]) => stud("case-matte", 3.2, 0.4, 0.2, face(x as number), { ...fine, press: press(name as string) }, 24)),
     strokes("band-grey", ring(1.8), 0.55, face(-10.5), { press: press("shutter"), weight: 0 }, 0.42),
-    strokes("band-grey", [card(-0.55, -0.55), card(0.65, 0.65)], 0.38, face(10.5), { press: press("mode"), weight: 0 }, 0.42),
+    strokes("band-grey", [card(-0.55, -0.55), card(0.65, 0.65)], 0.38, face(10.5), { press: press("lens"), weight: 0 }, 0.42),
     ...holes(face(0), [[0, 0]], 0.55),
     sheet("plastic-white", roundRect(7, 1.3, 0.6, 3), place(0, 2.8, D), { weight: 0.3, lift: 0.06 }),
   ];
