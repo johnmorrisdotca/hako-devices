@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2762 machines. 1024 distinct shapes still to build. 1411 entries are already built: the 615 devices in this package, plus the real models those meshes cover. 1725 entries have a sourced size; the other 1037 are `null` on purpose.**
+**2774 machines. 1024 distinct shapes still to build. 1423 entries are already built: the 627 devices in this package, plus the real models those meshes cover. 1737 entries have a sourced size; the other 1037 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **432** | **167** | **230** |
+| **2** | **Game consoles** | **444** | **167** | **242** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Generic | 66 | 0 | 66 |
 |  | Sony | 45 | 19 | 39 |
@@ -38,6 +38,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
 |  | NEC | 14 | 9 | 2 |
+|  | Yubico | 12 | 0 | 12 |
 |  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
 |  | Retro Games | 8 | 2 | 4 |
@@ -298,7 +299,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2762** | **1024** | **1725** |
+|  | **Total** | **2774** | **1024** | **1737** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -676,7 +677,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (432 machines, 167 shapes to build)
+### Phase 2: Game consoles (444 machines, 167 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -1101,6 +1102,10 @@ Steam Deck (LCD) (2022), Steam Deck LCD AC adapter (US) (2022) *built*, Steam De
 **Various Open reel tape** (1 machines, 0 shapes)
 
 Open reel tape (7-inch) (1948) *built*.
+
+**Yubico YubiKey** (12 machines, 0 shapes)
+
+YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built*, YubiKey 4 Nano (2016) *built*, YubiKey 5 NFC (2018) *built*, YubiKey 5 Nano (2018) *built*, YubiKey 5C (2018) *built*, YubiKey 5C Nano (2018) *built*, YubiKey 5Ci (2019) *built*, YubiKey 5C NFC (2020) *built*, YubiKey Bio (2021) *built*, YubiKey C Bio (2021) *built*.
 
 **iQue Nintendo 64** (1 machines, 1 shapes)
 

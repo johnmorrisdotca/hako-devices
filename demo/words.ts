@@ -84,6 +84,7 @@ const JA: Readonly<Record<string, string>> = {
   "Memory module": "メモリーモジュール",
   "Storage drive": "ストレージドライブ",
   "Battery": "電池",
+  "Security key": "セキュリティキー",
   "Computer parts": "パソコンの部品",
   "Batteries": "電池",
   "Streaming device": "動画配信用の機器",

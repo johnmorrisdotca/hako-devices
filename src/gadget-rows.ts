@@ -198,6 +198,18 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["lr44-battery", "LR44 button cell", "classics", [11.6, 11.6, 5.4], {}],
   ["apple-airtag-battery-cover", "AirTag battery cover", "classics", null, {}],
   ["apple-remote-battery-drawer", "Apple Remote battery drawer", "classics", null, {}],
+  ["yubikey-5c-nano", "YubiKey 5C Nano", "classics", [10.1, 12, 7], {}],
+  ["yubikey-5-nfc", "YubiKey 5 NFC", "classics", [45, 18, 3.3], {}],
+  ["yubikey-5c-nfc", "YubiKey 5C NFC", "classics", [45, 18, 3.8], {}],
+  ["yubikey-5c", "YubiKey 5C", "classics", [29.5, 13, 5], {}],
+  ["yubikey-5ci", "YubiKey 5Ci", "classics", [41, 13, 5], {}],
+  ["yubikey-bio", "YubiKey Bio", "classics", [45, 18, 3.5], {}],
+  ["yubikey-c-bio", "YubiKey C Bio", "classics", [45, 18, 4], {}],
+  ["yubikey-4", "YubiKey 4", "classics", [45, 18, 3], {}],
+  ["yubikey-neo", "YubiKey NEO", "classics", [45, 18, 3], {}],
+  ["yubikey-nano", "YubiKey Nano", "classics", [13, 12, 3.3], {}],
+  ["yubikey-4-nano", "YubiKey 4 Nano", "classics", [13, 12, 3.1], {}],
+  ["yubikey-5-nano", "YubiKey 5 Nano", "classics", [13, 12, 3.1], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

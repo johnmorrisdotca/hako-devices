@@ -66,6 +66,7 @@ import { BATTERIES } from "./batteries.ts";
 import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
 import { REMOTES } from "./remotes.ts";
+import { SECURITY_KEYS } from "./security-keys.ts";
 import { SSDS } from "./ssds.ts";
 import { MEDIA_CARDS } from "./media-cards.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
@@ -188,6 +189,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...REMOTES,
   ...APPLE_SMALL,
   ...BATTERIES,
+  ...SECURITY_KEYS,
   ...SSDS,
   ...USB_STICKS,
   ...USB_ADAPTERS,

@@ -57,7 +57,7 @@ export const KINDS: readonly Kind[] = [
   { id: "home-computers", title: "Retro home computers", types: ["Home computer"] },
   { id: "calculators", title: "Calculators", types: ["Calculator"] },
   { id: "nas", title: "NAS boxes and servers", types: ["NAS", "Server"] },
-  { id: "peripherals", title: "Displays and accessories", types: ["Peripheral", "Display", "Printer", "Scanner", "Keyboard", "Mouse", "Trackpad", "Stylus", "Camera", "Network", "Remote", "Tracker", "Board", "USB adapter"] },
+  { id: "peripherals", title: "Displays and accessories", types: ["Peripheral", "Display", "Printer", "Scanner", "Keyboard", "Mouse", "Trackpad", "Stylus", "Camera", "Network", "Remote", "Tracker", "Board", "USB adapter", "Security key"] },
   { id: "gadgets", title: "Other gadgets", types: ["Toy", "Tabletop"] },
   { id: PARTS_KIND, title: "Parts on their own", types: [] },
 ];

@@ -639,6 +639,18 @@
   "xbox-series-s": [{"revision":1,"version":"0.16.0","hash":"980bd1249fbc4886"},{"revision":2,"version":"1.11.0","hash":"d0ac659df511f548"},{"revision":3,"version":"1.12.0","hash":"42556b64d448992f"}],
   "xbox-series-x": [{"revision":1,"version":"0.1.0","hash":"985afbe4d39006aa"},{"revision":2,"version":"1.11.0","hash":"aea2e21f599bf6d1"},{"revision":3,"version":"1.12.0","hash":"8575959c8eaa17a1"}],
   "xd-picture-card": [{"revision":1,"version":"next","hash":"9dcc3a9e12a32d1d"}],
+  "yubikey-4": [{"revision":1,"version":"next","hash":"12b91a73b37b0c1c"}],
+  "yubikey-4-nano": [{"revision":1,"version":"next","hash":"039d350bd0aed13e"}],
+  "yubikey-5-nano": [{"revision":1,"version":"next","hash":"039d350bd0aed13e"}],
+  "yubikey-5-nfc": [{"revision":1,"version":"next","hash":"38db44b61afa1306"}],
+  "yubikey-5c": [{"revision":1,"version":"next","hash":"1dfd489a9a3fa052"}],
+  "yubikey-5c-nano": [{"revision":1,"version":"next","hash":"d2386bbeec51d659"}],
+  "yubikey-5c-nfc": [{"revision":1,"version":"next","hash":"98fa797b230211b1"}],
+  "yubikey-5ci": [{"revision":1,"version":"next","hash":"8841e50c77210aac"}],
+  "yubikey-bio": [{"revision":1,"version":"next","hash":"49f7c6cb395b360f"}],
+  "yubikey-c-bio": [{"revision":1,"version":"next","hash":"21045c8405479b58"}],
+  "yubikey-nano": [{"revision":1,"version":"next","hash":"095157db87e9436a"}],
+  "yubikey-neo": [{"revision":1,"version":"next","hash":"8b7ccb9d22556f18"}],
   "zip-disk": [{"revision":1,"version":"1.12.0","hash":"b5d982cfc7ffd393"}],
   "zx-spectrum-16k-48k": [{"revision":1,"version":"0.1.0","hash":"723e44756aa97804"},{"revision":2,"version":"1.12.0","hash":"0fa425f7fbe1e1d1"}]
 }

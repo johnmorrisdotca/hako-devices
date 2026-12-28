@@ -96,6 +96,8 @@ export const TAGS = [
     search: { en: ["storage drives", "SSD", "solid-state drive"], ja: ["SSD", "記憶装置"], fr: ["unités de stockage", "disque SSD"] } },
   { id: "battery", en: "Battery", ja: "電池", fr: "Pile", reading: "でんち", parent: "peripheral",
     search: { en: ["batteries", "button cell"], ja: ["乾電池", "ボタン電池"], fr: ["piles", "pile bouton"] } },
+  { id: "security-key", en: "Security key", ja: "セキュリティキー", fr: "Clé de sécurité", reading: "せきゅりてぃきー", parent: "peripheral",
+    search: { en: ["security keys", "hardware key", "two-factor key"], ja: ["認証キー", "二要素認証"], fr: ["clés de sécurité", "clé d’authentification"] } },
   { id: "usb-adapter", en: "USB adapter", ja: "USBアダプター", fr: "Adaptateur USB", reading: "ゆーえすびーあだぷたー", parent: "peripheral",
     search: { en: ["USB adapters", "dongle", "USB hub"], ja: ["USB変換アダプター", "ドングル", "USBハブ"], fr: ["adaptateurs USB"] } },
   { id: "peripheral", en: "Peripheral", ja: "周辺機器", fr: "Périphérique", reading: "しゅうへんきき",
