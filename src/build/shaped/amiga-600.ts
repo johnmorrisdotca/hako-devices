@@ -79,7 +79,7 @@ export const AMIGA_600: DeskSpec = {
           keys(MAIN, 4, 11.5, [1.25, ...ones(4)], { ...dark, names: ["amiga-right", "alt-right", "arrow-left", "arrow-down", "arrow-right"] }),
         ],
       },
-      cap: cap("key-ivory"),
+      cap: cap("key-ivory", "amiga"),
       frame: keyFrame(),
     },
     // the line where the block's two halves meet, on its ends and behind

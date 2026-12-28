@@ -31,6 +31,7 @@ interface Written {
   travel: number;
   mat: string;
   tris: number;
+  ink?: [string, number];
 }
 
 for (const [key, count] of Object.entries(KEYBOARDS))
@@ -42,10 +43,12 @@ for (const [key, count] of Object.entries(KEYBOARDS))
       if (!written) continue;
       keys.push(...written);
       // a view finds a key by counting the triangles of its material in the order they are written
-      for (const [mat, shapes] of node.parts) assert.equal(written.filter((each) => each.mat === mat).reduce((sum, each) => sum + each.tris, 0), shapes.reduce((sum, shape) => sum + (shape.index ?? shape.getAttribute("position")).count / 3, 0), mat);
+      for (const [mat, shapes] of node.parts) assert.equal(written.reduce((sum, each) => sum + (each.mat === mat ? each.tris : 0) + (each.ink?.[0] === mat ? each.ink[1] : 0), 0), shapes.reduce((sum, shape) => sum + (shape.index ?? shape.getAttribute("position")).count / 3, 0), mat);
     }
     assert.equal(new Set(keys.flatMap((each) => each.names)).size, count);
     assert.ok(keys.every((each) => each.travel > 0));
+    // every letter and digit it has is written on its key, or on its own part of the same name
+    for (const name of new Set(keys.flatMap((each) => each.names).filter((each) => /^[a-z0-9]$/.test(each)))) assert.ok(keys.some((each) => each.names.includes(name) && each.ink) || keys.filter((each) => each.names.includes(name)).length > 1, name);
     assert.ok(pressingOf(key)?.typed);
     assert.ok(live.glb().bytes.length <= 300 * 1024, `${live.glb().bytes.length}`);
     // at rest the drawing is the same, and a key that is held changes it

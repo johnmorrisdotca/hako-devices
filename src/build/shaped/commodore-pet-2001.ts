@@ -3,7 +3,7 @@
 // Commodore PET 2001 (1) by Alexander Svensson, CC BY 2.0, straight from the front; Commodore PET 2001 by Jean-Christophe Benoist, CC BY 3.0, and Commodore PET 2001 Bonami 01 by Prolete, CC0, from
 // above; Commodore Pet Computer by Don DeBold, CC BY 2.0, for the keys and their colours). Its back was only looked at and measured, on a photograph whose licence is not stated (Dave Dunfield's
 // page of his own machines), and the tape deck's parts on a share-alike one (Commodore pet 2001 internal cassette recorder by Parrot of Doom). No photograph of its underside was found: the four
-// feet are an estimate. No name on the band, no badge, no words on a plate and no mark on any key: every key, the tape deck's five too, goes down in the live view. Its mains lead, which does not come off, is drawn as the grommet it leaves by.
+// feet are an estimate. No name on the band, no badge, no words on a plate: every key, the tape deck's five too, goes down in the live view. Its mains lead, which does not come off, is drawn as the grommet it leaves by.
 import * as THREE from "three";
 import { block, type DeskSpec, onFace, type Piece, type Ring } from "../desk.ts";
 import { filleted } from "../forms.ts";
@@ -63,7 +63,7 @@ const keys = (left: number, index: number, from: number, names: string, widths: 
 };
 const ones = (count: number) => Array<number>(count).fill(1);
 const field = (left: number, across: number): Piece => onDeck(0).mark("slot", left + (across * PITCH) / 2, DOWN + 2.5 * PITCH, across * PITCH + 7, 5 * PITCH + 7, { r: 1, mat: "plastic-black" });
-const cap: CapShape = { height: 5, inset: [1.6, 1.6, 1.6], round: 1, dish: 0, material: "key-chalk", travel: 3 };
+const cap: CapShape = { height: 5, inset: [1.6, 1.6, 1.6], round: 1, dish: 0, material: "key-chalk", travel: 3, legends: "pet" };
 
 /** The tape deck, let into the left of the deck: its middle, and where it begins and ends down the deck. */
 const TAPE = { x: -128, w: 137, from: 35, to: 177 };
@@ -114,7 +114,7 @@ export const COMMODORE_PET_2001: DeskSpec = {
     {
       is: "keys",
       layout: { u: 1, rows: [{ y: -(TAPE.to - 28), h: 32, gap: 2, keys: [20, 20, 20, 20, 20], x: TAPE.x, names: ["tape-record", "tape-rewind", "tape-forward", "tape-play", "tape-stop"] }] },
-      cap: { height: 15, travel: 7, inset: [0.6, 0.6, 1.5], round: 1, dish: 0, material: "key-chalk" },
+      cap: { height: 15, travel: 7, inset: [0.6, 0.6, 1.5], round: 1, dish: 0, material: "key-chalk", legends: "pet" },
       frame: deck.clone().multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)),
     },
     field(MAIN, 11),

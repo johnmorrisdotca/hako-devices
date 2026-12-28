@@ -111,7 +111,7 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     m.add(s.shell, rbox(board.w + 5.8, 0.24, board.d + 5.8, 4.5, 2), [0, top + 0.04, board.z]);
   }
   for (const key of keys) if (key.strip) m.add("black-glass", rbox(key.w, 0.4, key.d, 1.5, 1), [key.x, top + 0.2, key.z]);
-  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: "hole" }) }, state);
+  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: "hole" }), legends: s.keys.layout === "pc" ? "pc" : "mac" }, state);
   if (s.speakers) {
     const gap = w / 2 - (board.w + 6) / 2;
     if (gap > 12)

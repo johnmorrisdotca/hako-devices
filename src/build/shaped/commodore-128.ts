@@ -105,7 +105,7 @@ export const COMMODORE_128: DeskSpec = {
           row(pad, 2, 3, -3, [1], { y: -(ROWS + 3 * PITCH), h: 2 * PITCH - 1.2, names: ["numpad-enter"] }),
         ],
       },
-      cap: cap("key-stone"),
+      cap: cap("key-stone", "commodore-128"),
       frame: deck.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.3, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)),
     },
     // the right side: a long shallow recess with two joystick sockets, the reset button, the power switch and the square power socket

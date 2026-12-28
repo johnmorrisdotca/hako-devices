@@ -85,7 +85,7 @@ export const case1200 = (mouth?: Material): Piece[] => [
         tall(PAD, 3, 3, 1, "numpad-enter"),
       ],
     },
-    cap: cap("key-ivory"),
+    cap: cap("key-ivory", "amiga"),
     frame: keyFrame(),
   },
   // the line where the block's two halves meet, on its ends and behind

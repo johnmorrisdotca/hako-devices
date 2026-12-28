@@ -137,7 +137,7 @@ const CURLS: Curls = { across: 13, pitch: 11, ends: 45 };
 export function amigaKeyboard(lay?: Lay): Gadget {
   const run = WIRES["amiga-1000-keyboard"];
   const [KW, KD, SLOPE] = [400, 159, 3.33];
-  const LAYOUT: CapLayout = { unit: U, gap: 1.3, across: 20, mat: "key-chalk", shape: { high: 8, side: 2.7, front: 3.3, back: 1.6, dish: 0.8, lean: 0.6, round: 1.2 }, travel: 4, rows: KEY_ROWS };
+  const LAYOUT: CapLayout = { unit: U, gap: 1.3, across: 20, mat: "key-chalk", shape: { high: 8, side: 2.7, front: 3.3, back: 1.6, dish: 0.8, lean: 0.6, round: 1.2 }, travel: 4, legends: "amiga", rows: KEY_ROWS };
   const side: readonly Point[] = [[77, 0], [79.5, 2.5], [79.5, 11.5], [77.5, 13.5], [-77.5, 22.5], [-79.5, 20.5], [-79.5, 2.5], [-77, 0]];
   const cut = side.map(([z, y]): Point => [z - Math.sign(z) * 6, y]);
   const body = skin([across(cut, -KW / 2), across(side, -KW / 2 + 6), across(side, KW / 2 - 6), across(cut, KW / 2)], 30);

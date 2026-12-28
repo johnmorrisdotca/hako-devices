@@ -1,5 +1,5 @@
 // What the Commodore 64 and its later cases share: the keyboard, the same in all of them, and the sockets of the right side and of the back. Measured on the public-domain photographs
-// named in commodore-64.ts. The keys are at the standard pitch of 19.05 mm. No mark on any key.
+// named in commodore-64.ts. The keys are at the standard pitch of 19.05 mm. The key with the maker's mark is blank.
 import * as THREE from "three";
 import { onFace, type Piece } from "../desk.ts";
 import type { CapShape, KeyLayout, KeyRow } from "../keys.ts";
@@ -44,7 +44,7 @@ export const keyboard = (at: KeyPlace, functions: Material): KeyLayout => ({
   ],
 });
 // how far a key goes down is an estimate: 4 mm is what the Amiga 1000's keyboard drawing states, and these switches are of the same kind
-export const cap = (keys: Material): CapShape => ({ height: 11, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: keys, travel: 4 });
+export const cap = (keys: Material, legends: CapShape["legends"] = "commodore"): CapShape => ({ height: 11, inset: [2.9, 3.4, 2.2], round: 1.6, dish: 0.7, material: keys, travel: 4, legends });
 
 /** The outline of a nine-pin socket, wider at its top, `by` mm in from its shell. */
 const dee = (by: number): [number, number][] => [[-8.6, -5.1], [8.6, -5.1], [7.4, 3.4], [5.8, 5.1], [-5.8, 5.1], [-7.4, 3.4]].map(([x, z]) => [x * (1 - by / 8.6), z * (1 - by / 5.1)]);

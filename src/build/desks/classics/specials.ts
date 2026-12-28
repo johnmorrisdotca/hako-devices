@@ -33,7 +33,7 @@ export const MAC_PORTABLE: DeskSpec = (() => {
   const top = onFace("top", 60.4, lean(-PORTABLE_FALL, 60, 70));
   const side = onFace("right", W / 2);
   const flat = (z: number) => onSlope(z).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
-  const cap = { height: 8, inset: [1.8, 1.8, 2.4] as const, round: 1.6, dish: 0.5, travel: 3.5, material: "plastic-platinum" as const };
+  const cap = { height: 8, inset: [1.8, 1.8, 2.4] as const, round: 1.6, dish: 0.5, travel: 3.5, material: "plastic-platinum" as const, legends: "compact" as const };
   return {
     packed: true,
     pieces: [

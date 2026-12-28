@@ -1,8 +1,9 @@
-// One key builder. A layout is data: rows of unit widths, a gap, and an optional smile, in the spirit of a keyboard-layout file. No letters.
+// One key builder. A layout is data: rows of unit widths, a gap, and an optional smile, in the spirit of a keyboard-layout file.
 // A keyboard's caps stand tall, taper to their tops and lean row by row (placeCaps).
 import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Box, Material } from "./kit.ts";
+import { inked, inkOn, type LegendSet, legendGeometry } from "./legends.ts";
 
 export type CapProfile = "flat" | "domed" | "dished" | "sculpted";
 export type CapStuff = "rubber" | "plastic" | "metal";
@@ -45,6 +46,8 @@ export interface CapShape {
   material: Material;
   /** How far a key goes down, in millimetres. */
   travel?: number;
+  /** Whose words are written on the keys, by their names. */
+  legends?: LegendSet;
 }
 
 export interface KeyLayout {
@@ -203,9 +206,26 @@ export function tallCap(key: PlacedKey, shape: CapShape): THREE.BufferGeometry {
   return made;
 }
 
+/** What is written on a tall cap, following its lean and its dish. */
+function capLegend(key: PlacedKey, shape: CapShape): THREE.BufferGeometry | null {
+  if (!shape.legends || !key.name) return null;
+  const top = capTop(key, shape);
+  const [w, d, middle] = [top[1][0] - top[0][0], top[2][1] - top[0][1], (top[0][1] + top[2][1]) / 2];
+  const slope = Math.tan(((key.lean ?? 0) * Math.PI) / 180);
+  const dish = key.w > key.h * 2.6 ? 0 : (shape.dish ?? 0);
+  const high = shape.height + (key.rise ?? 0) + 0.07;
+  const on = (x: number, y: number) => high + slope * y - dish * (1 - Math.min(1, Math.max(Math.abs(x) / (w / 2), Math.abs(y) / (d / 2))));
+  return legendGeometry(key.name, w, d, shape.legends, { pad: 0.5, top: on })?.translate(0, middle, 0) ?? null;
+}
+
 /** Puts a keyboard's tall caps on the plane the caller's frame gives: x across, y towards the back row, the caps rising along +Z. */
 export function placeCaps(target: Box, layout: KeyLayout, shape: CapShape): void {
-  for (const key of keyPlacements(layout)) target.add(key.material ?? shape.material, tallCap(key, shape), [key.x, key.y, 0]);
+  for (const key of keyPlacements(layout)) {
+    const mat = key.material ?? shape.material;
+    target.add(mat, tallCap(key, shape), [key.x, key.y, 0]);
+    const legend = capLegend(key, shape);
+    if (legend) target.add(inkOn(mat), legend, [key.x, key.y, 0]);
+  }
 }
 
 /** A keyboard of a machine that is built to move: each key with a name is written into the node `press`, with how it goes down beside it (as build/solid.ts writes them), and one that is pressed is down by its travel. */
@@ -221,10 +241,13 @@ export function pressCaps(m: Box, piece: { layout: KeyLayout; cap: CapShape; fra
       m.add(mat, shape, [0, 0, 0], [0, 0, 0], { frame: at });
       continue;
     }
+    const legend = capLegend(key, cap);
     keys.node ??= m.node("press", [0, 0, 0], { extras: { press: keys.written } });
     const down = pressed.includes(key.name);
-    keys.written.push({ names: [key.name], travel, mat, tris: shape.getAttribute("position").count / 3, dir, ...(down ? { down: [key.name] } : {}) });
-    m.add(mat, shape, [0, 0, 0], [0, 0, 0], { node: keys.node, frame: down ? at.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -travel)) : at });
+    const to = down ? at.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -travel)) : at;
+    keys.written.push({ names: [key.name], travel, mat, tris: shape.getAttribute("position").count / 3, ...inked(mat, legend), dir, ...(down ? { down: [key.name] } : {}) });
+    m.add(mat, shape, [0, 0, 0], [0, 0, 0], { node: keys.node, frame: to });
+    if (legend) m.add(inkOn(mat), legend, [0, 0, 0], [0, 0, 0], { node: keys.node, frame: to });
     m.rests(shape, at);
   }
 }

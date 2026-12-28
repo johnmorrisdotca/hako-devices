@@ -44,6 +44,8 @@ interface Written {
   travel: number;
   mat: string;
   tris: number;
+  /** What is written on it and goes down with it: its ink and its triangles. */
+  ink?: [string, number];
   dir: [number, number, number];
   pivot?: { at: [number, number, number]; axis: [number, number, number]; angle: number };
   lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true; click?: number; tilt?: number };
@@ -59,7 +61,7 @@ function keysOf(node: Object3D): Key[] {
   const mm = node.scale.x * 1000;
   const used = new Map<string, number>();
   const keys: Key[] = [];
-  for (const part of node.userData.press as Written[]) {
+  for (const part of (node.userData.press as Written[]).flatMap((each) => (each.ink ? [each, { ...each, mat: each.ink[0], tris: each.ink[1] }] : [each]))) {
     const mesh = meshes.get(part.mat);
     const from = used.get(part.mat) ?? 0;
     used.set(part.mat, from + part.tris);

@@ -45,7 +45,7 @@ function keyboardComputer(m: Box, { band, layout, lights }: { band: Material; la
   const board = piKeys(layout);
   // the gap the keys stand in shows as a soft grey well
   m.add("plastic-light-grey", rbox(board.w + 3, 0.3, board.d + 3, 3, 1), [0, 0.03, board.z], [0, 0, 0], { frame });
-  placeKeys(m, board.keys, frame.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.25, 0)), { ...PI_CAPS, cap: "pi-cap", around: "grey-shade" }, state);
+  placeKeys(m, board.keys, frame.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.25, 0)), { ...PI_CAPS, cap: "pi-cap", around: "grey-shade", legends: "pi" }, state);
   // the lights, in the gap the top row leaves behind it
   for (const [x, material] of lights) m.add(material, disc(0.8, 12), [x, 0.3, board.z - board.d / 2 - 2], [-90, 0, 0], { frame });
   return m;

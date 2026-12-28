@@ -4,6 +4,7 @@ import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
 import { type Box, type Material, plane } from "./kit.ts";
 import type { LaptopKey } from "./laptop-keys.ts";
+import { inked, inkOn, type LegendSet, legendGeometry } from "./legends.ts";
 
 /** A cap `w` by `d` and `h` high, standing on y = 0: a rounded plan, its sides leaning in to a flat top. */
 function keyCap(w: number, d: number, h: number, r: number): THREE.BufferGeometry {
@@ -46,10 +47,12 @@ export interface CapRow {
   cap: Material;
   /** The gap a cap stands in, seen round it. */
   around?: Material;
+  /** Whose words are written on the caps. */
+  legends?: LegendSet;
 }
 
 /** Puts a cap on every key of a keyboard, on the plane y = 0 of `deck`. With a state that is live or has keys pressed, each is written into the node `press`. */
-export function placeKeys(m: Box, keys: readonly LaptopKey[], deck: THREE.Matrix4, { rise, travel, cap, around }: CapRow, state?: DeviceState) {
+export function placeKeys(m: Box, keys: readonly LaptopKey[], deck: THREE.Matrix4, { rise, travel, cap, around, legends }: CapRow, state?: DeviceState) {
   const moving = state?.live || state?.pressed;
   const written: object[] = [];
   let node: string | undefined;
@@ -59,14 +62,18 @@ export function placeKeys(m: Box, keys: readonly LaptopKey[], deck: THREE.Matrix
     if (around) m.add(around, plane(key.w + 1.1, key.d + 1.1), [key.x, 0, key.z], [-90, 0, 0], { frame: deck });
     const shape = keyCap(key.w, key.d, rise, 1.8);
     const up = deck.clone().multiply(new THREE.Matrix4().makeTranslation(key.x, 0, key.z));
+    const legend = legends && legendGeometry(key.name, key.w, key.d, legends)?.rotateX(-Math.PI / 2).translate(0, rise + 0.03, 0);
     if (!moving) {
       m.add(cap, shape, [0, 0, 0], [0, 0, 0], { frame: up });
+      if (legend) m.add(inkOn(cap), legend, [0, 0, 0], [0, 0, 0], { frame: up });
       continue;
     }
     node ??= m.node("press", [0, 0, 0], { extras: { press: written } });
     const down = state.pressed?.includes(key.name);
-    written.push({ names: [key.name], travel, mat: cap, tris: shape.getAttribute("position").count / 3, dir, ...(down ? { down: [key.name] } : {}) });
-    m.add(cap, shape, [0, 0, 0], [0, 0, 0], { node, frame: down ? deck.clone().multiply(new THREE.Matrix4().makeTranslation(key.x, -travel, key.z)) : up });
+    const frame = down ? deck.clone().multiply(new THREE.Matrix4().makeTranslation(key.x, -travel, key.z)) : up;
+    written.push({ names: [key.name], travel, mat: cap, tris: shape.getAttribute("position").count / 3, ...inked(cap, legend), dir, ...(down ? { down: [key.name] } : {}) });
+    m.add(cap, shape, [0, 0, 0], [0, 0, 0], { node, frame });
+    if (legend) m.add(inkOn(cap), legend, [0, 0, 0], [0, 0, 0], { node, frame });
     m.rests(shape, up);
   }
 }

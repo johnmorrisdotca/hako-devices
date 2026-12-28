@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { DeviceState } from "../../moving.ts";
 import type { Box, Material } from "../kit.ts";
+import { inkOn, type LegendSet, legendGeometry } from "../legends.ts";
 
 /** Points round a key on the face: x across from the middle, y up from the desk. */
 export type Outline = readonly (readonly [number, number])[];
@@ -18,6 +19,8 @@ export interface PadKey {
   out?: number;
   /** A sign lying on it, which goes down with it. */
   sign?: { outline: Outline; mat: Material };
+  /** Whose words are written on it, by its name. */
+  legends?: LegendSet;
 }
 
 export const padTop = ({ out = 0, rise = 1.3, dome = 0.35 }: PadKey): number => out + rise + dome;
@@ -80,6 +83,11 @@ export function placePad(m: Box, pad: readonly PadKey[], face: number, state?: D
     const travel = padTravel(key);
     const parts = [{ mat, shape: padCap(outline, middleOf(outline), rise, dome, 0.4), at: [...middleOf(outline), face + out] as const }];
     if (sign) parts.push({ mat: sign.mat, shape: padCap(sign.outline, middleOf(sign.outline), 0.15, 0, 0.1), at: [...middleOf(sign.outline), face + padTop(key) - 0.08] as const });
+    const [xs, ys] = [outline.map(([x]) => x), outline.map(([, y]) => y)];
+    const [wide, tall] = [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+    // the writing of a small key is small: a telephone's key is 10 mm wide, a keyboard's for two thumbs 7 mm tall
+    const legend = key.legends && !sign && legendGeometry(name, wide, tall, key.legends, { pad: 0.7, scale: Math.min(1, key.legends === "phone" ? wide / 10 : tall / 7) });
+    if (legend) parts.push({ mat: inkOn(mat), shape: legend, at: [...middleOf(outline), face + padTop(key) + 0.03] as const });
     for (const part of parts) {
       const at = new THREE.Matrix4().makeTranslation(...part.at);
       if (!moving) {

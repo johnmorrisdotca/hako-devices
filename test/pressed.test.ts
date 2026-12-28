@@ -14,6 +14,7 @@ interface Key {
   travel: number;
   mat: string;
   tris: number;
+  ink?: [string, number];
   dir: number[];
   pivot?: { at: number[]; axis: number[]; angle: number };
   lean?: { at: number[]; arms: number[][]; reach: number; bends?: true };
@@ -85,8 +86,9 @@ test("a keyboard built to move has every key by its own name in one node, and is
   for (const name of ["a", "z", "1", "0", "shift", "shift-right", "space", "return", "enter", "option", "command", "caps-lock", "backquote", "backslash"]) assert.ok(keys.some((key) => key.names[0] === name), name);
   for (const key of keys) assert.equal(key.travel, 3.5);
   // the keys' triangles are the whole of the node's mesh, in the order they are written: that is how a view finds a key
-  assert.equal(json.meshes[json.nodes.find((each: { name: string }) => each.name === "press").mesh].primitives.length, 1);
-  for (const [mat, count] of counts) assert.equal(keys.filter((key) => key.mat === mat).reduce((sum, key) => sum + key.tris, 0), count, mat);
+  // the caps and what is written on them
+  assert.equal(json.meshes[json.nodes.find((each: { name: string }) => each.name === "press").mesh].primitives.length, 2);
+  for (const [mat, count] of counts) assert.equal(keys.reduce((sum, key) => sum + (key.mat === mat ? key.tris : 0) + (key.ink?.[0] === mat ? key.ink[1] : 0), 0), count, mat);
   assert.equal(live.svg(), plain.svg());
   assert.deepEqual(live.size, plain.size);
   assert.ok(live.glb().bytes.length < plain.glb().bytes.length + 8 * 1024, `${live.glb().bytes.length}`);
@@ -134,7 +136,7 @@ test("a controller's buttons go down by name, and its direction pad leans toward
   const [up, down] = [fileOf(buildDevice(PAD, { live: true }).glb().bytes), fileOf(buildDevice(PAD, { pressed: ["a", "up"] }).glb().bytes)];
   const names = new Set(up.keys.flatMap((key) => key.names));
   for (const name of ["a", "b", "x", "y", "l", "r", "start", "select", "up", "down", "left", "right"]) assert.ok(names.has(name), name);
-  for (const [mat, count] of up.counts) assert.equal(up.keys.filter((key) => key.mat === mat).reduce((sum, key) => sum + key.tris, 0), count, mat);
+  for (const [mat, count] of up.counts) assert.equal(up.keys.reduce((sum, key) => sum + (key.mat === mat ? key.tris : 0) + (key.ink?.[0] === mat ? key.ink[1] : 0), 0), count, mat);
   const pads = up.keys.flatMap((key, i) => (key.lean ? [i] : []));
   assert.ok(pads.length > 1);
   for (const i of pads) {

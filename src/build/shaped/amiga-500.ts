@@ -105,7 +105,7 @@ export const AMIGA_500: DeskSpec = {
         ],
       },
       // the keys stand in their wells, so less of them is over the deck than on the Amiga 1200
-      cap: { ...cap("key-ivory"), height: 7.5 },
+      cap: { ...cap("key-ivory", "amiga"), height: 7.5 },
       frame: lower.clone().multiply(keyFrame()),
     },
     // the right side: the plate of the disk drive, its mouth, the hollow for a thumb and the key that lets the disk go
