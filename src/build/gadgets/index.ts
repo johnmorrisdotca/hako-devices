@@ -95,6 +95,7 @@ import { TAPES } from "./tapes.ts";
 import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 import { vectrex, vectrexController } from "./vectrex.ts";
+import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
 import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
@@ -111,6 +112,7 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
 export const GADGETS: Readonly<Record<string, Making>> = {
   ...NAS_GADGETS,
   ...SQUARE_BOX_GADGETS,
+  ...CAST_PUCK_GADGETS,
   ...GOPROS,
   ...GOPROS_5,
   ...GOPROS_4,

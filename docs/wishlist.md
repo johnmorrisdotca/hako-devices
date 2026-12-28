@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2821 machines. 932 distinct shapes still to build. 1661 entries are already built: the 794 devices in this package, plus the real models those meshes cover. 1780 entries have a sourced size; the other 1041 are `null` on purpose.**
+**2821 machines. 928 distinct shapes still to build. 1665 entries are already built: the 798 devices in this package, plus the real models those meshes cover. 1782 entries have a sourced size; the other 1039 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -170,10 +170,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Zero | 4 | 0 | 2 |
 |  | Pico | 4 | 3 | 1 |
 |  | Keyboard computer | 1 | 1 | 0 |
-| **8** | **TV sticks and boxes** | **78** | **77** | **1** |
+| **8** | **TV sticks and boxes** | **78** | **73** | **3** |
 |  | Roku players | 54 | 54 | 0 |
 |  | Fire TV | 12 | 12 | 0 |
-|  | Chromecast | 7 | 6 | 1 |
+|  | Chromecast | 7 | 2 | 3 |
 |  | Shield TV | 5 | 5 | 0 |
 | **9** | **Android phones and tablets** | **190** | **144** | **129** |
 |  | Pixel | 39 | 25 | 21 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2821** | **932** | **1780** |
+|  | **Total** | **2821** | **928** | **1782** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1548,15 +1548,15 @@ Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022), Raspberry Pi Pico 
 
 Raspberry Pi Zero (2015) *built*, Raspberry Pi Zero v1.3 (2016) *built*, Raspberry Pi Zero WH (2018) *built*, Raspberry Pi Zero 2 WH *built*.
 
-### Phase 8: TV sticks and boxes (78 machines, 77 shapes to build)
+### Phase 8: TV sticks and boxes (78 machines, 73 shapes to build)
 
 **Amazon Fire TV** (12 machines, 12 shapes)
 
 Fire TV (1st generation) (2014), Fire TV Stick (1st generation) (2014), Fire TV (2nd generation) (2015), Fire TV Stick (2nd generation) (2016), Fire TV (3rd generation) (2017), Fire TV Cube (1st generation) (2018), Fire TV Stick 4K (2018), Fire TV Cube (2nd generation) (2019), Fire TV Stick (3rd generation) (2020), Fire TV Stick Lite (2020), Fire TV Stick 4K Max (2021), Fire TV Cube (3rd generation) (2022).
 
-**Google Chromecast** (7 machines, 6 shapes)
+**Google Chromecast** (7 machines, 2 shapes)
 
-Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015), Chromecast Audio (2015), Chromecast Ultra (2016), Chromecast (3rd generation) (2018), Chromecast with Google TV (4K) (4th generation) (2020), Chromecast with Google TV (HD) (4th generation) (2022).
+Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *built*, Chromecast Audio (2015) *built*, Chromecast Ultra (2016) *built*, Chromecast (3rd generation) (2018) *built*, Chromecast with Google TV (4K) (4th generation) (2020), Chromecast with Google TV (HD) (4th generation) (2022).
 
 **Nvidia Shield TV** (5 machines, 5 shapes)
 

@@ -282,6 +282,10 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["airport-time-capsule-802-11n-2nd-generation", "AirPort Time Capsule 802.11n (2nd Generation)", "classics", [197, 197, 36], {"power": 1, "usb-a": 1, "ethernet": 4}],
   ["airport-time-capsule-802-11n-3rd-generation", "AirPort Time Capsule 802.11n (3rd Generation)", "classics", [197, 197, 36], {"power": 1, "usb-a": 1, "ethernet": 4}],
   ["airport-time-capsule-802-11n-4th-generation", "AirPort Time Capsule 802.11n (4th Generation)", "classics", [197, 197, 36], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["google-chromecast-2nd-generation", "Chromecast (2nd generation)", "classics", null, {"hdmi": 1, "usb-micro": 1}],
+  ["google-chromecast-3rd-generation", "Chromecast (3rd generation)", "classics", [51.9, 51.9, 13.8], {"hdmi": 1, "usb-micro": 1}],
+  ["google-chromecast-ultra", "Chromecast Ultra", "classics", [58.2, 58.2, 13.7], {"hdmi": 1, "usb-micro": 1}],
+  ["google-chromecast-audio", "Chromecast Audio", "classics", null, {"audio": 1, "usb-micro": 1}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

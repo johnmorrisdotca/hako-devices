@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the second and third generation Chromecast, the Chromecast Ultra and the Chromecast Audio. / Chromecast の第2・第3世代、Chromecast Ultra、Chromecast Audio を描きました。
 - Drew 14 small boxes: the second and third Apple TV, three AirPort Express, five AirPort Extreme and four Time Capsules, each with the sockets at its back. / Apple TV（第2・第3世代）、AirPort Express 3機種、AirPort Extreme 5機種、Time Capsule 4機種の計14機種を描きました。背面の端子も描いています。
 - Drew 24 Synology DiskStation boxes, from the one-bay DS118 to the twelve-bay DS2419+: the trays slide out, the keys press, and the fans and sockets are at the back. / Synology の DiskStation を、1ベイの DS118 から12ベイの DS2419+ まで24機種描きました。ドライブトレイを引き出せて、ボタンが押せます。背面にはファンと端子があります。
 - The Master System II is here: a cartridge goes in, and the pause key and the power switch press. / Master System II を追加しました。カートリッジが挿せて、ボタンと電源スイッチが押せます。
