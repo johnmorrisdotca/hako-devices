@@ -1,6 +1,7 @@
 // One row for every laptop drawing: its published size, the corners, the lid, the keyboard, the trackpad, the sockets down each side and the picture.
 // A further model is a further row. What each row was traced from is in data/drawn-from.json.
 import type { LaptopSpec, Port } from "./laptop.ts";
+import { PC_LAPTOPS } from "./pc-laptop-models.ts";
 
 /** The keyboards Apple has shipped: one key pitch and the space between two caps. */
 const MAGIC = { u: 19, gap: 2.6 } as const;
@@ -52,15 +53,18 @@ const SURFACE_13: Row = { size: [308, 223, 14.5], taper: 3, radius: 10, shell: "
 const SURFACE_15: Row = { ...SURFACE_13, size: [339.5, 244, 14.7], radius: 11, keys: { ...SURFACE_KEYS, top: 22 }, pad: { w: 115, d: 80 }, screen: [317, 211] };
 const SURFACE_138: Row = { ...SURFACE_13, size: [301, 220, 17.5], radius: 12, keys: { ...SURFACE_KEYS, layout: "surface-copilot", cap: "plastic-light-grey" }, left: [["usba", 34], ["usbc", 52], ["usbc", 66]], right: [["jack", 30], ["connect", 52]], screen: [292, 195] };
 const SURFACE_715: Row = { ...SURFACE_138, size: [329, 239, 18.3], keys: { ...SURFACE_138.keys, top: 22 }, pad: { w: 115, d: 80 }, right: [["jack", 30], ["connect", 52], ["sd", 86]], screen: [317, 211] };
+// The Laptop 6 has the Copilot key, is a little thicker, and the 15-inch one has its jack on the right with the magnetic connector behind it.
+const SURFACE_6_13: Row = { ...SURFACE_13, size: [308, 223, 16.7], keys: { ...SURFACE_KEYS, layout: "surface-copilot" } };
+const SURFACE_6_15: Row = { ...SURFACE_15, size: [340, 244, 16.9], keys: { ...SURFACE_15.keys, layout: "surface-copilot" }, left: [["usba", 34], ["usbc", 52], ["usbc", 66]], right: [["connect", 42], ["jack", 70]] };
 const SURFACE_GO: Row = { size: [278.2, 205.7, 15.7], taper: 2.5, radius: 9, shell: "alu", lid: 4.6, keys: { ...SURFACE_KEYS, u: 17.3, top: 16, cap: "plastic-mid-grey" }, pad: { w: 105, d: 70 }, left: [["usba", 32], ["usbc", 50], ["jack", 64]], right: [["connect", 40]], screen: [262, 175] };
 
 export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   // the first Surface Laptop has its palm rest in fabric
   "surface-laptop": { ...SURFACE_13, deck: "plastic-mid-grey", left: [["usba", 34], ["minidp", 52], ["jack", 68]] },
   "surface-laptop-3-13-5-inch": SURFACE_13,
-  "surface-laptop-6-13-5-inch": { ...SURFACE_13, left: [["usbc", 34], ["usbc", 48], ["usba", 66], ["jack", 82]] },
+  "surface-laptop-6-13-5-inch": SURFACE_6_13,
   "surface-laptop-3-15-inch": SURFACE_15,
-  "surface-laptop-6-15-inch": { ...SURFACE_15, left: [["usbc", 34], ["usbc", 48], ["usba", 66], ["jack", 82]] },
+  "surface-laptop-6-15-inch": SURFACE_6_15,
   "surface-laptop-7th-edition-13-8-inch": SURFACE_138,
   "surface-laptop-7th-edition-15-inch": SURFACE_715,
   "surface-laptop-go": SURFACE_GO,
@@ -111,4 +115,5 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   "macbook-air-retina-13-inch-2018": AIR_13_2018,
   "macbook-air-m1-2020": { ...AIR_13_2018, size: [304.1, 212.4, 16.1], keys: { ...SCISSOR, layout: "magic", top: 12 } },
   "macbook-air-15-inch-m2-2023": { ...AIR_13_M2, size: [340.4, 237.6, 11.5], keys: { ...MAGIC, layout: "notch", top: 16, well: "recess" }, pad: { w: 153, d: 93, gap: 9 }, speakers: true, screen: [330, 214] },
+  ...PC_LAPTOPS,
 };

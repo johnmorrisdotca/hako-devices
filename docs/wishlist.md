@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2777 machines. 1000 distinct shapes still to build. 1530 entries are already built: the 663 devices in this package, plus the real models those meshes cover. 1743 entries have a sourced size; the other 1034 are `null` on purpose.**
+**2824 machines. 907 distinct shapes still to build. 1683 entries are already built: the 816 devices in this package, plus the real models those meshes cover. 1814 entries have a sourced size; the other 1010 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,14 +10,14 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **228** | **166** | **106** |
-|  | Nokia | 57 | 47 | 43 |
-|  | Palm | 48 | 30 | 16 |
-|  | BlackBerry | 32 | 17 | 11 |
+| **1** | **Retro phones and PDAs** | **229** | **139** | **115** |
+|  | Nokia | 58 | 32 | 47 |
+|  | Palm | 48 | 29 | 16 |
+|  | BlackBerry | 32 | 13 | 14 |
 |  | Motorola | 15 | 10 | 6 |
 |  | Handspring | 13 | 6 | 3 |
-|  | Sony Ericsson | 13 | 12 | 13 |
-|  | Siemens | 11 | 11 | 4 |
+|  | Sony Ericsson | 13 | 9 | 13 |
+|  | Siemens | 11 | 7 | 6 |
 |  | Danger | 9 | 8 | 2 |
 |  | Apple | 8 | 3 | 4 |
 |  | Ericsson | 8 | 8 | 0 |
@@ -30,11 +30,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **446** | **167** | **244** |
+| **2** | **Game consoles** | **487** | **166** | **268** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
-|  | Sega | 31 | 17 | 15 |
+|  | Sega | 32 | 16 | 15 |
+|  | GoPro | 27 | 0 | 16 |
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
 |  | NEC | 14 | 9 | 2 |
@@ -42,7 +43,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
 |  | Retro Games | 8 | 2 | 4 |
+|  | Insta360 | 8 | 0 | 4 |
 |  | Magnavox | 5 | 4 | 1 |
+|  | DJI | 5 | 0 | 4 |
 |  | Commodore | 4 | 0 | 3 |
 |  | Apple | 4 | 0 | 2 |
 |  | Bandai | 3 | 3 | 2 |
@@ -93,14 +96,14 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **148** | **748** |
+| **4** | **Apple** | **906** | **146** | **748** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
 |  | iMac | 68 | 0 | 66 |
 |  | PowerBook | 61 | 15 | 60 |
 |  | iPhone | 55 | 0 | 55 |
-|  | iPad | 46 | 2 | 46 |
+|  | iPad | 46 | 0 | 46 |
 |  | Display | 38 | 37 | 28 |
 |  | iPod | 37 | 6 | 27 |
 |  | Apple Watch | 36 | 0 | 35 |
@@ -135,14 +138,15 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | AirTag | 2 | 0 | 2 |
 |  | Remote | 2 | 1 | 1 |
 |  | Scanner | 1 | 1 | 0 |
-| **5** | **Microsoft** | **73** | **34** | **46** |
-|  | Surface Laptop | 17 | 5 | 5 |
-|  | Surface Pro | 16 | 7 | 14 |
+| **5** | **Microsoft** | **78** | **30** | **53** |
+|  | Surface Laptop | 17 | 5 | 7 |
+|  | Surface Pro | 16 | 4 | 14 |
 |  | Zune | 9 | 4 | 9 |
 |  | Surface Book | 6 | 2 | 4 |
+|  | ThinkPad | 5 | 0 | 5 |
 |  | Surface Go | 4 | 1 | 4 |
 |  | Surface Hub | 4 | 4 | 1 |
-|  | Surface | 3 | 3 | 3 |
+|  | Surface | 3 | 2 | 3 |
 |  | Surface Laptop Go | 3 | 0 | 1 |
 |  | Surface Studio | 3 | 1 | 3 |
 |  | Surface Duo | 2 | 2 | 1 |
@@ -172,22 +176,22 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Fire TV | 12 | 12 | 0 |
 |  | Chromecast | 7 | 6 | 1 |
 |  | Shield TV | 5 | 5 | 0 |
-| **9** | **Android phones and tablets** | **190** | **165** | **126** |
-|  | Pixel | 39 | 25 | 21 |
-|  | Galaxy Tab S | 33 | 33 | 33 |
-|  | Galaxy S | 25 | 17 | 11 |
-|  | Galaxy Tab A | 21 | 21 | 19 |
-|  | Galaxy Tab | 19 | 19 | 17 |
-|  | Nexus | 12 | 12 | 1 |
+| **9** | **Android phones and tablets** | **190** | **106** | **157** |
+|  | Pixel | 39 | 12 | 28 |
+|  | Galaxy Tab S | 33 | 24 | 33 |
+|  | Galaxy S | 25 | 2 | 23 |
+|  | Galaxy Tab A | 21 | 17 | 19 |
+|  | Galaxy Tab | 19 | 14 | 17 |
+|  | Nexus | 12 | 3 | 10 |
 |  | Galaxy Tab Active | 7 | 7 | 5 |
 |  | Galaxy Z | 6 | 6 | 0 |
-|  | Galaxy Note | 5 | 5 | 0 |
+|  | Galaxy Note | 5 | 2 | 3 |
 |  | Galaxy Tab Pro | 4 | 4 | 4 |
 |  | Galaxy Tab E | 4 | 4 | 1 |
 |  | G series | 4 | 4 | 4 |
 |  | C series | 3 | 3 | 3 |
 |  | razr | 2 | 2 | 2 |
-|  | XR series | 2 | 1 | 2 |
+|  | XR series | 2 | 0 | 2 |
 |  | edge | 1 | 0 | 1 |
 |  | 5 series | 1 | 1 | 1 |
 |  | X series | 1 | 0 | 1 |
@@ -299,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2777** | **1000** | **1743** |
+|  | **Total** | **2824** | **907** | **1814** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -351,7 +355,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (228 machines, 166 shapes to build)
+### Phase 1: Retro phones and PDAs (229 machines, 139 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -369,9 +373,9 @@ BlackBerry 5810 (2002), BlackBerry 5820 (2002).
 
 BlackBerry 6210 (2003), BlackBerry 6230 (2003), BlackBerry 6280 (2003), BlackBerry 6510 (2003), BlackBerry 6710 (2003).
 
-**BlackBerry 7000 series** (4 machines, 1 shapes)
+**BlackBerry 7000 series** (4 machines, 0 shapes)
 
-BlackBerry 7210 (2003), BlackBerry 7230 (2003), BlackBerry 7280 (2003), BlackBerry 7290 (2004).
+BlackBerry 7210 (2003), BlackBerry 7230 (2003) *built*, BlackBerry 7280 (2003), BlackBerry 7290 (2004).
 
 **BlackBerry 7100 series** (2 machines, 2 shapes)
 
@@ -385,13 +389,13 @@ BlackBerry 8700 (2005).
 
 BlackBerry 8800 (2007), BlackBerry 8820 (2007).
 
-**BlackBerry Bold** (3 machines, 2 shapes)
+**BlackBerry Bold** (3 machines, 0 shapes)
 
-BlackBerry Bold 9000 (2008), BlackBerry Bold 9700 (2009), BlackBerry Bold 9900 (2011) *built*.
+BlackBerry Bold 9000 (2008) *built*, BlackBerry Bold 9700 (2009) *built*, BlackBerry Bold 9900 (2011) *built*.
 
-**BlackBerry Curve** (5 machines, 1 shapes)
+**BlackBerry Curve** (5 machines, 0 shapes)
 
-BlackBerry Curve 8300 (2007) *built*, BlackBerry Curve 8310 (2007), BlackBerry Curve 8320 (2007), BlackBerry Curve 8520 (2009) *built*, BlackBerry Curve 8900 (2009).
+BlackBerry Curve 8300 (2007) *built*, BlackBerry Curve 8310 (2007) *built*, BlackBerry Curve 8320 (2007), BlackBerry Curve 8520 (2009) *built*, BlackBerry Curve 8900 (2009) *built*.
 
 **BlackBerry Pager** (4 machines, 2 shapes)
 
@@ -513,17 +517,17 @@ Timeport L7089 (1999).
 
 V70 (2002).
 
-**Nokia Candybar** (27 machines, 17 shapes)
+**Nokia Candybar** (28 machines, 3 shapes)
 
-Nokia 1011 (1992), Nokia 2110 (1994), Nokia 3110 (1997), Nokia 6110 (1997), Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000), Nokia 8250 (2000), Nokia 3330 (2001), Nokia 5210 (2001), Nokia 6310 (2001), Nokia 8310 (2001), Nokia 3510 (2002), Nokia 6310i (2002), Nokia 1100 (2003), Nokia 3650 (2003), Nokia 6230 (2003), Nokia 6600 (2003), Nokia 7610 (2004), Nokia 1110 (2005), Nokia 6300 (2007).
+Nokia 1011 (1992), Nokia 2110 (1994) *built*, Nokia 3110 (1997) *built*, Nokia 6110 (1997) *built*, Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000) *built*, Nokia 8250 (2000), Nokia 3330 (2001) *built*, Nokia 5210 (2001) *built*, Nokia 6310 (2001) *built*, Nokia 8310 (2001) *built*, Nokia 3410 (2002) *built*, Nokia 3510 (2002) *built*, Nokia 6310i (2002) *built*, Nokia 1100 (2003) *built*, Nokia 3650 (2003) *built*, Nokia 6230 (2003) *built*, Nokia 6600 (2003) *built*, Nokia 7610 (2004), Nokia 1110 (2005) *built*, Nokia 6300 (2007) *built*.
 
 **Nokia Communicator** (5 machines, 5 shapes)
 
 Nokia 9000 Communicator (1996), Nokia 9110 Communicator (1998), Nokia 9210 Communicator (2000), Nokia 9500 Communicator (2004), Nokia E90 Communicator (2007).
 
-**Nokia Eseries** (1 machines, 1 shapes)
+**Nokia Eseries** (1 machines, 0 shapes)
 
-Nokia E71 (2008).
+Nokia E71 (2008) *built*.
 
 **Nokia Fashion** (2 machines, 2 shapes)
 
@@ -585,9 +589,9 @@ Palm Pixi (2009).
 
 Palm Pre (2009).
 
-**Palm Treo** (8 machines, 7 shapes)
+**Palm Treo** (8 machines, 6 shapes)
 
-Treo 600 (2003), Treo 650 (2004), Treo 680 (2006), Treo 700p (2006), Treo 700w (2006), Treo 750 (2007), Treo 755p (2007), Treo Pro (2008).
+Treo 600 (2003), Treo 650 (2004) *built*, Treo 680 (2006), Treo 700p (2006), Treo 700w (2006), Treo 750 (2007), Treo 755p (2007), Treo Pro (2008).
 
 **Palm Tungsten** (9 machines, 7 shapes)
 
@@ -633,25 +637,25 @@ Qualcomm pdQ 800 (1998).
 
 Sharp Zaurus SL-5500 (2001).
 
-**Siemens C series** (1 machines, 1 shapes)
+**Siemens C series** (1 machines, 0 shapes)
 
-Siemens C35 (2000).
+Siemens C35 (2000) *built*.
 
-**Siemens ME series** (1 machines, 1 shapes)
+**Siemens ME series** (1 machines, 0 shapes)
 
-Siemens ME45 (2001).
+Siemens ME45 (2001) *built*.
 
-**Siemens S series** (5 machines, 5 shapes)
+**Siemens S series** (5 machines, 4 shapes)
 
-Siemens S10 (1997), Siemens S25 (1999), Siemens S35 (2000), Siemens S45 (2001), Siemens S55 (2002).
+Siemens S10 (1997), Siemens S25 (1999), Siemens S35 (2000), Siemens S45 (2001), Siemens S55 (2002) *built*.
 
 **Siemens SK** (1 machines, 1 shapes)
 
 Siemens SK65 (2004).
 
-**Siemens SL series** (2 machines, 2 shapes)
+**Siemens SL series** (2 machines, 1 shapes)
 
-Siemens SL45 (2001), Siemens SL55 (2003).
+Siemens SL45 (2001) *built*, Siemens SL55 (2003).
 
 **Siemens SX** (1 machines, 1 shapes)
 
@@ -665,19 +669,19 @@ Sony Ericsson K700 (2004), Sony Ericsson K750 (2005), Sony Ericsson K800 (2006).
 
 Sony Ericsson P800 (2002), Sony Ericsson P900 (2003), Sony Ericsson P910 (2004).
 
-**Sony Ericsson T series** (2 machines, 2 shapes)
+**Sony Ericsson T series** (2 machines, 0 shapes)
 
-Sony Ericsson T68i (2002), Sony Ericsson T610 (2003).
+Sony Ericsson T68i (2002) *built*, Sony Ericsson T610 (2003) *built*.
 
 **Sony Ericsson Walkman** (2 machines, 2 shapes)
 
 Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
-**Sony Ericsson Xperia** (3 machines, 3 shapes)
+**Sony Ericsson Xperia** (3 machines, 2 shapes)
 
-Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
+Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (446 machines, 167 shapes to build)
+### Phase 2: Game consoles (487 machines, 166 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -747,6 +751,10 @@ Coleco Telstar (1976).
 
 Commodore 64 cartridge (1982) *built*, Commodore SX-64 keyboard (1984) *built*, Commodore 64 Ultimate (2025) *built*, Commodore 64C Ultimate (2026) *built*.
 
+**DJI Osmo Action** (5 machines, 0 shapes)
+
+DJI Osmo Action (2019) *built*, DJI Osmo Action 3 (2022) *built*, DJI Osmo Action 4 (2023) *built*, DJI Osmo Action 5 Pro (2024) *built*, DJI Osmo Action battery (3 to 5 Pro) *built*.
+
 **Entex Adventure Vision** (1 machines, 1 shapes)
 
 Entex Adventure Vision (1982).
@@ -815,6 +823,14 @@ Software key for the parallel port (1990) *built*, USB memory card reader (2004)
 
 USB flash drive (2000) *built*, USB flash drive cap (2000) *built*, USB stick with a swivel cover (2005) *built*, USB stick with a sliding plug (2006) *built*.
 
+**GoPro HERO** (26 machines, 0 shapes)
+
+GoPro HD HERO (2010) *built*, GoPro HD HERO2 (2011) *built*, GoPro HERO3 Black (2012) *built*, GoPro HERO3+ Black (2013) *built*, GoPro HERO3+ and HERO4 waterproof case (2013) *built*, GoPro HERO4 Black (2014) *built*, GoPro HERO4 Silver (2014) *built*, GoPro HERO4 Session (2015) *built*, GoPro HERO5 Black (2016) *built*, GoPro HERO5 Session (2016) *built*, GoPro HERO6 Black (2017) *built*, GoPro HERO (2018) *built*, GoPro HERO7 Black (2018) *built*, GoPro HERO8 Black (2019) *built*, GoPro HERO9 Black (2020) *built*, GoPro HERO10 Black (2021) *built*, GoPro HERO11 Black (2022) *built*, GoPro HERO12 Black (2023) *built*, GoPro HERO13 Black (2024) *built*, GoPro Enduro battery (HERO9 to 12) *built*, GoPro HD HERO battery *built*, GoPro HERO13 battery *built*, GoPro HERO3 battery *built*, GoPro HERO4 battery *built*, GoPro HERO5 to HERO8 battery *built*, GoPro HERO9 battery *built*.
+
+**GoPro MAX** (1 machines, 0 shapes)
+
+GoPro MAX (2019) *built*.
+
 **Goldstar 3DO** (1 machines, 1 shapes)
 
 3DO (Goldstar GDO-101) (1994).
@@ -822,6 +838,10 @@ USB flash drive (2000) *built*, USB flash drive cap (2000) *built*, USB stick wi
 **INTV Intellivision** (1 machines, 1 shapes)
 
 INTV Super Pro System (Intellivision III) (1985).
+
+**Insta360** (8 machines, 0 shapes)
+
+Insta360 ONE X (2018) *built*, Insta360 ONE X2 (2020) *built*, Insta360 X3 (2022) *built*, Insta360 X4 (2024) *built*, Insta360 ONE X battery *built*, Insta360 ONE X2 battery *built*, Insta360 X3 battery *built*, Insta360 X4 battery *built*.
 
 **Iomega Floppy disks** (1 machines, 0 shapes)
 
@@ -1019,9 +1039,9 @@ Dreamcast Visual Memory Unit (1998) *built*, Dreamcast Visual Memory Unit cap (1
 
 Pico (1993).
 
-**Sega SG-1000** (5 machines, 3 shapes)
+**Sega SG-1000** (6 machines, 2 shapes)
 
-SC-3000 (1983), SG-1000 (1983), SG-1000 cartridge (1983) *built*, SG-1000 II (1984), Sega My Card (1985) *built*.
+SC-3000 (1983), SG-1000 (1983) *built*, SG-1000 SJ-200 joystick (1983) *built*, SG-1000 cartridge (1983) *built*, SG-1000 II (1984), Sega My Card (1985) *built*.
 
 **Sega Saturn** (2 machines, 1 shapes)
 
@@ -1233,7 +1253,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 148 shapes to build)
+### Phase 4: Apple (906 machines, 146 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1387,9 +1407,9 @@ iBook (1999), iBook G3 AirPort card (1999), iBook G3 RAM shield (1999), iBook G3
 
 iMac (1998) *built*, iMac (266 MHz) (1999) *built*, iMac (333 MHz) (1999) *built*, iMac (Slot Loading) (1999) *built*, iMac DV (1999) *built*, iMac DV Special Edition (1999) *built*, iMac (Summer 2000) *built*, iMac DV (Summer 2000) *built*, iMac DV Special Edition (Summer 2000) *built*, iMac DV+ (Summer 2000) *built*, iMac (Early 2001) *built*, iMac (Summer 2001) *built*, iMac (Flat Panel) (15-inch) (2002) *built*, iMac (Flat Panel) (17-inch) (2002) *built*, iMac (17-inch 1Ghz) (2003) *built*, iMac (USB 2.0) (15-inch) (2003) *built*, iMac (USB 2.0) (17-inch) (2003) *built*, iMac (USB 2.0) (20-inch) (2003) *built*, iMac G5 (2004, 17-inch) *built*, iMac G5 (2004, 20-inch) *built*, iMac G5 (Ambient Light Sensor) (17-inch) (2005) *built*, iMac G5 (Ambient Light Sensor) (20-inch) (2005) *built*, iMac G5 (iSight) (17-inch) (2005) *built*, iMac G5 (iSight) (20-inch) (2005) *built*, iMac (Early 2006) (17-inch) *built*, iMac (Early 2006) (20-inch) *built*, iMac (Late 2006) (17-inch) *built*, iMac (Late 2006) (20-inch) *built*, iMac (Late 2006) (24-inch) *built*, iMac (Mid 2007) (20-inch) *built*, iMac (Mid 2007) (24-inch) *built*, iMac (Early 2008) (20-inch) *built*, iMac (Early 2008) (24-inch) *built*, iMac (20-inch, Mid 2009) *built*, iMac (21.5-inch, Late 2009) *built*, iMac (27-inch, Late 2009) *built*, iMac (Early 2009) (20-inch) *built*, iMac (Early 2009) (24-inch) *built*, iMac (21.5-inch, Mid 2010) *built*, iMac (27-inch, Mid 2010) *built*, iMac (21.5-inch, Late 2011) *built*, iMac (21.5-inch, Mid 2011) *built*, iMac (27-inch, Mid 2011) *built*, iMac (21.5-inch, Late 2012) *built*, iMac (27-inch, Late 2012) *built*, iMac (21.5-inch, Late 2013) *built*, iMac (27-inch, Late 2013) *built*, iMac (21.5-inch, Mid 2014) *built*, iMac (Retina 5K, 27-inch, Late 2014) *built*, iMac (21.5-inch, Late 2015) *built*, iMac (Retina 4K, 21.5-inch, Late 2015) *built*, iMac (Retina 5K, 27-inch, Late 2015) *built*, iMac (Retina 5K, 27-inch, Mid 2015) *built*, iMac (21.5-inch, 2017) *built*, iMac (Retina 4K, 21.5-inch, 2017) *built*, iMac (Retina 5K, 27-inch, 2017) *built*, iMac Pro (2017) *built*, iMac (Retina 4K, 21.5-inch, 2019) *built*, iMac (Retina 5K, 27-inch, 2019) *built*, iMac (Retina 5K, 27-inch, 2020) *built*, iMac (24-inch, M1, 2021, Four ports) *built*, iMac (24-inch, M1, 2021, Two ports) *built*, iMac (24-inch, 2023, Four ports) *built*, iMac (24-inch, 2023, Two ports) *built*, iMac (24-inch, 2024, Four ports) *built*, iMac (24-inch, 2024, Two ports) *built*, iMac (24-inch, M6) (2026) *built*, iMac 24-inch, two ports: M1, M3 and M4 *built*.
 
-**iPad** (46 machines, 2 shapes)
+**iPad** (46 machines, 0 shapes)
 
-iPad (1st generation) (2010) *built*, iPad 2 (2011) *built*, iPad (3rd generation) (2012) *built*, iPad (4th generation) (2012) *built*, iPad mini (1st generation) (2012) *built*, iPad Air (1st generation) (2013) *built*, iPad mini 2 (2013) *built*, iPad Air 2 (2014) *built*, iPad mini 3 (2014) *built*, iPad Pro (12.9-inch) (2015) *built*, iPad mini 4 (2015) *built*, iPad Pro (9.7-inch) (2016) *built*, iPad (5th generation) (2017) *built*, iPad Pro (10.5-inch) (2017) *built*, iPad Pro 12.9-inch (2nd generation) (2017) *built*, iPad (6th generation) (2018) *built*, iPad Pro 11-inch (2018) *built*, iPad Pro 12.9-inch (3rd generation) (2018) *built*, iPad (7th generation) (2019) *built*, iPad Air (3rd generation) (2019) *built*, iPad mini (5th generation) (2019) *built*, iPad (8th generation) (2020) *built*, iPad Air (4th generation) (2020) *built*, iPad Pro 11-inch (2nd generation) (2020) *built*, iPad Pro 12.9-inch (4th generation) (2020) *built*, iPad (9th generation) (2021) *built*, iPad Pro 11-inch (3rd generation) (2021) *built*, iPad Pro 12.9-inch (5th generation) (2021) *built*, iPad mini (6th generation) (2021) *built*, iPad (10th generation) (2022) *built*, iPad Air (5th generation) (2022) *built*, iPad Pro 11-inch (4th generation) (2022) *built*, iPad Pro 12.9-inch (6th generation) (2022) *built*, iPad Air 11-inch (M2) (2024) *built*, iPad Air 13-inch (M2) (2024), iPad Pro 11-inch (M4) (2024) *built*, iPad Pro 13-inch (M4) (2024) *built*, iPad mini (A17 Pro) (2024) *built*, iPad (A16) (2025) *built*, iPad Air 11-inch (M3) (2025) *built*, iPad Air 13-inch (M3) (2025), iPad Pro 11-inch (M5) (2025) *built*, iPad Pro 13-inch (M5) (2025) *built*, iPad Air 11‑inch (M4) (2026) *built*, iPad Air 13‑inch (M4) (2026), iPad mini (A20 Pro) (2026).
+iPad (1st generation) (2010) *built*, iPad 2 (2011) *built*, iPad (3rd generation) (2012) *built*, iPad (4th generation) (2012) *built*, iPad mini (1st generation) (2012) *built*, iPad Air (1st generation) (2013) *built*, iPad mini 2 (2013) *built*, iPad Air 2 (2014) *built*, iPad mini 3 (2014) *built*, iPad Pro (12.9-inch) (2015) *built*, iPad mini 4 (2015) *built*, iPad Pro (9.7-inch) (2016) *built*, iPad (5th generation) (2017) *built*, iPad Pro (10.5-inch) (2017) *built*, iPad Pro 12.9-inch (2nd generation) (2017) *built*, iPad (6th generation) (2018) *built*, iPad Pro 11-inch (2018) *built*, iPad Pro 12.9-inch (3rd generation) (2018) *built*, iPad (7th generation) (2019) *built*, iPad Air (3rd generation) (2019) *built*, iPad mini (5th generation) (2019) *built*, iPad (8th generation) (2020) *built*, iPad Air (4th generation) (2020) *built*, iPad Pro 11-inch (2nd generation) (2020) *built*, iPad Pro 12.9-inch (4th generation) (2020) *built*, iPad (9th generation) (2021) *built*, iPad Pro 11-inch (3rd generation) (2021) *built*, iPad Pro 12.9-inch (5th generation) (2021) *built*, iPad mini (6th generation) (2021) *built*, iPad (10th generation) (2022) *built*, iPad Air (5th generation) (2022) *built*, iPad Pro 11-inch (4th generation) (2022) *built*, iPad Pro 12.9-inch (6th generation) (2022) *built*, iPad Air 11-inch (M2) (2024) *built*, iPad Air 13-inch (M2) (2024) *built*, iPad Pro 11-inch (M4) (2024) *built*, iPad Pro 13-inch (M4) (2024) *built*, iPad mini (A17 Pro) (2024) *built*, iPad (A16) (2025) *built*, iPad Air 11-inch (M3) (2025) *built*, iPad Air 13-inch (M3) (2025) *built*, iPad Pro 11-inch (M5) (2025) *built*, iPad Pro 13-inch (M5) (2025) *built*, iPad Air 11‑inch (M4) (2026) *built*, iPad Air 13‑inch (M4) (2026) *built*, iPad mini (A20 Pro) (2026) *built*.
 
 **iPhone** (55 machines, 0 shapes)
 
@@ -1399,11 +1419,15 @@ iPhone (1st generation) (2007) *built*, iPhone 3G (2008) *built*, iPhone 3GS (20
 
 iPod (Scroll Wheel) (2001), iPod (Touch Wheel) (2002), iPod (Dock Connector) (2003) *built*, iPod (Click Wheel) (2004) *built*, iPod Special Edition U2 (2004) *built*, iPod mini (1st generation) (2004) *built*, iPod photo (2004) *built*, iPod (5th generation) (2005), iPod mini (2nd generation) (2005) *built*, iPod nano (1st generation) (2005) *built*, iPod shuffle (1st generation) (2005), iPod with color display (2005) *built*, iPod (5th generation, Late 2006), iPod nano (2nd generation) (2006) *built*, iPod shuffle (2nd generation) (2006), iPod classic (2007) *built*, iPod nano (3rd generation) (2007) *built*, iPod touch (1st generation) (2007) *built*, iPod classic (120 GB) (2008) *built*, iPod nano (4th generation) (2008) *built*, iPod touch (2nd generation) (2008) *built*, iPod classic 160 GB (Late 2009) *built*, iPod nano (5th generation) (2009) *built*, iPod shuffle (3rd generation Late 2009), iPod shuffle (3rd generation) (2009), iPod touch (3rd generation) (2009) *built*, iPod nano (6th generation) (2010) *built*, iPod shuffle (4th generation) (2010), iPod touch (4th generation) (2010) *built*, iPod nano (7th generation) (2012) *built*, iPod shuffle (4th generation Late 2012), iPod touch (5th generation) (2012) *built*, iPod touch (5th generation 16 GB, Mid 2013), iPod nano (7th generation Mid 2015) *built*, iPod shuffle (4th generation Mid 2015), iPod touch (6th generation) (2015) *built*, iPod touch (7th generation) (2019) *built*.
 
-### Phase 5: Microsoft (73 machines, 34 shapes to build)
+### Phase 5: Microsoft (78 machines, 30 shapes to build)
 
-**Surface** (3 machines, 3 shapes)
+**ThinkPad** (5 machines, 0 shapes)
 
-Surface RT (2012), Surface 2 (2013), Surface 3 (2015).
+ThinkPad X220 (2011) *built*, ThinkPad X220 and X230 battery (2011) *built*, ThinkPad X230 (2012) *built*, ThinkPad T440p (2013) *built*, ThinkPad T440p battery (2013) *built*.
+
+**Surface** (3 machines, 2 shapes)
+
+Surface RT (2012), Surface 2 (2013) *built*, Surface 3 (2015).
 
 **Surface Book** (6 machines, 2 shapes)
 
@@ -1441,9 +1465,9 @@ Surface Laptop Studio (2021), Surface Laptop Studio 2 (2023).
 
 Surface Neo (2019).
 
-**Surface Pro** (16 machines, 7 shapes)
+**Surface Pro** (16 machines, 4 shapes)
 
-Surface Pro (2013), Surface Pro 2 (2013), Surface Pro 3 (2014), Surface Pro 4 (2015), Surface Pro (2017), Surface Pro 6 (2018), Surface Pro 7 (2019), Surface Pro X (1st generation) (2019), Surface Pro X (2nd generation) (2020), Surface Pro 7+ (2021), Surface Pro 8 (2021), Surface Pro 9 (2022), Surface Pro 10 (2024), Surface Pro 11th Edition (2024), Surface Pro 12-inch (2025), Surface Pro 12th Edition (2026).
+Surface Pro (2013), Surface Pro 2 (2013), Surface Pro 3 (2014), Surface Pro 4 (2015) *built*, Surface Pro (2017) *built*, Surface Pro 6 (2018) *built*, Surface Pro 7 (2019) *built*, Surface Pro X (1st generation) (2019) *built*, Surface Pro X (2nd generation) (2020) *built*, Surface Pro 7+ (2021) *built*, Surface Pro 8 (2021) *built*, Surface Pro 9 (2022) *built*, Surface Pro 10 (2024) *built*, Surface Pro 11th Edition (2024) *built*, Surface Pro 12-inch (2025), Surface Pro 12th Edition (2026).
 
 **Surface Studio** (3 machines, 1 shapes)
 
@@ -1547,15 +1571,15 @@ Shield TV (2015), Shield TV Pro (2015), Shield TV (2017), Shield TV (2019), Shie
 
 Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010), Roku XD (2050) (2010), Roku XDS (2100) (2010), Roku 2 HD (3000) (2011), Roku 2 XD (3050) (2011), Roku 2 XS (3100) (2011), Roku LT (2400) (2011), Roku HD (2500) (2012), Roku LT (2450) (2012), Roku Streaming Stick, MHL (3400, 3420) (2012), Roku 1, SE (2710) (2013), Roku 2 (2720) (2013), Roku 3 (4200) (2013), Roku LT (2700) (2013), Roku Streaming Stick, HDMI (3500) (2014), Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016), Roku Express+ (3710) (2016), Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016), Roku Ultra (4640) (2016), Roku Express (3900) (2017), Roku Express+ (3910) (2017), Roku Streaming Stick (3800) (2017), Roku Streaming Stick+ (3810) (2017), Roku Ultra (4660) (2017), Roku Premiere (3920) (2018), Roku Premiere+ (3921) (2018), Roku Ultra (4661) (2018), Roku Express+ (3931) (2019), Roku Express, SE, LE (3930) (2019), Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020), Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021), Roku Express 4K+ (3941) (2021), Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021), Roku Streaming Stick 4K+ (3821) (2021), Roku Ultra LT (4801) (2021), Roku Express (3960) (2022), Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025), Roku Streaming Stick Plus (3830) (2025).
 
-### Phase 9: Android phones and tablets (190 machines, 165 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 106 shapes to build)
 
-**Google Nexus** (12 machines, 12 shapes)
+**Google Nexus** (12 machines, 3 shapes)
 
-Nexus One (2010), Nexus S (2010), Galaxy Nexus (2011), Nexus 10 (2012), Nexus 4 (2012), Nexus 7 (2012), Nexus 5 (2013), Nexus 7 (2013), Nexus 6 (2014), Nexus 9 (2014), Nexus 5X (2015), Nexus 6P (2015).
+Nexus One (2010) *built*, Nexus S (2010) *built*, Galaxy Nexus (2011) *built*, Nexus 10 (2012), Nexus 4 (2012) *built*, Nexus 7 (2012) *built*, Nexus 5 (2013) *built*, Nexus 7 (2013) *built*, Nexus 6 (2014), Nexus 9 (2014) *built*, Nexus 5X (2015), Nexus 6P (2015) *built*.
 
-**Google Pixel** (39 machines, 25 shapes)
+**Google Pixel** (39 machines, 12 shapes)
 
-Pixel (2016), Pixel XL (2016), Pixel 2 (2017), Pixel 2 XL (2017), Pixel 3 (2018), Pixel 3 XL (2018), Pixel 3a (2019), Pixel 3a XL (2019), Pixel 4 (2019), Pixel 4 XL (2019), Pixel 4a (2020), Pixel 4a (5G) (2020), Pixel 5 (2020), Pixel 5a (2021), Pixel 6 (2021) *built*, Pixel 6 Pro (2021) *built*, Pixel 6a (2022) *built*, Pixel 7 (2022) *built*, Pixel 7 Pro (2022) *built*, Pixel 7a (2023) *built*, Pixel 8 (2023), Pixel 8 Pro (2023), Pixel Fold (2023), Pixel Tablet (2023), Pixel 8a (2024), Pixel 9 (2024), Pixel 9 Pro (2024), Pixel 9 Pro Fold (2024), Pixel 9 Pro XL (2024), Pixel 10 (2025) *built*, Pixel 10 Pro (2025) *built*, Pixel 10 Pro Fold (2025), Pixel 10 Pro XL (2025) *built*, Pixel 9a (2025) *built*, Pixel 10a (2026) *built*, Pixel 11 (2026) *built*, Pixel 11 Pro (2026) *built*, Pixel 11 Pro Fold (2026), Pixel 11 Pro XL (2026) *built*.
+Pixel (2016) *built*, Pixel XL (2016) *built*, Pixel 2 (2017) *built*, Pixel 2 XL (2017), Pixel 3 (2018), Pixel 3 XL (2018), Pixel 3a (2019) *built*, Pixel 3a XL (2019) *built*, Pixel 4 (2019), Pixel 4 XL (2019), Pixel 4a (2020) *built*, Pixel 4a (5G) (2020), Pixel 5 (2020) *built*, Pixel 5a (2021), Pixel 6 (2021) *built*, Pixel 6 Pro (2021) *built*, Pixel 6a (2022) *built*, Pixel 7 (2022) *built*, Pixel 7 Pro (2022) *built*, Pixel 7a (2023) *built*, Pixel 8 (2023) *built*, Pixel 8 Pro (2023) *built*, Pixel Fold (2023), Pixel Tablet (2023), Pixel 8a (2024) *built*, Pixel 9 (2024) *built*, Pixel 9 Pro (2024) *built*, Pixel 9 Pro Fold (2024), Pixel 9 Pro XL (2024) *built*, Pixel 10 (2025) *built*, Pixel 10 Pro (2025) *built*, Pixel 10 Pro Fold (2025), Pixel 10 Pro XL (2025) *built*, Pixel 9a (2025) *built*, Pixel 10a (2026) *built*, Pixel 11 (2026) *built*, Pixel 11 Pro (2026) *built*, Pixel 11 Pro Fold (2026), Pixel 11 Pro XL (2026) *built*.
 
 **HTC Dream** (1 machines, 1 shapes)
 
@@ -1585,25 +1609,25 @@ Nokia G10, Nokia G20, Nokia G22, Nokia G50.
 
 Nokia X30 5G *built*.
 
-**Nokia XR series** (2 machines, 1 shapes)
+**Nokia XR series** (2 machines, 0 shapes)
 
-Nokia XR20, Nokia XR21 *built*.
+Nokia XR20 *built*, Nokia XR21 *built*.
 
-**Samsung Galaxy Note** (5 machines, 5 shapes)
+**Samsung Galaxy Note** (5 machines, 2 shapes)
 
-Galaxy Note (2011), Galaxy Note II (2012), Galaxy Note 4 (2014), Galaxy Note7 (2016), Galaxy Note20 (2020).
+Galaxy Note (2011), Galaxy Note II (2012) *built*, Galaxy Note 4 (2014) *built*, Galaxy Note7 (2016) *built*, Galaxy Note20 (2020).
 
-**Samsung Galaxy S** (25 machines, 17 shapes)
+**Samsung Galaxy S** (25 machines, 2 shapes)
 
-Galaxy S II (2011), Galaxy S III (2012), Galaxy S4 (2013), Galaxy S5 (2014), Galaxy S6 (2015), Galaxy S7 (2016), Galaxy S8 (2017), Galaxy S9 (2018), Galaxy S10 (2019), Galaxy S20 (2020), Galaxy S21 (2021), Galaxy S22 (2022), Galaxy S23 (2023), Galaxy S24 (2024), Galaxy S24 Ultra (2024), Galaxy S24+ (2024), Galaxy S25 (2025) *built*, Galaxy S25 Edge (2025) *built*, Galaxy S25 FE (2025) *built*, Galaxy S25 Ultra (2025) *built*, Galaxy S25+ (2025) *built*, Galaxy S26 (2026) *built*, Galaxy S26 Ultra (2026) *built*, Galaxy S26+ (2026) *built*, Galaxy S.
+Galaxy S II (2011) *built*, Galaxy S III (2012) *built*, Galaxy S4 (2013) *built*, Galaxy S5 (2014) *built*, Galaxy S6 (2015) *built*, Galaxy S7 (2016), Galaxy S8 (2017) *built*, Galaxy S9 (2018), Galaxy S10 (2019) *built*, Galaxy S20 (2020) *built*, Galaxy S21 (2021) *built*, Galaxy S22 (2022) *built*, Galaxy S23 (2023) *built*, Galaxy S24 (2024) *built*, Galaxy S24 Ultra (2024) *built*, Galaxy S24+ (2024) *built*, Galaxy S25 (2025) *built*, Galaxy S25 Edge (2025) *built*, Galaxy S25 FE (2025) *built*, Galaxy S25 Ultra (2025) *built*, Galaxy S25+ (2025) *built*, Galaxy S26 (2026) *built*, Galaxy S26 Ultra (2026) *built*, Galaxy S26+ (2026) *built*, Galaxy S *built*.
 
-**Samsung Galaxy Tab** (19 machines, 19 shapes)
+**Samsung Galaxy Tab** (19 machines, 14 shapes)
 
-Galaxy Tab 7.0 (2010), Galaxy Tab 10.1 (2011), Galaxy Tab 10.1N (2011), Galaxy Tab 10.1v (2011), Galaxy Tab 7.0 Plus (2011), Galaxy Tab 7.7 (2011), Galaxy Tab 8.9 (2011), Galaxy Tab 2 10.1 (2012), Galaxy Tab 2 7.0 (2012), Galaxy Tab 3 10.1 (2013), Galaxy Tab 3 7.0 (2013), Galaxy Tab 3 8.0 (2013), Galaxy Tab 3 Lite 7.0 (2014), Galaxy Tab 4 10.1/Tab 4 Education (2014), Galaxy Tab 4 7.0 (2014), Galaxy Tab 4 8.0 (2014), Galaxy Tab Q (2014), Galaxy Tab 3 V (2015), Galaxy Tab 3 VE (2015).
+Galaxy Tab 7.0 (2010) *built*, Galaxy Tab 10.1 (2011), Galaxy Tab 10.1N (2011), Galaxy Tab 10.1v (2011), Galaxy Tab 7.0 Plus (2011) *built*, Galaxy Tab 7.7 (2011), Galaxy Tab 8.9 (2011), Galaxy Tab 2 10.1 (2012) *built*, Galaxy Tab 2 7.0 (2012) *built*, Galaxy Tab 3 10.1 (2013) *built*, Galaxy Tab 3 7.0 (2013), Galaxy Tab 3 8.0 (2013), Galaxy Tab 3 Lite 7.0 (2014), Galaxy Tab 4 10.1/Tab 4 Education (2014), Galaxy Tab 4 7.0 (2014), Galaxy Tab 4 8.0 (2014), Galaxy Tab Q (2014), Galaxy Tab 3 V (2015), Galaxy Tab 3 VE (2015).
 
-**Samsung Galaxy Tab A** (21 machines, 21 shapes)
+**Samsung Galaxy Tab A** (21 machines, 17 shapes)
 
-Galaxy Tab A 8.0 (2015), Galaxy Tab A 8.0 with S Pen (2015), Galaxy Tab A 9.7 (2015), Galaxy Tab A 9.7 with S Pen (2015), Galaxy Tab A 10.1 (2016), Galaxy Tab A 10.1 with S Pen (2016), Galaxy Tab A 7.0 (2016), Galaxy Tab A 8.0 (2017), Galaxy Tab A 10.5 (2018), Galaxy Tab A 8.0 (2018), Galaxy Tab A 10.1 (2019), Galaxy Tab A 8.0 (2019), Galaxy Tab A 8.0 with S Pen (2019), Galaxy Tab A 8.4 (2020), Galaxy Tab A7 (2020), Galaxy Tab A7 Lite (2021), Galaxy Tab A8 (2022), Galaxy Tab A9 (2023), Galaxy Tab A9+ (2023), Galaxy Tab A11 (2025), Galaxy Tab A11+ (2025).
+Galaxy Tab A 8.0 (2015), Galaxy Tab A 8.0 with S Pen (2015), Galaxy Tab A 9.7 (2015), Galaxy Tab A 9.7 with S Pen (2015), Galaxy Tab A 10.1 (2016) *built*, Galaxy Tab A 10.1 with S Pen (2016), Galaxy Tab A 7.0 (2016), Galaxy Tab A 8.0 (2017), Galaxy Tab A 10.5 (2018), Galaxy Tab A 8.0 (2018), Galaxy Tab A 10.1 (2019) *built*, Galaxy Tab A 8.0 (2019), Galaxy Tab A 8.0 with S Pen (2019), Galaxy Tab A 8.4 (2020), Galaxy Tab A7 (2020) *built*, Galaxy Tab A7 Lite (2021), Galaxy Tab A8 (2022), Galaxy Tab A9 (2023) *built*, Galaxy Tab A9+ (2023), Galaxy Tab A11 (2025), Galaxy Tab A11+ (2025).
 
 **Samsung Galaxy Tab Active** (7 machines, 7 shapes)
 
@@ -1617,9 +1641,9 @@ Galaxy Tab E 9.6 (2015), Galaxy Tab E Lite 7.0 (2015), Galaxy Tab E 8.0 (2016), 
 
 Galaxy Tab Pro 10.1 (2014), Galaxy Tab Pro 12.2 (2014), Galaxy Tab Pro 8.4 (2014), Galaxy TabPro S (2016).
 
-**Samsung Galaxy Tab S** (33 machines, 33 shapes)
+**Samsung Galaxy Tab S** (33 machines, 24 shapes)
 
-Galaxy Tab S 10.5 (2014), Galaxy Tab S 8.4 (2014), Galaxy Tab S2 8.0 (2015), Galaxy Tab S2 9.7 (2015), Galaxy Tab S2 8.0 (2016), Galaxy Tab S2 9.7 (2016), Galaxy Tab S3 (2017), Galaxy Tab S4 (2018), Galaxy Tab S5e (2019), Galaxy Tab S6 (2019), Galaxy Tab S6 Lite (2020), Galaxy Tab S7 (2020), Galaxy Tab S7+ (2020), Galaxy Tab S7 FE (2021), Galaxy Tab S6 Lite (2022), Galaxy Tab S8 (2022), Galaxy Tab S8 Ultra (2022), Galaxy Tab S8+ (2022), Galaxy Tab S9 (2023), Galaxy Tab S9 FE (2023), Galaxy Tab S9 FE+ (2023), Galaxy Tab S9 Ultra (2023), Galaxy Tab S9+ (2023), Galaxy Tab S10 Ultra (2024), Galaxy Tab S10+ (2024), Galaxy Tab S6 Lite (2024), Galaxy Tab S10 FE (2025), Galaxy Tab S10 FE+ (2025), Galaxy Tab S10 Lite (2025), Galaxy Tab S11 (2025), Galaxy Tab S11 Ultra (2025), Galaxy Tab S12 Ultra (2026), Galaxy Tab S12+ (2026).
+Galaxy Tab S 10.5 (2014), Galaxy Tab S 8.4 (2014), Galaxy Tab S2 8.0 (2015), Galaxy Tab S2 9.7 (2015) *built*, Galaxy Tab S2 8.0 (2016), Galaxy Tab S2 9.7 (2016) *built*, Galaxy Tab S3 (2017), Galaxy Tab S4 (2018), Galaxy Tab S5e (2019) *built*, Galaxy Tab S6 (2019), Galaxy Tab S6 Lite (2020) *built*, Galaxy Tab S7 (2020), Galaxy Tab S7+ (2020), Galaxy Tab S7 FE (2021) *built*, Galaxy Tab S6 Lite (2022) *built*, Galaxy Tab S8 (2022), Galaxy Tab S8 Ultra (2022) *built*, Galaxy Tab S8+ (2022), Galaxy Tab S9 (2023), Galaxy Tab S9 FE (2023), Galaxy Tab S9 FE+ (2023), Galaxy Tab S9 Ultra (2023), Galaxy Tab S9+ (2023), Galaxy Tab S10 Ultra (2024), Galaxy Tab S10+ (2024), Galaxy Tab S6 Lite (2024) *built*, Galaxy Tab S10 FE (2025) *built*, Galaxy Tab S10 FE+ (2025), Galaxy Tab S10 Lite (2025), Galaxy Tab S11 (2025), Galaxy Tab S11 Ultra (2025), Galaxy Tab S12 Ultra (2026), Galaxy Tab S12+ (2026).
 
 **Samsung Galaxy Z** (6 machines, 6 shapes)
 

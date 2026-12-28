@@ -1,7 +1,8 @@
 // A phone or a tablet described as a row of numbers: what is on its front, its back and its edges, in millimetres, as it is held upright. One function reads every row, so a body is data and not new code.
 // The rows are in iphone-bodies.ts and its neighbours; each says where its numbers came from. No marks.
 import * as THREE from "three";
-import { cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
+import type { DeviceState } from "../moving.ts";
+import { type Box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
 import type { SlabAdd, SlabOptions } from "./tablets.ts";
 
 /** A round thing: across, down and its radius. On the back, across runs from the left as seen from behind, with the slab upright. */
@@ -13,13 +14,13 @@ export type Plateau = readonly [x: number, y: number, w: number, h: number, r: n
 /** A band of another material across the back: from the top, its height, its material, how far in from the sides it stops and its corner radius. */
 export type BackPanel = readonly [y: number, h: number, material: Material, inset?: number, r?: number];
 
-export type EdgeKind = "button" | "round" | "switch" | "tray" | "lightning" | "usb-c" | "dock-30" | "jack" | "micro-usb" | "grille" | "control";
+export type EdgeKind = "button" | "round" | "switch" | "tray" | "lightning" | "usb-c" | "dock-30" | "jack" | "micro-usb" | "grille" | "control" | "usb-a" | "mini-dp" | "micro-hdmi" | "surface-connect";
 
 /**
  * One thing on an edge: its kind, its middle measured along the edge, and its length (a round button's or a jack's, its width across). Down the left and right edges from the top; across the top and bottom
  * edges from the left as seen from the front. A socket's length is left out and comes from its kind.
  */
-export type EdgePart = readonly [kind: EdgeKind, at: number, length?: number];
+export type EdgePart = readonly [kind: EdgeKind, at: number, length?: number, name?: string];
 
 /** A row of small round holes on an edge: where each one's middle is, and their radius. */
 export type EdgeHoles = readonly [at: readonly number[], r: number];
@@ -33,7 +34,9 @@ export interface SlabBody {
   edge?: number;
   /** Stands long side down: the top of the slab as it is held is on the left, seen from the front. */
   landscape?: boolean;
-  /** The plate in front of the picture, when it is not black glass: the plastic of an iPod's face. */
+  /** The row's numbers are written as it stands, long side across: a tablet held wide. */
+  wide?: boolean;
+  /** The plate in front of the picture, when it is not black glass: a white or coloured front, the plastic of an iPod's face. */
   face?: Material;
   /** The picture: width, height, from the top of the slab to its top edge, its corner radius, and how far right of the middle it sits when it is not centred. */
   screen: readonly [w: number, h: number, top: number, r: number, across?: number];
@@ -50,6 +53,10 @@ export interface SlabBody {
     camera?: Spot;
     /** The slot of the earpiece: its width, height and middle from the top. */
     receiver?: readonly [w: number, h: number, y: number];
+    /** A home key that is a rounded bar or square: its middle from the top, width, height and corner radius. */
+    key?: readonly [y: number, w: number, h: number, r: number];
+    /** More speaker slots on the face: width, height, middle from the top and, when not in the middle across, middle from the left. */
+    speakers?: readonly (readonly [w: number, h: number, y: number, x?: number])[];
   };
   back: {
     plateau?: Plateau;
@@ -62,6 +69,14 @@ export interface SlabBody {
     lidar?: Spot;
     mics?: readonly Spot[];
     panels?: readonly BackPanel[];
+    /** A fingerprint reader: a ring with the back's own surface in it. */
+    reader?: Spot;
+    /** Rounded windows on the back, or on its plateau: a speaker grille, a flash's frame. From the left as seen from behind, from the top, width, height, corner radius and material (a dark hole when none is given). */
+    slots?: readonly (readonly [x: number, y: number, w: number, h: number, r: number, material?: Material])[];
+    /** The round metal contacts for a keyboard or a dock. */
+    contacts?: readonly Spot[];
+    /** A patch of another material anywhere on the back: from the left as seen from behind, from the top, its width, height and corner radius. */
+    patches?: readonly (readonly [x: number, y: number, w: number, h: number, r: number, material: Material])[];
   };
   left?: readonly EdgePart[];
   right?: readonly EdgePart[];
@@ -72,7 +87,7 @@ export interface SlabBody {
 }
 
 /** The opening of each kind of socket, from the standard it follows: its length along the edge and its width. */
-const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8] };
+const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8], "usb-a": [12.5, 5], "mini-dp": [7.5, 4.6], "micro-hdmi": [6.4, 2.8], "surface-connect": [20, 2.4] };
 
 const upright: Vec3 = [90, 0, 0];
 
@@ -92,7 +107,9 @@ const roundedFace = (w: number, h: number, r: number, seg = 6) => new THREE.Shap
 function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
   const at = placer(body, W, H);
   const across = (w: number, h: number): [number, number] => (body.landscape ? [h, w] : [w, h]);
-  const { home, wheel, notch, island, camera, receiver } = body.front;
+  const { home, wheel, notch, island, camera, receiver, key, speakers } = body.front;
+  // the middle of a home button is the colour of the front
+  const button: Material = body.face ?? "black-glass";
   if (wheel) {
     const [x, y] = at(W / 2, wheel[0]);
     add("alu-dark", disc(wheel[1] + 0.35, 48), [x, y, 0.15]);
@@ -103,7 +120,7 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
   if (home) {
     const [x, y] = at(W / 2, home[0]);
     add("steel", disc(home[1], 28), [x, y, 0.16]);
-    add("black-glass", disc(home[1] - 0.4, 28), [x, y, 0.18]);
+    add(button, disc(home[1] - 0.4, 28), [x, y, 0.18]);
   }
   if (notch) {
     const [w, h] = across(notch[0], notch[1] + 2);
@@ -119,6 +136,17 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
     const [w, h] = across(receiver[0], receiver[1]);
     const [x, y] = at(W / 2, receiver[2]);
     add("hole", roundedFace(w, h, receiver[1] / 2), [x, y, 0.22]);
+  }
+  if (key) {
+    const [cx, cy] = at(W / 2, key[0]);
+    const [w, h] = across(key[1], key[2]);
+    add("steel", roundedFace(w, h, key[3], 8), [cx, cy, 0.16]);
+    add(button, roundedFace(w - 0.9, h - 0.9, key[3] - 0.45, 8), [cx, cy, 0.18]);
+  }
+  for (const [w, h, y, u = W / 2] of speakers ?? []) {
+    const [pw, ph] = across(w, h);
+    const [x, yy] = at(u, y);
+    add("alu-dark", roundedFace(pw, ph, Math.min(w, h) / 2), [x, yy, 0.22]);
   }
   if (camera) {
     const [x, y] = at(camera[0], camera[1]);
@@ -139,12 +167,20 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
   const at = placer(body, W, H);
   const fromBehind = (x: number, y: number) => at(W - x, y);
   const across = (w: number, h: number): [number, number] => (body.landscape ? [h, w] : [w, h]);
-  const { plateau, rise, lenses, flash, flashPill, lidar, mics, panels } = body.back;
+  const { plateau, rise, lenses, flash, flashPill, lidar, mics, panels, reader, slots, contacts, patches } = body.back;
   let face = -t;
   for (const [y, h, material, inset, r] of panels ?? []) {
     const [cx, cy] = at(W / 2, y + h / 2);
     const [pw, ph] = across(W - 2 * (inset ?? Math.min(body.edge ?? 0.6, 1.5)), h);
     add(material, roundedFace(pw, ph, r ?? 0.01, r ? 8 : 1), [cx, cy, face - 0.04], [0, 180, 0]);
+  }
+  // what lies flat on the back lies over its bands, not under them
+  if (panels?.length) face = -t - 0.045;
+  const base = face;
+  for (const [x, y, w, h, r, material] of patches ?? []) {
+    const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
+    const [pw, ph] = across(w, h);
+    add(material, roundedFace(pw, ph, Math.max(0.01, r), 8), [cx, cy, face - 0.05], [0, 180, 0]);
   }
   if (plateau) {
     const [x, y, w, h, r, up, material = body.shell] = plateau;
@@ -160,8 +196,13 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     }
   }
   const onPlateau = (x: number, y: number) => !plateau || (x >= plateau[0] && x <= plateau[0] + plateau[2] && y >= plateau[1] && y <= plateau[1] + plateau[3]);
-  const surface = (x: number, y: number) => (onPlateau(x, y) ? face : -t);
+  const surface = (x: number, y: number) => (onPlateau(x, y) ? face : base);
   const stand = rise === undefined ? 0.45 : rise - (plateau ? plateau[5] : 0);
+  for (const [x, y, w, h, r, material = "hole"] of slots ?? []) {
+    const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
+    const [pw, ph] = across(w, h);
+    add(material, roundedFace(pw, ph, r), [cx, cy, surface(x + w / 2, y + h / 2) - 0.015], [0, 180, 0]);
+  }
   for (const [x, y, r] of lenses) {
     const [cx, cy] = fromBehind(x, y);
     drawLens(add, cx, cy, surface(x, y), r, stand, plateau?.[7] && onPlateau(x, y) ? "alu-dark" : (plateau?.[6] ?? (plateau ? "alu-dark" : "steel")));
@@ -180,6 +221,17 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     add("black-glass", disc(lidar[2], 18), [cx, cy, face - 0.02], [0, 180, 0]);
     add("alu-dark", disc(lidar[2] * 0.5, 12), [cx, cy, face - 0.03], [0, 180, 0]);
   }
+  if (reader) {
+    const [cx, cy] = fromBehind(reader[0], reader[1]);
+    add("alu-dark", disc(reader[2], 24), [cx, cy, surface(reader[0], reader[1]) - 0.05], [0, 180, 0]);
+    add("steel", disc(reader[2] * 0.82, 24), [cx, cy, surface(reader[0], reader[1]) - 0.06], [0, 180, 0]);
+    add("alu-dark", disc(reader[2] * 0.68, 24), [cx, cy, surface(reader[0], reader[1]) - 0.07], [0, 180, 0]);
+  }
+  for (const [x, y, r] of contacts ?? []) {
+    const [cx, cy] = fromBehind(x, y);
+    add("alu-dark", disc(r, 16), [cx, cy, surface(x, y) - 0.06], [0, 180, 0]);
+    add("steel", disc(r * 0.7, 16), [cx, cy, surface(x, y) - 0.07], [0, 180, 0]);
+  }
   for (const [x, y, r] of mics ?? []) {
     const [cx, cy] = fromBehind(x, y);
     add("hole", disc(r, 8), [cx, cy, surface(x, y) - 0.02], [0, 180, 0]);
@@ -187,8 +239,18 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
 }
 
 const BUTTON_OUT = 0.45;
+/** How far a side key goes in when it is pressed, an estimate: no maker states it. */
+const KEY_TRAVEL = 0.35;
+/** A key this long or longer is the volume rocker, two keys in one; a shorter one is the power key. */
+const ROCKER = 16;
 
-function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number) {
+interface Moving {
+  m: Box;
+  frame: THREE.Matrix4;
+  state: DeviceState;
+}
+
+function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number, moving?: Moving) {
   const at = placer(body, W, H);
   // which way out of the slab an edge looks, as the slab stands
   const outward = (side: "left" | "right" | "top" | "bottom"): [number, number] => {
@@ -196,7 +258,9 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
     const lying: Record<string, [number, number]> = { left: [0, -1], right: [0, 1], top: [-1, 0], bottom: [1, 0] };
     return (body.landscape ? lying : standingUp)[side];
   };
-  const part = (side: "left" | "right" | "top" | "bottom", [kind, along, length]: EdgePart) => {
+  const written: Record<string, unknown>[] = [];
+  const node = moving ? moving.m.node("press", [0, 0, 0], { extras: { press: written } }) : "body";
+  const part = (side: "left" | "right" | "top" | "bottom", [kind, along, length, name]: EdgePart) => {
     const vertical = side === "left" || side === "right";
     const [x, y] = at(vertical ? (side === "left" ? 0 : W) : along, vertical ? along : side === "top" ? 0 : H);
     const [ox, oy] = outward(side);
@@ -225,6 +289,24 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
     const thick = flush ? 0.08 : BUTTON_OUT * 2;
     const across = flush ? Math.min(t - 1.2, 3.4) : Math.min(t - 1.4, kind === "switch" ? 1.6 : 2.9);
     const dims: Vec3 = alongY ? [thick, size, across] : [size, thick, across];
+    if (moving && kind === "button") {
+      // the key as a part of its own, a rocker as its two halves
+      const called = name ?? (size >= ROCKER ? "volume" : "power");
+      // the way out of the edge, and the way along it from its start
+      const out = new THREE.Vector3(ox, oy, 0).applyMatrix4(new THREE.Matrix4().extractRotation(moving.frame));
+      const [x0, y0] = at(vertical ? (side === "left" ? 0 : W) : 0, vertical ? 0 : side === "top" ? 0 : H);
+      const [x1, y1] = at(vertical ? (side === "left" ? 0 : W) : 1, vertical ? 1 : side === "top" ? 0 : H);
+      for (const [key, shift, long] of called === "volume" ? ([["volume-up", -size / 4, size / 2 - 0.1], ["volume-down", size / 4, size / 2 - 0.1]] as const) : ([[called, 0, size]] as const)) {
+        const geometry = rbox(alongY ? thick : long, alongY ? long : thick, across, Math.min(0.35, thick / 2.2), 1);
+        const down = moving.state.pressed?.includes(key);
+        const place = new THREE.Vector3(x + (x1 - x0) * shift, y + (y1 - y0) * shift, -t / 2);
+        const to = down ? place.clone().add(new THREE.Vector3(-ox * KEY_TRAVEL, -oy * KEY_TRAVEL, 0)) : place;
+        written.push({ names: [key], travel: KEY_TRAVEL, mat: body.shell, tris: (geometry.index ?? geometry.getAttribute("position")).count / 3, dir: out.toArray().map((v) => Math.round(v * 1000) / 1000), ...(down ? { down: [key] } : {}) });
+        moving.m.rests(geometry, moving.frame.clone().multiply(new THREE.Matrix4().makeTranslation(place.x, place.y, place.z)));
+        moving.m.add(body.shell, geometry, to.toArray(), [0, 0, 0], { node, frame: moving.frame });
+      }
+      return;
+    }
     add(flush ? (kind === "control" ? "black-glass" : "alu-dark") : body.shell, rbox(dims[0], dims[1], dims[2], Math.min(0.35, thick / 2.2), 1), [x, y, -t / 2]);
   };
   for (const side of ["left", "right", "top", "bottom"] as const) for (const item of body[side] ?? []) part(side, item);
@@ -242,7 +324,7 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
 }
 
 /** The slab's options for a row: its size comes from the catalogue, as it stands. */
-export function slabOptions(body: SlabBody, standing: readonly [number, number, number], kind: "phone" | "desktop"): SlabOptions {
+export function slabOptions(body: SlabBody, standing: readonly [number, number, number], kind: "phone" | "desktop", state?: DeviceState): SlabOptions {
   const [sw, sh, t] = standing;
   const [W, H] = body.landscape ? [sh, sw] : [sw, sh];
   const { at, size } = picturePlace(body, W, H);
@@ -262,7 +344,8 @@ export function slabOptions(body: SlabBody, standing: readonly [number, number, 
     back: (add, _facts, m, frame) => {
       drawFront(add, body, W, H);
       drawBack(add, body, W, H, t);
-      drawEdges(add, body, W, H, t);
+      const keys = [...(body.left ?? []), ...(body.right ?? []), ...(body.top ?? []), ...(body.bottom ?? [])].some(([kind]) => kind === "button");
+      drawEdges(add, body, W, H, t, keys && state && (state.live || state.pressed) ? { m, frame, state } : undefined);
       m.printFace("back", [0, sh / 2, -t - 0.05], [0, 180, 0], sw * 0.5, sw * 0.1, frame);
     },
   };

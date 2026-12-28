@@ -1,4 +1,5 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
+import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
@@ -11,11 +12,13 @@ import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
+import { SG_PRESSINGS } from "./sega-moving.ts";
 import { VECTREX_PRESSINGS } from "./vectrex-moving.ts";
 import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
 
 import { ORIGINAL_PRESSINGS } from "./xbox-original-moving.ts";
+import { SLAB_ROWS } from "./slab-rows.ts";
 
 export interface Pressing {
   sound: SoundKind;
@@ -47,7 +50,8 @@ const MAC_LAPTOP_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", Control
 /** The older ones have an Enter key too, right of the space bar. */
 const OLD_MAC_LAPTOP_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "enter" };
 const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "alt", MetaLeft: "meta", NumpadEnter: "enter" };
-const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
+const THINKPAD_KEYS = { ...PC_LAPTOP_KEYS, ContextMenu: "menu" };
+const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "thinkpad-classic": THINKPAD_KEYS, thinkpad: PC_LAPTOP_KEYS, "thinkpad-bar": PC_LAPTOP_KEYS, "thinkpad-clickpad": PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
 /** A key that hardly moves is thin, and the first aluminium ones have the older, taller keys. */
 const laptopSound = (keys: (typeof LAPTOPS)[string]["keys"]): SoundKind => ((keys.travel ?? 2) < 1 ? "thin-key" : keys.layout === "chiclet-enter" ? "old-laptop-key" : "laptop-key");
 const laptops = Object.fromEntries(Object.entries(LAPTOPS).map(([key, { keys }]) => [key, { sound: laptopSound(keys), typed: LAPTOP_KEYS_BY_LAYOUT[keys.layout] ?? MAC_LAPTOP_KEYS }]));
@@ -74,7 +78,14 @@ const PHONE_KEYS = {
   ...{ NumpadMultiply: "star", NumpadDivide: "hash", Enter: "navi", NumpadEnter: "navi", Backspace: "c", ArrowUp: "up", ArrowDown: "down" },
 };
 const FLIP_KEYS = { ...PHONE_KEYS, Enter: "send", NumpadEnter: "send", Escape: "end", Backspace: "clr" };
+/** The phones with keys that are one bar: the number pad, Enter for the key under the screen, and Home and End for the two handsets. */
+const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", "nokia-8310", "nokia-6210", "nokia-6300", "nokia-1110", "nokia-5210", "nokia-3510", "nokia-3110", "nokia-6600", "nokia-3650", "sony-ericsson-t610", "sony-ericsson-t68i", "siemens-s55", "siemens-sl45", "siemens-c35", "siemens-me45", "nokia-6310", "nokia-6310i", "nokia-2110", "nokia-3330", "nokia-6230"];
+/** The bars with a whole keyboard, typed with the letters. */
+const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650", "blackberry-bold-9700", "blackberry-curve-8310"];
+const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
 const phones = {
+  ...Object.fromEntries(CANDYBARS.map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
+  ...Object.fromEntries(THUMB_BARS.map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
   ...Object.fromEntries(["bold-9900", "curve-8300", "curve-8520"].map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
   "nokia-3210": { sound: "phone-key" as const, typed: PHONE_KEYS },
   "nokia-5110": { sound: "phone-key" as const, typed: PHONE_KEYS },
@@ -83,7 +94,10 @@ const phones = {
   "razr-v3": { sound: "metal-pad-key" as const, typed: { ...FLIP_KEYS, Enter: "select", NumpadEnter: "select", Backspace: "clear", ArrowLeft: "soft-left", ArrowRight: "soft-right" } },
   "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
 };
+/** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
+const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-|^ipad-(air-13-inch|mini-a20)|^(nokia-xr20|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...slabKeys,
   ...phones,
   "macintosh-portable": { sound: "tactile-key", typed: PORTABLE_KEYS },
   "commodore-pet-2001": { sound: "calculator-key", typed: PET_KEYS },
@@ -108,6 +122,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...QUICKTAKE_PRESSINGS,
   ...POCKET_PRESSINGS,
   ...VECTREX_PRESSINGS,
+  ...CAMERA_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },
@@ -121,6 +136,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "siri-remote-1st-generation": { sound: "pad-button" },
   "siri-remote-2nd-generation": { sound: "pad-button" },
   ...MINI_PRESSINGS,
+  ...SG_PRESSINGS,
   "amiga-1000": { sound: "desk-key" },
   "amiga-1000-keyboard": { sound: "desk-key", typed: AMIGA_KEYS },
   "amiga-1000-mouse": { sound: "old-mouse" },

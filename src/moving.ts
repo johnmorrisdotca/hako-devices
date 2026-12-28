@@ -1,6 +1,6 @@
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
 import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS, APPLE_WIRES } from "./apple-moving.ts"; import { IBOOK_OPENINGS, IBOOK_PLACES, IBOOK_PLUGS, IBOOK_WIRES } from "./ibook-moving.ts"; import { QUICKTAKE_OPENINGS, QUICKTAKE_PLACES, QUICKTAKE_PLUGS } from "./quicktake-moving.ts";
-import { deviceByKey } from "./catalogue.ts";
+import { deviceByKey } from "./catalogue.ts"; import { CAMERA_KEYS, CAMERA_OPENINGS, CAMERA_PLACES, CAMERA_PLUGS } from "./camera-moving.ts";
 import { DUALSHOCK_PLACES, DUALSHOCK_PLUGS, DUALSHOCK_WIRES } from "./dualshock-moving.ts";
 import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
@@ -12,12 +12,12 @@ import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-m
 import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS, WII_U_WIRES } from "./wii-u-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
-import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS, MINI_WIRES } from "./retro-minis-moving.ts"; import { MEDIA_OPENINGS, MEDIA_PLACES } from "./media-moving.ts"; import { BAY_OPENINGS, BAY_PLACES, CELL_OPENINGS, CELL_PLACES, CELL_PLUGS } from "./cells-moving.ts";
+import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS, MINI_WIRES } from "./retro-minis-moving.ts"; import { MEDIA_OPENINGS, MEDIA_PLACES } from "./media-moving.ts"; import { BAY_OPENINGS, BAY_PLACES, CELL_OPENINGS, CELL_PLACES, CELL_PLUGS } from "./cells-moving.ts"; import { PACK_OPENINGS, PACK_PLACES, PACK_PLUGS } from "./laptop-moving.ts"; import { SG_PLACES, SG_PLUGS, SG_WIRES } from "./sega-moving.ts";
 export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter", "security-key"];
 /** Held in the hand too, though their kind is not: a mouse among the peripherals. */
-export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite"];
+export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "amiga-1000-mouse", "nintendo-switch", "nintendo-switch-lite", ...CAMERA_KEYS];
 /** Whether a device is held in the hand. */
 export const isHeld = (key: string): boolean => key === "apple-quicktake-100" || HELD_KEYS.includes(key) || (deviceByKey(key)?.tagIds.some((id) => HELD_KINDS.includes(id)) ?? false);
 /** How far down the 3D view's camera may go, in degrees from straight above: nearly right round for what is held, and a little under the table's edge for what stands on it. */
@@ -34,7 +34,7 @@ export interface WireFacts {
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES,
   ...DUALSHOCK_WIRES, ...ORIGINAL_WIRES,
-  ...Object.fromEntries(Object.entries({ ...WII_U_WIRES, ...IBOOK_WIRES, ...STEAM_WIRES, ...MINI_WIRES }).filter(([key]) => deviceByKey(key))),
+  ...Object.fromEntries(Object.entries({ ...WII_U_WIRES, ...IBOOK_WIRES, ...STEAM_WIRES, ...MINI_WIRES, ...SG_WIRES }).filter(([key]) => deviceByKey(key))),
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
@@ -174,7 +174,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   ...PLAYSTATION_PLACES,
   ...DUALSHOCK_PLACES,
   ...POWER_MAC_PLACES, ...XBOX_PLACES, ...ORIGINAL_PLACES, ...APPLE_PLACES, ...IBOOK_PLACES, ...QUICKTAKE_PLACES,
-  ...POCKET_PLACES, ...VECTREX_PLACES, ...MEDIA_PLACES, ...CELL_PLACES,
+  ...POCKET_PLACES, ...VECTREX_PLACES, ...MEDIA_PLACES, ...CELL_PLACES, ...PACK_PLACES, ...CAMERA_PLACES,
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "stylus" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "battery-door" },
@@ -325,7 +325,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   },
 
   // the keyboard's socket is at the back and its cord runs under the case: the keyboard lies in front of the case, or in the room under it; the mouse goes into the first socket on the right side
-  ...MINI_PLACES, "amiga-1000": {
+  ...MINI_PLACES, ...SG_PLACES, "amiga-1000": {
     keyboard: { at: [210.8, 55, -165], into: [0, 0, 1], up: [0, 1, 0], takes: ["amiga-1000-keyboard"], rest: { at: [0, 268], turn: 0, coil: [40, -60] }, tucked: true, sound: "plug" },
     garage: { at: [210.8, 55, -165], into: [0, 0, 1], up: [0, 1, 0], takes: ["amiga-1000-keyboard"], rest: { at: [0, 84], turn: 0, coil: [60, -120] }, behind: true, tucked: true, sound: "plug" },
     mouse: { at: [225.5, 52.5, 122], into: [-1, 0, 0], up: [0, 1, 0], takes: ["amiga-1000-mouse"], rest: { at: [312, 262], turn: 0, coil: [336, 96] }, sound: "plug" },
@@ -342,7 +342,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS, ...PAD_OPENINGS, ...WII_U_OPENINGS, ...STEAM_OPENINGS,
   ...PLAYSTATION_OPENINGS,
   ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS, ...IBOOK_OPENINGS, ...QUICKTAKE_OPENINGS,
-  ...POCKET_OPENINGS, ...VECTREX_OPENINGS, ...MEDIA_OPENINGS, ...CELL_OPENINGS,
+  ...POCKET_OPENINGS, ...VECTREX_OPENINGS, ...MEDIA_OPENINGS, ...CELL_OPENINGS, ...PACK_OPENINGS, ...CAMERA_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
     battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "battery-door" },
@@ -395,7 +395,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
-  ...CELL_PLUGS, ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS,
+  ...CELL_PLUGS, ...PACK_PLUGS, ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS, ...CAMERA_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS,
   ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS, ...IBOOK_PLUGS, ...QUICKTAKE_PLUGS,
@@ -416,7 +416,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "visor-screen-cover": { at: [0,0,0], into: [0,0,-1], up: [0,1,0] },
   "snes-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "super-famicom-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
-  ...MINI_PLUGS, "amiga-1000-keyboard": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  ...MINI_PLUGS, ...SG_PLUGS, "amiga-1000-keyboard": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "amiga-1000-mouse": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "playstation-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   dualshock: { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },

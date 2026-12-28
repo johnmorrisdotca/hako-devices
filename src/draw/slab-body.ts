@@ -11,7 +11,7 @@ const EDGE_COLOUR: Readonly<Record<string, string>> = { alu: "#5d6b80", "shell-s
 
 export function drawSlabBody(d: Drawing, model: Box, body: SlabBody) {
   const portrait = !body.landscape;
-  slabOnStand(d, model, { shell: EDGE_COLOUR[body.shell] ?? "#3e5f8a", picture: portrait ? phonePicture : homePicture });
+  slabOnStand(d, model, { shell: EDGE_COLOUR[body.shell] ?? "#3e5f8a", picture: body.landscape || body.wide ? homePicture : phonePicture });
   const { w, h, frame } = model.slabFacts as NonNullable<Box["slabFacts"]>;
   const [W, H] = portrait ? [w, h] : [h, w];
   const out: Vec3 = new THREE.Vector3(0, 0, 1).transformDirection(frame).toArray();
@@ -29,12 +29,14 @@ export function drawSlabBody(d: Drawing, model: Box, body: SlabBody) {
       }
     d.flat(pts, out, { fill, stroke: "#8fa1b8", sw: 0.6 }, layer);
   };
-  const { home, wheel, notch, island, receiver } = body.front;
+  const { home, wheel, notch, island, receiver, key, speakers } = body.front;
   if (wheel) {
     pill(W / 2, wheel[0], wheel[1] * 2, wheel[1] * 2, wheel[1], 5, "#c9ced6");
     pill(W / 2, wheel[0], wheel[2] * 2, wheel[2] * 2, wheel[2], 6, "#aab1bc");
   }
   if (home) pill(W / 2, home[0], home[1] * 2, home[1] * 2, home[1], 5);
+  if (key) pill(W / 2, key[0], key[1], key[2], key[3], 5);
+  for (const [sw, sh, y, x = W / 2] of speakers ?? []) pill(x, y, sw, sh, Math.min(sw, sh) / 2, 5);
   if (notch) pill(W / 2, body.screen[2] + notch[1] / 2 - 1, notch[0], notch[1] + 2, notch[2], 5);
   if (island) pill(W / 2, island[2], island[0], island[1], island[1] / 2, 5);
   if (receiver) pill(W / 2, receiver[2], receiver[0], receiver[1], receiver[1] / 2, 5);

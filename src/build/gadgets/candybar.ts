@@ -1,0 +1,418 @@
+// The telephones with keys that are one bar: one body, a window and its keys, read from a row for each model (candybar-*.ts). A row is measured in the pixels of one
+// straight photograph of the front, and the published height and width turn the pixels into millimetres. Heights of raised parts, the travel of the keys and the rounding of
+// the back are estimates. No marks: what was a maker's name is left blank.
+import * as THREE from "three";
+import { facing, type Gadget, lit, type Piece, type Point, place, pushed, roundRect, sheet, solid, turned } from "../solid.ts";
+import type { Material } from "../kit.ts";
+import { rbox } from "../kit.ts";
+import { mirrored, numbered, oval, type PhoneKey, phoneKeys, PHONE_SIGNS, plateOn, type Says, smooth, traced } from "./phone-parts.ts";
+import { body } from "./pocket-parts.ts";
+
+/** A box of the photograph: left, top, right and foot, and the radius of its corners, in pixels. */
+export type Box4 = readonly [x0: number, y0: number, x1: number, y1: number, r?: number];
+
+/** The signs of the keys, each drawn here: the two handsets, the dash and dots of the keys under the screen, arrows, and the rest. */
+export type Sign = "send" | "end" | "c" | "dash" | "dot" | "up" | "down" | "left" | "right" | "power" | "menu" | "slash" | "backslash" | "back" | "enter" | "shift" | "space" | "home" | "calendar" | "book" | "letter";
+
+export interface Cap {
+  /** Its middle, width and height in the photograph, or its outline. */
+  at?: readonly [x: number, y: number, w: number, h: number];
+  poly?: readonly Point[];
+  /** The corners, as a part of the shorter side: 0.5 is a pill or an oval. */
+  r?: number;
+  turn?: number;
+  sign?: Sign;
+  word?: string;
+  ink?: Material;
+  mat?: Material;
+  high?: number;
+}
+
+export interface Numbers {
+  /** The middles of the three columns, and of the four rows as they stand in the middle column. */
+  x: readonly [number, number, number];
+  y: readonly [number, number, number, number];
+  w: number;
+  h: number;
+  /** How much lower the two outer columns stand (one figure, or one for each row), and how far they lean, in pixels and degrees. */
+  drop?: number | readonly [number, number, number, number];
+  lean?: number;
+  r?: number;
+  /** The letters of an older phone, from 0 to 9, where they are not the present ones. */
+  abc?: readonly string[];
+  /** Letters beside the digit, under it, over it or none. */
+  letters?: "beside" | "under" | "over" | "none";
+  /** Outlines for keys that are not ovals, in pixels: four for the left column and four for the middle, the right column being the left one turned over; or one for each key. */
+  shapes?: { left: readonly (readonly Point[])[]; middle: readonly (readonly Point[])[] } | { each: readonly (readonly Point[])[] };
+  mat?: Material;
+  ink?: Material;
+  high?: number;
+  /** The height of a digit in millimetres. */
+  print?: number;
+}
+
+/** A keyboard of letters. Each entry of `rows` is [y, x of its first key, x of its last, keys]; a key is `name`, `name:sign above it`, and `*3` for one three keys wide. */
+export interface Board {
+  w: number;
+  h: number;
+  r?: number;
+  mat?: Material;
+  ink?: Material;
+  /** The colour of the second sign, over the letter, and of it where it is a digit. */
+  alt?: Material;
+  num?: Material;
+  /** How much lower the keys at the ends of a row stand than the middle ones, in pixels, and how far they lean, in degrees. */
+  bow?: number;
+  lean?: number;
+  high?: number;
+  /** Keys in another colour: the cap, its writing and their names. */
+  other?: readonly [mat: Material, ink: Material, names: string];
+  /** The height of a letter in millimetres. */
+  print?: number;
+  rows: readonly (readonly [y: number, x0: number, x1: number, keys: string, bow?: number])[];
+}
+
+export interface Candybar {
+  board?: Board;
+  /** Width, depth and height of the body, in millimetres. */
+  size: readonly [number, number, number];
+  /** The photograph: the pixel of the middle line, of the top and foot of the body, and its widest width in pixels. */
+  from: readonly [middle: number, top: number, foot: number, wide: number];
+  /** The right half of the outline, from the middle of the top to the middle of the foot, in pixels. */
+  half: readonly Point[];
+  shell: Material;
+  /** The back half, when it is not the shell's colour. */
+  rear?: Material;
+  cap?: Material;
+  ink?: Material;
+  /** How far the front and the back are rounded, in millimetres. */
+  round?: readonly [front: number, back: number];
+  /** Raised covers on the face: a material and an outline in pixels (a right half when it starts and ends on the middle line), and how high it stands. */
+  plates?: readonly (readonly [mat: Material, points: readonly Point[], high?: number])[];
+  window?: readonly [mat: Material, box: Box4];
+  /** The screen: a grey display of its own colour, or a lit colour screen. */
+  lcd: Box4;
+  screen?: Material | "lit";
+  /** Openings over the ear. */
+  holes?: readonly Box4[];
+  /** Flat marks on the face: a material and a box. */
+  marks?: readonly (readonly [mat: Material, box: Box4])[];
+  keys: Readonly<Record<string, Cap>>;
+  numbers?: Numbers;
+  /** The key that moves the choice: a bar, a rocker up and down, or a pad of four with a key in its middle. */
+  nav?: { kind: "bar" | "rocker" | "pad" | "stick"; at: readonly [x: number, y: number, w: number, h: number]; poly?: readonly Point[]; r?: number; mat?: Material; mid?: Material; ink?: Material };
+  /** Keys on the sides: the side, the name, and its middle and length down the photograph. */
+  sides?: readonly (readonly [side: "left" | "right", name: string, y: number, long: number])[];
+  /** A key on the top: its middle across and its width. */
+  power?: readonly [x: number, w: number];
+  /** The antenna's stub over the top: its middle across, its width and how far it stands over the top. */
+  antenna?: readonly [x: number, w: number, over: number, mat?: Material];
+  /** The back, in parts of the width from the left as seen from behind and of the height from the top: a camera, a flash, a speaker, the seam of the cover. */
+  back?: {
+    camera?: readonly [x: number, y: number, r: number];
+    flash?: readonly [x: number, y: number, r: number];
+    speaker?: readonly [x: number, y: number, holes: number];
+    seam?: number;
+    plates?: readonly (readonly [mat: Material, x0: number, y0: number, x1: number, y1: number, r: number])[];
+  };
+}
+
+const arc = (r: number, from: number, to: number, seg = 7): Point[] => Array.from({ length: seg + 1 }, (_, i): Point => {
+  const a = ((from + ((to - from) * i) / seg) * Math.PI) / 180;
+  return [r * Math.cos(a), r * Math.sin(a)];
+});
+/** A telephone's receiver lying on its side, its ends turned down. */
+const receiver = (s: number): Point[][] => [[[-1.25 * s, -0.35 * s], [-1.2 * s, 0.15 * s], [-0.6 * s, 0.45 * s], [0, 0.52 * s], [0.6 * s, 0.45 * s], [1.2 * s, 0.15 * s], [1.25 * s, -0.35 * s]], [[-1.25 * s, -0.35 * s], [-0.7 * s, -0.2 * s]], [[0.7 * s, -0.2 * s], [1.25 * s, -0.35 * s]]];
+const SIGNS: Readonly<Record<Sign, (s: number) => Point[][]>> = {
+  send: receiver,
+  end: receiver,
+  c: (s) => [arc(0.85 * s, 45, 315)],
+  dash: (s) => [[[-1.1 * s, 0], [1.1 * s, 0]]],
+  dot: (s) => [arc(0.3 * s, 0, 360)],
+  up: (s) => [[[-0.7 * s, -0.4 * s], [0, 0.45 * s], [0.7 * s, -0.4 * s]]],
+  down: (s) => [[[-0.7 * s, 0.4 * s], [0, -0.45 * s], [0.7 * s, 0.4 * s]]],
+  left: (s) => [[[0.4 * s, 0.7 * s], [-0.45 * s, 0], [0.4 * s, -0.7 * s]]],
+  right: (s) => [[[-0.4 * s, 0.7 * s], [0.45 * s, 0], [-0.4 * s, -0.7 * s]]],
+  slash: (s) => [[[-0.5 * s, -0.8 * s], [0.5 * s, 0.8 * s]]],
+  backslash: (s) => [[[-0.5 * s, 0.8 * s], [0.5 * s, -0.8 * s]]],
+  power: (s) => [arc(0.8 * s, 120, 420, 10), [[0, 1.05 * s], [0, 0.15 * s]]],
+  back: (s) => [[[0.9 * s, 0], [-0.9 * s, 0]], [[-0.25 * s, 0.6 * s], [-0.9 * s, 0], [-0.25 * s, -0.6 * s]]],
+  enter: (s) => [[[0.8 * s, 0.7 * s], [0.8 * s, -0.15 * s], [-0.8 * s, -0.15 * s]], [[-0.3 * s, 0.35 * s], [-0.8 * s, -0.15 * s], [-0.3 * s, -0.65 * s]]],
+  shift: (s) => PHONE_SIGNS.shift(1.6 * s),
+  space: (s) => PHONE_SIGNS.space(1.8 * s),
+  home: (s) => [[[-0.9 * s, 0], [0, 0.8 * s], [0.9 * s, 0]], [[-0.6 * s, 0.1 * s], [-0.6 * s, -0.7 * s], [0.6 * s, -0.7 * s], [0.6 * s, 0.1 * s]]],
+  calendar: (s) => [roundRect(1.7 * s, 1.4 * s, 0.15 * s, 2).concat([[0.85 * s, 0.55 * s]]), [[-0.85 * s, 0.25 * s], [0.85 * s, 0.25 * s]], [[-0.28 * s, 0.25 * s], [-0.28 * s, -0.7 * s]], [[0.28 * s, 0.25 * s], [0.28 * s, -0.7 * s]]],
+  book: (s) => [[[-0.6 * s, 0.8 * s], [0.6 * s, 0.8 * s], [0.6 * s, -0.8 * s], [-0.6 * s, -0.8 * s], [-0.6 * s, 0.8 * s]], arc(0.3 * s, 0, 360)],
+  letter: (s) => [[[-0.9 * s, 0.6 * s], [0.9 * s, 0.6 * s], [0.9 * s, -0.6 * s], [-0.9 * s, -0.6 * s], [-0.9 * s, 0.6 * s], [0, -0.05 * s], [0.9 * s, 0.6 * s]]],
+  menu: (s) => [[[-0.8 * s, 0.45 * s], [0.8 * s, 0.45 * s]], [[-0.8 * s, 0], [0.8 * s, 0]], [[-0.8 * s, -0.45 * s], [0.8 * s, -0.45 * s]]],
+};
+
+/** Ink that reads on a cap: dark on a pale one, pale on a dark one. */
+const PALE: ReadonlySet<string> = new Set(["console-white", "console-silver", "case-silver", "plastic-white", "console-pale", "steel", "alu", "game-white", "unit-white", "plastic-light-grey", "player-white", "key-chalk", "usb-white", "console-cream", "brushed-silver", "player-silver", "advance-ivory", "console-mist", "console-stone", "player-mirror", "player-key"]);
+const inkOn = (mat: Material): Material => (PALE.has(mat) ? "case-ink" : "calc-print-white");
+
+const LETTERS = ["", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"];
+const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "star", "0", "hash"];
+const boardKeys = (board: Board) => board.rows.flatMap(([y, x0, x1, keys, bow]) => keys.split(" ").map((token, i, all) => {
+  const [, name, alt, wide] = /^([^:*]+|[:*])(?::(.+?))?(?:\*([\d.]+))?$/.exec(token) ?? ["", token];
+  return { name, alt, wide: Number(wide ?? 1), y, bow: bow ?? board.bow ?? 0, x: all.length > 1 ? x0 + ((x1 - x0) * i) / (all.length - 1) : (x0 + x1) / 2 };
+}));
+/** What is printed on a key whose name is not its sign. */
+const PRINTED: Readonly<Record<string, string>> = { comma: ",", period: ".", at: "@", apostrophe: "'", question: "?", dollar: "$" };
+const ARM_NAMES = { bar: ["navi"], rocker: ["up", "down"], pad: ["up", "down", "left", "right", "navi"], stick: ["up", "down", "left", "right"] } as const;
+
+/** The names of every key a row has: what a test counts and a page presses. */
+export function candyKeys(row: Candybar): string[] {
+  return [...new Set([
+    ...Object.keys(row.keys), ...(row.numbers ? DIGITS : []), ...(row.board ? boardKeys(row.board).map((key) => key.name) : []), ...(row.nav ? ARM_NAMES[row.nav.kind] : []), ...(row.sides ?? []).map(([, name]) => name), ...(row.power ? ["power"] : []),
+  ])];
+}
+
+/** The x of the outline's edge at a height, on the right. */
+function edgeAt(outline: readonly Point[], y: number): number {
+  let best = 0;
+  outline.forEach(([x0, y0], i) => {
+    const [x1, y1] = outline[(i + 1) % outline.length];
+    if (y0 === y1 || (y0 - y) * (y1 - y) > 0) return;
+    best = Math.max(best, x0 + ((x1 - x0) * (y - y0)) / (y1 - y0));
+  });
+  return best;
+}
+/** The y of the outline's edge at a place across, at the top. */
+const topAt = (outline: readonly Point[], x: number): number => edgeAt(outline.map(([a, b]): Point => [b, a]), x);
+
+export function candybar(row: Candybar): Gadget {
+  const [width, depth, height] = row.size;
+  const [mid, top, foot, wide] = row.from;
+  const across = width / wide;
+  const up = height / (foot - top);
+  const px = traced(mid, foot, across, up);
+  const one = (x: number, y: number): Point => px([[x, y]])[0];
+  const face = depth / 2 - 1.15;
+  const rear = -depth / 2;
+  const halved = (points: readonly Point[]) => Math.abs(points[0][0] - mid) < 3 && Math.abs(points[points.length - 1][0] - mid) < 3;
+  const shaped = (points: readonly Point[], per = 2) => smooth(halved(points) ? mirrored(px(points)) : px(points), per);
+  const outline = shaped(row.half);
+  const [front, round] = row.round ?? [2.2, Math.min(4, depth * 0.22)];
+  const boxed = ([x0, y0, x1, y1, r = 6]: Box4, seg = 4): Point[] => {
+    const [cx, cy] = one((x0 + x1) / 2, (y0 + y1) / 2);
+    return roundRect((x1 - x0) * across, (y1 - y0) * up, r * across, seg).map(([x, y]): Point => [x + cx, y + cy]);
+  };
+
+  // the top of the highest cover under a point of the face, which a key or a window stands on
+  const covers = (row.plates ?? []).map(([mat, points, high = 0.35]) => ({ mat, high, points: shaped(points) }));
+  const inside = (points: readonly Point[], x: number, y: number) => points.reduce((odd, [x0, y0], i) => {
+    const [x1, y1] = points[(i + 1) % points.length];
+    return y0 > y !== y1 > y && x < x0 + ((x1 - x0) * (y - y0)) / (y1 - y0) ? !odd : odd;
+  }, false);
+  const stand = (x: number, y: number) => face + covers.reduce((most, cover) => (inside(cover.points, x, y) ? Math.max(most, cover.high) : most), 0);
+  const middleOf = (box: Box4): Point => one((box[0] + box[2]) / 2, (box[1] + box[3]) / 2);
+
+  const screen = (): Piece[] => {
+    const [x, y] = middleOf(row.lcd);
+    let z = stand(x, y);
+    const out: Piece[] = [];
+    if (row.window) {
+      const [mat, box] = row.window;
+      out.push(plateOn(mat, boxed(box), z - 0.1, z + 0.4, 0.2, 0.6));
+      z += 0.4;
+    }
+    const [w, h] = [(row.lcd[2] - row.lcd[0]) * across, (row.lcd[3] - row.lcd[1]) * up];
+    if (row.screen === "lit") out.push(sheet("hole", boxed(row.lcd), place(0, 0, z + 0.02), { weight: 0.4, lift: 0 }), lit(w - 0.4, h - 0.4, place(x, y, z + 0.08), { kind: "phone", radius: 0.3 }));
+    else {
+      out.push(sheet(row.screen ?? "lcd-grey", boxed(row.lcd), place(0, 0, z + 0.04), { weight: 0.45, tint: true, lift: 0 }));
+      // the bars for the signal at one side of the display and for the charge at the other, and two lines of words
+      for (const s of [-1, 1]) for (let j = 0; j < 4; j++) out.push(sheet("lcd-dark", roundRect(0.7 + 0.22 * j, Math.min(1, h * 0.06), 0.1, 1), place(x + s * (w / 2 - 1.5), y - h * 0.28 + j * h * 0.11, z + 0.07), { weight: 0, only: "mesh", lift: 0 }));
+      for (const [dy, part] of [[0.12, 0.5], [-0.05, 0.36]]) out.push(sheet("lcd-dark", roundRect(w * part, h * 0.085, 0.2, 1), place(x, y + h * dy, z + 0.07), { weight: 0, only: "mesh", lift: 0 }));
+    }
+    return out;
+  };
+
+  const capOutline = (cap: Cap, seg = 4): Point[] => {
+    if (cap.poly) return smooth(px(cap.poly), 2);
+    const [x, y, w, h] = cap.at ?? [mid, top, 1, 1];
+    const [cx, cy] = one(x, y);
+    const [a, b] = [(w * across) / 2, (h * up) / 2];
+    const r = cap.r ?? 0.3;
+    if (r >= 0.5) return oval(cx, cy, a, b, 22, -(cap.turn ?? 0));
+    const t = (-(cap.turn ?? 0) * Math.PI) / 180;
+    return roundRect(a * 2, b * 2, Math.min(a, b) * 2 * r, seg).map(([u, v]): Point => [cx + u * Math.cos(t) - v * Math.sin(t), cy + u * Math.sin(t) + v * Math.cos(t)]);
+  };
+  const size = (outline_: readonly Point[]) => {
+    const xs = outline_.map(([x]) => x);
+    const ys = outline_.map(([, y]) => y);
+    return [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)] as const;
+  };
+
+  const key = (name: string, outline_: Point[], more: Partial<PhoneKey>): PhoneKey => ({ name, outline: outline_, mat: row.cap ?? "console-white", high: 1.1, ...more });
+  const press = (keys: readonly PhoneKey[]): Piece[] => keys.flatMap((each) => {
+    const xs = each.outline.map(([x]) => x);
+    const ys = each.outline.map(([, y]) => y);
+    return phoneKeys([each], { face: stand((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2), well: 0.35, travel: 0.6 });
+  });
+
+  const named = Object.entries(row.keys).map(([name, cap]) => {
+    const shape = capOutline(cap);
+    const [w, h] = size(shape);
+    const mat = cap.mat ?? row.cap ?? "console-white";
+    const ink = cap.ink ?? (cap.sign === "send" ? "calc-print-leaf" : cap.sign === "end" ? "calc-print-red" : (row.ink ?? inkOn(mat)));
+    const s = Math.min(w * 0.26, h * 0.5, 1.8);
+    const says: Says[] = cap.sign ? [{ lines: SIGNS[cap.sign](s), thick: Math.max(0.3, s * (cap.sign === "send" || cap.sign === "end" ? 0.36 : 0.24)) }] : cap.word ? [{ word: cap.word, high: Math.min(2.4, h * 0.55, (w * 1.1) / cap.word.length), thick: 0.28 }] : [];
+    return key(name, shape, { mat, ink, says, high: cap.high ?? 1.1 });
+  });
+
+  const digits = (): PhoneKey[] => {
+    const n = row.numbers;
+    if (!n) return [];
+    const mat = n.mat ?? row.cap ?? "console-white";
+    const ink = n.ink ?? row.ink ?? inkOn(mat);
+    return DIGITS.map((name, i) => {
+      const [r, c] = [Math.floor(i / 3), i % 3];
+      const each = n.shapes && "each" in n.shapes ? n.shapes.each[i] : undefined;
+      const column = n.shapes && !("each" in n.shapes) ? (c === 1 ? n.shapes.middle[r] : n.shapes.left[r]) : undefined;
+      const own = each ?? (c === 2 ? column?.map(([x, y]): Point => [2 * mid - x, y]) : column);
+      const shape = own ? smooth(px(own), 2) : capOutline({ at: [n.x[c], n.y[r] + (c === 1 ? 0 : typeof n.drop === "number" ? n.drop : (n.drop?.[r] ?? 0)), n.w, n.h], r: n.r ?? 0.45, turn: (c - 1) * (n.lean ?? 0) });
+      const w = n.w * across;
+      const h = n.h * up;
+      const high = n.print ?? Math.min(2.8, h * 0.62, w * 0.34);
+      const small = high * 0.58;
+      const style = n.letters ?? "beside";
+      const letters = n.abc?.[Number(name)] || (name >= "2" && name <= "9" ? LETTERS[Number(name) - 1] : "");
+      let says: Says[];
+      if (name === "star") says = [{ lines: PHONE_SIGNS.star(high * 0.8), thick: high * 0.12, at: [-w * 0.15, 0] }, { lines: PHONE_SIGNS.plus(high * 0.65), thick: high * 0.09, at: [w * 0.17, 0] }];
+      else if (name === "hash") says = [{ word: "#", high, thick: high * 0.13, at: [-w * 0.15, 0] }, { lines: PHONE_SIGNS.shift(high * 0.8), thick: high * 0.08, at: [w * 0.17, 0] }];
+      else if (name === "0" && !letters) says = [{ word: "0", high, thick: high * 0.14, at: [-w * 0.1, 0] }, { lines: PHONE_SIGNS.space(high * 0.6), thick: high * 0.09, at: [w * 0.17, -high * 0.2] }];
+      else if (name === "1") says = [{ word: "1", high, thick: high * 0.14, at: [-w * 0.17, 0] }, { lines: PHONE_SIGNS.mail(high * 0.62), thick: high * 0.08, at: [w * 0.13, -high * 0.12] }];
+      else if (style === "beside") says = numbered(name, letters, w, { high, small: Math.min(small, (w - high * 0.6 - 0.8) / (letters.length * 0.7)) });
+      else if (style === "over") says = [{ word: name, high, thick: high * 0.14, at: [0, -h * 0.14] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, h * 0.24] }];
+      else if (style === "under") says = [{ word: name, high, thick: high * 0.14, at: [0, h * 0.16] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, -h * 0.24] }];
+      else says = [{ word: name, high, thick: high * 0.14 }];
+      return key(name, shape, { mat, ink, says, high: n.high ?? 1.1 });
+    });
+  };
+
+  const letters = (): PhoneKey[] => {
+    const b = row.board;
+    if (!b) return [];
+    const mat = b.mat ?? row.cap ?? "console-night";
+    const ink = b.ink ?? row.ink ?? inkOn(mat);
+    const reach = Math.max(1, ...boardKeys(b).map((each) => Math.abs(each.x - mid)));
+    const high = b.print ?? Math.min(2.2, b.h * up * 0.5);
+    return boardKeys(b).map((each) => {
+      const off = (each.x - mid) / reach;
+      const wide = each.wide * b.w;
+      const low = each.y + each.bow * off * off;
+      const shape = capOutline({ at: [each.x, low, wide, b.h], r: b.r ?? 0.3, turn: (b.lean ?? 0) * off }, 2);
+      const [w, h] = [wide * across, b.h * up];
+      const at: [number, number] = each.alt ? [0, -h * 0.15] : [0, 0];
+      const sign = ({ delete: "back", enter: "enter", shift: "shift", "shift-right": "shift", space: "space" } as const)[each.name as "delete"];
+      const label = PRINTED[each.name] ?? (each.name.length === 1 ? each.name.toUpperCase() : each.name);
+      const main: Says = sign ? { lines: SIGNS[sign](Math.min(1.1, w * 0.28, h * 0.4)), thick: Math.max(0.2, high * 0.12), at }
+        : { word: label, high: label.length === 1 ? high : Math.min(high * 0.75, (w * 1.2) / label.length), thick: high * 0.14, at };
+      const own = b.other?.[2].split(" ").includes(each.name) ? b.other : undefined;
+      const [cap, print] = own ?? [mat, ink];
+      const over: Says[] = each.alt ? [{ word: each.alt, high: high * 0.62, ink: own?.[1] ?? (/^\d$/.test(each.alt) ? b.num : undefined) ?? b.alt ?? ink, at: [0, h * 0.25], only: "mesh" }] : [];
+      return key(each.name, shape, { mat: cap, ink: print, says: [main, ...over], high: b.high ?? 0.9, drawn: capOutline({ at: [each.x, low, wide, b.h], r: 0, turn: (b.lean ?? 0) * off }, 1) });
+    });
+  };
+
+  const nav = (): Piece[] => {
+    const n = row.nav;
+    if (!n) return [];
+    const [x, y, w, h] = n.at;
+    const mat = n.mat ?? row.cap ?? "console-white";
+    const ink = n.ink ?? row.ink ?? inkOn(mat);
+    const [a, b] = [(w * across) / 2, (h * up) / 2];
+    const shape = capOutline({ at: n.at, poly: n.poly, r: n.r ?? (n.kind === "pad" ? 0.5 : 0.45) });
+    const s = Math.min(1.1, a * 0.35, b * 0.5);
+    const mark = (sign: Sign, at: Point): Says => ({ lines: SIGNS[sign](s), thick: Math.max(0.2, s * 0.24), at });
+    if (n.kind === "bar") return press([key("navi", shape, { mat, ink, says: [mark("dash", [0, 0])] })]);
+    if (n.kind === "rocker") return press([key("rocker", shape, { mat, ink, arms: ["up", "down"], says: [mark("up", [0, b * 0.5]), mark("down", [0, -b * 0.5])] })]);
+    const [cx, cy] = one(x, y);
+    const arms = ["up", "down", "left", "right"];
+    if (n.kind === "stick") return press([key("stick", oval(cx, cy, a, b, 20), { mat, arms, high: 1.5 })]);
+    const pad = key("pad", shape, { mat, ink, arms, high: 0.85, says: [mark("up", [0, b * 0.74]), mark("down", [0, -b * 0.74]), mark("left", [-a * 0.77, 0]), mark("right", [a * 0.77, 0])] });
+    const inner = oval(cx, cy, a * 0.5, b * 0.5, 20);
+    return [...press([pad]), ...phoneKeys([key("navi", inner, { mat: n.mid ?? mat, high: 0.6 })], { face: stand(cx, cy) + 0.7, well: 0.3, travel: 0.5 })];
+  };
+
+  // a key on an edge looks out of it, and goes in
+  const edgeKey = (name: string, long: number, thick: number, at: THREE.Matrix4): Piece => solid(row.cap ?? "console-white", rbox(long, thick, 1.3, 0.45, 2), at, { weight: 0.6, plain: true, line: new THREE.BoxGeometry(long, thick, 1.3), press: { names: [name], travel: 0.4 } });
+  const sides = (row.sides ?? []).map(([side, name, y, long]) => {
+    const [, at] = one(mid, y);
+    const x = edgeAt(outline, at) - 0.15;
+    const turnedUp = (side === "right" ? facing.right(x, at, 0) : facing.left(-x, at, 0)).multiply(place(0, 0, 0, 0, 0, 90));
+    return edgeKey(name, long * up, Math.min(2.8, depth * 0.18), turnedUp);
+  });
+  const power = (): Piece[] => {
+    if (!row.power) return [];
+    const [x] = one(row.power[0], foot);
+    return [edgeKey("power", row.power[1] * across, Math.min(4, depth * 0.24), facing.top(x, topAt(outline, x) - 0.2, 0))];
+  };
+  const antenna = (): Piece[] => {
+    if (!row.antenna) return [];
+    const [at, w, over, mat = row.shell] = row.antenna;
+    const [x] = one(at, foot);
+    const r = (w * across) / 2;
+    const to = height + over * up;
+    const from = topAt(outline, x) - 4;
+    return [turned(mat, [[r, from], [r, to - r * 0.8], [r * 0.8, to - r * 0.25], [r * 0.4, to]], place(x, 0, -depth * 0.18), { weight: 1.1 }, 16, 12)];
+  };
+
+  const behind = (): Piece[] => {
+    const b = row.back;
+    const out: Piece[] = [];
+    // from the left as seen from behind is from the right of the front
+    const spot = (x: number, y: number): Point => [(0.5 - x) * width, (1 - y) * height];
+    const flat = (mat: Material, points: readonly Point[], x: number, y: number, deep: number, weight = 0.5) => pushed(mat, points, deep, deep * 0.45, facing.back(x, y, rear + 0.12), { weight, plain: true, tint: true }, 2);
+    for (const [mat, x0, y0, x1, y1, r] of b?.plates ?? []) {
+      const [cx, cy] = spot((x0 + x1) / 2, (y0 + y1) / 2);
+      out.push(flat(mat, roundRect((x1 - x0) * width, (y1 - y0) * height, r, 6), cx, cy, 0.42));
+    }
+    const lift = b?.plates ? 0.45 : 0.02;
+    if (b?.seam !== undefined) {
+      const [, y] = spot(0.5, b.seam);
+      out.push(sheet("hole", roundRect(Math.max(4, edgeAt(outline, y) * 2 - round * 1.6), 0.35, 0.15, 2), facing.back(0, y, rear - 0.02), { weight: 0.35, tint: true }));
+    }
+    if (b?.camera) {
+      const [x, y, r] = b.camera;
+      const [cx, cy] = spot(x, y);
+      out.push(flat("case-silver", oval(0, 0, r * 1.35, r * 1.35, 20), cx, cy, 0.7), sheet("black-glass", oval(0, 0, r, r, 18), facing.back(cx, cy, rear - 0.62), { weight: 0.4 }), sheet("lens-grey", oval(0, 0, r * 0.42, r * 0.42, 10), facing.back(cx, cy, rear - 0.68), { weight: 0, only: "mesh" }));
+    }
+    if (b?.flash) {
+      const [x, y, r] = b.flash;
+      const [cx, cy] = spot(x, y);
+      out.push(flat("pale-glass", oval(0, 0, r, r, 14), cx, cy, 0.55));
+    }
+    if (b?.speaker) {
+      const [x, y, holes] = b.speaker;
+      const [cx, cy] = spot(x, y);
+      for (let i = 0; i < holes; i++) out.push(sheet("hole", oval((i - (holes - 1) / 2) * 1.8, 0, 0.5, 0.5, 8), facing.back(cx, cy, rear - lift), { weight: 0.3, tint: true }));
+    }
+    return out;
+  };
+
+  return {
+    pieces: [
+      // one body, or two halves of two colours that meet on the sides
+      ...(row.rear
+        ? [body(row.rear, outline, rear, rear + depth * 0.42 + 0.02, { back: round, steps: 4 }, place(), { weight: 1.6 }), body(row.shell, outline, rear + depth * 0.42, face, { front, steps: 4 }, place(), { weight: 1.3 })]
+        : [body(row.shell, outline, rear, face, { front, back: round, steps: 4 }, place(), { weight: 1.6 })]),
+      ...covers.map((cover) => plateOn(cover.mat, cover.points, face - 0.2, face + cover.high, Math.min(0.3, cover.high), 0.7)),
+      ...screen(),
+      ...(row.holes ?? []).map((box) => sheet("hole", boxed(box, 3), place(0, 0, stand(...middleOf(box)) + 0.06), { weight: 0.35, tint: true, lift: 0.04 })),
+      ...(row.marks ?? []).map(([mat, box]) => sheet(mat, boxed(box, 3), place(0, 0, stand(...middleOf(box)) + 0.03), { weight: 0.3, tint: true, lift: 0.04 })),
+      ...press(named),
+      ...nav(),
+      ...press(digits()),
+      ...press(letters()),
+      ...sides,
+      ...power(),
+      ...antenna(),
+      ...behind(),
+      // the plug of the charger and the connector in the foot
+      sheet("hole", oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { weight: 0.4 }),
+      sheet("hole", roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { weight: 0.4 }),
+    ],
+  };
+}

@@ -45,6 +45,8 @@ export interface Says {
   at?: Point;
   turn?: number;
   ink?: Material;
+  /** In the model only, when it is too fine for a drawing. */
+  only?: "mesh";
 }
 
 export interface PhoneKey {
@@ -57,6 +59,8 @@ export interface PhoneKey {
   ink?: Material;
   /** A key that rocks has the names of its arms, and turns by `turn` degrees about `pivot`. */
   arms?: readonly string[];
+  /** A plainer outline for the drawing's one line, where there are too many keys for the cap's own two. */
+  drawn?: readonly Point[];
   pivot?: Point;
   turn?: number;
 }
@@ -73,23 +77,25 @@ export interface Caps {
 /** A telephone's keys: the gap round each, its cap, and what is written on it, all going down together. */
 export function phoneKeys(keys: readonly PhoneKey[], { face, well = 0.35, wellMat = "hole", travel = 0.7 }: Caps): Piece[] {
   return keys.flatMap((key) => {
-    const { name, outline, mat, high = 1.3, says = [], arms, turn = 0 } = key;
+    const { name, outline, mat, high = 1.3, says = [], arms, turn = 0, drawn } = key;
     const [cx, cy] = key.pivot ?? middle(outline);
     // the cap's own frame: at the middle of the key, turned so that the arms of a rocker lie along its up and across
     const at = place(cx, cy, face, 0, 0, turn);
     const back = new THREE.Matrix4().makeRotationZ((-turn * Math.PI) / 180).multiply(new THREE.Matrix4().makeTranslation(-cx, -cy, 0));
-    const own = outline.map(([x, y]): Point => {
+    const turned = ([x, y]: Point): Point => {
       const p = new THREE.Vector3(x, y, 0).applyMatrix4(back);
       return [p.x, p.y];
-    });
+    };
+    const own = outline.map(turned);
+    const plain = drawn?.map(turned);
     const press = { names: arms ?? [name], travel };
-    const cap: Solid = solid(mat, domed(own, high), at, { weight: 0.55, plain: true, tint: true, press, line: skin([atDepth(own, 0), atDepth(own, high)], 30, [false, true]) });
+    const cap: Solid = solid(mat, domed(own, high), at, { weight: 0.55, plain: true, tint: true, press, line: skin(plain ? [atDepth(plain, high - 0.05), atDepth(plain, high)] : [atDepth(own, 0), atDepth(own, high)], 30, [false, true]) });
     // the gap is in the mesh only: in a drawing the cap's own line says as much for fewer bytes
     const gap: Piece[] = well > 0 ? [pushed(wellMat, inset(outline, -well), 0.12, 0, place(0, 0, face - 0.02), { weight: 0, only: "mesh" })] : [];
-    const writing = says.flatMap(({ word, lines, high: size = 2.4, thick = size * 0.13, at: [dx, dy] = [0, 0], turn: tilt = 0, ink = key.ink ?? "case-ink" }) => {
+    const writing = says.flatMap(({ word, lines, high: size = 2.4, thick = size * 0.13, at: [dx, dy] = [0, 0], turn: tilt = 0, ink = key.ink ?? "case-ink", only }) => {
       const where = place(cx + dx, cy + dy, face + high + 0.03, 0, 0, tilt);
       const made = word === undefined ? [strokes(ink, lines ?? [], thick, where)] : words([{ word, high: size, ink, thick, x: 0, y: 0 }], where);
-      return made.map((piece): Solid => ({ ...piece, press, split: undefined }));
+      return made.map((piece): Solid => ({ ...piece, press, split: undefined, ...(only && { only }) }));
     });
     return [...gap, cap, ...writing];
   });
