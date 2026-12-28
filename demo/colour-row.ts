@@ -14,7 +14,7 @@ const HOW: Readonly<Record<string, string>> = {
 function chipOf(colour: MachineColour): HTMLButtonElement {
   const chip = document.createElement("button");
   chip.type = "button";
-  chip.className = "chip colour-chip";
+  chip.className = "fam-chip colour-chip";
   chip.dataset.testid = "colour-chip";
   chip.dataset.colour = colour.name;
   chip.dataset.drawn = String(colour.drawing !== null);

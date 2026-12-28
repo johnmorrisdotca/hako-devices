@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { renderDocs } from "./docs-site.ts";
+import { buildFamilyParts, copyFamilyCss } from "@johnmorrisdotca/kazoku-ui/family-style";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 import { familyBoot, renderEmbed, renderIndex } from "./page.ts";
 
@@ -19,6 +20,7 @@ writeFileSync(join(site, "index.html"), renderIndex().replace("  </head>", `    
 writeFileSync(join(site, "family-boot.js"), familyBoot());
 publishThumbnails(root, site);
 writeFileSync(join(site, "embed.html"), renderEmbed());
+cpSync(join(root, "demo", "cards"), join(site, "cards"), { recursive: true });
 cpSync(join(root, "demo", "demo.css"), join(site, "demo.css"));
 cpSync(join(root, "dist", "assets"), join(site, "assets"), { recursive: true });
 cpSync(join(root, "dist", "machines.json"), join(site, "machines.json"));
@@ -36,11 +38,10 @@ await build({
   define: { "process.env.NODE_ENV": '"production"' },
   logLevel: "warning",
 });
-writeFileSync(join(site, "kazoku-parts.src.js"), `import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n`);
-await build({ entryPoints: [join(site, "kazoku-parts.src.js")], outfile: join(site, "kazoku-parts.js"), bundle: true, format: "esm", minify: true, logLevel: "warning", absWorkingDir: root });
-rmSync(join(site, "kazoku-parts.src.js"));
 cpSync(join(root, "demo", "react-check.html"), join(site, "react-check.html"));
 cpSync(join(root, "demo", "element-check.html"), join(site, "element-check.html"));
-renderDocs(root, join(site, "docs"));
+copyFamilyCss(site);
+await buildFamilyParts(site, root);
+renderDocs(root, site);
 writeFileSync(join(site, ".nojekyll"), "");
 console.log("site/ is ready");

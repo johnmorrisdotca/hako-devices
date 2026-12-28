@@ -108,7 +108,7 @@ export function createStage(startStyle: () => string) {
   // ----------------------------------------------------------- the options
   function choiceRow(label: string, choices: readonly [string, string][], now: string, testid: string, pick: (value: string) => void) {
     const row = el("div", { className: "option-row" }, el("span", { className: "option-label", textContent: t(label) }));
-    const buttons = el("div", { className: "seg" });
+    const buttons = el("div", { className: "fam-seg" });
     buttons.setAttribute("role", "group");
     buttons.setAttribute("aria-label", t(label));
     for (const [value, words] of choices) {

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
+import { renderIndex } from "../scripts/page.ts";
 
 interface Template {
   FAMILY: { id: string; name: string; kana: string }[];
@@ -12,7 +13,6 @@ interface Template {
   FAMILY_TEMPLATE_VERSION: string;
   familyRepo(id: string): string;
   familyHeader(options: { id: string }): string;
-  familyFooter(options: { id: string }): string;
 }
 interface Writer {
   familyBlockOf(readme: string): string | null;
@@ -45,20 +45,34 @@ test("it lists every package of the family, in order, each with its Japanese nam
   assert.ok(template.FAMILY.some((one) => one.id === id));
 });
 
-test("this package is on npm: the header has the npm pill and the footer the install line", () => {
+test("this package is on npm: the header has the npm pill and Use it has the install line", () => {
   assert.ok(!template.FAMILY_NOT_ON_NPM.includes(id));
   assert.ok(template.familyHeader({ id }).includes(`https://www.npmjs.com/package/@johnmorrisdotca/${id}`));
-  assert.ok(template.familyFooter({ id }).includes(`npm install @johnmorrisdotca/${id}`));
+  assert.ok(renderIndex().split('id="use"')[1].includes(`npm install @johnmorrisdotca/${id}`));
 });
 
 test("the demo page is made with the family's header and footer, with the kazoku-ui language picker and theme switch in the header", () => {
   const page = read("scripts/page.ts");
-  for (const call of ["familyHead(", "familyHeader(", "familyFooter(", "familyUnreviewed(", "FAMILY_SCRIPT"]) assert.ok(page.includes(call), call);
+  for (const call of ["familyHead(", "familyHeader(", "familyFooter(", "withFamilyTabs(", "familyUnreviewed(", "FAMILY_SCRIPT"]) assert.ok(page.includes(call), call);
   const html = read("demo/index.html");
-  for (const marker of ["family:head", "family:header", "family:unreviewed", "family:footer", "family:scripts"]) assert.ok(html.includes(`<!--${marker}`), marker);
+  for (const marker of ["family:head", "family:header", "family:tabs", "family:unreviewed", "family:footer", "family:scripts"]) assert.ok(html.includes(`<!--${marker}`), marker);
   const header = template.familyHeader({ id });
   assert.ok(header.includes("<kazoku-language-picker"));
   assert.ok(header.includes("<kazoku-theme-switch"));
+});
+
+test("the drawing tabs keep the device and its embed together and the footer credits the work once", () => {
+  const html = renderIndex();
+  assert.deepEqual([...html.matchAll(/role="tabpanel" id="([^"]+)"/g)].map((match) => match[1]), ["browse", "builder", "lineup", "screen", "more", "use"]);
+  const browse = html.slice(html.indexOf('id="browse"'), html.indexOf('id="builder"'));
+  assert.ok(browse.includes('id="hero"'));
+  assert.ok(browse.includes('id="embed-panel"'));
+  const { credits } = JSON.parse(read("docs/site.json"));
+  const footer = html.slice(html.indexOf("<footer"));
+  assert.equal(html.split(`data-text-en="${credits.en}"`).length, 2);
+  assert.ok(footer.includes(`data-text-en="${credits.en}" data-text-ja="${credits.ja}">${credits.en}</p>`));
+  assert.equal(html.split(credits.href).length, 2);
+  assert.ok(footer.includes(credits.href));
 });
 
 test("the README's family is the block scripts/family-readme.mjs writes from the template, under a heading of its own, naming every package once", () => {

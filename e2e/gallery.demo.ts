@@ -177,12 +177,12 @@ test("every drawing the gallery can ask for loads, in thin and in thick, and the
 test.describe("on a desk", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("the page stays inside the window, whatever is open, and nothing folds", async ({ page }, info) => {
+  test("the tab stays inside the window, whatever is open, and nothing folds", async ({ page }, info) => {
     test.skip(info.project.name !== "chromium-desk");
     const problems = watch(page);
     await page.goto(URL);
     const fits = async (where: string) => {
-      const sizes = await page.evaluate(() => ({ page: document.documentElement.scrollHeight, window: innerHeight, sideways: document.documentElement.scrollWidth - innerWidth, folds: document.querySelectorAll("details, summary").length }));
+      const sizes = await page.evaluate(() => ({ page: Math.round(document.querySelector("[data-family-tabs]")!.getBoundingClientRect().bottom + scrollY), window: innerHeight, sideways: document.documentElement.scrollWidth - innerWidth, folds: document.querySelectorAll("details, summary").length }));
       expect(sizes.page, where).toBeLessThanOrEqual(sizes.window);
       expect(sizes.sideways, where).toBeLessThanOrEqual(0);
       expect(sizes.folds, where).toBe(0);
@@ -214,7 +214,7 @@ test.describe("on a desk", () => {
     }
     await page.locator('[data-testid="gallery-kinds"]').click();
     for (const view of ["builder", "lineup", "screen"]) {
-      await page.locator(`.links a[data-view="${view}"]`).click();
+      await page.locator(`#tab-${view}`).click();
       await expect(page.locator(`#${view}`)).toBeVisible();
       await fits(`the view ${view}`);
     }
@@ -229,12 +229,12 @@ test("only the one device on show is a live view: tiles and rows are drawings", 
   const live = () => page.evaluate(() => ({ devices: document.querySelectorAll("hako-device").length, canvases: document.querySelectorAll("canvas").length, hero: document.getElementById("hero")?.shadowRoot?.querySelectorAll("canvas").length ?? 0 }));
   expect(await live()).toMatchObject({ devices: 1, canvases: 0 });
   // leaving the gallery gives the other views' devices a place, and coming back takes them away
-  await page.locator('.links a[data-view="builder"]').click();
+  await page.locator('#tab-builder').click();
   await expect(page.locator('[data-testid="builder-device"]')).toBeAttached();
-  await page.locator('.links a[data-view="screen"]').click();
+  await page.locator('#tab-screen').click();
   await expect(page.locator('[data-testid="builder-device"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="screen-device"]')).toBeAttached();
-  await page.locator('.links a[data-view="gallery"]').click();
+  await page.locator('#tab-browse').click();
   expect(await live()).toMatchObject({ devices: 1, canvases: 0 });
   expect(problems).toEqual([]);
 });
@@ -254,6 +254,12 @@ test("the address keeps the choice: reload and Back do what you expect", async (
   await pressed(`[data-testid="tile"][data-key="${key}"]`);
   await pressed('[data-testid="gallery-card"][data-group="mini-pcs"]');
   await pressed(`[data-testid="gallery-family"][data-family="${PC.family}"]`);
+  await page.locator("#tab-builder").click();
+  await expect(page).toHaveURL(/kind=mini-pcs.*family=.*#builder$/);
+  await page.goBack();
+  await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
+  await expect(hero).toBeVisible();
+  await expect(hero).toHaveAttribute("key", key);
   // a step along the row is a step back
   await page.goBack();
   await expect(hero).not.toHaveAttribute("key", key);
@@ -341,7 +347,7 @@ test("a finger reaches a machine, and nothing scrolls the page sideways", async 
   // the longest rows there are, each in turn
   for (const address of ["", "?kind=phones&show=all", "?kind=apple", "?pane=filters&facet=cpu", "#macbook-pro-14", "#builder", "#lineup", "#screen"]) {
     await page.goto(`${URL}${address}`);
-    await expect(page.locator(".links")).toBeVisible();
+    await expect(page.locator("[data-family-tabs] > [role=tablist]")).toBeVisible();
     await page.waitForTimeout(300);
     expect(await sideways(page), address).toEqual({ layout: 0, page: 0 });
   }

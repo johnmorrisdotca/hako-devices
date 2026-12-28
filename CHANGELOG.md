@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.12.1] - 2026-12-28
+
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+- On phones and tablets the demo's list comes first and the device under it, and picking a machine brings the device fully into sight. / スマートフォンとタブレットでは、デモの一覧が先に、機器がその下に出ます。機器を選ぶと、その全体が見える位置まで動きます。
+
 ## [1.12.0] - 2026-12-28
 
 ### Added
