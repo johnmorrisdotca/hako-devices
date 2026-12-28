@@ -109,7 +109,7 @@ export const MATERIALS = {
   "glass-red": { color: "#a3202b", metal: 0.35, rough: 0.2 },
   "glass-purple": { color: "#6c5b8c", metal: 0.35, rough: 0.2 },
   "glass-frost": { color: "#bac5d3", metal: 0, rough: 0.2 },
-  "shell-granite": { color: "#6a6e78", metal: 0.35, rough: 0.55 },
+  "shell-granite": { color: "#4c5466", metal: 0.35, rough: 0.55 },
   "glass-coral": { color: "#4a86a6", metal: 0.35, rough: 0.18 },
   "glass-sky": { color: "#6f9fd2", metal: 0.2, rough: 0.14 },
   "glass-orchid": { color: "#4d4956", metal: 0.35, rough: 0.2 },
