@@ -160,4 +160,8 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["surface-pro-x-1st-generation", "Surface Pro X (1st generation), 2019", [287, 208, 7.3], { "usb-c": 2, power: 1 }],
   ["surface-pro-x-2nd-generation", "Surface Pro X (2nd generation), 2020", [287, 208, 7.3], { "usb-c": 2, power: 1 }],
   ["surface-2", "Surface 2, 2013", [274.5, 172.4, 8.8], { "usb-a": 1, "hdmi-micro": 1, audio: 1, power: 1 }],
+  ["google-nexus-7-2012", "Nexus 7, 2012", [120, 198.5, 10.45], { "micro-usb": 1, audio: 1 }],
+  ["google-nexus-7-2013", "Nexus 7, 2013", [114, 200, 8.65], { "micro-usb": 1, audio: 1 }],
+  ["samsung-galaxy-tab-3-10-1", "Galaxy Tab 3 10.1, 2013", [243.1, 176.1, 8], { "micro-usb": 1 }],
+  ["samsung-galaxy-tab-s10-fe", "Galaxy Tab S10 FE, 2025", [254.3, 165.8, 6], { "usb-c": 1 }],
 ];
