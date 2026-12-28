@@ -22,7 +22,7 @@ export const NOKIA_FOLDS: Readonly<Record<string, Folding>> = {
         end: { at: [1046, 1362, 92, 82], r: 0.3, sign: "end", high: 0.6 },
       },
       nav: { kind: "pad", at: [881, 1304, 190, 182], r: 0.25, mat: "sheen-gold", ink: "console-blue" },
-      numbers: { x: [732, 883, 1031], y: [1478, 1593, 1710, 1826], w: 140, h: 104, r: 0.2, print: 2.4, high: 0.6 },
+      numbers: { x: [732, 883, 1031], y: [1478, 1593, 1710, 1826], w: 140, h: 104, r: 0.2, ink: "console-blue", print: 2.4, high: 0.6 },
       sides: [["left", "volume-up", 1330, 90], ["left", "volume-down", 1440, 90]],
       back: { seam: 0.78, plates: [["case-silver", 0.27, 0.1, 0.67, 0.175, 2.4], ["matte-black", 0.29, 0.11, 0.65, 0.165, 2]] },
     },
