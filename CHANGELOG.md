@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- - Drew the GoPro HERO3 Black, HERO3+ Black, HERO4 Black and HERO4 Silver with their batteries, and the clear waterproof case: a camera goes into the case, its keys press and its back swings down. / GoPro HERO3 Black・HERO3+ Black・HERO4 Black・HERO4 Silver とその電池、透明の防水ケースを描きました。ケースにカメラを入れられて、ボタンが押せて、背面のふたが開きます。
 - - Drew the GoPro HERO5 Black, HERO6 Black, HERO7 Black, HERO (2018) and HERO8 Black with the HERO5 to 8 battery: the shutter and mode keys press, the battery door opens and the battery comes out. / GoPro HERO5 Black・HERO6 Black・HERO7 Black・HERO（2018）・HERO8 Black と、HERO5〜8の電池を描きました。シャッターボタンとモードボタンが押せて、電池ぶたが開き、電池を取り出せます。
 - Drew the GoPro HERO9, 10, 11, 12 and 13 Black with their batteries: the shutter and mode keys press, the battery door opens and the battery slides out. / GoPro HERO9・10・11・12・13 Black と、それぞれの電池を描きました。シャッターボタンとモードボタンが押せて、電池ぶたが開き、電池を取り出せます。
 - Keys and mice sound like what they are: 28 new kinds of sound, among them home computer, mechanical, laptop, phone and calculator keys, older and quieter mice, battery doors, memory cards, floppy disks, pens and the keys of a cassette player. On nine keyboards the space bar, Enter, Backspace and Shift each sound different. Each kind is a small file, fetched when it is first heard. / キーやマウスが、機器に合わせた音で鳴るようになりました。新しい音は28種類で、昔のパソコン、メカニカルキーボード、ノートパソコン、電話、電卓のキーの音や、古いマウス、静かなマウス、電池ぶた、メモリーカード、フロッピーディスク、ペン、カセットプレーヤーのボタンの音などがあります。9種類のキーボードでは、スペース、Enter、Backspace、Shift の音がそれぞれ違います。音は種類ごとの小さなファイルに分かれていて、初めて鳴らすときに読み込みます。

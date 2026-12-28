@@ -226,6 +226,13 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["gopro-hero-2018", "GoPro HERO (2018)", "classics", null, {}],
   ["gopro-hero8-black", "GoPro HERO8 Black", "classics", [66.3, 28.4, 48.6], {}],
   ["gopro-hero5-battery", "GoPro HERO5 to HERO8 battery", "classics", null, {}],
+  ["gopro-hero3-black", "GoPro HERO3 Black", "classics", null, {}],
+  ["gopro-hero3-plus-black", "GoPro HERO3+ Black", "classics", null, {}],
+  ["gopro-hero4-black", "GoPro HERO4 Black", "classics", [59, 30, 41], {}],
+  ["gopro-hero4-silver", "GoPro HERO4 Silver", "classics", [59, 30, 41], {}],
+  ["gopro-hero3-battery", "GoPro HERO3 battery", "classics", null, {}],
+  ["gopro-hero4-battery", "GoPro HERO4 battery", "classics", null, {}],
+  ["gopro-hero-housing", "GoPro HERO3+ and HERO4 waterproof case", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

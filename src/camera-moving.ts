@@ -7,6 +7,8 @@ export interface Hatch {
   battery: string;
   hinge: { at: Triple; axis: Triple };
   swing: number;
+  /** A cover that slides off instead of turning. */
+  slide?: Triple;
   end: Triple;
   into: Triple;
   up: Triple;
@@ -28,7 +30,16 @@ const gopro5: Hatch = {
   more: { "port-door": { hinge: { at: [31.4, 7.6, -4], axis: [0, 0, -1] }, angle: 115, angleFrom: null, sound: "lid" } },
 };
 
+/** The HERO3 and 3+: a cover slides off the back and the battery comes out behind it. */
+const gopro3: Hatch = { battery: "gopro-hero3-battery", hinge: { at: [-6, 20, -15], axis: [1, 0, 0] }, swing: 0, slide: [0, 0, -14], end: [11, 20, -9], into: [1, 0, 0], up: [0, 0, -1], out: [0, 0, -26], behind: true };
+/** The HERO4: a door in the bottom. */
+const gopro4: Hatch = { battery: "gopro-hero4-battery", hinge: { at: [7.5, 0.4, -4.7], axis: [0, 0, 1] }, swing: 100, end: [-8.5, 36.4, -4.7], into: [0, 1, 0], up: [0, 0, 1], out: [0, -40, 0] };
+
 export const HATCHES: Readonly<Record<string, Hatch>> = {
+  "gopro-hero3-black": gopro3,
+  "gopro-hero3-plus-black": gopro3,
+  "gopro-hero4-black": gopro4,
+  "gopro-hero4-silver": gopro4,
   "gopro-hero5-black": gopro5,
   "gopro-hero6-black": gopro5,
   "gopro-hero7-black": gopro5,
@@ -43,27 +54,33 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
 
 /** The size of each battery, as it lies on its own: long, thick and wide. None is stated by a maker's page that was found, so they are estimates from the openings they go into. */
 export const PACKS: Readonly<Record<string, Triple>> = {
+  "gopro-hero3-battery": [34, 9.6, 30],
+  "gopro-hero4-battery": [35.4, 11, 31],
   "gopro-hero5-battery": [36, 13, 30],
   "gopro-hero9-battery": [37.8, 13.8, 34],
   "gopro-enduro-battery": [37.8, 13.8, 34],
   "gopro-hero13-battery": [37.8, 13.8, 34],
 };
 
-export const CAMERA_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries(Object.entries(PACKS).map(([key, [long, thick]]): [string, Plug] => [key, { at: [long / 2, thick / 2, 0], into: [1, 0, 0], up: [0, 1, 0] }]));
+/** The clear case, and the cameras that go into it from behind. */
+const HOUSING = "gopro-hero-housing";
+const HOUSED = ["gopro-hero3-black", "gopro-hero3-plus-black", "gopro-hero4-black", "gopro-hero4-silver"];
 
-export const CAMERA_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = Object.fromEntries(Object.entries(HATCHES).map(([key, { battery, end, into, up, behind }]): [string, Record<string, Place>] => [
+export const CAMERA_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries([...HOUSED.map((key): [string, Plug] => [key, { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] }]), ...Object.entries(PACKS).map(([key, [long, thick]]): [string, Plug] => [key, { at: [long / 2, thick / 2, 0], into: [1, 0, 0], up: [0, 1, 0] }])]);
+
+export const CAMERA_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = Object.fromEntries([...Object.entries(HATCHES).map(([key, { battery, end, into, up, behind }]): [string, Record<string, Place>] => [
   key, { battery: { at: end, into, up, takes: [battery], own: true, refit: true, under: "battery-door", behind, sound: "plug" } },
-]));
+]), [HOUSING, { camera: { at: [0, 9, 0], into: [0, 0, 1], up: [0, 1, 0], takes: HOUSED, under: "back-door", window: true, sound: "card-click" } }] as [string, Record<string, Place>]]);
 
-export const CAMERA_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries(Object.entries(HATCHES).map(([key, { hinge, swing, end, out, more }]): [string, Record<string, Opening>] => [
+export const CAMERA_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries([...Object.entries(HATCHES).map(([key, { hinge, swing, slide, end, out, more }]): [string, Record<string, Opening>] => [
   key, {
     ...more,
-    "battery-door": { hinge, angle: swing, angleFrom: null, sound: "battery-door" },
+    "battery-door": { hinge, angle: swing, angleFrom: null, ...(slide ? { slide } : {}), sound: "battery-door" },
     battery: { hinge: { at: end, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: out, after: "battery-door", sound: "plug" },
   },
-]));
+]), [HOUSING, { "back-door": { hinge: { at: [0, 8, -17], axis: [1, 0, 0] }, angle: -105, angleFrom: null, sound: "lid" } }] as [string, Record<string, Opening>]]);
 
-export const CAMERA_PRESSINGS: Readonly<Record<string, Pressing>> = Object.fromEntries(Object.keys(HATCHES).map((key) => [key, { sound: "click-key" }]));
+export const CAMERA_PRESSINGS: Readonly<Record<string, Pressing>> = Object.fromEntries([...Object.keys(HATCHES), HOUSING].map((key) => [key, { sound: "click-key" }]));
 
 /** The cameras are held in the hand, so a reader may turn them right round. */
-export const CAMERA_KEYS: readonly string[] = [...Object.keys(HATCHES), ...Object.keys(PACKS)];
+export const CAMERA_KEYS: readonly string[] = [...Object.keys(HATCHES), HOUSING, ...Object.keys(PACKS)];
