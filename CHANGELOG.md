@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- The Sega Mark III and the SG-1000 II are here: a cartridge goes in, the Mark III also takes a My Card, and their keys press. / Sega Mark III と SG-1000 II を追加しました。カートリッジが挿せて、Mark III には My Card も挿せます。本体のボタンが押せます。
 - The second, USB-C and Pro Apple Pencils and the AirTag's leather key ring are here. The end of the USB-C Pencil slides open. / Apple Pencil（第2世代、USB-C、Pro）と AirTag のレザーキーリングを追加しました。USB-C の Apple Pencil は、端をスライドして開けられます。
 - The Intellivision cartridge and hand controller are here. The cartridge goes into the right side of the console; the controller's keys, disc and side buttons press. / Intellivision のカートリッジとハンドコントローラーを追加しました。カートリッジは本体の右側に差し込めます。コントローラーの数字ボタン、ディスク、側面のボタンが押せます。
 - The SG-1000 is here, with its stick wired into it. A cartridge goes into the slot, the red key and the stick's buttons press and the stick tilts. The SG-1000 cartridge now has its back. / SG-1000 と、本体につながったジョイスティックを追加しました。カートリッジをスロットに差し込めます。赤いボタンとジョイスティックのボタンが押せて、スティックも傾きます。SG-1000 のカートリッジに背面を描き足しました。

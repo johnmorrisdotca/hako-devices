@@ -15,12 +15,17 @@ export const CLASSIC_PLACES: Record<string, Record<string, Place>> = {
   // The way in on the right of the machine, the cartridge lying on its back with its name up.
   "apple-airtag-key-ring": { tag: { at: [0, 0.3, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["apple-airtag-1st-generation"], own: true, sound: "lid" } },
   intellivision: { cartridge: { at: [199.8, 19.2, 1], into: [-1, 0, 0], up: [0, 1, 0], takes: ["intellivision-cartridge"], depth: 52, sound: "cartridge" } },
+  "sg-1000-ii": { cartridge: { at: [62, 48, -9], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" } },
+  "sega-mark-iii": {
+    cartridge: { at: [62, 51, -38], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" },
+    card: { at: [62, 33.6, 56], into: [0, -0.352, -0.936], up: [0, 0.936, -0.352], takes: ["sega-my-card"], depth: 40, sound: "card-click" },
+  },
   "sg-1000": {
     cartridge: { at: [0, 41.6, -31.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" },
     // Its cord ends in the left side, near the back.
     joystick: { at: [-130, 15, -68], into: [1, 0, 0], up: [0, 1, 0], takes: [stick], own: true, controls: true, behind: true, rest: { at: [-78, 172], turn: 48, coil: [-245, 52] }, sound: "plug" },
   },
 };
-export const CLASSIC_PRESSINGS: Record<string, Pressing> = { "sg-1000": { sound: "click-key" }, [stick]: { sound: "pad-button" }, "intellivision-hand-controller": { sound: "rubber-key" } };
+export const CLASSIC_PRESSINGS: Record<string, Pressing> = { "sg-1000-ii": { sound: "click-key" }, "sega-mark-iii": { sound: "click-key" }, "sg-1000": { sound: "click-key" }, [stick]: { sound: "pad-button" }, "intellivision-hand-controller": { sound: "rubber-key" } };
 /** The end of the USB-C Pencil slides down its rail; nobody states how far, judged from the maker's picture. */
 export const CLASSIC_OPENINGS: Record<string, Record<string, Opening>> = { "apple-pencil-usb-c": { cap: { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -9, 0], sound: "lid" } } };
