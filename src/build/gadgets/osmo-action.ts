@@ -9,9 +9,9 @@ import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
 import { strokes } from "./calculator-parts.ts";
-import { letter } from "./controllers.ts";
 import { boxMark, detail, fine, gridOf, hatch, holes, lensAt, loadPack, main, packOf, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
 import { plate } from "./flat-shell.ts";
+import { STROKES } from "./letters.ts";
 import { body } from "./pocket-parts.ts";
 
 const [W, H, R] = [70.5, 43.4, 4];
@@ -79,7 +79,7 @@ function keys(line: Material): Piece[] {
     strokes(line, ring(3.8), 0.6, top, { press, weight: 0 }, 0.93),
     ...squareKey("quick-switch", side, 10, 12.4, 0.6, null),
     strokes("band-grey", powerSign(0, 2.4, 2), 0.4, side, { press: quick, weight: 0 }, 0.63),
-    letter("band-grey", "QS", 2.8, 0.34, side.clone().multiply(place(0, -3, 0.6)), { press: quick, step: 2.4 }),
+    strokes("band-grey", ["Q", "S"].flatMap((name, i) => STROKES[name].map((line) => line.map(([x, y]): Point => [x * 2.8 + (i - 0.5) * 2.4, y * 2.8 - 3]))), 0.34, side, { press: quick, weight: 0 }, 0.63),
   ];
 }
 

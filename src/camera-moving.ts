@@ -5,8 +5,9 @@ type Triple = readonly [number, number, number];
 /** Where a camera's door turns and where its battery lies. `end` is the inner end of the battery, `into` the way it goes in, and `out` the way it comes clear. */
 export interface Hatch {
   battery: string;
-  hinge: { at: Triple; axis: Triple };
-  swing: number;
+  /** Left out, with the swing, where the door is a part of the battery and comes out with it. */
+  hinge?: { at: Triple; axis: Triple };
+  swing?: number;
   /** A cover that slides off instead of turning. */
   slide?: Triple;
   end: Triple;
@@ -41,6 +42,12 @@ const osmo: Hatch = {
   more: { "port-door": { hinge: { at: [35.6, 6, -3], axis: [0, 0, -1] }, angle: 110, angleFrom: null, sound: "lid" } },
 };
 
+/** The Insta360 X3: the battery and the left side's door over it are one, drawn straight out; a small door above it covers the socket, hinged at its top. */
+const x3: Hatch = {
+  battery: "insta360-x3-battery", end: [11.45, 34.1, 0], into: [1, 0, 0], up: [0, 0, -1], out: [-46, 0, 0], behind: true,
+  more: { "port-door": { hinge: { at: [-23.2, 82.3, 0], axis: [0, 0, -1] }, angle: 110, angleFrom: null, sound: "lid" } },
+};
+
 export const HATCHES: Readonly<Record<string, Hatch>> = {
   "dji-osmo-action-3": osmo,
   "dji-osmo-action-4": osmo,
@@ -59,6 +66,7 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
   "gopro-hero11-black": gopro9("gopro-enduro-battery"),
   "gopro-hero12-black": gopro9("gopro-enduro-battery"),
   "gopro-hero13-black": gopro9("gopro-hero13-battery"),
+  "insta360-x3": x3,
 };
 
 /** The size of each battery, as it lies on its own: long, thick and wide. None is stated by a maker's page that was found, so they are estimates from the openings they go into. */
@@ -70,23 +78,27 @@ export const PACKS: Readonly<Record<string, Triple>> = {
   "gopro-hero9-battery": [37.8, 13.8, 34],
   "gopro-enduro-battery": [37.8, 13.8, 34],
   "gopro-hero13-battery": [37.8, 13.8, 34],
+  "insta360-x3-battery": [56, 13.6, 34.6],
 };
+
+/** Batteries that carry their own door, on their +z face, and go in by the other. */
+const DOORED = ["insta360-x3-battery"];
 
 /** The clear case, and the cameras that go into it from behind. */
 const HOUSING = "gopro-hero-housing";
 const HOUSED = ["gopro-hero3-black", "gopro-hero3-plus-black", "gopro-hero4-black", "gopro-hero4-silver"];
 
-export const CAMERA_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries([...HOUSED.map((key): [string, Plug] => [key, { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] }]), ...Object.entries(PACKS).map(([key, [long, thick]]): [string, Plug] => [key, { at: [long / 2, thick / 2, 0], into: [1, 0, 0], up: [0, 1, 0] }])]);
+export const CAMERA_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries([...HOUSED.map((key): [string, Plug] => [key, { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0] }]), ...Object.entries(PACKS).map(([key, [long, thick, wide]]): [string, Plug] => [key, DOORED.includes(key) ? { at: [0, thick / 2, -wide / 2 + 1.3], into: [0, 0, -1], up: [0, 1, 0] } : { at: [long / 2, thick / 2, 0], into: [1, 0, 0], up: [0, 1, 0] }])]);
 
-export const CAMERA_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = Object.fromEntries([...Object.entries(HATCHES).map(([key, { battery, end, into, up, behind }]): [string, Record<string, Place>] => [
-  key, { battery: { at: end, into, up, takes: [battery], own: true, refit: true, under: "battery-door", behind, sound: "plug" } },
+export const CAMERA_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = Object.fromEntries([...Object.entries(HATCHES).map(([key, { battery, hinge, end, into, up, behind }]): [string, Record<string, Place>] => [
+  key, { battery: { at: end, into, up, takes: [battery], own: true, refit: true, ...(hinge ? { under: "battery-door" } : {}), behind, sound: hinge ? "plug" : "battery-door" } },
 ]), [HOUSING, { camera: { at: [0, 9, 0], into: [0, 0, 1], up: [0, 1, 0], takes: HOUSED, under: "back-door", window: true, sound: "card-click" } }] as [string, Record<string, Place>]]);
 
 export const CAMERA_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries([...Object.entries(HATCHES).map(([key, { hinge, swing, slide, end, out, more }]): [string, Record<string, Opening>] => [
   key, {
     ...more,
-    "battery-door": { hinge, angle: swing, angleFrom: null, ...(slide ? { slide } : {}), sound: "battery-door" },
-    battery: { hinge: { at: end, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: out, after: "battery-door", sound: "plug" },
+    ...(hinge ? { "battery-door": { hinge, angle: swing ?? 0, angleFrom: null, ...(slide ? { slide } : {}), sound: "battery-door" as const } } : {}),
+    battery: { hinge: { at: end, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: out, ...(hinge ? { after: "battery-door" } : {}), sound: hinge ? "plug" : "battery-door" },
   },
 ]), [HOUSING, { "back-door": { hinge: { at: [0, 8, -17], axis: [1, 0, 0] }, angle: -105, angleFrom: null, sound: "lid" } }] as [string, Record<string, Opening>]]);
 
