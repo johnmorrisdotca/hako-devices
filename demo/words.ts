@@ -46,6 +46,8 @@ const JA: Readonly<Record<string, string>> = {
   "Generic drawings": "汎用の絵",
   "Model A and B": "Model AとB",
   "Nintendo Other handheld": "Nintendoのその他の携帯機",
+  "Fujifilm and Olympus xD-Picture Card": "FujifilmとOlympusのxD-Picture Card",
+  "Various Open reel tape": "各社のオープンリールテープ",
   "Nintendo NES and Famicom": "NintendoのNESとファミコン",
   "Nintendo SNES and Super Famicom": "NintendoのSNESとスーパーファミコン",
   "Sharp NES and Famicom": "SharpのNESとファミコン",
