@@ -18,8 +18,8 @@ const stage = createStage(() => gallery?.style() ?? new URLSearchParams(location
 gallery = createGallery({
   onChoose: () => {
     sync();
-    // on a phone the device is above the list: bring it back if it has gone
-    byId("hero").scrollIntoView({ block: "nearest" });
+    // on a phone the device is under the list: bring it and its bar into sight
+    (byId("hero").closest(".hero") ?? byId("hero")).scrollIntoView({ block: "nearest" });
   },
   onStyle: () => stage.onStyle(),
 });

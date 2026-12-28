@@ -84,7 +84,7 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
 .lineup-controls label:first-child { flex: 1 1 22rem; }
 #lineup-view { color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 0.8rem; padding: 1rem; }
 /* The gallery: a picker, the one device, its options and its code, on one screen. */
-.view-gallery { display: grid; gap: 0.6rem; grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "browser" "side" "embed"; }
+.view-gallery { display: grid; gap: 0.6rem; grid-template-columns: minmax(0, 1fr); grid-template-areas: "browser" "stage" "side" "embed"; }
 .browser { grid-area: browser; display: grid; gap: 0.4rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; }
 .hero { grid-area: stage; display: grid; gap: 0.4rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; }
 .side { grid-area: side; display: grid; gap: 0.6rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
