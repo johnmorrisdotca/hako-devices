@@ -1,4 +1,5 @@
 // Solid-state drives, standing on their lower edge with the label to the viewer: the bare M.2 boards of every length, with their contacts at the left end, and the flat 2.5-inch case with its SATA plug at the right.
+import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Lay } from "../placing.ts";
 import { circle, type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
@@ -8,7 +9,8 @@ import type { Laying } from "./label-art.ts";
 import { box } from "./label-art-discs.ts";
 import { seam } from "./parts.ts";
 
-const lain = (x: number, y: number, z: number): Laying => (pieces) => pieces.map((piece) => ({ ...piece, at: place(x, y, z).multiply(piece.at) }));
+// a label is a film: taken off, the drive is as thick as before
+const lain = (x: number, y: number, z: number): Laying => (pieces) => pieces.map((piece) => ({ ...piece, at: place(x, y, z).multiply(new THREE.Matrix4().makeScale(1, 1, 0.3)).multiply(piece.at) }));
 
 interface M2 {
   long: number;
@@ -51,7 +53,7 @@ function m2({ long, keys, chips, parts, label: [lx0, ly0, lx1, ly1], colours, si
       specks("smd", parts, face, 0.5),
       ...(sink ? fins() : []),
     ],
-    ...(sink ? {} : { sticker: boardLabel(lw, lh, lain(lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.05), ...colours), prints: [{ id: "sticker", at: [lx0 + lw / 2 - long / 2, ly0 + lh / 2, top + h + 0.2] as [number, number, number], turn: [0, 0, 0] as [number, number, number], w: lw * 0.55, h: lh * 0.5 }] }),
+    ...(sink ? {} : { sticker: boardLabel(lw, lh, lain(lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.02), ...colours), prints: [{ id: "sticker", at: [lx0 + lw / 2 - long / 2, ly0 + lh / 2, top + h + 0.12] as [number, number, number], turn: [0, 0, 0] as [number, number, number], w: lw * 0.55, h: lh * 0.5 }] }),
   };
 }
 
@@ -92,7 +94,7 @@ function sata(): Gadget {
       ...screws.map(([x, y]) => sheet("hole", circle(1.7, 16, L / 2 - x, y), place(0, 0, -h, 0, 180, 0), { only: "mesh", weight: 0, lift: 0.03 })),
     ],
     sticker: boardLabel(lx1 - lx0, ly1 - ly0, lain((lx0 + lx1) / 2 - L / 2, (ly0 + ly1) / 2, h + 0.02), "#1f6b84", "#c2452e"),
-    prints: [{ id: "sticker", at: [(lx0 + lx1) / 2 - L / 2, (ly0 + ly1) / 2, h + 0.3], turn: [0, 0, 0], w: 50, h: 26 }],
+    prints: [{ id: "sticker", at: [(lx0 + lx1) / 2 - L / 2, (ly0 + ly1) / 2, h + 0.12], turn: [0, 0, 0], w: 50, h: 26 }],
   };
 }
 

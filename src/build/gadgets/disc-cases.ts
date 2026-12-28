@@ -8,10 +8,9 @@ import { disc, type Laying, label } from "./label-art.ts";
 import { box, line, turn } from "./label-art-discs.ts";
 import { seam } from "./parts.ts";
 import { toothed } from "./tape-shell.ts";
-import type { Label } from "../sticker.ts";
 
 /** A guitar against a wall of evening colours: the booklet of the jewel case. */
-function guitar(w: number, h: number, lay: Laying): Label {
+function guitar(w: number, h: number, lay: Laying) {
   const [R, L, T] = [w / 2, -w / 2, h / 2];
   const band = (from: number, to: number): Point[] => box(L, from, R, to);
   const body = (grow: number): Point[][] => [disc(-10, -22, 27 + grow, 40), disc(5, 6, 19 + grow, 36)];
@@ -71,8 +70,10 @@ export function jewelCase(state?: DeviceState): Doored {
     ...Array.from({ length: 17 }, (_, k) => sheet("card-ash", plate(-48, 40 - k * 5.6, k % 4 === 3 ? 6 : 44 - ((k * 13) % 17), 42 - k * 5.6), place(bx - W / 2, by, 3.35, 0, 180, 0), { lift: 0, weight: 0, tint: true, only: "mesh" })),
   ];
   const art = guitar(booklet.w, booklet.h, out);
-  const sticker: Label = { art: [...art.art, ...(pages as Label["art"])], plain: [...art.plain, pages[0] as Label["plain"][number]] };
   const lid: Piece[] = [
+    // the booklet, its picture and its pages
+    ...art.art,
+    ...pages,
     solid("clear", layer(plate(0, 0, W, H, 2, 3), 4, 5), at, { only: "mesh", weight: 0 }),
     rim(0.9, 4),
     // the light that catches the edge of the clear lid
@@ -82,10 +83,8 @@ export function jewelCase(state?: DeviceState): Doored {
     rule([[16.2, 0.6], [16.2, H - 0.6]], 5, 0.5, "plastic-grey", { only: "drawing" }),
     ...[30, H - 30].map((y) => rule([[W - 1.4, y - 7], [W - 4.4, y - 6], [W - 4.4, y + 6], [W - 1.4, y + 7]], 5.02, 0.4, "pale-glass")),
   ];
-  const prints = [{ id: "sticker", at: [bx - W / 2, by, 5.05] as [number, number, number], turn: [0, 0, 0] as [number, number, number], w: 100, h: 24 }];
-  if (!opens(state, "lid")) return { pieces: [...base, ...lid], sticker, prints };
-  const chosen = state?.sticker === "none" ? [] : (state?.sticker === "plain" ? sticker.plain.map((piece) => ({ ...piece, colour: state.stickerColour })) : sticker.art).map((piece) => ({ ...piece, sticker: true }));
-  return { pieces: base, doors: [doorOf("cd-jewel-case", "lid", state, { pieces: [...lid, ...chosen] })] };
+  if (!opens(state, "lid")) return { pieces: [...base, ...lid] };
+  return { pieces: base, doors: [doorOf("cd-jewel-case", "lid", state, { pieces: lid })] };
 }
 
 export const DISC_CASES: Readonly<Record<string, Making>> = {

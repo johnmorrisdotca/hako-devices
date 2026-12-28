@@ -1,4 +1,5 @@
 // Bare circuit boards that are machines of their own, standing on their lower edge with the chips to the viewer: memory sticks. The key notch, the contacts, the chips and the label of each are its data.
+import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
@@ -75,7 +76,8 @@ function stick({ long, high, rise, notch: [at, wide, deep], latches, latchDeep, 
   const gold = (turned: number, z: number): Piece =>
     solid("contact-gold", mergeGeometries(fingers.map((x) => sheet("contact-gold", box((turned ? long - x : x) - finger[0] / 2, foot(x) + 0.3, (turned ? long - x : x) + finger[0] / 2, foot(x) + 0.3 + finger[1]), place(), { lift: 0.02 }).mesh.toNonIndexed())), place(turned ? long / 2 : -long / 2, 0, z, 0, turned, 0), { only: "mesh", weight: 0, tint: true });
   const [lw, lh] = [lx1 - lx0, ly1 - ly0];
-  const lay: Laying = (pieces) => pieces.map((piece) => ({ ...piece, at: place(lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.05).multiply(piece.at) }));
+  // the label is a film: taken off, the stick is as thick as before
+  const lay: Laying = (pieces) => pieces.map((piece) => ({ ...piece, at: place(lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.02).multiply(new THREE.Matrix4().makeScale(1, 1, 0.3)).multiply(piece.at) }));
   return {
     pieces: [
       solid("button-green", layer(outline, -h, h, holes.map(([x, y, r]) => circle(r, 14, x, y))), base, { weight: 1.4 }),
@@ -92,7 +94,7 @@ function stick({ long, high, rise, notch: [at, wide, deep], latches, latchDeep, 
       specks("silk", parts.flatMap(([x0, y0, x1, y1]): Area[] => [[x0 - 0.15, y0, x0 + 0.15, y1], [x1 - 0.15, y0, x1 + 0.15, y1]]), place(-long / 2, 0, h + 0.46)),
     ],
     sticker: boardLabel(lw, lh, lay, ...colours),
-    prints: [{ id: "sticker", at: [lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.3], turn: [0, 0, 0], w: lw * 0.6, h: lh * 0.6 }],
+    prints: [{ id: "sticker", at: [lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.12], turn: [0, 0, 0], w: lw * 0.6, h: lh * 0.6 }],
   };
 }
 
