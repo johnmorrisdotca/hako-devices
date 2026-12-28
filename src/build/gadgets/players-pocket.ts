@@ -24,8 +24,8 @@ export function nano2005(): Doored {
   const [SX, SY, SW, SH] = [0, H - 15.4, 30.2, 22.4];
   const row = (i: number) => SY + SH / 2 - 5.6 - i * 3.1;
   const pieces: Piece[] = [
-    body("player-mirror", outline(0.25), -D, SPLIT, { back: 2.4, steps: 5 }, place(), { weight: 1.6 }),
-    body("player-white", outline(), SPLIT, 0, { front: 1.1, back: 0.3, steps: 4, holes: [circle(OUT, 72).map(([x, y]): Point => [x, y + WY])] }, place(), { weight: 1, line: eased(outline(0, 4), SPLIT, 0) }),
+    body("player-mirror", outline(0.25), -D, SPLIT, { back: 2.4, steps: 5 }, place(), { weight: 1 }),
+    body("player-white", outline(), SPLIT, 0, { front: 1.1, back: 0.3, steps: 4, holes: [circle(OUT, 72).map(([x, y]): Point => [x, y + WY])] }, place(), { weight: 1.6, line: eased(outline(0, 4), SPLIT, 0) }),
     sheet("player-wheel", shift(circle(OUT + 0.05, 48), 0, WY), front(0, 0, -1.3), { ...mesh, lift: 0 }),
     solid("player-wheel", ring.mesh, front(0, WY), { weight: 0.6, press: wheel, line: ring.line }),
     ...words([{ word: "MENU", high: 1.9, thick: 0.36, ink: "calc-print-white", x: 0, y: 12.3 }], front(0, WY, -0.08)).map((piece) => ({ ...piece, press: wheel })),
