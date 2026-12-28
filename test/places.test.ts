@@ -167,6 +167,8 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
   const hidden: Readonly<Record<string, readonly string[]>> = {
     "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES,
+    // the well of the tracker is seen only with its steel back off
+    "apple-airtag-1st-generation back": ["#38404f"],
   };
   for (const host of some)
     for (const [name, place] of Object.entries(placesOf(host)))
