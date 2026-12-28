@@ -275,6 +275,8 @@
   "ipod-touch-5th-generation": [{"revision":1,"version":"0.10.0","hash":"4fd6b1b9b1475a4d"}],
   "ipod-touch-6th-generation": [{"revision":1,"version":"0.10.0","hash":"4fd6b1b9b1475a4d"}],
   "laserdisc": [{"revision":1,"version":"1.12.0","hash":"e96a600a2bb956f0"}],
+  "lenovo-thinkpad-x220": [{"revision":1,"version":"next","hash":"f2bb1b668da180d2"}],
+  "lenovo-thinkpad-x230": [{"revision":1,"version":"next","hash":"81fbf1d33e747d47"}],
   "lr44-battery": [{"revision":1,"version":"next","hash":"d7e4bf2b3bf67911"}],
   "m-2-ssd-2230": [{"revision":1,"version":"next","hash":"c9d1e4982f113b4f"}],
   "m-2-ssd-2280": [{"revision":1,"version":"next","hash":"b28552e07071d807"}],

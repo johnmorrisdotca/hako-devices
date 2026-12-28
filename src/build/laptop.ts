@@ -4,31 +4,12 @@ import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
 import { placeKeys } from "./key-caps.ts";
 import { type Box, cyl, disc, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
+import { type Hinges, hinges, type Plate, type Port, type RearPort, rearPorts, sidePorts, stick, stickAt } from "./laptop-features.ts";
+
+export type { Port };
 import { type KeyboardSize, type LaptopKey, laptopKeys } from "./laptop-keys.ts";
 import { perforation } from "./macs.ts";
 import { litScreen } from "./screens.ts";
-
-/** A socket on a side: its kind and how far from the back edge its middle is, in millimetres. */
-export type Port = readonly [PortKind, number];
-export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "card" | "dvi" | "vga" | "firewire" | "ethernet" | "minidp" | "optical" | "lock" | "connect" | "power";
-
-/** A socket's mouth: along the side, up, both in millimetres. */
-const MOUTHS: Readonly<Record<Exclude<PortKind, "jack" | "power">, readonly [number, number]>> = {
-  magsafe: [13, 3.4],
-  usbc: [8.6, 3.1],
-  usba: [13, 5.2],
-  hdmi: [15, 5.2],
-  sd: [24, 2.2],
-  card: [36, 3.4],
-  dvi: [30, 8],
-  vga: [24, 8],
-  firewire: [9, 5],
-  ethernet: [12.5, 10],
-  minidp: [8, 4.8],
-  optical: [128, 3],
-  lock: [3.5, 7],
-  connect: [24, 4.2],
-};
 
 export interface LaptopSpec {
   /** Width, depth and thickness shut, as published. */
@@ -52,13 +33,21 @@ export interface LaptopSpec {
     /** How high a cap stands and how far it goes down. */
     rise?: number;
     travel?: number;
+    /** Keys with a colour or a height of their own, by name. */
+    over?: Readonly<Partial<Record<string, { cap?: Material; rise?: number }>>>;
   };
-  /** The trackpad, its gap from the front edge, and a button bar under it on the older ones. */
-  pad: { w: number; d: number; gap?: number; button?: boolean };
+  /** The trackpad, its gap from the front edge, how far its middle is off the laptop's, and a button bar under it on the older ones. Left out: none. */
+  pad?: { w: number; d: number; gap?: number; x?: number; button?: boolean };
+  /** A pointing stick among the letters, in this colour. */
+  stick?: Material;
+  /** Two blocks for hinges in place of the bar. */
+  hinges?: Hinges;
+  plates?: readonly Plate[];
   /** A speaker grille down each side of the keys. */
   speakers?: boolean;
   left?: readonly Port[];
   right?: readonly Port[];
+  rear?: readonly RearPort[];
   /** The picture, and from the hinge to its lower edge. Left out: the margin above it is the margin beside it. */
   screen: readonly [number, number];
   chin?: number;
@@ -86,7 +75,8 @@ export function laptopPlan(s: LaptopSpec) {
   const lift = s.taper === undefined ? 0 : base - s.taper;
   /** How far the underside stands above the desk at `z`. */
   const low = (z: number) => (lift * (z + d / 2)) / d;
-  return { w, d, h, low, lid, base, keys, board: { w: board.w, d: board.d, z: back + board.d / 2 }, L, sw, sh, sz: chin + sh / 2, frame, rise: s.keys.rise ?? 1.8, travel: s.keys.travel ?? 1.6, pad: { ...s.pad, z: d / 2 - s.pad.d / 2 - (s.pad.gap ?? 8) } };
+  const pad = s.pad && { ...s.pad, x: s.pad.x ?? 0, z: d / 2 - s.pad.d / 2 - (s.pad.gap ?? 8) };
+  return { w, d, h, low, lid, base, keys, board: { w: board.w, d: board.d, z: back + board.d / 2 }, L, sw, sh, sz: chin + sh / 2, frame, rise: s.keys.rise ?? 1.8, travel: s.keys.travel ?? 1.6, pad };
 }
 
 /** A laptop's mesh. With a state that is live or has keys pressed, every key is a part of its own. */
@@ -115,7 +105,15 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     m.add(s.deck ?? s.shell, rbox(board.w + 5.8, 0.24, board.d + 5.8, 4.5, 2), [0, top + 0.04, board.z]);
   }
   for (const key of keys) if (key.strip) m.add("black-glass", rbox(key.w, 0.4, key.d, 1.5, 1), [key.x, top + 0.2, key.z]);
-  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: "hole" }), legends: s.keys.layout === "pc" ? "pc" : s.keys.layout.startsWith("surface") ? "surface" : "mac" }, state);
+  const legends = s.keys.layout === "pc" ? "pc" : s.keys.layout.startsWith("surface") ? "surface" : s.keys.layout.startsWith("thinkpad") ? "thinkpad" : "mac";
+  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: "hole" }), ...(s.keys.over ? { over: s.keys.over } : {}), legends }, state);
+  const nub = s.stick && stickAt(keys);
+  if (s.stick && nub) stick(m, nub, top, rise, s.stick);
+  // the red line along the front of the left and right buttons
+  if (s.stick)
+    for (const key of keys)
+      if (key.below && key.name !== "click-middle") m.add("button-red", rbox(key.w - 2, 0.5, 1.2, 0.3, 1), [key.x, top + 0.4, key.z + key.d / 2 + 0.7]);
+  for (const plate of s.plates ?? []) m.add(plate.material, rbox(plate.w, plate.h, plate.d, plate.r ?? 1.5, 2), [plate.x, top + plate.h / 2, -d / 2 + plate.z]);
   if (s.speakers) {
     const gap = w / 2 - (board.w + 6) / 2;
     if (gap > 12)
@@ -126,25 +124,15 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
         perforation(m, name, [x, top + 0.04, board.z], [-90, 0, 0], gap - 7, board.d - 4, 8, 66, 64, s.shell);
   }
   // the trackpad, a hair lower than the deck, and the notch for a finger at the front
-  m.add("hole", rbox(pad.w + 1.2, 0.2, pad.d + 1.2, 5, 2), [0, top + 0.02, pad.z]);
-  m.add(s.deck ? "plastic-dove-grey" : s.shell, rbox(pad.w, 0.3, pad.d, 4.5, 2), [0, top + 0.06, pad.z]);
-  if (pad.button) m.add("hole", plane(pad.w, 0.8), [0, top + 0.23, pad.z + pad.d / 2 - 13], [-90, 0, 0]);
+  if (pad) {
+    m.add("hole", rbox(pad.w + 1.2, 0.2, pad.d + 1.2, 5, 2), [pad.x, top + 0.02, pad.z]);
+    m.add(s.deck ? "plastic-dove-grey" : s.shell, rbox(pad.w, 0.3, pad.d, 4.5, 2), [pad.x, top + 0.06, pad.z]);
+    if (pad.button) m.add("hole", plane(pad.w, 0.8), [pad.x, top + 0.23, pad.z + pad.d / 2 - 13], [-90, 0, 0]);
+  }
   const lip = base - low(d / 2);
   m.add("hole", rbox(48, Math.min(3, lip * 0.3), 2, Math.min(1, lip * 0.14), 2), [0, base - Math.min(1.6, lip * 0.16), d / 2 - 0.5]);
-  for (const [face, ports] of [
-    [-w / 2, s.left],
-    [w / 2, s.right],
-  ] as const)
-    for (const [kind, from] of ports ?? []) {
-      const z = -d / 2 + from;
-      const middle = (base + low(z)) / 2;
-      if (kind === "jack" || kind === "power") m.add("hole", disc(kind === "jack" ? 1.8 : 3, 14), [face + Math.sign(face) * 0.06, middle, z], [0, Math.sign(face) * 90, 0]);
-      else {
-        const [along, up] = MOUTHS[kind];
-        const tall = Math.max(1.2, Math.min(up, base - low(z) - 3));
-        m.add("hole", rbox(1, tall, along, Math.min(tall, along) / 2 - 0.1, 2), [face - Math.sign(face) * 0.4, middle, z]);
-      }
-    }
+  sidePorts(m, w, d, base, low, s.left, s.right);
+  rearPorts(m, w, d, base, low, s.rear);
   // the lid, drawn closed and turned open about the hinge
   m.lidFrame = frame;
   m.lidLength = L;
@@ -152,7 +140,8 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   m.add(s.frame ?? "bezel", rbox(w - 2.4, 0.6, L - 2.4, Math.max(1, s.radius - 1.2), 2), [0, -0.2, L / 2], [0, 0, 0], { frame });
   // the outside of the lid, upright to someone behind it
   m.printFace("lid", [0, lid + 0.04, L / 2], [90, 180, 0], 120, 24, frame);
-  m.add("plastic-black", cyl(Math.min(4, base * 0.4), w - 60, 16), [0, 0.2, 2], [0, 0, 90], { frame });
+  if (s.hinges) hinges(m, w, d, base, s.hinges);
+  else m.add("plastic-black", cyl(Math.min(4, base * 0.4), w - 60, 16), [0, 0.2, 2], [0, 0, 90], { frame });
   litScreen(m, [0, -0.8, sz], [90, 0, 0], sw, sh, { frame, radius: s.notch ? 5 : 0 });
   m.lidScreen = { w: sw, h: sh, z: sz };
   const high = sz + sh / 2;

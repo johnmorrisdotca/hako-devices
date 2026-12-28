@@ -49,16 +49,19 @@ export interface CapRow {
   around?: Material;
   /** Whose words are written on the caps. */
   legends?: LegendSet;
+  /** Keys with a colour or a height of their own, by name. */
+  over?: Readonly<Partial<Record<string, { cap?: Material; rise?: number }>>>;
 }
 
 /** Puts a cap on every key of a keyboard, on the plane y = 0 of `deck`. With a state that is live or has keys pressed, each is written into the node `press`. */
-export function placeKeys(m: Box, keys: readonly LaptopKey[], deck: THREE.Matrix4, { rise, travel, cap, around, legends }: CapRow, state?: DeviceState) {
+export function placeKeys(m: Box, keys: readonly LaptopKey[], deck: THREE.Matrix4, { rise: each, travel, cap: plain, around, legends, over }: CapRow, state?: DeviceState) {
   const moving = state?.live || state?.pressed;
   const written: object[] = [];
   let node: string | undefined;
   const dir = m.within(deck, () => m.turned([0, 1, 0])).map((each) => Math.round(each * 1000) / 1000);
   for (const key of keys) {
     if (key.strip) continue;
+    const { cap = plain, rise = each } = over?.[key.name] ?? {};
     if (around) m.add(around, plane(key.w + 1.1, key.d + 1.1), [key.x, 0, key.z], [-90, 0, 0], { frame: deck });
     const shape = keyCap(key.w, key.d, rise, 1.8);
     const up = deck.clone().multiply(new THREE.Matrix4().makeTranslation(key.x, 0, key.z));

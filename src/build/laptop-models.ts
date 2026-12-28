@@ -1,6 +1,7 @@
 // One row for every laptop drawing: its published size, the corners, the lid, the keyboard, the trackpad, the sockets down each side and the picture.
 // A further model is a further row. What each row was traced from is in data/drawn-from.json.
 import type { LaptopSpec, Port } from "./laptop.ts";
+import { PC_LAPTOPS } from "./pc-laptop-models.ts";
 
 /** The keyboards Apple has shipped: one key pitch and the space between two caps. */
 const MAGIC = { u: 19, gap: 2.6 } as const;
@@ -114,4 +115,5 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   "macbook-air-retina-13-inch-2018": AIR_13_2018,
   "macbook-air-m1-2020": { ...AIR_13_2018, size: [304.1, 212.4, 16.1], keys: { ...SCISSOR, layout: "magic", top: 12 } },
   "macbook-air-15-inch-m2-2023": { ...AIR_13_M2, size: [340.4, 237.6, 11.5], keys: { ...MAGIC, layout: "notch", top: 16, well: "recess" }, pad: { w: 153, d: 93, gap: 9 }, speakers: true, screen: [330, 214] },
+  ...PC_LAPTOPS,
 };

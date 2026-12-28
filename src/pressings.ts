@@ -47,7 +47,8 @@ const MAC_LAPTOP_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", Control
 /** The older ones have an Enter key too, right of the space bar. */
 const OLD_MAC_LAPTOP_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "enter" };
 const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "alt", MetaLeft: "meta", NumpadEnter: "enter" };
-const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
+const THINKPAD_KEYS = { ...PC_LAPTOP_KEYS, ContextMenu: "menu" };
+const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "thinkpad-classic": THINKPAD_KEYS, thinkpad: PC_LAPTOP_KEYS, "thinkpad-bar": PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
 /** A key that hardly moves is thin, and the first aluminium ones have the older, taller keys. */
 const laptopSound = (keys: (typeof LAPTOPS)[string]["keys"]): SoundKind => ((keys.travel ?? 2) < 1 ? "thin-key" : keys.layout === "chiclet-enter" ? "old-laptop-key" : "laptop-key");
 const laptops = Object.fromEntries(Object.entries(LAPTOPS).map(([key, { keys }]) => [key, { sound: laptopSound(keys), typed: LAPTOP_KEYS_BY_LAYOUT[keys.layout] ?? MAC_LAPTOP_KEYS }]));

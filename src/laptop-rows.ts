@@ -36,4 +36,6 @@ export const LAPTOP_ROWS: readonly (readonly [string, string, Size, Partial<Reco
   ["macbook-air-retina-13-inch-2018", "MacBook Air (Retina, 13-inch, 2018)", [304, 212, 16], { thunderbolt: 2, audio: 1 }],
   ["macbook-air-m1-2020", "MacBook Air (M1, 2020)", [304, 212, 16], { thunderbolt: 2, audio: 1 }],
   ["macbook-air-15-inch-m2-2023", "MacBook Air (15-inch, M2, 2023)", [340, 238, 11], { thunderbolt: 2, power: 1, audio: 1 }],
+  ["lenovo-thinkpad-x220", "ThinkPad X220", [305, 207, 27], { "usb-a": 3, vga: 1, displayport: 1, ethernet: 1, "sd-card": 1, audio: 1, power: 1 }],
+  ["lenovo-thinkpad-x230", "ThinkPad X230", [305, 207, 27], { "usb-a": 3, vga: 1, displayport: 1, ethernet: 1, "sd-card": 1, audio: 1, power: 1 }],
 ];

@@ -2712,6 +2712,8 @@ export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, r
   "synology-ds218-plus": {"maker":["Synology"],"type":["NAS"]},
   "drobo-5n": {"maker":["Drobo"],"type":["NAS"]},
   "lenovo-thinkpad-t480": {"maker":["Lenovo"],"type":["Laptop"]},
+  "lenovo-thinkpad-x220": {"maker":["Lenovo"],"type":["Laptop"],"decade":["2010s"]},
+  "lenovo-thinkpad-x230": {"maker":["Lenovo"],"type":["Laptop"],"decade":["2010s"]},
   "lenovo-thinkpad-x1-carbon-1st-gen": {"maker":["Lenovo"],"type":["Laptop"]},
   "dell-xps-13-9343": {"maker":["Dell"],"type":["Laptop"]},
   "synology-ds118": {"maker":["Synology"],"type":["NAS"]},
@@ -5285,6 +5287,8 @@ export const YEAR_DATA: Readonly<Record<string, number>> = {
   "meta-quest-3s": 2024,
   "bandai-tamagotchi": 1996,
   "amazon-echo": 2014,
+  "lenovo-thinkpad-x220": 2011,
+  "lenovo-thinkpad-x230": 2012,
   "google-pixelbook": 2017,
   "google-chromebook-pixel": 2013,
 };
@@ -5954,4 +5958,6 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "nokia-x30": "X series",
   "nokia-xr21": "XR series",
   "amazon-kindle": "Kindle",
+  "lenovo-thinkpad-x220": "ThinkPad",
+  "lenovo-thinkpad-x230": "ThinkPad",
 };
