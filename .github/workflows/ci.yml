@@ -20,14 +20,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
   demo:
-    name: demo (${{ matrix.project }} ${{ matrix.shard }})
+    name: demo (${{ matrix.project }} ${{ matrix.part }})
     runs-on: ubuntu-latest
-    # One test at a time takes an hour in one job: a job for each project, in two halves.
+    # One test at a time takes an hour in one job: a job for each project, in two halves, and the walk through every device in 3D in three jobs of its own.
     strategy:
       fail-fast: false
       matrix:
-        project: [chromium-desk, chromium-phone, webkit-phone]
-        shard: [1/2, 2/2]
+        include:
+          - { project: chromium-desk, part: 1/2, only: --shard=1/2 --grep-invert="reaches its 3D view" }
+          - { project: chromium-desk, part: 2/2, only: --shard=2/2 --grep-invert="reaches its 3D view" }
+          - { project: chromium-desk, part: 3D 1/3, only: '--grep="reaches its 3D view, part [12] of 6"' }
+          - { project: chromium-desk, part: 3D 2/3, only: '--grep="reaches its 3D view, part [34] of 6"' }
+          - { project: chromium-desk, part: 3D 3/3, only: '--grep="reaches its 3D view, part [56] of 6"' }
+          - { project: chromium-phone, part: 1/2, only: --shard=1/2 }
+          - { project: chromium-phone, part: 2/2, only: --shard=2/2 }
+          - { project: webkit-phone, part: 1/2, only: --shard=1/2 }
+          - { project: webkit-phone, part: 2/2, only: --shard=2/2 }
     # Generate and compare baselines with the same Linux fonts and browser builds.
     container:
       image: mcr.microsoft.com/playwright:v1.64.0-noble
@@ -41,7 +49,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: The demo, played in Chromium and WebKit at a phone's width and a desk's
-        run: pnpm site && pnpm exec playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}
+        run: pnpm site && pnpm exec playwright test --project=${{ matrix.project }} ${{ matrix.only }}
   usage:
     runs-on: ubuntu-latest
     container:
