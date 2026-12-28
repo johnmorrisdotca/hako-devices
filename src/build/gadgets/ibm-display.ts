@@ -29,7 +29,7 @@ import { seam, slats } from "./parts.ts";
 
 const face = place(0, 144, 154, -9);
 const at = (x: number, y: number, z: number) => face.clone().multiply(place(x, y, z));
-const frame = "console-cream";
+const frame = "key-chalk";
 const fine = { weight: 0, only: "mesh" } as const;
 
 // The front and rear mouldings meet in the hairline just behind
@@ -37,19 +37,19 @@ const fine = { weight: 0, only: "mesh" } as const;
 function cabinet(): Piece[] {
   const profile = filleted(
     [
-      [-175, 11, 18],
-      [-175, 265, 16],
-      [-154, 271, 6],
+      [-175, 11, 15],
+      [-175, 255, 16],
+      [-154, 270, 6],
       [90, 280, 9],
-      [130, 273, 5],
-      [94, 10, 5],
+      [96, 272, 3],
+      [137, 10, 3],
     ],
     3,
   );
-  const casework = skin([across(profile, -188), across(profile, 188)], 40);
-  const rim = roundRect(380, 265, 9, 4);
+  const casework = skin([across(profile, -190), across(profile, 190)], 40);
+  const rim = roundRect(380, 265, 9, 3);
   const mouth = roundRect(326, 209, 10, 4);
-  const edge = roundRect(378, 263, 8, 4);
+  const edge = roundRect(378, 263, 8, 3);
   return [
     solid(frame, casework, place(), { weight: 1.4, crease: 52 }),
     bar("putty", 312, 7, 267, 2, place(0, 9, -8), { weight: 0.7 }, 1),
@@ -67,7 +67,7 @@ function cabinet(): Piece[] {
         { weight: 0.35 },
       ),
     ),
-    sheet("putty", mouth, at(0, 0, -15), { weight: 0.5 }),
+    sheet("putty", mouth, at(0, 0, -15), { weight: 0.5, holes: [roundRect(258, 188, 7, 3).map(([x, y]) => [x - 29, y])] }),
     solid(
       "putty",
       surface(
@@ -96,10 +96,11 @@ function cabinet(): Piece[] {
 }
 
 // A bank of fore-and-aft slots, divided across the top by the ribs.
-function grille(): Piece[] {
-  const top = place(0, 275.9, -24, -87.9);
+function grille(fitted: boolean): Piece[] {
+  const top = place(0, 276.7, -24, -87.9);
   return [
-    slats("putty-shade", 48, 6.2, 3.4, 145, 0, top, { weight: 0.25, group: "grille" }),
+    slats("putty-shade", 48, 6.2, 3.4, 145, 0, top, { weight: 0.25, group: "grille", ...(fitted ? { only: "mesh" as const } : {}) }),
+    ...(fitted ? [slats("putty-shade", 16, 18.6, 10, 145, 0, top, { only: "drawing", weight: 0.25, group: "grille" })] : []),
     ...Array.from({ length: 12 }, (_, i) =>
       sheet(frame, roundRect(296, 2.2, 0, 1), top.clone().multiply(place(0, 66 - i * 12, 0.12)), fine),
     ),
@@ -126,7 +127,7 @@ function glass(): Piece[] {
     sheet("plastic-tan", well, at(-29, 0, -14.8), { weight: 0.6, holes: [roundRect(248, 178, 5, 3)] }),
     solid("key-stone", surface([ring(248, 178, 5, -14.8), ring(232, 158, 4, -41)]), at(-29, 0, 0), { weight: 0.5, plain: true }),
     sheet("hole", roundRect(247, 174, 4, 3), at(-29, 0, -42), fine),
-    solid("tube-glass", screen, at(-29, 0, 0), {
+    solid("unit-glass", screen, at(-29, 0, 0), {
       line: sheet("tube-glass", roundRect(237, 164, 6, 3), place(0, 0, -26)).mesh,
       weight: 0.9,
       plain: true,
@@ -153,6 +154,11 @@ function leads(fitted: boolean): Piece[] {
       coil: power ? [217, -352] : [-87, -354],
       radius: 56,
     });
+    if (fitted && path.coil) {
+      const { from, to, per, step } = path.coil;
+      path.points = path.points.filter((_, i) => i <= from || i >= to || (i - from) % 2 === 0);
+      path.coil = { from, to: from + (to - from) / 2, per: per / 2, step: 2 * step };
+    }
     const wire = cable("wire-black", path, run.thick);
     return [{ ...wire, at: place(0, -floor, 0) }, ...trailing(power ? powerEnd(plug, true) : videoEnd(plug, true))];
   };
@@ -179,7 +185,7 @@ export function ibmDisplay(lay?: Lay, state?: DeviceState): Doored {
       ],
     });
   return {
-    pieces: [...cabinet(), ...grille(), ...glass(), ...leads(lay?.sunk === 0)],
+    pieces: [...cabinet(), ...grille(lay?.sunk === 0), ...glass(), ...leads(lay?.sunk === 0)],
     doors: [dial("contrast", 109, 154), dial("brightness", 81, 159)],
   };
 }

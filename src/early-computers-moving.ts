@@ -17,7 +17,7 @@ export const displayPower: WireFacts = { length: 914, lengthFrom: `${tech}#page=
 export const displaySeat = [0, 142, -12] as const;
 export const videoSlot = [-149, 95, -201] as const;
 export const supply = [169, 42, -203] as const;
-export const driveCentres = [18, 172] as const;
+export const driveCentres = [-12, 142] as const;
 export const driveHeight = 76;
 export const driveFace = 183;
 
@@ -67,7 +67,7 @@ const lever = (x: number): Opening => ({
 export const EARLY_OPENINGS: Record<string, Record<string, Opening>> = {
   "ibm-5150": { "lever-a": lever(driveCentres[0]), "lever-b": lever(driveCentres[1]) },
   "ibm-5150-keyboard": {
-    feet: { hinge: { at: [0, 9, -82], axis: [1, 0, 0] }, angle: -82, angleFrom: null, sound: "lid" },
+    feet: { hinge: { at: [0, 4, -82], axis: [1, 0, 0] }, angle: -82, angleFrom: null, sound: "lid" },
   },
   "ibm-5151": {
     contrast: { hinge: { at: [143, 109, 154], axis: [0, 0, 1] }, angle: -260, angleFrom: null, sound: "wheel" },

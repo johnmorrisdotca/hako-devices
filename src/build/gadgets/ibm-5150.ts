@@ -28,13 +28,13 @@ import { dSub } from "./usb-parts.ts";
 
 const detail = { weight: 0, only: "mesh" } as const;
 const back = (x: number, y: number, lift = 0) => facing.back(x, y, -203 - lift);
-const shell = "console-cream";
+const shell = "key-chalk";
 
 // The light cover wraps the top and sides. The front is a separate
 // moulding with a deep, splayed opening above the narrow black pan.
 function casework(): Piece[] {
   const face = roundRect(500, 132, 8, 3);
-  const opening = roundRect(319, 97, 3, 2).map(([x, y]): Point => [x + 95, y]);
+  const opening = roundRect(319, 97, 3, 2).map(([x, y]): Point => [x + 65, y]);
   const profile = filleted(
     [
       [-203, 12, 2],
@@ -53,7 +53,7 @@ function casework(): Piece[] {
       crease: 48,
     }),
     solid(shell, eased(face, 0, 26, { front: 4, back: 1, holes: [opening], steps: 2 }), place(0, 76, 179), { weight: 1.4, crease: 55 }),
-    sheet("putty-shade", roundRect(318, 96, 2, 1), facing.front(95, 76, 179), { weight: 0.6 }),
+    sheet("putty-shade", roundRect(318, 96, 2, 1), facing.front(65, 76, 179), { weight: 0.6 }),
     slats("hole", 17, 7.4, 2.7, 35, 0, facing.front(-165, 43, 205), { weight: 0.24 }),
     ...[-1, 1].map((s) =>
       seam(
@@ -123,9 +123,9 @@ function backPanel(): Piece[] {
     ...slots.map((x) => sheet("plastic-grey", roundRect(12, 91, 0, 1), back(x, 76, 0.2), { weight: 0.35 })),
     // Diskette controller, serial port and monochrome card with its
     // parallel socket under the nine-pin video output.
-    ...dSub(slot(-99, 75), false),
-    ...dSub(slot(-124, 75), false),
-    ...dSub(slot(-149, 54), false),
+    ...dSub(slot(-99, 75), false).map((p) => (p.is === "dots" ? { ...p, seg: 5 } : p)),
+    ...dSub(slot(-124, 75), false).map((p) => (p.is === "dots" ? { ...p, mat: "steel" as const, seg: 5 } : p)),
+    ...dSub(slot(-149, 54), false).map((p) => (p.is === "dots" ? { ...p, seg: 5 } : p)),
     ...videoEnd(slot(videoSlot[0], videoSlot[1]), false),
     ...[
       [-12, 115],
@@ -139,7 +139,7 @@ function backPanel(): Piece[] {
 function drive(x: number): Piece[] {
   const at = (y: number, z = 0) => facing.front(x, driveHeight + y, driveFace + z);
   const mouth = roundRect(140, 8, 0.8, 1);
-  const pocket = roundRect(40, 26, 1, 1);
+  const pocket = roundRect(40, 24, 1, 1);
   const face = roundRect(149.1, 85.85, 1.6, 2);
   const aperture = mouth.map(([u, v]): Point => [u, v + 1]);
   const notch = pocket.map(([u, v]): Point => [u, v - 18]);

@@ -15,7 +15,6 @@ import {
   roundRect,
   sheet,
   solid,
-  trailing,
   turned,
 } from "../solid.ts";
 import { layWire } from "../wire.ts";
@@ -135,8 +134,8 @@ export function ibmPower(lay?: Lay): Gadget {
   return {
     frameWire: !lay,
     pieces: [
-      ...trailing(powerEnd(end, false)),
-      ...trailing(wallEnd(wall)),
+      ...powerEnd(end, false),
+      ...wallEnd(wall),
       cable(
         "wire-black",
         layWire({

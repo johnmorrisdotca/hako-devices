@@ -1,15 +1,16 @@
 // The US 1501100. The two columns on the left have their own well.
 // The eleven-unit span from the first letter to the right Shift is
 // staggered. The Enter and + keys occupy two and three rows respectively.
-import { Vector3 } from "three";
+import { CatmullRomCurve3, Vector3 } from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { EARLY_WIRES } from "../../early-computers-moving.ts";
 import type { DeviceState } from "../../moving.ts";
-import { type CapLayout, type CapRow, caps } from "../caps.ts";
+import { type CapLayout, type CapRow, caps, capsOf } from "../caps.ts";
 import { type Doored, doorOf } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Lay } from "../placing.ts";
 import { across, bar, cable, facing, type Piece, type Point, place, roundRect, sheet, skin, solid, trailing, turned } from "../solid.ts";
-import { layWire } from "../wire.ts";
+import { layWire, wireLength } from "../wire.ts";
 import { dinPlug } from "./ibm-leads.ts";
 import { seam } from "./parts.ts";
 import { eased } from "./pocket-parts.ts";
@@ -19,7 +20,7 @@ const acrossKeys = 21.45;
 const main = 2.45;
 const pad = main + 15;
 const pale = "key-chalk";
-const grey = "key-stone";
+const grey = "putty";
 
 // Row heights, dish and lean estimated from the front and oblique views.
 // Each cap starts below the lip of the well. The downward stroke is 4 mm.
@@ -74,18 +75,35 @@ function keys(fitted: boolean): Piece[] {
   const housing = roundRect(470, 199, 4, 2).map(([x, y]): Point => [x, y + 22]);
   const cover = eased(housing, 0, 10, { holes: wells, front: 2, steps: 2 });
   return [
-    solid("console-cream", cover, at(0, 0), { weight: 1.35, crease: 40 }),
+    solid("key-chalk", cover, at(0, 0), { weight: 1.35, crease: 40 }),
     ...wells.map((points) => sheet("plastic-char", points, at(0, 0, 0.2), { weight: 0.5 })),
-    bar("console-cream", 438, 4, 5, 0.8, at(0, 51, 10.8), { weight: 0.55 }, 1),
-    ...caps(layout, at(0, 0, 0.5), { weight: 0.45, tops: 0.3, inner: 0.25, tint: true }).map((piece) => {
+    bar("key-chalk", 438, 4, 5, 0.8, at(0, 51, 10.8), { weight: 0.55 }, 1),
+    ...caps(layout, at(0, 0, 0.5), { weight: 0.45, tops: 0.3, inner: 0.25, tint: true }).map((piece, i) => {
       // Keep the same taper on the small fitted view. Its narrowest
       // cap already spans only a few pixels in the whole set.
-      const simplified = { ...piece, mesh: fitted && piece.line ? piece.line : piece.mesh, plain: true, group: piece.mat };
+      const shape = rows[i].shape;
+      const faces = capsOf(layout, rows[i]).map(({ x, y, w, d }) => {
+        const outline = roundRect(w - 3, d - 3, 0, 1);
+        return sheet(piece.mat, outline, place(x, y, shape?.high ?? 15), { lift: 0 }).mesh;
+      });
+      const simplified = {
+        ...piece,
+        mesh: fitted && piece.line ? piece.line : piece.mesh,
+        plain: true,
+        group: piece.mat,
+        line: fitted ? mergeGeometries(faces) : piece.line,
+      };
       const split = piece.split;
       return {
         ...simplified,
         split: (frame: ReturnType<typeof place>) =>
-          (split?.(frame) ?? []).map((k) => ({ ...k, mesh: fitted && k.line ? k.line : k.mesh, plain: true, group: piece.mat })),
+          (split?.(frame) ?? []).map((k, j) => ({
+            ...k,
+            mesh: fitted && k.line ? k.line : k.mesh,
+            line: fitted ? faces[j] : k.line,
+            plain: true,
+            group: piece.mat,
+          })),
       };
     }),
   ];
@@ -135,27 +153,62 @@ function base(): Piece[] {
   ];
 }
 
+// The sleeve lies just in front of the case. Follow its left side
+// before turning across the rear. The bow on the left takes up the slack.
+function aroundCase(length: number) {
+  const path = (reach: number) =>
+    new CatmullRomCurve3(
+      [
+        [-150, 27, -111],
+        [-159, 23, -126],
+        [-195, 12, -130],
+        [-260, 9, -130],
+        [-324, 9, -160],
+        [-reach, 9, -300],
+        [-reach, 9, -510],
+        [-reach + 75, 9, -645],
+        [-305, 9, -734],
+        [-142, 9, -745],
+        [-60, 12, -695],
+        [-42, 24, -650],
+        [-42, 32, -618],
+      ].map((p) => new Vector3(...p)),
+    )
+      .getPoints(65)
+      .map((p) => p.toArray());
+  let lo = 400,
+    hi = 850;
+  for (let i = 0; i < 14; i++) {
+    const reach = (lo + hi) / 2;
+    if (wireLength(path(reach)) < length) lo = reach;
+    else hi = reach;
+  }
+  return { points: path((lo + hi) / 2), coil: null };
+}
+
 function lead(lay?: Lay): Piece[] {
   const run = EARLY_WIRES["ibm-5150-keyboard"];
   const plug = lay?.plug ?? place(282, 8, 39, 0, -22);
   const nose = new Vector3(0, 0, 1).transformDirection(plug);
-  const cord = layWire({
-    ...run,
-    from: [-150, 27, -111],
-    out: lay ? [-1, -0.15] : [0, -1],
-    to: new Vector3(0, 0, -50).applyMatrix4(plug).toArray(),
-    into: [nose.x, nose.z],
-    coil: lay?.coil ?? [18, -205],
-    radius: 65,
-    spring: true,
-  });
-  const points = cord.points.map(([x,y,z]): [number,number,number] => [x,Math.max(9,y),z]);
-  const curls = { across: 18, pitch: 11, ends: 88, samples: lay ? 5 : 6, sides: lay ? 3 : 4 };
+  const cord = lay
+    ? aroundCase(run.length)
+    : layWire({
+        ...run,
+        from: [-150, 27, -111],
+        out: [0, -1],
+        to: new Vector3(0, 0, -50).applyMatrix4(plug).toArray(),
+        into: [nose.x, nose.z],
+        coil: [18, -205],
+        radius: 65,
+        spring: true,
+      });
+  const points = cord.points.map(([x, y, z]): [number, number, number] => [x, Math.max(9, y), z]);
+  const curls = { across: 18, pitch: lay ? 18 : 11, ends: 88, samples: 6, sides: lay ? 3 : 4 };
   return [cable("wire-black", { ...cord, points }, run.thick, curls), ...trailing(dinPlug(plug))];
 }
 
 export function ibmKeyboard(lay?: Lay, state?: DeviceState): Doored {
-  const feet = [-1, 1].map((s) => bar("key-stone", 16, 5, 35, 0.8, place(s * 220, 9, -64.5), { weight: 0.45 }, 1));
+  const feet = [-1, 1].map((s) => bar("key-stone", 16, 4, 35, 0.8, place(s * 220, 4, -64.5), { weight: 0.45 }, 1));
   return {
     pieces: [...base(), ...keys(!!lay), ...lead(lay)],
     doors: [{ ...doorOf("ibm-5150-keyboard", "feet", state, { pieces: feet }), behind: true }],
