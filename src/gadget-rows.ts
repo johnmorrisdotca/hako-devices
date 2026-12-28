@@ -260,7 +260,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["gopro-hero5-session", "GoPro HERO5 Session", "classics", [38, 36, 38], {}],
   ["gopro-max", "GoPro MAX", "classics", [64, 41, 69], {}],
   ["dji-osmo-action", "DJI Osmo Action", "classics", [65, 35, 42], {}],
-  ["sg-1000-ii", "SG-1000 II", "classics", [318, 145, 50], {}],
+  ["sg-1000-ii", "SG-1000 II", "classics", null, {}],
   ["sega-mark-iii", "Sega Mark III", "classics", [318, 145, 52], {}],
 ];
 
