@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2777 machines. 1000 distinct shapes still to build. 1530 entries are already built: the 663 devices in this package, plus the real models those meshes cover. 1743 entries have a sourced size; the other 1034 are `null` on purpose.**
+**2777 machines. 1000 distinct shapes still to build. 1530 entries are already built: the 663 devices in this package, plus the real models those meshes cover. 1745 entries have a sourced size; the other 1032 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -135,8 +135,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | AirTag | 2 | 0 | 2 |
 |  | Remote | 2 | 1 | 1 |
 |  | Scanner | 1 | 1 | 0 |
-| **5** | **Microsoft** | **73** | **34** | **46** |
-|  | Surface Laptop | 17 | 5 | 5 |
+| **5** | **Microsoft** | **73** | **34** | **48** |
+|  | Surface Laptop | 17 | 5 | 7 |
 |  | Surface Pro | 16 | 7 | 14 |
 |  | Zune | 9 | 4 | 9 |
 |  | Surface Book | 6 | 2 | 4 |
@@ -299,7 +299,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2777** | **1000** | **1743** |
+|  | **Total** | **2777** | **1000** | **1745** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
