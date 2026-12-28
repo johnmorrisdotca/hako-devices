@@ -54,6 +54,9 @@ const x2: Hatch = {
   more: { "port-door": { hinge: { at: [-23.3, 88.7, 0], axis: [0, 0, -1] }, angle: 110, angleFrom: null, sound: "lid" } },
 };
 
+/** The ONE X: the battery door is a long plate on the right side, hinged at its top. */
+const oneX: Hatch = { battery: "insta360-one-x-battery", hinge: { at: [24.6, 82, 0], axis: [0, 0, 1] }, swing: 100, end: [-11, 58.5, 0], into: [-1, 0, 0], up: [0, 0, 1], out: [46, 0, 0] };
+
 export const HATCHES: Readonly<Record<string, Hatch>> = {
   "dji-osmo-action-3": osmo,
   "dji-osmo-action-4": osmo,
@@ -74,6 +77,7 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
   "gopro-hero13-black": gopro9("gopro-hero13-battery"),
   "insta360-x3": x3,
   "insta360-one-x2": x2,
+  "insta360-one-x": oneX,
 };
 
 /** The size of each battery, as it lies on its own: long, thick and wide. None is stated by a maker's page that was found, so they are estimates from the openings they go into. */
@@ -87,6 +91,7 @@ export const PACKS: Readonly<Record<string, Triple>> = {
   "gopro-hero13-battery": [37.8, 13.8, 34],
   "insta360-x3-battery": [56, 13.6, 34.6],
   "insta360-one-x2-battery": [59.6, 13, 37.4],
+  "insta360-one-x-battery": [33, 11, 37],
 };
 
 /** Batteries that carry their own door, on their +z face, and go in by the other: where that face is. */
