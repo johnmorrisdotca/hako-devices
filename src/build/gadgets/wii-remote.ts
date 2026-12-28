@@ -26,6 +26,7 @@ import {
 } from "../solid.ts";
 import { arms, button, dpad, facingOut, letter, roundCross } from "./controllers.ts";
 import { flatCase, layer, plate } from "./flat-shell.ts";
+import { loadCells } from "./bays.ts";
 import { fitted } from "./organiser-parts.ts";
 
 import { seam } from "./parts.ts";
@@ -330,5 +331,6 @@ export function wiiRemote(_lay?: Lay, state?: DeviceState): Doored {
     fitted(model, at, { pieces: state?.wire === "none" ? pieces : trailing(pieces) }, "strap", state);
     addStopper(model, key, at, state);
   }
+  loadCells(model, key, state);
   return model;
 }

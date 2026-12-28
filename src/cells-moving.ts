@@ -5,7 +5,7 @@ import type { Opening, Place, Plug } from "./moving.ts";
 const flat: Plug = { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] };
 const seat = (at: Place["at"], takes: string, sound: Place["sound"], more: Partial<Place> = {}): Place => ({ ...flat, at, takes: [takes], own: true, refit: true, sound, ...more });
 
-export const CELL_PLUGS: Readonly<Record<string, Plug>> = {
+export const CELL_PLUGS: Record<string, Plug> = {
   "cr2032-battery": flat,
   "apple-airtag-battery-cover": flat,
   // the drawer lies on its back on its own, so its point turns with it
@@ -35,3 +35,37 @@ export const CELL_OPENINGS: Readonly<Record<string, Readonly<Record<string, Open
     battery: { hinge: { at: [0, 13, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 24, 4], after: "drawer", sound: "plug" },
   },
 };
+
+/** Where the middle of each round cell lies in its machine, and the way its button points. The cells go in along `into`, under the door named battery, and come out by `out`. */
+interface Bay {
+  cell: "aa-battery" | "aaa-battery";
+  into: Place["into"];
+  cells: readonly { at: Place["at"]; up: Place["up"]; out: Place["at"] }[];
+}
+
+const half = { "aa-battery": 25.25, "aaa-battery": 22.25 } as const;
+for (const [key, high] of Object.entries(half)) CELL_PLUGS[key] = { at: [0, high, 0], into: [0, 0, -1], up: [0, 1, 0] };
+
+/** Two cells side by side behind a door on the back, their buttons opposite ways unless the maker lays them the same way. */
+const pair = (cell: Bay["cell"], x: number, rows: readonly [number, number], z: number, ways: readonly [number, number], out: Place["at"]): Bay => ({
+  cell,
+  into: [0, 0, 1],
+  cells: rows.map((y, i) => ({ at: [x, y, z], up: [ways[i], 0, 0], out: [out[0], out[1] + (i ? 7 : -7), out[2]] })),
+});
+
+const BAYS: Readonly<Record<string, Bay>> = {
+  "game-boy-advance-agb-001": pair("aa-battery", 0, [13.5, 30.3], -9.2, [-1, 1], [0, -34, -24]),
+  "palm-iii": pair("aaa-battery", 0, [22.3, 34.3], -9, [-1, 1], [0, -30, -24]),
+  "pilot-1000": pair("aaa-battery", -13, [27.1, 39.9], -10, [-1, -1], [0, -6, -30]),
+  "visor-deluxe": pair("aaa-battery", 0, [11.1, 23.5], -11, [-1, 1], [0, -30, -22]),
+  // the remote's two troughs run along it, under its back
+  "wii-remote": { cell: "aa-battery", into: [0, 1, 0], cells: [-1, 1].map((s) => ({ at: [s * 7.55, 8.9, 21.5], up: [0, 0, -s], out: [s * 26, -20, 0] })) },
+};
+
+export const BAY_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = Object.fromEntries(Object.entries(BAYS).map(([key, bay]) => [key,
+  Object.fromEntries(bay.cells.map(({ at, up }, i): [string, Place] => [`cell-${i + 1}`, { at, into: bay.into, up, takes: [bay.cell], own: true, refit: true, under: "battery", behind: true, sound: "plug" }])),
+]));
+
+export const BAY_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries(Object.entries(BAYS).map(([key, bay]) => [key,
+  Object.fromEntries(bay.cells.map(({ at, out }, i): [string, Opening] => [`cell-${i + 1}`, { hinge: { at, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: out, after: "battery", sound: "plug" }])),
+]));

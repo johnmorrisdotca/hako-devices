@@ -1,6 +1,7 @@
 // US Robotics Pilot 1000, 1996. 80 × 18 × 120 mm (Pilot 1000, Wikipedia).
 // The two removable doors and the pen have their own places. The depths, cap
 // travel, and the travel of the battery and memory doors are estimates.
+import { loadCells } from "./bays.ts";
 import { type DeviceState, placesOf } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
 import { filleted } from "../forms.ts";
@@ -136,6 +137,7 @@ export function pilot1000(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: [...front(), ...rear()] };
   fitted(model, place(penX, penY, penZ), pilotStylus({ sunk: stylus.depth }), "stylus", state);
   fitted(model, place(-13, 21, back), pilotDoor(), "battery", state, key);
+  loadCells(model, key, state);
   fitted(model, place(...memory.at), pilotMemory(), "memory", state, key);
   return model;
 }

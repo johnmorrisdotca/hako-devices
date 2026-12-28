@@ -35,7 +35,7 @@ function written(word: string, size: number, r: number, y: number, up = false): 
 const fromAxis = ([x, , z]: Vec3) => new THREE.Vector3(x, 0, z).normalize();
 
 /** A round cell standing on its negative end, its button up. */
-export function roundCell(kind: keyof typeof ROUND): Gadget {
+export function roundCell(kind: keyof typeof ROUND, round = 40): Gadget {
   const { across, high, wrap, band, word } = ROUND[kind];
   const r = across / 2;
   const nub = Math.min(1.8, across * 0.09);
@@ -43,14 +43,15 @@ export function roundCell(kind: keyof typeof ROUND): Gadget {
   const long = word.length > 3;
   const [low, top] = long ? [body * 0.14, body * 0.8] : [body * 0.54, body * 0.78];
   const size = long ? Math.min(r * 1.05, (top - low) / (word.length * 0.95 + 0.6)) : Math.min(top - low - 2.2, (r * 3.6) / word.length);
-  const ring = (mat: Material, from: number, to: number, out: number, weight = 0.4) => turned(mat, [[r + out, from], [r + out, to]], place(), { weight, plain: true }, 40, 24);
+  const drawn = Math.round(round * 0.6);
+  const ring = (mat: Material, from: number, to: number, out: number, weight = 0.4) => turned(mat, [[r + out, from], [r + out, to]], place(), { weight, plain: true }, round, drawn);
   const plus = body - (body - top) / 2 - 0.2;
   const arm = Math.min(2.2, (body - top) * 0.3);
   return { pieces: [
-    turned("steel", [[r * 0.82, 0], [r * 0.9, 0.5]], place(), { weight: 0.8 }, 32, 20),
-    turned(wrap, [[r * 0.9, 0.3], [r - 0.2, 0.7], [r, 1.3], [r, body - 1.3], [r - 0.45, body - 0.4], [r * 0.8, body]], place(), { weight: 1.5 }, 40, 24),
+    turned("steel", [[r * 0.82, 0], [r * 0.9, 0.5]], place(), { weight: 0.8 }, round - 8, drawn - 4),
+    turned(wrap, [[r * 0.9, 0.3], [r - 0.2, 0.7], [r, 1.3], [r, body - 1.3], [r - 0.45, body - 0.4], [r * 0.8, body]], place(), { weight: 1.5 }, round, drawn),
     ...(long && band === wrap ? [] : [ring(band, low, top, 0.07), ...[low - 0.5, top].map((y) => ring("plastic-white", y, y + 0.5, 0.09, 0))]),
-    turned("steel", [[r * 0.7, body - 0.1], [r * 0.66, body + 0.15], [r * 0.38, body + 0.2], [r * 0.36, high - 0.25], [r * 0.3, high]], place(), { weight: 0.8 }, 28, 16),
+    turned("steel", [[r * 0.7, body - 0.1], [r * 0.66, body + 0.15], [r * 0.38, body + 0.2], [r * 0.36, high - 0.25], [r * 0.3, high]], place(), { weight: 0.8 }, round - 12, drawn - 8),
     ribbons("plastic-white", written(word, size, r, (low + top) / 2, long), size * 0.14, fromAxis),
     ribbons("plastic-black", [[[-arm / r, 0], [0, 0], [arm / r, 0]], [[0, -1], [0, 1]]].map((line) => line.map(([a, b]): Vec3 => [(r + 0.14) * Math.sin(a), plus + b * arm, (r + 0.14) * Math.cos(a)])), arm * 0.34, fromAxis),
   ] };

@@ -12,7 +12,7 @@ import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-m
 import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS, WII_U_WIRES } from "./wii-u-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
-import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS, MINI_WIRES } from "./retro-minis-moving.ts"; import { MEDIA_OPENINGS, MEDIA_PLACES } from "./media-moving.ts"; import { CELL_OPENINGS, CELL_PLACES, CELL_PLUGS } from "./cells-moving.ts";
+import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS, MINI_WIRES } from "./retro-minis-moving.ts"; import { MEDIA_OPENINGS, MEDIA_PLACES } from "./media-moving.ts"; import { BAY_OPENINGS, BAY_PLACES, CELL_OPENINGS, CELL_PLACES, CELL_PLUGS } from "./cells-moving.ts";
 export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
 export const HELD_KINDS: readonly MachineTagId[] = ["phone", "tablet", "pda", "pager", "handheld-console", "game-accessory", "e-reader", "calculator", "wearable", "music-player", "usb-stick", "usb-adapter"];
@@ -463,7 +463,7 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
   // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, which stands in its bay from the start, and the others take nothing until their objects are drawn
   const own = key === "family-computer-famicom" ? "famicom-" : null;
   const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
-  return { ...docks, ...PLACES[key] };
+  return { ...docks, ...PLACES[key], ...BAY_PLACES[key] };
 }
 /** A cartridge can hold a door open. A part behind a sliding cover can only move once the cover has cleared it. */
 export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
@@ -471,15 +471,15 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
   const places = placesOf(key);
   const held = Object.entries(places).flatMap(([name, place]) => (place.holds && (state?.with?.[name] ?? "none") !== "none" ? [place.holds] : []));
   const openings = openingsOf(key);
-  const sequence = Object.entries(openings).find(([, part]) => part.after);
-  if (state && sequence) {
-    const [name, { after }] = sequence;
+  const sequences = Object.entries(openings).filter(([, part]) => part.after);
+  if (state && sequences.length) {
     const open = Object.fromEntries(Object.keys(openings).map(part => [part, openOf(state, part)]));
     // A single fraction runs through the whole removal. A named request
     // for the part underneath first clears the cover in full.
-    if (after && open[name] && state.with?.[name] !== "none" && state.with?.[after] !== "none") {
-      open[after] = typeof state.open === "number" ? Math.min(1, 2 * open[name]) : 1;
-      if (typeof state.open === "number") open[name] = Math.max(0, 2 * open[name] - 1);
+    for (const [name, { after }] of sequences) {
+      if (!after || !openOf(state, name) || state.with?.[name] === "none" || state.with?.[after] === "none") continue;
+      open[after] = typeof state.open === "number" ? Math.min(1, 2 * openOf(state, name)) : 1;
+      if (typeof state.open === "number") open[name] = Math.max(0, 2 * openOf(state, name) - 1);
     }
     // An explicitly refitted part moves with the same door as the original.
     const withParts = { ...state.with };
@@ -495,6 +495,6 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
 export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PLUGS[key];
 
 /** The parts of a device that open, by name: none for most. */
-export const openingsOf = (key: string): Readonly<Record<string, Opening>> => OPENINGS[key] ?? {};
+export const openingsOf = (key: string): Readonly<Record<string, Opening>> => ({ ...OPENINGS[key], ...BAY_OPENINGS[key] });
 /** The keys of every catalogue device that has places. */
 export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES)])].filter((key) => deviceByKey(key));

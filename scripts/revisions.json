@@ -504,7 +504,7 @@
   "pi400": [{"revision":1,"version":"0.1.0","hash":"e3fbf7c128ef631a"}],
   "pi5": [{"revision":1,"version":"0.1.0","hash":"0c5a14835c6f37b7"}],
   "pi500": [{"revision":1,"version":"0.1.0","hash":"b6eddee9a275eeb6"}],
-  "pilot-1000": [{"revision":1,"version":"0.20.1","hash":"ac04b449ad861861"},{"revision":2,"version":"1.12.0","hash":"4109ec697b625292"}],
+  "pilot-1000": [{"revision":1,"version":"0.20.1","hash":"ac04b449ad861861"},{"revision":2,"version":"1.12.0","hash":"4109ec697b625292"},{"revision":3,"version":"next","hash":"e636fe9b851fd52a"}],
   "playstation-2-fat": [{"revision":1,"version":"0.1.0","hash":"73e46e4a36afd03c"},{"revision":2,"version":"1.11.0","hash":"2203d1c73b297167"},{"revision":3,"version":"1.12.0","hash":"f97e5775c2f652fc"}],
   "playstation-2-memory-card": [{"revision":1,"version":"1.12.0","hash":"a9ec46caa0c84eb2"}],
   "playstation-3-original": [{"revision":1,"version":"0.16.0","hash":"9d8ce315d722bcb2"},{"revision":2,"version":"1.12.0","hash":"84808d7b13ff21de"}],
