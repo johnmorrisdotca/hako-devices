@@ -35,7 +35,16 @@ const gopro3: Hatch = { battery: "gopro-hero3-battery", hinge: { at: [-6, 20, -1
 /** The HERO4: a door in the bottom. */
 const gopro4: Hatch = { battery: "gopro-hero4-battery", hinge: { at: [7.5, 0.4, -4.7], axis: [0, 0, 1] }, swing: 100, end: [-8.5, 36.4, -4.7], into: [0, 1, 0], up: [0, 0, 1], out: [0, -40, 0] };
 
+/** The Osmo Action 3, 4 and 5 Pro: the battery door is the left side, hinged along its foot; a small door on the right covers the socket. */
+const osmo: Hatch = {
+  battery: "dji-osmo-action-battery", hinge: { at: [-35.25, 4, -3.5], axis: [0, 0, 1] }, swing: 100, end: [1.8, 22.2, -3.5], into: [1, 0, 0], up: [0, 0, 1], out: [-40, 0, 0], behind: true,
+  more: { "port-door": { hinge: { at: [35.6, 6, -3], axis: [0, 0, -1] }, angle: 110, angleFrom: null, sound: "lid" } },
+};
+
 export const HATCHES: Readonly<Record<string, Hatch>> = {
+  "dji-osmo-action-3": osmo,
+  "dji-osmo-action-4": osmo,
+  "dji-osmo-action-5-pro": osmo,
   "gopro-hero3-black": gopro3,
   "gopro-hero3-plus-black": gopro3,
   "gopro-hero4-black": gopro4,
@@ -54,6 +63,7 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
 
 /** The size of each battery, as it lies on its own: long, thick and wide. None is stated by a maker's page that was found, so they are estimates from the openings they go into. */
 export const PACKS: Readonly<Record<string, Triple>> = {
+  "dji-osmo-action-battery": [36, 12.4, 35.6],
   "gopro-hero3-battery": [34, 9.6, 30],
   "gopro-hero4-battery": [35.4, 11, 31],
   "gopro-hero5-battery": [36, 13, 30],

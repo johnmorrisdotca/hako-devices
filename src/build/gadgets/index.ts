@@ -72,6 +72,7 @@ import { GOPROS } from "./gopro.ts";
 import { housing } from "./gopro-housing.ts";
 import { GOPROS_4 } from "./gopro4.ts";
 import { GOPROS_5 } from "./gopro5.ts";
+import { OSMOS } from "./osmo-action.ts";
 import { MEDIA_CARDS } from "./media-cards.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
@@ -99,6 +100,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...GOPROS,
   ...GOPROS_5,
   ...GOPROS_4,
+  ...OSMOS,
   "gopro-hero-housing": housing,
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,

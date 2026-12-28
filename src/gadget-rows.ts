@@ -233,6 +233,10 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["gopro-hero3-battery", "GoPro HERO3 battery", "classics", null, {}],
   ["gopro-hero4-battery", "GoPro HERO4 battery", "classics", null, {}],
   ["gopro-hero-housing", "GoPro HERO3+ and HERO4 waterproof case", "classics", null, {}],
+  ["dji-osmo-action-3", "DJI Osmo Action 3", "classics", [70.5, 32.8, 44.2], {}],
+  ["dji-osmo-action-4", "DJI Osmo Action 4", "classics", [70.5, 32.8, 44.2], {}],
+  ["dji-osmo-action-5-pro", "DJI Osmo Action 5 Pro", "classics", [70.5, 32.8, 44.2], {}],
+  ["dji-osmo-action-battery", "DJI Osmo Action battery (3 to 5 Pro)", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
