@@ -36,7 +36,7 @@ const press = (name: string, travel: number) => ({ weight: 0.7, group: "buttons"
 
 /** The Mark III: 318 by 145 by 52 mm. Vents and a black strip at the left, the card's slot and the cartridge's bay at the right, both controller sockets in front. */
 export function markThree(): Gadget {
-  const W: Wide = { w: 318, d: 145, h: 52, body: "console-white", cheek: "console-pale" };
+  const W: Wide = { w: 318, d: 145, h: 49, body: "console-white", cheek: "console-pale" };
   const [a, b, lip] = [W.w / 2 - 13, W.d / 2, W.d / 2 - 9];
   const top = (x: number, z: number, out = 0) => facing.top(x, W.h - 4 + out, z);
   const slope = (x: number, up: number) => place(x, 27, lip - 4, -69.4).multiply(place(0, up, 0));

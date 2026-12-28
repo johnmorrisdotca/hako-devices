@@ -17,8 +17,8 @@ export const CLASSIC_PLACES: Record<string, Record<string, Place>> = {
   intellivision: { cartridge: { at: [199.8, 19.2, 1], into: [-1, 0, 0], up: [0, 1, 0], takes: ["intellivision-cartridge"], depth: 52, sound: "cartridge" } },
   "sg-1000-ii": { cartridge: { at: [62, 48, -9], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" } },
   "sega-mark-iii": {
-    cartridge: { at: [62, 51, -38], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" },
-    card: { at: [62, 33.6, 56], into: [0, -0.352, -0.936], up: [0, 0.936, -0.352], takes: ["sega-my-card"], depth: 40, sound: "card-click" },
+    cartridge: { at: [62, 48, -38], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" },
+    card: { at: [62, 32.6, 56], into: [0, -0.352, -0.936], up: [0, 0.936, -0.352], takes: ["sega-my-card"], depth: 40, sound: "card-click" },
   },
   "sg-1000": {
     cartridge: { at: [0, 41.6, -31.5], into: [0, -1, 0], up: [0, 0, 1], takes: ["sg-1000-cartridge"], depth: 28, sound: "cartridge" },
