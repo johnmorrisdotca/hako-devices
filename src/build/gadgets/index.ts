@@ -62,6 +62,7 @@ import { aaCell, controllerCable, extension, receiver } from "./steam-accessorie
 import { BOARDS } from "./boards.ts";
 import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
+import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
 import { REMOTES } from "./remotes.ts";
 import { SSDS } from "./ssds.ts";
@@ -181,6 +182,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...MEDIA_CARDS,
   ...DISC_CASES,
   ...BOARDS,
+  ...RAM,
   ...REELS,
   ...REMOTES,
   ...APPLE_SMALL,

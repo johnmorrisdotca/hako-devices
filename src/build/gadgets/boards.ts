@@ -30,7 +30,7 @@ export function boardLabel(w: number, h: number, lay: Laying, colour: string, de
   ], lay);
 }
 
-interface Stick {
+export interface Stick {
   long: number;
   high: number;
   /** How much higher the contact edge is at its ends than in its middle. */
@@ -48,29 +48,41 @@ interface Stick {
   chips: readonly Area[];
   parts: readonly Area[];
   traces: readonly (readonly Point[])[];
-  /** Where the label lies on the chips. */
+  /** A second key, the board's own colour, how high its chips stand, notches at the left edge alone and what covers it. */
+  also?: readonly [number, number, number];
+  mat?: Material;
+  chip?: number;
+  left?: readonly (readonly [number, number])[];
+  over?: readonly Piece[];
+  /** Where the label lies, on the chips or on what covers them. */
   label: Area;
   colours: readonly [string, string];
 }
 
-const BOARD = 1.2;
-const CHIP = 1.1;
+export const BOARD = 1.2;
 
 /** A memory stick from its data. */
-function stick({ long, high, rise, notch: [at, wide, deep], latches, latchDeep, holes, contacts, pitch, finger, chips, parts, traces, label: [lx0, ly0, lx1, ly1], colours }: Stick): Gadget {
+export function stick({ long, high, rise, notch, also, mat = "button-green", chip: CHIP = 1.1, left = [], over = [], latches, latchDeep, holes, contacts, pitch, finger, chips, parts, traces, label: [lx0, ly0, lx1, ly1], colours }: Stick): Gadget {
   const h = BOARD / 2;
   const base = place(-long / 2, 0, 0);
   const front = place(-long / 2, 0, h);
   const foot = (x: number) => rise * ((2 * x) / long - 1) ** 2;
   const along = (from: number, to: number): Point[] => Array.from({ length: 13 }, (_, k): Point => [from + ((to - from) * k) / 12, foot(from + ((to - from) * k) / 12)]);
-  const key: Point[] = Array.from({ length: 7 }, (_, k): Point => [at - (wide / 2) * Math.cos((Math.PI * k) / 6), deep - wide / 2 + (wide / 2) * Math.sin((Math.PI * k) / 6)]);
+  const keys = [notch, ...(also ? [also] : [])].filter(([, wide]) => wide > 0).sort((a, b) => a[0] - b[0]);
+  // the contact edge with each key cut into it
+  const foots: Point[] = keys.flatMap(([at, wide, deep], i): Point[] => [
+    ...along(i === 0 ? 0 : keys[i - 1][0] + keys[i - 1][1] / 2, at - wide / 2),
+    ...Array.from({ length: 7 }, (_, k): Point => [at - (wide / 2) * Math.cos((Math.PI * k) / 6), deep - wide / 2 + (wide / 2) * Math.sin((Math.PI * k) / 6)]),
+  ]);
+  const [last, width] = keys[keys.length - 1] ?? [0, 0];
   const latch = ([y0, y1]: readonly [number, number], x: number, inward: number): Point[] => [[x, y0], [x + inward * latchDeep, y0 + 0.5], [x + inward * latchDeep, y1 - 0.5], [x, y1]];
   const up = [...latches].sort((a, b) => a[0] - b[0]);
+  const west = [...latches, ...left].sort((a, b) => a[0] - b[0]);
   const outline: Point[] = [
-    ...along(0, at - wide / 2), ...key, ...along(at + wide / 2, long),
+    ...foots, ...along(last + width / 2, long),
     ...up.flatMap((each) => latch(each, long, -1)),
     [long, high - 1], [long - 1, high], [1, high], [0, high - 1],
-    ...[...up].reverse().flatMap((each) => latch(each, 0, 1).reverse()),
+    ...[...west].reverse().flatMap((each) => latch(each, 0, 1).reverse()),
   ];
   const fingers = contacts.flatMap(([first, count]) => Array.from({ length: count }, (_, k) => first + k * pitch));
   const gold = (turned: number, z: number): Piece =>
@@ -80,7 +92,7 @@ function stick({ long, high, rise, notch: [at, wide, deep], latches, latchDeep, 
   const lay: Laying = (pieces) => pieces.map((piece) => ({ ...piece, at: place(lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.06).multiply(new THREE.Matrix4().makeScale(1, 1, 0.3)).multiply(piece.at) }));
   return {
     pieces: [
-      solid("button-green", layer(outline, -h, h, holes.map(([x, y, r]) => circle(r, 14, x, y))), base, { weight: 1.4 }),
+      solid(mat, layer(outline, -h, h, holes.map(([x, y, r]) => circle(r, 14, x, y))), base, { weight: 1.4 }),
       ...traces.map((points) => seam(points, 0.3, front, { mat: "rainbow-green", weight: 0, only: "mesh", tint: true })),
       ...holes.map(([x, y, r]) => sheet("contact-gold", circle(r + 0.45, 14, x, y), front, { holes: [circle(r, 14, x, y)], lift: 0.02, weight: 0.4 })),
       gold(0, h),
@@ -89,9 +101,10 @@ function stick({ long, high, rise, notch: [at, wide, deep], latches, latchDeep, 
       ...fingers.filter((_, k) => k % 4 === 0).map((x) => seam([[x, foot(x) + 0.3], [x, foot(x) + 0.3 + finger[1]]], finger[0], front, { mat: "contact-gold", weight: 0.3, only: "drawing", tint: true })),
       ...chips.map(([x0, y0, x1, y1]) => solid("chip", layer(plate(x0, y0, x1, y1, 0.3, 2), 0, CHIP, [], [0, 0.15]), front, { weight: 0.9, line: layer(box(x0, y0, x1, y1), 0, CHIP) })),
       // the dot by the first leg of each chip, and grey rules where its writing is
-      specks("plug-grey", chips.flatMap(([x0, y0, x1, y1]): Area[] => [[x1 - 1.3, y0 + 0.6, x1 - 0.6, y0 + 1.3], [x0 + 1.2, y0 + (y1 - y0) * 0.3, x0 + 1.7, y1 - 1.4], [x0 + 2.4, y0 + (y1 - y0) * 0.45, x0 + 2.9, y1 - 1.4]]), place(-long / 2, 0, h + CHIP)),
-      specks("smd", parts, front, 0.45),
-      specks("silk", parts.flatMap(([x0, y0, x1, y1]): Area[] => [[x0 - 0.15, y0, x0 + 0.15, y1], [x1 - 0.15, y0, x1 + 0.15, y1]]), place(-long / 2, 0, h + 0.46)),
+      ...(chips.length === 0 ? [] : [specks("plug-grey", chips.flatMap(([x0, y0, x1, y1]): Area[] => [[x1 - 1.3, y0 + 0.6, x1 - 0.6, y0 + 1.3], [x0 + 1.2, y0 + (y1 - y0) * 0.3, x0 + 1.7, y1 - 1.4], [x0 + 2.4, y0 + (y1 - y0) * 0.45, x0 + 2.9, y1 - 1.4]]), place(-long / 2, 0, h + CHIP))]),
+      ...(parts.length === 0 ? [] : [specks("smd", parts, front, 0.45),
+      specks("silk", parts.flatMap(([x0, y0, x1, y1]): Area[] => [[x0 - 0.15, y0, x0 + 0.15, y1], [x1 - 0.15, y0, x1 + 0.15, y1]]), place(-long / 2, 0, h + 0.46))]),
+      ...over,
     ],
     sticker: boardLabel(lw, lh, lay, ...colours),
     prints: [{ id: "sticker", at: [lx0 + lw / 2 - long / 2, ly0 + lh / 2, h + CHIP + 0.15], turn: [0, 0, 0], w: lw * 0.6, h: lh * 0.6 }],

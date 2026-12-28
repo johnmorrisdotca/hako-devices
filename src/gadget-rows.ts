@@ -174,6 +174,16 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["apple-remote-1st-generation", "Apple Remote (1st generation)", "classics", [32, 8, 83], {}],
   ["siri-remote-1st-generation", "Siri Remote (1st generation)", "classics", [38, 6.4, 124], {}],
   ["siri-remote-2nd-generation", "Siri Remote (2nd generation)", "classics", [36, 9.1, 140], {}],
+  ["simm-30-pin", "30-pin SIMM", "classics", [88.9, 3.8, 21.3], {}],
+  ["simm-72-pin", "72-pin SIMM", "classics", [107.95, 3.8, 18.6], {}],
+  ["dimm-sdram", "SDRAM DIMM", "classics", [133.35, 2.4, 29.4], {}],
+  ["dimm-ddr", "DDR DIMM", "classics", [133.35, 2.4, 30], {}],
+  ["dimm-ddr2", "DDR2 DIMM", "classics", [133.35, 2.4, 30], {}],
+  ["dimm-ddr3", "DDR3 DIMM", "classics", [133.35, 2.4, 30], {}],
+  ["dimm-ddr5", "DDR5 DIMM", "classics", [133.35, 2.4, 31.25], {}],
+  ["so-dimm-ddr5", "DDR5 SO-DIMM", "classics", [69.6, 2.4, 30], {}],
+  ["rimm-rdram", "RDRAM RIMM", "classics", [133.35, 7, 32.6], {}],
+  ["dimm-heat-spreader", "DIMM with a heat spreader", "classics", [133.35, 7.8, 42], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
