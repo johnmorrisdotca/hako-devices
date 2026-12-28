@@ -151,6 +151,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "simm-72-pin": TAG_SETS[15],
   "simm-30-pin": TAG_SETS[15],
   "m-2-ssd-2280": TAG_SETS[16],
+  "m-2-ssd-heat-sink": TAG_SETS[16],
   "m-2-ssd-2230": TAG_SETS[16],
   "ssd-2-5-inch": TAG_SETS[16],
   "smartmedia-card": TAG_SETS[8],

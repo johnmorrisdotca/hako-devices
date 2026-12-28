@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Lay } from "../placing.ts";
-import { circle, type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
+import { circle, facing, type Gadget, type Piece, type Point, place, sheet, solid } from "../solid.ts";
 import { type Area, boardLabel, specks } from "./boards.ts";
 import { layer, plate } from "./flat-shell.ts";
 import type { Laying } from "./label-art.ts";
@@ -20,7 +20,7 @@ interface M2 {
   parts: readonly Area[];
   label: Area;
   colours: readonly [string, string];
-  /** A ribbed metal block over the board, in place of a label. */
+  /** A metal block over the board, in place of a label. */
   sink?: boolean;
 }
 
@@ -36,10 +36,15 @@ function m2({ long, keys, chips, parts, label: [lx0, ly0, lx1, ly1], colours, si
   const pads = Array.from({ length: 36 }, (_, k) => 1.4 + k * 0.55).filter((y) => y < W - 1 && !keys.some((key) => Math.abs(y - key) < 1));
   const gold = (z: number, turned: number): Piece => solid("contact-gold", mergeGeometries(pads.map((y) => sheet("contact-gold", box(turned ? long - 3 : 0.25, y - 0.18, turned ? long - 0.25 : 3, y + 0.18), place(), { lift: 0.02 }).mesh.toNonIndexed())), place(turned ? long / 2 : -long / 2, 0, z, 0, turned, 0), { only: "mesh", weight: 0, tint: true });
   const [lw, lh] = [lx1 - lx0, ly1 - ly0];
-  const top = sink ? 6.6 : CHIP;
+  const top = sink ? 7 : CHIP;
+  // the heat sink: a block that leaves the contacts clear, a rail down each long side, a raised middle and a screw hole near each end of a side
   const fins = (): Piece[] => [
-    solid("shell-graphite", layer(plate(5, 0.3, long - 2.5, W - 0.3, 0.8, 3), h, h + 3), base, { weight: 1.2 }),
-    ...Array.from({ length: 7 }, (_, k) => solid("shell-graphite", layer(box(6, 1 + k * 3, long - 3.5, 2.6 + k * 3), h + 3, h + 6.6, [], [0, 0.3]), base, { weight: 0.8 })),
+    solid("shell-graphite", layer(plate(9, 0, long - 2, W, 0.6), h, h + 4), base, { weight: 1.2 }),
+    solid("shell-graphite", layer(plate(9, 4.4, long - 2, W - 4.4, 0.4), h + 4, h + 7, [], [0, 1.2]), base, { weight: 1 }),
+    ...[0.2, W - 1.8].map((y) => solid("shell-graphite", layer(box(9, y, long - 2, y + 1.6), h + 4, h + 5.4, [], [0, 0.3]), base, { weight: 0.8 })),
+    ...[14, long - 8].map((x) => sheet("hole", circle(1, 14), facing.top(x - long / 2, W, h + 2), { lift: 0.02, weight: 0.4 })),
+    // a mark of our own on top: a bar and two rules that stand for writing
+    ...([[16, 9.4, 30, 12.6], [36, 11.4, 62, 12.4], [36, 9.4, 54, 10.2]] as const).map(([x0, y0, x1, y1]) => sheet("silk", box(x0, y0, x1, y1), place(-long / 2, 0, h + 7), { lift: 0.02, weight: 0.3, tint: true })),
   ];
   return {
     pieces: [
@@ -49,7 +54,7 @@ function m2({ long, keys, chips, parts, label: [lx0, ly0, lx1, ly1], colours, si
       ...pads.filter((_, k) => k % 3 === 0).map((y) => seam([[0.25, y], [3, y]], 0.36, face, { mat: "contact-gold", weight: 0.3, only: "drawing", tint: true })),
       sheet("contact-gold", circle(2.9, 20, long, W / 2).map(([x, y]): Point => [Math.min(long, x), y]), face, { holes: [circle(1.8, 16, long, W / 2).map(([x, y]): Point => [Math.min(long - 0.01, x), y])], lift: 0.02, weight: 0.3 }),
       ...chips.map(([x0, y0, x1, y1]) => solid("chip", layer(plate(x0, y0, x1, y1, 0.3, 2), 0, CHIP, [], [0, 0.15]), face, { weight: 0.8, line: layer(box(x0, y0, x1, y1), 0, CHIP) })),
-      specks("plug-grey", chips.flatMap(([x0, y0, x1, y1]): Area[] => [[x0 + 0.7, y0 + 0.7, x0 + 1.4, y0 + 1.4], [x0 + 2.2, (y0 + y1) / 2 + 0.6, x1 - 1.6, (y0 + y1) / 2 + 1.1], [x0 + 2.2, (y0 + y1) / 2 - 1.1, x1 - 3, (y0 + y1) / 2 - 0.6]]), place(-long / 2, 0, h + CHIP)),
+      ...(chips.length === 0 ? [] : [specks("plug-grey", chips.flatMap(([x0, y0, x1, y1]): Area[] => [[x0 + 0.7, y0 + 0.7, x0 + 1.4, y0 + 1.4], [x0 + 2.2, (y0 + y1) / 2 + 0.6, x1 - 1.6, (y0 + y1) / 2 + 1.1], [x0 + 2.2, (y0 + y1) / 2 - 1.1, x1 - 3, (y0 + y1) / 2 - 0.6]]), place(-long / 2, 0, h + CHIP))]),
       specks("smd", parts, face, 0.5),
       ...(sink ? fins() : []),
     ],
@@ -65,6 +70,7 @@ const M_KEY = [5.5];
 const M2S: Readonly<Record<string, M2>> = {
   "m-2-ssd-2280": { long: 80, keys: M_KEY, chips: [[8.5, 5, 20.5, 17], [25, 3.5, 34, 18.5], [37.5, 3.5, 55, 18.5], [57.5, 3.5, 74, 18.5]], parts: beside(9), label: [6.5, 2, 72.5, 20], colours: ["#14181f", "#c2452e"] },
   "m-2-ssd-2230": { long: 30, keys: M_KEY, chips: [[5.6, 6, 13.4, 16], [15.2, 3.2, 27, 18.8]], parts: many(8, (k) => [6 + k * 1.9, 2 + (k % 2) * 17.4, 7.1 + k * 1.9, 2.8 + (k % 2) * 17.4]), label: [7, 4, 27.6, 18], colours: ["#1f4a6e", "#e8a23a"] },
+  "m-2-ssd-heat-sink": { long: 80, keys: M_KEY, chips: [], parts: beside(9), label: [6.5, 2, 72.5, 20], colours: ["#14181f", "#c2452e"], sink: true },
 };
 
 /** The 2.5-inch drive of 2008: a 7 mm metal case, four screws and the SATA plug in two tongues at its right end. */
