@@ -275,6 +275,8 @@
   "ipod-touch-5th-generation": [{"revision":1,"version":"0.10.0","hash":"4fd6b1b9b1475a4d"}],
   "ipod-touch-6th-generation": [{"revision":1,"version":"0.10.0","hash":"4fd6b1b9b1475a4d"}],
   "laserdisc": [{"revision":1,"version":"1.12.0","hash":"e96a600a2bb956f0"}],
+  "lenovo-thinkpad-t440p": [{"revision":1,"version":"next","hash":"9053d5bef7bf6c1f"}],
+  "lenovo-thinkpad-t440p-battery": [{"revision":1,"version":"next","hash":"7480c4f895565eb6"}],
   "lenovo-thinkpad-x220": [{"revision":1,"version":"next","hash":"a21e9d10237d843a"}],
   "lenovo-thinkpad-x220-battery": [{"revision":1,"version":"next","hash":"fee281eeda33fd93"}],
   "lenovo-thinkpad-x230": [{"revision":1,"version":"next","hash":"92e9cf08029740d0"}],

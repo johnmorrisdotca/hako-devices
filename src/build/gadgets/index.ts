@@ -199,6 +199,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...POCKET_GADGETS,
   ...APPLE_GADGETS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
+  "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),
 };
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */

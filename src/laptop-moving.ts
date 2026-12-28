@@ -12,10 +12,14 @@ export interface Pack {
 // measured on a photograph of the underside: https://commons.wikimedia.org/wiki/File:Bottom_view_of_a_closed_Lenovo_ThinkPad_X220_laptop.jpg
 const X2: Pack = { part: "lenovo-thinkpad-x220-battery", w: 213, h: 17, d: 43, x: 26 };
 
+// its width and place are estimates from a photograph of the underside taken at a slant: https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_T440p_006_(14719893298).jpg
+const T440: Pack = { part: "lenovo-thinkpad-t440p-battery", w: 213, h: 17.5, d: 45, x: 0 };
+
 /** Each laptop's pack, and the laptop's depth, at whose back the pack's own back lies. */
 export const PACKS: Readonly<Record<string, Pack & { depth: number }>> = {
   "lenovo-thinkpad-x220": { ...X2, depth: 206.5 },
   "lenovo-thinkpad-x230": { ...X2, depth: 206.5 },
+  "lenovo-thinkpad-t440p": { ...T440, depth: 229 },
 };
 
 const each = <T>(make: (pack: Pack & { depth: number }) => T): Record<string, T> => Object.fromEntries(Object.entries(PACKS).map(([key, pack]) => [key, make(pack)]));

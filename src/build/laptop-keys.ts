@@ -2,7 +2,7 @@
 // Every row of a laptop is 14.5 pitches wide, of the Pi's keyboard computer and the ThinkPad 15. `name:width` sets a width (1 where left out), `name:width:height` a key taller than its row, `^depth` at the
 // start of a row the depth of that row in pitches, `@arrows` is the cursor cluster of three pitches, `@pages` and `@turns` a ThinkPad's cluster of six, `=strip:n` a flush touch strip and `_:n` bare deck.
 
-export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "thinkpad-classic" | "thinkpad" | "thinkpad-bar" | "pi400" | "pi500";
+export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "thinkpad-classic" | "thinkpad" | "thinkpad-bar" | "thinkpad-clickpad" | "pi400" | "pi500";
 
 export interface LaptopKey {
   name: string;
@@ -73,6 +73,7 @@ const LAYOUTS: Readonly<Record<LaptopLayout, Layout>> = {
   "thinkpad-classic": { top: CLASSIC_TOP, topDepth: 0.68, rows: [CLASSIC_FUNCTIONS, ...THINK, "fn control:1.25 meta alt space:5 alt-right menu control-right @turns"], units: 15, below: BUTTONS },
   thinkpad: { top: SIX_TOP, topDepth: 0.62, rows: [...THINK, SIX_BOTTOM], units: 15, below: BUTTONS },
   "thinkpad-bar": { top: "^0.5 _:0.4 mute:0.7 _:0.15 volume-down:0.6 volume-up:0.6 _:0.3 mic-mute:0.7 _:0.1 thinkvantage:0.9 _:9.65 power:0.7", topDepth: 0.5, rows: [SIX_TOP, ...THINK, SIX_BOTTOM], units: 15, below: BUTTONS },
+  "thinkpad-clickpad": { top: SIX_TOP, topDepth: 0.62, rows: [...THINK, SIX_BOTTOM], units: 15 },
   pi400: { top: spread(`escape f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 num-lock print-screen delete`), topDepth: 0.72, rows: PI, units: 15 },
   pi500: { top: spread(`escape f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 print-screen delete power`), topDepth: 0.72, rows: PI, units: 15 },
 };

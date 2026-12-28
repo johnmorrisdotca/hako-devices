@@ -726,6 +726,8 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "lenovo-thinkpad-x220": TAG_SETS[29],
   "lenovo-thinkpad-x230": TAG_SETS[29],
   "lenovo-thinkpad-x220-battery": TAG_SETS[2],
+  "lenovo-thinkpad-t440p": TAG_SETS[29],
+  "lenovo-thinkpad-t440p-battery": TAG_SETS[2],
 };
 
 /**
