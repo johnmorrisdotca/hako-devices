@@ -28,6 +28,7 @@ import { pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { WII_U, WII_U_DRAFTS } from "./wii-u.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
+import { sg1000, sg1000Joystick } from "./consoles-sg.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { PLAYSTATION } from "./playstation.ts";
 import { POWER_MAC } from "./power-mac.ts";
@@ -97,7 +98,7 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "wii-u-pro-controller", "wii-u-gamepad",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
   "vectrex-controller",
-  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse",
+  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse", "sg-1000-joystick",
 ]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
@@ -148,6 +149,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "steam-controller-aa-cell": aaCell,
   "steam-controller-receiver": receiver,
   "master-system-original": masterSystem,
+  "sg-1000": sg1000,
+  "sg-1000-joystick": sg1000Joystick,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,
   "turbografx-16": turboGrafx,

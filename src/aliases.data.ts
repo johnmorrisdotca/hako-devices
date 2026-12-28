@@ -398,6 +398,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "pico": ["sega-pico"],
   "sc-3000": ["sega-sc-3000"],
   "sg-1000": ["sega-sg-1000"],
+  "sg-1000-joystick": ["sj-200"],
   "sg-1000-ii": ["sega-sg-1000-ii"],
   "saturn-model-1": ["saturn","sega-saturn","sega-saturn-model-1"],
   "saturn-model-2": ["sega-saturn-model-2"],

@@ -12,6 +12,7 @@ import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
+import { SG_PRESSINGS } from "./sega-moving.ts";
 import { VECTREX_PRESSINGS } from "./vectrex-moving.ts";
 import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
@@ -127,6 +128,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "siri-remote-1st-generation": { sound: "pad-button" },
   "siri-remote-2nd-generation": { sound: "pad-button" },
   ...MINI_PRESSINGS,
+  ...SG_PRESSINGS,
   "amiga-1000": { sound: "desk-key" },
   "amiga-1000-keyboard": { sound: "desk-key", typed: AMIGA_KEYS },
   "amiga-1000-mouse": { sound: "old-mouse" },

@@ -120,6 +120,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["nintendo-switch-game-card", "Nintendo Switch game card", "classics", [21.5, 3.3, 31], {}],
   ["game-boy-color-cartridge", "Game Boy Color cartridge", "classics", [57.8, 9.2, 65.5], {}],
   ["sg-1000-cartridge", "SG-1000 cartridge", "classics", [82, 20, 106], {}],
+  ["sg-1000", "SG-1000", "classics", null, {}],
+  ["sg-1000-joystick", "SG-1000 SJ-200 joystick", "classics", null, {}],
   ["neo-geo-aes-cartridge", "Neo Geo AES cartridge", "classics", [190.5, 31.75, 146], {}],
   ["neo-geo-pocket-cartridge", "Neo Geo Pocket cartridge", "classics", [55, 8.7, 45], {}],
   ["virtual-boy-cartridge", "Virtual Boy cartridge", "classics", [75.8, 6.6, 68.4], {}],

@@ -26,7 +26,7 @@ const grips = (mat: Material, shade: Material, half: number, out: number, y0: nu
     ...grooves(shade, times(ribs - 1, (k): [number, number, number, number] => [1 - deep / 2, first + (k + 0.5) * pitch, deep / 2 - 1, first + (k + 0.5) * pitch]), pitch * 0.3, (s > 0 ? facing.right : facing.left)(s * (half + out), 0, 0), { ...inMesh }),
   ]);
 
-/** The black cartridge of 1983 with ribbed grips at its upper sides: 82 by 106 by 20 mm. The front is traced from two photographs that are free to use; of the back there is none. */
+/** The black cartridge of 1983 with ribbed grips at its upper sides: 82 by 106 by 20 mm. The front is traced from two photographs that are free to use, the back from one the owner sent. */
 export function sg1000Cartridge(): Gadget {
   const [W, H, T] = [80, 105, 20];
   const [y0, y1] = [39.4, 103.8];
@@ -35,6 +35,10 @@ export function sg1000Cartridge(): Gadget {
       ...flatCart({ mat: BLACK, shade: DARK, outline: middle(W, 0, H, 0.8, 2), thick: T, edge: 0.7, recess: middle(74, y0, y1, 0.8, 2), dip: 0.5, mouth: { x: [-33, 33], high: 15, z: [-6, 6] }, boards: { parts: [[-27.94, 27.94]], z: [0], pitch: 2.54, from: 4 } }),
       ...grips(BLACK, DARK, W / 2, 0.7, 58, 106, T - 1, 10, 62.4, 4.35),
       ...seams(DARK, W, 0.4, 58),
+      // behind: two shallow ridges across, two pairs of catches at the sides, and two ribs in the open foot
+      ...grooves(DARK, [[-38, 31, 38, 31], [-38, 96, 38, 96]], 1, facing.back(0, 0, -T / 2)),
+      ...[-33, 33].flatMap((x) => [48, 76].map((y) => sheet(DARK, moved(roundRect(5.4, 6, 0.8, 2), x, y), facing.back(0, 0, -T / 2), { weight: 0.6, lift: 0.12 }))),
+      ...[-11, 11].map((x) => bar(BLACK, 1.1, 13, 11, 0.2, place(x, 7, 0), { weight: 0.5 }, 1)),
     ],
     sticker: submarine(73, y1 - y0 - 1, 0.6, laidIn(0, (y0 + y1) / 2, T, 0.5)),
     prints: [{ id: "sticker", at: [0, (y0 + y1) / 2, T / 2], turn: [0, 0, 0], w: 66, h: 56 }],
