@@ -233,6 +233,9 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["sony-ericsson-t610", "Sony Ericsson T610", "classics", [44, 19, 102], { power: 1 }],
   ["sony-ericsson-t68i", "Sony Ericsson T68i", "classics", [48, 19.5, 101], { power: 1 }],
   ["siemens-s55", "Siemens S55", "classics", [42, 18, 101], { power: 1 }],
+  ["siemens-sl45", "Siemens SL45", "classics", [46, 17, 105], { power: 1 }],
+  ["siemens-c35", "Siemens C35", "classics", [46, 21, 118], { power: 1 }],
+  ["siemens-me45", "Siemens ME45", "classics", [46, 21, 109], { power: 1 }],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
