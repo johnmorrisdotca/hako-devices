@@ -17,13 +17,22 @@ const ROUND = {
   "18650": { across: 18.6, high: 65.2, wrap: "rainbow-green", band: "rainbow-green", word: "18650" },
 } as const satisfies Record<string, { across: number; high: number; wrap: Material; band: Material; word: string }>;
 
+/** A stroke with its gentle bends rounded: a C is a curve on a large cell, an A keeps its corners. */
+const bent = (line: readonly Point[]): readonly Point[] => line.flatMap((at, i): Point[] => {
+  const [from, to] = [line[i - 1], line[i + 1]];
+  if (!from || !to) return [at];
+  const [ax, ay, bx, by] = [at[0] - from[0], at[1] - from[1], to[0] - at[0], to[1] - at[1]];
+  if (ax * bx + ay * by < 0.5 * Math.hypot(ax, ay) * Math.hypot(bx, by)) return [at];
+  return [[at[0] - ax / 4, at[1] - ay / 4], [at[0] + bx / 4, at[1] + by / 4]];
+});
+
 /** Words written round a cell of radius `r`, about the height `y`: along it, or up it for a long word. */
 function written(word: string, size: number, r: number, y: number, up = false, step = 0.9): Vec3[][] {
   const out = r + 0.14;
   const on = ([a, b]: Point): Vec3 => [out * Math.sin(a / r), y + b, out * Math.cos(a / r)];
   return [...word].flatMap((name, i) => (STROKES[name] ?? []).map((line) => {
     const along = (i - (word.length - 1) / 2) * size * 0.95;
-    const flat = line.map(([x, v]): Point => (up ? [-v * size, along + x * size] : [along + x * size, v * size]));
+    const flat = (step < 1 ? bent(bent(line)) : line).map(([x, v]): Point => (up ? [-v * size, along + x * size] : [along + x * size, v * size]));
     return flat.flatMap((from, k) => {
       const to = flat[k + 1];
       if (!to) return [on(from)];
@@ -48,13 +57,15 @@ export function roundCell(kind: keyof typeof ROUND, round = 40): Gadget {
   const ring = (mat: Material, from: number, to: number, out: number, weight = 0.4) => turned(mat, [[r + out, from], [r + out, to]], place(), { weight, plain: true }, round, drawn);
   const plus = body - (body - top) / 2 - 0.2;
   const arm = Math.min(2.2, (body - top) * 0.3);
+  // on its own the print is turned to the side a cell is first seen from
+  const print = (piece: Piece): Piece => ({ ...piece, at: place(0, 0, 0, 0, inside ? 0 : 26, 0) });
   return { pieces: [
     turned("steel", [[r * 0.82, 0], [r * 0.9, 0.5]], place(), { weight: 0.8 }, round - 8, drawn - 4),
     turned(wrap, inside ? [[r * 0.9, 0.3], [r, 1], [r, body - 0.9], [r * 0.8, body]] : [[r * 0.9, 0.3], [r - 0.2, 0.7], [r, 1.3], [r, body - 1.3], [r - 0.45, body - 0.4], [r * 0.8, body]], place(), { weight: 1.5 }, round, drawn),
     ...(long && band === wrap ? [] : [ring(band, low, top, 0.07), ...(inside ? [] : [low - 0.5, top]).map((y) => ring("plastic-white", y, y + 0.5, 0.09, 0))]),
     turned("steel", [[r * 0.7, body - 0.1], [r * 0.66, body + 0.15], [r * 0.38, body + 0.2], [r * 0.36, high - 0.25], [r * 0.3, high]], place(), { weight: 0.8 }, round - 12, drawn - 8),
-    ribbons("plastic-white", written(word, size, r, (low + top) / 2, long, inside ? 1.8 : 0.9), size * 0.14, fromAxis),
-    ribbons("plastic-black", [[[-arm / r, 0], [0, 0], [arm / r, 0]], [[0, -1], [0, 1]]].map((line) => line.map(([a, b]): Vec3 => [(r + 0.14) * Math.sin(a), plus + b * arm, (r + 0.14) * Math.cos(a)])), arm * 0.34, fromAxis),
+    print(ribbons("plastic-white", written(word, size, r, (low + top) / 2, long, inside ? 1.8 : 0.9), size * 0.14, fromAxis)),
+    print(ribbons("plastic-black", [[[-arm / r, 0], [0, 0], [arm / r, 0]], [[0, -1], [0, 1]]].map((line) => line.map(([a, b]): Vec3 => [(r + 0.14) * Math.sin(a), plus + b * arm, (r + 0.14) * Math.cos(a)])), arm * 0.34, fromAxis)),
   ] };
 }
 
