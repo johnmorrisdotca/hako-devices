@@ -40,8 +40,8 @@ export function appleRemote(): Gadget {
   const [ring, menu] = [62.9, 40.5];
   return {
     pieces: [
-      slab("plastic-white", plate(-W / 2, 0, W / 2, 79.8, [1.4, 1.4, 0.2, 0.2]), -z, z),
-      slab("black-glass", plate(-W / 2, 79.8, W / 2, H, [0.2, 0.2, 0.7, 0.7]), -z, z, [0.5, 0.5]),
+      slab("plastic-white", plate(-W / 2, 0, W / 2, 79.8, [1.4, 0.2, 0.2, 1.4]), -z, z),
+      slab("black-glass", plate(-W / 2, 79.8, W / 2, H, [0.2, 0.7, 0.7, 0.2]), -z, z, [0.5, 0.5]),
       ...key("up", sector(0, ring, 7.3, 11.6, 46, 134), z, "plastic-white", "card-ash", moved(0, ring + 9.4, PLUS)),
       ...key("left", sector(0, ring, 7.3, 11.6, 136, 224), z, "plastic-white", "card-ash", moved(-9.4, ring, [[[1.2, -1.1], [-0.2, 0], [1.2, 1.1]], [[-0.2, -1.1], [-1.6, 0], [-0.2, 1.1]]])),
       ...key("down", sector(0, ring, 7.3, 11.6, 226, 314), z, "plastic-white", "card-ash", moved(0, ring - 9.4, MINUS)),
@@ -62,7 +62,7 @@ export function siriRemote1(): Gadget {
       slab("alu-dark", plate(-W / 2, 0, W / 2, H, 6), -z, z - 0.9, [1.2, 0]),
       slab("black-glass", plate(-W / 2, 0, W / 2, H, 6), z - 0.9, z, [0, 0.4]),
       // the touch surface, which is also pressed
-      solid("card-coal", layer(plate(-18.2, 70.6, 18.2, H - 0.8, [0.3, 0.3, 5.4, 5.4]), 0, 0.12), place(0, 0, z), { weight: 0.5, press: { names: ["select"], travel: 0.1 } }),
+      solid("card-coal", layer(plate(-18.2, 70.6, 18.2, H - 0.8, [0.3, 5.4, 5.4, 0.3]), 0, 0.12), place(0, 0, z), { weight: 0.5, press: { names: ["select"], travel: 0.1 } }),
       sheet("hole", plate(-1.8, 118.3, 1.8, 119.6, 0.6), place(0, 0, z + 0.14), { weight: 0.3 }),
       ...key("menu", circle(6.3, 32, -8.5, 78.8), z + 0.12, "card-coal", "plastic-white"),
       seam(circle(5.6, 40, -8.5, 78.8).concat([[-8.5 + 5.6, 78.8]]), 0.5, place(0, 0, z + 0.95), { mat: "plastic-white", only: "mesh", weight: 0, press: { names: ["menu"], travel: 0.5 } }),
@@ -70,8 +70,8 @@ export function siriRemote1(): Gadget {
       ...key("tv", circle(6.3, 32, 8.4, 78.8), z + 0.12, "card-coal", "plastic-white", moved(8.4, 78.8, SCREEN)),
       ...key("siri", circle(6.3, 32, -8.5, 62.6), z, "card-coal", "plastic-white", moved(-8.5, 62.6, MIC)),
       ...key("play", circle(6.3, 32, -8.5, 46.2), z, "card-coal", "plastic-white", moved(-8.5, 46.2, PLAY)),
-      ...key("volume-up", plate(2.4, 54.4, 14.5, 68.9, [0.1, 0.1, 6, 6]), z, "card-coal", "plastic-white", moved(8.45, 62.6, PLUS)),
-      ...key("volume-down", plate(2.4, 39.7, 14.5, 54.2, [6, 6, 0.1, 0.1]), z, "card-coal", "plastic-white", moved(8.45, 46.2, MINUS)),
+      ...key("volume-up", plate(2.4, 54.4, 14.5, 68.9, [0.1, 6, 6, 0.1]), z, "card-coal", "plastic-white", moved(8.45, 62.6, PLUS)),
+      ...key("volume-down", plate(2.4, 39.7, 14.5, 54.2, [6, 0.1, 0.1, 6]), z, "card-coal", "plastic-white", moved(8.45, 46.2, MINUS)),
       sheet("hole", roundRect(8, 2, 0.9, 3), facing.bottom(0, 0, 0), { weight: 0.3, lift: 0.03 }),
     ],
   };
@@ -95,8 +95,8 @@ export function siriRemote2(): Gadget {
       ...key("tv", circle(6.2, 32, 7.3, 86.4), z, "card-coal", "plastic-white", moved(7.3, 86.4, SCREEN)),
       ...key("play", circle(6.2, 32, -7.9, 71.3), z, "card-coal", "plastic-white", moved(-7.9, 71.3, PLAY)),
       ...key("mute", circle(6.2, 32, -7.9, 56.4), z, "card-coal", "plastic-white", moved(-7.9, 56.4, [[[-2, -0.8], [-0.8, -0.8], [0.8, -2], [0.8, 2], [-0.8, 0.8], [-2, 0.8], [-2, -0.8]], [[-2.4, 2.2], [2.2, -2.2]]])),
-      ...key("volume-up", plate(1.4, 63.8, 13.5, 77.5, [0.1, 0.1, 6, 6]), z, "card-coal", "plastic-white", moved(7.45, 71.3, PLUS)),
-      ...key("volume-down", plate(1.4, 50.1, 13.5, 63.6, [6, 6, 0.1, 0.1]), z, "card-coal", "plastic-white", moved(7.45, 56.4, MINUS)),
+      ...key("volume-up", plate(1.4, 63.8, 13.5, 77.5, [0.1, 6, 6, 0.1]), z, "card-coal", "plastic-white", moved(7.45, 71.3, PLUS)),
+      ...key("volume-down", plate(1.4, 50.1, 13.5, 63.6, [6, 0.1, 0.1, 6]), z, "card-coal", "plastic-white", moved(7.45, 56.4, MINUS)),
       // the Siri key on the right side
       solid("alu", layer(plate(-2.2, 102.8, 2.2, 117, 2), 0, 0.6, [], [0, 0.2]), facing.right(W / 2 - 0.1, 0, 0), { weight: 0.5, press: { names: ["siri"], travel: 0.35 } }),
       sheet("hole", roundRect(8, 2.6, 1.2, 3), facing.bottom(0, 0, 0), { weight: 0.3, lift: 0.03 }),
