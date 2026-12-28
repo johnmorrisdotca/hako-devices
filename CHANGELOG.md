@@ -22,6 +22,7 @@ All notable changes to this project are written here. The format follows
 - Drew the Nokia 6131, the first phone here that folds: the lid opens on its hinge, the screen outside shows while it is shut, and every key inside goes down. / 折りたたみ携帯の第一弾、Nokia 6131 を描きました。ふたはヒンジで開き、閉じたときは外側の画面が見えます。内側のキーはすべて押せます。
 - Drew the Motorola PEBL U6 and KRZR K1, which open on their hinges, with keys that press. / 折りたたみ携帯の Motorola PEBL U6 と KRZR K1 を描きました。ヒンジで開き、キーは押せます。
 - Drew the Sony Ericsson Z530i, a folding phone with a camera and a small screen outside. / 折りたたみ携帯の Sony Ericsson Z530i を描きました。外側にカメラと小さな画面があります。
+- Drew the Sony Ericsson W580i, the first sliding phone here: the screen goes up off the number keys. / スライド式携帯の第一弾、Sony Ericsson W580i を描きました。画面側が上に動き、数字キーが現れます。
 - Drew the ThinkPad X220 and X230, each with its own keyboard, the red pointing stick and the buttons under the space bar, hinges and sockets, and a battery pack that slides out of the back. / ThinkPad X220 と X230 を描きました。それぞれのキーボード、赤いポインティングスティックとスペースキーの下のボタン、ヒンジ、端子を描いています。背面のバッテリーは取り外せます。
 
 ### Changed

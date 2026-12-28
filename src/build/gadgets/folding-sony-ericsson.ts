@@ -44,4 +44,36 @@ export const SONY_ERICSSON_FOLDS: Readonly<Record<string, Folding>> = {
       flash: [376, 318, 27],
     },
   },
+  // 2007. 99 x 47 x 14 mm. A white slider on a black back: the front goes up off orange number keys.
+  "sony-ericsson-w580": {
+    wide: 47,
+    base: {
+      from: [280, 523, 1150, 270],
+      half: [[280, 523], [398, 525], [413, 560], [415, 700], [414, 900], [411, 1100], [394, 1142], [280, 1150]],
+      shell: "case-black",
+      rear: "console-white",
+      plates: [["console-white", [[280, 540], [396, 542], [400, 1100], [385, 1136], [280, 1140]], 0.25]],
+      keys: {},
+      numbers: { x: [212, 271, 330], y: [940, 981, 1021, 1061], w: 56, h: 28, r: 0.45, mat: "shell-orange", ink: "calc-print-white", print: 2, high: 0.6 },
+      back: { seam: 0.5, plates: [["case-silver", 0.62, 0.8, 0.74, 0.86, 3]] },
+    },
+    part: {
+      from: [275, 303, 930, 264],
+      half: [[275, 303], [386, 303], [401, 320], [408, 420], [407, 700], [405, 898], [386, 926], [275, 930]],
+      shell: "console-white",
+      holes: [[249, 352, 257, 362, 4], [270, 351, 278, 361, 4], [291, 350, 299, 360, 4], [312, 349, 320, 359, 4]],
+      lcd: [194, 420, 376, 700, 4],
+      screen: "lit",
+      keys: {
+        "soft-left": { at: [197, 779, 62, 36], r: 0.45, sign: "dash", mat: "brushed-silver", high: 0.5 },
+        back: { at: [199, 818, 62, 36], r: 0.45, sign: "back", mat: "brushed-silver", high: 0.5 },
+        "soft-right": { at: [380, 748, 58, 36], r: 0.45, sign: "dash", mat: "brushed-silver", high: 0.5 },
+        c: { at: [383, 787, 58, 36], r: 0.45, sign: "c", mat: "brushed-silver", high: 0.5 },
+        walkman: { at: [206, 866, 34, 34], r: 0.5, sign: "dot", mat: "console-white", ink: "shell-orange", high: 0.5 },
+        activity: { at: [377, 835, 34, 34], r: 0.5, sign: "menu", mat: "console-white", high: 0.5 },
+      },
+      nav: { kind: "pad", at: [295, 822, 108, 118], r: 0.5, mat: "brushed-silver", mid: "shell-orange", ink: "case-ink" },
+      sides: [["left", "volume-up", 430, 55], ["left", "volume-down", 495, 55]],
+    },
+  },
 };

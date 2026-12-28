@@ -666,6 +666,7 @@
   "so-dimm-ddr5": [{"revision":1,"version":"1.13.0","hash":"3fb4b339881574e8"}],
   "sony-ericsson-t610": [{"revision":1,"version":"next","hash":"1daa445da3e76c0c"}],
   "sony-ericsson-t68i": [{"revision":1,"version":"next","hash":"c69114146e010226"}],
+  "sony-ericsson-w580": [{"revision":1,"version":"next","hash":"a7a74717a243c2c1"}],
   "sony-ericsson-xperia-x10": [{"revision":1,"version":"next","hash":"357e0aae588426ef"}],
   "sony-ericsson-z530": [{"revision":1,"version":"next","hash":"60cc71062b332a8c"}],
   "sony-tps-l2": [{"revision":1,"version":"0.18.0","hash":"c663369bf04620e2"},{"revision":2,"version":"1.12.0","hash":"ede741f89939968f"}],

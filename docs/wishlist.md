@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2786 machines. 934 distinct shapes still to build. 1608 entries are already built: the 741 devices in this package, plus the real models those meshes cover. 1790 entries have a sourced size; the other 996 are `null` on purpose.**
+**2787 machines. 934 distinct shapes still to build. 1609 entries are already built: the 742 devices in this package, plus the real models those meshes cover. 1791 entries have a sourced size; the other 996 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,12 +10,12 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **232** | **138** | **118** |
+| **1** | **Retro phones and PDAs** | **233** | **138** | **119** |
 |  | Nokia | 59 | 32 | 48 |
 |  | Palm | 48 | 29 | 16 |
 |  | BlackBerry | 32 | 13 | 14 |
 |  | Motorola | 16 | 9 | 7 |
-|  | Sony Ericsson | 14 | 9 | 14 |
+|  | Sony Ericsson | 15 | 9 | 15 |
 |  | Handspring | 13 | 6 | 3 |
 |  | Siemens | 11 | 7 | 6 |
 |  | Danger | 9 | 8 | 2 |
@@ -300,7 +300,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2786** | **934** | **1790** |
+|  | **Total** | **2787** | **934** | **1791** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -352,7 +352,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (232 machines, 138 shapes to build)
+### Phase 1: Retro phones and PDAs (233 machines, 138 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -677,6 +677,10 @@ Sony Ericsson K700 (2004), Sony Ericsson K750 (2005), Sony Ericsson K800 (2006).
 **Sony Ericsson P series** (3 machines, 2 shapes)
 
 Sony Ericsson P800 (2002), Sony Ericsson P900 (2003), Sony Ericsson P910 (2004).
+
+**Sony Ericsson Slider** (1 machines, 0 shapes)
+
+Sony Ericsson W580i (2007) *built*.
 
 **Sony Ericsson T series** (2 machines, 0 shapes)
 

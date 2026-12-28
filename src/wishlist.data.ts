@@ -111,6 +111,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "sony-ericsson-t610": TAG_SETS[1],
   "sony-ericsson-xperia-x10": TAG_SETS[1],
   "sony-ericsson-z530": TAG_SETS[1],
+  "sony-ericsson-w580": TAG_SETS[1],
   "atari-2600-four-switch": TAG_SETS[3],
   "atari-2600-cartridge": TAG_SETS[4],
   "atari-5200-four-port": TAG_SETS[3],
