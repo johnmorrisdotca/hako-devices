@@ -521,6 +521,7 @@
   "sd-card": [{"revision":1,"version":"1.12.0","hash":"0bf588cb7f4a44c5"}],
   "sg-1000-cartridge": [{"revision":1,"version":"1.12.0","hash":"5a78fa9d0e01e576"}],
   "shellac-78-rpm": [{"revision":1,"version":"1.12.0","hash":"59739665f7f9c238"}],
+  "sim-card": [{"revision":1,"version":"next","hash":"d9d7f6efa6cb96ac"}],
   "smartmedia-card": [{"revision":1,"version":"1.12.0","hash":"f043a935980c3c57"}],
   "snes-cartridge": [{"revision":1,"version":"1.12.0","hash":"13cbdfe15ac2dafb"}],
   "snes-controller": [{"revision":1,"version":"1.12.0","hash":"afcb1e6446d29504"}],

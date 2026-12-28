@@ -157,6 +157,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["power-mac-g4-quicksilver", "Power Mac G4, Quicksilver, 2001 and 2002", "classic-macs", [226, 467, 432], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
   ["power-mac-g4-agp-graphics", "Power Mac G4, graphite, 1999 to 2001", "classic-macs", [226.1, 467.4, 431.8], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
   ["power-macintosh-g3-blue-and-white", "Power Macintosh G3, blue and white, 1999", "classic-macs", [226, 467, 432], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
+  ["sim-card", "SIM card", "classics", [85.6, 0.76, 53.98], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
