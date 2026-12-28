@@ -50,6 +50,7 @@
   "blu-ray-disc": [{"revision":1,"version":"1.12.0","hash":"2a0cab3c45d3513c"}],
   "bold-9900": [{"revision":1,"version":"0.20.1","hash":"42d6584e6a25ef15"}],
   "casio-fx-82": [{"revision":1,"version":"0.16.0","hash":"a0a0cee69c2c35af"},{"revision":2,"version":"1.12.0","hash":"45e15f571b6fe9d6"}],
+  "cd-jewel-case": [{"revision":1,"version":"next","hash":"0d1abbc04e05bcd6"}],
   "cd-r": [{"revision":1,"version":"1.12.0","hash":"5b759a13a95f8e3f"}],
   "channel-f-videocart": [{"revision":1,"version":"1.12.0","hash":"34508d22c6636a7a"}],
   "client-android-phone": [{"revision":1,"version":"0.1.0","hash":"7d7116ecbb27af0c"}],

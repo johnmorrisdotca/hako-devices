@@ -60,7 +60,7 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "wii-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "xbox-memory-unit", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge", "sg-1000-cartridge", "neo-geo-aes-cartridge", "neo-geo-pocket-cartridge", "virtual-boy-cartridge", "atari-5200-cartridge", "atari-7800-cartridge", "atari-jaguar-cartridge", "colecovision-cartridge", "vectrex-cartridge", "odyssey-2-cartridge", "channel-f-videocart", "commodore-64-cartridge", "playstation-vita-game-card", "compact-cassette", "vhs-cassette", "betamax-cassette", "video8-cassette", "minidv-cassette", "dat-cassette", "microcassette", "digital-compact-cassette", "elcaset", "eight-track-cartridge"];
+export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "wii-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "xbox-memory-unit", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge", "sg-1000-cartridge", "neo-geo-aes-cartridge", "neo-geo-pocket-cartridge", "virtual-boy-cartridge", "atari-5200-cartridge", "atari-7800-cartridge", "atari-jaguar-cartridge", "colecovision-cartridge", "vectrex-cartridge", "odyssey-2-cartridge", "channel-f-videocart", "commodore-64-cartridge", "playstation-vita-game-card", "compact-cassette", "vhs-cassette", "betamax-cassette", "video8-cassette", "minidv-cassette", "dat-cassette", "microcassette", "digital-compact-cassette", "elcaset", "eight-track-cartridge", "cd-jewel-case"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
 export interface DeviceState {
@@ -337,8 +337,13 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "sony-wm-2": {
     cassette: { at: [-4.1, 54.5, -15.9], into: [0, 0, 1], up: [-1, 0, 0], takes: ["compact-cassette"], under: "door", window: true, sound: "cartridge" },
   },
+  "cd-jewel-case": {
+    disc: { at: [7, 62.5, 1.2], into: [0, 0, -1], up: [0, -1, 0], takes: ["compact-disc"], under: "lid", sound: "disc" },
+  },
 };
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  // the lid turns about the hinge at the left, like the cover of a book
+  "cd-jewel-case": { lid: { hinge: { at: [-68, 62.5, 2.5], axis: [0, -1, 0] }, angle: 165, angleFrom: null, sound: "lid" } },
   ...NINTENDO_OPENINGS, ...PAD_OPENINGS, ...WII_U_OPENINGS, ...STEAM_OPENINGS,
   ...PLAYSTATION_OPENINGS,
   ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS, ...IBOOK_OPENINGS, ...QUICKTAKE_OPENINGS,

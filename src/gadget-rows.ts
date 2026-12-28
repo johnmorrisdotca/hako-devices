@@ -159,6 +159,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["power-macintosh-g3-blue-and-white", "Power Macintosh G3, blue and white, 1999", "classic-macs", [226, 467, 432], { "usb-a": 2, ethernet: 1, audio: 2, vga: 1, power: 1 }],
   ["sim-card", "SIM card", "classics", [85.6, 0.76, 53.98], {}],
   ["punched-card", "Punched card", "classics", [187.3, 0.18, 82.55], {}],
+  ["cd-jewel-case", "CD jewel case", "classics", [142, 10, 125], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
