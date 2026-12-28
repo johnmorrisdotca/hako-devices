@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2821 machines. 937 distinct shapes still to build. 1647 entries are already built: the 780 devices in this package, plus the real models those meshes cover. 1771 entries have a sourced size; the other 1050 are `null` on purpose.**
+**2821 machines. 932 distinct shapes still to build. 1661 entries are already built: the 794 devices in this package, plus the real models those meshes cover. 1780 entries have a sourced size; the other 1041 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -96,7 +96,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **907** | **143** | **749** |
+| **4** | **Apple** | **907** | **138** | **758** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -116,7 +116,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Compact Mac | 16 | 0 | 12 |
 |  | AirPods | 14 | 0 | 11 |
 |  | Mouse | 14 | 11 | 4 |
-|  | AirPort | 13 | 5 | 4 |
+|  | AirPort | 13 | 2 | 9 |
 |  | MacBook | 13 | 0 | 13 |
 |  | LC | 12 | 0 | 12 |
 |  | Mac Pro | 12 | 0 | 12 |
@@ -124,10 +124,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Xserve | 11 | 2 | 0 |
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
-|  | Apple TV | 7 | 3 | 6 |
+|  | Apple TV | 7 | 2 | 6 |
 |  | Camera | 7 | 5 | 2 |
 |  | Vision Pro | 6 | 0 | 1 |
-|  | Time Capsule | 5 | 2 | 1 |
+|  | Time Capsule | 5 | 1 | 5 |
 |  | eMac | 4 | 0 | 4 |
 |  | Pencil | 4 | 0 | 4 |
 |  | Centris | 3 | 0 | 3 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2821** | **937** | **1771** |
+|  | **Total** | **2821** | **932** | **1780** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1252,23 +1252,23 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (907 machines, 143 shapes to build)
+### Phase 4: Apple (907 machines, 138 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
 AirPods (1st generation) (2016) *built*, AirPods (2nd generation) (2019) *built*, AirPods Pro (1st generation) (2019) *built*, AirPods Max (2020) *built*, AirPods Max Ear Cushion (2020) *built*, AirPods Max Headband (2020) *built*, AirPods (3rd generation) (2021) *built*, AirPods Pro (2nd generation) (2022) *built*, AirPods Pro (2nd generation, USB-C) (2023) *built*, AirPods 4 (2024) *built*, AirPods Max (USB-C) (2024) *built*, AirPods Pro 3 (2025) *built*, AirPods (5th generation) (2026) *built*, AirPods Max (2nd generation) (2026) *built*.
 
-**AirPort** (13 machines, 5 shapes)
+**AirPort** (13 machines, 2 shapes)
 
-AirPort Base Station (Graphite) (1999), AirPort Base Station (Dual Ethernet) (2001), AirPort Extreme Base Station (Modem and PoE/UL2043 models) (2003), AirPort Extreme Base Station (no modem) (2003), AirPort Express (2004), AirPort Extreme 802.11n (1st Generation) (2007), AirPort Express 802.11n (1st Generation) (2008), AirPort Extreme 802.11n (2nd Generation) (2009), AirPort Extreme 802.11n (3rd Generation) (2009), AirPort Extreme 802.11n (4th Generation) (2009), AirPort Extreme 802.11n (5th Generation) (2011), AirPort Express 802.11n (2nd Generation) (2012), AirPort Extreme 802.11ac (2013).
+AirPort Base Station (Graphite) (1999), AirPort Base Station (Dual Ethernet) (2001), AirPort Extreme Base Station (Modem and PoE/UL2043 models) (2003), AirPort Extreme Base Station (no modem) (2003), AirPort Express (2004) *built*, AirPort Extreme 802.11n (1st Generation) (2007) *built*, AirPort Express 802.11n (1st Generation) (2008) *built*, AirPort Extreme 802.11n (2nd Generation) (2009) *built*, AirPort Extreme 802.11n (3rd Generation) (2009) *built*, AirPort Extreme 802.11n (4th Generation) (2009) *built*, AirPort Extreme 802.11n (5th Generation) (2011) *built*, AirPort Express 802.11n (2nd Generation) (2012) *built*, AirPort Extreme 802.11ac (2013).
 
 **AirTag** (3 machines, 0 shapes)
 
 AirTag (1st generation) (2021) *built*, AirTag leather key ring (2021) *built*, AirTag (2nd generation) (2026).
 
-**Apple TV** (7 machines, 3 shapes)
+**Apple TV** (7 machines, 2 shapes)
 
-Apple TV (1st generation) (2007), Apple TV (2nd generation) (2010), Apple TV (3rd generation) (2012), Apple TV HD (2015) *built*, Apple TV 4K (1st generation) (2017) *built*, Apple TV 4K (2nd generation) (2021) *built*, Apple TV 4K (3rd generation) (2022).
+Apple TV (1st generation) (2007), Apple TV (2nd generation) (2010) *built*, Apple TV (3rd generation) (2012) *built*, Apple TV HD (2015) *built*, Apple TV 4K (1st generation) (2017) *built*, Apple TV 4K (2nd generation) (2021) *built*, Apple TV 4K (3rd generation) (2022).
 
 **Apple Watch** (36 machines, 0 shapes)
 
@@ -1374,9 +1374,9 @@ Apple Remote (1st generation) (2005) *built*, Apple Remote (2nd generation) (200
 
 Apple Scanner (1988).
 
-**Time Capsule** (5 machines, 2 shapes)
+**Time Capsule** (5 machines, 1 shapes)
 
-AirPort Time Capsule 802.11n (1st Generation) (2008), AirPort Time Capsule 802.11n (2nd Generation) (2009), AirPort Time Capsule 802.11n (3rd Generation) (2009), AirPort Time Capsule 802.11n (4th Generation) (2011), AirPort Time Capsule 802.11ac (2013).
+AirPort Time Capsule 802.11n (1st Generation) (2008) *built*, AirPort Time Capsule 802.11n (2nd Generation) (2009) *built*, AirPort Time Capsule 802.11n (3rd Generation) (2009) *built*, AirPort Time Capsule 802.11n (4th Generation) (2011) *built*, AirPort Time Capsule 802.11ac (2013).
 
 **Trackpad** (3 machines, 3 shapes)
 

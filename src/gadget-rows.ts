@@ -268,6 +268,20 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["multi-mega-genesis-cdx", "Multi-Mega / Genesis CDX", "classics", null, {}],
   ["32x", "32X", "classics", [210, 115, 100], {}],
   ["master-system-ii", "Master System II", "classics", null, {}],
+  ["apple-tv-2nd-generation", "Apple TV (2nd generation)", "classics", [98, 98, 23], {"power": 1, "hdmi": 1, "usb-micro": 1, "ethernet": 1}],
+  ["apple-tv-3rd-generation", "Apple TV (3rd generation)", "classics", [98, 98, 23], {"power": 1, "hdmi": 1, "usb-micro": 1, "ethernet": 1}],
+  ["airport-express", "AirPort Express", "classics", [94, 75, 28.5], {"ethernet": 1, "usb-a": 1, "audio": 1, "power": 1}],
+  ["airport-express-802-11n-1st-generation", "AirPort Express 802.11n (1st Generation)", "classics", [94, 75, 28.5], {"ethernet": 1, "usb-a": 1, "audio": 1, "power": 1}],
+  ["airport-express-802-11n-2nd-generation", "AirPort Express 802.11n (2nd Generation)", "classics", [98, 98, 23], {"power": 1, "ethernet": 2, "usb-a": 1, "audio": 1}],
+  ["airport-extreme-802-11n-1st-generation", "AirPort Extreme 802.11n (1st Generation)", "classics", [165, 165, 34], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["airport-extreme-802-11n-2nd-generation", "AirPort Extreme 802.11n (2nd Generation)", "classics", [165, 165, 34], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["airport-extreme-802-11n-3rd-generation", "AirPort Extreme 802.11n (3rd Generation)", "classics", [165, 165, 34], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["airport-extreme-802-11n-4th-generation", "AirPort Extreme 802.11n (4th Generation)", "classics", [165, 165, 34], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["airport-extreme-802-11n-5th-generation", "AirPort Extreme 802.11n (5th Generation)", "classics", [165, 165, 34], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["airport-time-capsule-802-11n-1st-generation", "AirPort Time Capsule 802.11n (1st Generation)", "classics", [197, 197, 36], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["airport-time-capsule-802-11n-2nd-generation", "AirPort Time Capsule 802.11n (2nd Generation)", "classics", [197, 197, 36], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["airport-time-capsule-802-11n-3rd-generation", "AirPort Time Capsule 802.11n (3rd Generation)", "classics", [197, 197, 36], {"power": 1, "usb-a": 1, "ethernet": 4}],
+  ["airport-time-capsule-802-11n-4th-generation", "AirPort Time Capsule 802.11n (4th Generation)", "classics", [197, 197, 36], {"power": 1, "usb-a": 1, "ethernet": 4}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
