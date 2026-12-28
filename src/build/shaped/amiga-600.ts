@@ -4,7 +4,7 @@
 // deck and no mark on any key.
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
-import { at, back, dark, deckBody, dsub, FLOOR, FUNCTIONS, keyFrame, keys, line, lip, measured, p, phono, tall, top, under, vents, well } from "./amiga-parts.ts";
+import { at, back, BOTTOM_NAMES, dark, DIGIT_NAMES, F_NAMES, HOME_NAMES, QWERTY_NAMES, deckBody, dsub, FLOOR, FUNCTIONS, keyFrame, keys, line, lip, measured, p, phono, tall, top, under, vents, well } from "./amiga-parts.ts";
 import { cap, ones, PITCH, row } from "./commodore-parts.ts";
 
 const W = 350;
@@ -60,23 +60,23 @@ export const AMIGA_600: DeskSpec = {
       layout: {
         u: 1,
         rows: [
-          ...([[0, 1], [1.75, 5], [8.5, 5], [15.25, 1]] as const).map(([unit, count]) => row(at(MAIN + unit * PITCH, FUNCTIONS), 0, 0, 9, Array<number>(count).fill(1.25), { rise: 0.8, ...dark })),
-          keys(MAIN, 0, 0, [1.5], dark),
-          keys(MAIN, 0, 1.5, ones(13)),
-          keys(MAIN, 0, 14.5, [1, 1], dark),
-          keys(MAIN, 1, 0, [2], dark),
-          keys(MAIN, 1, 2, ones(12)),
+          ...([[0, 1, ["escape"]], [1.75, 5, F_NAMES[0]], [8.5, 5, F_NAMES[1]], [15.25, 1, ["help"]]] as const).map(([unit, count, names]) => row(at(MAIN + unit * PITCH, FUNCTIONS), 0, 0, 9, Array<number>(count).fill(1.25), { rise: 0.8, ...dark, names })),
+          keys(MAIN, 0, 0, [1.5], { ...dark, names: ["backquote"] }),
+          keys(MAIN, 0, 1.5, ones(13), { names: DIGIT_NAMES }),
+          keys(MAIN, 0, 14.5, [1, 1], { ...dark, names: ["backspace", "delete"] }),
+          keys(MAIN, 1, 0, [2], { ...dark, names: ["tab"] }),
+          keys(MAIN, 1, 2, ones(12), { names: QWERTY_NAMES }),
           // the key for a new line, wider in its upper half
-          keys(MAIN, 1, 14, [1], { ...dark, lean: 0 }),
-          tall(MAIN, 1, 14.25, 1.25),
-          keys(MAIN, 2, 0, [1.25, 1], dark),
-          keys(MAIN, 2, 2.25, ones(12)),
-          keys(MAIN, 3, 0, [1.75], dark),
-          keys(MAIN, 3, 1.75, ones(11)),
-          keys(MAIN, 3, 12.75, [1.75, 1], dark),
-          keys(MAIN, 4, 0.5, [1.25, 1.25], dark),
-          keys(MAIN, 4, 3, [8.5]),
-          keys(MAIN, 4, 11.5, [1.25, ...ones(4)], dark),
+          keys(MAIN, 1, 14, [1], { ...dark, lean: 0, names: ["return"] }),
+          tall(MAIN, 1, 14.25, 1.25, "return"),
+          keys(MAIN, 2, 0, [1.25, 1], { ...dark, names: ["control", "caps-lock"] }),
+          keys(MAIN, 2, 2.25, ones(12), { names: HOME_NAMES }),
+          keys(MAIN, 3, 0, [1.75], { ...dark, names: ["shift"] }),
+          keys(MAIN, 3, 1.75, ones(11), { names: BOTTOM_NAMES }),
+          keys(MAIN, 3, 12.75, [1.75, 1], { ...dark, names: ["shift-right", "arrow-up"] }),
+          keys(MAIN, 4, 0.5, [1.25, 1.25], { ...dark, names: ["alt", "amiga"] }),
+          keys(MAIN, 4, 3, [8.5], { names: ["space"] }),
+          keys(MAIN, 4, 11.5, [1.25, ...ones(4)], { ...dark, names: ["amiga-right", "alt-right", "arrow-left", "arrow-down", "arrow-right"] }),
         ],
       },
       cap: cap("key-ivory"),

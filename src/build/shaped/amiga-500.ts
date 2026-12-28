@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
-import { at, back, dark, dsub, FLOOR, FUNCTIONS, keyFrame, keys, phono, tall, top, under, well } from "./amiga-parts.ts";
+import { at, back, BOTTOM_NAMES, dark, DIGIT_NAMES, F_NAMES, HOME_NAMES, QWERTY_NAMES, dsub, FLOOR, FUNCTIONS, keyFrame, keys, phono, tall, top, under, well } from "./amiga-parts.ts";
 import { cap, ones, PITCH, row, slope } from "./commodore-parts.ts";
 
 const W = 474;
@@ -76,32 +76,32 @@ export const AMIGA_500: DeskSpec = {
       layout: {
         u: 1,
         rows: [
-          row(at(MAIN, FUNCTIONS), 0, 0, 9, [1], { rise: 0.8, ...dark }),
-          ...[F1, F6].map((from) => row(at(from, FUNCTIONS), 0, 0, 9, Array(5).fill(1.25), { rise: 0.8, ...dark })),
-          keys(MAIN, 0, 0, [1.5], dark),
-          keys(MAIN, 0, 1.5, ones(13)),
-          keys(MAIN, 0, 14.5, [1], dark),
-          keys(MAIN, 1, 0, [2], dark),
-          keys(MAIN, 1, 2, ones(12)),
+          row(at(MAIN, FUNCTIONS), 0, 0, 9, [1], { rise: 0.8, ...dark, names: ["escape"] }),
+          ...[F1, F6].map((from, group) => row(at(from, FUNCTIONS), 0, 0, 9, Array(5).fill(1.25), { rise: 0.8, ...dark, names: F_NAMES[group] })),
+          keys(MAIN, 0, 0, [1.5], { ...dark, names: ["backquote"] }),
+          keys(MAIN, 0, 1.5, ones(13), { names: DIGIT_NAMES }),
+          keys(MAIN, 0, 14.5, [1], { ...dark, names: ["backspace"] }),
+          keys(MAIN, 1, 0, [2], { ...dark, names: ["tab"] }),
+          keys(MAIN, 1, 2, ones(12), { names: QWERTY_NAMES }),
           // the key for a new line, wider in its upper half
-          keys(MAIN, 1, 14, [1], { ...dark, lean: 0 }),
-          tall(MAIN, 1, 14.25, 1.25),
-          keys(MAIN, 2, 0, [1.25, 1], dark),
-          keys(MAIN, 2, 2.25, ones(12)),
-          keys(MAIN, 3, 0, [1.75], dark),
-          keys(MAIN, 3, 1.75, ones(11)),
-          keys(MAIN, 3, 12.75, [2.75], dark),
-          keys(MAIN, 4, 0.75, [1.25, 1.25], dark),
-          keys(MAIN, 4, 3.25, [9]),
-          keys(MAIN, 4, 12.25, [1.25, 1.25], dark),
-          keys(CURSOR, 0, 0, [1.5, 1.5], dark),
-          keys(CURSOR, 2, 1, [1]),
-          keys(CURSOR, 3, 0, ones(3)),
-          keys(PAD, 0, 0, ones(4), dark),
-          ...[1, 2, 3].map((index) => keys(PAD, index, 0, ones(3))),
-          ...[1, 2].map((index) => keys(PAD, index, 3, [1], dark)),
-          keys(PAD, 4, 0, [2, 1]),
-          tall(PAD, 3, 3, 1),
+          keys(MAIN, 1, 14, [1], { ...dark, lean: 0, names: ["return"] }),
+          tall(MAIN, 1, 14.25, 1.25, "return"),
+          keys(MAIN, 2, 0, [1.25, 1], { ...dark, names: ["control", "caps-lock"] }),
+          keys(MAIN, 2, 2.25, ones(12), { names: HOME_NAMES }),
+          keys(MAIN, 3, 0, [1.75], { ...dark, names: ["shift"] }),
+          keys(MAIN, 3, 1.75, ones(11), { names: BOTTOM_NAMES }),
+          keys(MAIN, 3, 12.75, [2.75], { ...dark, names: ["shift-right"] }),
+          keys(MAIN, 4, 0.75, [1.25, 1.25], { ...dark, names: ["alt", "amiga"] }),
+          keys(MAIN, 4, 3.25, [9], { names: ["space"] }),
+          keys(MAIN, 4, 12.25, [1.25, 1.25], { ...dark, names: ["amiga-right", "alt-right"] }),
+          keys(CURSOR, 0, 0, [1.5, 1.5], { ...dark, names: ["delete", "help"] }),
+          keys(CURSOR, 2, 1, [1], { names: ["arrow-up"] }),
+          keys(CURSOR, 3, 0, ones(3), { names: ["arrow-left", "arrow-down", "arrow-right"] }),
+          keys(PAD, 0, 0, ones(4), { ...dark, names: ["numpad-paren-left", "numpad-paren-right", "numpad-divide", "numpad-multiply"] }),
+          ...[[7, 8, 9], [4, 5, 6], [1, 2, 3]].map((digits, index) => keys(PAD, index + 1, 0, ones(3), { names: digits.map((each) => `numpad${each}`) })),
+          ...["numpad-subtract", "numpad-add"].map((name, index) => keys(PAD, index + 1, 3, [1], { ...dark, names: [name] })),
+          keys(PAD, 4, 0, [2, 1], { names: ["numpad0", "numpad-decimal"] }),
+          tall(PAD, 3, 3, 1, "numpad-enter"),
         ],
       },
       // the keys stand in their wells, so less of them is over the deck than on the Amiga 1200

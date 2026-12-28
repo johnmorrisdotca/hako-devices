@@ -127,7 +127,7 @@ const deskArt = (plain: DeskSpec, live?: (state: DeviceState) => DeskSpec): Base
     const spec = live && (state?.live || state?.open !== undefined) ? live(state) : plain;
     return state?.wire === "none" && spec.trail ? { ...spec, trail: undefined } : spec;
   };
-  return { seen: plain.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx)), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx)) };
+  return { seen: plain.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx), ctx.state), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx), ctx.state?.pressed) };
 };
 /** A device of solids, made as it is laid, with its label as it is asked for and without what gives way to the things in its places; shown without its wire, it leaves out what trails off it; built to move or with something pressed, its keys are parts of their own. */
 const gadgetArt = (make: Making): BaseArt => {

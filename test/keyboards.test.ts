@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { test } from "vitest";
+import { buildDevice } from "../src/build/index.ts";
+import { keyPlacements } from "../src/build/keys.ts";
+import { SHAPED } from "../src/build/shaped/index.ts";
+import { pressingOf } from "../src/moving.ts";
+
+/** Every drawn device with a keyboard or a keypad, and how many keys it is pressed by: a new one is added here. */
+const KEYBOARDS: Readonly<Record<string, number>> = {
+  "amiga-500": 96, "amiga-600": 78, "amiga-1200": 96, thea1200: 96, "amiga-1000-keyboard": 89,
+  "commodore-64": 66, "commodore-64c": 66, "commodore-64c-ultimate": 66, "commodore-64-ultimate": 66, thec64: 66, "commodore-vic-20": 66,
+  "commodore-128": 92, "commodore-sx-64": 66, "commodore-sx-64-keyboard": 66,
+};
+
+interface Written {
+  names: string[];
+  travel: number;
+  mat: string;
+  tris: number;
+}
+
+for (const [key, count] of Object.entries(KEYBOARDS))
+  test(`the keys of ${key} are parts of their own, each by its name, and the reader's own keys press them`, () => {
+    const live = buildDevice(key, { live: true });
+    const keys: Written[] = [];
+    for (const node of live.model.nodes.values()) {
+      const written = node.extras?.press as Written[] | undefined;
+      if (!written) continue;
+      keys.push(...written);
+      // a view finds a key by counting the triangles of its material in the order they are written
+      for (const [mat, shapes] of node.parts) assert.equal(written.filter((each) => each.mat === mat).reduce((sum, each) => sum + each.tris, 0), shapes.reduce((sum, shape) => sum + (shape.index ?? shape.getAttribute("position")).count / 3, 0), mat);
+    }
+    assert.equal(new Set(keys.flatMap((each) => each.names)).size, count);
+    assert.ok(keys.every((each) => each.travel > 0));
+    assert.ok(pressingOf(key)?.typed);
+    assert.ok(live.glb().bytes.length <= 300 * 1024, `${live.glb().bytes.length}`);
+    // at rest the drawing is the same, and a key that is held changes it
+    const plain = buildDevice(key);
+    assert.equal(live.svg(), plain.svg());
+    const held = buildDevice(key, { pressed: [keys[0].names[0]] }).svg();
+    assert.notEqual(held, plain.svg());
+    assert.ok(held.length <= 14 * 1024 + 512, `${held.length}`);
+  });
+
+test("no keyboard laid out as data has a key without a name", () => {
+  for (const [key, spec] of Object.entries(SHAPED).filter(([each]) => each !== "commodore-pet-2001"))
+    for (const piece of spec.pieces)
+      if (piece.is === "keys") assert.deepEqual(keyPlacements(piece.layout).filter((each) => !each.name).length, 0, key);
+});

@@ -30,7 +30,21 @@ const ON_A_CALCULATOR: Readonly<Record<string, string>> = {
 const CALCULATOR_KEYS = { ...ON_A_CALCULATOR, Equal: "equal", Enter: "equal", NumpadEnter: "equal" };
 const GRAPHING_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
 const ENTER_KEYS = { ...ON_A_CALCULATOR, Enter: "enter", NumpadEnter: "enter" };
+/** The reader's keys on the keyboard of the Commodore 64 and its later cases, placed where they sit there: the two cursor keys each serve two arrows. */
+const COMMODORE_KEYS = {
+  ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", Tab: "control", AltLeft: "commodore", MetaLeft: "commodore", Enter: "return", NumpadEnter: "return", Escape: "run-stop",
+  CapsLock: "shift-lock", Backquote: "arrow-left", Minus: "plus", Equal: "minus", Insert: "pound", Home: "clear-home", Backspace: "insert-delete", Delete: "insert-delete", BracketLeft: "at", BracketRight: "asterisk",
+  Backslash: "arrow-up", PageUp: "restore", Semicolon: "colon", Quote: "semicolon", End: "equal", ArrowUp: "cursor-down", ArrowDown: "cursor-down", ArrowLeft: "cursor-right", ArrowRight: "cursor-right",
+};
+/** The 128 has keys of its own for the arrows, Escape, Tab, Alt and Caps Lock. */
+const C128_KEYS = { ...COMMODORE_KEYS, Escape: "escape", Tab: "tab", AltLeft: "alt", CapsLock: "caps-lock", Pause: "run-stop", ArrowUp: "cursor-up", ArrowDown: "cursor-down", ArrowLeft: "cursor-left", ArrowRight: "cursor-right" };
+const AMIGA_KEYS = { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" };
+const commodores = Object.fromEntries(["commodore-vic-20", "commodore-64", "commodore-64c", "commodore-64c-ultimate", "commodore-64-ultimate", "thec64", "commodore-sx-64", "commodore-sx-64-keyboard"].map((key) => [key, { sound: "click-key" as const, typed: COMMODORE_KEYS }]));
+const amigas = Object.fromEntries(["amiga-500", "amiga-600", "amiga-1200", "thea1200"].map((key) => [key, { sound: "click-key" as const, typed: AMIGA_KEYS }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...commodores,
+  ...amigas,
+  "commodore-128": { sound: "click-key", typed: C128_KEYS },
   ...NINTENDO_PRESSINGS,
   ...STEAM_PRESSINGS,
   ...PAD_PRESSINGS,
@@ -56,7 +70,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "snes-controller": { sound: "pad-button" },
   ...MINI_PRESSINGS,
   "amiga-1000": { sound: "click-key" },
-  "amiga-1000-keyboard": { sound: "click-key", typed: { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" } },
+  "amiga-1000-keyboard": { sound: "click-key", typed: AMIGA_KEYS },
   "amiga-1000-mouse": { sound: "mouse-button" },
   "playstation-controller": { sound: "pad-button" },
   dualshock: { sound: "pad-button" },

@@ -282,7 +282,7 @@ function drawFaces(d: Drawing, rings: readonly Ring[], look: SolidStyle, layer: 
   }
 }
 
-function drawPiece(d: Drawing, piece: Piece, layer: number) {
+function drawPiece(d: Drawing, piece: Piece, layer: number, pressed?: readonly string[]) {
   if (piece.is === "block") {
     const { x = 0, z = 0, w, d: depth, r = 0, y0, y1, mat } = piece;
     const style = { ...lookOf(mat), layer, ...(piece.fine ? { sw: 0.7 } : {}) };
@@ -311,7 +311,7 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
   } else if (piece.is === "relief") drawRelief(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "pad") drawPad(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "plate") drawPlate(d, piece, lookOf(piece.mat), layer);
-  else if (piece.is === "keys") drawCaps(d, piece.layout, piece.cap, layer);
+  else if (piece.is === "keys") drawCaps(d, piece.layout, piece.cap, layer, pressed);
   else if (piece.is === "signs") d.strokes(piece.marks.flatMap((sign) => sign.lines.map((line) => line.map(([x, z]) => [x, typeof sign.y === "number" ? sign.y : sign.y(x, z), z] as Vec3))), { stroke: LINE, sw: 0.6 }, layer);
   else if (piece.is === "side" && piece.smooth) drawCurvedSide(d, piece, lookOf(piece.mat), layer);
   else if (piece.is === "side") {
@@ -381,13 +381,13 @@ function drawPiece(d: Drawing, piece: Piece, layer: number) {
 }
 
 /** One machine's drawing from its pieces. */
-export function deskDrawing(d: Drawing, spec: DeskSpec) {
+export function deskDrawing(d: Drawing, spec: DeskSpec, pressed?: readonly string[]) {
   if (spec.packed) d.packed = true;
   const trail = spec.trail ?? [];
   const draw = (piece: Piece, layer: number) => {
     if (piece.only === "mesh") return;
-    if (piece.frame) d.within(piece.frame, () => drawPiece(d, piece, layer));
-    else drawPiece(d, piece, layer);
+    if (piece.frame) d.within(piece.frame, () => drawPiece(d, piece, layer, pressed));
+    else drawPiece(d, piece, layer, pressed);
   };
   for (const [at, piece] of [...trail, ...spec.pieces].entries()) draw(piece, (at - trail.length) * 0.2);
   // a part that moves is painted after everything it can cover: the device, and what lies in a place under it (build/assemble.ts)

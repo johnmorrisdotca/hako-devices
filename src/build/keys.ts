@@ -30,6 +30,8 @@ export interface KeyRow {
   rise?: number;
   /** A tall cap's own material. */
   material?: Material;
+  /** What each key is called, left to right: the keys can then be pressed one by one. */
+  names?: readonly string[];
 }
 
 /** A tall keyboard cap: its height, and how far its top sits inside its foot at the sides, at the front (the layout's lower edge) and at the back. */
@@ -41,6 +43,8 @@ export interface CapShape {
   /** How deep the middle of the top is dished. */
   dish?: number;
   material: Material;
+  /** How far a key goes down, in millimetres. */
+  travel?: number;
 }
 
 export interface KeyLayout {
@@ -60,6 +64,7 @@ export interface PlacedKey {
   lean?: number;
   rise?: number;
   material?: Material;
+  name?: string;
 }
 
 const PROFILES: readonly CapProfile[] = ["flat", "domed", "dished", "sculpted"];
@@ -151,11 +156,11 @@ export function keyPlacements(layout: KeyLayout): PlacedKey[] {
     const span = widths.reduce((sum, width) => sum + width, 0) + row.gap * (widths.length - 1);
     let x = -span / 2;
     const tall = { ...(row.lean !== undefined ? { lean: row.lean } : {}), ...(row.rise !== undefined ? { rise: row.rise } : {}), ...(row.material !== undefined ? { material: row.material } : {}) };
-    for (const width of widths) {
+    for (const [index, width] of widths.entries()) {
       const center = x + width / 2;
       const along = span > 0 ? center / (span / 2) : 0;
       const smile = (row.smile ?? 0) * (1 - Math.min(1, along * along));
-      placed.push({ x: center + (row.x ?? 0), y: row.y - smile, w: width, h: row.h, profile: row.profile ?? "domed", stuff: row.stuff ?? "plastic", ...tall });
+      placed.push({ x: center + (row.x ?? 0), y: row.y - smile, w: width, h: row.h, profile: row.profile ?? "domed", stuff: row.stuff ?? "plastic", ...tall, ...(row.names ? { name: row.names[index] } : {}) });
       x += width + row.gap;
     }
   }

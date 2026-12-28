@@ -22,12 +22,13 @@ const CAP_LOOK: Readonly<Record<string, readonly [string, string]>> = {
 };
 const LINE = "#8fa1b8";
 
-/** Every cap of a layout, in the frame already in force: x across, y towards the back row, the caps rising along +Z. */
-export function drawCaps(d: Drawing, layout: KeyLayout, shape: CapShape, layer: number) {
+/** Every cap of a layout, in the frame already in force: x across, y towards the back row, the caps rising along +Z. A key that is pressed stands lower by its travel. */
+export function drawCaps(d: Drawing, layout: KeyLayout, shape: CapShape, layer: number, pressed: readonly string[] = []) {
   const byLook = new Map<string, { solids: Vec3[][]; tops: Vec3[][] }>();
   for (const key of keyPlacements(layout)) {
     const material = key.material ?? shape.material;
-    const top = capTop(key, shape).map(([x, y, z]): Vec3 => [key.x + x, key.y + y, z]);
+    const down = key.name && pressed.includes(key.name) ? (shape.travel ?? 0) : 0;
+    const top = capTop(key, shape).map(([x, y, z]): Vec3 => [key.x + x, key.y + y, z - down]);
     const foot: Vec3[] = [[key.x - key.w / 2, key.y - key.h / 2, 0], [key.x + key.w / 2, key.y - key.h / 2, 0], [key.x + key.w / 2, key.y + key.h / 2, 0], [key.x - key.w / 2, key.y + key.h / 2, 0]];
     const group = byLook.get(material) ?? { solids: [], tops: [] };
     group.solids.push([...foot, ...top]);

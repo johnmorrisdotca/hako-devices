@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Every key of the Amiga 500, 600 and 1200, TheA1200 and the Commodore keyboards (VIC-20, 64, 64C, 128, SX-64, TheC64 and the Ultimate remakes) now goes down when it is clicked, touched or typed. / Amiga 500・600・1200、TheA1200 と、コモドールのキーボード（VIC-20、64、64C、128、SX-64、TheC64、Ultimate の復刻版）のキーが、クリックやタッチ、手元のキーボードの操作で一つずつ沈むようになりました。
+
 ## [1.12.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

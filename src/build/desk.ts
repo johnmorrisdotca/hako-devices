@@ -4,7 +4,8 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { seam } from "./gadgets/parts.ts";
 import { perforation } from "./macs.ts";
-import { type CapShape, type KeyLayout, placeCaps } from "./keys.ts";
+import { type CapShape, type KeyLayout, keyPlacements, placeCaps, tallCap } from "./keys.ts";
+import type { DeviceState } from "../moving.ts";
 import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
 import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, seamGeometry, sweptSide } from "./shell.ts";
@@ -430,9 +431,32 @@ function markMesh(m: Box, mark: Mark) {
   });
 }
 
-/** One machine's mesh from its pieces. */
-export function deskMesh(m: Box, spec: DeskSpec) {
+/** A keyboard of a machine that is built to move: each key with a name is written into the node `press`, with how it goes down beside it (as build/solid.ts writes them), and one that is pressed is down by its travel. */
+function pressCaps(m: Box, piece: Extract<Piece, { is: "keys" }>, pressed: readonly string[], keys: { node?: string; written: object[] }) {
+  const { layout, cap, frame } = piece;
+  const travel = cap.travel ?? 3.5;
+  const dir = m.within(frame, () => m.turned([0, 0, 1])).map((each) => Math.round(each * 1000) / 1000);
+  for (const key of keyPlacements(layout)) {
+    const mat = key.material ?? cap.material;
+    const shape = tallCap(key, cap);
+    const at = frame.clone().multiply(new THREE.Matrix4().makeTranslation(key.x, key.y, 0));
+    if (!key.name) {
+      m.add(mat, shape, [0, 0, 0], [0, 0, 0], { frame: at });
+      continue;
+    }
+    keys.node ??= m.node("press", [0, 0, 0], { extras: { press: keys.written } });
+    const down = pressed.includes(key.name);
+    keys.written.push({ names: [key.name], travel, mat, tris: shape.getAttribute("position").count / 3, dir, ...(down ? { down: [key.name] } : {}) });
+    m.add(mat, shape, [0, 0, 0], [0, 0, 0], { node: keys.node, frame: down ? at.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -travel)) : at });
+    m.rests(shape, at);
+  }
+}
+
+/** One machine's mesh from its pieces. With a state that is live or has keys pressed, its named keys are parts of their own. */
+export function deskMesh(m: Box, spec: DeskSpec, state?: DeviceState) {
   const flat = new THREE.Matrix4();
+  const moving = state?.live || state?.pressed;
+  const keys: { node?: string; written: object[] } = { written: [] };
   if (spec.trail?.length) {
     // a node of its own keeps no frame: each piece is placed by hand
     const trail = new KitBox("trail");
@@ -449,6 +473,10 @@ export function deskMesh(m: Box, spec: DeskSpec) {
   }
   for (const piece of spec.pieces) {
     if (piece.only === "drawing") continue;
+    if (moving && piece.is === "keys") {
+      pressCaps(m, piece, state?.pressed ?? [], keys);
+      continue;
+    }
     m.within(piece.frame ?? flat, () => {
       if (piece.is === "wire") {
         m.add(piece.mat, wireGeometry(piece.points, piece.r));

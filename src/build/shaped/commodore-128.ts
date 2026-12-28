@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
-import { backSide, cap, type KeyPlace, ones, PITCH, rightSide, row, slope } from "./commodore-parts.ts";
+import { backSide, cap, FOURTH_NAMES, type KeyPlace, ones, PITCH, rightSide, row, SECOND_NAMES, slope, THIRD_NAMES, TOP_NAMES } from "./commodore-parts.ts";
 
 const W = 431;
 const BACK = -162;
@@ -56,6 +56,9 @@ const UPPER = 19.4;
 const MAIN = -197.4;
 const PAD = 121.6;
 const BLOCKS = [-197.4, -82.4, 32.4, PAD];
+const BLOCK_NAMES = [["escape", "tab", "alt", "caps-lock"], ["help", "line-feed", "display-40-80", "no-scroll"], ["cursor-up", "cursor-down", "cursor-left", "cursor-right"], ["f1", "f3", "f5", "f7"]];
+/** The main block is the 64's, but its two cursor keys are here four keys at the top, and their places hold two that move the cursor as the 64's did. */
+const CURSOR_NAMES = [...FOURTH_NAMES.slice(0, -2), "crsr-down", "crsr-right"];
 const BAR = 3.47;
 const well = (left: number, units: number, from: number, rows: number): Piece => top.mark("slot", left + (units * PITCH) / 2 - 0.6, from + (rows * PITCH) / 2 - 0.6, units * PITCH + 1, rows * PITCH + 1);
 const at = (left: number, down: number): KeyPlace => ({ left, down, bar: 0, functions: 0 });
@@ -88,18 +91,18 @@ export const COMMODORE_128: DeskSpec = {
       layout: {
         u: 1,
         rows: [
-          ...BLOCKS.map((left) => row(at(left, UPPER), 0, 0, 6, ones(4), { material: "key-pebble" })),
-          row(main, 0, 0, 9, ones(16), { rise: 0.8 }),
-          row(main, 1, 0, 5, [1.5, ...ones(13), 1.5], { rise: 0.4 }),
-          row(main, 2, 0, 0, [...ones(14), 2]),
-          row(main, 3, 0, -6, [1, 1.5, ...ones(10), 1.5, 1, 1], { rise: 0.4 }),
-          row(main, 4, BAR, -6, [9], { rise: 0.4 }),
+          ...BLOCKS.map((left, block) => row(at(left, UPPER), 0, 0, 6, ones(4), { material: "key-pebble", names: BLOCK_NAMES[block] })),
+          row(main, 0, 0, 9, ones(16), { rise: 0.8, names: TOP_NAMES }),
+          row(main, 1, 0, 5, [1.5, ...ones(13), 1.5], { rise: 0.4, names: SECOND_NAMES }),
+          row(main, 2, 0, 0, [...ones(14), 2], { names: THIRD_NAMES }),
+          row(main, 3, 0, -6, [1, 1.5, ...ones(10), 1.5, 1, 1], { rise: 0.4, names: CURSOR_NAMES }),
+          row(main, 4, BAR, -6, [9], { rise: 0.4, names: ["space"] }),
           // the number pad, with the double height of its last key
-          row(pad, 0, 0, 9, ones(4), { rise: 0.8 }),
-          row(pad, 1, 0, 5, ones(4), { rise: 0.4 }),
-          row(pad, 2, 0, 0, ones(3)),
-          row(pad, 3, 0, -6, [2, 1], { rise: 0.4 }),
-          row(pad, 2, 3, -3, [1], { y: -(ROWS + 3 * PITCH), h: 2 * PITCH - 1.2 }),
+          row(pad, 0, 0, 9, ones(4), { rise: 0.8, names: ["numpad7", "numpad8", "numpad9", "numpad-add"] }),
+          row(pad, 1, 0, 5, ones(4), { rise: 0.4, names: ["numpad4", "numpad5", "numpad6", "numpad-subtract"] }),
+          row(pad, 2, 0, 0, ones(3), { names: ["numpad1", "numpad2", "numpad3"] }),
+          row(pad, 3, 0, -6, [2, 1], { rise: 0.4, names: ["numpad0", "numpad-decimal"] }),
+          row(pad, 2, 3, -3, [1], { y: -(ROWS + 3 * PITCH), h: 2 * PITCH - 1.2, names: ["numpad-enter"] }),
         ],
       },
       cap: cap("key-stone"),
