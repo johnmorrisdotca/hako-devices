@@ -5672,6 +5672,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "rpi-zero": "Zero",
   "rpi-zero-wh": "Zero",
   "rpi-zero-2-wh": "Zero",
+  "rpi-pico": "Pico",
   "apple-usb-mouse": "Mouse",
   "apple-airpods-max-usb-c": "AirPods",
   "google-chromecast-1st-generation": "Chromecast",

@@ -130,7 +130,50 @@ export const ddr4SoDimm = (): Gadget => {
   });
 };
 
+/** The small microcontroller board of 2021: rows of half holes along both long edges, four mounting holes, its chip in the middle, a button and a micro-USB socket at one end. Traced from a straight photograph. */
+export function pico(): Gadget {
+  const [W, H, T] = [51, 21, 1];
+  const h = T / 2;
+  const base = place(-W / 2, 0, 0);
+  const face = place(-W / 2, 0, h);
+  const pitch = row(20, (k) => 1.48 + k * 2.54);
+  // each half hole is a bite out of its edge, with gold round it
+  const bite = (x: number, y: number, inward: 1 | -1, r = 0.45): Point[] => row(3, (k): Point => [x - inward * r * Math.cos((Math.PI * k) / 2), y + inward * r * Math.sin((Math.PI * k) / 2)]);
+  const debug = [7.9, 10.4, 13];
+  const outline: Point[] = [[0, 0], ...pitch.flatMap((x) => bite(x, 0, 1)), [W, 0], [W, H], ...[...pitch].reverse().flatMap((x) => bite(x, H, -1)), [0, H], ...[...debug].reverse().flatMap((y): Point[] => row(3, (k): Point => [0.45 * Math.sin((Math.PI * k) / 2), y + 0.45 * Math.cos((Math.PI * k) / 2)]))];
+  const holes = [[1.95, 4.85], [1.95, 16.15], [49.05, 4.85], [49.05, 16.15]] as const;
+  const gold = (points: readonly Point[], weight = 0.4): Piece => sheet("contact-gold", points, face, { lift: 0.02, weight, tint: true });
+  const part = (mat: Material, [x0, y0, x1, y1]: Area, high: number, weight = 0.8): Piece => solid(mat, layer(plate(x0, y0, x1, y1, 0.2, 1), 0, high), face, { weight });
+  return {
+    pieces: [
+      solid("button-green", layer(outline, -h, h, holes.map(([x, y]) => circle(1.05, 10, x, y))), base, { weight: 1.3, line: layer(box(0, 0, W, H), -h, h) }),
+      ...holes.map(([x, y]) => sheet("contact-gold", circle(1.75, 10, x, y), face, { holes: [circle(1.05, 10, x, y)], lift: 0.02, weight: 0.4 })),
+      ...pitch.flatMap((x) => [gold(box(x - 0.75, 0.45, x + 0.75, 2), 0.3), gold(box(x - 0.75, H - 2, x + 0.75, H - 0.45), 0.3)]),
+      ...debug.map((y) => gold(box(0.45, y - 0.75, 2, y + 0.75))),
+      part("chip", [21.5, 7, 28.5, 14], 0.9),
+      sheet("plug-grey", circle(0.35, 10, 27.6, 13.1), place(-W / 2, 0, h + 0.9), { lift: 0.02, weight: 0 }),
+      part("steel", [15, 11.2, 17.8, 14.3], 0.7),
+      part("chip", [30.2, 13.3, 34.6, 15.3], 0.9),
+      part("pale-glass", [37, 12.2, 41.4, 15.7], 1.2),
+      solid("plastic-white", layer(circle(1.35, 20, 39.2, 13.95), 1.2, 1.9, [], [0, 0.2]), face, { weight: 0.7 }),
+      part("plastic-white", [45.6, 15.3, 46.6, 17.4], 0.6),
+      part("chip", [38.5, 6.3, 41.4, 9.1], 0.8),
+      part("plate-ink", [38.6, 2.9, 41.4, 5.6], 1.5),
+      part("chip", [42.4, 3.8, 46.4, 5.1], 0.9),
+      part("smd", [36.9, 6.4, 38, 9], 0.8, 0.4),
+      part("smd", [42, 6.4, 43.1, 9], 0.8, 0.4),
+      specks("smd", [...row(6, (k): Area => [30.6, 3.4 + k * 1.3, 31.8, 4.1 + k * 1.3]), ...row(3, (k): Area => [19.4, 10.6 + k * 1.4, 20.6, 11.2 + k * 1.4]), ...row(4, (k): Area => [23 + k * 1.5, 4.6, 23.8 + k * 1.5, 5.8]), ...row(3, (k): Area => [29.6 + k * 1.4, 16.4, 30.4 + k * 1.4, 17.4]), [34.6, 3, 36.6, 4]], face, 0.45),
+      // the micro-USB socket, standing over the edge
+      solid("steel", layer(plate(45.8, 6.6, 52.4, 14.4, 0.4, 2), 0, 2.6, [], [0, 0.4]), face, { weight: 1.1 }),
+      sheet("hole", plate(-2.6, 0.4, 2.6, 1.9, 0.5, 3), place(-W / 2 + 52.42, 10.5, h, 0, 90, 0).multiply(place(0, 0, 0, 0, 0, 90)).multiply(place(0, -1.15, 0)), { lift: 0.02, weight: 0.6 }),
+      // the backs of the rows of pads
+      ...pitch.flatMap((x) => [1.25, H - 1.25].map((y) => sheet("contact-gold", plate(-x + W / 2 - 0.8, y - 0.75, -x + W / 2 + 0.8, y + 0.75, 0.6, 3), place(0, 0, -h, 0, 180, 0), { lift: 0.02, only: "mesh", weight: 0, tint: true }))),
+    ],
+  };
+}
+
 export const BOARDS: Readonly<Record<string, (lay?: Lay) => Gadget>> = {
   "dimm-ddr4": ddr4Dimm,
   "so-dimm-ddr4": ddr4SoDimm,
+  "rpi-pico": pico,
 };
