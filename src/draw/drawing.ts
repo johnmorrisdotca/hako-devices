@@ -1,9 +1,9 @@
 // The line drawings: dark gradient faces, a light outline, small glowing lights, a soft halo and shadow. Each is made from simple solids placed where the device's 3D parts
 // are, seen from the very camera the 3D view starts from (framing.ts), so the drawing turns into the device without a jump. `within` places a part, as Box.within does.
 import * as THREE from "three";
-import { FOV_DEG, frameFor } from "../framing.ts";
 import { type Box, extent, type Vec3 } from "../build/kit.ts";
 import type { Laid } from "../build/wire.ts";
+import { FOV_DEG, frameFor } from "../framing.ts";
 import { type DrawingStyle, inStyle, STYLES } from "../styles.ts";
 import { type Item, sorted } from "./order.ts";
 import { packed, tight } from "./packed.ts";
