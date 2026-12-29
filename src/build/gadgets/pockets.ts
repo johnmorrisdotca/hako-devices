@@ -4,6 +4,8 @@ import { messagePad, messagePadDoor, messagePadPack, messagePadPen, messagePadPo
 import { palmCover, palmDoor, palmIII, palmStylus } from "./palm-iii.ts";
 import { PALM_M, PALM_M_PARTS } from "./palm-m.ts";
 import { CRYSTAL_GADGETS } from "./game-and-watch-crystal.ts";
+import { visorEdge, visorPrism } from "./handspring.ts";
+import { SIDEKICK_GADGETS } from "./sidekick.ts";
 import { PALM_COLOUR_GADGETS, PALM_COLOUR_PARTS } from "./palm-colour.ts";
 import { PALM_KEYS_GADGETS } from "./palm-keys.ts";
 import { EMATE_GADGETS, EMATE_PARTS } from "./emate.ts";
@@ -47,6 +49,9 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   ...CRYSTAL_GADGETS,
   ...PALM_M,
   ...PALM_COLOUR_GADGETS,
+  "visor-prism": visorPrism,
+  "visor-edge": visorEdge,
+  ...SIDEKICK_GADGETS,
   ...PALM_KEYS_GADGETS,
   ...EMATE_GADGETS,
   "messagepad-original-model": messagePad,

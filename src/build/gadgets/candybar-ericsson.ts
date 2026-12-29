@@ -58,7 +58,7 @@ export const ERICSSON_BARS: Readonly<Record<string, Candybar>> = {
   // 1997. A square-shouldered black bar with a yellow plate round its keys.
   "ericsson-ga628": bar({ size: [49, 23, 130], round: [4, 4], shell: "plastic-black", plate: "console-yellow", cap: "plastic-black", ink: "plastic-white", screen: [27, 30, 17], word: [21, "plastic-light-grey"], ear: 10, keys: 56 }),
   // 1998. The GA628's case in teal, with soft corners.
-  "ericsson-a1018": bar({ size: [49, 23, 130], round: [6, 6], shell: "plastic-char", plate: "shell-nokia-teal", cap: "plastic-black", ink: "plastic-white", screen: [27, 30, 17], word: [21, "plastic-light-grey"], ear: 10, keys: 56 }),
+  "ericsson-a1018": bar({ size: [49, 23, 130], round: [6, 6], shell: "plastic-char", plate: "shell-deep-teal", cap: "plastic-black", ink: "plastic-white", screen: [27, 30, 17], word: [21, "plastic-light-grey"], ear: 10, keys: 56 }),
   // 2000. A slimmer navy bar with a wider display.
   "ericsson-r320": bar({ size: [50, 17, 132], round: [12, 10], shell: "phone-navy", cap: "plastic-black", ink: "plastic-white", screen: [28, 34, 24], word: [20, "plastic-white"], ear: 10, keys: 64 }),
 };

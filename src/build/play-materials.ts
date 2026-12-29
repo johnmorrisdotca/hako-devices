@@ -62,6 +62,7 @@ export const PLAY_MATERIALS = {
   "nes-loader-grey": { color: "#878787", metal: 0, rough: 0.55 },
   "console-lilac": { color: "#6746a4", metal: 0, rough: 0.4 },
   "console-gloss": { color: "#101115", metal: 0, rough: 0.21 },
+  "visor-navy": { color: "#2f3a63", metal: 0.1, rough: 0.42 },
   "visor-red": { color: "#b6091c", metal: 0, rough: 0.32 },
   "visor-glass": { color: "#400008", metal: 0, rough: 0.18, glow: "#e30b16", strength: 0.45 },
   "pocket-shell": { color: "#d2d3d7", metal: 0, rough: 0.33 },

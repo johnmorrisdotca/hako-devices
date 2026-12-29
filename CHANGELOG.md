@@ -14,6 +14,7 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- The BlackBerry 7230 is dark navy, as photographed, and the Ericsson A1018’s face is a deeper teal. / BlackBerry 7230 を写真どおりの濃い紺色にし、Ericsson A1018 の前面をより深い青緑色にしました。
 - The printed letter M no longer reads like a V. / 印刷の文字の M が V に見えないようにしました。
 - The Network Server 500 and 700 have sockets, card slot covers and power supplies on their backs, and the Surface Book and Surface Book 2 have their ridged hinge. / Network Server 500 と 700 の背面に端子、拡張スロットのふた、電源を加え、Surface Book と Surface Book 2 を蛇腹のヒンジにしました。
 - More of the newer drawings carry the words printed on them: phones, tablets, readers, laptops, monitors and home computers. / 新しく描いた電話、タブレット、電子書籍リーダー、ノートパソコン、モニター、ホームコンピュータにも、印刷されている文字を描きました。
@@ -22,6 +23,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Treo 600, 700p and 750, Visor Prism and Visor Edge, Palm TX, IBM Simon and Motorola Timeport L7089. / Treo 600・700p・750、Visor Prism、Visor Edge、Palm TX、IBM Simon、Motorola Timeport L7089 を追加しました。
+- Five Sidekicks (Hiptop, Color, II, 3 and LX): the screen turns half a turn to uncover the keyboard. / Sidekick 5機種（Hiptop、Color、II、3、LX）を追加しました。画面が半回転してキーボードが現れます。
 - Drew 16 more Game & Watch: seven upright Multi Screens and Rain Shower, which open and shut; Lion; the Cement Factory table top; the Donkey Kong Circus panorama; two Crystal Screens; and the three Micro Vs. System games with a controller for each player. / ゲーム&ウオッチをさらに16機種描きました。縦開きのマルチスクリーン7機種とレインシャワー（開閉できます）、ライオン、テーブルトップのセメントファクトリー、パノラマスクリーンのドンキーコングサーカス、クリスタルスクリーン2機種、2人分のコントローラーがある通信ゲーム3機種です。
 - Drew 20 Palm handhelds: the m100 family and its removable covers, the Zires, the Tungsten E, E2, C and T3, the i705, the LifeDrive, the Centro and the eMate 300. Pens come out, covers and lids open, and the Zire 71 and Tungsten T3 slide. / Palm の携帯端末を20機種描きました。m100 シリーズと取り外せるふた、Zire 各種、Tungsten E、E2、C、T3、i705、LifeDrive、Centro、eMate 300 です。ペンを抜き、ふたを開けられ、Zire 71 と Tungsten T3 はスライドします。
 - Drew 33 Roku players, among them the Roku 2, the XDS, the Express, the Streaming Sticks and the Streambar; the Pixel 2 XL to the 5a; the Siemens S25 and S45; the Ericsson GH337, GA628, A1018 and R320; the Pixel 9 and 10 Pro Fold, which open and shut; the 2022 Apple Studio Display; the HD Chromecast with Google TV; and marked three BlackBerrys and three Palm IIIs as sharing a sister model’s case. / Roku 2、XDS、Express、Streaming Stick、Streambarなど、Rokuを33機種、Pixel 2 XLから5aまで、Siemens S25とS45、EricssonのGH337、GA628、A1018、R320、開いたり閉じたりできるPixel 9 Pro Foldと10 Pro Fold、2022年のApple Studio Display、HD版のChromecast with Google TVを描きました。BlackBerryの3機種とPalm IIIの3機種は、姉妹機と同じ本体を使っています。

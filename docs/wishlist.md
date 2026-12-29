@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 356 distinct shapes still to build. 2484 entries are already built: the 1557 devices in this package, plus the real models those meshes cover. 2102 entries have a sourced size; the other 767 are `null` on purpose.**
+**2869 machines. 344 distinct shapes still to build. 2497 entries are already built: the 1570 devices in this package, plus the real models those meshes cover. 2102 entries have a sourced size; the other 767 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,21 +10,21 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **75** | **145** |
+| **1** | **Retro phones and PDAs** | **237** | **63** | **145** |
 |  | Nokia | 59 | 11 | 54 |
-|  | Palm | 48 | 15 | 18 |
+|  | Palm | 48 | 11 | 18 |
 |  | BlackBerry | 32 | 4 | 22 |
 |  | Sony Ericsson | 17 | 4 | 17 |
-|  | Motorola | 16 | 6 | 7 |
-|  | Handspring | 13 | 6 | 5 |
+|  | Motorola | 16 | 5 | 7 |
+|  | Handspring | 13 | 4 | 5 |
 |  | Siemens | 11 | 5 | 6 |
-|  | Danger | 9 | 8 | 2 |
+|  | Danger | 9 | 4 | 2 |
 |  | Apple | 8 | 0 | 6 |
 |  | Ericsson | 8 | 4 | 0 |
 |  | Psion | 6 | 6 | 2 |
 |  | Samsung | 2 | 0 | 2 |
 |  | Compaq | 1 | 1 | 0 |
-|  | IBM | 1 | 1 | 1 |
+|  | IBM | 1 | 0 | 1 |
 |  | Kyocera | 1 | 1 | 1 |
 |  | Qualcomm | 1 | 1 | 0 |
 |  | Sharp | 1 | 1 | 0 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **356** | **2102** |
+|  | **Total** | **2869** | **344** | **2102** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 75 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 63 shapes to build)
 
 **Apple Newton** (8 machines, 0 shapes)
 
@@ -430,9 +430,9 @@ Casio SF-4000 (1988).
 
 Compaq iPAQ H3600 (2000).
 
-**Danger Sidekick** (9 machines, 8 shapes)
+**Danger Sidekick** (9 machines, 4 shapes)
 
-Sidekick (Hiptop) (2002), Sidekick Color (2003), Sidekick II (2004), Sidekick 3 (2006), Sidekick LX (2007), Sidekick Slide (2007), Sidekick iD (2007), Sidekick 2008, Sidekick LX 2009.
+Sidekick (Hiptop) (2002) *built*, Sidekick Color (2003) *built*, Sidekick II (2004) *built*, Sidekick 3 (2006) *built*, Sidekick LX (2007) *built*, Sidekick Slide (2007), Sidekick iD (2007), Sidekick 2008, Sidekick LX 2009.
 
 **Ericsson A** (1 machines, 0 shapes)
 
@@ -458,17 +458,17 @@ Ericsson T18 (1998), Ericsson T28 (1999), Ericsson T39 (2001).
 
 Treo 180 (2001), Treo 180g (2002), Treo 270 (2002), Treo 300 (2002), Treo 90 (2002).
 
-**Handspring Visor** (8 machines, 3 shapes)
+**Handspring Visor** (8 machines, 1 shapes)
 
-Visor (1999) *built*, Visor Deluxe (1999) *built*, Visor Solo (1999) *built*, Visor Platinum (2000) *built*, Visor Prism (2000), Visor Edge (2001), Visor Neo (2001), Visor Pro (2001).
+Visor (1999) *built*, Visor Deluxe (1999) *built*, Visor Solo (1999) *built*, Visor Platinum (2000) *built*, Visor Prism (2000) *built*, Visor Edge (2001) *built*, Visor Neo (2001), Visor Pro (2001).
 
 **Hewlett-Packard Palmtop PC** (1 machines, 0 shapes)
 
 HP 200LX (1994) *built*.
 
-**IBM Simon** (1 machines, 1 shapes)
+**IBM Simon** (1 machines, 0 shapes)
 
-IBM Simon (1994).
+IBM Simon (1994) *built*.
 
 **Kyocera QCP** (1 machines, 1 shapes)
 
@@ -518,9 +518,9 @@ SLVR L7 (2005) *built*.
 
 StarTAC (1996) *built*.
 
-**Motorola Timeport** (1 machines, 1 shapes)
+**Motorola Timeport** (1 machines, 0 shapes)
 
-Timeport L7089 (1999).
+Timeport L7089 (1999) *built*.
 
 **Motorola V series** (1 machines, 1 shapes)
 
@@ -602,13 +602,13 @@ Palm Pixi (2009).
 
 Palm Pre (2009).
 
-**Palm Treo** (8 machines, 6 shapes)
+**Palm Treo** (8 machines, 3 shapes)
 
-Treo 600 (2003), Treo 650 (2004) *built*, Treo 680 (2006), Treo 700p (2006), Treo 700w (2006), Treo 750 (2007), Treo 755p (2007), Treo Pro (2008).
+Treo 600 (2003) *built*, Treo 650 (2004) *built*, Treo 680 (2006), Treo 700p (2006) *built*, Treo 700w (2006), Treo 750 (2007) *built*, Treo 755p (2007), Treo Pro (2008).
 
-**Palm Tungsten** (9 machines, 4 shapes)
+**Palm Tungsten** (9 machines, 3 shapes)
 
-Tungsten T (2002), Tungsten C (2003) *built*, Tungsten T2 (2003), Tungsten T3 (2003) *built*, Tungsten W (2003), Tungsten E (2004) *built*, Tungsten T5 (2004), Palm TX (2005), Tungsten E2 (2005) *built*.
+Tungsten T (2002), Tungsten C (2003) *built*, Tungsten T2 (2003), Tungsten T3 (2003) *built*, Tungsten W (2003), Tungsten E (2004) *built*, Tungsten T5 (2004), Palm TX (2005) *built*, Tungsten E2 (2005) *built*.
 
 **Palm Zire** (6 machines, 1 shapes)
 
