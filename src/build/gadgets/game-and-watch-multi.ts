@@ -151,6 +151,16 @@ function rocker(side: Side, at: (x: number, z: number, out?: number) => ReturnTy
   ];
 }
 
+/** One round key with its word beside it. */
+function single(side: Side, at: (x: number, z: number, out?: number) => ReturnType<typeof base>, x: number, beside: number, name: "left" | "right"): Piece[] {
+  return [
+    sheet("plastic-white", circle(5.2, 32), at(x, 25.5, 0.1), { weight: 0.5 }),
+    sheet("hole", circle(4.5, 32), at(x, 25.5, 0.14), { weight: 0 }),
+    pushed(side.button, circle(4.2, 32), 2, 0.7, at(x, 25.5), { weight: 0.8, group: "buttons", press: { names: [name], travel: 0.8 } }),
+    word(at(beside, 25.5, 0.14), name.toUpperCase(), 2.6),
+  ];
+}
+
 const sideBody = (side: Side): Making => (_lay, state) => {
   const plan = (x0: number) => roundRect(88 - (x0 + 44), 95, 3, 4).map(([x, y]): [number, number] => [x + (x0 + 44) / 2, y]);
   const ring = (points: readonly [number, number][], y: number, by: number) => atHeight(inset(points, by), y);
@@ -167,7 +177,7 @@ const sideBody = (side: Side): Making => (_lay, state) => {
         word(right(x, 26.5, 0.14), ["GAME A", "GAME B", "TIME"][i], 1.55),
       ];
     }),
-    ...rocker(side, right, 14, 22, "right"),
+    ...(side.round ? single(side, right, 11.5, 23, "right") : rocker(side, right, 14, 22, "right")),
     // the badge, without its words
     sheet("plastic-white", roundRect(10, 9, 1.4, 3), right(-28, 37, 0.14), { holes: [roundRect(9, 8, 1, 3)], weight: 0.4 }),
     // the hinge's two barrels
@@ -188,7 +198,7 @@ const sideBody = (side: Side): Making => (_lay, state) => {
     sheet("plastic-black", roundRect(76, 0.5, 0.2, 1), top(1.5, 36, 0.55), { weight: 0 }),
     sheet("plastic-black", roundRect(24, 4.4, 2.2, 6), top(24, 36, 0.6), { holes: [roundRect(23, 3.6, 1.8, 6)], weight: 0.4 }),
     ...half(side, folded, -86.5, side.left),
-    ...rocker(side, folded, -109, -101, "left"),
+    ...(side.round ? single(side, folded, -103.5, -93, "left") : rocker(side, folded, -109, -101, "left")),
     ...[-80, -73].map((x) => sheet("steel", circle(1, 14), folded(x, 19, 0.12), { weight: 0.3 })),
   ];
   const prints: Gadget["prints"] = [{ id: "back", at: [0, -0.3, 12], turn: [90, 0, 0], w: 40, h: 8 }];

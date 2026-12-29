@@ -175,6 +175,7 @@ export const PLAY_MATERIALS = {
   "key-green": { color: "#0f5a48", metal: 0, rough: 0.6 },
   "key-green-shade": { color: "#083529", metal: 0, rough: 0.7 },
   // the orange of a hand-held game's two halves
+  "shell-cocoa": { color: "#3d1c12", metal: 0, rough: 0.5 },
   "shell-plum": { color: "#5c0f34", metal: 0, rough: 0.5 },
   "shell-tangerine": { color: "#a8430f", metal: 0, rough: 0.55 },
   // the clear blue shell of a small disc

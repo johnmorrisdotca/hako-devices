@@ -5473,6 +5473,8 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "game-and-watch-oil-panic-op-51": "Game & Watch",
   "game-and-watch-snoopy-tennis-sp-30": "Game & Watch",
   "game-and-watch-turtle-bridge-tl-28": "Game & Watch",
+  "game-and-watch-donkey-kong-ii-jr-55": "Game & Watch",
+  "game-and-watch-lifeboat-tc-58": "Game & Watch",
   "game-and-watch-manhole-nh-103": "Game & Watch",
   "game-and-watch-mario-bros-mw-56": "Game & Watch",
   "game-and-watch-mario-s-cement-factory-ml-102": "Game & Watch",
