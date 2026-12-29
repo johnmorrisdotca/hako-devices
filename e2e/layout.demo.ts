@@ -43,7 +43,8 @@ for (const width of [1600, 1280, 1024, 768, 390]) {
     else expect(drawing.bottom).toBeLessThan(side.top);
     const bar = page.getByTestId("view-bar");
     await expect(bar.locator('[data-b="more"]')).toBeVisible();
-    expect((await bounds("#view-bar")).height).toBeLessThanOrEqual(110);
+    // the family's view controls take three rows: the turn, its axis and the zoom; at a phone's width each is a finger high
+    expect((await bounds("#view-bar")).height).toBeLessThanOrEqual(width === 390 ? 160 : 140);
     const cards = page.getByTestId("tile");
     await expect(cards.nth(3)).toBeVisible();
     const tops = await cards.evaluateAll((nodes) => nodes.slice(0, 4).map((card) => card.getBoundingClientRect().top));
@@ -72,7 +73,8 @@ test("the device tabs move focus and show one panel without changing the address
     await expect(selected(name)).toBeFocused();
     await expect(selected(name)).toHaveAttribute("aria-selected", "true");
     await expect(tabs.locator('[tabindex="0"]')).toHaveCount(1);
-    await expect(page.locator(".side [role=tabpanel]:visible")).toHaveCount(1);
+    // only the device's own panels: the code tab holds an embed panel with tabs and a panel of its own
+    await expect(page.locator(".side > [role=tabpanel]:visible")).toHaveCount(1);
     await expect(page.locator(`#device-page-${name}`)).toBeVisible();
     await expect(page).toHaveURL(/#pi4$/);
   }
