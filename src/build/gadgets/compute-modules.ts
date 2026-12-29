@@ -10,7 +10,7 @@ function marks(face: Face, labels: readonly Mark[]) {
   return labels.map(([word, x, y, turn]) => silk(face, word, x, y, 0.67, turn));
 }
 
-function lid(face: Face, x: number, y: number, size: number, mat: Material, height: number): Piece[] {
+export function lid(face: Face, x: number, y: number, size: number, mat: Material, height: number): Piece[] {
   const step = height - 0.65;
   return [
     part(face, "pcb-green", [x, y, size + 1.1, size + 1.1], 0.4, 0, 0.55, detail),
@@ -21,7 +21,7 @@ function lid(face: Face, x: number, y: number, size: number, mat: Material, heig
   ];
 }
 
-function fingers(face: Face, centres: number[]) {
+export function fingers(face: Face, centres: number[]) {
   const gold = centres.map(x => sheet("contact-gold", plate(x - 0.23, 0.12, x + 0.23, 2.65, 0.1, 1), place(), { lift: 0.015 }));
   const strip = batch("contact-gold", gold, face);
   const line = batch("contact-gold", centres.filter((_, i) => i % 4 === 0).map(x =>

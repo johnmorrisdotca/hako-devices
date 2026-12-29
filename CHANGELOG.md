@@ -6,6 +6,28 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Drew eleven more QNAP storage boxes with working buttons, recessed sockets and fan guards. / QNAP の NAS を11機種追加しました。ボタンを押せて、差し込み口に奥行きがあり、ファンのカバーも描きました。
+- Drew four Jetson modules and the AGX Orin and AGX Thor developer kits. The kits have working buttons and recessed vents. / Jetson のモジュール4機種と AGX Orin、AGX Thor の開発キットを描きました。開発キットのボタンを押せます。通気口には奥行きがあります。
+- Drew the 2019 Shield TV and Shield TV Pro with recessed sockets and a working microSD slot on the Shield TV. / 2019年の Shield TV と Shield TV Pro を描きました。端子に奥行きがあり、Shield TV には microSD カードを差し込めます。
+- Drew the BeagleBoard, BeagleBoard-xM and BeagleBone AI with working buttons and an SD card slot on the BeagleBoard. / BeagleBoard、BeagleBoard-xM、BeagleBone AI を描きました。ボタンを押せます。BeagleBoard には SD カードを差し込めます。
+- Drew the PocketStation with five buttons and a folding cover. / PocketStation を描きました。5つのボタンを押せて、カバーを開けます。
+- Drew the PlayStation Classic with two controller sockets and working POWER, RESET and OPEN buttons. / PlayStation Classic を描きました。コントローラーの差し込み口が2つあり、POWER、RESET、OPEN のボタンを押せます。
+- Drew the PSP Go, Street, Slim & Lite and 3000. The Go’s screen slides up and the other three take UMDs under their rear lids. / PSP Go、Street、Slim & Lite、3000 を描きました。Go は画面を上にスライドでき、ほかの3機種は背面のふたを開けて UMD を入れられます。
+- Drew the PlayStation Portal with two sticks and working buttons on both grips. / PlayStation Portal を描きました。スティックが2本あり、左右のグリップのボタンを押せます。
+- Drew the PlayStation 4 Slim and Pro with disc slots and working power and eject buttons. / PlayStation 4 Slim と Pro を描きました。ディスクを差し込めて、電源ボタンと取り出しボタンを押せます。
+- Drew the PlayStation 5 Digital Edition and Pro with removable panels and working power buttons. / PlayStation 5 デジタル・エディションと Pro を描きました。パネルを外せて、電源ボタンを押せます。
+- Drew the Arduino Uno R3, R4 Minima and R4 WiFi. The reset buttons press down and the WiFi board lights up a heart. / Arduino Uno R3、R4 Minima、R4 WiFi を描きました。リセットボタンが押せて、WiFi のボードにはハートが光ります。
+- Drew both sides of the Teensy 4.1 with a working button and microSD slot. / Teensy 4.1 の表と裏を描きました。ボタンが押せて、microSD カードを差し込めます。
+- Drew both sides of Le Potato with its microSD slot underneath. / Le Potato の表と裏を描きました。裏面に microSD カードの差し込み口があります。
+- Drew the Raspberry Pi 1 Model A, B and A+ with their card slots underneath. / Raspberry Pi 1 の Model A、B、A+ を描きました。裏面にカードの差し込み口があります。
+- Drew both sides of the Raspberry Pi Pico W with a working BOOTSEL button. / Raspberry Pi Pico W の表と裏を描きました。BOOTSEL ボタンが押せます。
+- Drew Compute Modules 1 and 5, including the gold contacts on Module 1 and the antenna socket on Module 5. / Compute Module 1 と 5 を描きました。1 には金色の接点があり、5 にはアンテナの端子があります。
+- Drew the Atari 800, the two-port Atari 5200 and the Atari Portfolio. The two computers have working keyboards, and all three lids open. / Atari 800、端子が2つの Atari 5200、Atari Portfolio を描きました。2台のコンピューターはどのキーも押せて、3機種ともふたが開きます。
+- Drew the TI-99/4A with a recessed cartridge slot and working keys. / TI-99/4A を描きました。カセットの差し込み口に奥行きがあり、どのキーも押せます。
+- Drew the Discman D-50 and MiniDisc MZ-RH1 with opening lids, disc bays and working buttons. / Discman D-50 と MiniDisc MZ-RH1 を描きました。ふたが開き、ディスクを入れられ、ボタンも押せます。
+
 ## [1.15.0] - 2026-12-29
 
 ### Added

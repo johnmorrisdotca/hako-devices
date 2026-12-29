@@ -20,6 +20,10 @@ const many = (mat: Material, shapes: readonly (readonly Point[])[], at: ReturnTy
  * bay where the two controllers are kept. The lid is a group of its own; its hinge is in gadget-rows.ts.
  */
 export function atari5200(): Gadget {
+  return atari5200Case([-78.4, -27.1, 24, 75.2]);
+}
+
+export function atari5200Case(ports: readonly number[]): Gadget {
   const top: Material = "atari-black";
   const side: Material = "atari-grain";
   const deck = (z: number) => (z > 101 ? 62.8 - (z - 101) * 0.25 : 62.8 + (101 - z) * 0.166);
@@ -124,9 +128,9 @@ export function atari5200(): Gadget {
     sheet("hole", laid(box(145.4, 176.4, 72.4, 97.4), 85), onDeck(85), { weight: 0, lift: 0.14, only: "mesh" }),
     pushed("atari-smooth", laid(box(147.4, 174.4, 74.6, 95.6), 85), 1.8, 0.4, onDeck(85), { weight: 0.7, press: { names: ["power"], travel: 1 } }, 1),
     letter("button-scarlet", "POWER", 2.4, 0.45, onDeck(85, 1.86).multiply(place(160.6, 6.6, 0)), { step: 3, only: "mesh", press: { names: ["power"], travel: 1 } }),
-    // the front: a sunk panel with the four sockets, and the vents of the foot below
+    // the front: a sunk panel with the controller sockets, and the vents of the foot below
     sheet("console-coal", box(-109.8, 105, -8.6, 8.8), face(0, 32.4), { weight: 0.5, lift: 0.1 }),
-    ...[-78.4, -27.1, 24, 75.2].flatMap(socket),
+    ...ports.flatMap(socket),
     { ...vents, only: "mesh" },
     // behind: two latches, the power socket and the switch on the leg, the hatch on the other
     ...[1, -1].map((s) => sheet("hole", box(-19, 19, -2.8, 2.8), facing.back(s * 147, 66.4, -169.5), { weight: 0.5 })),

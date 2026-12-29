@@ -27,6 +27,10 @@ export const GADGET_PLACES: Readonly<Record<string, Readonly<Record<string, (typ
     "controller-1": { at: [-62, 34, -19], into: [1, 0, 0], up: [0, 1, 0] },
     "controller-2": { at: [62, 34, -19], into: [-1, 0, 0], up: [0, 1, 0] },
   },
+  "atari-5200-two-port": {
+    "controller-1": { at: [-78.4, 32.6, 174], into: [0, 0, -1], up: [0, 1, 0] },
+    "controller-2": { at: [75.2, 32.6, 174], into: [0, 0, -1], up: [0, 1, 0] },
+  },
   "atari-5200-four-port": {
     "controller-1": { at: [-78.4, 32.6, 174], into: [0, 0, -1], up: [0, 1, 0] },
     "controller-2": { at: [-27.1, 32.6, 174], into: [0, 0, -1], up: [0, 1, 0] },
