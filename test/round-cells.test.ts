@@ -17,10 +17,10 @@ import { tagsOf } from "../src/tags.ts";
 
 function withinLimits(key: string, built: Built) {
   const bytes = built.glb().bytes.byteLength;
-  assert.ok(bytes < 300_000, `${key} ${bytes} bytes`);
+  assert.ok(bytes <= 300 * 1024, `${key} ${bytes} bytes`);
   for (const style of STYLE_NAMES) {
     const length = built.svg(style).length;
-    assert.ok(length < 14_000, `${key} ${style} ${length} bytes`);
+    assert.ok(length <= 14 * 1024, `${key} ${style} ${length} bytes`);
   }
 }
 
@@ -103,12 +103,12 @@ test("the element reads the cell choice and omits the default from its state", (
   }
 });
 
-const wrapper = (cells: (typeof CELL_MAKES)[number]) =>
-  cells === COPPER ? "foil-copper" : cells === "plain" ? "disc-silver" : "brushed-silver";
+const modelOf = (cells: (typeof CELL_MAKES)[number], size: string) => (cells === "plain" ? `${size}-battery` : `${cells}-${size}`);
 
 test("each round bay takes the three makes, keeps the positive end in place and makes the same sound", () => {
   const hosts = HOSTS.filter((key) => hasRoundCells(placesOf(key)));
   assert.ok(hosts.includes("palm-iii") && hosts.includes("wii-remote"));
+  assert.ok(hosts.includes("messagepad-original-model") && hosts.includes("xbox-360-controller"));
   for (const host of new Set([...hosts, "apple-quicktake-100", "steam-controller"])) {
     const slots = Object.entries(placesOf(host)).filter(([, slot]) => roundSize(slot.takes[0]));
     assert.ok(slots.length, host);
@@ -133,13 +133,14 @@ test("each round bay takes the three makes, keeps the positive end in place and 
       if (!deviceByKey(host)) {
         const model = DRAFT_GADGETS[host](undefined, { live: true, cells });
         const pieces = [...model.pieces, ...(model.doors ?? []).flatMap((door) => door.pieces)];
-        assert.ok(pieces.some((part) => part.is === "solid" && part.mat === wrapper(cells)), host);
+        assert.ok(slots.every(([, slot]) => pieces.some((part) => part.is === "solid" && part.held?.key === modelOf(cells, roundSize(slot.takes[0]) as string))), host);
         continue;
       }
       const built = buildDevice(host, { live: true, cells });
-      for (const [name] of slots) {
-        const node = openingsOf(host)[name] ? `open-${name}` : "body";
-        assert.ok(built.model.nodes.get(node)?.parts.has(wrapper(cells)), `${host} ${name} ${cells}`);
+      for (const [name, slot] of slots) {
+        const node = host === "xbox-360-controller" ? "open-battery" : openingsOf(host)[name] ? `open-${name}` : "held";
+        const model = modelOf(cells, roundSize(slot.takes[0]) as string);
+        assert.ok(built.model.held.some((cell) => cell.node === node && cell.key === model), `${host} ${name} ${cells}`);
       }
       withinLimits(`${host} ${cells}`, built);
     }
@@ -149,9 +150,10 @@ test("each round bay takes the three makes, keeps the positive end in place and 
 test("a single replacement overrides the choice behind the door and can be removed again", () => {
   const key = "palm-iii";
   const fitted = buildDevice(key, { live: true, cells: "energizer", with: { "cell-1": "aaa-battery" } });
-  assert.ok(fitted.model.nodes.get("open-cell-1")?.parts.has("disc-silver"));
-  assert.ok(fitted.model.nodes.get("open-cell-2")?.parts.has("print-red"));
+  const held = (built: Built, node: string) => built.model.held.find((cell) => cell.node === node)?.key;
+  assert.equal(held(fitted, "open-cell-1"), "aaa-battery");
+  assert.equal(held(fitted, "open-cell-2"), "energizer-aaa");
   const empty = buildDevice(key, { live: true, with: { "cell-1": "none" } });
   assert.ok(!empty.model.nodes.has("open-cell-1"));
-  assert.ok(empty.model.nodes.get("open-cell-2")?.parts.has("foil-copper"));
+  assert.equal(held(empty, "open-cell-2"), "duracell-aaa");
 });

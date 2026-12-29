@@ -28,7 +28,10 @@ test.each(QUARTERS)("only the eight named cell meshes may carry their makers’ 
   const each = (name: string, built: ReturnType<typeof buildPart>) => {
     const { bytes } = built.glb();
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const json = new TextDecoder().decode(bytes.subarray(20, 20 + view.getUint32(12, true)));
+    const file = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + view.getUint32(12, true))));
+    // a place names the cell's own model that goes there: the name of a file, not a mark on this one
+    for (const node of file.nodes) delete node.extras?.holds;
+    const json = JSON.stringify(file);
     if (!CELLS.has(name)) assert.doesNotMatch(json, CELL_NAMES, name);
     assert.ok(!BRANDS.test(json), `${name}.glb: ${BRANDS.exec(json)?.[0]}`);
     for (const style of STYLE_NAMES) {

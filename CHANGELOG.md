@@ -26,6 +26,7 @@ All notable changes to this project are written here. The format follows
 - Battery doors: the PSP-1000, first Kindle, HP-12C and HP-15C have batteries that come out and go back, and the QuickTake 100's cells slide out. / 電池ぶた: PSP-1000、初代 Kindle、HP-12C、HP-15C は電池を取り外して戻せます。QuickTake 100 の電池も引き出せます。
 - Filters by year: find machines by the year sales ended or the year of their last recorded update, with exact dates where known. / 年で絞り込み: 販売が終わった年や、最後に記録された更新の年で機器を絞り込めます。分かっている場合は日付も表示します。
 - Sound and light: the iPod wheel ticks under a sliding finger, and devices are lit as in a photographer's studio, with soft shadows and surface grain. / 音と光: iPod のホイールを指でなぞると音がします。写真スタジオのような光で、やわらかい影や素材の細かい質感が見えます。
+- Battery doors: the TI-81, TI-83, TI-83 Plus, TI-83 Plus Silver Edition, TI-84 Plus and TI-89 have AAA cells and a backup coin cell that come out and go back, and so do the battery packs of the Xbox 360 controller and the first MessagePad. / 電池ぶた: TI-81、TI-83、TI-83 Plus、TI-83 Plus Silver Edition、TI-84 Plus、TI-89 の単4形電池とバックアップ用のボタン電池を取り出して戻せます。Xbox 360 コントローラーと初代 MessagePad の電池パックも同じです。
 
 ### Changed
 
@@ -38,6 +39,7 @@ All notable changes to this project are written here. The format follows
 - Atari 5200: the metal band across both bodies is now a slightly darker matt aluminium, to match the photographs. / Atari 5200: 本体2機種の上を横切る金属の帯を、写真に合わせて少し暗いつや消しのアルミにしました。
 - iPod and Zune: the hold switches slide in a slot, MENU sits inside its key and some fronts are darker. / iPod と Zune: ホールドスイッチは溝の中を動きます。MENU の文字をボタンの中に収め、一部の前面の色を濃くしました。
 - The demo now shows the device first, with tabs for choosing a machine, changing its look, reading its facts and copying code. / デモでは機器の絵を先に表示し、機器の選択、表示の変更、機器情報の確認、コードのコピーをタブで切り替えられるようにしました。
+- A device's file no longer holds its battery cells: the view loads each cell's own model once, when it can first be seen. A `.glb` you build yourself names them in its nodes' `holds`. / 機器のファイルには電池が入らなくなりました。電池が初めて見えるときに、電池そのもののモデルを一度だけ読み込みます。自分で作った `.glb` では、ノードの `holds` に電池の名前と位置が入ります。
 
 ## [1.14.0] - 2026-12-28
 

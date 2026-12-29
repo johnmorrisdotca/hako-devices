@@ -180,9 +180,9 @@ const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
 };
 
 // in parts, so that no one test grows with the catalogue
-const SIXTHS = Array.from({ length: 6 }, (_, sixth) => ({ sixth: sixth + 1, some: HOSTS.filter((_, i) => i % 6 === sixth) }));
+const PARTS_OF_HOSTS = Array.from({ length: 12 }, (_, part) => ({ part: part + 1, some: HOSTS.filter((_, i) => i % 12 === part) }));
 
-test.each(SIXTHS)("an object in a place takes no part away from the drawing of its host ($sixth of 6)", ({ some }) => {
+test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the drawing of its host ($part of 12)", ({ some }) => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
@@ -190,6 +190,8 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
     "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES, ...SOCKET_TONES,
     // the well of the tracker is seen only with its steel back off
     "apple-airtag-1st-generation back": ["#38404f"],
+    // a cell covers the dark of its empty place, and the Pilot's cover covers its cells
+    "xbox-360-aa-holder cell-2": ["#0c111c"], "pilot-1000 battery": ["#54423c"],
     // with its cell lifted out the Palm III is drawn a little smaller, too small for one facet by its cover's pin
     "palm-iii cell-1 open=1": ["#343e4f"],
     // the cartridge stands over the top loader's open slot; with a pad in front, it and the small Super NES are drawn smaller and lose their darkest small shades
@@ -197,7 +199,7 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
     "nes-101-top-loader controller-1": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"], "nes-101-top-loader controller-2": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"],
     "super-nes-sns-101 controller-1": ["#1e1f44"], "super-nes-sns-101 controller-2": ["#1e1f44"],
     // what is under a cover or a battery door is seen only with it off
-    "nokia-3310 front": ["#2e333b"], "nokia-3310 back": ["#2e333b", "#1e2126", "#404650", "#222834"], "pilot-1000 battery": ["#54423c"],
+    "nokia-3310 front": ["#2e333b"], "nokia-3310 back": ["#2e333b", "#1e2126", "#404650", "#222834"],
   };
   for (const host of some)
     for (const [name, place] of Object.entries(placesOf(host)))

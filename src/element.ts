@@ -328,7 +328,7 @@ export class HakoDevice extends HTMLBase {
       starting = true;
       this.setView("loading");
       try {
-        const { DeviceViewer } = await import("./element/scene.ts");
+        const [{ DeviceViewer }, { fetched, holding }] = await Promise.all([import("./element/scene.ts"), import("./element/held.ts")]);
         if (generation !== this.generation) return;
         const made = new DeviceViewer(holder, {
           label,
@@ -343,19 +343,21 @@ export class HakoDevice extends HTMLBase {
         if (this.screenValue) made.paintScreen(this.screenValue);
         made.setSpin(spinOf(this));
         made.setVisible(true);
+        // battery cells are models of their own, beside the devices'
+        const cells = holding(fetched((cell) => `${base.replace(/parts\/$/, "")}${cell}.glb`), () => made.wake());
         if (description) {
           const built = await this.buildNow(description);
           made.setPrint(description.print);
           const bytes = built.glb().bytes;
-          await made.load(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
-        } else await made.load(`${base}${key}.glb`);
+          await made.load(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer, cells.into);
+        } else await made.load(`${base}${key}.glb`, cells.into);
         if (generation !== this.generation) return;
         if (description && stateFrom(this)?.live) {
           const { moveParts, typing } = await import("./element/moving.ts");
           if (generation !== this.generation) return;
           // a press on the lid opens it, or shuts it; a key is down while it is held, and a drawn keyboard's keys go down with the reader's own while it is in view
           const press = (name: string, down: boolean) => this.setAttribute("pressed", pressedWords(stateFrom(this), name, down));
-          const parts = moveParts(made, reduced, (kind, name) => (kind === "turn" ? this.say({ kind, name, sound: pressingOf(key)?.dial ?? null }) : kind === "open" ? this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)) : press(name, kind === "press")));
+          const parts = moveParts(Object.assign(made, { opened: cells.opened }), reduced, (kind, name) => (kind === "turn" ? this.say({ kind, name, sound: pressingOf(key)?.dial ?? null }) : kind === "open" ? this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)) : press(name, kind === "press")));
           this.parts = parts;
           parts.set(stateFrom(this), true);
           const typed = pressingOf(key)?.typed;

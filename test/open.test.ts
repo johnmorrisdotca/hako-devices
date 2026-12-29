@@ -9,6 +9,7 @@ import { stateFrom } from "../src/element/attributes.ts";
 import { frameFor } from "../src/framing.ts";
 import { movesBetween, openWords } from "../src/element/moves.ts";
 import { openingsOf, openOf, placesOf, settled, stateOf } from "../src/moving.ts";
+import { cellKeys } from "../src/round-cells.ts";
 
 const PLAYSTATION = "playstation-scph-1000";
 const jsonOf = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true))));
@@ -29,6 +30,8 @@ test("a battery opens its cover, goes out and fits back in the same place with a
     ["amazon-kindle", "pack", "amazon-kindle-battery"],
     ["hp-12c", "cell-1", "lr44-battery"],
     ["hp-15c", "cell-3", "lr44-battery"],
+    ["ti-83", "backup", "cr1616-battery"],
+    ["ti-84-plus", "backup", "sr44sw-battery"],
   ] as const) {
     const slot = placesOf(key)[name];
     assert.deepEqual(slot.takes, [part], key);
@@ -49,8 +52,28 @@ test("a battery opens its cover, goes out and fits back in the same place with a
   }
 });
 
+test("the four AAA cells alternate, and the backup cell waits for both covers", () => {
+  for (const key of ["ti-83", "ti-84-plus"]) {
+    const cells = Object.entries(placesOf(key)).filter(([name]) => name.startsWith("cell-"));
+    assert.deepEqual(cells.map(([, cell]) => cell.up[1]), [1, -1, 1, -1], key);
+    const first = settled(key, { open: 1 / 3 });
+    const next = settled(key, { open: 2 / 3 });
+    assert.equal(openOf(first, "battery"), 1, key);
+    assert.equal(openOf(first, "backup-cover"), 0, key);
+    assert.equal(openOf(next, "backup-cover"), 1, key);
+    assert.equal(openOf(next, "backup"), 0, key);
+    for (const [name, cell] of cells) {
+      assert.deepEqual(cell.takes, cellKeys("aaa"), key);
+      assert.equal(openOf(first, name), 0, key);
+      assert.equal(openOf(next, name), 1, key);
+    }
+    const shut = openWords(key, { open: 1 }, "battery", 0);
+    assert.ok(shut.includes("backup-cover: 0") && shut.includes("backup: 0"), key);
+  }
+});
+
 test("an empty battery slot stays still and only sounds when a cell goes in or out", () => {
-  const key = "palm-iii";
+  const key = "ti-83";
   const read = (open: string) => stateFrom(node({ key, open, with: "cell-1: none" }));
   const shut = read("0");
   const open = read("1");
@@ -78,7 +101,7 @@ test("the QuickTake's upper cell waits for the lower one to come out", () => {
     ["cell-3", "cell-2", 1, -56],
   ] as const) {
     const cell = model.nodes.get(`open-${name}`);
-    assert.ok(cell?.parts.size, name);
+    assert.ok(cell && model.held.some((held) => held.node === `open-${name}`), name);
     const motion = cell.extras?.open as { after: string; at: number; slide: number[] };
     assert.equal(motion.after, after, name);
     assert.equal(motion.at, at, name);

@@ -39,6 +39,7 @@ export interface Solid {
   gives?: string;
   /** A cord round the device itself, of what is in the place it names: left out when that is taken out, and in a device shown without its wire. */
   cordOf?: string;
+  held?: { key?: string; under?: string }; // of a battery cell: drawn, but not in the mesh; the piece with a key marks where the cell's own model goes, and takes its room
   /** Printed: one flat shape in its material's own colour in the drawing. */
   tint?: boolean;
   pen?: { lines: readonly (readonly Vec3[])[]; thick: number; from?: Vec3 }; // writing: strokes drawn as lines in the material's colour, not as outlines of the mesh; `line` is then the room it takes; `from` is the middle of a round body they lie on, whose far side they are left off
@@ -465,6 +466,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
   const plug = keyNode("trail", keys.filter((piece) => piece.trails));
   for (const piece of gadget.pieces) {
     if (piece.is !== "lit" && piece.only === "drawing") continue;
+    if (piece.is === "solid" && piece.held) { if (piece.held.key) m.hold(piece.held.key, piece.held.under, piece.at, piece.mesh); continue; }
     if (piece.is === "solid" && piece.rest) {
       for (const { mat, mesh } of [piece, ...(piece.writing ? [piece.writing] : [])]) m.add(mat, mesh, [0, 0, 0], [0, 0, 0], { node: piece.trails ? plug : press, frame: piece.rest.to });
       if (!piece.trails) m.rests(piece.mesh, piece.rest.at);
