@@ -1,5 +1,5 @@
 // The Game & Watch with a colour screen (the 35th anniversary of Super Mario Bros.): the red case, the gold face with its raised mount, the direction pad, A and B, the three mode keys, and the socket and power key on the right side.
-// Upright, the face forward. Places measured from a straight photograph of the front, the right side from a close one. No photograph read shows the back, so it is left plain.
+// Upright, the face forward. Places measured from a straight photograph of the front, the right side from a close one. No photograph read shows the back: it has the wide screens' screws, and no battery door, as it charges by USB-C.
 import { atDepth, circle, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
 import { dpad, letter } from "./controllers.ts";
@@ -68,11 +68,19 @@ function side(): Piece[] {
   ];
 }
 
+/** The wide screens' six screws. */
+function back(): Piece[] {
+  const at = (u: number, v: number, out: number) => facing.back(0, 0, -F - out).multiply(place(u, H / 2 + v, 0));
+  return [[-33, 26], [1, 26], [32, 26], [-34, -18], [0, -25], [35, -19]].flatMap(([u, v]) => [
+    sheet("hole", circle(2.2, 14), at(u, v, 0.05), { weight: 0.5 }), sheet("steel", circle(1.5, 12), at(u, v, 0.15), { weight: 0 }), sheet("hole", roundRect(2.2, 0.5, 0.2, 1), at(u, v, 0.2), { weight: 0, only: "mesh" }),
+  ]);
+}
+
 const body = (): Gadget => {
   const outline = roundRect(W, H, 3, 4).map(([x, y]): Point => [x, y + H / 2]);
   const ring = (z: number, by: number) => atDepth(inset(outline, by), z);
   return {
-    pieces: [solid("console-scarlet", skin([ring(-F, 1.6), ring(-F + 0.6, 0.6), ring(-F + 2, 0), ring(F - 1.6, 0), ring(F - 0.5, 0.25), ring(F, 1)], 40), place(), { weight: 1.8 }), ...face(), ...keys(), ...side()],
+    pieces: [solid("console-scarlet", skin([ring(-F, 1.6), ring(-F + 0.6, 0.6), ring(-F + 2, 0), ring(F - 1.6, 0), ring(F - 0.5, 0.25), ring(F, 1)], 40), place(), { weight: 1.8 }), ...face(), ...keys(), ...side(), ...back()],
     prints: [{ id: "back", at: [0, H * 0.3, -F - 0.3], turn: [0, 180, 0], w: 40, h: 10 }],
   };
 };
