@@ -7,6 +7,8 @@ import { printed } from "./printed.ts";
 /** A flat piece on the front at z: its middle (x, y), its size and corner. */
 export const panel = (mat: Material, x: number, y: number, z: number, w: number, h: number, r = 1, lift = 0.15): Piece => sheet(mat, at(0, 0, w, h, r), front(x, y, z), { weight: 0.45, lift });
 /** A 3.5-inch drive in a front: its bezel, the slot and the eject button under it. */
+/** The line round a bay door or a plate in a front. */
+export const door = (mat: Material, x: number, y: number, z: number, w: number, h: number): Piece[] => [panel("console-grey", x, y, z, w, h, 2, 0.08), panel(mat, x, y, z, w - 3, h - 3, 1.5, 0.12)];
 export const floppy = (mat: Material, x: number, y: number, z: number): Piece[] => [
   panel(mat, x, y, z, 102, 22, 2, 0.2), panel("hole", x, y + 3, z, 92, 3.6, 1, 0.4), panel("hole", x, y + 3, z, 26, 9, 2, 0.5),
   slab(mat, at(x + 24, z + 1, 20, 4, 1), y - 10, y - 4, 0.8, { press: { names: [`eject-${Math.round(x)}-${Math.round(y)}`], travel: 1 } }),
@@ -27,7 +29,8 @@ export function amiga3000(): Gadget {
       slab(beige, at(0, 0, w, d, 5), 38, h, 3),
       // the grille along the foot, the name plate, the two drives and the power button
       ...[9, 17, 25, 33].flatMap((y) => [-132, -44, 44, 132].map((x) => panel("hole", x, y, d / 2 - 8, 82, 3, 0.8, 0.2))),
-      panel("console-mist", 0, 94, d / 2, w - 12, 1.4, 0.3),
+      ...[50, 84, 94].map((y) => panel("console-mist", 0, y, d / 2, w - 12, 1.4, 0.3)),
+      ...[14, 124].flatMap((x) => [panel("console-grey", x, 74.5, d / 2, 30, 8, 1, 0.55), panel(beige, x, 74.5, d / 2, 27, 5, 0.8, 0.6)]),
       panel("console-pale", -138, 118, d / 2, 72, 34, 2),
       ...printed("console-blue", "Commodore", 6.5, front(-138, 127, d / 2 + 0.4)),
       ...printed("console-blue", "AMIGA", 11, front(-138, 116, d / 2 + 0.4)),
@@ -60,14 +63,18 @@ export function amiga2000(): Gadget {
       slab(beige, at(0, -6, w, d - 12, 5), 4, 70, 3),
       slab(beige, at(0, 0, w, d, 5), 74, h, 4),
       panel("console-night", 0, 72, d / 2 - 14, w - 10, 3, 0.5),
-      panel("console-buff", -150, 30, d / 2 - 12, 96, 20, 1.5, 0.3),
-      ...printed("console-night", "AMIGA 2000", 10, front(-150, 30, d / 2 - 11.4)),
+      ...door("console-buff", -150, 37, d / 2 - 12, 104, 30),
+      ...printed("console-night", "Commodore", 6, front(-150, 44, d / 2 - 11.6)),
+      ...printed("console-night", "AMIGA 2000", 10, front(-150, 32, d / 2 - 11.6)),
       panel("console-grey", 112, 38, d / 2 - 12, 156, 44, 2, 0.2), panel("case-putty", 112, 45, d / 2 - 12, 146, 14, 1, 0.35), panel("hole", 112, 45, d / 2 - 12, 128, 2, 0.5, 0.5),
       slab("console-grey", at(166, d / 2 - 11, 14, 4, 1), 22, 28, 0.8, { press: { names: ["cd-eject"], travel: 1 } }),
-      panel("console-grey", 40, 122, d / 2, 2, 56, 0.3),
-      ...floppy(beige, 154, 122, d / 2),
-      panel("led-green", -200, 112, d / 2, 12, 4, 0.8),
-      ...printed("console-night", "Commodore", 7, front(-150, 94, d / 2 + 0.4)),
+      ...door(beige, 46, 122, d / 2, 110, 46),
+      ...door(beige, 160, 122, d / 2, 112, 46),
+      ...floppy(beige, 160, 122, d / 2),
+      ...door(beige, -186, 112, d / 2, 58, 30),
+      panel("led-green", -204, 119, d / 2, 10, 3.5, 0.8, 0.3), panel("console-night", -204, 105, d / 2, 10, 3.5, 0.8, 0.3),
+      ...printed("console-night", "POWER", 3.6, front(-181, 119, d / 2 + 0.4)),
+      ...printed("console-night", "HARD DISK", 3.6, front(-179, 105, d / 2 + 0.4)),
       vents("console-slate", 22, 8, 3, 80, top(-130, h + 0.1, -110)),
       ...sockets("din-5", [back(180, 108, -d / 2 - 0.1)]),
       ...sockets("de-9", [back(146, 108, -d / 2 - 0.1), back(112, 108, -d / 2 - 0.1)]),
@@ -88,6 +95,7 @@ export function amiga4000(): Gadget {
       slab("key-taupe", at(0, -6, w - 8, d - 10, 4), 3, 38, 2),
       slab(beige, at(0, 0, w, d, 6), 36, h, 4),
       panel("console-grey", 0, 80, d / 2, w - 12, 1.4, 0.3),
+      ...[11, 19, 27].map((y) => panel("console-grey", 0, y, d / 2 - 11, w - 24, 2.2, 0.6, 0.2)),
       ...printed("console-night", "Commodore", 6, front(-134, 104, d / 2 + 0.4)),
       ...printed("console-night", "AMIGA 4000", 9, front(-134, 92, d / 2 + 0.4)),
       panel("console-grey", 80, 102, d / 2, 148, 34, 1.5, 0.2), panel(beige, 80, 102, d / 2, 140, 28, 1, 0.35),
@@ -114,12 +122,14 @@ export function pcJunior(): Gadget {
     pieces: [
       slab("key-taupe", at(0, 0, w - 14, d - 8, 4), 3, 30, 2),
       slab(beige, at(0, 0, w, d, 6), 28, h, 4),
-      // the grille on the left, the drive on the right and the two cartridge slots below
-      ...Array.from({ length: 13 }, (_, i) => panel("key-taupe", -150 + i * 8, 62, d / 2, 3.4, 46, 1.2)),
-      ...bigFloppy(78, 68, d / 2, "drive-door"),
-      ...printed("console-night", "IBM", 11, front(-22, 78, d / 2 + 0.4)),
-      ...printed("console-night", "PCjr", 9, front(-22, 58, d / 2 + 0.4)),
-      panel("hole", -84, 16, d / 2 - 4, 96, 9, 1, 0.2), panel("hole", 60, 16, d / 2 - 4, 96, 9, 1, 0.2),
+      // two rows of slats on the left, the drive on the right with the two cartridge slots under it, and the end cap beside them
+      ...Array.from({ length: 13 }, (_, i) => [52, 76].map((y) => panel("key-taupe", -150 + i * 7, y, d / 2, 3.2, 20, 1))).flat(),
+      panel("console-pitch", -52, 38, d / 2, 7, 7, 3.5, 0.2),
+      ...bigFloppy(44, 66, d / 2, "drive-door"),
+      ...[10, 76].flatMap((x) => [...door(beige, x, 37, d / 2, 62, 14), panel("hole", x, 37, d / 2, 54, 6, 1, 0.3)]),
+      panel("key-taupe", 124, 62, d / 2, 1.6, 66, 0.3),
+      ...printed("console-night", "IBM", 9, front(150, 76, d / 2 + 0.4)),
+      ...printed("console-night", "PCjr", 7, front(150, 62, d / 2 + 0.4)),
       vents("key-taupe", 20, 8, 3, 90, top(-80, h + 0.1, -60)),
       ...sockets("din-8", [back(120, 50, -d / 2 - 0.1), back(86, 50, -d / 2 - 0.1)]),
       ...sockets("db-25", [back(10, 50, -d / 2 - 0.1)]),

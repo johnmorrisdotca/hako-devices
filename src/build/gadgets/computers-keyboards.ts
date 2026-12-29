@@ -41,19 +41,22 @@ export function plusFour(): Gadget {
 
 export function trs80ModelOne(): Gadget {
   return keyboard({
-    size: [420, 208, 36, 82], corner: 12, body: "console-stone", caps: "console-coal", well: "console-night", plate: false, shape: { high: 8, side: 2.4, front: 3, back: 1.4, dish: 0.6, round: 1.2 }, travel: 3.5, legends: "compact",
+    size: [420, 208, 36, 82], corner: 12, body: "console-silver", caps: "console-coal", well: "console-night", plate: false, shape: { high: 8, side: 2.4, front: 3, back: 1.4, dish: 0.6, round: 1.2 }, travel: 3.5, legends: "compact",
     blocks: [
       { x: -44, z: 24, across: 14, rows: [
         "1 2 3 4 5 6 7 8 9 0 minus semicolon break _1",
         "arrow-up q w e r t y u i o p quote arrow-left arrow-right",
-        "arrow-down a s d f g h j k l equal enter:1.5 clear _0.5",
+        "arrow-down a s d f g h j k l equal _1.5 clear _0.5",
         "shift:1.5 z x c v b n m comma period slash shift-right:1.5 _1",
         "_2.5 space:8 _3.5",
       ] },
-      { x: 148, z: 14, across: 3, rows: ["numpad7 numpad8 numpad9", "numpad4 numpad5 numpad6", "numpad1 numpad2 numpad3", "numpad0 numpad-decimal numpad-enter"] },
+      { x: 148, z: 14, across: 3, rows: ["numpad7 numpad8 numpad9", "numpad4 numpad5 numpad6", "numpad1 numpad2 numpad3", "numpad0 numpad-decimal _1"] },
+      // the two keys in cream
+      { x: 46.4, z: 24, across: 1.5, caps: "console-cream", rows: ["enter:1.5"] },
+      { x: 167, z: 42.6, across: 1, caps: "console-cream", rows: ["numpad-enter"] },
     ],
     extra: (on, rise) => [
-      flat("console-night", on(0, 14, -0.4), 396, 142, 8, 0.45),
+      flat("console-grey", on(0, 14, -0.4), 396, 142, 8, 0.45),
       ...Array.from({ length: 30 }, (_, i) => fleck("hole", on(-90 + i * 8, -86), 3.4, 18, 1.4, 0.2)),
       flat("console-pale", on(-52, -44), 76, 12, 1, 0.8),
       flat("console-pale", on(34, -44), 70, 12, 1, 0.8),
@@ -170,7 +173,7 @@ const ST_ROWS = [
 
 export function cpc6128(): Gadget {
   return keyboard({
-    size: [512, 176, 28, 48], corner: 6, body: "console-ash", caps: "console-cream", well: "console-night", shape: { high: 7.4, side: 2.2, front: 2.8, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 18,
+    size: [512, 176, 28, 48], corner: 6, body: "console-ash", caps: "console-bone", well: "console-night", shape: { high: 7.4, side: 2.2, front: 2.8, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 18,
     blocks: [
       { x: -70, z: 18, across: 15.5, rows: ST_ROWS },
       { x: 104, z: 18, across: 3, rows: ["f7 f8 f9", "f4 f5 f6", "f1 f2 f3", "f0 arrow-up numpad-decimal", "arrow-left arrow-down arrow-right"] },
@@ -235,9 +238,9 @@ export function spectrumPlusThree(): Gadget {
 }
 
 export function falcon(): Gadget {
-  const grey = "console-slate";
+  const grey = "plastic-mid-grey";
   return keyboard({
-    size: [470, 312, 34, 62], corner: 7, body: grey, caps: "console-coal", well: "plastic-char", shape: { high: 7.4, side: 2.2, front: 2.8, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 17.6,
+    size: [470, 312, 34, 62], corner: 7, body: grey, caps: "stone-shade", well: "plastic-char", shape: { high: 7.4, side: 2.2, front: 2.8, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 17.6,
     blocks: [
       { x: -84, z: 80, across: 15.5, rows: ST_ROWS },
       { x: 92, z: 62, across: 3, rows: ["insert help undo", "home arrow-up clear", "arrow-left arrow-down arrow-right"] },
@@ -245,9 +248,9 @@ export function falcon(): Gadget {
     ],
     extra: (on) => [
       // the ribbed cover over the back half and the row of slanted function keys
-      flat("console-grey", on(0, -90), 448, 112, 5, 0.2),
-      ...Array.from({ length: 50 }, (_, i) => fleck("console-ash", on(-216 + i * 8.8, -90), 1.6, 108, 0.4, 0.4)),
-      ...Array.from({ length: 10 }, (_, i) => cap("console-mist", on, -200 + i * 30, -4, 26, 13, `f${i + 1}`)).flat(),
+      flat(grey, on(0, -90), 448, 112, 5, 0.2),
+      ...Array.from({ length: 50 }, (_, i) => fleck("console-stone", on(-216 + i * 8.8, -90), 1.6, 108, 0.4, 0.4)),
+      ...Array.from({ length: 10 }, (_, i) => cap("console-pale", on, -200 + i * 30, -4, 26, 13, `f${i + 1}`)).flat(),
       ...printed("console-white", "ATARI", 11, on(148, -10, 0.6)),
       ...printed("console-white", "FALCON 030", 8, on(196, 6, 0.6)),
     ],
@@ -256,7 +259,7 @@ export function falcon(): Gadget {
 
 export function colorComputer(): Gadget {
   return keyboard({
-    size: [368, 328, 26, 72], corner: 9, body: "console-pale", caps: "console-cream", well: "console-blue", shape: { high: 7, side: 2, front: 2.6, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 18,
+    size: [368, 328, 26, 72], corner: 9, body: "console-pale", caps: "console-cream", well: "console-night", shape: { high: 7, side: 2, front: 2.6, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 18,
     blocks: [{ x: 0, z: 90, across: 15, rows: [
       "_0.5 1 2 3 4 5 6 7 8 9 0 minus at break _1",
       "arrow-up q w e r t y u i o p arrow-left arrow-right _0.5",
@@ -265,7 +268,9 @@ export function colorComputer(): Gadget {
       "_3 space:8 _4",
     ] }],
     extra: (on) => [
-      flat("console-blue", on(0, 86), 316, 128, 8, 0.1),
+      // the black surround of the keys, inside the thin line moulded in the case
+      fleck("console-mist", on(0, 86), 340, 150, 12, 0.04), fleck("console-pale", on(0, 86), 336, 146, 10, 0.07),
+      flat("console-night", on(0, 86), 316, 128, 8, 0.1),
       flat("console-night", on(-10, 8), 150, 14, 1, 0.3),
       ...printed("console-white", "Radio Shack", 7, on(-40, 8, 0.6)),
       ...printed("console-white", "TRS-80", 7, on(40, 8, 0.6)),

@@ -146,16 +146,16 @@ export function ipaq(): Gadget {
 }
 
 export function walkmanWm20(): Gadget {
-  const blue = "console-blue";
+  const blue = "shell-blue";
   const [w, h, t] = [112, 76, 22];
   return {
     pieces: [
       body(blue, plate(-w / 2, 0, w / 2, h, 5, 8), -t, 0, { front: 1.6, back: 1.6, steps: 3 }, place(), { plain: true }),
       // the name plate across the top
-      panel("console-silver", 0, h - 11, 0, w - 8, 15, 1.5, 0.2),
-      ...word("console-night", "SONY", 6.4, -30, h - 11, 0.5), ...word("console-blue", "WALKMAN", 6.4, 20, h - 11, 0.5),
+      panel("console-denim", 0, h - 11, 0, w - 16, 15, 1.5, 0.2),
+      ...word("console-white", "SONY", 6.4, -30, h - 11, 0.5), ...word("console-white", "WALKMAN", 6.4, 20, h - 11, 0.5),
       // the window of the door with the two reels behind it
-      panel("console-silver", 0, 28, 0, 88, 42, 17, 0.2), panel("console-night", 0, 28, 0, 82, 36, 15, 0.4),
+      sheet("console-denim", plate(-45, 6, 45, 50, 22, 10), front(0, 0, 0), { weight: 0.45, lift: 0.2 }), sheet("console-night", plate(-39, 12, 39, 44, 16, 10), front(0, 0, 0), { weight: 0.45, lift: 0.4 }),
       panel("console-silver", 0, 28, 0, 22, 34, 1.5, 0.55), panel("console-night", 0, 28, 0, 14, 28, 1, 0.7),
       ...[-25, 25].flatMap((x) => [stud("console-white", 12.6, 0.8, 0.3, front(x, 28, 0.6), {}, 40), stud("hole", 5.6, 1.1, 0.2, front(x, 28, 0.6), {}, 32), ...[0, 60, 120].map((turn) => sheet("console-white", [[-5, -0.9], [5, -0.9], [5, 0.9], [-5, 0.9]], front(x, 28, 1.75).multiply(place(0, 0, 0, 0, 0, turn)), { weight: 0, lift: 0.1, only: "mesh" }))]),
       // the keys along the top edge and the sockets in the side

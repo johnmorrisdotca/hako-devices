@@ -17,6 +17,8 @@ export interface Block {
   rows: readonly string[];
   /** Front to back of its keys, in units, when that is not one. */
   deep?: number;
+  /** Their colour, when it is not the board's. */
+  caps?: Material;
 }
 
 export interface Board {
@@ -74,7 +76,7 @@ export function layoutOf(board: Board, block: Block): CapLayout[] {
     }
     if (names.length > 0) rows.push({ y, keys, names, ...(block.deep ? { deep: block.deep * unit } : {}) });
   });
-  const layout: CapLayout = { unit, gap: board.gap ?? 1.3, across: block.across, mat: board.caps, shape: board.shape, travel: board.travel, legends: board.legends, rows };
+  const layout: CapLayout = { unit, gap: board.gap ?? 1.3, across: block.across, mat: block.caps ?? board.caps, shape: board.shape, travel: board.travel, legends: board.legends, rows };
   return bare.length > 0 ? [layout, { ...layout, legends: undefined, rows: bare }] : [layout];
 }
 

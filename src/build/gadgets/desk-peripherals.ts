@@ -134,7 +134,7 @@ export function dotMatrixPrinter(): Gadget {
 }
 
 export function quicktakeTwoHundred(): Gadget {
-  const dark = "console-iron";
+  const dark = "grey-shade";
   const [w, h, t] = [132, 72, 48];
   return {
     pieces: [

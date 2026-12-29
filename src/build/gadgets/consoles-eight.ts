@@ -1,7 +1,7 @@
 // The Saturn (second model), Sega SC-3000, Famicom Disk System, iQue Player, Sharp C1 television, Mega-CD (first model), PC Engine Shuttle and PC Engine LT,
 // drawn from photographs. Sizes are in millimetres: across from the middle, up from the table, plans as (x, how far towards the viewer).
 import type { Material } from "../kit.ts";
-import { facing, type Gadget, type Piece, place, type Point, sheet, stud } from "../solid.ts";
+import { circle, facing, type Gadget, type Piece, place, type Point, sheet, stud } from "../solid.ts";
 import { keyboard } from "./apple-keyboards.ts";
 import { cap, fleck } from "./computers-keyboards.ts";
 import { twoTone } from "./computers-msx-two.ts";
@@ -22,12 +22,12 @@ export function saturnModelTwo(): Gadget {
   const h = 74;
   return {
     pieces: [
-      slab("console-mist", at(0, -2, 250, 222, 22), 3, 32, 3),
-      slab(white, at(0, 0, 260, 230, 26), 30, h - 12, 6),
-      slab(white, at(0, -4, 236, 208, 34), h - 16, h, 6),
-      // the lid with its many-sided edge, the finger notch and the name
-      on("console-stone", [[-56, 30], [-72, 8], [-72, -40], [-52, -66], [52, -66], [72, -40], [72, 8], [56, 30], [34, 40], [-34, 40]].map(([x, z]): Point => [x, -z]), h, 0.15),
-      on(white, [[-54.5, 28.5], [-70.5, 7.5], [-70.5, -39.5], [-51, -64.5], [51, -64.5], [70.5, -39.5], [70.5, 7.5], [54.5, 28.5], [33.5, 38.5], [-33.5, 38.5]].map(([x, z]): Point => [x, -z]), h, 0.35),
+      slab("console-mist", plate(-125, -109, 125, 113, 22, 8), 3, 32, 3),
+      slab(white, plate(-130, -115, 130, 115, 26, 8), 30, h - 12, 6),
+      slab(white, plate(-118, -100, 118, 108, 34, 8), h - 16, h, 6),
+      // the round-cornered lid, the finger notch and the name
+      on("console-stone", plate(-72, -40, 72, 66, 34, 10), h, 0.15),
+      on(white, plate(-70.5, -38.5, 70.5, 64.5, 32.5, 10), h, 0.35),
       sheet("hole", at(0, 0, 52, 8, 4), top(0, h, -2), { weight: 0.5, lift: 0.5 }),
       ...flatTop("console-night", "SEGASATURN", 7.5, 0, h + 0.3, -30),
       // the cartridge slot behind, the three keys and the lamp in front
@@ -50,7 +50,7 @@ export function saturnModelTwo(): Gadget {
 
 export function sc3000(): Gadget {
   const dark = "console-night";
-  const keys = twoTone(-34, 24, 14.6, 18.4, "console-brown", [
+  const keys = twoTone(-34, 24, 14.6, 18.4, "key-taupe", [
     "+escape 1 2 3 4 5 6 7 8 9 0 minus equal backslash _1.6",
     "+tab:1.4 q w e r t y u i o p bracket-left bracket-right +return-low:1.2",
     "+control:1.7 a s d f g h j k l semicolon quote backquote _0.9",
@@ -64,14 +64,16 @@ export function sc3000(): Gadget {
       ...keys.keys(at2),
       // the four cursor keys, the two edit keys, the lamp and the orange reset at the right
       ...([["arrow-up", 144, 26], ["arrow-down", 144, 58], ["arrow-left", 128, 42], ["arrow-right", 162, 42]] as const).flatMap(([name, x, z]) => cap("console-brown", at2, x, z, 15, 13, name)),
-      ...cap("console-brown", at2, 110, -16, 16, 11, "delete"), ...cap("console-orange", at2, 156, -16, 18, 11, "reset"),
+      ...cap("key-taupe", at2, 110, -16, 16, 11, "delete"), ...cap("console-orange", at2, 156, -16, 18, 11, "reset"),
       stud("console-red", 1.8, 1, 0.5, at2(134, -18)),
-      // the ribbed band along the back, with the name
-      ...Array.from({ length: 7 }, (_, i) => fleck(dark, at2(0, -38 - i * 4.6, 0.1), 356, 2, 0.6, 0.3)),
-      fleck("console-pitch", at2(-112, -82, 0.2), 118, 26, 2, 0.6),
-      ...printed("console-blue", "SEGA", 9, at2(-146, -82, 1), { only: "mesh" }),
-      ...printed("console-white", "SC-3000", 8, at2(-96, -86, 1)),
-      ...printed("console-white", "Personal Computer", 3.6, at2(-96, -76, 1), { only: "mesh" }),
+      // the raised band along the back, ribbed, with the name on it and an opening in each side
+      slab("console-pitch", at(0, -72, 362, 54, 3), 30, 52, 2),
+      ...Array.from({ length: 6 }, (_, i) => fleck(dark, top(0, 52.1, -64 + i * 3.4), 356, 1.6, 0.5, 0.2)),
+      sheet("console-night", at(0, 0, 118, 24, 2), top(-112, 52, -84), { weight: 0.4, lift: 0.3 }),
+      ...printed("console-blue", "SEGA", 9, top(-146, 52.8, -84), { only: "mesh" }),
+      ...printed("console-white", "SC-3000", 8, top(-96, 52.8, -88)),
+      ...printed("console-white", "Personal Computer", 3.6, top(-96, 52.8, -78), { only: "mesh" }),
+      ...[-1, 1].map((i) => sheet("hole", at(0, 0, 36, 10, 2), place(i * 181.2, 41, -72, 0, i * 90, 0), { weight: 0.5, lift: 0.2 })),
       // the cartridge slot in the right side, and the sockets behind
       sheet("hole", at(0, 0, 70, 16, 2), place(181.2, 22, -52, 0, 90, 0), { weight: 0.5, lift: 0.3 }),
       ...sockets("din-5", [back(-110, 22, -99.2), back(-80, 22, -99.2), back(-50, 22, -99.2)]),
@@ -83,6 +85,8 @@ export function sc3000(): Gadget {
 
 export function famicomDiskSystem(): Gadget {
   const red = "console-red";
+  // the cap on top is deeper still under the light from above
+  const cover = "console-ruby";
   const black = "console-pitch";
   const [w, d] = [150, 200];
   const z = d / 2;
@@ -92,7 +96,7 @@ export function famicomDiskSystem(): Gadget {
       // the red tray under it and the red cap above, the black body between
       body(red, chamfered(w / 2 - 2, 3, 17, 7), -z, z - 1, { front: 1.5, back: 1.5 }, place(), { plain: true }),
       body(black, plate(-w / 2, 16, w / 2, 62, 2, 3), -z, z, { front: 1.5, back: 1.5 }, place(), { plain: true }),
-      body(red, plate(-w / 2 + 2, 61, w / 2 - 2, 69, [1, 3, 3, 1], 3), -z, z - 3, { front: 2, back: 2 }, place(), { plain: true }),
+      body(cover, plate(-w / 2 + 2, 61, w / 2 - 2, 69, [1, 3, 3, 1], 3), -z, z - 3, { front: 2, back: 2 }, place(), { plain: true }),
       // the slot for the disk card, with its flap, the yellow eject key and the lamp
       panel("console-night", -8, 51, z, 90, 13, 1, 0.2), panel("hole", -8, 51, z, 84, 8, 0.8, 0.45), panel("console-night", -8, 46, z, 22, 14, 1, 0.6),
       body("console-yellow", plate(6, 34, 23, 40, 1.5, 3), z - 1, z + 3, { front: 0.8, back: 0.2 }, place(), press("eject")),
@@ -120,7 +124,7 @@ export function iQuePlayer(): Gadget {
   return {
     pieces: [
       slab("console-coal", at(0, -18, 104, 70, 24), 2, 16, 4),
-      body(silver, smooth(outline), 12, h, { front: 9, back: 2.5, steps: 3 }, facing.top(0, 0, 0), { plain: true }),
+      body(silver, smooth(outline, 6), 12, h, { front: 9, back: 2.5, steps: 3 }, facing.top(0, 0, 0), { plain: true }),
       // the round speaker field with its slots and the name
       on("console-iron", at(0, -12, 76, 76, 38), h, 0.1),
       ...Array.from({ length: 13 }, (_, i) => fleck("console-night", top(-30 + i * 5, h + 0.1, -12), 2.2, 2 * Math.sqrt(36 ** 2 - (-30 + i * 5) ** 2), 1, 0.4)),
@@ -184,16 +188,17 @@ export function megaCd(): Gadget {
       slab("console-coal", at(0, -4, w - 12, d - 10, 8), 10, 30, 3),
       slab(black, at(0, 0, w, d, 10), 28, 70, 4),
       // the tray with the name plate, and the lamps beside the disc mark
-      panel("console-grey", -52, 46, z, 164, 32, 2, 0.2), panel(black, -52, 46, z, 160, 28, 1.5, 0.4),
+      panel("console-mist", -52, 46, z, 164, 32, 2, 0.2), panel(black, -52, 46, z, 160, 28, 1.5, 0.4),
       panel("console-silver", -82, 46, z, 80, 22, 1.5, 0.55), panel("console-night", -82, 46, z, 76, 18.5, 1, 0.7),
       ...printed("console-white", "SEGA CD", 11.5, front(-82, 46, z + 1)),
-      panel("console-grey", 77, 46, z, 96, 28, 2, 0.2), panel(black, 77, 46, z, 93, 25, 1.5, 0.4),
+      panel("console-mist", 77, 46, z, 96, 28, 2, 0.2), panel(black, 77, 46, z, 93, 25, 1.5, 0.4),
       ...[48, 106].map((x) => panel("console-mist", x, 46, z, 26, 11, 1, 0.6)),
       ...faced("console-white", "READY", 4, 48, 46, z + 0.5), ...faced("console-white", "ACCESS", 4, 106, 46, z + 0.5),
       ...faced("console-silver", "COMPACT DISC", 3.6, 77, 46, z + 0.3),
       ...printed("console-silver", "SEGA", 6, front(118, 30.5, z + 0.5)),
       // the seam along the front, above the tray
-      panel("console-grey", 0, 64, z, w - 16, 2.4, 1, 0.3),
+      panel("console-mist", 0, 64, z, w - 16, 2.4, 1, 0.3),
+      sheet("console-silver", circle(4.6, 24), front(77, 54.5, z), { weight: 0.4, lift: 0.6, only: "mesh" }), sheet("console-night", circle(1.6, 12), front(77, 54.5, z), { weight: 0, lift: 0.75, only: "mesh" }),
       // the plug that takes the console on top, and the bracket on the right side
       slab("console-night", at(116, -6, 16, 92, 3), 68, 78, 1.5), sheet("hole", at(116, -6, 6, 76, 1), top(0, 78, 0), { weight: 0.4, lift: 0.2 }),
       slab(black, at(w / 2 + 8, -10, 22, 120, 6), 30, 96, 4),

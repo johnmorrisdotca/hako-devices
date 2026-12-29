@@ -1,6 +1,6 @@
 // The Neo Geo home consoles and three PC Engine machines (Duo-R, SuperGrafx, GT / TurboExpress), drawn from the photographs of each.
 import type { Material } from "../kit.ts";
-import { facing, type Gadget, type Piece, place, sheet, skin, solid, type SolidOptions, stud } from "../solid.ts";
+import { circle, facing, type Gadget, type Piece, place, sheet, skin, solid, type SolidOptions, stud } from "../solid.ts";
 import { at, back, feet, front, knob, on, slab, slot, sockets, top, vents } from "./consoles-later.ts";
 import { plate } from "./flat-shell.ts";
 import { body } from "./pocket-parts.ts";
@@ -15,9 +15,12 @@ export function neoGeoAes(): Gadget {
   const [w, d] = [325, 237];
   // a wedge: low at the front, high at the back, where the cartridge goes in
   const ring = (wide: number, z0: number, z1: number, y0: number, y1: number): [number, number, number][] => [[-wide / 2, y0, z0], [wide / 2, y0, z0], [wide / 2, y1, z1], [-wide / 2, y1, z1]];
-  const rows = [ring(w - 12, d / 2 - 4, -d / 2 + 4, 2, 2), ring(w, d / 2, -d / 2, 9, 9), ring(w, d / 2, -d / 2, 30, 48), ring(w - 10, d / 2 - 5, -d / 2 + 5, 36, 56)];
-  const lean = Math.atan2(20, d - 10) * (180 / Math.PI);
-  const deck = (x: number, z: number, lift = 0) => facing.top(x, 36 + ((d / 2 - 5 - z) * 20) / (d - 10) + lift, z).multiply(place(0, 0, 0, lean, 0, 0));
+  const rows = [ring(w - 12, d / 2 - 4, -d / 2 + 4, 2, 2), ring(w, d / 2, -d / 2, 9, 9), ring(w, d / 2 - 9, -d / 2, 30, 48), ring(w - 10, d / 2 - 14, -d / 2 + 5, 36, 56)];
+  const lean = Math.atan2(20, d - 19) * (180 / Math.PI);
+  const deck = (x: number, z: number, lift = 0) => facing.top(x, 36 + ((d / 2 - 14 - z) * 20) / (d - 19) + lift, z).multiply(place(0, 0, 0, lean, 0, 0));
+  // the front leans back from the foot to the deck, and what is set in it leans with it
+  const sloped = (y: number) => d / 2 - ((y - 9) * 9) / 21;
+  const face = (x: number, y: number, lift = 0.1) => front(x, y, sloped(y) + lift).multiply(place(0, 0, 0, -23.2, 0, 0));
   return {
     pieces: [
       solid(black, skin(rows, 30), place(), { plain: true }),
@@ -26,7 +29,10 @@ export function neoGeoAes(): Gadget {
       slot(14, 60, -62, 170, 15),
       ...[-134, 140].map((x) => slab(black, at(x, -58, 40, 104, 6), 40, 58, 3)),
       vents("console-coal", 12, 6, 2.6, 24, top(14, 57, -108)),
-      stud("console-slate", 14, 8, 3, deck(-108, -22), { press: { names: ["reset"], travel: 1.2 } }, 28),
+      // the reset button in its round dish
+      sheet("console-night", circle(24, 28), deck(-108, -22), { lift: 0.3 }),
+      sheet("console-ash", circle(18, 28), deck(-108, -22), { lift: 0.5 }),
+      stud("console-slate", 12, 9, 3, deck(-108, -22), { press: { names: ["reset"], travel: 1.2 } }, 28),
       slab("console-slate", at(-146, 20, 12, 22, 2), 36, 45, 1.5, { press: { names: ["power"], travel: 1 } }),
       ...printed("console-gold", "NEO GEO", 13, deck(14, 24, 0.4)),
       ...printed("console-pale", "MAX 330 MEGA", 5, deck(14, 42, 0.4)),
@@ -34,12 +40,12 @@ export function neoGeoAes(): Gadget {
       ...printed("console-white", "SNK", 10, deck(-124, -100, 2)),
       ...printed("console-pale", "RESET", 4, deck(-130, -12, 0.4)),
       // the two sockets, the headphone jack and volume on the left, the memory card on the right
-      ...sockets("da-15", [front(-52, 18, d / 2 + 0.1), front(58, 18, d / 2 + 0.1)]),
-      ...sockets("phones", [front(-138, 18, d / 2 + 0.1)]),
-      sheet("hole", at(0, 0, 18, 3, 1), front(-108, 18, d / 2), { lift: 0.15 }),
-      slab("console-slate", at(-108, d / 2 + 0.5, 6, 3, 0.5), 15, 21, 0.6),
-      sheet("hole", at(0, 0, 58, 5, 1), front(122, 16, d / 2), { lift: 0.15 }),
-      ...printed("console-pale", "MEMORY CARD IN", 3.6, front(122, 26, d / 2 + 0.3)),
+      ...sockets("da-15", [face(-52, 18), face(58, 18)]),
+      ...sockets("phones", [face(-138, 18)]),
+      sheet("hole", at(0, 0, 18, 3, 1), face(-108, 18, 0), { lift: 0.15 }),
+      slab("console-slate", at(-108, sloped(18) + 0.5, 6, 3, 0.5), 15, 21, 0.6),
+      sheet("hole", at(0, 0, 58, 5, 1), face(122, 16, 0), { lift: 0.15 }),
+      ...printed("console-pale", "MEMORY CARD IN", 3.6, face(122, 26, 0.3)),
       ...sockets("din-8", [back(-100, 26, -d / 2 - 0.1)]),
       ...sockets("barrel", [back(-134, 26, -d / 2 - 0.1)]),
       ...sockets("rca", [back(-64, 26, -d / 2 - 0.1)]),
@@ -59,13 +65,13 @@ export function neoGeoCdz(): Gadget {
       ...ribs(shell, -1, w / 2 - 14, 10, h - 16, -d / 2 + 30, 9, 18),
       ...ribs(shell, 1, w / 2 - 14, 10, h - 16, -d / 2 + 30, 9, 18),
       // the round lid over the disc, pointed towards the front
-      slab("console-ash", at(0, -16, 196, 190, [90, 90, 80, 80]), h - 12, h - 1, 2),
-      slab(shell, at(0, -18, 178, 172, [82, 82, 62, 62]), h - 3, h + 5, 4),
+      slab("console-ash", plate(-98, -79, 98, 111, [90, 90, 80, 80], 9), h - 12, h - 1, 2),
+      slab(shell, plate(-89, -68, 89, 104, [82, 82, 62, 62], 9), h - 3, h + 5, 4),
       ...printed("console-pale", "SNK", 12, top(0, h + 5.1, -42)),
       ...printed("console-pale", "NEO GEO CDZ", 14, top(0, h + 5.1, -16)),
       // the two pale buttons at the front corners
-      slab("console-silver", at(-106, 86, 40, 24, [12, 4, 12, 4]), h - 11, h - 6, 1.5, { press: { names: ["power"], travel: 1 } }),
-      slab("console-silver", at(106, 86, 40, 24, [4, 12, 4, 12]), h - 11, h - 6, 1.5, { press: { names: ["reset"], travel: 1 } }),
+      slab("plastic-mid-grey", at(-106, 86, 40, 24, [12, 4, 12, 4]), h - 11, h - 6, 1.5, { press: { names: ["power"], travel: 1 } }),
+      slab("plastic-mid-grey", at(106, 86, 40, 24, [4, 12, 4, 12]), h - 11, h - 6, 1.5, { press: { names: ["reset"], travel: 1 } }),
       ...[-1, 1].map((i) => vents("console-night", 7, 7, 3, 26, top(i * 108, h - 9.9, -96))),
       ...sockets("da-15", [front(-42, 22, d / 2 + 0.1), front(42, 22, d / 2 + 0.1)]),
       ...sockets("barrel", [back(-96, 34, -d / 2 - 0.1)]),

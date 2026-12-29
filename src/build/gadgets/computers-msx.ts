@@ -14,21 +14,22 @@ const MSX_ROWS = [
 
 export function commodoreSixtyFive(): Gadget {
   return keyboard({
-    size: [462, 208, 30, 58], corner: 6, body: "plastic-light-grey", caps: "console-mist", well: "plastic-char", shape: { high: 7.4, side: 2.2, front: 2.8, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "commodore", unit: 18,
+    size: [462, 208, 30, 58], corner: 6, body: "console-bone", caps: "console-cream", well: "plastic-char", shape: { high: 7.4, side: 2.2, front: 2.8, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "commodore", unit: 19,
     blocks: [
-      { x: -74, z: -20, across: 17, rows: ["run-stop _1 escape alt ascii-din no-scroll _1 f1 f3 f5 f7 _1 f9 f11 f13 help"] },
-      { x: -46, z: 36, across: 18.5, rows: [
-        "arrow-left 1 2 3 4 5 6 7 8 9 0 minus equal backslash clear-home inst-del _2.5",
-        "tab:1.5 q w e r t y u i o p at bracket-right arrow-up restore:1.5 _2.5",
-        "control caps-lock a s d f g h j k l semicolon quote return:2.25 _3.25",
-        "command shift:1.5 z x c v b n m comma period slash shift-right:1.5 arrow-up _4",
-        "_3 space:9 arrow-left arrow-down arrow-right _3.5",
+      { x: -67, z: -32, across: 16.3, rows: ["_0.3 run-stop _1.1 escape alt caps-lock no-scroll _1 f1 f3 f5 f7 _0.9 f9 f11 f13 help"] },
+      { x: -67, z: 33, across: 16.3, rows: [
+        "_0.3 arrow-left 1 2 3 4 5 6 7 8 9 0 plus minus pound clear-home insert-delete",
+        "_0.3 tab:1.5 q w e r t y u i o p at asterisk arrow-up restore:1.5",
+        "control shift-lock a s d f g h j k l colon semicolon equal return:2 _0.3",
+        "commodore shift:1.5 z x c v b n m comma period slash shift-right:1.5 cursor-up _1.3",
+        "_3.1 space:9 _1.1 cursor-left cursor-down cursor-right _0.1",
       ] },
     ],
     extra: (on) => [
       ...Array.from({ length: 6 }, (_, i) => fleck("console-mist", on(0, -92 + i * 6), 440, 2, 0.4, 0.2)),
-      flat("console-mist", on(164, 46), 98, 90, 4, 0.2),
-      ...printed("console-night", "commodore 65", 7, on(-150, -46, 0.5)),
+      // the three leaves of the cover over the expansion slot
+      ...[125, 165, 205].map((x) => flat("console-buff", on(x, 40), 38, 76, 2, 0.2)),
+      ...printed("console-night", "commodore 65", 7, on(-150, -52, 0.5)),
     ],
   });
 }

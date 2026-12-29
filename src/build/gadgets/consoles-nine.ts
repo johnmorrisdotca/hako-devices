@@ -16,7 +16,7 @@ const soft = (x: number, z: number, w: number, d: number, r: number | readonly [
 const button = (mat: Material, x: number, y: number, z: number, r: number, high: number, name: string) => stud(mat, r, high, Math.min(1.5, r / 3), top(x, y, z), press(name), 24);
 
 export function superFamicomJr(): Gadget {
-  const shell = "console-mist";
+  const shell = "tube-frost";
   const h = 48;
   const hump = 58;
   return {
@@ -79,8 +79,9 @@ export function pcEngineCdRom(): Gadget {
       body(black, soft(0, 0, w, d, 14), 14, h, { front: 4, back: 1, steps: 3 }, top(0, 0, 0), { plain: true }),
       // the round lid with its two dark windows
       stud("console-pitch", 84, 1.2, 0.4, top(0, h - 0.2, 0), { only: "mesh" }, 64),
-      stud(black, 82, 6, 3, top(0, h, 0), {}, 64),
-      ...[-1, 1].map((i) => sheet("hole", soft(i * 30, 0, 44, 30, 5), top(0, h + 6, 0), { weight: 0.4, lift: 0.2 })),
+      stud("plastic-gloss", 82, 7, 6, top(0, h, 0), {}, 48),
+      stud("plastic-gloss", 70, 10, 3, top(0, h, 0), {}, 48),
+      ...[-1, 1].map((i) => sheet("hole", soft(i * 30, 0, 44, 30, 5), top(0, h + 10, 0), { weight: 0.4, lift: 0.2 })),
       // the maker, the disc mark, the round window of the counter and the keys at the corners
       ...flatTop("console-white", "NEC", 9, -70, h, -74), ...flatTop("console-silver", "COMPACT DISC", 4, 66, h, -78),
       stud("console-red", 12, 1.4, 0.5, top(-74, h, 68), {}, 32), ...flatTop("console-white", "TRACK", 3.4, -74, h, 86),
@@ -99,30 +100,42 @@ export function pcEngineCdRom(): Gadget {
 }
 
 export function pcEngineDuoRx(): Gadget {
-  const shell = "console-mist";
+  const shell = "tube-mist";
   const h = 56;
+  const [w, d, sag] = [268, 200, 10];
+  // the front edge is bowed: how far forward it stands, and how it turns, across the width
+  const edge = (x: number) => d / 2 - sag * ((2 * x) / w) ** 2;
+  const face = (x: number, y: number, lift = 0.2) => front(x, y, edge(x) + lift).multiply(place(0, 0, 0, 0, Math.atan((8 * sag * x) / w ** 2) * (180 / Math.PI), 0));
+  const bowed = (inset: number): Point[] => {
+    const half = w / 2 - inset;
+    const nose = Array.from({ length: 21 }, (_, i): Point => { const x = half - 10 - ((half - 10) * i) / 10; return [x, -(edge(x) - inset)]; });
+    return [[half, d / 2 - inset - 8], [half - 8, d / 2 - inset], [-half + 8, d / 2 - inset], [-half, d / 2 - inset - 8], [-half, -(edge(half) - inset - 10)], ...nose.reverse(), [half, -(edge(half) - inset - 10)]];
+  };
+  const on3 = (x: number, y: number, z: number, lw: number, ld: number, r: number, lift = 0.2) => sheet("console-mist", at(0, 0, lw, ld, r), top(x, y, z), { weight: 0.4, lift, only: "mesh" });
   return {
     pieces: [
-      slab("console-stone", soft(0, -2, 254, 228, [18, 8, 8, 18]), 3, 20, 3),
-      body(shell, soft(0, 0, 268, 240, [34, 10, 10, 34]), 18, h, { front: 7, back: 1, steps: 3 }, top(0, 0, 0), { plain: true }),
-      // the disc lid across the back, its seam and the thumb notch
-      body(shell, soft(6, -34, 226, 150, [8, 14, 14, 8]), h - 1, h + 9, { front: 3, back: 0.5, steps: 2 }, top(0, 0, 0), { plain: true }),
-      sheet("console-mist", at(0, 0, 1.6, 146, 0.6), top(6, h + 9, -34), { weight: 0.5, lift: 0.2 }),
-      on("console-mist", soft(6, 37, 34, 9, 4), h + 9, 0.2),
-      ...flatTop("console-denim", "DUO-RX", 9, -76, h + 9, -88),
-      ...Array.from({ length: 8 }, (_, k) => sheet("console-mist", at(0, 0, 1.8, 34, 0.8), top(52 + k * 6, h + 9.1, -82), { weight: 0, lift: 0.1, only: "mesh" })),
+      slab("console-stone", bowed(7), 3, 20, 3),
+      body(shell, bowed(0), 18, h, { front: 7, back: 1, steps: 3 }, top(0, 0, 0), { plain: true }),
+      // the disc lid across the back, in two leaves with the spine between them and the thumb catch at its front
+      body(shell, soft(-52, -28, 112, 118, [4, 12, 12, 8]), h - 1, h + 9, { front: 3, back: 0.5, steps: 2 }, top(0, 0, 0), { plain: true }),
+      body(shell, soft(70, -28, 100, 118, [8, 12, 12, 4]), h - 1, h + 9, { front: 3, back: 0.5, steps: 2 }, top(0, 0, 0), { plain: true }),
+      body(shell, soft(12, -28, 18, 116, 3), h - 1, h + 6, { front: 2, back: 0.5 }, top(0, 0, 0), { plain: true }),
+      on("console-stone", soft(12, 27, 26, 9, 4), h + 6, 0.2),
+      ...flatTop("console-denim", "DUO-RX", 9, -76, h + 9, -68),
+      ...Array.from({ length: 6 }, (_, k) => on3(48 + k * 7, h + 9.1, -66, 1.8, 30, 0.8, 0.1)),
       // the front strip: its seams, the round key at the right and the lamp
-      ...[-42, 42].map((x) => sheet("console-mist", at(0, 0, 1.4, 66, 0.5), top(x, h + 0.1, 82), { weight: 0.4, lift: 0.1 })),
-      button("console-denim", 100, h, 74, 12, 4, "run"), stud("console-red", 2, 1, 0.5, top(70, h, 100)),
+      ...[-84, -34].map((x) => on3(x, h + 0.1, 68, 1.4, 52, 0.5, 0.1)),
+      button("console-denim", 100, h, 62, 12, 4, "run"), stud("console-red", 2, 1, 0.5, top(70, h, 82)),
       // on the face: the power switch, the card slot and the pad's socket
-      panel("console-mist", -104, 30, 120, 26, 11, 2, 0.2), body("console-grey", plate(-112, 27, -102, 33, 1, 3), 119, 123, { front: 0.6, back: 0.2 }, place(), press("power")),
-      panel("console-night", -20, 26, 120, 92, 7, 2, 0.2), panel("hole", -20, 26, 120, 86, 3.6, 1, 0.45),
-      ...sockets("din-8", [front(72, 30, 120.2)]),
-      ...faced("console-denim", "NEC", 7, 6, 40, 120),
-      sheet("hole", at(0, 0, 70, 11, 2), back(-50, 32, -120.4), { weight: 0.4, lift: 0.3 }),
-      ...sockets("barrel", [back(62, 32, -120.4)]),
-      ...sockets("rca", [back(20, 32, -120.4)]),
-      ...feet(230, 205),
+      sheet("console-mist", at(0, 0, 24, 11, 2), face(-104, 30), { weight: 0.4, lift: 0.1 }),
+      body("console-grey", plate(-5, -3, 5, 3, 1, 3), 0, 4, { front: 0.6, back: 0.2 }, face(-107, 30), press("power")),
+      sheet("console-night", at(0, 0, 76, 7, 2), face(-16, 26, 0.4), { weight: 0.4, lift: 0.1 }), sheet("hole", at(0, 0, 70, 3.6, 1), face(-16, 26, 0.6), { weight: 0.4, lift: 0.2 }),
+      ...sockets("din-8", [face(72, 30)]),
+      ...printed("console-denim", "NEC", 7, face(6, 40, 0.8), { only: "mesh" }),
+      sheet("hole", at(0, 0, 70, 11, 2), back(-50, 32, -d / 2 - 0.4), { weight: 0.4, lift: 0.3 }),
+      ...sockets("barrel", [back(62, 32, -d / 2 - 0.4)]),
+      ...sockets("rca", [back(20, 32, -d / 2 - 0.4)]),
+      ...feet(230, 165),
     ],
   };
 }
