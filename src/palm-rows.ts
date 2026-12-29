@@ -51,4 +51,6 @@ export const PALM_ROWS: typeof GADGET_ROWS = [
   ["sidekick-lx-2009", "Sidekick LX 2009", "classics", [130, 23, 60], {}],
   ["treo-pro", "Treo Pro", "classics", [60, 13.5, 114], {}],
   ["motorola-bravo", "Motorola Bravo", "classics", [80, 19, 53], {}],
+  ["palm-iiic", "Palm IIIc", "classics", [81, 17, 129], {}],
+  ["microtac", "MicroTAC", "classics", [58, 30, 141], {}],
 ];

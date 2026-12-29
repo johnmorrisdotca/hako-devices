@@ -9,6 +9,7 @@ export const SIDEKICK_PIVOTS = { "sidekick-hiptop": 56, "sidekick-color": 56, "s
 const FLIPS = {
   "treo-270": [101.5, 9.4, -165], "treo-300": [101.5, 9.4, -165], "treo-90": [101.5, 7.4, -165],
   "kyocera-qcp-6035": [3, 9.9, 165], "ericsson-t28": [3, 5.4, 165], "ericsson-t39": [3, 8.2, 165], "ericsson-r380": [7, 11.6, 165],
+  microtac: [3, 14.2, 165],
 } as const;
 
 export const OPENINGS: Record<string, Record<string, Opening>> = {

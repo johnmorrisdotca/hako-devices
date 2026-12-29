@@ -1,4 +1,4 @@
-// Sony Ericsson's P900, Palm's Pixi and Treo Pro and Motorola's Bravo pager (candybar.ts says how a row is read), measured in the pixels of the photograph named in data/drawn-from.json.
+// Sony Ericsson's P900, Palm's Pixi and Treo Pro and IIIc and Motorola's Bravo pager (candybar.ts says how a row is read), measured in the pixels of the photograph named in data/drawn-from.json.
 import type { Candybar } from "./candybar.ts";
 
 export const SLAB_BARS: Readonly<Record<string, Candybar>> = {
@@ -116,6 +116,34 @@ export const SLAB_BARS: Readonly<Record<string, Candybar>> = {
       power: { at: [284, 370, 112, 34], r: 0.3, sign: "dash", ink: "pilot-green" },
       up: { at: [423, 370, 118, 34], r: 0.3, sign: "up" },
       next: { at: [561, 370, 112, 34], r: 0.3, sign: "right" },
+    },
+  },
+  // 2000. The Palm III with a colour screen: dark blue-grey, deeper than the rest, round buttons and a green catch at the side of them.
+  "palm-iiic": {
+    coarse: 2,
+    size: [81, 17, 129],
+    from: [392, 410, 1232, 570],
+    half: [[392, 410], [628, 418], [655, 450], [668, 700], [676, 1000], [668, 1190], [640, 1222], [392, 1232]],
+    shell: "plastic-char",
+    cap: "plastic-gloss",
+    ink: "calc-print-white",
+    window: ["plastic-gloss", [194, 466, 610, 956, 8]],
+    lcd: [204, 478, 600, 816, 4],
+    screen: "lit",
+    plates: [["case-silver", [[268, 820], [534, 820], [538, 954], [268, 954]], 0.3], ["plastic-gloss", [[272, 824], [530, 824], [534, 950], [272, 950]], 0.4]],
+    word: ["Palm IIIc", 220, 433, "calc-print-white", 96],
+    keys: {
+      home: { at: [232, 846, 52, 52], r: 0.5, sign: "home", mat: "console-white", ink: "case-ink" },
+      menu: { at: [232, 928, 52, 52], r: 0.5, sign: "menu", mat: "console-white", ink: "case-ink" },
+      apps: { at: [568, 846, 52, 52], r: 0.5, sign: "dot", mat: "console-white", ink: "case-ink" },
+      find: { at: [574, 924, 52, 52], r: 0.5, sign: "c", mat: "console-white", ink: "case-ink" },
+      calendar: { at: [221, 1077, 66, 78], r: 0.5, sign: "calendar" },
+      phone: { at: [323, 1080, 66, 80], r: 0.5, sign: "send" },
+      up: { at: [409, 1052, 50, 36], r: 0.5, sign: "up" },
+      down: { at: [410, 1122, 50, 36], r: 0.5, sign: "down" },
+      todo: { at: [494, 1077, 66, 80], r: 0.5, sign: "dash" },
+      memo: { at: [592, 1072, 66, 80], r: 0.5, sign: "letter" },
+      power: { at: [135, 1078, 40, 76], r: 0.15, sign: "power", mat: "pilot-green" },
     },
   },
 };

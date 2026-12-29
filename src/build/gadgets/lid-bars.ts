@@ -256,6 +256,38 @@ function preTop(front: number): Piece[] {
   ];
 }
 
+// 1989. Motorola's first MicroTAC: the earpiece in a dish, a dark window for the red figures, cream keys on a grey field and a flip hinged at the foot.
+const microtac: Candybar = {
+  coarse: 2,
+  size: [58, 27.6, 141],
+  from: [580, 540, 1110, 234],
+  half: [[580, 540], [682, 541], [695, 556], [697, 760], [697, 1090], [686, 1108], [580, 1110]],
+  shell: "matte-black",
+  cap: "console-white",
+  ink: "case-ink",
+  plates: [["plastic-char", [[470, 690], [688, 690], [688, 790], [470, 790]], 0.15], ["case-black", [[540, 562], [600, 562], [632, 590], [632, 660], [600, 690], [540, 690], [508, 660], [508, 590]], 0.2], ["plastic-char", [[488, 830], [662, 830], [670, 1066], [490, 1066]], 0.2]],
+  window: ["plastic-gloss", [478, 698, 680, 782, 6]],
+  holes: [[552, 598, 562, 606, 3], [566, 598, 576, 606, 3], [580, 598, 590, 606, 3], [552, 614, 562, 622, 3], [566, 614, 576, 622, 3], [580, 614, 590, 622, 3], [552, 630, 562, 638, 3], [566, 630, 576, 638, 3], [580, 630, 590, 638, 3]],
+  numbers: { x: [524, 579, 641], y: [851, 891, 930, 969], w: 46, h: 28, r: 0.5, letters: "beside", mat: "console-white", ink: "case-ink" },
+  keys: {
+    recall: { at: [512, 1010, 30, 28], r: 0.5, word: "MR" },
+    store: { at: [556, 1010, 30, 28], r: 0.5, word: "M+" },
+    clear: { at: [601, 1010, 30, 28], r: 0.5, word: "C" },
+    send: { at: [647, 1011, 32, 32], r: 0.5, sign: "send", mat: "button-red", ink: "calc-print-white" },
+    power: { at: [512, 1048, 30, 28], r: 0.5, sign: "power" },
+    up: { at: [555, 1048, 30, 28], r: 0.5, sign: "up" },
+    menu: { at: [599, 1048, 30, 28], r: 0.5, sign: "menu" },
+    end: { at: [644, 1048, 30, 28], r: 0.5, sign: "end" },
+  },
+  antenna: [668, 42, 90, "matte-black"],
+};
+
+/** The MicroTAC's flip, whose name is read on its inner face as it hangs open. */
+const microtacFlip = (front: number): Piece[] => [
+  ...flip("matte-black", plate(-28, 3, 28, 72, [3, 7, 7, 3], 4), front, null, [3, 40]),
+  ...printed("calc-print-white", "MOTOROLA", 4.2, place(0, 58, front + 0.16, 180), { weight: 0.15 }),
+];
+
 export const LID_BAR_GADGETS: Record<string, Making> = {
   "treo-270": lidded("treo-270", treo(18, 104, "satin-gunmetal", "satin-gunmetal"), treoFlip("satin-gunmetal", false)),
   "treo-300": lidded("treo-300", treo(18, 104, "case-silver", "case-silver"), treoFlip("case-silver", false)),
@@ -265,4 +297,5 @@ export const LID_BAR_GADGETS: Record<string, Making> = {
   "ericsson-t39": lidded("ericsson-t39", t39, t39Flip),
   "ericsson-r380": lidded("ericsson-r380", r380, r380Flip),
   "palm-pre": lidded("palm-pre", pre, preTop, "slider"),
+  microtac: lidded("microtac", microtac, microtacFlip),
 };
