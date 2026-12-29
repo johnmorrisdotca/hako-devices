@@ -1,6 +1,7 @@
 // The Mega Drive of 1988, sold in North America as the Genesis (model 1): 280 by 212 by 70 mm (Sega, sega.jp/history/hard/megadrive). The places of the parts on its top were measured on
 // photographs from straight above (Wikimedia Commons, Mega Drive (04) and (6), by Sintegrity) and from the front left (Sega-Genesis-Mod1-Bare, by Evan-Amos) against that size; the heights
-// are judged by eye. No photograph of the back or the left side was found, so they are plain. No name, no word and no number on any side.
+// are judged by eye. No photograph of the back or the left side was found, so they are plain. The words on its top are printed in our own plain letters.
+import { signed } from "../gadgets/printed.ts";
 import * as THREE from "three";
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
@@ -29,6 +30,9 @@ const dome = (r: number) => 67 - 4.4 * (r / RING.inner) ** 2;
 /** A frame lying on the dome: at `z` in front of its middle, leaning `tilt` degrees down towards the front, or `roll` degrees down towards the right. */
 const onDome = (z: number, y: number, tilt: number, roll = 0) =>
   onFace("top", 0, new THREE.Matrix4().makeTranslation(RING.x, y, RING.z + z).multiply(new THREE.Matrix4().makeRotationX((tilt * Math.PI) / 180)).multiply(new THREE.Matrix4().makeRotationZ((-roll * Math.PI) / 180)));
+/** A word on the dome, `z` in front of its middle, following its curve. */
+const onLid = (word: string, high: number, z: number, wide: number, fine = false) =>
+  signed("plastic-white", word, high, new THREE.Matrix4().makeTranslation(RING.x, 0, RING.z + z), { wide, weight: 0.2, fine, on: (x, v) => dome(Math.hypot(x, v + z)) + 0.2 });
 const panel = onDome(14, dome(14) + 0.15, 3.7);
 /** The rim's flat top, turned `degrees` round from the front. */
 const onRim = (degrees: number) => onFace("top", 0, new THREE.Matrix4().makeTranslation(RING.x, RING.top, RING.z).multiply(new THREE.Matrix4().makeRotationY((degrees * Math.PI) / 180)));
@@ -109,6 +113,11 @@ export const MEGA_DRIVE_MODEL_1: DeskSpec = {
     // on the rim at the front: the red band, and its lamp
     ...[-15.4, 0, 15.4].map((degrees) => onRim(degrees).mark("panel", 0, 80.3, 22, 8.2, { mat: "band-red" })),
     onRim(0).mark("light", 0, 80.3, 2.4, 2.4, { mat: "led-red" }),
+    onLid("SEGA", 7, -20, 32, true),
+    onLid("GENESIS", 15, -5, 98),
+    onLid("16-BIT", 9, 25, 44),
+    signed("plastic-white", "RESET", 3, new THREE.Matrix4().makeTranslation(-74, LOW, 101.5)),
+    signed("plastic-white", "VOLUME", 3, new THREE.Matrix4().makeTranslation(-108, LOW, 101.5)),
     // the vent at the back left: ribs across, front to back
     onFace("top", HIGH).mark("louvre", -116.5, -39, 33, 122, { slats: 18 }),
     // the hollow at the front left, darker than the case: the volume slide, the power switch with its red line, and the pale reset key

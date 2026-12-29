@@ -1,4 +1,5 @@
 // The first home consoles with cartridges. Places are read off photographs of all four corners, set against each machine's own published size.
+import { printed } from "./printed.ts";
 import { port } from "../ports.ts";
 import type * as THREE from "three";
 import { across, atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, place, type Point, pushed, roundRect, sheet, skin, type Solid, solid, wire } from "../solid.ts";
@@ -31,6 +32,11 @@ export function nes(_lay?: Lay, state?: DeviceState): Doored {
     ];
   };
   const button = (x: number) => [seam([[-12.6, -5.8], [12.6, -5.8], [12.6, 5.8], [-12.6, 5.8], [-12.6, -6.1]], 0.7, front(x, 20.4)), bar("console-grey", 24, 10.4, 9, 1.4, front(x, 20.4, 0.6), { weight: 0.8 })];
+  // the words on the front of the flap, which go with it
+  const names = () => [
+    ...printed("famicom-red", "Nintendo", 6, front(-72, 70.5, 0.06), { wide: 30, weight: 0.19 }),
+    ...printed("famicom-red", "ENTERTAINMENT SYSTEM", 3.4, front(-61, 63.6, 0.06), { wide: 56, weight: 0.17 }),
+  ];
   // the flap over the bay a cartridge goes into, and the case without it: a corner cut out over the lower half, and in its back wall the opening
   const live = opens(state, "door");
   const FLAP = { x0: -94, x1: b0, back: 69, foot: 53.6 };
@@ -47,7 +53,7 @@ export function nes(_lay?: Lay, state?: DeviceState): Doored {
   ];
   const flap = (): Solid[] => {
     const outline: Point[] = [[FLAP.back + 0.5, H], [d - 0.9, H], [d, H - 0.9], [d, FLAP.foot + 0.5], [d - 2.2, FLAP.foot + 0.5], [d - 2.2, H - 2.2], [FLAP.back + 0.5, H - 2.2]];
-    return [solid("console-pale", skin([across(outline, FLAP.x0 + 0.5), across(outline, FLAP.x1 - 0.5)], 20), place(), { weight: 1.2 }), bar("console-pale", 27, 1.9, 3.4, 0.6, front(-20, FLAP.foot + 1.4, 0.6), { weight: 0.6 })];
+    return [solid("console-pale", skin([across(outline, FLAP.x0 + 0.5), across(outline, FLAP.x1 - 0.5)], 20), place(), { weight: 1.2 }), ...names(), bar("console-pale", 27, 1.9, 3.4, 0.6, front(-20, FLAP.foot + 1.4, 0.6), { weight: 0.6 })];
   };
   const prints: Gadget["prints"] = [{ id: "front", at: [-58, 65, d + 0.2], turn: [0, 0, 0], w: 62, h: 12 }];
   const notch = (z: number, flip = 1): Point[] => [[z, 0], [z + 11 * flip, 0], [z, 22]];
@@ -70,12 +76,15 @@ export function nes(_lay?: Lay, state?: DeviceState): Doored {
         seam([[-94, -d], [-94, -69], [b0, -69]], 0.7, top()),
         seam([[-94, H], [-95.5, 53.6], [b0, 53.6]], 0.7, front()),
         bar("console-pale", 27, 1.9, 3.4, 0.6, front(-20, 53, 0.6), { weight: 0.6 }),
+        ...names(),
       ]),
       // light, buttons and sockets
       seam([[-101, 28], [-101, 10.6], [-37, 10.6], [-37, 28], [-101, 28]], 0.4, front(), { only: "mesh" }),
       sheet("led-red", roundRect(3.6, 3.6, 0.2, 1), front(-95, 20.4), { weight: 0.5 }),
       ...button(-76.6),
       ...button(-49.6),
+      ...printed("famicom-red", "POWER", 2.8, front(-76.6, 20.4, 5.16)),
+      ...printed("famicom-red", "RESET", 2.8, front(-49.6, 20.4, 5.16)),
       ...padPort(66),
       ...padPort(84.6),
       // the back: a bay for the power socket, the channel switch and the aerial, and the slot under it

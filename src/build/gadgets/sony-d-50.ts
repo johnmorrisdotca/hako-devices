@@ -1,4 +1,5 @@
 import type { DeviceState } from "../../moving.ts";
+import { printed } from "./printed.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Lay } from "../placing.ts";
@@ -83,7 +84,7 @@ function edges(): Piece[] {
   const screws: Point[] = [[-42, 6.4], [44, 6.4], [-36, 30], [36, 30]];
   const parts: Piece[] = [
     body(shell, spot(0, 17, 127.5, 32, 1.3, 2), -8, 0, {
-      holes: [...cuts, ...screws.map(([x, y]) => circle(1.25, 8, x, y))], front: 0.75, steps: 2,
+      holes: [...cuts, ...screws.map(([x, y]) => circle(1.25, 8, x, y))], front: 0.75, steps: 1,
     }, rear, { line: eased(spot(0, 17, 127.5, 32, 1.3, 2), -8, 0, { holes: cuts }) }),
     ...jack(offset(rear, -50, 8), "player-key", 3, 8),
     ...jack(offset(rear, -28, 8), black, 3.9, 8, true),
@@ -117,15 +118,15 @@ function drive(): Piece[] {
   return [
     pushed(shell, roundRect(119, 121, 1.5, 2), 10.5, 1, facing.top(0, 13, 0), fine, 2),
     bar(black, 123, 20, 1.3, 0.45, place(0, 23, 62.4), fine),
-    body("player-key-shade", circle(61.1, 40), -2.4, 0, { holes: [slot, ...[-17, 17].map((x) => circle(1.25, 8, x, 11))], front: 0.4, steps: 1 }, at, fine),
+    body("player-key-shade", circle(61.1, 32), -2.4, 0, { holes: [slot, ...[-17, 17].map((x) => circle(1.25, 8, x, 11))], front: 0.4, steps: 1 }, at, fine),
     pushed("hole", slot, 1, 0.4, offset(at, 0, 0, -2.4), fine, 1),
     stud("player-mirror", 2.8, 1.6, 0.5, facing.top(-18, 23.9, 0), fine, 16),
     stud("black-glass", 1.6, 0.3, 0.12, facing.top(-18, 25.4, 0), fine, 12),
     turned("player-mirror", [[0, 25.6], [11, 25.6], [11, 26], [10.6, 26.2], [7.4, 26.2],
-      [7.1, 26.5], [7.1, 28], [6.4, 28.6], [2, 28.6], [1.6, 28.3], [0, 28.3]], place(), {}, 16, 8),
-    body(shell, rim, 24, 33, { holes: [circle(61.4, 40)], front: 0.65, steps: 2 }, facing.top(0, 0, 0), { line: eased(rim, 24, 33, {}) }),
+      [7.1, 26.5], [7.1, 28], [6.4, 28.6], [2, 28.6], [1.6, 28.3], [0, 28.3]], place(), {}, 12, 8),
+    body(shell, rim, 24, 33, { holes: [circle(61.4, 40)], front: 0.65, steps: 1 }, facing.top(0, 0, 0), { line: eased(rim, 24, 33, {}) }),
     body(black, filleted([[29.8, -66.5, 1], [63.75, -66.5, 1.3], [63.75, -32.5, 1]], 2), 33, 39.6,
-      { holes: [open], front: 0.65, back: 0.4, steps: 2 }, facing.top(0, 0, 0)),
+      { holes: [open], front: 0.65, back: 0.4, steps: 1 }, facing.top(0, 0, 0)),
     pushed(shell, key, 6.5, 0.5, facing.top(0, 33, 0), { press }, 1),
     ...[-1, 1].map((s) => bar(black, 2, 3, 5, 0.55, place(s * 50, 27.4, 35), fine)),
     ...[-46, -26, 26, 46].map((x) => stud("hub-metal", 1.15, 10, 0.35, facing.right(x - 5, 33.4, -65.5), fine, 8)),
@@ -141,14 +142,18 @@ function lid(): Piece[] {
     ...circle(57.65, 48).slice(0, 25).reverse(), ...circle(57.65, 48).slice(36).reverse()];
   const top = facing.top(0, 0, 0);
   return [
-    body(shell, outline, 33.6, 39.6, { holes: [window], front: 0.9, back: 0.6, steps: 2 }, top),
+    body(shell, outline, 33.6, 39.6, { holes: [window], front: 0.9, back: 0.6, steps: 1 }, top),
     body(shell, spot(0, 36.6, 126.6, 6, 0.9, 2), -2.5, 0, {
-      holes: [-50, 50].map((x) => circle(1.25, 8, x, 36.6)), front: 0.6, steps: 2,
+      holes: [-50, 50].map((x) => circle(1.25, 8, x, 36.6)), front: 0.6, steps: 1,
     }, rear, fine),
     body(shell, circle(58.9, 48), 39.6, 41.7, { holes: [window], front: 0.5, steps: 1 }, top, fine),
     pushed("player-smoke", inset(window, 0.16), 7.7, 0.45, facing.top(0, 34, 0), { weight: 0.65 }, 1),
     pushed("player-mirror", ring, 0.5, 0.22, facing.top(0, 41.5, 0), fine, 1),
-    turned("player-key-shade", [[0, 30.1], [8, 30.1], [8, 29], [10, 29], [12, 31], [15, 32], [15, 33.8], [0, 33.8]], place(), {}, 16, 8),
+    ...printed("plastic-white", "SONY", 6.4, facing.top(-43, 39.65, -56), { wide: 26, weight: 0.19, only: "mesh" }),
+    ...printed("plastic-white", "CD", 5.2, facing.top(-37, 41.75, -5), { weight: 0.14, only: "mesh" }),
+    ...printed("plastic-white", "COMPACT PLAYER", 2.4, facing.top(-16, 41.75, -4.4), { wide: 29 }),
+    ...printed("plastic-light-grey", "DIGITAL", 4, facing.top(-17, 41.8, 11), { wide: 22, only: "mesh" }),
+    turned("player-key-shade", [[0, 30.1], [8, 30.1], [8, 29], [10, 29], [12, 31], [15, 32], [15, 33.8], [0, 33.8]], place(), {}, 12, 8),
     stud(black, 10, 1.2, 0.4, facing.bottom(0, 31, 0), fine, 20),
     stud("player-mirror", 5, 0.9, 0.35, facing.bottom(0, 30.2, 0), fine, 16),
     ...[-54, 54].map((x) => bar(black, 6, 4, 5, 0.75, place(x, 32, 54), fine)),

@@ -1,4 +1,5 @@
 import type { Door, Making } from "../doors.ts";
+import { printed } from "./printed.ts";
 import { filleted } from "../forms.ts";
 import {
   atDepth, circle, dots, facing, grid, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid,
@@ -58,6 +59,9 @@ function lightFront(): Piece[] {
     sheet("front-glass", window, face(0, 0), { weight: 0.6, lift: 0.035 }),
     sheet("led-red", circle(0.9, 12), face(-30.5, 111), { ...small, lift: 0.12 }),
     word("console-pale", "POWER", 1.35, face(-30.5, 107.8).multiply(place(0, 0, 0.08))),
+    ...printed("console-white", "GAME BOY", 3.6, face(-13, 70.2).multiply(place(0, 0, 0.1)), { wide: 22, weight: 0.17 }),
+    ...printed("pcb-cyan", "LIGHT", 3.6, face(6.5, 70.2).multiply(place(0, 0, 0.1)), { wide: 13, lean: 0.2, weight: 0.17 }),
+    ...printed("console-iron-deep", "Nintendo", 3.6, face(0, 60.5).multiply(place(0, 0, 0.1)), { wide: 19, weight: 0.17 }),
     ...cross(face(-22.6, 41), "console-iron-deep", 19.6, false),
     ...roundKey(face(13.5, 39), "b", "console-iron", 4.55, "console-mist", 1.35),
     ...roundKey(face(27, 44.2), "a", "console-iron", 4.55, "console-mist", 1.35),

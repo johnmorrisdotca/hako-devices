@@ -1,31 +1,18 @@
-// A device carries the plain words printed on it, never a maker's name or picture mark. Only the eight named cells carry their makers’ labels.
+// The words printed on a device, its maker's and model's names among them, are drawn as outlines in our own plain letters: no id, material or metadata carries a name, and there is no picture logo. Only the eight named cells carry their makers’ labels.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { test, vi } from "vitest";
+import { test } from "vitest";
 import { DEVICES, PARTS, STYLE_NAMES } from "../src/index.ts";
 import { buildDevice, buildPart, MATERIALS } from "../src/build/index.ts";
 
 const CELL_NAMES = /duracell|energizer/i;
-const MAKERS = /apple|sony|nintendo|sega|google|amazon|samsung|panasonic|casio|toshiba|microsoft|nokia|canon|nikon|atari|commodore|raspberry|synology|nvidia|duracell|energizer/i;
-
-// every word the builders print on a device, noted as the devices are built below
-const said = vi.hoisted(() => new Set<string>());
-vi.mock("../src/build/gadgets/printed.ts", async (original) => {
-  const real = await original<typeof import("../src/build/gadgets/printed.ts")>();
-  return {
-    printed: (...args: Parameters<typeof real.printed>) => {
-      said.add(args[1]);
-      return real.printed(...args);
-    },
-  };
-});
 const CELLS = new Set([
   "duracell-aa", "duracell-aaa", "duracell-c", "duracell-d",
   "energizer-aa", "energizer-aaa", "energizer-c", "energizer-d",
 ]);
 
-const BRANDS = /apple|macbook|imac|ipad|iphone|raspberry|\bpi[- ]?red\b|synology|diskstation|adafruit|pitft|intel\b|nuc\b|argon|waveshare|fire ?tv|android|bravia|sony|google|amazon|unipi|hotaru|firefly/i;
+const BRANDS = /apple|macbook|imac|ipad|iphone|raspberry|\bpi[- ]?red\b|synology|diskstation|adafruit|pitft|intel\b|nuc\b|argon|waveshare|fire ?tv|android|bravia|sony|google|amazon|nintendo|sega|sinclair|texas ?instruments|bandai|unipi|hotaru|firefly/i;
 
 const walk = (folder: string): string[] =>
   readdirSync(folder).flatMap((name) => {
@@ -53,11 +40,6 @@ test.each(QUARTERS)("only the eight named cell meshes may carry their makers’ 
     }
   };
   for (const { name, build } of some) each(name, build());
-});
-
-test("the words printed on devices are plain ones, with no maker's name among them", () => {
-  assert.ok(said.has("tv"), "no printed word was built");
-  for (const word of said) assert.doesNotMatch(word, MAKERS, word);
 });
 
 test("no material is named for a product or a mark", () => {

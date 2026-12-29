@@ -1,5 +1,6 @@
 // The two graphing calculators of 1996 and 2004, standing up with the face on z = 0: a big screen in a pale surround, a row of keys under it, the four arrow keys, and rows of five keys on a case that
 // swells to a round foot. The places on the fronts follow photographs taken straight on; the backs of the first are measured in proportion only.
+import { printed } from "./printed.ts";
 import { port } from "../ports.ts";
 import * as THREE from "three";
 import type { Material, Vec3 } from "../kit.ts";
@@ -103,6 +104,8 @@ export function ti83(): Gadget {
       // the screen: a pale surround with a sunken window
       framed("calc-surround", [[-34.4, 126], [34.4, 126], [35.1, 177.6], [18, 178.6], [0, 178.9], [-18, 178.6], [-35.1, 177.6]], spot(SX, SY, 63.2, 39.6, 0.5), 0.9, front(0, 0), { tint: true, weight: 0.6 }),
       sheet("calc-screen", spot(SX, SY, 63.4, 39.8, 0.4), front(0, 0), { lift: 0.12, weight: 0, tint: true }),
+      ...printed("calc-jet", "TEXAS INSTRUMENTS", 2.4, front(-14, 173.8, 0.95), { wide: 33 }),
+      ...printed("calc-jet", "TI-83", 3, front(23, 173.8, 0.95)),
       strokes("calc-screen-ink", graph(58, 35).lines, 0.42, front(SX, SY, 0.14)),
       strokes("calc-screen-ink", graph(58, 35).marks, 0.42, front(SX, SY, 0.14), { only: "mesh" }),
       ...words(over, front(0, 0, 0.08)),
@@ -231,6 +234,8 @@ export function ti84Plus(): Gadget {
       framed("calc-panel", panel, window, RAISED, front(0, 0), { tint: true, plain: true, weight: 0.6 }),
       solid("calc-panel", surface(brow([[2.4, 0], [1, 0.5], [0.3, 1.6], [0, 3.4], [0, 6]]), 40), undefined, { tint: true, plain: true, weight: 0.4, line: surface(brow([[2.4, 0], [0, 6]]), 40) }),
       sheet("calc-screen", window, front(0, 0), { lift: 0.1, weight: 0, tint: true }),
+      ...printed("calc-jet", "TI-84 Plus", 3.4, front(0, 182.4, RAISED + 0.05)),
+      ...printed("calc-jet", "TEXAS INSTRUMENTS", 2.2, front(0, 177.6, RAISED + 0.05), { wide: 31 }),
       strokes("calc-screen-ink", graph(55, 34).lines, 0.42, front(SX, SY, 0.12)),
       strokes("calc-screen-ink", graph(55, 34).marks, 0.42, front(SX, SY, 0.12), { only: "mesh" }),
       ...words(over, front(0, 0, 0.06)),

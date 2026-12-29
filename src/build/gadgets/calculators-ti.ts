@@ -1,4 +1,5 @@
 import type { DeviceState } from "../../moving.ts";
+import { printed } from "./printed.ts";
 import type { Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
@@ -61,6 +62,13 @@ function display(model: Graphing, panel: Point[], topHoles: Point[][]): Piece[] 
     solid("calc-jet", lining([rim, inset(rim, 0.32), pane], [-0.24, -0.36, -0.92]), front, fine),
     sheet(lcd, pane, front, { lift: -0.92, tint: true, weight: 0.6 }),
   ];
+  const name = first ? "TI-81" : advanced ? "TI-89" : "TI-83 Plus";
+  const header: Material = first || advanced ? "calc-print-white" : "calc-jet";
+  pieces.push(
+    ...printed(header, "TEXAS INSTRUMENTS", 2.2, facing.front(-13.5, 171.8, -0.18), { wide: 31 }),
+    ...printed(header, name, 2.9, facing.front(21, 171.8, -0.18)),
+  );
+  if (silver) pieces.push(...printed(header, "Silver Edition", 1.8, facing.front(21, 168.4, -0.18)));
   if (first) {
     const shade: Point[] = [[-35.2, 113.6], [35.2, 113.6], [35.2, 118.2], [-35.2, 118.2]];
     pieces.push(sheet("calc-midnight", shade, front, { ...fine, lift: -0.6 }));
