@@ -377,6 +377,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["ipod-shuffle-1st-generation", "iPod shuffle (1st generation)", "classics", [25, 8.4, 84], {"audio": 1}],
   ["pc-engine-coregrafx", "PC Engine CoreGrafx", "classics", [140, 135, 40.4], {}],
   ["pc-engine-coregrafx-ii", "PC Engine CoreGrafx II", "classics", [140, 135, 40.4], {}],
+  ["wired-earphones", "Wired earphones / 有線イヤホン", "classics", null, {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

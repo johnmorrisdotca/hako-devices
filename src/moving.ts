@@ -10,6 +10,7 @@ import { PAD_OPENINGS, PAD_PLACES, PAD_PLUGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
+import { EARPHONE_PLUGS, EARPHONE_WIRES, SOCKET_HOSTS, socketPlaces } from "./socket-places.ts";
 import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS, WII_U_WIRES } from "./wii-u-moving.ts";
 import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts";
@@ -33,7 +34,7 @@ export interface WireFacts {
 }
 /** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
-  ...APPLE_WIRES,
+  ...APPLE_WIRES, ...EARPHONE_WIRES,
   ...DUALSHOCK_WIRES, ...ORIGINAL_WIRES, ...CABLE_WIRES,
   ...Object.fromEntries(Object.entries({ ...WII_U_WIRES, ...IBOOK_WIRES, ...STEAM_WIRES, ...MINI_WIRES, ...CLASSIC_WIRES }).filter(([key]) => deviceByKey(key))),
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
@@ -396,7 +397,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
-  ...CELL_PLUGS, ...PACK_PLUGS, ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS, ...CAMERA_PLUGS,
+  ...CELL_PLUGS, ...PACK_PLUGS, ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS, ...CAMERA_PLUGS, ...EARPHONE_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS, ...CABLE_PLUGS,
   ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS, ...IBOOK_PLUGS, ...QUICKTAKE_PLUGS,
@@ -464,7 +465,7 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
   // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, which stands in its bay from the start, and the others take nothing until their objects are drawn
   const own = key === "family-computer-famicom" ? "famicom-" : null;
   const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
-  return { ...docks, ...PLACES[key], ...BAY_PLACES[key] };
+  return { ...docks, ...PLACES[key], ...BAY_PLACES[key], ...socketPlaces(key, deviceByKey(key)?.size) };
 }
 /** A cartridge can hold a door open. A part behind a sliding cover can only move once the cover has cleared it. */
 export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
@@ -497,4 +498,4 @@ export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PL
 /** The parts of a device that open, by name: none for most. */
 export const openingsOf = (key: string): Readonly<Record<string, Opening>> => ({ ...OPENINGS[key], ...BAY_OPENINGS[key] });
 /** The keys of every catalogue device that has places. */
-export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES)])].filter((key) => deviceByKey(key));
+export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES), ...SOCKET_HOSTS])].filter((key) => deviceByKey(key));

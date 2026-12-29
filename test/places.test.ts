@@ -66,7 +66,7 @@ test("every place and every object that goes into one says a way in and a way up
     }
   }
   assert.deepEqual(Object.keys(placesOf(SNES)), ["controller-1", "controller-2", "cartridge"]);
-  assert.deepEqual(placesOf("pi4"), {});
+  assert.deepEqual(placesOf("pi5"), {});
 });
 
 test("an object's point lies on its place, turned the way the place says", () => {

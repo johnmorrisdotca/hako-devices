@@ -47,6 +47,7 @@ import { nesController, snesController, superFamicomController } from "./control
 import { dualshock, playstationController } from "./controllers-sony.ts";
 import { APPLE_GADGETS } from "./apple.ts";
 import { IBOOK } from "./ibook.ts";
+import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { PACKS } from "../../laptop-moving.ts";
@@ -141,6 +142,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "gopro-hero-housing": housing,
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
+  "wired-earphones": wiredEarphones,
   "zx-spectrum-16k-48k": zxSpectrum,
   "the-spectrum-2024": theSpectrum,
   "apple-usb-mouse": roundMouse,
