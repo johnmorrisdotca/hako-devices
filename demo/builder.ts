@@ -199,6 +199,8 @@ export function createBuilder() {
   byId("builder-way-note").textContent = wayNote();
 
   return {
+    /** Whether the address came with a parts list of its own: the page writes the starting one there by itself. */
+    linked: saved !== null && partsOf(saved.d, saved.ticked) !== partsOf(PRESETS[0].description, false),
     /** Puts the device on the page when the view opens and takes it off when it closes: taking it off gives its WebGL context back. */
     relabel() {
       for (const button of [...wayRow.querySelectorAll("button"), ...tabs.querySelectorAll("button"), ...presetRow.querySelectorAll("button")]) button.textContent = t(button.dataset.label as string);

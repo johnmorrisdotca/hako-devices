@@ -47,8 +47,9 @@ gallery = createGallery({
 });
 
 // ------------------------------------------------------------- the builder
-const linkedParts = new URLSearchParams(location.search).has("parts");
 const builder = createBuilder();
+// a saved parts list opens on the device's look, unless the address is also in the middle of choosing
+const linkedParts = builder.linked && !new URLSearchParams(location.search).has("pane");
 
 // ------------------------------------------------------------- the lineup
 const lineup = byId("lineup-view");
