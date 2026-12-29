@@ -5,7 +5,7 @@ export type NasBox = readonly [number, number, number, number];
 export interface NasRow {
   key: string;
   name: string;
-  year: number;
+  year: number | null;
   size: readonly [number, number, number];
   /** "closed": a plain face with a column of lights; "cover": a panel that slides off the trays; "trays": trays in the open; "band": a ribbed face with a band of lights; "strip": lights along the top, trays under them. */
   style: "closed" | "cover" | "trays" | "band" | "strip";
@@ -31,7 +31,7 @@ export interface NasRow {
   expansion?: readonly At[];
   dc?: At;
   mains?: At;
-  lock: At;
+  lock?: At;
   reset?: At;
   serial?: At;
 }

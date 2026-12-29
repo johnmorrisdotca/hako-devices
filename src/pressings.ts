@@ -9,6 +9,7 @@ import type { SoundKind } from "./moving.ts";
 import { NINTENDO_PRESSINGS } from "./nintendo-movement.ts";
 import { STEAM_PRESSINGS } from "./steam-moving.ts";
 import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
+import { COMPUTER_PRESSINGS } from "./computer-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
@@ -180,6 +181,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...PAD_PRESSINGS,
   ...WII_U_PRESSINGS,
   ...PLAYSTATION_PRESSINGS,
+  ...COMPUTER_PRESSINGS,
   ...DUALSHOCK_PRESSINGS,
   ...POWER_MAC_PRESSINGS,
   ...PRINTER_PRESSINGS,
@@ -251,10 +253,30 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "hp-45": { sound: "calculator-key", typed: ENTER_KEYS },
   "hp-65": { sound: "calculator-key", typed: ENTER_KEYS },
   "ti-30": { sound: "calculator-key", typed: CALCULATOR_KEYS },
+  "ti-81": { sound: "dome-key", typed: GRAPHING_KEYS },
   "ti-83": { sound: "dome-key", typed: GRAPHING_KEYS },
+  "ti-83-plus": { sound: "dome-key", typed: GRAPHING_KEYS },
+  "ti-83-plus-silver-edition": { sound: "dome-key", typed: GRAPHING_KEYS },
   "ti-84-plus": { sound: "dome-key", typed: GRAPHING_KEYS },
+  "ti-89": { sound: "dome-key", typed: { ...GRAPHING_KEYS, Equal: "equal" } },
   "atari-lynx": { sound: "pad-button" },
   "atari-jaguar": { sound: "click-key" },
+  "rpi-pico-2": { sound: "click-key" },
+  "banana-pi-bpi-m1": { sound: "click-key" },
+  "banana-pi-bpi-m2-zero": { sound: "click-key" },
+  "banana-pi-bpi-m2-ultra": { sound: "click-key" },
+  "banana-pi-bpi-m2-berry": { sound: "click-key" },
+  "banana-pi-bpi-m2-magic": { sound: "click-key" },
+  "banana-pi-bpi-m3": { sound: "click-key" },
+  "banana-pi-bpi-m4": { sound: "click-key" },
+  "banana-pi-bpi-m5": { sound: "click-key" },
+  "banana-pi-bpi-m6": { sound: "click-key" },
+  "banana-pi-bpi-p2-zero": { sound: "click-key" },
+  "orange-pi-prime": { sound: "click-key" },
+  "orange-pi-rv": { sound: "click-key" },
+  "orange-pi-5-ultra": { sound: "click-key" },
+  "beagleboard-org-beagleplay": { sound: "click-key" },
+  "beagleboard-org-beaglebone-black": { sound: "click-key" },
   "atari-2600-four-switch": { sound: "slide-switch" },
   "sony-tps-l2": { sound: "tape-key" },
   "sony-wm-2": { sound: "tape-key" },

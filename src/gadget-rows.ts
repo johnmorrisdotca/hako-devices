@@ -1,6 +1,7 @@
 // The catalogue's rows for the machines described as solids (build/gadgets/): key, name, family, size in millimetres (width, depth, height) and sockets. Pure data, and no three.js.
 import { CABLE_ROWS } from "./cables-moving.ts";
 
+import { COMPUTER_ROWS } from "./computer-rows.ts";
 export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
   ["macintosh-keyboard", "Macintosh Keyboard", "classics", [340, 146, 64], {}],
@@ -540,6 +541,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["amazon-fire-tv-1st-generation", "Fire TV (1st generation)", "classics", null, {}],
   ["amazon-fire-tv-2nd-generation", "Fire TV (2nd generation)", "classics", null, {}],
   ["google-chromecast-with-google-tv-4k-4th-generation", "Chromecast with Google TV (4K) (4th generation)", "classics", null, {}],
+  ...COMPUTER_ROWS,
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
@@ -551,6 +553,20 @@ export const GADGET_PLUGS: Readonly<Record<string, { at: readonly [number, numbe
 
 /** The places of a machine that such a part goes into, in the machine's own millimetres, written the same way: the part's place, way in and way up fall on these. */
 export const GADGET_PLACES: Readonly<Record<string, Readonly<Record<string, (typeof GADGET_PLUGS)[string]>>>> = {
+  "atari-400": {
+    "controller-1": { at: [-69, 25, 139], into: [0, 0, -1], up: [0, 1, 0] },
+    "controller-2": { at: [-23, 25, 139], into: [0, 0, -1], up: [0, 1, 0] },
+    "controller-3": { at: [23, 25, 139], into: [0, 0, -1], up: [0, 1, 0] },
+    "controller-4": { at: [69, 25, 139], into: [0, 0, -1], up: [0, 1, 0] },
+  },
+  "atari-800xl": {
+    "controller-1": { at: [187.5, 19, 44], into: [-1, 0, 0], up: [0, 1, 0] },
+    "controller-2": { at: [187.5, 19, 4], into: [-1, 0, 0], up: [0, 1, 0] },
+  },
+  "atari-520st": {
+    "controller-1": { at: [-235, 18, 68], into: [1, 0, 0], up: [0, 1, 0] },
+    "controller-2": { at: [-235, 18, 28], into: [1, 0, 0], up: [0, 1, 0] },
+  },
   "family-computer-famicom": {
     "controller-1": { at: [-62, 34, -19], into: [1, 0, 0], up: [0, 1, 0] },
     "controller-2": { at: [62, 34, -19], into: [-1, 0, 0], up: [0, 1, 0] },

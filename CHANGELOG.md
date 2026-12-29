@@ -21,6 +21,18 @@ All notable changes to this project are written here. The format follows
 - Added wired earphones that plug into a device’s headphone socket and come out again. / 有線イヤホンを追加しました。機器のイヤホン端子に差し込んだり、抜いたりできます。
 - Devices are lit as in a photographer's studio: they reflect lamps that stand near them, throw soft shadows on themselves and on the ground, are dark in their gaps, and have the fine grain of plastic and metal. / 機器の見え方を写真に近づけました。近くのランプが映り、やわらかい影が落ち、すき間は暗く、プラスチックや金属の細かい質感が見えます。
 - The iPod's wheel answers a finger sliding round it with a tick for each step, and its edge and the button in the middle each click with a sound of their own. / iPod のホイールを指でなぞると、カチカチと音がします。ホイールの端のボタンと中央のボタンは、それぞれ別の音で鳴ります。
+- Drew fourteen QNAP storage boxes with working buttons, sliding trays and recessed sockets. / QNAP の NAS を14機種描きました。ボタンを押せて、トレイを引き出せます。差し込み口にも奥行きがあります。
+
+- Drew both sides of ten Banana Pi boards with working buttons and card slots. / Banana Pi のボード10機種の表と裏を描きました。ボタンを押して、カードを差し込めます。
+- Drew the Orange Pi R1, Prime, RV and 5 Ultra with their ports and pins. The buttons on the Prime, RV and 5 Ultra press down. / Orange Pi R1、Prime、RV、5 Ultra の端子とピンを描きました。Prime、RV、5 Ultra のボタンは押せます。
+- Drew the BeaglePlay, BeagleBone and BeagleBone Black with their microSD slots. / BeaglePlay、BeagleBone、BeagleBone Black と、それぞれの microSD カードの差し込み口を描きました。
+- Drew both sides of the Banana Pi BPI-S64 core. / Banana Pi BPI-S64 core の表と裏を描きました。
+- Drew the TI-81, TI-83 Plus, TI-83 Plus Silver Edition and TI-89 with graph screens, working keys and removable battery covers. / TI-81、TI-83 Plus、TI-83 Plus Silver Edition、TI-89 を描きました。画面にグラフが映り、どのキーも押せて、電池ぶたを外せます。
+- Drew the Atari 400, 800XL and 520ST. Every key presses, and the 400’s cartridge lid and the 800XL’s slot flaps open. / Atari 400、800XL、520ST を描きました。どのキーも押せます。400 のカセットのふたと 800XL の差し込み口のふたが開きます。
+- Drew both sides of the Raspberry Pi Pico 2 and Compute Modules 3, 3+ and 4. The Pico 2's BOOTSEL button presses down. / Raspberry Pi Pico 2 と Compute Module 3・3+・4 の表と裏を描きました。Pico 2 の BOOTSEL ボタンは押せます。
+- Drew the Atari Lynx II, with its lit screen, every key and its cell cover that slides off. / Atari Lynx II を描きました。画面が光り、すべてのボタンが動き、電池ぶたが外れます。
+- Drew four more Atari 2600 consoles: the all-black model, the light and heavy six-switch models and the low Jr. with its rainbow line. Every switch works and takes the console's cartridge. / Atari 2600 をさらに4機種描きました。全体が黒い型、スイッチが6個の軽い型と重い型、虹色の線がある低い Jr. です。どのスイッチも動き、カセットを差し込めます。
+- Drew six PlayStation machines: the PlayStation TV, the slimmer PS Vita (PCH-2000), the PS one with its lid that opens, the slim PlayStation 2 and the slim and super slim PlayStation 3, with their keys and sockets. / PlayStation の6機種を描きました。PlayStation TV、薄型の PS Vita（PCH-2000）、ふたが開く PS one、薄型の PlayStation 2、PlayStation 3 の薄型とさらに薄い型です。ボタンと端子も描いています。
 - Drew six displays: the aluminium Cinema Displays in 20, 23 and 30 inches, the LED Cinema Displays in 24 and 27 inches and the Thunderbolt Display, each on its stand. / ディスプレイを6機種描きました。アルミの Cinema Display（20、23、30インチ）、LED Cinema Display（24、27インチ）、Thunderbolt Display です。それぞれスタンドに立っています。
 - On the third generation iPod MENU now sits inside its key. / 第3世代 iPod の MENU の文字をボタンの中に収めました。
 
