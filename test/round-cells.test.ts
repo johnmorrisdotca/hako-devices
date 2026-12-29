@@ -45,7 +45,7 @@ test("the eight batteries are listed beside the plain sizes and found in both la
     const { hay } = machineSearchText(name, key);
     assert.ok(hay.includes(ja.toLowerCase()) && hay.includes("alkaline"), key);
     const built = buildDevice(key);
-    cell.size?.forEach((mm, i) => assert.ok(Math.abs(built.size[i] - mm) < 0.15, `${key} ${built.size}`));
+    cell.size?.forEach((mm, i) => { assert.ok(Math.abs(built.size[i] - mm) < 0.15, `${key} ${built.size}`); });
     withinLimits(key, built);
   }
 });
