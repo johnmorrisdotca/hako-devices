@@ -54,7 +54,7 @@ export function orangePrime(): Gadget {
   ], undefined, 0.3);
   pieces.push(
     ...port(top, -1.2, 48, -90, "micro"), ...jack(top, -2, 13, -90, true),
-    ...jack(top, 30.2, 62, 0), ...port(top, 45.7, 62.5, 0, "hdmi"), ...port(top, 65, 60.3, 0, "card"),
+    ...jack(top, 30.2, 62, 180), ...port(top, 45.7, 62.5, 180, "hdmi"), ...port(top, 65, 60.3, 180, "card"),
     ...port(top, 100, 43.3, 90, "usb"), ...port(top, 100, 28.5, 90, "net"), ...port(top, 100, 7.7, 90, "stack"),
     ...pins(top, 10.6, 1.55, 20, 2), ...pins(top, 1.7, 25, 1, 3),
     ...key(top, "reset", -1.5, 35, -90), ...key(top, "power", -1.5, 20.7, -90), ...key(top, "upgrade", 55, 41.3),

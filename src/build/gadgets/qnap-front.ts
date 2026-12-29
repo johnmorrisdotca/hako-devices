@@ -195,8 +195,8 @@ export function front(row: QnapRow, s: Face, foot: number, radius: number, body:
   }
   if (wide) {
     const top = s.y(222);
-    const glass = plate(lo, top, split - 0.22, h, [0.6, 1, radius, 0.6], 5);
-    const base = plate(lo, foot, split - 0.22, top - 0.35, [0.6, 0.6, 0.6, radius], 5);
+    const glass = plate(lo, top, split - 0.22, h, [1, 1, radius, 1], 5);
+    const base = plate(lo, foot, split - 0.22, top - 0.35, [1, 1, 1, radius], 5);
     pieces.push(...panel("black-glass", glass, [], 4, 0.8, s.frame), ...panel(body, base, bays.holes, 4, 0.8, s.frame, bays.holes));
   } else {
     pieces.push(...panel(face, cover, bays.holes, 4, 1, shift(s.frame, 0, 0, rounded ? -5 : 0), bays.holes));

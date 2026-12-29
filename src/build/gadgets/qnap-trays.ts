@@ -83,9 +83,10 @@ export function tray(row: QnapRow, s: Face, box: readonly [number, number, numbe
 export function bay(row: QnapRow, s: Face, pieces: Piece[], holes: Point[][]) {
   const trays = row.trays ?? [];
   const left = s.x(Math.min(...trays.map(([x]) => x))) - (row.kind === "hybrid" || row.kind === "white" ? 0.45 : 1.1);
-  const right = s.x(Math.max(...trays.map(([, x]) => x))) + 1.1;
+  const right = s.x(Math.max(...trays.map(([, x]) => x))) + (row.kind === "wide" ? 0.6 : 1.1);
   const top = s.y(trays[0][2]) + (row.kind === "hybrid" ? 0.7 : 1.5);
-  const bottom = s.y(Math.max(...trays.map(([, , , y]) => y))) - 1.5;
+  // the bay of a wide box stays inside the edges of its front
+  const bottom = Math.max(s.y(Math.max(...trays.map(([, , , y]) => y))) - 1.5, row.kind === "wide" ? 7 : 0);
   const shape = plate(left, bottom, right, top, 1, 2);
   const at = shift(s.frame, 0, 0, row.kind === "rounded" ? -5 : 0);
   holes.push(shape);

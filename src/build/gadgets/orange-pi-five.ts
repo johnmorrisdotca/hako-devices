@@ -9,7 +9,7 @@ export function orangeRv(): Gadget {
   ], undefined, 0.3);
   pieces.push(
     ...port(top, -2.5, 45.5, -90, "net"), ...port(top, -2, 26, -90, "blue"), ...port(top, -2, 8, -90, "stack"),
-    ...jack(top, 31.8, 58, 0), ...port(top, 53.5, 58, 0, "hdmi"), ...port(top, 74.5, 56.5, 0, "c"),
+    ...jack(top, 31.8, 58, 180), ...port(top, 53.5, 58, 180, "hdmi"), ...port(top, 74.5, 56.5, 180, "c"),
     ...ribbon(top, 40.2, 44.3, 90, 22.5, 30), ...ribbon(top, 85.5, 32, -90, 22.5, 30),
     ...pins(top, 28.2, 1.35, 20, 2, 0, true), ...pins(top, 62.8, 54.1, 3, 1),
     ...key(top, "power", 90.2, 48.2, 90), ...key(top, "reset", 47.2, 39.6), ...key(top, "boot", 19.5, 8.6),
@@ -40,8 +40,8 @@ export function orangeUltra(): Gadget {
   ], undefined, 0.3);
   pieces.push(
     ...port(top, 91, 10, 90, "net"), ...port(top, 91, 28, 90, "blue"), ...port(top, 91, 46, 90, "stack"),
-    ...port(top, 17.4, -2.2, 180, "hdmi"), ...jack(top, 31.4, -2.2, 180), ...port(top, 45.8, -2.2, 180, "hdmi"),
-    ...port(top, 59, -2.2, 180, "c"), ...ribbon(top, 2.6, 30.8, 90, 22, 30),
+    ...port(top, 17.4, -2.2, 0, "hdmi"), ...jack(top, 31.4, -2.2, 0), ...port(top, 45.8, -2.2, 0, "hdmi"),
+    ...port(top, 59, -2.2, 0, "c"), ...ribbon(top, 2.6, 30.8, 90, 22, 30),
     ...pins(top, 59.36, 55.64, 20, 2, 180, true), ...pins(top, 1.6, 52.8, 1, 2),
     ...key(top, "power", -1.5, 10.3, -90), ...key(top, "boot", 6, 42.1),
     solid("plastic-black", layer(circle(2.7, 12), 0, 3.2, [circle(1.25, 8)], [0, 0.25]), at(top, 2.3, 3.2), {
