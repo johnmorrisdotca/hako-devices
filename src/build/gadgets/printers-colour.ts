@@ -11,10 +11,10 @@ const fine = { only: "mesh" } as const;
 const plain = { plain: true, weight: 0.65 };
 const signs = [-1, 1];
 
-const flat: Printer = (p, part) => {
+// the 2400 and 2500 share one case; the 2400 is shallower
+const flat = (word: string, front: number): Printer => (p, part) => {
   const [shell, trim] = ["plastic-light-grey", "plastic-mid-grey"] as const;
   const half = 182.9;
-  const front = 108;
   const back = -74;
   feet(p, 150, 58, 4);
   p.push(
@@ -25,16 +25,16 @@ const flat: Printer = (p, part) => {
     bar(shell, 365.8, 134, front - back - 70, 1.8, place(0, 85, back + (front - back - 70) / 2), {}, 1),
     bar(trim, 362, 1, 1, 0.3, place(0, 118, front + 0.3), plain, 1),
     light(facing.front(-12, 130, front), 3),
-    letter("case-ink", "Color StyleWriter 2500", 6.5, 0.8, facing.front(0, 92, front + 0.2)),
+    letter("case-ink", word, 6.5, 0.8, facing.front(0, 92, front + 0.2)),
   );
   for (const s of signs) p.push(bar(shell, half - 147, 134, 70, 1.8, place(s * (half + 147) / 2, 85, front - 40), {}, 1));
   for (let x = -120; x <= 120; x += 40) p.push(bar(trim, 1.2, 2, 30, 0.4, place(x, 23, front - 18), fine, 1));
   rear(p, -79, 28, back - 9, "round", shell);
-  const feedAt = place(0, 170, -92, -22);
-  const rail = [plate(-58, -30, -40, 30, 4, 2), plate(40, -30, 58, 30, 4, 2)];
+  const feedAt = place(0, 205, -90, -14);
+  const rail = [plate(-58, -50, -40, 58, 4, 2), plate(40, -50, 58, 58, 4, 2)];
   p.push(
     bar(shell, 262, 28, 24, 1.8, place(0, 150, -66, -12), {}, 1),
-    panel(shell, 180, 86, 4, feedAt, rail, 0.8),
+    panel(shell, 180, 150, 4, feedAt, rail, 0.8),
   );
   for (let x = -100; x <= 100; x += 40) p.push(bar(trim, 1.2, 22, 1, 0.3, place(x, 152, -53.5, -12), fine, 1));
   part("cover", [bar(shell, 364, 7, front - back - 14, 1.8, place(0, 154.5, (front + back) / 2 + 7), {}, 1)]);
@@ -44,8 +44,31 @@ const flat: Printer = (p, part) => {
   ]);
 };
 
+// The 2200: a flat black portable whose lid stands up as the paper's rest.
+const flatbed: Printer = (p, part) => {
+  const mat = "plastic-char";
+  const half = 149.85;
+  const front = 78.75;
+  p.push(
+    bar(mat, 299.7, 30, 157.5, 6, place(0, 19, 0), {}, 2),
+    bar("matte-black", 236, 9, 3, 1, place(0, 17, front), plain, 1),
+    bar(mat, 222, 8, 96, 2, place(0, 36, 22), {}, 1),
+    bar(dark, 214, 2, 26, 0.6, place(0, 34.6, -40), fine, 1),
+    letter("calc-print-white", "Color StyleWriter 2200", 5, 0.7, facing.top(0, 40.2, 46)),
+  );
+  for (const s of signs) p.push(bar(mat, 34, 16, 157.5, 5, place(s * (half - 17), 41, 0), {}, 2));
+  for (const x of [-34, 0, 34]) p.push(pushed("plastic-grey", circle(4, 14), 2, 0.6, facing.top(x, 40, 4), { ...plain, press: { names: [x ? (x < 0 ? "power" : "feed") : "resume"], travel: 0.6 } }, 1));
+  feet(p, 128, 60, 4);
+  rear(p, -60, 20, -front - 0.5, "power", mat);
+  part("cover", [
+    bar(mat, 232, 5.8, 118, 2, place(0, 52, -17), {}, 1),
+    bar("matte-black", 222, 1, 1, 0.3, place(0, 54.9, 12), fine, 1),
+    sheet("matte-black", roundRect(90, 3, 1, 1), facing.top(0, 55, 30), plain),
+  ]);
+};
+
 const tower: Printer = (p, part) => {
-  const [shell, trim] = ["case-putty", "plastic-light-grey"] as const;
+  const [shell, trim] = ["plastic-light-grey", "plastic-mid-grey"] as const;
   const half = 218.45;
   const back = -192.9;
   const face = 60;
@@ -93,6 +116,8 @@ const tower: Printer = (p, part) => {
 };
 
 export const COLOUR_PRINTERS: Record<string, Making> = {
-  "color-stylewriter-2500": (_lay, state) => printer("color-stylewriter-2500", flat, state),
+  "color-stylewriter-2200": (_lay, state) => printer("color-stylewriter-2200", flatbed, state),
+  "color-stylewriter-2400": (_lay, state) => printer("color-stylewriter-2400", flat("Color StyleWriter 2400", 96), state),
+  "color-stylewriter-2500": (_lay, state) => printer("color-stylewriter-2500", flat("Color StyleWriter 2500", 108), state),
   "color-stylewriter-4500": (_lay, state) => printer("color-stylewriter-4500", tower, state),
 };
