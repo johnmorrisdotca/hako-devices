@@ -84,7 +84,7 @@ import { INSTA360_ONES } from "./insta360-one.ts";
 import { MEDIA_CARDS } from "./media-cards.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
-import { kindle } from "./readers.ts";
+import { kindle, kindleBattery } from "./readers.ts";
 import { RECORDS } from "./records.ts";
 import { theSpectrum, zxSpectrum } from "./spectrum.ts";
 import { chromecast } from "./streaming.ts";
@@ -120,6 +120,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "the-spectrum-2024": theSpectrum,
   "apple-usb-mouse": roundMouse,
   "amazon-kindle": kindle,
+  "amazon-kindle-battery": kindleBattery,
   "nintendo-entertainment-system-nes-001": nes,
   "family-computer-famicom": famicom,
   "super-famicom": superFamicom,

@@ -36,8 +36,14 @@ export const pressedWords = (state: DeviceState | undefined, name: string, down:
 export function openWords(key: string, state: DeviceState | undefined, name: string, value: number): string {
   const openings = openingsOf(key);
   const names = Object.keys(openings);
+  const shut = new Set([name]);
+  if (value < 1) {
+    for (const cover of shut) {
+      for (const each of names) if (openings[each].after === cover) shut.add(each);
+    }
+  }
   return names.length < 2 ? String(value) : names.map((each) => {
-    const amount = each === name ? value : openings[each].after === name && value < 1 ? 0 : openOf(state, each);
+    const amount = each === name ? value : shut.has(each) ? 0 : openOf(state, each);
     return `${each}: ${amount}`;
   }).join(", ");
 }

@@ -22,6 +22,66 @@ test("how far a part is open: one number for all, or a number by name, kept betw
   assert.equal(openOf({ open: Number.NaN }, "lid"), 0);
 });
 
+test("a battery opens its cover, goes out and fits back in the same place with a sound", () => {
+  for (const [key, name, part] of [
+    ["psp-psp-1000", "pack", "psp-1000-battery"],
+    ["amazon-kindle", "pack", "amazon-kindle-battery"],
+    ["hp-12c", "cell-1", "lr44-battery"],
+    ["hp-15c", "cell-3", "lr44-battery"],
+    ["ti-83", "backup", "cr1616-battery"],
+    ["ti-84-plus", "backup", "sr44sw-battery"],
+  ] as const) {
+    const slot = placesOf(key)[name];
+    assert.deepEqual(slot.takes, [part], key);
+    const state = { live: true, open: { [name]: 1 } };
+    const opened = settled(key, state);
+    assert.equal(openOf(opened, slot.under ?? "battery"), 1, key);
+    const node = `open-${name}`;
+    const motion = buildDevice(key, state).model.nodes.get(node)?.extras?.open as { at: number; sound: string } | undefined;
+    assert.ok(motion, key);
+    assert.equal(motion.at, 1, key);
+    assert.equal(motion.sound, "plug", key);
+    const empty = { with: { [name]: "none" } };
+    const back = { with: { [name]: part } };
+    assert.ok(!buildDevice(key, { ...state, ...empty }).model.nodes.has(node), key);
+    assert.deepEqual(buildDevice(key, { ...state, ...back }).model.nodes.get(node)?.extras?.open, motion, key);
+    assert.deepEqual(movesBetween(key, undefined, empty), [{ name, kind: "out", sound: "plug" }], key);
+    assert.deepEqual(movesBetween(key, empty, back), [{ name, kind: "in", sound: "plug" }], key);
+  }
+});
+
+test("the four AAA cells alternate, and the backup cell waits for both covers", () => {
+  for (const key of ["ti-83", "ti-84-plus"]) {
+    const cells = Object.entries(placesOf(key)).filter(([name]) => name.startsWith("cell-"));
+    assert.deepEqual(cells.map(([, cell]) => cell.up[1]), [1, -1, 1, -1], key);
+    const first = settled(key, { open: 1 / 3 });
+    const next = settled(key, { open: 2 / 3 });
+    assert.equal(openOf(first, "battery"), 1, key);
+    assert.equal(openOf(first, "backup-cover"), 0, key);
+    assert.equal(openOf(next, "backup-cover"), 1, key);
+    assert.equal(openOf(next, "backup"), 0, key);
+    for (const [name, cell] of cells) {
+      assert.deepEqual(cell.takes, ["aaa-battery"], key);
+      assert.equal(openOf(first, name), 0, key);
+      assert.equal(openOf(next, name), 1, key);
+    }
+    const shut = openWords(key, { open: 1 }, "battery", 0);
+    assert.ok(shut.includes("backup-cover: 0") && shut.includes("backup: 0"), key);
+  }
+});
+
+test("the QuickTake's upper cell waits for the lower one to come out", () => {
+  const key = "apple-quicktake-100";
+  const open = settled(key, { open: { "cell-3": 1 } });
+  assert.equal(openOf(open, "battery-door"), 1);
+  assert.equal(openOf(open, "cell-2"), 1);
+  assert.equal(openOf(open, "cell-1"), 0);
+  const empty = settled(key, { open: { "cell-3": 1 }, with: { "cell-2": "none" } });
+  assert.equal(openOf(empty, "battery-door"), 1);
+  assert.equal(openOf(empty, "cell-2"), 0);
+  assert.deepEqual(movesBetween(key, undefined, { with: { "cell-3": "none" } }), [{ name: "cell-3", kind: "out", sound: "plug" }]);
+});
+
 test("the launch PS5 plates lift at the rear before sliding down, even with the stand and disc fitted", () => {
   const key = "playstation-5";
   for (const [name, sign] of [["left", -1], ["right", 1]] as const) {

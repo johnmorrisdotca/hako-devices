@@ -1,9 +1,14 @@
 // The two slim calculators of 1981 and 1982 whose keys lie across: one case, with another plate and other keys on each. They lie on their backs, 128 by 79 by 15 mm (Wikipedia's pages on them).
 // Places are x across and y away from the reader, from the middle, on photographs taken straight on that are in the public domain (CC0) or CC BY. How the thickness is shared is measured from slanted ones.
+import { type DeviceState, placesOf, plugOf } from "../../moving.ts";
+import { type Doored, doorOf, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
-import { bar, facing, type Gadget, type Point, place, pushed, sheet } from "../solid.ts";
+import { type Lay, seated } from "../placing.ts";
+import { bar, facing, place, type Point, pushed, sheet, stud } from "../solid.ts";
+import { buttonCell } from "./batteries.ts";
 import { digits } from "./calculator-letters.ts";
 import { type CalculatorKey, type CapKind, framed, keypad, type Says, spot, strokes, words } from "./calculator-parts.ts";
+import { fitted } from "./organiser-parts.ts";
 
 /** A key: its name when it is pressed, what is on its top, on the slope of its front in blue, and on the plate over it in gold. */
 type KeyRow = readonly (readonly [string, string, string?, string?])[];
@@ -30,7 +35,7 @@ const FEET = [[-56, 27], [56, 27], [-56, -27], [56, -27]] as const;
 // the signs of three small batteries, beside their door
 const CELLS = [0, 5.8, 11.6].map((x): Point[] => [[x - 46.6, 9.2], [x - 43.6, 9.2], [x - 42.6, 10.6], [x - 42.6, 18.4], [x - 43.6, 19.8], [x - 46.6, 19.8], [x - 46.6, 9.2]]);
 
-function voyager({ metal, ledge, line, ink, shown, rows, over, tables }: Voyager): Gadget {
+function voyager(key: string, state: DeviceState | undefined, { metal, ledge, line, ink, shown, rows, over, tables }: Voyager): Doored {
   const col = (i: number) => -51.8 + 11.45 * i;
   const ROW = [7.65, -5.05, -17.75, -30.3];
   // the top of the case under the metal plate, and the sunken face of the keys
@@ -64,9 +69,15 @@ function voyager({ metal, ledge, line, ink, shown, rows, over, tables }: Voyager
   const under = (x: number, y: number, out = 0) => facing.bottom(x, -out, -y).multiply(place(0, 0, 0, 0, 0, 180));
   const middle: Point[] = [[-49, -35.6], [49, -35.6], [49, -21], [62.6, -21], [62.6, 21.8], [44.8, 21.8], [44.8, 31.4], [-27, 31.4], [-27, 21.8], [-62.6, 21.8], [-62.6, -21], [-49, -21]];
   const [low, lowest] = [0.35, 0.6];
-  return {
+  // Cut the channel out of the back only in the span of the battery door.
+  const channel: Point[] = [profile[0], [22.2, 0], [22.2, 11.5], [35.2, 11.5], ...profile.slice(5)];
+  const model: Doored = {
     pieces: [
-      pushed("calc-shell", profile, 121, 0, facing.right(-60.5, low, 0), { weight: 1.6, crease: 24 }),
+      pushed("calc-shell", profile, 121, 0, facing.right(-60.5, low, 0), { weight: 1.6, crease: 24, only: "drawing" }),
+      ...[[-60.5, 88], [48.1, 12.4]].map(([x, width]) => pushed("calc-shell", profile, width, 0, facing.right(x, low, 0), { weight: 1.6, crease: 24, only: "mesh" })),
+      pushed("calc-shell", channel, 20.6, 0, facing.right(27.5, low, 0), { only: "mesh" }),
+      ...[0, 1, 2].map(i => stud("steel", 3.2 - 0.5 * i, 0.8, 0, facing.left(48.1 - i * 0.8, 6, -29.4), { only: "mesh" }, 12)),
+      stud("steel", 2.8, 1.2, 0, facing.right(27.5, 6, -29.4), { only: "mesh" }, 12),
       ...[-64, 60.3].map((x) => pushed("calc-shell", end, 3.7, 0.5, facing.right(x, low, 0), { weight: 1.2, crease: 24 })),
       // the metal plate round the window, bent down behind it
       framed(metal, spot(0, 26.2, 120.4, 17.6), spot(-10.8, 27.7, 67.4, 13.6, 0.8), 0.7, facing.top(0, HIGH + low, 0), { tint: true }),
@@ -82,18 +93,30 @@ function voyager({ metal, ledge, line, ink, shown, rows, over, tables }: Voyager
       // the back: a raised middle with its printing, four feet, and the ribbed door of the batteries
       pushed("calc-shell", middle, low + 0.1, 0, under(0, 0, 0).multiply(place(0, 0, -low - 0.1)), { weight: 0.6 }),
       ...FEET.map(([x, y]) => pushed("rubber", spot(x, y, 13.6, 8.8, 0.6), lowest, 0.2, under(0, 0, 0).multiply(place(0, 0, -lowest)), { weight: 0.4, only: "mesh" })),
-      framed("hole", spot(-37.8, 29.4, 20.6, 14.4, 0.4), spot(-37.8, 29.4, 20, 13.8, 0.2), 0.05, under(0, 0, 0).multiply(place(0, 0, -low)), { only: "mesh" }),
-      ...[0, 1, 2, 3, 4, 5].map((k) => bar("calc-shell", 19, 0.5, 0.35, 0.1, under(0, 0).multiply(place(-37.8, 24 + k * 1.05, -low)), { weight: 0, only: "mesh" })),
       strokes(ink, [...CELLS, ...tables], 0.28, under(0, 0, 0), { only: "mesh" }),
     ],
   };
+  const pieces = [
+    pushed("calc-shell", spot(-37.8, 29.4, 20.4, 14.2, 0.4), 0.2, 0.05, under(0, 0, -0.2), { weight: 0.5 }, 1),
+    framed("hole", spot(-37.8, 29.4, 20.6, 14.4, 0.4), spot(-37.8, 29.4, 20, 13.8, 0.2), 0.05, under(0, 0, 0).multiply(place(0, 0, -low)), { only: "mesh" }),
+    ...[0, 1, 2, 3, 4, 5].map((k) => bar("calc-shell", 19, 0.5, 0.35, 0.1, under(0, 0).multiply(place(-37.8, 24 + k * 1.05, -low)), { weight: 0, only: "mesh" })),
+    ...[-1, 1].map(s => bar("calc-shell", 1.3, 0.65, 9, 0.1, place(37.8 + s * 9, 0.52, -29.4), { only: "mesh" }, 1)),
+  ];
+  if (opens(state, "battery")) model.doors = [{ ...doorOf(key, "battery", state, { pieces }), behind: true }];
+  else model.pieces = [...model.pieces, ...pieces];
+  const plug = plugOf("lr44-battery");
+  if (plug) for (const [name, slot] of Object.entries(placesOf(key))) {
+    fitted(model, seated(slot, plug), buttonCell("lr44", 16), name, state, key);
+  }
+  for (const part of model.doors ?? []) part.behind = true;
+  return model;
 }
 
 const PAD = { f: ["gold", "f"], g: ["blue", "g"] } as const;
 
 /** The financial one, of 1981, with its gold plate. */
-export const hp12c = (): Gadget =>
-  voyager({
+export const hp12c = (_lay?: Lay, state?: DeviceState): Doored =>
+  voyager("hp-12c", state, {
     metal: "calc-brass",
     ledge: "calc-brass-deep",
     line: "calc-bronze-line",
@@ -110,8 +133,8 @@ export const hp12c = (): Gadget =>
   });
 
 /** The scientific one, of 1982, with its silver plate. */
-export const hp15c = (): Gadget =>
-  voyager({
+export const hp15c = (_lay?: Lay, state?: DeviceState): Doored =>
+  voyager("hp-15c", state, {
     metal: "calc-steel",
     ledge: "calc-steel-deep",
     line: "calc-white-line",

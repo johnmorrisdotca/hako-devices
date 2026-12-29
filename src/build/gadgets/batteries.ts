@@ -91,10 +91,11 @@ export function blockCell(): Gadget {
   ] };
 }
 
-const BUTTON = { cr2032: { across: 20, high: 3.2 }, cr2025: { across: 20, high: 2.5 }, cr1616: { across: 16, high: 1.6 }, lr44: { across: 11.6, high: 5.4 } } as const;
+const BUTTON = { cr2032: { across: 20, high: 3.2 }, cr2025: { across: 20, high: 2.5 }, cr1616: { across: 16, high: 1.6 }, lr44: { across: 11.6, high: 5.4 }, sr44sw: { across: 11.6, high: 5.4 } } as const;
 
 /** A button cell lying on its negative cap, its type and a plus on the positive face. */
-export function buttonCell(kind: keyof typeof BUTTON): Gadget {
+export function buttonCell(kind: keyof typeof BUTTON, sides = 40): Gadget {
+  const drawn = Math.min(sides, 28);
   const { across, high } = BUTTON[kind];
   const R = across / 2;
   const step = Math.min(0.7, high * 0.22);
@@ -102,9 +103,9 @@ export function buttonCell(kind: keyof typeof BUTTON): Gadget {
   const top = facing.top(0, high, 0);
   const plus = (points: Point[]) => seam(points, size * 0.2, top.clone().multiply(place(0, R * 0.42, 0.04)), { mat: "card-ash", weight: 0.3 });
   return { pieces: [
-    turned("steel", [[R * 0.85, 0], [R * 0.87, step + 0.05]], place(), { weight: 0.6, plain: true }, 40, 28),
-    turned("steel", [[R * 0.96, step], [R, step + 0.15], [R, high - high * 0.14], [R - high * 0.14, high]], place(), { weight: 1.2, crease: 80 }, 40, 28),
-    turned("rubber", [[R * 0.87, step * 0.5], [R * 0.95, step], [R * 0.95, step + 0.1]], place(), { weight: 0, only: "mesh" }, 40, 28),
+    turned("steel", [[R * 0.85, 0], [R * 0.87, step + 0.05]], place(), { weight: 0.6, plain: true }, sides, drawn),
+    turned("steel", [[R * 0.96, step], [R, step + 0.15], [R, high - high * 0.14], [R - high * 0.14, high]], place(), { weight: 1.2, crease: 80 }, sides, drawn),
+    turned("rubber", [[R * 0.87, step * 0.5], [R * 0.95, step], [R * 0.95, step + 0.1]], place(), { weight: 0, only: "mesh" }, sides, drawn),
     letter("card-ash", kind.toUpperCase(), size, size * 0.14, top.clone().multiply(place(0, -R * 0.12, 0.04))),
     plus([[-size * 0.7, 0], [size * 0.7, 0]]),
     plus([[0, -size * 0.7], [0, size * 0.7]]),
@@ -123,4 +124,5 @@ export const BATTERIES: Readonly<Record<string, () => Gadget>> = {
   "cr2025-battery": () => buttonCell("cr2025"),
   "cr1616-battery": () => buttonCell("cr1616"),
   "lr44-battery": () => buttonCell("lr44"),
+  "sr44sw-battery": () => buttonCell("sr44sw"),
 };
