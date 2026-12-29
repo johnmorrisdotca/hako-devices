@@ -1,9 +1,6 @@
 // The white AA holder. The two cells go in from the player's end.
 // The contact strip at the other end bridges the cells. Size and travel estimated.
-import type { DeviceState } from "../../moving.ts";
-import type { Lay } from "../placing.ts";
 import type { Gadget, Piece, Point } from "../solid.ts";
-import { loadCells } from "./bays.ts";
 import { bar, circle, facing, place, pushed, rod, roundRect, sheet, solid, wire } from "../solid.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { body } from "./pocket-parts.ts";
@@ -15,11 +12,11 @@ const mouth = sides.map(side => circle(7.3, 18, side * 7.75, 9));
 const shell: Point[] = [[-17, 9], [-16, 4], [-14, 1.5], [-11, 0.4], [-7, 0], [7, 0], [11, 0.4], [14, 1.5], [16, 4], [17, 9], [16.2, 10.5], [15.9, 18.8], [-15.9, 18.8], [-16.2, 10.5]];
 const latch = roundRect(14, 5.6, 2.6, 4);
 
-export function aaHolder(_lay?: Lay, state?: DeviceState): Gadget {
-  return holder(false, state);
+export function aaHolder(): Gadget {
+  return holder(false);
 }
 
-export function holder(mounted: boolean, state?: DeviceState): Gadget {
+export function holder(mounted: boolean): Gadget {
   const pieces: Piece[] = [
     body(white, shell, -24, 24, { holes: mouth, front: 0.5, back: 0.5 }, place(), detail),
     // When fitted the spring lip hides the two cell openings. Draw the
@@ -46,10 +43,7 @@ export function holder(mounted: boolean, state?: DeviceState): Gadget {
       bar("stick-steel", 1.2, 6.2, 6, 0, facing.front(side * 6.2, 6.3, 16), detail),
     ]),
   ];
-  const cells: Gadget = { pieces: [] };
-  if (mounted) loadCells(cells, "xbox-360-controller", state, [0, 0, -11]);
-  else loadCells(cells, "xbox-360-aa-holder", state);
-  return { pieces: [...pieces, ...cells.pieces.map((p) => mounted ? { ...p, ...detail } : p)] };
+  return { pieces };
 }
 
 export function batteryBay(covered: boolean): Piece[] {

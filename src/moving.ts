@@ -8,7 +8,7 @@ import { SURFACE_OPENINGS } from "./surface-moving.ts"; import { PRINTER_OPENING
 import { PAD_OPENINGS, PAD_PLACES, PAD_PLUGS } from "./nintendo-pads-moving.ts"; import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
-import { type CellMake, ROUND_PACKS, ROUND_PLUGS, roundPlaces, roundSize } from "./round-cells.ts";
+import { type CellMake, ROUND_PLUGS, roundPlaces, roundSize } from "./round-cells.ts";
 import { EARPHONE_PLUGS, SOCKET_HOSTS, socketPlaces } from "./socket-places.ts";
 import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS } from "./wii-u-moving.ts";
@@ -144,7 +144,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "stylus" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "battery-door" },
-    pack: { at: [-14.5,4,-16.3], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-pack"], under: "battery", own: true, behind: true, sound: "plug" },
+    pack: { at: [-14.5,4,-14.4], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-pack"], under: "battery", own: true, behind: true, sound: "plug" },
     ports: { at: [46.5,5,-8.5], into: [-1,0,0], up: [0,1,0], takes: ["messagepad-port-cover"], own: true, sound: "plug" },
   },
   "palm-iii": {
@@ -429,7 +429,7 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
   // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, which stands in its bay from the start, and the others take nothing until their objects are drawn
   const own = key === "family-computer-famicom" ? "famicom-" : null;
   const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
-  return roundPlaces({ ...docks, ...PLACES[key], ...ROUND_PACKS[key], ...BAY_PLACES[key], ...socketPlaces(key, deviceByKey(key)?.size) });
+  return roundPlaces({ ...docks, ...PLACES[key], ...BAY_PLACES[key], ...socketPlaces(key, deviceByKey(key)?.size) });
 }
 /** A cartridge can hold a door open. A part behind a sliding cover can only move once the cover has cleared it. */
 export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
@@ -477,4 +477,4 @@ export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PL
 /** The parts of a device that open, by name: none for most. */
 export const openingsOf = (key: string): Readonly<Record<string, Opening>> => ({ ...OPENINGS[key], ...BAY_OPENINGS[key] });
 /** The keys of every catalogue device that has places. */
-export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES), ...Object.keys(ROUND_PACKS), ...Object.keys(BAY_PLACES), ...SOCKET_HOSTS])].filter((key) => deviceByKey(key));
+export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES), ...Object.keys(BAY_PLACES), ...SOCKET_HOSTS])].filter((key) => deviceByKey(key));
