@@ -1,5 +1,14 @@
 // Every machine's tags, from data/wishlist.json by scripts/make-wishlist.ts. Do not edit: run `pnpm wishlist`.
 export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, readonly string[]>>>>> = {
+  "usb-a-to-lightning-cable": {"maker":["Generic"],"type":["Peripheral"]},
+  "usb-c-to-usb-c-cable": {"maker":["Generic"],"type":["Peripheral"]},
+  "usb-a-to-micro-usb-cable": {"maker":["Generic"],"type":["Peripheral"]},
+  "usb-a-to-mini-usb-cable": {"maker":["Generic"],"type":["Peripheral"]},
+  "usb-a-to-dock-30-cable": {"maker":["Generic"],"type":["Peripheral"]},
+  "usb-a-to-usb-b-cable": {"maker":["Generic"],"type":["Peripheral"]},
+  "hdmi-cable": {"maker":["Generic"],"type":["Peripheral"]},
+  "ethernet-cable": {"maker":["Generic"],"type":["Peripheral"]},
+  "firewire-400-cable": {"maker":["Generic"],"type":["Peripheral"]},
   "messagepad-original-model": {"maker":["Apple"],"type":["PDA"],"decade":["1990s"]},
   "messagepad-100": {"maker":["Apple"],"type":["PDA"],"decade":["1990s"]},
   "messagepad-110": {"maker":["Apple"],"type":["PDA"],"decade":["1990s"]},
@@ -1631,6 +1640,7 @@ export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, r
   "nas-1bay": {"maker":["Synology"],"type":["NAS"]},
   "nas-rack": {"maker":["Synology"],"type":["NAS"]},
   "nas-2bay": {"maker":["Synology"],"type":["NAS"]},
+  "wired-earphones": {"maker":["Generic"],"type":["Earbuds"]},
   "airpods-1": {"maker":["Apple"],"type":["Earbuds"],"decade":["2010s"],"generation":["1"]},
   "airpods-2": {"maker":["Apple"],"type":["Earbuds"],"decade":["2010s"],"generation":["2"]},
   "airpods-3": {"maker":["Apple"],"type":["Earbuds"],"decade":["2020s"],"generation":["3"]},
@@ -5381,6 +5391,15 @@ export const YEAR_DATA: Readonly<Record<string, number>> = {
 
 /** The product line of each drawn device ("Power Mac", "iPhone"), as the list gives it. A machine the list only covers or plans has its line on its row in wishlist.data.ts. */
 export const LINE_DATA: Readonly<Record<string, string>> = {
+  "usb-a-to-lightning-cable": "Cables",
+  "usb-c-to-usb-c-cable": "Cables",
+  "usb-a-to-micro-usb-cable": "Cables",
+  "usb-a-to-mini-usb-cable": "Cables",
+  "usb-a-to-dock-30-cable": "Cables",
+  "usb-a-to-usb-b-cable": "Cables",
+  "hdmi-cable": "Cables",
+  "ethernet-cable": "Cables",
+  "firewire-400-cable": "Cables",
   "messagepad-original-model": "Newton",
   "blackberry-7230": "7000 series",
   "blackberry-bold-9000": "Bold",
@@ -6018,6 +6037,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "nas-1bay": "NAS",
   "nas-rack": "NAS",
   "nas-2bay": "NAS",
+  "wired-earphones": "Earbuds",
   "airpods-1": "AirPods",
   "airpods-pro-1": "AirPods",
   "airpods-max": "AirPods",

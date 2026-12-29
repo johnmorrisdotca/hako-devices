@@ -1,4 +1,5 @@
 import type { Socket } from "./build/bore.ts";
+import { CABLE_TAKES } from "./cables-moving.ts";
 import type { Place, Plug, WireFacts } from "./moving.ts";
 import type { Size } from "./parts.ts";
 import { SOCKETS } from "./sockets.data.ts";
@@ -19,6 +20,8 @@ const headphones = { name: "headphones", takes: ["wired-earphones"] };
 const fittings: Partial<Record<Socket["kind"], { name: string; takes: readonly string[] }>> = {
   phones: headphones,
   audio: headphones,
+  // a socket a cable fits has a place of its kind's name
+  ...Object.fromEntries(Object.entries(CABLE_TAKES).map(([kind, takes]) => [kind, { name: kind, takes }])),
 };
 
 export const SOCKET_HOSTS = Object.keys(SOCKETS).filter((key) => SOCKETS[key].some(([kind]) => fittings[kind]));

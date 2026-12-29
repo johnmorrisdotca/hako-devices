@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 839 distinct shapes still to build. 1816 entries are already built: the 936 devices in this package, plus the real models those meshes cover. 1867 entries have a sourced size; the other 960 are `null` on purpose.**
+**2837 machines. 839 distinct shapes still to build. 1826 entries are already built: the 946 devices in this package, plus the real models those meshes cover. 1867 entries have a sourced size; the other 970 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -96,7 +96,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **907** | **125** | **781** |
+| **4** | **Apple** | **908** | **125** | **781** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -137,6 +137,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | AirTag | 3 | 0 | 2 |
 |  | Portable | 2 | 0 | 1 |
 |  | Remote | 2 | 1 | 1 |
+|  | Earbuds | 1 | 0 | 0 |
 |  | Scanner | 1 | 1 | 0 |
 | **5** | **Microsoft** | **78** | **26** | **53** |
 |  | Surface Laptop | 17 | 5 | 7 |
@@ -290,7 +291,8 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **4** | **0** |
 |  | Quest | 3 | 3 | 0 |
 |  | Rift | 1 | 1 | 0 |
-| **17** | **Other gadgets** | **2** | **2** | **0** |
+| **17** | **Other gadgets** | **11** | **2** | **0** |
+|  | Cables | 9 | 0 | 0 |
 |  | Tamagotchi | 1 | 1 | 0 |
 |  | Echo | 1 | 1 | 0 |
 | **18** | **E-readers** | **7** | **6** | **4** |
@@ -303,7 +305,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **839** | **1867** |
+|  | **Total** | **2837** | **839** | **1867** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1253,7 +1255,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (907 machines, 125 shapes to build)
+### Phase 4: Apple (908 machines, 125 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1418,6 +1420,10 @@ iPhone (1st generation) (2007) *built*, iPhone 3G (2008) *built*, iPhone 3GS (20
 **iPod** (37 machines, 0 shapes)
 
 iPod (Scroll Wheel) (2001) *built*, iPod (Touch Wheel) (2002) *built*, iPod (Dock Connector) (2003) *built*, iPod (Click Wheel) (2004) *built*, iPod Special Edition U2 (2004) *built*, iPod mini (1st generation) (2004) *built*, iPod photo (2004) *built*, iPod (5th generation) (2005) *built*, iPod mini (2nd generation) (2005) *built*, iPod nano (1st generation) (2005) *built*, iPod shuffle (1st generation) (2005) *built*, iPod with color display (2005) *built*, iPod (5th generation, Late 2006) *built*, iPod nano (2nd generation) (2006) *built*, iPod shuffle (2nd generation) (2006) *built*, iPod classic (2007) *built*, iPod nano (3rd generation) (2007) *built*, iPod touch (1st generation) (2007) *built*, iPod classic (120 GB) (2008) *built*, iPod nano (4th generation) (2008) *built*, iPod touch (2nd generation) (2008) *built*, iPod classic 160 GB (Late 2009) *built*, iPod nano (5th generation) (2009) *built*, iPod shuffle (3rd generation Late 2009) *built*, iPod shuffle (3rd generation) (2009) *built*, iPod touch (3rd generation) (2009) *built*, iPod nano (6th generation) (2010) *built*, iPod shuffle (4th generation) (2010) *built*, iPod touch (4th generation) (2010) *built*, iPod nano (7th generation) (2012) *built*, iPod shuffle (4th generation Late 2012) *built*, iPod touch (5th generation) (2012) *built*, iPod touch (5th generation 16 GB, Mid 2013) *built*, iPod nano (7th generation Mid 2015) *built*, iPod shuffle (4th generation Mid 2015) *built*, iPod touch (6th generation) (2015) *built*, iPod touch (7th generation) (2019) *built*.
+
+**Earbuds** (1 machines, 0 shapes)
+
+Wired earphones / 有線イヤホン *built*.
 
 ### Phase 5: Microsoft (78 machines, 26 shapes to build)
 
@@ -2027,7 +2033,7 @@ Oculus Rift CV1 (2016).
 
 Quest 2 (2020).
 
-### Phase 17: Other gadgets (2 machines, 2 shapes to build)
+### Phase 17: Other gadgets (11 machines, 2 shapes to build)
 
 **Amazon Echo** (1 machines, 1 shapes)
 
@@ -2036,6 +2042,10 @@ Amazon Echo (1st generation) (2014).
 **Bandai Tamagotchi** (1 machines, 1 shapes)
 
 Tamagotchi (1996).
+
+**Generic Cables** (9 machines, 0 shapes)
+
+Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*.
 
 ### Phase 18: E-readers (7 machines, 6 shapes to build)
 
