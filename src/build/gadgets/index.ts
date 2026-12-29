@@ -8,6 +8,7 @@ import { miniJoystick } from "./retro-joystick.ts";
 import { miniMouse } from "./retro-mouse.ts";
 import { miniGamepad } from "./retro-gamepad.ts";
 import { CALCULATOR_GADGETS } from "./calculators.ts";
+import { graphing } from "./calculators-ti.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
 import { atari2600Cartridge, atari7800Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
@@ -15,9 +16,14 @@ import { gameGearCartridge, masterSystemCartridge, megaDriveCartridge } from "./
 import { n64Cartridge, nesCartridge, snesCartridge } from "./cartridges-western.ts";
 import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
-import { atari2600 } from "./atari-2600.ts";
+import { atari2600, atari2600Black, atari2600HeavySixer, atari2600LightSixer } from "./atari-2600.ts";
+import { atari2600Jr } from "./atari-2600-jr.ts";
+import { atari400 } from "./atari-400.ts";
+import { atari520ST } from "./atari-520st.ts";
+import { atari800XL } from "./atari-800xl.ts";
 import { atariJaguar } from "./atari-jaguar.ts";
 import { atariLynx } from "./atari-lynx.ts";
+import { atariLynxII } from "./atari-lynx-ii.ts";
 import { atari5200, atari7800 } from "./consoles-atari.ts";
 import { amigaCd32 } from "./consoles-commodore.ts";
 import { famicom, nes } from "./consoles-early.ts";
@@ -71,6 +77,8 @@ import { steamController } from "./steam-controller.ts";
 import { batteryCover } from "./steam-batteries.ts";
 import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
 import { BOARDS } from "./boards.ts";
+import { picoTwo } from "./pico-2.ts";
+import { cmFour, cmThree, cmThreePlus } from "./compute-modules.ts";
 import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
@@ -115,6 +123,7 @@ import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
+  "rpi-pico-2", "rpi-cm3", "rpi-cm3-plus", "rpi-cm4",
   "valve-steam-deck-lcd",
   "steam-controller",
   "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
@@ -236,6 +245,14 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "turbografx-16": turboGrafx,
   intellivision,
   "atari-2600-four-switch": atari2600,
+  "atari-2600-darth-vader": atari2600Black,
+  "atari-2600-jr": atari2600Jr,
+  "atari-400": atari400,
+  "atari-800xl": atari800XL,
+  "atari-520st": atari520ST,
+  "atari-lynx-ii": atariLynxII,
+  "atari-2600-light-sixer": atari2600LightSixer,
+  "atari-2600-cx2600-heavy-sixer": atari2600HeavySixer,
   "atari-jaguar": atariJaguar,
   "atari-lynx": atariLynx,
   "atari-5200-four-port": atari5200,
@@ -285,6 +302,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...MEDIA_CARDS,
   ...DISC_CASES,
   ...BOARDS,
+  "rpi-pico-2": picoTwo,
+  "rpi-cm3": cmThree,
+  "rpi-cm3-plus": cmThreePlus,
+  "rpi-cm4": cmFour,
   ...RAM,
   ...REELS,
   ...REMOTES,
@@ -296,6 +317,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...USB_ADAPTERS,
   ...CABLES,
   ...CALCULATOR_GADGETS,
+  "ti-81": graphing("ti-81"),
+  "ti-83-plus": graphing("ti-83-plus"),
+  "ti-83-plus-silver-edition": graphing("ti-83-plus-silver-edition"),
+  "ti-89": graphing("ti-89"),
   ...POCKET_GADGETS,
   ...CANDYBAR_GADGETS,
   ...FOLDING_GADGETS,

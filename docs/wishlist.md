@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2845 machines. 760 distinct shapes still to build. 1978 entries are already built: the 1098 devices in this package, plus the real models those meshes cover. 1937 entries have a sourced size; the other 908 are `null` on purpose.**
+**2845 machines. 726 distinct shapes still to build. 2014 entries are already built: the 1134 devices in this package, plus the real models those meshes cover. 1965 entries have a sourced size; the other 880 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,13 +31,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **151** | **283** |
+| **2** | **Game consoles** | **489** | **141** | **286** |
 |  | Nintendo | 165 | 57 | 77 |
 |  | Generic | 67 | 0 | 67 |
-|  | Sony | 45 | 19 | 39 |
+|  | Sony | 45 | 13 | 41 |
 |  | Sega | 32 | 8 | 15 |
 |  | GoPro | 27 | 0 | 16 |
-|  | Atari | 18 | 8 | 6 |
+|  | Atari | 18 | 4 | 7 |
 |  | Microsoft | 16 | 4 | 9 |
 |  | NEC | 14 | 8 | 4 |
 |  | Yubico | 12 | 0 | 12 |
@@ -76,11 +76,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Analogue | 1 | 1 | 0 |
 |  | Entex | 1 | 1 | 0 |
 |  | Tapwave | 1 | 1 | 0 |
-| **3** | **Retro home computers** | **72** | **53** | **21** |
+| **3** | **Retro home computers** | **72** | **50** | **24** |
 |  | Commodore | 21 | 7 | 17 |
 |  | Apple | 8 | 6 | 1 |
 |  | Acorn | 6 | 4 | 1 |
-|  | Atari | 6 | 6 | 0 |
+|  | Atari | 6 | 3 | 3 |
 |  | Sinclair | 6 | 5 | 2 |
 |  | Amstrad | 4 | 4 | 0 |
 |  | IBM | 4 | 4 | 0 |
@@ -167,11 +167,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPhone | 1 | 0 | 0 |
 |  | Generic | 1 | 0 | 0 |
 |  | Compute Module | 1 | 0 | 0 |
-| **7** | **Raspberry Pi** | **19** | **10** | **4** |
-|  | Compute Module | 6 | 3 | 0 |
+| **7** | **Raspberry Pi** | **19** | **7** | **8** |
+|  | Compute Module | 6 | 1 | 3 |
 |  | Model A and B | 4 | 3 | 1 |
 |  | Zero | 4 | 0 | 2 |
-|  | Pico | 4 | 3 | 1 |
+|  | Pico | 4 | 2 | 2 |
 |  | Keyboard computer | 1 | 1 | 0 |
 | **8** | **TV sticks and boxes** | **78** | **73** | **3** |
 |  | Roku players | 54 | 54 | 0 |
@@ -246,12 +246,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NeXT Printers | 2 | 2 | 0 |
 |  | NeXT Keyboards | 2 | 2 | 0 |
 |  | NeXT Boards | 1 | 1 | 0 |
-| **13** | **Calculators** | **34** | **18** | **15** |
+| **13** | **Calculators** | **34** | **14** | **19** |
 |  | Voyager | 6 | 0 | 6 |
-|  | TI-83 | 3 | 2 | 1 |
+|  | TI-83 | 3 | 0 | 3 |
 |  | Curta | 2 | 1 | 1 |
 |  | fx-82 | 2 | 1 | 0 |
-|  | TI graphing | 2 | 2 | 0 |
+|  | TI graphing | 2 | 0 | 2 |
 |  | TI-Nspire | 2 | 2 | 0 |
 |  | HP-35 | 1 | 0 | 1 |
 |  | 48 | 1 | 1 | 0 |
@@ -300,13 +300,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Kindle | 4 | 3 | 2 |
 |  | Nook | 2 | 2 | 2 |
 |  | eReader | 1 | 1 | 0 |
-| **19** | **NAS** | **54** | **30** | **25** |
-|  | TS series | 25 | 25 | 0 |
+| **19** | **NAS** | **54** | **16** | **39** |
+|  | TS series | 25 | 12 | 13 |
 |  | DiskStation | 24 | 0 | 24 |
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
-|  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2845** | **760** | **1937** |
+|  | TBS series | 1 | 0 | 1 |
+|  | **Total** | **2845** | **726** | **1965** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -704,7 +704,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 151 shapes to build)
+### Phase 2: Game consoles (489 machines, 141 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -722,9 +722,9 @@ AirTag battery cover (2021) *built*.
 
 Apple Remote battery drawer (2005) *built*, Siri Remote (1st generation) (2015) *built*, Siri Remote (2nd generation) (2021) *built*.
 
-**Atari 2600** (6 machines, 3 shapes)
+**Atari 2600** (6 machines, 0 shapes)
 
-Atari 2600 (CX2600 heavy sixer) (1977), Atari 2600 cartridge (1977) *built*, Atari 2600 (light sixer) (1978), Atari 2600 (four-switch) (1980) *built*, Atari 2600 (Darth Vader) (1982), Atari 2600 Jr. (1986).
+Atari 2600 (CX2600 heavy sixer) (1977) *built*, Atari 2600 cartridge (1977) *built*, Atari 2600 (light sixer) (1978) *built*, Atari 2600 (four-switch) (1980) *built*, Atari 2600 (Darth Vader) (1982) *built*, Atari 2600 Jr. (1986) *built*.
 
 **Atari 5200** (3 machines, 1 shapes)
 
@@ -738,9 +738,9 @@ Atari 7800 (1986) *built*, Atari 7800 cartridge (1986) *built*.
 
 Atari Jaguar (1993) *built*, Atari Jaguar cartridge (1993) *built*, Atari Jaguar CD (1995).
 
-**Atari Lynx** (2 machines, 1 shapes)
+**Atari Lynx** (2 machines, 0 shapes)
 
-Atari Lynx (1989) *built*, Atari Lynx II (1991).
+Atari Lynx (1989) *built*, Atari Lynx II (1991) *built*.
 
 **Atari Pong** (1 machines, 1 shapes)
 
@@ -1094,17 +1094,17 @@ PlayStation Memory Card (1994) *built*, Memory Stick (1998) *built*, PlayStation
 
 PSP (PSP-1000) (2004) *built*, PSP Slim & Lite (PSP-2000) (2007), PSP-3000 (2008), PSP Go (PSP-N1000) (2009), PSP Street (PSP-E1000) (2011).
 
-**Sony PlayStation** (6 machines, 3 shapes)
+**Sony PlayStation** (6 machines, 2 shapes)
 
-PlayStation (SCPH-1000) (1994) *built*, PlayStation controller (SCPH-1010) (1994) *built*, DualShock (SCPH-1200) (1997) *built*, PocketStation (1999), PS one (SCPH-100) (2000), PlayStation Classic (2018).
+PlayStation (SCPH-1000) (1994) *built*, PlayStation controller (SCPH-1010) (1994) *built*, DualShock (SCPH-1200) (1997) *built*, PocketStation (1999), PS one (SCPH-100) (2000) *built*, PlayStation Classic (2018).
 
-**Sony PlayStation 2** (3 machines, 2 shapes)
+**Sony PlayStation 2** (3 machines, 1 shapes)
 
-PlayStation 2 (fat) (2000) *built*, PSX (DESR) (2003), PlayStation 2 Slim (2004).
+PlayStation 2 (fat) (2000) *built*, PSX (DESR) (2003), PlayStation 2 Slim (2004) *built*.
 
-**Sony PlayStation 3** (5 machines, 2 shapes)
+**Sony PlayStation 3** (5 machines, 0 shapes)
 
-PlayStation 3 (original) (2006) *built*, PlayStation 3 USB charging cable (2006) *built*, DualShock 3 (CECHZC2) (2007) *built*, PlayStation 3 Slim (2009), PlayStation 3 Super Slim (2012).
+PlayStation 3 (original) (2006) *built*, PlayStation 3 USB charging cable (2006) *built*, DualShock 3 (CECHZC2) (2007) *built*, PlayStation 3 Slim (2009) *built*, PlayStation 3 Super Slim (2012) *built*.
 
 **Sony PlayStation 4** (5 machines, 2 shapes)
 
@@ -1118,9 +1118,9 @@ DualSense (CFI-ZCT1W) (2020) *built*, PlayStation 5 (2020) *built*, PlayStation 
 
 Betamax cassette (1975) *built*, Elcaset (1976) *built*, Video8 cassette (1985) *built*, DAT cassette (1987) *built*.
 
-**Sony Vita** (3 machines, 2 shapes)
+**Sony Vita** (3 machines, 0 shapes)
 
-PlayStation Vita (PCH-1000) (2011) *built*, PlayStation TV (Vita TV) (2013), PlayStation Vita (PCH-2000) (2013).
+PlayStation Vita (PCH-1000) (2011) *built*, PlayStation TV (Vita TV) (2013) *built*, PlayStation Vita (PCH-2000) (2013) *built*.
 
 **Tapwave Zodiac** (1 machines, 1 shapes)
 
@@ -1154,7 +1154,7 @@ YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built
 
 iQue Player (2003).
 
-### Phase 3: Retro home computers (72 machines, 53 shapes to build)
+### Phase 3: Retro home computers (72 machines, 50 shapes to build)
 
 **Acorn Archimedes** (1 machines, 1 shapes)
 
@@ -1188,13 +1188,13 @@ Apple II (1977), Apple II Plus (1979), Apple IIe (1983), Apple IIc (1984), Apple
 
 Apple III (1980).
 
-**Atari 8-bit** (3 machines, 3 shapes)
+**Atari 8-bit** (3 machines, 1 shapes)
 
-Atari 400 (1979), Atari 800 (1979), Atari 800XL (1983).
+Atari 400 (1979) *built*, Atari 800 (1979), Atari 800XL (1983) *built*.
 
-**Atari ST** (3 machines, 3 shapes)
+**Atari ST** (3 machines, 2 shapes)
 
-Atari 520ST (1985), Atari 1040ST (1986), Atari Falcon030 (1992).
+Atari 520ST (1985) *built*, Atari 1040ST (1986), Atari Falcon030 (1992).
 
 **Commodore 8-bit** (8 machines, 3 shapes)
 
@@ -1558,11 +1558,11 @@ Raspberry Pi 1 B+ (2014) *built*, Raspberry Pi 2 B (2015) *built*, Raspberry Pi 
 
 Five-bay NAS *built*, Four-bay NAS *built*, One-bay NAS *built*, Rack NAS *built*, Two-bay NAS *built*.
 
-### Phase 7: Raspberry Pi (19 machines, 10 shapes to build)
+### Phase 7: Raspberry Pi (19 machines, 7 shapes to build)
 
-**Compute Module** (6 machines, 3 shapes)
+**Compute Module** (6 machines, 1 shapes)
 
-Compute Module 1 (2014), Compute Module 3 (2017), Compute Module 3+ (2019), Compute Module 4 (2020), Compute Module 5 (2024), Compute Module 4S.
+Compute Module 1 (2014), Compute Module 3 (2017) *built*, Compute Module 3+ (2019) *built*, Compute Module 4 (2020) *built*, Compute Module 5 (2024), Compute Module 4S.
 
 **Keyboard computer** (1 machines, 1 shapes)
 
@@ -1572,9 +1572,9 @@ Raspberry Pi 500+ (2025).
 
 Raspberry Pi 1 Model B (2012), Raspberry Pi 1 Model A (2013), Raspberry Pi 1 Model A+ (2014), Raspberry Pi 2 Model B v1.2 (2016) *built*.
 
-**Pico** (4 machines, 3 shapes)
+**Pico** (4 machines, 2 shapes)
 
-Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024), Raspberry Pi Pico 2 W.
+Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024) *built*, Raspberry Pi Pico 2 W.
 
 **Zero** (4 machines, 0 shapes)
 
@@ -1870,7 +1870,7 @@ NeXT Keyboard, NeXT Mouse.
 
 NeXT Laser Printer (1988), NeXT Color Printer.
 
-### Phase 13: Calculators (34 machines, 18 shapes to build)
+### Phase 13: Calculators (34 machines, 14 shapes to build)
 
 **Bowmar Brain** (1 machines, 1 shapes)
 
@@ -1944,17 +1944,17 @@ Sinclair Executive (1972).
 
 TI SR-50 (1974).
 
-**Texas Instruments TI graphing** (2 machines, 2 shapes)
+**Texas Instruments TI graphing** (2 machines, 0 shapes)
 
-TI-81 (1990), TI-89 (1998).
+TI-81 (1990) *built*, TI-89 (1998) *built*.
 
 **Texas Instruments TI-30** (1 machines, 0 shapes)
 
 TI-30 (1976) *built*.
 
-**Texas Instruments TI-83** (3 machines, 2 shapes)
+**Texas Instruments TI-83** (3 machines, 0 shapes)
 
-TI-83 (1996) *built*, TI-83 Plus (1999), TI-83 Plus Silver Edition (2001).
+TI-83 (1996) *built*, TI-83 Plus (1999) *built*, TI-83 Plus Silver Edition (2001) *built*.
 
 **Texas Instruments TI-84** (1 machines, 0 shapes)
 
@@ -2082,19 +2082,19 @@ Nook 1st Edition (2009), Nook 1st Edition Wi-Fi (2010).
 
 Kobo eReader (2010).
 
-### Phase 19: NAS (54 machines, 30 shapes to build)
+### Phase 19: NAS (54 machines, 16 shapes to build)
 
 **Drobo** (1 machines, 1 shapes)
 
 Drobo 5N.
 
-**QNAP TBS series** (1 machines, 1 shapes)
+**QNAP TBS series** (1 machines, 0 shapes)
 
-TBS-464.
+TBS-464 *built*.
 
-**QNAP TS series** (25 machines, 25 shapes)
+**QNAP TS series** (25 machines, 12 shapes)
 
-TS-133, TS-216G, TS-230, TS-231K, TS-233, TS-251A, TS-251D, TS-253D, TS-262, TS-264, TS-364, TS-410E, TS-431K, TS-431P3, TS-451D2, TS-453A, TS-453D, TS-462, TS-464, TS-473A, TS-664, TS-673A, TS-873A, TS-932PX, TS-h973AX.
+TS-133 *built*, TS-216G, TS-230 *built*, TS-231K, TS-233 *built*, TS-251A, TS-251D *built*, TS-253D *built*, TS-262 *built*, TS-264, TS-364, TS-410E, TS-431K, TS-431P3 *built*, TS-451D2, TS-453A, TS-453D *built*, TS-462, TS-464, TS-473A *built*, TS-664, TS-673A *built*, TS-873A *built*, TS-932PX *built*, TS-h973AX *built*.
 
 **QNAP TVS series** (3 machines, 3 shapes)
 

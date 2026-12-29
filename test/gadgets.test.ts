@@ -43,6 +43,8 @@ test("a mesh made of solids is the size of its row", () => {
     size.forEach((of, side) => {
       // Sony excludes projections. The Vita’s sticks and rear camera add 7.3 mm.
       if (key === "playstation-vita-pch-1000" && side === 1) of += 7.3;
+      // The same for the second Vita.
+      if (key === "playstation-vita-pch-2000" && side === 1) of += 5.7;
       // The first PSP has a raised analogue disc and battery release.
       if (key === "psp-psp-1000" && side === 1) of += 1.9;
       if (side === 1 && OVER_STICKS[key]) assert.equal(built.size[side], OVER_STICKS[key], key);

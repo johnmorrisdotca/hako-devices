@@ -1,7 +1,10 @@
 // The DiskStation boxes, built from a row (nas-rows.ts): the body and its feet, the face of its kind with trays, lights and keys, and behind it the fans and sockets where the row has them.
 import { port } from "../ports.ts";
 import { type DeviceState } from "../../moving.ts";
-import { NAS_ROWS, type NasBox, type NasRow } from "../../nas-rows.ts";
+import { NAS_ROWS, type NasRow } from "../../nas-rows.ts";
+import { QNAP_ROWS } from "../../qnap-rows.ts";
+import { qnapTower } from "./qnap-tower.ts";
+import { scale } from "./nas-face.ts";
 import { type Door, doorOf, type Doored, type Making, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
@@ -16,14 +19,6 @@ interface Skin {
 }
 const DARK: Skin = { body: "matte-black", face: "plastic-char", column: "plastic-char", back: "tray" };
 const PALE: Skin = { body: "plastic-white", face: "plastic-white", column: "plastic-mid-grey", back: "plastic-light-grey" };
-
-/** From a picture's units to millimetres on a face: across from its middle, up from its foot. */
-const scale = ([x0, y0, x1, y1]: NasBox, w: number, h: number) => ({
-  x: (px: number) => ((px - (x0 + x1) / 2) / (x1 - x0)) * w,
-  y: (py: number) => ((y1 - py) / (y1 - y0)) * h,
-  wide: (by: number) => (by / (x1 - x0)) * w,
-  high: (by: number) => (by / (y1 - y0)) * h,
-});
 
 function body(row: NasRow, look: Skin): Piece[] {
   const [w, d, h] = row.size;
@@ -173,7 +168,7 @@ function back(row: NasRow, look: Skin): Piece[] {
         ]
       : []),
     ...(row.serial ? [sheet("usb-blue", roundRect(10, 24, 3, 3), at(row.serial, 0.2), { weight: 0.6 }), dots("steel", 0.7, [[-7, -3.5, 0, 3.5, 7].map((v): Point => [1.6, v]), [-5.2, -1.7, 1.7, 5.2].map((v): Point => [-1.6, v])], at(row.serial, 0.3), { only: "mesh" })] : []),
-    sheet("hole", roundRect(3.6, 8, 1, 2), at(row.lock, 0.3), { weight: 0.5 }),
+    ...(row.lock ? [sheet("hole", roundRect(3.6, 8, 1, 2), at(row.lock, 0.3), { weight: 0.5 })] : []),
     ...(row.reset ? [sheet("hole", circle(1.2, 10), at(row.reset, 0.3), { weight: 0.3 })] : []),
   ];
 }
@@ -186,4 +181,7 @@ const nasTower = (row: NasRow): Making => (_lay?: Lay, state?: DeviceState): Doo
   return { pieces, ...(face.doors.length ? { doors: face.doors } : {}), prints: [{ id: "top", at: [0, h + 0.1, 0], turn: [-90, 0, 0], w: row.size[0] * 0.7, h: Math.min(40, d * 0.2) }] };
 };
 
-export const NAS_GADGETS: Readonly<Record<string, Making>> = Object.fromEntries(NAS_ROWS.map((row) => [row.key, nasTower(row)]));
+export const NAS_GADGETS: Readonly<Record<string, Making>> = Object.fromEntries([
+  ...NAS_ROWS.map((row) => [row.key, nasTower(row)] as const),
+  ...QNAP_ROWS.map((row) => [row.key, qnapTower(row)] as const),
+]);

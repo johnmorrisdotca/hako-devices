@@ -6,6 +6,7 @@ const flat: Plug = { at: [0, 0, 0], into: [0, -1, 0], up: [0, 0, 1] };
 const seat = (at: Place["at"], takes: string, sound: Place["sound"], more: Partial<Place> = {}): Place => ({ ...flat, at, takes: [takes], own: true, refit: true, sound, ...more });
 
 export const CELL_PLUGS: Record<string, Plug> = {
+  "cr1616-battery": flat,
   "cr2032-battery": flat,
   "apple-airtag-battery-cover": flat,
   // the drawer lies on its back on its own, so its point turns with it
