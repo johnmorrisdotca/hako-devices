@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the TI-81, TI-83 Plus, TI-83 Plus Silver Edition and TI-89 with graph screens, working keys and removable battery covers. / TI-81、TI-83 Plus、TI-83 Plus Silver Edition、TI-89 を描きました。画面にグラフが映り、どのキーも押せて、電池ぶたを外せます。
 - Drew the Atari Lynx II, with its lit screen, every key and its cell cover that slides off. / Atari Lynx II を描きました。画面が光り、すべてのボタンが動き、電池ぶたが外れます。
 - Drew four more Atari 2600 consoles: the all-black model, the light and heavy six-switch models and the low Jr. with its rainbow line. Every switch works and takes the console's cartridge. / Atari 2600 をさらに4機種描きました。全体が黒い型、スイッチが6個の軽い型と重い型、虹色の線がある低い Jr. です。どのスイッチも動き、カセットを差し込めます。
 - Drew six PlayStation machines: the PlayStation TV, the slimmer PS Vita (PCH-2000), the PS one with its lid that opens, the slim PlayStation 2 and the slim and super slim PlayStation 3, with their keys and sockets. / PlayStation の6機種を描きました。PlayStation TV、薄型の PS Vita（PCH-2000）、ふたが開く PS one、薄型の PlayStation 2、PlayStation 3 の薄型とさらに薄い型です。ボタンと端子も描いています。

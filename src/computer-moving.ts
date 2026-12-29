@@ -22,6 +22,28 @@ export const COMPUTER_OPENINGS: Record<string, Record<string, Opening>> = {
   },
 };
 
+for (const key of ["ti-81", "ti-83-plus", "ti-83-plus-silver-edition", "ti-89"]) {
+  const first = key === "ti-81";
+  const back = first ? -19.1 : -18.1;
+  const places: Record<string, Place> = {};
+  const openings: Record<string, Opening> = {
+    battery: {
+      hinge: { at: [0, first ? 85 : 92, back], axis: [1, 0, 0] },
+      angle: 0, angleFrom: null, slide: [0, first ? -5 : 5, 0], lift: [0, first ? -16 : 19, -30], sound: "battery-door",
+    },
+  };
+  const cell = (name: string, takes: string, at: Place["at"], up: Place["up"]) => {
+    places[name] = { at, into: [0, 0, 1], up, takes: [takes], own: true, refit: true, under: "battery", behind: true, sound: "plug" };
+    openings[name] = { hinge: { at, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -22], after: "battery", sound: "plug" };
+  };
+  for (const [i, x] of [17.4, 5.8, -5.8, -17.4].entries()) {
+    cell(`cell-${i + 1}`, "aaa-battery", [x, first ? 39.5 : 46, back + 7.3], [0, i % 2 ? 1 : -1, 0]);
+  }
+  cell("backup", "cr1616-battery", [-6.4, first ? 74.4 : 81.5, back + 4.2], [0, 1, 0]);
+  COMPUTER_PLACES[key] = places;
+  COMPUTER_OPENINGS[key] = openings;
+}
+
 export const COMPUTER_PRESSINGS: Record<string, Pressing> = {
   "atari-2600-darth-vader": { sound: "slide-switch" },
   "atari-2600-light-sixer": { sound: "slide-switch" },

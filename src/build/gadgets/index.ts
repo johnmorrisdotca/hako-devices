@@ -6,6 +6,7 @@ import { miniJoystick } from "./retro-joystick.ts";
 import { miniMouse } from "./retro-mouse.ts";
 import { miniGamepad } from "./retro-gamepad.ts";
 import { CALCULATOR_GADGETS } from "./calculators.ts";
+import { graphing } from "./calculators-ti.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
 import { atari2600Cartridge, atari7800Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
@@ -265,6 +266,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...USB_STICKS,
   ...USB_ADAPTERS,
   ...CALCULATOR_GADGETS,
+  "ti-81": graphing("ti-81"),
+  "ti-83-plus": graphing("ti-83-plus"),
+  "ti-83-plus-silver-edition": graphing("ti-83-plus-silver-edition"),
+  "ti-89": graphing("ti-89"),
   ...POCKET_GADGETS,
   ...CANDYBAR_GADGETS,
   ...APPLE_GADGETS,

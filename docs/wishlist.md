@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 829 distinct shapes still to build. 1827 entries are already built: the 947 devices in this package, plus the real models those meshes cover. 1870 entries have a sourced size; the other 957 are `null` on purpose.**
+**2827 machines. 825 distinct shapes still to build. 1831 entries are already built: the 951 devices in this package, plus the real models those meshes cover. 1874 entries have a sourced size; the other 953 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -244,12 +244,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NeXT Printers | 2 | 2 | 0 |
 |  | NeXT Keyboards | 2 | 2 | 0 |
 |  | NeXT Boards | 1 | 1 | 0 |
-| **13** | **Calculators** | **34** | **26** | **7** |
+| **13** | **Calculators** | **34** | **22** | **11** |
 |  | Voyager | 6 | 4 | 2 |
-|  | TI-83 | 3 | 2 | 1 |
+|  | TI-83 | 3 | 0 | 3 |
 |  | Curta | 2 | 1 | 1 |
 |  | fx-82 | 2 | 1 | 0 |
-|  | TI graphing | 2 | 2 | 0 |
+|  | TI graphing | 2 | 0 | 2 |
 |  | TI-Nspire | 2 | 2 | 0 |
 |  | HP-35 | 1 | 0 | 1 |
 |  | 48 | 1 | 1 | 0 |
@@ -303,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **829** | **1870** |
+|  | **Total** | **2827** | **825** | **1874** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1843,7 +1843,7 @@ NeXT Keyboard, NeXT Mouse.
 
 NeXT Laser Printer (1988), NeXT Color Printer.
 
-### Phase 13: Calculators (34 machines, 26 shapes to build)
+### Phase 13: Calculators (34 machines, 22 shapes to build)
 
 **Bowmar Brain** (1 machines, 1 shapes)
 
@@ -1917,17 +1917,17 @@ Sinclair Executive (1972).
 
 TI SR-50 (1974).
 
-**Texas Instruments TI graphing** (2 machines, 2 shapes)
+**Texas Instruments TI graphing** (2 machines, 0 shapes)
 
-TI-81 (1990), TI-89 (1998).
+TI-81 (1990) *built*, TI-89 (1998) *built*.
 
 **Texas Instruments TI-30** (1 machines, 0 shapes)
 
 TI-30 (1976) *built*.
 
-**Texas Instruments TI-83** (3 machines, 2 shapes)
+**Texas Instruments TI-83** (3 machines, 0 shapes)
 
-TI-83 (1996) *built*, TI-83 Plus (1999), TI-83 Plus Silver Edition (2001).
+TI-83 (1996) *built*, TI-83 Plus (1999) *built*, TI-83 Plus Silver Edition (2001) *built*.
 
 **Texas Instruments TI-84** (1 machines, 0 shapes)
 
