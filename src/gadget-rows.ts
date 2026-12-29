@@ -1,4 +1,5 @@
 // The catalogue's rows for the machines described as solids (build/gadgets/): key, name, family, size in millimetres (width, depth, height) and sockets. Pure data, and no three.js.
+import { COMPUTER_ROWS } from "./computer-rows.ts";
 export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
   ["macintosh-keyboard", "Macintosh Keyboard", "classics", [340, 146, 64], {}],
@@ -374,6 +375,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["ipod-shuffle-1st-generation", "iPod shuffle (1st generation)", "classics", [25, 8.4, 84], {"audio": 1}],
   ["pc-engine-coregrafx", "PC Engine CoreGrafx", "classics", [140, 135, 40.4], {}],
   ["pc-engine-coregrafx-ii", "PC Engine CoreGrafx II", "classics", [140, 135, 40.4], {}],
+  ...COMPUTER_ROWS,
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

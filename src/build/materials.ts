@@ -222,6 +222,8 @@ export const MATERIALS = {
   ...PLAY_MATERIALS,
   ...CALCULATOR_MATERIALS,
   ...PLAYER_MATERIALS,
+  // the pale grey of the small first PlayStation, a shade down so that it does not wash out
+  "psone-grey": { color: "#a9adb3", metal: 0, rough: 0.5 },
   "joy-blue": { color: "#009fdd", metal: 0.32, rough: 0.78 },
   "joy-red": { color: "#fa0029", metal: 0.32, rough: 0.78 },
   "switch-lcd": { color: "#494948", metal: 0, rough: 0.28 },

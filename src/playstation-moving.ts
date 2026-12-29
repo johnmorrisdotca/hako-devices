@@ -9,6 +9,9 @@ export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
   "playstation-vita-pch-1000": {
     card: { at: [-16, 83.74, 4.6], into: [0, -1, 0], up: [0, 0, 1], takes: ["playstation-vita-game-card"], under: "card", behind: true, sound: "cartridge" },
   },
+  "ps-one-scph-100": {
+    disc: { at: [0, 33.6, 4], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
+  },
   "playstation-3-original": {
     disc: { at: [84, 64, 23], into: [0, -1, 0], up: [0, 0, -1], takes: ["blu-ray-disc"], enclosed: true, sound: "disc" },
     // Estimated seating depths leave each card's grip accessible under the raised cover.
@@ -49,6 +52,18 @@ export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
     accessory: { hinge: { at: [14, 83.6, 1.8], axis: [-1, 0, 0] }, angle: 105, angleFrom: null, sound: "lid" },
     memory: { hinge: { at: [42, -0.1, -4.6], axis: [1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" },
   },
+  // The flap on the right end and the two small covers of the second Vita. Angles estimated.
+  "playstation-tv-vita-tv": {
+    card: { hinge: { at: [52.5, 3.2, -2], axis: [0, 0, 1] }, angle: -110, angleFrom: null, sound: "lid" },
+  },
+  "playstation-vita-pch-2000": {
+    memory: { hinge: { at: [-48, 6.7, -7.6], axis: [1, 0, 0] }, angle: 100, angleFrom: null, sound: "lid" },
+    card: { hinge: { at: [-16, 84.6, -1.6], axis: [1, 0, 0] }, angle: -105, angleFrom: null, sound: "lid" },
+  },
+  // The lid of the PS one turns up about its back edge. The angle is estimated.
+  "ps-one-scph-100": {
+    lid: { hinge: { at: [0, 36, -71], axis: [1, 0, 0] }, angle: -72, angleFrom: null, sound: "lid" },
+  },
   // Hinge stop and distance out from the service bay are estimates.
   "playstation-3-original": {
     cards: { hinge: { at: [-81, 66, 98], axis: [-1, 0, 0] }, angle: 88, angleFrom: null, sound: "lid" },
@@ -61,4 +76,10 @@ export const PLAYSTATION_PRESSINGS: Record<string, Pressing> = {
   "psp-psp-1000": { sound: "pad-button" },
   "playstation-vita-pch-1000": { sound: "pad-button" },
   "playstation-3-original": { sound: "flat-key" },
+  "playstation-tv-vita-tv": { sound: "flat-key" },
+  "ps-one-scph-100": { sound: "flat-key" },
+  "playstation-2-slim": { sound: "flat-key" },
+  "playstation-3-slim": { sound: "flat-key" },
+  "playstation-3-super-slim": { sound: "flat-key" },
+  "playstation-vita-pch-2000": { sound: "pad-button" },
 };

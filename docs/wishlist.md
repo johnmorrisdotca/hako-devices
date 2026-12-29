@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 839 distinct shapes still to build. 1816 entries are already built: the 936 devices in this package, plus the real models those meshes cover. 1867 entries have a sourced size; the other 960 are `null` on purpose.**
+**2827 machines. 833 distinct shapes still to build. 1822 entries are already built: the 942 devices in this package, plus the real models those meshes cover. 1869 entries have a sourced size; the other 958 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,10 +30,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **151** | **283** |
+| **2** | **Game consoles** | **489** | **145** | **285** |
 |  | Nintendo | 165 | 57 | 77 |
 |  | Generic | 67 | 0 | 67 |
-|  | Sony | 45 | 19 | 39 |
+|  | Sony | 45 | 13 | 41 |
 |  | Sega | 32 | 8 | 15 |
 |  | GoPro | 27 | 0 | 16 |
 |  | Atari | 18 | 8 | 6 |
@@ -303,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **839** | **1867** |
+|  | **Total** | **2827** | **833** | **1869** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -681,7 +681,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 151 shapes to build)
+### Phase 2: Game consoles (489 machines, 145 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -1071,17 +1071,17 @@ PlayStation Memory Card (1994) *built*, Memory Stick (1998) *built*, PlayStation
 
 PSP (PSP-1000) (2004) *built*, PSP Slim & Lite (PSP-2000) (2007), PSP-3000 (2008), PSP Go (PSP-N1000) (2009), PSP Street (PSP-E1000) (2011).
 
-**Sony PlayStation** (6 machines, 3 shapes)
+**Sony PlayStation** (6 machines, 2 shapes)
 
-PlayStation (SCPH-1000) (1994) *built*, PlayStation controller (SCPH-1010) (1994) *built*, DualShock (SCPH-1200) (1997) *built*, PocketStation (1999), PS one (SCPH-100) (2000), PlayStation Classic (2018).
+PlayStation (SCPH-1000) (1994) *built*, PlayStation controller (SCPH-1010) (1994) *built*, DualShock (SCPH-1200) (1997) *built*, PocketStation (1999), PS one (SCPH-100) (2000) *built*, PlayStation Classic (2018).
 
-**Sony PlayStation 2** (3 machines, 2 shapes)
+**Sony PlayStation 2** (3 machines, 1 shapes)
 
-PlayStation 2 (fat) (2000) *built*, PSX (DESR) (2003), PlayStation 2 Slim (2004).
+PlayStation 2 (fat) (2000) *built*, PSX (DESR) (2003), PlayStation 2 Slim (2004) *built*.
 
-**Sony PlayStation 3** (5 machines, 2 shapes)
+**Sony PlayStation 3** (5 machines, 0 shapes)
 
-PlayStation 3 (original) (2006) *built*, PlayStation 3 USB charging cable (2006) *built*, DualShock 3 (CECHZC2) (2007) *built*, PlayStation 3 Slim (2009), PlayStation 3 Super Slim (2012).
+PlayStation 3 (original) (2006) *built*, PlayStation 3 USB charging cable (2006) *built*, DualShock 3 (CECHZC2) (2007) *built*, PlayStation 3 Slim (2009) *built*, PlayStation 3 Super Slim (2012) *built*.
 
 **Sony PlayStation 4** (5 machines, 2 shapes)
 
@@ -1095,9 +1095,9 @@ DualSense (CFI-ZCT1W) (2020) *built*, PlayStation 5 (2020) *built*, PlayStation 
 
 Betamax cassette (1975) *built*, Elcaset (1976) *built*, Video8 cassette (1985) *built*, DAT cassette (1987) *built*.
 
-**Sony Vita** (3 machines, 2 shapes)
+**Sony Vita** (3 machines, 0 shapes)
 
-PlayStation Vita (PCH-1000) (2011) *built*, PlayStation TV (Vita TV) (2013), PlayStation Vita (PCH-2000) (2013).
+PlayStation Vita (PCH-1000) (2011) *built*, PlayStation TV (Vita TV) (2013) *built*, PlayStation Vita (PCH-2000) (2013) *built*.
 
 **Tapwave Zodiac** (1 machines, 1 shapes)
 
