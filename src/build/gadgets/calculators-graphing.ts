@@ -319,8 +319,8 @@ export function ti84Plus(_lay?: Lay, state?: DeviceState): Doored {
       // the back: a strip for a name, a plate, two long grooves with a strip between them, the latch and the door of the cells, the rubber foot and the screws
       strokes("hole", [[[-30, 173.4], [30, 173.4], [30, 182.6], [15, 183.8], [0, 184.2], [-15, 183.8], [-30, 182.6]], spot(0, 163.8, 42, 11, 1.2), spot(0, 140.3, 42.4, 4.6, 1.6), [[-23.6, 8.8], [-18, 8.6], [-9, 6.6], [9, 6.6], [18, 8.6], [23.6, 8.8]]].map((points, i): Point[] => (i === 3 ? points : [...points, points[0]]) as Point[]), 0.4, back, { only: "mesh" }),
       flats("hole", [spot(0, 151.1, 43.6, 5.8, 2.8, 5), spot(0, 129.5, 43.6, 5.6, 2.7, 5), spot(0, 110.5, 21.6, 13.4)], back, { only: "mesh" }),
-      ...[151.1, 129.5].map((y) => bar("calc-jet", 40.4, 3.2, 0.3, 1.4, back.clone().multiply(new THREE.Matrix4().makeTranslation(0, y - 0.5, 0)), { weight: 0, only: "mesh" })),
-      ...[-28, 28].map((x) => pushed("rubber", circle(1, 18, 0, 0).map(([u, v]): Point => [u * 2.2, v * 5.4]), 0.8, 0.3, back.clone().multiply(new THREE.Matrix4().makeTranslation(x, 163.6, -0.1)), { weight: 0, only: "mesh" })),
+      ...[151.1, 129.5].map((y) => pushed("calc-jet", roundRect(40.4, 3.2, 1.4, 3), 0.3, 0, back.clone().multiply(new THREE.Matrix4().makeTranslation(0, y - 0.5, -0.15)), { weight: 0, only: "mesh" })),
+      ...[-28, 28].map((x) => pushed("rubber", circle(1, 18, 0, 0).map(([u, v]): Point => [u * 2.2, v * 5.4]), 0.8, 0.3, back.clone().multiply(new THREE.Matrix4().makeTranslation(x, 163.6, -0.1)), { weight: 0, only: "mesh" }, 1)),
       flats("hole", [[-34.6, 90], [34.6, 90], [-24.8, 11.4], [24.8, 11.4], [-32.6, 181], [32.6, 181]].map(([x, y]) => circle(1.6, 12, x, y)), back, { only: "mesh" }),
       // the top edge: the round socket of the link cable at one end, and at the other the small one for a computer
       stud("calc-coal", 5, 0.24, 0, socket(-1, -8.8), { weight: 0, only: "mesh" }, 24),

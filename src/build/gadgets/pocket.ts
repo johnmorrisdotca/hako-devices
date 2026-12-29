@@ -1,13 +1,15 @@
 import { BufferGeometry, Float32BufferAttribute } from "three";
-import type { DeviceState } from "../../moving.ts";
+import { type DeviceState, placesOf, plugOf } from "../../moving.ts";
 import { inside } from "../bore.ts";
 import { doorOf, type Doored } from "../doors.ts";
-import type { Lay } from "../placing.ts";
+import { type Lay, seated } from "../placing.ts";
 import { port } from "../ports.ts";
 import { bar, circle, facing, type Piece, place, type Point, pushed, roundRect, sheet, solid, stud, turned } from "../solid.ts";
+import { backupCell, loadCells } from "./bays.ts";
 import { fine, socket } from "./console-wells.ts";
 import { facingOut, letter } from "./controllers.ts";
 import { layer, plate } from "./flat-shell.ts";
+import { fitted } from "./organiser-parts.ts";
 import { face, well } from "./playstation-faces.ts";
 
 const black = "pocket-black";
@@ -189,7 +191,14 @@ function pocket(colour: boolean, state?: DeviceState): Doored {
       pieces.push(...socket(facing.back(x, y, -z), circle(2.9, 12), 3));
     }
   }
-  return { pieces, doors: rear.doors };
+  const model: Doored = { pieces, doors: rear.doors };
+  if (!colour) {
+    const key = "neo-geo-pocket";
+    loadCells(model, key, state);
+    const plug = plugOf("cr2032-battery");
+    if (plug) fitted(model, seated(placesOf(key).backup, plug), backupCell("cr2032", "coin", state), "backup", state, key);
+  }
+  return model;
 }
 
 export const neoPocket = (_lay?: Lay, state?: DeviceState) => pocket(false, state);

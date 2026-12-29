@@ -19,7 +19,7 @@ export function heldCell(pieces: readonly Piece[], key: string, frame: THREE.Mat
 }
 
 /** The coin cell that keeps a calculator's memory, standing on z = 0 behind the cover `under`. */
-export function backupCell(kind: "cr1616" | "sr44sw", under: string, state?: DeviceState): Gadget {
+export function backupCell(kind: "cr2032" | "cr1616" | "sr44sw", under: string, state?: DeviceState): Gadget {
   const { across, high } = BUTTON[kind];
   return { pieces: heldCell(unseen(buttonCell(kind, 16).pieces, under, state), `${kind}-battery`, place(), across, high, under) };
 }
