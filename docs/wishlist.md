@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 464 distinct shapes still to build. 2323 entries are already built: the 1443 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 459 distinct shapes still to build. 2328 entries are already built: the 1448 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,7 +10,7 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **99** | **143** |
+| **1** | **Retro phones and PDAs** | **237** | **98** | **143** |
 |  | Nokia | 59 | 11 | 54 |
 |  | Palm | 48 | 29 | 17 |
 |  | BlackBerry | 32 | 6 | 21 |
@@ -27,7 +27,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | IBM | 1 | 1 | 1 |
 |  | Kyocera | 1 | 1 | 1 |
 |  | Qualcomm | 1 | 1 | 0 |
-|  | Sharp | 1 | 1 | 0 |
+|  | Sharp | 1 | 0 | 0 |
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
@@ -248,13 +248,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NeXT Printers | 2 | 2 | 0 |
 |  | NeXT Keyboards | 2 | 2 | 0 |
 |  | NeXT Boards | 1 | 1 | 0 |
-| **13** | **Calculators** | **34** | **14** | **19** |
+| **13** | **Calculators** | **34** | **10** | **19** |
 |  | Voyager | 6 | 0 | 6 |
 |  | TI-83 | 3 | 0 | 3 |
 |  | Curta | 2 | 1 | 1 |
 |  | fx-82 | 2 | 1 | 0 |
 |  | TI graphing | 2 | 0 | 2 |
-|  | TI-Nspire | 2 | 2 | 0 |
+|  | TI-Nspire | 2 | 0 | 0 |
 |  | HP-35 | 1 | 0 | 1 |
 |  | 48 | 1 | 1 | 0 |
 |  | TI-84 | 1 | 0 | 1 |
@@ -262,7 +262,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | EL-8 | 1 | 1 | 0 |
 |  | fx graphing | 1 | 1 | 0 |
 |  | Calculator watch | 1 | 1 | 0 |
-|  | Executive | 1 | 1 | 0 |
+|  | Executive | 1 | 0 | 0 |
 |  | 141-PF | 1 | 1 | 0 |
 |  | Pocketronic | 1 | 1 | 0 |
 |  | HP-41 | 1 | 0 | 1 |
@@ -270,7 +270,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Bowmar Brain | 1 | 1 | 0 |
 |  | HP 9100 | 1 | 1 | 0 |
 |  | HP-45 | 1 | 0 | 1 |
-|  | TI SR | 1 | 1 | 0 |
+|  | TI SR | 1 | 0 | 0 |
 |  | HP-25 | 1 | 0 | 1 |
 | **14** | **Personal music** | **13** | **9** | **4** |
 |  | Walkman | 4 | 2 | 2 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **464** | **2070** |
+|  | **Total** | **2869** | **459** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 99 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 98 shapes to build)
 
 **Apple Newton** (8 machines, 2 shapes)
 
@@ -650,9 +650,9 @@ Qualcomm pdQ 800 (1998).
 
 Samsung SGH-E250 (2006) *built*, Samsung SGH-E900 (2006) *built*.
 
-**Sharp Zaurus** (1 machines, 1 shapes)
+**Sharp Zaurus** (1 machines, 0 shapes)
 
-Sharp Zaurus SL-5500 (2001).
+Sharp Zaurus SL-5500 (2001) *built*.
 
 **Siemens C series** (1 machines, 0 shapes)
 
@@ -1880,7 +1880,7 @@ NeXT Keyboard, NeXT Mouse.
 
 NeXT Laser Printer (1988), NeXT Color Printer.
 
-### Phase 13: Calculators (34 machines, 14 shapes to build)
+### Phase 13: Calculators (34 machines, 10 shapes to build)
 
 **Bowmar Brain** (1 machines, 1 shapes)
 
@@ -1946,13 +1946,13 @@ HP-11C (1981) *built*, HP-12C (1981) *built*, HP-10C (1982) *built*, HP-15C (198
 
 Sharp EL-8 (1971).
 
-**Sinclair Executive** (1 machines, 1 shapes)
+**Sinclair Executive** (1 machines, 0 shapes)
 
-Sinclair Executive (1972).
+Sinclair Executive (1972) *built*.
 
-**Texas Instruments TI SR** (1 machines, 1 shapes)
+**Texas Instruments TI SR** (1 machines, 0 shapes)
 
-TI SR-50 (1974).
+TI SR-50 (1974) *built*.
 
 **Texas Instruments TI graphing** (2 machines, 0 shapes)
 
@@ -1970,9 +1970,9 @@ TI-83 (1996) *built*, TI-83 Plus (1999) *built*, TI-83 Plus Silver Edition (2001
 
 TI-84 Plus (2004) *built*.
 
-**Texas Instruments TI-Nspire** (2 machines, 2 shapes)
+**Texas Instruments TI-Nspire** (2 machines, 0 shapes)
 
-TI-Nspire, TI-Nspire CX.
+TI-Nspire *built*, TI-Nspire CX *built*.
 
 ### Phase 14: Personal music (13 machines, 9 shapes to build)
 

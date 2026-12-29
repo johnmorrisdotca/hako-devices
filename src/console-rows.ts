@@ -61,4 +61,9 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["sharp-x68000", "Sharp X68000", "classics", null, {}],
   ["teradrive", "TeraDrive", "classics", null, {}],
   ["mega-jet", "Mega Jet", "classics", null, {}],
+  ["ti-sr-50", "TI SR-50", "classics", null, {}],
+  ["sinclair-executive", "Sinclair Executive", "classics", null, {}],
+  ["ti-nspire", "TI-Nspire", "classics", null, {}],
+  ["ti-nspire-cx", "TI-Nspire CX", "classics", null, {}],
+  ["sharp-zaurus-sl-5500", "Sharp Zaurus SL-5500", "classics", null, {}],
 ];
