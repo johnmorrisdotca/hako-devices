@@ -1,6 +1,18 @@
 import { appleDesignKeyboard, appleKeyboardAluminium, lisaKeyboard, newtonKeyboard, appleKeyboardII, appleKeyboardM0116, appleKeyboardWhite, appleProKeyboard, appleUsbKeyboard, appleWirelessKeyboard2007, magicKeyboard2015, magicKeyboard2021, magicKeyboardNumeric, desktopBusKeyboard, extendedKeyboard, extendedKeyboardII, macNumericKeypad, macPlusKeyboard } from "./apple-keyboards.ts";
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import { desktopBusMouse, desktopBusMouseII, lisaMouse, macintoshMouse, magicMouse1, magicMouse2, magicMouse3, mightyMouse, mouseII, mouseIIe, proMouse } from "./apple-mice.ts";
+import { CAST_GOOGLE_TV_GADGETS } from "./cast-google-tv.ts";
+import { FIRE_TV_GADGETS } from "./cast-fire-tv.ts";
+import { TABLETOP_GADGETS } from "./game-and-watch-tabletop.ts";
+import { PANORAMA_GADGETS } from "./game-and-watch-panorama.ts";
+import { GOLD_GADGETS } from "./game-and-watch-gold.ts";
+import { UPRIGHT_WATCH_GADGETS } from "./game-and-watch-upright.ts";
+import { SWITCH_2 } from "./switch-2.ts";
+import { COLOR_TV_GAMES } from "./consoles-tv-game.ts";
+import { UPRIGHT_GADGETS } from "./handhelds-upright.ts";
+import { DS_GADGETS } from "./handhelds-ds.ts";
+import { ADVANCE_GADGETS } from "./handhelds-advance.ts";
+import { NINTENDO_LATE } from "./consoles-nintendo-late.ts";
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
 import { theA500Mini, theC64Mini } from "./retro-minis.ts";
@@ -109,10 +121,13 @@ import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 import { vectrex, vectrexController } from "./vectrex.ts";
 import { COLOUR_WATCH_GADGETS } from "./game-and-watch-colour.ts";
+import { FOLD_GADGETS } from "./folding-handhelds.ts";
+import { SLAB_2DS_GADGETS } from "./nintendo-2ds.ts";
 import { GAME_AND_WATCH_GADGETS } from "./game-and-watch.ts";
 import { MULTI_GADGETS, SIDE_GADGETS } from "./game-and-watch-multi.ts";
 import { XSERVE_GADGETS } from "./xserve.ts";
 import { DISPLAY_GADGETS } from "./apple-displays.ts";
+import { MESSAGEPAD_110_GADGETS } from "./messagepad-110.ts";
 import { SILVER_GADGETS } from "./game-and-watch-silver.ts";
 import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
 import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
@@ -135,9 +150,24 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...GAME_AND_WATCH_GADGETS,
   ...SILVER_GADGETS,
   ...COLOUR_WATCH_GADGETS,
+  ...FOLD_GADGETS,
+  ...CAST_GOOGLE_TV_GADGETS,
+  ...FIRE_TV_GADGETS,
+  ...TABLETOP_GADGETS,
+  ...PANORAMA_GADGETS,
+  ...GOLD_GADGETS,
+  ...UPRIGHT_WATCH_GADGETS,
+  ...SWITCH_2,
+  ...COLOR_TV_GAMES,
+  ...UPRIGHT_GADGETS,
+  ...DS_GADGETS,
+  ...ADVANCE_GADGETS,
+  ...NINTENDO_LATE,
+  ...SLAB_2DS_GADGETS,
   ...MULTI_GADGETS,
   ...XSERVE_GADGETS,
   ...DISPLAY_GADGETS,
+  ...MESSAGEPAD_110_GADGETS,
   ...SIDE_GADGETS,
   ...PRINTERS,
   ...GOPROS,

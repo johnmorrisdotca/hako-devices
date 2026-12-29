@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { DeviceState } from "../moving.ts";
 import { STROKES } from "./gadgets/letters.ts";
-import { type Box, disc, type Material, roundedSquare, type Vec3 } from "./kit.ts";
+import { type Box, disc, type Material, roundedSquare, slab, type Vec3 } from "./kit.ts";
 import type { SlabAdd } from "./tablets.ts";
 
 /** A slab built to move: its box, the node its keys go in and what is written beside that node about each. */
@@ -28,8 +28,8 @@ const TRAVEL = 0.28;
 /** A pad with rounded shoulders: its middle from the top, how wide it is, its corner radius, the radius of the key in its middle, its material and the metal rim round it when it has one. */
 export type Pad = readonly [y: number, wide: number, r: number, button: number, material: Material, rim?: Material];
 
-/** A key below the picture, narrower at its foot: its middle from the top, its widths at the top and at the foot, its height and its name. */
-export type FootKey = readonly [y: number, top: number, foot: number, h: number, name: string];
+/** A key below the picture: its middle from the top, widths at the top and foot, height and name. Equal widths allow a rounded key with a corner radius. */
+export type FootKey = readonly [y: number, top: number, foot: number, h: number, name: string, radius?: number];
 
 /** Up, down, left and right, the order a key with four names is written in. */
 const ARMS = [[0, 1], [0, -1], [-1, 0], [1, 0]] as const;
@@ -144,7 +144,15 @@ export function drawPad(add: SlabAdd, x: number, y: number, [, wide, r, button, 
 }
 
 /** A key below the picture, about (x, y). */
-export function drawFootKey(add: SlabAdd, x: number, y: number, [, top, foot, h, name]: FootKey, moving?: Moving) {
+export function drawFootKey(add: SlabAdd, x: number, y: number, [, top, foot, h, name, radius]: FootKey, moving?: Moving) {
+  if (radius && top === foot) {
+    const rim = slab(roundedSquare(top, h, radius, 6), 0.6, 0.29, { bevelSeg: 2 });
+    add("steel", rim, [x, y, -0.4], [90, 0, 0]);
+    add("hole", new THREE.ShapeGeometry(roundedSquare(top - 0.5, h - 0.5, radius - 0.25, 6)), [x, y, 0.21]);
+    const cap = slab(roundedSquare(top - 0.9, h - 0.9, radius - 0.45, 6), 0.65, 0.3, { bevelSeg: 2 });
+    key(add, moving, [x, y, -0.18], [name], [["black-glass", cap.rotateX(Math.PI / 2)]]);
+    return;
+  }
   const at = (more: number) => shape([[-top / 2 - more, h / 2 + more], [-foot / 2 - more, -h / 2 - more], [foot / 2 + more, -h / 2 - more], [top / 2 + more, h / 2 + more]]);
   add("steel", at(0.4), [x, y, 0.2]);
   key(add, moving, [x, y, 0.42], [name], [["plastic-black", at(0)]]);

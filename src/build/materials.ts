@@ -163,6 +163,8 @@ export const MATERIALS = {
   print: { color: "#000000", metal: 0, rough: 0.5, alpha: 0 },
   /** Silver with a fine brush. The lines are a normal map the viewer makes in code, not a picture. */
   "brushed-silver": { color: "#c5c8cc", metal: 1, rough: 0.38, brush: "line" },
+  /** The mid grey brushed aluminium of rack units: rougher and less of a mirror, so that a long flat lid does not turn white. */
+  "rack-alu": { color: "#858990", metal: 0.55, rough: 0.6, brush: "line" },
   /** A flat plastic with no shine. */
   "matte-plastic": { color: "#2a2c31", metal: 0, rough: 0.86 },
   /** A dark glass screen. */
@@ -173,6 +175,7 @@ export const MATERIALS = {
   "visor-green": { color: "#006c61", metal: 0, rough: 0.36, alpha: 0.76 },
   "visor-ice": { color: "#767e87", metal: 0, rough: 0.42 },
   "palm-lcd": { color: "#4f5845", metal: 0, rough: 0.6 },
+  "newton-green": { color: "#161d1b", metal: 0, rough: 0.58 },
   "newton-shell": { color: "#111b22", metal: 0, rough: 0.56 },
   "newton-lcd": { color: "#283927", metal: 0, rough: 0.44 },
   "newton-strip": { color: "#394b3b", metal: 0, rough: 0.53 },

@@ -164,4 +164,5 @@ const lidAt = (at: readonly [number, number, number], axis: readonly [number, nu
 
 export const WATCH_OPENINGS: Record<string, Record<string, Opening>> = Object.fromEntries([...MULTIS.map((multi) => [multi.key, lidAt([0, 12.3, -34.4], [-1, 0, 0])]), ...SIDES.map((side) => [side.key, lidAt([-42.5, 13, 0], [0, 0, 1])])]);
 
-export const WATCH_PRESSINGS: Record<string, Pressing> = Object.fromEntries([...WATCHES, ...SILVERS, ...MULTIS, ...SIDES].map((watch) => [watch.key, { sound: "click-key" }]));
+const COLOUR = ["super-mario-bros", "the-legend-of-zelda"].map((game) => ({ key: `game-and-watch-${game}-35th-anniversary-edition` }));
+export const WATCH_PRESSINGS: Record<string, Pressing> = Object.fromEntries([...WATCHES, ...SILVERS, ...MULTIS, ...SIDES, ...COLOUR].map((watch) => [watch.key, { sound: "click-key" }]));
