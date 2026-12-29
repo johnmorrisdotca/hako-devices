@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2872 machines. 311 distinct shapes still to build. 2485 entries are already built: the 1605 devices in this package, plus the real models those meshes cover. 2072 entries have a sourced size; the other 800 are `null` on purpose.**
+**2872 machines. 308 distinct shapes still to build. 2488 entries are already built: the 1608 devices in this package, plus the real models those meshes cover. 2072 entries have a sourced size; the other 800 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -99,10 +99,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 0 | 0 |
 |  | Non-Linear Systems | 1 | 0 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **908** | **43** | **830** |
+| **4** | **Apple** | **908** | **41** | **830** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
-|  | MacBook Pro | 69 | 2 | 65 |
+|  | MacBook Pro | 69 | 0 | 65 |
 |  | iMac | 68 | 0 | 66 |
 |  | PowerBook | 61 | 1 | 60 |
 |  | iPhone | 55 | 0 | 55 |
@@ -142,7 +142,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Remote | 2 | 0 | 1 |
 |  | Earbuds | 1 | 0 | 0 |
 |  | Scanner | 1 | 0 | 0 |
-| **5** | **Microsoft** | **78** | **5** | **54** |
+| **5** | **Microsoft** | **78** | **4** | **54** |
 |  | Surface Laptop | 17 | 0 | 7 |
 |  | Surface Pro | 16 | 0 | 14 |
 |  | Zune | 9 | 0 | 9 |
@@ -157,7 +157,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Surface Laptop Studio | 2 | 1 | 1 |
 |  | Surface table | 2 | 0 | 0 |
 |  | Surface Laptop SE | 1 | 0 | 0 |
-|  | Surface Neo | 1 | 1 | 0 |
+|  | Surface Neo | 1 | 0 | 0 |
 | **6** | **What is built today** | **58** | **0** | **16** |
 |  | Raspberry Pi | 20 | 0 | 0 |
 |  | Clients | 8 | 0 | 0 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2872** | **311** | **2072** |
+|  | **Total** | **2872** | **308** | **2072** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984) *built*.
 
-### Phase 4: Apple (908 machines, 43 shapes to build)
+### Phase 4: Apple (908 machines, 41 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1356,9 +1356,9 @@ MacBook (13-inch, Late 2006) *built*, MacBook (13-inch, Mid 2006) *built*, MacBo
 
 MacBook Air (Early 2008) *built*, MacBook Air (Late 2008) *built*, MacBook Air (Mid 2009) *built*, MacBook Air (11-inch, Late 2010) *built*, MacBook Air (13-inch, Late 2010) *built*, MacBook Air (11-inch, Mid 2011) *built*, MacBook Air (13-inch, Mid 2011) *built*, MacBook Air (11-inch, Mid 2012) *built*, MacBook Air (13-inch, Mid 2012) *built*, MacBook Air (11-inch, Mid 2013) *built*, MacBook Air (13-inch, Mid 2013) *built*, MacBook Air (11-inch, Early 2014) *built*, MacBook Air (13-inch, Early 2014) *built*, MacBook Air (11-inch, Early 2015) *built*, MacBook Air (13-inch, Early 2015) *built*, MacBook Air (13-inch, 2017) *built*, MacBook Air (Retina, 13-inch, 2018) *built*, MacBook Air (Retina, 13-inch, 2019) *built*, MacBook Air (M1, 2020) *built*, MacBook Air (Retina, 13-inch, 2020) *built*, MacBook Air (M2, 2022) *built*, MacBook Air (15-inch, M2, 2023) *built*, MacBook Air (13-inch, M3, 2024) *built*, MacBook Air (15-inch, M3, 2024) *built*, MacBook Air (13-inch, M4, 2025) *built*, MacBook Air (15-inch, M4, 2025) *built*, MacBook Air (13-inch, M5) (2026) *built*, MacBook Air (15-inch, M5) (2026) *built*.
 
-**MacBook Pro** (69 machines, 2 shapes)
+**MacBook Pro** (69 machines, 0 shapes)
 
-MacBook Pro (15-inch Glossy) (2006) *built*, MacBook Pro (17-inch) (2006) *built*, MacBook Pro (Late 2006) (15-inch) *built*, MacBook Pro (Late 2006) (17-inch) *built*, MacBook Pro (original) (2006) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (15-inch, Late 2008) *built*, MacBook Pro (Early 2008, 15-inch) *built*, MacBook Pro (Early 2008, 17-inch) *built*, MacBook Pro (13-inch, Mid 2009) *built*, MacBook Pro (15-inch, Mid 2009) and (15-inch, 2.53 GHz, Mid 2009) *built*, MacBook Pro (17-inch, Early 2009) *built*, MacBook Pro (17-inch, Mid 2009) *built*, MacBook Pro (13-inch, Mid 2010) *built*, MacBook Pro (15-inch, Mid 2010) *built*, MacBook Pro (17-inch, Mid 2010) *built*, MacBook Pro (13-inch, Early 2011) *built*, MacBook Pro (13-inch, Late 2011) *built*, MacBook Pro (15-inch, Early 2011) *built*, MacBook Pro (15-inch, Late 2011) *built*, MacBook Pro (17-inch, Early 2011) *built*, MacBook Pro (17-inch, Late 2011) *built*, MacBook Pro (13-inch, Mid 2012) *built*, MacBook Pro (15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Late 2012) *built*, MacBook Pro (Retina, 15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Early 2013) *built*, MacBook Pro (Retina, 13-inch, Late 2013) *built*, MacBook Pro (Retina, 15-inch, Early 2013) *built*, MacBook Pro (Retina, 15-inch, Late 2013) *built*, MacBook Pro (Retina, 13-inch, Mid 2014) *built*, MacBook Pro (Retina, 15-inch, Mid 2014) *built*, MacBook Pro (Retina, 13-inch, Early 2015) *built*, MacBook Pro (Retina, 15-inch, Mid 2015) *built*, MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2016) *built*, MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2017) *built*, MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2018) *built*, MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2019) *built*, MacBook Pro (16-inch, 2019) *built*, MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, M1, 2020) *built*, MacBook Pro (14-inch, 2021) *built*, MacBook Pro (16-inch, 2021) *built*, MacBook Pro (13-inch, M2, 2022) *built*, MacBook Pro (14-inch, 2023) *built*, MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) *built*, MacBook Pro (14-inch, M3, Nov 2023) *built*, MacBook Pro (16-inch, 2023) *built*, MacBook Pro (16-inch, Nov 2023) *built*, MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) *built*, MacBook Pro (14-inch, M4, 2024) *built*, MacBook Pro (16-inch, 2024) *built*, MacBook Pro (14-inch, M5) (2025) *built*, MacBook Pro (14-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro (14-inch, M6) (2026) *built*, MacBook Pro (16-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro with PROLED XDR Display (14-inch) (2026), MacBook Pro with PROLED XDR Display (16-inch) (2026).
+MacBook Pro (15-inch Glossy) (2006) *built*, MacBook Pro (17-inch) (2006) *built*, MacBook Pro (Late 2006) (15-inch) *built*, MacBook Pro (Late 2006) (17-inch) *built*, MacBook Pro (original) (2006) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (15-inch, Late 2008) *built*, MacBook Pro (Early 2008, 15-inch) *built*, MacBook Pro (Early 2008, 17-inch) *built*, MacBook Pro (13-inch, Mid 2009) *built*, MacBook Pro (15-inch, Mid 2009) and (15-inch, 2.53 GHz, Mid 2009) *built*, MacBook Pro (17-inch, Early 2009) *built*, MacBook Pro (17-inch, Mid 2009) *built*, MacBook Pro (13-inch, Mid 2010) *built*, MacBook Pro (15-inch, Mid 2010) *built*, MacBook Pro (17-inch, Mid 2010) *built*, MacBook Pro (13-inch, Early 2011) *built*, MacBook Pro (13-inch, Late 2011) *built*, MacBook Pro (15-inch, Early 2011) *built*, MacBook Pro (15-inch, Late 2011) *built*, MacBook Pro (17-inch, Early 2011) *built*, MacBook Pro (17-inch, Late 2011) *built*, MacBook Pro (13-inch, Mid 2012) *built*, MacBook Pro (15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Late 2012) *built*, MacBook Pro (Retina, 15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Early 2013) *built*, MacBook Pro (Retina, 13-inch, Late 2013) *built*, MacBook Pro (Retina, 15-inch, Early 2013) *built*, MacBook Pro (Retina, 15-inch, Late 2013) *built*, MacBook Pro (Retina, 13-inch, Mid 2014) *built*, MacBook Pro (Retina, 15-inch, Mid 2014) *built*, MacBook Pro (Retina, 13-inch, Early 2015) *built*, MacBook Pro (Retina, 15-inch, Mid 2015) *built*, MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2016) *built*, MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2017) *built*, MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2018) *built*, MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2019) *built*, MacBook Pro (16-inch, 2019) *built*, MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, M1, 2020) *built*, MacBook Pro (14-inch, 2021) *built*, MacBook Pro (16-inch, 2021) *built*, MacBook Pro (13-inch, M2, 2022) *built*, MacBook Pro (14-inch, 2023) *built*, MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) *built*, MacBook Pro (14-inch, M3, Nov 2023) *built*, MacBook Pro (16-inch, 2023) *built*, MacBook Pro (16-inch, Nov 2023) *built*, MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) *built*, MacBook Pro (14-inch, M4, 2024) *built*, MacBook Pro (16-inch, 2024) *built*, MacBook Pro (14-inch, M5) (2025) *built*, MacBook Pro (14-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro (14-inch, M6) (2026) *built*, MacBook Pro (16-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro with PROLED XDR Display (14-inch) (2026) *built*, MacBook Pro with PROLED XDR Display (16-inch) (2026) *built*.
 
 **Macintosh II** (8 machines, 0 shapes)
 
@@ -1456,7 +1456,7 @@ iPod (Scroll Wheel) (2001) *built*, iPod (Touch Wheel) (2002) *built*, iPod (Doc
 
 Wired earphones / 有線イヤホン *built*.
 
-### Phase 5: Microsoft (78 machines, 5 shapes to build)
+### Phase 5: Microsoft (78 machines, 4 shapes to build)
 
 **ThinkPad** (5 machines, 0 shapes)
 
@@ -1498,9 +1498,9 @@ Surface Laptop SE (2022) *built*.
 
 Surface Laptop Studio (2021), Surface Laptop Studio 2 (2023).
 
-**Surface Neo** (1 machines, 1 shapes)
+**Surface Neo** (1 machines, 0 shapes)
 
-Surface Neo (2019).
+Surface Neo (2019) *built*.
 
 **Surface Pro** (16 machines, 0 shapes)
 

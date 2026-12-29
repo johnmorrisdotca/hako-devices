@@ -221,4 +221,7 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["amazon-kindle-scribe", "Kindle Scribe (1st generation)", "classics", [200, 5.8, 230], {}],
   ["drobo-5n", "Drobo 5N", "classics", [150.3, 262.3, 185.4], {}],
   ["bandai-tamagotchi", "Tamagotchi", "classics", [45, 19, 55], {}],
+  ["macbook-pro-with-proled-xdr-display-14-inch", "MacBook Pro with PROLED XDR Display (14-inch)", "classics", [310.9, 216.4, 15], {}],
+  ["macbook-pro-with-proled-xdr-display-16-inch", "MacBook Pro with PROLED XDR Display (16-inch)", "classics", [355.6, 244.3, 16], {}],
+  ["surface-neo", "Surface Neo", "classics", [203, 140, 12], {}],
 ];
