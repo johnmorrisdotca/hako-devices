@@ -7,7 +7,8 @@ import { seam } from "./parts.ts";
 
 const [W, D, H] = [112, 12, 66];
 
-const shape = ([kind, , , , w, h]: Mark): Point[] => {
+/** A mark of a screen picture as an outline. */
+export const markShape = ([kind, , , , w, h]: Mark): Point[] => {
   if (kind === "box") return roundRect(w, h, Math.min(w, h) * 0.15, 2);
   if (kind === "peak") return [[-w / 2, -h / 2], [w / 2, -h / 2], [0, h / 2]];
   return Array.from({ length: 20 }, (_, i): Point => [(w / 2) * Math.cos((i * Math.PI) / 10), (h / 2) * Math.sin((i * Math.PI) / 10)]);
@@ -20,7 +21,7 @@ function screen(watch: Watch): Piece[] {
     pushed(watch.mount, roundRect(67, 43, 3, 4), 1, 0.5, on(1, 0, 0), { weight: 1.1 }),
     sheet(watch.trim, roundRect(58, 37, 2, 3), on(0.5, 1, 1.05), { weight: 0.6 }),
     sheet("lcd-grey", roundRect(55, 34, 1, 2), on(0.5, 1, 1.15), { weight: 0.8 }),
-    ...watch.art.map((mark, i) => sheet(mark[1], shape(mark), on(0.5 + mark[2], 1 + mark[3], 1.2 + i * 0.004), { weight: 0.2 })),
+    ...watch.art.map((mark, i) => sheet(mark[1], markShape(mark), on(0.5 + mark[2], 1 + mark[3], 1.2 + i * 0.004), { weight: 0.2 })),
     // the game's name and the line below the screen, as plain bars
     sheet("plastic-grey", roundRect(14, 1.8, 0.6, 1), on(1, 19.8, 1.05), { weight: 0.3 }),
     sheet("plastic-grey", roundRect(19, 1.8, 0.6, 1), on(1, -19.8, 1.05), { weight: 0.3 }),

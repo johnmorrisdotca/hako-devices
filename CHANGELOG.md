@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew nine more Game & Watch: Ball, Flagman, Vermin and Judge of the silver series, and the Donkey Kong, Green House, Oil Panic, Zelda and Mario Bros. multi screens, which open and shut on their hinges. Every key presses, and the pictures on the screens are our own plain shapes. / Game & Watch をさらに9機種描きました。シルバーシリーズの Ball、Flagman、Vermin、Judge と、マルチスクリーンの Donkey Kong、Green House、Oil Panic、Zelda、Mario Bros. です。マルチスクリーンは開け閉めでき、どのキーも押せます。画面の絵はオリジナルの簡単な図形です。
 - Added seven handhelds that share a case with one already drawn: the Pilot 5000, PalmPilot Personal and Professional, Palm Vx, and the Visor, Visor Solo and Visor Platinum. / すでに描いた機種と同じ本体の携帯情報端末を7機種追加しました。Pilot 5000、PalmPilot Personal と Professional、Palm Vx、Visor、Visor Solo、Visor Platinum です。
 - Drew the PC Engine CoreGrafx and CoreGrafx II: the PC Engine's case in their colours, with the round picture and sound socket on the side. / PC Engine CoreGrafx と CoreGrafx II を描きました。PC Engine と同じ形を各モデルの色にして、側面に丸い映像・音声の端子を付けました。
 - Drew nine Microsoft Zune models: the 30, the 80 and 120, the 4, 8 and 16, and the three Zune HD sizes. The pads and keys press, and the hold switches slide. / Microsoft の Zune を9機種描きました。30、80と120、4・8・16、Zune HD の3機種です。パッドとボタンが押せて、ホールドスイッチがスライドします。

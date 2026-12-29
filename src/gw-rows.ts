@@ -1,5 +1,6 @@
 // The Game & Watch wide screens: one body in ten colourings, with a row for each game. The pictures on the glass are our own plain shapes.
 import type { Material } from "./build/kit.ts";
+import type { Opening } from "./moving.ts";
 import type { Pressing } from "./pressings.ts";
 
 /** A shape on the glass, in millimetres from the screen's middle: a box, a round or a three-cornered one. */
@@ -16,6 +17,16 @@ export interface Watch {
   /** two buttons, a left and a right; four at the corners; or one on the left and two on the right */
   keys: "two" | "four" | "tennis";
   stripes?: boolean;
+  art: readonly Mark[];
+}
+
+/** One of the silver series: its case and keys, two or four, and the words over four keys when they have no numbers. */
+export interface Silver {
+  key: string;
+  shell: Material;
+  button: Material;
+  keys: "two" | "four";
+  words?: readonly [string, string];
   art: readonly Mark[];
 }
 
@@ -36,4 +47,96 @@ export const WATCHES: readonly Watch[] = [
   { key: "game-and-watch-snoopy-tennis-sp-30", shell: "shell-violet", plate: "console-cream", mount: "brushed-silver", trim: "shell-violet", button: "button-magenta", keys: "tennis", art: [["box", "lcd-dark", -2, -5, 0.8, 18], ...row(4, (i) => ["box", "lcd-dark", -2, -12 + i * 4, 3, 0.5]), ["round", "lcd-dark", -14, -2, 5, 8], ["round", "lcd-dark", 14, -6, 5, 8], ["round", "lcd-dark", 4, 7, 2.4, 2.4], ["box", "console-green", 0, -15, 46, 1.6]] },
 ];
 
-export const WATCH_PRESSINGS: Record<string, Pressing> = Object.fromEntries(WATCHES.map((watch) => [watch.key, { sound: "click-key" }]));
+const figure = (x: number, y: number): Mark[] => [["round", "lcd-dark", x, y + 3, 3.6, 3.6], ["box", "lcd-dark", x, y - 1, 3, 5], ["box", "lcd-dark", x - 1.6, y - 5.5, 1.2, 4], ["box", "lcd-dark", x + 1.6, y - 5.5, 1.2, 4]];
+
+export const SILVERS: readonly Silver[] = [
+  { key: "game-and-watch-ball-ac-01", shell: "console-red", button: "button-red", keys: "two", art: [...figure(0, -2), ["box", "lcd-dark", -6, -3, 9, 1.2], ["box", "lcd-dark", 6, -3, 9, 1.2], ...row(5, (i) => ["round", "lcd-dark", -12 + i * 6, 6 + (i === 2 ? 3 : i % 2 === 0 ? -1 : 1.5), 2.6, 2.6])] },
+  { key: "game-and-watch-flagman-fl-02", shell: "player-orange", button: "button-red", keys: "four", art: [...figure(0, -2), ...row(4, (i) => ["box", "lcd-dark", i < 2 ? -13 : 13, i % 2 ? -5 : 4, 5, 5]), ["box", "lcd-dark", -7, 3, 8, 0.9], ["box", "lcd-dark", 7, -3, 8, 0.9]] },
+  { key: "game-and-watch-vermin-mt-03", shell: "console-cream", button: "player-orange", keys: "two", art: [...figure(0, 1), ...row(5, (i) => ["box", "lcd-dark", -14 + i * 7, -6, 4, 0.9]), ...row(3, (i) => ["peak", "lcd-dark", -12 + i * 12, -8, 3.4, 3])] },
+  { key: "game-and-watch-judge-ip-05", shell: "shell-midnight-green", button: "button-red", keys: "four", words: ["HIT", "DODGE"], art: [...figure(-7, -1), ...figure(7, -1), ["box", "lcd-dark", -4, 3, 1, 6], ["box", "lcd-dark", -4, 6, 4, 2.4], ["box", "lcd-dark", 4, 3, 1, 6], ["box", "lcd-dark", 4, 6, 4, 2.4]] },
+];
+
+/** A multi screen: two halves with a screen each. The lower one has the keys, a direction pad with one key or two keys. */
+export interface Multi {
+  key: string;
+  shell: Material;
+  face: Material;
+  /** the two coloured panels beside the lower screen, and the plates under them that the keys stand in */
+  upper: Material;
+  keyPlate: Material;
+  pill: Material;
+  button: Material;
+  /** the other keys, when they are not the colour of the direction pad */
+  other?: Material;
+  /** the metal face of the lid */
+  plate: Material;
+  keys: "pad" | "pair";
+  /** the word under the one key beside a direction pad */
+  action?: string;
+  start?: boolean;
+  lower: readonly Mark[];
+  upper2: readonly Mark[];
+  cover: readonly Mark[];
+}
+
+const ledge = (y: number, x = 0, w = 40): Mark => ["box", "console-brown", x, y, w, 1.2];
+const ladder = (x: number, y: number, h: number): Mark[] => [["box", "console-brown", x - 2, y, 0.6, h], ["box", "console-brown", x + 2, y, 0.6, h], ...row(4, (i) => ["box", "console-brown", x, y - h / 2 + (i + 0.5) * (h / 4), 4, 0.5])];
+const pot = (x: number, y: number): Mark[] => [["box", "console-brown", x, y, 3.2, 2.6], ["peak", "console-green", x, y + 3, 4, 3.4]];
+
+export const MULTIS: readonly Multi[] = [
+  {
+    key: "game-and-watch-donkey-kong-dk-52", shell: "shell-tangerine", face: "shell-tangerine", upper: "shell-tangerine", keyPlate: "console-silver", pill: "plastic-black", button: "plastic-black", plate: "plate-gold", keys: "pad", start: true,
+    lower: [ledge(-11, 0, 50), ledge(1, -5), ledge(12, 6), ...ladder(15, -5, 11), ["box", "console-brown", -22, -13, 3, 4], ["peak", "console-scarlet", -22, -9, 3, 4], ...figure(-9, -4)],
+    upper2: [ledge(-10, 6), ["box", "console-brown", -19, 4, 13, 1.2], ["round", "lcd-dark", -19, 9, 9, 8], ...figure(14, -3), ["box", "lcd-dark", 4, 10, 0.6, 9], ["round", "lcd-dark", 4, 5, 3, 3]],
+    cover: [["round", "console-brown", -18, 0, 11, 14], ["box", "plate-gold", -18, 0, 11, 1], ["box", "plate-gold", -18, 4, 9, 1], ["box", "plate-gold", -18, -4, 9, 1], ["box", "console-brown", 10, -8, 30, 1.4]],
+  },
+  {
+    key: "game-and-watch-green-house-gh-54", shell: "key-green", face: "console-cream", upper: "key-green", keyPlate: "console-cream", pill: "key-green", button: "key-green", plate: "plate-gold", keys: "pad", action: "SPRAY",
+    lower: [...ladder(0, -1, 26), ledge(6, -15, 14), ledge(6, 15, 14), ledge(-7, -15, 14), ...pot(-17, 9), ...pot(-11, 9), ...pot(13, 9), ...pot(-15, -4), ...pot(16, -4), ledge(-14, 0, 50)],
+    upper2: [ledge(-10, -15, 18), ledge(-10, 15, 18), ...pot(0, 8), ...pot(-22, 3), ...pot(22, 3), ...figure(-8, -3), ["box", "console-blue", 0, 12, 46, 0.6], ["box", "console-blue", 0, 5, 0.6, 8]],
+    cover: [["round", "console-scarlet", 0, 2, 7, 7], ["box", "console-green", 0, -5, 6, 7], ["peak", "console-green", -10, -2, 9, 8], ["peak", "console-green", 10, -2, 9, 8], ["box", "console-brown", 0, -10, 24, 1.4]],
+  },
+  {
+    key: "game-and-watch-oil-panic-op-51", shell: "console-cream", face: "console-cream", upper: "console-cream", keyPlate: "console-silver", pill: "plastic-black", button: "plastic-black", plate: "plate-gold", keys: "pair",
+    lower: [["box", "console-blue", 0, 2, 18, 12], ["box", "lcd-pale", -4, 2, 5, 4], ["box", "lcd-pale", 4, 2, 5, 4], ["box", "console-scarlet", 0, 10, 9, 3], ...row(3, (i) => ["box", "console-scarlet", -8 + i * 8, -10, 6, 3.4]), ledge(-13, 0, 50)],
+    upper2: [["box", "console-blue", -8, 6, 8, 6], ["peak", "console-brown", 16, 3, 5, 8], ledge(-10, 0, 44), ...figure(-14, -3), ...row(4, (i) => ["round", "lcd-dark", -15 + i * 10, 12 - (i % 2) * 3, 1.4, 2.2])],
+    cover: [["box", "console-blue", 0, 0, 16, 12], ["peak", "console-scarlet", 0, 9, 20, 6], ["round", "lcd-dark", 18, -4, 6, 8], ["box", "console-brown", 0, -9, 36, 1.4]],
+  },
+  {
+    key: "game-and-watch-zelda-zl-65", shell: "key-green", face: "console-cream", upper: "console-cream", keyPlate: "console-cream", pill: "console-cream", button: "button-red", other: "plastic-black", plate: "plate-gold", keys: "pad", action: "ATTACK",
+    lower: [...row(4, (i) => ["peak", "console-brown", -19 + i * 13, 9, 9, 7]), ledge(-12, 0, 50), ...figure(-6, -4), ["box", "lcd-dark", -1, -3, 6, 0.9], ["round", "console-green", 12, -4, 7, 8], ["peak", "console-scarlet", 20, -8, 4, 5]],
+    upper2: [["box", "console-brown", 0, -2, 22, 14], ...row(3, (i) => ["box", "console-brown", -9 + i * 9, 7, 5, 4]), ["round", "lcd-dark", 0, -5, 7, 9], ...row(2, (i) => ["peak", "console-green", -20 + i * 40, -6, 8, 12])],
+    cover: [["peak", "console-green", -10, 1, 16, 14], ["peak", "console-green", 10, 1, 16, 14], ["peak", "console-green", 0, 9, 14, 12], ["box", "console-brown", 0, -9, 36, 1.4]],
+  },
+];
+
+/** A multi screen with its two screens side by side: a rocker of two keys on each half, and the mode keys on the right one. */
+export interface Side {
+  key: string;
+  shell: Material;
+  face: Material;
+  /** the coloured strip along the foot of each half */
+  panel: Material;
+  button: Material;
+  plate: Material;
+  left: readonly Mark[];
+  right: readonly Mark[];
+  cover: readonly Mark[];
+}
+
+const pipes: readonly Mark[] = [ledge(-9, 0, 46), ledge(2, -6, 34), ledge(12, 6, 34)];
+
+export const SIDES: readonly Side[] = [
+  {
+    key: "game-and-watch-mario-bros-mw-56", shell: "shell-plum", face: "console-cream", panel: "shell-plum", button: "button-red", plate: "plate-gold",
+    left: [...pipes, ...figure(-18, -4), ["box", "console-brown", -6, -5, 6, 4], ["box", "console-brown", 8, 6, 6, 4], ["round", "console-scarlet", 19, -12, 6, 6]],
+    right: [...pipes, ...figure(18, -4), ["box", "console-brown", 6, -5, 6, 4], ["box", "console-brown", -8, 6, 6, 4], ["box", "console-blue", -20, 8, 7, 9]],
+    cover: [["box", "console-brown", 0, 0, 14, 10], ["box", "lcd-pale", 0, 1, 14, 1], ["round", "console-scarlet", -16, 0, 10, 10], ["round", "console-green", 16, 0, 10, 10]],
+  },
+];
+
+const lidAt = (at: readonly [number, number, number], axis: readonly [number, number, number]): Record<string, Opening> => ({ lid: { hinge: { at: [...at], axis: [...axis] }, angle: 180, angleFrom: null, sound: "lid" } });
+
+export const WATCH_OPENINGS: Record<string, Record<string, Opening>> = Object.fromEntries([...MULTIS.map((multi) => [multi.key, lidAt([0, 12.3, -34.4], [-1, 0, 0])]), ...SIDES.map((side) => [side.key, lidAt([-42.5, 13, 0], [0, 0, 1])])]);
+
+export const WATCH_PRESSINGS: Record<string, Pressing> = Object.fromEntries([...WATCHES, ...SILVERS, ...MULTIS, ...SIDES].map((watch) => [watch.key, { sound: "click-key" }]));
