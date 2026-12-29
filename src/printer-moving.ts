@@ -38,6 +38,7 @@ export const PRINTER_OPENINGS: Record<string, Record<string, Opening>> = {
   },
   "stylewriter-ii": upright,
   "stylewriter-1200": upright,
+  "color-stylewriter-1500": upright,
   "portable-stylewriter": { cover: hinge(45, -79, -105) },
 };
 
@@ -50,5 +51,6 @@ export const PRINTER_PRESSINGS: Record<string, Pressing> = {
   stylewriter: { sound: "click-key" },
   "stylewriter-ii": { sound: "click-key" },
   "stylewriter-1200": { sound: "click-key" },
+  "color-stylewriter-1500": { sound: "click-key" },
   "portable-stylewriter": { sound: "flat-key" },
 };

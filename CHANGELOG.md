@@ -15,11 +15,15 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- The Network Server 500 and 700 have sockets, card slot covers and power supplies on their backs, and the Surface Book and Surface Book 2 have their ridged hinge. / Network Server 500 と 700 の背面に端子、拡張スロットのふた、電源を加え、Surface Book と Surface Book 2 を蛇腹のヒンジにしました。
+- More of the newer drawings carry the words printed on them: phones, tablets, readers, laptops, monitors and home computers. / 新しく描いた電話、タブレット、電子書籍リーダー、ノートパソコン、モニター、ホームコンピュータにも、印刷されている文字を描きました。
 - The WonderSwan Color and SwanCrystal have their deep blue and deep red, the Magic Trackpads read as aluminium with round corners, the first one’s battery tube is closed with its cap, and the sockets of the Shield TV are dark inside. / WonderSwan Color と SwanCrystal を濃い青と濃い赤にしました。Magic Trackpad はアルミの色と丸い角になり、初代の電池の筒はふたで閉じました。Shield TV の端子の中は暗くなりました。
 - Behind its two covers the Neo Geo Pocket now holds its two AAA batteries and its coin cell, which can be taken out and put back. / Neo Geo Pocket の2つのふたの中に、単4電池2本とボタン電池を入れました。取り出したり、戻したりできます。
 
 ### Added
 
+- Drew 20 Palm handhelds: the m100 family and its removable covers, the Zires, the Tungsten E, E2, C and T3, the i705, the LifeDrive, the Centro and the eMate 300. Pens come out, covers and lids open, and the Zire 71 and Tungsten T3 slide. / Palm の携帯端末を20機種描きました。m100 シリーズと取り外せるふた、Zire 各種、Tungsten E、E2、C、T3、i705、LifeDrive、Centro、eMate 300 です。ペンを抜き、ふたを開けられ、Zire 71 と Tungsten T3 はスライドします。
+- Drew 33 Roku players, among them the Roku 2, the XDS, the Express, the Streaming Sticks and the Streambar; the Pixel 2 XL to the 5a; the Siemens S25 and S45; the Ericsson GH337, GA628, A1018 and R320; the Pixel 9 and 10 Pro Fold, which open and shut; the 2022 Apple Studio Display; the HD Chromecast with Google TV; and marked three BlackBerrys and three Palm IIIs as sharing a sister model’s case. / Roku 2、XDS、Express、Streaming Stick、Streambarなど、Rokuを33機種、Pixel 2 XLから5aまで、Siemens S25とS45、EricssonのGH337、GA628、A1018、R320、開いたり閉じたりできるPixel 9 Pro Foldと10 Pro Fold、2022年のApple Studio Display、HD版のChromecast with Google TVを描きました。BlackBerryの3機種とPalm IIIの3機種は、姉妹機と同じ本体を使っています。
 - Drew the Banana Pi BPI-R1, R2, R64 and W2 with working buttons and microSD slots. / Banana Pi の BPI-R1、R2、R64、W2 を描きました。ボタンを押せて、microSD カードを差し込めます。
 - Drew the BeagleV-Ahead and BeagleBone AI-64, including the AI-64’s finned heatsink and microSD slot. / BeagleV-Ahead と BeagleBone AI-64 を描きました。AI-64 には放熱板のひだがあり、microSD カードを差し込めます。
 - Drew the Jetson TK1 with its cooling fan, three working buttons and SD card slot. / Jetson TK1 を描きました。冷却ファンがあり、3つのボタンを押せて、SD カードを差し込めます。
@@ -32,6 +36,35 @@ All notable changes to this project are written here. The format follows
 - Amazon Echo and both HomePods, turned all the way round. / Amazon Echo と HomePod の2世代を追加しました。ぐるっと回して見られます。
 - The first Apple TV with all its rear sockets, the 2017 Shield TV and the Raspberry Pi Pico 2 W. / 初代 Apple TV（背面の端子もすべて描きました）、2017年の Shield TV、Raspberry Pi Pico 2 W を追加しました。
 - QNAP TS-431K and TS-231K. / QNAP の TS-431K と TS-231K を追加しました。
+- Drew the Apple II, II Plus, IIe, IIc, IIc Plus and IIGS, and the BBC Micro, Master 128, Acorn Electron, ZX80, ZX81, Spectrum+, Spectrum 128 and Commodore 16. / Apple II、II Plus、IIe、IIc、IIc Plus、IIGSと、BBC Micro、Master 128、Acorn Electron、ZX80、ZX81、Spectrum+、Spectrum 128、Commodore 16を描きました。
+- Drew nine more Apple picture-tube monitors and Apple's five clear easel displays, most of the monitors on the case of a sister model. / Appleのブラウン管モニターをさらに9機種と、透明な脚で立つ液晶ディスプレイを5機種描きました。ブラウン管の多くは姉妹機の本体を使っています。
+- Drew the round AirPort base stations and the tall one of 2013, the Network Server towers, the iSight camera, the aluminium Apple Remote, the third Apple TV 4K and the Fire TV Cubes. / 丸いAirPortと2013年の縦長のAirPort、Network Server、iSightカメラ、アルミのApple Remote、第3世代のApple TV 4K、Fire TV Cubeを描きました。
+- Drew the Nexus 5X, the Pixel Tablet, the Kindle Paperwhite of 2012, the first Nook, the MessagePad 2000 and 2100 and the first ThinkPad X1 Carbon. / Nexus 5X、Pixel Tablet、2012年のKindle Paperwhite、初代Nook、MessagePad 2000と2100、初代ThinkPad X1 Carbonを描きました。
+- Drew the Surface Studio and the Surface Books, with their rolled hinges; the 17-inch aluminium PowerBook G4; the ThinkPad T480, the Chromebook Pixel, the Pixelbook and the Eee PC 701. / Surface StudioとSurface Book（巻き込むようなヒンジも）、17インチのアルミ製PowerBook G4、ThinkPad T480、Chromebook Pixel、Pixelbook、Eee PC 701を描きました。
+- Drew the first Galaxy Note, the Nexus 6 and Nexus 10, the Galaxy Tab 7.7, S 8.4 and S 10.5, and marked three more BlackBerrys as sharing the 7230's case. / 初代Galaxy Note、Nexus 6とNexus 10、Galaxy Tab 7.7、S 8.4、S 10.5を描きました。BlackBerryの3機種は、7230と同じ本体として加えました。
+- Drew 42 Samsung Galaxy Tab tablets, from the 2011 models with a home key to the Tab S12 Ultra; white ones have a pale front in the line drawings. / SamsungのGalaxy Tabを42機種描きました。ホームボタンのある2011年のものから、Tab S12 Ultraまでです。白い機種は、線画でも前が白くなります。
+- Drew the BlackBerry 6210, 6230, 6280 and Curve 8320. / BlackBerryの6210、6230、6280とCurve 8320を描きました。
+- Drew seven more Samsung Galaxy Tab tablets, the Amiga 500 Plus, the RAZR V3i, the Color StyleWriter 1500 and the second-generation AirTag, most on the case of a sister model. / Samsung Galaxy Tabをさらに7機種と、Amiga 500 Plus、RAZR V3i、Color StyleWriter 1500、第2世代のAirTagを描きました。多くは姉妹機の本体を使っています。
+- Drew the Nokia G10, G20, G22, G50, C20, C22, C32 and 5.4, each back in the colour of its picture. / NokiaのG10、G20、G22、G50、C20、C22、C32と5.4を描きました。背面は写真の色です。
+- Drew 15 Apple picture-tube monitors, from the AppleColor RGB of 1987 to the AppleVision 750; the Performa Display's stand tilts. / Appleのブラウン管モニターを15機種描きました。1987年のAppleColor RGBからAppleVision 750までです。Performa Displayは台が傾きます。
+- Drew six Nokia sliders and five Communicators, which slide and unfold to show their keys. / Nokiaのスライド式の電話を6台と、Communicatorを5台描きました。スライドさせたり開いたりすると、キーが出てきます。
+- Drew the Xbox One S and Xbox One X. / Xbox One SとXbox One Xを描きました。
+- Drew ten BlackBerry devices, from the first pagers to the Torch, which slides open, with every key written on and pressing. / BlackBerryを10台描きました。初めのころのポケベル型から、スライドして開くTorchまでです。どのキーにも文字があり、押せます。
+- Drew fourteen Apple printers, from the ImageWriter to the StyleWriter. / Appleのプリンターを14台描きました。ImageWriterからStyleWriterまでです。
+- Drew eight Sony Ericsson and Motorola phones, with camera covers that slide on three of them. / Sony EricssonとMotorolaの電話を8台描きました。そのうち3台は、カメラのふたがスライドします。
+- Drew eleven Nokia phones, the N-Gage pair and the N73 and N82 among them, with every key written on and pressing. / Nokiaの電話を11台描きました。N-Gageの2台とN73、N82も入っています。どのキーにも文字があり、押せます。
+- Drew nine Hewlett-Packard calculators and the 200LX palmtop, with every key written on and pressing. / Hewlett-Packardの電卓と小型パソコン200LXを合わせて9つ描きました。どのキーにも文字があり、押せます。
+- Drew nine Microsoft Surface tablets with kickstands that open. / MicrosoftのSurfaceタブレットを9つ描きました。後ろのスタンドが開きます。
+- Drew the Apple Adjustable Keyboard with its two palm rests: it opens, the halves swinging apart about the back, and every key goes down. / Apple Adjustable Keyboard を、左右の手首置きと一緒に描きました。後ろを軸にして左右に開き、どのキーも押せます。
+- Drew four more Apple keyboards: the wired aluminium keyboard with a number pad, the Lisa Keyboard, the AppleDesign Keyboard and the Newton Keyboard. Every key is written on and goes down when pressed. / Appleのキーボードをさらに4つ描きました。テンキー付きの有線アルミキーボード、Lisa、AppleDesign、Newtonのキーボードです。どのキーにも文字があり、押せます。
+- Drew forty-three PowerBooks from before the G4: the 100 series, the Duo, the 190 and 5300, the 1400, the 500 series, the 2400c, the 3400c and the G3. Every key is written on and goes down when pressed. / G4より前の PowerBook を43台描きました。100シリーズ、Duo、190と5300、1400、500シリーズ、2400c、3400c、G3です。どのキーにも文字があり、押せます。
+- Drew seven folding phones with screens inside: the Surface Duo and Duo 2, the Pixel Fold, the Galaxy Z Fold2, Z Fold4, Z Fold7 and Z Flip4. They stand shut, half open or open, and their side keys press. The screens inside are lit, and a Duo turns right round until it is back to back. / 中に画面がある折りたたみスマートフォンを7台描きました。Surface Duo と Duo 2、Pixel Fold、Galaxy Z Fold2、Z Fold4、Z Fold7、Z Flip4です。閉じた状態、半開き、開いた状態にできます。横のボタンは押せます。中の画面は点灯し、Duoは背中合わせになるまで回ります。
+- Added the three clamshell iBooks to the catalogue, and their keyboard: the 1999 iBook, the FireWire iBook and the Special Edition. The lid, the handle and the CD tray move, and every key goes down when pressed. / 貝殻形の iBook 3機種とそのキーボードを一覧に加えました。1999年の iBook、FireWire の iBook、Special Edition です。ふた、取っ手、CDトレイが動きます。どのキーも押せます。
+- Drew thirty iBooks and PowerBooks: the white 12 and 14-inch iBooks, the aluminium 12 and 15-inch PowerBooks and the titanium ones. Every key is written on and goes down when pressed. / iBook と PowerBook を30種描きました。白い12インチと14インチの iBook、アルミの12インチと15インチの PowerBook、チタンの PowerBook です。どのキーにも文字があり、押せます。
+- Drew seven later Apple keyboards: the USB, Pro and white keyboards, the 2007 Wireless Keyboard and three Magic Keyboards. Every key is written on and goes down when pressed. / Appleの後のキーボードを7種描きました。USB Keyboard、Pro Keyboard、白いApple Keyboard、2007年のWireless Keyboard、Magic Keyboardの3種です。どのキーにも文字があり、押せます。
+- Drew seven Apple desk keyboards and keypads: the Macintosh Plus Keyboard and Numeric Keypad, the M0116 and Desktop Bus keyboards, Apple Keyboard II and both Extended Keyboards. Every key is written on and goes down when pressed. / Appleのキーボードとテンキーを7種描きました。Macintosh Plus Keyboard、Macintosh Numeric Keypad、M0116、Desktop Bus Keyboard、Apple Keyboard II、Extended Keyboardの2種です。どのキーにも文字があり、押せます。
+- Drew eleven Apple mice: the Lisa, Macintosh, Mouse II and IIe, both Desktop Bus mice, the Pro Mouse, the Mighty Mouse and three Magic Mice. Their buttons and tops click. / Appleのマウスを11種描きました。Lisa、Macintosh、Mouse II、Mouse IIe、Desktop Bus Mouseの2種、Pro Mouse、Mighty Mouse、Magic Mouseの3世代です。ボタンや本体の上面はクリックできます。
+- Drew nine folding and sliding phones: the Nokia 6131, the Motorola PEBL U6 and KRZR K1, the Sony Ericsson Z530i, Z710i, W580i and W595, and the Samsung SGH-E250 and SGH-E900. They open or slide, and their keys go down. / 折りたたみ携帯とスライド式携帯を9台描きました。Nokia 6131、Motorola PEBL U6とKRZR K1、Sony Ericsson Z530i、Z710i、W580i、W595、Samsung SGH-E250とSGH-E900です。開いたりスライドしたりして、キーは押せます。
 
 ## [1.15.0] - 2026-12-29
 
@@ -66,6 +99,7 @@ All notable changes to this project are written here. The format follows
 - Camera bumps: the backs of phones and iPads carry raised camera plates in the maker's shape, each lens in its own ring. / カメラ: スマートフォンと iPad の背面カメラを、メーカーごとの形で出っ張らせ、レンズの輪も描きました。
 - Atari 5200: the metal band across both bodies is now a slightly darker matt aluminium, to match the photographs. / Atari 5200: 本体2機種の上を横切る金属の帯を、写真に合わせて少し暗いつや消しのアルミにしました。
 - iPod and Zune: the hold switches slide in a slot, MENU sits inside its key and some fronts are darker. / iPod と Zune: ホールドスイッチは溝の中を動きます。MENU の文字をボタンの中に収め、一部の前面の色を濃くしました。
+
 - The demo now shows the device first, with tabs for choosing a machine, changing its look, reading its facts and copying code. / デモでは機器の絵を先に表示し、機器の選択、表示の変更、機器情報の確認、コードのコピーをタブで切り替えられるようにしました。
 - A device's file no longer holds its battery cells: the view loads each cell's own model once, when it can first be seen. A `.glb` you build yourself names them in its nodes' `holds`. / 機器のファイルには電池が入らなくなりました。電池が初めて見えるときに、電池そのもののモデルを一度だけ読み込みます。自分で作った `.glb` では、ノードの `holds` に電池の名前と位置が入ります。
 

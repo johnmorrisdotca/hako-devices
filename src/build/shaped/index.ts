@@ -23,6 +23,7 @@ import { THEC64 } from "./thec64.ts";
 
 export const SHAPED: Readonly<Record<string, DeskSpec>> = {
   "amiga-500": AMIGA_500,
+  "amiga-500-plus": AMIGA_500,
   "amiga-1200": AMIGA_1200,
   thea1200: THEA1200,
   "amiga-600": AMIGA_600,

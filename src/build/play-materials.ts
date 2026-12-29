@@ -2,6 +2,22 @@
 import type { MaterialSpec } from "./materials.ts";
 
 export const PLAY_MATERIALS = {
+  "organiser-graphite": { color: "#23262c", metal: 0, rough: 0.56 },
+  "organiser-blue": { color: "#202e49", metal: 0, rough: 0.45 },
+  "organiser-silver": { color: "#858991", metal: 0.48, rough: 0.38 },
+  "organiser-pearl": { color: "#b6bbc0", metal: 0.12, rough: 0.42 },
+  "organiser-azure": { color: "#165882", metal: 0.34, rough: 0.32 },
+  "organiser-keys": { color: "#515e71", metal: 0.12, rough: 0.48 },
+  "organiser-strip": { color: "#51564a", metal: 0, rough: 0.65 },
+  "organiser-glass": { color: "#181d20", metal: 0.15, rough: 0.12 },
+  "palm-blue": { color: "#134b89", metal: 0.38, rough: 0.26 },
+  "palm-silver": { color: "#8b939c", metal: 0.64, rough: 0.36 },
+  "palm-gunmetal": { color: "#515256", metal: 0.56, rough: 0.32 },
+  "palm-cherry": { color: "#820b24", metal: 0.25, rough: 0.22 },
+  "palm-writing": { color: "#303b48", metal: 0, rough: 0.48 },
+  "school-shell": { color: "#093e48", metal: 0.08, rough: 0.32, alpha: 0.83 },
+  "school-rim": { color: "#092630", metal: 0.1, rough: 0.38 },
+  "school-key": { color: "#25444b", metal: 0, rough: 0.57 },
   "chalk-plastic": { color: "#c5c3bd", rough: 0.68, metal: 0 },
   "snow-plastic": { color: "#c6c9ca", rough: 0.62, metal: 0 },
   "bronze-frame": { color: "#b6887c", rough: 0.32, metal: 0.65 },

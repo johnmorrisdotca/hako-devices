@@ -194,6 +194,7 @@ test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the draw
     "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES, ...SOCKET_TONES,
     // the well of the tracker is seen only with its steel back off
     "apple-airtag-1st-generation back": ["#38404f"],
+    "apple-airtag-2nd-generation back": ["#38404f"],
     // a cell covers the dark of its empty place, and the Pilot's cover covers its cells
     "xbox-360-aa-holder cell-2": ["#0c111c"], "pilot-1000 battery": ["#54423c"],
     // with its cell lifted out the Palm III is drawn a little smaller, too small for one facet by its cover's pin
@@ -204,6 +205,8 @@ test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the draw
     "super-nes-sns-101 controller-1": ["#1e1f44"], "super-nes-sns-101 controller-2": ["#1e1f44"],
     // what is under a cover or a battery door is seen only with it off
     "nokia-3310 front": ["#2e333b"], "nokia-3310 back": ["#2e333b", "#1e2126", "#404650", "#222834"],
+    // the shut cover of the m100 and its sisters hides the writing strip and the keys' rims
+    ...Object.fromEntries(["palm-m100", "palm-m105", "palm-m125", "palm-m130"].map((host) => [`${host} cover`, ["#647960", "#1f212b"]])),
   };
   for (const host of some)
     for (const [name, place] of Object.entries(placesOf(host)))

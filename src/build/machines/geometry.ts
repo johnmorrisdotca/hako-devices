@@ -66,7 +66,8 @@ function faceMarks(m: Box, marks: readonly Mark[], yOf: (y: number) => number, t
 
 /** Two halves on a hinge, the lid leaning back. Mark heights are from the open, flat photograph. */
 function flipPhone(m: Box, spec: MachineSpec, state?: DeviceState) {
-  const [w, , h] = spec.size;
+  const [size, , h] = spec.size;
+  const w = spec.halves ?? size;
   const hinge = spec.hinge ?? h * 0.55;
   const lean = spec.lean ?? 20;
   const gap = 1.4;
@@ -76,7 +77,8 @@ function flipPhone(m: Box, spec: MachineSpec, state?: DeviceState) {
   const lidT = spec.lidThick ?? lowerT;
   const radius = Math.min(spec.corner, w / 2 - 0.4);
   m.add(spec.body, phoneShell(w, lowerH, lowerT, radius), [0, lowerH / 2, 0]);
-  if (spec.chin) m.add(spec.body, phoneShell(w * 0.94, spec.chin, lowerT + 2.4, Math.min(radius, spec.chin / 2 - 0.3)), [0, spec.chin / 2, 0.5]);
+  const [lipW, lipD, lipR] = spec.lip ?? [w * 0.94, 2.4, radius];
+  if (spec.chin) m.add(spec.body, phoneShell(lipW, spec.chin, lowerT + lipD, Math.min(lipR, spec.chin / 2 - 0.3)), [0, spec.chin / 2, 0.5]);
   m.add(spec.body, cyl(2.4, w * 0.72, 18), [0, hinge, 1.4], [0, 0, 90]);
   if (spec.antenna) m.add("rubber", cyl(1.1, spec.antenna, 10), [w / 2 + 0.8, hinge - 1, -1]);
   const lidMarks = spec.marks.filter((mark) => mark.y - mark.h / 2 >= hinge - 1);

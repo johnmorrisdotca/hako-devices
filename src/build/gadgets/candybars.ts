@@ -3,6 +3,8 @@ import { doorOf, type Making } from "../doors.ts";
 import { lateBar } from "./bar-details.ts";
 import { type Candybar, candybar } from "./candybar.ts";
 import { BLACKBERRY_BARS } from "./candybar-blackberry.ts";
+import { BLACKBERRY_SISTERS } from "./candybar-blackberry-sisters.ts";
+import { ERICSSON_BARS } from "./candybar-ericsson.ts";
 import { NOKIA_MORE_BARS } from "./candybar-nokia-more.ts";
 import { NOKIA_CLASSIC_BARS } from "./candybar-nokia.ts";
 import { CAMERA_BARS as NOKIA_CAMERA_BARS } from "./candybar-nokia-camera.ts";
@@ -16,8 +18,8 @@ import { MOTOROLA_BARS } from "./candybar-motorola.ts";
 import { CAMERA_BARS as SONY_ERICSSON_CAMERA_BARS } from "./candybar-cameras.ts";
 
 export const CANDYBARS: Readonly<Record<string, Candybar>> = {
-  ...NOKIA_CLASSIC_BARS, ...NOKIA_MORE_BARS, ...BLACKBERRY_BARS, ...SONY_ERICSSON_BARS, ...SIEMENS_BARS, ...TREO_BARS,
-  ...LATE_BARS, ...NOKIA_CAMERA_BARS, ...SHAPED_BARS, ...GAME_BARS, ...SONY_ERICSSON_CAMERA_BARS, ...MOTOROLA_BARS,
+  ...NOKIA_CLASSIC_BARS, ...NOKIA_MORE_BARS, ...BLACKBERRY_BARS, ...BLACKBERRY_SISTERS, ...SONY_ERICSSON_BARS, ...SIEMENS_BARS, ...TREO_BARS,
+  ...LATE_BARS, ...NOKIA_CAMERA_BARS, ...SHAPED_BARS, ...GAME_BARS, ...SONY_ERICSSON_CAMERA_BARS, ...MOTOROLA_BARS, ...ERICSSON_BARS,
 };
 
 export const CANDYBAR_GADGETS: Readonly<Record<string, Making>> = Object.fromEntries(

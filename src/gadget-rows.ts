@@ -23,6 +23,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["surface-duo", "Surface Duo", "tablets-phones", [93.3, 9.9, 145.2], { "usb-c": 1 }],
   ["surface-duo-2", "Surface Duo 2", "tablets-phones", [92.1, 11, 145.2], { "usb-c": 1 }],
   ["google-pixel-fold", "Pixel Fold", "tablets-phones", [79.5, 12.1, 139.7], { "usb-c": 1 }],
+  ["google-pixel-9-pro-fold", "Pixel 9 Pro Fold", "tablets-phones", [77.1, 10.5, 155.2], { "usb-c": 1 }],
   ["samsung-galaxy-z-fold2", "Galaxy Z Fold2", "tablets-phones", [68, 16.8, 159.2], { "usb-c": 1 }],
   ["samsung-galaxy-z-fold4", "Galaxy Z Fold4", "tablets-phones", [67.1, 15.8, 155.1], { "usb-c": 1 }],
   ["samsung-galaxy-z-fold7", "Galaxy Z Fold7", "tablets-phones", [72.8, 8.9, 158.4], { "usb-c": 1 }],
@@ -457,6 +458,12 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["wired-earphones", "Wired earphones / 有線イヤホン", "classics", null, {}],
   ...POCKET_TV_ROWS,
   ...COMPUTER_ROWS,
+  ["siemens-s25", "Siemens S25", "classics", [47, 23, 117], { power: 1 }],
+  ["siemens-s45", "Siemens S45", "classics", [46, 19, 105], { power: 1 }],
+  ["ericsson-gh337", "Ericsson GH337", "classics", [49, 24, 130], { power: 1 }],
+  ["ericsson-ga628", "Ericsson GA628", "classics", [49, 23, 130], { power: 1 }],
+  ["ericsson-a1018", "Ericsson A1018", "classics", [49, 23, 130], { power: 1 }],
+  ["ericsson-r320", "Ericsson R320", "classics", [50, 17, 132], { power: 1 }],
 ];
 
 export { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS } from "./gadget-places.ts";

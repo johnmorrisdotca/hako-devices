@@ -18,6 +18,8 @@ import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
 import { CLASSIC_PRESSINGS } from "./classic-moving.ts";
 import { NAS_PRESSINGS } from "./nas-moving.ts";
 import { WATCH_PRESSINGS } from "./gw-rows.ts";
+import { PALM_PRESSINGS } from "./palm-moving.ts";
+import { PRESSINGS as PALM_T_PRESSINGS } from "./palm-colour-moving.ts";
 import { XSERVE_PRESSINGS } from "./xserve-rows.ts";
 import { VECTREX_PRESSINGS } from "./vectrex-moving.ts";
 import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
@@ -54,7 +56,7 @@ const COMMODORE_KEYS = {
 const C128_KEYS = { ...COMMODORE_KEYS, Escape: "escape", Tab: "tab", AltLeft: "alt", CapsLock: "caps-lock", Pause: "run-stop", ArrowUp: "cursor-up", ArrowDown: "cursor-down", ArrowLeft: "cursor-left", ArrowRight: "cursor-right" };
 const AMIGA_KEYS = { ShiftLeft: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "alt", MetaLeft: "amiga", MetaRight: "amiga-right", Enter: "return", Insert: "help" };
 const commodores = Object.fromEntries(["commodore-vic-20", "commodore-64", "commodore-64c", "commodore-64c-ultimate", "commodore-64-ultimate", "thec64", "commodore-sx-64", "commodore-sx-64-keyboard"].map((key) => [key, { sound: "desk-key" as const, typed: COMMODORE_KEYS }]));
-const amigas = Object.fromEntries(["amiga-500", "amiga-600", "amiga-1200", "thea1200"].map((key) => [key, { sound: "desk-key" as const, typed: AMIGA_KEYS }]));
+const amigas = Object.fromEntries(["amiga-500", "amiga-500-plus", "amiga-600", "amiga-1200", "thea1200"].map((key) => [key, { sound: "desk-key" as const, typed: AMIGA_KEYS }]));
 /** The reader's keys on a Mac laptop: its two option and command keys, and Return. */
 const MAC_LAPTOP_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command-right", Enter: "return", NumpadEnter: "return", Backspace: "delete" };
 /** The older ones have an Enter key too, right of the space bar. */
@@ -109,9 +111,9 @@ const PHONE_KEYS = {
 };
 const FLIP_KEYS = { ...PHONE_KEYS, Enter: "send", NumpadEnter: "send", Escape: "end", Backspace: "clr" };
 /** The phones with keys that are one bar: the number pad, Enter for the key under the screen, and Home and End for the two handsets. */
-const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", "nokia-8310", "nokia-6210", "nokia-6300", "nokia-1110", "nokia-5210", "nokia-3510", "nokia-3110", "nokia-6600", "nokia-3650", "sony-ericsson-t610", "sony-ericsson-t68i", "siemens-s55", "siemens-sl45", "siemens-c35", "siemens-me45", "nokia-6310", "nokia-6310i", "nokia-2110", "nokia-3330", "nokia-6230"];
+const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", "nokia-8310", "nokia-6210", "nokia-6300", "nokia-1110", "nokia-5210", "nokia-3510", "nokia-3110", "nokia-6600", "nokia-3650", "sony-ericsson-t610", "sony-ericsson-t68i", "siemens-s55", "siemens-sl45", "siemens-c35", "siemens-me45", "siemens-s45", "siemens-s25", "ericsson-gh337", "ericsson-ga628", "ericsson-a1018", "ericsson-r320", "nokia-6310", "nokia-6310i", "nokia-2110", "nokia-3330", "nokia-6230"];
 /** The bars with a whole keyboard, typed with the letters. */
-const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650", "blackberry-bold-9700", "blackberry-curve-8310"];
+const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650", "blackberry-bold-9700", "blackberry-curve-8310", "blackberry-6210", "blackberry-6230", "blackberry-6280", "blackberry-curve-8320"];
 const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
 const COMMUNICATOR_KEYS = {
   ...BAR_KEYS,
@@ -152,14 +154,30 @@ const phones = {
   ...Object.fromEntries(Object.keys({ ...FOLDS, ...SLAB_FOLDS }).map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   startac: { sound: "phone-key" as const, typed: FLIP_KEYS },
   "razr-v3": { sound: "metal-pad-key" as const, typed: { ...FLIP_KEYS, Enter: "select", NumpadEnter: "select", Backspace: "clear", ArrowLeft: "soft-left", ArrowRight: "soft-right" } },
+  "razr-v3i": { sound: "metal-pad-key" as const, typed: { ...FLIP_KEYS, Enter: "select", NumpadEnter: "select", Backspace: "clear", ArrowLeft: "soft-left", ArrowRight: "soft-right" } },
   "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
 };
 /** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
-const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface|ipod|zune)-|^ipad-(air-13-inch|mini-a20)|^(nokia-xr20|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
+const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface|ipod|zune)-|^ipad-(air-13-inch|mini-a20)|^(nokia-(xr20|5-4|c20|c22|c32|g10|g20|g22|g50)|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
 /** The music players with a wheel: it ticks under a sliding finger and clicks where it is pressed at its edge, and the key in its middle has a click of its own. The third one's four keys only feel a touch, so they tick too. */
 const WHEEL: Pressing = { sound: "player-wheel", own: { select: "player-select" }, dial: "scroll-tick" };
 const players = Object.fromEntries(["scroll-wheel", "touch-wheel", "click-wheel", "photo", "mini-1st-generation", "5th-generation", "classic-2007", "nano-3rd-generation", "nano-4th-generation", "nano-5th-generation"].map((key) => [`ipod-${key}`, WHEEL]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "applecolor-high-resolution-rgb-monitor": { sound: "click-key" },
+  "macintosh-portrait-display": { sound: "click-key" },
+  "two-page-monochrome-display": { sound: "click-key" },
+  "macintosh-12-inch-monochrome-display": { sound: "click-key" },
+  "macintosh-12-inch-rgb-display": { sound: "click-key" },
+  "macintosh-16-inch-color-display": { sound: "click-key" },
+  "macintosh-color-display": { sound: "click-key" },
+  "performa-display": { sound: "click-key" },
+  "apple-audiovision-14-display": { sound: "click-key" },
+  "apple-color-plus-14-display": { sound: "click-key" },
+  "apple-multiple-scan-14-display": { sound: "click-key" },
+  "apple-multiple-scan-15-display": { sound: "click-key" },
+  "apple-multiple-scan-20-display": { sound: "click-key" },
+  "applevision-1710-display": { sound: "click-key" },
+  "apple-colorsync-applevision-750-display": { sound: "click-key" },
   ...slabKeys,
   ...players,
   "ipod-dock-connector": { ...WHEEL, sound: "scroll-tick" },
@@ -220,6 +238,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...CLASSIC_PRESSINGS,
   ...NAS_PRESSINGS,
   ...WATCH_PRESSINGS,
+  ...PALM_PRESSINGS,
+  ...PALM_T_PRESSINGS,
   ...XSERVE_PRESSINGS,
   "amiga-1000": { sound: "desk-key" },
   "amiga-1000-keyboard": { sound: "desk-key", typed: AMIGA_KEYS },

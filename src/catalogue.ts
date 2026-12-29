@@ -3,6 +3,8 @@
 import { DESK_ROWS } from "./desk-rows.ts";
 import { type BaseInfo, checkWith, type Description, type FitReport } from "./fit.ts";
 import { GADGET_ROWS } from "./gadget-rows.ts";
+import { PALM_ROWS } from "./palm-rows.ts";
+import { HOME_DESK_ROWS } from "./desk-rows-home.ts";
 import { LAPTOP_ROWS } from "./laptop-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import type { Size } from "./parts.ts";
@@ -285,6 +287,7 @@ export const DEVICES: readonly Device[] = [
   whole("dynatac-8000x", "DynaTAC 8000X", "classics", [80, 40, 195], []),
   whole("startac", "StarTAC", "classics", [52, 20, 93], []),
   whole("razr-v3", "RAZR V3", "classics", [53, 13.9, 98], []),
+  whole("razr-v3i", "RAZR V3i", "classics", [53, 13.9, 160], []),
   whole("razr-v3-shut", "RAZR V3, shut", "classics", [53, 13.9, 98], []),
   whole("palm-iii", "Palm III", "classics", [81, 18, 119], []),
   whole("pilot-1000", "Pilot 1000", "classics", [80, 18, 120], []),
@@ -298,6 +301,7 @@ export const DEVICES: readonly Device[] = [
   whole("xbox-series-x", "Xbox Series X", "classics", [151, 151, 301], ports({ "usb-a": 3, hdmi: 1, ethernet: 1, power: 1 })),
   whole("playstation-2-fat", "PlayStation 2 (fat)", "classics", [302.3, 182.9, 78.7], ports({ "usb-a": 2, power: 1 })),
   whole("amiga-500", "Amiga 500", "classics", [474, 330, 62], ports({ power: 1 })),
+  whole("amiga-500-plus", "Amiga 500 Plus", "classics", [474, 330, 62], ports({ power: 1 })),
   whole("amiga-1200", "Amiga 1200", "classics", [470, 241, 76], ports({ power: 1 })),
   whole("thea1200", "THEA1200", "classics", [470, 241, 76], ports({ "usb-a": 4, "usb-c": 1, hdmi: 1 })),
   whole("amiga-600", "Amiga 600", "classics", [350, 240, 75], ports({ power: 1 })),
@@ -358,7 +362,7 @@ export const DEVICES: readonly Device[] = [
 
   ...DESK_ROWS.map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
 
-  ...GADGET_ROWS.map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
+  ...[...GADGET_ROWS, ...HOME_DESK_ROWS, ...PALM_ROWS].map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
 
   whole("unknown", "A computer", "other", null, ports({ "usb-a": 2, power: 1 })),
 

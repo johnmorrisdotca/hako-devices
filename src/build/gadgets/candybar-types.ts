@@ -81,6 +81,8 @@ export interface Board {
 }
 
 export interface Candybar {
+  /** A word printed on the face: it, the middle of it as the photograph has it, its colour and its width in the photograph. */
+  word?: readonly [word: string, x: number, y: number, material: Material, wide: number];
   mould?: Mould;
   board?: Board;
   /** Width, depth and height of the body, in millimetres. */
