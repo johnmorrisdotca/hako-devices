@@ -44,7 +44,7 @@ function rings(row: QnapRow, radius: number, small: boolean): Point[][] {
     for (let j = 0; j < spokes.length; j++) {
       const from = spokes[j];
       const to = spokes[j + 1] ?? spokes[0] + 360;
-      const steps = Math.ceil((to - from) / 15);
+      const steps = Math.ceil((to - from) / 22.5);
       const arc = (r: number): Point[] => {
         const trim = Math.asin(gap * 0.65 / r);
         const twist = swirl ? (r - 0.4) * 0.56 : twin || small ? (r - 0.5) * 0.38 : 0;
@@ -109,11 +109,11 @@ export function fans(row: QnapRow, s: Face, c: Cutouts) {
     const at = s.at([px, py]);
     const hub = radius * (supply ? 0.22 : 0.34);
     c.pieces.push(
-      sheet("hole", circle(radius * 1.04, 32), shift(at, 0, 0, -12), fine),
-      sheet("nas-rim", circle(hub, 20), shift(at, 0, 0, -4), fine),
+      sheet("hole", circle(radius * 1.04, 20), shift(at, 0, 0, -12), fine),
+      sheet("nas-rim", circle(hub, 14), shift(at, 0, 0, -4), fine),
     );
     for (let blade = 0; blade < 7; blade++) {
-      const rows = [0, 0.5, 1].map((t) => [0, 0.5, 1].map((u): Vec3 => {
+      const rows = [0, 1].map((t) => [0, 0.5, 1].map((u): Vec3 => {
         const angle = blade * 2 * Math.PI / 7 + 0.52 * t + 0.38 * u;
         const length = hub + (radius * 0.98 - hub) * u;
         return [length * Math.cos(angle), length * Math.sin(angle), -4.5 - 5 * t];

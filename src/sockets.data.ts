@@ -561,6 +561,10 @@ export const SOCKETS: Readonly<Record<string, readonly SocketRow[]>> = {
   "ipod-shuffle-1st-generation": [["phones",0,84.1,-4.2,0,-1,0]],
   "pc-engine-coregrafx": [["barrel",-70.1,15,-26.6,1,0,0,0,1,0]],
   "pc-engine-coregrafx-ii": [["barrel",-70.1,15,-26.6,1,0,0,0,1,0]],
+  "playstation-tv-vita-tv": [["ethernet",-24.5,7.1,-32.5,0,0,1,0,1,0],["usb-a",14.5,6.4,-32.5,0,0,1,0,1,0],["hdmi",-4.5,6.4,-32.5,0,0,1,0,1,0]],
+  "playstation-vita-pch-2000": [["phones",21,-0.1,0,0,1,0]],
+  "playstation-3-slim": [["ethernet",8,6.8,-134,0,0,1,0,1,0],["usb-a",-12,31,117.1,0,0,-1,0,1,0],["usb-a",8,31,117.1,0,0,-1,0,1,0],["hdmi",-20,7,-134,0,0,1,0,1,0]],
+  "playstation-3-super-slim": [["ethernet",22,8,-104,0,0,1,0,1,0],["usb-a",-108,10.1,99.4,0,0.5,-0.8,0,0.8,0.5],["usb-a",-87,10.1,99.4,0,0.5,-0.8,0,0.8,0.5],["hdmi",-6,8,-104,0,0,1,0,1,0]],
   "unknown": [["usb-a",-29,172,101.4,0,0,-1,0,1,0],["usb-a",-29,162,101.4,0,0,-1,0,1,0]],
   "client-ipad": [["usb-c",124.3,90.8,-20.6,-1,0,0,0,0.3,1]],
 };
