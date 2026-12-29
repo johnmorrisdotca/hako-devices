@@ -1,3 +1,4 @@
+import { port } from "../ports.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { bar, circle, dots, facing, grid, type Piece, place, type Point, pushed, roundRect, sheet, stud } from "../solid.ts";
@@ -39,13 +40,7 @@ function mains(x: number, y: number, outlet: boolean): Piece[] {
 }
 
 function firewire(x: number, y: number, off = 0): Piece[] {
-  const at = back(x, y, off);
-  const rim: Point[] = [[-6, -3], [3.5, -3], [6, -1], [6, 1], [3.5, 3], [-6, 3]];
-  return [
-    sheet("steel", roundRect(16, 9, 0.5, 1), at, { lift: 0.3, weight: 0.45 }),
-    sheet("hole", rim, at, { lift: 0.5, weight: 0.3 }),
-    bar("plastic-char", 7, 1, 1, 0, back(x, y, 0.7), mesh),
-  ];
+  return port("firewire-400", back(x, y, off).multiply(place(0, 0, 0, 0, 0, 180)));
 }
 
 function video(x: number, y: number, mat: Material): Piece[] {

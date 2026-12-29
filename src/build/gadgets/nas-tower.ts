@@ -1,4 +1,5 @@
 // The DiskStation boxes, built from a row (nas-rows.ts): the body and its feet, the face of its kind with trays, lights and keys, and behind it the fans and sockets where the row has them.
+import { port } from "../ports.ts";
 import { type DeviceState } from "../../moving.ts";
 import { NAS_ROWS, type NasRow } from "../../nas-rows.ts";
 import { QNAP_ROWS } from "../../qnap-rows.ts";
@@ -120,7 +121,8 @@ function front(row: NasRow, look: Skin, state: DeviceState | undefined): { piece
   );
   if (row.copy) pieces.push(pushed("plastic-gloss", roundRect(8.6, 6, 1.2, 3), 2, 0.6, at(row.copy), press("copy")), sheet("led-power", roundRect(1.2, 4.6, 0.5, 2), at(row.copy, 2.1).multiply(place(3.2, 0, 0)), { weight: 0.3 }));
   if (row.usb && row.style !== "strip") pieces.push(...usbSocket(at(row.usb, 0.1).multiply(place(0, 0, 0, 0, 0, 90)), "usb-blue"));
-  if (row.usb && row.style === "strip") pieces.push(bar("usb-blue", 12, 3, 4, 0.6, place(s.x(row.usb[0]), s.y(row.usb[1]) + 1, F - 1), { weight: 0.5 }));
+  // the strip under the trays is low: the socket stays on the case, above its feet
+  if (row.usb && row.style === "strip") pieces.push(...usbSocket(facing.front(s.x(row.usb[0]), Math.max(s.y(row.usb[1]), h * 0.03 + 3.4), F + 0.1), "usb-blue"));
   return { pieces, doors };
 }
 
@@ -157,7 +159,7 @@ function back(row: NasRow, look: Skin): Piece[] {
     ...row.ports.flatMap(([px, py, upright]) => usbSocket(at([px, py], 0.1).multiply(place(0, 0, 0, 0, 0, upright ? 90 : 0)), row.usbBlack ? black : "usb-blue")),
     ...(row.esata ?? []).flatMap((p) => [sheet("steel", roundRect(16, 6, 1, 2), at(p, 0.1), { weight: 0.5, lift: 0.1 }), sheet("band-red", roundRect(12, 2.6, 0.4, 1), at(p, 0.1), { weight: 0, lift: 0.2 })]),
     ...(row.expansion ?? []).flatMap((p) => [sheet("steel", roundRect(22, 7, 1, 2), at(p, 0.1), { weight: 0.5, lift: 0.1 }), sheet("hole", roundRect(19, 4.6, 0.6, 1), at(p, 0.1), { weight: 0, lift: 0.18 })]),
-    ...(row.dc ? [sheet(black, circle(5.4, 24), at(row.dc, 0.2), { weight: 0.6 }), sheet("hole", circle(3.6, 20), at(row.dc, 0.3), { weight: 0.3 }), sheet("steel", circle(1.1, 10), at(row.dc, 0.4), { weight: 0 })] : []),
+    ...(row.dc ? port("barrel", at(row.dc, 0.2)) : []),
     ...(row.mains
       ? [
           sheet(black, roundRect(32, 25, 3, 3), at(row.mains, 0.2), { weight: 0.8 }),

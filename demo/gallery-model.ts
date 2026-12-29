@@ -2,7 +2,7 @@
 import { catalogue, type CatalogueEntry, deviceByKey, headingOf, meshOf, PARTS, type Part } from "../src/index.ts";
 import { openingsOf, placesOf, pressingOf } from "../src/moving.ts";
 import { machineSearchText, searchRows } from "../src/machine-search.ts";
-import { FILTER_FACETS, inYears, lineOf, matchesPicks, type FilterFacetId, type Picks, tagsOf, type YearRange, yearSpan } from "../src/tags.ts";
+import { FILTER_FACETS, inYears, lineOf, matchesPicks, type FilterFacetId, type Picks, tagsOf, type YearField, type YearRange, yearSpan } from "../src/tags.ts";
 
 export type Show = "built" | "planned" | "all";
 
@@ -155,11 +155,36 @@ export const readPicks = (read: (name: string) => string | null): Picks => {
 /** The address keeps the date filter as `year-from=1984&year-to=1990`. */
 export const YEAR_FROM = "year-from";
 export const YEAR_TO = "year-to";
+export const YEAR_FIELD = "year-field";
+export interface YearLimits {
+  field?: YearField;
+  from: number | null;
+  to: number | null;
+}
+export const YEAR_LABELS: Record<YearField, string> = {
+  released: "Released",
+  discontinued: "Sales ended",
+  lastUpdate: "Last update",
+  supportEnded: "Support ended",
+};
 /** A year as typed or as an address has it: four digits, and anything else is no limit, so a box half typed narrows nothing yet. */
 export const readYear = (raw: string | null): number | null => (raw !== null && /^\d{4}$/.test(raw.trim()) ? Number(raw) : null);
-export const readYears = (read: (name: string) => string | null): { from: number | null; to: number | null } => ({ from: readYear(read(YEAR_FROM)), to: readYear(read(YEAR_TO)) });
+export function readYears(read: (name: string) => string | null): YearLimits {
+  const field = read(YEAR_FIELD);
+  const limits = { from: readYear(read(YEAR_FROM)), to: readYear(read(YEAR_TO)) };
+  if (!field || field === "released" || !Object.hasOwn(YEAR_LABELS, field)) return limits;
+  const id = field as YearField;
+  return yearHints(id) ? { ...limits, field: id } : limits;
+}
 /** The first and last year of the machines, for the boxes to hint at. */
-export const yearHints = () => yearSpan(allItems().filter((item) => item.part === null).map((item) => item.key));
+const hints = new Map<YearField, ReturnType<typeof yearSpan>>();
+export function yearHints(field: YearField = "released") {
+  const span = hints.get(field);
+  if (span !== undefined) return span;
+  const range = yearSpan(allItems().filter((item) => item.part === null).map((item) => item.key), field);
+  hints.set(field, range);
+  return range;
+}
 
 /** What a machine does when it is touched. Worked out from the lists the element moves by, so it is never out of step with them. */
 export interface Does {

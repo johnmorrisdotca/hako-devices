@@ -1,4 +1,18 @@
+import { appleDesignKeyboard, appleKeyboardAluminium, lisaKeyboard, newtonKeyboard, appleKeyboardII, appleKeyboardM0116, appleKeyboardWhite, appleProKeyboard, appleUsbKeyboard, appleWirelessKeyboard2007, magicKeyboard2015, magicKeyboard2021, magicKeyboardNumeric, desktopBusKeyboard, extendedKeyboard, extendedKeyboardII, macNumericKeypad, macPlusKeyboard } from "./apple-keyboards.ts";
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
+import { desktopBusMouse, desktopBusMouseII, lisaMouse, macintoshMouse, magicMouse1, magicMouse2, magicMouse3, mightyMouse, mouseII, mouseIIe, proMouse } from "./apple-mice.ts";
+import { CAST_GOOGLE_TV_GADGETS } from "./cast-google-tv.ts";
+import { FIRE_TV_GADGETS } from "./cast-fire-tv.ts";
+import { TABLETOP_GADGETS } from "./game-and-watch-tabletop.ts";
+import { PANORAMA_GADGETS } from "./game-and-watch-panorama.ts";
+import { GOLD_GADGETS } from "./game-and-watch-gold.ts";
+import { UPRIGHT_WATCH_GADGETS } from "./game-and-watch-upright.ts";
+import { SWITCH_2 } from "./switch-2.ts";
+import { COLOR_TV_GAMES } from "./consoles-tv-game.ts";
+import { UPRIGHT_GADGETS } from "./handhelds-upright.ts";
+import { DS_GADGETS } from "./handhelds-ds.ts";
+import { ADVANCE_GADGETS } from "./handhelds-advance.ts";
+import { NINTENDO_LATE } from "./consoles-nintendo-late.ts";
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
 import { theA500Mini, theC64Mini } from "./retro-minis.ts";
@@ -6,6 +20,7 @@ import { miniJoystick } from "./retro-joystick.ts";
 import { miniMouse } from "./retro-mouse.ts";
 import { miniGamepad } from "./retro-gamepad.ts";
 import { CALCULATOR_GADGETS } from "./calculators.ts";
+import { PRINTERS } from "./printers.ts";
 import { graphing } from "./calculators-ti.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
@@ -52,9 +67,11 @@ import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
 import { APPLE_GADGETS } from "./apple.ts";
-import { IBOOK } from "./ibook.ts";
+import { CLAMSHELL_IBOOKS, IBOOK } from "./ibook.ts";
+import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
+import { FLAT_CONSOLES } from "./flat-consoles.ts";
 import { PACKS } from "../../laptop-moving.ts";
 import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
@@ -89,7 +106,12 @@ import { bananaS64 } from "./banana-pi-s64.ts";
 import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
+import { BRANDED_ART } from "./branded-cells.ts";
 import { CANDYBAR_GADGETS } from "./candybars.ts";
+import { BLACKBERRY_GADGETS } from "./blackberry.ts";
+import { FOLDING_GADGETS } from "./foldings.ts";
+import { NOKIA_MOVING } from "./nokia-moving.ts";
+import { adjustableKeyboard } from "./apple-adjustable.ts";
 import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
 import { REMOTES } from "./remotes.ts";
@@ -107,20 +129,24 @@ import { INSTA360_ONES } from "./insta360-one.ts";
 import { MEDIA_CARDS } from "./media-cards.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
-import { kindle } from "./readers.ts";
+import { kindle, kindleBattery } from "./readers.ts";
 import { RECORDS } from "./records.ts";
 import { theSpectrum, zxSpectrum } from "./spectrum.ts";
 import { chromecast } from "./streaming.ts";
 import { NAS_GADGETS } from "./nas-tower.ts";
 import { TAPES } from "./tapes.ts";
+import { CABLES, CABLE_OBJECTS } from "./cables.ts";
 import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 import { vectrex, vectrexController } from "./vectrex.ts";
 import { COLOUR_WATCH_GADGETS } from "./game-and-watch-colour.ts";
+import { FOLD_GADGETS } from "./folding-handhelds.ts";
+import { SLAB_2DS_GADGETS } from "./nintendo-2ds.ts";
 import { GAME_AND_WATCH_GADGETS } from "./game-and-watch.ts";
 import { MULTI_GADGETS, SIDE_GADGETS } from "./game-and-watch-multi.ts";
 import { XSERVE_GADGETS } from "./xserve.ts";
 import { DISPLAY_GADGETS } from "./apple-displays.ts";
+import { MESSAGEPAD_110_GADGETS } from "./messagepad-110.ts";
 import { SILVER_GADGETS } from "./game-and-watch-silver.ts";
 import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
 import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
@@ -149,10 +175,26 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...GAME_AND_WATCH_GADGETS,
   ...SILVER_GADGETS,
   ...COLOUR_WATCH_GADGETS,
+  ...FOLD_GADGETS,
+  ...CAST_GOOGLE_TV_GADGETS,
+  ...FIRE_TV_GADGETS,
+  ...TABLETOP_GADGETS,
+  ...PANORAMA_GADGETS,
+  ...GOLD_GADGETS,
+  ...UPRIGHT_WATCH_GADGETS,
+  ...SWITCH_2,
+  ...COLOR_TV_GAMES,
+  ...UPRIGHT_GADGETS,
+  ...DS_GADGETS,
+  ...ADVANCE_GADGETS,
+  ...NINTENDO_LATE,
+  ...SLAB_2DS_GADGETS,
   ...MULTI_GADGETS,
   ...XSERVE_GADGETS,
   ...DISPLAY_GADGETS,
+  ...MESSAGEPAD_110_GADGETS,
   ...SIDE_GADGETS,
+  ...PRINTERS,
   ...GOPROS,
   ...GOPROS_5,
   ...GOPROS_4,
@@ -164,10 +206,42 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "gopro-hero-housing": housing,
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
+  "wired-earphones": wiredEarphones,
   "zx-spectrum-16k-48k": zxSpectrum,
   "the-spectrum-2024": theSpectrum,
   "apple-usb-mouse": roundMouse,
+  "macintosh-plus-keyboard": macPlusKeyboard,
+  "macintosh-numeric-keypad": macNumericKeypad,
+  "apple-keyboard-m0116": appleKeyboardM0116,
+  "apple-desktop-bus-keyboard": desktopBusKeyboard,
+  "apple-keyboard-ii": appleKeyboardII,
+  "apple-extended-keyboard": extendedKeyboard,
+  "apple-extended-keyboard-ii": extendedKeyboardII,
+  "apple-usb-keyboard": appleUsbKeyboard,
+  "apple-pro-keyboard": appleProKeyboard,
+  "apple-keyboard-white": appleKeyboardWhite,
+  "apple-keyboard-aluminium": appleKeyboardAluminium,
+  "lisa-keyboard": lisaKeyboard,
+  "apple-adjustable-keyboard": adjustableKeyboard,
+  "appledesign-keyboard": appleDesignKeyboard,
+  "newton-keyboard": newtonKeyboard,
+  "apple-wireless-keyboard-2007": appleWirelessKeyboard2007,
+  "magic-keyboard-2015": magicKeyboard2015,
+  "magic-keyboard-numeric": magicKeyboardNumeric,
+  "magic-keyboard-2021": magicKeyboard2021,
+  "apple-lisa-mouse": lisaMouse,
+  "apple-macintosh-mouse": macintoshMouse,
+  "apple-mouse-ii": mouseII,
+  "apple-mouse-iie": mouseIIe,
+  "apple-desktop-bus-mouse": desktopBusMouse,
+  "apple-desktop-bus-mouse-ii": desktopBusMouseII,
+  "apple-pro-mouse": proMouse,
+  "apple-mighty-mouse": mightyMouse,
+  "apple-magic-mouse-1st-generation": magicMouse1,
+  "apple-magic-mouse-2nd-generation": magicMouse2,
+  "apple-magic-mouse-3rd-generation": magicMouse3,
   "amazon-kindle": kindle,
+  "amazon-kindle-battery": kindleBattery,
   "nintendo-entertainment-system-nes-001": nes,
   "family-computer-famicom": famicom,
   "super-famicom": superFamicom,
@@ -307,18 +381,25 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...REMOTES,
   ...APPLE_SMALL,
   ...BATTERIES,
+  ...BRANDED_ART,
   ...SECURITY_KEYS,
   ...SSDS,
   ...USB_STICKS,
   ...USB_ADAPTERS,
+  ...CABLES,
   ...CALCULATOR_GADGETS,
   "ti-81": graphing("ti-81"),
   "ti-83-plus": graphing("ti-83-plus"),
   "ti-83-plus-silver-edition": graphing("ti-83-plus-silver-edition"),
   "ti-89": graphing("ti-89"),
   ...POCKET_GADGETS,
+  ...FLAT_CONSOLES,
   ...CANDYBAR_GADGETS,
+  ...BLACKBERRY_GADGETS,
+  ...FOLDING_GADGETS,
+  ...NOKIA_MOVING,
   ...APPLE_GADGETS,
+  ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
   "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),
 };
@@ -347,6 +428,7 @@ export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {
+  ...CABLE_OBJECTS,
   ...POCKET_OBJECTS,
   ...DRAFT_GADGETS,
 };

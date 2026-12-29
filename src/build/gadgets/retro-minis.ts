@@ -1,6 +1,7 @@
 // 2018 THEC64 Mini. Dimensions from the measured case at Minibots.
 // Side and rear proportions from Strubbl's photographs. The 1982 keyboard
 // supplies the row offsets and profiles. The moulded caps never split for presses.
+import { port } from "../ports.ts";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { DeviceState } from "../../moving.ts";
 import type { Lay } from "../placing.ts";
@@ -11,7 +12,6 @@ import { keyPlacements, type CapShape, type KeyLayout } from "../keys.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { AMIGA_500 } from "../shaped/amiga-500.ts";
 import { BOTTOM_NAMES, dark, HOME_NAMES, keys } from "../shaped/amiga-parts.ts";
-import { microMouth } from "./dualshock-controls.ts";
 import { socketC } from "./usb-parts.ts";
 import { cap, keyboard, PITCH } from "../shaped/commodore-parts.ts";
 import { sweptSide } from "../shell.ts";
@@ -125,10 +125,7 @@ function sockets64(): Piece[] {
     ...C64_PORTS.flatMap((z) => usbSocket(at(z).multiply(place(0, 0, 0.09, 0, 0, 180)), "plastic-white")),
     ...button("power", 0.65, "plastic-char", 3.9, 1.4, at(-34.3), { dome: 0.3, edge: 0.5, seg: 14 }).map((piece) => ({ ...piece, plain: true })),
     ...hdmiSocket(rear(44, 12.2).multiply(place(0, 0, 0, 0, 0, 180))),
-    sheet("steel", inset(microMouth, -0.22), micro, { weight: 0.4, lift: 0.08 }),
-    sheet("hole", microMouth, micro, { weight: 0, lift: 0.15 }),
-    bar("plastic-char", 5.5, 0.45, 0.2, 0, micro.clone().multiply(place(0, 0.43, 0.22)), fine),
-    ...[-2, -1, 0, 1, 2].map((x) => bar("pad-gold", 0.42, 0.09, 0.12, 0, micro.clone().multiply(place(x, 0.17, 0.24)), fine)),
+    ...port("micro-usb", micro),
   ];
 }
 

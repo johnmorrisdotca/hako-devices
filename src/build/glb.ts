@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { type Box, extent, MATERIALS, type Material, type Vec3 } from "./kit.ts";
+import { bored } from "./bore.ts";
 
 const MM = 0.001;
 const SHORT = 5122;
@@ -92,7 +93,7 @@ export function toGlb(model: Box): Glb {
     if (node.parts.size === 0) continue;
     const merged: [Material, THREE.BufferGeometry][] = [];
     const span = new THREE.Box3();
-    for (const [matName, list] of node.parts) {
+    for (const [matName, list] of bored(node.parts)) {
       const g = mergeVertices(mergeGeometries(list), 1e-4);
       g.computeBoundingBox();
       if (g.boundingBox) span.union(g.boundingBox);

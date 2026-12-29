@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { toJapanese } from "../demo/words.ts";
-import { allItems, KINDS } from "../demo/gallery-model.ts";
+import { allItems, KINDS, YEAR_LABELS } from "../demo/gallery-model.ts";
 import { WORDS } from "../scripts/page-words.ts";
 import { BOARDS, check, CHOICE_SLOTS, fillNeeded, nearestWorking, PARTS, PRESETS, whatFits, type Description } from "../src/index.ts";
 import { FILTER_FACETS, tagsOf } from "../src/tags.ts";
@@ -9,6 +9,10 @@ import { FILTER_FACETS, tagsOf } from "../src/tags.ts";
 const japanese = /[\u3040-\u30ff\u3400-\u9fff]/;
 
 describe("the demo in Japanese", () => {
+  it("names each date and the year picker", () => {
+    for (const word of [...Object.values(YEAR_LABELS), "Year for", "Year range"]) expect(toJapanese(word)).toMatch(japanese);
+  });
+
   it("says every kind, part, preset and type of machine", () => {
     const parts = Object.values(PARTS).filter((part) => part.kind !== "board");
     const types = allItems().flatMap((item) => (item.part ? [] : (tagsOf(item.key).type ?? []))).filter((type) => type !== "NAS" && type !== "PDA");

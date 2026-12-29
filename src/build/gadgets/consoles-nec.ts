@@ -1,4 +1,5 @@
 // Two home consoles that take the same thin cards, so the bay for the card, the arch over it and the grooves beside it are one piece of code. Places from a photograph straight from above and from slanted ones.
+import { port } from "../ports.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, roundRect, sheet, skin, solid, type Solid, type SolidOptions, stud, surface } from "../solid.ts";
 import { corners } from "./handhelds.ts";
@@ -151,7 +152,7 @@ export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: re
       : [sheet("hole", circle(7.4, 24), facing.right(70, 18, -26), { weight: 0.5, lift: 0.1 }), stud("console-slate", 5.4, 1, 0.3, facing.right(70, 18, -26), { weight: 0.4, only: "mesh" }, 24), stud("console-red", 2.6, 0.2, 0, facing.right(71, 18, -26), { weight: 0, only: "mesh" }, 16)]),
     ...(av ? [] : [seam([[14, 30.4], [14, 13], [3.4, 13], [3.4, 30.4]], 0.4, facing.right(70, 0, 0), { mat: line, weight: 0.3 }), sheet("hole", roundRect(8, 3, 0.2, 1), facing.right(70, 15.4, -8.7), { weight: 0.4 })]),
     sheet("console-coal", roundRect(8.4, 13, 0.3, 1), facing.left(-70, 14, -26.6), { weight: 0.5, lift: 0.12 }),
-    sheet("hole", circle(3.3, 20), facing.left(-70, 15, -26.6), { weight: 0.3, lift: 0.2 }),
+    ...port("barrel", facing.left(-70, 15, -26.6)),
     stud("steel", 0.9, 0.3, 0, facing.left(-70, 15, -26.6), { weight: 0, only: "mesh" }, 10),
     // behind: the long socket for the add-ons under its row of ribs
     ...ribs.map((x) => bar(shell, 2, 7, 1.8, 0.3, place(x, 27, -67.7), { weight: 0.3, only: "mesh" })),
@@ -224,8 +225,7 @@ export function turboGrafx(): Gadget {
     ...pinJack("steel", 4.6, 1.4, facing.left(-152, 21, -14)),
     sheet("hole", roundRect(8, 7, 0.4, 1), facing.left(-152, 19, 3), { weight: 0.5, lift: 0.1 }),
     bar("console-ash", 3, 4.4, 1.2, 0.3, facing.left(-152.4, 19, 1.6), { weight: 0.3 }),
-    sheet("hole", circle(5, 20), facing.left(-66, 17, -52), { weight: 0.5, lift: 0.1 }),
-    stud("steel", 1.2, 0.4, 0, facing.left(-66, 17, -52), { weight: 0, only: "mesh" }, 10),
+    ...port("barrel", facing.left(-66, 17, -52)),
     // behind: the long socket in its bright plate
     sheet("hole", roundRect(87, 19, 0.4, 1), facing.back(1.7, 13.4, -88.6), { weight: 0.6, lift: 0.1 }),
     sheet("steel", plate, facing.back(1.7, 14, -88.6), { weight: 0.5, lift: 0.2 }),

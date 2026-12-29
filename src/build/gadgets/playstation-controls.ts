@@ -5,6 +5,7 @@ import { circle, facing, inset, type Piece, place, type Point, pushed, roundRect
 import { button, letter } from "./controllers.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { seam } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 export const detail = { weight: 0, only: "mesh" } as const;
 type Frame = ReturnType<typeof place>;
@@ -78,7 +79,7 @@ export function socket(at: Frame, width: number, height: number): Piece[] {
 export function jack(at: Frame): Piece[] {
   return [
     sheet("steel", circle(3.1, 20), at, { weight: 0.45 }),
-    sheet("hole", circle(2.1, 20), at, { weight: 0.3, lift: 0.12 }),
+    earphones(sheet("hole", circle(2.1, 20), at, { weight: 0.3, lift: 0.12 })),
   ];
 }
 

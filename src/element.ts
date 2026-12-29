@@ -2,6 +2,7 @@
 // keyboard, tilt on phones, reduced motion, and the drawing stays on no WebGL, Save-Data or any failure. `<hako-lineup keys="...">` draws machines at their true relative size.
 // Importing this file defines both elements. three.js is loaded only when a 3D view is wanted.
 import { deviceByKey } from "./catalogue.ts";
+import { BRANDED_CELLS } from "./round-cells.ts";
 import { descriptionOf, drawingStyleOf, keyNameOf, languageOf, spinOf, stateFrom, styleName } from "./element/attributes.ts";
 import { bodyColourValue } from "./element/body.ts";
 import { adopt, CSS } from "./element/css.ts";
@@ -37,7 +38,7 @@ export function setAssetBase(url: string): void {
 const defaultBase = () => assetBase ?? new URL("./assets/", import.meta.url).href;
 
 export class HakoDevice extends HTMLBase {
-  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "wire", "sticker", "open", "pressed"];
+  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "cells", "wire", "sticker", "open", "pressed"];
 
   /** A machine built from parts, as a property: the same as the `build` attribute's JSON. */
   private descriptionValue: Description | null = null;
@@ -190,12 +191,14 @@ export class HakoDevice extends HTMLBase {
   /** Says what has started to move since the device was last shown: `hako-move`, once for each part, and its sound where the page asked for sound. */
   private tell(key: string, state: DeviceState | undefined): void {
     if (this.told?.key === key)
-      for (const detail of movesBetween(key, this.told.state, state)) {
-        this.emit("hako-move", detail);
-        // its sound, only where the page asked for sound: the file that makes it is fetched then
-        if (detail.sound && this.hasAttribute("sound")) void import("./element/sound.ts").then(({ play }) => play(detail));
-      }
+      for (const detail of movesBetween(key, this.told.state, state)) this.say(detail);
     this.told = { key, state };
+  }
+
+  /** Tells the page of one move, and plays its sound where the page asked for sound: the file that makes it is fetched then. */
+  private say(detail: MoveDetail): void {
+    this.emit("hako-move", detail);
+    if (detail.sound && this.hasAttribute("sound")) void import("./element/sound.ts").then(({ play }) => play(detail));
   }
 
   private setView(view: HakoView, why = ""): void {
@@ -259,7 +262,8 @@ export class HakoDevice extends HTMLBase {
     const real = this.getAttribute("scale") === "real";
     const style = drawingStyleOf(this);
     const base = `${this.getAttribute("assets") ? `${(this.getAttribute("assets") as string).replace(/\/$/, "")}/` : defaultBase()}${part ? "parts/" : ""}`;
-    const label = this.getAttribute("label") ?? ownName ?? entry?.name ?? (description ? hakoSay(languageOf(this), "assembled") : key);
+    const cellName = languageOf(this) === "ja" ? BRANDED_CELLS.find((cell) => cell.key === key)?.ja : undefined;
+    const label = this.getAttribute("label") ?? ownName ?? cellName ?? entry?.name ?? (description ? hakoSay(languageOf(this), "assembled") : key);
 
     if (!description && !entry) {
       await this.showPlanned(picture, key, generation);
@@ -351,7 +355,7 @@ export class HakoDevice extends HTMLBase {
           if (generation !== this.generation) return;
           // a press on the lid opens it, or shuts it; a key is down while it is held, and a drawn keyboard's keys go down with the reader's own while it is in view
           const press = (name: string, down: boolean) => this.setAttribute("pressed", pressedWords(stateFrom(this), name, down));
-          const parts = moveParts(made, reduced, (kind, name) => (kind === "open" ? this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)) : press(name, kind === "press")));
+          const parts = moveParts(made, reduced, (kind, name) => (kind === "turn" ? this.say({ kind, name, sound: pressingOf(key)?.dial ?? null }) : kind === "open" ? this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)) : press(name, kind === "press")));
           this.parts = parts;
           parts.set(stateFrom(this), true);
           const typed = pressingOf(key)?.typed;

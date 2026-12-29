@@ -46,7 +46,7 @@ export function tray(row: QnapRow, s: Face, box: readonly [number, number, numbe
   const bottom = -top;
   const lock: [number, number] = flat ? [w / 2 - 16, 0] : [0, bottom + h * (white ? 0.4 : 0.32)];
   const radius = flat ? 3.5 : 4.45;
-  const hole = offset(circle(radius + 0.4, 12), ...lock);
+  const hole = offset(circle(radius + 0.4, 12), lock[0], lock[1]);
   const slab = (x: number, y: number, width: number, height: number, z: number, depth: number, mat: Material = colour) => {
     const shape = plate(x, y, x + width, y + height, 0.6, 1);
     const edge = height < 2 ? 0.3 : 0.5;

@@ -1,12 +1,12 @@
 // The gallery's date filter, as one small control: two boxes, a first and a last year. It owns its markup and says what its boxes hold; the page keeps the choice and decides what it narrows.
 import { t } from "./words.ts";
-import { readYear } from "./gallery-model.ts";
+import type { YearField } from "../src/tags.ts";
+import { readYear, YEAR_LABELS, yearHints, type YearLimits } from "./gallery-model.ts";
 
-const yearBox = (label: string, id: string, hint: number | null, onChange: () => void) => {
+const yearBox = (label: string, id: string, onChange: () => void) => {
   const input = document.createElement("input");
   input.type = "number";
   input.inputMode = "numeric";
-  input.placeholder = hint === null ? "" : String(hint);
   input.dataset.testid = id;
   input.addEventListener("input", onChange);
   const wrap = document.createElement("label");
@@ -15,11 +15,6 @@ const yearBox = (label: string, id: string, hint: number | null, onChange: () =>
   wrap.append(words, input);
   return { wrap, input, relabel: () => (words.textContent = `${t(label)} `) };
 };
-
-export interface YearLimits {
-  from: number | null;
-  to: number | null;
-}
 
 export interface YearFilter {
   node: HTMLElement;
@@ -31,15 +26,24 @@ export interface YearFilter {
   relabel(): void;
 }
 
-export function yearFilter(span: { from: number; to: number } | null, onChange: () => void): YearFilter {
-  const from = yearBox("From year", "year-from", span?.from ?? null, onChange);
-  const to = yearBox("To year", "year-to", span?.to ?? null, onChange);
+export function yearFilter(onChange: () => void): YearFilter {
+  const field = document.createElement("select");
+  field.dataset.testid = "year-field";
+  field.addEventListener("change", onChange);
+  for (const id of Object.keys(YEAR_LABELS) as YearField[]) {
+    const option = new Option(t(YEAR_LABELS[id]), id);
+    option.disabled = yearHints(id) === null;
+    field.add(option);
+  }
+  const from = yearBox("From year", "year-from", onChange);
+  const to = yearBox("To year", "year-to", onChange);
   const node = document.createElement("div");
   node.className = "year-filter";
   node.dataset.testid = "year-filter";
   node.setAttribute("role", "group");
-  node.setAttribute("aria-label", t("Year it came out"));
-  node.append(from.wrap, to.wrap);
+  node.setAttribute("aria-label", t("Year range"));
+  field.setAttribute("aria-label", t("Year for"));
+  node.append(field, from.wrap, to.wrap);
   const put = (input: HTMLInputElement, year: number | null) => {
     if (document.activeElement === input && readYear(input.value) === year) return;
     input.value = year === null ? "" : String(year);
@@ -49,10 +53,17 @@ export function yearFilter(span: { from: number; to: number } | null, onChange: 
     relabel() {
       from.relabel();
       to.relabel();
-      node.setAttribute("aria-label", t("Year it came out"));
+      node.setAttribute("aria-label", t("Year range"));
+      field.setAttribute("aria-label", t("Year for"));
+      for (const option of field.options) option.textContent = t(YEAR_LABELS[option.value as YearField]);
     },
-    range: () => ({ from: readYear(from.input.value), to: readYear(to.input.value) }),
+    range: () => ({ field: field.value as YearField, from: readYear(from.input.value), to: readYear(to.input.value) }),
     show(limits) {
+      const id = limits.field ?? "released";
+      field.value = id;
+      const span = yearHints(id);
+      from.input.placeholder = span ? String(span.from) : "";
+      to.input.placeholder = span ? String(span.to) : "";
       put(from.input, limits.from);
       put(to.input, limits.to);
     },

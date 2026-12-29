@@ -1,6 +1,7 @@
 // First over-ear model. The 2024 body has the same joints and envelope
 // with a different charging port. Dimensions from Apple's two spec pages.
 // The cup angle, button throw and range of the sliding stems are estimates.
+import { port } from "../ports.ts";
 import { APPLE_PLACES } from "../../apple-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
@@ -11,7 +12,6 @@ import { atDepth, circle, dots, facing, type Gadget, grid, moveAll, type Piece, 
 import { spot } from "./calculator-parts.ts";
 import { detail, fitted } from "./organiser-parts.ts";
 import { body, crossScrew } from "./pocket-parts.ts";
-import { socketC } from "./usb-parts.ts";
 import { crown, topButton } from "./wearable-parts.ts";
 
 const host = "airpods-max";
@@ -95,7 +95,7 @@ function fittings(s: number, usb: boolean): Piece[] {
     lower(0, 5.5, 3, 1.6), lower(14, 0, 3.3, 1.2),
     sheet("hole", spot(0, 0, 10.5, 1.2, 0.6), place(23, -45.5, 10, 0, 0, 27).multiply(facing.bottom(0, 0, 0)), detail),
     ...(s < 0 ? [
-      ...(usb ? socketC(heel) : [sheet("steel", roundRect(9, 3, 1.45, 4), heel, { weight: 0.4, lift: 0.08 }), lower(0, 0, 7.7, 1.8)]),
+      ...port(usb ? "usb-c" : "lightning", heel),
       sheet("console-mist", circle(0.65, 10, -7, 0), heel, { weight: 0.4, lift: 0.08 }),
     ] : [lower(-6, 0, 35, 1.2)]),
   ];

@@ -1,8 +1,10 @@
 // Small parts several of these machines share: seams, sockets, jacks and the frames of sloping faces.
+import { port } from "../ports.ts";
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
-import { bar, circle, facing, type Piece, place, type Point, roundRect, sheet, solid, type Solid, type SolidOptions, stud } from "../solid.ts";
+import { circle, facing, type Piece, place, type Point, roundRect, sheet, solid, type Solid, type SolidOptions, stud } from "../solid.ts";
+import { earphones } from "../bore.ts";
 
 /** A thin line drawn on a face through points: the gap between two parts of a case. */
 export function seam(points: readonly Point[], width: number, at: ReturnType<typeof place>, more: SolidOptions & { mat?: Material } = {}): Solid {
@@ -23,12 +25,11 @@ export function seam(points: readonly Point[], width: number, at: ReturnType<typ
   return sheet(mat, [...side(-1), ...side(1).reverse()], at, { weight: 0.3, ...rest });
 }
 
-/** A round pin jack: its collar, its colour and its hole. */
-export const pinJack = (colour: Material, r: number, high: number, at: ReturnType<typeof place>): Piece[] => [
-  stud(colour, r, high, 0.3, at, { weight: 0.6 }, 20),
-  sheet("steel", circle(r * 0.72, 18), at.clone().multiply(place(0, 0, high)), { weight: 0 }),
-  sheet("hole", circle(r * 0.36, 14), at.clone().multiply(place(0, 0, high + 0.05)), { weight: 0 }),
-];
+/** A round pin jack: its collar, its colour and its hole, which for `ear` is a headphone socket's. */
+export const pinJack = (colour: Material, r: number, high: number, at: ReturnType<typeof place>, ear = false): Piece[] => {
+  const hole = sheet("hole", circle(ear ? 1.75 : r * 0.36, 14), at.clone().multiply(place(0, 0, high + 0.05)), { weight: 0 });
+  return [stud(colour, r, high, 0.3, at, { weight: 0.6 }, 20), sheet("steel", circle(r * 0.72, 18), at.clone().multiply(place(0, 0, high)), { weight: 0 }), ear ? earphones(hole) : hole];
+};
 
 /** A face of the right side that leans under by `lean` degrees, or outwards at its top when below nothing. */
 export const rightSlope = (x: number, y: number, z: number, lean: number) => facing.right(x, y, z).multiply(place(0, 0, 0, lean, 0, 0));
@@ -46,21 +47,9 @@ export function slats(mat: Material, count: number, pitch: number, wide: number,
   return { ...all[0], mesh: mergeGeometries(all.map((s) => s.mesh)) };
 }
 
-/** Sockets as plain dark shapes with what makes each one itself, on a face. */
-export const hdmiSocket = (at: ReturnType<typeof place>): Piece[] => [
-  sheet("steel", [[-7.6, -1], [-5.6, -3.2], [5.6, -3.2], [7.6, -1], [7.6, 2.8], [-7.6, 2.8]], at, { weight: 0.5, lift: 0.1 }),
-  sheet("hole", [[-6.9, -0.8], [-5.2, -2.5], [5.2, -2.5], [6.9, -0.8], [6.9, 2.1], [-6.9, 2.1]], at, { weight: 0, lift: 0.16 }),
-  bar("plastic-char", 10.4, 1.2, 0.3, 0, at.clone().multiply(place(0, 0.2, 0.2)), { weight: 0, only: "mesh" }),
-];
-export const usbSocket = (at: ReturnType<typeof place>, tongue: Material = "plastic-char"): Piece[] => [
-  sheet("steel", roundRect(14.4, 6.8, 0.5, 1), at, { weight: 0.5, lift: 0.1 }),
-  sheet("hole", roundRect(13.2, 5.6, 0.3, 1), at, { weight: 0, lift: 0.16 }),
-  bar(tongue, 11.8, 2, 0.4, 0, at.clone().multiply(place(0, 0.9, 0.25)), { weight: 0, only: "mesh" }),
-];
-export const netSocket = (at: ReturnType<typeof place>): Piece[] => [
-  sheet("steel", roundRect(15.6, 13.4, 0.5, 1), at, { weight: 0.5, lift: 0.1 }),
-  sheet("hole", [[-6, 5.6], [-6, -2.6], [-3, -2.6], [-3, -5], [3, -5], [3, -2.6], [6, -2.6], [6, 5.6]], at, { weight: 0, lift: 0.16 }),
-];
+export const hdmiSocket = (at: ReturnType<typeof place>): Piece[] => port("hdmi", at);
+export const usbSocket = (at: ReturnType<typeof place>, tongue: Material = "plastic-black"): Piece[] => port("usb-a", at, tongue);
+export const netSocket = (at: ReturnType<typeof place>): Piece[] => port("ethernet", at);
 /** The mains socket of a small machine, a figure of eight lying on its side. */
 export const mainsSocket = (at: ReturnType<typeof place>): Piece[] => [
   sheet("plastic-grey", roundRect(19, 11.4, 3, 3), at, { weight: 0.6, lift: 0.1 }),

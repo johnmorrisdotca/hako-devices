@@ -22,10 +22,13 @@ export function label(at: Frame, word: string, height: number, ink: Material = "
   return letter(ink, word, height, height * 0.13, at, { ...fine, step: height * 0.88 });
 }
 
-// A face with a bevel and turned-in edges. Only the outside and the larger openings need ink.
+// The openings a socket's own collar covers: a wall round one is never seen.
+const collared = new WeakSet<Point[]>();
+
 /** Openings in thin sheet metal, cut without walls of their own. */
 export const shallow = new WeakSet<Point[]>();
 
+// A face with a bevel and turned-in edges. Only the outside and the larger openings need ink.
 export function panel(mat: Material, outline: Point[], holes: Point[][], depth: number, edge: number, at: Frame, ink: Point[][] = []): Piece[] {
   const rim = inset(outline, edge);
   const sides = (p: Point[], q: Point[], end: number) => {
@@ -35,7 +38,7 @@ export function panel(mat: Material, outline: Point[], holes: Point[][], depth: 
   return [
     solid(mat, sides(outline, rim, -depth), at, { line: skin([atDepth(outline, -depth), atDepth(rim, 0)], 35, [false, false]), weight: 0.8 }),
     sheet(mat, rim, at, { holes, lift: 0, line: sheet(mat, rim, at, { holes: ink, lift: 0 }).mesh, weight: 0.7 }),
-    ...holes.filter((p) => !shallow.has(p)).map((p) => {
+    ...holes.filter((p) => !collared.has(p) && !shallow.has(p)).map((p) => {
       const loop = [...p, p[0]];
       return solid(mat, surface([atDepth(loop, 0), atDepth(loop, -depth)], 55), at, fine);
     }),
@@ -52,7 +55,9 @@ export const cuts = (): Cutouts => ({ holes: [], pieces: [] });
 export function socket(c: Cutouts, at: Frame, centre: Point, mouth: Point[], depth: number, rim: Material, width = 0.5, turn = 0, more: SolidOptions = {}) {
   const outer = inset(mouth, -width);
   const [x, y] = centre;
-  c.holes.push(offset(turn ? outer.map(([u, v]): Point => turn > 0 ? [-v, u] : [v, -u]) : outer, x, y));
+  const hole = offset(turn ? outer.map(([u, v]): Point => turn > 0 ? [-v, u] : [v, -u]) : outer, x, y);
+  collared.add(hole);
+  c.holes.push(hole);
   const f = shift(at, x, y, 0, turn);
   const inside = inset(mouth, 0.16);
   const loop = (p: Point[], z: number) => atDepth([...p, p[0]], z);
@@ -73,14 +78,11 @@ export function usb(c: Cutouts, at: Frame, centre: Point, upright: boolean, tong
 }
 
 export function screw(c: Cutouts, s: Face, p: Point, stud = false, r = stud ? 2.15 : 2.85) {
-  const f = socket(c, s.frame, [s.x(p[0]), s.y(p[1])], circle(r, 10), 1.7, "steel", 0.28);
+  const f = socket(c, s.frame, [s.x(p[0]), s.y(p[1])], circle(r, 8), 1.7, "steel", 0.28);
   if (stud) return;
   const cross: Point[] = [[0.4, -1.55], [0.4, -0.4], [1.55, -0.4], [1.55, 0.4], [0.4, 0.4], [0.4, 1.55],
     [-0.4, 1.55], [-0.4, 0.4], [-1.55, 0.4], [-1.55, -0.4], [-0.4, -0.4], [-0.4, -1.55]];
-  const head = circle(r - 0.38, 10);
+  const head = circle(r - 0.38, 8);
   const slot = cross.map(([x, y]): Point => [x * r / 2.85, y * r / 2.85]);
-  c.pieces.push(
-    sheet("steel", head, shift(f, 0, 0, -0.6), { holes: [slot], ...fine }),
-    solid("steel", surface([atDepth([...slot, slot[0]], -0.54), atDepth([...slot, slot[0]], -1.7)]), f, fine),
-  );
+  c.pieces.push(sheet("steel", head, shift(f, 0, 0, -0.6), { holes: [slot], ...fine }));
 }

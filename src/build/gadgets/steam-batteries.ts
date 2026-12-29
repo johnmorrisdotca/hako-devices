@@ -5,7 +5,7 @@ import { type Door, doorOf, opens } from "../doors.ts";
 import type { Vec3 } from "../kit.ts";
 import { seated } from "../placing.ts";
 import { bar, circle, facing, type Gadget, moveAll, type Piece, place, pushed, rod, roundRect, sheet, skin, solid, wire } from "../solid.ts";
-import { aaCell } from "./steam-accessories.ts";
+import { loadCells } from "./bays.ts";
 import { fine, sides } from "./steam-controls.ts";
 import { STEAM_PLACES, STEAM_PLUGS } from "../../steam-moving.ts";
 
@@ -103,14 +103,7 @@ export function batteries(state?: DeviceState): { pieces: Piece[]; doors: Door[]
     if (cover.open || state?.live) doors.push(cover);
     else pieces.push(...cover.pieces);
   }
-  for (const name of ["cell-1", "cell-2"]) {
-    if (state?.with?.[name] !== undefined) continue;
-    const cell = doorOf(key, name, state, {
-      pieces: moveAll(seated(slots[name], STEAM_PLUGS["steam-controller-aa-cell"]), aaCell().pieces),
-    });
-    cell.behind = true;
-    if (openOf(state, name) || state?.live) doors.push(cell);
-    else pieces.push(...cell.pieces);
-  }
-  return { pieces, doors };
+  const model = { pieces, doors };
+  loadCells(model, key, state);
+  return model;
 }

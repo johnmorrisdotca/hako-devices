@@ -20,6 +20,8 @@ export interface MaterialSpec {
 /** Every material a device may use. The viewer reads the `led-` names. */
 export const MATERIALS = {
   alu: { color: "#c9cdd3", metal: 1, rough: 0.3 },
+  // a keyboard's plate, a touch darker than the case metal so that white keys stand out
+  "alu-board": { color: "#8f959c", metal: 1, rough: 0.46 },
   "alu-dark": { color: "#5d6168", metal: 1, rough: 0.36 },
   steel: { color: "#a4aab2", metal: 1, rough: 0.26 },
   gold: { color: "#d8ab4e", metal: 1, rough: 0.28 },
@@ -102,6 +104,10 @@ export const MATERIALS = {
   "plastic-stone-grey": { color: "#646462", metal: 0, rough: 0.62 },
   "stone-shade": { color: "#575755", metal: 0, rough: 0.62 },
   "plastic-dove-grey": { color: "#696b70", metal: 0, rough: 0.6 },
+  // the blue-grey of the PowerBook 500
+  "plastic-blue-grey": { color: "#464f60", metal: 0, rough: 0.6 },
+  // the dark grey of the first PowerBooks
+  "shell-slate": { color: "#36383c", metal: 0, rough: 0.68 },
   // a ThinkPad's blue Enter key
   "key-blue": { color: "#3b4a74", metal: 0, rough: 0.55 },
   "button-red": { color: "#a3141a", metal: 0, rough: 0.35 },
@@ -134,6 +140,7 @@ export const MATERIALS = {
   "glass-blue": { color: "#3d66a8", metal: 0.2, rough: 0.14 },
   "glass-navy": { color: "#202b4a", metal: 0.25, rough: 0.14 },
   "glass-rose": { color: "#cda8a6", metal: 0.1, rough: 0.2 },
+  "glass-bronze": { color: "#8f685c", metal: 0.45, rough: 0.28 },
   "glass-mint": { color: "#a9c1ab", metal: 0.1, rough: 0.35 },
   "glass-gold": { color: "#b9a478", metal: 0.55, rough: 0.28 },
   "glass-red": { color: "#a3202b", metal: 0.35, rough: 0.2 },
@@ -182,8 +189,12 @@ export const MATERIALS = {
   "screen-face": { color: "#000000", metal: 0, rough: 0.25, glow: "#000000", strength: 1 },
   // A face for the caller's own print: clear until it is painted, in any viewer.
   print: { color: "#000000", metal: 0, rough: 0.5, alpha: 0 },
+  "foil-copper": { color: "#ce824c", metal: 0.88, rough: 0.32 },
+  "print-red": { color: "#d51c29", metal: 0, rough: 0.38 },
   /** Silver with a fine brush. The lines are a normal map the viewer makes in code, not a picture. */
   "brushed-silver": { color: "#c5c8cc", metal: 1, rough: 0.38, brush: "line" },
+  /** The mid grey brushed aluminium of rack units: rougher and less of a mirror, so that a long flat lid does not turn white. */
+  "rack-alu": { color: "#858990", metal: 0.55, rough: 0.6, brush: "line" },
   /** A flat plastic with no shine. */
   "matte-plastic": { color: "#2a2c31", metal: 0, rough: 0.86 },
   /** A dark glass screen. */
@@ -194,6 +205,7 @@ export const MATERIALS = {
   "visor-green": { color: "#006c61", metal: 0, rough: 0.36, alpha: 0.76 },
   "visor-ice": { color: "#767e87", metal: 0, rough: 0.42 },
   "palm-lcd": { color: "#4f5845", metal: 0, rough: 0.6 },
+  "newton-green": { color: "#161d1b", metal: 0, rough: 0.58 },
   "newton-shell": { color: "#111b22", metal: 0, rough: 0.56 },
   "newton-lcd": { color: "#283927", metal: 0, rough: 0.44 },
   "newton-strip": { color: "#394b3b", metal: 0, rough: 0.53 },
@@ -205,10 +217,13 @@ export const MATERIALS = {
   "visor-lcd": { color: "#46595a", metal: 0, rough: 0.5 },
   "visor-pad": { color: "#647065", metal: 0, rough: 0.52 },
   "visor-silver": { color: "#a8a7aa", metal: 0.5, rough: 0.42 },
+  /** A clear shell over what is inside it. */
+  "clear-shell": { color: "#c3ced6", metal: 0, rough: 0.05, alpha: 0.45 },
   /** The key caps of the early Macs, greyer and darker than their cases. */
   "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
   /** The warm beige of their first cases. */
   "case-beige": { color: "#a6966b", metal: 0, rough: 0.62 },
+  "case-putty": { color: "#a39c8a", metal: 0, rough: 0.62 },
   /** The two greys of the first home consoles, and the warmer white of their neighbours. */
   "console-pale": { color: "#8f8d86", metal: 0, rough: 0.62 },
   "console-grey": { color: "#4f4a49", metal: 0, rough: 0.62 },
@@ -244,6 +259,7 @@ export const MATERIALS = {
   "console-yellow": { color: "#c9b80a", metal: 0, rough: 0.5 },
   "console-green": { color: "#0c7a4c", metal: 0, rough: 0.5 },
   "console-blue": { color: "#0b3a8c", metal: 0, rough: 0.5 },
+  "clamshell-indigo": { color: "#252f6e", metal: 0.1, rough: 0.35 },
   "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
   "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },

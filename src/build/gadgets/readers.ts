@@ -1,9 +1,13 @@
 // Machines for reading books.
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { type DeviceState, placesOf } from "../../moving.ts";
 import { capGeometry } from "../caps.ts";
+import { type Doored, doorOf, opens } from "../doors.ts";
 import { inkOn, legendGeometry } from "../legends.ts";
 import { cyl, type Vec3 } from "../kit.ts";
-import { type Gadget, lit, moveAll, place, type Point, pushed, roundRect, sheet, skin, solid, surface } from "../solid.ts";
+import type { Lay } from "../placing.ts";
+import { bar, circle, facing, type Gadget, lit, moveAll, place, type Point, pushed, roundRect, sheet, skin, solid, surface, wire } from "../solid.ts";
+import { fitted } from "./organiser-parts.ts";
 
 const { cos, PI, sin } = Math;
 
@@ -17,11 +21,23 @@ const KINDLE_EDGES: readonly (readonly [number, number, number, number])[] = [
   [191, 4.4, 131, 132.6],
 ];
 
+/** The first reader's pack, with its leads tucked into the notch beside it. */
+export function kindleBattery(): Gadget {
+  return { pieces: [
+    bar("console-ash", 68, 5.6, 39, 0.6, place(0, 2.8, 0), { weight: 1 }, 1),
+    sheet("plastic-grey", roundRect(65.8, 36.6, 0.8, 2), facing.bottom(0, 0, 0), { weight: 0.5 }),
+    ...[-13, 13].map(z => bar("plastic-char", 1.2, 2.6, 3, 0.2, place(-34, 3, z), { weight: 0.4 }, 1)),
+    bar("plastic-white", 3.2, 2.2, 5.4, 0.3, place(35.9, 3, -5), { weight: 0.4 }, 1),
+    ...(["wire-red", "plastic-white"] as const).map((mat, i) => wire(mat, [[34, 2, 2 + i], [36, 2, 1 + i], [36.4, 2, -1 + i], [36, 3, -3 + i]], 0.4, { weight: 0.4 })),
+  ] };
+}
+
 /**
  * The first Kindle: 135 by 191 by 18 mm. A white slab that thins from its rounded back at the left to its right edge, page keys along both sides, a screen of electronic paper with a silver strip for
  * the cursor beside it, a wheel, and two fans of small tilted keys. Lies on its back.
  */
-export function kindle(): Gadget {
+export function kindle(_lay?: Lay, state?: DeviceState): Doored {
+  const key = "amazon-kindle";
   const [W, D, THIN] = [135, 191, 7.4];
   const at = (t: number): readonly [number, number, number] => {
     const i = Math.max(0, Math.min(KINDLE_EDGES.length - 2, KINDLE_EDGES.findIndex(([y], k) => k > 0 && t <= y) - 1));
@@ -35,14 +51,17 @@ export function kindle(): Gadget {
   const roll = (left: number, a: number): Point => [left + ROLL * (1 - sin(a)), under(left + ROLL) + (-under(left + ROLL) - 5) * (1 - cos(a))];
   const v = (x: number, t: number, z: number): Vec3 => [x - W / 2, D / 2 - t, z];
   // one slice across the body, going round it from the face's left edge
-  const slice = (t: number, by: number): Vec3[] => {
+  const slice = (t: number, by: number, pocket = 0): Vec3[] => {
     const [left, fold, right] = at(t);
     const y = by > 0 ? (t < D / 2 ? 0 : D) : t;
     const round = Array.from({ length: 8 }, (_, k) => roll(left, (PI / 2) * (k / 7)));
-    const run: Point[] = [[left + 0.8, 0], [fold, 0], [right, under(right) + 1], [right - 0.6, under(right)], ...round, [left, -1]];
+    const edge = Math.max(17.5, left + ROLL + 0.01);
+    const run: Point[] = [[left + 0.8, 0], [fold, 0], [right, under(right) + 1], [right - 0.6, under(right)],
+      [92, under(92)], [92, under(92) + pocket], [edge, under(edge) + pocket], [edge, under(edge)], ...round, [left, -1]];
     return run.map(([x, z]) => v(Math.min(right - by, Math.max(left + by, x)), y, Math.min(-by, Math.max(under(x) + by, z))));
   };
-  const body = skin([slice(1, 1), ...[1, 8, 24, 40, 80, 134, 150.5, 190].map((t) => slice(t, 0)), slice(190, 1)], 24);
+  const body = skin([slice(1, 1), ...[1, 8, 24, 40, 80, 95].map((t) => slice(t, 0)),
+    slice(95, 0, 6.6), slice(138, 0, 6.6), ...[138, 150.5, 190].map((t) => slice(t, 0)), slice(190, 1)], 24);
   const face = (x: number, t: number, z = 0) => place(...v(x, t, z));
   const plate = (points: readonly Point[]) => points.map(([x, t]): Point => [x - W / 2, D / 2 - t]);
 
@@ -107,7 +126,7 @@ export function kindle(): Gadget {
   // it rests on the flat of its back, so its face leans a little to the right
   const frame = place(0, 0, 0, 0, 0, (-lift * 180) / PI).multiply(place(0, THIN + (W / 2) * 0.072, 0)).multiply(place(0, 0, 0, -90, 0, 0));
   const foot = (x: number) => place(...v(x, D, under(x) / 2 + 0.2)).multiply(place(0, 0, 0, 90, 0, 0));
-  return {
+  const model: Doored = {
     pieces: moveAll(frame, [
       solid("plastic-white", body, place(), { weight: 1.8, crease: 26 }),
       ...leftKey(8, 91.6),
@@ -133,10 +152,22 @@ export function kindle(): Gadget {
       sheet("hole", roundRect(4.6, 4.6, 2.3, 5), foot(41), { weight: 0.5, lift: 0.1 }),
       pushed("plastic-platinum", plate([[63, 190.9], [73.6, 193.2], [75, 192.2], [76.4, 193.2], [87, 190.9]]), 4.4, 0, place(0, 0, -9), { weight: 0.6 }),
       // its back: the lid, the groove the cover clips into, two switches and the speaker
-      solid("rubber-ash", lid(1.6, 113.5, 28.5, 176.5, 5, 0.35), place(), { weight: 0.8, crease: 60 }),
+      ...[31, 173].flatMap(t => [18, 110].map(x => sheet("hole", circle(1.8, 12), back(x, t), { only: "mesh" }))),
+      ...[41, 102, 162].map(t => sheet("hole", roundRect(5, 8, 0.5, 1), back(111, t), { only: "mesh" })),
       sheet("band-grey", roundRect(3.6, 42, 1.8, 4), back(120, 75), { weight: 0.5 }),
       ...[109, 97.4].flatMap((x) => [sheet("hole", roundRect(3.6, 8.4, 1.7, 4), back(x, 15.6), { weight: 0.5 }), sheet("plastic-platinum", roundRect(2.8, 2, 0.6, 1), back(x, 18), { weight: 0, lift: 0.14 })]),
       ...[-5, 0, 5].flatMap((dx) => [-4.2, -1.4, 1.4, 4.2].map((dt) => sheet("hole", roundRect(4.4, 1, 0.5, 2), back(78 + dx, 15 + dt).multiply(place(0, 0, 0, 0, 0, 36)), { weight: 0 }))),
     ]),
   };
+  const cover = moveAll(frame, [
+    solid("rubber-ash", lid(1.6, 113.5, 28.5, 176.5, 5, 0.35), place(), { weight: 0.8, crease: 60 }),
+    solid("rubber-ash", lid(1.6, 113.5, 28.5, 176.5, 5, 0.05), place(), { only: "mesh" }),
+    ...[41, 102, 162].map(t => bar("rubber-ash", 6, 6, 0.7, 0.2, back(114, t), { only: "mesh" }, 1)),
+    ...[30, 175].flatMap(t => [46, 86].map(x => bar("rubber-ash", 4, 2, 0.7, 0.2, back(x, t), { only: "mesh" }, 1))),
+  ]);
+  if (opens(state, "battery")) model.doors = [{ ...doorOf(key, "battery", state, { pieces: cover }), behind: true }];
+  else model.pieces = [...model.pieces, ...cover];
+  fitted(model, place(...placesOf(key).pack.at), kindleBattery(), "pack", state, key);
+  for (const part of model.doors ?? []) part.behind = true;
+  return model;
 }

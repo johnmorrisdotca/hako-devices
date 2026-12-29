@@ -1,4 +1,5 @@
 // The later Pencils, standing on their end like the first, with a flat side to the front, and the AirTag on its leather loop with a ring and a key.
+import { port } from "../ports.ts";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { DeviceState } from "../../moving.ts";
 import { type Doored, doorOf, opens } from "../doors.ts";
@@ -38,8 +39,7 @@ export function pencilUsbC(_lay?: unknown, state?: DeviceState): Doored {
       tip(149, 154.9, 1.55),
       // the metal rail that the end slides on, with the socket in its flat side
       rod("alu", [[2.9, 3], [2.9, SEAM + 0.2]], 2.6, 0.7),
-      sheet("hole", roundRect(3, 8.8, 1.5, 4), facing.front(0, 12.6, 2.6), { weight: 0.6, lift: 0.08 }),
-      sheet("gold", roundRect(0.7, 6.2, 0.3, 2), facing.front(0, 12.6, 2.6), { weight: 0, lift: 0.14 }),
+      ...port("usb-c", place(0, 12.6, 2.6, 0, 0, 90)),
       ...(open ? [] : [cap]),
     ],
     doors: open ? [doorOf("apple-pencil-usb-c", "cap", state, { pieces: [cap] })] : undefined,

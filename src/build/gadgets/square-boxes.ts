@@ -1,7 +1,9 @@
 // The flat square boxes that sit by a router or a television: AirPort base stations, Time Capsules and the second and third Apple TV. One row each: size, corner, colour, the split of its lid and what is on its faces.
+import { port } from "../ports.ts";
 import type { Material } from "../kit.ts";
 import { atHeight, circle, facing, inset, type Gadget, type Piece, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
 import { hdmiSocket, mainsSocket, netSocket, seam, usbSocket } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 type Socket = "barrel" | "mains" | "usb" | "usb-up" | "net" | "hdmi" | "micro" | "optical" | "jack" | "reset" | "lock" | "lamp";
 /** A socket or light on a face: its kind, how far right of the face's middle as one looks at it, and how high from the foot, in millimetres. */
@@ -49,10 +51,10 @@ function socket([kind]: Part, at: ReturnType<typeof place>): Piece[] {
   if (kind === "usb-up") return usbSocket(at.multiply(place(0, 0, 0, 0, 0, 90)), "plastic-white");
   if (kind === "hdmi") return hdmiSocket(at);
   if (kind === "mains") return mainsSocket(at);
-  if (kind === "micro") return [sheet("steel", [[-4, -0.4], [-3, -1.5], [3, -1.5], [4, -0.4], [4, 1.5], [-4, 1.5]], at, { weight: 0.4, lift: 0.1 }), sheet("hole", roundRect(6.4, 1.6, 0.3, 1), at, { weight: 0, lift: 0.16 })];
+  if (kind === "micro") return port("micro-usb", at);
   if (kind === "optical") return [sheet("plastic-char", roundRect(9.6, 9.6, 1, 2), at, { weight: 0.5, lift: 0.1 }), sheet("hole", roundRect(6.6, 6.6, 1.4, 2), at, { weight: 0.3, lift: 0.16 })];
-  if (kind === "jack") return [sheet("steel", circle(3.1, 18), at, { weight: 0.4, lift: 0.1 }), sheet("hole", circle(1.8, 14), at, { weight: 0, lift: 0.16 })];
-  if (kind === "barrel") return [sheet("plastic-grey", circle(4, 20), at, { weight: 0.5, lift: 0.1 }), sheet("hole", circle(2.7, 16), at, { weight: 0.3, lift: 0.16 }), sheet("steel", circle(0.9, 8), at, { weight: 0, lift: 0.22 })];
+  if (kind === "jack") return [sheet("steel", circle(3.1, 18), at, { weight: 0.4, lift: 0.1 }), earphones(sheet("hole", circle(1.8, 14), at, { weight: 0, lift: 0.16 }))];
+  if (kind === "barrel") return port("barrel", at);
   if (kind === "lock") return [sheet("hole", roundRect(3, 7, 1.2, 2), at, { weight: 0.4, lift: 0.1 })];
   if (kind === "reset") return [sheet("hole", circle(1.2, 10), at, { weight: 0.3, lift: 0.1 })];
   return [sheet("led-power", circle(1.5, 12), at, { weight: 0.3, lift: 0.1 })];

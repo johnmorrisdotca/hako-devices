@@ -27,3 +27,11 @@ export const readDrawnFrom = (): Record<string, DrawnRecord> => JSON.parse(readF
 /** The licence of each photograph's page, so the share-alike ones can be listed at any time. `not stated` where its page gives none. */
 export const PHOTO_LICENCES = join(dirname(DRAWN_FROM), "photo-licences.json");
 export const readPhotoLicences = (): Record<string, string> => JSON.parse(readFileSync(PHOTO_LICENCES, "utf8")) as Record<string, string>;
+
+// `node scripts/drawn-from.ts` lists the shapes redrawn at least once that have no record, to fill in as each is next drawn from a photograph.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { readLedger } = await import("./revisions.ts");
+  const drawn = readDrawnFrom();
+  const unrecorded = Object.entries(readLedger()).filter(([key, entries]) => entries.length > 1 && drawn[key] === undefined).map(([key]) => key);
+  console.log(`${unrecorded.join("\n")}\n${unrecorded.length} redrawn without a record`);
+}

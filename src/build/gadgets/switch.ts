@@ -1,5 +1,6 @@
 // The original LCD tablet. The back rim has a recess for the stand, the top
 // a separate reader and a flexible cover. The console rails sit inside its width.
+import { port } from "../ports.ts";
 import { type DeviceState, openingsOf, placesOf } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
@@ -10,6 +11,7 @@ import { roundCross } from "./controllers.ts";
 import { corners } from "./handhelds.ts";
 import { attachControls } from "./joy-con.ts";
 import { slats } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 const tablet = "nintendo-switch";
 const fine = { weight: 0, only: "mesh" } as const;
@@ -41,11 +43,8 @@ export function ports(y: number, x: number, mat: Material, jackX = x + 2.2, scre
       weight: 0.5, press: { names: [s < 0 ? "volume-down" : "volume-up"], travel: 0.35 },
     }, 1)),
     sheet(trim, circle(3.15, 18), jack, { weight: 0.45 }),
-    sheet("hole", circle(1.9, 16), jack, { ...fine, lift: 0.12 }),
-    sheet("steel", roundRect(9.4, 3.55, 1.7, 4), usb, { weight: 0.5 }),
-    sheet("hole", roundRect(8.4, 2.65, 1.3, 3), usb, { ...fine, lift: 0.12 }),
-    sheet("plastic-black", roundRect(6.4, 0.85, 0.35, 2), usb, { ...fine, lift: 0.18 }),
-    slats("gold", 10, 0.5, 0.2, 0.5, 0, usb, { ...fine, lift: 0.24 }),
+    earphones(sheet("hole", circle(1.9, 16), jack, { ...fine, lift: 0.12 })),
+    ...port("usb-c", usb),
     ...[-1, 1].flatMap((s) => screws.map((d, i) =>
       sheet("hole", circle(i ? 1.2 : 1.9, i ? 12 : 14), facing.bottom(s * d, 0, 0), i ? fine : { weight: 0.35 }))),
   ];
@@ -141,7 +140,7 @@ function shell(): Piece[] {
 export function nintendoSwitch(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: shell() };
   const back = (y: number, z: number) => facing.back(64, y, z);
-  const [x, y, z] = placesOf(tablet)["microsd-card"].at;
+  const [x, , z] = placesOf(tablet)["microsd-card"].at;
   const slot = facing.bottom(x, 9.4, z);
   const foot = [
     pushed("case-dusk", roundRect(19.9, 50.5, 1.85, 4), 1.55, 0.48, back(25.85, -5.05), { weight: 0.7 }, 2),
@@ -156,10 +155,9 @@ export function nintendoSwitch(_lay?: Lay, state?: DeviceState): Doored {
     bar(trim, 12.3, 7.8, 0.5, 0, place(x, 13.3, -4.5), fine),
     bar(trim, 12.3, 0.8, 2.5, 0, place(x, 16.8, z), fine),
     sheet("plastic-mid-grey", roundRect(12, 2.4, 0.6, 2), slot, { ...fine, holes: [roundRect(11.5, 1.45, 0.4, 1)] }),
-    sheet("hole", roundRect(11.4, 1.4, 0.35, 2), facing.bottom(x, 16.35, z), fine),
+    ...port("microsd", slot),
     sheet("plastic-grey", circle(1.5, 12), back(4.7, -2.1), { ...fine, lift: 0.12 }),
     sheet("hole", roundCross(1.4, 0.38, 0), back(4.7, -2.1), { ...fine, lift: 0.18 }),
-    slats("gold", 8, 1.15, 0.5, 0.45, 0, facing.bottom(x, y + 10.8, z + 0.9), fine),
   ];
   if (opens(state, "stand")) model.doors = [doorOf(tablet, "stand", state, { pieces: foot })];
   else model.pieces = [...model.pieces, ...foot];

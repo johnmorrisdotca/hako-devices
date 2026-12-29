@@ -26,7 +26,8 @@ test("every record names a drawn device, its method and the pages of its photogr
 
 test("a drawing new since the last release says what it was drawn from", () => {
   const ledger = readLedger();
-  const missing = DEVICES.map((device) => device.key).filter((key) => currentOf(ledger[key]).revisedIn === NEXT && drawn[key] === undefined);
+  // A device's first revision still unreleased: a redraw of an older shape, as when a shared socket or camera changes, has no new source to name.
+  const missing = DEVICES.map((device) => device.key).filter((key) => ledger[key].length === 1 && currentOf(ledger[key]).revisedIn === NEXT && drawn[key] === undefined);
   assert.deepEqual(missing, [], "add a line to data/drawn-from.json");
 });
 

@@ -2,7 +2,7 @@
 // (support.google.com/pixelphone/answer/7157629), a straight-on front and back, scaled so the outline's height is that published height; the outline's width then matches the published width to within
 // 0.5 mm. Google draws each Pro XL with the same picture as its Pro, so an XL's numbers are its Pro's at the XL's size. The diagram has no side view, so how far the camera bar stands from the back is a
 // stand-in, 1.5 mm. Openings on the edges sit where the diagram's labels touch the edge, which is within about 1.5 mm of the opening, and their lengths are not given, so they take their kind's own. A 5x
-// telephoto window is a rounded square on the phone and a round lens here. Across on the back runs from the left as seen from behind. No marks.
+// telephoto window is a rounded square. Across on the back runs from the left as seen from behind. No marks.
 import type { SlabBody } from "./slab-body.ts";
 
 export const PIXEL_BODIES: readonly SlabBody[] = [
@@ -15,6 +15,7 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     front: { camera: [36, 8.7, 2.3] },
     back: {
       plateau: [3.5, 13.2, 64.8, 23.9, 11.9, 1.5, undefined, [4.4, 14.1, 63, 22.1]],
+      telephoto: 2,
       lenses: [
         [14.9, 25.3, 3.7],
         [30.2, 25.3, 3.9],
@@ -43,6 +44,7 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     front: { camera: [36, 7.9, 2.2] },
     back: {
       plateau: [3.4, 13, 65.1, 23, 11.5, 1.5, undefined, [4.3, 13.85, 63.25, 21.2]],
+      telephoto: 2,
       lenses: [
         [14.4, 24.4, 3.3],
         [29, 24.4, 5.6],
@@ -71,6 +73,7 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     front: { camera: [38.25, 8.4, 2.3] },
     back: {
       plateau: [3.6, 13.85, 69.3, 24.5, 12.25, 1.5, undefined, [4.6, 14.75, 67.3, 22.6]],
+      telephoto: 2,
       lenses: [
         [15.3, 26, 3.5],
         [30.9, 26, 6],
@@ -99,6 +102,7 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     front: { camera: [36, 8.5, 2] },
     back: {
       plateau: [3.6, 13.8, 64, 22.5, 11.25, 1.5, "shell-silver", [4.6, 14.8, 47.3, 20.4]],
+      telephoto: 2,
       lenses: [
         [14.7, 25.4, 3.3],
         [32.9, 25.4, 3.55],
@@ -126,13 +130,14 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     front: { camera: [36, 8.1, 2] },
     back: {
       plateau: [3.6, 13.15, 64.7, 21.3, 10.65, 1.5, "shell-silver", [4.6, 13.8, 48.6, 20.1]],
+      telephoto: 2,
       lenses: [
         [13.6, 23.9, 3.5],
         [28, 23.9, 5],
         [39.6, 23.9, 3.6],
       ],
       flash: [[59.4, 19.5, 2.8]],
-      lidar: [59.4, 28.2, 2.7],
+      sensors: [[59.4, 28.2, 2.7]],
     },
     right: [
       ["button", 48.3, 11.7],
@@ -154,13 +159,14 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     front: { camera: [38.3, 8.6, 2.1] },
     back: {
       plateau: [3.8, 14, 68.8, 22.7, 11.35, 1.5, "shell-silver", [4.9, 14.7, 51.7, 21.4]],
+      telephoto: 2,
       lenses: [
         [14.5, 25.5, 3.7],
         [29.8, 25.5, 5.3],
         [42.1, 25.5, 3.8],
       ],
       flash: [[63.2, 20.8, 3]],
-      lidar: [63.2, 30, 2.9],
+      sensors: [[63.2, 30, 2.9]],
     },
     right: [
       ["button", 50, 11.8],
@@ -244,7 +250,7 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
         [33.2, 25.2, 3.2],
       ],
       flash: [[61.24, 25.2, 2.65]],
-      lidar: [25.58, 25.2, 1.1],
+      sensors: [[25.58, 25.2, 1.1]],
       mics: [[54.88, 25.2, 0.5]],
     },
     left: [["tray", 101, 15.9]],
@@ -259,7 +265,7 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     ],
     bottomHoles: [[23.89], 0.5],
   },
-  // 162.9 × 76.6 × 8.9 mm. The same band, wider: the pill with two lenses and the sensor, then the round 5x telephoto window on its own (drawn as a round lens), a microphone and the flash.
+  // 162.9 × 76.6 × 8.9 mm. The same band, wider: the pill with two lenses and the sensor, then the round 5x telephoto window on its own, a microphone and the flash.
   {
     key: "google-pixel-7-pro",
     shell: "shell-graphite",
@@ -268,13 +274,14 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     front: { camera: [38.4, 7.42, 2.1] },
     back: {
       plateau: [0, 16.3, 76.6, 20.9, 0.5, 1.5, "shell-sand", [9.5, 20.4, 29.2, 13.2]],
+      telephoto: 2,
       lenses: [
         [16.2, 27, 4.4],
         [32, 27, 5.2],
         [46.9, 27, 6.7],
       ],
       flash: [[64.24, 27, 2.6]],
-      lidar: [23.7, 27, 1],
+      sensors: [[23.7, 27, 1]],
       mics: [[57.62, 27, 0.5]],
     },
     left: [["tray", 111.13, 15.6]],
@@ -330,7 +337,7 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
         [32.29, 20.8, 3.25],
       ],
       flash: [[59.8, 20.44, 2.85]],
-      lidar: [51.39, 20.63, 0.4],
+      sensors: [[51.39, 20.63, 0.4]],
       mics: [[59.99, 14.52, 0.4]],
     },
     left: [["tray", 117.9, 15.2]],
@@ -355,13 +362,14 @@ export const PIXEL_BODIES: readonly SlabBody[] = [
     front: { camera: [37.84, 7.24, 2] },
     back: {
       plateau: [0, 17.4, 75.9, 20.4, 0.5, 1.5, "black-glass"],
+      telephoto: 2,
       lenses: [
         [17.38, 27.7, 3.6],
         [32.09, 27.7, 3.15],
         [42.6, 27.5, 2.1],
       ],
       flash: [[59.41, 27.51, 2.8]],
-      lidar: [51.19, 27.89, 0.75],
+      sensors: [[51.19, 27.89, 0.75]],
       mics: [
         [23.3, 20.82, 0.4],
         [26.36, 20.82, 0.4],

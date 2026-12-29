@@ -1,4 +1,5 @@
 // Adapters and hubs for USB, and the software key for the parallel port: boxes lying on a table, some with a short cable of their own that comes round to the front.
+import { port } from "../ports.ts";
 import { WIRES } from "../../moving.ts";
 import type { Making } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
@@ -82,8 +83,8 @@ export function hub(): Gadget {
       stood("card-slate", inset([[L / 2 - 7, -D / 2], ...dark.slice(1, -1), [L / 2 - 7, D / 2]], -0.18), H - 1.4, 0, place(0, 0.7, 0), { weight: 0.6 }),
       ...usbSocket(side(-43), "connector-usb3"),
       ...usbSocket(side(-24), "connector-usb3"),
-      cardSlot(side(3), 26, 3),
-      cardSlot(side(29), 12.6, 2),
+      ...port("sd", side(3)),
+      ...port("microsd", side(29)),
       ...hdmiSocket(facing.right(L / 2 + 0.18, H / 2, 0)),
       ...[-1, 1].map((s) => bar("plastic-char", 60, 0.8, 3, 0.3, place(0, 0.1, s * 14), { weight: 0, only: "mesh" })),
     ],
@@ -108,11 +109,10 @@ export function cardReader(): Gadget {
       stud("led-green", 1.2, 0.5, 0.2, facing.front(-1, 10, D / 2 - 0.3), { weight: 0.3 }, 18),
       cardSlot(face(-26, 11.6), 43.6, 4.2),
       cardSlot(face(-26, 6.4), 38, 2.4),
-      cardSlot(face(23.5, 11.8), 25, 3),
+      ...port("sd", face(23.5, 11.8)),
       cardSlot(face(23.5, 6.4), 22.6, 3.4),
       ...[-1, 1].map((side) => seam([[-24, 0], [24, 0]], 0.4, (side > 0 ? facing.right : facing.left)((side * L) / 2, 9.4, 0), { mat: "reader-shade", weight: 0.3 })),
-      sheet("steel", roundRect(8.4, 4.4, 0.8, 2), facing.back(26, 9.5, -D / 2), { weight: 0.4, lift: 0.05 }),
-      sheet("hole", roundRect(7.4, 3.4, 0.5, 2), facing.back(26, 9.5, -D / 2), { weight: 0, lift: 0.1 }),
+      ...port("mini-usb", facing.back(26, 9.5, -D / 2)),
       ...[-1, 1].flatMap((x) => [-1, 1].map((z) => stud("rubber", 3.4, 0.4, 0.1, facing.bottom(x * 40, 0.3, z * 21), { weight: 0, only: "mesh" }, 20))),
     ],
     prints: [{ id: "top", at: [0, H + 0.05, 0], turn: [-90, 0, 0], w: 70, h: 34 }],

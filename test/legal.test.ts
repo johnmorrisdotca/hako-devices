@@ -1,10 +1,16 @@
-// No logo, no mark, no brand printing on any mesh or drawing; no private word of the project this came from. Held on the generated files and on the source that draws them.
+// Only the eight named cells carry their makers’ labels.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 import { DEVICES, PARTS, STYLE_NAMES } from "../src/index.ts";
 import { buildDevice, buildPart, MATERIALS } from "../src/build/index.ts";
+
+const CELL_NAMES = /duracell|energizer/i;
+const CELLS = new Set([
+  "duracell-aa", "duracell-aaa", "duracell-c", "duracell-d",
+  "energizer-aa", "energizer-aaa", "energizer-c", "energizer-d",
+]);
 
 const BRANDS = /apple|macbook|imac|ipad|iphone|raspberry|\bpi[- ]?red\b|synology|diskstation|adafruit|pitft|intel\b|nuc\b|argon|waveshare|fire ?tv|android|bravia|sony|google|amazon|unipi|hotaru|firefly/i;
 
@@ -18,14 +24,16 @@ const walk = (folder: string): string[] =>
 const EVERYTHING = [...DEVICES.map(({ key }) => ({ name: key, build: () => buildDevice(key) })), ...Object.keys(PARTS).map((id) => ({ name: id, build: () => buildPart(id) }))];
 const QUARTERS = Array.from({ length: 4 }, (_, quarter) => ({ quarter: quarter + 1, some: EVERYTHING.filter((_, i) => i % 4 === quarter) }));
 
-test.each(QUARTERS)("no brand word is in any mesh's data or any drawing, in any style ($quarter of 4)", ({ some }) => {
+test.each(QUARTERS)("only the eight named cell meshes may carry their makers’ names, in any style ($quarter of 4)", ({ some }) => {
   const each = (name: string, built: ReturnType<typeof buildPart>) => {
     const { bytes } = built.glb();
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const json = new TextDecoder().decode(bytes.subarray(20, 20 + view.getUint32(12, true)));
+    if (!CELLS.has(name)) assert.doesNotMatch(json, CELL_NAMES, name);
     assert.ok(!BRANDS.test(json), `${name}.glb: ${BRANDS.exec(json)?.[0]}`);
     for (const style of STYLE_NAMES) {
       const svg = built.svg(style);
+      assert.doesNotMatch(svg, CELL_NAMES, name);
       assert.ok(!BRANDS.test(svg), `${name} ${style}: ${BRANDS.exec(svg)?.[0]}`);
       assert.ok(!svg.includes("<text"), `${name} ${style} carries words of its own`);
       assert.ok(!svg.includes("<image"), `${name} ${style} carries a picture`);
@@ -35,13 +43,14 @@ test.each(QUARTERS)("no brand word is in any mesh's data or any drawing, in any 
 });
 
 test("no material is named for a product or a mark", () => {
-  for (const name of Object.keys(MATERIALS)) assert.ok(!BRANDS.test(name) && name !== "logo", name);
+  for (const name of Object.keys(MATERIALS)) assert.ok(!BRANDS.test(name) && !CELL_NAMES.test(name) && name !== "logo", name);
 });
 
-test("the code that draws has no mark in it", () => {
+test("only the cell label file may draw the two additional marks", () => {
   const banned = /appleMark|appleShapes|appleDot|raspberryMark|printedBerry|flower|(?<!black|bpi-m2-)berry|"logo"|paintPrint\([^)]*true/;
   for (const file of [...walk("src/build"), ...walk("src/draw"), ...walk("src/element")]) {
     const text = readFileSync(file, "utf8");
+    if (file !== join("src", "build", "gadgets", "cell-label.ts")) assert.doesNotMatch(text, CELL_NAMES, file);
     assert.ok(!banned.test(text), `${file}: ${banned.exec(text)?.[0]}`);
   }
 });

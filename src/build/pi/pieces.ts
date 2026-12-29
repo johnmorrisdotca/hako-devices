@@ -2,6 +2,8 @@
 // header at 2.54 mm). No logo, no text. Board coordinates: bx along the long edge from the corner by the power socket, bz in from the edge with the video sockets, up
 // from the board's underside. That edge faces the viewer (+Z) and the network and USB sockets are on the right (+X).
 import { box, type Box, cyl, disc, type Material, plane, rbox, ring, roundedSquare, seeded, slab, type Vec3 } from "../kit.ts";
+import { phones } from "../bore.ts";
+import { drawPort, type PortKind } from "../ports.ts";
 
 export const T = 1.4; // board thickness
 
@@ -43,11 +45,10 @@ export function headerPads(m: Box, d: number, z: number) {
 }
 
 /** A socket on the front edge (towards the viewer), its mouth facing +Z. */
-export function frontSocket(m: Box, d: number, bx: number, { w, h, depth, over = 1.2, mouth = [w - 1.4, h - 1.2], r = 0.6, tongue = null }: { w: number; h: number; depth: number; over?: number; mouth?: number[]; r?: number; tongue?: Material | null }) {
+export function frontSocket(m: Box, d: number, bx: number, kind: PortKind, { w, h, depth, over = 1.2, r = 0.6 }: { w: number; h: number; depth: number; over?: number; r?: number }) {
   const p = at(d);
   m.add("steel", rbox(w, h, depth, r, 2), p(bx, T + h / 2, depth / 2 - over));
-  m.add("hole", rbox(mouth[0], mouth[1], 0.6, Math.min(r, mouth[1] / 2 - 0.05), 2), p(bx, T + h / 2, -over - 0.05));
-  if (tongue) m.add(tongue, box(mouth[0] * 0.62, mouth[1] * 0.3, 0.4), p(bx, T + h / 2 - mouth[1] * 0.12, -over + 0.25));
+  drawPort(m, kind, p(bx, T + h / 2, -over));
 }
 
 /** A stack of two USB sockets on the right edge, `tongue` the colour of their tongues. */
@@ -57,8 +58,7 @@ export function usbStack(m: Box, w: number, d: number, bz: number, tongue: Mater
   const cx = w - depth / 2 + 2.5;
   m.add("steel", rbox(depth, 15.6, 13.2, 0.5, 2), p(cx, T + 7.8, bz));
   for (const y of [4.2, 11.4]) {
-    m.add("hole", box(0.6, 5.4, 12), p(w + 2.55, T + y, bz));
-    m.add(tongue, box(0.6, 1.8, 11), p(w + 2.2, T + y - 0.8, bz));
+    drawPort(m, "usb-a", p(w + 2.5, T + y, bz), [0, 90, 0], tongue);
   }
   // the little spring tabs on the top
   for (const dz of [-3.5, 3.5]) m.add("steel", box(5, 0.3, 1.2), p(cx + 4, T + 15.7, bz + dz));
@@ -68,8 +68,7 @@ export function ethernet(m: Box, w: number, d: number, bz: number, { leds = true
   const p = at(d);
   const depth = 21;
   m.add("steel", rbox(depth, 13.5, 16, 0.5, 2), p(w - depth / 2 + 2.5, T + 6.75, bz));
-  m.add("hole", box(0.6, 8.2, 12), p(w + 2.55, T + 5.8, bz));
-  m.add("plastic-black", box(0.6, 2.2, 6), p(w + 2.4, T + 10.6, bz));
+  drawPort(m, "ethernet", p(w + 2.5, T + 5.8, bz), [0, 90, 180]);
   if (leds) {
     m.add("led-power", box(0.4, 1.4, 2.4), p(w + 2.6, T + 11.6, bz - 5.6));
     m.add("led-amber", box(0.4, 1.4, 2.4), p(w + 2.6, T + 11.6, bz + 5.6));
@@ -80,7 +79,7 @@ export function audioJack(m: Box, d: number, bx: number) {
   const p = at(d);
   m.add("plastic-black", rbox(7, 6, 12.5, 0.6, 2), p(bx, T + 3, 6.25 - 1.5));
   m.add("plastic-black", cyl(3, 2.5, 20), p(bx, T + 3, -1.5 - 1.2), [90, 0, 0]);
-  m.add("hole", disc(1.75, 16), p(bx, T + 3, -1.5 - 2.5), [0, 0, 0]);
+  m.add("hole", phones(disc(1.75, 16), "audio"), p(bx, T + 3, -1.5 - 2.5), [0, 0, 0]);
 }
 
 /** A ribbon connector (camera or display): a long plastic body with its latch, lying along bz. */

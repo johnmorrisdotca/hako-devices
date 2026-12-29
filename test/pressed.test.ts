@@ -3,6 +3,7 @@ import { test } from "vitest";
 import { buildDevice } from "../src/build/index.ts";
 import { extent } from "../src/build/kit.ts";
 import { stateFrom } from "../src/element/attributes.ts";
+import { stepsBetween } from "../src/element/dial.ts";
 import { movesBetween, pressedWords } from "../src/element/moves.ts";
 import { pressingOf, stateOf } from "../src/moving.ts";
 
@@ -164,6 +165,34 @@ test("the page hears each key go down and come up, with the kind of sound the de
   assert.deepEqual(movesBetween(PAD, undefined, { pressed: ["a"] }), [{ kind: "press", name: "a", sound: "pad-button" }]);
   assert.equal(pressingOf("pi4"), undefined);
   assert.equal(pressingOf(KEYBOARD)?.typed?.Enter, "return");
+});
+
+test("a music player's wheel, the key in its middle and a finger sliding round it each have a sound of their own", () => {
+  const press = (key: string, name: string) => movesBetween(key, { live: true }, { live: true, pressed: [name] })[0].sound;
+  assert.deepEqual([press("ipod-classic-2007", "menu"), press("ipod-classic-2007", "select"), pressingOf("ipod-classic-2007")?.dial], ["player-wheel", "player-select", "scroll-tick"]);
+  // the four keys above the third one's wheel only feel a touch
+  assert.deepEqual([press("ipod-dock-connector", "menu"), press("ipod-dock-connector", "select")], ["scroll-tick", "player-select"]);
+  const { bytes } = buildDevice("ipod-classic-2007", { live: true }).glb();
+  const file = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true))));
+  const dials = file.nodes.flatMap((node: { extras?: { press?: { dial?: { inner: number; outer: number } }[] } }) => (node.extras?.press ?? []).flatMap((each) => each.dial ?? []));
+  assert.equal(dials.length, 1);
+  assert.ok(dials[0].inner > 6 && dials[0].outer === 19);
+});
+
+test("a finger round a wheel is counted in steps, 24 to a turn, the short way past the top", () => {
+  const step = Math.PI / 12;
+  assert.equal(stepsBetween(0, -step * 2.5).steps, 2);
+  assert.equal(stepsBetween(0, step * 1.2).steps, -1);
+  assert.equal(stepsBetween(0, step * 0.9).steps, 0);
+  assert.equal(stepsBetween(-Math.PI + step * 0.6, Math.PI - step * 0.6).steps, 1);
+  let at = Math.PI / 2;
+  let steps = 0;
+  for (let i = 1; i <= 100; i++) {
+    const moved = stepsBetween(at, Math.PI / 2 - (i * Math.PI) / 50 - 1e-6);
+    at = moved.at;
+    steps += moved.steps;
+  }
+  assert.equal(steps, 24);
 });
 
 test("the Amiga 1000's keyboard has its 89 keys by name, its mouse two, and the case the key of its drive", () => {

@@ -1,7 +1,7 @@
 // Makes the machine list, as the static JSON published at `@johnmorrisdotca/hako-devices/machines.json` and on the demo site, from the typed model: the catalogue, the tags and the table of
 // ports. Only what the package already ships goes in: names, makers, families, tags, and the size and ports of a built device. The list's other sizes and its sources stay in data/.
 import { catalogue, type Device } from "../src/index.ts";
-import { FACETS, tagsOf, yearOf, type FacetId } from "../src/tags.ts";
+import { datesOf, FACETS, tagsOf, yearOf, type FacetId, type MachineDates } from "../src/tags.ts";
 import { meshOf } from "../src/status.ts";
 import { aliasesOf } from "../src/find.ts";
 import type { MachineTagId } from "../src/machine-tags.ts";
@@ -9,7 +9,7 @@ import { coloursOf, type MachineColour } from "../src/colours.ts";
 import { type DrawnFrom, readDrawnFrom } from "./drawn-from.ts";
 import { currentOf, readLedger } from "./revisions.ts";
 
-export interface Machine {
+export interface Machine extends MachineDates {
   key: string;
   name: string;
   aliases: readonly string[];
@@ -59,6 +59,7 @@ export function machineList(rows: readonly { key: string; family: string }[], pk
       maker: tags.maker?.[0] ?? null,
       family,
       year: yearOf(entry.key),
+      ...datesOf(entry.key),
       status: entry.status,
       mesh,
       revision: mesh === null ? null : currentOf(ledger[mesh]).revision,

@@ -180,7 +180,6 @@ function connections(loaded: boolean): Piece[] {
       return bar("console-ash", wide, 3, 5.2, 0, rear(i<4 ? 40 : 0, 12+i*8, -124), mesh);
     }),
     ...mainsSocket(rear(101,24)), ...netSocket(port),
-    ...loaded ? [] : [slats("pad-gold", 8, 1.35, 0.66, 5, 0, rear(-103,27.5,-121.3), mesh)],
     sheet("hole", roundRect(31, 10.6, 1.25, 2), av, mesh),
     sheet("plastic-grey", roundRect(25.6, 4.1, 0.5, 1), av, { ...mesh, lift: 0.3 }),
     ...loaded ? [] : [slats("pad-gold", 12, 1.92, 0.7, 2.5, 0, rear(-28,25,-121.4), mesh)],

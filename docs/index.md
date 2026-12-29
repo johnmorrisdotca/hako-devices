@@ -12,4 +12,4 @@ Line drawings and 3D views of computers, that you drop into a page and assemble 
 - [Machine list (JSON)](machines.md): every machine as one static file, from npm and from the demo site, with its fields. It is regenerated whenever machines are added.
 - [Building machines](building-machines.md): how to add a machine to the same standard, with prompts for a coding agent.
 
-All trademarks belong to their owners, and this project is not affiliated with any of them. No mesh or drawing carries a logo, a mark or brand printing. Letters on keys and buttons only say which button it is.
+All trademarks belong to their owners, and this project is not affiliated with any of them. Only the eight Duracell and Energizer cells carry their makers’ labels. The MIT licence does not cover those marks. Letters on keys and buttons only say which button it is.

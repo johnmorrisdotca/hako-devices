@@ -4,8 +4,9 @@ import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { DeviceState } from "../../moving.ts";
 import { placeKeys } from "../key-caps.ts";
-import { box, type Box, disc, type Material, rbox, roundedSquare, slab } from "../kit.ts";
+import { type Box, disc, type Material, rbox, roundedSquare, slab } from "../kit.ts";
 import { laptopKeys } from "../laptop-keys.ts";
+import { drawPort, type PortKind } from "../ports.ts";
 
 const W = 286;
 const D = 122;
@@ -52,23 +53,16 @@ function keyboardComputer(m: Box, { band, layout, lights }: { band: Material; la
 }
 
 /** A row of the same sockets along the back, whose face is at z = -D/2. `seen` runs left to right for someone behind the box. */
-function back(m: Box, list: readonly (readonly [number, number, number])[]) {
+function back(m: Box, blue: readonly number[]) {
   const b = -D / 2;
   const y = 11.5;
-  for (const [seen, w, h] of list) m.add("hole", rbox(w, h, 1, Math.min(w, h) / 2 - 0.1, 2), [-seen, y, b + 0.3]);
+  m.add("hole", rbox(52, 6, 1, 2.9, 2), [95, y, b + 0.3]);
+  const sockets: readonly (readonly [number, PortKind])[] = [
+    [-48, "microsd"], [-30, "micro-hdmi"], [-17, "micro-hdmi"], [-3, "usb-c"],
+    [14, "usb-a"], [32, "usb-a"], [50, "usb-a"], [72, "ethernet"],
+  ];
+  for (const [seen, kind] of sockets) drawPort(m, kind, [-seen, y, b], [0, 180, 0], blue.includes(seen) ? "usb-blue" : undefined);
 }
-
-const SOCKETS: readonly (readonly [number, number, number])[] = [
-  [-95, 52, 6], // the 40-pin header's opening
-  [-48, 13, 2.2], // the card
-  [-30, 7, 3.2], // two micro HDMI
-  [-17, 7, 3.2],
-  [-3, 9, 3.4], // USB-C
-  [14, 14, 6], // USB
-  [32, 14, 6],
-  [50, 14, 6],
-  [72, 16, 13], // network
-];
 
 /** The keyboard computer of 2020. */
 export function pi400(m: Box, state?: DeviceState) {
@@ -82,9 +76,7 @@ export function pi400(m: Box, state?: DeviceState) {
     ],
   }, state);
   m.printFace("deck", [0, 13, D / 2 + 0.05], [0, 0, 0], 80, 6);
-  back(m, SOCKETS);
-  m.add("usb-blue", box(11, 1.8, 0.6), [-14, 10.6, -D / 2 - 0.1]);
-  m.add("usb-blue", box(11, 1.8, 0.6), [-32, 10.6, -D / 2 - 0.1]);
+  back(m, [14, 32]);
   return m;
 }
 
@@ -92,8 +84,6 @@ export function pi400(m: Box, state?: DeviceState) {
 export function pi500(m: Box, state?: DeviceState) {
   keyboardComputer(m, { band: "pi-deck", layout: "pi500", lights: [[104, "led-power"]] }, state);
   m.printFace("deck", [0, 13, D / 2 + 0.05], [0, 0, 0], 80, 6);
-  back(m, SOCKETS);
-  m.add("usb-blue", box(11, 1.8, 0.6), [-32, 10.6, -D / 2 - 0.1]);
-  m.add("usb-blue", box(11, 1.8, 0.6), [-50, 10.6, -D / 2 - 0.1]);
+  back(m, [32, 50]);
   return m;
 }

@@ -1,6 +1,7 @@
 // The Insta360 ONE X, 48 by 28 by 115 mm as its maker states it: a soft black body with round sides, a dome lens near the top of each face, a round screen over two round keys on the front, the battery behind a door
 // on the right side, the cable's socket open on the left and the thread for a stick in a slotted foot. Outlines follow review photographs; the battery's shape follows a photograph of a replacement made to fit it.
 // The thickness under the domes, the travel and the places read off photographs taken at an angle are estimates.
+import { port } from "../ports.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
@@ -64,8 +65,8 @@ function ends(): Piece[] {
     ...holes(top, Array.from({ length: 5 }, (_, i): Point => [(i - 2) * 1.8, 0]), 0.45),
     sheet("hole", roundRect(8.4, 23, 4, 6), usb, { weight: 0.5, lift: 0.04 }),
     sheet("plastic-charcoal", roundRect(7.6, 22.2, 3.6, 6), usb, { weight: 0.4, lift: 0.08 }),
-    sheet("steel", roundRect(3.4, 8.4, 0.8, 3), usb, { weight: 0.4, lift: 0.12 }),
-    sheet("hole", roundRect(2.2, 7, 0.6, 3), usb, { weight: 0.3, lift: 0.16 }),
+    // The cable type is estimated from the opening.
+    ...port("micro-usb", usb.clone().multiply(place(0, 0, 0, 0, 0, 90))),
     sheet("plastic-charcoal", roundRect(26, 13.4, 6.4, 6), foot, { weight: 0.6, lift: 0.05 }),
     ...[-9.6, -7.6, -5.6, 5.6, 7.6, 9.6].map((x) => sheet("hole", roundRect(0.9, 7, 0.4, 2), facing.bottom(x, 0, 0), { weight: 0.25, lift: 0.1 })),
     ...[[-11, -3.4], [-11, 3.4], [11, -3.4], [11, 3.4]].map(([x, z]) => sheet("steel", circle(0.9, 10, x, z), foot, { ...detail, lift: 0.12 })),

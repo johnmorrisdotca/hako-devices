@@ -5,6 +5,7 @@ import { flats, words } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
 import { body, eased } from "./pocket-parts.ts";
+import { earphones } from "../bore.ts";
 
 const mesh = { weight: 0, only: "mesh" } as const;
 
@@ -47,7 +48,7 @@ export function nano2005(): Doored {
     bar("player-plate", 35, 5, 0.3, 0.1, facing.bottom(0, 0.12, -3.6), { weight: 0.4 }),
     sheet("hole", roundRect(22.4, 2.7, 0.5, 2), facing.bottom(-4.6, -0.03, -3.6), { ...mesh, lift: 0.03 }),
     bar("player-white", 19.6, 0.8, 0.12, 0, facing.bottom(-4.6, -0.03, -3.6), mesh),
-    stud("hole", 1.85, 0.04, 0, facing.bottom(14, -0.03, -3.6), mesh, 24),
+    earphones(sheet("hole", circle(1.85, 24), facing.bottom(14, -0.03, -3.6), { ...mesh, lift: 0.04 })),
     seam([...circle(2.1, 24), circle(2.1, 24)[0]], 0.25, facing.bottom(14, -0.03, -3.6), { ...mesh, mat: "steel" }),
   ];
   return { pieces };

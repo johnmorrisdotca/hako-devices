@@ -10,22 +10,22 @@ export interface XserveRow {
   front: "first" | "slot" | "three" | "cluster" | "raid";
   /** a USB socket on the front, where the earlier ones have FireWire */
   usb?: boolean;
-  /** the back of the Intel ones, with its video socket */
-  back?: "mini-dvi" | "mini-displayport";
+  /** the back: an Intel one by its video socket, or the G4, the G4 cluster node, the G5 or the RAID one. The first Xserve's is not known. */
+  back?: "mini-dvi" | "mini-displayport" | "g4" | "g4-node" | "g5" | "raid";
 }
 
 export const XSERVES: readonly XserveRow[] = [
   { key: "xserve-2002", deep: 711, front: "first" },
-  { key: "xserve-slot-load", deep: 711, front: "slot" },
-  { key: "xserve-g4-cluster-node", deep: 711, front: "cluster" },
-  { key: "xserve-g5", deep: 711, front: "three" },
-  { key: "xserve-g5-cluster-node", deep: 711, front: "cluster" },
+  { key: "xserve-slot-load", deep: 711, front: "slot", back: "g4" },
+  { key: "xserve-g4-cluster-node", deep: 711, front: "cluster", back: "g4-node" },
+  { key: "xserve-g5", deep: 711, front: "three", back: "g5" },
+  { key: "xserve-g5-cluster-node", deep: 711, front: "cluster", back: "g5" },
   { key: "xserve-late-2006", deep: 762, front: "three", back: "mini-dvi" },
   { key: "xserve-early-2008", deep: 762, front: "three", usb: true, back: "mini-dvi" },
   { key: "xserve-2009", deep: 762, front: "three", usb: true, back: "mini-displayport" },
-  { key: "xserve-raid", deep: 467, front: "raid" },
-  { key: "xserve-raid-sfp", deep: 467, front: "raid" },
-  { key: "xserve-raid-early-2007", deep: 467, front: "raid" },
+  { key: "xserve-raid", deep: 467, front: "raid", back: "raid" },
+  { key: "xserve-raid-sfp", deep: 467, front: "raid", back: "raid" },
+  { key: "xserve-raid-early-2007", deep: 467, front: "raid", back: "raid" },
 ];
 
 /** Where each tray stands across the front: its left and right edges from the middle. */

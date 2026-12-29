@@ -4,6 +4,7 @@ import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 // The label faces left on the upright console and up on the horizontal one.
 export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
   "psp-psp-1000": {
+    pack: { at: [58, 37, -9.3], into: [0, 0, 1], up: [0, 1, 0], takes: ["psp-1000-battery"], own: true, refit: true, under: "battery", behind: true, sound: "plug" },
     disc: { at: [0, 37, -8.6], into: [0, 0, 1], up: [0, 1, 0], takes: ["umd"], under: "lid", behind: true, sound: "disc" },
   },
   "playstation-vita-pch-1000": {
@@ -29,6 +30,7 @@ export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
 };
 
 export const PLAYSTATION_PLUGS: Record<string, Plug> = {
+  "psp-1000-battery": { at: [0, 27, 0], into: [0, 0, 1], up: [0, 1, 0] },
   "memory-stick": { at: [0, 12, 0], into: [0, 1, 0], up: [0, 0, 1] },
   umd: { at: [0, 33.6, 0], into: [0, 0, -1], up: [0, 1, 0] },
   "playstation-vita-game-card": { at: [0, 30, 0], into: [0, -1, 0], up: [0, 0, 1] },
@@ -46,7 +48,8 @@ export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
   // The UMD tray pivots out at the lower edge. Travel is estimated.
   "psp-psp-1000": {
     lid: { hinge: { at: [0, 1.6, -10], axis: [-1, 0, 0] }, angle: 38, angleFrom: null, sound: "lid" },
-    battery: { hinge: { at: [58, 37, -12], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [20, 0, -25], sound: "battery-door" },
+    battery: { hinge: { at: [58, 37, -12], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [46, 0, -25], sound: "battery-door" },
+    pack: { hinge: { at: [58, 37, -9.3], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -30], after: "battery", sound: "plug" },
     memory: { hinge: { at: [-83, 24, -10.8], axis: [0, 1, 0] }, angle: -86, angleFrom: null, sound: "lid" },
   },
   // The three small covers swing clear of their sockets. Angles estimated.
