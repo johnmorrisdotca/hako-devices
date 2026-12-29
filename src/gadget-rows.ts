@@ -336,6 +336,15 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["appledesign-keyboard", "AppleDesign Keyboard", "classics", [482, 180, 39], {}],
   ["newton-keyboard", "Newton Keyboard", "classics", [264, 103, 27], {}],
   ["apple-adjustable-keyboard", "Apple Adjustable Keyboard", "classics", [385.6, 241, 37.5], {}],
+  ["hp-10c", "HP-10C", "classics", [128, 79, 15], {}],
+  ["hp-11c", "HP-11C", "classics", [128, 79, 15], {}],
+  ["hp-16c", "HP-16C", "classics", [128, 79, 15], {}],
+  ["hp-12c-platinum", "HP 12C Platinum", "classics", [128, 79, 15], {}],
+  ["hp-45", "HP-45", "classics", [81, 33, 150], {}],
+  ["hp-65", "HP-65", "classics", [81, 36, 150], {}],
+  ["hp-25", "HP-25", "classics", [68, 30, 130], {}],
+  ["hp-41c", "HP-41C", "classics", [79, 34, 144], {}],
+  ["hp-200lx", "HP 200LX", "classics", [160, 86.4, 25.4], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

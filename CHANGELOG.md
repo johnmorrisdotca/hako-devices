@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew nine Hewlett-Packard calculators and the 200LX palmtop, with every key written on and pressing. / Hewlett-Packardの電卓と小型パソコン200LXを合わせて9つ描きました。どのキーにも文字があり、押せます。
+- Drew nine Microsoft Surface tablets with kickstands that open. / MicrosoftのSurfaceタブレットを9つ描きました。後ろのスタンドが開きます。
 - Drew the Apple Adjustable Keyboard with its two palm rests: it opens, the halves swinging apart about the back, and every key goes down. / Apple Adjustable Keyboard を、左右の手首置きと一緒に描きました。後ろを軸にして左右に開き、どのキーも押せます。
 - Drew four more Apple keyboards: the wired aluminium keyboard with a number pad, the Lisa Keyboard, the AppleDesign Keyboard and the Newton Keyboard. Every key is written on and goes down when pressed. / Appleのキーボードをさらに4つ描きました。テンキー付きの有線アルミキーボード、Lisa、AppleDesign、Newtonのキーボードです。どのキーにも文字があり、押せます。
 - Drew forty-three PowerBooks from before the G4: the 100 series, the Duo, the 190 and 5300, the 1400, the 500 series, the 2400c, the 3400c and the G3. Every key is written on and goes down when pressed. / G4より前の PowerBook を43台描きました。100シリーズ、Duo、190と5300、1400、500シリーズ、2400c、3400c、G3です。どのキーにも文字があり、押せます。

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2832 machines. 852 distinct shapes still to build. 1806 entries are already built: the 939 devices in this package, plus the real models those meshes cover. 1871 entries have a sourced size; the other 961 are `null` on purpose.**
+**2832 machines. 838 distinct shapes still to build. 1824 entries are already built: the 957 devices in this package, plus the real models those meshes cover. 1880 entries have a sourced size; the other 952 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,7 +10,7 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **138** | **123** |
+| **1** | **Retro phones and PDAs** | **237** | **137** | **124** |
 |  | Nokia | 59 | 32 | 48 |
 |  | Palm | 48 | 29 | 16 |
 |  | BlackBerry | 32 | 13 | 14 |
@@ -29,7 +29,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Qualcomm | 1 | 1 | 0 |
 |  | Sharp | 1 | 1 | 0 |
 |  | Atari | 1 | 1 | 0 |
-|  | Hewlett-Packard | 1 | 1 | 0 |
+|  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
 | **2** | **Game consoles** | **487** | **166** | **268** |
 |  | Nintendo | 165 | 63 | 64 |
@@ -139,15 +139,15 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | AirTag | 2 | 0 | 2 |
 |  | Remote | 2 | 1 | 1 |
 |  | Scanner | 1 | 1 | 0 |
-| **5** | **Microsoft** | **78** | **28** | **54** |
+| **5** | **Microsoft** | **78** | **23** | **54** |
 |  | Surface Laptop | 17 | 5 | 7 |
-|  | Surface Pro | 16 | 4 | 14 |
+|  | Surface Pro | 16 | 2 | 14 |
 |  | Zune | 9 | 4 | 9 |
 |  | Surface Book | 6 | 2 | 4 |
 |  | ThinkPad | 5 | 0 | 5 |
-|  | Surface Go | 4 | 1 | 4 |
+|  | Surface Go | 4 | 0 | 4 |
 |  | Surface Hub | 4 | 4 | 1 |
-|  | Surface | 3 | 2 | 3 |
+|  | Surface | 3 | 0 | 3 |
 |  | Surface Laptop Go | 3 | 0 | 1 |
 |  | Surface Studio | 3 | 1 | 3 |
 |  | Surface Duo | 2 | 0 | 2 |
@@ -245,8 +245,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NeXT Printers | 2 | 2 | 0 |
 |  | NeXT Keyboards | 2 | 2 | 0 |
 |  | NeXT Boards | 1 | 1 | 0 |
-| **13** | **Calculators** | **34** | **26** | **7** |
-|  | Voyager | 6 | 4 | 2 |
+| **13** | **Calculators** | **34** | **18** | **15** |
+|  | Voyager | 6 | 0 | 6 |
 |  | TI-83 | 3 | 2 | 1 |
 |  | Curta | 2 | 1 | 1 |
 |  | fx-82 | 2 | 1 | 0 |
@@ -262,13 +262,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Executive | 1 | 1 | 0 |
 |  | 141-PF | 1 | 1 | 0 |
 |  | Pocketronic | 1 | 1 | 0 |
-|  | HP-41 | 1 | 1 | 0 |
-|  | HP-65 | 1 | 1 | 0 |
+|  | HP-41 | 1 | 0 | 1 |
+|  | HP-65 | 1 | 0 | 1 |
 |  | Bowmar Brain | 1 | 1 | 0 |
 |  | HP 9100 | 1 | 1 | 0 |
-|  | HP-45 | 1 | 1 | 0 |
+|  | HP-45 | 1 | 0 | 1 |
 |  | TI SR | 1 | 1 | 0 |
-|  | HP-25 | 1 | 1 | 0 |
+|  | HP-25 | 1 | 0 | 1 |
 | **14** | **Personal music** | **13** | **11** | **2** |
 |  | Walkman | 4 | 2 | 2 |
 |  | Discman | 2 | 2 | 0 |
@@ -304,7 +304,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2832** | **852** | **1871** |
+|  | **Total** | **2832** | **838** | **1880** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -356,7 +356,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 138 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 137 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -458,9 +458,9 @@ Treo 180 (2001), Treo 180g (2002), Treo 270 (2002), Treo 300 (2002), Treo 90 (20
 
 Visor (1999), Visor Deluxe (1999) *built*, Visor Solo (1999), Visor Platinum (2000), Visor Prism (2000), Visor Edge (2001), Visor Neo (2001), Visor Pro (2001).
 
-**Hewlett-Packard Palmtop PC** (1 machines, 1 shapes)
+**Hewlett-Packard Palmtop PC** (1 machines, 0 shapes)
 
-HP 200LX (1994).
+HP 200LX (1994) *built*.
 
 **IBM Simon** (1 machines, 1 shapes)
 
@@ -1440,15 +1440,15 @@ iPhone (1st generation) (2007) *built*, iPhone 3G (2008) *built*, iPhone 3GS (20
 
 iPod (Scroll Wheel) (2001), iPod (Touch Wheel) (2002), iPod (Dock Connector) (2003) *built*, iPod (Click Wheel) (2004) *built*, iPod Special Edition U2 (2004) *built*, iPod mini (1st generation) (2004) *built*, iPod photo (2004) *built*, iPod (5th generation) (2005), iPod mini (2nd generation) (2005) *built*, iPod nano (1st generation) (2005) *built*, iPod shuffle (1st generation) (2005), iPod with color display (2005) *built*, iPod (5th generation, Late 2006), iPod nano (2nd generation) (2006) *built*, iPod shuffle (2nd generation) (2006), iPod classic (2007) *built*, iPod nano (3rd generation) (2007) *built*, iPod touch (1st generation) (2007) *built*, iPod classic (120 GB) (2008) *built*, iPod nano (4th generation) (2008) *built*, iPod touch (2nd generation) (2008) *built*, iPod classic 160 GB (Late 2009) *built*, iPod nano (5th generation) (2009) *built*, iPod shuffle (3rd generation Late 2009), iPod shuffle (3rd generation) (2009), iPod touch (3rd generation) (2009) *built*, iPod nano (6th generation) (2010) *built*, iPod shuffle (4th generation) (2010), iPod touch (4th generation) (2010) *built*, iPod nano (7th generation) (2012) *built*, iPod shuffle (4th generation Late 2012), iPod touch (5th generation) (2012) *built*, iPod touch (5th generation 16 GB, Mid 2013), iPod nano (7th generation Mid 2015) *built*, iPod shuffle (4th generation Mid 2015), iPod touch (6th generation) (2015) *built*, iPod touch (7th generation) (2019) *built*.
 
-### Phase 5: Microsoft (78 machines, 28 shapes to build)
+### Phase 5: Microsoft (78 machines, 23 shapes to build)
 
 **ThinkPad** (5 machines, 0 shapes)
 
 ThinkPad X220 (2011) *built*, ThinkPad X220 and X230 battery (2011) *built*, ThinkPad X230 (2012) *built*, ThinkPad T440p (2013) *built*, ThinkPad T440p battery (2013) *built*.
 
-**Surface** (3 machines, 2 shapes)
+**Surface** (3 machines, 0 shapes)
 
-Surface RT (2012), Surface 2 (2013) *built*, Surface 3 (2015).
+Surface RT (2012) *built*, Surface 2 (2013) *built*, Surface 3 (2015) *built*.
 
 **Surface Book** (6 machines, 2 shapes)
 
@@ -1458,9 +1458,9 @@ Surface Book (2015), Surface Book with Performance Base (2016), Surface Book 2 (
 
 Surface Duo (2020) *built*, Surface Duo 2 (2021) *built*.
 
-**Surface Go** (4 machines, 1 shapes)
+**Surface Go** (4 machines, 0 shapes)
 
-Surface Go (2018), Surface Go 2 (2020), Surface Go 3 (2021), Surface Go 4 (2023).
+Surface Go (2018) *built*, Surface Go 2 (2020) *built*, Surface Go 3 (2021) *built*, Surface Go 4 (2023) *built*.
 
 **Surface Hub** (4 machines, 4 shapes)
 
@@ -1486,9 +1486,9 @@ Surface Laptop Studio (2021), Surface Laptop Studio 2 (2023).
 
 Surface Neo (2019).
 
-**Surface Pro** (16 machines, 4 shapes)
+**Surface Pro** (16 machines, 2 shapes)
 
-Surface Pro (2013), Surface Pro 2 (2013), Surface Pro 3 (2014), Surface Pro 4 (2015) *built*, Surface Pro (2017) *built*, Surface Pro 6 (2018) *built*, Surface Pro 7 (2019) *built*, Surface Pro X (1st generation) (2019) *built*, Surface Pro X (2nd generation) (2020) *built*, Surface Pro 7+ (2021) *built*, Surface Pro 8 (2021) *built*, Surface Pro 9 (2022) *built*, Surface Pro 10 (2024) *built*, Surface Pro 11th Edition (2024) *built*, Surface Pro 12-inch (2025), Surface Pro 12th Edition (2026).
+Surface Pro (2013) *built*, Surface Pro 2 (2013) *built*, Surface Pro 3 (2014) *built*, Surface Pro 4 (2015) *built*, Surface Pro (2017) *built*, Surface Pro 6 (2018) *built*, Surface Pro 7 (2019) *built*, Surface Pro X (1st generation) (2019) *built*, Surface Pro X (2nd generation) (2020) *built*, Surface Pro 7+ (2021) *built*, Surface Pro 8 (2021) *built*, Surface Pro 9 (2022) *built*, Surface Pro 10 (2024) *built*, Surface Pro 11th Edition (2024) *built*, Surface Pro 12-inch (2025), Surface Pro 12th Edition (2026).
 
 **Surface Studio** (3 machines, 1 shapes)
 
@@ -1864,7 +1864,7 @@ NeXT Keyboard, NeXT Mouse.
 
 NeXT Laser Printer (1988), NeXT Color Printer.
 
-### Phase 13: Calculators (34 machines, 26 shapes to build)
+### Phase 13: Calculators (34 machines, 18 shapes to build)
 
 **Bowmar Brain** (1 machines, 1 shapes)
 
@@ -1902,29 +1902,29 @@ HP 48GX (1993).
 
 HP 9100A (1968).
 
-**Hewlett-Packard HP-25** (1 machines, 1 shapes)
+**Hewlett-Packard HP-25** (1 machines, 0 shapes)
 
-HP-25 (1975).
+HP-25 (1975) *built*.
 
 **Hewlett-Packard HP-35** (1 machines, 0 shapes)
 
 HP-35 (1972) *built*.
 
-**Hewlett-Packard HP-41** (1 machines, 1 shapes)
+**Hewlett-Packard HP-41** (1 machines, 0 shapes)
 
-HP-41C (1979).
+HP-41C (1979) *built*.
 
-**Hewlett-Packard HP-45** (1 machines, 1 shapes)
+**Hewlett-Packard HP-45** (1 machines, 0 shapes)
 
-HP-45 (1973).
+HP-45 (1973) *built*.
 
-**Hewlett-Packard HP-65** (1 machines, 1 shapes)
+**Hewlett-Packard HP-65** (1 machines, 0 shapes)
 
-HP-65 (1974).
+HP-65 (1974) *built*.
 
-**Hewlett-Packard Voyager** (6 machines, 4 shapes)
+**Hewlett-Packard Voyager** (6 machines, 0 shapes)
 
-HP-11C (1981), HP-12C (1981) *built*, HP-10C (1982), HP-15C (1982) *built*, HP-16C (1982), HP 12c Platinum (2003).
+HP-11C (1981) *built*, HP-12C (1981) *built*, HP-10C (1982) *built*, HP-15C (1982) *built*, HP-16C (1982) *built*, HP 12c Platinum (2003) *built*.
 
 **Sharp EL-8** (1 machines, 1 shapes)
 
