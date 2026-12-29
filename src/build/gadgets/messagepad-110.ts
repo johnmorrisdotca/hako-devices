@@ -10,7 +10,6 @@ const y = (py: number) => (840 - py) / 4.055;
 const F = 15;
 const on = (px: number, py: number, out = 0) => facing.front(x(px), y(py), F + out);
 const field = (l: number, t: number, r: number, b: number, round: number): Point[] => roundRect(x(r) - x(l), y(t) - y(b), round, 4).map(([u, v]): Point => [u + (x(l) + x(r)) / 2, v + (y(t) + y(b)) / 2]);
-const word = (text: string, px: number, py: number, high: number): Piece => letter("plastic-light-grey", text, high, high * 0.15, on(px, py, -0.6), { step: high * 0.8 });
 
 const outline = filleted(([
   [55, 18, 3], [468, 18, 3], [471, 300], [473, 600], [486, 815, 6], [464, 838, 4], [262, 842], [60, 838, 4], [18, 815, 6], [30, 710], [42, 520], [40, 400], [52, 100],
