@@ -75,7 +75,8 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
   if (nub) d.circle([nub[0], base + 0.4 + rise + 2, nub[1]], X, up, 3.9, { fill: "#d5333c", stroke: LINE, sw: 0.4 }, 2.03);
   if (s.stick)
     for (const key of keys) if (key.below && key.name !== "click-middle") d.rect([key.x, base + 0.4 + rise, key.z + key.d / 2], X, up, key.w - 2, 1.4, { fill: "#d5333c" }, 2.04);
-  for (const plate of s.plates ?? []) d.rect([plate.x, base + plate.h, -depth / 2 + plate.z], X, up, plate.w, plate.d, { fill: "#05080e", stroke: LINE, sw: 0.5 }, 1.5, plate.r ?? 1.5);
+  // a hairline slot or seam is too fine for the line drawing
+  for (const plate of (s.plates ?? []).filter((each) => each.h > 0.2 || Math.min(each.w, each.d) >= 2)) d.rect([plate.x, base + plate.h, -depth / 2 + plate.z], X, up, plate.w, plate.d, { fill: "#05080e", stroke: LINE, sw: 0.5 }, 1.5, plate.r ?? 1.5);
   if (s.hinges) for (const x of [-w / 2 + s.hinges.inset, w / 2 - s.hinges.inset]) d.rect([x, base + 5.2, -depth / 2 + 3], X, up, s.hinges.w, 8, { fill: "#56657c", stroke: LINE, sw: 0.7 }, 3.5, 2);
   if (pad) d.rect([pad.x, base + 0.1, pad.z], X, up, pad.w, pad.d, { stroke: LINE, sw: 1 }, 1, 6);
   for (const g of s.grilles ?? []) d.rect([g.x, base + 0.2, -depth / 2 + g.z], X, up, g.w, g.d, { fill: "#141c2a", stroke: LINE, sw: 0.4 }, 1.2, g.oval ? Math.min(g.w, g.d) / 2 : 2);

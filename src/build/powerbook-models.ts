@@ -97,6 +97,34 @@ const PB_500: LaptopSpec = {
   screen: [193, 145], chin: 45,
 };
 
+/** A line of small slots in the deck where a speaker is: its middle, across and from the back edge. */
+const slots = (x: number, z: number, w: number) => [-8, -4, 0, 4, 8].map((dz) => ({ x, z: z + dz, w, d: 1.3, h: 0.2, material: "hole" as const }));
+// The PowerBook 3400c and the first G3: a thick case, four speakers, two of them in the back corners of the deck.
+const PB_3400: LaptopSpec = {
+  size: [292.1, 241.3, 61], radius: 14, shell: "plastic-charcoal", lid: 18, open: 108, hinge: [14, 224], frame: "plastic-charcoal", latch: true,
+  keys: { u: 18.4, gap: 2.2, layout: "powerbook-pad", last: "power", top: 42, well: "tray", cap: "plastic-char", rise: 2.6, travel: 2, legends: "ibook", buttons: { "front-button": [[-27, 164], [27, 164], [27, 186], [-27, 186]] }, over: { "front-button": { cap: "plastic-charcoal", rise: 1.2 } } },
+  pad: { w: 54, d: 44, gap: 40, mat: "plastic-black" },
+  barrels: { r: 6, parts: [[-112, -62], [62, 112]] },
+  plates: [
+    ...slots(-112, 29, 50), ...slots(112, 29, 50),
+    { x: -24, z: 31, w: 22, d: 6, h: 1.2, material: "plastic-black" }, { x: 24, z: 31, w: 22, d: 6, h: 1.2, material: "plastic-black" },
+    { x: -28, z: 201, w: 0.7, d: 78, h: 0.15, material: "hole" }, { x: 28, z: 201, w: 0.7, d: 78, h: 0.15, material: "hole" }, { x: -46, z: 222, w: 11, d: 3.5, h: 0.2, material: "hole" },
+  ],
+  lidPlates: [{ x: -62, z: 13, w: 46, d: 9, h: 0.8, material: "plastic-black" }, { x: 62, z: 13, w: 46, d: 9, h: 0.8, material: "plastic-black" }],
+  // the 12.1-inch screen
+  screen: [246, 185], chin: 28,
+};
+// The PowerBook G3 of 1998: wide and black with rounded sides, a kidney-shaped button under a rounded trackpad.
+const PB_G3: LaptopSpec = {
+  size: [322.6, 264.2, 50.8], radius: 34, shell: "matt-black", lid: 17, open: 108, hinge: [20, 240], frame: "matt-black", latch: true,
+  keys: { u: 18.6, gap: 2.2, layout: "powerbook-pad", last: "power", top: 48, well: "tray", cap: "plastic-black", rise: 2.6, travel: 2, legends: "ibook", buttons: { "front-button": [[-36, 173], [-20, 167], [0, 173], [20, 167], [36, 173], [37, 185], [28, 193], [0, 189], [-28, 193], [-37, 185]] }, over: { "front-button": { cap: "plastic-char", rise: 2 } } },
+  pad: { w: 62, d: 44, gap: 50, mat: "plastic-char" },
+  barrels: { r: 6, parts: [[-92, 92]] },
+  plates: [...slots(-128, 36, 40), ...slots(128, 36, 40), { x: 0, z: 34, w: 16, d: 6, h: 1.2, r: 2.8, material: "plastic-black" }],
+  // the 13.3-inch screen
+  screen: [270, 203], chin: 24,
+};
+
 export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   ...Object.fromEntries(["140", "145", "145b", "160", "165", "170", "180"].map((model) => [`macintosh-powerbook-${model}`, PB_100])),
   "macintosh-powerbook-165c": { ...PB_100, screen: [192, 120], chin: 70 },
@@ -109,6 +137,11 @@ export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   ...Object.fromEntries(["520", "520c", "540", "540c", "500-with-powerpc"].map((model) => [`macintosh-powerbook-${model}`, PB_500])),
   // the 550c was black, with the 10.4-inch screen
   "macintosh-powerbook-550c": { ...PB_500, shell: "plastic-charcoal", frame: "plastic-charcoal", keys: { ...PB_500.keys, cap: "plastic-char", over: { "front-button": { cap: "plastic-charcoal", rise: 1.4 } } }, screen: [211, 158], chin: 36 },
+  ...Object.fromEntries(["180", "200", "240"].map((model) => [`macintosh-powerbook-3400c-${model}`, PB_3400])),
+  "powerbook-g3-1997": PB_3400,
+  "powerbook-g3-series": PB_G3,
+  // the FireWire model is thinner, with the 14.1-inch screen and bronze-coloured keys
+  "powerbook-firewire": { ...PB_G3, keys: { ...PB_G3.keys, cap: "key-brown" }, size: [322.6, 264.2, 43.2], lid: 14, screen: [287, 215], chin: 17 },
   "macintosh-powerbook-190": PB_5300_GREY,
   "macintosh-powerbook-190cs": PB_5300,
   "macintosh-powerbook-5300-100": PB_5300_GREY,
