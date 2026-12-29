@@ -3,6 +3,7 @@
 import { atDepth, circle, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
 import { dpad, letter } from "./controllers.ts";
+import { mound } from "./game-and-watch-silver.ts";
 
 const [W, D, H] = [112, 12.5, 67];
 const F = D / 2;
@@ -12,16 +13,18 @@ const press = (name: string) => ({ weight: 0.8, group: "buttons", press: { names
 
 function face(): Piece[] {
   return [
-    sheet("console-gold", roundRect(W - 5, H - 5, 1.5, 3), on(0, 0), { weight: 0.8, lift: 0.04 }),
-    pushed("console-gold", roundRect(59, 55, 2, 3), 1.2, 0.8, on(0.5, 0), { weight: 1 }),
-    sheet("console-scarlet", roundRect(54, 40.5, 1.6, 3), on(0.8, -0.2, 1.25), { weight: 0.6 }),
-    sheet("front-glass", roundRect(50.4, 38, 0.8, 2), on(1.1, 0, 1.35), { weight: 0.8 }),
+    sheet("player-brass", roundRect(W - 5, H - 5, 1.5, 3), on(0, 0), { weight: 0.8, lift: 0.04 }),
+    // the groove the raised plate stands in, then the plate
+    sheet("console-brown", roundRect(60.6, 56.6, 5.2, 6), on(0.5, 0, 0.09), { weight: 0, only: "mesh" }),
+    mound("player-brass", roundRect(59, 55, 4.5, 6), roundRect(59, 55, 4.5, 2), on(0.5, 0)),
+    sheet("console-scarlet", roundRect(54, 40.5, 1.6, 3), on(0.8, -0.2, 2.05), { weight: 0.6 }),
+    sheet("front-glass", roundRect(50.4, 38, 0.8, 2), on(1.1, 0, 2.12), { weight: 0.8 }),
     // our own picture: a sky, the ground, a pipe and a row of blocks
-    sheet("key-sky", roundRect(46, 34, 0.4, 1), on(1.1, 0, 1.4), { weight: 0.3 }),
-    sheet("console-brown", roundRect(46, 5, 0.3, 1), on(1.1, -14.5, 1.45), { weight: 0.2 }),
-    sheet("console-green", roundRect(7, 9, 0.6, 2), on(15, -7.5, 1.45), { weight: 0.2 }),
-    ...[-4, 0, 4, 8].map((u) => sheet("player-orange", roundRect(3.6, 3.6, 0.4, 1), on(u, 3, 1.45), { weight: 0.2 })),
-    sheet("button-red", circle(2.4, 20), on(-14, -9.5, 1.45), { weight: 0.2 }),
+    sheet("key-sky", roundRect(46, 34, 0.4, 1), on(1.1, 0, 2.18), { weight: 0.3 }),
+    sheet("console-brown", roundRect(46, 5, 0.3, 1), on(1.1, -14.5, 2.23), { weight: 0.2 }),
+    sheet("console-green", roundRect(7, 9, 0.6, 2), on(15, -7.5, 2.23), { weight: 0.2 }),
+    ...[-4, 0, 4, 8].map((u) => sheet("player-orange", roundRect(3.6, 3.6, 0.4, 1), on(u, 3, 2.23), { weight: 0.2 })),
+    sheet("button-red", circle(2.4, 20), on(-14, -9.5, 2.23), { weight: 0.2 }),
     // the badge, without its words
     sheet("plastic-light-grey", roundRect(14, 12.5, 1.6, 3), on(-41.6, 18.4, 0.08), { weight: 0.5 }),
     ...[21.4, 18.4, 15.4].map((v) => sheet("plastic-black", roundRect(9, 1.3, 0.4, 2), on(-41.6, v, 0.12), { weight: 0 })),
@@ -69,7 +72,7 @@ const body = (): Gadget => {
   const outline = roundRect(W, H, 3, 4).map(([x, y]): Point => [x, y + H / 2]);
   const ring = (z: number, by: number) => atDepth(inset(outline, by), z);
   return {
-    pieces: [solid("console-scarlet", skin([ring(-F, 1.6), ring(-F + 0.6, 0.6), ring(-F + 2, 0), ring(F - 1.4, 0), ring(F, 0.8)], 40), place(), { weight: 1.8 }), ...face(), ...keys(), ...side()],
+    pieces: [solid("console-scarlet", skin([ring(-F, 1.6), ring(-F + 0.6, 0.6), ring(-F + 2, 0), ring(F - 1.6, 0), ring(F - 0.5, 0.25), ring(F, 1)], 40), place(), { weight: 1.8 }), ...face(), ...keys(), ...side()],
     prints: [{ id: "back", at: [0, H * 0.3, -F - 0.3], turn: [0, 180, 0], w: 40, h: 10 }],
   };
 };
