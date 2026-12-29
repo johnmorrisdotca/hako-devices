@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Eighteen more Galaxy Tabs: the six Tab Active tablets and the Active Pro, seven Tab A, three Tab E, the Tab Q and the 10.1N.
 - The last three of this round: the 14 and 16 inch MacBook Pro with the PROLED XDR display, and the Surface Neo, which was announced and never sold.
 - Twenty-three more drawn from photographs: NeXT's mouse, colour display, colour board and colour printer, the 64DD, the OLED Switch, the 2015 Shield TVs, the third Fire TV, the Pi 500+, the Rift and three Quests, two Kindles, a Drobo, the TS-251A and TS-453A, and the first Tamagotchi with its ball chain, battery door and cell.
 - Twenty-five more: Surface Hubs, laptops, tablets and table computers, the XPS 13, VAIO 505, OmniBook 300, Psion Series 7, iPad and other keyboards, the Studio Display picture tube and two LaserWriters.

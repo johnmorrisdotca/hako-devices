@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2872 machines. 308 distinct shapes still to build. 2488 entries are already built: the 1608 devices in this package, plus the real models those meshes cover. 2072 entries have a sourced size; the other 800 are `null` on purpose.**
+**2872 machines. 290 distinct shapes still to build. 2506 entries are already built: the 1626 devices in this package, plus the real models those meshes cover. 2080 entries have a sourced size; the other 792 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -180,18 +180,18 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Fire TV | 12 | 3 | 0 |
 |  | Chromecast | 7 | 1 | 3 |
 |  | Shield TV | 5 | 0 | 3 |
-| **9** | **Android phones and tablets** | **190** | **93** | **166** |
+| **9** | **Android phones and tablets** | **190** | **75** | **174** |
 |  | Pixel | 39 | 10 | 29 |
 |  | Galaxy Tab S | 33 | 24 | 33 |
 |  | Galaxy S | 25 | 0 | 25 |
-|  | Galaxy Tab A | 21 | 17 | 19 |
-|  | Galaxy Tab | 19 | 14 | 17 |
+|  | Galaxy Tab A | 21 | 11 | 20 |
+|  | Galaxy Tab | 19 | 12 | 19 |
 |  | Nexus | 12 | 2 | 11 |
-|  | Galaxy Tab Active | 7 | 7 | 5 |
+|  | Galaxy Tab Active | 7 | 0 | 7 |
 |  | Galaxy Z | 6 | 0 | 4 |
 |  | Galaxy Note | 5 | 1 | 4 |
 |  | Galaxy Tab Pro | 4 | 4 | 4 |
-|  | Galaxy Tab E | 4 | 4 | 1 |
+|  | Galaxy Tab E | 4 | 1 | 4 |
 |  | G series | 4 | 4 | 4 |
 |  | C series | 3 | 3 | 3 |
 |  | razr | 2 | 2 | 2 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2872** | **308** | **2072** |
+|  | **Total** | **2872** | **290** | **2080** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1608,7 +1608,7 @@ Shield TV (2015) *built*, Shield TV Pro (2015) *built*, Shield TV (2017) *built*
 
 Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010), Roku XD (2050) (2010), Roku XDS (2100) (2010), Roku 2 HD (3000) (2011), Roku 2 XD (3050) (2011), Roku 2 XS (3100) (2011), Roku LT (2400) (2011), Roku HD (2500) (2012), Roku LT (2450) (2012), Roku Streaming Stick, MHL (3400, 3420) (2012), Roku 1, SE (2710) (2013), Roku 2 (2720) (2013), Roku 3 (4200) (2013), Roku LT (2700) (2013), Roku Streaming Stick, HDMI (3500) (2014), Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016), Roku Express+ (3710) (2016), Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016), Roku Ultra (4640) (2016), Roku Express (3900) (2017), Roku Express+ (3910) (2017), Roku Streaming Stick (3800) (2017), Roku Streaming Stick+ (3810) (2017), Roku Ultra (4660) (2017), Roku Premiere (3920) (2018), Roku Premiere+ (3921) (2018), Roku Ultra (4661) (2018), Roku Express+ (3931) (2019), Roku Express, SE, LE (3930) (2019), Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020), Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021), Roku Express 4K+ (3941) (2021), Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021), Roku Streaming Stick 4K+ (3821) (2021), Roku Ultra LT (4801) (2021), Roku Express (3960) (2022), Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025), Roku Streaming Stick Plus (3830) (2025).
 
-### Phase 9: Android phones and tablets (190 machines, 93 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 75 shapes to build)
 
 **Google Nexus** (12 machines, 2 shapes)
 
@@ -1658,21 +1658,21 @@ Galaxy Note (2011), Galaxy Note II (2012) *built*, Galaxy Note 4 (2014) *built*,
 
 Galaxy S II (2011) *built*, Galaxy S III (2012) *built*, Galaxy S4 (2013) *built*, Galaxy S5 (2014) *built*, Galaxy S6 (2015) *built*, Galaxy S7 (2016) *built*, Galaxy S8 (2017) *built*, Galaxy S9 (2018) *built*, Galaxy S10 (2019) *built*, Galaxy S20 (2020) *built*, Galaxy S21 (2021) *built*, Galaxy S22 (2022) *built*, Galaxy S23 (2023) *built*, Galaxy S24 (2024) *built*, Galaxy S24 Ultra (2024) *built*, Galaxy S24+ (2024) *built*, Galaxy S25 (2025) *built*, Galaxy S25 Edge (2025) *built*, Galaxy S25 FE (2025) *built*, Galaxy S25 Ultra (2025) *built*, Galaxy S25+ (2025) *built*, Galaxy S26 (2026) *built*, Galaxy S26 Ultra (2026) *built*, Galaxy S26+ (2026) *built*, Galaxy S *built*.
 
-**Samsung Galaxy Tab** (19 machines, 14 shapes)
+**Samsung Galaxy Tab** (19 machines, 12 shapes)
 
-Galaxy Tab 7.0 (2010) *built*, Galaxy Tab 10.1 (2011), Galaxy Tab 10.1N (2011), Galaxy Tab 10.1v (2011), Galaxy Tab 7.0 Plus (2011) *built*, Galaxy Tab 7.7 (2011), Galaxy Tab 8.9 (2011), Galaxy Tab 2 10.1 (2012) *built*, Galaxy Tab 2 7.0 (2012) *built*, Galaxy Tab 3 10.1 (2013) *built*, Galaxy Tab 3 7.0 (2013), Galaxy Tab 3 8.0 (2013), Galaxy Tab 3 Lite 7.0 (2014), Galaxy Tab 4 10.1/Tab 4 Education (2014), Galaxy Tab 4 7.0 (2014), Galaxy Tab 4 8.0 (2014), Galaxy Tab Q (2014), Galaxy Tab 3 V (2015), Galaxy Tab 3 VE (2015).
+Galaxy Tab 7.0 (2010) *built*, Galaxy Tab 10.1 (2011), Galaxy Tab 10.1N (2011) *built*, Galaxy Tab 10.1v (2011), Galaxy Tab 7.0 Plus (2011) *built*, Galaxy Tab 7.7 (2011), Galaxy Tab 8.9 (2011), Galaxy Tab 2 10.1 (2012) *built*, Galaxy Tab 2 7.0 (2012) *built*, Galaxy Tab 3 10.1 (2013) *built*, Galaxy Tab 3 7.0 (2013), Galaxy Tab 3 8.0 (2013), Galaxy Tab 3 Lite 7.0 (2014), Galaxy Tab 4 10.1/Tab 4 Education (2014), Galaxy Tab 4 7.0 (2014), Galaxy Tab 4 8.0 (2014), Galaxy Tab Q (2014) *built*, Galaxy Tab 3 V (2015), Galaxy Tab 3 VE (2015).
 
-**Samsung Galaxy Tab A** (21 machines, 17 shapes)
+**Samsung Galaxy Tab A** (21 machines, 11 shapes)
 
-Galaxy Tab A 8.0 (2015), Galaxy Tab A 8.0 with S Pen (2015), Galaxy Tab A 9.7 (2015), Galaxy Tab A 9.7 with S Pen (2015), Galaxy Tab A 10.1 (2016) *built*, Galaxy Tab A 10.1 with S Pen (2016), Galaxy Tab A 7.0 (2016), Galaxy Tab A 8.0 (2017), Galaxy Tab A 10.5 (2018), Galaxy Tab A 8.0 (2018), Galaxy Tab A 10.1 (2019) *built*, Galaxy Tab A 8.0 (2019), Galaxy Tab A 8.0 with S Pen (2019), Galaxy Tab A 8.4 (2020), Galaxy Tab A7 (2020) *built*, Galaxy Tab A7 Lite (2021), Galaxy Tab A8 (2022), Galaxy Tab A9 (2023) *built*, Galaxy Tab A9+ (2023), Galaxy Tab A11 (2025), Galaxy Tab A11+ (2025).
+Galaxy Tab A 8.0 (2015), Galaxy Tab A 8.0 with S Pen (2015), Galaxy Tab A 9.7 (2015), Galaxy Tab A 9.7 with S Pen (2015), Galaxy Tab A 10.1 (2016) *built*, Galaxy Tab A 10.1 with S Pen (2016), Galaxy Tab A 7.0 (2016), Galaxy Tab A 8.0 (2017) *built*, Galaxy Tab A 10.5 (2018) *built*, Galaxy Tab A 8.0 (2018) *built*, Galaxy Tab A 10.1 (2019) *built*, Galaxy Tab A 8.0 (2019) *built*, Galaxy Tab A 8.0 with S Pen (2019) *built*, Galaxy Tab A 8.4 (2020) *built*, Galaxy Tab A7 (2020) *built*, Galaxy Tab A7 Lite (2021), Galaxy Tab A8 (2022), Galaxy Tab A9 (2023) *built*, Galaxy Tab A9+ (2023), Galaxy Tab A11 (2025), Galaxy Tab A11+ (2025).
 
-**Samsung Galaxy Tab Active** (7 machines, 7 shapes)
+**Samsung Galaxy Tab Active** (7 machines, 0 shapes)
 
-Galaxy Tab Active (2014), Galaxy Tab Active 2 (2017), Galaxy Tab Active Pro (2019), Galaxy Tab Active 3 (2020), Galaxy Tab Active 4 Pro (2022), Galaxy Tab Active 5 (2024), Galaxy Tab Active 5 Pro (2025).
+Galaxy Tab Active (2014) *built*, Galaxy Tab Active 2 (2017) *built*, Galaxy Tab Active Pro (2019) *built*, Galaxy Tab Active 3 (2020) *built*, Galaxy Tab Active 4 Pro (2022) *built*, Galaxy Tab Active 5 (2024) *built*, Galaxy Tab Active 5 Pro (2025) *built*.
 
-**Samsung Galaxy Tab E** (4 machines, 4 shapes)
+**Samsung Galaxy Tab E** (4 machines, 1 shapes)
 
-Galaxy Tab E 9.6 (2015), Galaxy Tab E Lite 7.0 (2015), Galaxy Tab E 8.0 (2016), Galaxy Tab E 8 32GB (2017).
+Galaxy Tab E 9.6 (2015) *built*, Galaxy Tab E Lite 7.0 (2015), Galaxy Tab E 8.0 (2016) *built*, Galaxy Tab E 8 32GB (2017) *built*.
 
 **Samsung Galaxy Tab Pro** (4 machines, 4 shapes)
 
