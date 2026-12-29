@@ -10,6 +10,7 @@ import { shuffleFour, shuffleOne, shuffleThree, shuffleTwo } from "./players-shu
 import { nokia3210 } from "./nokia-3210.ts";
 import { nokia5110, nokia5110Battery } from "./nokia-5110.ts";
 import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
+import { egg, eggChain, eggDoor, lr44 } from "./tamagotchi.ts";
 
 export const POCKET_OBJECTS: Readonly<Record<string, Making>> = {
   "messagepad-stylus": messagePadPen,
@@ -36,6 +37,10 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   "nokia-3310-front-cover": nokiaFront,
   "nokia-3310-back-cover": nokiaBack,
   "nokia-3310-battery": nokiaBattery,
+  "bandai-tamagotchi": egg,
+  "tamagotchi-chain": eggChain,
+  "tamagotchi-battery-door": eggDoor,
+  "tamagotchi-lr44": lr44,
   "messagepad-original-model": messagePad,
   "palm-iii": palmIII,
   "pilot-1000": pilot1000,

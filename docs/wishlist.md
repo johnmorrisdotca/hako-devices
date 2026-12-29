@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 331 distinct shapes still to build. 2462 entries are already built: the 1582 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2872 machines. 311 distinct shapes still to build. 2485 entries are already built: the 1605 devices in this package, plus the real models those meshes cover. 2072 entries have a sourced size; the other 800 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,8 +31,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 0 | 0 |
-| **2** | **Game consoles** | **499** | **4** | **303** |
-|  | Nintendo | 165 | 4 | 78 |
+| **2** | **Game consoles** | **499** | **2** | **303** |
+|  | Nintendo | 165 | 2 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 0 | 41 |
 |  | Sega | 32 | 0 | 15 |
@@ -169,17 +169,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPhone | 1 | 0 | 0 |
 |  | Generic | 1 | 0 | 0 |
 |  | Compute Module | 1 | 0 | 0 |
-| **7** | **Raspberry Pi** | **19** | **1** | **14** |
+| **7** | **Raspberry Pi** | **19** | **0** | **14** |
 |  | Compute Module | 6 | 0 | 5 |
 |  | Model A and B | 4 | 0 | 3 |
 |  | Zero | 4 | 0 | 2 |
 |  | Pico | 4 | 0 | 4 |
-|  | Keyboard computer | 1 | 1 | 0 |
-| **8** | **TV sticks and boxes** | **78** | **61** | **6** |
+|  | Keyboard computer | 1 | 0 | 0 |
+| **8** | **TV sticks and boxes** | **78** | **58** | **6** |
 |  | Roku players | 54 | 54 | 0 |
-|  | Fire TV | 12 | 4 | 0 |
+|  | Fire TV | 12 | 3 | 0 |
 |  | Chromecast | 7 | 1 | 3 |
-|  | Shield TV | 5 | 2 | 3 |
+|  | Shield TV | 5 | 0 | 3 |
 | **9** | **Android phones and tablets** | **190** | **93** | **166** |
 |  | Pixel | 39 | 10 | 29 |
 |  | Galaxy Tab S | 33 | 24 | 33 |
@@ -242,12 +242,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NUC 15 Pro+ | 2 | 0 | 2 |
 |  | NUC 14 Performance | 1 | 0 | 1 |
 |  | NUC 15 Performance | 1 | 0 | 1 |
-| **12** | **NeXT** | **14** | **4** | **8** |
+| **12** | **NeXT** | **14** | **0** | **8** |
 |  | NeXT | 7 | 0 | 7 |
-|  | NeXT Displays | 2 | 1 | 1 |
-|  | NeXT Printers | 2 | 1 | 0 |
-|  | NeXT Keyboards | 2 | 1 | 0 |
-|  | NeXT Boards | 1 | 1 | 0 |
+|  | NeXT Displays | 2 | 0 | 1 |
+|  | NeXT Printers | 2 | 0 | 0 |
+|  | NeXT Keyboards | 2 | 0 | 0 |
+|  | NeXT Boards | 1 | 0 | 0 |
 | **13** | **Calculators** | **34** | **0** | **19** |
 |  | Voyager | 6 | 0 | 6 |
 |  | TI-83 | 3 | 0 | 3 |
@@ -291,24 +291,24 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | XPS | 1 | 0 | 0 |
 |  | Pixelbook | 1 | 1 | 0 |
 |  | Chromebook Pixel | 1 | 1 | 0 |
-| **16** | **Headsets** | **4** | **4** | **0** |
-|  | Quest | 3 | 3 | 0 |
-|  | Rift | 1 | 1 | 0 |
-| **17** | **Other gadgets** | **24** | **1** | **1** |
+| **16** | **Headsets** | **4** | **0** | **0** |
+|  | Quest | 3 | 0 | 0 |
+|  | Rift | 1 | 0 | 0 |
+| **17** | **Other gadgets** | **27** | **0** | **3** |
 |  | Cables | 22 | 0 | 0 |
-|  | Tamagotchi | 1 | 1 | 0 |
+|  | Tamagotchi | 4 | 0 | 2 |
 |  | Echo | 1 | 0 | 1 |
-| **18** | **E-readers** | **8** | **5** | **4** |
-|  | Kindle | 5 | 3 | 2 |
+| **18** | **E-readers** | **8** | **3** | **4** |
+|  | Kindle | 5 | 1 | 2 |
 |  | Nook | 2 | 2 | 2 |
 |  | eReader | 1 | 0 | 0 |
-| **19** | **NAS** | **54** | **3** | **52** |
-|  | TS series | 25 | 2 | 23 |
+| **19** | **NAS** | **54** | **0** | **52** |
+|  | TS series | 25 | 0 | 23 |
 |  | DiskStation | 24 | 0 | 24 |
 |  | TVS series | 3 | 0 | 3 |
-|  | Drobo | 1 | 1 | 1 |
+|  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **331** | **2070** |
+|  | **Total** | **2872** | **311** | **2072** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008) *built*, Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011) *built*.
 
-### Phase 2: Game consoles (499 machines, 4 shapes to build)
+### Phase 2: Game consoles (499 machines, 2 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 0 shapes)
 
@@ -980,9 +980,9 @@ GameCube Memory Card (2001) *built*.
 
 Famicom cartridge (1983) *built*, Famicom controller I (1983) *built*, Famicom controller II (1983) *built*, Family Computer (Famicom) (1983) *built*, NES cartridge (1985) *built*, NES controller (1985) *built*, Nintendo Entertainment System (NES-001) (1985) *built*, Famicom Disk System (1986) *built*, AV Famicom (HVC-101) (1993) *built*, NES-101 (top loader) (1993) *built*.
 
-**Nintendo 64** (4 machines, 1 shapes)
+**Nintendo 64** (4 machines, 0 shapes)
 
-Nintendo 64 (1996) *built*, Nintendo 64 cartridge (1996) *built*, Nintendo 64 controller (1996) *built*, Nintendo 64DD (1999).
+Nintendo 64 (1996) *built*, Nintendo 64 cartridge (1996) *built*, Nintendo 64 controller (1996) *built*, Nintendo 64DD (1999) *built*.
 
 **Nintendo Other handheld** (1 machines, 0 shapes)
 
@@ -992,9 +992,9 @@ Pokémon Mini (2001) *built*.
 
 Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995) *built*, Super NES (SNS-101) (1997) *built*, Super Famicom Jr. (SHVC-101) (1998) *built*.
 
-**Nintendo Switch** (12 machines, 1 shapes)
+**Nintendo Switch** (12 machines, 0 shapes)
 
-Joy-Con (L) (2017) *built*, Joy-Con (R) (2017) *built*, Joy-Con grip (2017) *built*, Joy-Con pair (2017) *built*, Nintendo Switch (2017) *built*, Switch Pro Controller (2017) *built*, Switch Pro Controller battery (2017) *built*, Switch Pro Controller left grip (2017) *built*, Switch Pro Controller rear cover (2017) *built*, Switch Pro Controller right grip (2017) *built*, Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021).
+Joy-Con (L) (2017) *built*, Joy-Con (R) (2017) *built*, Joy-Con grip (2017) *built*, Joy-Con pair (2017) *built*, Nintendo Switch (2017) *built*, Switch Pro Controller (2017) *built*, Switch Pro Controller battery (2017) *built*, Switch Pro Controller left grip (2017) *built*, Switch Pro Controller rear cover (2017) *built*, Switch Pro Controller right grip (2017) *built*, Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021) *built*.
 
 **Nintendo Switch 2** (1 machines, 0 shapes)
 
@@ -1568,15 +1568,15 @@ Raspberry Pi 1 B+ (2014) *built*, Raspberry Pi 2 B (2015) *built*, Raspberry Pi 
 
 Five-bay NAS *built*, Four-bay NAS *built*, One-bay NAS *built*, Rack NAS *built*, Two-bay NAS *built*.
 
-### Phase 7: Raspberry Pi (19 machines, 1 shapes to build)
+### Phase 7: Raspberry Pi (19 machines, 0 shapes to build)
 
 **Compute Module** (6 machines, 0 shapes)
 
 Compute Module 1 (2014) *built*, Compute Module 3 (2017) *built*, Compute Module 3+ (2019) *built*, Compute Module 4 (2020) *built*, Compute Module 5 (2024) *built*, Compute Module 4S.
 
-**Keyboard computer** (1 machines, 1 shapes)
+**Keyboard computer** (1 machines, 0 shapes)
 
-Raspberry Pi 500+ (2025).
+Raspberry Pi 500+ (2025) *built*.
 
 **Model A and B** (4 machines, 0 shapes)
 
@@ -1590,19 +1590,19 @@ Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022) *built*, Raspberry 
 
 Raspberry Pi Zero (2015) *built*, Raspberry Pi Zero v1.3 (2016) *built*, Raspberry Pi Zero WH (2018) *built*, Raspberry Pi Zero 2 WH *built*.
 
-### Phase 8: TV sticks and boxes (78 machines, 61 shapes to build)
+### Phase 8: TV sticks and boxes (78 machines, 58 shapes to build)
 
-**Amazon Fire TV** (12 machines, 4 shapes)
+**Amazon Fire TV** (12 machines, 3 shapes)
 
-Fire TV (1st generation) (2014) *built*, Fire TV Stick (1st generation) (2014) *built*, Fire TV (2nd generation) (2015) *built*, Fire TV Stick (2nd generation) (2016) *built*, Fire TV (3rd generation) (2017), Fire TV Cube (1st generation) (2018), Fire TV Stick 4K (2018) *built*, Fire TV Cube (2nd generation) (2019), Fire TV Stick (3rd generation) (2020) *built*, Fire TV Stick Lite (2020) *built*, Fire TV Stick 4K Max (2021) *built*, Fire TV Cube (3rd generation) (2022).
+Fire TV (1st generation) (2014) *built*, Fire TV Stick (1st generation) (2014) *built*, Fire TV (2nd generation) (2015) *built*, Fire TV Stick (2nd generation) (2016) *built*, Fire TV (3rd generation) (2017) *built*, Fire TV Cube (1st generation) (2018), Fire TV Stick 4K (2018) *built*, Fire TV Cube (2nd generation) (2019), Fire TV Stick (3rd generation) (2020) *built*, Fire TV Stick Lite (2020) *built*, Fire TV Stick 4K Max (2021) *built*, Fire TV Cube (3rd generation) (2022).
 
 **Google Chromecast** (7 machines, 1 shapes)
 
 Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *built*, Chromecast Audio (2015) *built*, Chromecast Ultra (2016) *built*, Chromecast (3rd generation) (2018) *built*, Chromecast with Google TV (4K) (4th generation) (2020) *built*, Chromecast with Google TV (HD) (4th generation) (2022).
 
-**Nvidia Shield TV** (5 machines, 2 shapes)
+**Nvidia Shield TV** (5 machines, 0 shapes)
 
-Shield TV (2015), Shield TV Pro (2015), Shield TV (2017) *built*, Shield TV (2019) *built*, Shield TV Pro (2019) *built*.
+Shield TV (2015) *built*, Shield TV Pro (2015) *built*, Shield TV (2017) *built*, Shield TV (2019) *built*, Shield TV Pro (2019) *built*.
 
 **Roku players** (54 machines, 54 shapes)
 
@@ -1858,27 +1858,27 @@ NUC 9 Extreme Compute Element NUC9i5QNB (2020) *built*, NUC 9 Extreme Compute El
 
 NUC7i3DNFE fanless (Porcoolpine) (2018), NUC7i5DNFE fanless (Porcoolpine) (2018), NUC7i7DNFE fanless (Porcoolpine) (2018).
 
-### Phase 12: NeXT (14 machines, 4 shapes to build)
+### Phase 12: NeXT (14 machines, 0 shapes to build)
 
 **NeXT** (7 machines, 0 shapes)
 
 NeXT Computer (1988) *built*, NeXTcube (1990) *built*, NeXTstation (1990) *built*, NeXTstation Color (1990) *built*, NeXTcube Turbo (1992) *built*, NeXTstation Turbo *built*, NeXTstation Turbo Color *built*.
 
-**NeXT Boards** (1 machines, 1 shapes)
+**NeXT Boards** (1 machines, 0 shapes)
 
-NeXTdimension (1991).
+NeXTdimension (1991) *built*.
 
-**NeXT Displays** (2 machines, 1 shapes)
+**NeXT Displays** (2 machines, 0 shapes)
 
-NeXT MegaPixel Display (1988) *built*, NeXT MegaPixel Color Display.
+NeXT MegaPixel Display (1988) *built*, NeXT MegaPixel Color Display *built*.
 
-**NeXT Keyboards** (2 machines, 1 shapes)
+**NeXT Keyboards** (2 machines, 0 shapes)
 
-NeXT Keyboard *built*, NeXT Mouse.
+NeXT Keyboard *built*, NeXT Mouse *built*.
 
-**NeXT Printers** (2 machines, 1 shapes)
+**NeXT Printers** (2 machines, 0 shapes)
 
-NeXT Laser Printer (1988) *built*, NeXT Color Printer.
+NeXT Laser Printer (1988) *built*, NeXT Color Printer *built*.
 
 ### Phase 13: Calculators (34 machines, 0 shapes to build)
 
@@ -2050,39 +2050,39 @@ Sony VAIO PCG-505 (1997) *built*.
 
 Toshiba T1100 (1985) *built*.
 
-### Phase 16: Headsets (4 machines, 4 shapes to build)
+### Phase 16: Headsets (4 machines, 0 shapes to build)
 
-**Meta Quest** (2 machines, 2 shapes)
+**Meta Quest** (2 machines, 0 shapes)
 
-Quest 3 (2023), Quest 3S (2024).
+Quest 3 (2023) *built*, Quest 3S (2024) *built*.
 
-**Oculus VR Rift** (1 machines, 1 shapes)
+**Oculus VR Rift** (1 machines, 0 shapes)
 
-Oculus Rift CV1 (2016).
+Oculus Rift CV1 (2016) *built*.
 
-**Oculus Quest** (1 machines, 1 shapes)
+**Oculus Quest** (1 machines, 0 shapes)
 
-Quest 2 (2020).
+Quest 2 (2020) *built*.
 
-### Phase 17: Other gadgets (24 machines, 1 shapes to build)
+### Phase 17: Other gadgets (27 machines, 0 shapes to build)
 
 **Amazon Echo** (1 machines, 0 shapes)
 
 Amazon Echo (1st generation) (2014) *built*.
 
-**Bandai Tamagotchi** (1 machines, 1 shapes)
+**Bandai Tamagotchi** (4 machines, 0 shapes)
 
-Tamagotchi (1996).
+Tamagotchi (1996) *built*, Tamagotchi LR44 cell (1996) *built*, Tamagotchi ball chain (1996) *built*, Tamagotchi battery door (1996) *built*.
 
 **Generic Cables** (22 machines, 0 shapes)
 
 ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I cable / DVI-Iケーブル *built*, Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, Monitor mains cord / モニター用の電源コード *built*, Optical digital cable / 光デジタルケーブル *built*, PS/2 cable / PS/2ケーブル *built*, Parallel printer cable / パラレルのプリンターケーブル *built*, RCA cable / RCAケーブル *built*, Round 8-pin serial cable / 丸型8ピンのシリアルケーブル *built*, S-Video cable / Sビデオケーブル *built*, SCART cable / SCARTケーブル *built*, SCSI cable / SCSIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*, VGA cable / VGAケーブル *built*.
 
-### Phase 18: E-readers (8 machines, 5 shapes to build)
+### Phase 18: E-readers (8 machines, 3 shapes to build)
 
-**Amazon Kindle** (5 machines, 3 shapes)
+**Amazon Kindle** (5 machines, 1 shapes)
 
-Kindle (1st generation) (2007) *built*, Kindle (1st generation) battery (2007) *built*, Kindle Paperwhite (2012), Kindle Oasis (2017), Kindle Scribe (1st generation) (2022).
+Kindle (1st generation) (2007) *built*, Kindle (1st generation) battery (2007) *built*, Kindle Paperwhite (2012), Kindle Oasis (2017) *built*, Kindle Scribe (1st generation) (2022) *built*.
 
 **Barnes & Noble Nook** (2 machines, 2 shapes)
 
@@ -2092,19 +2092,19 @@ Nook 1st Edition (2009), Nook 1st Edition Wi-Fi (2010).
 
 Kobo eReader (2010) *built*.
 
-### Phase 19: NAS (54 machines, 3 shapes to build)
+### Phase 19: NAS (54 machines, 0 shapes to build)
 
-**Drobo** (1 machines, 1 shapes)
+**Drobo** (1 machines, 0 shapes)
 
-Drobo 5N.
+Drobo 5N *built*.
 
 **QNAP TBS series** (1 machines, 0 shapes)
 
 TBS-464 *built*.
 
-**QNAP TS series** (25 machines, 2 shapes)
+**QNAP TS series** (25 machines, 0 shapes)
 
-TS-133 *built*, TS-216G *built*, TS-230 *built*, TS-231K *built*, TS-233 *built*, TS-251A, TS-251D *built*, TS-253D *built*, TS-262 *built*, TS-264 *built*, TS-364 *built*, TS-410E *built*, TS-431K *built*, TS-431P3 *built*, TS-451D2 *built*, TS-453A, TS-453D *built*, TS-462 *built*, TS-464 *built*, TS-473A *built*, TS-664 *built*, TS-673A *built*, TS-873A *built*, TS-932PX *built*, TS-h973AX *built*.
+TS-133 *built*, TS-216G *built*, TS-230 *built*, TS-231K *built*, TS-233 *built*, TS-251A *built*, TS-251D *built*, TS-253D *built*, TS-262 *built*, TS-264 *built*, TS-364 *built*, TS-410E *built*, TS-431K *built*, TS-431P3 *built*, TS-451D2 *built*, TS-453A *built*, TS-453D *built*, TS-462 *built*, TS-464 *built*, TS-473A *built*, TS-664 *built*, TS-673A *built*, TS-873A *built*, TS-932PX *built*, TS-h973AX *built*.
 
 **QNAP TVS series** (3 machines, 0 shapes)
 

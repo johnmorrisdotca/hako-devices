@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Twenty-three more drawn from photographs: NeXT's mouse, colour display, colour board and colour printer, the 64DD, the OLED Switch, the 2015 Shield TVs, the third Fire TV, the Pi 500+, the Rift and three Quests, two Kindles, a Drobo, the TS-251A and TS-453A, and the first Tamagotchi with its ball chain, battery door and cell.
 - Twenty-five more: Surface Hubs, laptops, tablets and table computers, the XPS 13, VAIO 505, OmniBook 300, Psion Series 7, iPad and other keyboards, the Studio Display picture tube and two LaserWriters.
 - Twenty-four telephones drawn from photographs: Nokia's later N-series, the 770 tablet and the Cityman 900, Siemens, Sony Ericsson, the HTC Dream and the first folding phones.
 - Calculators (HP-48GX, Casio fx-82A, fx-7000G, CA-53W and SF-4000, Sharp EL-8, Busicom 141-PF, Canon Pocketronic, Bowmar 901B, HP 9100A, Curta Type II), music players (Rio PMP300, Discman D-NE1, MiniDisc MZ-1, Nomad Jukebox, ZEN Micro, iRiver H320, Sansa Clip), the Kobo eReader, the second Apple Remote, the iSight and the Apple Scanner. / 電卓11機種、音楽プレーヤー7機種と、Kobo eReader、Apple Remote、iSight、Apple Scanner を追加しました。
