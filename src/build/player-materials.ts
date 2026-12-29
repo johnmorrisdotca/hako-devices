@@ -22,7 +22,7 @@ export const PLAYER_MATERIALS = {
   "disc-shell": { color: "#191f22", metal: 0, rough: 0.43 },
   "disc-keys": { color: "#34393c", metal: 0.78, rough: 0.41, brush: "line" },
   "disc-switch": { color: "#02341d", metal: 0, rough: 0.33 },
-  "recorder-shell": { color: "#b2b0a7", metal: 0.72, rough: 0.39 },
+  "recorder-shell": { color: "#908e87", metal: 0.72, rough: 0.39 },
   "recorder-edge": { color: "#e0e0da", metal: 0, rough: 0.47 },
   // the small player of 2005 and the picture on it
   "player-white": { color: "#b6b8b8", metal: 0, rough: 0.28 },
