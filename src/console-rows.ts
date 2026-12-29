@@ -24,4 +24,11 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["pc-engine-duo-r", "PC Engine Duo-R", "classics", null, {}],
   ["pc-engine-supergrafx", "PC Engine SuperGrafx", "classics", null, {}],
   ["pc-engine-gt-turboexpress", "PC Engine GT / TurboExpress", "classics", null, {}],
+  ["amiga-3000", "Amiga 3000", "classics", null, {}],
+  ["commodore-plus-4", "Commodore Plus/4", "classics", null, {}],
+  ["trs-80-model-i", "TRS-80 Model I", "classics", null, {}],
+  ["trs-80-model-100", "TRS-80 Model 100", "classics", null, {}],
+  ["amstrad-cpc-464", "Amstrad CPC 464", "classics", null, {}],
+  ["apple-iii", "Apple III", "classics", null, {}],
+  ["amiga-2000", "Amiga 2000", "classics", null, {}],
 ];
