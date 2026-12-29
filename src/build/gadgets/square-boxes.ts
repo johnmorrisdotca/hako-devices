@@ -4,6 +4,7 @@ import type { Material } from "../kit.ts";
 import { atHeight, circle, facing, inset, type Gadget, type Piece, place, type Point, roundRect, sheet, skin, solid, torusRing } from "../solid.ts";
 import { hdmiSocket, mainsSocket, netSocket, seam, usbSocket } from "./parts.ts";
 import { earphones } from "../bore.ts";
+import { printed } from "./printed.ts";
 
 type Socket = "barrel" | "mains" | "usb" | "usb-up" | "net" | "hdmi" | "micro" | "optical" | "jack" | "reset" | "lock" | "lamp" | "rca";
 /** A socket or light on a face: its kind, how far right of the face's middle as one looks at it, and how high from the foot, in millimetres. */
@@ -20,15 +21,20 @@ interface Box {
   front: readonly Part[];
   back: readonly Part[];
   right?: readonly Part[];
+  /** the word on the lid: how tall its capitals are and how far right of the middle it stands */
+  word?: readonly [string, number, number, Material];
+  /** the words over the back's sockets: each word, how far right of the middle and how high */
+  says?: readonly (readonly [string, number, number])[];
 }
 
 const APPLE_TV: Box = {
-  size: [98, 98, 23], corner: 21, body: "matte-black", top: "plastic-gloss", front: [],
+  size: [98, 98, 23], corner: 21, body: "matte-black", top: "matte-black", front: [], word: ["tv", 21, 10, "black-glass"],
   back: [["mains", -29, 10], ["hdmi", -6, 14], ["micro", -6, 6], ["optical", 13, 11], ["net", 31, 11]],
 };
 /** The first Apple TV: a wide aluminium slab with all its picture and sound sockets in a row behind. */
 const APPLE_TV_ONE: Box = {
-  size: [197, 197, 28], corner: 24, body: "brushed-silver", top: "plastic-mid-grey", front: [["lamp", 82, 9]],
+  size: [197, 197, 28], corner: 24, body: "rack-alu", top: "plastic-stone-grey", front: [["lamp", 82, 9]], word: ["tv", 36, 14, "plastic-white"],
+  says: [["video", 6, 22], ["audio", 49, 22], ["optical audio", 74, 22]],
   back: [["mains", -75, 14], ["usb", -63, 14], ["net", -49, 14], ["hdmi", -30, 14], ["rca", -11, 14, "print-red"], ["rca", 6, 14, "plastic-blue"], ["rca", 23, 14, "button-green"], ["rca", 41, 14, "plastic-white"], ["rca", 57, 14, "print-red"], ["optical", 74, 14]],
 };
 const EXPRESS: Box = {
@@ -68,6 +74,7 @@ function socket([kind, , , ring]: Part, at: ReturnType<typeof place>): Piece[] {
 
 const squareBox = (box: Box): (() => Gadget) => () => {
   const [w, d, h] = box.size;
+  const [word, high, right, ink] = box.word ?? ["", 0, 0, "hole" as const];
   const outline = roundRect(w, d, box.corner, 8);
   const ring = (y: number, by = 0) => atHeight(inset(outline, by), y);
   const groove = box.split === undefined ? [] : [ring(box.split - 0.7), ring(box.split - 0.5, 0.9), ring(box.split + 0.5, 0.9), ring(box.split + 0.7)];
@@ -89,10 +96,12 @@ const squareBox = (box: Box): (() => Gadget) => () => {
       solid(box.body, skin(rings, 40), place(), { weight: 1.8 }),
       sheet(box.top, inset(outline, 2.1), facing.top(0, h, 0), { weight: 0.7 }),
       ...(box.pad ? [sheet("plastic-light-grey", inset(outline, 9), facing.bottom(0, 0, 0), { weight: 0.6 })] : []),
+      ...(word ? printed(ink, word, high, facing.top(right, h, 0), { heavy: true }) : []),
+      ...(box.says ?? []).flatMap(([text, x, y]) => printed("plastic-char", text, 3, facing.back(0, 0, -d / 2).multiply(place(x, y, 0)), { only: "mesh" })),
       ...sides,
       ...plug,
     ],
-    prints: [{ id: "top", at: [0, h + 0.1, 0], turn: [-90, 0, 0], w: w * 0.4, h: d * 0.18 }],
+    prints: [{ id: "top", at: [0, h + 0.1, word ? d * 0.27 : 0], turn: [-90, 0, 0], w: w * 0.4, h: d * 0.18 }],
   };
 };
 

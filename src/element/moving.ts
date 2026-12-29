@@ -117,6 +117,8 @@ export interface Stage {
   device: Object3D | null;
   step: ((dt: number) => boolean) | null;
   wake(): void;
+  /** Hears that a door is being opened, to bring what it hid (element/held.ts). */
+  opened?(name: string): unknown;
 }
 
 /** Seconds a lid takes from shut to open, and a key from up to down. */
@@ -264,6 +266,7 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     set(state, atOnce = false) {
       for (const lid of lids) {
         lid.goal = openOf(state, lid.name);
+        if (lid.goal > 0) stage.opened?.(lid.name);
         if (reduced || atOnce) {
           lid.now = lid.goal;
           place(lid);

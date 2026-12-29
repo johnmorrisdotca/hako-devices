@@ -1,5 +1,6 @@
 // AGB-001. The face and the battery swell use separate curves. The cartridge
 // fits behind the link socket, with its artwork against the back of the case.
+import { printed } from "./printed.ts";
 import { loadCells } from "./bays.ts";
 import { type DeviceState, placesOf } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
@@ -86,6 +87,9 @@ function display(): Piece[] {
     solid("bezel", skin([frame(6.15, 0), frame(6.55, 0), frame(6.95, 0.5)], 36), place(), { weight: 1.05, plain: true }),
     sheet("hole", inset(window, -0.65), front(0, 43.8, 6.96), fine),
     sheet("advance-lcd", window, front(0, 43.8, 6.99), { weight: 0.55 }),
+    ...printed("plastic-white", "GAME BOY", 4, front(-9, 15, 7), { wide: 27, weight: 0.2 }),
+    ...printed("plastic-white", "ADVANCE", 3, front(15.5, 14.6, 7), { wide: 19, lean: 0.25, weight: 0.18 }),
+    ...printed("console-mist", "Nintendo", 3, front(0, 78.8, 6.3), { wide: 16, weight: 0.17 }),
     sheet("hole", circle(1.6, 16), front(46.6, 66.2), { weight: 0.45 }),
     sheet("plastic-grey", circle(1.15, 12), front(46.6, 66.2, 6.32), fine),
   ];

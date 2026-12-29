@@ -232,6 +232,8 @@ test.describe("on a 5120 x 2880 window at a scale of 2, with three 3D views", ()
     await page.goto(URL);
     await bar(page).evaluate((node) => (node as Bar).pause());
     await reach3d(page);
+    // the page keeps to the family's column, so only the large view is past the budget on a screen this size
+    await page.locator("#device-large").click();
     // the page shows one; two more over its corner are a page that shows three, each past the budget at this scale
     await page.evaluate(() => {
       for (const [at, key] of ["pi5", "mac-studio"].entries()) {

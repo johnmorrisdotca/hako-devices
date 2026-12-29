@@ -1,6 +1,7 @@
 // Sinclair's 1982 16K and 48K share the 233 × 144 × 30 mm case and forty keys (Sinclair Research's technical leaflet).
 // Top, rear and underside from Nico Kaiser's four photographs of the 48K. The left corner and the low front view
 // show the roll of the lip. The slope, depths of the recesses, key height and travel are estimates.
+import { printed } from "./printed.ts";
 import { capGeometry, type CapLayout, capsOf } from "../caps.ts";
 import { filleted } from "../forms.ts";
 import type { Material, Vec3 } from "../kit.ts";
@@ -194,7 +195,11 @@ function underside(): Piece[] {
 }
 
 export function zxSpectrum(): Gadget {
-  return { pieces: [...body(original), ...keyboard(original), ...back(), ...underside()] };
+  const names = [
+    ...printed("plastic-grey", "sinclair", 10, facing.top(-69, 30.05, -56), { wide: 74, lean: 0.2, weight: 0.18 }),
+    ...printed("plastic-white", "ZX Spectrum", 3.8, facing.top(-91, 30.05, -44), { wide: 33 }),
+  ];
+  return { pieces: [...body(original), ...keyboard(original), ...back(), ...underside(), ...names] };
 }
 // The remake has a glossy rear, with two square buttons and all the connectors in the lower half.
 // The first three USB sockets share a pitch. The fourth sits beside video and power.

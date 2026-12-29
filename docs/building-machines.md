@@ -10,7 +10,7 @@ A reader who owned the machine would recognise it, from the front and from behin
 - **The right details in the right places.** Buttons on the right edge, ports on the right side, cameras in the right corner and the right number of lenses. Only what you can back up: a plain back is better than an invented one.
 - **The real differences between models.** Two models get one drawing only when their bodies truly match, front and back.
 - **Every look working.** The 3D view, and the `thin` and `thick` drawings.
-- **No logos, marks or printed names** outside the eight Duracell and Energizer cells. A strong shape is enough. [What may be drawn on a device](#what-may-be-drawn-on-a-device) says what is allowed: button letters, and label art of our own.
+- **Printed words yes, logos no,** outside the eight Duracell and Energizer cells. [What may be drawn on a device](#what-may-be-drawn-on-a-device) says what is allowed: printed words, button letters, and label art of our own.
 - **It works like the real one.** What comes off comes off, what opens opens, and what is pressed goes down: see [Parts that come off, open and move](#parts-that-come-off-open-and-move).
 
 ## The one rule about facts
@@ -36,9 +36,10 @@ Be careful with other sites' files even for reference. "Creative Commons" comes 
 ## What may be drawn on a device
 
 - **Letters and simple shapes on keys and buttons** (A, B, X, Y, L, R, a triangle, a cross), and the plain words that name a button (SELECT, START, PLAY, EJECT, POWER). They say which button it is. Draw them as outlines in plain lettering of our own, never as text and never in the maker's lettering. A keyboard is not finished without them: every key has its letter, digit, sign or word (`src/build/legends.ts`), in the place and the colour of the real one.
+- **Words printed on the real device:** a model name, a maker’s name, “tv” on a lid, “HDMI” by a port. Put each in its real place, size and colour, drawn as outlines in plain lettering of our own (`src/build/gadgets/printed.ts`). Draw only words you can see in a photograph.
 - **Label art of our own** on cartridges, discs, tapes, cards and cases: a tribute to the kind of game, film or music and to its time, drawn here from scratch in flat shapes. Different art on each one.
 - **Exception:** the eight Duracell and Energizer round cells carry their makers’ labels, including when fitted.
-- **Not:** a maker's name or logo, the picture on a home button, a copy or tracing of a real label, box or title screen, or a named character. This package is free for anybody to use again, so what is in it has to be ours to give. When a tribute comes close to a real one, ask before you send it.
+- **Not:** a maker's picture logo or badge, a copy of a maker's own lettering, the picture on a home button, a copy or tracing of a real label, box or title screen, or a named character. This package is free for anybody to use again, so what is in it has to be ours to give. When a tribute comes close to a real one, ask before you send it.
 
 ## Parts that come off, open and move
 
@@ -167,7 +168,7 @@ Then build:
 ```text
 Build a product line in the hako-devices library. Read AGENTS.md, CONTRIBUTING.md, NOTICE.md and docs/building-machines.md first, and follow the last one's steps and rules exactly.
 Line: <the product line>. Research: <the file, if there is one; check at least 15 of its facts against their sources before trusting it>.
-Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model, or follow the device's outline on them, and record which in data/drawn-from.json: no photograph shipped, no logos, no third-party models. Follow "What may be drawn on a device" and "Parts that come off, open and move": list what goes with each device too, draw each on every side, and give lids, keys and buttons their hinge, place and travel as data. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
+Work on a branch of your own. Add every model to data/wishlist.json, sort them into bodies, and build one mesh and drawing per body as rows of data. Measure from photographs of each exact model, or follow the device's outline on them, and record which in data/drawn-from.json: no photograph shipped, printed words but no logos, no third-party models. Follow "What may be drawn on a device" and "Parts that come off, open and move": list what goes with each device too, draw each on every side, and give lids, keys and buttons their hinge, place and travel as data. For every body, render the front and back in a real browser and compare them with the real pictures yourself, then fix what is wrong. Run pnpm verify. Report the models listed, the bodies built, what you ran with its counts, the bodies drawn from thin evidence by name, the facts you could not source and what is left. Say only what you checked. A correct small set beats a large rough one.
 ```
 
 ## Not sure where to start?

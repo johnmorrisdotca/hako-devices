@@ -1,4 +1,5 @@
 import type { DeviceState } from "../../moving.ts";
+import { printed } from "./printed.ts";
 import { doorOf, type Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
@@ -164,6 +165,7 @@ function swan(kind: Kind, state?: DeviceState): Doored {
     sheet("hole", inset(edge, 0.7), facing.front(0, 0, 10.5), fine),
     face(crystal ? "pocket-black" : silver, inset(screen, 0.25), 1.2, [glass], facing.front(0, 0, 12), 0.35),
     sheet("black-glass", glass, facing.front(0, 0, 11.6), { plain: true }),
+    ...printed(crystal ? "plastic-white" : dark, crystal ? "SwanCrystal" : colour ? "WonderSwan Color" : "WonderSwan", 3.4, facing.front(13, 64.6, 12.2), { wide: crystal ? 24 : colour ? 33 : 25, lean: 0.2, weight: 0.16 }),
     ...keys.pieces,
     ...vent.pieces,
     ...socket(facing.right(crystal ? 63.85 : 64, 40, 0), roundRect(8, 13, 1.2, 2), 5,

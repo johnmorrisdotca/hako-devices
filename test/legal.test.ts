@@ -1,4 +1,4 @@
-// Only the eight named cells carry their makers’ labels.
+// The words printed on a device, its maker's and model's names among them, are drawn as outlines in our own plain letters: no id, material or metadata carries a name, and there is no picture logo. Only the eight named cells carry their makers’ labels.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -12,7 +12,7 @@ const CELLS = new Set([
   "energizer-aa", "energizer-aaa", "energizer-c", "energizer-d",
 ]);
 
-const BRANDS = /apple|macbook|imac|ipad|iphone|raspberry|\bpi[- ]?red\b|synology|diskstation|adafruit|pitft|intel\b|nuc\b|argon|waveshare|fire ?tv|android|bravia|sony|google|amazon|unipi|hotaru|firefly/i;
+const BRANDS = /apple|macbook|imac|ipad|iphone|raspberry|\bpi[- ]?red\b|synology|diskstation|adafruit|pitft|intel\b|nuc\b|argon|waveshare|fire ?tv|android|bravia|sony|google|amazon|nintendo|sega|sinclair|texas ?instruments|bandai|unipi|hotaru|firefly/i;
 
 const walk = (folder: string): string[] =>
   readdirSync(folder).flatMap((name) => {
@@ -28,7 +28,10 @@ test.each(QUARTERS)("only the eight named cell meshes may carry their makers’ 
   const each = (name: string, built: ReturnType<typeof buildPart>) => {
     const { bytes } = built.glb();
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const json = new TextDecoder().decode(bytes.subarray(20, 20 + view.getUint32(12, true)));
+    const file = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + view.getUint32(12, true))));
+    // a place names the cell's own model that goes there: the name of a file, not a mark on this one
+    for (const node of file.nodes) delete node.extras?.holds;
+    const json = JSON.stringify(file);
     if (!CELLS.has(name)) assert.doesNotMatch(json, CELL_NAMES, name);
     assert.ok(!BRANDS.test(json), `${name}.glb: ${BRANDS.exec(json)?.[0]}`);
     for (const style of STYLE_NAMES) {

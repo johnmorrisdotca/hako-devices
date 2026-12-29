@@ -15,11 +15,13 @@ test("the options change the device and the code to copy", async ({ page }) => {
   await page.locator('[data-testid="option-ground-off"]').click();
   await expect(hero).toHaveAttribute("no-ground", "");
   await expect(code).toContainText("no-ground");
+  await page.locator("#device-tab-choose").click();
   await page.locator('[data-testid="style-thick"]').click();
   await expect(hero).toHaveAttribute("drawing-style", "thick");
   await expect(code).toContainText('drawing-style="thick"');
   // a covered machine's drawing is its mesh's
   await page.goto(`${URL}#${COVERED[0].key}`);
+  await page.locator("#device-tab-code").click();
   await page.locator('#embed-panel button[data-kind="svg"]').click();
   await expect(code).toContainText("<svg");
   await expect(code).not.toContainText("Coming soon");
@@ -27,7 +29,7 @@ test("the options change the device and the code to copy", async ({ page }) => {
 });
 
 // The walk is split into parts so that no one test grows with the catalogue: each part takes every SHARDS-th device and has the whole timeout to itself.
-const SHARDS = 6;
+const SHARDS = 12;
 for (let part = 0; part < SHARDS; part++) {
   test(`every device reaches its 3D view, part ${part + 1} of ${SHARDS}`, async ({ page, browserName }, info) => {
     test.skip(!is3d(browserName) || info.project.name !== "chromium-desk", "one browser is enough for this long walk");

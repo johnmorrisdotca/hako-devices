@@ -289,6 +289,9 @@ export const MATERIALS = {
   "console-slate": { color: "#4f4f4f", metal: 0, rough: 0.55 },
   "console-lead": { color: "#626261", metal: 0, rough: 0.45 },
   "console-key": { color: "#4b4b4b", metal: 0, rough: 0.5 },
+  // very deep and matt, so that the light does not wash it to pink
+  "console-ruby": { color: "#3d0003", metal: 0, rough: 0.9 },
+  "console-bone": { color: "#8e897c", metal: 0, rough: 0.55 },
   "console-white": { color: "#b5b4b1", metal: 0, rough: 0.55 },
   "console-cream": { color: "#b9b4a6", metal: 0, rough: 0.55 },
   "console-scarlet": { color: "#80140a", metal: 0, rough: 0.5 },

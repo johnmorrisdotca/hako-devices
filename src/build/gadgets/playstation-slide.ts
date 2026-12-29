@@ -22,7 +22,7 @@ function display(): Piece[] {
     pushed("slide-shell", rim, 4, 1.1, place(0, 0, 3.3), { plain: true }, 2),
     face("slide-face", rim, 1.05, [frame], at(0, 0), 0.65),
     face("portable-black", frame, 0.8, [well(0, 37, 82, 46.2, 0.7)], facing.front(0, 0, 8), 0.4),
-    ...glass(82, 46.2, facing.front(0, 37, 8)),
+    ...glass(82, 46.2, facing.front(0, 37, 8.35)),
     ...button("home", 0.5, "slide-shell", 4.5, 0.75, at(-52, 15), { edge: 0.4, seg: 16 }),
   ];
   for (const side of [-1, 1]) {

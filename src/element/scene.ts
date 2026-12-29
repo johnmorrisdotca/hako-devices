@@ -146,10 +146,11 @@ export class DeviceViewer {
     this.fit();
   }
 
-  /** Loads the device from an address or a .glb's bytes, and frames it. */
-  async load(source: string | ArrayBuffer): Promise<void> {
+  /** Loads the device from an address or a .glb's bytes, and frames it once `fill` has put into it what it holds. */
+  async load(source: string | ArrayBuffer, fill?: (device: Object3D) => Promise<void>): Promise<void> {
     const loader = new GLTFLoader();
     const gltf = typeof source === "string" ? await loader.loadAsync(source) : await loader.parseAsync(source, "");
+    await fill?.(gltf.scene);
     if (this.disposed) return;
     const device = gltf.scene;
     this.device = device;
@@ -314,7 +315,6 @@ export class DeviceViewer {
   }
 
   // ---------------------------------------------------------------------------------------------------------------------------------
-
   /** The camera where the device is seen best: a front three-quarter view, from higher up for a flat board. The same rule the drawing is made from. */
   private frameDevice(): void {
     if (!this.device) return;

@@ -51,6 +51,8 @@ export interface MachineSpec {
   halves?: number;
   /** How far each side tucks in at the middle, for a waisted shell. */
   waist?: number;
+  /** The word printed on the lid: how tall its capitals are and how far right of the middle it stands. */
+  word?: readonly [string, number, number, Material];
   /** The keys on the front, which can be pressed. */
   pad?: readonly PadKey[];
 }

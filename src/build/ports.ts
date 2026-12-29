@@ -257,7 +257,7 @@ export function port(kind: PortKind, at = place(), colour: Material = "plastic-b
   return pieces;
 }
 
-export function drawPort(target: Box | SlabAdd, kind: PortKind, at: Vec3, turn: Vec3 = [0, 0, 0], colour?: Material, slim = false) {
+export function drawPort(target: Box | SlabAdd, kind: PortKind, at: Vec3, turn: Vec3 = [0, 0, 0], colour?: Material, slim = false, sides?: number) {
   const add = typeof target === "function" ? target : target.add.bind(target);
-  for (const piece of port(kind, place(), colour, slim)) add(piece.mat, piece.mesh, at, turn);
+  for (const piece of port(kind, place(), colour, slim, sides)) add(piece.mat, piece.mesh, at, turn);
 }

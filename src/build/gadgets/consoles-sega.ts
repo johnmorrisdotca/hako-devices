@@ -1,4 +1,5 @@
 // Home consoles of the eighties and nineties from one maker, their corners solved from four slanted photographs each.
+import { printed } from "./printed.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { across, atHeight, bar, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud, surface } from "../solid.ts";
 import { corners } from "./handhelds.ts";
@@ -156,6 +157,8 @@ export function saturn(): Gadget {
     sheet("hole", inset(lid, -1.4), top(0, 0), { weight: 0.6 }),
     pushed(shell, lid, 1.6, 0.9, top(0, 0), { weight: 0.9 }),
     seam([[-66, -0.6], [-44, 5], [-22, 9], [4, 12], [22, 13.2]], 0.5, top(0, 0, 1.6), { mat: "console-slate", weight: 0.3 }),
+    ...printed("console-coal", "SEGA", 8, top(0, -28, 1.65), { wide: 30, weight: 0.2 }),
+    ...printed("plastic-white", "SEGA SATURN", 6, top(2, 29, 1.65), { wide: 62 }),
     sheet("bezel", [[-9, -2.3], [27, -2.6], [62, -1.4], [54, 3.6], [44, 8], [34, 11.4], [24, 13], [15, 12.8], [6, 8.6]], top(0, 0, 1.6), { weight: 0.6 }),
     ...[-14, -4.6, 4.8].map((x) => sheet("console-slate", [[-1.6, -4.4], [1.4, 0], [1.8, 4.4], [-1.2, 0]], top(x, 72.6, 1.6).multiply(place(0, 0, 0, 0, 0, -22)), { weight: 0.3 })),
     // the blue keys

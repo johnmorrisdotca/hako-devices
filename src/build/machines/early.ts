@@ -44,6 +44,7 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     size: [98, 98, 35],
     body: "plastic-black",
     corner: 12,
+    word: ["tv", 21, 10, "black-glass"],
     marks: [front("light", 40, 12, 2, 2, { round: true })],
   },
   dreamcast: {

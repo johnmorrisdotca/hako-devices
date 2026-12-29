@@ -15,10 +15,32 @@ setAssetBase(new URL("assets/", document.baseURI).href);
 // ------------------------------------------------------------- the gallery and the device on show
 let gallery: ReturnType<typeof createGallery> | null = null;
 const stage = createStage(() => gallery?.style() ?? new URLSearchParams(location.search).get("style") ?? "thin");
+const deviceTabs = [...byId("device-tabs").querySelectorAll("button")];
+function openDeviceTab(tab: HTMLButtonElement) {
+  if (tab.getAttribute("aria-selected") === "true") return;
+  for (const button of deviceTabs) {
+    const on = button === tab;
+    button.setAttribute("aria-selected", String(on));
+    button.tabIndex = on ? 0 : -1;
+    byId(button.getAttribute("aria-controls")!).hidden = !on;
+  }
+  if (tab.id === "device-tab-choose") gallery?.reveal();
+}
+deviceTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => openDeviceTab(tab));
+  tab.addEventListener("keydown", (event) => {
+    const last = deviceTabs.length - 1;
+    const next = { ArrowLeft: index === 0 ? last : index - 1, ArrowRight: index === last ? 0 : index + 1, Home: 0, End: last };
+    if (!Object.hasOwn(next, event.key)) return;
+    event.preventDefault();
+    const target = deviceTabs[next[event.key as keyof typeof next]];
+    target.focus();
+    openDeviceTab(target);
+  });
+});
 gallery = createGallery({
   onChoose: () => {
-    sync();
-    // on a phone the device is under the list: bring it and its bar into sight
+    sync(true);
     (byId("hero").closest(".hero") ?? byId("hero")).scrollIntoView({ block: "nearest" });
   },
   onStyle: () => stage.onStyle(),
@@ -26,6 +48,9 @@ gallery = createGallery({
 
 // ------------------------------------------------------------- the builder
 const builder = createBuilder();
+// a saved parts list or a device's address opens on the device's look, unless the address is also in the middle of choosing
+const choosing = () => new URLSearchParams(location.search).has("pane");
+const linkedParts = builder.linked && !choosing();
 
 // ------------------------------------------------------------- the lineup
 const lineup = byId("lineup-view");
@@ -100,7 +125,7 @@ tabs.addEventListener("click", (event) => {
   tab.setAttribute("href", `${location.search}#${hash}`);
 }, true);
 
-function sync() {
+function sync(fromPicker = false) {
   const item = nameDevice();
   const panel = tabs.querySelector('[aria-selected="true"]')?.getAttribute("aria-controls") ?? "browse";
   const view = panel === "browse" ? "gallery" : panel;
@@ -110,7 +135,10 @@ function sync() {
   if (view === "screen" && !screenDevice.isConnected) screenHolder.append(screenDevice);
   if (view !== "screen" && screenDevice.isConnected) screenDevice.remove();
   if (item) {
-    if (item.id !== shown) stage.show(item);
+    if (item.id !== shown) {
+      stage.show(item);
+      if (!fromPicker) openDeviceTab(byId(choosing() ? "device-tab-choose" : item.part || item.status === "planned" ? "device-tab-facts" : "device-tab-look"));
+    }
     shown = item.id;
     chosen = item.id;
   } else if (!shown || location.hash === "") {
@@ -119,13 +147,14 @@ function sync() {
     if (first && shown !== first.id) stage.show(first);
     shown = FEATURED[0];
     chosen = "";
+    openDeviceTab(byId(linkedParts && !location.hash ? "device-tab-look" : "device-tab-choose"));
   }
   stage.sync();
   gallery?.sync(shown, item ? item.id : null);
 }
-document.addEventListener("family-tab", sync);
-window.addEventListener("hashchange", sync);
-window.addEventListener("popstate", sync);
+document.addEventListener("family-tab", () => sync());
+window.addEventListener("hashchange", () => sync());
+window.addEventListener("popstate", () => sync());
 sync();
 
 // the header's chooser says the language on the page's own element

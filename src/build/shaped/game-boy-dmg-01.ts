@@ -1,5 +1,6 @@
 // The Game Boy of 1989 (DMG-01), standing upright: 90 by 148 by 32 mm (Wikipedia, "Game Boy"). Its face was traced from a straight-on public-domain photograph (Wikimedia Commons,
-// Game-Boy-Original, by Evan-Amos) scaled to that size; the back and the two sides were measured on Game-Boy-BL and -BR by the same hand. No name, no word and no letter on any side.
+// Game-Boy-Original, by Evan-Amos) scaled to that size; the back and the two sides were measured on Game-Boy-BL and -BR by the same hand. The words on its face are printed in our own plain letters.
+import { signed } from "../gadgets/printed.ts";
 import * as THREE from "three";
 import { type DeskSpec, onFace, onFront, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
@@ -110,6 +111,14 @@ export const GAME_BOY_DMG_01: DeskSpec = {
     glass.mark("dark", 31.2, 126.8, 8.9, 0.6, { mat: "stripe-blue" }),
     glass.mark("lcd", 0.2, 102.3, 48, 44.5, { mat: "lcd-olive" }),
     glass.round("light", -33, 111, 2.6, { mat: "led-red" }),
+    signed("console-white", "DOT MATRIX WITH STEREO SOUND", 1.9, onFront(5.6, 126, FRONT + 0.8), { wide: 38 }),
+    signed("console-white", "BATTERY", 1.7, onFront(-32, 106, FRONT + 0.8)),
+    signed("stripe-blue", "Nintendo", 3.9, onFront(-29, 65.8, FRONT), { wide: 18, weight: 0.15 }),
+    signed("stripe-blue", "GAME BOY", 5.2, onFront(-4, 66, FRONT), { wide: 29, weight: 0.14 }),
+    signed("stripe-blue", "SELECT", 2.4, onFront(-10.6, 19.6, FRONT, 25)),
+    signed("stripe-blue", "START", 2.4, onFront(5.2, 19.6, FRONT, 25)),
+    signed("stripe-blue", "B", 2.8, onFront(22.2, 33.4, FRONT, 25), { weight: 0.18 }),
+    signed("stripe-blue", "A", 2.8, onFront(37.4, 38.6, FRONT, 25), { weight: 0.18 }),
     // the cross, in its shallow dish
     front.round("dark", -26.7, 47, 26, { line: 0.5, mat: "grey-shade" }),
     { is: "block", mat: "plastic-black", w: 22.4, d: 7.6, y0: 0, y1: 2.4, fine: true, frame: onFront(-26.7, 47, FRONT) },

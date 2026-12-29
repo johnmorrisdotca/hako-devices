@@ -92,7 +92,7 @@ if (!asset.endsWith("pi4.glb")) throw new Error("the asset's address");
 const listed = JSON.parse(readFileSync(require.resolve(${JSON.stringify(`${pkg.name}/machines.json`)}), "utf8"));
 if (listed.version !== ${JSON.stringify(pkg.version)} || listed.machines.length !== ${catalogue().length}) throw new Error("the installed machine list");
 const revisions = JSON.parse(readFileSync(require.resolve(${JSON.stringify(`${pkg.name}/revisions.json`)}), "utf8"));
-if (revisions.version !== ${JSON.stringify(pkg.version)} || Object.keys(revisions.devices).length !== ${Object.keys(PARTS).length + DEVICES.length} || revisions.devices.pi4.revision !== 1) throw new Error("the installed revisions");
+if (revisions.version !== ${JSON.stringify(pkg.version)} || Object.keys(revisions.devices).length !== ${Object.keys(PARTS).length + DEVICES.length} || revisions.devices.pi4.revision !== ${JSON.parse(readFileSync(join(root, "scripts/revisions.json"), "utf8")).pi4.at(-1).revision}) throw new Error("the installed revisions");
 for (const machine of listed.machines) if (machine.mesh !== null && machine.revision !== revisions.devices[machine.mesh].revision) throw new Error("the revision of " + machine.key);
 console.log("ok");
 `,

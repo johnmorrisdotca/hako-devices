@@ -1,4 +1,5 @@
 // Handheld consoles of the nineties, standing up. Faces are traced from straight-on photographs of the machine or of its open case, backs measured from slanted ones.
+import { printed } from "./printed.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type SolidOptions, stud } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
@@ -62,6 +63,14 @@ export function gameBoyPocket(): Gadget {
       sheet("console-white", corners(-35.4, 35.3, 59.4, 120.8, [2, 2, 2, 6.5]), face(0, 0), { weight: 0.8 }),
       sheet("hole", roundRect(53.4, 47.8, 0.6, 1), face(0.4, 91.2, 0.1), { weight: 0.5 }),
       sheet("lcd-pale", roundRect(52.6, 47, 0.3, 1), face(0.4, 91.2, 0.2), { weight: 0 }),
+      ...printed("case-ink", "GAME BOY", 3.4, face(-13.5, 63.6, 0.1), { wide: 20 }),
+      sheet("case-ink", roundRect(12.4, 4.6, 0.6, 2), face(5.4, 63.3, 0.1), { weight: 0.3 }),
+      ...printed("case-silver", "pocket", 3.4, face(5.4, 63.6, 0.2), { wide: 10 }),
+      ...printed("plastic-mid-grey", "Nintendo", 3.6, face(0, 53.6, 0.1), { wide: 19, weight: 0.17 }),
+      ...printed("case-ink", "SELECT", 2.3, face(-7.6, 13.6)),
+      ...printed("case-ink", "START", 2.3, face(7, 13.6)),
+      ...printed("case-ink", "B", 2.8, face(13.5, 31)),
+      ...printed("case-ink", "A", 2.8, face(27.4, 35.4)),
       ...pad("case-ink", 20.6, 7, face(-22.5, 40.7)),
       ...key("case-ink", 4.9, face(27.4, 43.1)),
       ...key("case-ink", 4.9, face(13.5, 38.6)),
@@ -118,6 +127,10 @@ export function gameBoyColor(): Gadget {
       sheet("hole", roundRect(46.6, 40.6, 0.5, 1), face(0, 98.6, 0.1), { weight: 0.5 }),
       sheet("lcd-pale", roundRect(45.8, 39.8, 0.3, 1), face(0, 98.6, 0.2), { weight: 0 }),
       sheet("lid-red", circle(0.9, 14), face(-31.6, 106.6, 0.1), { weight: 0 }),
+      ...printed("console-mist", "POWER", 1.7, face(-29.8, 102.6, 0.1)),
+      ...printed("console-mist", "GAME BOY", 3.5, face(-9, 73.8, 0.1), { wide: 22, weight: 0.17 }),
+      ...([["C", "button-red"], ["O", "button-blue"], ["L", "console-green"], ["O", "shell-orange"], ["R", "pcb-cyan"]] as const).flatMap(([sign, ink], i) => printed(ink, sign, 4.2, face(6.4 + i * 3.6, 73.8, 0.1), { weight: 0.2 })),
+      ...printed("console-mist", "Nintendo", 3.8, face(0, 59.5, 0.1), { wide: 21, weight: 0.17 }),
       ...pad("case-ink", 19.2, 7, face(-23.1, 43.7)),
       ...key("case-ink", 4.7, face(28, 45.9), 1.4),
       ...key("case-ink", 4.7, face(13.8, 41.4), 1.4),
