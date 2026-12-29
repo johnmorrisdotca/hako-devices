@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew four more Atari 2600 consoles: the all-black model, the light and heavy six-switch models and the low Jr. with its rainbow line. Every switch works and takes the console's cartridge. / Atari 2600 をさらに4機種描きました。全体が黒い型、スイッチが6個の軽い型と重い型、虹色の線がある低い Jr. です。どのスイッチも動き、カセットを差し込めます。
 - Drew six PlayStation machines: the PlayStation TV, the slimmer PS Vita (PCH-2000), the PS one with its lid that opens, the slim PlayStation 2 and the slim and super slim PlayStation 3, with their keys and sockets. / PlayStation の6機種を描きました。PlayStation TV、薄型の PS Vita（PCH-2000）、ふたが開く PS one、薄型の PlayStation 2、PlayStation 3 の薄型とさらに薄い型です。ボタンと端子も描いています。
 - Drew six displays: the aluminium Cinema Displays in 20, 23 and 30 inches, the LED Cinema Displays in 24 and 27 inches and the Thunderbolt Display, each on its stand. / ディスプレイを6機種描きました。アルミの Cinema Display（20、23、30インチ）、LED Cinema Display（24、27インチ）、Thunderbolt Display です。それぞれスタンドに立っています。
 - Drew eight Xserve rack units, from the first one to the 2009 model with the two cluster nodes, and three Xserve RAIDs: the keys press and the drive trays slide out. / ラックに入る Xserve を、初代から2009年モデルまでとクラスタノードを合わせて8機種、Xserve RAID を3機種描きました。ボタンが押せて、ドライブトレイが引き出せます。

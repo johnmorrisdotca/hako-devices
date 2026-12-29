@@ -8,6 +8,7 @@ import type { SoundKind } from "./moving.ts";
 import { NINTENDO_PRESSINGS } from "./nintendo-movement.ts";
 import { STEAM_PRESSINGS } from "./steam-moving.ts";
 import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
+import { COMPUTER_PRESSINGS } from "./computer-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
@@ -116,6 +117,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...PAD_PRESSINGS,
   ...WII_U_PRESSINGS,
   ...PLAYSTATION_PRESSINGS,
+  ...COMPUTER_PRESSINGS,
   ...DUALSHOCK_PRESSINGS,
   ...POWER_MAC_PRESSINGS,
   ...ORIGINAL_PRESSINGS,

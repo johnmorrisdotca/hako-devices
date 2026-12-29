@@ -8,4 +8,8 @@ export const COMPUTER_ROWS: typeof GADGET_ROWS = [
   ["playstation-2-slim", "PlayStation 2 Slim", "classics", [230, 152, 28], {"usb-a": 2, "ethernet": 1, "power": 1}],
   ["playstation-3-slim", "PlayStation 3 Slim", "classics", [290, 290, 65], {"usb-a": 2, "hdmi": 1, "ethernet": 1, "power": 1}],
   ["playstation-3-super-slim", "PlayStation 3 Super Slim", "classics", [290, 230, 60], {"usb-a": 2, "hdmi": 1, "ethernet": 1, "power": 1}],
+  ["atari-2600-darth-vader", "Atari 2600 (Darth Vader)", "classics", [346, 232, 89], {}],
+  ["atari-2600-light-sixer", "Atari 2600 (light sixer)", "classics", [346, 232, 89], {}],
+  ["atari-2600-cx2600-heavy-sixer", "Atari 2600 (CX2600 heavy sixer)", "classics", [346, 232, 89], {}],
+  ["atari-2600-jr", "Atari 2600 Jr.", "classics", [280, 170, 50], {}],
 ];

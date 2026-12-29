@@ -1,4 +1,5 @@
-// The 1980 four-switch case. Corners and controls from the four Woody views by Evan-Amos.
+// The woodgrain case in its four-switch and six-switch forms, and the all-black one. Corners and controls of the four-switch
+// from the four Woody views by Evan-Amos; the others' panels, fronts and backs from views of each by the same photographer.
 // The underside uses the counts and proportions of a CX-2600A. The aerial lead ends at its exit.
 import { Vector3 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -6,6 +7,7 @@ import type { Vec3 } from "../kit.ts";
 import { across, atDepth, bar, circle, dots, facing, type Gadget, grid, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, surface, turned, wire } from "../solid.ts";
 import { fascia } from "./cartridge-shell.ts";
 import { wood } from "./consoles-american.ts";
+import { letter } from "./controllers.ts";
 import { pinJack, seam } from "./parts.ts";
 import { tub } from "./usb-parts.ts";
 
@@ -13,9 +15,12 @@ const face = place(0, 66, -43, -60, 0, 0);
 const onPanel = (x: number, y: number, out = 0) => face.clone().multiply(place(x, y, out));
 const rearHeight = Math.hypot(30, 44.9);
 const back = place(0, 66.45, -99, Math.atan2(30, 44.9) * 180 / Math.PI, 180);
-const onBack = (x: number, out = 0) => back.clone().multiply(place(x, 8.4, out));
+const onBack = (x: number, out = 0, y = 8.4) => back.clone().multiply(place(x, y, out));
 const dark = "atari-grain";
 const fine = { only: "mesh", weight: 0 } as const;
+
+type Model = "four" | "black" | "light" | "heavy";
+const sixer = (model: Model) => model === "light" || model === "heavy";
 
 // The two sloping faces are separate plates so the shell leaves their openings clear.
 function hood(): Piece[] {
@@ -35,8 +40,12 @@ function hood(): Piece[] {
 }
 
 // The rim is higher than the valleys of the deck. Its bottom turns in at each end.
-function casework(): Piece[] {
-  const lower: Point[] = [[-173, 44], [-165, 19], [-163, 15], [-159, 12], [-154, 11], [154, 11], [159, 12], [163, 15], [165, 19], [173, 44]];
+function casework(model: Model): Piece[] {
+  // the first cases are heavier at the foot, their corners rounder
+  const foot: Point[] = model === "heavy"
+    ? [[-173, 44], [-167.5, 22], [-164.5, 16], [-159.5, 12.4], [-151, 10.4], [151, 10.4], [159.5, 12.4], [164.5, 16], [167.5, 22], [173, 44]]
+    : [[-173, 44], [-165, 19], [-163, 15], [-159, 12], [-154, 11], [154, 11], [159, 12], [163, 15], [165, 19], [173, 44]];
+  const lower = foot;
   const rim: Point[] = [...lower, [166, 44], [160, 18], [156, 15], [-156, 15], [-160, 18], [-166, 44]];
   const rib: Point[] = [[-3.4, 0], [-3, 5], [-2.6, 5.6], [2.6, 5.6], [3, 5], [3.4, 0]];
   const ribs = Array.from({ length: 12 }, (_, i) => {
@@ -58,11 +67,13 @@ function casework(): Piece[] {
     ...hood(),
     solid("hole", mergeGeometries(ribs.map((r) => r.body)), place(), fine),
     solid("console-rib", mergeGeometries(ribs.map((r) => r.top)), place(), { weight: 0.52, group: "ribs" }),
-    // The veneer folds over the lip at the front.
+    // The veneer folds over the lip at the front. The black model has a smooth face in its place.
     bar(dark, 332, 30, 3, 0, place(0, 29, 105.5), fine),
-    bar("calc-brown", 321, 32, 12, 0.8, place(0, 30.5, 109.8), { weight: 0.9, tint: true }, 1),
-    ...wood(324, 50, 5, front).map((part) => ({ ...part, tint: true, mat: part.mat === "wood-rose" ? "calc-brown" as const : part.mat })),
-    ...wood(322, 30, 0, fold).map((part) => ({ ...part, tint: true, mat: part.mat === "wood-rose" ? "calc-amber" as const : "calc-brown" as const })),
+    ...(model === "black" ? [bar("atari-smooth", 321, 32, 12, 1.6, place(0, 30.5, 109.8), { weight: 0.9 }, 2)] : [
+      bar("calc-brown", 321, 32, 12, 0.8, place(0, 30.5, 109.8), { weight: 0.9, tint: true }, 1),
+      ...wood(324, 50, 5, front).map((part) => ({ ...part, tint: true, mat: part.mat === "wood-rose" ? "calc-brown" as const : part.mat })),
+      ...wood(322, 30, 0, fold).map((part) => ({ ...part, tint: true, mat: part.mat === "wood-rose" ? "calc-amber" as const : "calc-brown" as const })),
+    ]),
   ];
 }
 
@@ -93,10 +104,32 @@ function toggle(name: string, x: number): Piece[] {
   ];
 }
 
-function controls(): Piece[] {
+/** The words over and beside the switches, and the name of the system over the mouth. */
+function words(model: Model, switches: readonly (readonly [string, number])[]): Piece[] {
+  const say = (mat: "rainbow-orange" | "rainbow-red" | "console-white", text: string, x: number, y: number, high = 3.7) =>
+    letter(mat, text, high, high * 0.21, onPanel(x, y, 0.3), { step: high * 0.9, only: "mesh" });
+  const six = sixer(model);
+  const above: Record<string, readonly string[]> = { power: ["POWER"], colour: ["TV TYPE"], select: ["GAME", "SELECT"], reset: ["GAME", "RESET"], "left-difficulty": ["LEFT", "DIFFICULTY"], "right-difficulty": ["RIGHT", "DIFFICULTY"] };
+  const beside: Record<string, readonly string[]> = { power: ["ON", "OFF"], colour: ["COLOR", "B W"], "left-difficulty": ["A", "B"], "right-difficulty": ["A", "B"] };
+  return [
+    say("console-white", "VIDEO COMPUTER SYSTEM", 0, 19.5, 5.2),
+    ...switches.flatMap(([name, x]) => {
+      const mat = name === "power" ? "rainbow-red" : "rainbow-orange";
+      const side = six ? 12.5 : -13.5;
+      return [
+        ...above[name].map((text, i) => say(mat, text, x, 11 + (above[name].length - 1 - i) * 4.8)),
+        ...(beside[name] ?? []).map((text, i) => say(mat, text, x + side, i ? -14 : -1, 3.3)),
+      ];
+    }),
+  ];
+}
+
+function controls(model: Model): Piece[] {
   const outline = roundRect(304, 60, 1, 2);
   const throat = roundRect(86, 26, 4.5, 4);
-  const switches = [["power", -93], ["colour", -62], ["select", 63], ["reset", 94]] as const;
+  const switches = sixer(model)
+    ? [["power", -122], ["colour", -94], ["left-difficulty", -66], ["right-difficulty", 66], ["select", 94], ["reset", 122]] as const
+    : [["power", -93], ["colour", -62], ["select", 63], ["reset", 94]] as const;
   const holes = [throat, ...switches.map(([, x]) => switchWell.map(([u, v]): Point => [x + u, v - 8]))];
   const well = (w: number, h: number, z: number): Vec3[] => {
     const corners = roundRect(w, h, 2, 4);
@@ -108,7 +141,8 @@ function controls(): Piece[] {
     ...moveAll(onPanel(0, 0, 0.15), fascia("atari-black", outline, holes, 3.65)),
     sheet("atari-black", outline, face, { weight: 0.9, only: "drawing" }),
     solid("atari-smooth", skin([atDepth(outline, -1), atDepth(outline, 3.5), atDepth(inset(outline, 2), 3.5), atDepth(inset(outline, 2), -0.2)], 30, [false, false]), face, { weight: 0.6, plain: true, tint: true }),
-    sheet("rainbow-orange", outline, onPanel(0, 0, 3.5), { holes: [inset(outline, 0.8)], tint: true, weight: 0 }),
+    ...(model === "black" ? [] : [sheet("rainbow-orange", outline, onPanel(0, 0, 3.5), { holes: [inset(outline, 0.8)], tint: true, weight: 0 })]),
+    ...words(model, switches),
     sheet("hole", throat, face, { only: "drawing", weight: 0.8, tint: true }),
     solid("hole", surface([well(86, 26, 0), well(83.6, 21.6, -7), well(83.6, 21.6, -21)]), face, fine),
     sheet("hole", roundRect(84, 22, 2, 4), onPanel(0, 0, -21.3), fine),
@@ -117,37 +151,45 @@ function controls(): Piece[] {
     sheet("hole", roundRect(36, 2.8, 0.5, 1), onPanel(0, 0, -21.2), fine),
     ...[-24, 24].map((x) => bar("atari-smooth", 7, 3, 16, 0.3, onPanel(x, 0, -29), fine, 1)),
     ...switches.flatMap(([name, x]) => toggle(name, x)),
-    ...[63, 94].flatMap((x) => [
+    ...switches.slice(-2).map(([, x]) => x).flatMap((x) => [
       sheet("rainbow-orange", [[-1.7, 2], [1.7, 2], [0, -2]], onPanel(x + 10, -18, 0.25), { tint: true, weight: 0 }),
       ...Array.from({ length: 5 }, (_, i) => sheet("rainbow-orange", roundRect(3.3, 0.85, 0), onPanel(x + 10, -14 + i * 2.2, 0.25), { group: "ticks", tint: true, weight: 0 })),
     ]),
   ];
 }
 
-function rear(): Piece[] {
-  const sockets = [-79, 83];
-  const sliders = [["channel", -118, 18], ["right-difficulty", -28, 14], ["left-difficulty", 34, 14]] as const;
+// The six-switch case has its difficulty switches on the front, so its back holds only the sockets, low down.
+function rear(model: Model): Piece[] {
+  const six = sixer(model);
+  const sockets = six ? [-66, 72] : [-79, 83];
+  const high = six ? -13 : 8.4;
+  const sliders: readonly (readonly [string, number, number])[] = six ? [] : [["channel", -118, 18], ["right-difficulty", -28, 14], ["left-difficulty", 34, 14]];
+  const label = (text: string, x: number, y: number) => letter("console-buff", text, 3.6, 0.55, onBack(x, 0.35, y), { step: 3.3, only: "mesh" });
   const rim = roundRect(21, 13.2, 2, 3).map(([u, v]): Point => [u * (0.94 + v * 0.009), v]);
   const slot = (w: number) => roundRect(w, 8, 0.8, 2);
   const holes = [
-    ...sockets.map((x) => rim.map(([u, v]): Point => [u + x, v + 8.4])),
-    ...sliders.map(([, x, w]) => slot(w).map(([u, v]): Point => [u + x, v + 8.4])),
+    ...sockets.map((x) => rim.map(([u, v]): Point => [u + x, v + high])),
+    ...sliders.map(([, x, w]) => slot(w).map(([u, v]): Point => [u + x, v + high])),
   ];
   const pins = grid(5, 2, 2.8, 3, { stagger: true, keep: (x) => x <= 5.6 });
   const socket = (x: number): Piece[] => {
-    const at = onBack(x, -4.5);
+    const at = onBack(x, -4.5, high);
     const inside = inset(rim, 1.2);
     return [
       solid("hole", tub(rim, inside, 4.8, 4.8), at, { weight: 0.6, plain: true }),
       sheet("console-slab", inset(inside, 0.6), at, { ...fine, lift: 0.25 }),
       ...pins.flatMap((row) => row.map(([u, v]) => stud("console-mist", 0.55, 3.1, 0.15, at.clone().multiply(place(u, v, 0.25)), fine, 8))),
-      dots("console-mist", 0.55, pins, onBack(x, 0.5), { only: "drawing" }),
+      dots("console-mist", 0.55, pins, onBack(x, 0.5, high), { only: "drawing" }),
     ];
   };
   return [
     ...moveAll(back, fascia("console-rib", roundRect(332, rearHeight, 0), holes, 4.5)),
     ...sockets.flatMap(socket),
-    ...pinJack("console-disc", 3.4, 2, onBack(3)),
+    ...pinJack("console-disc", 3.4, 2, onBack(3, 0, high)),
+    ...(six ? [
+      label("RIGHT", -66, 4), label("CONTROLLER", -66, -1), label("POWER", 3, 4), label("ADAPTER", 3, -1), label("LEFT", 72, 4), label("CONTROLLER", 72, -1),
+      seam([[-92, -23], [98, -23], [98, 8], [-92, 8], [-92, -23]], 0.7, onBack(0, 0.05, 0), fine),
+    ] : []),
     ...sliders.flatMap(([name, x, w]) => {
       const at = onBack(x);
       const grip = pushed("console-rib", roundRect(5.4, 4.8, 0.5, 1), 6, 0.4, at.clone().multiply(place(0, 0, -1.6, 0, -90)), { weight: 0.5, press: { names: [name], travel: 6 } }, 1);
@@ -179,6 +221,9 @@ function underside(): Piece[] {
   ];
 }
 
-export function atari2600(): Gadget {
-  return { pieces: [...casework(), ...controls(), ...rear(), ...underside()] };
-}
+const build = (model: Model): Gadget => ({ pieces: [...casework(model), ...controls(model), ...rear(model), ...underside()] });
+
+export const atari2600 = (): Gadget => build("four");
+export const atari2600Black = (): Gadget => build("black");
+export const atari2600LightSixer = (): Gadget => build("light");
+export const atari2600HeavySixer = (): Gadget => build("heavy");
