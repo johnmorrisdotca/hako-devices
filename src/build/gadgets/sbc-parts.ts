@@ -20,12 +20,12 @@ export function batch(mat: Material, parts: readonly Solid[], face: Frame): Soli
 }
 
 /** Millimetres from the lower left of each face, looking at it. Turn the board over about its short axis for the back. */
-export function board(mat: Material, w: number, d: number, t: number, outline: Point[], holes: readonly Bore[], line = outline) {
+export function board(mat: Material, w: number, d: number, t: number, outline: Point[], holes: readonly Bore[], line = outline, edge = 0) {
   const top = facing.top(-w / 2, t / 2, d / 2);
   const back = facing.bottom(w / 2, -t / 2, d / 2).multiply(place(0, 0, 0, 0, 0, 180));
   const cuts = holes.map(([x, y, r, rim]) => circle(r, rim ? 12 : 6, x, y));
   const pieces: Piece[] = [
-    solid(mat, layer(outline, -t, 0, cuts, [0, 0]), top, {
+    solid(mat, layer(outline, -t, 0, cuts, [edge, edge]), top, {
       weight: 1.5, line: layer(line, -t, 0, holes.filter(([, , , rim]) => rim).map(([x, y, r]) => circle(r, 8, x, y))),
     }),
   ];
@@ -90,10 +90,10 @@ export function part(face: Frame, mat: Material, [x, y, w, d]: Part, h: number, 
   });
 }
 
-export function chip(face: Frame, size: Part, h = 1, dots = 1): Piece[] {
+export function chip(face: Frame, size: Part, h = 1, dots = 1, mat: Material = "chip"): Piece[] {
   const [x, y, w, d] = size;
   return [
-    part(face, "chip", size, h),
+    part(face, mat, size, h),
     ...pitch(0, dots, 0.58).map(dx => sheet("plastic-grey", circle(0.19, 8), at(face, x - w / 2 + 0.6 + dx, y + d / 2 - 0.6, h), detail)),
   ];
 }

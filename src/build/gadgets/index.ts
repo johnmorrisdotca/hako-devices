@@ -76,6 +76,11 @@ import { aaCell, controllerCable, extension, receiver } from "./steam-accessorie
 import { BOARDS } from "./boards.ts";
 import { picoTwo } from "./pico-2.ts";
 import { cmFour, cmThree, cmThreePlus } from "./compute-modules.ts";
+import { bananaM1 } from "./banana-m1.ts";
+import { bananaM6 } from "./banana-m6.ts";
+import { bananaM4, bananaM5 } from "./banana-modern.ts";
+import { bananaMagic, bananaP2, bananaZero } from "./banana-small.ts";
+import { bananaBerry, bananaM3, bananaUltra } from "./banana-wide.ts";
 import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
@@ -118,6 +123,8 @@ import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "rpi-pico-2", "rpi-cm3", "rpi-cm3-plus", "rpi-cm4",
+  "banana-pi-bpi-m1", "banana-pi-bpi-m2-zero", "banana-pi-bpi-m2-ultra", "banana-pi-bpi-m2-berry", "banana-pi-bpi-m2-magic",
+  "banana-pi-bpi-m3", "banana-pi-bpi-m4", "banana-pi-bpi-m5", "banana-pi-bpi-m6", "banana-pi-bpi-p2-zero",
   "valve-steam-deck-lcd",
   "steam-controller",
   "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
@@ -269,6 +276,16 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "rpi-cm3": cmThree,
   "rpi-cm3-plus": cmThreePlus,
   "rpi-cm4": cmFour,
+  "banana-pi-bpi-m1": bananaM1,
+  "banana-pi-bpi-m2-zero": bananaZero,
+  "banana-pi-bpi-m2-ultra": bananaUltra,
+  "banana-pi-bpi-m2-berry": bananaBerry,
+  "banana-pi-bpi-m2-magic": bananaMagic,
+  "banana-pi-bpi-m3": bananaM3,
+  "banana-pi-bpi-m4": bananaM4,
+  "banana-pi-bpi-m5": bananaM5,
+  "banana-pi-bpi-m6": bananaM6,
+  "banana-pi-bpi-p2-zero": bananaP2,
   ...RAM,
   ...REELS,
   ...REMOTES,
