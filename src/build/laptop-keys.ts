@@ -2,7 +2,7 @@
 // Every row of a laptop is 14.5 pitches wide, of the Pi's keyboard computer and the ThinkPad 15. `name:width` sets a width (1 where left out), `name:width:height` a key taller than its row, `^depth` at the
 // start of a row the depth of that row in pitches, `@arrows` is the cursor cluster of three pitches, `@pages` and `@turns` a ThinkPad's cluster of six, `=strip:n` a flush touch strip and `_:n` bare deck.
 
-export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "g4" | "powerbook" | "thinkpad-classic" | "thinkpad" | "thinkpad-bar" | "thinkpad-clickpad" | "pi400" | "pi500";
+export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "g4" | "powerbook" | "powerbook-pad" | "thinkpad-classic" | "thinkpad" | "thinkpad-bar" | "thinkpad-clickpad" | "pi400" | "pi500";
 
 export interface LaptopKey {
   name: string;
@@ -85,6 +85,12 @@ const LAYOUTS: Readonly<Record<LaptopLayout, Layout>> = {
       "ball-button": [[-38.5, 104.3], [-20, 99.5], [0, 97.7], [20, 99.8], [38, 105.3], [38, 125], [19.5, 124], [18, 115], [10, 107.5], [0, 105], [-10, 107.5], [-18, 115], [-19.5, 124], [-38, 124]],
       "front-button": [[-32.5, 162], [-17, 160.5], [-8, 164], [0, 165.5], [8, 164], [17, 160.8], [31, 162.5], [30, 177], [18, 184], [0, 187], [-18, 184], [-31.5, 177]],
     },
+  },
+  // the PowerBook 190 and 5300: thin function keys in three fours, the up arrow beside Shift, and a button under the trackpad
+  "powerbook-pad": {
+    top: "escape _:0.28 f1:0.93 f2:0.93 f3:0.93 f4:0.93 _:0.28 f5:0.93 f6:0.93 f7:0.93 f8:0.93 _:0.28 f9:0.93 f10:0.93 f11:0.93 f12:0.93 _:0.28 power:1.22", topDepth: 0.7,
+    rows: [MAC[0], MIDDLE[0], MIDDLE[1], "shift:2.25 z x c v b n m comma period slash shift-right:1.25 arrow-up", "control:1.25 option:1.5 command:1.75 space:6 enter arrow-left arrow-right arrow-down"],
+    buttons: { "front-button": [[-26, 166], [26, 166], [26, 193], [-26, 193]] },
   },
   pc: { top: `escape:1.5 ${FUNCTIONS} delete`, topDepth: 0.55, rows: PC },
   surface: { top: SURFACE_TOP, topDepth: 0.55, rows: [...PC.slice(0, -1), "control:1.25 fn meta alt space:5.25 alt-right menu @arrows"], tallSides: true },

@@ -69,7 +69,7 @@ export function sidePorts(m: Box, w: number, d: number, base: number, low: (z: n
 }
 
 /** A socket at the back: what it is and how far its middle is from the left corner. A door is a shut cover, from its left end and this long. */
-export type RearPort = readonly ["dc" | "slots" | "jack" | "lock", number] | readonly ["door", number, number];
+export type RearPort = readonly ["dc" | "slots" | "jack" | "lock" | "ir", number] | readonly ["door", number, number];
 
 /** The sockets of the back face. A ThinkPad's power goes into a yellow ring. */
 export function rearPorts(m: Box, w: number, d: number, base: number, low: (z: number) => number, rear: readonly RearPort[] = []) {
@@ -78,6 +78,7 @@ export function rearPorts(m: Box, w: number, d: number, base: number, low: (z: n
   for (const [kind, from, long = 0] of rear) {
     const x = -w / 2 + from;
     if (kind === "jack") m.add("hole", disc(4, 16), [x, middle, z - 0.06], [0, 180, 0]);
+    else if (kind === "ir") m.add("black-glass", rbox(34, 13, 1, 0.5, 1), [x, middle, z + 0.3]);
     else if (kind === "lock") m.add("hole", rbox(8, 2.6, 1, 0.4, 1), [x, middle - 5, z + 0.4]);
     else if (kind === "door") {
       const tall = base - low(z) - 5;

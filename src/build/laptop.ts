@@ -54,6 +54,12 @@ export interface LaptopSpec {
   lidPanel?: { w: number; ends: number; middle: number };
   /** Ribs down the back of the lid, from the panel to near the front: the width they are spread over and how many. */
   grooves?: { w: number; n: number };
+  /** A lid narrower than the base. */
+  lidWidth?: number;
+  /** Plates standing on the inside of the lid: across from the middle, up from the hinge, width, height, how far they stand out and their material. */
+  lidPlates?: readonly Plate[];
+  /** A block of small speaker holes on the inside of the lid: how many across and up, and how high above the hinge the block's middle is, standing out this far. */
+  lidHoles?: { cols: number; rows: number; z: number; h: number };
   /** The lid shuts with a sliding catch at the middle of its top edge, with a rubber strip each side. */
   slide?: boolean;
   /** How far in from the edge the palm rest's own material starts. */
@@ -205,8 +211,9 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   // the lid, drawn closed and turned open about the hinge
   m.lidFrame = frame;
   m.lidLength = L;
-  m.add(s.shell, slab(roundedSquare(w, L, s.radius, 8), lid, Math.min(1.5, lid / 3), { curve: 8, bevelSeg: 3 }), [0, 0, L / 2], [0, 0, 0], { frame });
-  m.add(s.frame ?? "bezel", rbox(w - 2.4, 0.6, L - 2.4, Math.max(1, s.radius - 1.2), 2), [0, -0.2, L / 2], [0, 0, 0], { frame });
+  const lw = s.lidWidth ?? w;
+  m.add(s.shell, slab(roundedSquare(lw, L, s.radius, 8), lid, Math.min(1.5, lid / 3), { curve: 8, bevelSeg: 3 }), [0, 0, L / 2], [0, 0, 0], { frame });
+  m.add(s.frame ?? "bezel", rbox(lw - 2.4, 0.6, L - 2.4, Math.max(1, s.radius - 1.2), 2), [0, -0.2, L / 2], [0, 0, 0], { frame });
   // the outside of the lid, upright to someone behind it
   m.printFace("lid", [0, lid + 0.04, L / 2], [90, 180, 0], 120, 24, frame);
   if (s.hinges) hinges(m, w, d, base, s.hinges);
@@ -215,11 +222,17 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   m.lidScreen = { w: sw, h: sh, z: sz };
   const high = sz + sh / 2;
   if (s.notch) m.add("bezel", rbox(s.notch, 0.4, 6.4, 2.6, 2), [0, -1, high - 2.6], [0, 0, 0], { frame });
-  if (s.lidTop) m.add(s.lidTop, rbox(w - 5, 0.06, L - 5, 0.03, 1), [0, lid, L / 2], [0, 0, 0], { frame });
+  if (s.lidTop) m.add(s.lidTop, rbox(lw - 5, 0.06, L - 5, 0.03, 1), [0, lid, L / 2], [0, 0, 0], { frame });
   if (s.latch) {
     m.add("hole", rbox(14, 0.4, 2.4, 0.2, 1), [0, -0.5, L - 3.4], [0, 0, 0], { frame });
-    for (const x of [-w / 2 + 7, w / 2 - 7]) m.add("band-grey", cyl(2.2, 0.8, 16), [x, -0.45, L - 7], [0, 0, 0], { frame });
+    for (const x of [-lw / 2 + 7, lw / 2 - 7]) m.add("band-grey", cyl(2.2, 0.8, 16), [x, -0.45, L - 7], [0, 0, 0], { frame });
   } else if (!s.slide) m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
+  for (const plate of s.lidPlates ?? []) m.add(plate.material, rbox(plate.w, plate.h, plate.d, plate.r ?? Math.min(0.4, plate.h / 3), 1), [plate.x, -0.5 - plate.h / 2, plate.z], [0, 0, 0], { frame });
+  if (s.lidHoles) {
+    const { cols, rows, z, h } = s.lidHoles;
+    for (let i = 0; i < cols; i++)
+      for (let k = 0; k < rows; k++) m.add("hole", disc(1.1, 8), [(i - (cols - 1) / 2) * 4.2, -0.55 - h, z + (k - (rows - 1) / 2) * 4.2], [90, 0, 0], { frame });
+  }
   if (s.slide) {
     m.add(s.shell, rbox(24, 7, 8, 1, 2), [0, 2.6, L - 2], [0, 0, 0], { frame });
     for (let i = -2; i <= 2; i++) m.add("hole", box(1, 0.4, 5), [i * 3.4, -0.95, L - 2], [0, 0, 0], { frame });
