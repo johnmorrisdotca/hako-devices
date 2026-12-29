@@ -33,6 +33,25 @@ function plain(points: readonly Point[], rough?: number): Point[] {
   return left;
 }
 
+/** The radius of an outline that is a circle, or 0. A round hole keeps every side: 16 show as round, and a socket the width of a DIN's takes 24. */
+function circular(points: readonly Point[]): number {
+  if (points.length < 8) return 0;
+  const [cx, cy] = [0, 1].map((k) => points.reduce((sum, p) => sum + p[k], 0) / points.length);
+  const radii = points.map(([x, y]) => Math.hypot(x - cx, y - cy));
+  return Math.max(...radii) - Math.min(...radii) < 0.03 * Math.max(...radii) ? Math.max(...radii) : 0;
+}
+
+/** A slab without what nobody sees: its underside, which lies on the case, or with "top" everything but its face. */
+export function seen(slab: THREE.BufferGeometry, keep?: "seen" | "top"): THREE.BufferGeometry {
+  if (!keep) return slab;
+  const [position, normal] = ["position", "normal"].map((name) => slab.getAttribute(name));
+  const kept = Array.from({ length: position.count / 3 }, (_, i) => 3 * i).filter((i) => (keep === "top" ? normal.getY(i) > 0.9 : normal.getY(i) > -0.9));
+  const made = new THREE.BufferGeometry();
+  for (const [name, from] of [["position", position], ["normal", normal]] as const)
+    made.setAttribute(name, new THREE.Float32BufferAttribute(kept.flatMap((i) => [i, i + 1, i + 2].flatMap((k) => [from.getX(k), from.getY(k), from.getZ(k)])), 3));
+  return made;
+}
+
 /** The outline as a fan about its middle: no triangle of it is a line, from which the cutter could not tell which way the mouth looks. */
 function fanOf(points: readonly Point[], lift: number, rough?: number): THREE.BufferGeometry {
   const apart = points.filter(([x, y], i) => {
@@ -40,7 +59,9 @@ function fanOf(points: readonly Point[], lift: number, rough?: number): THREE.Bu
     return Math.hypot(x - u, y - v) > 0.001;
   });
   const turn = apart.reduce((sum, [x, y], i) => sum + x * apart[(i + 1) % apart.length][1] - apart[(i + 1) % apart.length][0] * y, 0);
-  const round = plain(turn < 0 ? [...apart].reverse() : apart, rough);
+  const ordered = turn < 0 ? [...apart].reverse() : apart;
+  const radius = circular(ordered);
+  const round = radius ? ordered : plain(ordered, rough);
   const [cx, cy] = [0, 1].map((k) => round.reduce((sum, p) => sum + p[k], 0) / round.length);
   // the corners of a long slot all stand as far from its middle, which the cutter reads as a circle: a point part way along each long side tells it otherwise
   const far = Math.max(...round.map(([x, y]) => Math.hypot(x - cx, y - cy)));
@@ -52,6 +73,7 @@ function fanOf(points: readonly Point[], lift: number, rough?: number): THREE.Bu
   const fan = new THREE.BufferGeometry();
   fan.setAttribute("position", new THREE.Float32BufferAttribute(rim.flatMap(([x, y], i) => [cx, cy, lift, x, y, lift, ...rim[(i + 1) % rim.length], lift]), 3));
   fan.computeVertexNormals();
+  if (radius) fan.userData.sides = radius >= 4.5 ? 24 : 16;
   return fan;
 }
 
@@ -93,9 +115,8 @@ export function own(points: readonly Point[], at: THREE.Matrix4, { deep = 6, pin
 /** A desk machine's mark that is a socket: its mouth is the mark's own shape, or `outline`. */
 export function openMark(m: Box, mark: { w: number; h: number; r?: number; round?: boolean; open?: Own & { outline?: readonly Point[] } }, at: Vec3, turn: Vec3): void {
   const { outline, ...how } = mark.open ?? {};
-  const points = outline ?? (mark.round ? circle(mark.w / 2, 8) : roundRect(mark.w, mark.h, Math.min(mark.r ?? 0.01, Math.min(mark.w, mark.h) / 2 - 0.01), 1));
-  // a desk machine's mesh is near its limit: eight sides for a round mouth, and a small corner cut off a square one
-  const [face, ...rest] = own(points, new THREE.Matrix4(), { rough: mark.round ? undefined : 1.2, ...how, lift: 0 });
-  face.mesh.userData.sides = 8;
+  const points = outline ?? (mark.round ? circle(mark.w / 2, 24) : roundRect(mark.w, mark.h, Math.min(mark.r ?? 0.01, Math.min(mark.w, mark.h) / 2 - 0.01), 1));
+  // a desk machine's mesh is near its limit: a small corner is cut off a square mouth
+  const [face, ...rest] = own(points, new THREE.Matrix4(), { rough: 1.2, ...how, lift: 0 });
   for (const piece of [face, ...rest]) m.add(piece.mat, piece.mesh, at, turn);
 }

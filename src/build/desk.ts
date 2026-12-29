@@ -14,7 +14,7 @@ import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, sea
 import { type Laid, wireGeometry } from "./wire.ts";
 import { phones } from "./bore.ts";
 import { drawPort, PORTS, type PortKind } from "./ports.ts";
-import { type Own, openMark } from "./ports-own.ts";
+import { type Own, openMark, seen } from "./ports-own.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -91,7 +91,7 @@ type Shape =
   /** A hand-held body drawn from above: its outline [x, z], of any shape, and its height over and under every place, given how far in from the outline that place is (`swell` rounds the edge). `top` and `bottom` agree at the outline. `inset` is where the drawing ends the rounded edge, and `seam` the colour of a thin ridge round the rim. */
   | { is: "pad"; mat: Material; plan: readonly (readonly [number, number])[]; top: Inside; bottom: Inside; inset: number; cell?: number; seam?: Material; fine?: boolean; frame?: THREE.Matrix4 }
   /** An upright solid with any outline from above: `plan` is its [x, z] points, hollows and all, and `edge` rounds its top and bottom edges. `hole` is cut right through it; the drawing leaves the hole to what is drawn in it. `every`: its drawing takes only every so many of the points, for a ribbed or a small round outline. */
-  | { is: "plate"; mat: Material; plan: readonly (readonly [number, number])[]; hole?: readonly (readonly [number, number])[]; y0: number; y1: number; edge?: number; every?: number; fine?: boolean; frame?: THREE.Matrix4 }
+  | { is: "plate"; mat: Material; plan: readonly (readonly [number, number])[]; hole?: readonly (readonly [number, number])[]; y0: number; y1: number; edge?: number; every?: number; fine?: boolean; frame?: THREE.Matrix4; keep?: "seen" | "top" }
   /** A keyboard's tall caps on the plane of `frame`: x across, y towards the back row, the caps rising along +Z. */
   | { is: "keys"; layout: KeyLayout; cap: CapShape; frame: THREE.Matrix4 }
   /** A shape turned round an upright axis: its outline [radius, height]. `rims` are heights the drawing marks with a circle; `sides` is how many points the drawing gives a circle (20; 64 for a large one), `fine` its thin line.
@@ -418,7 +418,7 @@ function markMesh(m: Box, mark: Mark, sockets: readonly Mark[] = []) {
       m.add(material, mark.sound ? phones(round, mark.sound) : round, at, turn);
     }
     else if (mark.r) {
-      const g = new THREE.ShapeGeometry(roundedSquare(mark.w, mark.h, Math.min(mark.r, Math.min(mark.w, mark.h) / 2 - 0.01), 3));
+      const g = new THREE.ShapeGeometry(roundedSquare(mark.w, mark.h, Math.min(mark.r, Math.min(mark.w, mark.h) / 2 - 0.01), mark.seg ?? 3));
       m.add(material, g, at, turn);
     } else if (mark.deep) m.add(material, new THREE.BoxGeometry(mark.w, mark.h, mark.deep), facePoint(mark.face, mark.at, x, y, mark.deep / 2), turn);
     else m.add(material, new THREE.PlaneGeometry(mark.w, mark.h), at, turn);
@@ -468,7 +468,7 @@ export function deskMesh(m: Box, spec: DeskSpec, state?: DeviceState) {
       else if (piece.is === "plate") {
         const shape = new THREE.Shape(piece.plan.map(([x, z]) => new THREE.Vector2(x, -z)));
         if (piece.hole) shape.holes.push(new THREE.Path(piece.hole.map(([x, z]) => new THREE.Vector2(x, -z))));
-        m.add(piece.mat, slab(shape, piece.y1 - piece.y0, piece.edge ?? 0, { curve: 1, bevelSeg: 3 }), [0, piece.y0, 0]);
+        m.add(piece.mat, seen(slab(shape, piece.y1 - piece.y0, piece.edge ?? 0, { curve: 1, bevelSeg: 3 }), piece.keep), [0, piece.y0, 0]);
       }
       else if (piece.is === "side") m.add(piece.mat, piece.smooth ? sweptSide(piece.points, piece.w, piece.edge ?? 0, piece.round, piece.sharp, piece.ends) : sideGeometry(piece.points, piece.w, piece.edge ?? 0), [piece.x ?? 0, 0, 0]);
       else if (piece.is === "keys") placeCaps(m, piece.layout, piece.cap);

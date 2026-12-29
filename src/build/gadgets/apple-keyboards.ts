@@ -101,15 +101,15 @@ export function keyboard(board: Board): Gadget {
         ...layoutOf(board, block).flatMap((layout) => caps(layout, on(block.x, block.z, 0.1))),
       ]),
       ...(board.extra?.(on, top) ?? []),
-      ...[-1, 1].flatMap((sx) => (board.thick ? [1] : [-1, 1]).map((sz) => stud("rubber", 6, 0.8, 0.2, facing.bottom(sx * (w / 2 - 18), board.thick ? under(sz * (d / 2 - 14)) + 0.1 : 0.1, sz * (d / 2 - 14)), { only: "mesh" }, 14))),
+      ...[-1, 1].flatMap((sx) => (board.thick ? [1] : [-1, 1]).map((sz) => stud("rubber", 6, 0.8, 0.2, facing.bottom(sx * (w / 2 - 18), board.thick ? under(sz * (d / 2 - 14)) + 0.1 : 0.1, sz * (d / 2 - 14)), { only: "mesh" }, 7))),
     ],
     prints: [{ id: "front", at: [0, front * 0.55, d / 2 + 0.2], turn: [0, 0, 0], w: Math.min(120, w / 2), h: Math.min(8, front * 0.6) }],
   };
 }
 
 /** A socket let into a face: a round one for the Desktop Bus, a flat one otherwise. */
-const roundSocket = (at: ReturnType<typeof place>): Piece[] => [sheet("plastic-grey", circle(6.4, 24), at, { weight: 0.6, only: "mesh" }), ...port("adb", at, undefined, false, 12)];
-const badge = (at: ReturnType<typeof place>): Piece => sheet("band-grey", roundRect(11, 11, 2, 3), at, { weight: 0.5, only: "mesh" });
+const roundSocket = (at: ReturnType<typeof place>): Piece[] => [sheet("plastic-grey", circle(6.4, 20), at, { weight: 0.6, only: "mesh" }), ...port("adb", at)];
+const badge = (at: ReturnType<typeof place>): Piece => sheet("band-grey", roundRect(11, 11, 2, 1), at, { weight: 0.5, only: "mesh" });
 const usbLead = (mat: Material, y: number, z: number): Piece[] => [wire(mat, [[0, y, z + 1], [0, y, z - 8]], 3.2, { weight: 0.8 }), wire(mat, [[0, y, z - 7], [0, y - 2, z - 18], [4, 2.4, z - 32], [16, 2, z - 44], [34, 2, z - 48]], 2, { weight: 1 })];
 const coil = (mat: Material, y: number, z: number, x: number): Piece[] => {
   const turns = 14;
@@ -425,7 +425,7 @@ export const newtonKeyboard = (): Gadget =>
       // underneath: the label's plate, six screws and four feet
       sheet("plastic-black", roundRect(104, 38, 1, 2), facing.bottom(0, -0.02, 6), { weight: 0.6 }),
       ...[-124, 0, 124].flatMap((x) => [-44, 44].map((z) => sheet("hole", circle(2.4, 16), facing.bottom(x, -0.03, z), { weight: 0.5 }))),
-      ...[-1, 1].flatMap((s) => [-27, 29].map((z) => sheet("rubber", roundRect(5, 17, 2.4, 3), facing.bottom(s * 110, -0.03, z), { weight: 0.5 }))),
+      ...[-1, 1].flatMap((s) => [-27, 29].map((z) => sheet("rubber", roundRect(5, 17, 2.4, 1), facing.bottom(s * 110, -0.03, z), { weight: 0.5 }))),
       ...trailing([
         wire("plastic-black", [[-80, top(-52) - 6, -51], [-80, top(-52) - 8, -60], [-72, 2.2, -74], [-30, 2.2, -88], [30, 2.2, -86], [62, 2.2, -92]], 2.2, { weight: 1 }),
         bar("plastic-black", 24, 9, 11, 3, place(74, 4.6, -92), { weight: 0.9 }),

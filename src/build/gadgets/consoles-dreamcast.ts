@@ -182,8 +182,7 @@ const drive = (body: Material): Piece[] => {
 
 /** One socket for a controller: a hollow in the plate, the hole in it, and the tongue the plug closes round. */
 const socket = (x: number): Piece[] => [
-  sheet("pad-dove", circle(11.5, 28), facing.front(x, 22, PLATE[3]), { weight: 0.4, lift: 0.05, only: "drawing" }),
-  sheet("pad-dove", circle(11.5, 8), facing.front(x, 22, PLATE[3]), { lift: 0.05, only: "mesh" }),
+  sheet("pad-dove", circle(11.5, 28), facing.front(x, 22, PLATE[3]), { weight: 0.4, lift: 0.05 }),
   ...own([[-7, -2.6], [-4.8, -4.8], [4.8, -4.8], [7, -2.6], [7, 4.8], [-7, 4.8]], facing.front(x, 24.5, PLATE[3]), { tongue: [8, 3, 0, 0], weight: 0.3, lift: 0.1 }),
 ];
 

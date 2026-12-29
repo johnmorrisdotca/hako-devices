@@ -56,9 +56,9 @@ export const dsub = (x: number, long: number, pins: number, mat: Material = "hol
   return [
     back.mark("slot", x, 14.5, long + 3, 16, { r: 3.4 }),
     back.mark("metal", x, 14.5, long, 12.5, { r: 1.6, mat: "alu-dark", over: 2 }),
-    { is: "plate", mat, plan: shape, y0: 0, y1: 0.9, fine: true, only: "drawing", frame: behind.clone().multiply(new THREE.Matrix4().makeTranslation(-x, 14.5, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
-    // the shell stands out from the case, open towards the plug, with the pins inside it; a coloured socket has its colour on the shell
-    { is: "plate", mat: mat === "hole" ? "alu" : mat, plan: around(shape, 0.8), hole: shape, y0: 0, y1: 3.4, fine: true, only: "mesh", frame: behind.clone().multiply(new THREE.Matrix4().makeTranslation(-x, 14.5, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
+    { is: "plate", mat, plan: shape, y0: 0, y1: 0.9, fine: true, keep: "top", frame: behind.clone().multiply(new THREE.Matrix4().makeTranslation(-x, 14.5, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
+    // the shell is a thin rim that stands out from the case round the dark insert, with the pins inside it
+    { is: "plate", mat: "steel", plan: around(shape, 1), hole: shape, y0: 0, y1: 2, fine: true, only: "mesh", keep: "seen", frame: behind.clone().multiply(new THREE.Matrix4().makeTranslation(-x, 14.5, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
     { ...back.round("metal", x, 15.9, 1.1, { cols: pins, ...pin }), only: "mesh" },
     { ...back.round("metal", x, 13.1, 1.1, { cols: pins - 1, ...pin }), only: "mesh" },
     back.round("metal", x, 14.5, 4.4, { cols: 2, gap: long - 10.6, over: 4, seg: 6 }),
