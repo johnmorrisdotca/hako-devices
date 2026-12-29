@@ -12,6 +12,10 @@ All notable changes to this project are written here. The format follows
 - Game Boys, Game Gear, WonderSwans, Lynx, the Genesis, Saturn, NES, PC Engine, TurboGrafx-16, ZX Spectrum, the TI graphing calculators, the Walkman WM-2 and the Discman D-50 now carry the words printed on them, makers’ and model names included, in plain lettering of our own. No logos are drawn. / ゲームボーイ各種、ゲームギア、ワンダースワン各種、Lynx、Genesis、サターン、NES、PCエンジン、TurboGrafx-16、ZX Spectrum、TI のグラフ電卓、ウォークマン WM-2、ディスクマン D-50 に、印刷されている文字を描きました。メーカー名と機種名も、独自の文字で描いています。ロゴは描いていません。
 - The Genesis lid is black with a deep red band, the PC Engine is a warmer white whose edges show, and the loose strips down the side of the Game Boy Light are gone. / Genesis のふたは黒に濃い赤の帯になり、PCエンジンは輪郭が見える温かい白になりました。ゲームボーイライトの横に浮いていた板はなくなりました。
 
+### Fixed
+
+- The WonderSwan Color and SwanCrystal have their deep blue and deep red, the Magic Trackpads read as aluminium with round corners, the first one’s battery tube is closed with its cap, and the sockets of the Shield TV are dark inside. / WonderSwan Color と SwanCrystal を濃い青と濃い赤にしました。Magic Trackpad はアルミの色と丸い角になり、初代の電池の筒はふたで閉じました。Shield TV の端子の中は暗くなりました。
+
 ### Added
 
 - Drew the Banana Pi BPI-R1, R2, R64 and W2 with working buttons and microSD slots. / Banana Pi の BPI-R1、R2、R64、W2 を描きました。ボタンを押せて、microSD カードを差し込めます。

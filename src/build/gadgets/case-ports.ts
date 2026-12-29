@@ -33,7 +33,9 @@ function socket(face: Face, kind: Port[0], depth: number): Piece[] {
   const metallic = kind !== "mains" && kind !== "power";
   const pieces: Piece[] = [
     sheet("hole", hole, face, { lift: -depth + 0.04, ...detail }),
-    solid(metallic ? "steel" : "plastic-char", layer(rim, -depth, -0.2, [hole], [0, 0.14]), face, detail),
+    // metal only at the mouth: a long metal tube takes the light and reads as open
+    solid(metallic ? "steel" : "plastic-char", layer(rim, -1.4, -0.2, [hole], [0, 0.14]), face, detail),
+    solid("hole", layer(rim, -depth, -1.4, [hole]), face, detail),
   ];
   if (kind === "barrel" || kind === "mains") {
     for (const x of kind === "mains" ? [-4.3, 4.3] : [0]) {
