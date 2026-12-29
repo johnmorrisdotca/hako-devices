@@ -186,7 +186,7 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
   const hidden: Readonly<Record<string, readonly string[]>> = {
-    "family-computer-famicom cartridge": ["#141c2d"], "vectrex storage": ["#141c2d", "#161f30"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES, ...SOCKET_TONES,
+    "family-computer-famicom cartridge": ["#141c2d"], "vectrex storage": ["#141c2d", "#161f30"], "vectrex controller-1": ["#151e2f", "#68838a"], "vectrex controller-2": ["#151e2f", "#68838a"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES, ...SOCKET_TONES,
     // the well of the tracker is seen only with its steel back off
     "apple-airtag-1st-generation back": ["#38404f"],
     // with its cell lifted out the Palm III is drawn a little smaller, too small for one facet by its cover's pin

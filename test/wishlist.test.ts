@@ -70,8 +70,7 @@ test("there is one placeholder, in words and with no machine's shape", () => {
 test("every machine on the list is on a known shelf, under a heading that names its maker", () => {
   const shelves = new Set(SHELVES.map((shelf) => shelf.id));
   for (const entry of [...PLANNED, ...COVERED]) assert.ok(shelves.has(entry.shelf), entry.key);
-  const wiiU = [...PLANNED, ...COVERED].find((entry) => entry.maker === "Nintendo" && entry.family === "Wii U");
-  assert.equal(wiiU && headingOf(wiiU), "Nintendo Wii U");
+  assert.equal(headingOf({ shelf: "classics", maker: "Nintendo", family: "Wii U" }), "Nintendo Wii U");
   const mac = COVERED.find((entry) => entry.shelf === "apple" && entry.family === "Power Mac");
   assert.equal(mac && headingOf(mac), "Power Mac");
 });

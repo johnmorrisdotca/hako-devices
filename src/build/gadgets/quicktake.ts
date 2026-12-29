@@ -44,7 +44,7 @@ function arc(x: number, y: number, r: number, a: number, b: number, count: numbe
 const curve = (a: Point, b: Point, c: Point, d: Point, n = 6): Point[] =>
   new CubicBezierCurve(new Vector2(...a), new Vector2(...b), new Vector2(...c), new Vector2(...d))
     .getPoints(n).slice(1).map(({ x, y }) => [x, y]);
-const grip = arc(-40, 27.5, 27.5, Math.PI / 2, Math.PI * 1.5, 18);
+const grip = arc(-40, 27.5, 27.5, Math.PI / 2, Math.PI * 1.5, 12);
 const ridge: Point[] = [[0, 51.5], ...curve([0, 51.5], [-14, 52], [-23, 55], [-40, 55], 6)];
 const base: Point[] = [
   [-40, 0], [50, 0], ...curve([50, 0], [57, 0], [59, 5], [61, 8], 4),
@@ -53,7 +53,7 @@ const base: Point[] = [
   ...ridge,
   ...grip.slice(1, -1),
 ];
-const lower = grip.slice(9);
+const lower = grip.slice(6);
 const socketCut: Point[] = [[63, 8], [64, 12.5], [60, 12.5], [60, 31.5], [67.4, 31.5]];
 const cut = base.flatMap(([x, y]): Point[] => {
   if (x === 63 && y === 8) return socketCut;
@@ -68,8 +68,8 @@ const opening: Point[] = [
 const lip = plate(-26, 13, 26, 30.5, 1, 3);
 
 function housing(): Piece[] {
-  const front = body(shell, base, 27.5, nose, { front: 2.6, steps: 3, smooth: 0.6 }, place(), main);
-  const back = body(shell, base, heel, -40.5, { back: 3.7, steps: 3, smooth: 0.6 }, place(), main);
+  const front = body(shell, base, 27.5, nose, { front: 2.6, steps: 2, smooth: 0.6 }, place(), main);
+  const back = body(shell, base, heel, -40.5, { back: 3.7, steps: 2, smooth: 0.6 }, place(), main);
   const middle = body(shell, opening, -40.5, 18.5, { smooth: 0.6 }, place(), main);
   const end = body(shell, cut, 18.5, 27.5, { smooth: 0.6 }, place(), main);
   const fore = inset(base, 2.3);
@@ -85,7 +85,7 @@ function housing(): Piece[] {
     ...bridge(),
     ...[-49, -24, 1, 26, 51].map(z => {
       const groove = plate(-0.36, -9, 0.36, 9, 0.3, 2);
-      return sheet(shade, groove, place(-58.2, 48.1, z, -90, 0, -42), { ...fine, weight: 0.25 });
+      return sheet(shade, groove, place(-58.2, 48.1, z, -90, 0, -42), { ...fine, weight: 0.25, only: "mesh" });
     }),
     ...crossScrew(bottom(59, 8.1, 59), 1.3),
     ...crossScrew(bottom(0, 0, 14), 1.4),
@@ -99,8 +99,8 @@ function bridge(): Piece[] {
   const edge = (offset: number) => points.map(([x, z]): Vec3 => [x + offset, heightAt(ridge, x + offset) + 0.06, -z]);
   const mesh = surface([edge(-0.3), edge(0.3)]);
   // the model word on the top, read from the back of the camera
-  const word = strokes("key-chalk", written("QuickTake 100", 4.4), 0.55, top(25, 51.55, 44).multiply(place(0, 0, 0, 0, 0, 180)), { weight: 0.25 }, 0.05);
-  return [solid(shade, mesh, place(), { ...fine, weight: 0.3 }), word];
+  const word = strokes("key-chalk", written("QuickTake 100", 4.4), 0.55, top(25, 51.55, 44).multiply(place(0, 0, 0, 0, 0, 180)), { weight: 0.25, only: "mesh" }, 0.05);
+  return [solid(shade, mesh, place(), { ...fine, weight: 0.3, only: "mesh" }), word];
 }
 
 // Controls on the raised edge of the grip and on the rear panel.
@@ -120,16 +120,16 @@ function shutter(): Piece[] {
 function lens(): Piece[] {
   const at = f(-30, 30, 67.2);
   const ring = (r: number, depth: number, mat: "plastic-char" | "hole" | "front-glass" | "lens-grey") =>
-    stud(mat, r, depth, 0, at, { ...fine, weight: 0.38 }, 24);
+    stud(mat, r, depth, 0, at, { ...fine, weight: 0.38 }, 14);
   const sensor = (y: number, r: number) => [
-    stud(shade, r + 1, 1, 0.3, f(18, y, 67.1), fine, 18),
+    stud(shade, r + 1, 1, 0.3, f(18, y, 67.1), { ...fine, only: "mesh" }, 12),
     sheet("hole", circle(r, 16), f(18, y, 68.2), { weight: 0.3 }),
     sheet("lens-grey", circle(r * 0.6, 12), f(18, y, 68.3), detail),
   ];
   const lamp = f(45, 29.5, 70.4);
   const face = roundRect(27, 18.6, 2.2, 3);
   return [
-    sheet(shade, circle(12.3, 24), f(-4, 30, 67.25), { weight: 0.35 }),
+    sheet(shade, circle(12.3, 18), f(-4, 30, 67.25), { weight: 0.35 }),
     ring(11, 0.35, dark), ring(10.5, 0.5, "hole"), ring(9.7, 0.65, "lens-grey"),
     ring(9, 0.78, dark), ring(8.1, 0.85, "front-glass"),
     sheet("lens-grey", circle(1.8, 14), f(-31.5, 31, 68.05), { ...detail, lift: 0.03 }),
@@ -137,7 +137,7 @@ function lens(): Piece[] {
     body(shell, plate(30, 10, 64, 49.5, [10, 7, 3, 3], 4), 66.3, 71, { front: 2.1, steps: 2 }, place(), fine),
     sheet("alu-dark", face, lamp, { ...fine, lift: 0.64 }),
     sheet("pale-glass", inset(face, 1.25), lamp, { ...fine, lift: 0.78 }),
-    flats("steel", Array.from({ length: 13 }, (_, i) => spot(i * 1.85 - 11, 0, 0.65, 15.5)), lamp, { ...detail, lift: 0.85 }),
+    flats("steel", Array.from({ length: 13 }, (_, i) => spot(i * 1.85 - 11, 0, 0.65, 15.5)), lamp, { ...detail, lift: 0.85, only: "mesh" }),
     sheet("band-grey", roundRect(18, 3.7, 0.7, 1), lamp, { ...detail, lift: 0.94 }),
   ];
 }
@@ -158,7 +158,7 @@ function lensCover(): Gadget {
   const ribs = [10, 12.8, 15.6].map(x => [[x, 23], [x + 0.65, 29], [x + 0.65, 32], [x, 37]] as Point[]);
   return { pieces: [
     panel, lip,
-    strokes(dark, ribs, 0.75, at, { weight: 0.3 }, 3.65),
+    strokes(dark, ribs, 0.75, at, { weight: 0.3, only: "mesh" }, 3.65),
     bar("plastic-char", 6.5, 1.6, 2.5, 0.4, place(-17, 10.5, 67.4), detail, 1),
   ] };
 }
@@ -170,7 +170,7 @@ function eyepiece(): Piece[] {
     [17.9, 10.2], [16.7, 10.2], [16.1, 8], [14, 4.9], [10, 3], [9, 3],
   ];
   return [
-    turned("rubber", cup, at, { ...fine, weight: 1.1 }, 36, 22),
+    turned("rubber", cup, at, { ...fine, weight: 1.1 }, 16, 22),
     stud("plastic-black", 9.4, 3.2, 0.3, rear(18, 29.5, heel), fine, 24),
     sheet("hole", circle(7.4, 20), rear(18, 29.5, heel - 3.2), { weight: 0.45 }),
     sheet("lens-grey", circle(6.3, 20), rear(18, 29.5, heel - 3.4), { weight: 0.4 }),
@@ -218,7 +218,7 @@ function sockets(): Piece[] {
     sheet(dark, lip, at, fine),
     sheet("steel", circle(6.9, 20), serial, fine),
     sheet("hole", circle(5.9, 20), serial, { ...fine, lift: 0.15 }),
-    ...contacts.map(([x, y]) => sheet("band-grey", circle(0.52, 8, x, y), serial, { ...detail, lift: 0.2 })),
+    ...contacts.map(([x, y]) => sheet("band-grey", circle(0.52, 8, x, y), serial, { ...detail, lift: 0.2, only: "mesh" })),
     sheet("steel", circle(4.5, 18), power, fine),
     ...port("barrel", power),
     sheet(shade, plate(-25, 13, 25, 14, 0.25, 1), side(60.3, 0, 0), detail),
@@ -232,7 +232,7 @@ function portCover(): Gadget {
   const ribs = [-21, -18, -15].map(x => [[x, -5], [x - 0.65, 0], [x, 5]] as Point[]);
   return { pieces: [
     body(shell, roundRect(52, 16.95, 1, 3), 0, 2.8, { front: 0.65, steps: 2 }, at, { ...fine, weight: 0.75 }),
-    strokes(shade, ribs, 0.65, at, { weight: 0.4 }, 2.88),
+    strokes(shade, ribs, 0.65, at, { weight: 0.4, only: "mesh" }, 2.88),
   ] };
 }
 

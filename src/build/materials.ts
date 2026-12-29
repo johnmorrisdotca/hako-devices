@@ -294,6 +294,8 @@ export const MATERIALS = {
   "console-gold": { color: "#a18458", metal: 0.25, rough: 0.6 },
   "console-disc": { color: "#a59e92", metal: 0.6, rough: 0.35 },
   "console-buff": { color: "#89836c", metal: 0, rough: 0.5 },
+  "console-tan": { color: "#7d624a", metal: 0, rough: 0.55 },
+  "console-brick": { color: "#5a2a26", metal: 0, rough: 0.6 },
   "console-yellow": { color: "#c9b80a", metal: 0, rough: 0.5 },
   "console-green": { color: "#0c7a4c", metal: 0, rough: 0.5 },
   "console-blue": { color: "#0b3a8c", metal: 0, rough: 0.5 },

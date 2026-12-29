@@ -84,6 +84,7 @@ import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { FLAT_CONSOLES } from "./flat-consoles.ts";
+import { LATER_CONSOLES } from "./consoles-later.ts"; import { SNK_NEC_CONSOLES } from "./consoles-snk-nec.ts";
 import { PACKS } from "../../laptop-moving.ts";
 import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
@@ -460,6 +461,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "ti-89": graphing("ti-89"),
   ...POCKET_GADGETS,
   ...FLAT_CONSOLES,
+  ...LATER_CONSOLES, ...SNK_NEC_CONSOLES,
   ...CANDYBAR_GADGETS,
   ...BLACKBERRY_GADGETS,
   ...FOLDING_GADGETS,
@@ -488,8 +490,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-switch-joy-con-grip": joyGrip,
 };
 
-/** Standalone drawings awaiting review. */
-export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {};
+export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {}; // standalone drawings awaiting review
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {

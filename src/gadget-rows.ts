@@ -2,6 +2,7 @@
 import { CABLE_ROWS } from "./cables-moving.ts";
 import { CELL_ROWS } from "./round-cells.ts";
 import { COMPUTER_ROWS } from "./computer-rows.ts";
+import { CONSOLE_ROWS } from "./console-rows.ts";
 import { POCKET_TV_ROWS } from "./pocket-tv-rows.ts";
 export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
@@ -457,6 +458,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["wired-earphones", "Wired earphones / 有線イヤホン", "classics", null, {}],
   ...POCKET_TV_ROWS,
   ...COMPUTER_ROWS,
+  ...CONSOLE_ROWS,
   ["ibook-battery", "iBook G3 battery", "classics", null, {}],
   ["ibook-battery-door", "iBook G3 battery door", "classics", null, {}],
   ["ibook-power-adapter", "iBook G3 power adapter", "classics", null, {}],
@@ -491,10 +493,6 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["wii-u-pro-battery-door", "Wii U Pro Controller battery door", "classics", null, {}],
   ["wii-nunchuk", "Wii Nunchuk", "classics", [38.2, 113, 37.5], {}],
   ["game-boy-advance-battery-door", "Game Boy Advance battery door", "classics", null, {}],
-  ["nintendo-switch-joy-con-left", "Joy-Con (L)", "classics", [35.9, 28.4, 102], {}],
-  ["nintendo-switch-joy-con-right", "Joy-Con (R)", "classics", [35.9, 28.4, 102], {}],
-  ["nintendo-switch-joy-con", "Joy-Con pair", "classics", null, {}],
-  ["nintendo-switch-joy-con-grip", "Joy-Con grip", "classics", [144, 40.1, 101], {}],
 ];
 
 export { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS } from "./gadget-places.ts";

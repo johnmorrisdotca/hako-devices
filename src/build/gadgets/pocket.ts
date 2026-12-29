@@ -131,7 +131,7 @@ function pocket(colour: boolean, state?: DeviceState): Doored {
   const h = colour ? 80 : 74;
   const z = colour ? 15 : 12;
   const mat = colour ? "pocket-colour" : "pocket-blue";
-  const outline = plate(-w, 0, w, h, [14, 3, 3, 14], 5);
+  const outline = plate(-w, 0, w, h, [14, 3, 3, 14], colour ? 5 : 3);
   const { cuts, pieces } = controls(colour, z, h);
   const sy = colour ? 45 : 43;
   const bezel = well(0, sy, colour ? 64 : 59, colour ? 63 : 56, 1.6);
