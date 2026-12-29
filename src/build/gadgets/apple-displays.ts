@@ -13,8 +13,8 @@ interface Display {
   d: number;
   h: number;
   screen: readonly [number, number];
-  /** black glass to the edge, with the sockets behind: three USB ones, and on the Thunderbolt one more */
-  glass?: "led" | "thunderbolt";
+  /** black glass to the edge, with the sockets behind: three USB ones and on the Thunderbolt one more, or the Studio Display's four USB-C on its flat back */
+  glass?: "led" | "thunderbolt" | "studio";
 }
 
 export const DISPLAYS: readonly Display[] = [
@@ -24,6 +24,7 @@ export const DISPLAYS: readonly Display[] = [
   { key: "led-cinema-display-24-inch", w: 573, d: 197, h: 478, screen: [517, 323], glass: "led" },
   { key: "led-cinema-display-27-inch", w: 650, d: 207, h: 491, screen: [598, 336], glass: "led" },
   { key: "apple-thunderbolt-display", w: 650, d: 207, h: 491, screen: [598, 336], glass: "thunderbolt" },
+  { key: "studio-display-2022", w: 623, d: 168, h: 478, screen: [597, 336], glass: "studio" },
 ];
 
 /** How far behind the glass front the back of a glass one stands, at a distance in from its edge: 11 mm at the rim, swelling to 30. */
@@ -68,9 +69,9 @@ function dome(W: number, tall: number, mid: number, F: number): { field: THREE.B
 }
 
 /** The panel's shell: flat with rounded edges, or thin at the rim and swelling to the middle behind. */
-function shell(W: number, tall: number, mid: number, F: number, glass: boolean): Piece[] {
+function shell(W: number, tall: number, mid: number, F: number, glass: boolean, thick = 42): Piece[] {
   const outline = (by: number, r: number): Point[] => roundRect(W - 2 * by, tall - 2 * by, r, 6).map(([x, y]): Point => [x, y + mid]);
-  if (!glass) return [solid("shell-silver", skin([atDepth(outline(3, 4), F - 42), atDepth(outline(1, 5), F - 41), atDepth(outline(0, 6), F - 38.5), atDepth(outline(0, 6), F - 1.6), atDepth(outline(0.5, 5.5), F - 0.5), atDepth(outline(1.6, 4.5), F)], 45), place(), { weight: 1.8 })];
+  if (!glass) return [solid("shell-silver", skin([atDepth(outline(3, 4), F - thick), atDepth(outline(1, 5), F - thick + 1), atDepth(outline(0, 6), F - thick + 3.5), atDepth(outline(0, 6), F - 1.6), atDepth(outline(0.5, 5.5), F - 0.5), atDepth(outline(1.6, 4.5), F)], 45), place(), { weight: 1.8 })];
   const { field, rim } = dome(W, tall, mid, F);
   const wall = skin([atDepth(rim, F - bulge(0)), atDepth(rim, F - 1.6), atDepth(inset(rim, 0.5), F - 0.5), atDepth(inset(rim, 1.6), F)], 45, [false, true]);
   const drawn = skin([atDepth(outline(0, 14), F - bulge(0)), atDepth(outline(0, 14), F)]);
@@ -116,7 +117,8 @@ function stand(width: readonly [top: number, foot: number], hinge: readonly [z: 
 
 const body = (row: Display) => (): Gadget => {
   const { w: W, d: D, h: H, screen: [sw, sh], glass } = row;
-  const tall = glass ? sh + (W > 600 ? 58 : 49) : sh + 40;
+  const studio = glass === "studio";
+  const tall = studio ? sh + 26 : glass ? sh + (W > 600 ? 58 : 49) : sh + 40;
   const [foot, F] = [H - tall, D * 0.2];
   const mid = foot + tall / 2;
   const at = (v: number, out = 0.05) => facing.front(0, mid + v, F + out);
@@ -136,6 +138,7 @@ const body = (row: Display) => (): Gadget => {
   const back = (x: number) => facing.back(x, foot + 40, F - bulge(48) - 0.4);
   const sockets: Piece[] = !glass
     ? []
+    : studio ? [0, 1, 2, 3].flatMap((i) => port("usb-c", facing.back(W * 0.36 - i * 17, foot + 40, F - 31.1).multiply(place(0, 0, 0, 0, 0, 90))))
     : [
       ...[0, 1, 2].flatMap((i) => usbSocket(back(W * 0.36 - i * 18).multiply(place(0, 0, 0, 0, 0, 90)))),
       ...(glass === "thunderbolt" ? [
@@ -145,17 +148,17 @@ const body = (row: Display) => (): Gadget => {
       ] : []),
     ];
   const hinge = mid - tall * (glass ? 0.03 : 0.12);
-  const behind = F - (glass ? bulge(tall / 2 - tall * 0.03) : 42);
+  const behind = F - (studio ? 31 : glass ? bulge(tall / 2 - tall * 0.03) : 42);
   return {
     pieces: [
-      ...shell(W, tall, mid, F, Boolean(glass)),
+      ...shell(W, tall, mid, F, Boolean(glass) && !studio, studio ? 31 : 42),
       ...face,
       ...sockets,
       ...stand(glass ? [W * 0.17, W * 0.26] : [W * 0.24, W * 0.34], [behind - 3, hinge], F + D * 0.3 - D, F + D * 0.3, Boolean(glass)),
       // the hinge the leg turns on
       bar("alu-dark", W * (glass ? 0.17 : 0.24), 7, 8, 3, place(0, hinge + 2, behind - 2), { weight: 0.8 }),
     ],
-    prints: [{ id: "back", at: [0, foot + tall * 0.75, F - (glass ? 29.4 : 42.4)], turn: [0, 180, 0], w: 140, h: 40 }],
+    prints: [{ id: "back", at: [0, foot + tall * 0.75, F - (studio ? 31.4 : glass ? 29.4 : 42.4)], turn: [0, 180, 0], w: 140, h: 40 }],
   };
 };
 

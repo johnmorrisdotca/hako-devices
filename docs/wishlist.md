@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 424 distinct shapes still to build. 2392 entries are already built: the 1493 devices in this package, plus the real models those meshes cover. 2083 entries have a sourced size; the other 786 are `null` on purpose.**
+**2869 machines. 373 distinct shapes still to build. 2448 entries are already built: the 1523 devices in this package, plus the real models those meshes cover. 2101 entries have a sourced size; the other 768 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,17 +10,17 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **97** | **144** |
+| **1** | **Retro phones and PDAs** | **237** | **90** | **144** |
 |  | Nokia | 59 | 11 | 54 |
 |  | Palm | 48 | 29 | 17 |
-|  | BlackBerry | 32 | 5 | 22 |
+|  | BlackBerry | 32 | 4 | 22 |
 |  | Sony Ericsson | 17 | 4 | 17 |
 |  | Motorola | 16 | 6 | 7 |
 |  | Handspring | 13 | 6 | 5 |
-|  | Siemens | 11 | 7 | 6 |
+|  | Siemens | 11 | 5 | 6 |
 |  | Danger | 9 | 8 | 2 |
 |  | Apple | 8 | 1 | 6 |
-|  | Ericsson | 8 | 8 | 0 |
+|  | Ericsson | 8 | 4 | 0 |
 |  | Psion | 6 | 6 | 2 |
 |  | Samsung | 2 | 0 | 2 |
 |  | Compaq | 1 | 1 | 0 |
@@ -99,7 +99,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 0 | 0 |
-| **4** | **Apple** | **908** | **25** | **831** |
+| **4** | **Apple** | **908** | **24** | **831** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -107,7 +107,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | PowerBook | 61 | 0 | 61 |
 |  | iPhone | 55 | 0 | 55 |
 |  | iPad | 46 | 0 | 46 |
-|  | Display | 38 | 2 | 32 |
+|  | Display | 38 | 1 | 32 |
 |  | iPod | 37 | 0 | 35 |
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
@@ -175,13 +175,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Zero | 4 | 0 | 2 |
 |  | Pico | 4 | 0 | 4 |
 |  | Keyboard computer | 1 | 1 | 0 |
-| **8** | **TV sticks and boxes** | **78** | **58** | **6** |
-|  | Roku players | 54 | 54 | 0 |
+| **8** | **TV sticks and boxes** | **78** | **24** | **17** |
+|  | Roku players | 54 | 21 | 11 |
 |  | Fire TV | 12 | 1 | 0 |
-|  | Chromecast | 7 | 1 | 3 |
+|  | Chromecast | 7 | 0 | 3 |
 |  | Shield TV | 5 | 2 | 3 |
-| **9** | **Android phones and tablets** | **190** | **33** | **170** |
-|  | Pixel | 39 | 10 | 30 |
+| **9** | **Android phones and tablets** | **190** | **24** | **177** |
+|  | Pixel | 39 | 1 | 37 |
 |  | Galaxy Tab S | 33 | 0 | 33 |
 |  | Galaxy S | 25 | 0 | 25 |
 |  | Galaxy Tab A | 21 | 6 | 20 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **424** | **2083** |
+|  | **Total** | **2869** | **373** | **2101** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 97 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 90 shapes to build)
 
 **Apple Newton** (8 machines, 1 shapes)
 
@@ -372,11 +372,11 @@ Atari Portfolio (1989) *built*.
 
 **BlackBerry 5000 series** (2 machines, 0 shapes)
 
-BlackBerry 5810 (2002), BlackBerry 5820 (2002).
+BlackBerry 5810 (2002) *built*, BlackBerry 5820 (2002) *built*.
 
-**BlackBerry 6000 series** (5 machines, 2 shapes)
+**BlackBerry 6000 series** (5 machines, 1 shapes)
 
-BlackBerry 6210 (2003) *built*, BlackBerry 6230 (2003) *built*, BlackBerry 6280 (2003) *built*, BlackBerry 6510 (2003), BlackBerry 6710 (2003).
+BlackBerry 6210 (2003) *built*, BlackBerry 6230 (2003) *built*, BlackBerry 6280 (2003) *built*, BlackBerry 6510 (2003), BlackBerry 6710 (2003) *built*.
 
 **BlackBerry 7000 series** (4 machines, 0 shapes)
 
@@ -434,21 +434,21 @@ Compaq iPAQ H3600 (2000).
 
 Sidekick (Hiptop) (2002), Sidekick Color (2003), Sidekick II (2004), Sidekick 3 (2006), Sidekick LX (2007), Sidekick Slide (2007), Sidekick iD (2007), Sidekick 2008, Sidekick LX 2009.
 
-**Ericsson A** (1 machines, 1 shapes)
+**Ericsson A** (1 machines, 0 shapes)
 
-Ericsson A1018 (1998).
+Ericsson A1018 (1998) *built*.
 
-**Ericsson GA** (1 machines, 1 shapes)
+**Ericsson GA** (1 machines, 0 shapes)
 
-Ericsson GA628 (1997).
+Ericsson GA628 (1997) *built*.
 
-**Ericsson GH** (1 machines, 1 shapes)
+**Ericsson GH** (1 machines, 0 shapes)
 
-Ericsson GH337 (1995).
+Ericsson GH337 (1995) *built*.
 
-**Ericsson R series** (2 machines, 2 shapes)
+**Ericsson R series** (2 machines, 1 shapes)
 
-Ericsson R320 (1999), Ericsson R380 (2000).
+Ericsson R320 (1999) *built*, Ericsson R380 (2000).
 
 **Ericsson T series** (3 machines, 3 shapes)
 
@@ -580,7 +580,7 @@ LifeDrive (2005).
 
 **Palm III** (5 machines, 1 shapes)
 
-Palm III (1998) *built*, Palm IIIe (1999), Palm IIIx (1999), Palm IIIc (2000), Palm IIIxe (2000).
+Palm III (1998) *built*, Palm IIIe (1999) *built*, Palm IIIx (1999) *built*, Palm IIIc (2000), Palm IIIxe (2000) *built*.
 
 **Palm V** (2 machines, 0 shapes)
 
@@ -662,9 +662,9 @@ Siemens C35 (2000) *built*.
 
 Siemens ME45 (2001) *built*.
 
-**Siemens S series** (5 machines, 4 shapes)
+**Siemens S series** (5 machines, 2 shapes)
 
-Siemens S10 (1997), Siemens S25 (1999), Siemens S35 (2000), Siemens S45 (2001), Siemens S55 (2002) *built*.
+Siemens S10 (1997), Siemens S25 (1999) *built*, Siemens S35 (2000), Siemens S45 (2001) *built*, Siemens S55 (2002) *built*.
 
 **Siemens SK** (1 machines, 1 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982) *built*.
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (908 machines, 25 shapes to build)
+### Phase 4: Apple (908 machines, 24 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1320,9 +1320,9 @@ Macintosh Centris 610 (1993) *built*, Macintosh Centris 660AV (1993) *built*, Ce
 
 Apple Lisa (1983) *built*, Apple Lisa 2 (1984) *built*, Macintosh 128K (1984) *built*, Macintosh 128K (revised) (1984) *built*, Macintosh 512K (1984) *built*, Macintosh XL (1985) *built*, Macintosh 512Ke (1986) *built*, Macintosh Plus (1986) *built*, Macintosh Plus (Platinum) (1987) *built*, Macintosh SE (1987) *built*, Macintosh SE FDHD (1989) *built*, Macintosh SE/30 (1989) *built*, Macintosh Classic (1990) *built*, Macintosh Classic II (1991) *built*, Macintosh Color Classic (1993) *built*, Macintosh Color Classic II (1993) *built*.
 
-**Display** (38 machines, 2 shapes)
+**Display** (38 machines, 1 shapes)
 
-AppleColor High-Resolution RGB Monitor (1987) *built*, Apple High-Resolution Monochrome Monitor (1989) *built*, Macintosh Portrait Display (1989) *built*, Two-Page Monochrome Display (1989) *built*, Macintosh 12-inch Monochrome Display (1990) *built*, Macintosh 12-inch RGB Display (1990) *built*, Macintosh 16-inch Color Display (1991) *built*, Macintosh 21-inch Color Display (1991) *built*, Macintosh Color Display (1992) *built*, Performa Display (1992) *built*, Apple AudioVision 14 Display (1993) *built*, Apple Basic Color Monitor (1993) *built*, Apple Color Plus 14" Display (1993) *built*, Apple Multiple Scan 15 Display (1994) *built*, Apple Multiple Scan 17 Display (1994) *built*, Apple Multiple Scan 20 Display (1994) *built*, Apple Multiple Scan 14 Display (1995) *built*, Apple Multiple Scan 1705 Display (1995) *built*, AppleVision 1710 Display (1995) *built*, AppleVision 1710AV Display (1995) *built*, Apple Multiple Scan 15AV Display (1996) *built*, Apple ColorSync AV/AppleVision 750AV Display (1997) *built*, Apple ColorSync/AppleVision 750 Display (1997) *built*, Apple Multiple Scan 720 Display (1997) *built*, Apple Studio Display (15-inch LCD) (1998) *built*, Apple Cinema Display (22-inch, polycarbonate) (1999) *built*, Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000) *built*, Apple Cinema Display (20-inch, polycarbonate) (2002) *built*, Apple Cinema HD Display (23-inch, polycarbonate) (2002) *built*, Apple Cinema Display (20-inch, aluminum) (2004) *built*, Apple Cinema HD Display (23-inch, aluminum) (2004) *built*, Apple Cinema HD Display (30-inch, aluminum) (2004) *built*, LED Cinema Display (24-inch) (2008) *built*, LED Cinema Display (27-inch) (2010) *built*, Apple Thunderbolt Display (2011) *built*, Pro Display XDR (2019) *built*, Studio Display (2022).
+AppleColor High-Resolution RGB Monitor (1987) *built*, Apple High-Resolution Monochrome Monitor (1989) *built*, Macintosh Portrait Display (1989) *built*, Two-Page Monochrome Display (1989) *built*, Macintosh 12-inch Monochrome Display (1990) *built*, Macintosh 12-inch RGB Display (1990) *built*, Macintosh 16-inch Color Display (1991) *built*, Macintosh 21-inch Color Display (1991) *built*, Macintosh Color Display (1992) *built*, Performa Display (1992) *built*, Apple AudioVision 14 Display (1993) *built*, Apple Basic Color Monitor (1993) *built*, Apple Color Plus 14" Display (1993) *built*, Apple Multiple Scan 15 Display (1994) *built*, Apple Multiple Scan 17 Display (1994) *built*, Apple Multiple Scan 20 Display (1994) *built*, Apple Multiple Scan 14 Display (1995) *built*, Apple Multiple Scan 1705 Display (1995) *built*, AppleVision 1710 Display (1995) *built*, AppleVision 1710AV Display (1995) *built*, Apple Multiple Scan 15AV Display (1996) *built*, Apple ColorSync AV/AppleVision 750AV Display (1997) *built*, Apple ColorSync/AppleVision 750 Display (1997) *built*, Apple Multiple Scan 720 Display (1997) *built*, Apple Studio Display (15-inch LCD) (1998) *built*, Apple Cinema Display (22-inch, polycarbonate) (1999) *built*, Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000) *built*, Apple Cinema Display (20-inch, polycarbonate) (2002) *built*, Apple Cinema HD Display (23-inch, polycarbonate) (2002) *built*, Apple Cinema Display (20-inch, aluminum) (2004) *built*, Apple Cinema HD Display (23-inch, aluminum) (2004) *built*, Apple Cinema HD Display (30-inch, aluminum) (2004) *built*, LED Cinema Display (24-inch) (2008) *built*, LED Cinema Display (27-inch) (2010) *built*, Apple Thunderbolt Display (2011) *built*, Pro Display XDR (2019) *built*, Studio Display (2022) *built*.
 
 **HomePod** (3 machines, 0 shapes)
 
@@ -1590,33 +1590,33 @@ Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022) *built*, Raspberry 
 
 Raspberry Pi Zero (2015) *built*, Raspberry Pi Zero v1.3 (2016) *built*, Raspberry Pi Zero WH (2018) *built*, Raspberry Pi Zero 2 WH *built*.
 
-### Phase 8: TV sticks and boxes (78 machines, 58 shapes to build)
+### Phase 8: TV sticks and boxes (78 machines, 24 shapes to build)
 
 **Amazon Fire TV** (12 machines, 1 shapes)
 
 Fire TV (1st generation) (2014) *built*, Fire TV Stick (1st generation) (2014) *built*, Fire TV (2nd generation) (2015) *built*, Fire TV Stick (2nd generation) (2016) *built*, Fire TV (3rd generation) (2017), Fire TV Cube (1st generation) (2018) *built*, Fire TV Stick 4K (2018) *built*, Fire TV Cube (2nd generation) (2019) *built*, Fire TV Stick (3rd generation) (2020) *built*, Fire TV Stick Lite (2020) *built*, Fire TV Stick 4K Max (2021) *built*, Fire TV Cube (3rd generation) (2022) *built*.
 
-**Google Chromecast** (7 machines, 1 shapes)
+**Google Chromecast** (7 machines, 0 shapes)
 
-Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *built*, Chromecast Audio (2015) *built*, Chromecast Ultra (2016) *built*, Chromecast (3rd generation) (2018) *built*, Chromecast with Google TV (4K) (4th generation) (2020) *built*, Chromecast with Google TV (HD) (4th generation) (2022).
+Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *built*, Chromecast Audio (2015) *built*, Chromecast Ultra (2016) *built*, Chromecast (3rd generation) (2018) *built*, Chromecast with Google TV (4K) (4th generation) (2020) *built*, Chromecast with Google TV (HD) (4th generation) (2022) *built*.
 
 **Nvidia Shield TV** (5 machines, 2 shapes)
 
 Shield TV (2015), Shield TV Pro (2015), Shield TV (2017) *built*, Shield TV (2019) *built*, Shield TV Pro (2019) *built*.
 
-**Roku players** (54 machines, 54 shapes)
+**Roku players** (54 machines, 21 shapes)
 
-Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010), Roku XD (2050) (2010), Roku XDS (2100) (2010), Roku 2 HD (3000) (2011), Roku 2 XD (3050) (2011), Roku 2 XS (3100) (2011), Roku LT (2400) (2011), Roku HD (2500) (2012), Roku LT (2450) (2012), Roku Streaming Stick, MHL (3400, 3420) (2012), Roku 1, SE (2710) (2013), Roku 2 (2720) (2013), Roku 3 (4200) (2013), Roku LT (2700) (2013), Roku Streaming Stick, HDMI (3500) (2014), Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016), Roku Express+ (3710) (2016), Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016), Roku Ultra (4640) (2016), Roku Express (3900) (2017), Roku Express+ (3910) (2017), Roku Streaming Stick (3800) (2017), Roku Streaming Stick+ (3810) (2017), Roku Ultra (4660) (2017), Roku Premiere (3920) (2018), Roku Premiere+ (3921) (2018), Roku Ultra (4661) (2018), Roku Express+ (3931) (2019), Roku Express, SE, LE (3930) (2019), Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020), Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021), Roku Express 4K+ (3941) (2021), Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021), Roku Streaming Stick 4K+ (3821) (2021), Roku Ultra LT (4801) (2021), Roku Express (3960) (2022), Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025), Roku Streaming Stick Plus (3830) (2025).
+Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010) *built*, Roku XD (2050) (2010) *built*, Roku XDS (2100) (2010) *built*, Roku 2 HD (3000) (2011) *built*, Roku 2 XD (3050) (2011) *built*, Roku 2 XS (3100) (2011) *built*, Roku LT (2400) (2011) *built*, Roku HD (2500) (2012) *built*, Roku LT (2450) (2012) *built*, Roku Streaming Stick, MHL (3400, 3420) (2012) *built*, Roku 1, SE (2710) (2013) *built*, Roku 2 (2720) (2013) *built*, Roku 3 (4200) (2013), Roku LT (2700) (2013) *built*, Roku Streaming Stick, HDMI (3500) (2014) *built*, Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016) *built*, Roku Express+ (3710) (2016) *built*, Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016) *built*, Roku Ultra (4640) (2016), Roku Express (3900) (2017) *built*, Roku Express+ (3910) (2017) *built*, Roku Streaming Stick (3800) (2017) *built*, Roku Streaming Stick+ (3810) (2017) *built*, Roku Ultra (4660) (2017), Roku Premiere (3920) (2018) *built*, Roku Premiere+ (3921) (2018) *built*, Roku Ultra (4661) (2018), Roku Express+ (3931) (2019) *built*, Roku Express, SE, LE (3930) (2019) *built*, Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020) *built*, Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021) *built*, Roku Express 4K+ (3941) (2021) *built*, Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021) *built*, Roku Streaming Stick 4K+ (3821) (2021) *built*, Roku Ultra LT (4801) (2021), Roku Express (3960) (2022) *built*, Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025) *built*, Roku Streaming Stick Plus (3830) (2025) *built*.
 
-### Phase 9: Android phones and tablets (190 machines, 33 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 24 shapes to build)
 
 **Google Nexus** (12 machines, 0 shapes)
 
 Nexus One (2010) *built*, Nexus S (2010) *built*, Galaxy Nexus (2011) *built*, Nexus 10 (2012) *built*, Nexus 4 (2012) *built*, Nexus 7 (2012) *built*, Nexus 5 (2013) *built*, Nexus 7 (2013) *built*, Nexus 6 (2014) *built*, Nexus 9 (2014) *built*, Nexus 5X (2015) *built*, Nexus 6P (2015) *built*.
 
-**Google Pixel** (39 machines, 10 shapes)
+**Google Pixel** (39 machines, 1 shapes)
 
-Pixel (2016) *built*, Pixel XL (2016) *built*, Pixel 2 (2017) *built*, Pixel 2 XL (2017), Pixel 3 (2018), Pixel 3 XL (2018), Pixel 3a (2019) *built*, Pixel 3a XL (2019) *built*, Pixel 4 (2019), Pixel 4 XL (2019), Pixel 4a (2020) *built*, Pixel 4a (5G) (2020), Pixel 5 (2020) *built*, Pixel 5a (2021), Pixel 6 (2021) *built*, Pixel 6 Pro (2021) *built*, Pixel 6a (2022) *built*, Pixel 7 (2022) *built*, Pixel 7 Pro (2022) *built*, Pixel 7a (2023) *built*, Pixel 8 (2023) *built*, Pixel 8 Pro (2023) *built*, Pixel Fold (2023) *built*, Pixel Tablet (2023) *built*, Pixel 8a (2024) *built*, Pixel 9 (2024) *built*, Pixel 9 Pro (2024) *built*, Pixel 9 Pro Fold (2024), Pixel 9 Pro XL (2024) *built*, Pixel 10 (2025) *built*, Pixel 10 Pro (2025) *built*, Pixel 10 Pro Fold (2025), Pixel 10 Pro XL (2025) *built*, Pixel 9a (2025) *built*, Pixel 10a (2026) *built*, Pixel 11 (2026) *built*, Pixel 11 Pro (2026) *built*, Pixel 11 Pro Fold (2026), Pixel 11 Pro XL (2026) *built*.
+Pixel (2016) *built*, Pixel XL (2016) *built*, Pixel 2 (2017) *built*, Pixel 2 XL (2017) *built*, Pixel 3 (2018) *built*, Pixel 3 XL (2018) *built*, Pixel 3a (2019) *built*, Pixel 3a XL (2019) *built*, Pixel 4 (2019) *built*, Pixel 4 XL (2019) *built*, Pixel 4a (2020) *built*, Pixel 4a (5G) (2020) *built*, Pixel 5 (2020) *built*, Pixel 5a (2021) *built*, Pixel 6 (2021) *built*, Pixel 6 Pro (2021) *built*, Pixel 6a (2022) *built*, Pixel 7 (2022) *built*, Pixel 7 Pro (2022) *built*, Pixel 7a (2023) *built*, Pixel 8 (2023) *built*, Pixel 8 Pro (2023) *built*, Pixel Fold (2023) *built*, Pixel Tablet (2023) *built*, Pixel 8a (2024) *built*, Pixel 9 (2024) *built*, Pixel 9 Pro (2024) *built*, Pixel 9 Pro Fold (2024) *built*, Pixel 9 Pro XL (2024) *built*, Pixel 10 (2025) *built*, Pixel 10 Pro (2025) *built*, Pixel 10 Pro Fold (2025) *built*, Pixel 10 Pro XL (2025) *built*, Pixel 9a (2025) *built*, Pixel 10a (2026) *built*, Pixel 11 (2026) *built*, Pixel 11 Pro (2026) *built*, Pixel 11 Pro Fold (2026), Pixel 11 Pro XL (2026) *built*.
 
 **HTC Dream** (1 machines, 1 shapes)
 

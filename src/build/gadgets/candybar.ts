@@ -400,7 +400,7 @@ export function candybar(row: Candybar): Gadget {
         ? body(mat, points, face - 0.2, face + high, { front: Math.min(0.3, high), steps: 2 }, place(), { weight: 0.5, plain: true, tint: true })
         : plateOn(mat, points, face - 0.2, face + high, Math.min(0.3, high), 0.7)),
       ...screen(),
-      ...(row.word ? printed(row.word[3], row.word[0], 26 * up, place(...one(row.word[1], row.word[2]), stand(...one(row.word[1], row.word[2])) + 0.08), { wide: row.word[4] * across }) : []),
+      ...(row.word ? printed(row.word[3], row.word[0], (row.word[4] * across * 1.2) / row.word[0].length, place(...one(row.word[1], row.word[2]), stand(...one(row.word[1], row.word[2])) + 0.08), { wide: row.word[4] * across }) : []),
       ...(row.holes ?? []).map((box) => sheet("hole", boxed(box, 3), place(0, 0, stand(...middleOf(box)) + 0.06), { weight: 0.35, tint: true, lift: 0.04 })),
       ...(row.marks ?? []).map(([mat, box]) => sheet(mat, boxed(box, 3), place(0, 0, stand(...middleOf(box)) + 0.03), { weight: 0.3, tint: true, lift: 0.04 })),
       ...press(named),

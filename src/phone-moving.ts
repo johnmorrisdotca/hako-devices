@@ -73,6 +73,7 @@ export const SLAB_FOLDS: Readonly<Record<string, SlabFold>> = {
   "surface-duo": { wide: 93.3, d: 9.9, h: 145.2, open: 185.3 },
   "surface-duo-2": { wide: 92.1, d: 11, h: 145.2, open: 184.5 },
   "google-pixel-fold": { wide: 79.5, d: 12.1, h: 139.7, open: 158.7 },
+  "google-pixel-9-pro-fold": { wide: 77.1, d: 10.5, h: 155.2, open: 150.2 },
   "samsung-galaxy-z-fold2": { wide: 68, d: 16.8, h: 159.2, open: 128.2 },
   "samsung-galaxy-z-fold4": { wide: 67.1, d: 15.8, h: 155.1, open: 130.1 },
   "samsung-galaxy-z-fold7": { wide: 72.8, d: 8.9, h: 158.4, open: 143.2 },

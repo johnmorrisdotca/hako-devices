@@ -7,6 +7,7 @@ import { HOME_COMPUTERS } from "./home-computers.ts";
 import { APPLE_DISPLAYS } from "./apple-tube-displays.ts";
 import { APPLE_EASEL_DISPLAYS } from "./apple-easel-displays.ts";
 import { APPLE_TWOS } from "./apple-two.ts";
+import { ROKUS } from "./roku.ts";
 import { SURFACE_STUDIO } from "./surface-studio.ts";
 
 export const HOME_DESK_GADGETS: Readonly<Record<string, Making>> = {
@@ -17,5 +18,6 @@ export const HOME_DESK_GADGETS: Readonly<Record<string, Making>> = {
   ...APPLE_EASEL_DISPLAYS,
   ...APPLE_TWOS,
   ...SURFACE_STUDIO,
+  ...ROKUS,
   ...DISPLAY_GADGETS,
 };
