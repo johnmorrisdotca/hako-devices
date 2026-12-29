@@ -54,6 +54,8 @@ const back = onFace("back", BACK);
 const right = onFace("right", W / 2);
 const left = onFace("left", -W / 2);
 const top = onFace("top", H);
+/** The bottom: a top face turned over, so that across runs the other way. */
+const under = onFace("top", 0, new THREE.Matrix4().makeRotationZ(Math.PI));
 
 /** A round button standing out of the face. */
 const button = (x: number, y: number): Piece => ({
@@ -129,17 +131,19 @@ export const GAME_BOY_DMG_01: DeskSpec = {
     ...pill(-12.7, 25.4),
     ...pill(3, 25.4),
     ...[0, 1, 2, 3, 4, 5].map(speaker),
+    // underneath: the earphones' socket, left of the middle (read from Nintendo_Game_Boy_DMG-01-0242, Wikimedia Commons; how far it lies towards the face is judged)
+    under.jack(2.4, 4, 3.5, "phones"),
     // the top: the power switch in its slot
     top.mark("slot", -28, 10, 13, 3.6, { r: 1 }),
     { is: "block", mat: "grey-shade", x: -30.5, z: 10, w: 5, d: 3, y0: H - 0.5, y1: H + 1.3, fine: true },
     // the right side: the socket for a cable under its frame, the volume wheel, and the ribs of the grip
     right.mark("shell", 0, 114.7, 9, 12.5, { r: 1.2, mat: "grey-shade" }),
-    right.mark("slot", 0, 114.7, 5.5, 9, { r: 0.8, over: 1 }),
+    right.mark("slot", 0, 114.7, 5.5, 9, { r: 0.8, over: 1, open: { tongue: [1.6, 6.4, 0, 0] } }),
     right.mark("slot", 0, 94.4, 4.4, 9.6, { r: 1 }),
     right.mark("dark", 2, 44, 23, 1, { rows: 17, gapY: 2.4, mat: "grey-shade" }),
     // the left side: the power socket, the contrast wheel, and the same ribs
     left.round("shell", 0, 116, 7.6, { mat: "grey-shade" }),
-    left.round("slot", 0, 116, 4.6, { over: 1 }),
+    left.round("slot", 0, 116, 4.6, { over: 1, open: { pins: [1] } }),
     left.mark("slot", 0, 94.4, 4.4, 9.6, { r: 1 }),
     left.mark("dark", -2, 44, 23, 1, { rows: 17, gapY: 2.4, mat: "grey-shade" }),
     // the back, as seen from behind: four screws, the plate the maker's words are moulded in (left blank), the ribs, and the battery door with its catch

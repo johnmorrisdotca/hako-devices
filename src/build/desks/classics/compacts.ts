@@ -1,7 +1,7 @@
 // The compact Macs and the Lisa: the upright box with its picture in a recess.
 import { type DeskSpec, block, onFace, type Piece } from "../../desk.ts";
 import type { Material } from "../../kit.ts";
-import { BEIGE, type Face, plainBack, PLATINUM, ribs } from "./shared.ts";
+import { BEIGE, type Face, PLATINUM, ribs } from "./shared.ts";
 
 interface Compact {
   W: number;
@@ -87,7 +87,19 @@ export const MAC_SE = compact({
     f.round("dark", 98, 128, 3),
     f.round("dark", 98, 72, 3),
   ],
-  back: plainBack,
+  // the power inlet and its switch are read from a photograph of an SE's back (Mac-se-snF850AXNM5010); the row of sockets, left to right, from its board (Apple Macintosh SE Main PCB) and its
+  // chassis (Macintosh SE Inside), all on Wikimedia Commons; how high the row stands is judged
+  back: (b) => [
+    b.socket("adb", -86, 40),
+    b.socket("adb", -69, 40),
+    b.socket("db-19", -33, 40),
+    b.socket("db-25", 25, 40),
+    b.socket("mini-din-8", 64, 40),
+    b.socket("mini-din-8", 84, 40),
+    b.jack(101, 40, 7),
+    b.socket("mains-c14", 61, 127),
+    b.mark("key", 89, 132, 14, 18, { r: 2 }),
+  ],
 });
 
 export const MAC_CLASSIC = compact({

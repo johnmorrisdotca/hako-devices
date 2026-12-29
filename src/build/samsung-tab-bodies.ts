@@ -2,8 +2,8 @@
 import type { SlabBody } from "./slab-body.ts";
 
 export const SAMSUNG_TAB_BODIES: readonly SlabBody[] = [
-  // 2010: the first Galaxy Tab, black in front and at the sides, white behind.
-  { key: "samsung-galaxy-tab-7-0", shell: "plastic-black", r: 12, edge: 3, screen: [89.89, 153.41, 15.5, 1.5], front: { camera: [93, 6, 1.6] }, back: { rise: 0.4, lenses: [[23.37, 22.2, 4.92]], flash: [[33.52, 22.2, 2.56]], panels: [[0.9, 188.29, "plastic-white", 0.9, 11]] }, right: [["button", 31, 15.7, "power"], ["button", 62, 23, "volume"], ["tray", 118, 18.6], ["tray", 144, 23]], top: [], bottom: [["grille", 27, 9], ["dock-30", 60.2], ["grille", 92.5, 9]] },
+  // 2010: the first Galaxy Tab, black in front and at the sides, white behind. Its earphone socket is read from Samsung_Galaxy_Tab_GT-P1000-7431 (Wikimedia Commons).
+  { key: "samsung-galaxy-tab-7-0", shell: "plastic-black", r: 12, edge: 3, screen: [89.89, 153.41, 15.5, 1.5], front: { camera: [93, 6, 1.6] }, back: { rise: 0.4, lenses: [[23.37, 22.2, 4.92]], flash: [[33.52, 22.2, 2.56]], panels: [[0.9, 188.29, "plastic-white", 0.9, 11]] }, right: [["button", 31, 15.7, "power"], ["button", 62, 23, "volume"], ["tray", 118, 18.6], ["tray", 144, 23]], top: [["jack", 42, 3.5]], bottom: [["grille", 27, 9], ["dock-30", 60.2], ["grille", 92.5, 9]] },
   // 2011: the Plus, white with a silver rim.
   { key: "samsung-galaxy-tab-7-0-plus", shell: "shell-silver", r: 11, edge: 3, face: "plastic-white", screen: [89.89, 153.41, 12.8, 1], front: { camera: [94, 6, 1.7], receiver: [15.8, 1.3, 6.3] }, back: { rise: 0.5, lenses: [[23.79, 17.05, 5.4]], flash: [[34.48, 17.28, 2.41]], panels: [[1.4, 190.9, "plastic-white", 1.4, 9.5]] }, right: [["button", 27, 10, "power"], ["button", 51, 20, "volume"]], bottom: [["dock-30", 61.2]] },
   // 2012: the second seven inch Tab, with a grey back.
