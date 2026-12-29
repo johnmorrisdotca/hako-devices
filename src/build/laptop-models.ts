@@ -59,6 +59,12 @@ const SURFACE_6_13: Row = { ...SURFACE_13, size: [308, 223, 16.7], keys: { ...SU
 const SURFACE_6_15: Row = { ...SURFACE_15, size: [340, 244, 16.9], keys: { ...SURFACE_15.keys, layout: "surface-copilot" }, left: [["usba", 34], ["usbc", 52], ["usbc", 66]], right: [["connect", 42], ["jack", 70]] };
 const SURFACE_GO: Row = { size: [278.2, 205.7, 15.7], taper: 2.5, radius: 9, shell: "alu", lid: 4.6, keys: { ...SURFACE_KEYS, u: 17.3, top: 16, cap: "plastic-mid-grey" }, pad: { w: 105, d: 70 }, left: [["usba", 32], ["usbc", 50], ["jack", 64]], right: [["connect", 40]], screen: [262, 175] };
 
+// The Surface Laptop Studio: black keys on a silver deck, a wide trackpad and a long run of vents down each side. The screen's own middle hinge is not drawn.
+const SURFACE_STUDIO_LAPTOP: Row = {
+  size: [323.3, 228.3, 18.9], radius: 9, shell: "alu", lid: 6.4, keys: { ...SURFACE_KEYS, top: 24, cap: "plastic-char" }, pad: { w: 128, d: 84 }, frame: "black-glass",
+  left: [["usbc", 42], ["usbc", 58], ["vent", 140, { long: 120 }]], right: [["connect", 52], ["jack", 74], ["vent", 150, { long: 100 }]], screen: [304.4, 203],
+};
+
 // The Surface Book: a thin magnesium base on a fulcrum hinge of ridged links that curls like a watch strap, and a screen that lifts away. The places of the sockets are estimates.
 const SURFACE_BOOK: Row = {
   size: [312, 232, 23], taper: 7, radius: 6, shell: "alu", lid: 7.7, keys: { ...SURFACE_KEYS, top: 24, cap: "plastic-light-grey" }, pad: { w: 107, d: 72 }, frame: "black-glass",
@@ -123,6 +129,7 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   "surface-laptop-7th-edition-15-inch": SURFACE_715,
   "surface-laptop-go": SURFACE_GO,
   "surface-book": SURFACE_BOOK,
+  "surface-laptop-studio": SURFACE_STUDIO_LAPTOP,
   "surface-book-2-13-5-inch": SURFACE_BOOK_2,
   "surface-book-2-15-inch": SURFACE_BOOK_15,
   // the 13-inch Air of 2020: half-height function keys, a speaker grille each side

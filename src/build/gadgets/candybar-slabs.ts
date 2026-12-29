@@ -1,4 +1,4 @@
-// Sony Ericsson's P900 and Palm's Pixi (candybar.ts says how a row is read), measured in the pixels of the photograph named in data/drawn-from.json.
+// Sony Ericsson's P900, Palm's Pixi and Treo Pro and Motorola's Bravo pager (candybar.ts says how a row is read), measured in the pixels of the photograph named in data/drawn-from.json.
 import type { Candybar } from "./candybar.ts";
 
 export const SLAB_BARS: Readonly<Record<string, Candybar>> = {
@@ -56,5 +56,66 @@ export const SLAB_BARS: Readonly<Record<string, Candybar>> = {
     },
     keys: {},
     sides: [["left", "volume-up", 300, 90], ["left", "volume-down", 400, 90]],
+  },
+  // 2008. 114 x 60 x 13.5 mm. Gloss black with a flush screen, a gold ring round the middle button and a keyboard whose number keys are white.
+  "treo-pro": {
+    coarse: 2.3,
+    size: [60, 13.5, 114],
+    from: [510, 45, 1215, 690],
+    half: [[510, 45], [700, 52], [782, 80], [818, 150], [846, 500], [855, 750], [852, 1000], [805, 1140], [700, 1200], [510, 1215]],
+    shell: "plastic-gloss",
+    cap: "case-black",
+    ink: "calc-print-white",
+    window: ["plastic-gloss", [225, 145, 795, 632, 14]],
+    lcd: [245, 164, 775, 612, 4],
+    screen: "lit",
+    holes: [[480, 90, 545, 106, 6]],
+    word: ["Treo", 510, 660, "case-silver", 90],
+    keys: {
+      send: { at: [204, 764, 84, 84], r: 0.5, sign: "send", ink: "pilot-green" },
+      end: { at: [816, 772, 84, 84], r: 0.5, sign: "end", ink: "button-red" },
+      start: { at: [330, 722, 76, 50], r: 0.4, sign: "menu" },
+      calendar: { at: [322, 796, 76, 50], r: 0.4, sign: "calendar" },
+      ok: { at: [655, 742, 70, 50], r: 0.5, word: "OK" },
+      mail: { at: [648, 813, 76, 50], r: 0.4, sign: "letter" },
+    },
+    nav: { kind: "pad", at: [492, 768, 168, 160], r: 0.5, mat: "case-silver", ink: "case-ink" },
+    board: {
+      w: 52, h: 56, r: 0.25, bow: 10, mat: "case-black", ink: "calc-print-white", print: 2.2,
+      other: ["console-white", "case-ink", "e r t d f g x c v 0"],
+      rows: [
+        [915, 212, 756, "q w e r t y u i o p"],
+        [990, 209, 759, "a s d f g h j k l delete"],
+        [1062, 204, 759, "alt z x c v b n m period enter"],
+        [1122, 286, 286, "sym"],
+        [1125, 357, 357, "0"],
+        [1128, 470, 470, "space*3"],
+        [1125, 594, 594, "alt"],
+        [1122, 677, 677, "shift"],
+      ],
+      signs: { sym: "dot" },
+    },
+    sides: [["left", "volume-up", 320, 100], ["left", "volume-down", 430, 100]],
+  },
+  // 1990s. A black pager on its side: a long grey display over three keys, and the slots it sounds through.
+  "motorola-bravo": {
+    coarse: 2,
+    size: [80, 19, 52.6],
+    from: [458, 148, 505, 543],
+    half: [[458, 148], [660, 147], [707, 156], [727, 185], [731, 470], [715, 497], [662, 505], [458, 505]],
+    shell: "matte-black",
+    cap: "case-black",
+    ink: "case-silver",
+    plates: [["case-black", [[458, 194], [612, 194], [626, 214], [626, 346], [612, 356], [458, 356]], 0.2]],
+    window: ["plastic-gloss", [252, 229, 594, 318, 14]],
+    lcd: [258, 235, 588, 312, 10],
+    screen: "palm-lcd",
+    holes: [[648, 398, 655, 438, 3], [662, 398, 669, 438, 3], [676, 398, 683, 438, 3], [690, 398, 697, 438, 3]],
+    word: ["BRAVO EXPRESS", 372, 440, "case-silver", 190],
+    keys: {
+      power: { at: [284, 370, 112, 34], r: 0.3, sign: "dash", ink: "pilot-green" },
+      up: { at: [423, 370, 118, 34], r: 0.3, sign: "up" },
+      next: { at: [561, 370, 112, 34], r: 0.3, sign: "right" },
+    },
   },
 };

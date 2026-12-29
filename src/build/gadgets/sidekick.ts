@@ -1,4 +1,4 @@
-// Danger's Sidekicks (2002 to 2007): a wide handheld whose screen turns half a turn to uncover a keyboard. The lower body is read like a one-piece phone
+// Danger's Sidekicks (2002 to 2007): a wide handheld whose screen turns half a turn to uncover a keyboard, and the Slide's slides up. The lower body is read like a one-piece phone
 // (candybar.ts), in the pixels of the photograph of the open phone named in data/drawn-from.json; the screen's half is measured on the same photograph.
 // The depths, the backs and the travel of the keys are estimates. No marks are drawn.
 import type { DeviceState } from "../../moving.ts";
@@ -27,6 +27,8 @@ interface Model {
   pad?: readonly [number, number, number, number];
   // the screen's half and its glass, open, in the photograph's pixels: the width, then the upper and lower edges
   lid: readonly [mat: Material, w: number, top: number, foot: number];
+  // a screen that slides up instead of turning, and how far in mm
+  slide?: number;
   glass: readonly [bezel: number, w: number, top: number, foot: number];
 }
 
@@ -114,7 +116,49 @@ const lx: Model = {
   lid: ["satin-navy", 316, 14, 208], glass: [12, 240, 38, 176],
 };
 
-function sidekick(key: keyof typeof SIDEKICK_PIVOTS, m: Model): (lay?: unknown, state?: DeviceState) => Doored {
+// 2009. The last one: plum metal, a wide black screen and grey round keys, the middle ones pink for the digits.
+const lx2009: Model = {
+  size: [130, 60], from: [512, 405, 842, 946],
+  half: [[512, 405], [900, 408], [970, 430], [990, 620], [975, 800], [935, 838], [512, 845]],
+  shell: "satin-plum", cap: "plastic-mid-grey", ink: "calc-print-white",
+  panel: ["plastic-dove-grey", [[512, 533], [818, 536], [822, 745], [772, 815], [512, 818]]],
+  other: ["jack-pink", "calc-print-white", "y u i h j k n m comma"],
+  rows: rows([[264, 779], [244, 762], [261, 778], [244, 772]], [572, 625, 678, 732, 786], [294, 352, 411, 517, 679]),
+  key: [42, 40],
+  sides: {
+    menu: { at: [104, 478, 58, 100], r: 0.2, sign: "menu" },
+    jump: { at: [104, 770, 55, 78], r: 0.2, sign: "dot" },
+    cancel: { at: [925, 478, 55, 76], r: 0.2, sign: "c" },
+    send: { at: [930, 548, 54, 52], r: 0.2, sign: "send" },
+    ball: { at: [933, 625, 62, 62], r: 0.5, sign: "dot", mat: "console-white" },
+    end: { at: [930, 700, 54, 52], r: 0.2, sign: "end" },
+    done: { at: [922, 772, 55, 78], r: 0.2, sign: "enter" },
+  },
+  pad: [90, 615, 86, 100],
+  lid: ["satin-plum", 725, 80, 522], glass: [10, 660, 108, 496],
+};
+
+// 2007. The screen's half slides straight up over a blue keyboard.
+const slider: Model = {
+  size: [117, 61], deep: 17, from: [265, 159, 362, 390], slide: 40,
+  half: [[265, 159], [430, 162], [455, 185], [461, 270], [452, 345], [425, 361], [265, 359]],
+  shell: "plastic-gloss", cap: "case-black", ink: "calc-print-white",
+  panel: ["satin-royal", [[265, 222], [396, 220], [399, 340], [380, 353], [265, 353]]],
+  rows: rows([[174, 361], [168, 357], [180, 370], [168, 365]], [247, 268, 291, 312, 335], [183, 207, 226, 265, 312]),
+  key: [17, 17],
+  sides: {
+    menu: { at: [104, 188, 28, 20], r: 0.3, sign: "menu" },
+    jump: { at: [101, 321, 30, 30], r: 0.3, sign: "dot" },
+    cancel: { at: [432, 186, 28, 26], r: 0.3, sign: "c" },
+    send: { at: [433, 219, 26, 19], r: 0.3, sign: "send" },
+    ball: { at: [434, 253, 30, 30], r: 0.5, sign: "dot", mat: "console-white" },
+    end: { at: [435, 290, 26, 19], r: 0.3, sign: "end" },
+    done: { at: [437, 323, 28, 26], r: 0.3, sign: "enter" },
+  },
+  lid: ["plastic-gloss", 270, 37, 215], glass: [8, 200, 58, 196],
+};
+
+function sidekick(key: keyof typeof SIDEKICK_PIVOTS | "sidekick-slide", m: Model): (lay?: unknown, state?: DeviceState) => Doored {
   return (_lay, state) => {
     const [w, h] = m.size;
     const [, top, foot, wide] = m.from;
@@ -141,9 +185,11 @@ function sidekick(key: keyof typeof SIDEKICK_PIVOTS, m: Model): (lay?: unknown, 
       sheet("black-glass", plate(-g, y(glassFoot), g, y(glassTop), 0.6, 2), place(0, 0, face + 8.08), { tint: true, weight: 0.6 }),
     ];
     // measured open, built shut: half a turn about the pivot
-    const shut = moveAll(place(0, 2 * SIDEKICK_PIVOTS[key], 0, 0, 0, 180), lid);
-    if (!opens(state, "lid")) return { pieces: [...base.pieces, ...shut] };
-    return { pieces: base.pieces, doors: [{ ...doorOf(key, "lid", state, { pieces: shut }), pressed: state?.pressed }] };
+    // a sliding screen is measured up and built down instead
+    const shut = moveAll(key === "sidekick-slide" ? place(0, -(m.slide ?? 0), 0) : place(0, 2 * SIDEKICK_PIVOTS[key], 0, 0, 0, 180), lid);
+    const part = key === "sidekick-slide" ? "slider" : "lid";
+    if (!opens(state, part)) return { pieces: [...base.pieces, ...shut] };
+    return { pieces: base.pieces, doors: [{ ...doorOf(key, part, state, { pieces: shut }), pressed: state?.pressed }] };
   };
 }
 
@@ -153,4 +199,6 @@ export const SIDEKICK_GADGETS = {
   "sidekick-ii": sidekick("sidekick-ii", second),
   "sidekick-3": sidekick("sidekick-3", third),
   "sidekick-lx": sidekick("sidekick-lx", lx),
+  "sidekick-lx-2009": sidekick("sidekick-lx-2009", lx2009),
+  "sidekick-slide": sidekick("sidekick-slide", slider),
 };

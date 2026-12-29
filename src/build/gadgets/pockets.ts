@@ -16,6 +16,7 @@ import { visorCover, visorDeluxe, visorDoor, visorProtector, visorStylus } from 
 import { tpsL2, wm2 } from "./cassette-players.ts";
 import { nano2005 } from "./players-pocket.ts";
 import { shuffleFour, shuffleOne, shuffleThree, shuffleTwo } from "./players-shuffle.ts";
+import { COLOUR_PRINTERS } from "./printers-colour.ts";
 import { nokia3210 } from "./nokia-3210.ts";
 import { nokia5110, nokia5110Battery } from "./nokia-5110.ts";
 import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
@@ -56,6 +57,7 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   "visor-pro": visorPro,
   "visor-edge": visorEdge,
   ...SIDEKICK_GADGETS,
+  ...COLOUR_PRINTERS,
   ...LID_BAR_GADGETS,
   ...TUNGSTEN_T_GADGETS,
   ...PALM_KEYS_GADGETS,

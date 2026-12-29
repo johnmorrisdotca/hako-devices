@@ -3,7 +3,7 @@
 // slides up (build/gadgets/lid-bars.ts).
 import type { Opening } from "./moving.ts";
 
-export const SIDEKICK_PIVOTS = { "sidekick-hiptop": 56, "sidekick-color": 56, "sidekick-ii": 56, "sidekick-3": 51, "sidekick-lx": 53.5 } as const;
+export const SIDEKICK_PIVOTS = { "sidekick-hiptop": 56, "sidekick-color": 56, "sidekick-ii": 56, "sidekick-3": 51, "sidekick-lx": 53.5, "sidekick-lx-2009": 52.2 } as const;
 
 /** Where each flip is hinged, up the body and out from its middle, and how far it swings: a head hinge lifts it over the top, a foot hinge lets it fall. */
 const FLIPS = {
@@ -14,5 +14,6 @@ const FLIPS = {
 export const OPENINGS: Record<string, Record<string, Opening>> = {
   ...Object.fromEntries(Object.entries(SIDEKICK_PIVOTS).map(([key, y]) => [key, { lid: { hinge: { at: [0, y, 6.4], axis: [0, 0, 1] }, angle: 180, angleFrom: null, sound: "lid" } }])),
   ...Object.fromEntries(Object.entries(FLIPS).map(([key, [y, z, angle]]) => [key, { lid: { hinge: { at: [0, y, z], axis: [1, 0, 0] }, angle, angleFrom: null, sound: "lid" } }])),
+  "sidekick-slide": { slider: { hinge: { at: [0, 0, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 40, 0], sound: "slide-switch" } },
   "palm-pre": { slider: { hinge: { at: [0, 0, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 32, 0], sound: "slide-switch" } },
 };

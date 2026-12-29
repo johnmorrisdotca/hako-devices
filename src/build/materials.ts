@@ -132,6 +132,8 @@ export const MATERIALS = {
   "satin-grey": { color: "#84878b", metal: 0.78, rough: 0.36 },
   "satin-gunmetal": { color: "#55585f", metal: 0.75, rough: 0.36 },
   "satin-navy": { color: "#22314f", metal: 0.55, rough: 0.3 },
+  "satin-royal": { color: "#232f7e", metal: 0.5, rough: 0.32 },
+  "satin-plum": { color: "#5b2842", metal: 0.55, rough: 0.32 },
   "shell-deep-teal": { color: "#16484f", metal: 0, rough: 0.5 },
   "shell-navy": { color: "#18294a", metal: 0, rough: 0.5 },
   "shell-nokia-teal": { color: "#30617f", metal: 0, rough: 0.42 },

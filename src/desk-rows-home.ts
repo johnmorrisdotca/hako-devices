@@ -93,4 +93,6 @@ export const HOME_DESK_ROWS: typeof GADGET_ROWS = [
   ["roku-ultra-lt-4801", "Roku Ultra LT (4801)", "classics", [127, 125, 25], { hdmi: 1, ethernet: 1, power: 1 }],
   ["roku-streambar-se-9104", "Roku Streambar SE (9104)", "classics", [248, 85, 61], { hdmi: 1, "usb-a": 1, power: 1 }],
   ["roku-streambar-pro-9101", "Roku Streambar Pro (9101)", "classics", [818, 99, 71], { hdmi: 1, "usb-a": 1, power: 1 }],
+  ["color-stylewriter-2500", "Color StyleWriter 2500", "classics", [365.8, 233.7, 210.8], {}],
+  ["color-stylewriter-4500", "Color StyleWriter 4500", "classics", [436.9, 403.9, 198.1], {}],
 ];

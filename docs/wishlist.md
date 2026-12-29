@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 310 distinct shapes still to build. 2534 entries are already built: the 1599 devices in this package, plus the real models those meshes cover. 2107 entries have a sourced size; the other 762 are `null` on purpose.**
+**2869 machines. 304 distinct shapes still to build. 2542 entries are already built: the 1606 devices in this package, plus the real models those meshes cover. 2108 entries have a sourced size; the other 761 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,15 +10,15 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **50** | **145** |
+| **1** | **Retro phones and PDAs** | **237** | **46** | **146** |
 |  | Nokia | 59 | 11 | 54 |
-|  | Palm | 48 | 6 | 18 |
+|  | Palm | 48 | 5 | 19 |
 |  | BlackBerry | 32 | 4 | 22 |
 |  | Sony Ericsson | 17 | 3 | 17 |
-|  | Motorola | 16 | 5 | 7 |
+|  | Motorola | 16 | 4 | 7 |
 |  | Handspring | 13 | 1 | 5 |
 |  | Siemens | 11 | 5 | 6 |
-|  | Danger | 9 | 4 | 2 |
+|  | Danger | 9 | 2 | 2 |
 |  | Apple | 8 | 0 | 6 |
 |  | Ericsson | 8 | 1 | 0 |
 |  | Psion | 6 | 6 | 2 |
@@ -99,7 +99,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 0 | 0 |
-| **4** | **Apple** | **908** | **24** | **831** |
+| **4** | **Apple** | **908** | **23** | **831** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -112,7 +112,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
 |  | iBook | 26 | 5 | 20 |
-|  | Printer | 26 | 7 | 25 |
+|  | Printer | 26 | 6 | 25 |
 |  | Keyboard | 25 | 4 | 20 |
 |  | Mac mini | 21 | 0 | 20 |
 |  | Workgroup Server | 21 | 0 | 16 |
@@ -142,7 +142,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Remote | 2 | 0 | 1 |
 |  | Earbuds | 1 | 0 | 0 |
 |  | Scanner | 1 | 1 | 0 |
-| **5** | **Microsoft** | **78** | **16** | **56** |
+| **5** | **Microsoft** | **78** | **15** | **56** |
 |  | Surface Laptop | 17 | 5 | 7 |
 |  | Surface Pro | 16 | 2 | 14 |
 |  | Zune | 9 | 0 | 9 |
@@ -154,7 +154,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Surface Laptop Go | 3 | 0 | 1 |
 |  | Surface Studio | 3 | 0 | 3 |
 |  | Surface Duo | 2 | 0 | 2 |
-|  | Surface Laptop Studio | 2 | 1 | 1 |
+|  | Surface Laptop Studio | 2 | 0 | 1 |
 |  | Surface table | 2 | 2 | 0 |
 |  | Surface Laptop SE | 1 | 1 | 0 |
 |  | Surface Neo | 1 | 1 | 0 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **310** | **2107** |
+|  | **Total** | **2869** | **304** | **2108** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 50 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 46 shapes to build)
 
 **Apple Newton** (8 machines, 0 shapes)
 
@@ -430,9 +430,9 @@ Casio SF-4000 (1988).
 
 Compaq iPAQ H3600 (2000).
 
-**Danger Sidekick** (9 machines, 4 shapes)
+**Danger Sidekick** (9 machines, 2 shapes)
 
-Sidekick (Hiptop) (2002) *built*, Sidekick Color (2003) *built*, Sidekick II (2004) *built*, Sidekick 3 (2006) *built*, Sidekick LX (2007) *built*, Sidekick Slide (2007), Sidekick iD (2007), Sidekick 2008, Sidekick LX 2009.
+Sidekick (Hiptop) (2002) *built*, Sidekick Color (2003) *built*, Sidekick II (2004) *built*, Sidekick 3 (2006) *built*, Sidekick LX (2007) *built*, Sidekick Slide (2007) *built*, Sidekick iD (2007), Sidekick 2008, Sidekick LX 2009 *built*.
 
 **Ericsson A** (1 machines, 0 shapes)
 
@@ -494,9 +494,9 @@ MicroTAC (1989).
 
 PEBL U6 (2005) *built*.
 
-**Motorola Pagers** (2 machines, 2 shapes)
+**Motorola Pagers** (2 machines, 1 shapes)
 
-Motorola Pageboy (1974), Motorola Bravo (1986).
+Motorola Pageboy (1974), Motorola Bravo (1986) *built*.
 
 **Motorola Q** (1 machines, 0 shapes)
 
@@ -602,9 +602,9 @@ Palm Pixi (2009) *built*.
 
 Palm Pre (2009) *built*.
 
-**Palm Treo** (8 machines, 2 shapes)
+**Palm Treo** (8 machines, 1 shapes)
 
-Treo 600 (2003) *built*, Treo 650 (2004) *built*, Treo 680 (2006) *built*, Treo 700p (2006) *built*, Treo 700w (2006), Treo 750 (2007) *built*, Treo 755p (2007), Treo Pro (2008).
+Treo 600 (2003) *built*, Treo 650 (2004) *built*, Treo 680 (2006) *built*, Treo 700p (2006) *built*, Treo 700w (2006), Treo 750 (2007) *built*, Treo 755p (2007), Treo Pro (2008) *built*.
 
 **Palm Tungsten** (9 machines, 1 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982) *built*.
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (908 machines, 24 shapes to build)
+### Phase 4: Apple (908 machines, 23 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1392,9 +1392,9 @@ Power Macintosh 6100/60 (1994) *built*, Power Macintosh 6100/60AV (1994) *built*
 
 Macintosh PowerBook 100 (1991) *built*, Macintosh PowerBook 140 (1991) *built*, Macintosh PowerBook 170 (1991) *built*, Macintosh PowerBook 145 (1992) *built*, Macintosh PowerBook 160 (1992) *built*, Macintosh PowerBook 180 (1992) *built*, Macintosh PowerBook Duo 210 (1992) *built*, Macintosh PowerBook Duo 230 (1992) *built*, Macintosh PowerBook 145B (1993) *built*, Macintosh PowerBook 165 (1993) *built*, Macintosh PowerBook 165c (1993) *built*, Macintosh PowerBook 180c (1993) *built*, Macintosh PowerBook Duo 250 (1993) *built*, Macintosh PowerBook Duo 270c (1993) *built*, Macintosh PowerBook 150 (1994) *built*, Macintosh PowerBook 520 (1994) *built*, Macintosh PowerBook 520c (1994) *built*, Macintosh PowerBook 540 (1994) *built*, Macintosh PowerBook 540c (1994) *built*, Macintosh PowerBook Duo 280 (1994) *built*, Macintosh PowerBook Duo 280c (1994) *built*, Macintosh PowerBook 190 (1995) *built*, Macintosh PowerBook 190cs (1995) *built*, Macintosh PowerBook 500 with PowerPC (1995) *built*, Macintosh PowerBook 5300/100 (1995) *built*, Macintosh PowerBook 5300c/100 (1995) *built*, Macintosh PowerBook 5300ce/117 (1995) *built*, Macintosh PowerBook 5300cs/100 (1995) *built*, Macintosh PowerBook 550c (1995) *built*, Macintosh PowerBook Duo 2300c/100 (1995) *built*, Macintosh PowerBook 1400c/117 (1996) *built*, Macintosh PowerBook 1400c/133 (1996) *built*, Macintosh PowerBook 1400cs/117 (1996) *built*, Macintosh PowerBook 1400c/166 (1997) *built*, Macintosh PowerBook 1400cs/133 (1997) *built*, Macintosh PowerBook 1400cs/166 (1997) *built*, Macintosh PowerBook 2400c/180 (1997) *built*, Macintosh PowerBook 3400c/180 (1997) *built*, Macintosh PowerBook 3400c/200 (1997) *built*, Macintosh PowerBook 3400c/240 (1997) *built*, PowerBook G3 (1997) *built*, PowerBook G3 Series (1998) *built*, PowerBook (FireWire) (2000) *built*, PowerBook G4 (2001) *built*, PowerBook G4 (Gigabit Ethernet) (2001) *built*, PowerBook G4 (1GHz/867MHz) (2002) *built*, PowerBook G4 (DVI) (2002) *built*, PowerBook G4 (12-inch DVI) (2003) *built*, PowerBook G4 (12-inch) (2003) *built*, PowerBook G4 (15-inch FW800) (2003) *built*, PowerBook G4 (17-inch 1.33GHz) (2003) *built*, PowerBook G4 (17-inch) (2003) *built*, PowerBook G4 (12-inch 1.33GHz) (2004) *built*, PowerBook G4 (15-inch 1.5/1.33GHz) (2004) *built*, PowerBook G4 (17-inch 1.5GHz) (2004) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (12-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (15-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (17-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (12-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (15-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (17-inch) (2005) *built*.
 
-**Printer** (26 machines, 7 shapes)
+**Printer** (26 machines, 6 shapes)
 
-Silentype (1979), Apple Dot Matrix Printer (1982), ImageWriter (1983) *built*, ImageWriter II (1985) *built*, LaserWriter (1985) *built*, LaserWriter Plus (1986) *built*, ImageWriter LQ (1987) *built*, LaserWriter IINT (1988) *built*, LaserWriter IINTX (1988) *built*, LaserWriter IISC (1988) *built*, LaserWriter IIf (1991) *built*, LaserWriter IIg (1991) *built*, StyleWriter (1991) *built*, Personal LaserWriter NTR (1992), Portable StyleWriter (1993) *built*, StyleWriter II (1993) *built*, Color StyleWriter 2400 (1994), Color StyleWriter Pro (1994), Color StyleWriter 2200 (1995), StyleWriter 1200 (1995) *built*, Color StyleWriter 1500 (1996) *built*, Color StyleWriter 2500 (1996), Color StyleWriter 4100 (1997), Color StyleWriter 4500 (1997), Color StyleWriter 6500 (1997), LaserWriter 8500 (1997).
+Silentype (1979), Apple Dot Matrix Printer (1982), ImageWriter (1983) *built*, ImageWriter II (1985) *built*, LaserWriter (1985) *built*, LaserWriter Plus (1986) *built*, ImageWriter LQ (1987) *built*, LaserWriter IINT (1988) *built*, LaserWriter IINTX (1988) *built*, LaserWriter IISC (1988) *built*, LaserWriter IIf (1991) *built*, LaserWriter IIg (1991) *built*, StyleWriter (1991) *built*, Personal LaserWriter NTR (1992), Portable StyleWriter (1993) *built*, StyleWriter II (1993) *built*, Color StyleWriter 2400 (1994), Color StyleWriter Pro (1994), Color StyleWriter 2200 (1995), StyleWriter 1200 (1995) *built*, Color StyleWriter 1500 (1996) *built*, Color StyleWriter 2500 (1996) *built*, Color StyleWriter 4100 (1997) *built*, Color StyleWriter 4500 (1997) *built*, Color StyleWriter 6500 (1997), LaserWriter 8500 (1997).
 
 **Quadra** (11 machines, 0 shapes)
 
@@ -1456,7 +1456,7 @@ iPod (Scroll Wheel) (2001) *built*, iPod (Touch Wheel) (2002) *built*, iPod (Doc
 
 Wired earphones / 有線イヤホン *built*.
 
-### Phase 5: Microsoft (78 machines, 16 shapes to build)
+### Phase 5: Microsoft (78 machines, 15 shapes to build)
 
 **ThinkPad** (5 machines, 0 shapes)
 
@@ -1494,9 +1494,9 @@ Surface Laptop Go (2020) *built*, Surface Laptop Go 2 (2022) *built*, Surface La
 
 Surface Laptop SE (2022).
 
-**Surface Laptop Studio** (2 machines, 1 shapes)
+**Surface Laptop Studio** (2 machines, 0 shapes)
 
-Surface Laptop Studio (2021), Surface Laptop Studio 2 (2023).
+Surface Laptop Studio (2021) *built*, Surface Laptop Studio 2 (2023).
 
 **Surface Neo** (1 machines, 1 shapes)
 

@@ -47,4 +47,8 @@ export const PALM_ROWS: typeof GADGET_ROWS = [
   ["sony-ericsson-p900", "Sony Ericsson P900", "classics", [57, 23.9, 115], {}],
   ["palm-pre", "Palm Pre", "classics", [59.5, 17, 101], {}],
   ["palm-pixi", "Palm Pixi", "classics", [55, 10.8, 111], {}],
+  ["sidekick-slide", "Sidekick Slide", "classics", [117, 24, 61], {}],
+  ["sidekick-lx-2009", "Sidekick LX 2009", "classics", [130, 23, 60], {}],
+  ["treo-pro", "Treo Pro", "classics", [60, 13.5, 114], {}],
+  ["motorola-bravo", "Motorola Bravo", "classics", [80, 19, 53], {}],
 ];
