@@ -9,6 +9,7 @@ import { flats, spot, words } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { seam, slats } from "./parts.ts";
 import { body, crossScrew, onLeft, onRight, upright } from "./pocket-parts.ts";
+import { earphones } from "../bore.ts";
 
 type Frame = ReturnType<typeof place>;
 const mesh = { weight: 0, only: "mesh" } as const;
@@ -142,7 +143,7 @@ export function tpsL2(_lay?: Lay, state?: DeviceState): Doored {
     pushed("player-orange", roundRect(11, 7.2, 0.8, 3), 2.5, 0.6, top(-17.2, -8), { weight: 0.7, press: orange }),
     ...[5.6, 17.6].flatMap((x): Piece[] => {
       const at = top(x, -7.6);
-      return [stud("player-green", 4.6, 0.25, 0.1, at, { weight: 0.5 }, 28), turned("player-key", [[3.4, 0.2], [3.4, 0.6], [2.9, 0.8], [2, 0.8]], at.clone().multiply(place(0, 0, 0, 90, 0, 0)), { weight: 0.4, crease: 180 }, 24, 16), stud("hole", 2, 0.85, 0, at, { weight: 0 }, 16)];
+      return [stud("player-green", 4.6, 0.25, 0.1, at, { weight: 0.5 }, 28), turned("player-key", [[3.4, 0.2], [3.4, 0.6], [2.9, 0.8], [2, 0.8]], at.clone().multiply(place(0, 0, 0, 90, 0, 0)), { weight: 0.4, crease: 180 }, 24, 16), earphones(sheet("hole", circle(1.85, 16), at, { weight: 0, lift: 0.86 }))];
     }),
     stud("led-ruby", 1.1, 0.4, 0.2, top(20, -22.2), { weight: 0.3 }, 14),
     sheet("plastic-white", spot(-7.4, 18, 11, 3.2, 0.6), top(0, 0), { only: "mesh", weight: 0, lift: 0.03 }),
@@ -300,7 +301,7 @@ export function wm2(_lay?: Lay, state?: DeviceState): Doored {
     // the two sockets
     ...([[-9.8, "A"], [3, "B"]] as const).flatMap(([x, letter]): Piece[] => {
       const at = facing.top(x, H, -11.3);
-      return [stud("player-green", 3.7, 0.12, 0, at, { weight: 0.5 }, 24), turned("player-key", [[3, 0.1], [3, 0.4], [2.6, 0.6], [1.9, 0.6]], at.clone().multiply(place(0, 0, 0, 90, 0, 0)), { weight: 0, crease: 180 }, 20, 12), stud("hole", 1.9, 0.65, 0, at, { weight: 0.3 }, 14), ...words([say(letter, 0, 0, 1.5, white)], facing.top(x - 5, H + 0.03, -12))];
+      return [stud("player-green", 3.7, 0.12, 0, at, { weight: 0.5 }, 24), turned("player-key", [[3, 0.1], [3, 0.4], [2.6, 0.6], [1.9, 0.6]], at.clone().multiply(place(0, 0, 0, 90, 0, 0)), { weight: 0, crease: 180 }, 20, 12), earphones(sheet("hole", circle(1.85, 14), at, { weight: 0.3, lift: 0.66 })), ...words([say(letter, 0, 0, 1.5, white)], facing.top(x - 5, H + 0.03, -12))];
     }),
     // on the left the ribbed strip, the slide that opens the door, and the socket for the power
     slats("player-gunmetal-shade", 8, 1.1, 0.3, 47, 0, onLeft(-R, H - 33.5, -19), { ...mesh, lift: 0.02 }),

@@ -5,6 +5,7 @@ import type { DeviceState } from "../moving.ts";
 import { type Box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
 import type { SlabAdd, SlabOptions } from "./tablets.ts";
 import { drawFootKey, drawPad, drawRoundKey, drawWheel, type FootKey, type Moving, type Pad, type RoundKey, type Wheel } from "./wheel.ts";
+import { inside, mouth, phones } from "./bore.ts";
 
 /** A round thing: across, down and its radius. On the back, across runs from the left as seen from behind, with the slab upright. */
 export type Spot = readonly [x: number, y: number, r: number];
@@ -93,8 +94,18 @@ export interface SlabBody {
   bottomHoles?: EdgeHoles;
 }
 
-/** The opening of each kind of socket, from the standard it follows: its length along the edge and its width. */
-const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8], "usb-a": [12.5, 5], "mini-dp": [7.5, 4.6], "micro-hdmi": [6.4, 2.8], "surface-connect": [20, 2.4], firewire: [11, 5.4] };
+/** The opening of each kind of socket, from the standard it follows: its length along the edge, its width, how round its corners are, how deep it goes and, where there is one, its tongue (length, thickness, how far off the middle). */
+const SOCKETS: Readonly<Record<string, readonly [w: number, d: number, r: number, deep: number, tongue?: readonly [w: number, d: number, off: number]]>> = {
+  lightning: [7.7, 1.6, 0.8, 6.7],
+  "usb-c": [8.4, 2.6, 1.3, 6.5, [6.6, 0.7, 0]],
+  "dock-30": [21.3, 2.4, 0.5, 5],
+  "micro-usb": [7.4, 1.8, 0.45, 5, [5.4, 0.6, 0.2]],
+  "usb-a": [12.5, 5, 0.4, 10, [11, 1.8, 1]],
+  "mini-dp": [7.5, 4.6, 0.7, 6],
+  "micro-hdmi": [6.4, 2.8, 0.5, 6],
+  "surface-connect": [20, 2.4, 1.2, 3],
+  firewire: [11, 5.4, 1, 8],
+};
 
 const upright: Vec3 = [90, 0, 0];
 
@@ -273,11 +284,11 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
     const [ox, oy] = outward(side);
     // the length runs along the edge, and the edge runs up the slab or across it as the slab stands
     const alongY = ox !== 0;
-    const socket = SOCKET_SIZE[kind];
+    const socket = SOCKETS[kind];
     // a round face looking out of the edge
     const facing: Vec3 = alongY ? [0, ox * 90, 0] : [-oy * 90, 0, 0];
     if (kind === "jack") {
-      add("hole", disc((length ?? 3.5) / 2, 14), [x + ox * 0.03, y + oy * 0.03, -t / 2], facing);
+      add("hole", phones(disc((length ?? 3.5) / 2, 14)), [x + ox * 0.03, y + oy * 0.03, -t / 2], facing);
       return;
     }
     if (kind === "round") {
@@ -293,9 +304,23 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
       add(body.face ?? body.shell, rbox(alongY ? 0.16 : size - 0.6, alongY ? size - 0.6 : 0.16, 6.4, 0.06, 1), [x, y, -t / 2]);
       return;
     }
-    if (socket || kind === "grille") {
-      const [w, d] = socket ?? [length ?? 8, 1.1];
-      add("hole", rbox(alongY ? 0.1 : w, alongY ? w : 0.1, d, 0.04, 1), [x, y, -t / 2]);
+    // the mouth of a socket of another shape than round, looking out of the edge: `run` along the edge and `wide` across it
+    const opening = (run: number, wide: number, r: number, deep: number) => add("hole", mouth(roundedFace(alongY ? wide : run, alongY ? run : wide, r), deep), [x + ox * 0.03, y + oy * 0.03, -t / 2], facing);
+    if (socket) {
+      const [w, d, r, deep, tongue] = socket;
+      const wide = Math.min(d, t - 0.8);
+      opening(w, wide, r, deep);
+      if (tongue) {
+        const [run, thick, off] = tongue;
+        // from well inside the mouth to the floor
+        const long = Math.min(deep, (alongY ? W : H) / 2) - 1;
+        const back = 1 + long / 2;
+        add("plastic-black", inside(rbox(alongY ? long : run, alongY ? run : long, Math.min(thick, wide - 0.5), 0.15, 1)), [x - ox * back, y - oy * back, -t / 2 - off * (wide / d)]);
+      }
+      return;
+    }
+    if (kind === "grille") {
+      add("hole", rbox(alongY ? 0.1 : length ?? 8, alongY ? length ?? 8 : 0.1, 1.1, 0.04, 1), [x, y, -t / 2]);
       return;
     }
     const size = length ?? 8;
@@ -310,19 +335,23 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
       const travel = size - knob - 0.2;
       const across = Math.min(t - 1.4, 2.4);
       const box = (run: number, thick: number, wide: number) => rbox(alongY ? thick : run, alongY ? run : thick, wide, Math.min(0.2, thick / 2.2), 1);
-      const place = (shift: number): Vec3 => [x + ux * shift, y + uy * shift, -t / 2];
-      add("alu-dark", box(size, 0.08, across), place(0));
-      add("shell-orange", box(travel, 0.14, across - 0.5), place(-(size - travel) / 2 + 0.1));
-      const geometry = box(knob, 0.9, across - 0.3);
+      // across the edge at `shift` along it, `sunk` below its surface
+      const place = (shift: number, sunk = 0): Vec3 => [x + ux * shift - ox * sunk, y + uy * shift - oy * sunk, -t / 2];
+      // a slot cut into the edge, the orange on its floor, the knob standing up out of it
+      const SLOT = 1.6;
+      opening(size, across, 0.5, SLOT);
+      add("shell-orange", inside(box(travel, 0.1, across - 0.5)), place(-(size - travel) / 2 + 0.1, SLOT - 0.08));
+      const geometry = box(knob, SLOT + 0.35, across - 0.3);
+      const low = (SLOT - 0.35) / 2 - 0.05;
       if (!moving) {
-        add("steel", geometry, place(-travel / 2));
+        add("steel", inside(geometry), place(-travel / 2, low));
         return;
       }
       const down = moving.state.pressed?.includes("hold");
       const out = new THREE.Vector3(-ux, -uy, 0).applyMatrix4(new THREE.Matrix4().extractRotation(moving.frame));
       moving.written.push({ names: ["hold"], travel, mat: "steel", tris: (geometry.index ?? geometry.getAttribute("position")).count / 3, dir: out.toArray().map((v) => Math.round(v * 1000) / 1000), ...(down ? { down: ["hold"] } : {}) });
-      moving.m.rests(geometry, moving.frame.clone().multiply(new THREE.Matrix4().makeTranslation(...place(-travel / 2))));
-      moving.m.add("steel", geometry, place(down ? travel / 2 : -travel / 2), [0, 0, 0], { node: moving.node, frame: moving.frame });
+      moving.m.rests(geometry, moving.frame.clone().multiply(new THREE.Matrix4().makeTranslation(...place(-travel / 2, low))));
+      moving.m.add("steel", geometry, place(down ? travel / 2 : -travel / 2, low), [0, 0, 0], { node: moving.node, frame: moving.frame });
       return;
     }
     const flush = kind === "tray" || kind === "control";

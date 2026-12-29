@@ -9,6 +9,7 @@ import { both, ease } from "./handhelds-wide.ts";
 import { seam, slats } from "./parts.ts";
 import { actions, fine, menu, sides, thumb } from "./steam-controls.ts";
 import { socketC } from "./usb-parts.ts";
+import { earphones } from "../bore.ts";
 
 const black = "matte-black";
 const face = (x: number, y: number) => facing.front(x, y, 36.4);
@@ -125,7 +126,7 @@ function openings(): Piece[] {
     bar("hole", 9.8, 0.5, 3.5, 0, place(54, 51.4, 28), fine),
     sheet("hole", circle(3.5, 18), jack, { weight: 0.4 }),
     sheet("steel", circle(2.64, 18), jack, { ...fine, lift: 0.1 }),
-    sheet("hole", circle(1.83, 18), jack, { ...fine, lift: 0.18 }),
+    earphones(sheet("hole", circle(1.83, 18), jack, { ...fine, lift: 0.18 })),
     sheet("plastic-white", circle(0.9, 10), edge(67, 28), fine),
     ...button("power", 0.55, black, 3.3, 1, edge(80, 28), { seg: 12, edge: 0.45 }),
     ...[-85, -73].flatMap((x, i) => {

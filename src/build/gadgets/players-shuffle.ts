@@ -6,6 +6,7 @@ import { bar, circle, facing, type Piece, place, type Point, pushed, roundRect, 
 import { flats, words } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { body, eased } from "./pocket-parts.ts";
+import { earphones } from "../bore.ts";
 
 const mesh = { weight: 0, only: "mesh" } as const;
 
@@ -46,7 +47,7 @@ function slider(name: string, x: number, y: number, z: number, up: 1 | -1, wide:
 
 const jack = (x: number, y: number, z: number): Piece[] => [
   sheet("steel", circle(2.3, 24), facing.top(x, y, z), { weight: 0.5, lift: 0.05 }),
-  sheet("hole", circle(1.75, 20), facing.top(x, y, z), { weight: 0.3, lift: 0.09 }),
+  earphones(sheet("hole", circle(1.75, 20), facing.top(x, y, z), { weight: 0.3, lift: 0.09 })),
 ];
 
 /** The clip behind: a plate of the body's metal from `y0` to `y1`, `wide` across, on a bridge at `hinge` [x, y]. */

@@ -10,6 +10,7 @@ import { roundCross } from "./controllers.ts";
 import { corners } from "./handhelds.ts";
 import { attachControls } from "./joy-con.ts";
 import { slats } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 const tablet = "nintendo-switch";
 const fine = { weight: 0, only: "mesh" } as const;
@@ -41,7 +42,7 @@ export function ports(y: number, x: number, mat: Material, jackX = x + 2.2, scre
       weight: 0.5, press: { names: [s < 0 ? "volume-down" : "volume-up"], travel: 0.35 },
     }, 1)),
     sheet(trim, circle(3.15, 18), jack, { weight: 0.45 }),
-    sheet("hole", circle(1.9, 16), jack, { ...fine, lift: 0.12 }),
+    earphones(sheet("hole", circle(1.9, 16), jack, { ...fine, lift: 0.12 })),
     sheet("steel", roundRect(9.4, 3.55, 1.7, 4), usb, { weight: 0.5 }),
     sheet("hole", roundRect(8.4, 2.65, 1.3, 3), usb, { ...fine, lift: 0.12 }),
     sheet("plastic-black", roundRect(6.4, 0.85, 0.35, 2), usb, { ...fine, lift: 0.18 }),

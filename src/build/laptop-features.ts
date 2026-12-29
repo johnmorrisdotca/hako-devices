@@ -4,6 +4,7 @@ import * as THREE from "three";
 import type { Pack } from "../laptop-moving.ts";
 import { box, type Box, cyl, disc, type Material, rbox } from "./kit.ts";
 import type { LaptopKey } from "./laptop-keys.ts";
+import { phones } from "./bore.ts";
 
 export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "card" | "dvi" | "vga" | "firewire" | "ethernet" | "minidp" | "displayport" | "optical" | "lock" | "connect" | "power" | "vent" | "switch";
 
@@ -48,7 +49,7 @@ export function sidePorts(m: Box, w: number, d: number, base: number, low: (z: n
       const z = -d / 2 + from;
       const middle = detail.y ?? (base + low(z)) / 2;
       const out = Math.sign(face);
-      if (kind === "jack" || kind === "power") m.add("hole", disc(kind === "jack" ? 1.8 : 3, 14), [face + out * 0.06, middle, z], [0, out * 90, 0]);
+      if (kind === "jack" || kind === "power") m.add("hole", kind === "jack" ? phones(disc(1.8, 14)) : disc(3, 14), [face + out * 0.06, middle, z], [0, out * 90, 0]);
       else if (kind === "vent") {
         const long = detail.long ?? 40;
         const slots = Math.max(3, Math.round(long / 10));

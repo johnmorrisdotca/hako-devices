@@ -11,6 +11,7 @@ import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube
 import { litScreen, type ScreenKind } from "./screens.ts";
 import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, seamGeometry, sweptSide } from "./shell.ts";
 import { type Laid, wireGeometry } from "./wire.ts";
+import { phones } from "./bore.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -29,6 +30,8 @@ export type Face = "front" | "back" | "left" | "right" | "top";
 export type MarkKind = "screen" | "lcd" | "dark" | "panel" | "slot" | "key" | "metal" | "shell" | "light" | "louvre" | "perf";
 
 export interface Mark {
+  /** A round sound socket: the one earphones go into, or one of a row of them. */
+  sound?: "phones" | "audio";
   /** The face, how far out it is along its axis, and the tilt it shares with its piece. */
   face: Face;
   at: number;
@@ -188,7 +191,7 @@ export const onFace = (face: Face, at: number, frame?: THREE.Matrix4) => {
     /** A USB-C or Thunderbolt socket, on its side as the small Macs have them, or standing. */
     usbc: (x: number, y: number, standing = true): Piece => mark("slot", x, y, standing ? 3.2 : 8.8, standing ? 8.8 : 3.2, { r: 1.5, over: 1 }),
     usba: (x: number, y: number, standing = false): Piece => mark("slot", x, y, standing ? 5.6 : 13, standing ? 13 : 5.6, { r: 0.6, over: 1 }),
-    jack: (x: number, y: number, d = 4): Piece => mark("slot", x, y, d, d, { round: true, over: 1 }),
+    jack: (x: number, y: number, d = 4, sound: Mark["sound"] = "audio"): Piece => mark("slot", x, y, d, d, { round: true, over: 1, sound }),
   };
 };
 
@@ -396,7 +399,10 @@ function markMesh(m: Box, mark: Mark) {
       const shape = roundedSquare(mark.w, mark.h, r, mark.round ? 6 : 3);
       shape.holes.push(new THREE.Path(roundedSquare(mark.w - 2 * mark.line, mark.h - 2 * mark.line, Math.max(0.01, r - mark.line), mark.round ? 6 : 3).getPoints().reverse()));
       m.add(material, new THREE.ShapeGeometry(shape), at, turn);
-    } else if (mark.round) m.add(material, disc(mark.w / 2, mark.seg ?? (mark.w > 12 ? 28 : 14)), at, turn);
+    } else if (mark.round) {
+      const round = disc(mark.w / 2, mark.seg ?? (mark.w > 12 ? 28 : 14));
+      m.add(material, mark.sound ? phones(round, mark.sound) : round, at, turn);
+    }
     else if (mark.r) {
       const g = new THREE.ShapeGeometry(roundedSquare(mark.w, mark.h, Math.min(mark.r, Math.min(mark.w, mark.h) / 2 - 0.01), 3));
       m.add(material, g, at, turn);

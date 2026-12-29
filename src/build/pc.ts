@@ -2,6 +2,7 @@
 // when a device does not say what it is: a small tower with a warm light down its face.
 import { box, type Box, cyl, disc, type Material, rbox, ring, roundedSquare, slab } from "./kit.ts";
 import { perforation } from "./macs.ts";
+import { phones } from "./bore.ts";
 
 const mouth = (m: Box, z: number, x: number, y: number, w: number, h: number, r = Math.min(w, h) / 2 - 0.05, material: Material = "hole") =>
   m.add(material, rbox(w, h, 1, Math.max(0.05, r), 2), [x, y, z + (z < 0 ? 0.3 : -0.3)]);
@@ -25,7 +26,7 @@ export function nuc(m: Box) {
     mouth(m, F, x, y, 13.4, 5.8, 0.4);
     m.add("usb-blue", rbox(11.4, 2, 0.6, 0.2, 1), [x, y - 0.8, F - 0.2]);
   }
-  m.add("hole", disc(1.9, 20), [36, y, F + 0.05]);
+  m.add("hole", phones(disc(1.9, 20)), [36, y, F + 0.05]);
   m.add("plastic-grey", disc(0.8, 12), [48, y, F + 0.05]);
   // back: two HDMI, two USB-C, network, two USB-A, the power socket
   const b = -F;
@@ -89,7 +90,7 @@ export function miniPc(m: Box) {
     m.add("usb-blue", rbox(11.4, 2, 0.6, 0.2, 1), [x, y - 0.8, F + 0.4]);
   }
   mouth(m, F + 0.6, 10, y, 8.6, 3.1);
-  m.add("hole", disc(1.9, 20), [26, y, F + 0.35]);
+  m.add("hole", phones(disc(1.9, 20)), [26, y, F + 0.35]);
   m.add("led-white", disc(0.9, 12), [46, y, F + 0.35]);
   const b = -F;
   const seen = (x: number) => -x;
@@ -131,7 +132,7 @@ export function pcTower(m: Box) {
     mouth(m, front, x, H - 34, 13.4, 5.8, 0.4);
     m.add("usb-blue", rbox(11.4, 2, 0.6, 0.2, 1), [x, H - 34.8, front - 0.2]);
   }
-  m.add("hole", disc(1.9, 16), [52, H - 34, front + 0.05]);
+  m.add("hole", phones(disc(1.9, 16)), [52, H - 34, front + 0.05]);
   m.add("led-power", disc(1.4, 12), [-W / 2 + 54, H - 34, front + 0.05]);
   // the vents on its side
   perforation(m, "side", [W / 2 + 0.05, 200, 30], [0, 90, 0], 170, 200, 44, 52, 58, "plastic-char");

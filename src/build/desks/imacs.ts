@@ -299,7 +299,7 @@ function panel(s: Panel): DeskSpec {
       // the glass or the white face above the chin, and the picture
       ...(s.glass ? [f.mark("panel", 0, y0 + s.chin + glassH / 2, s.W - 1, glassH, { r: 8, mat: "black-glass" })] : []),
       { is: "screen", frame, at: [0, pictureY, z + 0.3], w: s.screen[0], h: s.screen[1] },
-      ...(s.camera ? [f.round("slot", 0, y0 + s.P - (s.P - s.chin - s.screen[1]) / 2, 3, { over: 2 })] : []),
+      ...(s.camera ? [f.round("slot", 0, y0 + s.P - (s.P - s.chin - s.screen[1]) / 2, 3, { over: 2, mat: "black-glass" })] : []),
       ...(s.vent ? [b.mark("slot", 0, y0 + s.P - s.vent, s.W * 0.79, s.vent > 20 ? 9 : 5, { r: 2 })] : []),
       ...s.sockets(low, y0),
       ...(s.power ? [low.round("key", s.power[0], y0 + s.power[1], 12)] : []),
@@ -387,7 +387,7 @@ function imac24(sockets: number): DeskSpec {
       { is: "loft", mat: shell, frame, rings: [{ z, w: W, h: P, y: mid, r: 12 }, { z: z - T, w: W - 3, h: P - 3, y: mid, r: 11 }] },
       f.mark("panel", 0, y0 + chin + (P - chin) / 2, W - 2, P - chin - 1, { r: 9, mat: "pale-glass" }),
       { is: "screen", frame, at: [0, pictureY, z + 0.3], w: 521, h: 293 },
-      f.round("slot", 0, y0 + P - 6.5, 3, { over: 2 }),
+      f.round("slot", 0, y0 + P - 6.5, 3, { over: 2, mat: "black-glass" }),
       // Apple's picture of the back: the ports in a row low on the left, seen from behind
       ...[-185, -170, -155, -140].slice(0, sockets).map((x) => b.usbc(x, y0 + 26)),
     ],

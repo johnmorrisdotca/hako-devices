@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { type Box, box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
+import { inside, phones } from "./bore.ts";
 
 const upright: Vec3 = [90, 0, 0];
 
@@ -31,10 +32,10 @@ export interface SlabOptions {
 /** The desk stand: a low rail along the desk with a lip, and a leg behind. */
 export function deskStand(m: Box, w: number, h: number, lean: number, foot: number) {
   const sw = Math.min(w * 0.46, 120);
-  m.add("alu-dark", rbox(sw, 4.4, 58, 1.4, 2), [0, 2.2, -16]);
-  m.add("alu-dark", rbox(sw, foot + 5, 3.6, 1.2, 2), [0, (foot + 5) / 2, 11]);
-  m.add("alu-dark", rbox(sw * 0.8, h * 0.42, 3, 1.2, 2), [0, h * 0.2 + 2, -26], [-lean - 8, 0, 0]);
-  m.add("rubber", box(sw - 4, 0.8, 50), [0, 0.3, -16]);
+  m.add("alu-dark", inside(rbox(sw, 4.4, 58, 1.4, 2)), [0, 2.2, -16]);
+  m.add("alu-dark", inside(rbox(sw, foot + 5, 3.6, 1.2, 2)), [0, (foot + 5) / 2, 11]);
+  m.add("alu-dark", inside(rbox(sw * 0.8, h * 0.42, 3, 1.2, 2)), [0, h * 0.2 + 2, -26], [-lean - 8, 0, 0]);
+  m.add("rubber", inside(box(sw - 4, 0.8, 50)), [0, 0.3, -16]);
 }
 
 /**
@@ -141,7 +142,7 @@ export const homeButtonX = (w: number, screenW: number) => (w + screenW) / 4;
 
 /** The back of a tablet: its cameras, the top button and the port on the side, with a home button on the front of the older ones. */
 const tabletBack =
-  (camera: TabletCamera, shell: Material, homeX: number | null): SlabBack =>
+  (camera: TabletCamera, shell: Material, homeX: number | null, ear = false): SlabBack =>
   (add, { w, h, t }, m, frame) => {
     const z = -t;
     if (camera === "one") lens(add, -(w / 2 - 15), h - 15, z, 4.4);
@@ -154,6 +155,8 @@ const tabletBack =
     // the top button and the volume keys, along the top edge
     add("alu-dark", rbox(19, 1.4, Math.max(2.6, t - 2), 0.5, 1), [w / 2 - 28, h + 0.1, -t / 2]);
     add("alu-dark", rbox(24, 1.4, Math.max(2.6, t - 2), 0.5, 1), [-w / 2 + 34, h + 0.1, -t / 2]);
+    // the headphone socket on the left-hand end, 14 mm from the long edge, where the row of the iPad Air 2 (the same shape) has it from Apple's drawing
+    if (ear) add("hole", phones(disc(1.785, 14)), [-w / 2 - 0.03, 14, -t / 2], [0, -90, 0]);
     // the USB-C on the right-hand side
     add("hole", rbox(1, 3, 8.6, 1.3, 2), [w / 2 + 0.05, h / 2, -t / 2], [0, 0, 0]);
   };
@@ -168,7 +171,8 @@ const tablet = (w: number, h: number, t: number, r: number, shell: Material, scr
   screen,
   // the pictures with a home button beside them have square corners
   ...(home ? { glassR: 0.5 } : {}),
-  back: tabletBack(camera, shell, home ? homeButtonX(w, screen[0]) : null),
+  // the Pros with a home button are the ones with a headphone socket
+  back: tabletBack(camera, shell, home ? homeButtonX(w, screen[0]) : null, home),
 });
 
 export const ipadMini = tablet(195.4, 134.8, 6.3, 15, "shell-sand", [177, 123]);

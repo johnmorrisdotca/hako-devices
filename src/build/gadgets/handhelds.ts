@@ -3,6 +3,7 @@ import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type SolidOptions, stud } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
 import { seam } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 /** An outline between two corners with a radius for each: right-top, left-top, left-bottom, right-bottom. Anticlockwise. */
 export function corners(x0: number, x1: number, y0: number, y1: number, r: readonly [number, number, number, number], seg = 5): Point[] {
@@ -74,7 +75,7 @@ export function gameBoyPocket(): Gadget {
       }),
       sheet("hole", roundRect(9, 3, 0.6, 1), facing.top(-26, H, 5), { weight: 0.4 }),
       pushed("case-ink", roundRect(4, 2.4, 0.5, 1), 1.1, 0.3, facing.top(-27.4, H, 5), { weight: 0.5 }),
-      sheet("hole", circle(2.4, 20), facing.bottom(4.5, 0, 4.4), { weight: 0.4 }),
+      earphones(sheet("hole", circle(2.4, 20), facing.bottom(4.5, 0, 4.4), { weight: 0.4 })),
       sheet("hole", circle(1.7, 18), facing.bottom(-5.8, 0, 4.4), { weight: 0.4 }),
       // the back: the cartridge's plate with its two grooves, the slot, the label, the battery door
       seam([[-29.4, 109], [-29.4, H - 1]], 0.4, plate(0, 0), { weight: 0.4 }),
@@ -128,7 +129,7 @@ export function gameBoyColor(): Gadget {
       sheet("hole", roundRect(5, 18, 0.8, 1), facing.right(w, 96, 5), { weight: 0.5 }),
       pushed("case-ink", roundRect(3.6, 8, 0.6, 1), 1, 0.3, facing.right(w, 92.4, 5), { weight: 0.5 }),
       ...([[96, 11, "steel"], [83, 9, "case-ink"]] as const).flatMap(([y, long, mat]) => [sheet("hole", roundRect(6.4, long, 0.8, 1), facing.left(-w, y, 4.6), { weight: 0.5 }), pushed(mat, roundRect(4.4, long - 3, 0.6, 1), 0.7, 0.2, facing.left(-w, y, 4.6), { weight: 0.4 })]),
-      sheet("hole", circle(2.4, 20), facing.bottom(5.6, 0.1, 5), { weight: 0.4 }),
+      earphones(sheet("hole", circle(2.4, 20), facing.bottom(5.6, 0.1, 5), { weight: 0.4 })),
       sheet("hole", circle(1.7, 18), facing.bottom(-5.6, 0.1, 5), { weight: 0.4 }),
       // the back
       sheet("hole", roundRect(57, 8.6, 0.4, 1), facing.top(0, 110, -8.4), { weight: 0.5 }),

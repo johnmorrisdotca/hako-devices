@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
 import { bar, circle, facing, type Piece, place, type Point, roundRect, sheet, solid, type Solid, type SolidOptions, stud } from "../solid.ts";
+import { earphones } from "../bore.ts";
 
 /** A thin line drawn on a face through points: the gap between two parts of a case. */
 export function seam(points: readonly Point[], width: number, at: ReturnType<typeof place>, more: SolidOptions & { mat?: Material } = {}): Solid {
@@ -23,12 +24,11 @@ export function seam(points: readonly Point[], width: number, at: ReturnType<typ
   return sheet(mat, [...side(-1), ...side(1).reverse()], at, { weight: 0.3, ...rest });
 }
 
-/** A round pin jack: its collar, its colour and its hole. */
-export const pinJack = (colour: Material, r: number, high: number, at: ReturnType<typeof place>): Piece[] => [
-  stud(colour, r, high, 0.3, at, { weight: 0.6 }, 20),
-  sheet("steel", circle(r * 0.72, 18), at.clone().multiply(place(0, 0, high)), { weight: 0 }),
-  sheet("hole", circle(r * 0.36, 14), at.clone().multiply(place(0, 0, high + 0.05)), { weight: 0 }),
-];
+/** A round pin jack: its collar, its colour and its hole, which for `ear` is a headphone socket's. */
+export const pinJack = (colour: Material, r: number, high: number, at: ReturnType<typeof place>, ear = false): Piece[] => {
+  const hole = sheet("hole", circle(ear ? 1.75 : r * 0.36, 14), at.clone().multiply(place(0, 0, high + 0.05)), { weight: 0 });
+  return [stud(colour, r, high, 0.3, at, { weight: 0.6 }, 20), sheet("steel", circle(r * 0.72, 18), at.clone().multiply(place(0, 0, high)), { weight: 0 }), ear ? earphones(hole) : hole];
+};
 
 /** A face of the right side that leans under by `lean` degrees, or outwards at its top when below nothing. */
 export const rightSlope = (x: number, y: number, z: number, lean: number) => facing.right(x, y, z).multiply(place(0, 0, 0, lean, 0, 0));

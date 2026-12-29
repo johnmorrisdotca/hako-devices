@@ -14,6 +14,7 @@ import { facingOut } from "./controllers.ts";
 import { curveAt, ease, part } from "./controllers-gamecube.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { seam } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 /**
  * The right half from above, the player towards +z, as a few curves: the places each passes [x, z] and the way it heads there in degrees (0 is across to the right, 90 towards the player). The far edge
@@ -320,7 +321,7 @@ export function dualsense(): Gadget {
     sheet("stick-steel", roundRect(9.6, 3.8, 1.9, 3), facing.back(0, rim(0, -53), -53), { weight: 0, lift: 0.12, only: "mesh" }),
     sheet("hole", roundRect(8.4, 2.6, 1.3, 3), facing.back(0, rim(0, -53), -53), { weight: 0.3, lift: 0.2 }),
     sheet("hole", roundRect(17, 3.6, 1.2, 2), facing.front(0, rim(0, 10), 10), { weight: 0.3, lift: 0.15 }),
-    sheet("stick-steel", circle(1.75, 12), facing.front(0, rim(0, 10), 10), { weight: 0, lift: 0.22, only: "mesh" }),
+    earphones(sheet("hole", circle(1.75, 16), facing.front(0, rim(0, 10), 10), { weight: 0, lift: 0.22 })),
     ...[-5.6, 5.6].map((x) => sheet("pad-gold", roundRect(3, 1.2, 0.3, 1), facing.front(x, rim(0, 10), 10), { weight: 0, lift: 0.22, only: "mesh" })),
   ];
   kept.lay ??= laid(pieces);

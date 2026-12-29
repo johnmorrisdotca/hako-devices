@@ -5,6 +5,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
 import { across, atHeight, bar, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, shapeOf, skin, solid, type Solid, stud, surface, turned } from "../solid.ts";
 import { pinJack, seam } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 const deg = (slope: number) => (Math.atan(slope) * 180) / Math.PI;
 const FRONT = 106;
@@ -106,7 +107,7 @@ export function amigaCd32(): Gadget {
     bar(shell, 3.2, 3.4, 16, 0.6, place(100.6, 55.8, 86.4, 14, 0, 0), { weight: 0.7 }),
     turned("hole", [[4.6, 0], [4.6, 0.7], [3.4, 0.8]], place(137.6, 53.2, 86.4, 14, 0, 0), { weight: 0.5 }, 24, 14),
     turned("console-disc", [[3, 0], [3, 1.4], [2.1, 1.5]], place(137.6, 53.2, 86.4, 14, 0, 0), { weight: 0.3 }, 20, 12),
-    sheet("hole", circle(1.9, 14), place(137.6, 54.75, 86.4, -90 + 14, 0, 0), { weight: 0 }),
+    earphones(sheet("hole", circle(1.9, 14), place(137.6, 54.75, 86.4, -90 + 14, 0, 0), { weight: 0 })),
     // the thin edge of the plate that carries the name, which stays plain
     seam([[-54, -13.4], [54, -13.4], [54, 13.4], [-54, 13.4], [-54, -13.4]], 0.5, onTop(83.9, 40.9, deck(41)), { weight: 0.3 }),
   ];

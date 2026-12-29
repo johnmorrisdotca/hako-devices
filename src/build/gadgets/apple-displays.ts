@@ -36,9 +36,9 @@ const body = (row: Display) => (): Gadget => {
     ? [
       sheet("front-glass", roundRect(W - 4, tall - 4, 12, 5), at(0), { weight: 0.8 }),
       sheet("plastic-char", roundRect(sw, sh, 1, 1), at(0, 0.12), { weight: 0.6 }),
-      sheet("hole", circle(2.4, 16), at(sh / 2 + (tall - sh) / 4, 0.12), { weight: 0.3 }),
+      sheet("black-glass", circle(2.4, 16), at(sh / 2 + (tall - sh) / 4, 0.12), { weight: 0.3 }),
     ]
-    : [sheet("front-glass", roundRect(sw, sh, 1, 1), at(0), { weight: 0.8 }), sheet("hole", circle(2, 16), at(-sh / 2 - 10, 0.1), { weight: 0.3 })];
+    : [sheet("front-glass", roundRect(sw, sh, 1, 1), at(0), { weight: 0.8 }), sheet("black-glass", circle(2, 16), at(-sh / 2 - 10, 0.1), { weight: 0.3 })];
   const back = (x: number, y: number) => facing.back(x, y, F - thick - 0.2);
   const sockets: Piece[] = !glass
     ? []

@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- Headphone sockets are real holes that a 3.5 mm plug goes into, on every device that has one, and so are the Lightning, USB-C, micro USB, dock and other sockets on phones, tablets and players. / イヤホン端子を、端子のあるすべての機器で、3.5mm のプラグが入る本物の穴にしました。スマートフォン、タブレット、音楽プレーヤーの Lightning、USB-C、micro USB、Dock などの端子も穴になりました。
+- The hold switch of the iPod and Zune players now slides in a slot sunk into the case. / iPod と Zune のホールドスイッチは、本体にくぼんだ溝の中でスライドするようになりました。
 - On the third generation iPod MENU now sits inside its key, the fifth generation iPod's wheel is a shade darker so that its signs show, and the fronts of the Zune 30, 80 and 4 are black. / 第3世代 iPod の MENU の文字をボタンの中に収め、第5世代 iPod のホイールを少し濃くして記号が見えるようにし、Zune 30・80・4 の前面を黒くしました。
 
 ### Added

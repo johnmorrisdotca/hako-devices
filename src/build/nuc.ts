@@ -7,6 +7,7 @@ import { laptop, type LaptopSpec } from "./laptop.ts";
 import { perforation } from "./macs.ts";
 import { faceFrame } from "./nuc-frames.ts";
 import { type BoardBody, type BladeBody, type CardBody, type FaceId, type LaptopBody, type NucBody, type NucBox, type Plate, SOCKET_SIZE, type Socket, type Vent } from "./nuc-bodies.ts";
+import { phones } from "./bore.ts";
 
 
 /** A plan with its corners cut straight, for the long flat bodies. */
@@ -41,7 +42,7 @@ export function socket(m: Box, [kind, x, y, up]: Socket) {
     m.add(material, box(across, high, 0.2), [x + (up ? 0.8 : 0), y - (up ? 0 : 0.8), 0.25]);
   };
   if (kind === "audio") {
-    m.add("hole", disc(sw / 2, 14), [x, y, 0.05]);
+    m.add("hole", phones(disc(sw / 2, 14)), [x, y, 0.05]);
     m.add("steel", ring(sw / 2, sw / 2 + 0.35, 14), [x, y, 0.06]);
   } else if (kind === "usb-a" || kind === "usb-blue" || kind === "usb-amber") {
     mouth(m, x, y, w, h, 0.4);

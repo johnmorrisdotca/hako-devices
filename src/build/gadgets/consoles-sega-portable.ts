@@ -8,6 +8,7 @@ import { atDepth, atHeight, bar, circle, dots, facing, grid, inset, lit, type Pi
 import { dpad, letter } from "./controllers.ts";
 import { slats } from "./parts.ts";
 import { smooth } from "./phone-parts.ts";
+import { earphones } from "../bore.ts";
 
 const BODY: Material = "console-coal";
 const press = (name: string, travel: number) => ({ weight: 0.7, group: "buttons", press: { names: [name], travel } });
@@ -16,7 +17,12 @@ const ninePin = (at: ReturnType<typeof place>): Piece[] => [
   sheet("hole", [[-9.4, 4.4], [9.4, 4.4], [7.6, -4.4], [-7.6, -4.4]], at, { weight: 0.5, lift: 0.2 }),
   dots("steel", 0.55, [[-5.4, -2.7, 0, 2.7, 5.4].map((u): Point => [u, 1.5]), [-4.1, -1.4, 1.4, 4.1].map((u): Point => [u, -1.5])], at.clone().multiply(place(0, 0, 0.4)), { only: "mesh" }),
 ];
-const jack = (at: ReturnType<typeof place>, r = 5.6): Piece[] => [sheet("plastic-gloss", circle(r, 24), at, { weight: 0.5, lift: 0.2 }), sheet("hole", circle(r * 0.66, 20), at, { weight: 0.3, lift: 0.3 }), sheet("steel", circle(r * 0.2, 10), at, { weight: 0, lift: 0.4 })];
+/** A round socket in its plastic ring, with a pin in its middle unless it is the one for the ears. */
+const jack = (at: ReturnType<typeof place>, r = 5.6, ear = false): Piece[] => {
+  const hole = sheet("hole", circle(r * 0.66, 20), at, { weight: 0.3, lift: 0.3 });
+  const pin = sheet("steel", circle(r * 0.2, 10), at, { weight: 0, lift: 0.4 });
+  return [sheet("plastic-gloss", circle(r, 24), at, { weight: 0.5, lift: 0.2 }), ...(ear ? [earphones(hole)] : [hole, pin])];
+};
 
 /** The Nomad: a wide handheld, the screen in the middle, the pad at the left, six keys at the right, the cartridge's way in along the top. About 190 by 52 by 102 mm. */
 export function nomad(): Doored {
@@ -59,7 +65,7 @@ export function nomad(): Doored {
     // underneath: the socket for a second pad, the volume wheel and the ear socket
     ...ninePin(facing.bottom(-8, 0, -3)),
     bar("plastic-char", 20, 3.4, 9, 1.4, place(56, 1.6, -4), { weight: 0.6 }),
-    ...jack(facing.bottom(36, 0, -4), 4),
+    ...jack(facing.bottom(36, 0, -4), 4, true),
     bar("plastic-char", 16, 2.4, 6, 0.6, place(-52, 1.4, -4), { weight: 0.5 }),
     // behind: the plate, the battery pack's catches and screws
     sheet("plastic-char", roundRect(62, 30, 1, 1), back(0, 66), { weight: 0.5, lift: 0.15 }),
@@ -119,7 +125,7 @@ export function cdx(_lay?: Lay, state?: DeviceState): Doored {
     ...jack(facing.back(46, 18, B), 5),
     // the right side: the line out, the ear socket and the volume wheel
     ...jack(facing.right(hw, 20, 2), 4),
-    ...jack(facing.right(hw, 20, 34), 4),
+    ...jack(facing.right(hw + 0.9, 20, 34), 4, true),
     bar("plastic-char", 3, 6, 22, 1.2, place(hw, 20, -28), { weight: 0.6 }),
     bar("plastic-char", 3, 8, 16, 0.6, place(-hw, 20, -60), { weight: 0.5 }),
     // underneath: no photograph shows it, so it is plain but for four feet

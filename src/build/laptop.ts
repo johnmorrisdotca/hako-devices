@@ -152,6 +152,6 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   m.lidScreen = { w: sw, h: sh, z: sz };
   const high = sz + sh / 2;
   if (s.notch) m.add("bezel", rbox(s.notch, 0.4, 6.4, 2.6, 2), [0, -1, high - 2.6], [0, 0, 0], { frame });
-  m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
+  m.add("black-glass", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
   return m;
 }

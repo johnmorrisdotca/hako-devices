@@ -14,6 +14,7 @@ import { bayShape, doorShape, ibookAirport, ibookAdapter, ibookBattery, ibookBat
 import { detail, fitted } from "./organiser-parts.ts";
 import { crossScrew, eased } from "./pocket-parts.ts";
 import { tub } from "./usb-parts.ts";
+import { earphones } from "../bore.ts";
 
 const key = "ibook-1999";
 const fine = { weight: 0.5, plain: true };
@@ -195,7 +196,7 @@ function sockets(): Piece[] {
     pieces.push(
       stud("band-grey", r + 3, 1.1, 0, at, fine, 18),
       sheet("steel", circle(r + 1.4, 16), at, { ...fine, lift: 1.15 }),
-      sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 }),
+      r < 3 ? earphones(sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 })) : sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 }),
     );
   }
   return pieces;

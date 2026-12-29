@@ -11,6 +11,7 @@ import { both, eased } from "./handhelds-wide.ts";
 import { corners } from "./handhelds.ts";
 import { cells, fitted } from "./organiser-parts.ts";
 import { slats } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 const key = "game-boy-advance-agb-001";
 const shell = "advance-indigo";
@@ -144,7 +145,7 @@ function edges(): Piece[] {
       place(-50, 7.8, -2.4, 0, -90, -14)), press: { names: ["power"], travel: 4.5 } },
     sheet("hole", circle(3.1, 18), jack, { weight: 0.5 }),
     sheet("steel", circle(2.5, 16), jack, { ...fine, lift: 0.12 }),
-    sheet("hole", circle(1.8, 16), jack, { ...fine, lift: 0.18 }),
+    earphones(sheet("hole", circle(1.8, 16), jack, { ...fine, lift: 0.18 })),
     sheet("hole", roundRect(11.8, 3.2, 0.6, 2), facing.bottom(54.3, 9.3, -2.6).multiply(place(0, 0, 0, 0, 0, 16)), { weight: 0.5 }),
   ];
 }

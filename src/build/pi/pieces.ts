@@ -2,6 +2,7 @@
 // header at 2.54 mm). No logo, no text. Board coordinates: bx along the long edge from the corner by the power socket, bz in from the edge with the video sockets, up
 // from the board's underside. That edge faces the viewer (+Z) and the network and USB sockets are on the right (+X).
 import { box, type Box, cyl, disc, type Material, plane, rbox, ring, roundedSquare, seeded, slab, type Vec3 } from "../kit.ts";
+import { phones } from "../bore.ts";
 
 export const T = 1.4; // board thickness
 
@@ -80,7 +81,7 @@ export function audioJack(m: Box, d: number, bx: number) {
   const p = at(d);
   m.add("plastic-black", rbox(7, 6, 12.5, 0.6, 2), p(bx, T + 3, 6.25 - 1.5));
   m.add("plastic-black", cyl(3, 2.5, 20), p(bx, T + 3, -1.5 - 1.2), [90, 0, 0]);
-  m.add("hole", disc(1.75, 16), p(bx, T + 3, -1.5 - 2.5), [0, 0, 0]);
+  m.add("hole", phones(disc(1.75, 16), "audio"), p(bx, T + 3, -1.5 - 2.5), [0, 0, 0]);
 }
 
 /** A ribbon connector (camera or display): a long plastic body with its latch, lying along bz. */
