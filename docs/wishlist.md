@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 379 distinct shapes still to build. 2413 entries are already built: the 1533 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 355 distinct shapes still to build. 2437 entries are already built: the 1557 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,14 +10,14 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **90** | **143** |
-|  | Nokia | 59 | 11 | 54 |
+| **1** | **Retro phones and PDAs** | **237** | **70** | **143** |
+|  | Nokia | 59 | 0 | 54 |
 |  | Palm | 48 | 29 | 17 |
 |  | BlackBerry | 32 | 6 | 21 |
-|  | Sony Ericsson | 17 | 4 | 17 |
+|  | Sony Ericsson | 17 | 0 | 17 |
 |  | Motorola | 16 | 6 | 7 |
 |  | Handspring | 13 | 6 | 5 |
-|  | Siemens | 11 | 7 | 6 |
+|  | Siemens | 11 | 2 | 6 |
 |  | Danger | 9 | 8 | 2 |
 |  | Apple | 8 | 1 | 6 |
 |  | Ericsson | 8 | 8 | 0 |
@@ -180,15 +180,15 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Fire TV | 12 | 4 | 0 |
 |  | Chromecast | 7 | 1 | 3 |
 |  | Shield TV | 5 | 2 | 3 |
-| **9** | **Android phones and tablets** | **190** | **97** | **166** |
-|  | Pixel | 39 | 11 | 29 |
+| **9** | **Android phones and tablets** | **190** | **93** | **166** |
+|  | Pixel | 39 | 10 | 29 |
 |  | Galaxy Tab S | 33 | 24 | 33 |
 |  | Galaxy S | 25 | 0 | 25 |
 |  | Galaxy Tab A | 21 | 17 | 19 |
 |  | Galaxy Tab | 19 | 14 | 17 |
 |  | Nexus | 12 | 2 | 11 |
 |  | Galaxy Tab Active | 7 | 7 | 5 |
-|  | Galaxy Z | 6 | 2 | 4 |
+|  | Galaxy Z | 6 | 0 | 4 |
 |  | Galaxy Note | 5 | 1 | 4 |
 |  | Galaxy Tab Pro | 4 | 4 | 4 |
 |  | Galaxy Tab E | 4 | 4 | 1 |
@@ -199,7 +199,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | edge | 1 | 0 | 1 |
 |  | 5 series | 1 | 1 | 1 |
 |  | X series | 1 | 0 | 1 |
-|  | Dream | 1 | 1 | 0 |
+|  | Dream | 1 | 0 | 0 |
 | **10** | **Other small boards** | **58** | **19** | **39** |
 |  | Banana Pi | 20 | 5 | 15 |
 |  | Jetson | 10 | 3 | 7 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **379** | **2070** |
+|  | **Total** | **2869** | **355** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 90 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 70 shapes to build)
 
 **Apple Newton** (8 machines, 1 shapes)
 
@@ -546,29 +546,29 @@ Nokia 7600 (2003) *built*, Nokia 7280 (2004) *built*.
 
 Nokia 6131 (2006) *built*.
 
-**Nokia Internet Tablet** (1 machines, 1 shapes)
+**Nokia Internet Tablet** (1 machines, 0 shapes)
 
-Nokia 770 Internet Tablet (2005).
+Nokia 770 Internet Tablet (2005) *built*.
 
-**Nokia Mobira** (1 machines, 1 shapes)
+**Nokia Mobira** (1 machines, 0 shapes)
 
-Mobira Cityman 900 (1987).
+Mobira Cityman 900 (1987) *built*.
 
 **Nokia N-Gage** (2 machines, 0 shapes)
 
 N-Gage (2003) *built*, N-Gage QD (2004) *built*.
 
-**Nokia Nseries** (11 machines, 8 shapes)
+**Nokia Nseries** (11 machines, 0 shapes)
 
-Nokia N70 (2005) *built*, Nokia N80 (2005), Nokia N90 (2005), Nokia N73 (2006) *built*, Nokia N91 (2006), Nokia N93 (2006), Nokia N82 (2007) *built*, Nokia N95 (2007), Nokia N900 (2009), Nokia N97 (2009), Nokia N8 (2010).
+Nokia N70 (2005) *built*, Nokia N80 (2005) *built*, Nokia N90 (2005) *built*, Nokia N73 (2006) *built*, Nokia N91 (2006) *built*, Nokia N93 (2006) *built*, Nokia N82 (2007) *built*, Nokia N95 (2007) *built*, Nokia N900 (2009) *built*, Nokia N97 (2009) *built*, Nokia N8 (2010) *built*.
 
 **Nokia Slider** (6 machines, 0 shapes)
 
 Nokia 8110 (1996) *built*, Nokia 8810 (1998) *built*, Nokia 7110 (1999) *built*, Nokia 8850 (1999) *built*, Nokia 7650 (2002) *built*, Nokia 8800 (2005) *built*.
 
-**Nokia XpressMusic** (1 machines, 1 shapes)
+**Nokia XpressMusic** (1 machines, 0 shapes)
 
-Nokia 5800 XpressMusic (2008).
+Nokia 5800 XpressMusic (2008) *built*.
 
 **Palm Centro** (1 machines, 1 shapes)
 
@@ -662,21 +662,21 @@ Siemens C35 (2000) *built*.
 
 Siemens ME45 (2001) *built*.
 
-**Siemens S series** (5 machines, 4 shapes)
+**Siemens S series** (5 machines, 2 shapes)
 
-Siemens S10 (1997), Siemens S25 (1999), Siemens S35 (2000), Siemens S45 (2001), Siemens S55 (2002) *built*.
+Siemens S10 (1997) *built*, Siemens S25 (1999), Siemens S35 (2000) *built*, Siemens S45 (2001), Siemens S55 (2002) *built*.
 
-**Siemens SK** (1 machines, 1 shapes)
+**Siemens SK** (1 machines, 0 shapes)
 
-Siemens SK65 (2004).
+Siemens SK65 (2004) *built*.
 
-**Siemens SL series** (2 machines, 1 shapes)
+**Siemens SL series** (2 machines, 0 shapes)
 
-Siemens SL45 (2001) *built*, Siemens SL55 (2003).
+Siemens SL45 (2001) *built*, Siemens SL55 (2003) *built*.
 
-**Siemens SX** (1 machines, 1 shapes)
+**Siemens SX** (1 machines, 0 shapes)
 
-Siemens SX1 (2003).
+Siemens SX1 (2003) *built*.
 
 **Sony Ericsson Flip** (2 machines, 0 shapes)
 
@@ -686,9 +686,9 @@ Sony Ericsson Z530i (2006) *built*, Sony Ericsson Z710i (2006) *built*.
 
 Sony Ericsson K700 (2004) *built*, Sony Ericsson K750 (2005) *built*, Sony Ericsson K800 (2006) *built*.
 
-**Sony Ericsson P series** (3 machines, 2 shapes)
+**Sony Ericsson P series** (3 machines, 0 shapes)
 
-Sony Ericsson P800 (2002), Sony Ericsson P900 (2003), Sony Ericsson P910 (2004).
+Sony Ericsson P800 (2002) *built*, Sony Ericsson P900 (2003), Sony Ericsson P910 (2004) *built*.
 
 **Sony Ericsson Slider** (2 machines, 0 shapes)
 
@@ -702,9 +702,9 @@ Sony Ericsson T68i (2002) *built*, Sony Ericsson T610 (2003) *built*.
 
 Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
-**Sony Ericsson Xperia** (3 machines, 2 shapes)
+**Sony Ericsson Xperia** (3 machines, 0 shapes)
 
-Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
+Sony Ericsson Xperia X1 (2008) *built*, Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011) *built*.
 
 ### Phase 2: Game consoles (499 machines, 4 shapes to build)
 
@@ -1608,19 +1608,19 @@ Shield TV (2015), Shield TV Pro (2015), Shield TV (2017) *built*, Shield TV (201
 
 Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010), Roku XD (2050) (2010), Roku XDS (2100) (2010), Roku 2 HD (3000) (2011), Roku 2 XD (3050) (2011), Roku 2 XS (3100) (2011), Roku LT (2400) (2011), Roku HD (2500) (2012), Roku LT (2450) (2012), Roku Streaming Stick, MHL (3400, 3420) (2012), Roku 1, SE (2710) (2013), Roku 2 (2720) (2013), Roku 3 (4200) (2013), Roku LT (2700) (2013), Roku Streaming Stick, HDMI (3500) (2014), Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016), Roku Express+ (3710) (2016), Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016), Roku Ultra (4640) (2016), Roku Express (3900) (2017), Roku Express+ (3910) (2017), Roku Streaming Stick (3800) (2017), Roku Streaming Stick+ (3810) (2017), Roku Ultra (4660) (2017), Roku Premiere (3920) (2018), Roku Premiere+ (3921) (2018), Roku Ultra (4661) (2018), Roku Express+ (3931) (2019), Roku Express, SE, LE (3930) (2019), Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020), Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021), Roku Express 4K+ (3941) (2021), Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021), Roku Streaming Stick 4K+ (3821) (2021), Roku Ultra LT (4801) (2021), Roku Express (3960) (2022), Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025), Roku Streaming Stick Plus (3830) (2025).
 
-### Phase 9: Android phones and tablets (190 machines, 97 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 93 shapes to build)
 
 **Google Nexus** (12 machines, 2 shapes)
 
 Nexus One (2010) *built*, Nexus S (2010) *built*, Galaxy Nexus (2011) *built*, Nexus 10 (2012), Nexus 4 (2012) *built*, Nexus 7 (2012) *built*, Nexus 5 (2013) *built*, Nexus 7 (2013) *built*, Nexus 6 (2014), Nexus 9 (2014) *built*, Nexus 5X (2015) *built*, Nexus 6P (2015) *built*.
 
-**Google Pixel** (39 machines, 11 shapes)
+**Google Pixel** (39 machines, 10 shapes)
 
-Pixel (2016) *built*, Pixel XL (2016) *built*, Pixel 2 (2017) *built*, Pixel 2 XL (2017), Pixel 3 (2018), Pixel 3 XL (2018), Pixel 3a (2019) *built*, Pixel 3a XL (2019) *built*, Pixel 4 (2019), Pixel 4 XL (2019), Pixel 4a (2020) *built*, Pixel 4a (5G) (2020), Pixel 5 (2020) *built*, Pixel 5a (2021), Pixel 6 (2021) *built*, Pixel 6 Pro (2021) *built*, Pixel 6a (2022) *built*, Pixel 7 (2022) *built*, Pixel 7 Pro (2022) *built*, Pixel 7a (2023) *built*, Pixel 8 (2023) *built*, Pixel 8 Pro (2023) *built*, Pixel Fold (2023) *built*, Pixel Tablet (2023), Pixel 8a (2024) *built*, Pixel 9 (2024) *built*, Pixel 9 Pro (2024) *built*, Pixel 9 Pro Fold (2024), Pixel 9 Pro XL (2024) *built*, Pixel 10 (2025) *built*, Pixel 10 Pro (2025) *built*, Pixel 10 Pro Fold (2025), Pixel 10 Pro XL (2025) *built*, Pixel 9a (2025) *built*, Pixel 10a (2026) *built*, Pixel 11 (2026) *built*, Pixel 11 Pro (2026) *built*, Pixel 11 Pro Fold (2026), Pixel 11 Pro XL (2026) *built*.
+Pixel (2016) *built*, Pixel XL (2016) *built*, Pixel 2 (2017) *built*, Pixel 2 XL (2017), Pixel 3 (2018), Pixel 3 XL (2018), Pixel 3a (2019) *built*, Pixel 3a XL (2019) *built*, Pixel 4 (2019), Pixel 4 XL (2019), Pixel 4a (2020) *built*, Pixel 4a (5G) (2020), Pixel 5 (2020) *built*, Pixel 5a (2021), Pixel 6 (2021) *built*, Pixel 6 Pro (2021) *built*, Pixel 6a (2022) *built*, Pixel 7 (2022) *built*, Pixel 7 Pro (2022) *built*, Pixel 7a (2023) *built*, Pixel 8 (2023) *built*, Pixel 8 Pro (2023) *built*, Pixel Fold (2023) *built*, Pixel Tablet (2023), Pixel 8a (2024) *built*, Pixel 9 (2024) *built*, Pixel 9 Pro (2024) *built*, Pixel 9 Pro Fold (2024), Pixel 9 Pro XL (2024) *built*, Pixel 10 (2025) *built*, Pixel 10 Pro (2025) *built*, Pixel 10 Pro Fold (2025), Pixel 10 Pro XL (2025) *built*, Pixel 9a (2025) *built*, Pixel 10a (2026) *built*, Pixel 11 (2026) *built*, Pixel 11 Pro (2026) *built*, Pixel 11 Pro Fold (2026) *built*, Pixel 11 Pro XL (2026) *built*.
 
-**HTC Dream** (1 machines, 1 shapes)
+**HTC Dream** (1 machines, 0 shapes)
 
-HTC Dream (2008).
+HTC Dream (2008) *built*.
 
 **Motorola edge** (1 machines, 0 shapes)
 
@@ -1682,9 +1682,9 @@ Galaxy Tab Pro 10.1 (2014), Galaxy Tab Pro 12.2 (2014), Galaxy Tab Pro 8.4 (2014
 
 Galaxy Tab S 10.5 (2014), Galaxy Tab S 8.4 (2014), Galaxy Tab S2 8.0 (2015), Galaxy Tab S2 9.7 (2015) *built*, Galaxy Tab S2 8.0 (2016), Galaxy Tab S2 9.7 (2016) *built*, Galaxy Tab S3 (2017), Galaxy Tab S4 (2018), Galaxy Tab S5e (2019) *built*, Galaxy Tab S6 (2019), Galaxy Tab S6 Lite (2020) *built*, Galaxy Tab S7 (2020), Galaxy Tab S7+ (2020), Galaxy Tab S7 FE (2021) *built*, Galaxy Tab S6 Lite (2022) *built*, Galaxy Tab S8 (2022), Galaxy Tab S8 Ultra (2022) *built*, Galaxy Tab S8+ (2022), Galaxy Tab S9 (2023), Galaxy Tab S9 FE (2023), Galaxy Tab S9 FE+ (2023), Galaxy Tab S9 Ultra (2023), Galaxy Tab S9+ (2023), Galaxy Tab S10 Ultra (2024), Galaxy Tab S10+ (2024), Galaxy Tab S6 Lite (2024) *built*, Galaxy Tab S10 FE (2025) *built*, Galaxy Tab S10 FE+ (2025), Galaxy Tab S10 Lite (2025), Galaxy Tab S11 (2025), Galaxy Tab S11 Ultra (2025), Galaxy Tab S12 Ultra (2026), Galaxy Tab S12+ (2026).
 
-**Samsung Galaxy Z** (6 machines, 2 shapes)
+**Samsung Galaxy Z** (6 machines, 0 shapes)
 
-Galaxy Fold (2019), Galaxy Z Flip (2020), Galaxy Z Fold2 (2020) *built*, Galaxy Z Flip4 (2022) *built*, Galaxy Z Fold4 (2022) *built*, Galaxy Z Fold7 (2025) *built*.
+Galaxy Fold (2019) *built*, Galaxy Z Flip (2020) *built*, Galaxy Z Fold2 (2020) *built*, Galaxy Z Flip4 (2022) *built*, Galaxy Z Fold4 (2022) *built*, Galaxy Z Fold7 (2025) *built*.
 
 ### Phase 10: Other small boards (58 machines, 19 shapes to build)
 
