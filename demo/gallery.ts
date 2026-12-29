@@ -4,7 +4,7 @@ import { FILTER_FACETS, facetCounts, facetOrder, type FilterFacetId, type Picks,
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { japanese, t } from "./words.ts";
 import { byId, el, rove, scrollWithin } from "./dom.ts";
-import { allItems, countByKind, type Does, doesOf, drawingKey, facetParam, familiesOf, featuredItems, filtersOn, type Item, isNarrowed, itemById, type Kind, KINDS, offeredItems, pickedItems, soundItems, readPicks, readYears, realSize, type Show, START, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "./gallery-model.ts";
+import { allItems, countByKind, type Does, doesOf, drawingKey, facetParam, familiesOf, featuredItems, filtersOn, type Item, isNarrowed, itemById, type Kind, KINDS, offeredItems, pickedItems, soundItems, readPicks, readYears, realSize, type Show, START, YEAR_FIELD, YEAR_FROM, YEAR_TO, yearItems, yearsSet } from "./gallery-model.ts";
 import { yearFilter } from "./year-filter.ts";
 
 const MARKS: readonly (readonly [keyof Does, string, string])[] = [
@@ -209,7 +209,7 @@ export function createGallery(hooks: GalleryHooks) {
       const clear = el("button", { type: "button", className: "fam-button facet-clear", textContent: t("Clear filters") });
       clear.dataset.testid = "facet-clear";
       clear.addEventListener("click", () => {
-        address.setMany({ ...Object.fromEntries(FILTER_FACETS.map((one) => [facetParam(one.id), null])), [YEAR_FROM]: null, [YEAR_TO]: null });
+        address.setMany({ ...Object.fromEntries(FILTER_FACETS.map((one) => [facetParam(one.id), null])), [YEAR_FIELD]: null, [YEAR_FROM]: null, [YEAR_TO]: null });
         render();
       });
       box.append(clear);
@@ -233,11 +233,16 @@ export function createGallery(hooks: GalleryHooks) {
     if (focused) [...box.querySelectorAll<HTMLElement>("button")].find((button) => button.dataset.value === focused)?.focus();
   }
 
-  const years = yearFilter(yearHints(), () => {
+  const years = yearFilter(() => {
     const next = years.range();
     const now = yearsNow();
-    if (next.from === now.from && next.to === now.to) return;
-    address.setMany({ [YEAR_FROM]: next.from === null ? null : String(next.from), [YEAR_TO]: next.to === null ? null : String(next.to), kind: null, family: null });
+    if (next.field === (now.field ?? "released") && next.from === now.from && next.to === now.to) return;
+    address.setMany({
+      [YEAR_FIELD]: next.field === "released" ? null : next.field ?? null,
+      [YEAR_FROM]: next.from === null ? null : String(next.from),
+      [YEAR_TO]: next.to === null ? null : String(next.to),
+      ...(yearsSet(next) || yearsSet(now) ? { kind: null, family: null } : {}),
+    });
     render();
   });
 

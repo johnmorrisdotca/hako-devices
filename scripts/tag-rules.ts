@@ -48,7 +48,7 @@ const withoutCase = (text: string) => text.replace(/\s*\(\d+ mm\)\s*$/, "").repl
 /** Whether a page is about this machine and no other. A Wikipedia article is when its title is the machine's name; a maker's page (Apple's, Intel's Ark, ASUS's) for one machine is, and a document on a family is not. */
 export function isModelPage(name: string, page: string): boolean {
   if (FAMILY_DOCUMENTS.some((part) => page.includes(part))) return false;
-  const article = /^https:\/\/[a-z]+\.wikipedia\.org\/wiki\/([^#?]+)/.exec(page);
+  const article = /^https?:\/\/[a-z]+\.wikipedia\.org\/wiki\/([^#?]+)/i.exec(page);
   if (!article) return true;
   let title: string;
   try {
