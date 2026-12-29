@@ -58,23 +58,39 @@ const SURFACE_6_13: Row = { ...SURFACE_13, size: [308, 223, 16.7], keys: { ...SU
 const SURFACE_6_15: Row = { ...SURFACE_15, size: [340, 244, 16.9], keys: { ...SURFACE_15.keys, layout: "surface-copilot" }, left: [["usba", 34], ["usbc", 52], ["usbc", 66]], right: [["connect", 42], ["jack", 70]] };
 const SURFACE_GO: Row = { size: [278.2, 205.7, 15.7], taper: 2.5, radius: 9, shell: "alu", lid: 4.6, keys: { ...SURFACE_KEYS, u: 17.3, top: 16, cap: "plastic-mid-grey" }, pad: { w: 105, d: 70 }, left: [["usba", 32], ["usbc", 50], ["jack", 64]], right: [["connect", 40]], screen: [262, 175] };
 
-// The white iBooks of 2001 to 2006, 12 and 14 inch: white keys in a white case, the sockets down the left and the disc on the right.
+// The white iBooks of 2001 to 2006, 12 and 14 inch: white keys in a white case, the sockets down the left and the disc on the right. The lid shuts with a hook.
 const IBOOK_LEFT: Port[] = [["lock", 12], ["ethernet", 28], ["ethernet", 46], ["firewire", 62], ["usba", 79], ["usba", 97], ["minidp", 116], ["jack", 133], ["vent", 172, { long: 50 }]];
-const IBOOK_12: Row = { frame: "plastic-white", size: [285, 230, 34], radius: 18, shell: "plastic-white", lid: 8, open: 108, keys: { u: 18.6, gap: 1.8, layout: "chiclet-enter", last: "eject", top: 22, well: "recess", cap: "plastic-white", rise: 2.2, travel: 2 }, pad: { w: 90, d: 60, gap: 16, button: true }, left: IBOOK_LEFT, right: [["optical", 122]], screen: [246, 184] };
-const IBOOK_14: Row = { ...IBOOK_12, size: [323, 259, 34], keys: { ...IBOOK_12.keys, u: 19, top: 34 }, pad: { w: 100, d: 68, gap: 18, button: true }, screen: [286, 214] };
-// The aluminium PowerBook G4s of 2003 to 2005: silver keys close together and a trackpad with a button.
+const IBOOK_KEYS = { u: 18.6, gap: 1.8, layout: "g4", top: 16, well: "recess", cap: "plastic-white", shade: "plastic-light-grey", rise: 2.2, travel: 2 } as const;
+const IBOOK_12: Row = {
+  frame: "plastic-white", size: [285, 230, 34], radius: 18, shell: "plastic-white", lid: 8, open: 108, keys: IBOOK_KEYS, pad: { w: 90, d: 60, gap: 16, button: true },
+  latch: true, bar: "plastic-white", catch: [4, 40], button: [89, 9, 6, "plastic-white"], left: IBOOK_LEFT, right: [["optical", 122]], screen: [246, 184],
+};
+// the 14-inch has a deeper deck behind its keys, with a round patch of speaker holes at each end
+const IBOOK_14: Row = {
+  ...IBOOK_12, size: [323, 259, 34], keys: { ...IBOOK_KEYS, u: 19, top: 34 }, pad: { w: 100, d: 68, gap: 18, button: true }, screen: [286, 214],
+  catch: [8, 42], button: [105, 16, 6, "plastic-white"], grilles: [{ x: -134, z: 18, w: 18, d: 16, oval: true }, { x: 134, z: 18, w: 18, d: 16, oval: true }],
+};
+// The aluminium PowerBook G4s of 2003 to 2005: silver keys close together and a trackpad with a button, a hook in the lid and a catch at the front.
+const POWERBOOK_KEYS = { ...SILVER_KEYS, layout: "g4", cap: "visor-silver" } as const;
 const POWERBOOK_12: Row = {
-  size: [277, 219, 30], radius: 8, shell: "alu", lid: 7, open: 108, keys: { ...SILVER_KEYS, u: 18.4, top: 18 }, pad: { w: 90, d: 58, gap: 15, button: true }, frame: "alu",
+  size: [277, 219, 30], radius: 8, shell: "alu", lid: 7, open: 108, keys: { ...POWERBOOK_KEYS, u: 18.4, top: 18 }, pad: { w: 90, d: 58, gap: 15, button: true }, frame: "alu",
+  latch: true, bar: "alu", catch: [6, 40], button: [112, 9, 4.5, "steel"],
   left: [["power", 14], ["ethernet", 30], ["ethernet", 48], ["firewire", 64], ["usba", 81], ["usba", 98], ["minidp", 116], ["jack", 134]], right: [["optical", 112]], screen: [246, 184],
 };
 const POWERBOOK_15: Row = {
-  size: [348, 241, 28], radius: 8, shell: "alu", lid: 7.5, open: 108, keys: SILVER_KEYS, pad: { w: 112, d: 68, gap: 16, button: true }, speakers: true, frame: "alu",
+  size: [348, 241, 28], radius: 8, shell: "alu", lid: 7.5, open: 108, keys: POWERBOOK_KEYS, pad: { w: 112, d: 68, gap: 16, button: true }, speakers: true, frame: "alu",
+  latch: true, bar: "alu", catch: [-9, 40], slot: [97, 128], button: [150, 33, 6, "steel"],
   left: [["power", 16], ["ethernet", 34], ["ethernet", 54], ["firewire", 72], ["usba", 90], ["card", 134]], right: [["jack", 26], ["usba", 44], ["firewire", 62], ["dvi", 96]], screen: [322, 214],
 };
-// The titanium PowerBook G4 of 2001 and 2002: black keys in a dull silver case.
+// The titanium PowerBook G4 of 2001 and 2002: black keys, a satin titanium deck and lid inside a paler frame, a patch of speaker holes each side of the keys,
+// and a slot for discs in the front.
 const TITANIUM: Row = {
-  size: [341, 241, 26], radius: 7, shell: "console-silver", lid: 6, open: 108, keys: { u: 18.8, gap: 1.8, layout: "chiclet-enter", last: "eject", top: 24, well: "recess", cap: "plastic-charcoal", rise: 2, travel: 2 },
-  pad: { w: 96, d: 62, gap: 18, button: true }, speakers: true, frame: "console-silver", left: [["card", 120]], rear: [["slots", 200]], screen: [322, 214],
+  size: [341, 241, 26], radius: 7, shell: "console-silver", deck: "shell-titanium", rim: 9, lidTop: "shell-titanium", lid: 6, open: 108,
+  keys: { u: 18.8, gap: 1.8, layout: "g4", top: 22, well: "recess", cap: "plastic-charcoal", rise: 2, travel: 2 },
+  pad: { w: 96, d: 62, gap: 18, button: true, mat: "shell-titanium" }, frame: "shell-titanium",
+  latch: true, bar: "console-white", catch: [11, 40], slot: [106, 118], button: [153, 37, 6, "steel"],
+  grilles: [{ x: -149, z: 66, w: 18, d: 34 }, { x: 149, z: 72, w: 18, d: 34 }],
+  left: [["jack", 12], ["vent", 34, { long: 30 }], ["card", 84]], right: [["lock", 20], ["vent", 58, { long: 40 }]], rear: [["slots", 200]], screen: [322, 214],
 };
 /** One row for each of the models that share a body. */
 const each = (body: Row, keys: string): Record<string, Row> => Object.fromEntries(keys.split(" ").map((key) => [key, body]));

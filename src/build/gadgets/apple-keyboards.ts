@@ -32,6 +32,8 @@ export interface Board {
   unit?: number;
   gap?: number;
   blocks: readonly Block[];
+  /** One plate of the well's material over the whole top, in place of one under each block. */
+  plate?: boolean;
   extra?: (on: (x: number, z: number, lift?: number) => ReturnType<typeof place>, top: (z: number) => number) => Piece[];
 }
 
@@ -88,8 +90,10 @@ export function keyboard(board: Board): Gadget {
   return {
     pieces: [
       solid(board.body, shell, place(), { weight: 1.6, crease: 18 }),
+      ...(board.plate ? [sheet(board.well, roundRect(w - 1.6, d - 1.6, board.corner, 3), on(0, 0), { weight: 0.6, only: "mesh" })] : []),
       ...board.blocks.flatMap((block): Piece[] => [
-        sheet(board.well, roundRect(block.across * unit + 1.4, block.rows.length * unit * (block.deep ?? 1) + 1.4, 2, 3), on(block.x, block.z), { weight: 0.6, only: block.rows.length > 1 && board.body !== "clear-shell" ? undefined : "mesh" }),
+        // under a whole plate, the block's own outline is left for the drawing
+        ...(board.plate && block.rows.length === 1 ? [] : [sheet(board.well, roundRect(block.across * unit + 1.4, block.rows.length * unit * (block.deep ?? 1) + 1.4, 2, 3), on(block.x, block.z), { weight: 0.6, only: board.plate ? "drawing" : block.rows.length > 1 && board.body !== "clear-shell" ? undefined : "mesh" })]),
         ...layoutOf(board, block).flatMap((layout) => caps(layout, on(block.x, block.z, 0.1))),
       ]),
       ...(board.extra?.(on, top) ?? []),
@@ -271,7 +275,7 @@ export const appleKeyboardWhite = (): Gadget => clearKeyboard("plastic-white", "
 
 /** An aluminium keyboard of the flat years: white keys on a thin slab. */
 const slab = (size: Board["size"], blocks: readonly Block[], extra: Board["extra"]): Gadget =>
-  keyboard({ size, corner: 7, body: "alu", caps: "console-white", well: "alu-dark", shape: FLAT, travel: 1, legends: "mac-full", gap: 3, blocks, extra });
+  keyboard({ size, corner: 7, body: "alu", caps: "console-white", well: "plastic-dove-grey", plate: true, shape: FLAT, travel: 1, legends: "mac-full", gap: 3, blocks, extra });
 
 /** The keys of the compact keyboards: a low row of function keys, five full rows and half-high arrows up and down. */
 const compactBlocks = (z: number, top: string, bottom: string): Block[] => {

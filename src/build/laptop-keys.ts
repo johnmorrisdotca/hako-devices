@@ -2,7 +2,7 @@
 // Every row of a laptop is 14.5 pitches wide, of the Pi's keyboard computer and the ThinkPad 15. `name:width` sets a width (1 where left out), `name:width:height` a key taller than its row, `^depth` at the
 // start of a row the depth of that row in pitches, `@arrows` is the cursor cluster of three pitches, `@pages` and `@turns` a ThinkPad's cluster of six, `=strip:n` a flush touch strip and `_:n` bare deck.
 
-export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "thinkpad-classic" | "thinkpad" | "thinkpad-bar" | "thinkpad-clickpad" | "pi400" | "pi500";
+export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "g4" | "thinkpad-classic" | "thinkpad" | "thinkpad-bar" | "thinkpad-clickpad" | "pi400" | "pi500";
 
 export interface LaptopKey {
   name: string;
@@ -15,6 +15,8 @@ export interface LaptopKey {
   strip?: boolean;
   /** A button of the pointing stick, below the keyboard on the palm rest. */
   below?: boolean;
+  /** A filler the colour of the keys, where the case would show between them: never pressed. */
+  blank?: boolean;
 }
 
 const FUNCTIONS = "f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12";
@@ -56,6 +58,8 @@ interface Layout {
   tallSides?: boolean;
   /** A row on the palm rest, outside the keyboard and its well. */
   below?: string;
+  /** Fillers over the left and right arrows. */
+  filled?: boolean;
 }
 
 /** `$last` is the key at the right end of the top row: Touch ID, power or eject. */
@@ -67,6 +71,8 @@ const LAYOUTS: Readonly<Record<LaptopLayout, Layout>> = {
   "touchbar-escape": { top: "escape:1.25 _:0.25 =strip:11.75 _:0.25 $last", topDepth: 0.55, rows: [...MAC, COMMANDS] },
   chiclet: { top: `escape:1.5 ${FUNCTIONS} $last`, topDepth: 0.55, rows: [...MAC, COMMANDS] },
   "chiclet-enter": { top: `escape:1.5 ${FUNCTIONS} $last`, topDepth: 0.55, rows: [...MAC, ENTERS] },
+  // the white iBooks and the titanium and aluminium PowerBook G4s: a gap after F5 with a filler, and fillers over two of the arrows
+  g4: { top: "escape:1.5 f1 f2 f3 f4 f5 =blank f6 f7 f8 f9 f10 f11 f12", topDepth: 0.55, rows: [...MAC, ENTERS], filled: true },
   pc: { top: `escape:1.5 ${FUNCTIONS} delete`, topDepth: 0.55, rows: PC },
   surface: { top: SURFACE_TOP, topDepth: 0.55, rows: [...PC.slice(0, -1), "control:1.25 fn meta alt space:5.25 alt-right menu @arrows"], tallSides: true },
   "surface-copilot": { top: SURFACE_TOP, topDepth: 0.55, rows: [...PC.slice(0, -1), "control:1.25 fn meta alt space:5.25 alt-right copilot @arrows"], tallSides: true },
@@ -89,7 +95,9 @@ export interface KeyboardSize {
 
 /** Every key of a keyboard, and how deep the whole of it is. */
 export function laptopKeys({ u, gap, layout, last = "touch-id" }: KeyboardSize): { keys: LaptopKey[]; w: number; d: number } {
-  const { top, topDepth, rows, tallSides = false, units = 14.5, below } = LAYOUTS[layout];
+  const { top, topDepth, rows, tallSides = false, units = 14.5, below, filled } = LAYOUTS[layout];
+  let blanks = 0;
+  const blank = () => `blank-${++blanks}`;
   const keys: LaptopKey[] = [];
   const width = units * u;
   let z = 0;
@@ -116,6 +124,7 @@ export function laptopKeys({ u, gap, layout, last = "touch-id" }: KeyboardSize):
           ["arrow-right", 2, tallSides, front],
         ] as const)
           keys.push({ name, x: x + (column + 0.5) * u, z: tall ? middle : at, w: u - gap, d: tall ? d : half });
+        if (filled) for (const column of [0, 2]) keys.push({ name: blank(), x: x + (column + 0.5) * u, z: middle - d / 2 + half / 2, w: u - gap, d: half, strip: true, blank: true });
         x += 3 * u;
         continue;
       }
@@ -139,6 +148,7 @@ export function laptopKeys({ u, gap, layout, last = "touch-id" }: KeyboardSize):
       const span = Number(wide) * u;
       const deep = tall ? Number(tall) * u - gap : d;
       if (name === "=strip") keys.push({ name: "strip", x: x + span / 2, z: middle, w: span - gap, d, strip: true });
+      else if (name === "=blank") keys.push({ name: blank(), x: x + span / 2, z: middle, w: span - gap, d, strip: true, blank: true });
       else if (name !== "_") keys.push({ name, x: x + span / 2, z: tall ? z + gap / 2 + deep / 2 : middle, w: span - gap, d: deep, ...(under ? { below: true } : {}) });
       x += span;
     }

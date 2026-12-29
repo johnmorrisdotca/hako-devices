@@ -38,7 +38,8 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
     d.flat(top, [0, 1, 0], { fill: shell.top, stroke: LINE, sw: 1.2 }, 0.5);
   }
   const up: Vec3 = [0, 0, -1];
-  if (s.deck) d.rect([0, base + 0.05, 0], X, up, w - 4, depth - 4, { fill: PALE.top, stroke: LINE, sw: 0.5 }, 0.8, s.radius - 1.5);
+  const rim = s.rim ?? 2;
+  if (s.deck) d.rect([0, base + 0.05, 0], X, up, w - 2 * rim, depth - 2 * rim, { fill: PALE.top, stroke: LINE, sw: 0.5 }, 0.8, s.radius - 1.5);
   if (s.keys.well === "tray") d.rect([0, base + 0.1, board.z], X, up, board.w + 4, board.d + 4, { fill: "#05080e", stroke: LINE, sw: 0.6 }, 1, 3);
   if (s.keys.well === "recess") d.rect([0, base + 0.1, board.z], X, up, board.w + 6, board.d + 6, { stroke: LINE, sw: 0.6 }, 1, 4);
   const sides: Vec3[][] = [];
@@ -53,7 +54,7 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
       [key.x + key.w / 2 - inset, height, key.z + key.d / 2 - inset],
       [key.x - key.w / 2 + inset, height, key.z + key.d / 2 - inset],
     ];
-    if (key.strip) d.flat(at(0, base + 0.3), [0, 1, 0], { fill: "#05080e", stroke: LINE, sw: 0.4 }, 2);
+    if (key.strip && !key.blank) d.flat(at(0, base + 0.3), [0, 1, 0], { fill: "#05080e", stroke: LINE, sw: 0.4 }, 2);
     else if (special?.cap) own.push({ cap: special.cap, side: [...at(0, base + 0.2), ...at(0.5, y)], top: at(0.5, y) });
     else {
       sides.push([...at(0, base + 0.2), ...at(0.5, y)]);
@@ -75,6 +76,8 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
   for (const plate of s.plates ?? []) d.rect([plate.x, base + plate.h, -depth / 2 + plate.z], X, up, plate.w, plate.d, { fill: "#05080e", stroke: LINE, sw: 0.5 }, 1.5, plate.r ?? 1.5);
   if (s.hinges) for (const x of [-w / 2 + s.hinges.inset, w / 2 - s.hinges.inset]) d.rect([x, base + 5.2, -depth / 2 + 3], X, up, s.hinges.w, 8, { fill: "#56657c", stroke: LINE, sw: 0.7 }, 3.5, 2);
   if (pad) d.rect([pad.x, base + 0.1, pad.z], X, up, pad.w, pad.d, { stroke: LINE, sw: 1 }, 1, 6);
+  for (const g of s.grilles ?? []) d.rect([g.x, base + 0.2, -depth / 2 + g.z], X, up, g.w, g.d, { fill: "#141c2a", stroke: LINE, sw: 0.4 }, 1.2, g.oval ? Math.min(g.w, g.d) / 2 : 2);
+  if (s.button) d.circle([s.button[0], base + 1.4, -depth / 2 + s.button[1]], X, up, s.button[2], { fill: "#56657c", stroke: LINE, sw: 0.5 }, 2.03);
   // the lid: its back and its edge, then the picture on its inside
   d.placed(frame, [-w / 2, w / 2], [-0.5, lid], [0, L], { fills: { bottom: "#0b111c", top: "url(#top)", side: "#1b2433" }, sw: 2, layer: 3 });
   const pt = (x: number, y: number, z: number): Vec3 => new THREE.Vector3(x, y, z).applyMatrix4(model.lidFrame ?? frame).toArray();

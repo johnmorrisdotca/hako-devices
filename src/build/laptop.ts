@@ -4,7 +4,7 @@ import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
 import type { Pack } from "../laptop-moving.ts";
 import { placeKeys } from "./key-caps.ts";
-import { type Box, cyl, disc, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
+import { type Box, cyl, disc, holes, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
 import { bayShape, type Hinges, hinges, type Plate, type Port, type RearPort, rearPorts, sidePorts, stick, stickAt } from "./laptop-features.ts";
 
 export type { Port };
@@ -31,6 +31,8 @@ export interface LaptopSpec {
     /** A black tray under the whole keyboard, a shallow recess the colour of the deck, or each key in a hole of its own. */
     well: "tray" | "recess" | "holes";
     cap?: Material;
+    /** What shows in the gaps round the caps, where it is not black. */
+    shade?: Material;
     /** How high a cap stands and how far it goes down. */
     rise?: number;
     travel?: number;
@@ -38,7 +40,23 @@ export interface LaptopSpec {
     over?: Readonly<Partial<Record<string, { cap?: Material; rise?: number }>>>;
   };
   /** The trackpad, its gap from the front edge, how far its middle is off the laptop's, and a button bar under it on the older ones. Left out: none. */
-  pad?: { w: number; d: number; gap?: number; x?: number; button?: boolean };
+  pad?: { w: number; d: number; gap?: number; x?: number; button?: boolean; mat?: Material };
+  /** How far in from the edge the palm rest's own material starts. */
+  rim?: number;
+  /** The lid shuts with a hook and has no camera: the hook's slot in the top of the frame and a pad at each corner. */
+  latch?: boolean;
+  /** The back of the lid, where it is not the shell's own material. */
+  lidTop?: Material;
+  /** The bar of the hinge, where it is not black. */
+  bar?: Material;
+  /** The button at the front that lets the lid go, in place of the dip for a finger: its middle and length. */
+  catch?: readonly [number, number];
+  /** A slot for discs in the front: its middle and length. */
+  slot?: readonly [number, number];
+  /** Patches of speaker holes in the deck: the middle across and from the back edge, width and depth, oval or not. */
+  grilles?: readonly { x: number; z: number; w: number; d: number; oval?: boolean }[];
+  /** A round power button on the deck: across, from the back edge, its radius and material. */
+  button?: readonly [number, number, number, Material];
   /** A pointing stick among the letters, in this colour. */
   stick?: Material;
   /** Two blocks for hinges in place of the bar. */
@@ -104,15 +122,19 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     if (!s.pack || z > 0 || Math.abs(x - s.pack.x) > s.pack.w / 2 + 5) m.add("rubber", cyl(5, 1, 14), [x, low(z) - 0.3, z]);
   const top = base;
   const well = s.keys.well;
-  if (s.deck) m.add(s.deck, rbox(w - 4, 0.12, d - 4, s.radius - 1.5, 2), [0, top, 0]);
+  const rim = s.rim ?? 2;
+  if (s.deck) m.add(s.deck, rbox(w - 2 * rim, 0.12, d - 2 * rim, s.radius - 1.5, 2), [0, top, 0]);
   if (well === "tray") m.add("hole", rbox(board.w + 4, 0.3, board.d + 4, 3, 1), [0, top + 0.02, board.z]);
   if (well === "recess") {
-    m.add("hole", rbox(board.w + 7, 0.2, board.d + 7, 5, 2), [0, top + 0.02, board.z]);
+    m.add(s.keys.shade ?? "hole", rbox(board.w + 7, 0.2, board.d + 7, 5, 2), [0, top + 0.02, board.z]);
     m.add(s.deck ?? s.shell, rbox(board.w + 5.8, 0.24, board.d + 5.8, 4.5, 2), [0, top + 0.04, board.z]);
   }
-  for (const key of keys) if (key.strip) m.add("black-glass", rbox(key.w, 0.4, key.d, 1.5, 1), [key.x, top + 0.2, key.z]);
+  for (const key of keys) {
+    if (key.blank) m.add(s.keys.cap ?? "plastic-charcoal", rbox(key.w, rise * 0.6, key.d, 1, 1), [key.x, top + 0.2 + rise * 0.3, key.z]);
+    else if (key.strip) m.add("black-glass", rbox(key.w, 0.4, key.d, 1.5, 1), [key.x, top + 0.2, key.z]);
+  }
   const legends = s.keys.layout === "pc" ? "pc" : s.keys.layout.startsWith("surface") ? "surface" : s.keys.layout.startsWith("thinkpad") ? "thinkpad" : "mac";
-  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: "hole" }), ...(s.keys.over ? { over: s.keys.over } : {}), legends }, state);
+  placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: s.keys.shade ?? "hole" }), ...(s.keys.over ? { over: s.keys.over } : {}), legends }, state);
   const nub = s.stick && stickAt(keys);
   if (s.stick && nub) stick(m, nub, top, rise, s.stick);
   // the red line along the front of the left and right buttons
@@ -132,11 +154,23 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   // the trackpad, a hair lower than the deck, and the notch for a finger at the front
   if (pad) {
     m.add("hole", rbox(pad.w + 1.2, 0.2, pad.d + 1.2, 5, 2), [pad.x, top + 0.02, pad.z]);
-    m.add(s.deck ? "plastic-dove-grey" : s.shell, rbox(pad.w, 0.3, pad.d, 4.5, 2), [pad.x, top + 0.06, pad.z]);
+    m.add(pad.mat ?? (s.deck ? "plastic-dove-grey" : s.shell), rbox(pad.w, 0.3, pad.d, 4.5, 2), [pad.x, top + 0.06, pad.z]);
     if (pad.button) m.add("hole", plane(pad.w, 0.8), [pad.x, top + 0.23, pad.z + pad.d / 2 - 13], [-90, 0, 0]);
   }
   const lip = base - low(d / 2);
-  m.add("hole", rbox(48, Math.min(3, lip * 0.3), 2, Math.min(1, lip * 0.14), 2), [0, base - Math.min(1.6, lip * 0.16), d / 2 - 0.5]);
+  if (s.catch) {
+    const [x, long] = s.catch;
+    m.add("hole", rbox(long + 3, 6, 1.6, 2.4, 2), [x, base - lip * 0.45, d / 2 - 0.6]);
+    m.add("steel", rbox(long, 3.6, 1.8, 1.6, 2), [x, base - lip * 0.45, d / 2 - 0.45]);
+  } else m.add("hole", rbox(48, Math.min(3, lip * 0.3), 2, Math.min(1, lip * 0.14), 2), [0, base - Math.min(1.6, lip * 0.16), d / 2 - 0.5]);
+  if (s.slot) m.add("hole", rbox(s.slot[1], 2.6, 1.6, 1, 2), [s.slot[0], base - lip * 0.45, d / 2 - 0.65]);
+  for (const g of s.grilles ?? [])
+    holes(m, { at: [g.x, top + (s.deck ? 0.09 : 0.04), -d / 2 + g.z], turn: [-90, 0, 0], cols: Math.round(g.w / 2.6), rows: Math.round(g.d / 2.6), pitch: [2.6, 2.6], r: 0.75, seg: 6, ...(g.oval ? { keep: (x: number, y: number) => (x / (g.w / 2)) ** 2 + (y / (g.d / 2)) ** 2 <= 1 } : {}) });
+  if (s.button) {
+    const [x, z, r, mat] = s.button;
+    m.add("hole", cyl(r + 0.7, 0.4, 24), [x, top + 0.1, -d / 2 + z]);
+    m.add(mat, cyl(r, 1.4, 24), [x, top + 0.6, -d / 2 + z]);
+  }
   sidePorts(m, w, d, base, low, s.left, s.right);
   rearPorts(m, w, d, base, low, s.rear);
   // the lid, drawn closed and turned open about the hinge
@@ -147,11 +181,15 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   // the outside of the lid, upright to someone behind it
   m.printFace("lid", [0, lid + 0.04, L / 2], [90, 180, 0], 120, 24, frame);
   if (s.hinges) hinges(m, w, d, base, s.hinges);
-  else m.add("plastic-black", cyl(Math.min(4, base * 0.4), w - 60, 16), [0, 0.2, 2], [0, 0, 90], { frame });
+  else m.add(s.bar ?? "plastic-black", cyl(Math.min(4, base * 0.4), w - 60, 16), [0, 0.2, 2], [0, 0, 90], { frame });
   litScreen(m, [0, -0.8, sz], [90, 0, 0], sw, sh, { frame, radius: s.notch ? 5 : 0 });
   m.lidScreen = { w: sw, h: sh, z: sz };
   const high = sz + sh / 2;
   if (s.notch) m.add("bezel", rbox(s.notch, 0.4, 6.4, 2.6, 2), [0, -1, high - 2.6], [0, 0, 0], { frame });
-  m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
+  if (s.lidTop) m.add(s.lidTop, rbox(w - 5, 0.06, L - 5, 0.03, 1), [0, lid, L / 2], [0, 0, 0], { frame });
+  if (s.latch) {
+    m.add("hole", rbox(14, 0.4, 2.4, 0.2, 1), [0, -0.5, L - 3.4], [0, 0, 0], { frame });
+    for (const x of [-w / 2 + 7, w / 2 - 7]) m.add("band-grey", cyl(2.2, 0.8, 16), [x, -0.45, L - 7], [0, 0, 0], { frame });
+  } else m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
   return m;
 }
