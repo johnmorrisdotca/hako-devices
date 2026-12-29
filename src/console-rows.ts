@@ -31,4 +31,13 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["amstrad-cpc-464", "Amstrad CPC 464", "classics", null, {}],
   ["apple-iii", "Apple III", "classics", null, {}],
   ["amiga-2000", "Amiga 2000", "classics", null, {}],
+  ["amstrad-cpc-6128", "Amstrad CPC 6128", "classics", null, {}],
+  ["zx-spectrum-plus2", "ZX Spectrum +2", "classics", null, {}],
+  ["zx-spectrum-plus3", "ZX Spectrum +3", "classics", null, {}],
+  ["atari-falcon030", "Atari Falcon030", "classics", null, {}],
+  ["trs-80-color-computer", "TRS-80 Color Computer", "classics", null, {}],
+  ["amiga-4000", "Amiga 4000", "classics", null, {}],
+  ["ibm-pcjr", "IBM PCjr", "classics", null, {}],
+  ["atari-xegs", "Atari XEGS", "classics", null, {}],
+  ["wondermega", "Wondermega", "classics", null, {}],
 ];

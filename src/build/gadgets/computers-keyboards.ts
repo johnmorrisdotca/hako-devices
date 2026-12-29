@@ -124,7 +124,7 @@ export function cpc464(): Gadget {
 }
 
 export function appleThree(): Gadget {
-  const beige = "case-beige";
+  const beige = "console-buff";
   const keys = keyboard({
     size: [440, 182, 30, 58], corner: 8, body: beige, caps: "console-brown", well: "plastic-char", shape: { high: 8.6, side: 2.4, front: 3.2, back: 1.4, dish: 0.8, round: 1.2 }, travel: 3.5, legends: "compact", unit: 18.6,
     blocks: [
@@ -160,10 +160,130 @@ export function appleThree(): Gadget {
   };
 }
 
+const ST_ROWS = [
+  "escape 1 2 3 4 5 6 7 8 9 0 minus equal backquote backspace:1.5",
+  "tab:1.5 q w e r t y u i o p bracket-left bracket-right delete _0.5",
+  "control:1.75 a s d f g h j k l semicolon quote return:1.75 backslash",
+  "shift:2.25 z x c v b n m comma period slash shift-right:2.25 _1",
+  "_1.5 option:1.5 space:8.5 caps-lock:1.5 _2.5",
+] as const;
+
+export function cpc6128(): Gadget {
+  return keyboard({
+    size: [512, 176, 28, 48], corner: 6, body: "console-ash", caps: "console-cream", well: "console-night", shape: { high: 7.4, side: 2.2, front: 2.8, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 18,
+    blocks: [
+      { x: -70, z: 18, across: 15.5, rows: ST_ROWS },
+      { x: 104, z: 18, across: 3, rows: ["f7 f8 f9", "f4 f5 f6", "f1 f2 f3", "f0 arrow-up numpad-decimal", "arrow-left arrow-down arrow-right"] },
+    ],
+    extra: (on) => [
+      // the panel over the disc drive on the right, with its tables of colours
+      flat("console-night", on(196, -8), 108, 140, 4, 0.2),
+      ...[-46, -34, -22, 6, 18, 30].map((z) => fleck("console-grey", on(196, z), 92, 3, 0.5, 0.4)),
+      ...printed("console-white", "CPC6128", 7, on(212, 54, 0.6)),
+      ...printed("console-white", "AMSTRAD", 8, on(-196, -62, 0.5)),
+      ...printed("console-pale", "128K", 6, on(-124, -62, 0.5), { only: "mesh" }),
+      ...["band-red", "console-green", "console-blue"].map((mat, i) => fleck(mat as Material, on(70 + i * 12, -66), 11, 5, 0.5, 0.25)),
+      flat("hole", front(196, 20, 88.2), 90, 4, 1, 0.3),
+    ],
+  });
+}
+
+export function spectrumPlusTwo(): Gadget {
+  return keyboard({
+    size: [436, 176, 30, 50], corner: 6, body: "console-ash", caps: "console-grey", well: "console-night", shape: { high: 6.6, side: 2, front: 2.4, back: 1.2, dish: 0.4, round: 0.6 }, travel: 3, legends: "compact", unit: 18,
+    blocks: [{ x: -62, z: 22, across: 15, rows: [
+      "true-video inverse-video 1 2 3 4 5 6 7 8 9 0 break _1",
+      "delete graph q w e r t y u i o p enter:2",
+      "extend:1.75 edit a s d f g h j k l enter-low:2.25",
+      "caps-lock:2.25 z x c v b n m period shift-right:2.75 _1",
+      "symbol semicolon quote arrow-left arrow-right space:5.5 arrow-up arrow-down comma symbol-right _0.5",
+    ] }],
+    extra: (on) => [
+      // the tape deck: its window, the striped name and the row of keys
+      flat("console-night", on(146, -30), 122, 72, 4, 0.2),
+      flat("black-glass", on(146, -42), 80, 30, 2, 0.4),
+      ...["band-red", "console-yellow", "console-green", "console-aqua"].map((mat, i) => fleck(mat as Material, on(146, -12 + i * 3.4), 116, 3, 0.3, 0.45)),
+      ...printed("console-white", "DATACORDER", 8, on(146, -8, 0.8)),
+      ...["rec", "play", "rew", "forward", "stop", "pause"].flatMap((name, i) => cap(i === 0 ? "band-red" : "console-night", on, 96 + i * 20, 56, 18, 22, name)),
+      ...printed("band-red", "sinclair", 11, on(-166, -52, 0.5)),
+      ...printed("band-red", "128K", 8, on(10, -52, 0.5)),
+      ...printed("console-white", "ZX Spectrum +2", 8, on(66, -68, 0.5), { only: "mesh" }),
+    ],
+  });
+}
+
+export function spectrumPlusThree(): Gadget {
+  return keyboard({
+    size: [436, 172, 28, 46], corner: 6, body: "console-pitch", caps: "console-coal", well: "console-night", shape: { high: 6.6, side: 2, front: 2.4, back: 1.2, dish: 0.4, round: 0.6 }, travel: 3, legends: "compact", unit: 18,
+    blocks: [{ x: -62, z: 16, across: 15, rows: [
+      "true-video inverse-video 1 2 3 4 5 6 7 8 9 0 break _1",
+      "delete graph q w e r t y u i o p enter:2",
+      "extend:1.75 edit a s d f g h j k l enter-low:2.25",
+      "caps-lock:2.25 z x c v b n m period shift-right:2.75 _1",
+      "symbol semicolon quote arrow-left arrow-right space:5.5 arrow-up arrow-down comma symbol-right _0.5",
+    ] }],
+    extra: (on) => [
+      flat("console-night", on(148, -6), 118, 136, 4, 0.2),
+      ...printed("band-red", "128K", 18, on(148, -30, 0.6)),
+      ...["console-blue", "console-aqua", "console-yellow", "band-red"].map((mat, i) => fleck(mat as Material, on(148, -6 + i * 3.4), 110, 3, 0.3, 0.45)),
+      ...printed("console-white", "FDD", 12, on(148, 20, 0.6)),
+      flat("hole", front(148, 17, 86.2), 92, 4, 1, 0.3),
+      ...printed("band-red", "sinclair", 11, on(-166, -58, 0.5)),
+      ...printed("console-white", "ZX Spectrum +3", 8, on(146, -66, 0.6), { only: "mesh" }),
+    ],
+  });
+}
+
+export function falcon(): Gadget {
+  const grey = "console-slate";
+  return keyboard({
+    size: [470, 312, 34, 62], corner: 7, body: grey, caps: "console-coal", well: "plastic-char", shape: { high: 7.4, side: 2.2, front: 2.8, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 17.6,
+    blocks: [
+      { x: -84, z: 80, across: 15.5, rows: ST_ROWS },
+      { x: 92, z: 62, across: 3, rows: ["insert help undo", "home arrow-up clear", "arrow-left arrow-down arrow-right"] },
+      { x: 172, z: 80, across: 4, rows: ["numpad-left numpad-right numpad-divide numpad-multiply", "numpad7 numpad8 numpad9 numpad-subtract", "numpad4 numpad5 numpad6 numpad-add", "numpad1 numpad2 numpad3 numpad-enter:1:2", "numpad0:2 numpad-decimal _1"] },
+    ],
+    extra: (on) => [
+      // the ribbed cover over the back half and the row of slanted function keys
+      flat("console-grey", on(0, -90), 448, 112, 5, 0.2),
+      ...Array.from({ length: 50 }, (_, i) => fleck("console-ash", on(-216 + i * 8.8, -90), 1.6, 108, 0.4, 0.4)),
+      ...Array.from({ length: 10 }, (_, i) => cap("console-mist", on, -200 + i * 30, -4, 26, 13, `f${i + 1}`)).flat(),
+      ...printed("console-white", "ATARI", 11, on(148, -10, 0.6)),
+      ...printed("console-white", "FALCON 030", 8, on(196, 6, 0.6)),
+    ],
+  });
+}
+
+export function colorComputer(): Gadget {
+  return keyboard({
+    size: [368, 328, 26, 72], corner: 9, body: "console-pale", caps: "console-cream", well: "console-blue", shape: { high: 7, side: 2, front: 2.6, back: 1.2, dish: 0.6, round: 0.6 }, travel: 3, legends: "compact", unit: 18,
+    blocks: [{ x: 0, z: 90, across: 15, rows: [
+      "_0.5 1 2 3 4 5 6 7 8 9 0 minus at break _1",
+      "arrow-up q w e r t y u i o p arrow-left arrow-right _0.5",
+      "arrow-down a s d f g h j k l semicolon enter:1.5 clear",
+      "_0.5 shift:1.5 z x c v b n m comma period slash shift-right:1.5 _1",
+      "_3 space:8 _4",
+    ] }],
+    extra: (on) => [
+      flat("console-blue", on(0, 86), 316, 128, 8, 0.1),
+      flat("console-night", on(-10, 8), 150, 14, 1, 0.3),
+      ...printed("console-white", "Radio Shack", 7, on(-40, 8, 0.6)),
+      ...printed("console-white", "TRS-80", 7, on(40, 8, 0.6)),
+      ...Array.from({ length: 12 }, (_, i) => fleck("hole", on(146, -140 + i * 8), 54, 3, 1, 0.2)),
+      ...["band-red", "console-green", "console-blue"].map((mat, i) => fleck(mat as Material, on(-34 + i * 12, -8), 11, 6, 0.5, 0.3)),
+    ],
+  });
+}
+
 export const KEYBOARD_COMPUTERS = {
   "commodore-plus-4": plusFour,
   "trs-80-model-i": trs80ModelOne,
   "trs-80-model-100": trs80ModelHundred,
   "amstrad-cpc-464": cpc464,
   "apple-iii": appleThree,
+  "amstrad-cpc-6128": cpc6128,
+  "zx-spectrum-plus2": spectrumPlusTwo,
+  "zx-spectrum-plus3": spectrumPlusThree,
+  "atari-falcon030": falcon,
+  "trs-80-color-computer": colorComputer,
 };

@@ -1,7 +1,7 @@
-// Desktop computers of the 1980s and early 1990s, drawn from photographs: the Amiga 2000, 3000, 4000 and CDTV and the IBM PC, XT, AT and PCjr.
+// Desktop machines of the 1980s and early 1990s, drawn from photographs: the Amiga 2000, 3000 and 4000, the IBM PCjr, the Atari XEGS and the Wondermega.
 import type { Material } from "../kit.ts";
-import { type Gadget, type Piece, sheet } from "../solid.ts";
-import { at, back, feet, front, slab, sockets, top, vents } from "./consoles-later.ts";
+import { type Gadget, type Piece, sheet, stud } from "../solid.ts";
+import { at, back, feet, front, slab, slot, sockets, top, vents } from "./consoles-later.ts";
 import { printed } from "./printed.ts";
 
 /** A flat piece on the front at z: its middle (x, y), its size and corner. */
@@ -80,7 +80,111 @@ export function amiga2000(): Gadget {
   };
 }
 
+export function amiga4000(): Gadget {
+  const beige = "console-buff";
+  const [w, d, h] = [380, 395, 125];
+  return {
+    pieces: [
+      slab("key-taupe", at(0, -6, w - 8, d - 10, 4), 3, 38, 2),
+      slab(beige, at(0, 0, w, d, 6), 36, h, 4),
+      panel("console-grey", 0, 80, d / 2, w - 12, 1.4, 0.3),
+      ...printed("console-night", "Commodore", 6, front(-134, 104, d / 2 + 0.4)),
+      ...printed("console-night", "AMIGA 4000", 9, front(-134, 92, d / 2 + 0.4)),
+      panel("console-grey", 80, 102, d / 2, 148, 34, 1.5, 0.2), panel(beige, 80, 102, d / 2, 140, 28, 1, 0.35),
+      ...floppy(beige, 108, 60, d / 2),
+      panel("led-red", -168, 56, d / 2, 10, 4, 0.8), panel("led-green", -150, 56, d / 2, 10, 4, 0.8),
+      panel("console-mist", -40, 60, d / 2, 14, 14, 7, 0.3), panel("hole", -40, 60, d / 2, 3, 9, 1, 0.5),
+      slab("console-grey", at(164, d / 2, 22, 6, 1), 92, 108, 1.2, { press: { names: ["power"], travel: 1.2 } }),
+      vents("console-slate", 18, 8, 3, 70, top(-100, h + 0.1, -110)),
+      ...sockets("din-5", [back(150, 66, -d / 2 - 0.1)]),
+      ...sockets("de-9", [back(116, 66, -d / 2 - 0.1), back(84, 66, -d / 2 - 0.1)]),
+      ...sockets("db-25", [back(30, 66, -d / 2 - 0.1), back(-36, 66, -d / 2 - 0.1)]),
+      ...sockets("db-19", [back(-96, 66, -d / 2 - 0.1)]),
+      ...sockets("rca", [back(130, 100, -d / 2 - 0.1), back(108, 100, -d / 2 - 0.1)]),
+      ...sockets("mains-c14", [back(-152, 66, -d / 2 - 0.1)]),
+      ...feet(w - 30, d - 30),
+    ],
+  };
+}
+
+export function pcJunior(): Gadget {
+  const beige = "console-buff";
+  const [w, d, h] = [353, 290, 97];
+  return {
+    pieces: [
+      slab("key-taupe", at(0, 0, w - 14, d - 8, 4), 3, 30, 2),
+      slab(beige, at(0, 0, w, d, 6), 28, h, 4),
+      // the grille on the left, the drive on the right and the two cartridge slots below
+      ...Array.from({ length: 13 }, (_, i) => panel("key-taupe", -150 + i * 8, 62, d / 2, 3.4, 46, 1.2)),
+      ...bigFloppy(78, 68, d / 2, "drive-door"),
+      ...printed("console-night", "IBM", 11, front(-22, 78, d / 2 + 0.4)),
+      ...printed("console-night", "PCjr", 9, front(-22, 58, d / 2 + 0.4)),
+      panel("hole", -84, 16, d / 2 - 4, 96, 9, 1, 0.2), panel("hole", 60, 16, d / 2 - 4, 96, 9, 1, 0.2),
+      vents("key-taupe", 20, 8, 3, 90, top(-80, h + 0.1, -60)),
+      ...sockets("din-8", [back(120, 50, -d / 2 - 0.1), back(86, 50, -d / 2 - 0.1)]),
+      ...sockets("db-25", [back(10, 50, -d / 2 - 0.1)]),
+      ...sockets("rca", [back(-60, 50, -d / 2 - 0.1), back(-84, 50, -d / 2 - 0.1)]),
+      ...sockets("barrel", [back(-130, 50, -d / 2 - 0.1)]),
+      ...feet(w - 30, d - 30),
+    ],
+  };
+}
+
+export function xeGameSystem(): Gadget {
+  const tan = "console-buff";
+  const [w, d] = [330, 232];
+  return {
+    pieces: [
+      slab("key-taupe", at(0, 0, w - 12, d - 6, 6), 3, 28, 2),
+      slab(tan, at(0, 0, w, d, 7), 26, 56, 3),
+      // the raised back corner with its ribs and the cartridge slot beside it
+      slab(tan, at(-70, -52, 176, 118, [8, 30, 3, 8]), 52, 76, 4),
+      ...Array.from({ length: 16 }, (_, i) => sheet("key-taupe", at(-134 + i * 9, -68, 3, 70, 1), top(0, 76.1, 0), { weight: 0, lift: 0.15, only: "mesh" })),
+      slab(tan, at(58, -48, 112, 66, 6), 54, 66, 2.5),
+      slot(58, 66, -52, 92, 16),
+      ...printed("key-taupe", "ATARI", 26, front(-96, 40, d / 2 + 0.4)),
+      stud("console-mint", 14, 6, 2.5, top(-112, 76, -20), { press: { names: ["power"], travel: 1.5 } }, 36),
+      ...(["console-mint", "console-lemon", "console-peach", "console-lilac"] as const).map((mat, i) => stud(mat, 15, 7, 3, top(8 + i * 40, 56, 70), { press: { names: [["start", "select", "option", "reset"][i]], travel: 1.5 } }, 36)),
+      ...sockets("de-9", [front(62, 40, d / 2 + 0.1), front(112, 40, d / 2 + 0.1)]),
+      ...sockets("din-5", [back(-90, 42, -d / 2 - 0.1)]),
+      ...sockets("rca", [back(-20, 42, -d / 2 - 0.1), back(4, 42, -d / 2 - 0.1)]),
+      ...sockets("barrel", [back(110, 42, -d / 2 - 0.1)]),
+      ...feet(w - 30, d - 30),
+    ],
+  };
+}
+
+export function wondermega(): Gadget {
+  const blue = "case-ink";
+  return {
+    pieces: [
+      // the long block on the left and the round end with the lid on the right
+      slab(blue, at(-70, 0, 250, 208, [10, 4, 4, 10]), 4, 62, 4),
+      stud(blue, 128, 58, 4, top(66, 4, 0), {}, 72),
+      stud("console-grey", 100, 8, 3, top(66, 62, -2), {}, 64),
+      stud("console-slate", 88, 6, 3, top(66, 68, -2), { press: { names: ["open"], travel: 1 } }, 64),
+      stud("console-night", 20, 3, 1, top(66, 73.5, -2), {}, 36),
+      slab("console-night", at(66, 82, 64, 24, 6), 60, 70, 2),
+      ...printed("console-white", "ACCESS", 5, top(66, 70.2, 82)),
+      ...[[152, -40], [166, -8], [168, 24], [160, 56]].map(([x, z], i) => stud("console-night", 8, 6, 2, top(x, 60, z), { press: { names: [["play", "stop", "back", "next"][i]], travel: 0.8 } }, 28)),
+      ...[-160, -126].map((x, i) => stud("console-silver", 16, 8, 3, top(x, 62, 70), { press: { names: [i ? "reset" : "power"], travel: 1.2 } }, 36)),
+      panel("console-night", -96, 40, 104, 188, 5, 1),
+      ...printed("console-pale", "WONDERMEGA", 11, top(-96, 62.2, -76)),
+      ...printed("console-pale", "SEGA", 9, top(-20, 62.2, -76)),
+      ...sockets("de-9", [front(-120, 22, 104.1), front(-60, 22, 104.1)]),
+      ...sockets("din-8", [back(-130, 30, -104.1)]),
+      ...sockets("rca", [back(-80, 30, -104.1), back(-58, 30, -104.1)]),
+      ...sockets("barrel", [back(-160, 30, -104.1)]),
+      ...feet(300, 180),
+    ],
+  };
+}
+
 export const RETRO_COMPUTERS = {
   "amiga-2000": amiga2000,
   "amiga-3000": amiga3000,
+  "amiga-4000": amiga4000,
+  "ibm-pcjr": pcJunior,
+  "atari-xegs": xeGameSystem,
+  wondermega,
 };

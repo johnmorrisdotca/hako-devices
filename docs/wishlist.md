@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 494 distinct shapes still to build. 2293 entries are already built: the 1413 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 485 distinct shapes still to build. 2302 entries are already built: the 1422 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,13 +31,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **499** | **45** | **303** |
+| **2** | **Game consoles** | **499** | **43** | **303** |
 |  | Nintendo | 165 | 8 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 3 | 41 |
-|  | Sega | 32 | 7 | 15 |
+|  | Sega | 32 | 6 | 15 |
 |  | GoPro | 27 | 0 | 16 |
-|  | Atari | 18 | 3 | 8 |
+|  | Atari | 18 | 2 | 8 |
 |  | Microsoft | 16 | 0 | 11 |
 |  | NEC | 14 | 3 | 4 |
 |  | Yubico | 12 | 0 | 12 |
@@ -78,18 +78,18 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Analogue | 1 | 1 | 0 |
 |  | Entex | 1 | 1 | 0 |
 |  | Tapwave | 1 | 1 | 0 |
-| **3** | **Retro home computers** | **72** | **41** | **26** |
-|  | Commodore | 21 | 4 | 17 |
+| **3** | **Retro home computers** | **72** | **34** | **26** |
+|  | Commodore | 21 | 3 | 17 |
 |  | Apple | 8 | 5 | 1 |
 |  | Acorn | 6 | 4 | 1 |
-|  | Atari | 6 | 2 | 4 |
+|  | Atari | 6 | 1 | 4 |
 |  | Sinclair | 6 | 5 | 2 |
-|  | Amstrad | 4 | 3 | 0 |
-|  | IBM | 4 | 4 | 0 |
+|  | Amstrad | 4 | 0 | 0 |
+|  | IBM | 4 | 3 | 0 |
 |  | Panasonic | 2 | 2 | 0 |
 |  | Philips | 2 | 2 | 0 |
 |  | Sony | 2 | 2 | 0 |
-|  | Tandy | 2 | 1 | 0 |
+|  | Tandy | 2 | 0 | 0 |
 |  | Sharp | 1 | 1 | 0 |
 |  | Texas Instruments | 1 | 0 | 1 |
 |  | Yamaha | 1 | 1 | 0 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **494** | **2070** |
+|  | **Total** | **2869** | **485** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (499 machines, 45 shapes to build)
+### Phase 2: Game consoles (499 machines, 43 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -748,9 +748,9 @@ Atari Lynx (1989) *built*, Atari Lynx II (1991) *built*.
 
 Atari Home Pong (1975).
 
-**Atari XE** (1 machines, 1 shapes)
+**Atari XE** (1 machines, 0 shapes)
 
-Atari XEGS (1987).
+Atari XEGS (1987) *built*.
 
 **Bally Astrocade** (1 machines, 1 shapes)
 
@@ -1056,9 +1056,9 @@ Dreamcast (1998) *built*, Dreamcast controller (1998) *built*, GD-ROM (1998) *bu
 
 Game Gear (1990) *built*, Game Gear cartridge (1990) *built*.
 
-**Sega Genesis** (8 machines, 3 shapes)
+**Sega Genesis** (8 machines, 2 shapes)
 
-Mega Drive / Genesis (model 1) (1988) *built*, Mega Drive cartridge (1988) *built*, TeraDrive (1991), Wondermega (1992), Mega Drive / Genesis (model 2) (1993) *built*, Mega Jet (1993), Nomad (1995) *built*, Genesis 3 (1998) *built*.
+Mega Drive / Genesis (model 1) (1988) *built*, Mega Drive cartridge (1988) *built*, TeraDrive (1991), Wondermega (1992) *built*, Mega Drive / Genesis (model 2) (1993) *built*, Mega Jet (1993), Nomad (1995) *built*, Genesis 3 (1998) *built*.
 
 **Sega Master System** (4 machines, 0 shapes)
 
@@ -1164,7 +1164,7 @@ YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built
 
 iQue Player (2003).
 
-### Phase 3: Retro home computers (72 machines, 41 shapes to build)
+### Phase 3: Retro home computers (72 machines, 34 shapes to build)
 
 **Acorn Archimedes** (1 machines, 1 shapes)
 
@@ -1178,13 +1178,13 @@ BBC Micro Model A (1981), BBC Micro Model B (1981), BBC Micro Model B+ (1985), B
 
 Acorn Electron (1983).
 
-**Amstrad CPC** (2 machines, 1 shapes)
+**Amstrad CPC** (2 machines, 0 shapes)
 
-Amstrad CPC 464 (1984) *built*, Amstrad CPC 6128 (1985).
+Amstrad CPC 464 (1984) *built*, Amstrad CPC 6128 (1985) *built*.
 
-**Amstrad ZX Spectrum** (2 machines, 2 shapes)
+**Amstrad ZX Spectrum** (2 machines, 0 shapes)
 
-ZX Spectrum +2 (1986), ZX Spectrum +3 (1987).
+ZX Spectrum +2 (1986) *built*, ZX Spectrum +3 (1987) *built*.
 
 **Apple I** (1 machines, 1 shapes)
 
@@ -1202,25 +1202,25 @@ Apple III (1980) *built*.
 
 Atari 400 (1979) *built*, Atari 800 (1979) *built*, Atari 800XL (1983) *built*.
 
-**Atari ST** (3 machines, 2 shapes)
+**Atari ST** (3 machines, 1 shapes)
 
-Atari 520ST (1985) *built*, Atari 1040ST (1986), Atari Falcon030 (1992).
+Atari 520ST (1985) *built*, Atari 1040ST (1986), Atari Falcon030 (1992) *built*.
 
 **Commodore 8-bit** (8 machines, 2 shapes)
 
 Commodore VIC-20 (1980) *built*, Commodore 64 (1982) *built*, Commodore 16 (1984), Commodore Plus/4 (1984) *built*, Commodore SX-64 (1984) *built*, Commodore 128 (1985) *built*, Commodore 64C (1986) *built*, Commodore 65 (prototype) (1990).
 
-**Commodore Amiga** (12 machines, 2 shapes)
+**Commodore Amiga** (12 machines, 1 shapes)
 
-Amiga 1000 (1985) *built*, Amiga 1000 keyboard (1985) *built*, Amiga 1000 mouse (1985) *built*, Amiga 2000 (1987) *built*, Amiga 500 (1987) *built*, Amiga 3000 (1990) *built*, Amiga 500 Plus (1991), CDTV (1991), Amiga 1200 (1992) *built*, Amiga 4000 (1992), Amiga 600 (1992) *built*, Amiga CD32 (1993) *built*.
+Amiga 1000 (1985) *built*, Amiga 1000 keyboard (1985) *built*, Amiga 1000 mouse (1985) *built*, Amiga 2000 (1987) *built*, Amiga 500 (1987) *built*, Amiga 3000 (1990) *built*, Amiga 500 Plus (1991), CDTV (1991), Amiga 1200 (1992) *built*, Amiga 4000 (1992) *built*, Amiga 600 (1992) *built*, Amiga CD32 (1993) *built*.
 
 **Commodore PET** (1 machines, 0 shapes)
 
 Commodore PET 2001 (1977) *built*.
 
-**IBM PC** (4 machines, 4 shapes)
+**IBM PC** (4 machines, 3 shapes)
 
-IBM Personal Computer 5150 (1981), IBM Personal Computer XT 5160 (1983), IBM PCjr (1984), IBM Personal Computer AT 5170 (1984).
+IBM Personal Computer 5150 (1981), IBM Personal Computer XT 5160 (1983), IBM PCjr (1984) *built*, IBM Personal Computer AT 5170 (1984).
 
 **IMSAI** (1 machines, 1 shapes)
 
@@ -1270,9 +1270,9 @@ ZX Spectrum 16K/48K (1982) *built*, ZX Spectrum+ (1984), ZX Spectrum 128 (1985).
 
 Sony HiTBiT HB-75 (1984), Sony HB-F1 (1986).
 
-**Tandy TRS-80** (2 machines, 1 shapes)
+**Tandy TRS-80** (2 machines, 0 shapes)
 
-TRS-80 Model I (1977) *built*, TRS-80 Color Computer (1980).
+TRS-80 Model I (1977) *built*, TRS-80 Color Computer (1980) *built*.
 
 **Texas Instruments TI-99** (1 machines, 0 shapes)
 
