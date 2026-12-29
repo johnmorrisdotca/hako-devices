@@ -14,7 +14,7 @@ const faced = (mat: Material, word: string, high: number, x: number, y: number, 
 const press = (name: string) => ({ press: { names: [name], travel: 1 } });
 const soft = (x: number, z: number, w: number, d: number, r: number | readonly [number, number, number, number]): Point[] => plate(x - w / 2, -z - d / 2, x + w / 2, -z + d / 2, r, 8);
 /** A side profile, (z towards the viewer, y up), drawn across from x0 to x1. */
-const across = (mat: Material, profile: readonly Point[], x0: number, x1: number, edge = 3) =>
+export const across = (mat: Material, profile: readonly Point[], x0: number, x1: number, edge = 3) =>
   body(mat, [...profile].reverse().map(([z, y]): Point => [-z, y]), x0, x1, { front: edge, back: edge, steps: 2 }, place(0, 0, 0, 0, 90, 0), { plain: true });
 
 export function nextKeyboard(): Gadget {

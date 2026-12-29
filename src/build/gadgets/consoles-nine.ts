@@ -8,9 +8,9 @@ import { plate } from "./flat-shell.ts";
 import { body } from "./pocket-parts.ts";
 import { printed } from "./printed.ts";
 
-const flatTop = (mat: Material, word: string, high: number, x: number, y: number, z: number, turn = 0) => printed(mat, word, high, top(x, y + 0.3, z), { turn, only: "mesh" });
-const faced = (mat: Material, word: string, high: number, x: number, y: number, z: number) => printed(mat, word, high, front(x, y, z + 0.5), { only: "mesh" });
-const press = (name: string) => ({ press: { names: [name], travel: 1 } });
+export const flatTop = (mat: Material, word: string, high: number, x: number, y: number, z: number, turn = 0) => printed(mat, word, high, top(x, y + 0.3, z), { turn, only: "mesh" });
+export const faced = (mat: Material, word: string, high: number, x: number, y: number, z: number) => printed(mat, word, high, front(x, y, z + 0.5), { only: "mesh" });
+export const press = (name: string) => ({ press: { names: [name], travel: 1 } });
 /** A plan with round corners drawn smoothly, the corners given as front right, back right, back left and front left. */
 const soft = (x: number, z: number, w: number, d: number, r: number | readonly [number, number, number, number]): Point[] => plate(x - w / 2, -z - d / 2, x + w / 2, -z + d / 2, r, 8);
 const button = (mat: Material, x: number, y: number, z: number, r: number, high: number, name: string) => stud(mat, r, high, Math.min(1.5, r / 3), top(x, y, z), press(name), 24);

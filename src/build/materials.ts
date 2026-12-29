@@ -330,6 +330,8 @@ export const MATERIALS = {
   "console-leaf": { color: "#17590a", metal: 0, rough: 0.55 },
   "console-navy": { color: "#071f6a", metal: 0, rough: 0.55 },
   "console-emate": { color: "#082a33", metal: 0.1, rough: 0.25 },
+  "console-straw": { color: "#8c8350", metal: 0, rough: 0.55 },
+  "console-marigold": { color: "#c8860a", metal: 0, rough: 0.5 },
   "console-blue": { color: "#0b3a8c", metal: 0, rough: 0.5 },
   "clamshell-indigo": { color: "#252f6e", metal: 0.1, rough: 0.35 },
   "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
