@@ -46,21 +46,25 @@ export const QWERTY_NAMES = [..."qwertyuiop", "bracket-left", "bracket-right"];
 export const HOME_NAMES = [..."asdfghjkl", "semicolon", "quote", "number-sign"];
 export const BOTTOM_NAMES = ["less-than", ..."zxcvbnm", "comma", "period", "slash"];
 
+/** A D outline `by` further out on every side. */
+const around = (shape: readonly (readonly [number, number])[], by: number): [number, number][] => shape.map(([x, z]) => [x + Math.sign(x) * by, z + Math.sign(z) * by]);
 /** A socket of the D kind on the tray's back, `long` mm from end to end: its opening, its steel, the dark inside and its rows of pins. */
 export const dsub = (x: number, long: number, pins: number, mat: Material = "hole"): Piece[] => {
   const w = long - 14;
   const shape = [[-w / 2, -4.2], [w / 2, -4.2], [w / 2 - 1.6, 4.2], [-w / 2 + 1.6, 4.2]] as const;
-  const pin = { gap: 2.76 - 1, over: 14, seg: 6, only: "mesh" as const };
+  const pin = { gap: 2.76 - 1, over: 14, seg: 3 };
   return [
     back.mark("slot", x, 14.5, long + 3, 16, { r: 3.4 }),
     back.mark("metal", x, 14.5, long, 12.5, { r: 1.6, mat: "alu-dark", over: 2 }),
-    { is: "plate", mat, plan: shape, y0: 0, y1: 0.9, fine: true, frame: behind.clone().multiply(new THREE.Matrix4().makeTranslation(-x, 14.5, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
-    { ...back.round("metal", x, 15.9, 1, { cols: pins, ...pin }), only: "mesh" },
-    { ...back.round("metal", x, 13.1, 1, { cols: pins - 1, ...pin }), only: "mesh" },
+    { is: "plate", mat, plan: shape, y0: 0, y1: 0.9, fine: true, only: "drawing", frame: behind.clone().multiply(new THREE.Matrix4().makeTranslation(-x, 14.5, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
+    // the shell stands out from the case, open towards the plug, with the pins inside it; a coloured socket has its colour on the shell
+    { is: "plate", mat: mat === "hole" ? "alu" : mat, plan: around(shape, 0.8), hole: shape, y0: 0, y1: 3.4, fine: true, only: "mesh", frame: behind.clone().multiply(new THREE.Matrix4().makeTranslation(-x, 14.5, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)) },
+    { ...back.round("metal", x, 15.9, 1.1, { cols: pins, ...pin }), only: "mesh" },
+    { ...back.round("metal", x, 13.1, 1.1, { cols: pins - 1, ...pin }), only: "mesh" },
     back.round("metal", x, 14.5, 4.4, { cols: 2, gap: long - 10.6, over: 4, seg: 6 }),
   ];
 };
-export const phono = (x: number, mat: Material): Piece[] => [back.round("metal", x, 14.5, 9.4, { mat, over: 2 }), back.round("slot", x, 14.5, 5.4, { over: 4 }), back.round("metal", x, 14.5, 2.6, { over: 6, seg: 8 })];
+export const phono = (x: number, mat: Material): Piece[] => [back.round("metal", x, 14.5, 9.4, { mat, over: 2 }), back.round("slot", x, 14.5, 5.4, { over: 4, open: { deep: 8, pins: [1] } }), back.round("metal", x, 14.5, 2.6, { over: 6, seg: 8 })];
 
 /** Where the keys stand: just over the deck, with their rows down it. */
 export const keyFrame = () => slope(RIDGE).multiply(new THREE.Matrix4().makeTranslation(0, 0.3, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));

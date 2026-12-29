@@ -61,13 +61,13 @@ const player = (x: number): Piece[] => [
   front.mark("slot", x, 34.5, 41, 6.5),
   front.mark("key", x, 34.5, 39, 4.5, { mat: "plastic-stone-grey" }),
   front.mark("dark", x, 21.5, 40.5, 11.5, { r: 3, mat: "rubber-grey" }),
-  front.mark("slot", x, 21.5, 11, 7, { cols: 3, gap: 1.6, over: 1 }),
+  front.mark("slot", x, 21.5, 11, 7, { cols: 3, gap: 1.6, over: 1, open: { pins: [3] } }),
 ];
 /** A round socket for a cable: its coloured ring, the metal in it and the hole. */
 const jack = (x: number, mat: "wire-red" | "plastic-white" | "usb-amber"): Piece[] => [
   back.round("dark", x, 21, 9.5, { mat, over: 1 }),
   back.round("metal", x, 21, 6.2, { over: 2 }),
-  back.round("slot", x, 21, 2.6, { over: 3 }),
+  back.round("slot", x, 21, 2.6, { over: 3, open: {} }),
 ];
 
 /** The foot and the two side blocks. */
@@ -115,18 +115,18 @@ const DETAILS: Piece[] = [
   // the back, as seen from behind: the wide socket in the left block, the row of sockets under the band, and the mains socket in the right block
   blockBack.mark("dark", -99.5, 21, 62, 29, { r: 2, mat: "rubber-grey" }),
   blockBack.mark("metal", -99.5, 17.5, 56, 14, { over: 1 }),
-  blockBack.mark("slot", -99.5, 17.5, 50, 6, { over: 2 }),
+  blockBack.mark("slot", -99.5, 17.5, 50, 6, { over: 2, open: { tongue: [44, 2, 0, 20] } }),
   back.mark("panel", 0, 24.5, 120, 27, { r: 1.5, mat: "grey-shade" }),
   back.mark("metal", -46.5, 21.5, 17, 9),
-  back.mark("slot", -46.5, 21.5, 13, 5, { over: 1 }),
+  back.mark("slot", -46.5, 21.5, 13, 5, { over: 1, open: { pins: [4] } }),
   ...jack(-29, "wire-red"),
   ...jack(-14.5, "plastic-white"),
   back.mark("dark", -3, 21, 5, 5, { mat: "matt-black" }),
   ...jack(8, "usb-amber"),
   back.mark("metal", 44, 20.5, 21, 10),
-  back.mark("slot", 44, 20.5, 17, 6, { over: 1 }),
+  back.mark("slot", 44, 20.5, 17, 6, { over: 1, open: { pins: [8] } }),
   blockBack.mark("dark", 97, 18.5, 27, 15, { r: 2, mat: "rubber-grey" }),
-  blockBack.mark("slot", 97, 18.5, 20, 9, { r: 4.4, over: 1 }),
+  blockBack.mark("slot", 97, 18.5, 20, 9, { r: 4.4, over: 1, open: { pins: [2] } }),
   blockBack.round("metal", 92, 18.5, 2.6, { over: 2 }),
   blockBack.round("metal", 102, 18.5, 2.6, { over: 2 }),
 ];

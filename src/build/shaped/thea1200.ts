@@ -17,10 +17,10 @@ export const THEA1200: DeskSpec = {
     back.mark("slot", -22, 14.5, 11, 11, { r: 1.6, mat: "groove-deep" }),
     back.mark("key", -22, 14.5, 9.4, 9.4, { r: 1.2, mat: "console-cream", over: 2 }),
     back.mark("metal", -5.7, 14.5, 9.4, 3.6, { r: 1.8, mat: "alu-dark" }),
-    back.mark("slot", -5.7, 14.5, 8.2, 2.4, { r: 1.2, over: 3 }),
+    back.mark("slot", -5.7, 14.5, 8.2, 2.4, { r: 1.2, over: 3, socket: "usb-c" }),
     back.mark("metal", 15, 14.5, 15.4, 6, { r: 1.4, mat: "alu-dark" }),
-    back.mark("slot", 15, 14.5, 14, 4.6, { r: 1, over: 3 }),
+    back.mark("slot", 15, 14.5, 14, 4.6, { r: 1, over: 3, socket: "hdmi" }),
     back.mark("dark", 15, 14.9, 11, 1.3, { mat: "plastic-char", over: 5 }),
-    ...USB.flatMap((x) => [back.mark("slot", x, 15.6, 14.4, 6.8, { r: 0.6 }), back.mark("metal", x, 15.6, 13.4, 5.8, { mat: "alu-dark", over: 2 }), back.mark("slot", x, 15.6, 12.2, 4.6, { over: 3 }), back.mark("dark", x, 16.8, 11, 1.7, { mat: "plastic-white", over: 5 })]),
+    ...USB.flatMap((x) => [back.mark("slot", x, 15.6, 14.4, 6.8, { r: 0.6 }), back.mark("metal", x, 15.6, 13.4, 5.8, { mat: "alu-dark", over: 2 }), back.mark("slot", x, 15.6, 12.2, 4.6, { over: 3, socket: "usb-a" }), back.mark("dark", x, 16.8, 11, 1.7, { mat: "plastic-white", over: 5 })]),
   ],
 };

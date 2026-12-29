@@ -2,7 +2,7 @@
 // its keys, grooves and sockets were measured on four photographs of the machine (Wikimedia Commons, by Piotr Doroszewski and Ajne01), solved together to one camera each; the key pitch of
 // 19.05 mm gives the same width as the museum. No badge's words and no mark on any key.
 import * as THREE from "three";
-import { type DeskSpec, onFace, type Piece } from "../desk.ts";
+import { type DeskSpec, type Mark, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { backSide, cap, keyboard, PITCH, rightSide, slope } from "./commodore-parts.ts";
@@ -85,7 +85,7 @@ export const wedge = ({ plastic, shade, keys, functions, plate }: WedgeColours):
 ];
 
 /** An opening in the back, from one height to another. */
-export const opening = (x: number, w: number, y0: number, y1: number): Piece => back.mark("slot", x, (y0 + y1) / 2, w, y1 - y0);
+export const opening = (x: number, w: number, y0: number, y1: number, open?: Mark["open"]): Piece => back.mark("slot", x, (y0 + y1) / 2, w, y1 - y0, { open });
 /** An opening with the edge of the board in it, and the board's fingers. */
 const edge = (x: number, w: number, fingers: number, pitch: number): Piece[] => [
   opening(x, w, 3.4, 17),
@@ -94,13 +94,13 @@ const edge = (x: number, w: number, fingers: number, pitch: number): Piece[] => 
 ];
 /** What the back keeps in both: the cartridge slot with the ribs on its floor, the channel switch and the aerial socket. */
 export const BACK_LEFT: Piece[] = [
-  opening(-125.5, 72.4, 6.4, 25.6),
+  opening(-125.5, 72.4, 6.4, 25.6, { deep: 10, pins: [22] }),
   back.mark("dark", -125.5, 9, 70, 5, { mat: "beige-shade", over: 1 }),
   back.mark("slot", -65.7, 18.6, 10, 7, { over: 1 }),
   back.mark("key", -63.4, 18.6, 4.6, 5, { mat: "plastic-char", over: 2 }),
   back.round("slot", -40.5, 21.5, 12, { over: 1 }),
   back.round("metal", -40.5, 21.5, 8.6, { over: 2 }),
-  back.round("slot", -40.5, 21.5, 3.4, { over: 3 }),
+  back.round("slot", -40.5, 21.5, 3.4, { over: 3, open: {} }),
 ];
 
 export const COMMODORE_64C: DeskSpec = {
@@ -114,7 +114,7 @@ export const COMMODORE_64C: DeskSpec = {
     right.mark("dark", 71.3, 21.4, 11, 5.4, { mat: "plastic-char", over: 1 }),
     right.mark("shell", 89, 21.2, 17.6, 14, { mat: "plastic-char", over: 1 }),
     right.round("shell", 89, 21.4, 13.6, { mat: "plastic-grey", over: 2 }),
-    right.round("slot", 89, 21.4, 11.6, { over: 3 }),
+    right.round("slot", 89, 21.4, 11.6, { over: 3, open: { pins: [4, 3] } }),
     // the back, as seen from behind
     ...BACK_LEFT,
     ...din(-2.3, 19.8, "plastic-char", { w: 17, h: 17, r: 8.5 }),

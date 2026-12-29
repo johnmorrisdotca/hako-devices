@@ -57,9 +57,11 @@ const front = (x: number) =>
   onFace("front", 0, new THREE.Matrix4().makeTranslation(x, 0, frontZ(x)).multiply(new THREE.Matrix4().makeRotationY(Math.atan(((WAVE * Math.PI) / JOIN) * Math.sin((Math.PI * x) / JOIN)))));
 
 /** A socket for a controller: a pale ring, the dark mouth sunk in it, flat above and round below, and its row of pins. */
+/** A controller socket's mouth: flat above, round below. */
+const MOUTH: [number, number][] = [[-7.5, 5.2], [-7.5, -0.4], [-6.1, -3.8], [-2.7, -5.2], [2.7, -5.2], [6.1, -3.8], [7.5, -0.4], [7.5, 5.2]];
 const socket = (x: number): Piece[] => [
   front(x).mark("shell", 0, 26, 22, 21, { r: 10.2, mat: "plastic-light-grey" }),
-  front(x).mark("slot", 0, 26.2, 15, 10.4, { r: 4.8, over: 1 }),
+  front(x).mark("slot", 0, 26.2, 15, 10.4, { r: 4.8, over: 1, open: { outline: MOUTH, pins: [3] } }),
   front(x).mark("slot", 0, 29.2, 15, 4.4, { over: 1 }),
   front(x).mark("metal", 0, 27, 6.4, 1.1, { mat: "alu-dark", over: 2 }),
 ];
@@ -99,5 +101,7 @@ export const NINTENDO_64: DeskSpec = {
     back.mark("slot", 28, 25.5, 132, 21, { r: 2.5 }),
     back.mark("shell", -8, 25, 30, 11, { r: 2, mat: "plastic-char", over: 1 }),
     back.mark("shell", 66, 25, 38, 13, { r: 2, mat: "plastic-char", over: 1 }),
+    { ...back.mark("slot", -8, 25, 26, 8, { r: 1.5, over: 4, open: { tongue: [22, 2, 0, 12] } }), only: "mesh" },
+    { ...back.mark("slot", 66, 25, 34, 10, { r: 1.5, over: 4, open: { pins: [3, 3] } }), only: "mesh" },
   ],
 };
