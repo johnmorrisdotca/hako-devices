@@ -167,7 +167,7 @@ export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: re
 }
 
 export const coreGrafx = (): Gadget => pcEngine(undefined, undefined, ["console-night", "console-slate", true]);
-export const coreGrafxTwo = (): Gadget => pcEngine(undefined, undefined, ["console-silver", "console-slate", true]);
+export const coreGrafxTwo = (): Gadget => pcEngine(undefined, undefined, ["console-mist", "console-night", true]);
 
 /** The black American one of 1989, as wide as a keyboard, with a broad stub behind for the add-ons: 305 by 178 by 45 mm. */
 export function turboGrafx(): Gadget {
