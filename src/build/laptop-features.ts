@@ -5,7 +5,7 @@ import type { Pack } from "../laptop-moving.ts";
 import { box, type Box, cyl, disc, type Material, rbox } from "./kit.ts";
 import type { LaptopKey } from "./laptop-keys.ts";
 
-export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "card" | "dvi" | "vga" | "firewire" | "ethernet" | "minidp" | "displayport" | "optical" | "lock" | "connect" | "power" | "vent" | "switch";
+export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "card" | "dvi" | "vga" | "firewire" | "ethernet" | "minidp" | "displayport" | "floppy" | "optical" | "lock" | "connect" | "power" | "vent" | "switch";
 
 export interface PortDetail {
   /** The height of its middle above the desk; left out: half way up the side. */
@@ -33,6 +33,7 @@ const MOUTHS: Readonly<Record<Exclude<PortKind, "jack" | "power" | "vent" | "swi
   ethernet: [12.5, 10],
   minidp: [8, 4.8],
   displayport: [17, 5.6],
+  floppy: [92, 3.6],
   optical: [128, 3],
   lock: [3.5, 7],
   connect: [24, 4.2],
@@ -67,16 +68,22 @@ export function sidePorts(m: Box, w: number, d: number, base: number, low: (z: n
     }
 }
 
-/** A socket at the back: what it is and how far its middle is from the left corner. */
-export type RearPort = readonly ["dc" | "slots", number];
+/** A socket at the back: what it is and how far its middle is from the left corner. A door is a shut cover, from its left end and this long. */
+export type RearPort = readonly ["dc" | "slots" | "jack" | "lock", number] | readonly ["door", number, number];
 
 /** The sockets of the back face. A ThinkPad's power goes into a yellow ring. */
 export function rearPorts(m: Box, w: number, d: number, base: number, low: (z: number) => number, rear: readonly RearPort[] = []) {
   const z = -d / 2;
   const middle = (base + low(z)) / 2;
-  for (const [kind, from] of rear) {
+  for (const [kind, from, long = 0] of rear) {
     const x = -w / 2 + from;
-    if (kind === "dc") {
+    if (kind === "jack") m.add("hole", disc(4, 16), [x, middle, z - 0.06], [0, 180, 0]);
+    else if (kind === "lock") m.add("hole", rbox(8, 2.6, 1, 0.4, 1), [x, middle - 5, z + 0.4]);
+    else if (kind === "door") {
+      const tall = base - low(z) - 5;
+      for (const up of [-tall / 2, tall / 2]) m.add("hole", box(long, 0.6, 0.6), [x + long / 2, middle + up, z]);
+      for (const at of [x, x + long]) m.add("hole", box(0.6, tall, 0.6), [at, middle, z]);
+    } else if (kind === "dc") {
       m.add("button-yellow", disc(4.2, 18), [x, middle, z - 0.06], [0, 180, 0]);
       m.add("hole", disc(2.6, 14), [x, middle, z - 0.12], [0, 180, 0]);
     } else for (let i = 0; i < 5; i++) m.add("hole", rbox(5, 7, 1, 0.8, 1), [x + (i - 2) * 8, middle, z + 0.4]);

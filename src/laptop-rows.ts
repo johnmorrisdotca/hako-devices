@@ -69,4 +69,13 @@ export const LAPTOP_ROWS: readonly (readonly [string, string, Size, Partial<Reco
   ["powerbook-g4-gigabit-ethernet", "PowerBook G4 (Gigabit Ethernet)", [341, 241, 26], { "usb-a": 2, ethernet: 1, audio: 1, power: 1 }],
   ["powerbook-g4-1ghz-867mhz", "PowerBook G4 (1GHz/867MHz)", [341, 241, 26], { "usb-a": 2, ethernet: 1, audio: 1, power: 1 }],
   ["powerbook-g4-dvi", "PowerBook G4 (DVI)", [341, 241, 26], { "usb-a": 2, ethernet: 1, audio: 1, power: 1 }],
+  ["macintosh-powerbook-140", "Macintosh PowerBook 140", [286, 236, 57], { serial: 2, audio: 1, power: 1 }],
+  ["macintosh-powerbook-145", "Macintosh PowerBook 145", [286, 236, 57], { serial: 2, audio: 1, power: 1 }],
+  ["macintosh-powerbook-145b", "Macintosh PowerBook 145B", [286, 236, 57], { serial: 2, audio: 1, power: 1 }],
+  ["macintosh-powerbook-160", "Macintosh PowerBook 160", [286, 236, 57], { serial: 2, audio: 1, power: 1 }],
+  ["macintosh-powerbook-165", "Macintosh PowerBook 165", [286, 236, 57], { serial: 2, audio: 1, power: 1 }],
+  ["macintosh-powerbook-165c", "Macintosh PowerBook 165c", [286, 236, 57], { serial: 2, audio: 1, power: 1 }],
+  ["macintosh-powerbook-170", "Macintosh PowerBook 170", [286, 236, 57], { serial: 2, audio: 1, power: 1 }],
+  ["macintosh-powerbook-180", "Macintosh PowerBook 180", [286, 236, 57], { serial: 2, audio: 1, power: 1 }],
+  ["macintosh-powerbook-180c", "Macintosh PowerBook 180c", [286, 236, 59], { serial: 2, audio: 1, power: 1 }],
 ];

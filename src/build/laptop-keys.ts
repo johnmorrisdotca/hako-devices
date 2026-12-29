@@ -2,7 +2,7 @@
 // Every row of a laptop is 14.5 pitches wide, of the Pi's keyboard computer and the ThinkPad 15. `name:width` sets a width (1 where left out), `name:width:height` a key taller than its row, `^depth` at the
 // start of a row the depth of that row in pitches, `@arrows` is the cursor cluster of three pitches, `@pages` and `@turns` a ThinkPad's cluster of six, `=strip:n` a flush touch strip and `_:n` bare deck.
 
-export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "g4" | "thinkpad-classic" | "thinkpad" | "thinkpad-bar" | "thinkpad-clickpad" | "pi400" | "pi500";
+export type LaptopLayout = "notch" | "magic" | "butterfly" | "touchbar" | "touchbar-escape" | "chiclet" | "chiclet-enter" | "pc" | "surface" | "surface-copilot" | "g4" | "powerbook" | "thinkpad-classic" | "thinkpad" | "thinkpad-bar" | "thinkpad-clickpad" | "pi400" | "pi500";
 
 export interface LaptopKey {
   name: string;
@@ -17,6 +17,8 @@ export interface LaptopKey {
   below?: boolean;
   /** A filler the colour of the keys, where the case would show between them: never pressed. */
   blank?: boolean;
+  /** A button that is not a rectangle: its corners about its middle. */
+  outline?: readonly (readonly [number, number])[];
 }
 
 const FUNCTIONS = "f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12";
@@ -60,6 +62,8 @@ interface Layout {
   below?: string;
   /** Fillers over the left and right arrows. */
   filled?: boolean;
+  /** Buttons of other shapes on the palm rest: their corners across from the middle and back from the keyboard's back edge. */
+  buttons?: Readonly<Record<string, readonly (readonly [number, number])[]>>;
 }
 
 /** `$last` is the key at the right end of the top row: Touch ID, power or eject. */
@@ -73,6 +77,15 @@ const LAYOUTS: Readonly<Record<LaptopLayout, Layout>> = {
   "chiclet-enter": { top: `escape:1.5 ${FUNCTIONS} $last`, topDepth: 0.55, rows: [...MAC, ENTERS] },
   // the white iBooks and the titanium and aluminium PowerBook G4s: a gap after F5 with a filler, and fillers over two of the arrows
   g4: { top: "escape:1.5 f1 f2 f3 f4 f5 =blank f6 f7 f8 f9 f10 f11 f12", topDepth: 0.55, rows: [...MAC, ENTERS], filled: true },
+  // the PowerBooks of 1991 to 1994: no function keys, every arrow a full key, and two curved buttons about the ball
+  powerbook: {
+    top: "backquote 1 2 3 4 5 6 7 8 9 0 minus equal delete:1.5", topDepth: 1,
+    rows: [...MIDDLE, "control option command:1.75 escape space:4.75 enter arrow-left arrow-right arrow-down arrow-up"],
+    buttons: {
+      "ball-button": [[-38.5, 104.3], [-20, 99.5], [0, 97.7], [20, 99.8], [38, 105.3], [38, 125], [19.5, 124], [18, 115], [10, 107.5], [0, 105], [-10, 107.5], [-18, 115], [-19.5, 124], [-38, 124]],
+      "front-button": [[-32.5, 162], [-17, 160.5], [-8, 164], [0, 165.5], [8, 164], [17, 160.8], [31, 162.5], [30, 177], [18, 184], [0, 187], [-18, 184], [-31.5, 177]],
+    },
+  },
   pc: { top: `escape:1.5 ${FUNCTIONS} delete`, topDepth: 0.55, rows: PC },
   surface: { top: SURFACE_TOP, topDepth: 0.55, rows: [...PC.slice(0, -1), "control:1.25 fn meta alt space:5.25 alt-right menu @arrows"], tallSides: true },
   "surface-copilot": { top: SURFACE_TOP, topDepth: 0.55, rows: [...PC.slice(0, -1), "control:1.25 fn meta alt space:5.25 alt-right copilot @arrows"], tallSides: true },
@@ -95,7 +108,7 @@ export interface KeyboardSize {
 
 /** Every key of a keyboard, and how deep the whole of it is. */
 export function laptopKeys({ u, gap, layout, last = "touch-id" }: KeyboardSize): { keys: LaptopKey[]; w: number; d: number } {
-  const { top, topDepth, rows, tallSides = false, units = 14.5, below, filled } = LAYOUTS[layout];
+  const { top, topDepth, rows, tallSides = false, units = 14.5, below, filled, buttons = {} } = LAYOUTS[layout];
   let blanks = 0;
   const blank = () => `blank-${++blanks}`;
   const keys: LaptopKey[] = [];
@@ -154,6 +167,11 @@ export function laptopKeys({ u, gap, layout, last = "touch-id" }: KeyboardSize):
     }
     z += depth;
     if (!under) end = z;
+  }
+  for (const [name, corners] of Object.entries(buttons)) {
+    const [xs, zs] = [corners.map((each) => each[0]), corners.map((each) => each[1])];
+    const [x, at] = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2];
+    keys.push({ name, x, z: at, w: Math.max(...xs) - Math.min(...xs), d: Math.max(...zs) - Math.min(...zs), below: true, outline: corners.map(([px, pz]) => [px - x, pz - at] as const) });
   }
   return { keys, w: width, d: end };
 }

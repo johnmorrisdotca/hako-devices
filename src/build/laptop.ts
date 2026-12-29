@@ -4,11 +4,12 @@ import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
 import type { Pack } from "../laptop-moving.ts";
 import { placeKeys } from "./key-caps.ts";
-import { type Box, cyl, disc, holes, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
+import { box, type Box, cyl, disc, holes, lathe, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
 import { bayShape, type Hinges, hinges, type Plate, type Port, type RearPort, rearPorts, sidePorts, stick, stickAt } from "./laptop-features.ts";
 
 export type { Port };
 import { type KeyboardSize, type LaptopKey, laptopKeys } from "./laptop-keys.ts";
+import type { LegendSet } from "./legends.ts";
 import { perforation } from "./macs.ts";
 import { litScreen } from "./screens.ts";
 
@@ -38,9 +39,23 @@ export interface LaptopSpec {
     travel?: number;
     /** Keys with a colour or a height of their own, by name. */
     over?: Readonly<Partial<Record<string, { cap?: Material; rise?: number }>>>;
+    /** Whose words are written on the caps, where the layout does not say. */
+    legends?: LegendSet;
   };
   /** The trackpad, its gap from the front edge, how far its middle is off the laptop's, and a button bar under it on the older ones. Left out: none. */
   pad?: { w: number; d: number; gap?: number; x?: number; button?: boolean; mat?: Material };
+  /** Where the lid turns, from the back edge, and how far it reaches from there. Left out: at the back, over the whole depth. */
+  hinge?: readonly [number, number];
+  /** A trackball on the middle line: from the back edge, and its radius. */
+  ball?: { z: number; r: number };
+  /** A hinge of round barrels side by side: their radius, each one's left and right end, and how many slots for the speaker the middle one has. */
+  barrels?: { r: number; parts: readonly (readonly [number, number])[]; slots?: number };
+  /** A raised panel on the back of the lid from the hinge, deeper in the middle than at its ends. */
+  lidPanel?: { w: number; ends: number; middle: number };
+  /** Ribs down the back of the lid, from the panel to near the front: the width they are spread over and how many. */
+  grooves?: { w: number; n: number };
+  /** The lid shuts with a sliding catch at the middle of its top edge, with a rubber strip each side. */
+  slide?: boolean;
   /** How far in from the edge the palm rest's own material starts. */
   rim?: number;
   /** The lid shuts with a hook and has no camera: the hook's slot in the top of the frame and a pad at each corner. */
@@ -86,23 +101,23 @@ export function laptopPlan(s: LaptopSpec) {
   const board = laptopKeys(s.keys);
   const back = -d / 2 + s.keys.top;
   const keys: (LaptopKey & { z: number })[] = board.keys.map((key) => ({ ...key, z: back + key.z }));
-  const L = d - 3;
+  const [axis, L] = s.hinge ?? [3, d - 3];
   const [sw, sh] = s.screen;
   const chin = s.chin ?? Math.max(6, L - sh - (w - sw) / 2);
   const open = s.open ?? 112;
   const frame = new THREE.Matrix4()
-    .makeTranslation(0, base + 0.4, -d / 2 + 3)
+    .makeTranslation(0, base + 0.4, -d / 2 + axis)
     .multiply(new THREE.Matrix4().makeRotationX((-open * Math.PI) / 180));
   const lift = s.taper === undefined ? 0 : base - s.taper;
   /** How far the underside stands above the desk at `z`. */
   const low = (z: number) => (lift * (z + d / 2)) / d;
   const pad = s.pad && { ...s.pad, x: s.pad.x ?? 0, z: d / 2 - s.pad.d / 2 - (s.pad.gap ?? 8) };
-  return { w, d, h, low, lid, base, keys, board: { w: board.w, d: board.d, z: back + board.d / 2 }, L, sw, sh, sz: chin + sh / 2, frame, rise: s.keys.rise ?? 1.8, travel: s.keys.travel ?? 1.6, pad };
+  return { w, d, h, low, lid, base, keys, board: { w: board.w, d: board.d, z: back + board.d / 2 }, axis, L, sw, sh, sz: chin + sh / 2, frame, rise: s.keys.rise ?? 1.8, travel: s.keys.travel ?? 1.6, pad };
 }
 
 /** A laptop's mesh. With a state that is live or has keys pressed, every key is a part of its own. */
 export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
-  const { w, d, low, lid, base, keys, board, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
+  const { w, d, low, lid, base, keys, board, axis, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
   const edge = Math.min(3.2, base * 0.24);
   // over a bay the deck is a plate of its own
   const tall = s.pack ? base - 3 : base;
@@ -133,7 +148,7 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     if (key.blank) m.add(s.keys.cap ?? "plastic-charcoal", rbox(key.w, rise * 0.6, key.d, 1, 1), [key.x, top + 0.2 + rise * 0.3, key.z]);
     else if (key.strip) m.add("black-glass", rbox(key.w, 0.4, key.d, 1.5, 1), [key.x, top + 0.2, key.z]);
   }
-  const legends = s.keys.layout === "pc" ? "pc" : s.keys.layout.startsWith("surface") ? "surface" : s.keys.layout.startsWith("thinkpad") ? "thinkpad" : "mac";
+  const legends = s.keys.legends ?? (s.keys.layout === "pc" ? "pc" : s.keys.layout.startsWith("surface") ? "surface" : s.keys.layout.startsWith("thinkpad") ? "thinkpad" : "mac");
   placeKeys(m, keys, new THREE.Matrix4().makeTranslation(0, top + 0.22, 0), { rise, travel, cap: s.keys.cap ?? "plastic-charcoal", ...(well === "tray" ? {} : { around: s.keys.shade ?? "hole" }), ...(s.keys.over ? { over: s.keys.over } : {}), legends }, state);
   const nub = s.stick && stickAt(keys);
   if (s.stick && nub) stick(m, nub, top, rise, s.stick);
@@ -156,6 +171,20 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     m.add("hole", rbox(pad.w + 1.2, 0.2, pad.d + 1.2, 5, 2), [pad.x, top + 0.02, pad.z]);
     m.add(pad.mat ?? (s.deck ? "plastic-dove-grey" : s.shell), rbox(pad.w, 0.3, pad.d, 4.5, 2), [pad.x, top + 0.06, pad.z]);
     if (pad.button) m.add("hole", plane(pad.w, 0.8), [pad.x, top + 0.23, pad.z + pad.d / 2 - 13], [-90, 0, 0]);
+  }
+  if (s.ball) {
+    const { z, r } = s.ball;
+    const at = -d / 2 + z;
+    m.add("hole", cyl(r * 1.38 + 0.8, 0.4, 32), [0, top + 0.1, at]);
+    m.add(s.shell, cyl(r * 1.38, 3, 32), [0, top + 1.5, at]);
+    m.add("hole", cyl(r + 0.8, 0.4, 32), [0, top + 3, at]);
+    const dome = lathe(Array.from({ length: 7 }, (_, i): [number, number] => [r * Math.cos((i * Math.PI) / 12), r * 0.75 * Math.sin((i * Math.PI) / 12)]), 28);
+    m.add("plastic-grey", dome, [0, top + 2.9, at]);
+  }
+  if (s.barrels) {
+    const { r, parts, slots = 0 } = s.barrels;
+    for (const [from, to] of parts) m.add(s.shell, cyl(r, to - from - 0.8, 24), [(from + to) / 2, base + 0.6, -d / 2 + axis], [0, 0, 90]);
+    for (let i = 0; i < slots; i++) m.add("hole", box(1.5, 0.6, r * 0.9), [(i - (slots - 1) / 2) * 3, base + 0.6 + r * 0.72, -d / 2 + axis + r * 0.72], [45, 0, 0]);
   }
   const lip = base - low(d / 2);
   if (s.catch) {
@@ -190,6 +219,26 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   if (s.latch) {
     m.add("hole", rbox(14, 0.4, 2.4, 0.2, 1), [0, -0.5, L - 3.4], [0, 0, 0], { frame });
     for (const x of [-w / 2 + 7, w / 2 - 7]) m.add("band-grey", cyl(2.2, 0.8, 16), [x, -0.45, L - 7], [0, 0, 0], { frame });
-  } else m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
+  } else if (!s.slide) m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
+  if (s.slide) {
+    m.add(s.shell, rbox(24, 7, 8, 1, 2), [0, 2.6, L - 2], [0, 0, 0], { frame });
+    for (let i = -2; i <= 2; i++) m.add("hole", box(1, 0.4, 5), [i * 3.4, -0.95, L - 2], [0, 0, 0], { frame });
+    for (const x of [-72, 72]) m.add("rubber", rbox(112, 1.2, 4, 0.6, 1), [x, -0.7, L - 5], [0, 0, 0], { frame });
+  }
+  const edge2 = (x: number) => (s.lidPanel ? s.lidPanel.ends + (s.lidPanel.middle - s.lidPanel.ends) * Math.max(0, 1 - ((2 * x) / s.lidPanel.w) ** 2) : 0);
+  if (s.lidPanel) {
+    const half = s.lidPanel.w / 2;
+    // the shape's y runs towards the back of the base, against the lid's own z
+    const outline = [new THREE.Vector2(-half, -2), new THREE.Vector2(half, -2), ...Array.from({ length: 13 }, (_, i) => new THREE.Vector2(half - (i * half) / 6, -edge2(half - (i * half) / 6)))];
+    m.add(s.shell, slab(new THREE.Shape(outline), 1.4, 0.5, { bevelSeg: 1 }), [0, lid - 0.4, 0], [0, 0, 0], { frame });
+  }
+  if (s.grooves) {
+    const { w: across, n } = s.grooves;
+    for (let i = 0; i < n; i++) {
+      const x = -across / 2 + (across * i) / (n - 1);
+      const from = edge2(x) + 6;
+      m.add("plastic-stone-grey", box(1.4, 0.5, L - 14 - from), [x, lid + 0.15, (from + L - 14) / 2], [0, 0, 0], { frame });
+    }
+  }
   return m;
 }

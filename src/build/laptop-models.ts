@@ -2,6 +2,7 @@
 // A further model is a further row. What each row was traced from is in data/drawn-from.json.
 import type { LaptopSpec, Port } from "./laptop.ts";
 import { PC_LAPTOPS } from "./pc-laptop-models.ts";
+import { POWERBOOKS } from "./powerbook-models.ts";
 
 /** The keyboards Apple has shipped: one key pitch and the space between two caps. */
 const MAGIC = { u: 19, gap: 2.6 } as const;
@@ -158,4 +159,5 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   ...each(POWERBOOK_15, "powerbook-g4-15-inch-fw800 powerbook-g4-15-inch-1-5-1-33ghz powerbook-g4-12-inch-1-5-ghz-15-inch-1-67-1-5ghz-17-inch-1-67-ghz-15-inch powerbook-g4-12-inch-15-inch-17-inch-double-layer-sd-15-inch"),
   ...each(TITANIUM, "powerbook-g4-2001 powerbook-g4-gigabit-ethernet powerbook-g4-1ghz-867mhz powerbook-g4-dvi"),
   ...PC_LAPTOPS,
+  ...POWERBOOKS,
 };

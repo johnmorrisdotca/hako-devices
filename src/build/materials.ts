@@ -74,6 +74,8 @@ export const MATERIALS = {
   "plastic-stone-grey": { color: "#646462", metal: 0, rough: 0.62 },
   "stone-shade": { color: "#575755", metal: 0, rough: 0.62 },
   "plastic-dove-grey": { color: "#696b70", metal: 0, rough: 0.6 },
+  // the dark grey of the first PowerBooks
+  "shell-slate": { color: "#36383c", metal: 0, rough: 0.68 },
   // a ThinkPad's blue Enter key
   "key-blue": { color: "#3b4a74", metal: 0, rough: 0.55 },
   "button-red": { color: "#a3141a", metal: 0, rough: 0.35 },
