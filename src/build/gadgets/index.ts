@@ -49,6 +49,8 @@ import { APPLE_GADGETS } from "./apple.ts";
 import { IBOOK } from "./ibook.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
+import { PACKS } from "../../laptop-moving.ts";
+import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
 import { DISCS } from "./discs.ts";
 import { FLOPPIES } from "./floppies.ts";
@@ -69,6 +71,7 @@ import { BOARDS } from "./boards.ts";
 import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
+import { CANDYBAR_GADGETS } from "./candybars.ts";
 import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
 import { REMOTES } from "./remotes.ts";
@@ -245,7 +248,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...USB_ADAPTERS,
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
+  ...CANDYBAR_GADGETS,
   ...APPLE_GADGETS,
+  "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
+  "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),
 };
 
 /** Standalone drawings awaiting review. The controllers and door also fit their consoles. */

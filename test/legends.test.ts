@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "vitest";
 import { inkOn, type LegendSet, legendGeometry, legendOf } from "../src/build/legends.ts";
 
-const SETS: LegendSet[] = ["mac", "pc", "pi", "compact", "ibook", "commodore", "commodore-128", "pet", "amiga", "phone", "thumbs", "reader"];
+const SETS: LegendSet[] = ["mac", "pc", "thinkpad", "pi", "compact", "ibook", "commodore", "commodore-128", "pet", "amiga", "phone", "thumbs", "reader"];
 const NAMES = [
   ..."abcdefghijklmnopqrstuvwxyz0123456789",
   ..."escape tab caps-lock shift shift-right control option command return enter delete backspace fn alt f1 f12 minus equal bracket-left bracket-right backslash semicolon quote comma period slash backquote".split(" "),

@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { type Box, type Material, roundedSquare, type Vec3 } from "../build/kit.ts";
 import { type LaptopSpec, laptopPlan } from "../build/laptop.ts";
+import { stickAt } from "../build/laptop-features.ts";
 import { type Drawing, type SolidStyle, X } from "./drawing.ts";
 import { homePicture } from "./pictures.ts";
 
@@ -14,6 +15,7 @@ const SHELLS: Partial<Record<Material, SolidStyle>> = {
   "shell-space-grey": DARK,
   "plastic-black": DARK,
   "matte-black": DARK,
+  "matt-black": DARK,
   "shell-dark-blue": { top: "#1b2433", front: "#141c2a", side: "#0f1622" },
   "plastic-white": PALE,
   "deck-white": PALE,
@@ -22,6 +24,7 @@ const SHELLS: Partial<Record<Material, SolidStyle>> = {
 const CAPS: Partial<Record<Material, readonly [string, string]>> = {
   "plastic-white": ["#3a475c", "#6a7a92"],
   "shell-silver": ["#2c3648", "#56657c"],
+  "key-blue": ["#2a3a63", "#44598c"],
 };
 
 export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: readonly string[] = []) {
@@ -40,8 +43,10 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
   if (s.keys.well === "recess") d.rect([0, base + 0.1, board.z], X, up, board.w + 6, board.d + 6, { stroke: LINE, sw: 0.6 }, 1, 4);
   const sides: Vec3[][] = [];
   const tops: Vec3[][] = [];
+  const own: { cap: Material; side: Vec3[]; top: Vec3[] }[] = [];
   for (const key of keys) {
-    const y = base + 0.2 + rise - (pressed.includes(key.name) ? travel : 0);
+    const special = s.keys.over?.[key.name];
+    const y = base + 0.2 + (special?.rise ?? rise) - (pressed.includes(key.name) ? travel : 0);
     const at = (inset: number, height: number): Vec3[] => [
       [key.x - key.w / 2 + inset, height, key.z - key.d / 2 + inset],
       [key.x + key.w / 2 - inset, height, key.z - key.d / 2 + inset],
@@ -49,6 +54,7 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
       [key.x - key.w / 2 + inset, height, key.z + key.d / 2 - inset],
     ];
     if (key.strip) d.flat(at(0, base + 0.3), [0, 1, 0], { fill: "#05080e", stroke: LINE, sw: 0.4 }, 2);
+    else if (special?.cap) own.push({ cap: special.cap, side: [...at(0, base + 0.2), ...at(0.5, y)], top: at(0.5, y) });
     else {
       sides.push([...at(0, base + 0.2), ...at(0.5, y)]);
       tops.push(at(0.5, y));
@@ -57,7 +63,18 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
   const [side, top] = CAPS[s.keys.cap ?? "key"] ?? ["#0f1622", "#232e40"];
   d.shapes(sides, { fill: side, stroke: LINE, sw: 0.45 }, 2, true);
   d.shapes(tops, { fill: top, stroke: LINE, sw: 0.35 }, 2.01);
-  d.rect([0, base + 0.1, pad.z], X, up, pad.w, pad.d, { stroke: LINE, sw: 1 }, 1, 6);
+  for (const key of own) {
+    const [under, over] = CAPS[key.cap] ?? [side, top];
+    d.shapes([key.side], { fill: under, stroke: LINE, sw: 0.45 }, 2, true);
+    d.shapes([key.top], { fill: over, stroke: LINE, sw: 0.35 }, 2.02);
+  }
+  const nub = s.stick && stickAt(keys);
+  if (nub) d.circle([nub[0], base + 0.4 + rise + 2, nub[1]], X, up, 3.9, { fill: "#d5333c", stroke: LINE, sw: 0.4 }, 2.03);
+  if (s.stick)
+    for (const key of keys) if (key.below && key.name !== "click-middle") d.rect([key.x, base + 0.4 + rise, key.z + key.d / 2], X, up, key.w - 2, 1.4, { fill: "#d5333c" }, 2.04);
+  for (const plate of s.plates ?? []) d.rect([plate.x, base + plate.h, -depth / 2 + plate.z], X, up, plate.w, plate.d, { fill: "#05080e", stroke: LINE, sw: 0.5 }, 1.5, plate.r ?? 1.5);
+  if (s.hinges) for (const x of [-w / 2 + s.hinges.inset, w / 2 - s.hinges.inset]) d.rect([x, base + 5.2, -depth / 2 + 3], X, up, s.hinges.w, 8, { fill: "#56657c", stroke: LINE, sw: 0.7 }, 3.5, 2);
+  if (pad) d.rect([pad.x, base + 0.1, pad.z], X, up, pad.w, pad.d, { stroke: LINE, sw: 1 }, 1, 6);
   // the lid: its back and its edge, then the picture on its inside
   d.placed(frame, [-w / 2, w / 2], [-0.5, lid], [0, L], { fills: { bottom: "#0b111c", top: "url(#top)", side: "#1b2433" }, sw: 2, layer: 3 });
   const pt = (x: number, y: number, z: number): Vec3 => new THREE.Vector3(x, y, z).applyMatrix4(model.lidFrame ?? frame).toArray();

@@ -74,6 +74,8 @@ export const MATERIALS = {
   "plastic-stone-grey": { color: "#646462", metal: 0, rough: 0.62 },
   "stone-shade": { color: "#575755", metal: 0, rough: 0.62 },
   "plastic-dove-grey": { color: "#696b70", metal: 0, rough: 0.6 },
+  // a ThinkPad's blue Enter key
+  "key-blue": { color: "#3b4a74", metal: 0, rough: 0.55 },
   "button-red": { color: "#a3141a", metal: 0, rough: 0.35 },
   "button-green": { color: "#0e5e30", metal: 0, rough: 0.35 },
   "button-blue": { color: "#1a3a9e", metal: 0, rough: 0.35 },
@@ -108,6 +110,12 @@ export const MATERIALS = {
   "glass-gold": { color: "#b9a478", metal: 0.55, rough: 0.28 },
   "glass-red": { color: "#a3202b", metal: 0.35, rough: 0.2 },
   "glass-purple": { color: "#6c5b8c", metal: 0.35, rough: 0.2 },
+  "glass-frost": { color: "#bac5d3", metal: 0, rough: 0.2 },
+  "shell-granite": { color: "#4c5466", metal: 0.35, rough: 0.55 },
+  "glass-coral": { color: "#4a86a6", metal: 0.35, rough: 0.18 },
+  "glass-sky": { color: "#6f9fd2", metal: 0.2, rough: 0.14 },
+  "glass-orchid": { color: "#4d4956", metal: 0.35, rough: 0.2 },
+  "glass-cream": { color: "#cfc7b6", metal: 0.05, rough: 0.3 },
   "leather-black": { color: "#17181a", metal: 0, rough: 0.82 },
   "leather-grey": { color: "#4a4b4e", metal: 0, rough: 0.82 },
   // the plastics and shells of the older Macs
@@ -122,7 +130,7 @@ export const MATERIALS = {
   "shell-midnight-green": { color: "#3c4a44", metal: 0.85, rough: 0.42 },
   "shell-orange": { color: "#c9652c", metal: 0.85, rough: 0.42 },
   "shell-orange-panel": { color: "#d4835a", metal: 0.1, rough: 0.5 },
-  "front-glass": { color: "#030406", metal: 0, rough: 0.62 },
+  "front-glass": { color: "#030406", metal: 0, rough: 0.2 },
   "pale-glass": { color: "#d6d8da", metal: 0, rough: 0.14 },
   /** A green-grey LCD, as on the older candybar phones. */
   "lcd-grey": { color: "#8d9a84", metal: 0, rough: 0.42 },

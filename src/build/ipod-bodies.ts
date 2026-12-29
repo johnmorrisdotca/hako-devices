@@ -97,6 +97,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
   {
     key: "ipod-touch-5th-generation",
     shell: "shell-silver",
+    face: "plastic-white",
     r: 7.5,
     edge: 1.8,
     screen: [49.92, 88.61, 17.39, 0.4],
@@ -125,6 +126,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
   {
     key: "ipod-touch-6th-generation",
     shell: "shell-silver",
+    face: "plastic-white",
     r: 7.5,
     edge: 1.8,
     screen: [49.92, 88.61, 17.39, 0.4],
@@ -189,6 +191,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
   {
     key: "ipod-nano-7th-generation",
     shell: "alu",
+    face: "plastic-white",
     r: 3.1,
     edge: 1.2,
     screen: [30.2, 54.4, 5.58, 0.4],

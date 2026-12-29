@@ -1,0 +1,12 @@
+// The Galaxy Notes. Sizes and displays are from each model's Wikipedia infobox. Places are read off photographs of Wikimedia Commons (data/drawn-from.json); the rise of a camera and the
+// places of keys and sockets are estimates. No marks.
+import type { SlabBody } from "./slab-body.ts";
+
+export const GALAXY_NOTE_BODIES: readonly SlabBody[] = [
+  // 151.1 x 80.5 x 9.4 mm. A wide titanium-grey back: a ringed camera in the middle near the top with the flash beside it and a speaker slot at the foot.
+  { key: "samsung-galaxy-note-ii", shell: "shell-space-grey", r: 10, edge: 3.5, screen: [69.11, 122.87, 14, 0.6], front: { camera: [58, 6.8, 1.5], receiver: [13, 1.6, 6.8], key: [143.5, 15, 7.5, 3] }, back: { plateau: [34.14, 5.63, 10.83, 10.37, 3.33, 1, "steel"], rise: 1.3, lenses: [[39.42, 10.67, 3.61]], flash: [[50.52, 11.26, 2.22]], slots: [[21.93, 130.66, 8.61, 3.85, 1.11, "alu-dark"]], panels: [[1.2, 148.7, "shell-graphite", 1.2, 8.8]] }, left: [["button", 36.26, 21.15]], right: [["button", 37.77, 11.33]], top: [["jack", 24.15]], bottom: [["micro-usb", 40.25]] },
+  // 153.5 x 78.6 x 8.5 mm. A black stitched-leather back in a metal frame: a square camera and under it a framed slot for the flash. The grain is not drawn.
+  { key: "samsung-galaxy-note-4", shell: "shell-space-grey", r: 8, edge: 2.2, screen: [70.98, 126.19, 13.66, 0.6], front: { camera: [59, 7, 1.5], receiver: [13, 1.6, 7], key: [146, 15, 6.5, 3] }, back: { plateau: [32.63, 9.78, 14.53, 15.59, 2.37, 1.2, "steel"], rise: 1.4, lenses: [[39.74, 17.43, 4.45]], flash: [[36.78, 33.64, 1.78]], slots: [[33.52, 30.88, 12.75, 5.5, 2.67, "steel"], [18.39, 133.01, 6.53, 3.67, 0.89, "alu-dark"]], panels: [[1.2, 151.1, "leather-black", 1.2, 6.8]] }, left: [["button", 36.84, 21.49]], right: [["button", 38.38, 11.51]], top: [["jack", 23.58]], bottom: [["micro-usb", 39.3]] },
+  // 153.5 x 73.5 x 7.9 mm. Blue coral glass curved on both sides: a square camera in the middle near the top and a tall black slot beside it for the flash.
+  { key: "samsung-galaxy-note7", shell: "glass-coral", face: "glass-coral", r: 9, edge: 3.8, screen: [70.98, 126.19, 13.66, 0.6], front: { camera: [51.13, 6.92, 2.03], receiver: [13.36, 2.31, 6.92], key: [146.86, 15.69, 6.35, 3.2] }, back: { plateau: [30.67, 17.39, 14.37, 14.36, 2.76, 1, "steel"], rise: 1.2, lenses: [[37.58, 24.57, 4.42]], flash: [[52.5, 21.26, 1.66]], slots: [[49.18, 17.95, 6.63, 12.98, 1.93, "black-glass"]] }, left: [["button", 36.84, 21.49]], right: [["button", 38.38, 11.51]], top: [], bottom: [["jack", 19.85], ["usb-c", 36.75]] },
+];

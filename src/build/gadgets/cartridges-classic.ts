@@ -26,7 +26,7 @@ const grips = (mat: Material, shade: Material, half: number, out: number, y0: nu
     ...grooves(shade, times(ribs - 1, (k): [number, number, number, number] => [1 - deep / 2, first + (k + 0.5) * pitch, deep / 2 - 1, first + (k + 0.5) * pitch]), pitch * 0.3, (s > 0 ? facing.right : facing.left)(s * (half + out), 0, 0), { ...inMesh }),
   ]);
 
-/** The black cartridge of 1983 with ribbed grips at its upper sides: 82 by 106 by 20 mm. The front is traced from two photographs that are free to use, the back from one whose page is not known. */
+/** The black cartridge of 1983 with ribbed grips at its upper sides: 82 by 106 by 20 mm. The front is traced from two photographs that are free to use, the back from a photograph whose page is not known. */
 export function sg1000Cartridge(): Gadget {
   const [W, H, T] = [80, 105, 20];
   const [y0, y1] = [39.4, 103.8];
