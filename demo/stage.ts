@@ -134,7 +134,10 @@ export function createStage(startStyle: () => string) {
       const button = el("button", { type: "button", textContent: t(words) });
       button.dataset.testid = `${testid}-${value}`;
       button.setAttribute("aria-pressed", String(value === now));
-      button.addEventListener("click", () => pick(value));
+      button.addEventListener("click", () => {
+        pick(value);
+        if (!button.isConnected) optionsBox.querySelector<HTMLButtonElement>(`[data-testid="${button.dataset.testid}"]`)?.focus({ preventScroll: true });
+      });
       buttons.append(button);
     }
     row.append(buttons);
@@ -254,7 +257,7 @@ export function createStage(startStyle: () => string) {
         hero.removeAttribute("key");
         hero.setAttribute("part", item.part.id);
       } else hero.removeAttribute("part");
-      nameNode.textContent = item.name;
+      nameNode.title = nameNode.textContent = item.name;
       statusNode.textContent = item.status === "planned" ? t("Coming soon") : "";
       statusNode.hidden = item.status !== "planned";
       viewNote.hidden = item.status === "planned";

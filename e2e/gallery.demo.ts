@@ -128,7 +128,11 @@ test("a PC takes three clicks, and it and its options are on the screen together
   const key = PC.key;
   await tower.click();
   await expect(page.locator("hako-device#hero")).toHaveAttribute("key", key);
+  await page.locator("#device-tab-facts").click();
+  await expect(page.getByTestId("device-facts")).toBeVisible();
   await expect(page.locator('[data-testid="device-facts"]')).toContainText(key);
+  await page.locator("#device-tab-code").click();
+  await expect(page.locator('#embed-panel [part="code"]')).toBeVisible();
   await expect(page.locator('#embed-panel [part="code"]')).toContainText(`key="${key}"`);
   expect(problems).toEqual([]);
 });
@@ -204,7 +208,18 @@ test.describe("on a desk", () => {
     await page.locator('[data-testid="filter-built"]').click();
     await kindRow(page, "laptops").click();
     await tileOf(page, "macbook-pro-14").click();
-    for (const part of ["hako-device#hero", '[data-testid="view-bar"]', '[data-testid="device-options"]', '[data-testid="device-facts"]', '#embed-panel [part="copy"]', '[data-testid="tile"][aria-pressed="true"]']) await onScreen(part, "a machine and its options");
+    for (const part of ["hako-device#hero", '[data-testid="view-bar"]', '[data-testid="tile"][aria-pressed="true"]']) await onScreen(part, "a machine and its options");
+    for (const [tab, part] of [
+      ["look", '[data-testid="device-options"]'],
+      ["facts", '[data-testid="device-facts"]'],
+      ["code", '#embed-panel [part="copy"]'],
+    ]) {
+      await page.locator(`#device-tab-${tab}`).click();
+      await onScreen(part, tab);
+      await onScreen("hako-device#hero", tab);
+      await fits(tab);
+    }
+    await page.locator("#device-tab-choose").click();
     await page.locator('[data-testid="gallery-filters"]').click();
     await fits("the filters");
     for (const box of ["year-from", "year-to"]) await onScreen(`[data-testid="${box}"]`, "the filters");
@@ -316,8 +331,12 @@ test("the keyboard walks each row with the arrows, and each row is one Tab stop"
   expect((await active()).group).toBe("desktops");
   await page.keyboard.press("Enter");
   await expect(kindRow(page, "desktops")).toHaveAttribute("aria-pressed", "true");
-  // one Tab from the row of kinds lands in the families, and one more in the machines
+  // A long family row has a search before its single Tab stop.
   await page.keyboard.press("Tab");
+  if (await page.locator(".step-search").isVisible()) {
+    await expect(page.locator(".step-search")).toBeFocused();
+    await page.keyboard.press("Tab");
+  }
   expect((await active()).testid).toMatch(/^gallery-family/);
   await page.keyboard.press("Tab");
   const first = await active();
@@ -351,8 +370,9 @@ test("a finger reaches a machine, and nothing scrolls the page sideways", async 
     await page.waitForTimeout(300);
     expect(await sideways(page), address).toEqual({ layout: 0, page: 0 });
   }
-  // the first screen holds the device, the search, the kinds and the first machines
+  // Once past the header, the drawing, search, kinds and first machines share the screen.
   await page.goto(URL);
+  await page.locator(".hero").evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
   for (const part of ['[data-testid="hero-device"]', '[data-testid="gallery-search"]', '[data-testid="gallery-card"][data-group="start"]', '[data-testid="tile"]']) await expect(page.locator(part).first()).toBeInViewport();
   expect(problems).toEqual([]);
 });

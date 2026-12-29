@@ -10,11 +10,15 @@ test("a tile opens one device large beside its facts; a part too", async ({ page
   await tileOf(page, "pi4").click();
   const hero = page.locator("hako-device#hero");
   await expect(hero).toHaveAttribute("key", "pi4");
+  await page.locator("#device-tab-facts").click();
+  await expect(page.getByTestId("device-facts")).toBeVisible();
   await expect(page.locator('[data-testid="device-facts"]')).toContainText("85 by 56 by 17 mm");
+  await page.locator("#device-tab-choose").click();
   await kindRow(page, "parts").click();
   await page.locator('[data-testid="part-tile"][data-key="armor"]').click();
   await expect(hero).toHaveAttribute("part", "armor");
   await expect(hero).not.toHaveAttribute("key", /./);
+  await page.locator("#device-tab-code").click();
   await expect(page.locator('#embed-panel [part="code"]')).toContainText('part="armor"');
   await expect(page).toHaveURL(/#part%3Aarmor$/);
   expect(problems).toEqual([]);
@@ -66,6 +70,7 @@ test("the copy panel matches the device on screen, and the embed page draws its 
   await expect(code).toContainText('key="pi4-pitft"');
   await page.locator('[data-testid="tile"]').nth(2).click();
   await expect(code).toContainText('key="pi-zero"');
+  await page.locator("#device-tab-code").click();
   await page.locator('#embed-panel button[data-kind="iframe"]').click();
   await expect(code).toContainText("embed.html");
   await expect(code).toContainText("pi-zero");
