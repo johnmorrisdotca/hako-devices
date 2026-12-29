@@ -21,7 +21,7 @@ const rows: Readonly<Record<string, Row>> = {
   "two-page-monochrome-display": ["pages", 497.8, 472.4, 485.1, "tube-putty", 103, 0, 86, 405, 304, 0, 7, 0.79, 0.8, 0],
   "macintosh-12-inch-monochrome-display": ["mono", 309.9, 365.8, 259.1, "tube-sand", 5, 0, 47, 225, 169, 0, 6, 0.82, 0.81, 18],
   "macintosh-12-inch-rgb-display": ["rgb", 309.9, 365.8, 259.1, "tube-sand", 5, 0, 47, 225, 169, 0, 6, 0.82, 0.81, 18],
-  "macintosh-16-inch-color-display": ["wide", 406.4, 447, 419.1, "console-pale", 44, 20, 81, 335, 251, 0, 9, 0.76, 0.75, 0],
+  "macintosh-16-inch-color-display": ["wide", 406.4, 447, 419.1, "tube-putty", 44, 20, 81, 335, 251, 0, 9, 0.76, 0.75, 0],
   "macintosh-color-display": ["color", 340.4, 355.6, 330.2, "tube-putty", 48, 18, 60, 249, 187, 0, 6, 0.8, 0.74, 18],
   "performa-display": ["performa", 353.1, 374.6, 323.8, "tube-pearl", 57, 28, 76, 274, 205, 0, 13, 0.69, 0.58, 0],
   "apple-audiovision-14-display": ["audio", 340.4, 421.6, 386.1, "plastic-light-grey", 45, 70, 52, 271, 203, 4, 7, 0.68, 0.64, 0],
@@ -186,7 +186,7 @@ function casing(c: Display): Piece[] {
 
 function louvers(mat: Material, at: ReturnType<typeof place>, width: number, height: number, count: number): Piece[] {
   const pitch = height / count;
-  const gap = Math.min(2.8, pitch * 0.34);
+  const gap = Math.min(1.2, pitch * 0.25);
   const rows: Vec3[][] = [];
   const add = (y: number, z: number) => {
     const x = width / 2;
@@ -202,7 +202,7 @@ function louvers(mat: Material, at: ReturnType<typeof place>, width: number, hei
   const lines = rows.filter((_, i) => i % 4 === 1);
   return [
     bar("grey-shade", width, height, 0.8, 0.35, at, fine, 1),
-    solid(mat, surface(rows.reverse()), at, { weight: 0.45, line: surface(lines.reverse()), crease: 50 }),
+    solid(mat, surface(rows), at, { weight: 0.45, line: surface(lines), crease: 50 }),
   ];
 }
 
