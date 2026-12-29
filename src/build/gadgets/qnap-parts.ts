@@ -77,12 +77,16 @@ export function usb(c: Cutouts, at: Frame, centre: Point, upright: boolean, tong
   }
 }
 
-export function screw(c: Cutouts, s: Face, p: Point, stud = false, r = stud ? 2.15 : 2.85) {
-  const f = socket(c, s.frame, [s.x(p[0]), s.y(p[1])], circle(r, 8), 1.7, "steel", 0.28);
+export function screw(c: Cutouts, s: Face, p: Point, stud = false, r = stud ? 2.15 : 2.85, drive?: "slot" | "cross", finish: Material = "steel") {
+  const f = socket(c, s.frame, [s.x(p[0]), s.y(p[1])], circle(r, drive ? 10 : 8), 1.7, "steel", 0.28, 0, drive ? fine : {});
   if (stud) return;
   const cross: Point[] = [[0.4, -1.55], [0.4, -0.4], [1.55, -0.4], [1.55, 0.4], [0.4, 0.4], [0.4, 1.55],
     [-0.4, 1.55], [-0.4, 0.4], [-1.55, 0.4], [-1.55, -0.4], [-0.4, -0.4], [-0.4, -1.55]];
-  const head = circle(r - 0.38, 8);
-  const slot = cross.map(([x, y]): Point => [x * r / 2.85, y * r / 2.85]);
+  const head = circle(r - 0.38, drive ? 10 : 8);
+  const slot = drive === "slot" ? roundRect(r * 1.49, 0.85, 0.2, 1) : cross.map(([x, y]): Point => [x * r / 2.85, y * r / 2.85]);
+  if (drive) {
+    c.pieces.push(sheet(finish, head, shift(f, 0, 0, -0.55, drive === "slot" ? -25 : 0), { holes: [slot], ...fine }));
+    return;
+  }
   c.pieces.push(sheet("steel", head, shift(f, 0, 0, -0.6), { holes: [slot], ...fine }));
 }

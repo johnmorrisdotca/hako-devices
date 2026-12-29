@@ -6,8 +6,17 @@ import { plate } from "./flat-shell.ts";
 import { front } from "./qnap-front.ts";
 import { cuts, face, fine, label, panel, shift, socket } from "./qnap-parts.ts";
 import { rear } from "./qnap-rear.ts";
+import { fanless } from "./qnap-fanless.ts";
 
 function finish(row: QnapRow): [Material, Material, Material] {
+  if (row.variant === "champagne") {
+    if (row.white) return ["nas-porcelain", "nas-gold", "nas-porcelain"];
+    return ["nas-charcoal", row.size[0] === 105 ? "nas-pale-gold" : "nas-champagne", "nas-smoke"];
+  }
+  if (row.variant === "locks") return row.white ? ["nas-pearl", "nas-slate", "nas-pearl"] : ["nas-charcoal", "nas-charcoal", "nas-charcoal"];
+  if (row.variant === "lcd") return ["nas-iron", "nas-iron", "nas-door"];
+  if (row.variant === "xt") return ["nas-xt", "nas-xt", "nas-xt-door"];
+  if (row.kind === "ribs") return ["nas-frost", "nas-frost", "nas-frost"];
   switch (row.finish) {
     case "black": return ["nas-rim", "nas-sage", row.size[0] > 110 ? "nas-onyx" : "nas-gloss"];
     case "ice": return row.kind === "white" ? ["nas-white", "nas-teal", "nas-white"] : ["nas-ivory", "nas-ice", "nas-ivory"];
@@ -23,9 +32,9 @@ function feet(row: QnapRow, height: number): Piece[] {
   const [w, d] = row.size;
   const wide = row.kind === "wide";
   const slim = row.kind === "slim";
-  const pad = wide ? 28 : row.kind === "hybrid" ? 19 : 11;
+  const pad = wide ? 28 : row.kind === "hybrid" ? 19 : row.variant === "locks" ? 13 : 11;
   const span = slim ? d * 0.78 : pad;
-  const shape = roundRect(pad, span, wide ? 6 : 2, 2);
+  const shape = row.display ? roundRect(pad, pad, pad / 2 - 0.01, 4) : roundRect(pad, span, wide ? 6 : 2, 2);
   return [-1, 1].flatMap((sign) => (slim ? [0] : [-1, 1]).map((z) =>
     pushed("rubber", shape, height + 0.5, 0.45, facing.top(sign * (w / 2 - pad * 0.85), 0, z * (d / 2 - pad)), { weight: 0.5 }, 1),
   ));
@@ -58,7 +67,7 @@ function shell(row: QnapRow, outline: Point[], foot: number, body: Material): Pi
   const start = -d / 2 + 3;
   const end = d / 2 - (row.kind === "rounded" ? 5 : 4);
   const split = face(row, false, place()).x(row.face ?? row.front[2]);
-  const join = row.kind === "rounded" || row.kind === "slim" || row.kind === "hybrid" || row.kind === "white";
+  const join = row.kind === "rounded" || row.kind === "slim" || row.kind === "hybrid" || row.kind === "white" || row.kind === "ribs" || !!row.display;
   const seam = (y: number, direction: number): Point[] => join
     ? [[split - 0.32, y], [split - 0.15, y - 0.48 * direction], [split + 0.15, y - 0.48 * direction], [split + 0.32, y]]
     : [];
@@ -92,10 +101,11 @@ function shell(row: QnapRow, outline: Point[], foot: number, body: Material): Pi
 }
 
 export const qnapTower = (row: QnapRow): Making => (_lay, state) => {
+  if (row.kind === "fanless") return fanless(row);
   const [w, d, h] = row.size;
   const [body, column, cover] = finish(row);
-  const foot = row.kind === "wide" ? 6 : row.kind === "hybrid" ? 4 : row.kind === "book" || row.kind === "slim" ? 1.5 : 2.7;
-  const radius = row.kind === "rounded" ? 13.7 : row.kind === "hybrid" || row.kind === "white" ? 5.5 : row.kind === "book" ? 3 : 1.8;
+  const foot = row.variant === "champagne" ? 1 : row.kind === "ribs" ? 1.6 : row.kind === "wide" ? 6 : row.kind === "hybrid" ? 4 : row.kind === "book" || row.kind === "slim" ? 1.5 : 2.7;
+  const radius = row.kind === "ribs" ? 8 : row.kind === "rounded" ? 13.7 : row.kind === "hybrid" || row.kind === "white" ? 5.5 : row.kind === "book" ? 3 : 1.8;
   const outline = plate(-w / 2, foot, w / 2, h, radius, 5);
   const f = front(row, face(row, false, facing.front(0, 0, d / 2)), foot, radius, body, column, cover, state);
   const back = rear(row, face(row, true, facing.back(0, 0, -d / 2)), outline, body);

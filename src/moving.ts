@@ -12,7 +12,7 @@ import { type CellMake, ROUND_PACKS, ROUND_PLUGS, roundPlaces, roundSize } from 
 import { EARPHONE_PLUGS, SOCKET_HOSTS, socketPlaces } from "./socket-places.ts";
 import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS } from "./wii-u-moving.ts";
-import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts"; import { COMPUTER_OPENINGS, COMPUTER_PLACES } from "./computer-moving.ts";
+import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts"; import { COMPUTER_OPENINGS, COMPUTER_PLACES, COMPUTER_PLUGS } from "./computer-moving.ts";
 import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS } from "./retro-minis-moving.ts"; import { MEDIA_OPENINGS, MEDIA_PLACES } from "./media-moving.ts"; import { BAY_OPENINGS, BAY_PLACES, CELL_OPENINGS, CELL_PLACES, CELL_PLUGS } from "./cells-moving.ts"; import { CLASSIC_OPENINGS, CLASSIC_PLACES, CLASSIC_PLUGS } from "./classic-moving.ts"; import { NAS_OPENINGS } from "./nas-moving.ts"; import { PACK_OPENINGS, PACK_PLACES, PACK_PLUGS } from "./laptop-moving.ts"; import { PHONE_OPENINGS } from "./phone-moving.ts";
 export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
@@ -365,7 +365,7 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS, ...CABLE_PLUGS,
   ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS, ...IBOOK_PLUGS, ...QUICKTAKE_PLUGS,
-  ...POCKET_PLUGS, ...VECTREX_PLUGS,
+  ...POCKET_PLUGS, ...VECTREX_PLUGS, ...COMPUTER_PLUGS,
   "messagepad-stylus": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "messagepad-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "messagepad-battery-pack": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },

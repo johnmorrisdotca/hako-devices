@@ -39,7 +39,10 @@ export function tray(row: QnapRow, s: Face, box: readonly [number, number, numbe
   const h = s.high(y1 - y0);
   const flat = w > h;
   const white = row.kind === "white";
-  const colour: Material = white ? "nas-white" : row.kind === "hybrid" && !row.sfp ? "nas-warm" : "nas-tray";
+  const pale = white && (row.variant !== "locks" || row.white);
+  const colour: Material = row.variant === "locks" ? (pale ? "nas-pearl" : "nas-charcoal") :
+    row.variant === "lcd" ? "nas-door" : row.variant === "xt" ? "nas-xt-door" :
+    white || (row.variant === "champagne" && row.white) ? "nas-white" : row.kind === "hybrid" && !row.sfp ? "nas-warm" : "nas-tray";
   const at = s.at([(x0 + x1) / 2, (y0 + y1) / 2], row.kind === "rounded" ? -6 : -1.2);
   const pieces = open ? rails(w, h, row.size[1] * 0.66, at) : [];
   const top = h / 2;
@@ -48,7 +51,7 @@ export function tray(row: QnapRow, s: Face, box: readonly [number, number, numbe
   const radius = flat ? 3.5 : 4.45;
   const hole = offset(circle(radius + 0.4, 12), lock[0], lock[1]);
   const slab = (x: number, y: number, width: number, height: number, z: number, depth: number, mat: Material = colour) => {
-    const shape = plate(x, y, x + width, y + height, 0.6, 1);
+    const shape = plate(x, y, x + width, y + height, row.variant ? Math.min(0.6, height * 0.42) : 0.6, 1);
     const edge = height < 2 ? 0.3 : 0.5;
     const rim = inset(shape, edge);
     const f = shift(at, 0, 0, z + depth);
@@ -61,12 +64,22 @@ export function tray(row: QnapRow, s: Face, box: readonly [number, number, numbe
       slab(-w / 2 + 2, y, w - 5, 1.4, -4, 2, "nas-rim");
       slab(-w / 2 + 8, y, w - 27, 1.4, -1.5, 1.6);
     }
+  } else if (row.variant === "xt") {
+    const split = bottom + h * 0.23;
+    pieces.push(...panel(colour, plate(-w / 2, split, w / 2, top, 0.75, 1), [], 5, 0.7, at));
+    slab(-w / 2, bottom, w, split - bottom, -5, 1, "nas-rim");
+    const lip = plate(-w / 2, bottom + 2, w / 2, split - 0.7, 0.65, 1);
+    const notch = plate(-w / 2 + 4, split - 4.4, w / 2 - 1, split - 1.4, 0.5, 1);
+    pieces.push(...panel(colour, lip, [notch], 4.5, 0.45, at),
+      sheet("nas-slate", [[-1.6, 0], [0, -1.4], [1.6, 0]], shift(at, 0, bottom + 10), fine));
+    slab(-w / 2 + 4, bottom + 5.5, w - 8, 1.2, 0, 0.8, "nas-slate");
+    return pieces;
   } else {
     const split = bottom + h * (white ? 0.24 : 0.21);
     const handle = plate(-w / 2, split, w / 2, top, 1, 2);
     pieces.push(...panel(colour, handle, [hole], 5, 0.7, at));
     if (white) {
-      slab(-w / 2, bottom, w, split - bottom, -6, 1.2, "nas-snow");
+      slab(-w / 2, bottom, w, split - bottom, -6, 1.2, pale ? "nas-snow" : "nas-rim");
       for (const x of [-w / 2, w / 2 - 2]) slab(x, bottom, 2, split - bottom, -5, 5);
       slab(-w / 2 + 2, bottom, w - 4, 2.5, -5, 5);
     } else {
@@ -76,13 +89,13 @@ export function tray(row: QnapRow, s: Face, box: readonly [number, number, numbe
       for (const y of [band + 1, split - 2.5]) slab(-w / 2 + 0.3, y, w - 0.6, 1.1, -2.3, 1.3);
     }
   }
-  pieces.push(...latch(shift(at, ...lock), white, flat, radius));
+  pieces.push(...latch(shift(at, ...lock), !!pale, flat, radius));
   return pieces;
 }
 
 export function bay(row: QnapRow, s: Face, pieces: Piece[], holes: Point[][]) {
   const trays = row.trays ?? [];
-  const left = s.x(Math.min(...trays.map(([x]) => x))) - (row.kind === "hybrid" || row.kind === "white" ? 0.45 : 1.1);
+  const left = s.x(Math.min(...trays.map(([x]) => x))) - (row.variant === "locks" ? 0.2 : row.kind === "hybrid" || row.kind === "white" ? 0.45 : 1.1);
   const right = s.x(Math.max(...trays.map(([, x]) => x))) + (row.kind === "wide" ? 0.6 : 1.1);
   const top = s.y(trays[0][2]) + (row.kind === "hybrid" ? 0.7 : 1.5);
   // the bay of a wide box stays inside the edges of its front

@@ -26,7 +26,44 @@ function clip(points: Point[], limit: number): Point[] {
   return points;
 }
 
+function guard(row: QnapRow, radius: number, small: boolean): Point[][] {
+  const compact = row.size[0] === 105 || row.size[0] === 102;
+  const twin = row.size[0] === 235;
+  const large = row.variant === "champagne" && row.size[0] === 170;
+  const square = row.kind === "ribs" || row.size[0] === 264.3;
+  const count = small ? 2 : compact ? 3 : twin || square || row.variant === "xt" ? 4 : 5;
+  const start = small ? 0.51 : compact ? 0.46 : twin ? 0.45 : square ? 0.39 : 0.42;
+  const gap = compact ? 0.065 : small || twin || square ? 0.05 : 0.032;
+  const pitch = (0.99 - start) / count;
+  const spokes = twin ? [38, 128, 218, 308] : compact ? [51, 141, 231, 321] :
+    small ? [12, 102, 192, 282] : square ? [0, 45, 105, 135, 195, 225, 285, 315] :
+    large ? [27, 69, 119, 161, 207, 249, 299, 341] : [15, 60, 105, 150, 195, 240, 285, 330];
+  const slots: Point[][] = [];
+  for (let i = 0; i < count; i++) {
+    const inner = start + i * pitch;
+    const outer = inner + pitch - gap;
+    for (const [j, from] of spokes.entries()) {
+      const to = spokes[j + 1] ?? spokes[0] + 360;
+      const steps = Math.ceil((to - from) / (row.variant === "xt" ? 30 : 18));
+      const arc = (r: number): Point[] => {
+        const trim = Math.asin((twin || compact ? 0.068 : gap * 0.66) / r);
+        const twist = large ? (r - start) * 0.72 : twin ? (r - start) * 0.15 : compact ? 0 : (r - start) * 0.35;
+        return Array.from({ length: steps + 1 }, (_, k): Point => {
+          const t = k / steps;
+          const angle = (from + (to - from) * t) * Math.PI / 180 + twist + trim * (1 - 2 * t);
+          return [radius * r * Math.cos(angle), radius * r * Math.sin(angle)];
+        });
+      };
+      const slot = [...arc(outer), ...arc(inner).reverse()];
+      const cut = twin ? slot : clip(slot, radius * (small ? 0.825 : compact || square ? 0.918 : 0.935));
+      if (cut.length >= 3) slots.push(cut);
+    }
+  }
+  return slots;
+}
+
 function rings(row: QnapRow, radius: number, small: boolean): Point[][] {
+  if (row.variant || row.kind === "ribs") return guard(row, radius, small);
   const hybrid = row.kind === "hybrid";
   const compact = row.kind === "rounded" && row.size[0] === 105;
   const twin = row.kind === "wide" && row.size[0] === 264.3;
@@ -102,7 +139,7 @@ export function fans(row: QnapRow, s: Face, c: Cutouts) {
   row.fans.forEach(([px, py, r], i) => {
     const [x, y, radius] = [s.x(px), s.y(py), s.wide(r)];
     const supply = row.kind === "wide" && i === row.fans.length - 1;
-    const slots = supply ? honeycomb(radius) : rings(row, radius, row.kind === "wide" && i === 0);
+    const slots = supply ? honeycomb(radius) : rings(row, radius, row.kind === "wide" && i === 0 && row.variant !== "xt");
     if (row.kind === "slim") c.holes.push(...slats(s, row.size[0] < 70, row.finish === "blue"));
     else for (const slot of slots.map((p) => offset(p, x, y))) {
       c.holes.push(slot);
@@ -116,7 +153,7 @@ export function fans(row: QnapRow, s: Face, c: Cutouts) {
       sheet("nas-rim", circle(hub, 14), shift(at, 0, 0, -4), fine),
     );
     for (let blade = 0; blade < 7; blade++) {
-      const rows = [0, 1].map((t) => [0, 0.5, 1].map((u): Vec3 => {
+      const rows = (row.variant || row.kind === "ribs" ? [0, 1] : [0, 0.5, 1]).map((t) => [0, 0.5, 1].map((u): Vec3 => {
         const angle = blade * 2 * Math.PI / 7 + 0.52 * t + 0.38 * u;
         const length = hub + (radius * 0.98 - hub) * u;
         return [length * Math.cos(angle), length * Math.sin(angle), -4.5 - 5 * t];

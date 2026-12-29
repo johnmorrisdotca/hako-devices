@@ -32,6 +32,12 @@ import { intellivision } from "./consoles-american.ts";
 import { atari2600, atari2600Black, atari2600HeavySixer, atari2600LightSixer } from "./atari-2600.ts";
 import { atari2600Jr } from "./atari-2600-jr.ts";
 import { atari400 } from "./atari-400.ts";
+import { atari5200TwoPort } from "./atari-5200-two-port.ts";
+import { atari800 } from "./atari-800.ts";
+import { atariPortfolio } from "./atari-portfolio.ts";
+import { sonyD50 } from "./sony-d-50.ts";
+import { sonyMzRh1 } from "./sony-mz-rh1.ts";
+import { ti994a } from "./ti-99-4a.ts";
 import { atari520ST } from "./atari-520st.ts";
 import { atari800XL } from "./atari-800xl.ts";
 import { atariJaguar } from "./atari-jaguar.ts";
@@ -57,6 +63,12 @@ import { intellivisionCartridge, intellivisionController } from "./intellivision
 import { airTagKeyRing, pencil2, pencilUsbC } from "./apple-pencils.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { PLAYSTATION } from "./playstation.ts";
+import { portal } from "./playstation-portal.ts";
+import { psp2000, psp3000, pspStreet } from "./playstation-portables.ts";
+import { pspGo } from "./playstation-slide.ts";
+import { classic, pocketStation } from "./playstation-classic.ts";
+import { ps4Pro, ps4Slim } from "./playstation-stacks.ts";
+import { ps5Digital, ps5Pro } from "./playstation-towers.ts";
 import { POWER_MAC } from "./power-mac.ts";
 import { famicomControllerOne, famicomControllerTwo } from "./controllers-famicom.ts";
 import { dreamcastController } from "./controllers-dreamcast.ts";
@@ -92,7 +104,17 @@ import { batteryCover } from "./steam-batteries.ts";
 import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
 import { BOARDS } from "./boards.ts";
 import { picoTwo } from "./pico-2.ts";
+import { picoWireless } from "./pico-w.ts";
+import { piOneA, piOneB, piOnePlus } from "./pi-one.ts";
+import { cmFive, cmOne } from "./compute-ends.ts";
+import { lePotato } from "./le-potato.ts";
+import { teensyFour } from "./teensy.ts";
+import { unoMinima, unoR3, unoWifi } from "./uno.ts";
 import { cmFour, cmThree, cmThreePlus } from "./compute-modules.ts";
+import { beagleBoard, beagleBoardXm, beagleBoneAi } from "./beagleboards.ts";
+import { jetsonAgxOrin, jetsonAgxThor } from "./jetson-kits.ts";
+import { jetsonNano, jetsonOrinNano, jetsonOrinNx, jetsonTxTwo } from "./jetson-modules.ts";
+import { shieldTv, shieldTvPro } from "./shield-tv.ts";
 import { bananaM1 } from "./banana-m1.ts";
 import { bananaM6 } from "./banana-m6.ts";
 import { bananaM4, bananaM5 } from "./banana-modern.ts";
@@ -154,6 +176,11 @@ import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "rpi-pico-2", "rpi-cm3", "rpi-cm3-plus", "rpi-cm4",
+  "beagleboard-org-beagleboard", "beagleboard-org-beagleboard-xm", "beagleboard-org-beaglebone-ai",
+  "nvidia-jetson-nano", "nvidia-jetson-tx2", "nvidia-jetson-orin-nano", "nvidia-jetson-orin-nx",
+  "nvidia-jetson-agx-orin", "nvidia-jetson-agx-thor", "nvidia-shield-tv-2019", "nvidia-shield-tv-pro-2019",
+  "rpi-pico-w", "rpi-cm1", "rpi-cm5", "rpi-1-model-a", "rpi-1-model-b", "rpi-1-model-a-plus",
+  "arduino-uno-r3", "arduino-uno-r4-minima", "arduino-uno-r4-wifi", "teensy-4-1", "libre-le-potato",
   "banana-pi-bpi-m1", "banana-pi-bpi-m2-zero", "banana-pi-bpi-m2-ultra", "banana-pi-bpi-m2-berry", "banana-pi-bpi-m2-magic",
   "banana-pi-bpi-m3", "banana-pi-bpi-m4", "banana-pi-bpi-m5", "banana-pi-bpi-m6", "banana-pi-bpi-p2-zero",
   "orange-pi-r1", "orange-pi-prime", "orange-pi-rv", "orange-pi-5-ultra",
@@ -260,6 +287,17 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "playstation-2-fat": ps2,
   "playstation-4-original": ps4,
   ...PLAYSTATION,
+  pocketstation: pocketStation,
+  "playstation-classic": classic,
+  "psp-go-psp-n1000": pspGo,
+  "psp-street-psp-e1000": pspStreet,
+  "psp-slim-and-lite-psp-2000": psp2000,
+  "psp-3000": psp3000,
+  "playstation-portal": portal,
+  "playstation-4-slim": ps4Slim,
+  "playstation-4-pro": ps4Pro,
+  "playstation-5-digital-edition": ps5Digital,
+  "playstation-5-pro": ps5Pro,
   ...POWER_MAC,
   "game-boy-pocket-mgb-001": gameBoyPocket,
   "game-boy-color-cgb-001": gameBoyColor,
@@ -300,6 +338,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "atari-2600-darth-vader": atari2600Black,
   "atari-2600-jr": atari2600Jr,
   "atari-400": atari400,
+  "atari-800": atari800,
+  "atari-portfolio": atariPortfolio,
   "atari-800xl": atari800XL,
   "atari-520st": atari520ST,
   "atari-lynx-ii": atariLynxII,
@@ -308,6 +348,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "atari-jaguar": atariJaguar,
   "atari-lynx": atariLynx,
   "atari-5200-four-port": atari5200,
+  "atari-5200-two-port": atari5200TwoPort,
   "atari-7800": atari7800,
   "amiga-cd32": amigaCd32,
   "amiga-1000": amiga1000,
@@ -358,6 +399,28 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "rpi-cm3": cmThree,
   "rpi-cm3-plus": cmThreePlus,
   "rpi-cm4": cmFour,
+  "beagleboard-org-beagleboard": beagleBoard,
+  "beagleboard-org-beagleboard-xm": beagleBoardXm,
+  "beagleboard-org-beaglebone-ai": beagleBoneAi,
+  "nvidia-jetson-nano": jetsonNano,
+  "nvidia-jetson-tx2": jetsonTxTwo,
+  "nvidia-jetson-orin-nano": jetsonOrinNano,
+  "nvidia-jetson-orin-nx": jetsonOrinNx,
+  "nvidia-jetson-agx-orin": jetsonAgxOrin,
+  "nvidia-jetson-agx-thor": jetsonAgxThor,
+  "nvidia-shield-tv-2019": shieldTv,
+  "nvidia-shield-tv-pro-2019": shieldTvPro,
+  "rpi-cm1": cmOne,
+  "rpi-cm5": cmFive,
+  "rpi-pico-w": picoWireless,
+  "rpi-1-model-a": piOneA,
+  "rpi-1-model-b": piOneB,
+  "rpi-1-model-a-plus": piOnePlus,
+  "arduino-uno-r3": unoR3,
+  "arduino-uno-r4-minima": unoMinima,
+  "arduino-uno-r4-wifi": unoWifi,
+  "teensy-4-1": teensyFour,
+  "libre-le-potato": lePotato,
   "banana-pi-bpi-m1": bananaM1,
   "banana-pi-bpi-m2-zero": bananaZero,
   "banana-pi-bpi-m2-ultra": bananaUltra,
@@ -389,6 +452,9 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...CABLES,
   ...CALCULATOR_GADGETS,
   "ti-81": graphing("ti-81"),
+  "ti-99-4a": ti994a,
+  "sony-d-50": sonyD50,
+  "sony-mz-rh1": sonyMzRh1,
   "ti-83-plus": graphing("ti-83-plus"),
   "ti-83-plus-silver-edition": graphing("ti-83-plus-silver-edition"),
   "ti-89": graphing("ti-89"),

@@ -1,4 +1,5 @@
-import { type Gadget, place, type Point, roundRect, solid } from "../solid.ts";
+import { type Gadget, type Piece, place, type Point, roundRect, solid } from "../solid.ts";
+import type { Face } from "./sbc-connectors.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { board, can, castellations, chip, detail, part, type Part, passives, pitch, printBox, silk, socket, tracks } from "./sbc-parts.ts";
 
@@ -11,7 +12,7 @@ const power = [
   "RUN", "GP22", "GND", "GP21", "GP20", "GP19", "GP18", "GND", "GP17", "GP16",
 ];
 
-export function picoTwo(): Gadget {
+export function picoBoard(wireless: boolean) {
   const [w, d, t] = [51, 21, 1.2];
   const pins = pitch(1.37, 20, 2.54);
   const lower = castellations(0, 0, 0, pins, t);
@@ -19,15 +20,17 @@ export function picoTwo(): Gadget {
   const debug = castellations(0, d, 270, pitch(7.96, 3, 2.54), t);
   const outline: Point[] = [
     [0.3, 0], ...lower.outline, [w - 0.3, 0], [w, 0.3], [w, d - 0.3], [w - 0.3, d],
-    ...upper.outline, [0.3, d], [0, d - 0.3], ...debug.outline, [0, 0.3],
+    ...upper.outline, [0.3, d], [0, d - 0.3], ...(wireless ? [] : debug.outline), [0, 0.3],
   ];
-  const { pieces, top, back } = board("pcb-teal", w, d, t, outline, [
-    ...lower.holes, ...upper.holes, ...debug.holes,
+  const { pieces, top, back } = board(wireless ? "pcb-forest" : "pcb-teal", w, d, t, outline, [
+    ...lower.holes, ...upper.holes,
+    ...(wireless ? pitch(4.85, 3, 2.54).map(y => [19.85, y, 0.5, 0.88] as const) : debug.holes),
     [1.95, 4.85, 1.05, 1.75], [1.95, 16.15, 1.05, 1.75],
     [49.05, 4.85, 1.05, 1.75], [49.05, 16.15, 1.05, 1.75],
   ], plate(0, 0, w, d, 0.3, 1));
   const underside = back.clone().multiply(place(w, d, 0, 0, 0, 180));
-  pieces.push(lower.gold(top), upper.gold(top), debug.gold(top));
+  pieces.push(lower.gold(top), upper.gold(top));
+  if (!wireless) pieces.push(debug.gold(top));
 
   const usb = top.clone().multiply(place(52.35, 10.5, 1.35, 90, 90, 0));
   pieces.push(...socket(usb, "micro-usb"), printBox(top, [47.9, 10.5, 5.9, 8.3]), silk(top, "USB", 44.9, 10.5, 0.8, -90));
@@ -50,12 +53,26 @@ export function picoTwo(): Gadget {
     solid("plastic-white", layer(roundRect(3.15, 2.25, 1.05, 3), 0.62, 1.85, [], [0, 0.3]), key, {
       press: { names: ["bootsel"], travel: 0.2 }, line: layer(roundRect(3.15, 2.25, 0.8, 1), 0.62, 1.85),
     }),
-    silk(top, "BOOTSEL", 39.55, 16.75, 0.9, -90),
+    silk(top, "BOOTSEL", 39.55, 16.75, 0.9, wireless ? 0 : -90),
     silk(top, "LED", 44.65, 16.15, 0.72, -90),
     part(top, "plastic-white", [46.2, 16.15, 0.85, 1.7], 0.65, 0, 0.15, detail),
     part(top, "contact-gold", [43.5, 16.1, 1.5, 1.5], 0.07, 0, 0.65, detail),
     part(top, "steel", [43.5, 16.1, 1.1, 1.1], 0.07, 0.07, 0.48, detail),
     ...chip(top, [25.55, 10.5, 7, 7], 0.95),
+  );
+  return { pieces, top, underside };
+}
+
+export function picoPinNames(pieces: Piece[], underside: Face, wireless: boolean) {
+  const labels = wireless ? pitch(49.63, 20, -2.54) : [46.55, 45.45, 44.35, ...pitch(41.7, 14, -2.54), 6.45, 5.35, 4.25];
+  for (const [i, x] of labels.entries()) {
+    pieces.push(silk(underside, gpio[i], x, 3.95, 0.88, -90), silk(underside, power[i], x, 17.05, 0.88, -90));
+  }
+}
+
+export function picoTwo(): Gadget {
+  const { pieces, top, underside } = picoBoard(false);
+  pieces.push(
     ...chip(top, [32.15, 14.65, 3.1, 1.95], 0.85),
     ...chip(top, [40.4, 7.65, 2.55, 2.55], 0.85),
     part(top, "plastic-char", [40.4, 4.65, 2.7, 2.4], 1.45),
@@ -89,10 +106,7 @@ export function picoTwo(): Gadget {
     pieces.push(part(underside, "contact-gold", pad, 0.06, 0, 0.23, detail));
     if (i < 6) pieces.push(silk(underside, `TP${i + 1}`, pad[0] - 1.55, pad[1], 0.72, -90));
   }
-  const labels = [46.55, 45.45, 44.35, ...pitch(41.7, 14, -2.54), 6.45, 5.35, 4.25];
-  for (const [i, x] of labels.entries()) {
-    pieces.push(silk(underside, gpio[i], x, 3.95, 0.88, -90), silk(underside, power[i], x, 17.05, 0.88, -90));
-  }
+  picoPinNames(pieces, underside, false);
   for (const [i, word] of ["SWCLK", "GND", "SWDIO"].entries()) {
     pieces.push(silk(underside, word, 4.25, 7.96 + i * 2.54, 0.85));
   }
