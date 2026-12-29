@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 355 distinct shapes still to build. 2437 entries are already built: the 1557 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 331 distinct shapes still to build. 2462 entries are already built: the 1582 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,7 +10,7 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **70** | **143** |
+| **1** | **Retro phones and PDAs** | **237** | **69** | **143** |
 |  | Nokia | 59 | 0 | 54 |
 |  | Palm | 48 | 29 | 17 |
 |  | BlackBerry | 32 | 6 | 21 |
@@ -21,7 +21,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Danger | 9 | 8 | 2 |
 |  | Apple | 8 | 1 | 6 |
 |  | Ericsson | 8 | 8 | 0 |
-|  | Psion | 6 | 1 | 2 |
+|  | Psion | 6 | 0 | 2 |
 |  | Samsung | 2 | 0 | 2 |
 |  | Compaq | 1 | 0 | 0 |
 |  | IBM | 1 | 1 | 1 |
@@ -99,7 +99,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 0 | 0 |
 |  | Non-Linear Systems | 1 | 0 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **908** | **49** | **830** |
+| **4** | **Apple** | **908** | **43** | **830** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -107,13 +107,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | PowerBook | 61 | 1 | 60 |
 |  | iPhone | 55 | 0 | 55 |
 |  | iPad | 46 | 0 | 46 |
-|  | Display | 38 | 31 | 32 |
+|  | Display | 38 | 30 | 32 |
 |  | iPod | 37 | 0 | 35 |
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
 |  | iBook | 26 | 0 | 20 |
-|  | Printer | 26 | 6 | 25 |
-|  | Keyboard | 25 | 3 | 20 |
+|  | Printer | 26 | 4 | 25 |
+|  | Keyboard | 25 | 0 | 20 |
 |  | Mac mini | 21 | 0 | 20 |
 |  | Workgroup Server | 21 | 0 | 16 |
 |  | Compact Mac | 16 | 0 | 12 |
@@ -142,21 +142,21 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Remote | 2 | 0 | 1 |
 |  | Earbuds | 1 | 0 | 0 |
 |  | Scanner | 1 | 0 | 0 |
-| **5** | **Microsoft** | **78** | **19** | **54** |
-|  | Surface Laptop | 17 | 5 | 7 |
-|  | Surface Pro | 16 | 2 | 14 |
+| **5** | **Microsoft** | **78** | **5** | **54** |
+|  | Surface Laptop | 17 | 0 | 7 |
+|  | Surface Pro | 16 | 0 | 14 |
 |  | Zune | 9 | 0 | 9 |
 |  | Surface Book | 6 | 2 | 4 |
 |  | ThinkPad | 5 | 0 | 5 |
 |  | Surface Go | 4 | 0 | 4 |
-|  | Surface Hub | 4 | 4 | 1 |
+|  | Surface Hub | 4 | 0 | 1 |
 |  | Surface | 3 | 0 | 3 |
 |  | Surface Laptop Go | 3 | 0 | 1 |
 |  | Surface Studio | 3 | 1 | 3 |
 |  | Surface Duo | 2 | 0 | 2 |
 |  | Surface Laptop Studio | 2 | 1 | 1 |
-|  | Surface table | 2 | 2 | 0 |
-|  | Surface Laptop SE | 1 | 1 | 0 |
+|  | Surface table | 2 | 0 | 0 |
+|  | Surface Laptop SE | 1 | 0 | 0 |
 |  | Surface Neo | 1 | 1 | 0 |
 | **6** | **What is built today** | **58** | **0** | **16** |
 |  | Raspberry Pi | 20 | 0 | 0 |
@@ -281,14 +281,14 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | ZEN | 1 | 0 | 0 |
 |  | H300 | 1 | 0 | 0 |
 |  | Sansa | 1 | 0 | 0 |
-| **15** | **Laptops** | **12** | **8** | **1** |
+| **15** | **Laptops** | **12** | **5** | **1** |
 |  | ThinkPad | 4 | 2 | 1 |
 |  | Portable | 1 | 0 | 0 |
 |  | T series | 1 | 0 | 0 |
-|  | VAIO | 1 | 1 | 0 |
-|  | OmniBook | 1 | 1 | 0 |
+|  | VAIO | 1 | 0 | 0 |
+|  | OmniBook | 1 | 0 | 0 |
 |  | Eee PC | 1 | 1 | 0 |
-|  | XPS | 1 | 1 | 0 |
+|  | XPS | 1 | 0 | 0 |
 |  | Pixelbook | 1 | 1 | 0 |
 |  | Chromebook Pixel | 1 | 1 | 0 |
 | **16** | **Headsets** | **4** | **4** | **0** |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **355** | **2070** |
+|  | **Total** | **2869** | **331** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 70 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 69 shapes to build)
 
 **Apple Newton** (8 machines, 1 shapes)
 
@@ -638,9 +638,9 @@ Psion Series 3 (1991) *built*.
 
 Psion Series 5 (1997) *built*.
 
-**Psion Series 7** (1 machines, 1 shapes)
+**Psion Series 7** (1 machines, 0 shapes)
 
-Psion Series 7 (2000).
+Psion Series 7 (2000) *built*.
 
 **Qualcomm pdQ** (1 machines, 1 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984) *built*.
 
-### Phase 4: Apple (908 machines, 49 shapes to build)
+### Phase 4: Apple (908 machines, 43 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1320,17 +1320,17 @@ Macintosh Centris 610 (1993) *built*, Macintosh Centris 660AV (1993) *built*, Ce
 
 Apple Lisa (1983) *built*, Apple Lisa 2 (1984) *built*, Macintosh 128K (1984) *built*, Macintosh 128K (revised) (1984) *built*, Macintosh 512K (1984) *built*, Macintosh XL (1985) *built*, Macintosh 512Ke (1986) *built*, Macintosh Plus (1986) *built*, Macintosh Plus (Platinum) (1987) *built*, Macintosh SE (1987) *built*, Macintosh SE FDHD (1989) *built*, Macintosh SE/30 (1989) *built*, Macintosh Classic (1990) *built*, Macintosh Classic II (1991) *built*, Macintosh Color Classic (1993) *built*, Macintosh Color Classic II (1993) *built*.
 
-**Display** (38 machines, 31 shapes)
+**Display** (38 machines, 30 shapes)
 
-AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome Monitor (1989), Macintosh Portrait Display (1989), Two-Page Monochrome Display (1989), Macintosh 12-inch Monochrome Display (1990), Macintosh 12-inch RGB Display (1990), Macintosh 16-inch Color Display (1991), Macintosh 21-inch Color Display (1991), Macintosh Color Display (1992), Performa Display (1992), Apple AudioVision 14 Display (1993), Apple Basic Color Monitor (1993), Apple Color Plus 14" Display (1993), Apple Multiple Scan 15 Display (1994), Apple Multiple Scan 17 Display (1994), Apple Multiple Scan 20 Display (1994), Apple Multiple Scan 14 Display (1995), Apple Multiple Scan 1705 Display (1995), AppleVision 1710 Display (1995), AppleVision 1710AV Display (1995), Apple Multiple Scan 15AV Display (1996), Apple ColorSync AV/AppleVision 750AV Display (1997), Apple ColorSync/AppleVision 750 Display (1997), Apple Multiple Scan 720 Display (1997), Apple Studio Display (15-inch LCD) (1998), Apple Cinema Display (22-inch, polycarbonate) (1999), Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000), Apple Cinema Display (20-inch, polycarbonate) (2002), Apple Cinema HD Display (23-inch, polycarbonate) (2002), Apple Cinema Display (20-inch, aluminum) (2004) *built*, Apple Cinema HD Display (23-inch, aluminum) (2004) *built*, Apple Cinema HD Display (30-inch, aluminum) (2004) *built*, LED Cinema Display (24-inch) (2008) *built*, LED Cinema Display (27-inch) (2010) *built*, Apple Thunderbolt Display (2011) *built*, Pro Display XDR (2019) *built*, Studio Display (2022).
+AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome Monitor (1989), Macintosh Portrait Display (1989), Two-Page Monochrome Display (1989), Macintosh 12-inch Monochrome Display (1990), Macintosh 12-inch RGB Display (1990), Macintosh 16-inch Color Display (1991), Macintosh 21-inch Color Display (1991), Macintosh Color Display (1992), Performa Display (1992), Apple AudioVision 14 Display (1993), Apple Basic Color Monitor (1993), Apple Color Plus 14" Display (1993), Apple Multiple Scan 15 Display (1994), Apple Multiple Scan 17 Display (1994), Apple Multiple Scan 20 Display (1994), Apple Multiple Scan 14 Display (1995), Apple Multiple Scan 1705 Display (1995), AppleVision 1710 Display (1995), AppleVision 1710AV Display (1995), Apple Multiple Scan 15AV Display (1996), Apple ColorSync AV/AppleVision 750AV Display (1997), Apple ColorSync/AppleVision 750 Display (1997), Apple Multiple Scan 720 Display (1997), Apple Studio Display (15-inch LCD) (1998), Apple Cinema Display (22-inch, polycarbonate) (1999), Apple Studio Display (17-inch CRT) (2000) *built*, Apple Studio Display (17-inch LCD) (2000), Apple Cinema Display (20-inch, polycarbonate) (2002), Apple Cinema HD Display (23-inch, polycarbonate) (2002), Apple Cinema Display (20-inch, aluminum) (2004) *built*, Apple Cinema HD Display (23-inch, aluminum) (2004) *built*, Apple Cinema HD Display (30-inch, aluminum) (2004) *built*, LED Cinema Display (24-inch) (2008) *built*, LED Cinema Display (27-inch) (2010) *built*, Apple Thunderbolt Display (2011) *built*, Pro Display XDR (2019) *built*, Studio Display (2022).
 
 **HomePod** (3 machines, 0 shapes)
 
 HomePod (1st generation) (2018) *built*, HomePod mini (2020) *built*, HomePod (2nd generation) (2023) *built*.
 
-**Keyboard** (25 machines, 3 shapes)
+**Keyboard** (25 machines, 0 shapes)
 
-Lisa Keyboard (1983) *built*, Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984) *built*, Apple Desktop Bus Keyboard (1986) *built*, Macintosh Plus Keyboard (1986) *built*, Apple Extended Keyboard (1987) *built*, Apple Keyboard (M0116) (1987) *built*, Numeric Keypad II (1987), Apple Extended Keyboard II (1990) *built*, Apple Keyboard II (1990) *built*, Apple Adjustable Keyboard (1993) *built*, AppleDesign Keyboard (1994) *built*, Newton Keyboard (1994) *built*, Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998) *built*, Apple Pro Keyboard (2000) *built*, Apple Keyboard (white, 109 keys) (2003) *built*, Apple Wireless Keyboard (2003) *built*, Apple Keyboard (aluminium, 109 and 78 keys) (2007) *built*, Apple Wireless Keyboard (2007) *built*, Magic Keyboard (2015) *built*, Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017) *built*, Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021) *built*.
+Lisa Keyboard (1983) *built*, Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984) *built*, Apple Desktop Bus Keyboard (1986) *built*, Macintosh Plus Keyboard (1986) *built*, Apple Extended Keyboard (1987) *built*, Apple Keyboard (M0116) (1987) *built*, Numeric Keypad II (1987) *built*, Apple Extended Keyboard II (1990) *built*, Apple Keyboard II (1990) *built*, Apple Adjustable Keyboard (1993) *built*, AppleDesign Keyboard (1994) *built*, Newton Keyboard (1994) *built*, Twentieth Anniversary Macintosh Keyboard (1997) *built*, Apple USB Keyboard (1998) *built*, Apple Pro Keyboard (2000) *built*, Apple Keyboard (white, 109 keys) (2003) *built*, Apple Wireless Keyboard (2003) *built*, Apple Keyboard (aluminium, 109 and 78 keys) (2007) *built*, Apple Wireless Keyboard (2007) *built*, Magic Keyboard (2015) *built*, Smart Keyboard for iPad (2015) *built*, Magic Keyboard with Numeric Keypad (2017) *built*, Magic Keyboard for iPad (2020) *built*, Magic Keyboard with Touch ID (2021) *built*.
 
 **LC** (12 machines, 0 shapes)
 
@@ -1392,9 +1392,9 @@ Power Macintosh 6100/60 (1994) *built*, Power Macintosh 6100/60AV (1994) *built*
 
 Macintosh PowerBook 100 (1991) *built*, Macintosh PowerBook 140 (1991) *built*, Macintosh PowerBook 170 (1991) *built*, Macintosh PowerBook 145 (1992) *built*, Macintosh PowerBook 160 (1992) *built*, Macintosh PowerBook 180 (1992) *built*, Macintosh PowerBook Duo 210 (1992) *built*, Macintosh PowerBook Duo 230 (1992) *built*, Macintosh PowerBook 145B (1993) *built*, Macintosh PowerBook 165 (1993) *built*, Macintosh PowerBook 165c (1993) *built*, Macintosh PowerBook 180c (1993) *built*, Macintosh PowerBook Duo 250 (1993) *built*, Macintosh PowerBook Duo 270c (1993) *built*, Macintosh PowerBook 150 (1994) *built*, Macintosh PowerBook 520 (1994) *built*, Macintosh PowerBook 520c (1994) *built*, Macintosh PowerBook 540 (1994) *built*, Macintosh PowerBook 540c (1994) *built*, Macintosh PowerBook Duo 280 (1994) *built*, Macintosh PowerBook Duo 280c (1994) *built*, Macintosh PowerBook 190 (1995) *built*, Macintosh PowerBook 190cs (1995) *built*, Macintosh PowerBook 500 with PowerPC (1995) *built*, Macintosh PowerBook 5300/100 (1995) *built*, Macintosh PowerBook 5300c/100 (1995) *built*, Macintosh PowerBook 5300ce/117 (1995) *built*, Macintosh PowerBook 5300cs/100 (1995) *built*, Macintosh PowerBook 550c (1995) *built*, Macintosh PowerBook Duo 2300c/100 (1995) *built*, Macintosh PowerBook 1400c/117 (1996) *built*, Macintosh PowerBook 1400c/133 (1996) *built*, Macintosh PowerBook 1400cs/117 (1996) *built*, Macintosh PowerBook 1400c/166 (1997) *built*, Macintosh PowerBook 1400cs/133 (1997) *built*, Macintosh PowerBook 1400cs/166 (1997) *built*, Macintosh PowerBook 2400c/180 (1997) *built*, Macintosh PowerBook 3400c/180 (1997) *built*, Macintosh PowerBook 3400c/200 (1997) *built*, Macintosh PowerBook 3400c/240 (1997) *built*, PowerBook G3 (1997) *built*, PowerBook G3 Series (1998) *built*, PowerBook (FireWire) (2000) *built*, PowerBook G4 (2001) *built*, PowerBook G4 (Gigabit Ethernet) (2001) *built*, PowerBook G4 (1GHz/867MHz) (2002) *built*, PowerBook G4 (DVI) (2002) *built*, PowerBook G4 (12-inch DVI) (2003) *built*, PowerBook G4 (12-inch) (2003) *built*, PowerBook G4 (15-inch FW800) (2003) *built*, PowerBook G4 (17-inch 1.33GHz) (2003), PowerBook G4 (17-inch) (2003), PowerBook G4 (12-inch 1.33GHz) (2004) *built*, PowerBook G4 (15-inch 1.5/1.33GHz) (2004) *built*, PowerBook G4 (17-inch 1.5GHz) (2004), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (12-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (15-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (17-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (12-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (15-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (17-inch) (2005).
 
-**Printer** (26 machines, 6 shapes)
+**Printer** (26 machines, 4 shapes)
 
-Silentype (1979) *built*, Apple Dot Matrix Printer (1982) *built*, ImageWriter (1983) *built*, ImageWriter II (1985) *built*, LaserWriter (1985) *built*, LaserWriter Plus (1986) *built*, ImageWriter LQ (1987) *built*, LaserWriter IINT (1988) *built*, LaserWriter IINTX (1988) *built*, LaserWriter IISC (1988) *built*, LaserWriter IIf (1991) *built*, LaserWriter IIg (1991) *built*, StyleWriter (1991) *built*, Personal LaserWriter NTR (1992), Portable StyleWriter (1993) *built*, StyleWriter II (1993) *built*, Color StyleWriter 2400 (1994), Color StyleWriter Pro (1994), Color StyleWriter 2200 (1995), StyleWriter 1200 (1995) *built*, Color StyleWriter 1500 (1996), Color StyleWriter 2500 (1996), Color StyleWriter 4100 (1997), Color StyleWriter 4500 (1997), Color StyleWriter 6500 (1997), LaserWriter 8500 (1997).
+Silentype (1979) *built*, Apple Dot Matrix Printer (1982) *built*, ImageWriter (1983) *built*, ImageWriter II (1985) *built*, LaserWriter (1985) *built*, LaserWriter Plus (1986) *built*, ImageWriter LQ (1987) *built*, LaserWriter IINT (1988) *built*, LaserWriter IINTX (1988) *built*, LaserWriter IISC (1988) *built*, LaserWriter IIf (1991) *built*, LaserWriter IIg (1991) *built*, StyleWriter (1991) *built*, Personal LaserWriter NTR (1992) *built*, Portable StyleWriter (1993) *built*, StyleWriter II (1993) *built*, Color StyleWriter 2400 (1994), Color StyleWriter Pro (1994), Color StyleWriter 2200 (1995), StyleWriter 1200 (1995) *built*, Color StyleWriter 1500 (1996), Color StyleWriter 2500 (1996), Color StyleWriter 4100 (1997), Color StyleWriter 4500 (1997), Color StyleWriter 6500 (1997), LaserWriter 8500 (1997) *built*.
 
 **Quadra** (11 machines, 0 shapes)
 
@@ -1456,7 +1456,7 @@ iPod (Scroll Wheel) (2001) *built*, iPod (Touch Wheel) (2002) *built*, iPod (Doc
 
 Wired earphones / 有線イヤホン *built*.
 
-### Phase 5: Microsoft (78 machines, 19 shapes to build)
+### Phase 5: Microsoft (78 machines, 5 shapes to build)
 
 **ThinkPad** (5 machines, 0 shapes)
 
@@ -1478,21 +1478,21 @@ Surface Duo (2020) *built*, Surface Duo 2 (2021) *built*.
 
 Surface Go (2018) *built*, Surface Go 2 (2020) *built*, Surface Go 3 (2021) *built*, Surface Go 4 (2023) *built*.
 
-**Surface Hub** (4 machines, 4 shapes)
+**Surface Hub** (4 machines, 0 shapes)
 
-Surface Hub (55-inch) (2015), Surface Hub (84-inch) (2015), Surface Hub 2S (2019), Surface Hub 3 (2023).
+Surface Hub (55-inch) (2015) *built*, Surface Hub (84-inch) (2015) *built*, Surface Hub 2S (2019) *built*, Surface Hub 3 (2023) *built*.
 
-**Surface Laptop** (17 machines, 5 shapes)
+**Surface Laptop** (17 machines, 0 shapes)
 
-Surface Laptop (2017) *built*, Surface Laptop 2 (2018) *built*, Surface Laptop 3 (13.5-inch) (2019) *built*, Surface Laptop 3 (15-inch) (2019) *built*, Surface Laptop 4 (13.5-inch) (2021) *built*, Surface Laptop 4 (15-inch) (2021) *built*, Surface Laptop 5 (13.5-inch) (2022) *built*, Surface Laptop 5 (15-inch) (2022) *built*, Surface Laptop 6 (13.5-inch) (2024) *built*, Surface Laptop 6 (15-inch) (2024) *built*, Surface Laptop 7th Edition (13.8-inch) (2024) *built*, Surface Laptop 7th Edition (15-inch) (2024) *built*, Surface Laptop 13-inch (2025), Surface Laptop 8th Edition (13-inch) (2026), Surface Laptop 8th Edition (13.8-inch) (2026), Surface Laptop 8th Edition (15-inch) (2026), Surface Laptop Ultra (2026).
+Surface Laptop (2017) *built*, Surface Laptop 2 (2018) *built*, Surface Laptop 3 (13.5-inch) (2019) *built*, Surface Laptop 3 (15-inch) (2019) *built*, Surface Laptop 4 (13.5-inch) (2021) *built*, Surface Laptop 4 (15-inch) (2021) *built*, Surface Laptop 5 (13.5-inch) (2022) *built*, Surface Laptop 5 (15-inch) (2022) *built*, Surface Laptop 6 (13.5-inch) (2024) *built*, Surface Laptop 6 (15-inch) (2024) *built*, Surface Laptop 7th Edition (13.8-inch) (2024) *built*, Surface Laptop 7th Edition (15-inch) (2024) *built*, Surface Laptop 13-inch (2025) *built*, Surface Laptop 8th Edition (13-inch) (2026) *built*, Surface Laptop 8th Edition (13.8-inch) (2026) *built*, Surface Laptop 8th Edition (15-inch) (2026) *built*, Surface Laptop Ultra (2026) *built*.
 
 **Surface Laptop Go** (3 machines, 0 shapes)
 
 Surface Laptop Go (2020) *built*, Surface Laptop Go 2 (2022) *built*, Surface Laptop Go 3 (2023) *built*.
 
-**Surface Laptop SE** (1 machines, 1 shapes)
+**Surface Laptop SE** (1 machines, 0 shapes)
 
-Surface Laptop SE (2022).
+Surface Laptop SE (2022) *built*.
 
 **Surface Laptop Studio** (2 machines, 1 shapes)
 
@@ -1502,25 +1502,25 @@ Surface Laptop Studio (2021), Surface Laptop Studio 2 (2023).
 
 Surface Neo (2019).
 
-**Surface Pro** (16 machines, 2 shapes)
+**Surface Pro** (16 machines, 0 shapes)
 
-Surface Pro (2013) *built*, Surface Pro 2 (2013) *built*, Surface Pro 3 (2014) *built*, Surface Pro 4 (2015) *built*, Surface Pro (2017) *built*, Surface Pro 6 (2018) *built*, Surface Pro 7 (2019) *built*, Surface Pro X (1st generation) (2019) *built*, Surface Pro X (2nd generation) (2020) *built*, Surface Pro 7+ (2021) *built*, Surface Pro 8 (2021) *built*, Surface Pro 9 (2022) *built*, Surface Pro 10 (2024) *built*, Surface Pro 11th Edition (2024) *built*, Surface Pro 12-inch (2025), Surface Pro 12th Edition (2026).
+Surface Pro (2013) *built*, Surface Pro 2 (2013) *built*, Surface Pro 3 (2014) *built*, Surface Pro 4 (2015) *built*, Surface Pro (2017) *built*, Surface Pro 6 (2018) *built*, Surface Pro 7 (2019) *built*, Surface Pro X (1st generation) (2019) *built*, Surface Pro X (2nd generation) (2020) *built*, Surface Pro 7+ (2021) *built*, Surface Pro 8 (2021) *built*, Surface Pro 9 (2022) *built*, Surface Pro 10 (2024) *built*, Surface Pro 11th Edition (2024) *built*, Surface Pro 12-inch (2025) *built*, Surface Pro 12th Edition (2026) *built*.
 
 **Surface Studio** (3 machines, 1 shapes)
 
 Surface Studio (2016), Surface Studio 2 (2018), Surface Studio 2+ (2022).
 
-**Surface table** (1 machines, 1 shapes)
+**Surface table** (1 machines, 0 shapes)
 
-Microsoft Surface (table, later PixelSense) (2008).
+Microsoft Surface (table, later PixelSense) (2008) *built*.
 
 **Zune** (9 machines, 0 shapes)
 
 Zune 30 (2006) *built*, Zune 4 (2007) *built*, Zune 8 (2007) *built*, Zune 80 (2007) *built*, Zune 120 (2008) *built*, Zune 16 (2008) *built*, Zune HD 16 (2009) *built*, Zune HD 32 (2009) *built*, Zune HD 64 (2010) *built*.
 
-**Surface table** (1 machines, 1 shapes)
+**Surface table** (1 machines, 0 shapes)
 
-Samsung SUR40 (PixelSense) (2011).
+Samsung SUR40 (PixelSense) (2011) *built*.
 
 ### Phase 6: What is built today (58 machines, 0 shapes to build)
 
@@ -2008,7 +2008,7 @@ Sony Walkman TPS-L2 (1979) *built*, Sony Walkman WM-2 (1981) *built*, Sony Walkm
 
 iRiver H320 *built*.
 
-### Phase 15: Laptops (12 machines, 8 shapes to build)
+### Phase 15: Laptops (12 machines, 5 shapes to build)
 
 **ASUS Eee PC** (1 machines, 1 shapes)
 
@@ -2018,9 +2018,9 @@ ASUS Eee PC 701.
 
 Compaq Portable (1983) *built*.
 
-**Dell XPS** (1 machines, 1 shapes)
+**Dell XPS** (1 machines, 0 shapes)
 
-Dell XPS 13 9343.
+Dell XPS 13 9343 *built*.
 
 **Google Chromebook Pixel** (1 machines, 1 shapes)
 
@@ -2030,9 +2030,9 @@ Chromebook Pixel (2013).
 
 Pixelbook (2017).
 
-**Hewlett-Packard OmniBook** (1 machines, 1 shapes)
+**Hewlett-Packard OmniBook** (1 machines, 0 shapes)
 
-HP OmniBook 300 (1993).
+HP OmniBook 300 (1993) *built*.
 
 **IBM ThinkPad** (2 machines, 0 shapes)
 
@@ -2042,9 +2042,9 @@ IBM ThinkPad 700C *built*, IBM ThinkPad 701C *built*.
 
 ThinkPad T480, ThinkPad X1 Carbon (1st Gen).
 
-**Sony VAIO** (1 machines, 1 shapes)
+**Sony VAIO** (1 machines, 0 shapes)
 
-Sony VAIO PCG-505 (1997).
+Sony VAIO PCG-505 (1997) *built*.
 
 **Toshiba T series** (1 machines, 0 shapes)
 

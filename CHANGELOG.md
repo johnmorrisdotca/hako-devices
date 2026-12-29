@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Twenty-five more: Surface Hubs, laptops, tablets and table computers, the XPS 13, VAIO 505, OmniBook 300, Psion Series 7, iPad and other keyboards, the Studio Display picture tube and two LaserWriters.
 - Twenty-four telephones drawn from photographs: Nokia's later N-series, the 770 tablet and the Cityman 900, Siemens, Sony Ericsson, the HTC Dream and the first folding phones.
 - Calculators (HP-48GX, Casio fx-82A, fx-7000G, CA-53W and SF-4000, Sharp EL-8, Busicom 141-PF, Canon Pocketronic, Bowmar 901B, HP 9100A, Curta Type II), music players (Rio PMP300, Discman D-NE1, MiniDisc MZ-1, Nomad Jukebox, ZEN Micro, iRiver H320, Sansa Clip), the Kobo eReader, the second Apple Remote, the iSight and the Apple Scanner. / 電卓11機種、音楽プレーヤー7機種と、Kobo eReader、Apple Remote、iSight、Apple Scanner を追加しました。
 - Eight early computers (Altair 8800, IMSAI 8080, Apple I, Osborne 1, Kaypro II, Compaq Portable, Toshiba T1100, Acorn Archimedes A3000), thirteen consoles (Pippin, 3DO, Telstar, Intellivision III, Odyssey 100, Sega Pico, PSX, both PlayStation 5 Slims, Channel F, Astrocade, Adventure Vision, R-Zone) and nine handhelds (Game.com, Playdate, Analogue Pocket, Steam Deck OLED, ROG Ally and Ally X, Legion Go, MSI Claw, Zodiac). / 初期のコンピュータ8機種、ゲーム機13機種、携帯ゲーム機9機種を追加しました。
