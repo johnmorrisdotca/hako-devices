@@ -189,9 +189,9 @@ const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
 };
 
 // in parts, so that no one test grows with the catalogue
-const PARTS_OF_HOSTS = Array.from({ length: 12 }, (_, part) => ({ part: part + 1, some: HOSTS.filter((_, i) => i % 12 === part) }));
+const PARTS_OF_HOSTS = Array.from({ length: 24 }, (_, part) => ({ part: part + 1, some: HOSTS.filter((_, i) => i % 24 === part) }));
 
-test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the drawing of its host ($part of 12)", ({ some }) => {
+test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the drawing of its host ($part of 24)", ({ some }) => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
