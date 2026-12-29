@@ -6,95 +6,32 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-### Fixed
-
-- USB, Lightning, dock, FireWire, HDMI, DisplayPort, Ethernet, card and power sockets are openings of their own size, with the metal shell and the tongue, contacts or pin that one sees inside. / USB、Lightning、Dock、FireWire、HDMI、DisplayPort、LAN、カードスロット、電源の端子を、それぞれの大きさの穴にしました。金属の枠と、中に見える舌の部分や接点、ピンもあります。
-- Headphone sockets are real holes that a 3.5 mm plug goes into, on every device that has one, and so are the Lightning, USB-C, micro USB, dock and other sockets on phones, tablets and players. / イヤホン端子を、端子のあるすべての機器で、3.5mm のプラグが入る本物の穴にしました。スマートフォン、タブレット、音楽プレーヤーの Lightning、USB-C、micro USB、Dock などの端子も穴になりました。
-- The hold switch of the iPod and Zune players now slides in a slot sunk into the case. / iPod と Zune のホールドスイッチは、本体にくぼんだ溝の中でスライドするようになりました。
-- The screen of a phone, tablet or player is now part of its body: the glass or the face goes over the rounded front edge with nothing laid on top and nothing overhanging, and an iPod's face wraps down the side before its steel back. The corners of a laptop's screen no longer stick out past its lid, and polished steel has no grain. / スマートフォン、タブレット、音楽プレーヤーの画面を本体と一体にしました。ガラスや前面は丸い縁にそってなめらかにつながり、上に板が乗ったようには見えません。iPod の前面は側面まで回り込み、その後ろがステンレスの背面になります。ノートパソコンの画面の角がふたからはみ出さないようにし、磨いたステンレスのざらつきをなくしました。
-- On the third generation iPod MENU now sits inside its key, the fifth generation iPod's wheel is a shade darker so that its signs show, and the fronts of the Zune 30, 80 and 4 are black. / 第3世代 iPod の MENU の文字をボタンの中に収め、第5世代 iPod のホイールを少し濃くして記号が見えるようにし、Zune 30・80・4 の前面を黒くしました。
+## [1.15.0] - 2026-12-29
 
 ### Added
 
-- Added Duracell Coppertop and Energizer MAX cells in AA, AAA, C and D. Use `cells` or the gallery buttons to choose the batteries behind a door. The default is Duracell. / Duracell Coppertop と Energizer MAX の単3形、単4形、単2形、単1形を追加しました。`cells` またはギャラリーのボタンで、ふたの中の電池を選べます。初期設定は Duracell です。
-
-- Cameras on the backs of phones and iPads stand out as they do on the real ones: a raised plate in the maker’s shape, each lens in its own ring with dark glass stepping down inside it, and the flash and sensors. / スマートフォンと iPad の背面カメラを、本物と同じように出っ張らせました。メーカーごとの形の台に、輪の付いたレンズが一つずつ並び、フラッシュやセンサーもあります。
-- Added nine cables with plugs at both ends, including USB, Lightning, 30-pin dock, HDMI, Ethernet and FireWire 400 cables. / USB、Lightning、30ピンのドック、HDMI、LAN、FireWire 400など、両端にプラグが付いたケーブルを9種類追加しました。
-- Added wired earphones that plug into a device’s headphone socket and come out again. / 有線イヤホンを追加しました。機器のイヤホン端子に差し込んだり、抜いたりできます。
-- Devices are lit as in a photographer's studio: they reflect lamps that stand near them, throw soft shadows on themselves and on the ground, are dark in their gaps, and have the fine grain of plastic and metal. / 機器の見え方を写真に近づけました。近くのランプが映り、やわらかい影が落ち、すき間は暗く、プラスチックや金属の細かい質感が見えます。
-- The iPod's wheel answers a finger sliding round it with a tick for each step, and its edge and the button in the middle each click with a sound of their own. / iPod のホイールを指でなぞると、カチカチと音がします。ホイールの端のボタンと中央のボタンは、それぞれ別の音で鳴ります。
-- Drew fourteen QNAP storage boxes with working buttons, sliding trays and recessed sockets. / QNAP の NAS を14機種描きました。ボタンを押せて、トレイを引き出せます。差し込み口にも奥行きがあります。
-
-- Drew both sides of ten Banana Pi boards with working buttons and card slots. / Banana Pi のボード10機種の表と裏を描きました。ボタンを押して、カードを差し込めます。
-- Drew the Orange Pi R1, Prime, RV and 5 Ultra with their ports and pins. The buttons on the Prime, RV and 5 Ultra press down. / Orange Pi R1、Prime、RV、5 Ultra の端子とピンを描きました。Prime、RV、5 Ultra のボタンは押せます。
-- Drew the BeaglePlay, BeagleBone and BeagleBone Black with their microSD slots. / BeaglePlay、BeagleBone、BeagleBone Black と、それぞれの microSD カードの差し込み口を描きました。
-- Drew both sides of the Banana Pi BPI-S64 core. / Banana Pi BPI-S64 core の表と裏を描きました。
-- Drew the TI-81, TI-83 Plus, TI-83 Plus Silver Edition and TI-89 with graph screens, working keys and removable battery covers. / TI-81、TI-83 Plus、TI-83 Plus Silver Edition、TI-89 を描きました。画面にグラフが映り、どのキーも押せて、電池ぶたを外せます。
-- Drew the Atari 400, 800XL and 520ST. Every key presses, and the 400’s cartridge lid and the 800XL’s slot flaps open. / Atari 400、800XL、520ST を描きました。どのキーも押せます。400 のカセットのふたと 800XL の差し込み口のふたが開きます。
-- Drew both sides of the Raspberry Pi Pico 2 and Compute Modules 3, 3+ and 4. The Pico 2's BOOTSEL button presses down. / Raspberry Pi Pico 2 と Compute Module 3・3+・4 の表と裏を描きました。Pico 2 の BOOTSEL ボタンは押せます。
-- Drew the Atari Lynx II, with its lit screen, every key and its cell cover that slides off. / Atari Lynx II を描きました。画面が光り、すべてのボタンが動き、電池ぶたが外れます。
-- Drew four more Atari 2600 consoles: the all-black model, the light and heavy six-switch models and the low Jr. with its rainbow line. Every switch works and takes the console's cartridge. / Atari 2600 をさらに4機種描きました。全体が黒い型、スイッチが6個の軽い型と重い型、虹色の線がある低い Jr. です。どのスイッチも動き、カセットを差し込めます。
-- Drew six PlayStation machines: the PlayStation TV, the slimmer PS Vita (PCH-2000), the PS one with its lid that opens, the slim PlayStation 2 and the slim and super slim PlayStation 3, with their keys and sockets. / PlayStation の6機種を描きました。PlayStation TV、薄型の PS Vita（PCH-2000）、ふたが開く PS one、薄型の PlayStation 2、PlayStation 3 の薄型とさらに薄い型です。ボタンと端子も描いています。
-- Drew six displays: the aluminium Cinema Displays in 20, 23 and 30 inches, the LED Cinema Displays in 24 and 27 inches and the Thunderbolt Display, each on its stand. / ディスプレイを6機種描きました。アルミの Cinema Display（20、23、30インチ）、LED Cinema Display（24、27インチ）、Thunderbolt Display です。それぞれスタンドに立っています。
-- On the third generation iPod MENU now sits inside its key. / 第3世代 iPod の MENU の文字をボタンの中に収めました。
-
-### Added
-
-- Added the Galaxy Note20, Galaxy S7, Galaxy S9, Nexus 5X and Chromecast with Google TV (4K). / Galaxy Note20、Galaxy S7、Galaxy S9、Nexus 5X、Chromecast with Google TV（4K）を追加しました。
-- Added six Amazon Fire TV Sticks and two Fire TV boxes. / AmazonのFire TV Stickを6機種、Fire TVのボックス型を2機種追加しました。
-- Added ten Game & Watch models across the Gold, Table Top, Panorama and Super Colour series. / ゲーム＆ウオッチのゴールド、テーブルトップ、パノラマ、スーパーカラーの4シリーズに、合わせて10機種を追加しました。
-- Added the Nintendo Switch 2, Color TV-Game 6, Color TV-Game 15 and Color TV-Game Block Breaker. / ニンテンドースイッチ2、カラーテレビゲーム6、カラーテレビゲーム15、カラーテレビゲーム ブロック崩しを追加しました。
-- Added the Nintendo DS Lite, DSi, DSi XL, Game Boy Advance SP (AGS-001 and AGS-101), Game Boy Micro, Game Boy Light and Pokémon mini. / ニンテンドーDS Lite、ニンテンドーDSi、ニンテンドーDSi LL、ゲームボーイアドバンスSP（AGS-001とAGS-101）、ゲームボーイミクロ、ゲームボーイライト、ポケモンミニを追加しました。
-- Added the NES top loader, the smaller Super NES, the Virtual Boy, the NES Classic Edition, the Super NES Classic Edition and the Wii Family Edition. / 上からカセットを差し込むNES、小型のスーパーNES、バーチャルボーイ、NESとスーパーNESのミニ版、Wiiファミリーエディションを追加しました。
-- Drew the Game & Watch for the 35th anniversary of The Legend of Zelda, green with a gold face; SELECT and START press with the rest, and the picture on the glass is our own. / 「ゼルダの伝説」35周年の Game & Watch を描きました。緑の本体に金色の前面で、SELECT と START を含むボタンが押せます。画面の絵はオリジナルです。
-- Drew five more handhelds of the 3DS family: the New 3DS, New 3DS XL, 3DS XL and New 2DS XL, shut until opened, with a lid on its hinge, and the 2DS. The keys, the pads and the shoulder keys go down, and each takes a game card. / 3DS シリーズの携帯ゲーム機をさらに5機種描きました。New 3DS、New 3DS XL、3DS XL、New 2DS XL は閉じた状態から開けられ、ほかに 2DS があります。ボタン、パッド、L・R ボタンが押せて、ゲームカードを差し込めます。
-- Drew the Newton MessagePad 110, 120 and 130: the button at the foot presses. / Newton MessagePad 110・120・130 を描きました。下のボタンが押せます。
-- Drew seven displays: the aluminium Cinema Displays in 20, 23 and 30 inches, the LED Cinema Displays in 24 and 27 inches and the Thunderbolt Display, each on its stand, and the Pro Display XDR with its pierced back on its Pro Stand. / ディスプレイを7機種描きました。アルミの Cinema Display（20、23、30インチ）、LED Cinema Display（24、27インチ）、Thunderbolt Display はそれぞれスタンドに立ち、Pro Display XDR は Pro Stand に立ち、背面に丸い穴が並んでいます。
-- Drew eight Xserve rack units, from the first one to the 2009 model with the two cluster nodes, and three Xserve RAIDs: the keys press and the drive trays slide out. / ラックに入る Xserve を、初代から2009年モデルまでとクラスタノードを合わせて8機種、Xserve RAID を3機種描きました。ボタンが押せて、ドライブトレイが引き出せます。
-- Drew 20 more Game & Watch: Ball, Flagman, Vermin, Fire and Judge of the silver series, seven new wide screens from Donkey Kong Jr. to Mario the Juggler, and the Donkey Kong, Donkey Kong II, Green House, Oil Panic, Zelda, Mario Bros. and Lifeboat multi screens, which open and shut on their hinges, and the colour screen Super Mario Bros. of 2020. Every key presses, and the pictures on the screens are our own plain shapes. / Game & Watch をさらに20機種描きました。シルバーシリーズの Ball、Flagman、Vermin、Fire、Judge と、Donkey Kong Jr. から Mario the Juggler までのニューワイドスクリーン7機種と、マルチスクリーンの Donkey Kong、Donkey Kong II、Green House、Oil Panic、Zelda、Mario Bros.、Lifeboat、それに2020年のカラー画面の Super Mario Bros. です。マルチスクリーンは開け閉めでき、どのキーも押せます。画面の絵はオリジナルの簡単な図形です。
-- Added seven handhelds that share a case with one already drawn: the Pilot 5000, PalmPilot Personal and Professional, Palm Vx, and the Visor, Visor Solo and Visor Platinum. / すでに描いた機種と同じ本体の携帯情報端末を7機種追加しました。Pilot 5000、PalmPilot Personal と Professional、Palm Vx、Visor、Visor Solo、Visor Platinum です。
-- Drew the PC Engine CoreGrafx and CoreGrafx II: the PC Engine's case in their colours, with the round picture and sound socket on the side. / PC Engine CoreGrafx と CoreGrafx II を描きました。PC Engine と同じ形を各モデルの色にして、側面に丸い映像・音声の端子を付けました。
-- Drew nine Microsoft Zune models: the 30, the 80 and 120, the 4, 8 and 16, and the three Zune HD sizes. The pads and keys press, and the hold switches slide. / Microsoft の Zune を9機種描きました。30、80と120、4・8・16、Zune HD の3機種です。パッドとボタンが押せて、ホールドスイッチがスライドします。
-- Drew six more iPods: the first and second generation, the two fifth generation models, the 16 GB fifth generation iPod touch and the first iPod shuffle. On iPods with a wheel the keys now press and the hold switch slides. / iPod を6機種追加しました。第1世代、第2世代、第5世代の2機種、16GB の第5世代 iPod touch、最初の iPod shuffle です。ホイールのある iPod はボタンが押せて、ホールドスイッチがスライドします。
-- Drew six iPod shuffles of the second, third and fourth generation: the ring and its keys press, the switches slide, and the clip is on the back. / iPod shuffle の第2・第3・第4世代を6機種描きました。丸いリングのボタンが押せて、スイッチがスライドします。背面にはクリップがあります。
-- Drew the ten Game & Watch wide screens, from Parachute to Snoopy Tennis: every key presses, and the screws, the wire stand and the battery door are on the back. The pictures on the screens are our own simple shapes. / ゲーム＆ウオッチのワイドスクリーン10機種を、パラシュートからスヌーピー テニスまで描きました。すべてのボタンが押せます。背面にはネジ、ワイヤースタンド、電池ぶたがあります。画面の絵はオリジナルの簡単な図形です。
-- Drew the second and third generation Chromecast, the Chromecast Ultra and the Chromecast Audio. / Chromecast の第2・第3世代、Chromecast Ultra、Chromecast Audio を描きました。
-- Drew 14 small boxes: the second and third Apple TV, three AirPort Express, five AirPort Extreme and four Time Capsules, each with the sockets at its back. / Apple TV（第2・第3世代）、AirPort Express 3機種、AirPort Extreme 5機種、Time Capsule 4機種の計14機種を描きました。背面の端子も描いています。
-- Drew 24 Synology DiskStation boxes, from the one-bay DS118 to the twelve-bay DS2419+: trays slide out on the models whose trays show at the front, the keys press, and the fans and sockets are at the back. / Synology の DiskStation を、1ベイの DS118 から12ベイの DS2419+ まで24機種描きました。前面にトレイがある機種はドライブトレイを引き出せます。ボタンが押せて、背面にはファンと端子があります。
-- The Master System II is here: a cartridge goes in, and the pause key and the power switch press. / Master System II を追加しました。カートリッジが挿せて、ボタンと電源スイッチが押せます。
-- The Genesis Nomad, the CDX / Multi-Mega and the 32X are here: keys press, the CDX's lid opens on its disc, and the 32X goes into the second Mega Drive with a cartridge of its own on top. / Genesis Nomad、Multi-Mega / Genesis CDX、32X を追加しました。ボタンが押せます。CDX はふたが開いてディスクを入れられます。32X は Mega Drive / Genesis（model 2）に挿せて、上にカートリッジを挿せます。
-- The second Mega Drive / Genesis and the Genesis 3 are here: a cartridge goes in and their keys press. / Mega Drive / Genesis（model 2）と Genesis 3 を追加しました。カートリッジが挿せて、本体のボタンが押せます。
-- The Sega Mark III and the SG-1000 II are here: a cartridge goes in, the Mark III also takes a My Card, and their keys press. / Sega Mark III と SG-1000 II を追加しました。カートリッジが挿せて、Mark III には My Card も挿せます。本体のボタンが押せます。
-- The second, USB-C and Pro Apple Pencils and the AirTag's leather key ring are here. The end of the USB-C Pencil slides open. / Apple Pencil（第2世代、USB-C、Pro）と AirTag のレザーキーリングを追加しました。USB-C の Apple Pencil は、端をスライドして開けられます。
-- The Intellivision cartridge and hand controller are here. The cartridge goes into the right side of the console; the controller's keys, disc and side buttons press. / Intellivision のカートリッジとハンドコントローラーを追加しました。カートリッジは本体の右側に差し込めます。コントローラーの数字ボタン、ディスク、側面のボタンが押せます。
-- Drew six Nokia sliders and five Communicators, which slide and unfold to show their keys. / Nokiaのスライド式の電話を6台と、Communicatorを5台描きました。スライドさせたり開いたりすると、キーが出てきます。
-- Drew the Xbox One S and Xbox One X. / Xbox One SとXbox One Xを描きました。
-- Drew ten BlackBerry devices, from the first pagers to the Torch, which slides open, with every key written on and pressing. / BlackBerryを10台描きました。初めのころのポケベル型から、スライドして開くTorchまでです。どのキーにも文字があり、押せます。
-- Drew fourteen Apple printers, from the ImageWriter to the StyleWriter. / Appleのプリンターを14台描きました。ImageWriterからStyleWriterまでです。
-- Drew eight Sony Ericsson and Motorola phones, with camera covers that slide on three of them. / Sony EricssonとMotorolaの電話を8台描きました。そのうち3台は、カメラのふたがスライドします。
-- Drew eleven Nokia phones, the N-Gage pair and the N73 and N82 among them, with every key written on and pressing. / Nokiaの電話を11台描きました。N-Gageの2台とN73、N82も入っています。どのキーにも文字があり、押せます。
-- Drew nine Hewlett-Packard calculators and the 200LX palmtop, with every key written on and pressing. / Hewlett-Packardの電卓と小型パソコン200LXを合わせて9つ描きました。どのキーにも文字があり、押せます。
-- Drew nine Microsoft Surface tablets with kickstands that open. / MicrosoftのSurfaceタブレットを9つ描きました。後ろのスタンドが開きます。
-- Drew the Apple Adjustable Keyboard with its two palm rests: it opens, the halves swinging apart about the back, and every key goes down. / Apple Adjustable Keyboard を、左右の手首置きと一緒に描きました。後ろを軸にして左右に開き、どのキーも押せます。
-- Drew four more Apple keyboards: the wired aluminium keyboard with a number pad, the Lisa Keyboard, the AppleDesign Keyboard and the Newton Keyboard. Every key is written on and goes down when pressed. / Appleのキーボードをさらに4つ描きました。テンキー付きの有線アルミキーボード、Lisa、AppleDesign、Newtonのキーボードです。どのキーにも文字があり、押せます。
-- Drew forty-three PowerBooks from before the G4: the 100 series, the Duo, the 190 and 5300, the 1400, the 500 series, the 2400c, the 3400c and the G3. Every key is written on and goes down when pressed. / G4より前の PowerBook を43台描きました。100シリーズ、Duo、190と5300、1400、500シリーズ、2400c、3400c、G3です。どのキーにも文字があり、押せます。
-- Drew seven folding phones with screens inside: the Surface Duo and Duo 2, the Pixel Fold, the Galaxy Z Fold2, Z Fold4, Z Fold7 and Z Flip4. They stand shut, half open or open, and their side keys press. The screens inside are lit, and a Duo turns right round until it is back to back. / 中に画面がある折りたたみスマートフォンを7台描きました。Surface Duo と Duo 2、Pixel Fold、Galaxy Z Fold2、Z Fold4、Z Fold7、Z Flip4です。閉じた状態、半開き、開いた状態にできます。横のボタンは押せます。中の画面は点灯し、Duoは背中合わせになるまで回ります。
-- Added the three clamshell iBooks to the catalogue, and their keyboard: the 1999 iBook, the FireWire iBook and the Special Edition. The lid, the handle and the CD tray move, and every key goes down when pressed. / 貝殻形の iBook 3機種とそのキーボードを一覧に加えました。1999年の iBook、FireWire の iBook、Special Edition です。ふた、取っ手、CDトレイが動きます。どのキーも押せます。
-- Drew thirty iBooks and PowerBooks: the white 12 and 14-inch iBooks, the aluminium 12 and 15-inch PowerBooks and the titanium ones. Every key is written on and goes down when pressed. / iBook と PowerBook を30種描きました。白い12インチと14インチの iBook、アルミの12インチと15インチの PowerBook、チタンの PowerBook です。どのキーにも文字があり、押せます。
-- Drew seven later Apple keyboards: the USB, Pro and white keyboards, the 2007 Wireless Keyboard and three Magic Keyboards. Every key is written on and goes down when pressed. / Appleの後のキーボードを7種描きました。USB Keyboard、Pro Keyboard、白いApple Keyboard、2007年のWireless Keyboard、Magic Keyboardの3種です。どのキーにも文字があり、押せます。
-- Drew seven Apple desk keyboards and keypads: the Macintosh Plus Keyboard and Numeric Keypad, the M0116 and Desktop Bus keyboards, Apple Keyboard II and both Extended Keyboards. Every key is written on and goes down when pressed. / Appleのキーボードとテンキーを7種描きました。Macintosh Plus Keyboard、Macintosh Numeric Keypad、M0116、Desktop Bus Keyboard、Apple Keyboard II、Extended Keyboardの2種です。どのキーにも文字があり、押せます。
-- Drew eleven Apple mice: the Lisa, Macintosh, Mouse II and IIe, both Desktop Bus mice, the Pro Mouse, the Mighty Mouse and three Magic Mice. Their buttons and tops click. / Appleのマウスを11種描きました。Lisa、Macintosh、Mouse II、Mouse IIe、Desktop Bus Mouseの2種、Pro Mouse、Mighty Mouse、Magic Mouseの3世代です。ボタンや本体の上面はクリックできます。
-- Drew nine folding and sliding phones: the Nokia 6131, the Motorola PEBL U6 and KRZR K1, the Sony Ericsson Z530i, Z710i, W580i and W595, and the Samsung SGH-E250 and SGH-E900. They open or slide, and their keys go down. / 折りたたみ携帯とスライド式携帯を9台描きました。Nokia 6131、Motorola PEBL U6とKRZR K1、Sony Ericsson Z530i、Z710i、W580i、W595、Samsung SGH-E250とSGH-E900です。開いたりスライドしたりして、キーは押せます。
-### Added
-
-- Filter machines by the year sales ended or the year of their last recorded update. The gallery and machine list show exact dates where known. / 販売終了年や最後に記録された更新年で機器を絞り込めます。ギャラリーと機器一覧には、分かっている日付を表示します。
-### Added
-
-- The PSP-1000 and first Kindle now have removable battery packs. The HP-12C and HP-15C each have three button cells. The TI-83 and TI-84 Plus each have four AAA cells and a backup cell under a second cover. Each battery can be taken out and put back, with sound when enabled. / PSP-1000 と初代 Kindle のバッテリーを取り外せるようにしました。HP-12C と HP-15C にはボタン電池が3個ずつ、TI-83 と TI-84 Plus には単4形電池が4本ずつあり、もう一つのふたの下にバックアップ用の電池があります。電池は1個ずつ出し入れでき、音を有効にすると音が鳴ります。
+- Phones: more from Nokia, BlackBerry, Sony Ericsson, Motorola and Samsung, with flip, slider and folding models, the Pixel Fold, the Surface Duo and Duo 2, and the Nexus 5X. / 携帯電話とスマートフォン: Nokia、BlackBerry、Sony Ericsson、Motorola、Samsung の機種を増やしました。折りたたみ式やスライド式もあります。Pixel Fold、Surface Duo と Duo 2、Nexus 5X も追加しました。
+- Apple laptops: PowerBooks from before the G4, the titanium and aluminium PowerBooks, and the white and clamshell iBooks. / Apple のノートパソコン: G4 より前の PowerBook、チタンとアルミの PowerBook、白い iBook と貝殻形の iBook を追加しました。
+- Apple keyboards, mice and printers, from the Lisa to the Magic ones, with keys that go down. / Apple のキーボード、マウス、プリンター: Lisa の時代から Magic シリーズまで追加しました。キーやボタンは押せます。
+- Apple servers and extras: Xserve and Xserve RAID, displays, AirPort, Time Capsule, Apple TV, Apple Pencils and the AirTag key ring. / Apple のサーバーと周辺機器: Xserve、Xserve RAID、ディスプレイ、AirPort、Time Capsule、Apple TV、Apple Pencil、AirTag のキーリングを追加しました。
+- Music players: more iPods and iPod shuffles, and nine Zunes. / 音楽プレーヤー: iPod と iPod shuffle の機種を増やし、Zune を9機種追加しました。
+- Nintendo: home consoles from the Color TV-Game to the Switch 2, the DS, 3DS and Game Boy Advance families, and many more Game & Watch. / Nintendo: カラーテレビゲームからニンテンドースイッチ2までの家庭用ゲーム機、DS・3DS・ゲームボーイアドバンスの各シリーズ、ゲーム＆ウオッチの多くの機種を追加しました。
+- More consoles: Sega, PlayStation, Atari, Xbox One, PC Engine CoreGrafx and the Intellivision controller. / そのほかのゲーム機: Sega、PlayStation、Atari、Xbox One、PC Engine CoreGrafx、Intellivision のコントローラーを追加しました。
+- For the television: Fire TV Sticks and boxes, and Chromecasts. / テレビにつなぐ機器: Fire TV Stick、Fire TV、Chromecast を追加しました。
+- Boards and storage: Banana Pi, Orange Pi, BeagleBoard, Raspberry Pi Pico 2 and Compute Modules, and Synology and QNAP boxes. / 基板と NAS: Banana Pi、Orange Pi、BeagleBoard、Raspberry Pi Pico 2 と Compute Module、Synology と QNAP の NAS を追加しました。
+- Pocket and desk machines: TI and HP calculators, Newton MessagePads, Palm and Visor, the HP 200LX, Surface tablets and Atari home computers. / 電卓や小型の機器とパソコン: TI と HP の電卓、Newton MessagePad、Palm と Visor、HP 200LX、Surface タブレット、Atari のパソコンを追加しました。
+- Cables and earphones: nine cables with a plug at each end, and wired earphones that plug into a headphone socket and come out again. / ケーブルとイヤホン: 両端にプラグが付いたケーブルを9種類追加しました。有線イヤホンは、イヤホン端子に差し込んだり抜いたりできます。
+- Batteries: Duracell Coppertop and Energizer MAX cells in AA, AAA, C and D. Choose them with `cells` or the gallery buttons; the default is Duracell. / 電池: Duracell Coppertop と Energizer MAX の単3形、単4形、単2形、単1形を追加しました。`cells` またはギャラリーのボタンで選べます。初期設定は Duracell です。
+- Battery doors: the PSP-1000, first Kindle, HP-12C, HP-15C, TI-83 and TI-84 Plus have batteries that come out and go back, and the QuickTake 100's cells slide out. / 電池ぶた: PSP-1000、初代 Kindle、HP-12C、HP-15C、TI-83、TI-84 Plus は電池を取り外して戻せます。QuickTake 100 の電池も引き出せます。
+- Filters by year: find machines by the year sales ended or the year of their last recorded update, with exact dates where known. / 年で絞り込み: 販売が終わった年や、最後に記録された更新の年で機器を絞り込めます。分かっている場合は日付も表示します。
+- Sound and light: the iPod wheel ticks under a sliding finger, and devices are lit as in a photographer's studio, with soft shadows and surface grain. / 音と光: iPod のホイールを指でなぞると音がします。写真スタジオのような光で、やわらかい影や素材の細かい質感が見えます。
 
 ### Changed
 
-- The QuickTake 100's three AA cells now slide out through the open door. The lower cell comes out before the one above it. / QuickTake 100 の単3形電池3本を、開いたふたから引き出せるようにしました。上下に並んだ2本は、下の電池から取り出します。
+- Ports: USB, Lightning, dock, FireWire, HDMI, DisplayPort, Ethernet, card, power and headphone sockets are real openings of their own size, with the contacts inside. / 端子: USB、Lightning、Dock、FireWire、HDMI、DisplayPort、LAN、カードスロット、電源、イヤホンの端子を、それぞれの大きさの本物の穴にしました。中の接点も見えます。
+- Flush screens: the screen of a phone, tablet or player is part of its body, with nothing laid on top or overhanging, and laptop lids have no corners sticking out. / 画面: スマートフォン、タブレット、音楽プレーヤーの画面を本体と一体にしました。上に板が乗ったようには見えません。ノートパソコンの画面の角もふたからはみ出しません。
+- Camera bumps: the backs of phones and iPads carry raised camera plates in the maker's shape, each lens in its own ring. / カメラ: スマートフォンと iPad の背面カメラを、メーカーごとの形で出っ張らせ、レンズの輪も描きました。
+- iPod and Zune: the hold switches slide in a slot, MENU sits inside its key and some fronts are darker. / iPod と Zune: ホールドスイッチは溝の中を動きます。MENU の文字をボタンの中に収め、一部の前面の色を濃くしました。
 
 ## [1.14.0] - 2026-12-28
 
