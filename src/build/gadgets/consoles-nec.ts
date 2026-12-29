@@ -111,7 +111,7 @@ const grooves = (shell: Material, mat: Material, deck: Deck, side: number, x0: n
 };
 
 /** The white one of 1987, hardly wider than two hands: 140 by 135 by 40 mm. Its two later forms keep the case in other colours, with a round picture and sound socket where the aerial's was (`av`). */
-export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: readonly [Material, Material, boolean] = ["console-white", "console-silver", false]): Gadget {
+export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: readonly [Material, Material, boolean] = ["console-bone", "console-silver", false]): Gadget {
   const deck: Deck = { right: 66, left: 66, back: -63, r: 6, rim: 30.6, floor: 24.7, mid: -19 };
   const plan = (by: number, r = 8.5) => corners(-70 + by, 70 - by, -FRONT + (by ? by - 0.4 : 0), 67.5 - by, [r, r, 1.4, 1.4], 6);
   const U = (by: number, r: number): Point[] => [[31 + by, -FRONT], [70 - by, -FRONT], ...corners(-70 + by, 70 - by, -60, 67.5 - by, [r, r, 0.1, 0.1], 6).slice(0, 14), [-70 + by, -FRONT], [-31 - by, -FRONT], [-31 - by, -7 + by], [31 + by, -7 + by]];
@@ -168,7 +168,7 @@ export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: re
   // the name lies on the arch behind the bay
   const name = (word: string, x: number, back: number, setting: Parameters<typeof printed>[4]) =>
     printed("shell-orange", word, 9, top(0.15).multiply(place(x, back, 0)), { ...setting, on: (dx, dy) => arch(Math.max(0, fromArch(deck, x + dx, -back - dy)), -back - dy) });
-  if (shell === "console-white") pieces.push(...name("PC", -3, 49, { lean: 0.3, weight: 0.2 }), ...name("Engine", 1, 39.5, { wide: 36, lean: 0.3, weight: 0.17 }));
+  if (shell === "console-bone") pieces.push(...name("PC", -3, 49, { lean: 0.3, weight: 0.2 }), ...name("Engine", 1, 39.5, { wide: 36, lean: 0.3, weight: 0.17 }));
   return { pieces, prints: [{ id: "front", at: [0, 40.5, -20], turn: [-90, 0, 0], w: 50, h: 16 }] };
 }
 

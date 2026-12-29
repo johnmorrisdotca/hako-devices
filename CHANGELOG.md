@@ -10,6 +10,7 @@ All notable changes to this project are written here. The format follows
 
 - Devices carry the plain words printed on them: every Apple TV has “tv” on its lid, and the first also “video”, “audio” and “optical audio” over its sockets. / 機器に印刷されている文字を描くようにしました。どの Apple TV もふたに「tv」があり、初代は背面の端子の上に「video」「audio」「optical audio」もあります。
 - Game Boys, Game Gear, WonderSwans, Lynx, the Genesis, Saturn, NES, PC Engine, TurboGrafx-16, ZX Spectrum, the TI graphing calculators, the Walkman WM-2 and the Discman D-50 now carry the words printed on them, makers’ and model names included, in plain lettering of our own. No logos are drawn. / ゲームボーイ各種、ゲームギア、ワンダースワン各種、Lynx、Genesis、サターン、NES、PCエンジン、TurboGrafx-16、ZX Spectrum、TI のグラフ電卓、ウォークマン WM-2、ディスクマン D-50 に、印刷されている文字を描きました。メーカー名と機種名も、独自の文字で描いています。ロゴは描いていません。
+- The Genesis lid is black with a deep red band, the PC Engine is a warmer white whose edges show, and the loose strips down the side of the Game Boy Light are gone. / Genesis のふたは黒に濃い赤の帯になり、PCエンジンは輪郭が見える温かい白になりました。ゲームボーイライトの横に浮いていた板はなくなりました。
 
 ### Added
 
