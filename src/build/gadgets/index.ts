@@ -24,7 +24,7 @@ import { gamecube } from "./consoles-gamecube.ts";
 import { xboxOne, xboxSlab, xboxTower } from "./consoles-modern.ts";
 import { ORIGINAL_XBOX } from "./xbox-original.ts";
 import { aaHolder, hardDrive, xbox360, xbox360Controller } from "./xbox-360.ts";
-import { pcEngine, turboGrafx } from "./consoles-nec.ts";
+import { coreGrafx, coreGrafxTwo, pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { WII_U, WII_U_DRAFTS } from "./wii-u.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
@@ -180,6 +180,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "intellivision-hand-controller": intellivisionController,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,
+  "pc-engine-coregrafx": coreGrafx,
+  "pc-engine-coregrafx-ii": coreGrafxTwo,
   "turbografx-16": turboGrafx,
   intellivision,
   "atari-2600-four-switch": atari2600,

@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the PC Engine CoreGrafx and CoreGrafx II: the PC Engine's case in their colours, with the round picture and sound socket on the side. / PC Engine CoreGrafx と CoreGrafx II を描きました。PC Engine と同じ形を各モデルの色にして、側面に丸い映像・音声の端子を付けました。
 - Drew nine Microsoft Zune models: the 30, the 80 and 120, the 4, 8 and 16, and the three Zune HD sizes. The pads and keys press, and the hold switches slide. / Microsoft の Zune を9機種描きました。30、80と120、4・8・16、Zune HD の3機種です。パッドとボタンが押せて、ホールドスイッチがスライドします。
 - Drew six more iPods: the first and second generation, the two fifth generation models, the 16 GB fifth generation iPod touch and the first iPod shuffle. On iPods with a wheel the keys now press and the hold switch slides. / iPod を6機種追加しました。第1世代、第2世代、第5世代の2機種、16GB の第5世代 iPod touch、最初の iPod shuffle です。ホイールのある iPod はボタンが押せて、ホールドスイッチがスライドします。
 - Drew six iPod shuffles of the second, third and fourth generation: the ring and its keys press, the switches slide, and the clip is on the back. / iPod shuffle の第2・第3・第4世代を6機種描きました。丸いリングのボタンが押せて、スイッチがスライドします。背面にはクリップがあります。

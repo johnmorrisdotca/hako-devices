@@ -312,6 +312,8 @@
   "palm-v": {"method":"no-picture","photos":[]},
   "parallel-port-dongle": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:VIEWSEIS_dongle_key.jpg","https://commons.wikimedia.org/wiki/File:Parallel-Port-Dongle-Front.jpg"]},
   "pc-engine": {"method":"traced","traced":["top","front right","front left","back right"],"photos":["https://commons.wikimedia.org/wiki/File:PC_Engine_(top_view).jpg","https://commons.wikimedia.org/wiki/File:NEC-PC-Engine-Console-BL.jpg","https://commons.wikimedia.org/wiki/File:NEC-PC-Engine-Console-BR.jpg","https://commons.wikimedia.org/wiki/File:NEC-PC-Engine-Console-FL.jpg","https://commons.wikimedia.org/wiki/File:NEC-PC-Engine-Console-FR.jpg"]},
+  "pc-engine-coregrafx": {"method":"traced","traced":["front left"],"photos":["https://commons.wikimedia.org/wiki/File:PC_Engine_Core_Grafx1%262.jpg"]},
+  "pc-engine-coregrafx-ii": {"method":"traced","traced":["front left","back right"],"photos":["https://commons.wikimedia.org/wiki/File:NEC-PC-Engine-Core-Grafx-II-Console-FL.jpg","https://commons.wikimedia.org/wiki/File:NEC-PC-Engine-Core-Grafx-II-Console-BR.jpg"]},
   "pi400": {"method":"traced","traced":["the keys from above"],"photos":["https://commons.wikimedia.org/wiki/File:Raspberry_Pi_400.jpg","https://commons.wikimedia.org/wiki/File:RPI_400_TOP_DOWN_REAR_WHITE_(1).jpg"]},
   "pi500": {"method":"traced","traced":["the keys from above"],"photos":["https://commons.wikimedia.org/wiki/File:DEV-27445-RPi-500-Keyboard-Feature.jpg"]},
   "pilot-1000": {"method":"measured","photos":["https://www.palminfocenter.com/news/8493/pilot-1000-retrospective"]},

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2821 machines. 917 distinct shapes still to build. 1696 entries are already built: the 823 devices in this package, plus the real models those meshes cover. 1790 entries have a sourced size; the other 1031 are `null` on purpose.**
+**2821 machines. 916 distinct shapes still to build. 1698 entries are already built: the 825 devices in this package, plus the real models those meshes cover. 1792 entries have a sourced size; the other 1029 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **157** | **268** |
+| **2** | **Game consoles** | **489** | **156** | **270** |
 |  | Nintendo | 165 | 62 | 64 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
@@ -38,7 +38,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | GoPro | 27 | 0 | 16 |
 |  | Atari | 18 | 8 | 6 |
 |  | Microsoft | 16 | 4 | 9 |
-|  | NEC | 14 | 9 | 2 |
+|  | NEC | 14 | 8 | 4 |
 |  | Yubico | 12 | 0 | 12 |
 |  | Valve | 9 | 4 | 3 |
 |  | SNK | 8 | 6 | 5 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2821** | **917** | **1790** |
+|  | **Total** | **2821** | **916** | **1792** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -680,7 +680,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010), Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 157 shapes to build)
+### Phase 2: Game consoles (489 machines, 156 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -886,9 +886,9 @@ Microvision (1979).
 
 HuCard (1987) *built*.
 
-**NEC PC Engine** (12 machines, 8 shapes)
+**NEC PC Engine** (12 machines, 7 shapes)
 
-PC Engine (1987) *built*, PC Engine CD-ROM² unit (1988), PC Engine CoreGrafx (1989), PC Engine Shuttle (1989), PC Engine SuperGrafx (1989), TurboGrafx-16 (1989) *built*, PC Engine GT / TurboExpress (1990), PC Engine CoreGrafx II (1991), PC Engine Duo / TurboDuo (1991), PC Engine LT (1991), PC Engine Duo-R (1993), PC Engine Duo-RX (1994).
+PC Engine (1987) *built*, PC Engine CD-ROM² unit (1988), PC Engine CoreGrafx (1989) *built*, PC Engine Shuttle (1989), PC Engine SuperGrafx (1989), TurboGrafx-16 (1989) *built*, PC Engine GT / TurboExpress (1990), PC Engine CoreGrafx II (1991) *built*, PC Engine Duo / TurboDuo (1991), PC Engine LT (1991), PC Engine Duo-R (1993), PC Engine Duo-RX (1994).
 
 **NEC PC-FX** (1 machines, 1 shapes)
 

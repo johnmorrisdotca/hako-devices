@@ -608,6 +608,8 @@
   "parts/touch-7": [{"revision":1,"version":"0.1.0","hash":"b352fcd03f92a129"}],
   "parts/unipi": [{"revision":1,"version":"0.1.0","hash":"05088f7ae9a05816"}],
   "pc-engine": [{"revision":1,"version":"0.16.0","hash":"1fbe671d3deb9734"},{"revision":2,"version":"1.12.0","hash":"44b48f293a492178"}],
+  "pc-engine-coregrafx": [{"revision":1,"version":"next","hash":"9757597756b40906"}],
+  "pc-engine-coregrafx-ii": [{"revision":1,"version":"next","hash":"2249df4325ce0427"}],
   "pc-tower": [{"revision":1,"version":"0.1.0","hash":"10463efd88a3e09d"}],
   "pi-zero": [{"revision":1,"version":"0.1.0","hash":"05088f7ae9a05816"}],
   "pi-zero-bare": [{"revision":1,"version":"0.1.0","hash":"df57e7b37424be1b"}],
