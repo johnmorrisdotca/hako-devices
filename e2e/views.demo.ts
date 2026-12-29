@@ -29,7 +29,7 @@ test("the options change the device and the code to copy", async ({ page }) => {
 });
 
 // The walk is split into parts so that no one test grows with the catalogue: each part takes every SHARDS-th device and has the whole timeout to itself.
-const SHARDS = 6;
+const SHARDS = 12;
 for (let part = 0; part < SHARDS; part++) {
   test(`every device reaches its 3D view, part ${part + 1} of ${SHARDS}`, async ({ page, browserName }, info) => {
     test.skip(!is3d(browserName) || info.project.name !== "chromium-desk", "one browser is enough for this long walk");
