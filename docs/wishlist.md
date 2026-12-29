@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2821 machines. 916 distinct shapes still to build. 1698 entries are already built: the 825 devices in this package, plus the real models those meshes cover. 1792 entries have a sourced size; the other 1029 are `null` on purpose.**
+**2821 machines. 916 distinct shapes still to build. 1705 entries are already built: the 825 devices in this package, plus the real models those meshes cover. 1795 entries have a sourced size; the other 1026 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,12 +10,12 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **228** | **166** | **106** |
+| **1** | **Retro phones and PDAs** | **228** | **166** | **109** |
 |  | Nokia | 57 | 47 | 43 |
-|  | Palm | 48 | 30 | 16 |
+|  | Palm | 48 | 30 | 17 |
 |  | BlackBerry | 32 | 17 | 11 |
 |  | Motorola | 15 | 10 | 6 |
-|  | Handspring | 13 | 6 | 3 |
+|  | Handspring | 13 | 6 | 5 |
 |  | Sony Ericsson | 13 | 12 | 13 |
 |  | Siemens | 11 | 11 | 4 |
 |  | Danger | 9 | 8 | 2 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2821** | **916** | **1792** |
+|  | **Total** | **2821** | **916** | **1795** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -454,7 +454,7 @@ Treo 180 (2001), Treo 180g (2002), Treo 270 (2002), Treo 300 (2002), Treo 90 (20
 
 **Handspring Visor** (8 machines, 3 shapes)
 
-Visor (1999), Visor Deluxe (1999) *built*, Visor Solo (1999), Visor Platinum (2000), Visor Prism (2000), Visor Edge (2001), Visor Neo (2001), Visor Pro (2001).
+Visor (1999) *built*, Visor Deluxe (1999) *built*, Visor Solo (1999) *built*, Visor Platinum (2000) *built*, Visor Prism (2000), Visor Edge (2001), Visor Neo (2001), Visor Pro (2001).
 
 **Hewlett-Packard Palmtop PC** (1 machines, 1 shapes)
 
@@ -570,7 +570,7 @@ Palm III (1998) *built*, Palm IIIe (1999), Palm IIIx (1999), Palm IIIc (2000), P
 
 **Palm V** (2 machines, 0 shapes)
 
-Palm V (1999) *built*, Palm Vx (1999).
+Palm V (1999) *built*, Palm Vx (1999) *built*.
 
 **Palm VII** (2 machines, 1 shapes)
 
@@ -578,7 +578,7 @@ Palm VII (1999), Palm VIIx (2000).
 
 **Palm Pilot** (4 machines, 0 shapes)
 
-Pilot 1000 (1996) *built*, Pilot 5000 (1996), PalmPilot Personal (1997), PalmPilot Professional (1997).
+Pilot 1000 (1996) *built*, Pilot 5000 (1996) *built*, PalmPilot Personal (1997) *built*, PalmPilot Professional (1997) *built*.
 
 **Palm Pixi** (1 machines, 1 shapes)
 
