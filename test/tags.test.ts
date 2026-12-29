@@ -201,14 +201,22 @@ test("a machine's year comes from its row, and a year the row doubts stays blank
   }
 });
 
+test("a sourced release date supplies a missing year unless the row doubts it", () => {
+  const model = { key: "x", name: "Thing 2", released: "2011-03-11", factsSources: ["https://en.wikipedia.org/wiki/Thing_2"] };
+  assert.deepEqual(readYears([model]), { x: 2011 });
+  assert.deepEqual(readYears([{ ...model, year: null }]), { x: 2011 });
+  assert.deepEqual(readYears([{ ...model, year: 2011, notes: "Year not confirmed." }]), {});
+  assert.deepEqual(readYears([{ ...model, factsSources: ["https://en.wikipedia.org/wiki/Thing"] }]), {});
+});
+
 test("the dates stay with the machine that has them, even when two machines share a mesh", () => {
   const rows = JSON.parse(readFileSync("data/wishlist.json", "utf8")) as Parameters<typeof readDates>[0];
   const dates = readDates(rows);
   const blank = { released: null, discontinued: null, lastUpdate: null, supportEnded: null };
   for (const row of rows) assert.deepEqual(datesOf(row.key), { ...blank, ...dates[row.key] }, row.key);
   assert.deepEqual(datesOf("ipad-2"), { released: "2011-03-11", discontinued: "2014-03-18", lastUpdate: "2019-07-22", supportEnded: null });
-  assert.equal(datesOf("ipad-mini-3").released, null);
-  assert.equal(datesOf("ipad-mini-3").discontinued, "2015-09-09");
+  assert.deepEqual(datesOf("ipad-mini-2"), { released: "2013-11-12", discontinued: "2017-03-21", lastUpdate: "2026-01-26", supportEnded: null });
+  assert.deepEqual(datesOf("ipad-mini-3"), { released: null, discontinued: "2015-09-09", lastUpdate: "2026-01-26", supportEnded: null });
   assert.deepEqual(datesOf("macintosh-iifx"), blank);
   assert.deepEqual(datesOf("toString"), blank);
 });
@@ -217,8 +225,12 @@ test("a date needs a page, and the last update alone gives no end to support", (
   const model = { key: "x", name: "Thing 2", lastUpdate: "2019-07-22", supportEnded: "2020-01-01" };
   assert.deepEqual(readDates([model]), {});
   assert.deepEqual(readDates([{ ...model, factsSources: ["from memory"] }]), {});
+  assert.deepEqual(readDates([{ ...model, released: "2011-03-11", factsSources: ["https://en.wikipedia.org/wiki/Thing"] }]), {});
+  assert.deepEqual(readDates([{ ...model, released: "2011-03-11", factsSources: ["http://en.wikipedia.org/wiki/Thing"] }]), {});
   const sourced = { ...model, factsSources: ["https://example.org/thing-2"] };
   assert.deepEqual(readDates([{ ...sourced, discontinued: "2014", lastUpdate: "2019-07" }]), {});
+  assert.deepEqual(readDates([{ ...sourced, lastUpdate: "2019-02-29" }]), {});
+  assert.deepEqual(readDates([{ ...sourced, lastUpdate: "2020-02-29" }]), { x: { lastUpdate: "2020-02-29" } });
   assert.deepEqual(readDates([{ ...sourced, supportSource: "https://en.wikipedia.org/wiki/Thing" }]), { x: { lastUpdate: "2019-07-22" } });
   assert.deepEqual(readDates([{ ...sourced, supportSource: "https://en.wikipedia.org/wiki/Thing_2" }]), { x: { lastUpdate: "2019-07-22", supportEnded: "2020-01-01" } });
 });

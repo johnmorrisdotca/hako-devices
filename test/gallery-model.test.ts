@@ -106,6 +106,12 @@ test("the address can choose which year counts, and an unknown field keeps the o
   params[YEAR_FIELD] = "toString";
   assert.deepEqual(read(), { from: 2019, to: 2019 });
   assert.ok(includes("pi4"));
+  params[YEAR_FIELD] = "supportEnded";
+  delete params[YEAR_FROM];
+  params[YEAR_TO] = "2010";
+  assert.deepEqual(read(), { from: null, to: 2010 });
+  assert.ok(includes("macintosh-iifx"));
+  assert.ok(!includes("ipad-2"));
   assert.equal(filtersOn({}, { field: "lastUpdate" }), 0);
   assert.deepEqual(yearHints("lastUpdate"), yearSpan(catalogue().map((entry) => entry.key), "lastUpdate"));
 });

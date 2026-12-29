@@ -30,13 +30,10 @@ export function yearFilter(onChange: () => void): YearFilter {
   const field = document.createElement("select");
   field.dataset.testid = "year-field";
   field.addEventListener("change", onChange);
-  const hints = new Map<YearField, ReturnType<typeof yearHints>>();
   for (const id of Object.keys(YEAR_LABELS) as YearField[]) {
-    const span = yearHints(id);
     const option = new Option(t(YEAR_LABELS[id]), id);
-    option.disabled = span === null;
+    option.disabled = yearHints(id) === null;
     field.add(option);
-    hints.set(id, span);
   }
   const from = yearBox("From year", "year-from", onChange);
   const to = yearBox("To year", "year-to", onChange);
@@ -64,7 +61,7 @@ export function yearFilter(onChange: () => void): YearFilter {
     show(limits) {
       const id = limits.field ?? "released";
       field.value = id;
-      const span = hints.get(id);
+      const span = yearHints(id);
       from.input.placeholder = span ? String(span.from) : "";
       to.input.placeholder = span ? String(span.to) : "";
       put(from.input, limits.from);

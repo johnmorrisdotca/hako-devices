@@ -32,6 +32,7 @@ if (colourIssues.length) throw new Error(`colours in data/colours.json:\n${colou
 const colours = readColours(colourRows, colourList);
 const drawnKeys = new Set(DEVICES.map((device) => device.key));
 const { planned, covered } = readWishlist(data, drawnKeys);
+const datesByKey = readDates(data);
 // Share each distinct tag list. Typed references keep the large row arrays simple to type-check.
 const tagSets = new Map<string, number>();
 function tagSet(ids: readonly MachineTagId[]): string {
@@ -95,12 +96,12 @@ ${Object.entries(readTags(data, colours)).map(([key, tags]) => `  ${JSON.stringi
 
 /** The year each machine came out. A machine with no sure year is not here. */
 export const YEAR_DATA: Readonly<Record<string, number>> = {
-${Object.entries(readYears(data)).map(([key, year]) => `  ${JSON.stringify(key)}: ${year},`).join("\n")}
+${Object.entries(readYears(data, datesByKey)).map(([key, year]) => `  ${JSON.stringify(key)}: ${year},`).join("\n")}
 };
 
 /** Whole dates with a source on the machine's row. */
 export const DATE_DATA: Readonly<Record<string, Partial<Record<"released" | "discontinued" | "lastUpdate" | "supportEnded", string>>>> = {
-${Object.entries(readDates(data)).map(([key, dates]) => `  ${JSON.stringify(key)}: ${JSON.stringify(dates)},`).join("\n")}
+${Object.entries(datesByKey).map(([key, dates]) => `  ${JSON.stringify(key)}: ${JSON.stringify(dates)},`).join("\n")}
 };
 
 /** The product line of each drawn device ("Power Mac", "iPhone"), as the list gives it. A machine the list only covers or plans has its line on its row in wishlist.data.ts. */

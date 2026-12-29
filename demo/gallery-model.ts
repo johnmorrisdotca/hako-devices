@@ -172,10 +172,19 @@ export const readYear = (raw: string | null): number | null => (raw !== null && 
 export function readYears(read: (name: string) => string | null): YearLimits {
   const field = read(YEAR_FIELD);
   const limits = { from: readYear(read(YEAR_FROM)), to: readYear(read(YEAR_TO)) };
-  return field && field !== "released" && Object.hasOwn(YEAR_LABELS, field) ? { ...limits, field: field as YearField } : limits;
+  if (!field || field === "released" || !Object.hasOwn(YEAR_LABELS, field)) return limits;
+  const id = field as YearField;
+  return yearHints(id) ? { ...limits, field: id } : limits;
 }
 /** The first and last year of the machines, for the boxes to hint at. */
-export const yearHints = (field?: YearField) => yearSpan(allItems().filter((item) => item.part === null).map((item) => item.key), field);
+const hints = new Map<YearField, ReturnType<typeof yearSpan>>();
+export function yearHints(field: YearField = "released") {
+  const span = hints.get(field);
+  if (span !== undefined) return span;
+  const range = yearSpan(allItems().filter((item) => item.part === null).map((item) => item.key), field);
+  hints.set(field, range);
+  return range;
+}
 
 /** What a machine does when it is touched. Worked out from the lists the element moves by, so it is never out of step with them. */
 export interface Does {

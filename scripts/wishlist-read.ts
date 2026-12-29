@@ -21,9 +21,14 @@ export function readTags(data: unknown, colours: Readonly<Record<string, readonl
 const UNSURE_YEAR = /\byear (?:not confirmed|from memory)|year not (?:found|confirmed)|year itself is unconfirmed|treat as unconfirmed|the year is when/i;
 
 /** The release year of every machine that has a sure one, for src/tags.data.ts. A year its own row doubts stays out: a blank, not a guess. */
-export function readYears(data: unknown): Record<string, number> {
+export function readYears(data: unknown, dates = readDates(data as readonly DateRow[])): Record<string, number> {
   const years: Record<string, number> = {};
-  for (const raw of data as { key: string; year?: number | null; notes?: string }[]) if (raw.year && !UNSURE_YEAR.test(raw.notes ?? "")) years[raw.key] = raw.year;
+  for (const raw of data as { key: string; year?: number | null; notes?: string }[]) {
+    if (UNSURE_YEAR.test(raw.notes ?? "")) continue;
+    const released = dates[raw.key]?.released;
+    if (raw.year) years[raw.key] = raw.year;
+    else if (released) years[raw.key] = Number(released.slice(0, 4));
+  }
   return years;
 }
 
@@ -34,19 +39,25 @@ interface DateRow extends Partial<MachineDates> {
   supportSource?: string;
 }
 
-const wholeDate = (date: string | null | undefined): date is string => !!date && /^\d{4}-\d{2}-\d{2}$/.test(date);
+export function wholeDate(date: string | null | undefined): date is string {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const day = new Date(date);
+  return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === date;
+}
+
+const modelPage = (name: string, page: string) => /^https?:\/\/\S+$/.test(page) && isModelPage(name, page);
 
 /** A last update can be followed by another. An end to support needs its own page. */
 export function readDates(rows: readonly DateRow[]): Record<string, Partial<MachineDates>> {
   const dates: Record<string, Partial<MachineDates>> = {};
   for (const row of rows) {
     const own: Partial<MachineDates> = {};
-    if (row.factsSources?.some((page) => /^https?:\/\/\S+$/.test(page))) {
+    if (row.factsSources?.some((page) => modelPage(row.name, page))) {
       for (const field of ["released", "discontinued", "lastUpdate"] as const) {
         if (wholeDate(row[field])) own[field] = row[field];
       }
     }
-    if (wholeDate(row.supportEnded) && row.supportSource && /^https?:\/\/\S+$/.test(row.supportSource) && isModelPage(row.name, row.supportSource)) {
+    if (wholeDate(row.supportEnded) && row.supportSource && modelPage(row.name, row.supportSource)) {
       own.supportEnded = row.supportEnded;
     }
     if (Object.keys(own).length) dates[row.key] = own;

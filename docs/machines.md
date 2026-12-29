@@ -55,7 +55,7 @@ Each machine:
 
 ## Dates
 
-The four dates use `YYYY-MM-DD`. Each is `null` when the day is unknown. The first three use the model's `factsSources` in `data/wishlist.json`. An end to updates needs a separate `supportSource`. A later update can follow the last one on record.
+The four dates use `YYYY-MM-DD`. Each is `null` when the day is unknown. The first three need a page about the model in `factsSources` in `data/wishlist.json`. If the row has no year, the release date supplies it unless the notes doubt the year. An end to updates needs a separate `supportSource`. A later update can follow the last one on record.
 
 The `/tags` entry gives the same dates with `datesOf(key)`. The gallery and `inYears(key, { field, from, to })` use the release year by default. Choose one of the four date fields to change the event. For sales, the filter also uses a single year in `tags.discontinued` when the day is unknown. `yearSpan(keys, field)` gives the range for that event.
 

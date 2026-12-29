@@ -241,8 +241,7 @@ export function createGallery(hooks: GalleryHooks) {
       [YEAR_FIELD]: next.field === "released" ? null : next.field ?? null,
       [YEAR_FROM]: next.from === null ? null : String(next.from),
       [YEAR_TO]: next.to === null ? null : String(next.to),
-      kind: null,
-      family: null,
+      ...(yearsSet(next) || yearsSet(now) ? { kind: null, family: null } : {}),
     });
     render();
   });

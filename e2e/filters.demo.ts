@@ -76,6 +76,16 @@ test("a from and to year sit in the filters, narrow like a facet, stay in the ad
   expect(problems).toEqual([]);
 });
 
+test("choosing a year with empty boxes keeps the kind and family", async ({ page }) => {
+  await page.goto(`${URL}?pane=filters&kind=tablets&family=iPad`);
+  const ipad = tileOf(page, "ipad-2");
+  await expect(ipad).toBeVisible();
+  await page.locator('[data-testid="year-field"]').selectOption("lastUpdate");
+  await expect(page).toHaveURL(/kind=tablets/);
+  await expect(page).toHaveURL(/family=iPad/);
+  await expect(ipad).toBeVisible();
+});
+
 test("the same year boxes can look for an end to sales or the last update", async ({ page }) => {
   const problems = watch(page);
   await page.goto(`${URL}?pane=filters&q=ipad-2&year-from=2014&year-to=2014#ipad-2`);

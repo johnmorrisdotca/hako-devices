@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
+import { wholeDate } from "../scripts/wishlist-read.ts";
 import { DEVICES } from "../src/catalogue.ts";
 import { buildDevice } from "../src/build/index.ts";
 import { SLAB_BODIES } from "../src/build/bodies.ts";
@@ -43,9 +44,8 @@ test("a phone or tablet in the list has the longer side as its height, and it na
 });
 
 test("a date in the list is a whole date, in order", () => {
-  const whole = /^\d{4}-\d{2}-\d{2}$/;
   for (const { key, released, discontinued, lastUpdate, supportEnded } of list()) {
-    for (const date of [released, discontinued, lastUpdate, supportEnded]) if (date) assert.match(date, whole, key);
+    for (const date of [released, discontinued, lastUpdate, supportEnded]) if (date != null) assert.ok(wholeDate(date), `${key}: ${date}`);
     if (released && discontinued) assert.ok(released <= discontinued, key);
     if (released && lastUpdate) assert.ok(released <= lastUpdate, key);
     if (released && supportEnded) assert.ok(released <= supportEnded, key);
