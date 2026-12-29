@@ -1,13 +1,13 @@
 // The flat square boxes that sit by a router or a television: AirPort base stations, Time Capsules and the second and third Apple TV. One row each: size, corner, colour, the split of its lid and what is on its faces.
 import { port } from "../ports.ts";
 import type { Material } from "../kit.ts";
-import { atHeight, circle, facing, inset, type Gadget, type Piece, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
+import { atHeight, circle, facing, inset, type Gadget, type Piece, place, type Point, roundRect, sheet, skin, solid, torusRing } from "../solid.ts";
 import { hdmiSocket, mainsSocket, netSocket, seam, usbSocket } from "./parts.ts";
 import { earphones } from "../bore.ts";
 
-type Socket = "barrel" | "mains" | "usb" | "usb-up" | "net" | "hdmi" | "micro" | "optical" | "jack" | "reset" | "lock" | "lamp";
+type Socket = "barrel" | "mains" | "usb" | "usb-up" | "net" | "hdmi" | "micro" | "optical" | "jack" | "reset" | "lock" | "lamp" | "rca";
 /** A socket or light on a face: its kind, how far right of the face's middle as one looks at it, and how high from the foot, in millimetres. */
-type Part = readonly [Socket, number, number];
+type Part = readonly [Socket, number, number, Material?];
 interface Box {
   size: readonly [number, number, number];
   corner: number;
@@ -25,6 +25,11 @@ interface Box {
 const APPLE_TV: Box = {
   size: [98, 98, 23], corner: 21, body: "matte-black", top: "plastic-gloss", front: [],
   back: [["mains", -29, 10], ["hdmi", -6, 14], ["micro", -6, 6], ["optical", 13, 11], ["net", 31, 11]],
+};
+/** The first Apple TV: a wide aluminium slab with all its picture and sound sockets in a row behind. */
+const APPLE_TV_ONE: Box = {
+  size: [197, 197, 28], corner: 24, body: "brushed-silver", top: "plastic-mid-grey", front: [["lamp", 82, 9]],
+  back: [["mains", -75, 14], ["usb", -63, 14], ["net", -49, 14], ["hdmi", -30, 14], ["rca", -11, 14, "print-red"], ["rca", 6, 14, "plastic-blue"], ["rca", 23, 14, "button-green"], ["rca", 41, 14, "plastic-white"], ["rca", 57, 14, "print-red"], ["optical", 74, 14]],
 };
 const EXPRESS: Box = {
   size: [98, 98, 23], corner: 19, body: "plastic-light-grey", top: "plastic-white", front: [["lamp", 28, 9]],
@@ -45,7 +50,8 @@ const PLUG: Box = {
   back: [["lamp", 9, 14]],
 };
 
-function socket([kind]: Part, at: ReturnType<typeof place>): Piece[] {
+function socket([kind, , , ring]: Part, at: ReturnType<typeof place>): Piece[] {
+  if (kind === "rca") return [...port("rca", at), solid(ring ?? "plastic-white", torusRing(4.6, 0.8, 20), at.clone().multiply(place(0, 0, 0.3, 90)), { weight: 0.4 })];
   if (kind === "net") return netSocket(at);
   if (kind === "usb") return usbSocket(at, "plastic-white");
   if (kind === "usb-up") return usbSocket(at.multiply(place(0, 0, 0, 0, 0, 90)), "plastic-white");
@@ -93,6 +99,7 @@ const squareBox = (box: Box): (() => Gadget) => () => {
 const each = (box: Box, keys: readonly string[]) => keys.map((key) => [key, squareBox(box)] as const);
 export const SQUARE_BOX_GADGETS: Readonly<Record<string, () => Gadget>> = Object.fromEntries([
   ...each(APPLE_TV, ["apple-tv-2nd-generation", "apple-tv-3rd-generation"]),
+  ...each(APPLE_TV_ONE, ["apple-tv-1st-generation"]),
   ...each(PLUG, ["airport-express", "airport-express-802-11n-1st-generation"]),
   ...each(EXPRESS, ["airport-express-802-11n-2nd-generation"]),
   ...each(EXTREME, ["1st", "2nd", "3rd", "4th", "5th"].map((n) => `airport-extreme-802-11n-${n}-generation`)),

@@ -6,6 +6,21 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Drew the Banana Pi BPI-R1, R2, R64 and W2 with working buttons and microSD slots. / Banana Pi の BPI-R1、R2、R64、W2 を描きました。ボタンを押せて、microSD カードを差し込めます。
+- Drew the BeagleV-Ahead and BeagleBone AI-64, including the AI-64’s finned heatsink and microSD slot. / BeagleV-Ahead と BeagleBone AI-64 を描きました。AI-64 には放熱板のひだがあり、microSD カードを差し込めます。
+- Drew the Jetson TK1 with its cooling fan, three working buttons and SD card slot. / Jetson TK1 を描きました。冷却ファンがあり、3つのボタンを押せて、SD カードを差し込めます。
+- Xbox 360 S and E with sliding disc trays and USB covers. / Xbox 360 S と E を追加しました。ディスクトレイを引き出し、USB 端子のカバーを開けられます。
+- 3DO FZ-1 and FZ-10 with a sliding tray and a hinged lid. / 3DO の FZ-1 と FZ-10 を追加しました。FZ-1 はトレイを引き出し、FZ-10 はふたを開けられます。
+- Neo Geo Pocket and Pocket Color with clickable sticks and cartridge slots. / Neo Geo Pocket と Pocket Color を追加しました。スティックを押し、カートリッジを差し込めます。
+- WonderSwan, WonderSwan Color and SwanCrystal with two sets of direction buttons. / WonderSwan、WonderSwan Color、SwanCrystal を追加しました。方向ボタンは2組あります。
+- Magnavox Odyssey with its wood trim and rear controller sockets. / Magnavox Odyssey を追加しました。木目の飾りと、背面のコントローラー端子を描きました。
+- The three Magic Trackpads, with their pads, power switches and sockets. / Magic Trackpad の3世代を追加しました。操作面、電源スイッチ、端子を描きました。
+- Amazon Echo and both HomePods, turned all the way round. / Amazon Echo と HomePod の2世代を追加しました。ぐるっと回して見られます。
+- The first Apple TV with all its rear sockets, the 2017 Shield TV and the Raspberry Pi Pico 2 W. / 初代 Apple TV（背面の端子もすべて描きました）、2017年の Shield TV、Raspberry Pi Pico 2 W を追加しました。
+- QNAP TS-431K and TS-231K. / QNAP の TS-431K と TS-231K を追加しました。
+
 ## [1.15.0] - 2026-12-29
 
 ### Added

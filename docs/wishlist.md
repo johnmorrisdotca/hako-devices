@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2856 machines. 583 distinct shapes still to build. 2189 entries are already built: the 1309 devices in this package, plus the real models those meshes cover. 2046 entries have a sourced size; the other 810 are `null` on purpose.**
+**2869 machines. 556 distinct shapes still to build. 2230 entries are already built: the 1350 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,30 +31,30 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **499** | **102** | **297** |
+| **2** | **Game consoles** | **499** | **92** | **303** |
 |  | Nintendo | 165 | 31 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 3 | 41 |
 |  | Sega | 32 | 8 | 15 |
 |  | GoPro | 27 | 0 | 16 |
 |  | Atari | 18 | 3 | 8 |
-|  | Microsoft | 16 | 2 | 9 |
+|  | Microsoft | 16 | 0 | 11 |
 |  | NEC | 14 | 8 | 4 |
 |  | Yubico | 12 | 0 | 12 |
 |  | Valve | 9 | 4 | 3 |
-|  | SNK | 8 | 6 | 5 |
+|  | SNK | 8 | 4 | 5 |
 |  | Retro Games | 8 | 2 | 4 |
 |  | Insta360 | 8 | 0 | 4 |
-|  | Magnavox | 5 | 4 | 1 |
+|  | Magnavox | 5 | 3 | 2 |
 |  | DJI | 5 | 0 | 4 |
 |  | Mattel | 4 | 1 | 0 |
 |  | Commodore | 4 | 0 | 3 |
 |  | Apple | 4 | 0 | 2 |
 |  | Duracell | 4 | 0 | 4 |
 |  | Energizer | 4 | 0 | 4 |
-|  | Bandai | 3 | 3 | 2 |
+|  | Bandai | 3 | 0 | 3 |
 |  | Coleco | 3 | 2 | 1 |
-|  | Panasonic | 3 | 3 | 0 |
+|  | Panasonic | 3 | 1 | 2 |
 |  | Sharp | 3 | 3 | 0 |
 |  | GCE | 2 | 1 | 2 |
 |  | Fairchild | 2 | 1 | 1 |
@@ -99,7 +99,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **908** | **69** | **824** |
+| **4** | **Apple** | **908** | **64** | **830** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -127,16 +127,16 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Xserve | 11 | 0 | 11 |
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
-|  | Apple TV | 7 | 2 | 6 |
+|  | Apple TV | 7 | 1 | 7 |
 |  | Camera | 7 | 5 | 2 |
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 1 | 5 |
 |  | eMac | 4 | 0 | 4 |
 |  | Pencil | 4 | 0 | 4 |
 |  | Centris | 3 | 0 | 3 |
-|  | HomePod | 3 | 1 | 1 |
+|  | HomePod | 3 | 0 | 3 |
 |  | Network Server | 3 | 1 | 3 |
-|  | Trackpad | 3 | 3 | 0 |
+|  | Trackpad | 3 | 0 | 3 |
 |  | AirTag | 3 | 0 | 2 |
 |  | Portable | 2 | 0 | 1 |
 |  | Remote | 2 | 1 | 1 |
@@ -169,17 +169,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPhone | 1 | 0 | 0 |
 |  | Generic | 1 | 0 | 0 |
 |  | Compute Module | 1 | 0 | 0 |
-| **7** | **Raspberry Pi** | **19** | **2** | **13** |
+| **7** | **Raspberry Pi** | **19** | **1** | **14** |
 |  | Compute Module | 6 | 0 | 5 |
 |  | Model A and B | 4 | 0 | 3 |
 |  | Zero | 4 | 0 | 2 |
-|  | Pico | 4 | 1 | 3 |
+|  | Pico | 4 | 0 | 4 |
 |  | Keyboard computer | 1 | 1 | 0 |
-| **8** | **TV sticks and boxes** | **78** | **62** | **5** |
+| **8** | **TV sticks and boxes** | **78** | **61** | **6** |
 |  | Roku players | 54 | 54 | 0 |
 |  | Fire TV | 12 | 4 | 0 |
 |  | Chromecast | 7 | 1 | 3 |
-|  | Shield TV | 5 | 3 | 2 |
+|  | Shield TV | 5 | 2 | 3 |
 | **9** | **Android phones and tablets** | **190** | **97** | **166** |
 |  | Pixel | 39 | 11 | 29 |
 |  | Galaxy Tab S | 33 | 24 | 33 |
@@ -200,10 +200,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | 5 series | 1 | 1 | 1 |
 |  | X series | 1 | 0 | 1 |
 |  | Dream | 1 | 1 | 0 |
-| **10** | **Other small boards** | **58** | **26** | **32** |
-|  | Banana Pi | 20 | 9 | 11 |
-|  | Jetson | 10 | 4 | 6 |
-|  | BeagleBoard | 10 | 4 | 6 |
+| **10** | **Other small boards** | **58** | **19** | **39** |
+|  | Banana Pi | 20 | 5 | 15 |
+|  | Jetson | 10 | 3 | 7 |
+|  | BeagleBoard | 10 | 2 | 8 |
 |  | Orange Pi | 5 | 1 | 4 |
 |  | ODROID | 5 | 5 | 0 |
 |  | Arduino Uno | 4 | 1 | 3 |
@@ -294,21 +294,21 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **4** | **0** |
 |  | Quest | 3 | 3 | 0 |
 |  | Rift | 1 | 1 | 0 |
-| **17** | **Other gadgets** | **11** | **2** | **0** |
-|  | Cables | 9 | 0 | 0 |
+| **17** | **Other gadgets** | **24** | **1** | **1** |
+|  | Cables | 22 | 0 | 0 |
 |  | Tamagotchi | 1 | 1 | 0 |
-|  | Echo | 1 | 1 | 0 |
+|  | Echo | 1 | 0 | 1 |
 | **18** | **E-readers** | **8** | **6** | **4** |
 |  | Kindle | 5 | 3 | 2 |
 |  | Nook | 2 | 2 | 2 |
 |  | eReader | 1 | 1 | 0 |
-| **19** | **NAS** | **54** | **5** | **50** |
-|  | TS series | 25 | 4 | 21 |
+| **19** | **NAS** | **54** | **3** | **52** |
+|  | TS series | 25 | 2 | 23 |
 |  | DiskStation | 24 | 0 | 24 |
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2856** | **583** | **2046** |
+|  | **Total** | **2869** | **556** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (499 machines, 102 shapes to build)
+### Phase 2: Game consoles (499 machines, 92 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -760,9 +760,9 @@ Bally Astrocade (1978).
 
 Apple Bandai Pippin (1996).
 
-**Bandai WonderSwan** (3 machines, 3 shapes)
+**Bandai WonderSwan** (3 machines, 0 shapes)
 
-WonderSwan (1999), WonderSwan Color (2000), SwanCrystal (2002).
+WonderSwan (1999) *built*, WonderSwan Color (2000) *built*, SwanCrystal (2002) *built*.
 
 **ColecoVision** (2 machines, 1 shapes)
 
@@ -888,9 +888,9 @@ Legion Go (2023).
 
 Claw (2024).
 
-**Magnavox Odyssey** (5 machines, 4 shapes)
+**Magnavox Odyssey** (5 machines, 3 shapes)
 
-Magnavox Odyssey (1972), Odyssey 100 (1975), Odyssey 200 (1975), Magnavox Odyssey² / Philips Videopac G7000 (1978), Odyssey 2 cartridge (1978) *built*.
+Magnavox Odyssey (1972) *built*, Odyssey 100 (1975), Odyssey 200 (1975), Magnavox Odyssey² / Philips Videopac G7000 (1978), Odyssey 2 cartridge (1978) *built*.
 
 **Mattel Intellivision** (4 machines, 1 shapes)
 
@@ -900,9 +900,9 @@ Intellivision (1979) *built*, Intellivision cartridge (1979) *built*, Intellivis
 
 Xbox (2001) *built*, Xbox Controller (Duke) (2001) *built*, Xbox Memory Unit (8 MB) (2001) *built*, Xbox controller breakaway cable (2001) *built*, Xbox Controller S (2002) *built*.
 
-**Microsoft Xbox 360** (6 machines, 2 shapes)
+**Microsoft Xbox 360** (6 machines, 0 shapes)
 
-Xbox 360 (original) (2005) *built*, Xbox 360 20 GB hard drive (2005) *built*, Xbox 360 AA battery holder (2005) *built*, Xbox 360 Wireless Controller (2005) *built*, Xbox 360 S (2010), Xbox 360 E (2013).
+Xbox 360 (original) (2005) *built*, Xbox 360 20 GB hard drive (2005) *built*, Xbox 360 AA battery holder (2005) *built*, Xbox 360 Wireless Controller (2005) *built*, Xbox 360 S (2010) *built*, Xbox 360 E (2013) *built*.
 
 **Microsoft Xbox One** (3 machines, 0 shapes)
 
@@ -1016,9 +1016,9 @@ Wii U (2012), Wii U AC adapter (2012), Wii U GamePad (2012), Wii U GamePad AC ad
 
 Microcassette (1969) *built*.
 
-**Panasonic 3DO** (2 machines, 2 shapes)
+**Panasonic 3DO** (2 machines, 0 shapes)
 
-3DO (Panasonic FZ-1) (1993), 3DO (Panasonic FZ-10) (1994).
+3DO (Panasonic FZ-1) (1993) *built*, 3DO (Panasonic FZ-10) (1994) *built*.
 
 **Panasonic GameCube** (1 machines, 1 shapes)
 
@@ -1040,9 +1040,9 @@ THEC64 Mini (2018) *built*, THEC64 Mini joystick (2018) *built*, THEC64 (2019) *
 
 Neo Geo AES (1990), Neo Geo AES cartridge (1990) *built*, Neo Geo CD (front loader) (1994), Neo Geo CD (top loader) (1995), Neo Geo CDZ (1995).
 
-**SNK Neo Geo Pocket** (3 machines, 2 shapes)
+**SNK Neo Geo Pocket** (3 machines, 0 shapes)
 
-Neo Geo Pocket (1998), Neo Geo Pocket cartridge (1998) *built*, Neo Geo Pocket Color (1999).
+Neo Geo Pocket (1998) *built*, Neo Geo Pocket cartridge (1998) *built*, Neo Geo Pocket Color (1999) *built*.
 
 **Sega 32X** (1 machines, 0 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (908 machines, 69 shapes to build)
+### Phase 4: Apple (908 machines, 64 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1300,9 +1300,9 @@ AirPort Base Station (Graphite) (1999), AirPort Base Station (Dual Ethernet) (20
 
 AirTag (1st generation) (2021) *built*, AirTag leather key ring (2021) *built*, AirTag (2nd generation) (2026).
 
-**Apple TV** (7 machines, 2 shapes)
+**Apple TV** (7 machines, 1 shapes)
 
-Apple TV (1st generation) (2007), Apple TV (2nd generation) (2010) *built*, Apple TV (3rd generation) (2012) *built*, Apple TV HD (2015) *built*, Apple TV 4K (1st generation) (2017) *built*, Apple TV 4K (2nd generation) (2021) *built*, Apple TV 4K (3rd generation) (2022).
+Apple TV (1st generation) (2007) *built*, Apple TV (2nd generation) (2010) *built*, Apple TV (3rd generation) (2012) *built*, Apple TV HD (2015) *built*, Apple TV 4K (1st generation) (2017) *built*, Apple TV 4K (2nd generation) (2021) *built*, Apple TV 4K (3rd generation) (2022).
 
 **Apple Watch** (36 machines, 0 shapes)
 
@@ -1324,9 +1324,9 @@ Apple Lisa (1983) *built*, Apple Lisa 2 (1984) *built*, Macintosh 128K (1984) *b
 
 AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome Monitor (1989), Macintosh Portrait Display (1989), Two-Page Monochrome Display (1989), Macintosh 12-inch Monochrome Display (1990), Macintosh 12-inch RGB Display (1990), Macintosh 16-inch Color Display (1991), Macintosh 21-inch Color Display (1991), Macintosh Color Display (1992), Performa Display (1992), Apple AudioVision 14 Display (1993), Apple Basic Color Monitor (1993), Apple Color Plus 14" Display (1993), Apple Multiple Scan 15 Display (1994), Apple Multiple Scan 17 Display (1994), Apple Multiple Scan 20 Display (1994), Apple Multiple Scan 14 Display (1995), Apple Multiple Scan 1705 Display (1995), AppleVision 1710 Display (1995), AppleVision 1710AV Display (1995), Apple Multiple Scan 15AV Display (1996), Apple ColorSync AV/AppleVision 750AV Display (1997), Apple ColorSync/AppleVision 750 Display (1997), Apple Multiple Scan 720 Display (1997), Apple Studio Display (15-inch LCD) (1998), Apple Cinema Display (22-inch, polycarbonate) (1999), Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000), Apple Cinema Display (20-inch, polycarbonate) (2002), Apple Cinema HD Display (23-inch, polycarbonate) (2002), Apple Cinema Display (20-inch, aluminum) (2004) *built*, Apple Cinema HD Display (23-inch, aluminum) (2004) *built*, Apple Cinema HD Display (30-inch, aluminum) (2004) *built*, LED Cinema Display (24-inch) (2008) *built*, LED Cinema Display (27-inch) (2010) *built*, Apple Thunderbolt Display (2011) *built*, Pro Display XDR (2019) *built*, Studio Display (2022).
 
-**HomePod** (3 machines, 1 shapes)
+**HomePod** (3 machines, 0 shapes)
 
-HomePod (1st generation) (2018), HomePod mini (2020) *built*, HomePod (2nd generation) (2023).
+HomePod (1st generation) (2018) *built*, HomePod mini (2020) *built*, HomePod (2nd generation) (2023) *built*.
 
 **Keyboard** (25 machines, 4 shapes)
 
@@ -1412,9 +1412,9 @@ Apple Scanner (1988).
 
 AirPort Time Capsule 802.11n (1st Generation) (2008) *built*, AirPort Time Capsule 802.11n (2nd Generation) (2009) *built*, AirPort Time Capsule 802.11n (3rd Generation) (2009) *built*, AirPort Time Capsule 802.11n (4th Generation) (2011) *built*, AirPort Time Capsule 802.11ac (2013).
 
-**Trackpad** (3 machines, 3 shapes)
+**Trackpad** (3 machines, 0 shapes)
 
-Magic Trackpad (1st generation) (2010), Magic Trackpad (2nd generation) (2015), Magic Trackpad (3rd generation) (2024).
+Magic Trackpad (1st generation) (2010) *built*, Magic Trackpad (2nd generation) (2015) *built*, Magic Trackpad (3rd generation) (2024) *built*.
 
 **Vision Pro** (6 machines, 0 shapes)
 
@@ -1568,7 +1568,7 @@ Raspberry Pi 1 B+ (2014) *built*, Raspberry Pi 2 B (2015) *built*, Raspberry Pi 
 
 Five-bay NAS *built*, Four-bay NAS *built*, One-bay NAS *built*, Rack NAS *built*, Two-bay NAS *built*.
 
-### Phase 7: Raspberry Pi (19 machines, 2 shapes to build)
+### Phase 7: Raspberry Pi (19 machines, 1 shapes to build)
 
 **Compute Module** (6 machines, 0 shapes)
 
@@ -1582,15 +1582,15 @@ Raspberry Pi 500+ (2025).
 
 Raspberry Pi 1 Model B (2012) *built*, Raspberry Pi 1 Model A (2013) *built*, Raspberry Pi 1 Model A+ (2014) *built*, Raspberry Pi 2 Model B v1.2 (2016) *built*.
 
-**Pico** (4 machines, 1 shapes)
+**Pico** (4 machines, 0 shapes)
 
-Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022) *built*, Raspberry Pi Pico 2 (2024) *built*, Raspberry Pi Pico 2 W.
+Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022) *built*, Raspberry Pi Pico 2 (2024) *built*, Raspberry Pi Pico 2 W *built*.
 
 **Zero** (4 machines, 0 shapes)
 
 Raspberry Pi Zero (2015) *built*, Raspberry Pi Zero v1.3 (2016) *built*, Raspberry Pi Zero WH (2018) *built*, Raspberry Pi Zero 2 WH *built*.
 
-### Phase 8: TV sticks and boxes (78 machines, 62 shapes to build)
+### Phase 8: TV sticks and boxes (78 machines, 61 shapes to build)
 
 **Amazon Fire TV** (12 machines, 4 shapes)
 
@@ -1600,9 +1600,9 @@ Fire TV (1st generation) (2014) *built*, Fire TV Stick (1st generation) (2014) *
 
 Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *built*, Chromecast Audio (2015) *built*, Chromecast Ultra (2016) *built*, Chromecast (3rd generation) (2018) *built*, Chromecast with Google TV (4K) (4th generation) (2020) *built*, Chromecast with Google TV (HD) (4th generation) (2022).
 
-**Nvidia Shield TV** (5 machines, 3 shapes)
+**Nvidia Shield TV** (5 machines, 2 shapes)
 
-Shield TV (2015), Shield TV Pro (2015), Shield TV (2017), Shield TV (2019) *built*, Shield TV Pro (2019) *built*.
+Shield TV (2015), Shield TV Pro (2015), Shield TV (2017) *built*, Shield TV (2019) *built*, Shield TV Pro (2019) *built*.
 
 **Roku players** (54 machines, 54 shapes)
 
@@ -1686,19 +1686,19 @@ Galaxy Tab S 10.5 (2014), Galaxy Tab S 8.4 (2014), Galaxy Tab S2 8.0 (2015), Gal
 
 Galaxy Fold (2019), Galaxy Z Flip (2020), Galaxy Z Fold2 (2020) *built*, Galaxy Z Flip4 (2022) *built*, Galaxy Z Fold4 (2022) *built*, Galaxy Z Fold7 (2025) *built*.
 
-### Phase 10: Other small boards (58 machines, 26 shapes to build)
+### Phase 10: Other small boards (58 machines, 19 shapes to build)
 
 **Arduino Uno** (4 machines, 1 shapes)
 
 Arduino Uno Q, Arduino Uno R3 *built*, Arduino Uno R4 Minima *built*, Arduino Uno R4 WiFi *built*.
 
-**Banana Pi** (20 machines, 9 shapes)
+**Banana Pi** (20 machines, 5 shapes)
 
-Banana Pi BPI-D1, Banana Pi BPI-F2, Banana Pi BPI-G1, Banana Pi BPI-M1 *built*, Banana Pi BPI-M2, Banana Pi BPI-M2 Berry *built*, Banana Pi BPI-M2 Magic *built*, Banana Pi BPI-M2 Ultra *built*, Banana Pi BPI-M2 Zero *built*, Banana Pi BPI-M3 *built*, Banana Pi BPI-M4 *built*, Banana Pi BPI-M5 *built*, Banana Pi BPI-M5 Pro, Banana Pi BPI-M6 *built*, Banana Pi BPI-P2 Zero *built*, Banana Pi BPI-R1, Banana Pi BPI-R2, Banana Pi BPI-R64, Banana Pi BPI-S64 core *built*, Banana Pi BPI-W2.
+Banana Pi BPI-D1, Banana Pi BPI-F2, Banana Pi BPI-G1, Banana Pi BPI-M1 *built*, Banana Pi BPI-M2, Banana Pi BPI-M2 Berry *built*, Banana Pi BPI-M2 Magic *built*, Banana Pi BPI-M2 Ultra *built*, Banana Pi BPI-M2 Zero *built*, Banana Pi BPI-M3 *built*, Banana Pi BPI-M4 *built*, Banana Pi BPI-M5 *built*, Banana Pi BPI-M5 Pro, Banana Pi BPI-M6 *built*, Banana Pi BPI-P2 Zero *built*, Banana Pi BPI-R1 *built*, Banana Pi BPI-R2 *built*, Banana Pi BPI-R64 *built*, Banana Pi BPI-S64 core *built*, Banana Pi BPI-W2 *built*.
 
-**BeagleBoard.org BeagleBoard** (10 machines, 4 shapes)
+**BeagleBoard.org BeagleBoard** (10 machines, 2 shapes)
 
-BeagleBoard (2008) *built*, BeagleBoard-xM (2010) *built*, BeagleBone (2011) *built*, BeagleBone Black (2013) *built*, BeagleBoard-X15 (2016), PocketBeagle (2017), BeagleBone AI (2019) *built*, BeagleBone AI-64 (2022), BeaglePlay (2023) *built*, BeagleV-Ahead (2023).
+BeagleBoard (2008) *built*, BeagleBoard-xM (2010) *built*, BeagleBone (2011) *built*, BeagleBone Black (2013) *built*, BeagleBoard-X15 (2016), PocketBeagle (2017), BeagleBone AI (2019) *built*, BeagleBone AI-64 (2022) *built*, BeaglePlay (2023) *built*, BeagleV-Ahead (2023) *built*.
 
 **Hardkernel ODROID** (5 machines, 5 shapes)
 
@@ -1708,9 +1708,9 @@ ODROID-C4, ODROID-H3, ODROID-M1, ODROID-N2+, ODROID-N2L.
 
 Le Potato AML-S905X-CC *built*.
 
-**Nvidia Jetson** (10 machines, 4 shapes)
+**Nvidia Jetson** (10 machines, 3 shapes)
 
-Jetson TK1 (2014), Jetson TX1 (2015), Jetson TX2 (2017) *built*, Jetson AGX Xavier (2018), Jetson Nano (2019) *built*, Jetson Xavier NX (2020), Jetson AGX Orin (2023) *built*, Jetson Orin NX (2023) *built*, Jetson Orin Nano (2023) *built*, Jetson AGX Thor (2025) *built*.
+Jetson TK1 (2014) *built*, Jetson TX1 (2015), Jetson TX2 (2017) *built*, Jetson AGX Xavier (2018), Jetson Nano (2019) *built*, Jetson Xavier NX (2020), Jetson AGX Orin (2023) *built*, Jetson Orin NX (2023) *built*, Jetson Orin Nano (2023) *built*, Jetson AGX Thor (2025) *built*.
 
 **Orange Pi** (5 machines, 1 shapes)
 
@@ -2064,19 +2064,19 @@ Oculus Rift CV1 (2016).
 
 Quest 2 (2020).
 
-### Phase 17: Other gadgets (11 machines, 2 shapes to build)
+### Phase 17: Other gadgets (24 machines, 1 shapes to build)
 
-**Amazon Echo** (1 machines, 1 shapes)
+**Amazon Echo** (1 machines, 0 shapes)
 
-Amazon Echo (1st generation) (2014).
+Amazon Echo (1st generation) (2014) *built*.
 
 **Bandai Tamagotchi** (1 machines, 1 shapes)
 
 Tamagotchi (1996).
 
-**Generic Cables** (9 machines, 0 shapes)
+**Generic Cables** (22 machines, 0 shapes)
 
-Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*.
+ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I cable / DVI-Iケーブル *built*, Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, Monitor mains cord / モニター用の電源コード *built*, Optical digital cable / 光デジタルケーブル *built*, PS/2 cable / PS/2ケーブル *built*, Parallel printer cable / パラレルのプリンターケーブル *built*, RCA cable / RCAケーブル *built*, Round 8-pin serial cable / 丸型8ピンのシリアルケーブル *built*, S-Video cable / Sビデオケーブル *built*, SCART cable / SCARTケーブル *built*, SCSI cable / SCSIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*, VGA cable / VGAケーブル *built*.
 
 ### Phase 18: E-readers (8 machines, 6 shapes to build)
 
@@ -2092,7 +2092,7 @@ Nook 1st Edition (2009), Nook 1st Edition Wi-Fi (2010).
 
 Kobo eReader (2010).
 
-### Phase 19: NAS (54 machines, 5 shapes to build)
+### Phase 19: NAS (54 machines, 3 shapes to build)
 
 **Drobo** (1 machines, 1 shapes)
 
@@ -2102,9 +2102,9 @@ Drobo 5N.
 
 TBS-464 *built*.
 
-**QNAP TS series** (25 machines, 4 shapes)
+**QNAP TS series** (25 machines, 2 shapes)
 
-TS-133 *built*, TS-216G *built*, TS-230 *built*, TS-231K, TS-233 *built*, TS-251A, TS-251D *built*, TS-253D *built*, TS-262 *built*, TS-264 *built*, TS-364 *built*, TS-410E *built*, TS-431K, TS-431P3 *built*, TS-451D2 *built*, TS-453A, TS-453D *built*, TS-462 *built*, TS-464 *built*, TS-473A *built*, TS-664 *built*, TS-673A *built*, TS-873A *built*, TS-932PX *built*, TS-h973AX *built*.
+TS-133 *built*, TS-216G *built*, TS-230 *built*, TS-231K *built*, TS-233 *built*, TS-251A, TS-251D *built*, TS-253D *built*, TS-262 *built*, TS-264 *built*, TS-364 *built*, TS-410E *built*, TS-431K *built*, TS-431P3 *built*, TS-451D2 *built*, TS-453A, TS-453D *built*, TS-462 *built*, TS-464 *built*, TS-473A *built*, TS-664 *built*, TS-673A *built*, TS-873A *built*, TS-932PX *built*, TS-h973AX *built*.
 
 **QNAP TVS series** (3 machines, 0 shapes)
 

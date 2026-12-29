@@ -102,7 +102,7 @@ import { deckAdapter } from "./steam-power.ts";
 import { steamController } from "./steam-controller.ts";
 import { batteryCover } from "./steam-batteries.ts";
 import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
-import { BOARDS } from "./boards.ts";
+import { BOARDS } from "./boards.ts"; import { LATER_FROM_ABOVE, LATER_GADGETS } from "./drawn-later.ts";
 import { picoTwo } from "./pico-2.ts";
 import { picoWireless } from "./pico-w.ts";
 import { piOneA, piOneB, piOnePlus } from "./pi-one.ts";
@@ -192,7 +192,7 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "wii-u-pro-controller", "wii-u-gamepad",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
   "vectrex-controller",
-  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse", "sg-1000-joystick", "intellivision-hand-controller",
+  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse", "sg-1000-joystick", "intellivision-hand-controller", ...LATER_FROM_ABOVE,
 ]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
@@ -394,7 +394,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...MEMORY_CARDS,
   ...MEDIA_CARDS,
   ...DISC_CASES,
-  ...BOARDS,
+  ...BOARDS, ...LATER_GADGETS,
   "rpi-pico-2": picoTwo,
   "rpi-cm3": cmThree,
   "rpi-cm3-plus": cmThreePlus,
