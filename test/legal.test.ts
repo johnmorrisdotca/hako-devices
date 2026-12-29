@@ -1,12 +1,25 @@
-// Only the eight named cells carry their makers’ labels.
+// A device carries the plain words printed on it, never a maker's name or picture mark. Only the eight named cells carry their makers’ labels.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { test } from "vitest";
+import { test, vi } from "vitest";
 import { DEVICES, PARTS, STYLE_NAMES } from "../src/index.ts";
 import { buildDevice, buildPart, MATERIALS } from "../src/build/index.ts";
 
 const CELL_NAMES = /duracell|energizer/i;
+const MAKERS = /apple|sony|nintendo|sega|google|amazon|samsung|panasonic|casio|toshiba|microsoft|nokia|canon|nikon|atari|commodore|raspberry|synology|nvidia|duracell|energizer/i;
+
+// every word the builders print on a device, noted as the devices are built below
+const said = vi.hoisted(() => new Set<string>());
+vi.mock("../src/build/gadgets/printed.ts", async (original) => {
+  const real = await original<typeof import("../src/build/gadgets/printed.ts")>();
+  return {
+    printed: (...args: Parameters<typeof real.printed>) => {
+      said.add(args[1]);
+      return real.printed(...args);
+    },
+  };
+});
 const CELLS = new Set([
   "duracell-aa", "duracell-aaa", "duracell-c", "duracell-d",
   "energizer-aa", "energizer-aaa", "energizer-c", "energizer-d",
@@ -40,6 +53,11 @@ test.each(QUARTERS)("only the eight named cell meshes may carry their makers’ 
     }
   };
   for (const { name, build } of some) each(name, build());
+});
+
+test("the words printed on devices are plain ones, with no maker's name among them", () => {
+  assert.ok(said.has("tv"), "no printed word was built");
+  for (const word of said) assert.doesNotMatch(word, MAKERS, word);
 });
 
 test("no material is named for a product or a mark", () => {

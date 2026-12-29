@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Devices carry the plain words printed on them: the first Apple TV has “tv” on its lid and “video”, “audio” and “optical audio” over its sockets. / 機器に印刷されている文字を描くようにしました。初代 Apple TV は、ふたに「tv」、背面の端子の上に「video」「audio」「optical audio」があります。
+
 ### Added
 
 - Drew the Banana Pi BPI-R1, R2, R64 and W2 with working buttons and microSD slots. / Banana Pi の BPI-R1、R2、R64、W2 を描きました。ボタンを押せて、microSD カードを差し込めます。
