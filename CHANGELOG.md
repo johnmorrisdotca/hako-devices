@@ -12,6 +12,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew fourteen QNAP storage boxes with working buttons, sliding trays and recessed sockets. / QNAP の NAS を14機種描きました。ボタンを押せて、トレイを引き出せます。差し込み口にも奥行きがあります。
+
 - Drew the TI-81, TI-83 Plus, TI-83 Plus Silver Edition and TI-89 with graph screens, working keys and removable battery covers. / TI-81、TI-83 Plus、TI-83 Plus Silver Edition、TI-89 を描きました。画面にグラフが映り、どのキーも押せて、電池ぶたを外せます。
 - Drew the Atari 400, 800XL and 520ST. Every key presses, and the 400’s cartridge lid and the 800XL’s slot flaps open. / Atari 400、800XL、520ST を描きました。どのキーも押せます。400 のカセットのふたと 800XL の差し込み口のふたが開きます。
 - Drew both sides of the Raspberry Pi Pico 2 and Compute Modules 3, 3+ and 4. The Pico 2's BOOTSEL button presses down. / Raspberry Pi Pico 2 と Compute Module 3・3+・4 の表と裏を描きました。Pico 2 の BOOTSEL ボタンは押せます。
