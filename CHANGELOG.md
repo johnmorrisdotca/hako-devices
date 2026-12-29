@@ -57,6 +57,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- Without graphics hardware, the 3D view leaves out the cast shadow, the surface grain and the shading in gaps, so a device appears sooner. With it, the shadow is worked out at half the size, which looks nearly the same. / グラフィックス機能がない環境では、3D表示の落ちる影、素材の細かい質感、すき間の陰を省いて、機器を早く表示します。グラフィックス機能がある環境では、影の計算を軽くしました。見た目はほとんど変わりません。
 - Ports: USB, Lightning, dock, FireWire, HDMI, DisplayPort, Ethernet, card, power and headphone sockets are real openings of their own size, with the contacts inside. / 端子: USB、Lightning、Dock、FireWire、HDMI、DisplayPort、LAN、カードスロット、電源、イヤホンの端子を、それぞれの大きさの本物の穴にしました。中の接点も見えます。
 - Older ports: Macs, NeXT computers, laptops, desktops and Atari computers have real sockets on their backs, each an opening of its own shape that a plug goes into. / 古い端子: Mac、NeXT、ノートパソコン、デスクトップ、Atari の背面の端子を、実物の形をした本物の穴にしました。プラグを差し込めます。
 - Pins and holes: sockets that take pins have a hole for every pin, and the plugs have pins that meet them. S-Video, ADB, PS/2 and other round sockets have a notched core in a metal ring. / ピンと穴: ピンを差し込む端子にはピンの数だけ穴があり、プラグのピンと位置が合います。Sビデオ、ADB、PS/2 などの丸い端子は、切り欠きのある芯が金属の輪の中にあります。

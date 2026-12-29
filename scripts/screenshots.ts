@@ -16,6 +16,17 @@ const server = spawn("node", ["scripts/dev.ts"], { env: { ...process.env, PORT: 
 await new Promise((resolve) => setTimeout(resolve, 600));
 const browser = await chromium.launch({ args: ["--headless=new", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-gpu-compositing", "--ignore-gpu-blocklist"] });
 const url = `http://127.0.0.1:${port}/hako-devices/`;
+// The pictures show the full light, which the 3D view keeps for a graphics card: the browser is told it has one.
+const newPage = async (options: Parameters<typeof browser.newPage>[0]) => {
+  const page = await browser.newPage(options);
+  await page.addInitScript(() => {
+    const real = WebGL2RenderingContext.prototype.getParameter;
+    WebGL2RenderingContext.prototype.getParameter = function (name: number) {
+      return name === 0x9246 ? "a graphics card" : real.call(this, name);
+    };
+  });
+  return page;
+};
 const errors: string[] = [];
 // The family's thumbnail: four machines of different kinds in 3D, on the family's paper and its black cloth; the icon
 // is the Raspberry Pi with its touch screen alone. No ground and no fireflies, so only the machines are drawn.
@@ -47,7 +58,7 @@ const stage = async (page: Page, keys: string[], size: number) => {
 const thumbnails = async () => {
   const taken: Record<string, Buffer> = {};
   for (const [kind, scheme] of [["light", "light"], ["dark", "dark"], ["icon", "light"]] as const) {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: "reduce" });
+    const page = await newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: "reduce" });
     taken[kind] = kind === "icon" ? await stage(page, ["pi4-pitft"], 420) : await stage(page, THUMBNAIL_KEYS, 340);
     if (kind === "icon") for (const picture of await composeThumbnails({ page, light: taken.light, dark: taken.dark, icon: taken.icon, label: "Hako Devices 箱" })) console.log(picture.file, `${Math.round(picture.bytes / 1024)} KB`);
     await page.close();
@@ -65,7 +76,7 @@ console.log(`shots in ${out}`);
 
 /** The README's pictures of the demo. */
 async function shots() {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1.5 });
+  const page = await newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1.5 });
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
@@ -114,7 +125,7 @@ async function shots() {
   await eager();
   await shoot("#gallery", "coming-soon.jpg", 900);
   await page.close();
-  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  const phone = await newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   await phone.goto(url);
   await phone.waitForSelector('[data-testid="gallery-card"]');
   await phone.waitForTimeout(1500);

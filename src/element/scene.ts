@@ -179,7 +179,7 @@ export class DeviceViewer {
     this.pools = this.root.children.slice(before).filter((child) => child instanceof Mesh);
     this.textures.push(...glow.textures);
     this.flies.push(...glow.flies);
-    this.gaps = dress(this.scene, this.camera, device, this.root.children.slice(before));
+    this.gaps = dress(this.renderer, this.scene, this.camera, device, this.root.children.slice(before));
     this.fit();
     this.paintAll();
     this.setPrint(this.printWords);
