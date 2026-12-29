@@ -28,7 +28,7 @@ interface Box {
 }
 
 const APPLE_TV: Box = {
-  size: [98, 98, 23], corner: 21, body: "matte-black", top: "plastic-gloss", front: [],
+  size: [98, 98, 23], corner: 21, body: "matte-black", top: "matte-black", front: [], word: ["tv", 21, 10, "black-glass"],
   back: [["mains", -29, 10], ["hdmi", -6, 14], ["micro", -6, 6], ["optical", 13, 11], ["net", 31, 11]],
 };
 /** The first Apple TV: a wide aluminium slab with all its picture and sound sockets in a row behind. */

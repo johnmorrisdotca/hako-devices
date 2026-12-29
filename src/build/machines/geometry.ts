@@ -2,6 +2,8 @@
 import * as THREE from "three";
 import { type Box, box, cyl, type Material, plate, rbox, roundedSquare, torus, tube, type Vec3 } from "../kit.ts";
 import type { DeviceState } from "../../moving.ts";
+import { printed } from "../gadgets/printed.ts";
+import { facing } from "../solid.ts";
 import { placePad } from "./pad.ts";
 import { bandPoints, type MachineSpec, type Mark, type MarkKind } from "./spec.ts";
 
@@ -205,6 +207,10 @@ function shellPhone(m: Box, spec: MachineSpec, state?: DeviceState) {
       else m.add(tone, box(mark.w, mark.h, thin), at);
     });
   }
+  if (spec.word) {
+    const [word, high, right, ink] = spec.word;
+    for (const letter of printed(ink, word, high, facing.top(right, h, 0), { heavy: true })) m.add(ink, letter.mesh.applyMatrix4(letter.at), [0, 0, 0]);
+  }
   if (spec.pad) placePad(m, spec.pad, d / 2, state);
   return m;
 }
@@ -264,6 +270,10 @@ export function machine(m: Box, spec: MachineSpec, state?: DeviceState) {
       else if (onTop) m.add(tone, box(mark.w, depth, mark.h), at);
       else m.add(tone, box(mark.w, mark.h, depth), at);
     });
+  }
+  if (spec.word) {
+    const [word, high, right, ink] = spec.word;
+    for (const letter of printed(ink, word, high, facing.top(right, h, 0), { heavy: true })) m.add(ink, letter.mesh.applyMatrix4(letter.at), [0, 0, 0]);
   }
   if (spec.pad) placePad(m, spec.pad, d / 2, state);
   return m;
