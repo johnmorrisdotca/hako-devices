@@ -86,6 +86,9 @@ const slide = (travel: number): Opening => ({
   hinge: { at: [0,0,0], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-travel,0], sound: "slide-switch",
 });
 const bars: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  "blackberry-torch-9800": {
+    keyboard: { hinge: { at: [0, 0, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 37.5, 0], sound: "slide-switch" },
+  },
   "nokia-n70": { cover: slide(24) },
   "nokia-n73": { cover: slide(21) },
   "nokia-n82": { shutter: slide(10.6) },

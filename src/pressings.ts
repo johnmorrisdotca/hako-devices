@@ -12,6 +12,7 @@ import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
+import { PRINTER_PRESSINGS } from "./printer-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
 import { SG_PRESSINGS } from "./sega-moving.ts";
 import { VECTREX_PRESSINGS } from "./vectrex-moving.ts";
@@ -78,6 +79,21 @@ const BLACKBERRY_KEYS = {
   ...Object.fromEntries(["w", "e", "r", "s", "d", "f", "z", "x", "c"].flatMap((name, i) => [[`Digit${i + 1}`, name], [`Numpad${i + 1}`, name]])),
   ...{ Numpad0: "0", ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "alt", AltRight: "alt", NumpadEnter: "enter", Backspace: "delete", Escape: "back", Home: "menu", End: "end" },
 };
+const PAGER_KEYS = {
+  ...Object.fromEntries(Array.from("pqwertyuio", (name, i) => [[`Digit${i}`, name], [`Numpad${i}`, name]]).flat()),
+  AltLeft: "alt", AltRight: "alt", ShiftLeft: "cap", ShiftRight: "cap", Escape: "back",
+  Backspace: "back", NumpadEnter: "enter", Home: "wheel",
+};
+const PEARL_KEYS = {
+  ...BLACKBERRY_KEYS,
+  ...Object.fromEntries(["qw", "er", "ty", "ui", "op", "as", "df", "gh", "jk", "zx", "cv", "bn"].flatMap(
+    (pair) => Array.from(pair, (letter) => [`Key${letter.toUpperCase()}`, pair]),
+  )),
+  ...Object.fromEntries(["space", "er", "ty", "ui", "df", "gh", "jk", "cv", "bn", "m"].flatMap(
+    (name, i) => [[`Digit${i}`, name], [`Numpad${i}`, name]],
+  )),
+  ShiftLeft: "shift-right", ShiftRight: "shift-right",
+};
 /** A keyboard's number pad for a phone's, with Enter for its main key. */
 const PHONE_KEYS = {
   ...Object.fromEntries([...Array(10).keys()].map((n) => [`Numpad${n}`, String(n)])),
@@ -99,6 +115,15 @@ const phones = {
   "slvr-l7": { sound: "metal-pad-key" as const, typed: BAR_KEYS },
   "rokr-e1": { sound: "phone-key" as const, typed: BAR_KEYS },
   "motorola-q": { sound: "thumb-key" as const, typed: { ...BLACKBERRY_KEYS, ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", ShiftRight: "shift", Enter: "navi", Home: "home", Escape: "back" } },
+  ...Object.fromEntries(["blackberry-950", "blackberry-850"].map((key) => [key, { sound: "thumb-key" as const, typed: PAGER_KEYS }])),
+  ...Object.fromEntries(["blackberry-957", "blackberry-857"].map((key) => [key, {
+    sound: "thumb-key" as const, typed: { ...PAGER_KEYS, ShiftLeft: "num", Backspace: "backspace", End: "power" },
+  }])),
+  ...Object.fromEntries(["blackberry-8800", "blackberry-8820", "blackberry-tour-9630", "blackberry-torch-9800"].map(
+    (key) => [key, { sound: "thumb-key" as const, typed: { ...BLACKBERRY_KEYS, Minus: "sym", Equal: "dollar", ContextMenu: "menu" } }],
+  )),
+  "blackberry-pearl-8100": { sound: "thumb-key" as const, typed: PEARL_KEYS },
+  "blackberry-storm-9530": { sound: "phone-key" as const, typed: { Home: "menu", End: "end", Escape: "back", Enter: "send", Space: "screen" } },
   ...Object.fromEntries(CANDYBARS.map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   ...Object.fromEntries(THUMB_BARS.map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
   ...Object.fromEntries(["bold-9900", "curve-8300", "curve-8520"].map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
@@ -134,6 +159,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...PLAYSTATION_PRESSINGS,
   ...DUALSHOCK_PRESSINGS,
   ...POWER_MAC_PRESSINGS,
+  ...PRINTER_PRESSINGS,
   ...ORIGINAL_PRESSINGS,
   ...XBOX_PRESSINGS,
   ...APPLE_PRESSINGS,

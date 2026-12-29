@@ -8,6 +8,7 @@ import { miniJoystick } from "./retro-joystick.ts";
 import { miniMouse } from "./retro-mouse.ts";
 import { miniGamepad } from "./retro-gamepad.ts";
 import { CALCULATOR_GADGETS } from "./calculators.ts";
+import { PRINTERS } from "./printers.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
 import { atari2600Cartridge, atari7800Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
@@ -69,6 +70,7 @@ import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
 import { CANDYBAR_GADGETS } from "./candybars.ts";
+import { BLACKBERRY_GADGETS } from "./blackberry.ts";
 import { FOLDING_GADGETS } from "./foldings.ts";
 import { adjustableKeyboard } from "./apple-adjustable.ts";
 import { RAM } from "./ram.ts";
@@ -109,6 +111,7 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
 ]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
+  ...PRINTERS,
   ...GOPROS,
   ...GOPROS_5,
   ...GOPROS_4,
@@ -254,6 +257,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
   ...CANDYBAR_GADGETS,
+  ...BLACKBERRY_GADGETS,
   ...FOLDING_GADGETS,
   ...APPLE_GADGETS,
   ...CLAMSHELL_IBOOKS,

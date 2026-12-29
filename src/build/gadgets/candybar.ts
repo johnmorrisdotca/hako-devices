@@ -164,7 +164,7 @@ const arc = (r: number, from: number, to: number, seg = 7): Point[] => Array.fro
 });
 /** A telephone's receiver lying on its side, its ends turned down. */
 const receiver = (s: number): Point[][] => [[[-1.25 * s, -0.35 * s], [-1.2 * s, 0.15 * s], [-0.6 * s, 0.45 * s], [0, 0.52 * s], [0.6 * s, 0.45 * s], [1.2 * s, 0.15 * s], [1.25 * s, -0.35 * s]], [[-1.25 * s, -0.35 * s], [-0.7 * s, -0.2 * s]], [[0.7 * s, -0.2 * s], [1.25 * s, -0.35 * s]]];
-const SIGNS: Readonly<Record<Sign, (s: number) => Point[][]>> = {
+export const SIGNS: Readonly<Record<Sign, (s: number) => Point[][]>> = {
   speaker: (s) => [
     [[-s, -0.35 * s], [-s, 0.35 * s], [-0.55 * s, 0.35 * s], [0, 0.85 * s], [0, -0.85 * s], [-0.55 * s, -0.35 * s], [-s, -0.35 * s]],
     arc(0.5 * s, -45, 45, 3), arc(0.95 * s, -45, 45, 4),
