@@ -95,6 +95,7 @@ import { theSpectrum, zxSpectrum } from "./spectrum.ts";
 import { chromecast } from "./streaming.ts";
 import { NAS_GADGETS } from "./nas-tower.ts";
 import { TAPES } from "./tapes.ts";
+import { CABLES, CABLE_OBJECTS } from "./cables.ts";
 import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 import { vectrex, vectrexController } from "./vectrex.ts";
@@ -257,6 +258,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...SSDS,
   ...USB_STICKS,
   ...USB_ADAPTERS,
+  ...CABLES,
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
   ...CANDYBAR_GADGETS,
@@ -289,6 +291,7 @@ export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {
+  ...CABLE_OBJECTS,
   ...POCKET_OBJECTS,
   ...DRAFT_GADGETS,
 };

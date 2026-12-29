@@ -100,6 +100,7 @@ export interface Cable {
   points: readonly Vec3[];
   coil: Laid["coil"];
   r: number;
+  sides?: number;
   /** Wound in curls, like a telephone's. */
   curls?: Curls;
   at: THREE.Matrix4;
@@ -137,7 +138,6 @@ export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matri
 export const trailing = (pieces: readonly Piece[]): Piece[] => pieces.map((piece) => (piece.is === "lit" ? piece : { ...piece, trails: true }));
 /** A laid wire as a piece, `thick` across. */
 export const cable = (mat: Material, wire: Laid, thick: number, curls?: Curls): Cable => ({ is: "cable", mat, points: wire.points, coil: wire.coil, r: thick / 2, curls, at: place(), trails: true });
-
 /** Every piece placed again by `frame`, for a part that leans or turns as one. */
 export const moveAll = (frame: THREE.Matrix4, pieces: readonly Piece[]): Piece[] => pieces.map((piece) => ({ ...piece, at: frame.clone().multiply(piece.at) }));
 
@@ -483,7 +483,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
     if (piece.is !== "lit" && piece.trails) {
       const to = { node: trail, frame: piece.at };
       if (piece.is === "cable") {
-        m.add(piece.mat, piece.curls ? springGeometry(piece.points, piece.curls, piece.r) : wireGeometry(piece.points, piece.r), [0, 0, 0], [0, 0, 0], to);
+        m.add(piece.mat, piece.curls ? springGeometry(piece.points, piece.curls, piece.r) : wireGeometry(piece.points, piece.r, piece.sides), [0, 0, 0], [0, 0, 0], to);
         m.within(piece.at, () => m.cord(piece.points));
       } else if (piece.is === "solid") m.add(piece.mat, piece.mesh, [0, 0, 0], [0, 0, 0], to);
       else for (const row of piece.rows) for (const [x, y] of row) m.add(piece.mat, disc(piece.r, piece.seg), [x, y, 0.06], [0, 0, 0], to);

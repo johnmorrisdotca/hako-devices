@@ -1,4 +1,6 @@
 // The catalogue's rows for the machines described as solids (build/gadgets/): key, name, family, size in millimetres (width, depth, height) and sockets. Pure data, and no three.js.
+import { CABLE_ROWS } from "./cables-moving.ts";
+
 export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
   ["macintosh-keyboard", "Macintosh Keyboard", "classics", [340, 146, 64], {}],
@@ -35,6 +37,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["playstation-4-usb-cable", "PlayStation 4 USB charging cable", "classics", null, {}],
   ["dualshock-3", "DualShock 3 (CECHZC2)", "classics", [160, 97, 55], { "usb-mini": 1 }],
   ["playstation-3-usb-cable", "PlayStation 3 USB charging cable", "classics", null, {}],
+  ...CABLE_ROWS.map(([key, name]) => [key, name, "classics", null, {}] as const),
   ["nintendo-gamecube-controller", "GameCube controller", "classics", [139.7, 101.6, 63.5], {}],
   ["wii-remote", "Wii Remote", "classics", [36.2, 148, 30.8], {}],
   ["wii-remote-battery-door", "Wii Remote battery door", "classics", null, {}],

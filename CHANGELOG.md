@@ -16,6 +16,7 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - Cameras on the backs of phones and iPads stand out as they do on the real ones: a raised plate in the maker’s shape, each lens in its own ring with dark glass stepping down inside it, and the flash and sensors. / スマートフォンと iPad の背面カメラを、本物と同じように出っ張らせました。メーカーごとの形の台に、輪の付いたレンズが一つずつ並び、フラッシュやセンサーもあります。
+- Added nine cables with plugs at both ends, including USB, Lightning, 30-pin dock, HDMI, Ethernet and FireWire 400 cables. / USB、Lightning、30ピンのドック、HDMI、LAN、FireWire 400など、両端にプラグが付いたケーブルを9種類追加しました。
 - Devices are lit as in a photographer's studio: they reflect lamps that stand near them, throw soft shadows on themselves and on the ground, are dark in their gaps, and have the fine grain of plastic and metal. / 機器の見え方を写真に近づけました。近くのランプが映り、やわらかい影が落ち、すき間は暗く、プラスチックや金属の細かい質感が見えます。
 - The iPod's wheel answers a finger sliding round it with a tick for each step, and its edge and the button in the middle each click with a sound of their own. / iPod のホイールを指でなぞると、カチカチと音がします。ホイールの端のボタンと中央のボタンは、それぞれ別の音で鳴ります。
 - Drew six displays: the aluminium Cinema Displays in 20, 23 and 30 inches, the LED Cinema Displays in 24 and 27 inches and the Thunderbolt Display, each on its stand. / ディスプレイを6機種描きました。アルミの Cinema Display（20、23、30インチ）、LED Cinema Display（24、27インチ）、Thunderbolt Display です。それぞれスタンドに立っています。
