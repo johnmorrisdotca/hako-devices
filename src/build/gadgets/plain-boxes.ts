@@ -1,9 +1,9 @@
-// Plainer boxes and sticks: the Apple IIGS, the Network Server towers of 1996, the iSight camera, the aluminium remote of 2009, the Apple TV 4K of 2022 and the cube-shaped
+// Plainer boxes and sticks: the Apple IIGS, the Network Server towers of 1996, the Apple TV 4K of 2022 and the cube-shaped
 // streaming boxes. Where no size is published it is an estimate, and so are the places of bays, buttons and sockets.
 import type { Making } from "../doors.ts";
 import { port, type PortKind } from "../ports.ts";
 import { printed } from "./printed.ts";
-import { bar, lit, type Piece, place, pushed, roundRect, sheet, stud, turned } from "../solid.ts";
+import { bar, lit, type Piece, place, pushed, roundRect, sheet, stud } from "../solid.ts";
 
 function server(bays: number): Piece[] {
   const w = 419;
@@ -84,30 +84,6 @@ function sixteen(): Piece[] {
   ];
 }
 
-/** The camera: an aluminium barrel with a pierced face, the lens in its middle, standing on a little clip. */
-function camera(): Piece[] {
-  const lie = place(0, 40, -44, 90);
-  return [
-    turned("alu", [[0, 0], [16, 0], [17.5, 2], [17.5, 84], [16.5, 86]], lie, { weight: 1.4 }, 40, 24),
-    turned("plastic-black", [[16.5, 85.8], [13, 87.6], [8, 88], [0, 88]], lie, { weight: 0.8 }, 40, 24),
-    stud("black-glass", 6.5, 2.4, 1, place(0, 40, 43), { weight: 0.6 }),
-    sheet("led-power", roundRect(2.4, 2.4, 1.2, 4), place(0, 51.5, 44.4), { weight: 0.3 }),
-    bar("frosted", 12, 24, 8, 3, place(0, 14, -6), { weight: 0.9 }),
-    bar("frosted", 34, 6, 30, 3, place(0, 3, -6), { weight: 1 }),
-  ];
-}
-
-function remote(): Piece[] {
-  const top = (x: number, z: number, lift = 0) => place(x, 8.2 + lift, z, -90);
-  return [
-    bar("alu", 32, 8, 119, 3.6, place(0, 4, 0), { weight: 1.4 }),
-    stud("plastic-black", 12.5, 1, 0.4, top(0, -34), { weight: 0.8 }),
-    stud("alu", 5.6, 1.4, 0.4, top(0, -34), { weight: 0.6 }),
-    stud("plastic-black", 6.6, 1, 0.4, top(-7.4, -10), { weight: 0.7 }),
-    stud("plastic-black", 6.6, 1, 0.4, top(7.4, -10), { weight: 0.7 }),
-  ];
-}
-
 /** A square black puck: a top a little inset, a small light on the front and the sockets behind. */
 function puck(): Piece[] {
   return [
@@ -140,6 +116,4 @@ export const PLAIN_BOXES: Readonly<Record<string, Making>> = {
   "apple-iigs": model(sixteen),
   "network-server-500-132": model(() => server(5)),
   "network-server-700-150": model(() => server(7)),
-  "apple-isight-external": model(camera),
-  "apple-remote-2nd-generation": model(remote),
 };

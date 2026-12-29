@@ -85,7 +85,7 @@ export function omnibook300(): Gadget {
     pieces: [
       ...laptop({ size: [282, 163, 24], shell: "plastic-char", key: "console-night", ink: "calc-print-white", rows: FULL, lid: 182, glass: [192, 144], bezel: "plastic-char", screen: "lcd-grey", lean: -18, round: 6 }),
       // the pop-out mouse on its stalk at the right
-      slab("plastic-black", soft(158, 40, 34, 40, 6), 2, 12, 2),
+      slab("plastic-black", soft(156, 40, 34, 40, 6), 2, 12, 2),
       wire("plastic-black", [[141, 9, 40], [146, 9, 40]], 4, {}, 4),
       ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => sheet("hole", plate(112, 120 - i * 5, 128, 122 - i * 5, 1, 2), place(0, 25.5, -77.5, -18, 0, 0), { weight: 0.2, lift: 0.5 })),
       ...printed("console-silver", "OmniBook 300", 5, place(0, 25.5, -77.5, -18, 0, 0).multiply(place(-70, 12, 0.6)), { only: "mesh" }),

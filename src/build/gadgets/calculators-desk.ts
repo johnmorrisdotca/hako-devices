@@ -16,7 +16,7 @@ const says = (word: string, high: number, ink: Material = "calc-jet"): Says => (
 const at = (name: string, word: string, x: number, y: number, w: number, h: number, kind: string, high = h * 0.45, ink: Material = "calc-jet"): CalculatorKey => ({ name, kind, x, y, w, h, top: word ? says(word, high, ink) : undefined });
 
 export function sharpElEight(): Gadget {
-  const gold = "console-grey";
+  const dark = "console-ash";
   const [w, d] = [102, 164];
   const z = d / 2;
   const slope = (Math.atan2(22, d) * 180) / Math.PI;
@@ -28,13 +28,13 @@ export function sharpElEight(): Gadget {
   keys.push(at("0", "0", -18, -58, 33, 13, "blue", 5, "calc-print-white"), at("point", "·", 9, -58, 15, 13, "blue", 5, "calc-print-white"), at("plus-equals", "+=", 27, -58, 15, 13, "white", 5));
   return {
     pieces: [
-      across(gold, [[z, 4], [z, 38], [-z, 60], [-z, 4]], -w / 2, w / 2, 8),
+      across(dark, [[z, 4], [z, 38], [-z, 60], [-z, 4]], -w / 2, w / 2, 8),
       // the black window of the eight tubes, the lamps' names over it, and the name under the keys
       flat("console-night", 0, 42, 84, 40, 4, 0.2), flat("hole", 0, 39, 76, 24, 2, 0.4),
       ...Array.from({ length: 8 }, (_, i) => written("console-green", "8", 9, -31 + i * 9, 36)).flat(),
       ...written("console-white", "ALARM", 3, -16, 54), ...written("console-white", "ERROR", 3, 14, 54),
       flat("calc-jet", 0, -74, 30, 8, 1, 0.3), ...written("console-white", "SHARP", 4.4, 0, -74),
-      ...keypad(keys, { white: cap("calc-ivory"), red: cap("calc-print-red"), blue: cap("calc-blue") }, face.clone().multiply(place(0, 0, 0.3))),
+      ...keypad(keys, { white: cap("calc-ivory", 5.5), red: cap("calc-print-red", 5.5), blue: cap("calc-blue", 5.5) }, face.clone().multiply(place(0, 0, 0.3))),
       ...sockets("barrel", [back(26, 30, -z - 0.2)]),
       ...feet(w, d),
     ],
@@ -124,13 +124,13 @@ export function bowmarBrain(): Gadget {
     pieces: [
       slab(grey, soft(0, 0, w, d, 5), 4, h - 6, 3),
       // the raised rim with the red window of the digits at the head
-      slab(grey, soft(0, -z + 17, w, 34, 5), h - 8, h + 4, 3),
-      on("calc-pane", soft(0, -z + 17, 62, 20, 2), h + 4, 0.2),
-      on("calc-steel", soft(0, 12, 67, 106, 3), h - 6, 0.2),
-      on("console-night", soft(0, 6, 63, 73, 2), h - 6, 0.35),
-      ...flatTop("calc-jet", "BOWMAR", 6, -10, h - 5.6, -36),
-      slab("console-night", soft(22, -36, 12, 5, 1), h - 6, h - 3, 0.8, press("power")),
-      ...flatTop("calc-jet", "ON", 3, 32, h - 5.6, -36),
+      slab(grey, soft(0, -z + 13, w, 26, 5), h - 8, h + 4, 3),
+      on("calc-pane", soft(0, -z + 13, 62, 15, 2), h + 4, 0.2),
+      on("brushed-silver", soft(0, -35.2, 67, 8.6, 1), h - 6, 0.35),
+      on("calc-steel", soft(0, 8.5, 67, 72, 3), h - 6, 0.2),
+      ...flatTop("calc-jet", "BOWMAR", 5, -10, h - 5.5, -35.2),
+      slab("console-night", soft(20, -35.2, 12, 4.6, 1), h - 6, h - 3, 0.8, press("power")),
+      ...flatTop("calc-jet", "ON", 3, 29.6, h - 5.5, -35.2),
       slab("console-night", soft(-24, -10, 4, 9, 1.6), h - 6, h - 2, 0.6, press("constant")),
       ...keypad(keys, { black: cap("calc-cap", 3.6, 1.4), red: cap("console-scarlet", 3.6, 1.4) }, top(0, h - 5.6, 0)),
       // the cream back with its label and four screws
@@ -183,7 +183,7 @@ export function hpNineThousandOneHundred(): Gadget {
 }
 
 export function curtaTypeTwo(): Gadget {
-  const black = "calc-shell";
+  const black = "plastic-gloss";
   const up = (mat: Material, r: number, y0: number, high: number, edge = 1.2, more = {}): Piece => stud(mat, r, high, edge, top(0, y0, 0), more, 48);
   /** A ring of fine ridges, for the knurled grips. */
   const knurl = (r: number, y0: number, y1: number): Piece[] => Array.from({ length: 54 }, (_, i) => {

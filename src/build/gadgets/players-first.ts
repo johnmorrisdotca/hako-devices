@@ -54,7 +54,7 @@ export function rioPmp300(): Gadget {
 }
 
 export function discmanNe(): Gadget {
-  const silver = "console-mist";
+  const silver = "brushed-silver";
   const outline = smooth([[0, 68], [38, 62], [60, 42], [67, 4], [62, -34], [44, -60], [0, -70], [-44, -60], [-62, -34], [-67, 4], [-60, 42], [-38, 62]], 6);
   return {
     pieces: [
@@ -108,15 +108,15 @@ export function miniDiscFirst(): Gadget {
 export function nomadJukebox(): Gadget {
   const blue = "calc-blue";
   // lying on the table with its two shoulders at the back
-  const outline = smooth([[0, 56], [30, 58], [52, 66], [62, 58], [65, 20], [62, -26], [48, -52], [24, -64], [0, -67], [-24, -64], [-48, -52], [-62, -26], [-65, 20], [-62, 58], [-52, 66], [-30, 58]], 5);
-  const lower = smooth([[0, 30], [26, 24], [42, 6], [47, -22], [38, -48], [20, -60], [0, -63], [-20, -60], [-38, -48], [-47, -22], [-42, 6], [-26, 24]], 5);
+  const outline = smooth([[0, 62], [30, 63], [50, 66], [61, 59], [65, 30], [62, -22], [50, -48], [28, -63], [0, -68], [-28, -63], [-50, -48], [-62, -22], [-65, 30], [-61, 59], [-50, 66], [-30, 63]], 5);
+  const lower = smooth([[0, 44], [24, 40], [40, 26], [52, -2], [54, -28], [44, -51], [24, -62], [0, -65], [-24, -62], [-44, -51], [-54, -28], [-52, -2], [-40, 26], [-24, 40]], 5);
   const h = 36;
   const flat = (mat: Material, x: number, far: number, wide: number, high: number, name: string) => body(mat, plate(x - wide / 2, far - high / 2, x + wide / 2, far + high / 2, high / 2, 6), h + 1, h + 4, { front: 1.6, back: 0.2 }, top(0, 0, 0), press(name));
   return {
     pieces: [
       body("console-mist", outline, 0, 14, { front: 1, back: 6, steps: 4 }, top(0, 0, 0), { plain: true }),
       body(blue, outline, 14, h, { front: 9, back: 1, steps: 6 }, top(0, 0, 0), { plain: true }),
-      body("console-silver", lower, h - 4, h + 1.4, { front: 3, back: 0.2, steps: 4 }, top(0, 0, 0), { plain: true }),
+      body("brushed-silver", lower, h - 4, h + 1.4, { front: 3, back: 0.2, steps: 4 }, top(0, 0, 0), { plain: true }),
       // the glass in its blue frame
       body(blue, smooth([[0, 36], [24, 34], [33, 20], [31, -2], [18, -8], [0, -9], [-18, -8], [-31, -2], [-33, 20], [-24, 34]], 5), h - 2, h + 3.4, { front: 2, back: 0.2, steps: 3 }, top(0, 0, 0), { plain: true }),
       on("console-pitch", soft(0, -14, 50, 27, 3), h + 3.4, 0.2), on("lcd-grey", soft(0, -14, 46, 23, 1), h + 3.4, 0.4),
@@ -196,9 +196,9 @@ export function sansaClip(): Gadget {
         return sheet("calc-blue-ink", plate(-13 + i * 1.55, 42, -12 + i * 1.55, 42 + high, 0), front(0, 0, 0.3), { weight: 0, lift: 0.2, only: "mesh" });
       }),
       ...faced("console-white", "sansa", 3.4, -4, 36, 0.2),
-      stud("console-night", 12.4, 2.4, 1, front(-3, 17, 0), {}, 48), stud("calc-blue-ink", 12.9, 0.8, 0.2, front(-3, 17, 0), {}, 48),
-      stud("console-coal", 5, 3.4, 1.2, front(-3, 17, 0), press("select"), 32),
-      ...([["play", "▶∣∣", 6, 17], ["previous", "∣◀◀", -12, 17], ["menu", "=", -3, 8]] as const).flatMap(([name, word, x, y]): Piece[] => [bar("console-night", 3.6, 3.6, 0.6, 0.2, place(x, y, 2.4), press(name)), ...faced("calc-blue-ink", word, 2.4, x, y, 2.4)]),
+      stud("console-night", 11.6, 2.4, 1, front(-1.8, 17, 0), {}, 48), stud("calc-blue-ink", 12.1, 0.8, 0.2, front(-1.8, 17, 0), {}, 48),
+      stud("console-coal", 5, 3.4, 1.2, front(-1.8, 17, 0), press("select"), 32),
+      ...([["play", "▶∣∣", 6.8, 17], ["previous", "∣◀◀", -10.4, 17], ["menu", "=", -1.8, 8.4]] as const).flatMap(([name, word, x, y]): Piece[] => [bar("console-night", 3.6, 3.6, 0.6, 0.2, place(x, y, 2.4), press(name)), ...faced("calc-blue-ink", word, 2.4, x, y, 2.4)]),
       key("console-coal", 12, 26, 3, "home", 1.4), ...faced("console-pale", "⎵", 3, 12, 26, 1.2),
       across("console-night", clip.map(([z, y]): Point => [z + 1, y]), -10, 10, 0.6),
       ...sockets("phones", [place(8, -0.2, -6.5, 90, 0, 0)]),

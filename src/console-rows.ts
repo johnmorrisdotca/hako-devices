@@ -147,8 +147,6 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["iriver-h320", "iRiver H320", "classics", null, {}],
   ["sandisk-sansa-clip", "SanDisk Sansa Clip", "classics", null, {}],
   ["kobo-ereader", "Kobo eReader", "classics", null, {}],
-  ["apple-remote-2nd-generation", "Apple Remote (2nd generation)", "classics", null, {}],
-  ["apple-isight-external", "iSight (external)", "classics", null, {}],
   ["apple-scanner", "Apple Scanner", "classics", null, {}],
   ["nokia-770-internet-tablet", "Nokia 770 Internet Tablet", "classics", null, {}],
   ["nokia-n8", "Nokia N8", "classics", null, {}],

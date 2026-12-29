@@ -40,8 +40,8 @@ test("every preset goes together and builds", () => {
 });
 
 test("each mesh is near the device's published width and height or depth", () => {
-  // the stick's entry is the stick; its mesh has the remote beside it. The Wii's is the console; its mesh stands on the clear round plate.
-  const notTheSame = new Set(["client-firetv", "wii-rvl-001"]);
+  // the stick's entry is the stick; its mesh has the remote beside it. The Wii's is the console; its mesh stands on the clear round plate. The SK65 is drawn with its keyboard swung out.
+  const notTheSame = new Set(["client-firetv", "wii-rvl-001", "siemens-sk65"]);
   for (const device of DEVICES) {
     if (!device.size || notTheSame.has(device.key)) continue;
     const { size } = buildDevice(device.key);

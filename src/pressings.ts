@@ -111,7 +111,7 @@ const PHONE_KEYS = {
 };
 const FLIP_KEYS = { ...PHONE_KEYS, Enter: "send", NumpadEnter: "send", Escape: "end", Backspace: "clr" };
 /** The phones with keys that are one bar: the number pad, Enter for the key under the screen, and Home and End for the two handsets. */
-const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", "nokia-8310", "nokia-6210", "nokia-6300", "nokia-1110", "nokia-5210", "nokia-3510", "nokia-3110", "nokia-6600", "nokia-3650", "sony-ericsson-t610", "sony-ericsson-t68i", "siemens-s55", "siemens-sl45", "siemens-c35", "siemens-me45", "siemens-s45", "siemens-s25", "ericsson-gh337", "ericsson-ga628", "ericsson-a1018", "ericsson-r320", "nokia-6310", "nokia-6310i", "nokia-2110", "nokia-3330", "nokia-6230"];
+const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", "nokia-8310", "nokia-6210", "nokia-6300", "nokia-1110", "nokia-5210", "nokia-3510", "nokia-3110", "nokia-6600", "nokia-3650", "sony-ericsson-t610", "sony-ericsson-t68i", "siemens-s55", "siemens-sl45", "siemens-c35", "siemens-me45", "siemens-s45", "siemens-s25", "ericsson-gh337", "ericsson-ga628", "ericsson-a1018", "ericsson-r320", "nokia-6310", "nokia-6310i", "nokia-2110", "nokia-3330", "nokia-6230", "timeport-l7089"];
 /** The bars with a whole keyboard, typed with the letters. */
 const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650", "treo-600", "treo-700p", "treo-750", "sidekick-hiptop", "sidekick-color", "sidekick-ii", "sidekick-3", "sidekick-lx", "blackberry-bold-9700", "blackberry-curve-8310", "blackberry-6210", "blackberry-6230", "blackberry-6280", "blackberry-curve-8320"];
 const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
@@ -133,6 +133,7 @@ const phones = {
   ].map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   "nokia-7280": { sound: "phone-key" as const, typed: { Enter: "navi", ArrowLeft: "soft-left", ArrowRight: "soft-right", Home: "send", End: "end" } },
   ...Object.fromEntries(["sony-ericsson-k700", "sony-ericsson-k750", "sony-ericsson-w800", "sony-ericsson-k800", "sony-ericsson-w810"].map((key) => [key, { sound: "phone-key" as const, typed: { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Escape: "back" } }])),
+  "ibm-simon": { sound: "phone-key" as const, typed: { Enter: "power", ArrowUp: "volume-up", ArrowDown: "volume-down" } },
   "slvr-l7": { sound: "metal-pad-key" as const, typed: BAR_KEYS },
   "rokr-e1": { sound: "phone-key" as const, typed: BAR_KEYS },
   "motorola-q": { sound: "thumb-key" as const, typed: { ...BLACKBERRY_KEYS, ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", ShiftRight: "shift", Enter: "navi", Home: "home", Escape: "back" } },

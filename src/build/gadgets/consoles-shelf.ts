@@ -1,6 +1,7 @@
 // The Apple Bandai Pippin, GoldStar's 3DO, Coleco's Telstar Classic, the INTV System III, the Odyssey 100, the Sega Pico and Sony's PSX,
 // drawn from photographs. Sizes are in millimetres: across from the middle, up from the table, plans as (x, how far towards the viewer).
 import type { Material } from "../kit.ts";
+import { own } from "../ports-own.ts";
 import { type Gadget, type Piece, place, sheet, stud } from "../solid.ts";
 import { intellivision } from "./consoles-american.ts";
 import { back, feet, front, on, slab, sockets, top } from "./consoles-later.ts";
@@ -21,14 +22,15 @@ export function pippin(): Gadget {
       slab("console-night", soft(0, -1, w - 10, d - 2, 12), 3, 14, 3),
       // the lid with its rows of slots, sloping down to the face
       across(shell, [[z, 10], [z, 62], [z - 46, h], [-z, h], [-z, 10]], -w / 2, w / 2, 8),
-      ...Array.from({ length: 6 }, (_, r) => Array.from({ length: 16 }, (_, i) => sheet("hole", soft(0, 0, 9, 2.4, 1), top(-105 + i * 14, h + 0.1, -110 + r * 9), { weight: 0, lift: 0.1, only: "mesh" }))).flat(),
+      ...Array.from({ length: 6 }, (_, r) => Array.from({ length: 16 }, (_, i) => sheet("hole", plate(-4.5, -1.2, 4.5, 1.2, 0), top(-105 + i * 14, h + 0.1, -110 + r * 9), { weight: 0, lift: 0.1, only: "mesh" }))).flat(),
       // the row of round keys along the edge of the lid
       ...Array.from({ length: 8 }, (_, i) => stud("console-silver", 6, 4, 1.6, top(-88 + i * 25, h - 2, z - 58), press(`key-${i + 1}`), 24)),
       // the face: the disc tray with the badge, the controller sockets and the lamp
       panel("console-night", 0, 46, z, 196, 22, 3, 0.2), panel("hole", 0, 46, z, 180, 3, 1, 0.45),
       ...([["console-red", -5, 4], ["console-green", 5, 4], ["console-blue", -5, -4], ["console-yellow", 5, -4]] as const).map(([mat, x, y]) => panel(mat, x, 46 + y, z, 9, 7, 1, 0.6)),
-      ...[-70, 46].flatMap((x): Piece[] => [panel("console-night", x, 20, z, 34, 14, 6, 0.2), panel("hole", x, 20, z, 24, 8, 3.6, 0.45)]),
-      stud("console-green", 3, 1.6, 0.6, front(0, 22, z)),
+      ...[-70, 46].flatMap((x) => own(plate(-9, -3.2, 9, 3.2, 3), front(x, 20, z + 0.2), { pins: [4], deep: 5 })),
+      ...sockets("phones", [front(0, 27, z + 0.2)]),
+      stud("console-green", 2.4, 1.6, 0.6, front(0, 17, z)),
       ...faced("console-silver", "@WORLD", 8, -96, 37, z),
       // behind: the sunk panel, the inlet, the fan, then video and sound, and the two serial sockets
       sheet("console-grey", soft(0, 0, 236, 60, 3), place(0, 40, -z - 0.1, 0, 180, 0), { weight: 0.5, lift: 0.1 }),

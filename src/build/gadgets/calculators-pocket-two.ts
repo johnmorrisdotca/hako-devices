@@ -1,6 +1,7 @@
 // HP's 48GX, Casio's fx-82A, fx-7000G and CA-53W watch and its SF-4000 diary, drawn from photographs. Sizes are in millimetres on the face at z = 0:
 // across from the middle and up from the foot; the diary lies open on the table.
 import type { Material } from "../kit.ts";
+import { own } from "../ports-own.ts";
 import { bar, type Gadget, place, type Point, sheet, stud } from "../solid.ts";
 import { type CalculatorKey, type CapKind, keypad, type Says, words } from "./calculator-parts.ts";
 import { panel } from "./computers-retro.ts";
@@ -64,7 +65,7 @@ export function hp48gx(): Gadget {
   for (const [name, word, px] of [["0", "0", 320], ["point", "·", 485], ["space", "SPC", 645]] as const) add(name, word, px, 1905, 10.2, 6.4, "black", "calc-print-white", name === "space" ? 2.4 : 3.6);
   return {
     pieces: [
-      shell("calc-graphite", plate(-40, 0, 40, 182, 7, 8), 29, 2.4, 7),
+      shell("calc-graphite", plate(-40, 0, 40, 182, 7, 8), 28.4, 2.4, 7),
       // the upper face a shade lighter, its window framed, and the lighter pads round the figures
       panel("calc-blue-grey", 0, y(470), 0, 73, 77, 3, 0.15),
       panel("console-night", 0, y(432), 0, 67, 39, 2, 0.3), panel("lcd-grey", 0, y(432), 0, 63, 35, 0.6, 0.45),
@@ -78,9 +79,8 @@ export function hp48gx(): Gadget {
       ...words(marks, place(0, 0, 0.3)),
       // the infrared window and the four pins of the serial socket in the head
       sheet("calc-garnet", plate(-22, -2.6, -6, 2.6, 1.2), top(0, 182.1, -15), { weight: 0.4, lift: 0.1 }),
-      sheet("hole", plate(4, -2.4, 18, 2.4, 1), top(0, 182.1, -15), { weight: 0.5, lift: 0.1 }),
-      ...[7, 9.7, 12.4, 15.1].map((at) => sheet("console-gold", plate(at - 0.5, -1.2, at + 0.5, 1.2, 0), top(0, 182.1, -15), { weight: 0.2, lift: 0.25, only: "mesh" })),
-      sheet("console-night", plate(-32, 12, 32, 92, 3, 3), back(0, 0, -29.1), { weight: 0.5, lift: 0.1 }),
+      ...own(plate(4, -2.4, 18, 2.4, 1), top(0, 182.1, -15), { pins: [4], deep: 5, weight: 0.5 }),
+      sheet("console-night", plate(-32, 12, 32, 92, 3, 3), back(0, 0, -28.5), { weight: 0.5, lift: 0.1 }),
     ],
   };
 }
