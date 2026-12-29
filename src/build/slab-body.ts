@@ -223,7 +223,7 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     for (const [x, y, r] of lenses) drawSensor(add, ...fromBehind(x, y), face, r, rise ?? 0.45);
     return;
   }
-  const surface = drawCamera(add, body.back, body.shell, -t, fromBehind, body.landscape, body.edge);
+  const surface = drawCamera(add, body.back, body.shell, -t, fromBehind, body.landscape, body.edge ?? Math.min(1, t / 3));
   for (const [x, y, w, h, r, material = "hole"] of slots ?? []) {
     const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
     const [pw, ph] = across(w, h);

@@ -1,4 +1,4 @@
-import { Vector2 } from "three";
+import { BufferGeometry, Float32BufferAttribute, Vector2 } from "three";
 import { disc, MATERIALS, type Material, type Vec3 } from "./kit.ts";
 import type { SlabBody, Spot } from "./slab-body.ts";
 import { skin, type Step } from "./slab-shell.ts";
@@ -24,7 +24,27 @@ function profile(height: number, radius: number): Step[] {
   ];
 }
 
-const detail = (r: number) => r >= 5 ? 8 : 5;
+// A bar as wide as the body: its ends roll down with one curve into the body's sides, so that nothing stands out past them.
+function bar(w: number, height: number, up: number, side: number, edge: number): BufferGeometry {
+  const radius = edge + up;
+  const turns = [0, 7.5, 16, 28, 42, 56, 72, 90].map((degrees) => (degrees * Math.PI) / 180);
+  const end = turns.map((a): [number, number] => [w / 2 - radius + radius * Math.cos(a), radius * Math.sin(a) - edge]);
+  const across = [...end.map(([x, cap]): [number, number] => [-x, cap]), ...[...end].reverse()];
+  const steps = profile(up, side);
+  const along = [...steps.map(([inset, z]) => [inset - height / 2, z]), ...[...steps].reverse().map(([inset, z]) => [height / 2 - inset, z])];
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(along.flatMap(([y, z]) => across.flatMap(([x, cap]) => [x, y, Math.min(z, cap)])), 3));
+  const n = across.length;
+  g.setIndex(along.slice(1).flatMap((_, j) => across.slice(1).flatMap((__, i) => {
+    const a = j * n + i;
+    return [a, a + 1, a + n + 1, a, a + n + 1, a + n];
+  })));
+  g.computeVertexNormals();
+  return g;
+}
+
+// sides enough to look round from close by: a quarter of a circle in this many
+const detail = (r: number) => r >= 3 ? 12 : 8;
 const rimWidth = 0.14;
 
 function aperture(x: number, y: number, r: number, segments: number) {
@@ -108,10 +128,8 @@ export function drawCamera(add: SlabAdd, back: SlabBody["back"], shell: Material
         holes.push(aperture(cx - lx, ly - cy, r * (1 - rimWidth), 4 * detail(r)));
       }
     }
-    const steps = profile(height, shape.r);
-    // A bar that reaches both rails continues down to the straight part of the sides.
-    if (area === plateau && x === 0) steps[0] = [0, -edge, 1, 0];
-    add(material, skin(shape, steps, "last", 8, holes), [cx, cy, bottom], turn);
+    if (area === plateau && x === 0 && !landscape) add(material, bar(w, h, height, shape.r, edge), [cx, cy, bottom], turn);
+    else add(material, skin(shape, profile(height, shape.r), "last", 8, holes), [cx, cy, bottom], turn);
   };
   if (plateau) {
     plate(plateau, plateau[4], up, z, plateau[6] ?? shell);
@@ -130,9 +148,9 @@ export function drawCamera(add: SlabAdd, back: SlabBody["back"], shell: Material
     const shape = { w: landscape ? length : 2 * r, h: landscape ? 2 * r : length, r };
     const rim = profile(0.12, r);
     rim.push([r * 0.13, 0.12, 0, 1], [r * 0.16, 0.08, -diagonal, diagonal]);
-    add("steel", skin(shape, rim, "none", 5), [cx, cy, base], turn);
-    add("pale-glass", skin(shape, [[r * 0.16, 0, 0, 1]], "last", 5), [cx, cy, base - 0.08], turn);
-    add("glass-cream", disc(r * 0.45, 12), [cx, cy, base - 0.09], turn);
+    add("steel", skin(shape, rim, "none", detail(r)), [cx, cy, base], turn);
+    add("pale-glass", skin(shape, [[r * 0.16, 0, 0, 1]], "last", detail(r)), [cx, cy, base - 0.08], turn);
+    add("glass-cream", disc(r * 0.45, 4 * detail(r)), [cx, cy, base - 0.09], turn);
   };
   for (const [x, y, r] of flash ?? []) lamp(x, y, r, r * 2);
   if (flashPill) lamp(flashPill[0], flashPill[1], flashPill[3] / 2, flashPill[2]);
@@ -144,13 +162,17 @@ export function drawCamera(add: SlabAdd, back: SlabBody["back"], shell: Material
       add(metal, skin(circle(r), profile(height, r), "last", 8), [cx, cy, base], turn);
       add(material, disc(r * 0.84, 32), [cx, cy, base - height - 0.01], turn);
     } else {
-      add(material, skin(circle(r), profile(0.08, r), "last", 5), [cx, cy, base], turn);
+      add(material, skin(circle(r), profile(0.08, r), "last", detail(r)), [cx, cy, base], turn);
     }
   };
   if (lidar) sensor(lidar, "front-glass");
   for (const spot of sensors ?? []) sensor(spot, "black-glass");
   for (const [x, y, r] of mics ?? []) {
     const [cx, cy] = place(x, y);
+    if (plateau?.[0] === 0 && onPlate(x, y) && !inGlass(x, y)) {
+      add("hole", disc(r, 16), [cx, cy, surface(x, y) - 0.02], turn);
+      continue;
+    }
     const inset = onPlate(x, y);
     const depth = inset ? Math.min(0.25, up * 0.65) : Math.min(0.18, r * 0.26);
     const base = surface(x, y) - (inGlass(x, y) ? 0.04 : inset ? 0 : depth);
