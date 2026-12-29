@@ -1,4 +1,5 @@
 // The smaller Mega Drive / Genesis bodies of 1993 and 1998. No page states their sizes: they are judged from photographs against the 118 mm cartridge.
+import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { atHeight, bar, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood } from "../solid.ts";
 import { slats } from "./parts.ts";
@@ -19,18 +20,18 @@ const oval = (a: number, b: number, n: number, seg = 56, x = 0, v = 0): Point[] 
 /** The second Mega Drive: a flat square with its front corners cut off, a round hump round the slot, ribs along the back and two long keys in one groove. About 220 by 212 by 56 mm. */
 export function megaDriveTwo(): Gadget {
   // the plan as [x, back]: the front corners cut deep, the back ones a little
-  const plan: Point[] = [[-86, -106], [86, -106], [96, -102], [110, -66], [110, 92], [106, 101], [96, 106], [-96, 106], [-106, 101], [-110, 92], [-110, -66], [-96, -102]];
+  const plan: Point[] = filleted([[-92, -106, 16], [92, -106, 16], [110, -68, 22], [110, 106, 16], [-110, 106, 16], [-110, -68, 22]], 8);
   const deck = 36;
   const top = (x: number, v: number, out = 0) => facing.top(x, deck + out, -v);
   const front = (x: number, y: number) => facing.front(x, y, 106);
   const back = (x: number, y: number) => facing.back(x, y, -106);
-  const hump = (a: number, b: number, y: number) => atHeight(oval(a, b, 2.2, 48, 0, 34), y);
+  const hump = (a: number, b: number, y: number) => atHeight(oval(a, b, 2.2, 96, 0, 34), y);
   return {
     pieces: [
       solid(BODY, skin([atHeight(inset(plan, 3), 0), atHeight(plan, 3), atHeight(plan, 24), atHeight(inset(plan, 2), 30), atHeight(inset(plan, 9), deck)], 28), place(), { weight: 1.6 }),
       // the round hump with the slot in it
-      solid("plastic-char", skin([hump(100, 66, deck - 1), hump(96, 62, deck + 5), hump(84, 52, deck + 9)], 30), place(), { weight: 1.1 }),
-      solid(BODY, skin([hump(72, 40, deck + 8.8), hump(68, 37, deck + 14)], 30), place(), { weight: 1 }),
+      solid("plastic-char", skin([hump(100, 66, deck - 1), hump(99, 65, deck + 2), hump(96, 62, deck + 5.4), hump(91, 58, deck + 7.8), hump(84, 52, deck + 9)], 40), place(), { weight: 1.1 }),
+      solid(BODY, skin([hump(72, 40, deck + 8.8), hump(70.6, 38.8, deck + 12.2), hump(68, 37, deck + 14)], 45), place(), { weight: 1 }),
       sheet("plastic-gloss", roundRect(132, 24, 11, 5), top(0, 36, 14.1), { weight: 0.6 }),
       sheet("hole", roundRect(122, 15, 2, 2), top(0, 36, 14.3), { weight: 0.8 }),
       // the maker's plate, without its name
@@ -61,19 +62,19 @@ export function megaDriveTwo(): Gadget {
 
 /** The Genesis 3: a small cushion of a box, the slot across the back of a low dome, the power switch and the reset key on two dark plates. About 200 by 172 by 56 mm. */
 export function genesisThree(): Gadget {
-  const plan = oval(101, 87, 3.6, 72);
+  const plan = oval(101, 87, 3.6, 96);
   const deck = 38;
   const top = (x: number, v: number, out = 0) => facing.top(x, deck + out, -v);
   const front = (x: number, y: number) => facing.front(x, y, 87);
-  const at = (a: number, b: number, v: number, y: number) => atHeight(oval(a, b, 3, 56, 0, v), y);
+  const at = (a: number, b: number, v: number, y: number) => atHeight(oval(a, b, 3, 96, 0, v), y);
   const plate = (side: number): Point[] => [[side * -20, -10], [side * 14, -16], [side * 22, 10], [side * -12, 15]];
   const anti = (points: Point[], side: number): Point[] => (side < 0 ? [...points].reverse() : points);
   return {
     pieces: [
-      solid(BODY, skin([atHeight(inset(plan, 6), 0), atHeight(inset(plan, 1), 4), atHeight(plan, 14), atHeight(inset(plan, 1.6), 30), atHeight(inset(plan, 7), 36), atHeight(inset(plan, 18), deck)], 30), place(), { weight: 1.6 }),
+      solid(BODY, skin([atHeight(inset(plan, 6), 0), atHeight(inset(plan, 1), 4), atHeight(plan, 14), atHeight(inset(plan, 1.6), 30), atHeight(inset(plan, 3.6), 33.6), atHeight(inset(plan, 7), 36), atHeight(inset(plan, 12), 37.5), atHeight(inset(plan, 18), deck)], 45), place(), { weight: 1.6 }),
       solid("hole", skin([atHeight(inset(plan, -0.2), 13.4), atHeight(inset(plan, -0.2), 14.2)], 30, [false, false]), place(), { weight: 0 }),
       // the dome at the back, the slot along it
-      solid(BODY, skin([at(88, 40, 40, deck - 3), at(83, 34, 40, deck + 8), at(72, 24, 41, deck + 14)], 30), place(), { weight: 1.2 }),
+      solid(BODY, skin([at(88, 40, 40, deck - 3), at(86, 38, 40, deck + 3), at(83, 34, 40, deck + 8), at(78, 29, 40.5, deck + 12), at(72, 24, 41, deck + 14)], 45), place(), { weight: 1.2 }),
       sheet("hole", roundRect(130, 17, 6, 4), top(0, 43, 14.2), { weight: 0.8 }),
       sheet("plastic-char", roundRect(120, 8, 2, 2), top(0, 43, 14.4), { weight: 0.4 }),
       sheet("console-stone", [[-6, 3], [6, 3], [0, -4]], top(0, 25, 14.2), { weight: 0.3 }),

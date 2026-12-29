@@ -1,11 +1,13 @@
 // The Genesis Nomad, the CDX / Multi-Mega and the 32X. No page states the size of the first two: it is judged from photographs against the 118 mm cartridge and the 120 mm disc.
 import { type DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
+import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { atDepth, atHeight, bar, circle, dots, facing, grid, inset, lit, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, turned } from "../solid.ts";
 import { dpad, letter } from "./controllers.ts";
 import { slats } from "./parts.ts";
+import { smooth } from "./phone-parts.ts";
 
 const BODY: Material = "console-coal";
 const press = (name: string, travel: number) => ({ weight: 0.7, group: "buttons", press: { names: [name], travel } });
@@ -21,7 +23,7 @@ export function nomad(): Doored {
   const [hw, H, F, B] = [95, 102, 17, -17];
   const face = (x: number, y: number, out = 0) => facing.front(x, y, F + out);
   const back = (x: number, y: number) => facing.back(x, y, B);
-  const outline: Point[] = [[-hw, 14], [-hw + 3, 6], [-hw + 12, 1], [-30, 0], [30, 0], [hw - 12, 1], [hw - 3, 6], [hw, 14], [hw, H - 8], [hw - 5, H - 2], [hw - 14, H], [-hw + 14, H], [-hw + 5, H - 2], [-hw, H - 8]];
+  const outline: Point[] = filleted([[-hw, 0, 18], [hw, 0, 18], [hw, H, 14], [-hw, H, 14]], 8);
   const grip = (s: number): Piece => solid(BODY, skin([atDepth(roundRect(34, 90, 16, 6).map(([x, y]): Point => [s * 75 + x, 50 + y]), B), atDepth(roundRect(30, 84, 14, 6).map(([x, y]): Point => [s * 75 + x, 50 + y]), B - 7), atDepth(roundRect(20, 70, 10, 6).map(([x, y]): Point => [s * 75 + x, 50 + y]), B - 10)].reverse(), 34), place(), { weight: 1.1 });
   const key = (name: string, x: number, y: number, w: number, h: number, mat: Material): Piece => pushed(mat, roundRect(w, h, w / 2, 6), 3.4, 1, face(x, y).multiply(place(0, 0, -0.6, 0, 0, -12)), press(name, 1));
   const pieces: Piece[] = [
@@ -73,9 +75,12 @@ export function cdx(_lay?: Lay, state?: DeviceState): Doored {
   const [hw, F, B, deck] = [75, 108, -108, 40];
   const top = (x: number, z: number, out = 0) => facing.top(x, deck + out, z);
   // plan as [x, back]: square behind, bowed in front
-  const plan: Point[] = [[-hw, -B - 6], [-hw + 6, -B], [hw - 6, -B], [hw, -B - 6], [hw, -74], [68, -96], [44, -105], [0, -108], [-44, -105], [-68, -96], [-hw, -74]];
+  const bow: Point[] = smooth([[hw, -72], [70, -92], [46, -104], [0, -108], [-46, -104], [-70, -92], [-hw, -72]], 8);
+  // the closed curve runs on back to its start: only the half through the bow is the front, from the right side to the left
+  const front = bow.filter(([, v]) => v <= -72).sort((a, b) => b[0] - a[0]);
+  const plan: Point[] = [...filleted([[-hw, -74], [-hw, -B, 6], [hw, -B, 6], [hw, -74]], 5).slice(1, -1), ...front];
   const lidPieces: Piece[] = [
-    solid(BODY, skin([atHeight(circle(66, 64, 0, -4), deck + 1), atHeight(circle(65, 64, 0, -4), deck + 8), atHeight(circle(58, 64, 0, -4), deck + 11)], 40), place(), { weight: 1.3 }),
+    solid(BODY, skin([[66, 1], [65.6, 6], [64.4, 8.4], [61.6, 10.2], [58, 11]].map(([r, y]) => atHeight(circle(r, 96, 0, -4), deck + y)), 45), place(), { weight: 1.3 }),
     sheet("plastic-gloss", circle(46, 48), top(0, 4, 11.1), { weight: 0.6 }),
     sheet("black-glass", [[-22, 24], [-14, 33], [14, 33], [22, 24], [14, 18], [-14, 18]], top(0, 4, 11.25), { weight: 0.5 }),
     // the maker's words, as two plain bars
@@ -126,8 +131,8 @@ export function cdx(_lay?: Lay, state?: DeviceState): Doored {
 
 /** The 32X: the mushroom that stands in a Genesis's cartridge slot and takes a cartridge of its own. 210 by 115 by 100 mm. */
 export function thirtyTwoX(): Doored {
-  const oval = (a: number, b: number, n: number): Point[] => Array.from({ length: 64 }, (_, k): Point => {
-    const [c, s] = [Math.cos((2 * Math.PI * k) / 64), Math.sin((2 * Math.PI * k) / 64)];
+  const oval = (a: number, b: number, n: number): Point[] => Array.from({ length: 96 }, (_, k): Point => {
+    const [c, s] = [Math.cos((2 * Math.PI * k) / 96), Math.sin((2 * Math.PI * k) / 96)];
     return [a * Math.sign(c) * Math.abs(c) ** (2 / n), b * Math.sign(s) * Math.abs(s) ** (2 / n)];
   });
   const at = (a: number, b: number, y: number, n = 3) => atHeight(oval(a, b, n), y);
@@ -141,7 +146,7 @@ export function thirtyTwoX(): Doored {
     dots("gold", 0.8, [Array.from({ length: 32 }, (_, i): Point => [(i - 15.5) * 3, 3])], front(0, 0, 1.3), { only: "mesh" }),
     // the collar that sits on the console's deck, then the wide dome
     solid("console-slate", skin([at(76, 40, 34), at(80, 43, 40), at(84, 46, 48)], 30), place(), { weight: 1.2 }),
-    solid(BODY, skin([at(88, 46, 46), at(103, 55, 58), at(105, 57.5, 70), at(100, 53, 82), at(86, 42, 90, 2.6), at(70, 30, 93, 2.6)], 34), place(), { weight: 1.7 }),
+    solid(BODY, skin([at(88, 46, 46), at(97, 51.5, 51), at(103, 55, 58), at(105, 57.5, 70), at(103.4, 56, 76.5), at(100, 53, 82), at(94, 48, 87, 2.8), at(86, 42, 90, 2.6), at(70, 30, 93, 2.6)], 50), place(), { weight: 1.7 }),
     // the raised back of the dome with the slot, and the slot's two flaps
     solid(BODY, skin([at(76, 26, 89, 4).map(([x, y, z]): [number, number, number] => [x, y, z - 14]), at(68, 18, 100, 4).map(([x, y, z]): [number, number, number] => [x, y, z - 14])], 30), place(), { weight: 1.2 }),
     sheet("hole", roundRect(122, 17, 3, 3), top(0, -14, 0.2), { weight: 0.9 }),
@@ -151,7 +156,7 @@ export function thirtyTwoX(): Doored {
     sheet("console-silver", roundRect(22, 3.4, 0.6, 1), facing.top(0, 93.4, 10), { weight: 0.3 }),
     sheet("console-silver", roundRect(30, 8, 1, 1), facing.top(0, 93.4, 21), { weight: 0.3 }),
     // vents at both shoulders
-    ...[-1, 1].map((s) => slats("hole", 5, 5, 2, 17, 0, place(s * 89, 88.4, 0, -90, s * 24, 0), { weight: 0.3 })),
+    ...[-1, 1].map((s) => slats("hole", 5, 5, 2, 17, 0, place(s * 89, 89.7, 0, -90, s * 24, 0), { weight: 0.3 })),
     // behind: the three sockets
     sheet("plastic-black", roundRect(70, 20, 3, 3), facing.back(0, 66, -57.6), { weight: 0.6, lift: 0.2 }),
     ...jack(facing.back(-22, 66, -57.9), 7),

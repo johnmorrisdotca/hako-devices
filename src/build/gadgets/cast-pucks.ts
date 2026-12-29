@@ -16,12 +16,15 @@ interface Puck {
   cable?: number;
 }
 
+// the rim rounds over in small steps, each as [in from the side, up from the face], in shares of `soft`
+const quarter = [[1.6, 0], [0.95, 0.12], [0.45, 0.45], [0.12, 0.75], [0, 1]] as const;
+
 /** The disc, its two faces and the rounded rim between them. */
 function disc({ across, high, soft, side, face }: Puck): Piece[] {
   const R = across / 2;
-  const ring = (y: number, by: number) => atHeight(circle(R - by, 56), y);
+  const ring = (y: number, by: number) => atHeight(circle(R - by, 80), y);
   return [
-    solid(side, skin([ring(0, soft * 1.6), ring(soft * 0.45, soft * 0.45), ring(soft, 0), ring(high - soft, 0), ring(high - soft * 0.45, soft * 0.45), ring(high, soft * 1.6)], 40), place(), { weight: 1.8 }),
+    solid(side, skin([...quarter.map(([by, y]) => ring(soft * y, soft * by)), ...[...quarter].reverse().map(([by, y]) => ring(high - soft * y, soft * by))], 50), place(), { weight: 1.8 }),
     sheet(face, circle(R - soft * 1.7, 56), facing.top(0, high, 0), { weight: 0.8 }),
   ];
 }
@@ -53,8 +56,9 @@ function lead(puck: Puck): Piece[] {
   ];
 }
 
-const cast = (puck: Puck): (() => Gadget) => () => ({
-  pieces: [...disc(puck), ...microUsb(onRim(puck, 0)), ...key(onRim(puck, -52)), ...lead(puck)],
+// the power socket is on the side away from the cable; where the key sits beside it, as one looks at the socket, is `keyAt` degrees
+const cast = (puck: Puck, keyAt = -52): (() => Gadget) => () => ({
+  pieces: [...disc(puck), ...microUsb(onRim(puck, 0)), ...key(onRim(puck, keyAt)), ...lead(puck)],
   prints: [{ id: "top", at: [0, puck.high + 0.1, 0], turn: [-90, 0, 0], w: puck.across * 0.55, h: puck.across * 0.3 }],
 });
 
@@ -82,7 +86,7 @@ function audio(): Gadget {
 
 export const CAST_PUCK_GADGETS: Readonly<Record<string, () => Gadget>> = {
   "google-chromecast-2nd-generation": cast({ across: 51.9, high: 13.5, soft: 2.2, side: "plastic-black", face: "plastic-gloss", cable: 106 }),
-  "google-chromecast-3rd-generation": cast({ across: 51.9, high: 13.8, soft: 3.6, side: "plastic-char", face: "plastic-char", cable: 88 }),
+  "google-chromecast-3rd-generation": cast({ across: 51.9, high: 13.8, soft: 3.6, side: "plastic-char", face: "plastic-char", cable: 88 }, 23),
   "google-chromecast-ultra": cast({ across: 58.2, high: 13.7, soft: 1.8, side: "plastic-black", face: "plastic-gloss", cable: 104 }),
   "google-chromecast-audio": audio,
 };

@@ -36,10 +36,11 @@ const CAPSULE: Box = {
   size: [197, 197, 36], corner: 34, body: "plastic-light-grey", top: "plastic-white", split: 21, pad: true, front: [["lamp", 66, 10]],
   back: [["mains", -56, 10], ["usb", -35, 10], ["net", -13, 10], ["net", 6, 10], ["net", 23, 10], ["net", 41, 10], ["reset", 55, 10], ["lock", 63, 10]],
 };
-/** The first AirPort Express has its sockets on one end and the plug, folded, on the other. */
+/** The first AirPort Express has its sockets and its reset hole on one end, its status light on the long side beside them and the plug, folded, on the other end. */
 const PLUG: Box = {
-  size: [94, 75, 28.5], corner: 13, body: "plastic-light-grey", top: "plastic-white", split: 14, front: [], back: [],
-  right: [["net", -21, 14], ["usb", -1, 14], ["jack", 15, 14], ["lamp", 24, 17], ["reset", 24, 10]],
+  size: [94, 75, 28.5], corner: 13, body: "plastic-light-grey", top: "plastic-white", split: 14, front: [],
+  right: [["net", -21, 14], ["usb", -1, 14], ["jack", 15, 14], ["reset", 24, 10]],
+  back: [["lamp", 9, 14]],
 };
 
 function socket([kind]: Part, at: ReturnType<typeof place>): Piece[] {
