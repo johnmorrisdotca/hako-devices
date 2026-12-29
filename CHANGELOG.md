@@ -21,6 +21,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew 20 Palm handhelds: the m100 family and its removable covers, the Zires, the Tungsten E, E2, C and T3, the i705, the LifeDrive, the Centro and the eMate 300. Pens come out, covers and lids open, and the Zire 71 and Tungsten T3 slide. / Palm の携帯端末を20機種描きました。m100 シリーズと取り外せるふた、Zire 各種、Tungsten E、E2、C、T3、i705、LifeDrive、Centro、eMate 300 です。ペンを抜き、ふたを開けられ、Zire 71 と Tungsten T3 はスライドします。
 - Drew 33 Roku players, among them the Roku 2, the XDS, the Express, the Streaming Sticks and the Streambar; the Pixel 2 XL to the 5a; the Siemens S25 and S45; the Ericsson GH337, GA628, A1018 and R320; the Pixel 9 and 10 Pro Fold, which open and shut; the 2022 Apple Studio Display; the HD Chromecast with Google TV; and marked three BlackBerrys and three Palm IIIs as sharing a sister model’s case. / Roku 2、XDS、Express、Streaming Stick、Streambarなど、Rokuを33機種、Pixel 2 XLから5aまで、Siemens S25とS45、EricssonのGH337、GA628、A1018、R320、開いたり閉じたりできるPixel 9 Pro Foldと10 Pro Fold、2022年のApple Studio Display、HD版のChromecast with Google TVを描きました。BlackBerryの3機種とPalm IIIの3機種は、姉妹機と同じ本体を使っています。
 - Drew the Banana Pi BPI-R1, R2, R64 and W2 with working buttons and microSD slots. / Banana Pi の BPI-R1、R2、R64、W2 を描きました。ボタンを押せて、microSD カードを差し込めます。
 - Drew the BeagleV-Ahead and BeagleBone AI-64, including the AI-64’s finned heatsink and microSD slot. / BeagleV-Ahead と BeagleBone AI-64 を描きました。AI-64 には放熱板のひだがあり、microSD カードを差し込めます。

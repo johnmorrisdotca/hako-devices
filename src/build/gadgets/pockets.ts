@@ -2,6 +2,10 @@
 import type { Making } from "../doors.ts";
 import { messagePad, messagePadDoor, messagePadPack, messagePadPen, messagePadPorts } from "./messagepad-original-model.ts";
 import { palmCover, palmDoor, palmIII, palmStylus } from "./palm-iii.ts";
+import { PALM_M, PALM_M_PARTS } from "./palm-m.ts";
+import { PALM_COLOUR_GADGETS, PALM_COLOUR_PARTS } from "./palm-colour.ts";
+import { PALM_KEYS_GADGETS } from "./palm-keys.ts";
+import { EMATE_GADGETS, EMATE_PARTS } from "./emate.ts";
 import { pilot1000, pilotDoor, pilotMemory, pilotStylus } from "./pilot-1000.ts";
 import { visorCover, visorDeluxe, visorDoor, visorProtector, visorStylus } from "./visor-deluxe.ts";
 import { tpsL2, wm2 } from "./cassette-players.ts";
@@ -12,6 +16,9 @@ import { nokia5110, nokia5110Battery } from "./nokia-5110.ts";
 import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
 
 export const POCKET_OBJECTS: Readonly<Record<string, Making>> = {
+  ...PALM_M_PARTS,
+  ...PALM_COLOUR_PARTS,
+  ...EMATE_PARTS,
   "messagepad-stylus": messagePadPen,
   "messagepad-battery-door": messagePadDoor,
   "messagepad-battery-pack": messagePadPack,
@@ -36,6 +43,10 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   "nokia-3310-front-cover": nokiaFront,
   "nokia-3310-back-cover": nokiaBack,
   "nokia-3310-battery": nokiaBattery,
+  ...PALM_M,
+  ...PALM_COLOUR_GADGETS,
+  ...PALM_KEYS_GADGETS,
+  ...EMATE_GADGETS,
   "messagepad-original-model": messagePad,
   "palm-iii": palmIII,
   "pilot-1000": pilot1000,

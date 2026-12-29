@@ -18,6 +18,8 @@ import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
 import { CLASSIC_PRESSINGS } from "./classic-moving.ts";
 import { NAS_PRESSINGS } from "./nas-moving.ts";
 import { WATCH_PRESSINGS } from "./gw-rows.ts";
+import { PALM_PRESSINGS } from "./palm-moving.ts";
+import { PRESSINGS as PALM_T_PRESSINGS } from "./palm-colour-moving.ts";
 import { XSERVE_PRESSINGS } from "./xserve-rows.ts";
 import { VECTREX_PRESSINGS } from "./vectrex-moving.ts";
 import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
@@ -236,6 +238,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...CLASSIC_PRESSINGS,
   ...NAS_PRESSINGS,
   ...WATCH_PRESSINGS,
+  ...PALM_PRESSINGS,
+  ...PALM_T_PRESSINGS,
   ...XSERVE_PRESSINGS,
   "amiga-1000": { sound: "desk-key" },
   "amiga-1000-keyboard": { sound: "desk-key", typed: AMIGA_KEYS },

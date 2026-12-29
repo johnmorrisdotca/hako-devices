@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 373 distinct shapes still to build. 2448 entries are already built: the 1523 devices in this package, plus the real models those meshes cover. 2101 entries have a sourced size; the other 768 are `null` on purpose.**
+**2869 machines. 358 distinct shapes still to build. 2468 entries are already built: the 1541 devices in this package, plus the real models those meshes cover. 2102 entries have a sourced size; the other 767 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,16 +10,16 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **90** | **144** |
+| **1** | **Retro phones and PDAs** | **237** | **75** | **145** |
 |  | Nokia | 59 | 11 | 54 |
-|  | Palm | 48 | 29 | 17 |
+|  | Palm | 48 | 15 | 18 |
 |  | BlackBerry | 32 | 4 | 22 |
 |  | Sony Ericsson | 17 | 4 | 17 |
 |  | Motorola | 16 | 6 | 7 |
 |  | Handspring | 13 | 6 | 5 |
 |  | Siemens | 11 | 5 | 6 |
 |  | Danger | 9 | 8 | 2 |
-|  | Apple | 8 | 1 | 6 |
+|  | Apple | 8 | 0 | 6 |
 |  | Ericsson | 8 | 4 | 0 |
 |  | Psion | 6 | 6 | 2 |
 |  | Samsung | 2 | 0 | 2 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **373** | **2101** |
+|  | **Total** | **2869** | **358** | **2102** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,11 +360,11 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 90 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 75 shapes to build)
 
-**Apple Newton** (8 machines, 1 shapes)
+**Apple Newton** (8 machines, 0 shapes)
 
-MessagePad (Original Model) (1993) *built*, MessagePad 100 (1994) *built*, MessagePad 110 (1994) *built*, MessagePad 120 (1995) *built*, MessagePad 130 (1996) *built*, MessagePad 2000 (1997) *built*, MessagePad 2100 (1997) *built*, eMate 300 (1997).
+MessagePad (Original Model) (1993) *built*, MessagePad 100 (1994) *built*, MessagePad 110 (1994) *built*, MessagePad 120 (1995) *built*, MessagePad 130 (1996) *built*, MessagePad 2000 (1997) *built*, MessagePad 2100 (1997) *built*, eMate 300 (1997) *built*.
 
 **Atari Portfolio** (1 machines, 0 shapes)
 
@@ -570,13 +570,13 @@ Nokia 8110 (1996) *built*, Nokia 8810 (1998) *built*, Nokia 7110 (1999) *built*,
 
 Nokia 5800 XpressMusic (2008).
 
-**Palm Centro** (1 machines, 1 shapes)
+**Palm Centro** (1 machines, 0 shapes)
 
-Centro (2007).
+Centro (2007) *built*.
 
-**Palm LifeDrive** (1 machines, 1 shapes)
+**Palm LifeDrive** (1 machines, 0 shapes)
 
-LifeDrive (2005).
+LifeDrive (2005) *built*.
 
 **Palm III** (5 machines, 1 shapes)
 
@@ -606,21 +606,21 @@ Palm Pre (2009).
 
 Treo 600 (2003), Treo 650 (2004) *built*, Treo 680 (2006), Treo 700p (2006), Treo 700w (2006), Treo 750 (2007), Treo 755p (2007), Treo Pro (2008).
 
-**Palm Tungsten** (9 machines, 7 shapes)
+**Palm Tungsten** (9 machines, 4 shapes)
 
-Tungsten T (2002), Tungsten C (2003), Tungsten T2 (2003), Tungsten T3 (2003), Tungsten W (2003), Tungsten E (2004), Tungsten T5 (2004), Palm TX (2005), Tungsten E2 (2005).
+Tungsten T (2002), Tungsten C (2003) *built*, Tungsten T2 (2003), Tungsten T3 (2003) *built*, Tungsten W (2003), Tungsten E (2004) *built*, Tungsten T5 (2004), Palm TX (2005), Tungsten E2 (2005) *built*.
 
-**Palm Zire** (6 machines, 6 shapes)
+**Palm Zire** (6 machines, 1 shapes)
 
-Zire (m150) (2002), Zire 21 (2003), Zire 71 (2003), Zire 31 (2004), Zire 72 (2004), Palm Z22 (2005).
+Zire (m150) (2002) *built*, Zire 21 (2003) *built*, Zire 71 (2003) *built*, Zire 31 (2004) *built*, Zire 72 (2004) *built*, Palm Z22 (2005).
 
-**Palm i series** (1 machines, 1 shapes)
+**Palm i series** (1 machines, 0 shapes)
 
-Palm i705 (2001).
+Palm i705 (2001) *built*.
 
-**Palm m series** (7 machines, 3 shapes)
+**Palm m series** (7 machines, 0 shapes)
 
-Palm m100 (2000), Palm m105 (2001), Palm m125 (2001), Palm m500 (2001), Palm m505 (2001), Palm m130 (2002), Palm m515 (2002).
+Palm m100 (2000) *built*, Palm m105 (2001) *built*, Palm m125 (2001) *built*, Palm m500 (2001) *built*, Palm m505 (2001) *built*, Palm m130 (2002) *built*, Palm m515 (2002) *built*.
 
 **Psion Organiser** (2 machines, 2 shapes)
 
