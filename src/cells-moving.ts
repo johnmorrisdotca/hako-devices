@@ -12,23 +12,29 @@ export const CELL_PLUGS: Record<string, Plug> = {
   "apple-remote-battery-drawer": { at: [0, 2.9, 11], into: [0, 0, 1], up: [0, 1, 0] },
 };
 
+const AIR_TAG_PLACES: Readonly<Record<string, Place>> = {
+  back: seat([0, 4.9, 0], "apple-airtag-battery-cover", "lid"),
+  battery: seat([0, 2.65, 0], "cr2032-battery", "plug", { under: "back" }),
+};
+
 export const CELL_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
-  "apple-airtag-1st-generation": {
-    back: seat([0, 4.9, 0], "apple-airtag-battery-cover", "lid"),
-    battery: seat([0, 2.65, 0], "cr2032-battery", "plug", { under: "back" }),
-  },
+  "apple-airtag-1st-generation": AIR_TAG_PLACES,
+  "apple-airtag-2nd-generation": AIR_TAG_PLACES,
   "apple-remote-1st-generation": {
     drawer: seat([0, 0, 0], "apple-remote-battery-drawer", "lid"),
     battery: { at: [0, 13, -1.6], into: [0, 0, -1], up: [0, -1, 0], takes: ["cr2032-battery"], own: true, refit: true, under: "drawer", sound: "plug" },
   },
 };
 
+const AIR_TAG_OPENINGS: Readonly<Record<string, Opening>> = {
+  back: { hinge: { at: [0, 6, 0], axis: [0, 1, 0] }, angle: 40, angleFrom: null, slide: [26, 13, -4], sound: "lid" },
+  battery: { hinge: { at: [0, 4, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [-24, 12, 6], after: "back", sound: "plug" },
+};
+
 export const CELL_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   // Apple's page: press the steel cover and turn it anticlockwise until it stops (https://support.apple.com/en-us/102600)
-  "apple-airtag-1st-generation": {
-    back: { hinge: { at: [0, 6, 0], axis: [0, 1, 0] }, angle: 40, angleFrom: null, slide: [26, 13, -4], sound: "lid" },
-    battery: { hinge: { at: [0, 4, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [-24, 12, 6], after: "back", sound: "plug" },
-  },
+  "apple-airtag-1st-generation": AIR_TAG_OPENINGS,
+  "apple-airtag-2nd-generation": AIR_TAG_OPENINGS,
   // a pin lets the tray out of the foot (https://en.wikipedia.org/wiki/Apple_Remote)
   "apple-remote-1st-generation": {
     drawer: { hinge: { at: [0, 0, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, -24, 0], lift: [33, 24, 12], sound: "lid" },

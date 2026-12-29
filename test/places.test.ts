@@ -169,6 +169,7 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
     "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES,
     // the well of the tracker is seen only with its steel back off
     "apple-airtag-1st-generation back": ["#38404f"],
+    "apple-airtag-2nd-generation back": ["#38404f"],
     // with its cell lifted out the Palm III is drawn a little smaller, too small for one facet by its cover's pin
     "palm-iii cell-1 open=1": ["#343e4f"],
   };

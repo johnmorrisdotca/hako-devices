@@ -255,4 +255,11 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["samsung-galaxy-tab-a7-lite-2021", "Galaxy Tab A7 Lite (2021), 2021", [124.7, 212.5, 8], { "usb-c": 1, audio: 1 }],
   ["samsung-galaxy-tab-a9-plus-2023", "Galaxy Tab A9+ (2023), 2023", [257.1, 168.7, 6.9], { "usb-c": 1, audio: 1 }],
   ["samsung-galaxy-tab-a11-plus-2025", "Galaxy Tab A11+ (2025), 2025", [257.1, 168.7, 6.9], { "usb-c": 1, audio: 1 }],
+  ["samsung-galaxy-tab-a-8-0-2015", "Galaxy Tab A 8.0 (2015), 2015", [137.9, 208.3, 7.4], { "micro-usb": 1, audio: 1 }],
+  ["samsung-galaxy-tab-a-8-0-with-s-pen-2015", "Galaxy Tab A 8.0 with S Pen (2015), 2015", [137.9, 208.4, 7.5], { "micro-usb": 1, audio: 1 }],
+  ["samsung-galaxy-tab-a-9-7-2015", "Galaxy Tab A 9.7 (2015), 2015", [242.5, 166.8, 7.5], { "micro-usb": 1, audio: 1 }],
+  ["samsung-galaxy-tab-a-9-7-with-s-pen-2015", "Galaxy Tab A 9.7 with S Pen (2015), 2015", [242.5, 166.8, 7.5], { "micro-usb": 1, audio: 1 }],
+  ["samsung-galaxy-tab-a-7-0-2016", "Galaxy Tab A 7.0 (2016), 2016", [108.8, 186.9, 8.7], { "micro-usb": 1, audio: 1 }],
+  ["samsung-galaxy-tab-s10-fe-plus", "Galaxy Tab S10 FE+, 2025", [300.6, 194.7, 6], { "usb-c": 1 }],
+  ["samsung-galaxy-tab-s12-plus", "Galaxy Tab S12+, 2026", [289.5, 187.8, 5.3], { "usb-c": 1 }],
 ];

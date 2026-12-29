@@ -45,6 +45,10 @@ export interface MachineSpec {
   lidThick?: number;
   /** A thicker lip at the bottom, this tall. */
   chin?: number;
+  /** On a phone that folds: how wide that lip is, how much thicker than the half and how round its corners, when the flap above is narrower than it. */
+  lip?: readonly [wide: number, deeper: number, round: number];
+  /** How wide the two halves are, when the lip is wider. */
+  halves?: number;
   /** How far each side tucks in at the middle, for a waisted shell. */
   waist?: number;
   /** The keys on the front, which can be pressed. */

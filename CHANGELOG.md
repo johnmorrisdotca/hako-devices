@@ -9,6 +9,8 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - Drew 42 Samsung Galaxy Tab tablets, from the 2011 models with a home key to the Tab S12 Ultra; white ones have a pale front in the line drawings. / SamsungのGalaxy Tabを42機種描きました。ホームボタンのある2011年のものから、Tab S12 Ultraまでです。白い機種は、線画でも前が白くなります。
+- Drew the BlackBerry 6210, 6230, 6280 and Curve 8320. / BlackBerryの6210、6230、6280とCurve 8320を描きました。
+- Drew seven more Samsung Galaxy Tab tablets, the Amiga 500 Plus, the RAZR V3i, the Color StyleWriter 1500 and the second-generation AirTag, most on the case of a sister model. / Samsung Galaxy Tabをさらに7機種と、Amiga 500 Plus、RAZR V3i、Color StyleWriter 1500、第2世代のAirTagを描きました。多くは姉妹機の本体を使っています。
 - Drew six Nokia sliders and five Communicators, which slide and unfold to show their keys. / Nokiaのスライド式の電話を6台と、Communicatorを5台描きました。スライドさせたり開いたりすると、キーが出てきます。
 - Drew the Xbox One S and Xbox One X. / Xbox One SとXbox One Xを描きました。
 - Drew ten BlackBerry devices, from the first pagers to the Torch, which slides open, with every key written on and pressing. / BlackBerryを10台描きました。初めのころのポケベル型から、スライドして開くTorchまでです。どのキーにも文字があり、押せます。

@@ -16,10 +16,10 @@ import { pressingOf } from "../src/moving.ts";
 
 /** Every drawn device with a keyboard or a keypad, and how many keys it is pressed by: a new one is added here. */
 const KEYBOARDS: Readonly<Record<string, number>> = {
-  "amiga-500": 96, "amiga-600": 78, "amiga-1200": 96, thea1200: 96, "amiga-1000-keyboard": 89,
+  "amiga-500": 96, "amiga-500-plus": 96, "amiga-600": 78, "amiga-1200": 96, thea1200: 96, "amiga-1000-keyboard": 89,
   "commodore-64": 66, "commodore-64c": 66, "commodore-64c-ultimate": 66, "commodore-64-ultimate": 66, thec64: 66, "commodore-vic-20": 66,
   "macintosh-portable": 64,
-  "bold-9900": 40, "curve-8300": 40, "curve-8520": 40, "nokia-3210": 16, "nokia-5110": 17, "dynatac-8000x": 21, startac: 19, "razr-v3": 19, "palm-v": 7,
+  "bold-9900": 40, "curve-8300": 40, "curve-8520": 40, "nokia-3210": 16, "nokia-5110": 17, "dynatac-8000x": 21, startac: 19, "razr-v3": 19, "razr-v3i": 19, "palm-v": 7,
   "commodore-pet-2001": 78,
   "commodore-128": 92, "commodore-sx-64": 66, "commodore-sx-64-keyboard": 66,
   // every phone with keys that is one bar: the keys its row has
