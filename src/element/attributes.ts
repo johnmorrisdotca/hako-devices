@@ -1,4 +1,5 @@
 // What a device element's attributes say, read from the element.
+import { CELL_MAKES } from "../round-cells.ts";
 import { deviceByKey } from "../catalogue.ts";
 import type { Description } from "../fit.ts";
 import { type DeviceState, settled, stateOf, STICKERS } from "../moving.ts";
@@ -42,7 +43,7 @@ export function stateFrom(node: Element): DeviceState | undefined {
   const named = pairsOf(raw).filter(([name, value]) => name && value);
   const open = raw === null ? undefined : named.length ? Object.fromEntries(named.map(([name, value]) => [name, Number(value)])) : raw.trim() === "" ? 1 : Number(raw);
   const [[label, colour]] = pairsOf(node.getAttribute("sticker"));
-  return settled(keyNameOf(node), stateOf({ sticker: STICKERS.find((each) => each === label), stickerColour: bodyColourValue(colour ?? null) ?? undefined, with: Object.fromEntries(pairsOf(node.getAttribute("with")).filter(([place, object]) => place && object)), wire: node.getAttribute("wire") === "none" ? "none" : undefined, open, pressed: pairsOf(node.getAttribute("pressed")).map(([name]) => name).filter(Boolean), live: raw !== null || node.getAttribute("pressed") !== null }));
+  return settled(keyNameOf(node), stateOf({ cells: CELL_MAKES.find((make) => make === node.getAttribute("cells")), sticker: STICKERS.find((each) => each === label), stickerColour: bodyColourValue(colour ?? null) ?? undefined, with: Object.fromEntries(pairsOf(node.getAttribute("with")).filter(([place, object]) => place && object)), wire: node.getAttribute("wire") === "none" ? "none" : undefined, open, pressed: pairsOf(node.getAttribute("pressed")).map(([name]) => name).filter(Boolean), live: raw !== null || node.getAttribute("pressed") !== null }));
 }
 
 /** The machine the element is asked to show: its `description` property, else its `build` attribute, else a catalogue device with a `print` or in a state of its own, which is built for it. */

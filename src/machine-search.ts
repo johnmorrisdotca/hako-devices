@@ -1,3 +1,4 @@
+import { BRANDED_CELLS } from "./round-cells.ts";
 import { aliasesOf, findMachine } from "./find.ts";
 import { type MachineTagId, TAGS } from "./machine-tags.ts";
 
@@ -21,7 +22,9 @@ export function machineSearchText(name: string, key: string, tagIds: readonly Ma
     tagHay = tagIds.map((id) => TAG_SEARCH_TERMS.get(id)).join(" ");
     tagHayByIds.set(tagKey, tagHay);
   }
-  return { hay: normalText([name, key, ...aliasesOf(key)].join(" ")), nameText: normalText(name), tagHay };
+  const cell = BRANDED_CELLS.find((each) => each.key === key);
+  const words = cell ? [cell.ja, "alkaline dry cell 1.5 V"] : [];
+  return { hay: normalText([name, key, ...words, ...aliasesOf(key)].join(" ")), nameText: normalText(name), tagHay };
 }
 
 interface SearchRow {

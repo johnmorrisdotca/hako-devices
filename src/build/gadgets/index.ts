@@ -106,6 +106,7 @@ import { bananaS64 } from "./banana-pi-s64.ts";
 import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
+import { BRANDED_ART } from "./branded-cells.ts";
 import { CANDYBAR_GADGETS } from "./candybars.ts";
 import { BLACKBERRY_GADGETS } from "./blackberry.ts";
 import { FOLDING_GADGETS } from "./foldings.ts";
@@ -380,6 +381,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...REMOTES,
   ...APPLE_SMALL,
   ...BATTERIES,
+  ...BRANDED_ART,
   ...SECURITY_KEYS,
   ...SSDS,
   ...USB_STICKS,

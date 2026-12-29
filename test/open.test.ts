@@ -9,6 +9,7 @@ import { stateFrom } from "../src/element/attributes.ts";
 import { frameFor } from "../src/framing.ts";
 import { movesBetween, openWords } from "../src/element/moves.ts";
 import { openingsOf, openOf, placesOf, settled, stateOf } from "../src/moving.ts";
+import { cellKeys } from "../src/round-cells.ts";
 
 const PLAYSTATION = "playstation-scph-1000";
 const jsonOf = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true))));
@@ -62,7 +63,7 @@ test("the four AAA cells alternate, and the backup cell waits for both covers", 
     assert.equal(openOf(next, "backup-cover"), 1, key);
     assert.equal(openOf(next, "backup"), 0, key);
     for (const [name, cell] of cells) {
-      assert.deepEqual(cell.takes, ["aaa-battery"], key);
+      assert.deepEqual(cell.takes, cellKeys("aaa"), key);
       assert.equal(openOf(first, name), 0, key);
       assert.equal(openOf(next, name), 1, key);
     }

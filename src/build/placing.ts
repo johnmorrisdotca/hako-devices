@@ -60,6 +60,7 @@ export function stateForGuest(slot: Place, key: string, state: DeviceState | und
     // A fitted flash drive exposes its plug. The cap still belongs to the loose drive.
     ...(key === "usb-flash-drive" ? { with: { cap: "none" } } : {}),
     wire: state?.wire,
+    cells: state?.cells,
     sticker: state?.sticker,
     stickerColour: state?.stickerColour,
     ...(controls ? { pressed: state?.pressed, live: state?.live } : {}),

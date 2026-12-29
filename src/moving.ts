@@ -8,6 +8,7 @@ import { SURFACE_OPENINGS } from "./surface-moving.ts"; import { PRINTER_OPENING
 import { PAD_OPENINGS, PAD_PLACES, PAD_PLUGS } from "./nintendo-pads-moving.ts"; import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
 import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts";
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
+import { type CellMake, ROUND_PACKS, ROUND_PLUGS, roundPlaces, roundSize } from "./round-cells.ts";
 import { EARPHONE_PLUGS, EARPHONE_WIRES, SOCKET_HOSTS, socketPlaces } from "./socket-places.ts";
 import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS, WII_U_WIRES } from "./wii-u-moving.ts";
@@ -22,7 +23,6 @@ export const HELD_KEYS: readonly string[] = ["apple-usb-mouse", "apple-lisa-mous
 export const isHeld = (key: string): boolean => key === "apple-quicktake-100" || HELD_KEYS.includes(key) || (deviceByKey(key)?.tagIds.some((id) => HELD_KINDS.includes(id)) ?? false);
 /** How far down the 3D view's camera may go, in degrees from straight above: nearly right round for what is held, and a little under the table's edge for what stands on it. */
 export const lowestView = (held: boolean): number => (held ? 175 : 108);
-
 /** A cord's own numbers, in millimetres, each with the page that states it. A number nobody states is an estimate: its page is null, and it is never given as a fact. */
 export interface WireFacts {
   length: number;
@@ -64,6 +64,7 @@ export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-bo
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
 export interface DeviceState {
+  cells?: CellMake; // A named cell in a place takes priority.
   /** How far what opens is open, from 0 (shut) to 1: one number for a device with one such part, or a number for each part's name. */
   open?: number | Readonly<Record<string, number>>;
   /** The keys, buttons and switches that are held down, by name. */
@@ -79,13 +80,11 @@ export interface DeviceState {
   /** Built with every part that moves as a part of its own and its inside drawn, even while it is shut and nothing is pressed, so that a view can move them without building it again. */
   live?: boolean;
 }
-
 /** How far a part of a device is open in a state, from 0 to 1. One number is for every part that opens. */
 export function openOf(state: DeviceState | undefined, name: string): number {
   const open = typeof state?.open === "number" ? state.open : (state?.open?.[name] ?? 0);
   return Number.isFinite(open) ? Math.min(1, Math.max(0, open)) : 0;
 }
-
 /** A state with everything that says nothing taken out, or undefined when nothing is left: shut, nothing pressed, nothing in its places, the wire and the label on. A device in that state is built exactly as one with no state at all. */
 export function stateOf(state: DeviceState | null | undefined): DeviceState | undefined {
   if (!state) return undefined;
@@ -93,6 +92,7 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
   if (typeof state.open === "number" ? state.open > 0 : state.open && Object.values(state.open).some((value) => value > 0)) out.open = state.open;
   if (state.pressed?.length) out.pressed = state.pressed;
   if (state.with && Object.keys(state.with).length) out.with = state.with;
+  if (state.cells === "plain" || state.cells === "energizer") out.cells = state.cells;
   if (state.wire === "none") out.wire = "none";
   if (state.sticker === "plain" || state.sticker === "none") out.sticker = state.sticker;
   if (state.sticker === "plain" && state.stickerColour) out.stickerColour = state.stickerColour;
@@ -102,14 +102,12 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
 /** The kinds of sound a moving part makes, one for each kind of part. */
 export type SoundKind = "rubber-key" | "click-key" | "flat-key" | "desk-key" | "spring-key" | "tactile-key" | "dome-key" | "laptop-key" | "thin-key" | "old-laptop-key" | "metal-board-key" | "thumb-key" | "phone-key" | "metal-pad-key" | "calculator-key" | "old-mouse" | "shell-mouse" | "quiet-mouse" | "trackpad" | "office-mouse" | "ball-roll" | "mouse-button" | "wheel" | "pad-button" | "slide-switch" | "lid" | "cartridge" | "plug" | "disc" | "tray" | "tape-key" | "flip" | "laptop-lid" | "card-click" | "memory-clip" | "battery-door" | "stylus" | "magnet" | "usb-plug" | "floppy" | "player-wheel" | "player-select" | "scroll-tick";
 type Triple = readonly [number, number, number];
-
 /** Where two things meet, in the millimetres of the one that says it (from the middle of its foot): the point, the way in, and which way is up. The way in and the way up are at right angles and one long. */
 export interface Join {
   at: Triple;
   into: Triple;
   up: Triple;
 }
-
 /** A place on a device that an object goes into. */
 export interface Place extends Join {
   /** The keys of the objects that fit it. */
@@ -178,7 +176,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   "messagepad-original-model": {
     stylus: { at: [52.6,45,-8.5], into: [0,-1,0], up: [0,0,1], takes: ["messagepad-stylus"], own: true, sound: "stylus" },
     battery: { at: [-14.5,0,-17], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-door"], own: true, behind: true, sound: "battery-door" },
-    pack: { at: [-14.5,4,-14.4], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-pack"], under: "battery", own: true, behind: true, sound: "plug" },
+    pack: { at: [-14.5,4,-16.3], into: [0,0,1], up: [0,1,0], takes: ["messagepad-battery-pack"], under: "battery", own: true, behind: true, sound: "plug" },
     ports: { at: [46.5,5,-8.5], into: [-1,0,0], up: [0,1,0], takes: ["messagepad-port-cover"], own: true, sound: "plug" },
   },
   "palm-iii": {
@@ -395,7 +393,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
-  ...CELL_PLUGS, ...PACK_PLUGS, ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS, ...CAMERA_PLUGS, ...EARPHONE_PLUGS,
+  ...CELL_PLUGS, ...PACK_PLUGS, ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS, ...ROUND_PLUGS, ...CAMERA_PLUGS, ...EARPHONE_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS, ...CABLE_PLUGS,
   ...POWER_MAC_PLUGS, ...XBOX_PLUGS, ...ORIGINAL_PLUGS, ...APPLE_PLUGS, ...IBOOK_PLUGS, ...QUICKTAKE_PLUGS,
@@ -463,7 +461,7 @@ export function placesOf(key: string): Readonly<Record<string, Place>> {
   // the places written beside the rows of the solids: the Famicom's take its own controller of the same number, which stands in its bay from the start, and the others take nothing until their objects are drawn
   const own = key === "family-computer-famicom" ? "famicom-" : null;
   const docks = Object.fromEntries(Object.entries(GADGET_PLACES[key] ?? {}).map(([name, join]) => [name, { ...join, takes: own && GADGET_PLUGS[own + name] ? [own + name] : [], ...(own ? { own: true, sound: "plug" as const, behind: name === "controller-1" } : {}) }]));
-  return { ...docks, ...PLACES[key], ...BAY_PLACES[key], ...socketPlaces(key, deviceByKey(key)?.size) };
+  return roundPlaces({ ...docks, ...PLACES[key], ...ROUND_PACKS[key], ...BAY_PLACES[key], ...socketPlaces(key, deviceByKey(key)?.size) });
 }
 /** A cartridge can hold a door open. A part behind a sliding cover can only move once the cover has cleared it. */
 export function settled(key: string, state: DeviceState | undefined): DeviceState | undefined {
@@ -499,7 +497,7 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
     // An explicitly refitted part moves with the same door as the original.
     const withParts = { ...state.with };
     for (const part of Object.keys(openings)) {
-      if ((state.live || open[part]) && withParts[part] === places[part]?.takes[0]) delete withParts[part];
+      if ((state.live || open[part]) && !roundSize(places[part]?.takes[0]) && withParts[part] === places[part]?.takes[0]) delete withParts[part];
     }
     return { ...state, open, with: withParts };
   }
@@ -511,4 +509,4 @@ export const plugOf = (key: string): Plug | undefined => PLUGS[key] ?? GADGET_PL
 /** The parts of a device that open, by name: none for most. */
 export const openingsOf = (key: string): Readonly<Record<string, Opening>> => ({ ...OPENINGS[key], ...BAY_OPENINGS[key] });
 /** The keys of every catalogue device that has places. */
-export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES), ...SOCKET_HOSTS])].filter((key) => deviceByKey(key));
+export const HOSTS: readonly string[] = [...new Set([...Object.keys(GADGET_PLACES), ...Object.keys(PLACES), ...Object.keys(ROUND_PACKS), ...Object.keys(BAY_PLACES), ...SOCKET_HOSTS])].filter((key) => deviceByKey(key));

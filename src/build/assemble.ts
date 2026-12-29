@@ -21,6 +21,7 @@ import { check, DEVICES } from "../catalogue.ts";
 import type { Description, FitReport } from "../fit.ts";
 import { BOARDS, CASES, HATS, HAT_STACK, PARTS, type BoardId, type DriveId, type CaseId, type HatId, type Part, type ScreenId } from "../parts.ts";
 import { type DeviceState, placesOf, settled, stateOf } from "../moving.ts";
+import { roundSize } from "../round-cells.ts";
 import { hangsLow } from "../socket-places.ts";
 import { DEFAULT_STYLE, STYLES, type StyleName } from "../styles.ts";
 import { hdd35, ssd25 } from "./parts-extra.ts";
@@ -306,7 +307,7 @@ function assembleBoard(description: Description, report: FitReport, state?: Devi
 export function assembleBase(description: Description, report: FitReport, state?: DeviceState): Art {
   const key = description.base as string;
   const places = placesOf(key);
-  const parts = Object.entries(state?.with ?? {}).filter(([name, part]) => !places[name]?.refit || part !== places[name].takes[0]);
+  const parts = Object.entries(state?.with ?? {}).filter(([name, part]) => !places[name]?.refit || roundSize(part) || part !== places[name].takes[0]);
   if (state?.with && parts.length !== Object.keys(state.with).length) state = stateOf({ ...state, with: Object.fromEntries(parts) });
   const art = BASE_ART[key] ?? OBJECT_ART[key];
   const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null && !hangsLow(state, places), state };
@@ -319,7 +320,7 @@ export function assembleBase(description: Description, report: FitReport, state?
 function withGuests({ model, paint }: Art, key: string, place: THREE.Matrix4, state?: DeviceState): Art {
   if (!state?.with) return { model, paint };
   const places = placesOf(key);
-  const guests = guestsOf(key, state, model).map((guest) => ({
+  const guests = guestsOf(key, state, model).filter((guest) => !roundSize(guest.key)).map((guest) => ({
     ...guest,
     art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key],
     frame: place.clone().multiply(guest.frame),
@@ -369,7 +370,6 @@ export interface Built {
   /** The print areas of this device, in the order the first one is the main one. */
   printAreas(): string[];
 }
-
 export function finish(description: Description, report: FitReport, art: Art): Built {
   const { model, paint } = art;
   const { core } = extent(model);
@@ -402,7 +402,6 @@ export function finish(description: Description, report: FitReport, art: Art): B
     printAreas: () => model.prints.map((face) => face.id),
   };
 }
-
 /** How a device's drawing relates to its millimetres: the camera's scale on the plane it looks at, and the device's box on the picture. */
 export function measure(model: Box): ArtMetrics {
   const { core: bounds, view, screen } = extent(model);

@@ -285,7 +285,7 @@ export function createGallery(hooks: GalleryHooks) {
       art.dataset.both = "";
       for (const one of STYLE_NAMES) art.append(drawingImg(mesh, one, `${item.name}, ${japanese() ? t(one[0].toUpperCase() + one.slice(1)) : one}`, folder));
     } else art.append(drawingImg(mesh, style() as StyleName, item.name, folder));
-    const name = el("span", { className: "tile-name", textContent: item.name });
+    const name = el("span", { className: "tile-name", textContent: t(item.name) });
     name.dataset.testid = "tile-name";
     const size = realSize(item);
     const covered = item.entry !== null && "mesh" in item.entry;

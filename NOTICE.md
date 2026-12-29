@@ -2,11 +2,17 @@
 
 The code, the meshes and the drawings of this package are under the MIT licence (see [LICENSE](LICENSE) and [LICENSES/MIT.txt](LICENSES/MIT.txt)).
 
-**Every mesh and drawing is drawn by this package's own code** from plain geometry: boxes, cylinders, extruded outlines and flat shapes, placed by published sizes. Photographs were looked at for where parts sit, and some positions and sizes on the phones and tablets were read as individual measurements from the makers' published dimensional drawings. On some machines the outline and the places of the parts follow a photograph of the device: `data/drawn-from.json` names each of them and the page of every photograph, and `machines.json` marks them `traced`. No machine released up to version 1.10.1 was traced. No third-party 3D file or icon set is included, and no photograph or drawing, or part of one, is shipped or kept in this repository. No mesh or drawing carries a logo, a mark or brand printing. Letters and simple shapes on keys and buttons only say which button it is, and any label art is this package's own.
+**Every mesh and drawing is drawn by this package's own code** from plain geometry: boxes, cylinders, extruded outlines and flat shapes, placed by published sizes. Photographs were looked at for where parts sit, and some positions and sizes on the phones and tablets were read as individual measurements from the makers' published dimensional drawings. On some machines the outline and the places of the parts follow a photograph of the device: `data/drawn-from.json` names each of them and the page of every photograph, and `machines.json` marks them `traced`. No machine released up to version 1.10.1 was traced. No third-party 3D file, icon set or photograph is included. Letters and simple shapes on keys and buttons identify the controls. Outside the eight cells below, the package uses its own label art and carries no maker’s logo or brand printing.
+
+## Battery labels
+
+The eight AA, AAA, C and D cells from Duracell Coppertop and Energizer MAX carry their makers’ names and labels to show the real products. The same labels appear on those cells in battery bays. The Duracell lettering uses the supplied wordmark outline. The Energizer lettering follows the heading on the E93 and E95 product sheets. The AA, C and D dimensions follow drawings 3432322, E93 and E95.
+
+Duracell and Energizer are trademarks of their respective owners. This project is not affiliated with, sponsored by or endorsed by either maker. The package’s MIT licence does not cover those marks.
 
 The small sounds of moving parts (`data/sounds`) were generated for this package. None is a recording of a maker's sound, such as a start-up chime.
 
-Product names appear only as plain descriptive words, in the catalogue, the part table, the mapping helpers and the docs. All trademarks belong to their owners, and this project is not affiliated with, sponsored by or endorsed by any of them.
+All trademarks belong to their owners, and this project is not affiliated with, sponsored by or endorsed by any of them.
 
 ## The list of machines
 

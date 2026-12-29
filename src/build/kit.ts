@@ -1,5 +1,5 @@
 // The parts box of the 3D views: a shared set of materials, shapes in millimetres, and the Box a device or part is drawn into. Every shape is drawn here
-// from plain geometry: no file of anyone else's, no logo, no brand name.
+// from plain geometry. Only the eight branded cells carry their makers’ labels.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";

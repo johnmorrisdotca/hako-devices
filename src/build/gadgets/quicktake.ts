@@ -3,14 +3,14 @@
 // give the proportions of the grip and the openings.
 import { port } from "../ports.ts";
 import { CubicBezierCurve, Vector2 } from "three";
-import { type DeviceState, openOf, placesOf, plugOf } from "../../moving.ts";
+import { type DeviceState, openOf } from "../../moving.ts";
 import { cells, hatchPivot } from "../../quicktake-moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import { cellAlong } from "./batteries.ts";
 import { heightAt } from "../forms.ts";
 import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { seated } from "../placing.ts";
+import { loadCells } from "./bays.ts";
 import { bar, circle, facing, type Gadget, inset, type Piece, place, type Point, roundRect, sheet, solid, stud, surface, turned } from "../solid.ts";
 import { flats, spot, strokes } from "./calculator-parts.ts";
 import { layer, plate } from "./flat-shell.ts";
@@ -297,11 +297,8 @@ export function quicktake(_lay?: Lay, state?: DeviceState): Doored {
   const refitted = state?.with?.["battery-door"] === "quicktake-100-battery-door" && opens(state, "battery-door");
   const placed = refitted ? { ...state, with: undefined } : state;
   fitted(model, place(...hatchPivot), quicktakeHatch(), "battery-door", placed, key);
-  const plug = plugOf("quicktake-100-aa");
-  if (plug) for (const name of ["cell-1", "cell-2", "cell-3"]) {
-    fitted(model, seated(placesOf(key)[name], plug), quicktakeCell(), name, state, key);
-  }
-  for (const door of model.doors ?? []) if (door.name === "battery-door" || door.name.startsWith("cell-")) door.behind = true;
+  for (const door of model.doors ?? []) if (door.name === "battery-door") door.behind = true;
+  loadCells(model, key, state);
   return model;
 }
 

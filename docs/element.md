@@ -30,6 +30,7 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 | `fireflies` | Three little lights drifting round it |
 | `no-ground` | No pool of light under it |
 | `flipped` | Turned half a turn, its screen's picture too |
+| `cells` | Round cells in a battery bay. Choose `duracell` (default), `energizer` or `plain`. A cell named in `with` overrides the choice in that place. |
 | `with` | What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge` (see [Things in its places](#things-in-its-places-and-its-wire)) |
 | `wire` | `none` shows a wired device without its wire; `full` is the default |
 | `sticker` | The label of a cartridge: `art` is its picture and the default, `plain` an empty one, `plain: #2f6fb0` an empty one in a colour, `none` takes it off (see [Its label](#its-label)) |

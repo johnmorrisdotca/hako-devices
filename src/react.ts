@@ -23,6 +23,8 @@ export interface HakoDeviceProps extends Omit<HTMLAttributes<HTMLElement>, "styl
   mode?: "auto" | "drawing";
   /** What is in the device's places: `controller-1: snes-controller`. */
   with?: string;
+  /** Round cells behind a battery door. The default is Duracell. */
+  cells?: "duracell" | "energizer" | "plain";
   /** `none` shows a wired device without its wire. */
   wire?: "full" | "none";
   /** A label's picture (`art`), an empty label (`plain`, or `plain: #2f6fb0`), or `none`. */

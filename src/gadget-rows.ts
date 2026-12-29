@@ -1,5 +1,6 @@
 // The catalogue's rows for the machines described as solids (build/gadgets/): key, name, family, size in millimetres (width, depth, height) and sockets. Pure data, and no three.js.
 import { CABLE_ROWS } from "./cables-moving.ts";
+import { CELL_ROWS } from "./round-cells.ts";
 
 import { COMPUTER_ROWS } from "./computer-rows.ts";
 export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
@@ -214,6 +215,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["aaa-battery", "AAA battery", "classics", [10.5, 10.5, 44.5], {}],
   ["c-battery", "C battery", "classics", [26.2, 26.2, 50], {}],
   ["d-battery", "D battery", "classics", [34.2, 34.2, 61.5], {}],
+  ...CELL_ROWS,
   ["9v-battery", "9 volt battery", "classics", [26.5, 17.5, 48.5], {}],
   ["cr123a-battery", "CR123A battery", "classics", [17, 17, 34.5], {}],
   ["18650-battery", "18650 battery", "classics", [18.6, 18.6, 65.2], {}],

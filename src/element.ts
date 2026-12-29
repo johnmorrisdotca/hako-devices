@@ -2,6 +2,7 @@
 // keyboard, tilt on phones, reduced motion, and the drawing stays on no WebGL, Save-Data or any failure. `<hako-lineup keys="...">` draws machines at their true relative size.
 // Importing this file defines both elements. three.js is loaded only when a 3D view is wanted.
 import { deviceByKey } from "./catalogue.ts";
+import { BRANDED_CELLS } from "./round-cells.ts";
 import { descriptionOf, drawingStyleOf, keyNameOf, languageOf, spinOf, stateFrom, styleName } from "./element/attributes.ts";
 import { bodyColourValue } from "./element/body.ts";
 import { adopt, CSS } from "./element/css.ts";
@@ -37,7 +38,7 @@ export function setAssetBase(url: string): void {
 const defaultBase = () => assetBase ?? new URL("./assets/", import.meta.url).href;
 
 export class HakoDevice extends HTMLBase {
-  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "wire", "sticker", "open", "pressed"];
+  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "cells", "wire", "sticker", "open", "pressed"];
 
   /** A machine built from parts, as a property: the same as the `build` attribute's JSON. */
   private descriptionValue: Description | null = null;
@@ -261,7 +262,8 @@ export class HakoDevice extends HTMLBase {
     const real = this.getAttribute("scale") === "real";
     const style = drawingStyleOf(this);
     const base = `${this.getAttribute("assets") ? `${(this.getAttribute("assets") as string).replace(/\/$/, "")}/` : defaultBase()}${part ? "parts/" : ""}`;
-    const label = this.getAttribute("label") ?? ownName ?? entry?.name ?? (description ? hakoSay(languageOf(this), "assembled") : key);
+    const cellName = languageOf(this) === "ja" ? BRANDED_CELLS.find((cell) => cell.key === key)?.ja : undefined;
+    const label = this.getAttribute("label") ?? ownName ?? cellName ?? entry?.name ?? (description ? hakoSay(languageOf(this), "assembled") : key);
 
     if (!description && !entry) {
       await this.showPlanned(picture, key, generation);

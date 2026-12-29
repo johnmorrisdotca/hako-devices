@@ -16,6 +16,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Added Duracell Coppertop and Energizer MAX cells in AA, AAA, C and D. Use `cells` or the gallery buttons to choose the batteries behind a door. The default is Duracell. / Duracell Coppertop と Energizer MAX の単3形、単4形、単2形、単1形を追加しました。`cells` またはギャラリーのボタンで、ふたの中の電池を選べます。初期設定は Duracell です。
+
 - Cameras on the backs of phones and iPads stand out as they do on the real ones: a raised plate in the maker’s shape, each lens in its own ring with dark glass stepping down inside it, and the flash and sensors. / スマートフォンと iPad の背面カメラを、本物と同じように出っ張らせました。メーカーごとの形の台に、輪の付いたレンズが一つずつ並び、フラッシュやセンサーもあります。
 - Added nine cables with plugs at both ends, including USB, Lightning, 30-pin dock, HDMI, Ethernet and FireWire 400 cables. / USB、Lightning、30ピンのドック、HDMI、LAN、FireWire 400など、両端にプラグが付いたケーブルを9種類追加しました。
 - Added wired earphones that plug into a device’s headphone socket and come out again. / 有線イヤホンを追加しました。機器のイヤホン端子に差し込んだり、抜いたりできます。

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2845 machines. 631 distinct shapes still to build. 2128 entries are already built: the 1255 devices in this package, plus the real models those meshes cover. 1999 entries have a sourced size; the other 846 are `null` on purpose.**
+**2853 machines. 631 distinct shapes still to build. 2136 entries are already built: the 1263 devices in this package, plus the real models those meshes cover. 2007 entries have a sourced size; the other 846 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,7 +31,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **113** | **287** |
+| **2** | **Game consoles** | **497** | **113** | **295** |
 |  | Nintendo | 165 | 31 | 78 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 13 | 41 |
@@ -50,6 +50,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Mattel | 4 | 1 | 0 |
 |  | Commodore | 4 | 0 | 3 |
 |  | Apple | 4 | 0 | 2 |
+|  | Duracell | 4 | 0 | 4 |
+|  | Energizer | 4 | 0 | 4 |
 |  | Bandai | 3 | 3 | 2 |
 |  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 3 | 0 |
@@ -306,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2845** | **631** | **1999** |
+|  | **Total** | **2853** | **631** | **2007** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -704,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 113 shapes to build)
+### Phase 2: Game consoles (497 machines, 113 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -777,6 +779,14 @@ Commodore 64 cartridge (1982) *built*, Commodore SX-64 keyboard (1984) *built*, 
 **DJI Osmo Action** (5 machines, 0 shapes)
 
 DJI Osmo Action (2019) *built*, DJI Osmo Action 3 (2022) *built*, DJI Osmo Action 4 (2023) *built*, DJI Osmo Action 5 Pro (2024) *built*, DJI Osmo Action battery (3 to 5 Pro) *built*.
+
+**Duracell Batteries** (4 machines, 0 shapes)
+
+Duracell Coppertop AA battery *built*, Duracell Coppertop AAA battery *built*, Duracell Coppertop C battery *built*, Duracell Coppertop D battery *built*.
+
+**Energizer Batteries** (4 machines, 0 shapes)
+
+Energizer MAX AA battery *built*, Energizer MAX AAA battery *built*, Energizer MAX C battery *built*, Energizer MAX D battery *built*.
 
 **Entex Adventure Vision** (1 machines, 1 shapes)
 
