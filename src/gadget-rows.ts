@@ -337,6 +337,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["game-and-watch-mario-the-juggler-mb-108", "Game & Watch Mario the Juggler (MB-108)", "classics", null, {}],
   ["game-and-watch-donkey-kong-ii-jr-55", "Game & Watch Donkey Kong II (JR-55)", "classics", null, {}],
   ["game-and-watch-lifeboat-tc-58", "Game & Watch Lifeboat (TC-58)", "classics", null, {}],
+  ["game-and-watch-super-mario-bros-35th-anniversary-edition", "Game & Watch: Super Mario Bros. 35th Anniversary Edition", "classics", null, {}],
   ["game-and-watch-parachute-pr-21", "Game & Watch Parachute (PR-21)", "classics", null, {}],
   ["game-and-watch-octopus-oc-22", "Game & Watch Octopus (OC-22)", "classics", null, {}],
   ["game-and-watch-popeye-pp-23", "Game & Watch Popeye (PP-23)", "classics", null, {}],
