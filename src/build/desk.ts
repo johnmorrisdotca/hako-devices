@@ -14,6 +14,7 @@ import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, sea
 import { type Laid, wireGeometry } from "./wire.ts";
 import { phones } from "./bore.ts";
 import { drawPort, PORTS, type PortKind } from "./ports.ts";
+import { type Own, openMark } from "./ports-own.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -33,6 +34,8 @@ export type MarkKind = "screen" | "lcd" | "dark" | "panel" | "slot" | "key" | "m
 
 export interface Mark {
   socket?: PortKind;
+  /** A socket of the machine's own shape: the mesh cuts it open, with its contacts or its tongue. The drawing stays the mark's. */
+  open?: Own & { outline?: readonly (readonly [number, number])[] };
   /** A round sound socket: the one earphones go into, or one of a row of them. */
   sound?: "phones" | "audio";
   /** The face, how far out it is along its axis, and the tilt it shares with its piece. */
@@ -402,7 +405,8 @@ function markMesh(m: Box, mark: Mark, sockets: readonly Mark[] = []) {
   }
   eachOfMark(mark, (x, y) => {
     const at = facePoint(mark.face, mark.at, x, y, lift);
-    if (mark.socket) {
+    if (mark.open) openMark(m, mark, at, turn);
+    else if (mark.socket) {
       drawPort(m, mark.socket, facePoint(mark.face, mark.at, x, y), [turn[0], turn[1], mark.h > mark.w ? 90 : 0]);
     } else if (mark.line) {
       const r = Math.min(mark.round ? mark.w : (mark.r ?? 0.01), Math.min(mark.w, mark.h) / 2 - 0.01);

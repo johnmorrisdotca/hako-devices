@@ -14,7 +14,7 @@ export interface Mould {
   travel?: number;
   vents?: readonly Point[][];
   /** A socket on the foot, or a contact strip with a row of pins. */
-  ports?: readonly (readonly [x: number, z: number, width: number, height?: number, pins?: number])[];
+  ports?: readonly (readonly [x: number, z: number, width: number, height?: number, pins?: number, up?: number])[];
 }
 
 export const faceOf = (row: Candybar) => row.size[1] / 2 - (row.mould?.rise ?? 1.15);
@@ -60,8 +60,9 @@ export function barShell(
     }));
     for (const hole of holes) pieces.push(sheet("hole", hole, place(0, 0, base), { lift: 0, only: "mesh" }));
   }
-  for (const [x, z, width, height, pins] of row.mould?.ports ?? []) {
-    const at = facing.bottom(x, 0, z);
+  // `up` is how high a bowed foot stands there
+  for (const [x, z, width, height, pins, up = 0] of row.mould?.ports ?? []) {
+    const at = facing.bottom(x, up, z);
     if (!height) {
       pieces.push(...own(circle(width / 2, 16), at, { pins: [1], weight: 0.45 }));
       continue;

@@ -1,5 +1,7 @@
 // The smaller 1991 Lynx. Size from Atari Gamer. The outline, the front, the back and the top edge follow photographs
 // square to each; depths, key travels and the travel of the cell cover are estimates.
+import { earphones } from "../bore.ts";
+import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import { type Doored, doorOf, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
@@ -119,7 +121,7 @@ function edge(): Piece[] {
     ...wheel("volume", 46), ...wheel("brightness", -44),
     ...[22.5, 0.6, -21.6].flatMap((x, i) => [
       sheet("steel", circle(3.3, 24), top(x, -4, 0.05), { holes: [circle(2.3, 24)], weight: 0.3 }),
-      sheet("hole", circle(i === 2 ? 2.8 : 1.75, 24), top(x, -4, 0.08), { weight: 0.35 }),
+      ...(i === 2 ? port("barrel", top(x, -4, 0.08)) : [earphones(sheet("hole", circle(1.75, 24), top(x, -4, 0.08), { weight: 0.35 }))]),
     ]),
   ];
 }

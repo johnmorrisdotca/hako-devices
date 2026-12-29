@@ -1,4 +1,6 @@
 // Handheld consoles held with both hands, wider than they are tall, standing up.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
 import { printed } from "./printed.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud } from "../solid.ts";
@@ -87,9 +89,9 @@ export function gameGear(): Gadget {
     // along the top: the red switch, the sockets and the wheel; along the bottom: the eyes for a strap
     sheet("hole", roundRect(9, 4.4, 0.4, 1), facing.top(86, 110.3, -8), { weight: 0.4 }),
     pushed("wire-red", roundRect(4, 3.6, 0.4, 1), 1.6, 0.4, facing.top(86, 110.3, -8), { weight: 0.5 }),
-    sheet("hole", circle(2.6, 18), facing.top(70, 111.4, -8), { weight: 0.4 }),
+    ...port("barrel", facing.top(70, 111.4, -8)),
     sheet("steel", roundRect(15, 5, 0.4, 1), facing.top(-46, 112.1, -8), { weight: 0.4 }),
-    sheet("hole", roundRect(13.4, 3.4, 0.3, 1), facing.top(-46, 112.1, -8), { weight: 0, lift: 0.12 }),
+    ...own(roundRect(13.4, 3.4, 0.3, 1), facing.top(-46, 112.1, -8), { pins: [10], weight: 0, lift: 0.12 }),
     sheet("steel", circle(2.9, 20), facing.top(-67, 111.6, -8), { weight: 0.4, lift: 0.3 }),
     earphones(sheet("hole", circle(1.9, 16), facing.top(-67, 111.6, -8), { weight: 0, lift: 0.36 })),
     pushed("plastic-grey", roundRect(11, 3.6, 0.4, 1), 1, 0.4, facing.top(-84, 110.4, -8), { weight: 0.4 }),

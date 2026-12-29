@@ -1,6 +1,7 @@
 // Pocket players without a tape, standing up with their face on z = 0 and their back behind it.
+import { port } from "../ports.ts";
 import type { Doored } from "../doors.ts";
-import { bar, circle, facing, type Piece, place, type Point, pushed, roundRect, sheet, solid, stud } from "../solid.ts";
+import { bar, circle, facing, type Piece, place, type Point, pushed, roundRect, sheet, solid, } from "../solid.ts";
 import { flats, words } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
@@ -46,8 +47,7 @@ export function nano2005(): Doored {
     ...words([{ word: "HOLD", high: 1.2, thick: 0.2, ink: "calc-print", x: 0, y: 0 }], facing.top(-3.6, H - 0.21, -4.3)),
     // the lower end: a plate with the wide socket and the round one
     bar("player-plate", 35, 5, 0.3, 0.1, facing.bottom(0, 0.12, -3.6), { weight: 0.4 }),
-    sheet("hole", roundRect(22.4, 2.7, 0.5, 2), facing.bottom(-4.6, -0.03, -3.6), { ...mesh, lift: 0.03 }),
-    bar("player-white", 19.6, 0.8, 0.12, 0, facing.bottom(-4.6, -0.03, -3.6), mesh),
+    ...port("dock-30", facing.bottom(-4.6, -0.03, -3.6), "player-white"),
     earphones(sheet("hole", circle(1.85, 24), facing.bottom(14, -0.03, -3.6), { ...mesh, lift: 0.04 })),
     seam([...circle(2.1, 24), circle(2.1, 24)[0]], 0.25, facing.bottom(14, -0.03, -3.6), { ...mesh, mat: "steel" }),
   ];

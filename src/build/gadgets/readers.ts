@@ -1,4 +1,6 @@
 // Machines for reading books.
+import { earphones } from "../bore.ts";
+import { port } from "../ports.ts";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { type DeviceState, placesOf } from "../../moving.ts";
 import { capGeometry } from "../caps.ts";
@@ -147,8 +149,8 @@ export function kindle(_lay?: Lay, state?: DeviceState): Doored {
       solid(inkOn("plastic-platinum"), writing, place(), { weight: 0, only: "mesh" }),
       // its foot: the sockets at the left, the two wings of the volume key in the middle
       sheet("plastic-char", roundRect(33, 7.4, 1.6, 3), foot(29.5), { weight: 0.6 }),
-      sheet("hole", roundRect(5.4, 5.4, 2.7, 5), foot(17.6), { weight: 0.5, lift: 0.1 }),
-      sheet("steel", roundRect(7.6, 3, 0.5, 1), foot(29), { weight: 0.5, lift: 0.1 }),
+      earphones(sheet("hole", circle(1.8, 24), foot(17.6), { weight: 0.5, lift: 0.1 })),
+      ...port("micro-usb", foot(29)),
       sheet("hole", roundRect(4.6, 4.6, 2.3, 5), foot(41), { weight: 0.5, lift: 0.1 }),
       pushed("plastic-platinum", plate([[63, 190.9], [73.6, 193.2], [75, 192.2], [76.4, 193.2], [87, 190.9]]), 4.4, 0, place(0, 0, -9), { weight: 0.6 }),
       // its back: the lid, the groove the cover clips into, two switches and the speaker
