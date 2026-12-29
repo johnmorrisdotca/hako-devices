@@ -56,4 +56,9 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["sony-hb-f1", "Sony HB-F1", "classics", null, {}],
   ["panasonic-fs-a1", "Panasonic FS-A1", "classics", null, {}],
   ["panasonic-fs-a1gt-turbor", "Panasonic FS-A1GT (turboR)", "classics", null, {}],
+  ["cdtv", "CDTV", "classics", null, {}],
+  ["philips-nms-8250", "Philips NMS 8250", "classics", null, {}],
+  ["sharp-x68000", "Sharp X68000", "classics", null, {}],
+  ["teradrive", "TeraDrive", "classics", null, {}],
+  ["mega-jet", "Mega Jet", "classics", null, {}],
 ];

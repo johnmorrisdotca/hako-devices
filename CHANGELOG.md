@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Commodore CDTV, Philips NMS 8250, Sharp X68000, Sega Teradrive and Mega Jet. / Commodore CDTV、フィリップス NMS 8250、シャープ X68000、セガ テラドライブとメガジェットを追加しました。
 - IBM PC 5150, XT and AT; Sony HiTBiT HB-75 and HB-F1; Panasonic FS-A1 and FS-A1GT. / IBM PC 5150、XT、AT、ソニー HiTBiT の HB-75 と HB-F1、パナソニック FS-A1 と FS-A1GT を追加しました。
 - Wii Mini, AV Famicom, PC-FX, TurboDuo, Sega CD model 2, Odyssey², Twin Famicom, ColecoVision, Microvision, Panasonic Q and Intellivision II. / Wii Mini、AV ファミコン、PC-FX、TurboDuo、Sega CD（モデル2）、Odyssey²、ツインファミコン、ColecoVision、Microvision、Panasonic Q、Intellivision II を追加しました。
 - Neo Geo AES, CD front loader, CD top loader and CDZ, and the PC Engine Duo-R, SuperGrafx and GT / TurboExpress. / Neo Geo AES、CD（フロントローダー）、CD（トップローダー）、CDZ と、PC Engine の Duo-R、SuperGrafx、GT / TurboExpress を追加しました。
