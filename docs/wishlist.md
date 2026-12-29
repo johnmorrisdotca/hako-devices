@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 476 distinct shapes still to build. 2311 entries are already built: the 1431 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 469 distinct shapes still to build. 2318 entries are already built: the 1438 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -78,17 +78,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Analogue | 1 | 1 | 0 |
 |  | Entex | 1 | 1 | 0 |
 |  | Tapwave | 1 | 1 | 0 |
-| **3** | **Retro home computers** | **72** | **29** | **26** |
+| **3** | **Retro home computers** | **72** | **22** | **26** |
 |  | Commodore | 21 | 2 | 17 |
 |  | Apple | 8 | 5 | 1 |
 |  | Acorn | 6 | 4 | 1 |
 |  | Atari | 6 | 0 | 4 |
 |  | Sinclair | 6 | 4 | 2 |
 |  | Amstrad | 4 | 0 | 0 |
-|  | IBM | 4 | 3 | 0 |
-|  | Panasonic | 2 | 2 | 0 |
+|  | IBM | 4 | 0 | 0 |
+|  | Panasonic | 2 | 0 | 0 |
 |  | Philips | 2 | 1 | 0 |
-|  | Sony | 2 | 2 | 0 |
+|  | Sony | 2 | 0 | 0 |
 |  | Tandy | 2 | 0 | 0 |
 |  | Sharp | 1 | 1 | 0 |
 |  | Texas Instruments | 1 | 0 | 1 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **476** | **2070** |
+|  | **Total** | **2869** | **469** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1164,7 +1164,7 @@ YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built
 
 iQue Player (2003).
 
-### Phase 3: Retro home computers (72 machines, 29 shapes to build)
+### Phase 3: Retro home computers (72 machines, 22 shapes to build)
 
 **Acorn Archimedes** (1 machines, 1 shapes)
 
@@ -1218,9 +1218,9 @@ Amiga 1000 (1985) *built*, Amiga 1000 keyboard (1985) *built*, Amiga 1000 mouse 
 
 Commodore PET 2001 (1977) *built*.
 
-**IBM PC** (4 machines, 3 shapes)
+**IBM PC** (4 machines, 0 shapes)
 
-IBM Personal Computer 5150 (1981), IBM Personal Computer XT 5160 (1983), IBM PCjr (1984) *built*, IBM Personal Computer AT 5170 (1984).
+IBM Personal Computer 5150 (1981) *built*, IBM Personal Computer XT 5160 (1983) *built*, IBM PCjr (1984) *built*, IBM Personal Computer AT 5170 (1984) *built*.
 
 **IMSAI** (1 machines, 1 shapes)
 
@@ -1238,9 +1238,9 @@ Kaypro II (1982).
 
 Osborne 1 (1981).
 
-**Panasonic MSX** (2 machines, 2 shapes)
+**Panasonic MSX** (2 machines, 0 shapes)
 
-Panasonic FS-A1 (1986), Panasonic FS-A1GT (turboR) (1991).
+Panasonic FS-A1 (1986) *built*, Panasonic FS-A1GT (turboR) (1991) *built*.
 
 **Philips MSX** (2 machines, 1 shapes)
 
@@ -1266,9 +1266,9 @@ ZX80 (1980), ZX81 (1981).
 
 ZX Spectrum 16K/48K (1982) *built*, ZX Spectrum+ (1984), ZX Spectrum 128 (1985).
 
-**Sony MSX** (2 machines, 2 shapes)
+**Sony MSX** (2 machines, 0 shapes)
 
-Sony HiTBiT HB-75 (1984), Sony HB-F1 (1986).
+Sony HiTBiT HB-75 (1984) *built*, Sony HB-F1 (1986) *built*.
 
 **Tandy TRS-80** (2 machines, 0 shapes)
 

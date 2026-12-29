@@ -49,4 +49,11 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["sharp-famicom-titler", "Sharp Famicom Titler", "classics", null, {}],
   ["odyssey-200", "Odyssey 200", "classics", null, {}],
   ["atari-1040st", "Atari 1040ST", "classics", null, {}],
+  ["ibm-5150", "IBM Personal Computer 5150", "classics", null, {}],
+  ["ibm-5160", "IBM Personal Computer XT 5160", "classics", null, {}],
+  ["ibm-5170", "IBM Personal Computer AT 5170", "classics", null, {}],
+  ["sony-hitbit-hb-75", "Sony HiTBiT HB-75", "classics", null, {}],
+  ["sony-hb-f1", "Sony HB-F1", "classics", null, {}],
+  ["panasonic-fs-a1", "Panasonic FS-A1", "classics", null, {}],
+  ["panasonic-fs-a1gt-turbor", "Panasonic FS-A1GT (turboR)", "classics", null, {}],
 ];
