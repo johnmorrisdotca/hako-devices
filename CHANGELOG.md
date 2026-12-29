@@ -18,7 +18,8 @@ All notable changes to this project are written here. The format follows
 - Nintendo: home consoles from the Color TV-Game to the Switch 2, the DS, 3DS and Game Boy Advance families, and many more Game & Watch. / Nintendo: カラーテレビゲームからニンテンドースイッチ2までの家庭用ゲーム機、DS・3DS・ゲームボーイアドバンスの各シリーズ、ゲーム＆ウオッチの多くの機種を追加しました。
 - More consoles: Sega, PlayStation, Atari, Xbox One, PC Engine CoreGrafx and the Intellivision controller. / そのほかのゲーム機: Sega、PlayStation、Atari、Xbox One、PC Engine CoreGrafx、Intellivision のコントローラーを追加しました。
 - For the television: Fire TV Sticks and boxes, and Chromecasts. / テレビにつなぐ機器: Fire TV Stick、Fire TV、Chromecast を追加しました。
-- Boards and storage: Banana Pi, Orange Pi, BeagleBoard, Raspberry Pi Pico 2 and Compute Modules, and Synology and QNAP boxes. / 基板と NAS: Banana Pi、Orange Pi、BeagleBoard、Raspberry Pi Pico 2 と Compute Module、Synology と QNAP の NAS を追加しました。
+- Drew both sides of ten Banana Pi boards with working buttons. / Banana Pi のボード10機種の表と裏を描きました。ボタンを押せます。
+- Boards and storage: Orange Pi, BeagleBoard, Raspberry Pi Pico 2 and Compute Modules, and Synology and QNAP boxes. / 基板と NAS: Orange Pi、BeagleBoard、Raspberry Pi Pico 2 と Compute Module、Synology と QNAP の NAS を追加しました。
 - Pocket and desk machines: TI and HP calculators, Newton MessagePads, Palm and Visor, the HP 200LX, Surface tablets and Atari home computers. / 電卓や小型の機器とパソコン: TI と HP の電卓、Newton MessagePad、Palm と Visor、HP 200LX、Surface タブレット、Atari のパソコンを追加しました。
 - Cables and earphones: nine cables with a plug at each end, and wired earphones that plug into a headphone socket and come out again. / ケーブルとイヤホン: 両端にプラグが付いたケーブルを9種類追加しました。有線イヤホンは、イヤホン端子に差し込んだり抜いたりできます。
 - Batteries: Duracell Coppertop and Energizer MAX cells in AA, AAA, C and D. Choose them with `cells` or the gallery buttons; the default is Duracell. / 電池: Duracell Coppertop と Energizer MAX の単3形、単4形、単2形、単1形を追加しました。`cells` またはギャラリーのボタンで選べます。初期設定は Duracell です。
