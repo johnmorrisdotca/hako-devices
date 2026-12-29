@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 826 distinct shapes still to build. 1832 entries are already built: the 952 devices in this package, plus the real models those meshes cover. 1870 entries have a sourced size; the other 957 are `null` on purpose.**
+**2827 machines. 798 distinct shapes still to build. 1867 entries are already built: the 987 devices in this package, plus the real models those meshes cover. 1874 entries have a sourced size; the other 953 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,8 +30,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **140** | **284** |
-|  | Nintendo | 165 | 46 | 78 |
+| **2** | **Game consoles** | **489** | **125** | **284** |
+|  | Nintendo | 165 | 31 | 78 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
 |  | Sega | 32 | 8 | 15 |
@@ -171,21 +171,21 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Zero | 4 | 0 | 2 |
 |  | Pico | 4 | 3 | 1 |
 |  | Keyboard computer | 1 | 1 | 0 |
-| **8** | **TV sticks and boxes** | **78** | **73** | **3** |
+| **8** | **TV sticks and boxes** | **78** | **64** | **3** |
 |  | Roku players | 54 | 54 | 0 |
-|  | Fire TV | 12 | 12 | 0 |
-|  | Chromecast | 7 | 2 | 3 |
+|  | Fire TV | 12 | 4 | 0 |
+|  | Chromecast | 7 | 1 | 3 |
 |  | Shield TV | 5 | 5 | 0 |
-| **9** | **Android phones and tablets** | **190** | **106** | **157** |
+| **9** | **Android phones and tablets** | **190** | **102** | **161** |
 |  | Pixel | 39 | 12 | 28 |
 |  | Galaxy Tab S | 33 | 24 | 33 |
-|  | Galaxy S | 25 | 2 | 23 |
+|  | Galaxy S | 25 | 0 | 25 |
 |  | Galaxy Tab A | 21 | 17 | 19 |
 |  | Galaxy Tab | 19 | 14 | 17 |
-|  | Nexus | 12 | 3 | 10 |
+|  | Nexus | 12 | 2 | 11 |
 |  | Galaxy Tab Active | 7 | 7 | 5 |
 |  | Galaxy Z | 6 | 6 | 0 |
-|  | Galaxy Note | 5 | 2 | 3 |
+|  | Galaxy Note | 5 | 1 | 4 |
 |  | Galaxy Tab Pro | 4 | 4 | 4 |
 |  | Galaxy Tab E | 4 | 4 | 1 |
 |  | G series | 4 | 4 | 4 |
@@ -303,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **826** | **1870** |
+|  | **Total** | **2827** | **798** | **1874** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -681,7 +681,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 140 shapes to build)
+### Phase 2: Game consoles (489 machines, 125 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -907,29 +907,29 @@ Game Boy Color cartridge (1998) *built*.
 
 NES Classic Edition (2016) *built*, Super NES Classic Edition (2017) *built*.
 
-**Nintendo Color TV-Game** (5 machines, 5 shapes)
+**Nintendo Color TV-Game** (5 machines, 2 shapes)
 
-Color TV-Game 6 (1977), Color TV-Game 15 (1978), Color TV-Game Racing 112 (1978), Color TV-Game Block Breaker (1979), Computer TV-Game (1980).
+Color TV-Game 6 (1977) *built*, Color TV-Game 15 (1978) *built*, Color TV-Game Racing 112 (1978), Color TV-Game Block Breaker (1979) *built*, Computer TV-Game (1980).
 
-**Nintendo DS** (4 machines, 3 shapes)
+**Nintendo DS** (4 machines, 0 shapes)
 
-Nintendo DS (NTR-001) (2004) *built*, Nintendo DS Lite (USG-001) (2006), Nintendo DSi (TWL-001) (2008), Nintendo DSi XL (UTL-001) (2009).
+Nintendo DS (NTR-001) (2004) *built*, Nintendo DS Lite (USG-001) (2006) *built*, Nintendo DSi (TWL-001) (2008) *built*, Nintendo DSi XL (UTL-001) (2009) *built*.
 
 **Nintendo Floppy disks** (1 machines, 0 shapes)
 
 Famicom Disk Card (1986) *built*.
 
-**Nintendo Game & Watch** (63 machines, 6 shapes)
+**Nintendo Game & Watch** (63 machines, 2 shapes)
 
-Game & Watch Ball (AC-01) (1980) *built*, Game & Watch Fire (RC-04) (1980) *built*, Game & Watch Flagman (FL-02) (1980) *built*, Game & Watch Judge (IP-05) (1980) *built*, Game & Watch Vermin (MT-03) (1980) *built*, Game & Watch Chef (FP-24) (1981) *built*, Game & Watch Egg (EG-26) (1981) *built*, Game & Watch Fire (FR-27) (1981) *built*, Game & Watch Helmet (CN-07) (1981), Game & Watch Lion (LN-08) (1981), Game & Watch Manhole (MH-06) (1981), Game & Watch Mickey Mouse (MC-25) (1981) *built*, Game & Watch Octopus (OC-22) (1981) *built*, Game & Watch Parachute (PR-21) (1981) *built*, Game & Watch Popeye (PP-23) (1981) *built*, Game & Watch Donkey Kong (DK-52) (1982) *built*, Game & Watch Donkey Kong Jr. (DJ-101) (1982) *built*, Game & Watch Fire Attack (ID-29) (1982) *built*, Game & Watch Green House (GH-54) (1982) *built*, Game & Watch Mickey & Donald (DM-53) (1982), Game & Watch Oil Panic (OP-51) (1982) *built*, Game & Watch Snoopy Tennis (SP-30) (1982) *built*, Game & Watch Turtle Bridge (TL-28) (1982) *built*, Game & Watch Donkey Kong II (JR-55) (1983) *built*, Game & Watch Donkey Kong Jr. (CJ-71) (1983), Game & Watch Donkey Kong Jr. (CJ-93) (1983), Game & Watch Lifeboat (TC-58) (1983) *built*, Game & Watch Manhole (NH-103) (1983) *built*, Game & Watch Mario Bros. (MW-56) (1983) *built*, Game & Watch Mario's Bombs Away (TB-94) (1983), Game & Watch Mario's Cement Factory (CM-72) (1983), Game & Watch Mario's Cement Factory (ML-102) (1983) *built*, Game & Watch Pinball (PB-59) (1983), Game & Watch Popeye (PG-74) (1983), Game & Watch Popeye (PG-92) (1983), Game & Watch Rain Shower (LP-57) (1983), Game & Watch Snoopy (SM-73) (1983), Game & Watch Snoopy (SM-91) (1983), Game & Watch Boxing (BX-301) (1984), Game & Watch Crab Grab (UD-202) (1984), Game & Watch Donkey Kong 3 (AK-302) (1984), Game & Watch Donkey Kong Circus (MK-96) (1984), Game & Watch Donkey Kong Hockey (HK-303) (1984), Game & Watch Mickey Mouse (DC-95) (1984), Game & Watch Spitball Sparky (BU-201) (1984), Game & Watch Black Jack (BJ-60) (1985), Game & Watch Tropical Fish (TF-104) (1985) *built*, Game & Watch Balloon Fight (BF-803) (1986), Game & Watch Climber (DR-802) (1986), Game & Watch Squish (MG-61) (1986), Game & Watch Super Mario Bros. (YM-801) (1986), Game & Watch Bomb Sweeper (BD-62) (1987), Game & Watch Super Mario Bros. (YM-901-S) (1987), Game & Watch Balloon Fight (BF-107) (1988) *built*, Game & Watch Climber (DR-106) (1988), Game & Watch Gold Cliff (MV-64) (1988), Game & Watch Safebuster (JB-63) (1988), Game & Watch Super Mario Bros. (YM-105) (1988) *built*, Game & Watch Tetris Jr. (TR-66) (1989), Game & Watch Zelda (ZL-65) (1989) *built*, Game & Watch Mario the Juggler (MB-108) (1991) *built*, Game & Watch: Super Mario Bros. 35th Anniversary Edition (2020) *built*, Game & Watch: The Legend of Zelda 35th Anniversary Edition (2021) *built*.
+Game & Watch Ball (AC-01) (1980) *built*, Game & Watch Fire (RC-04) (1980) *built*, Game & Watch Flagman (FL-02) (1980) *built*, Game & Watch Judge (IP-05) (1980) *built*, Game & Watch Vermin (MT-03) (1980) *built*, Game & Watch Chef (FP-24) (1981) *built*, Game & Watch Egg (EG-26) (1981) *built*, Game & Watch Fire (FR-27) (1981) *built*, Game & Watch Helmet (CN-07) (1981) *built*, Game & Watch Lion (LN-08) (1981), Game & Watch Manhole (MH-06) (1981) *built*, Game & Watch Mickey Mouse (MC-25) (1981) *built*, Game & Watch Octopus (OC-22) (1981) *built*, Game & Watch Parachute (PR-21) (1981) *built*, Game & Watch Popeye (PP-23) (1981) *built*, Game & Watch Donkey Kong (DK-52) (1982) *built*, Game & Watch Donkey Kong Jr. (DJ-101) (1982) *built*, Game & Watch Fire Attack (ID-29) (1982) *built*, Game & Watch Green House (GH-54) (1982) *built*, Game & Watch Mickey & Donald (DM-53) (1982), Game & Watch Oil Panic (OP-51) (1982) *built*, Game & Watch Snoopy Tennis (SP-30) (1982) *built*, Game & Watch Turtle Bridge (TL-28) (1982) *built*, Game & Watch Donkey Kong II (JR-55) (1983) *built*, Game & Watch Donkey Kong Jr. (CJ-71) (1983) *built*, Game & Watch Donkey Kong Jr. (CJ-93) (1983) *built*, Game & Watch Lifeboat (TC-58) (1983) *built*, Game & Watch Manhole (NH-103) (1983) *built*, Game & Watch Mario Bros. (MW-56) (1983) *built*, Game & Watch Mario's Bombs Away (TB-94) (1983), Game & Watch Mario's Cement Factory (CM-72) (1983), Game & Watch Mario's Cement Factory (ML-102) (1983) *built*, Game & Watch Pinball (PB-59) (1983), Game & Watch Popeye (PG-74) (1983) *built*, Game & Watch Popeye (PG-92) (1983) *built*, Game & Watch Rain Shower (LP-57) (1983), Game & Watch Snoopy (SM-73) (1983) *built*, Game & Watch Snoopy (SM-91) (1983) *built*, Game & Watch Boxing (BX-301) (1984), Game & Watch Crab Grab (UD-202) (1984) *built*, Game & Watch Donkey Kong 3 (AK-302) (1984), Game & Watch Donkey Kong Circus (MK-96) (1984), Game & Watch Donkey Kong Hockey (HK-303) (1984), Game & Watch Mickey Mouse (DC-95) (1984), Game & Watch Spitball Sparky (BU-201) (1984) *built*, Game & Watch Black Jack (BJ-60) (1985), Game & Watch Tropical Fish (TF-104) (1985) *built*, Game & Watch Balloon Fight (BF-803) (1986), Game & Watch Climber (DR-802) (1986), Game & Watch Squish (MG-61) (1986), Game & Watch Super Mario Bros. (YM-801) (1986), Game & Watch Bomb Sweeper (BD-62) (1987), Game & Watch Super Mario Bros. (YM-901-S) (1987), Game & Watch Balloon Fight (BF-107) (1988) *built*, Game & Watch Climber (DR-106) (1988), Game & Watch Gold Cliff (MV-64) (1988), Game & Watch Safebuster (JB-63) (1988), Game & Watch Super Mario Bros. (YM-105) (1988) *built*, Game & Watch Tetris Jr. (TR-66) (1989), Game & Watch Zelda (ZL-65) (1989) *built*, Game & Watch Mario the Juggler (MB-108) (1991) *built*, Game & Watch: Super Mario Bros. 35th Anniversary Edition (2020) *built*, Game & Watch: The Legend of Zelda 35th Anniversary Edition (2021) *built*.
 
-**Nintendo Game Boy** (5 machines, 1 shapes)
+**Nintendo Game Boy** (5 machines, 0 shapes)
 
-Game Boy (DMG-01) (1989) *built*, Game Boy cartridge (1989) *built*, Game Boy Pocket (MGB-001) (1996) *built*, Game Boy Color (CGB-001) (1998) *built*, Game Boy Light (MGB-101) (1998).
+Game Boy (DMG-01) (1989) *built*, Game Boy cartridge (1989) *built*, Game Boy Pocket (MGB-001) (1996) *built*, Game Boy Color (CGB-001) (1998) *built*, Game Boy Light (MGB-101) (1998) *built*.
 
-**Nintendo Game Boy Advance** (6 machines, 3 shapes)
+**Nintendo Game Boy Advance** (6 machines, 1 shapes)
 
-Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance battery door (2001), Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003), Game Boy Advance SP (AGS-101) (2005), Game Boy Micro (OXY-001) (2005).
+Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance battery door (2001), Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003) *built*, Game Boy Advance SP (AGS-101) (2005) *built*, Game Boy Micro (OXY-001) (2005) *built*.
 
 **Nintendo Game cards** (3 machines, 0 shapes)
 
@@ -951,9 +951,9 @@ Famicom cartridge (1983) *built*, Famicom controller I (1983) *built*, Famicom c
 
 Nintendo 64 (1996) *built*, Nintendo 64 cartridge (1996) *built*, Nintendo 64 controller (1996) *built*, Nintendo 64DD (1999).
 
-**Nintendo Other handheld** (1 machines, 1 shapes)
+**Nintendo Other handheld** (1 machines, 0 shapes)
 
-Pokémon Mini (2001).
+Pokémon Mini (2001) *built*.
 
 **Nintendo SNES and Super Famicom** (9 machines, 1 shapes)
 
@@ -963,9 +963,9 @@ Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Fami
 
 Joy-Con (L) (2017), Joy-Con (R) (2017), Joy-Con grip (2017), Joy-Con pair (2017), Nintendo Switch (2017) *built*, Switch Pro Controller (2017), Switch Pro Controller battery (2017), Switch Pro Controller left grip (2017), Switch Pro Controller rear cover (2017), Switch Pro Controller right grip (2017), Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021).
 
-**Nintendo Switch 2** (1 machines, 1 shapes)
+**Nintendo Switch 2** (1 machines, 0 shapes)
 
-Nintendo Switch 2 (2025).
+Nintendo Switch 2 (2025) *built*.
 
 **Nintendo Virtual Boy** (2 machines, 0 shapes)
 
@@ -1553,15 +1553,15 @@ Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022), Raspberry Pi Pico 
 
 Raspberry Pi Zero (2015) *built*, Raspberry Pi Zero v1.3 (2016) *built*, Raspberry Pi Zero WH (2018) *built*, Raspberry Pi Zero 2 WH *built*.
 
-### Phase 8: TV sticks and boxes (78 machines, 73 shapes to build)
+### Phase 8: TV sticks and boxes (78 machines, 64 shapes to build)
 
-**Amazon Fire TV** (12 machines, 12 shapes)
+**Amazon Fire TV** (12 machines, 4 shapes)
 
-Fire TV (1st generation) (2014), Fire TV Stick (1st generation) (2014), Fire TV (2nd generation) (2015), Fire TV Stick (2nd generation) (2016), Fire TV (3rd generation) (2017), Fire TV Cube (1st generation) (2018), Fire TV Stick 4K (2018), Fire TV Cube (2nd generation) (2019), Fire TV Stick (3rd generation) (2020), Fire TV Stick Lite (2020), Fire TV Stick 4K Max (2021), Fire TV Cube (3rd generation) (2022).
+Fire TV (1st generation) (2014) *built*, Fire TV Stick (1st generation) (2014) *built*, Fire TV (2nd generation) (2015) *built*, Fire TV Stick (2nd generation) (2016) *built*, Fire TV (3rd generation) (2017), Fire TV Cube (1st generation) (2018), Fire TV Stick 4K (2018) *built*, Fire TV Cube (2nd generation) (2019), Fire TV Stick (3rd generation) (2020) *built*, Fire TV Stick Lite (2020) *built*, Fire TV Stick 4K Max (2021) *built*, Fire TV Cube (3rd generation) (2022).
 
-**Google Chromecast** (7 machines, 2 shapes)
+**Google Chromecast** (7 machines, 1 shapes)
 
-Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *built*, Chromecast Audio (2015) *built*, Chromecast Ultra (2016) *built*, Chromecast (3rd generation) (2018) *built*, Chromecast with Google TV (4K) (4th generation) (2020), Chromecast with Google TV (HD) (4th generation) (2022).
+Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *built*, Chromecast Audio (2015) *built*, Chromecast Ultra (2016) *built*, Chromecast (3rd generation) (2018) *built*, Chromecast with Google TV (4K) (4th generation) (2020) *built*, Chromecast with Google TV (HD) (4th generation) (2022).
 
 **Nvidia Shield TV** (5 machines, 5 shapes)
 
@@ -1571,11 +1571,11 @@ Shield TV (2015), Shield TV Pro (2015), Shield TV (2017), Shield TV (2019), Shie
 
 Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010), Roku XD (2050) (2010), Roku XDS (2100) (2010), Roku 2 HD (3000) (2011), Roku 2 XD (3050) (2011), Roku 2 XS (3100) (2011), Roku LT (2400) (2011), Roku HD (2500) (2012), Roku LT (2450) (2012), Roku Streaming Stick, MHL (3400, 3420) (2012), Roku 1, SE (2710) (2013), Roku 2 (2720) (2013), Roku 3 (4200) (2013), Roku LT (2700) (2013), Roku Streaming Stick, HDMI (3500) (2014), Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016), Roku Express+ (3710) (2016), Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016), Roku Ultra (4640) (2016), Roku Express (3900) (2017), Roku Express+ (3910) (2017), Roku Streaming Stick (3800) (2017), Roku Streaming Stick+ (3810) (2017), Roku Ultra (4660) (2017), Roku Premiere (3920) (2018), Roku Premiere+ (3921) (2018), Roku Ultra (4661) (2018), Roku Express+ (3931) (2019), Roku Express, SE, LE (3930) (2019), Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020), Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021), Roku Express 4K+ (3941) (2021), Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021), Roku Streaming Stick 4K+ (3821) (2021), Roku Ultra LT (4801) (2021), Roku Express (3960) (2022), Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025), Roku Streaming Stick Plus (3830) (2025).
 
-### Phase 9: Android phones and tablets (190 machines, 106 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 102 shapes to build)
 
-**Google Nexus** (12 machines, 3 shapes)
+**Google Nexus** (12 machines, 2 shapes)
 
-Nexus One (2010) *built*, Nexus S (2010) *built*, Galaxy Nexus (2011) *built*, Nexus 10 (2012), Nexus 4 (2012) *built*, Nexus 7 (2012) *built*, Nexus 5 (2013) *built*, Nexus 7 (2013) *built*, Nexus 6 (2014), Nexus 9 (2014) *built*, Nexus 5X (2015), Nexus 6P (2015) *built*.
+Nexus One (2010) *built*, Nexus S (2010) *built*, Galaxy Nexus (2011) *built*, Nexus 10 (2012), Nexus 4 (2012) *built*, Nexus 7 (2012) *built*, Nexus 5 (2013) *built*, Nexus 7 (2013) *built*, Nexus 6 (2014), Nexus 9 (2014) *built*, Nexus 5X (2015) *built*, Nexus 6P (2015) *built*.
 
 **Google Pixel** (39 machines, 12 shapes)
 
@@ -1613,13 +1613,13 @@ Nokia X30 5G *built*.
 
 Nokia XR20 *built*, Nokia XR21 *built*.
 
-**Samsung Galaxy Note** (5 machines, 2 shapes)
+**Samsung Galaxy Note** (5 machines, 1 shapes)
 
-Galaxy Note (2011), Galaxy Note II (2012) *built*, Galaxy Note 4 (2014) *built*, Galaxy Note7 (2016) *built*, Galaxy Note20 (2020).
+Galaxy Note (2011), Galaxy Note II (2012) *built*, Galaxy Note 4 (2014) *built*, Galaxy Note7 (2016) *built*, Galaxy Note20 (2020) *built*.
 
-**Samsung Galaxy S** (25 machines, 2 shapes)
+**Samsung Galaxy S** (25 machines, 0 shapes)
 
-Galaxy S II (2011) *built*, Galaxy S III (2012) *built*, Galaxy S4 (2013) *built*, Galaxy S5 (2014) *built*, Galaxy S6 (2015) *built*, Galaxy S7 (2016), Galaxy S8 (2017) *built*, Galaxy S9 (2018), Galaxy S10 (2019) *built*, Galaxy S20 (2020) *built*, Galaxy S21 (2021) *built*, Galaxy S22 (2022) *built*, Galaxy S23 (2023) *built*, Galaxy S24 (2024) *built*, Galaxy S24 Ultra (2024) *built*, Galaxy S24+ (2024) *built*, Galaxy S25 (2025) *built*, Galaxy S25 Edge (2025) *built*, Galaxy S25 FE (2025) *built*, Galaxy S25 Ultra (2025) *built*, Galaxy S25+ (2025) *built*, Galaxy S26 (2026) *built*, Galaxy S26 Ultra (2026) *built*, Galaxy S26+ (2026) *built*, Galaxy S *built*.
+Galaxy S II (2011) *built*, Galaxy S III (2012) *built*, Galaxy S4 (2013) *built*, Galaxy S5 (2014) *built*, Galaxy S6 (2015) *built*, Galaxy S7 (2016) *built*, Galaxy S8 (2017) *built*, Galaxy S9 (2018) *built*, Galaxy S10 (2019) *built*, Galaxy S20 (2020) *built*, Galaxy S21 (2021) *built*, Galaxy S22 (2022) *built*, Galaxy S23 (2023) *built*, Galaxy S24 (2024) *built*, Galaxy S24 Ultra (2024) *built*, Galaxy S24+ (2024) *built*, Galaxy S25 (2025) *built*, Galaxy S25 Edge (2025) *built*, Galaxy S25 FE (2025) *built*, Galaxy S25 Ultra (2025) *built*, Galaxy S25+ (2025) *built*, Galaxy S26 (2026) *built*, Galaxy S26 Ultra (2026) *built*, Galaxy S26+ (2026) *built*, Galaxy S *built*.
 
 **Samsung Galaxy Tab** (19 machines, 14 shapes)
 

@@ -12,6 +12,11 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Added the Galaxy Note20, Galaxy S7, Galaxy S9, Nexus 5X and Chromecast with Google TV (4K). / Galaxy Note20、Galaxy S7、Galaxy S9、Nexus 5X、Chromecast with Google TV（4K）を追加しました。
+- Added six Amazon Fire TV Sticks and two Fire TV boxes. / AmazonのFire TV Stickを6機種、Fire TVのボックス型を2機種追加しました。
+- Added ten Game & Watch models across the Gold, Table Top, Panorama and Super Colour series. / ゲーム＆ウオッチのゴールド、テーブルトップ、パノラマ、スーパーカラーの4シリーズに、合わせて10機種を追加しました。
+- Added the Nintendo Switch 2, Color TV-Game 6, Color TV-Game 15 and Color TV-Game Block Breaker. / ニンテンドースイッチ2、カラーテレビゲーム6、カラーテレビゲーム15、カラーテレビゲーム ブロック崩しを追加しました。
+- Added the Nintendo DS Lite, DSi, DSi XL, Game Boy Advance SP (AGS-001 and AGS-101), Game Boy Micro, Game Boy Light and Pokémon mini. / ニンテンドーDS Lite、ニンテンドーDSi、ニンテンドーDSi LL、ゲームボーイアドバンスSP（AGS-001とAGS-101）、ゲームボーイミクロ、ゲームボーイライト、ポケモンミニを追加しました。
 - Added the NES top loader, the smaller Super NES, the Virtual Boy, the NES Classic Edition, the Super NES Classic Edition and the Wii Family Edition. / 上からカセットを差し込むNES、小型のスーパーNES、バーチャルボーイ、NESとスーパーNESのミニ版、Wiiファミリーエディションを追加しました。
 - Drew the Game & Watch for the 35th anniversary of The Legend of Zelda, green with a gold face; SELECT and START press with the rest, and the picture on the glass is our own. / 「ゼルダの伝説」35周年の Game & Watch を描きました。緑の本体に金色の前面で、SELECT と START を含むボタンが押せます。画面の絵はオリジナルです。
 - Drew five more handhelds of the 3DS family: the New 3DS, New 3DS XL, 3DS XL and New 2DS XL, shut until opened, with a lid on its hinge, and the 2DS. The keys, the pads and the shoulder keys go down, and each takes a game card. / 3DS シリーズの携帯ゲーム機をさらに5機種描きました。New 3DS、New 3DS XL、3DS XL、New 2DS XL は閉じた状態から開けられ、ほかに 2DS があります。ボタン、パッド、L・R ボタンが押せて、ゲームカードを差し込めます。

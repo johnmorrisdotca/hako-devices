@@ -1,3 +1,12 @@
+import { PRESSINGS as NINTENDO_WATCH_PRESSINGS } from "./nintendo-watch-moving.ts";
+import { PLACES as NINTENDO_WATCH_PLACES } from "./nintendo-watch-moving.ts";
+import { OPENINGS as NINTENDO_WATCH_OPENINGS } from "./nintendo-watch-moving.ts";
+import { PRESSINGS as NINTENDO_TV_PRESSINGS } from "./nintendo-tv-moving.ts";
+import { PLACES as NINTENDO_TV_PLACES } from "./nintendo-tv-moving.ts";
+import { OPENINGS as NINTENDO_TV_OPENINGS } from "./nintendo-tv-moving.ts";
+import { PRESSINGS as NINTENDO_HANDHELDS_PRESSINGS } from "./nintendo-handhelds-moving.ts";
+import { PLACES as NINTENDO_HANDHELDS_PLACES } from "./nintendo-handhelds-moving.ts";
+import { OPENINGS as NINTENDO_HANDHELDS_OPENINGS } from "./nintendo-handhelds-moving.ts";
 import { OPENINGS as LATE_OPENINGS, PLACES as LATE_PLACES, PRESSINGS as LATE_PRESSINGS } from "./nintendo-late-moving.ts";
 import { FOLD_OPENINGS, FOLD_PLACES, FOLDS } from "./handheld-rows.ts";
 // The rails and card slots of the 2017 handheld, its detachable controls and the smaller handheld.
@@ -22,6 +31,9 @@ const card = (x: number, y: number): Place => ({
 });
 
 export const NINTENDO_PLACES: Record<string, Record<string, Place>> = {
+  ...NINTENDO_WATCH_PLACES,
+  ...NINTENDO_TV_PLACES,
+  ...NINTENDO_HANDHELDS_PLACES,
   ...LATE_PLACES,
   [tablet]: {
     ...rails(86.5, 96),
@@ -49,6 +61,9 @@ const flap = (x: number, y: number): Opening => ({
 });
 
 export const NINTENDO_OPENINGS: Record<string, Record<string, Opening>> = {
+  ...NINTENDO_WATCH_OPENINGS,
+  ...NINTENDO_TV_OPENINGS,
+  ...NINTENDO_HANDHELDS_OPENINGS,
   ...LATE_OPENINGS,
   "game-boy-advance-agb-001": {
     battery: { hinge: { at: [0, 2.7, -16.8], axis: [1, 0, 0] }, angle: -95, angleFrom: null, sound: "battery-door" },
@@ -66,6 +81,9 @@ export const NINTENDO_OPENINGS: Record<string, Record<string, Opening>> = {
 };
 
 export const NINTENDO_PRESSINGS: Record<string, Pressing> = {
+  ...NINTENDO_WATCH_PRESSINGS,
+  ...NINTENDO_TV_PRESSINGS,
+  ...NINTENDO_HANDHELDS_PRESSINGS,
   ...LATE_PRESSINGS,
   [tablet]: { sound: "pad-button" },
   [left]: { sound: "pad-button" },

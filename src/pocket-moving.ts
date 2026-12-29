@@ -1,3 +1,6 @@
+import { PHONES_PRESSINGS } from "./phones-moving.ts";
+import { PHONES_PLACES } from "./phones-moving.ts";
+import { PHONES_OPENINGS } from "./phones-moving.ts";
 import type { Opening, Place, Plug, Pressing } from "./moving.ts";
 
 const upright = { at: [0, 0, 0], axis: [0, 1, 0] } as const;
@@ -10,6 +13,7 @@ const settings = Object.fromEntries(Array.from({ length: 8 }, (_, i): [string, O
 ]));
 
 export const POCKET_OPENINGS: Record<string, Record<string, Opening>> = {
+  ...PHONES_OPENINGS,
   "nokia-3310": {
     // Service manual p. 3. Hold the catch, slide towards the head, then
     // lift the cover clear. The distances and the battery angle are estimates.
@@ -34,6 +38,7 @@ export const POCKET_OPENINGS: Record<string, Record<string, Opening>> = {
 };
 
 export const POCKET_PRESSINGS: Record<string, Pressing> = {
+  ...PHONES_PRESSINGS,
   "nokia-3310": { sound: "phone-key", typed: {
     Enter: "navigate", Backspace: "clear", ArrowUp: "up", ArrowDown: "down", NumpadMultiply: "star",
     ...Object.fromEntries(Array.from({ length: 10 }, (_, n) => [`Numpad${n}`, String(n)])),
@@ -49,6 +54,7 @@ const pack = { at: [0, 100, -6], into: [0, 1, 0], up: [0, 0, 1] } as const;
 const battery = { at: [0, 53, 0], into: [0, 1, 0], up: [0, 0, 1] } as const;
 
 export const POCKET_PLACES: Record<string, Record<string, Place>> = {
+  ...PHONES_PLACES,
   "nokia-3310": {
     front: { ...front, takes: ["nokia-3310-front-cover"], own: true, sound: "plug" },
     back: { ...back, takes: ["nokia-3310-back-cover"], own: true, behind: true, sound: "plug" },

@@ -1,3 +1,14 @@
+import { CAST_GOOGLE_TV_GADGETS } from "./cast-google-tv.ts";
+import { FIRE_TV_GADGETS } from "./cast-fire-tv.ts";
+import { TABLETOP_GADGETS } from "./game-and-watch-tabletop.ts";
+import { PANORAMA_GADGETS } from "./game-and-watch-panorama.ts";
+import { GOLD_GADGETS } from "./game-and-watch-gold.ts";
+import { UPRIGHT_WATCH_GADGETS } from "./game-and-watch-upright.ts";
+import { SWITCH_2 } from "./switch-2.ts";
+import { COLOR_TV_GAMES } from "./consoles-tv-game.ts";
+import { UPRIGHT_GADGETS } from "./handhelds-upright.ts";
+import { DS_GADGETS } from "./handhelds-ds.ts";
+import { ADVANCE_GADGETS } from "./handhelds-advance.ts";
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import { NINTENDO_LATE } from "./consoles-nintendo-late.ts";
 import type { Making } from "../doors.ts";
@@ -130,6 +141,17 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...SILVER_GADGETS,
   ...COLOUR_WATCH_GADGETS,
   ...FOLD_GADGETS,
+  ...CAST_GOOGLE_TV_GADGETS,
+  ...FIRE_TV_GADGETS,
+  ...TABLETOP_GADGETS,
+  ...PANORAMA_GADGETS,
+  ...GOLD_GADGETS,
+  ...UPRIGHT_WATCH_GADGETS,
+  ...SWITCH_2,
+  ...COLOR_TV_GAMES,
+  ...UPRIGHT_GADGETS,
+  ...DS_GADGETS,
+  ...ADVANCE_GADGETS,
   ...NINTENDO_LATE,
   ...SLAB_2DS_GADGETS,
   ...MULTI_GADGETS,
