@@ -73,7 +73,7 @@ function mouthOf(g: THREE.BufferGeometry): Mouth | null {
   if (g.userData.inside) return null;
   const count = g.getAttribute("position").count;
   const marked = g.userData.mouth as number | undefined;
-  if ((count < 18 && !g.userData.port) || count > 600) return null;
+  if ((count < 18 && marked === undefined && !g.userData.port) || count > 600) return null;
   const [a, b, c] = [at(g, 0), at(g, 1), at(g, 2)];
   const out = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
   if (out.lengthSq() < 0.5) return null;

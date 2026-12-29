@@ -1,5 +1,6 @@
 // The Nokia 5110 of 1998, followed on a straight photograph of its front (1903 by 3383 pixels) and a photograph of its back with the pack off. The published size is 132 × 47.5 × 31 mm; the stub of the
 // antenna stands over that. Heights of raised parts, the travel of the keys and the depth of the pack are estimates.
+import { own } from "../ports-own.ts";
 import * as THREE from "three";
 import { type DeviceState, openOf, placesOf } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
@@ -142,9 +143,8 @@ function antenna(): Piece[] {
 /** The plug sockets and the contacts for a desk stand in the foot. */
 function foot(): Piece[] {
   return [
-    sheet("hole", oval(0, 0, 1.7, 1.7, 16), facing.bottom(-9, -0.02, 2), { weight: 0.4 }),
-    sheet("hole", roundRect(12, 3.4, 1.2, 3), facing.bottom(4, -0.02, 2), { weight: 0.4 }),
-    ...[-0.5, 1.5, 3.5, 5.5, 7.5].map((x) => sheet("gold", roundRect(0.8, 2.4, 0.2, 2), facing.bottom(x, -0.06, 2), { weight: 0, only: "mesh" })),
+    ...own(oval(0, 0, 1.7, 1.7, 16), facing.bottom(-9, -0.02, 2), { pins: [1], weight: 0.4 }),
+    ...own(roundRect(12, 3.4, 1.2, 3), facing.bottom(4, -0.02, 2), { pins: [5], deep: 4, weight: 0.4 }),
   ];
 }
 

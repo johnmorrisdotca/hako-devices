@@ -7,6 +7,7 @@ import type { Material } from "../kit.ts";
 import { rbox } from "../kit.ts";
 import { middle, mirrored, numbered, oval, type PhoneKey, phoneKeys, PHONE_SIGNS, plateOn, type Says, traced, traceShape } from "./phone-parts.ts";
 import { body } from "./pocket-parts.ts";
+import { own } from "../ports-own.ts";
 import { barShell, faceOf, glassOf } from "./bar-shell.ts";
 import { strokes } from "./calculator-parts.ts";
 import type { Board, Box4, Candybar, Cap, Sign } from "./candybar-types.ts";
@@ -411,7 +412,7 @@ export function candybar(row: Candybar): Gadget {
       ...behind(),
       ...(row.fittings?.(rear) ?? []),
       // the plug of the charger and the connector in the foot
-      ...(row.blind ? [] : [sheet("hole", oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { weight: 0.4 }), sheet("hole", roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { weight: 0.4 })]),
+      ...(row.blind ? [] : [...own(oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { pins: [1], weight: 0.4 }), ...own(roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { pins: [10], deep: 4, weight: 0.4 })]),
     ],
   };
 }
