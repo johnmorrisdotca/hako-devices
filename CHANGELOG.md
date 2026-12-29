@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew four more Apple keyboards: the wired aluminium keyboard with a number pad, the Lisa Keyboard, the AppleDesign Keyboard and the Newton Keyboard. Every key is written on and goes down when pressed. / Appleのキーボードをさらに4つ描きました。テンキー付きの有線アルミキーボード、Lisa、AppleDesign、Newtonのキーボードです。どのキーにも文字があり、押せます。
 - Drew forty-three PowerBooks from before the G4: the 100 series, the Duo, the 190 and 5300, the 1400, the 500 series, the 2400c, the 3400c and the G3. Every key is written on and goes down when pressed. / G4より前の PowerBook を43台描きました。100シリーズ、Duo、190と5300、1400、500シリーズ、2400c、3400c、G3です。どのキーにも文字があり、押せます。
 - Drew seven folding phones with screens inside: the Surface Duo and Duo 2, the Pixel Fold, the Galaxy Z Fold2, Z Fold4, Z Fold7 and Z Flip4. They stand shut, half open or open, and their side keys press. The screens inside are lit, and a Duo turns right round until it is back to back. / 中に画面がある折りたたみスマートフォンを7台描きました。Surface Duo と Duo 2、Pixel Fold、Galaxy Z Fold2、Z Fold4、Z Fold7、Z Flip4です。閉じた状態、半開き、開いた状態にできます。横のボタンは押せます。中の画面は点灯し、Duoは背中合わせになるまで回ります。
 - Added the three clamshell iBooks to the catalogue, and their keyboard: the 1999 iBook, the FireWire iBook and the Special Edition. The lid, the handle and the CD tray move, and every key goes down when pressed. / 貝殻形の iBook 3機種とそのキーボードを一覧に加えました。1999年の iBook、FireWire の iBook、Special Edition です。ふた、取っ手、CDトレイが動きます。どのキーも押せます。

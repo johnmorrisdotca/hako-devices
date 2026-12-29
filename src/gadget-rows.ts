@@ -331,6 +331,10 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["gopro-hero5-session", "GoPro HERO5 Session", "classics", [38, 36, 38], {}],
   ["gopro-max", "GoPro MAX", "classics", [64, 41, 69], {}],
   ["dji-osmo-action", "DJI Osmo Action", "classics", [65, 35, 42], {}],
+  ["apple-keyboard-aluminium", "Apple Keyboard (aluminium, 109 and 78 keys)", "classics", [428, 115, 15], {}],
+  ["lisa-keyboard", "Lisa Keyboard", "classics", [462, 165, 49], {}],
+  ["appledesign-keyboard", "AppleDesign Keyboard", "classics", [482, 180, 46], {}],
+  ["newton-keyboard", "Newton Keyboard", "classics", [264, 103, 27], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

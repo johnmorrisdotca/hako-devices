@@ -1,4 +1,4 @@
-import { appleKeyboardII, appleKeyboardM0116, appleKeyboardWhite, appleProKeyboard, appleUsbKeyboard, appleWirelessKeyboard2007, magicKeyboard2015, magicKeyboard2021, magicKeyboardNumeric, desktopBusKeyboard, extendedKeyboard, extendedKeyboardII, macNumericKeypad, macPlusKeyboard } from "./apple-keyboards.ts";
+import { appleDesignKeyboard, appleKeyboardAluminium, lisaKeyboard, newtonKeyboard, appleKeyboardII, appleKeyboardM0116, appleKeyboardWhite, appleProKeyboard, appleUsbKeyboard, appleWirelessKeyboard2007, magicKeyboard2015, magicKeyboard2021, magicKeyboardNumeric, desktopBusKeyboard, extendedKeyboard, extendedKeyboardII, macNumericKeypad, macPlusKeyboard } from "./apple-keyboards.ts";
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import { desktopBusMouse, desktopBusMouseII, lisaMouse, macintoshMouse, magicMouse1, magicMouse2, magicMouse3, mightyMouse, mouseII, mouseIIe, proMouse } from "./apple-mice.ts";
 import type { Making } from "../doors.ts";
@@ -132,6 +132,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "apple-usb-keyboard": appleUsbKeyboard,
   "apple-pro-keyboard": appleProKeyboard,
   "apple-keyboard-white": appleKeyboardWhite,
+  "apple-keyboard-aluminium": appleKeyboardAluminium,
+  "lisa-keyboard": lisaKeyboard,
+  "appledesign-keyboard": appleDesignKeyboard,
+  "newton-keyboard": newtonKeyboard,
   "apple-wireless-keyboard-2007": appleWirelessKeyboard2007,
   "magic-keyboard-2015": magicKeyboard2015,
   "magic-keyboard-numeric": magicKeyboardNumeric,

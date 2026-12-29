@@ -3,7 +3,7 @@ import type { Vec3 } from "../kit.ts";
 import { type CapLayout, type CapRow, type CapShape, caps } from "../caps.ts";
 import type { LegendSet } from "../legends.ts";
 import type { Material } from "../materials.ts";
-import { atHeight, circle, facing, type Gadget, inset, type Piece, place, pushed, roundRect, sheet, skin, solid, stud, wire } from "../solid.ts";
+import { atHeight, bar, circle, facing, type Gadget, inset, type Piece, place, pushed, roundRect, sheet, skin, solid, stud, wire } from "../solid.ts";
 
 const { atan2, PI } = Math;
 const U = 19.05;
@@ -34,6 +34,8 @@ export interface Board {
   blocks: readonly Block[];
   /** One plate of the well's material over the whole top, in place of one under each block. */
   plate?: boolean;
+  /** A case that is a plate this thick lying on a slope, not a wedge down to the desk. */
+  thick?: number;
   extra?: (on: (x: number, z: number, lift?: number) => ReturnType<typeof place>, top: (z: number) => number) => Piece[];
 }
 
@@ -85,8 +87,9 @@ export function keyboard(board: Board): Gadget {
   const plan = roundRect(w, d, board.corner, 2);
   const low = Math.min(front, back);
   const ring = (by: number, y: (z: number) => number): Vec3[] => atHeight(inset(plan, by), 0).map(([x, , z]) => [x, y(z), z]);
-  const ease = Math.min(1.2, low / 4);
-  const shell = skin([ring(ease + 0.3, () => 0), ring(0, () => ease), ring(0, (z) => top(z) - ease), ring(ease, (z) => top(z))], 30);
+  const ease = Math.min(1.2, (board.thick ?? low) / 4);
+  const under = (z: number) => (board.thick ? Math.max(0, top(z) - board.thick) : 0);
+  const shell = skin([ring(ease + 0.3, under), ring(0, (z) => under(z) + ease), ring(0, (z) => top(z) - ease), ring(ease, (z) => top(z))], 30);
   return {
     pieces: [
       solid(board.body, shell, place(), { weight: 1.6, crease: 18 }),
@@ -97,7 +100,7 @@ export function keyboard(board: Board): Gadget {
         ...layoutOf(board, block).flatMap((layout) => caps(layout, on(block.x, block.z, 0.1))),
       ]),
       ...(board.extra?.(on, top) ?? []),
-      ...[-1, 1].flatMap((sx) => [-1, 1].map((sz) => stud("rubber", 6, 0.8, 0.2, facing.bottom(sx * (w / 2 - 18), 0.1, sz * (d / 2 - 14)), { only: "mesh" }, 14))),
+      ...[-1, 1].flatMap((sx) => (board.thick ? [1] : [-1, 1]).map((sz) => stud("rubber", 6, 0.8, 0.2, facing.bottom(sx * (w / 2 - 18), board.thick ? under(sz * (d / 2 - 14)) + 0.1 : 0.1, sz * (d / 2 - 14)), { only: "mesh" }, 14))),
     ],
     prints: [{ id: "front", at: [0, front * 0.55, d / 2 + 0.2], turn: [0, 0, 0], w: Math.min(120, w / 2), h: Math.min(8, front * 0.6) }],
   };
@@ -274,8 +277,8 @@ export const appleProKeyboard = (): Gadget => clearKeyboard("plastic-char", "con
 export const appleKeyboardWhite = (): Gadget => clearKeyboard("plastic-white", "console-white");
 
 /** An aluminium keyboard of the flat years: white keys on a thin slab. */
-const slab = (size: Board["size"], blocks: readonly Block[], extra: Board["extra"]): Gadget =>
-  keyboard({ size, corner: 7, body: "alu", caps: "console-white", well: "plastic-dove-grey", plate: true, shape: FLAT, travel: 1, legends: "mac-full", gap: 3, blocks, extra });
+const slabBoard = (size: Board["size"], blocks: readonly Block[], extra: Board["extra"]): Board => ({ size, corner: 7, body: "alu", caps: "console-white", well: "plastic-dove-grey", plate: true, shape: FLAT, travel: 1, legends: "mac-full", gap: 3, blocks, extra });
+const slab = (size: Board["size"], blocks: readonly Block[], extra: Board["extra"]): Gadget => keyboard(slabBoard(size, blocks, extra));
 
 /** The keys of the compact keyboards: a low row of function keys, five full rows and half-high arrows up and down. */
 const compactBlocks = (z: number, top: string, bottom: string): Block[] => {
@@ -328,3 +331,100 @@ export const appleWirelessKeyboard2007 = (): Gadget =>
       { ...stud("alu-dark", 9, 2, 0.6, facing.right(140.4, 9.8, -57), {}, 20), press: { names: ["power"], travel: 0.8 } },
     ],
   );
+
+/** The wired aluminium keyboard with a number pad (A1243): a thin plate tilted on a white bar that carries a USB socket in each end. Size measured from photographs against the 19.05 mm from key to key. */
+export const appleKeyboardAluminium = (): Gadget => {
+  const z = 7.7;
+  const fn = z - 2.9 * U;
+  const [main, nav, num] = [-72.7, 100, 172.7];
+  const board = slabBoard(
+    [428, 115, 5, 13],
+    [
+      { x: main, z: fn, across: 14.5, rows: ["escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 eject"], deep: 0.82 },
+      { x: main, z, across: 14.5, rows: [`${DIGITS} delete:1.5`, `tab:1.5 ${QWERTY} backslash`, `caps-lock:1.75 ${HOME} return:1.75`, `shift:2.25 ${BOTTOM} shift-right:2.25`, "control:1.5 option:1.25 command:1.5 space:6 command-right:1.5 option-right:1.25 control-right:1.5"] },
+      { x: nav, z: fn, across: 3, rows: ["f13 f14 f15"], deep: 0.82 },
+      { x: nav, z: z - 1.5 * U, across: 3, rows: ["fn home page-up", "forward-delete end page-down"] },
+      { x: nav, z: z + U, across: 1, rows: ["arrow-up"] },
+      { x: nav, z: z + 2 * U, across: 3, rows: ["arrow-left arrow-down arrow-right"] },
+      { x: num, z: fn, across: 4, rows: ["f16 f17 f18 f19"], deep: 0.82 },
+      { x: num, z, across: 4, rows: PAD },
+    ],
+    () => [
+      bar("plastic-white", 420, 7.4, 15, 2, place(0, 3.8, -44), { weight: 1 }),
+      ...[-1, 1].map((s) => sheet("hole", roundRect(12, 4.6, 0.6, 2), (s > 0 ? facing.right : facing.left)(s * 210.05, 3.8, -44), { weight: 0.6 })),
+      ...usbLead("plastic-white", 9.6, -57.5),
+    ],
+  );
+  return keyboard({ ...board, well: "console-silver", thick: 4.6 });
+};
+
+/** A ring a little inside the edge of a top, as a shallow groove. */
+const groove = (mat: Material, w: number, d: number, r: number, at: ReturnType<typeof place>): Piece => sheet(mat, roundRect(w, d, r, 3), at, { holes: [roundRect(w - 2.6, d - 2.6, Math.max(0.5, r - 1.3), 3)], weight: 0.6 });
+
+/** The keyboard of the Lisa, on its coiled cord. Its size is measured from a photograph of its top against the 19.05 mm from key to key. */
+export const lisaKeyboard = (): Gadget =>
+  keyboard({
+    size: [462, 165, 24, 40], corner: 8, body: "case-beige", caps: "key-taupe", well: "plastic-char", shape: TALL, travel: 3.5, legends: "compact",
+    blocks: [
+      { x: -56.5, z: 2 - U / 2, across: 14.5, rows: [`${DIGITS} backspace:1.5`, `tab:1.5 ${QWERTY} backslash`, `caps-lock:1.75 ${HOME} return:1.75`, `shift:2.25 ${BOTTOM} shift-right:2.25`] },
+      // the bottom row is shorter than the rest at both ends, and the case shows beside it
+      { x: -56.5 - U / 4, z: 2 + 2 * U, across: 12, rows: ["option command:1.25 space:7.5 enter:1.25 option-right"] },
+      { x: 156.5, z: 0, across: 4, rows: ["numpad-clear numpad-subtract numpad-add numpad-multiply", "numpad7 numpad8 numpad9 numpad-divide", "numpad4 numpad5 numpad6 numpad-comma", "numpad1 numpad2 numpad3 numpad-enter:1:2", "numpad0:2 numpad-decimal"] },
+    ],
+    extra: (on, top) => [
+      groove("beige-shade", 448, 150, 6, on(0, 1.5)),
+      bar("case-beige", 458, 10, 4, 1.8, on(0, -76, 1.2), { weight: 0.9 }),
+      sheet("console-white", roundRect(13, 11, 1, 2), on(-205, 52), { weight: 0.5, only: "mesh" }),
+      ...coil("plastic-mid-grey", 12, -82.5, -185),
+      sheet("hole", roundRect(12, 9, 1, 2), facing.back(-185, top(-82.5) / 2, -82.6), { weight: 0.6 }),
+    ],
+  });
+
+/** The AppleDesign Keyboard of 1994: the extended layout with the power key at the back right and a panel of three lamps beside it. 482 mm wide (Computer History Museum); the rest is measured from photographs. */
+export const appleDesignKeyboard = (): Gadget => {
+  const [w, main, nav, num, z, fn] = [482, -81.2, 105, 187, 27.7, -39];
+  return keyboard({
+    size: [w, 180, 20, 36], corner: 4, body: "console-pale", caps: "console-silver", well: "console-grey", shape: { ...LOW, round: 0.8 }, travel: 3, legends: "compact",
+    blocks: [
+      { x: -219.6, z: fn, across: 1, rows: ["escape"] },
+      ...[-154, -67.6, 22.7].map((x, i): Block => ({ x, z: fn, across: 4, rows: [[1, 2, 3, 4].map((k) => `f${k + 4 * i}`).join(" ")] })),
+      { x: nav, z: fn, across: 3, rows: ["f13 f14 f15"] },
+      { x: main, z, across: 15, rows: [...FULL_ROWS, "control:1.5 option:1.25 command:1.5 space:6.5 command-right:1.5 option-right:1.25 control-right:1.5"] },
+      { x: nav, z: z - 1.5 * U, across: 3, rows: ["help home page-up", "forward-delete end page-down"] },
+      { x: nav, z: z + U, across: 1, rows: ["arrow-up"] },
+      { x: nav, z: z + 2 * U, across: 3, rows: ["arrow-left arrow-down arrow-right"] },
+      { x: num, z, across: 4, rows: PAD },
+    ],
+    extra: (on, top) => [
+      sheet("console-white", roundRect(52, 22, 1.5, 2), on(172, fn), { weight: 0.6, only: "mesh" }),
+      ...[-16, 0, 16].map((dx) => sheet("plastic-grey", roundRect(5, 2, 0.6, 2), on(172 + dx, fn + 6), { lift: 0.14, weight: 0.4, only: "mesh" })),
+      ...powerKey(on(217, fn, 0.1), "console-silver", 17, 15).map((piece, i): Piece => (i === 2 && piece.is === "solid" ? { ...piece, only: "mesh" } : piece)),
+      // underneath: the cord's channel, the label, the two folding feet and the two pads
+      sheet("console-mist", roundRect(64, 66, 4, 3), facing.bottom(0, -0.02, -54), { weight: 0.5, only: "mesh" }),
+      sheet("console-mist", roundRect(118, 66, 2, 3), facing.bottom(112, -0.02, 12), { weight: 0.5, only: "mesh" }),
+      ...[-1, 1].map((s) => sheet("console-mist", roundRect(26, 22, 2, 2), facing.bottom(s * 212, -0.02, -66), { weight: 0.6, only: "mesh" })),
+      ...[-1, 1].map((s) => sheet("rubber", roundRect(12, 12, 1, 2), facing.bottom(s * 205, -0.04, 68), { weight: 0.5, only: "mesh" })),
+      wire("plastic-dove-grey", [[0, top(-90) - 12, -89], [0, top(-90) - 14, -102], [22, 2.6, -116]], 2.6, { weight: 1 }),
+      bar("plastic-dove-grey", 12, 9, 22, 3, place(31, 4.6, -118, 0, 77, 0), { weight: 0.9 }),
+    ],
+  });
+};
+
+/** The Newton Keyboard (X0044): a small black board of closely set keys in a raised frame, on a short cord. 264 by 103 by 27 mm (RetroTechWiki). */
+export const newtonKeyboard = (): Gadget =>
+  keyboard({
+    size: [264, 103, 13, 20], corner: 4, body: "matt-black", caps: "plastic-char", well: "plastic-black", shape: { high: 6.4, side: 1.6, front: 2.4, back: 0.8, dish: 0.4, round: 1 }, travel: 2.5, legends: "compact", unit: 16, gap: 1.2,
+    blocks: [{ x: 0, z: -2, across: 14.5, rows: [`${DIGITS} delete:1.5`, `tab:1.5 ${QWERTY} backslash`, `caps-lock:1.75 ${HOME} return:1.75`, `shift:2.25 ${BOTTOM} shift-right:2.25`, "control:1.5 option:1.75 command:1.5 space:5.75 arrow-left arrow-right arrow-down arrow-up"] }],
+    extra: (on, top) => [
+      bar("matt-black", 262, 8.6, 5.6, 1.8, on(0, -46.8, 1.8), { weight: 0.9 }),
+      bar("matt-black", 262, 10.4, 4, 1.8, on(0, 45.8, 1), { weight: 0.9 }),
+      ...[-1, 1].map((s) => bar("matt-black", 14.6, 82, 5, 1.8, on(s * 124.4, -2, 1.5), { weight: 0.9 })),
+      // underneath: the label's plate, six screws and four feet
+      sheet("plastic-black", roundRect(104, 38, 1, 2), facing.bottom(0, -0.02, 6), { weight: 0.6 }),
+      ...[-124, 0, 124].flatMap((x) => [-44, 44].map((z) => sheet("hole", circle(2.4, 16), facing.bottom(x, -0.03, z), { weight: 0.5 }))),
+      ...[-1, 1].flatMap((s) => [-27, 29].map((z) => sheet("rubber", roundRect(5, 17, 2.4, 3), facing.bottom(s * 110, -0.03, z), { weight: 0.5 }))),
+      wire("plastic-black", [[-80, top(-52) - 6, -51], [-80, top(-52) - 8, -60], [-72, 2.2, -74], [-30, 2.2, -88], [30, 2.2, -86], [62, 2.2, -92]], 2.2, { weight: 1 }),
+      bar("plastic-black", 24, 9, 11, 3, place(74, 4.6, -92), { weight: 0.9 }),
+      wire("steel", [[86, 4.6, -92], [93, 4.6, -92]], 3.6, { weight: 0.7 }, 4, 10),
+    ],
+  });
