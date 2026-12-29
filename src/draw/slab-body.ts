@@ -11,10 +11,14 @@ import { roundedOn, slabOnStand } from "./tablets.ts";
 /** The colour of the shell's edge in a drawing, by its material. */
 const EDGE_COLOUR: Readonly<Record<string, string>> = { alu: "#5d6b80", "shell-silver": "#5d6b80", "shell-white": "#6b7688", "plastic-white": "#6b7688" };
 
+/** The front of a white tablet in a line drawing. */
+const PALE_FRONT = "#d9dde3";
+
 export function drawSlabBody(d: Drawing, model: Box, body: SlabBody) {
   const portrait = !body.landscape;
   const shell = body.kickstand && body.shell === "shell-graphite" ? "#28292d" : EDGE_COLOUR[body.shell] ?? "#3e5f8a";
-  slabOnStand(d, model, { shell, picture: body.landscape || body.wide ? homePicture : phonePicture });
+  const pale = body.paleDrawing ? PALE_FRONT : undefined;
+  slabOnStand(d, model, { shell, face: pale, picture: body.landscape || body.wide ? homePicture : phonePicture });
   const { w, h, t, frame } = model.slabFacts as NonNullable<Box["slabFacts"]>;
   const [W, H] = portrait ? [w, h] : [h, w];
   const out: Vec3 = new THREE.Vector3(0, 0, 1).transformDirection(frame).toArray();
@@ -72,7 +76,7 @@ export function drawSlabBody(d: Drawing, model: Box, body: SlabBody) {
     pill(W / 2, wheel[0], wheel[2] * 2, wheel[2] * 2, wheel[2], 6, "#aab1bc");
   }
   if (home) pill(W / 2, home[0], home[1] * 2, home[1] * 2, home[1], 5);
-  if (key) pill(W / 2, key[0], key[1], key[2], key[3], 5);
+  if (key) pill(W / 2, key[0], key[1], key[2], key[3], 5, pale);
   for (const [sw, sh, y, x = W / 2] of speakers ?? []) pill(x, y, sw, sh, Math.min(sw, sh) / 2, 5);
   if (notch) pill(W / 2, body.screen[2] + notch[1] / 2 - 1, notch[0], notch[1] + 2, notch[2], 5);
   if (island) pill(W / 2, island[2], island[0], island[1], island[1] / 2, 5);

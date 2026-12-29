@@ -46,6 +46,8 @@ export interface SlabBody {
   };
   /** The plate in front of the picture, when it is not black glass: a white or coloured front, the plastic of an iPod's face. */
   face?: Material;
+  /** The line drawings show the front pale, as a white tablet is. */
+  paleDrawing?: boolean;
   /** The picture: width, height, from the top of the slab to its top edge, its corner radius, and how far right of the middle it sits when it is not centred. */
   screen: readonly [w: number, h: number, top: number, r: number, across?: number];
   front: {
