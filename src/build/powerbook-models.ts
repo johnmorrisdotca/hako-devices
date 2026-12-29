@@ -62,6 +62,25 @@ const DUO_COLOUR: LaptopSpec = { ...DUO, size: [276.9, 215.9, 38.1], lid: 14, sc
 // the 2300c has a trackpad where the others have the ball
 const DUO_2300: LaptopSpec = { ...DUO_COLOUR, keys: { ...DUO_KEYS, buttons: { "front-button": DUO_KEYS.buttons["front-button"] } }, ball: undefined, pad: { w: 50, d: 38, gap: 42, mat: "plastic-black" }, screen: [193, 145], chin: 30 };
 
+// The PowerBook 1400: the 5300's keys with a long speaker behind them and a disc drive in the front.
+const PB_1400: LaptopSpec = {
+  size: [292, 229, 54], radius: 12, shell: "plastic-charcoal", lid: 18, open: 110, hinge: [14, 212], frame: "plastic-charcoal", latch: true,
+  keys: { u: 18, gap: 2.2, layout: "powerbook-pad", last: "power", top: 37, well: "tray", cap: "plastic-char", rise: 2.6, travel: 2, legends: "ibook", buttons: { "front-button": [[-26, 166], [26, 166], [26, 185], [-26, 185]] }, over: { "front-button": { cap: "plastic-charcoal", rise: 1.2 } } },
+  pad: { w: 54, d: 47, gap: 38, mat: "plastic-black" },
+  barrels: { r: 6, parts: [[-106, -60], [62, 108]] },
+  plates: [
+    ...[17, 21, 25, 29].map((z) => ({ x: 0, z, w: 252, d: 1.3, h: 0.2, material: "hole" as const })),
+    { x: -27, z: 184, w: 0.7, d: 88, h: 0.15, material: "hole" }, { x: 27, z: 184, w: 0.7, d: 88, h: 0.15, material: "hole" },
+  ],
+  lidPlates: [
+    { x: -74, z: 12, w: 44, d: 9, h: 0.8, material: "plastic-black" }, { x: 74, z: 12, w: 44, d: 9, h: 0.8, material: "plastic-black" },
+    { x: 131, z: 90, w: 5, d: 22, h: 1.8, material: "plastic-black" }, { x: 131, z: 58, w: 5, d: 22, h: 1.8, material: "plastic-black" },
+  ],
+  slot: [68, 128],
+  // the 11.3-inch screen
+  screen: [230, 172], chin: 28,
+};
+
 export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   ...Object.fromEntries(["140", "145", "145b", "160", "165", "170", "180"].map((model) => [`macintosh-powerbook-${model}`, PB_100])),
   "macintosh-powerbook-165c": { ...PB_100, screen: [192, 120], chin: 70 },
@@ -70,6 +89,7 @@ export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   "macintosh-powerbook-duo-270c": DUO_COLOUR,
   "macintosh-powerbook-duo-280c": DUO_COLOUR,
   "macintosh-powerbook-duo-2300c-100": DUO_2300,
+  ...Object.fromEntries(["1400c-117", "1400c-133", "1400cs-117", "1400c-166", "1400cs-133", "1400cs-166"].map((model) => [`macintosh-powerbook-${model}`, PB_1400])),
   "macintosh-powerbook-190": PB_5300_GREY,
   "macintosh-powerbook-190cs": PB_5300,
   "macintosh-powerbook-5300-100": PB_5300_GREY,
