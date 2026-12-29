@@ -1,6 +1,7 @@
 // The two wide, low consoles that followed the SG-1000: the SG-1000 II of 1984 and the Mark III of 1985. They share a flat body with a cheek at each end; what is on the deck and on the walls differs.
+import { port } from "../ports.ts";
 import type { Material } from "../kit.ts";
-import { across, bar, circle, dots, facing, type Gadget, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood } from "../solid.ts";
+import { across, bar, circle, facing, type Gadget, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood } from "../solid.ts";
 import { seam, slats } from "./parts.ts";
 
 interface Wide {
@@ -14,7 +15,7 @@ interface Wide {
 /** A nine-pin socket, its wide side up, on a face. */
 const ninePin = (at: ReturnType<typeof place>): Piece[] => [
   sheet("plastic-black", [[-9.6, 4.8], [9.6, 4.8], [7.8, -4.8], [-7.8, -4.8]], at, { weight: 0.6, lift: 0.16 }),
-  dots("steel", 0.6, [[-5.4, -2.7, 0, 2.7, 5.4].map((u): Point => [u, 1.6]), [-4.1, -1.4, 1.4, 4.1].map((u): Point => [u, -1.6])], at.clone().multiply(place(0, 0, 0.4)), { only: "mesh" }),
+  ...port("de-9", at.clone().multiply(place(0, 0, 0.2)), "plastic-black", true),
 ];
 
 /** The body: a tray, a deck that falls a little to the front, and the two cheeks that stand past it at the ends. `front` is how high the deck's front edge stands. */
@@ -67,14 +68,13 @@ export function markThree(): Gadget {
       ...[70, 112].flatMap((x) => [pushed(W.body, roundRect(25, 14, 1, 1), 1, 0.4, facing.front(x, 8.6, lip - 0.4), { weight: 0.5 }), ...ninePin(facing.front(x, 8.6, lip + 0.7))]),
       // behind: the television's round socket, the channel switch, the aerial jack, the adapter's jack and the rocker
       sheet("plastic-black", roundRect(21, 21, 1, 1), back(-6, 19), { weight: 0.6, lift: 0.2 }),
-      sheet("hole", circle(7.6, 24), back(-6, 19), { weight: 0.5, lift: 0.3 }),
-      dots("steel", 0.9, [[[-4, 1], [-3, -3], [0, -4.4], [3, -3], [4, 1], [1.8, 3.6], [-1.8, 3.6], [0, 0]]], back(-6, 19).multiply(place(0, 0, 0.4)), { only: "mesh" }),
+      ...port("din-8", back(-6, 19)),
       sheet("plastic-black", roundRect(8, 3.4, 0.5, 1), back(22, 17), { weight: 0.5, lift: 0.2 }),
       sheet("steel", circle(7.4, 24), back(44, 19), { weight: 0.6, lift: 0.2 }),
       sheet("console-scarlet", circle(4.6, 18), back(44, 19), { weight: 0, lift: 0.3 }),
       sheet("steel", circle(1.6, 10), back(44, 19), { weight: 0, lift: 0.4 }),
       sheet("plastic-black", roundRect(12, 12, 1, 1), back(92, 17), { weight: 0.5, lift: 0.2 }),
-      sheet("hole", circle(3, 14), back(92, 17), { weight: 0.3, lift: 0.3 }),
+      ...port("barrel", back(92, 17)),
       sheet("hole", roundRect(25, 12, 1, 1), back(118, 17), { weight: 0.5, lift: 0.2 }),
       pushed("plastic-black", roundRect(22, 9, 1.4, 2), 4, 1.2, back(118, 17).multiply(place(0, 0, 0, 0, -6, 0)), press("power", 1)),
     ],
@@ -106,7 +106,7 @@ export function sg1000Two(): Gadget {
       sheet("hole", roundRect(17, 3.4, 1, 2), facing.front(100, 7, lip), { weight: 0.5, lift: 0.2 }),
       // behind: the adapter's jack, the two sockets for controllers, the television's jack and its switch
       sheet("plastic-black", roundRect(11, 11, 1, 1), back(-112, 17), { weight: 0.5, lift: 0.2 }),
-      sheet("hole", circle(3, 14), back(-112, 17), { weight: 0.3, lift: 0.3 }),
+      ...port("barrel", back(-112, 17)),
       ...ninePin(back(-30, 16)),
       ...ninePin(back(12, 16)),
       sheet("steel", circle(7, 24), back(76, 17), { weight: 0.6, lift: 0.2 }),

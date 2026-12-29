@@ -1,4 +1,6 @@
 // Home consoles of the eighties and nineties from one maker, their corners solved from four slanted photographs each.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
 import { printed } from "./printed.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { across, atHeight, bar, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud, surface } from "../solid.ts";
@@ -25,8 +27,7 @@ export function masterSystem(): Gadget {
   };
   const foot = (x: number, z0: number, z1: number): Point[] => [[x, z0], [x, z1], [-x, z1], [-x, z0]];
   const plug = (x: number): Piece[] => [
-    sheet("hole", [[8.6, 4.6], [-8.6, 4.6], [-7, -4.6], [7, -4.6]], facing.front(x, 20.4, 85), { weight: 0.6 }),
-    dots("steel", 0.6, [[-4.8, -2.4, 0, 2.4, 4.8].map((u): Point => [u, 1.6]), [-3.6, -1.2, 1.2, 3.6].map((u): Point => [u, -1.6])], facing.front(x, 20.4, 85.2), { only: "mesh" }),
+    ...port("de-9", facing.front(x, 20.4, 85), "plastic-black", true),
   ];
   const switchKey = (x: number): Piece[] => [
     sheet("console-pale", roundRect(56, 11.6, 0.3, 1), slope(x, 21.2, 0.34), { weight: 0, only: "mesh" }),
@@ -76,7 +77,9 @@ export function masterSystem(): Gadget {
     slats("hole", 22, 5.6, 2.8, 6, 0, facing.back(-69, 3.4, -83.4), { weight: 0.3 }),
     // the sockets behind
     sheet("plastic-black", roundRect(86, 24, 0.6, 1), facing.back(-104, 26.6, -85), { weight: 0.5 }),
-    ...[[-77, 27.4, 7.4], [-138, 25.4, 4.2]].flatMap(([x, y, r]) => [sheet("steel", circle(r + 0.6, 26), facing.back(x, y, -85), { weight: 0.5, lift: 0.14 }), sheet("hole", circle(r, 26), facing.back(x, y, -85), { weight: 0, lift: 0.2 })]),
+    ...[[-77, 27.4, 7.4], [-138, 25.4, 4.2]].map(([x, y, r]) => sheet("steel", circle(r + 0.6, 26), facing.back(x, y, -85), { weight: 0.5, lift: 0.14 })),
+    ...port("din-8", facing.back(-77, 27.4, -84.8)),
+    ...port("barrel", facing.back(-138, 25.4, -84.8)),
     sheet("hole", roundRect(7, 7, 0, 1), facing.back(-100, 25.4, -85), { weight: 0.4, lift: 0.14 }),
     ...pinJack("wire-red", 4.6, 1.6, facing.back(-118, 25.4, -85)),
     ...[[-150, 60], [150, 60], [-150, -64], [150, -64]].map(([x, z]) => stood("rubber", circle(6, 18), 0.6, 0.2, place(x, -0.4, z), { weight: 0.3 })),
@@ -177,9 +180,9 @@ export function saturn(): Gadget {
     ...[[41.7, 2], [18.2, 5], [-13.8, 4], [-47.3, 5]].map(([x, n]) => slats("hole", n, 5.8, 2.8, 8.4, 0, facing.back(x, 63.4, -114.6), { weight: 0.3, lift: 0.2 })),
     sheet("plastic-char", roundRect(90, 26, 0.6, 1), facing.back(-1, 26.6, -101), { weight: 0.5 }),
     ...mainsSocket(facing.back(-88, 40, -101)),
-    sheet("hole", roundRect(21, 7.4, 0.4, 1), facing.back(-67, 19.6, -101), { weight: 0.5 }),
+    ...own(roundRect(21, 7.4, 0.4, 1), facing.back(-67, 19.6, -101), { pins: [5, 5], weight: 0.5 }),
     stud("steel", 6, 0.8, 0.3, facing.back(-93, 20, -101), { weight: 0.5 }, 24),
-    sheet("hole", circle(5, 24), facing.back(-93, 20, -101.8), { weight: 0 }),
+    ...port("mini-din-9", facing.back(-93, 20, -101.8)),
     seam([[-60.6, 46], [-60.6, 10], [-126, 10], [-126, 46], [-60.6, 46]], 0.5, facing.back(0, 0, -113), { weight: 0.5 }),
     pushed(shell, roundRect(22, 3, 0.4, 1), 1.4, 0.4, facing.back(100, 52, -113), { weight: 0.5 }),
     // the underside: slots, the label and the pads of the feet

@@ -2,7 +2,7 @@
 import { port } from "../ports.ts";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
-import { across, atHeight, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type Solid, stud, surface } from "../solid.ts";
+import { across, atHeight, circle, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type Solid, stud, surface } from "../solid.ts";
 import { letter } from "./controllers.ts";
 import { seam } from "./parts.ts";
 
@@ -76,12 +76,10 @@ export function atari5200Case(ports: readonly number[]): Gadget {
   // a socket for a controller: a dark frame, a shell with slanted ends, fifteen pins in two rows
   const socket = (x: number): Piece[] => {
     const shell: Point[] = [[-14.6, -5.4], [14.6, -5.4], [16, 4], [14.6, 5.4], [-14.6, 5.4], [-16, 4]];
-    const inner = shell.map(([u, v]): Point => [u * 0.9, v * 0.72]);
     return [
       sheet("hole", roundRect(37, 13, 0.8, 1), face(x, 32.6), { weight: 0.5, lift: 0.2 }),
       pushed("plug-grey", shell, 2, 0.4, face(x, 32.6), { weight: 0.5, line: sheet("plug-grey", shell, place()).mesh }, 1),
-      sheet("hole", inner, face(x, 32.6, 2), { weight: 0.4 }),
-      dots("steel", 0.6, [Array.from({ length: 8 }, (_, i): Point => [i * 3 - 10.5, 1.6]), Array.from({ length: 7 }, (_, i): Point => [i * 3 - 9, -1.6])], face(x, 32.6, 2.1), { seg: 8, only: "mesh" }),
+      ...port("da-15", face(x, 32.6, 2.1), "plastic-black", true),
     ];
   };
 

@@ -1,9 +1,10 @@
 // The SG-1000 of 1983 and its SJ-200 stick. Its sizes are solved from public-domain photographs, scaled by the slot the cartridge goes into; nobody states them.
+import { port } from "../ports.ts";
 import { Vector3 } from "three";
 import { CLASSIC_PLACES, CLASSIC_PLUGS, CLASSIC_WIRES } from "../../classic-moving.ts";
 import { type Material, moved, turnY, type Vec3 } from "../kit.ts";
 import { type Lay, seated } from "../placing.ts";
-import { across, atHeight, bar, cable, circle, dots, facing, type Gadget, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, trailing, turned } from "../solid.ts";
+import { across, atHeight, bar, cable, circle, facing, type Gadget, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, trailing, turned } from "../solid.ts";
 import { layWire } from "../wire.ts";
 import { arms, facingOut } from "./controllers.ts";
 import { seam } from "./parts.ts";
@@ -57,15 +58,13 @@ export function sg1000(): Gadget {
     ...vents(97),
     // the port for a second stick, in the right side near the back, and the hole the first one's cord leaves by
     sheet(GREY, roundRect(23, 15, 1, 1), facing.right(130, 15, -67), { weight: 0.5, lift: 0.12 }),
-    sheet(BLACK, [[-9.5, 4.4], [9.5, 4.4], [7.6, -4.4], [-7.6, -4.4]], facing.right(130, 15, -67), { weight: 0.6, lift: 0.2 }),
-    dots("steel", 0.65, [[-5.6, -2.8, 0, 2.8, 5.6].map((u): Point => [u, 1.6]), [-4.2, -1.4, 1.4, 4.2].map((u): Point => [u, -1.6])], facing.right(130.4, 15, -67), { only: "mesh" }),
+    ...port("de-9", facing.right(130, 15, -67).multiply(place(0, 0, 0.3)), "plastic-black", true),
     sheet(GREY, roundRect(13, 11, 2, 2), facing.left(-130, 15, -68), { weight: 0.5, lift: 0.12 }),
     sheet("hole", circle(3.6, 16), facing.left(-130, 15, -68), { weight: 0.4, lift: 0.2 }),
     // behind, on the grey: the adapter's jack, the rocker, the opening for an expansion with the edge of its board, and the television's socket with its channel switch
     sheet(GREY, roundRect(250, 9, 1, 1), back(0, 14.5), { weight: 0.5, lift: 0.1 }),
     bar(BLACK, 14, 13.4, 2, 0.5, place(100, 15, -80.4), { weight: 0.6 }),
-    sheet("hole", circle(3.6, 20), back(100, 15).multiply(place(0, 0, 1.4)), { weight: 0.4, lift: 0.1 }),
-    sheet("steel", circle(1.1, 10), back(100, 15).multiply(place(0, 0, 1.4)), { weight: 0, lift: 0.2 }),
+    ...port("barrel", back(100, 15).multiply(place(0, 0, 1.4))),
     sheet("hole", roundRect(33, 12, 1, 1), back(72, 15), { weight: 0.5, lift: 0.2 }),
     pushed(BLACK, roundRect(30, 9, 1.4, 2), 4.4, 1.2, back(72, 15).multiply(place(0, 0, 0, 0, -6, 0)), press("power", 1)),
     sheet("hole", roundRect(84, 15, 0.6, 1), back(-2, 14), { weight: 0.7, lift: 0.2 }),

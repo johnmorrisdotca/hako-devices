@@ -149,7 +149,7 @@ export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: re
     dots("hole", 0.7, [[[-1.8, 3], [1.8, 3]], [[-3.4, 0.4], [0, 0.4], [3.4, 0.4]], [[-2.6, -2.6], [0, -3.2], [2.6, -2.6]]], front(45.4, 13.4, 1.26), { only: "mesh" }),
     // the right side: the aerial's jack and the channel switch, or the later ones' round socket; the left side: the power socket
     ...(av
-      ? [stud("console-slate", 7.6, 0.8, 0.3, facing.right(70, 17, -26), { weight: 0.6 }, 28), sheet("hole", circle(5.4, 24), facing.right(70.8, 17, -26), { weight: 0.4, lift: 0.08 }), dots("steel", 0.6, [[[-2.6, 0.6], [2.6, 0.6]], [[-1.8, -2], [1.8, -2]], [[0, 2.4]]], facing.right(70.9, 17, -26), { only: "mesh" })]
+      ? [stud("console-slate", 7.6, 0.8, 0.3, facing.right(70, 17, -26), { weight: 0.6 }, 28), ...port("din-8", facing.right(70.8, 17, -26), undefined, false, 12)]
       : [sheet("hole", circle(7.4, 24), facing.right(70, 18, -26), { weight: 0.5, lift: 0.1 }), stud("console-slate", 5.4, 1, 0.3, facing.right(70, 18, -26), { weight: 0.4, only: "mesh" }, 24), stud("console-red", 2.6, 0.2, 0, facing.right(71, 18, -26), { weight: 0, only: "mesh" }, 16)]),
     ...(av ? [] : [seam([[14, 30.4], [14, 13], [3.4, 13], [3.4, 30.4]], 0.4, facing.right(70, 0, 0), { mat: line, weight: 0.3 }), sheet("hole", roundRect(8, 3, 0.2, 1), facing.right(70, 15.4, -8.7), { weight: 0.4 })]),
     sheet("console-coal", roundRect(8.4, 13, 0.3, 1), facing.left(-70, 14, -26.6), { weight: 0.5, lift: 0.12 }),

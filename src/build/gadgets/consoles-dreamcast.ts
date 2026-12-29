@@ -2,6 +2,7 @@
 // No photograph of it is taken straight on, so no outline is followed. Its parts are measured on public domain photographs (Wikimedia Commons, Sega-Dreamcast-Console-FL, -FR, -BL and -BR, by Evan-Amos) and on one given to the public domain that has the lid open (Dreamcast VA0 VA1, by A7N8X); the round of the lid, its tail, the width of the groove round it and the bow of the front are measured on one from above that may only be looked at. How far the lid's tail folds down the back (22 mm) is measured on -BR.
 // How far the top falls towards the front is judged from how far the two round keys lean in those photographs. Nothing shows the underside: it is drawn flat, and its four feet are an estimate.
 // No name, mark or printed word on any side. The three-cornered window at the front of the lid is the lamp's.
+import { own } from "../ports-own.ts";
 import type { DeviceState } from "../../moving.ts";
 import { type Doored, doorOf, opens } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
@@ -181,9 +182,9 @@ const drive = (body: Material): Piece[] => {
 
 /** One socket for a controller: a hollow in the plate, the hole in it, and the tongue the plug closes round. */
 const socket = (x: number): Piece[] => [
-  sheet("pad-dove", circle(11.5, 28), facing.front(x, 22, PLATE[3]), { weight: 0.4, lift: 0.05 }),
-  sheet("hole", roundRect(14, 9.6, 2.2, 3), facing.front(x, 24.5, PLATE[3]), { weight: 0.3, lift: 0.1 }),
-  sheet("pad-ash", roundRect(8, 3, 0.6, 2), facing.front(x, 24.5, PLATE[3]), { weight: 0, lift: 0.15, only: "mesh" }),
+  sheet("pad-dove", circle(11.5, 28), facing.front(x, 22, PLATE[3]), { weight: 0.4, lift: 0.05, only: "drawing" }),
+  sheet("pad-dove", circle(11.5, 8), facing.front(x, 22, PLATE[3]), { lift: 0.05, only: "mesh" }),
+  ...own([[-7, -2.6], [-4.8, -4.8], [4.8, -4.8], [7, -2.6], [7, 4.8], [-7, 4.8]], facing.front(x, 24.5, PLATE[3]), { tongue: [8, 3, 0, 0], weight: 0.3, lift: 0.1 }),
 ];
 
 /** The back: the middle of the lid's tail folds over it, with the slot its hinge works in under that; the base stands a little out as a band, taller round the socket for the power cord; under the band a row of slits and the two sockets for the picture and for a cable to another machine. (Heights placed by eye on two slanted photographs.) */
@@ -196,18 +197,17 @@ const back = (body: Material): Piece[] => {
     bar(body, 163, BAND - SEAM + 1, 2, 0.4, place(-8.5, (BAND + SEAM - 1) / 2, -D + 0.5), { weight: 0.5 }),
     bar(body, 42, 23, 2.6, 0.4, place(-67, 37.5, -D + 0.5), { weight: 0.5 }),
     sheet("hole", roundRect(23, 13, 1, 2), at(-67, 37, 0.8), { weight: 0.4, lift: 0.05 }),
-    sheet("plug-grey", [...arc(-4.4, 0, 4, 90, 270, 6), ...arc(4.4, 0, 4, -90, 90, 6)], at(-67, 37, 0.8), { weight: 0, lift: 0.1, only: "mesh" }),
-    ...[-4.4, 4.4].map((x) => sheet("disc-silver", circle(1.3, 8), at(-67 + x, 37, 0.8), { weight: 0, lift: 0.14, only: "mesh" })),
     slats("hole", 11, 5, 1.8, 9, 0, at(24.5, 13, -1.5), { weight: 0, group: "slits" }),
-    sheet("hole", roundRect(24, 9, 2.5, 3), at(-30, 14, -1.5), { weight: 0.3, lift: 0.05 }),
-    sheet("hole", roundRect(16, 9, 2, 3), at(-60, 14, -1.5), { weight: 0.3, lift: 0.05 }),
+    ...own([[-8.4, 0], [-5.4, -4], [5.4, -4], [8.4, 0], [5.4, 4], [-5.4, 4]], at(-67, 37, 0.8), { pins: [2], deep: 4, weight: 0.3, lift: 0.1 }),
+    ...own([[-10, -4.5], [10, -4.5], [12, 4.5], [-12, 4.5]], at(-30, 14, -1.5), { pins: [2], deep: 3, weight: 0.3, lift: 0.05 }),
+    ...own([[-6, -4.5], [6, -4.5], [8, 4.5], [-8, 4.5]], at(-60, 14, -1.5), { pins: [1], deep: 3, weight: 0.3, lift: 0.05 }),
   ];
 };
 
 /** The modem: a block that fills the lower back of the right side and can be taken off, with the socket for the telephone line on its back. On the same side, near the front, six slits. */
 const side = (body: Material): Piece[] => [
   bar(body, 22, BAND - FOOT - 0.5, 126.5, 1.5, place(W - 10.5, (BAND + FOOT + 0.5) / 2, -D + 62.75), { weight: 0.8 }),
-  sheet("hole", roundRect(12, 11, 1, 2), facing.back(W - 10.5, 23, -D - 0.5), { weight: 0.4, lift: 0.05 }),
+  ...own([[-5, -3.5], [5, -3.5], [5, 3.5], [-5, 3.5]], facing.back(W - 10.5, 23, -D - 0.5), { weight: 0.4, lift: 0.05 }),
   slats("hole", 6, 5, 1.8, 24, 0, facing.right(W, 40, 66), { weight: 0, group: "vents" }),
 ];
 
