@@ -1,4 +1,5 @@
 // Apple's desk keyboards: each a case that rises towards the back, its key blocks written out row by row.
+import { port } from "../ports.ts";
 import type { Vec3 } from "../kit.ts";
 import { type CapLayout, type CapRow, type CapShape, caps } from "../caps.ts";
 import type { LegendSet } from "../legends.ts";
@@ -107,7 +108,7 @@ export function keyboard(board: Board): Gadget {
 }
 
 /** A socket let into a face: a round one for the Desktop Bus, a flat one otherwise. */
-const roundSocket = (at: ReturnType<typeof place>): Piece[] => [sheet("plastic-grey", circle(6.4, 24), at, { weight: 0.6, only: "mesh" }), sheet("hole", circle(4.2, 20), at, { lift: 0.1, weight: 0.5, only: "mesh" })];
+const roundSocket = (at: ReturnType<typeof place>): Piece[] => [sheet("plastic-grey", circle(6.4, 24), at, { weight: 0.6, only: "mesh" }), ...port("adb", at, undefined, false, 12)];
 const badge = (at: ReturnType<typeof place>): Piece => sheet("band-grey", roundRect(11, 11, 2, 3), at, { weight: 0.5, only: "mesh" });
 const usbLead = (mat: Material, y: number, z: number): Piece[] => [wire(mat, [[0, y, z + 1], [0, y, z - 8]], 3.2, { weight: 0.8 }), wire(mat, [[0, y, z - 7], [0, y - 2, z - 18], [4, 2.4, z - 32], [16, 2, z - 44], [34, 2, z - 48]], 2, { weight: 1 })];
 const coil = (mat: Material, y: number, z: number, x: number): Piece[] => {
@@ -136,7 +137,7 @@ export const macPlusKeyboard = (): Gadget =>
       { x: -44, z: 2, across: 14.5, rows: [`${DIGITS} backspace:1.5`, `tab:1.5 ${QWERTY} =return`, `caps-lock:1.75 ${HOME} return:1.75`, `shift:2.25 ${BOTTOM} shift-right:1.25 arrow-up`, "option:1.5 command:1.75 space:7.25 backslash arrow-left arrow-right arrow-down"] },
       { x: 142, z: 2, across: 4, rows: OLD_PAD },
     ],
-    extra: (on, top) => [...coil("case-beige", 9, -73, -110), sheet("hole", roundRect(13, 11, 1, 2), facing.back(-110, top(-73) / 2, -73.1), { weight: 0.6 }), badge(on(-170, 58))],
+    extra: (on, top) => [...coil("case-beige", 9, -73, -110), ...port("rj-11", facing.back(-110, top(-73) / 2, -73.1)), badge(on(-170, 58))],
   });
 
 /** The separate number pad of the first Macintosh. Measured from a photograph of its top against the 19.05 mm from key to key. */
@@ -144,7 +145,7 @@ export const macNumericKeypad = (): Gadget =>
   keyboard({
     size: [110, 144, 22, 38], corner: 9, body: "case-beige", caps: "key-taupe", well: "plastic-char", shape: TALL, travel: 3.5, legends: "compact",
     blocks: [{ x: 0, z: -3, across: 4, rows: ["numpad-clear numpad-subtract numpad-add numpad-multiply", "numpad7 numpad8 numpad9 numpad-divide", "numpad4 numpad5 numpad6 numpad-comma", "numpad1 numpad2 numpad3 numpad-enter:1:2", "numpad0:2 numpad-decimal"] }],
-    extra: (_, top) => [...coil("case-beige", 9, -72, -20), sheet("hole", roundRect(13, 11, 1, 2), facing.back(-20, top(-72) / 2, -72.1), { weight: 0.6 })],
+    extra: (_, top) => [...coil("case-beige", 9, -72, -20), ...port("rj-11", facing.back(-20, top(-72) / 2, -72.1))],
   });
 
 const powerKey = (at: ReturnType<typeof place>, mat: Material, w: number, h: number): Piece[] => [
@@ -292,14 +293,14 @@ const compactBlocks = (z: number, top: string, bottom: string): Block[] => {
   ];
 };
 const MAGIC_BOTTOM = "fn control option command:1.25 space:5 command-right:1.25 option-right arrow-left _1 arrow-right";
-const underSlab = (w: number, port: number): Piece[] => [
-  sheet("hole", roundRect(port, 3.4, 1.6, 3), facing.back(0, 6, -57.55), { weight: 0.6 }),
+const underSlab = (w: number): Piece[] => [
+  ...port("lightning", facing.back(0, 6, -57.55)),
   { ...pushed("plastic-white", roundRect(9, 3.2, 1.5, 3), 1.2, 0.3, facing.back(w / 2 - 34, 6, -57.4), { weight: 0.6 }), press: { names: ["power-switch"], travel: 0.6 } },
 ];
 /** The first Magic Keyboard, 279 by 114.9 by 10.9 mm (Wikipedia). */
-export const magicKeyboard2015 = (): Gadget => slab([279, 114.9, 4.2, 9.3], compactBlocks(7.7, "escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 eject", MAGIC_BOTTOM), () => underSlab(279, 9));
+export const magicKeyboard2015 = (): Gadget => slab([279, 114.9, 4.2, 9.3], compactBlocks(7.7, "escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 eject", MAGIC_BOTTOM), () => underSlab(279));
 /** Its successor of 2021: the same slab with a lock key in the eject key's corner. */
-export const magicKeyboard2021 = (): Gadget => slab([279, 114.9, 4.2, 9.3], compactBlocks(7.7, "escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 lock", MAGIC_BOTTOM), () => underSlab(279, 9));
+export const magicKeyboard2021 = (): Gadget => slab([279, 114.9, 4.2, 9.3], compactBlocks(7.7, "escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 lock", MAGIC_BOTTOM), () => underSlab(279));
 
 /** The Magic Keyboard with a number pad, 418.6 by 114.9 by 10.9 mm (Wikipedia). */
 export const magicKeyboardNumeric = (): Gadget => {
@@ -317,7 +318,7 @@ export const magicKeyboardNumeric = (): Gadget => {
       { x: 168.5, z: fn, across: 4, rows: ["f16 f17 f18 f19"], deep: 0.82 },
       { x: 168.5, z, across: 4, rows: PAD },
     ],
-    () => underSlab(418.6, 9),
+    () => underSlab(418.6),
   );
 };
 
@@ -351,7 +352,7 @@ export const appleKeyboardAluminium = (): Gadget => {
     ],
     () => [
       bar("plastic-white", 420, 7.4, 15, 2, place(0, 3.8, -44), { weight: 1 }),
-      ...[-1, 1].map((s) => sheet("hole", roundRect(12, 4.6, 0.6, 2), (s > 0 ? facing.right : facing.left)(s * 210.05, 3.8, -44), { weight: 0.6 })),
+      ...[-1, 1].flatMap((s) => port("usb-a", (s > 0 ? facing.right : facing.left)(s * 210.05, 3.8, -44))),
       ...trailing(usbLead("plastic-white", 9.6, -57.5)),
     ],
   );
@@ -376,7 +377,7 @@ export const lisaKeyboard = (): Gadget =>
       bar("case-putty", 458, 10, 4, 1.8, on(0, -76, 1.2), { weight: 0.9 }),
       sheet("console-white", roundRect(13, 11, 1, 2), on(-205, 52), { weight: 0.5, only: "mesh" }),
       ...trailing(coil("plastic-mid-grey", 12, -82.5, -185)),
-      sheet("hole", roundRect(12, 9, 1, 2), facing.back(-185, top(-82.5) / 2, -82.6), { weight: 0.6 }),
+      ...port("rj-11", facing.back(-185, top(-82.5) / 2, -82.6)),
     ],
   });
 

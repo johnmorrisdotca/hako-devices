@@ -1,4 +1,5 @@
 // Apple's mice, from the Lisa's box to the Magic Mouse.
+import { port } from "../ports.ts";
 import * as THREE from "three";
 import type { Vec3 } from "../kit.ts";
 import type { Material } from "../materials.ts";
@@ -245,7 +246,7 @@ const charged = (wide: number, high: number) =>
   magicMouse((y) => [
     sheet("plastic-white", roundRect(30, 74, 4, 3), facing.bottom(0, y, 2), { holes: [roundRect(29.2, 73.2, 3.6, 3)], weight: 0.6 }),
     sheet("alu-dark", roundRect(wide + 1.8, high + 1.8, (high + 1.8) / 2, 4), facing.bottom(0, y - 0.03, 33), { weight: 0.7 }),
-    sheet("hole", roundRect(wide, high, high / 2, 4), facing.bottom(0, y - 0.06, 33), { weight: 0.6 }),
+    ...port(wide > 8 ? "usb-c" : "lightning", facing.bottom(0, y - 0.06, 33)),
     sheet("matte-black", circle(2.6, 16), facing.bottom(0, y, 45), { weight: 0.5 }),
   ]);
 export const magicMouse2 = (): Gadget => charged(7.7, 1.8);

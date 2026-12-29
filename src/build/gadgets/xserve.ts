@@ -1,6 +1,7 @@
 // The Xserve and Xserve RAID, built from a row (xserve-rows.ts): the case and the front plate with its thumb screws, the keys and lamps, the vents, the drive trays, and on the Intel ones the sockets at the back.
 // Sizes as the maker's pages give them. Places measured from straight pictures of the fronts and from a photograph of the back of the early 2008 one.
 // The other backs follow the sockets and their order in the maker's developer notes and RAID service guide; their places are approximate. No page read shows the first Xserve's back.
+import { own } from "../ports-own.ts";
 import { port } from "../ports.ts";
 import { trays, type XserveRow, XSERVES } from "../../xserve-rows.ts";
 import { type Door, doorOf, type Making, opens } from "../doors.ts";
@@ -114,8 +115,7 @@ const hexes = (at: Behind, x0: number, x1: number, y0: number, rows: number): Pi
   Array.from({ length: rows }, (_, r) => Array.from({ length: Math.floor((x1 - x0) / 6.4) + 1 }, (_, i) => sheet("hole", circle(2.8, 6), at(x0 + i * 6.4 + (r % 2) * 3.2, y0 + r * 5.4), { weight: 0.15, only: r % 2 ? "mesh" : undefined }))).flat();
 const serial = (at: Behind, u: number, up: number): Piece[] => [
   sheet("steel", [[-15, -1], [-12, -5], [12, -5], [15, -1], [15, 1], [12, 5], [-12, 5], [-15, 1]], at(u, up), { weight: 0.5 }),
-  sheet("hole", [[-8, 3], [-6.5, -3], [6.5, -3], [8, 3]], at(u, up, 0.16), { weight: 0.2 }),
-  ...[-11.5, 11.5].map((x) => sheet("hole", circle(1.4, 10), at(u + x, up, 0.16), { weight: 0 })),
+  ...port("de-9", at(u, up, 0.16)),
 ];
 /** A FireWire 800 socket, seen from behind. */
 const fireWire = (at: Behind, u: number, up: number): Piece[] => port("firewire-800", at(u, up));
@@ -161,7 +161,7 @@ function powerPcBack(row: XserveRow, at: Behind): Piece[] {
     ...sockets,
     ...card(137, 31, 114), ...card(137, 12, 114),
     // the video socket of the card in the slot load one
-    ...(row.back === "g4" ? [sheet("usb-blue", [[-9, 4], [-7.5, -4], [7.5, -4], [9, 4]], at(116, 12, 1.1), { weight: 0.4 }), sheet("hole", roundRect(11, 4, 1, 2), at(116, 12, 1.2), { weight: 0 })] : []),
+    ...(row.back === "g4" ? port("vga", at(116, 12, 1.2), "usb-blue") : []),
     ...screwHead(at, 209, 15, 8),
   ];
 }
@@ -186,7 +186,7 @@ function raidBack(at: Behind): Piece[] {
     ...panel(0, up, 150, 25),
     ...serial(on, -26, up), ...netSocket(on(6, up)),
     sheet("steel", roundRect(16, 11, 1, 2), on(34, up, 0.3), { weight: 0.5 }),
-    sheet("hole", roundRect(12, 7, 0.6, 2), on(34, up, 0.4), { weight: 0 }),
+    ...own(roundRect(12, 7, 0.6, 2), on(34, up, 0.4), { pins: [10], deep: 10, weight: 0 }),
   ];
   const cooling = (up: number) => [...panel(0, up, 150, 39), ...hexes(on, -62, 58, up - 13, 5)];
   return [
@@ -204,14 +204,11 @@ function raidBack(at: Behind): Piece[] {
 function intelBack(row: XserveRow, at: Behind): Piece[] {
   const grille = (x0: number, x1: number, y0: number, rows: number) => Array.from({ length: rows }, (_, r) => Array.from({ length: Math.floor((x1 - x0) / 7) }, (_, i) => sheet("hole", circle(3, 6), at(x0 + i * 7 + (r % 2) * 3.5, y0 + r * 5.6), { weight: 0.2 }))).flat();
   const fw = (x: number) => port("firewire-800", at(x, 11));
-  const video = row.back === "mini-dvi" ? roundRect(13, 7, 0.8, 2) : [[-3.8, -2.6], [3.8, -2.6], [3.8, 1.4], [2.4, 2.6], [-2.4, 2.6], [-3.8, 1.4]] as Point[];
   return [
     sheet("steel", circle(3.6, 18), at(-212, 11), { weight: 0.5 }),
-    sheet("steel", [[-12, 5], [-10, -5], [10, -5], [12, 5]], at(-192, 11), { weight: 0.5 }),
-    sheet("hole", [[-7, 3.2], [-6, -3.2], [6, -3.2], [7, 3.2]], at(-192, 11, 0.16), { weight: 0 }),
-    ...[-205, -179].map((x) => sheet("steel", circle(2.4, 12), at(x, 11, 0.16), { weight: 0.3 })),
+    ...port("de-9", at(-192, 11, 0.16)),
     ...(row.back === "mini-dvi"
-      ? [sheet("steel", video, at(-162, 11), { weight: 0.5 }), sheet("hole", inset(video, 1), at(-162, 11, 0.16), { weight: 0 })]
+      ? port("mini-dvi", at(-162, 11))
       : port("mini-dp", at(-162, 11).multiply(place(0, 0, 0, 0, 0, 180)))),
     ...netSocket(at(-82, 11)), ...netSocket(at(-65, 11)),
     ...fw(10), ...fw(28),
