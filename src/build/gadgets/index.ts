@@ -16,6 +16,9 @@ import { nintendo3ds, nintendoDs } from "./clamshells.ts";
 import { intellivision } from "./consoles-american.ts";
 import { atari2600, atari2600Black, atari2600HeavySixer, atari2600LightSixer } from "./atari-2600.ts";
 import { atari2600Jr } from "./atari-2600-jr.ts";
+import { atari400 } from "./atari-400.ts";
+import { atari520ST } from "./atari-520st.ts";
+import { atari800XL } from "./atari-800xl.ts";
 import { atariJaguar } from "./atari-jaguar.ts";
 import { atariLynx } from "./atari-lynx.ts";
 import { atariLynxII } from "./atari-lynx-ii.ts";
@@ -204,6 +207,9 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "atari-2600-four-switch": atari2600,
   "atari-2600-darth-vader": atari2600Black,
   "atari-2600-jr": atari2600Jr,
+  "atari-400": atari400,
+  "atari-800xl": atari800XL,
+  "atari-520st": atari520ST,
   "atari-lynx-ii": atariLynxII,
   "atari-2600-light-sixer": atari2600LightSixer,
   "atari-2600-cx2600-heavy-sixer": atari2600HeavySixer,

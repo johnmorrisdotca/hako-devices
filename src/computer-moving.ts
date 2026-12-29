@@ -1,4 +1,5 @@
 // The moving parts of consoles, computers and boards listed in computer-rows.ts that belong to no family's own file.
+import { typedKeys } from "./atari-keys.ts";
 import type { Opening, Place } from "./moving.ts";
 import type { Pressing } from "./pressings.ts";
 
@@ -7,6 +8,15 @@ const WOODGRAIN: Record<string, Place> = {
 };
 
 export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
+  "atari-400": {
+    cartridge: { at: [0, 68, -51], into: [0, -1, 0], up: [0, 0, 1], takes: [], depth: 26, under: "lid", sound: "cartridge" },
+  },
+  "atari-800xl": {
+    cartridge: { at: [0, 51.26, -61.69], into: [0, -1, 0], up: [0, 0, 1], takes: [], depth: 22, under: "front-flap", sound: "cartridge" },
+  },
+  "atari-520st": {
+    cartridge: { at: [-235, 32, -75], into: [1, 0, 0], up: [0, 1, 0], takes: [], depth: 5, behind: true, sound: "cartridge" },
+  },
   "atari-2600-darth-vader": WOODGRAIN,
   "atari-2600-light-sixer": WOODGRAIN,
   "atari-2600-cx2600-heavy-sixer": WOODGRAIN,
@@ -16,6 +26,13 @@ export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
 };
 
 export const COMPUTER_OPENINGS: Record<string, Record<string, Opening>> = {
+  "atari-400": {
+    lid: { hinge: { at: [0, 111, -107], axis: [1, 0, 0] }, angle: -95, angleFrom: null, sound: "lid" },
+  },
+  "atari-800xl": {
+    "front-flap": { hinge: { at: [0, 47.47, -51.07], axis: [1, 0, 0] }, angle: -90, angleFrom: null, sound: "flip" },
+    "rear-flap": { hinge: { at: [0, 52.32, -72.93], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "flip" },
+  },
   // the cell cover slides down and off; its travel is an estimate
   "atari-lynx-ii": {
     battery: { hinge: { at: [0, 23.5, -22], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -44, 0], sound: "battery-door" },
@@ -45,6 +62,9 @@ for (const key of ["ti-81", "ti-83-plus", "ti-83-plus-silver-edition", "ti-89"])
 }
 
 export const COMPUTER_PRESSINGS: Record<string, Pressing> = {
+  "atari-400": { sound: "flat-key", typed: typedKeys("400") },
+  "atari-800xl": { sound: "desk-key", typed: typedKeys("xl") },
+  "atari-520st": { sound: "desk-key", typed: typedKeys("st") },
   "atari-2600-darth-vader": { sound: "slide-switch" },
   "atari-2600-light-sixer": { sound: "slide-switch" },
   "atari-2600-cx2600-heavy-sixer": { sound: "slide-switch" },

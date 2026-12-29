@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 825 distinct shapes still to build. 1831 entries are already built: the 951 devices in this package, plus the real models those meshes cover. 1874 entries have a sourced size; the other 953 are `null` on purpose.**
+**2827 machines. 822 distinct shapes still to build. 1834 entries are already built: the 954 devices in this package, plus the real models those meshes cover. 1877 entries have a sourced size; the other 950 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -75,11 +75,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Analogue | 1 | 1 | 0 |
 |  | Entex | 1 | 1 | 0 |
 |  | Tapwave | 1 | 1 | 0 |
-| **3** | **Retro home computers** | **72** | **53** | **21** |
+| **3** | **Retro home computers** | **72** | **50** | **24** |
 |  | Commodore | 21 | 7 | 17 |
 |  | Apple | 8 | 6 | 1 |
 |  | Acorn | 6 | 4 | 1 |
-|  | Atari | 6 | 6 | 0 |
+|  | Atari | 6 | 3 | 3 |
 |  | Sinclair | 6 | 5 | 2 |
 |  | Amstrad | 4 | 4 | 0 |
 |  | IBM | 4 | 4 | 0 |
@@ -303,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **825** | **1874** |
+|  | **Total** | **2827** | **822** | **1877** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1131,7 +1131,7 @@ YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built
 
 iQue Player (2003).
 
-### Phase 3: Retro home computers (72 machines, 53 shapes to build)
+### Phase 3: Retro home computers (72 machines, 50 shapes to build)
 
 **Acorn Archimedes** (1 machines, 1 shapes)
 
@@ -1165,13 +1165,13 @@ Apple II (1977), Apple II Plus (1979), Apple IIe (1983), Apple IIc (1984), Apple
 
 Apple III (1980).
 
-**Atari 8-bit** (3 machines, 3 shapes)
+**Atari 8-bit** (3 machines, 1 shapes)
 
-Atari 400 (1979), Atari 800 (1979), Atari 800XL (1983).
+Atari 400 (1979) *built*, Atari 800 (1979), Atari 800XL (1983) *built*.
 
-**Atari ST** (3 machines, 3 shapes)
+**Atari ST** (3 machines, 2 shapes)
 
-Atari 520ST (1985), Atari 1040ST (1986), Atari Falcon030 (1992).
+Atari 520ST (1985) *built*, Atari 1040ST (1986), Atari Falcon030 (1992).
 
 **Commodore 8-bit** (8 machines, 3 shapes)
 

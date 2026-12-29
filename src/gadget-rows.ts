@@ -387,6 +387,20 @@ export const GADGET_PLUGS: Readonly<Record<string, { at: readonly [number, numbe
 
 /** The places of a machine that such a part goes into, in the machine's own millimetres, written the same way: the part's place, way in and way up fall on these. */
 export const GADGET_PLACES: Readonly<Record<string, Readonly<Record<string, (typeof GADGET_PLUGS)[string]>>>> = {
+  "atari-400": {
+    "controller-1": { at: [-69, 25, 139], into: [0, 0, -1], up: [0, 1, 0] },
+    "controller-2": { at: [-23, 25, 139], into: [0, 0, -1], up: [0, 1, 0] },
+    "controller-3": { at: [23, 25, 139], into: [0, 0, -1], up: [0, 1, 0] },
+    "controller-4": { at: [69, 25, 139], into: [0, 0, -1], up: [0, 1, 0] },
+  },
+  "atari-800xl": {
+    "controller-1": { at: [187.5, 19, 44], into: [-1, 0, 0], up: [0, 1, 0] },
+    "controller-2": { at: [187.5, 19, 4], into: [-1, 0, 0], up: [0, 1, 0] },
+  },
+  "atari-520st": {
+    "controller-1": { at: [-235, 18, 68], into: [1, 0, 0], up: [0, 1, 0] },
+    "controller-2": { at: [-235, 18, 28], into: [1, 0, 0], up: [0, 1, 0] },
+  },
   "family-computer-famicom": {
     "controller-1": { at: [-62, 34, -19], into: [1, 0, 0], up: [0, 1, 0] },
     "controller-2": { at: [62, 34, -19], into: [-1, 0, 0], up: [0, 1, 0] },
