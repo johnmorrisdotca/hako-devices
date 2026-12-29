@@ -222,6 +222,7 @@ export const MATERIALS = {
   "console-yellow": { color: "#c9b80a", metal: 0, rough: 0.5 },
   "console-green": { color: "#0c7a4c", metal: 0, rough: 0.5 },
   "console-blue": { color: "#0b3a8c", metal: 0, rough: 0.5 },
+  "clamshell-indigo": { color: "#252f6e", metal: 0.1, rough: 0.35 },
   "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
   "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
