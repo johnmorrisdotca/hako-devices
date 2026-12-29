@@ -3,6 +3,7 @@
 import { type Mark, type Watch, WATCHES } from "../../gw-rows.ts";
 import type { Material } from "../kit.ts";
 import { atDepth, bar, circle, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
+import { letter } from "./controllers.ts";
 import { seam } from "./parts.ts";
 
 const [W, D, H] = [112, 12, 66];
@@ -36,9 +37,18 @@ function keys(watch: Watch): Piece[] {
     sheet(watch.trim, circle(r + 1.3, 28), on(u, v, 0.05), { weight: 0.5 }),
     pushed(watch.button, circle(r, 28), 1.8, 0.6, on(u, v), press(name)),
   ];
-  const arrow = (u: number, v: number, turn: number): Piece => sheet("plastic-light-grey", [[-2.4, -1.8], [2.4, 0], [-2.4, 1.8]], on(u, v, 0.1).multiply(place(0, 0, 0, 0, 0, turn)), { weight: 0.3 });
+  // the pale faces print their words and arrows dark
+  const ink: Material = ["key-sky", "console-yellow", "console-gold"].includes(watch.plate) ? "plastic-black" : "plastic-white";
+  const arrow = (u: number, v: number, turn: number): Piece => sheet(ink === "plastic-black" ? ink : "plastic-light-grey", [[-2.4, -1.8], [2.4, 0], [-2.4, 1.8]], on(u, v, 0.1).multiply(place(0, 0, 0, 0, 0, turn)), { weight: 0.3 });
+  const word = (text: string, u: number, v: number): Piece => letter(ink, text, 2, 0.34, on(u, v, 0.1), { step: 1.68 });
+  // the one button on the right of a cross or a pair, and the word under it
+  const one = (): Piece[] => [...big(watch.word!.toLowerCase(), 42, -10, 4.8), word(watch.word!, 42, -19)];
   const play: Piece[] =
-    watch.keys === "two"
+    watch.keys === "cross"
+      ? [...big("up", -43, -7, 2.7), ...big("down", -43, -18, 2.7), ...big("left", -48.5, -12.5, 2.7), ...big("right", -37.5, -12.5, 2.7), word("CONTROLLER", -42, -25), ...one()]
+      : watch.keys === "pair"
+        ? [sheet(watch.trim, roundRect(19, 10, 5, 6), on(-42.5, -10, 0.03), { weight: 0.5 }), ...big("left", -47, -10, 3.2), ...big("right", -38, -10, 3.2), word("CONTROL", -42.5, -19), ...one()]
+        : watch.keys === "two"
       ? [...big("left", -42, -10, 4.8), ...big("right", 42, -10, 4.8), arrow(-46, -20, 180), arrow(46, -20, 0)]
       : watch.keys === "four"
         ? [...big("up-left", -42, -6, 3.8), ...big("down-left", -42, -19, 3.8), ...big("up-right", 42, -6, 3.8), ...big("down-right", 42, -19, 3.8), arrow(-49, -1, -35), arrow(-49, -24, 215), arrow(49, -1, -145), arrow(49, -24, 35)]
