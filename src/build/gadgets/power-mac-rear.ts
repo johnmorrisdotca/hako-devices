@@ -42,9 +42,9 @@ function sockets() {
     put(kind: PortKind, x: number, y: number, off: number, turn = 0, colour: Material = "plastic-black") {
       const sound = kind === "audio";
       const [cos, sin] = [Math.cos(turn * Math.PI / 180), Math.sin(turn * Math.PI / 180)];
-      const rim = sound ? circle(2, 12) : outline(PORTS[kind], 16).map(([u, v]): Point => [u * 1.02, v * 1.03]);
+      const rim = sound ? circle(2, 12) : outline(PORTS[kind], 12).map(([u, v]): Point => [u * 1.02, v * 1.03]);
       holes.push({ x, y, points: rim.map(([u, v]): Point => [x + u * cos - v * sin, y + u * sin + v * cos]) });
-      const made = port(kind, back(x, y, off).multiply(place(0, 0, 0, 0, 0, turn)), colour, false, 16);
+      const made = port(kind, back(x, y, off).multiply(place(0, 0, 0, 0, 0, turn)), colour, false, 12);
       made[0].mesh.userData.open = true;
       if (sound) pieces.push(sheet("alu", circle(4.5, 12), back(x, y, off + 0.05), { ...mesh, holes: [circle(2, 12)] }));
       pieces.push(...made);

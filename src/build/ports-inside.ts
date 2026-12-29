@@ -1,9 +1,10 @@
-// What stands inside the older sockets: pins or pin holes, the insert of a round connector, the blades of a mains inlet and the screw posts beside a D-shaped shell. Sizes and places are estimates within each connector's own opening.
+// What stands inside the older sockets: pins, or an insert with a hole for each pin and the slot its key goes into, the blades of a mains inlet and the screw posts beside a D-shaped shell. A hole is dark inside. Depths are estimates.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "./materials.ts";
 import type { Opening, PortKind } from "./ports.ts";
-import { circle, inset, type Point, roundRect } from "./solid.ts";
+import { analogue, contacts, core, roundHole, roundKind, slots } from "./ports-pins.ts";
+import { atDepth, circle, inset, type Point, roundRect, shapeOf, skin } from "./solid.ts";
 
 interface Into {
   /** A block of the outline, from the floor of the socket to `front` under the face. */
@@ -22,12 +23,6 @@ function speck(x: number, y: number, z: number, size: number): THREE.BufferGeome
   corners.computeVertexNormals();
   return corners;
 }
-export const rows = (pins: readonly number[], w: number, h: number): Point[] => {
-  const pitch = (w - 3.6) / Math.max(...pins);
-  const gap = Math.min(2.4, (h - 2.6) / Math.max(1, pins.length - 1));
-  return pins.flatMap((count, row) =>
-    Array.from({ length: count }, (_, i): Point => [(i - (count - 1) / 2) * pitch, ((pins.length - 1) / 2 - row) * gap]));
-};
 /** A pin standing out of the floor, seen as two crossed blades. */
 function pin(x: number, y: number, from: number, to: number, size: number): THREE.BufferGeometry[] {
   return [0, Math.PI / 2].map((turn) =>
@@ -43,86 +38,105 @@ function ringWall(radius: number, from: number, to: number, sides: number): THRE
 }
 const flat = (inner: number, outer: number, z: number, sides: number) => new THREE.RingGeometry(inner, outer, sides).translate(0, 0, z).toNonIndexed();
 
-// Pin places of the round connectors, as parts of the radius of the shell, seen from the front of the socket. The mini-DIN places follow the Commons
-// pinout diagrams of 4, 6 and 9 pins; the 13 and 14 pin ones are estimates.
-const FOUR: readonly Point[] = [[-0.46, 0.38], [0.46, 0.38], [-0.58, -0.08], [0.58, -0.08]];
-const NINE: readonly Point[] = [[-0.45, 0.39], [-0.16, 0.39], [0.43, 0.39], [-0.55, -0.07], [-0.16, -0.07], [0.22, -0.07], [0.61, -0.07], [-0.16, -0.53], [0.22, -0.53]];
-/** Pins of a DIN socket on their circle of 7 mm, at these angles. */
-const din = (angles: readonly number[], middle = false): Point[] => [
-  ...angles.map((turn): Point => [0.53 * Math.cos((turn * Math.PI) / 180), 0.53 * Math.sin((turn * Math.PI) / 180)]),
-  ...(middle ? [[0, 0] as Point] : []),
-];
-const SEVEN = [135, 180, 225, 270, 315, 0, 45];
-const ROWS_OF_DIN: readonly Point[] = [[-0.3, 0.55], [0, 0.6], [0.3, 0.55], [-0.55, 0.24], [-0.18, 0.24], [0.18, 0.24], [0.55, 0.24], [-0.55, -0.12], [-0.18, -0.12], [0.18, -0.12], [0.55, -0.12]];
-export const ROUND: Partial<Record<PortKind, readonly Point[]>> = {
-  adb: FOUR,
-  "s-video": FOUR,
-  ps2: [...FOUR, [-0.24, -0.54], [0.24, -0.54]],
-  "mini-din-8": [[-0.45, 0.39], [0, 0.39], [0.45, 0.39], [-0.55, -0.07], [0, -0.07], [0.55, -0.07], [-0.2, -0.53], [0.2, -0.53]],
-  "mini-din-9": NINE,
-  geoport: NINE,
-  "din-5": din([180, 225, 270, 315, 0]),
-  "din-6": din([150, 210, 270, 330, 30], true),
-  "din-7": din(SEVEN),
-  "din-8": din(SEVEN, true),
-  "din-13": [...ROWS_OF_DIN, [-0.22, -0.48], [0.22, -0.48]],
-  "din-14": [...ROWS_OF_DIN, [-0.3, -0.45], [0, -0.52], [0.3, -0.45]],
-};
-// The keyway of a mini-DIN: middle up, width and height, again as parts of the radius.
-const KEYS: Partial<Record<PortKind, readonly [number, number, number]>> = {
-  adb: [-0.61, 0.5, 0.28], "s-video": [-0.61, 0.5, 0.28], ps2: [0.2, 0.31, 0.56],
-};
+const face = (points: readonly Point[], holes: readonly (readonly Point[])[], z: number) => new THREE.ShapeGeometry(shapeOf(points, holes)).translate(0, 0, z).toNonIndexed();
 
-export function filling(kind: PortKind, { w, h, deep, pins, male }: Opening, colour: Material, { insert, add }: Into, sides: number) {
+/** The wall of a round hole, seen from inside it. */
+function lining(x: number, y: number, r: number, from: number, to: number, sides: number): THREE.BufferGeometry {
+  const wall = ringWall(r, from, to, sides).translate(x, y, 0);
+  const position = wall.getAttribute("position");
+  const normal = wall.getAttribute("normal");
+  // turned inside out: each triangle wound the other way and each normal looking at the axis
+  for (let i = 0; i < position.count; i += 3) for (const attribute of [position, normal]) {
+    const [u, v, w] = [attribute.getX(i + 1), attribute.getY(i + 1), attribute.getZ(i + 1)];
+    attribute.setXYZ(i + 1, attribute.getX(i + 2), attribute.getY(i + 2), attribute.getZ(i + 2));
+    attribute.setXYZ(i + 2, u, v, w);
+  }
+  for (let i = 0; i < normal.count; i++) normal.setXYZ(i, -normal.getX(i), -normal.getY(i), -normal.getZ(i));
+  return wall;
+}
+
+/** The dark walls of a key slot, going in from the face: `points` runs anticlockwise. Without them one looks past the slot at the metal round the insert. */
+function slotWall(points: readonly Point[], from: number, to: number): THREE.BufferGeometry {
+  const corners = points.flatMap(([ax, ay], i) => {
+    const [bx, by] = points[(i + 1) % points.length];
+    return [[ax, ay, to], [bx, by, from], [ax, ay, from], [ax, ay, to], [bx, by, to], [bx, by, from]].map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  });
+  const wall = new THREE.BufferGeometry().setFromPoints(corners);
+  wall.computeVertexNormals();
+  return wall;
+}
+
+/** An insert whose face has a hole for each contact and each slot, dark behind: `points` is its outline, `front` how far its face is under the socket's. */
+function holed(colour: Material, points: readonly Point[], front: number, deep: number, round: readonly Point[], r: number, other: readonly Point[][], add: Into["add"], sides: number, dark = sides >= 24) {
+  const full = sides >= 24;
+  // eight corners read as round; where a device is close to its size limit, six, and five on a socket with rows of them
+  const corners = full ? 8 : round.length > 9 || sides < 16 ? 5 : 6;
+  const holes = [...round.map(([u, v]) => roundHole(u, v, r, corners)), ...other];
+  const skinned = face(points, holes, -front);
+  // the test of each kind reads its holes off this face
+  skinned.userData.face = true;
+  add(colour, skinned);
+  if (full) add(colour, skin([atDepth([...points], -deep), atDepth([...points], -front)], 65, [false, false]));
+  // every hole has its wall; a socket of many pins has a plainer one, to keep to a device's size limit
+  if (full) for (const [u, v] of round) add(colour, lining(u, v, r, -front - 1.2, -front, round.length <= 9 ? corners : 5));
+  // (a D-shaped socket close to the limit leaves this out: its shell is shallow and dark behind the holes)
+  if (dark) add("hole", face(points, [], -front - 1.3));
+}
+
+export function filling(kind: PortKind, row: Opening, colour: Material, { insert, add }: Into, sides: number) {
+  const { w, h, deep, pins, male } = row;
   const dots = (places: readonly Point[], z: number, size: number, mat: Material) =>
     places.length && add(mat, mergeGeometries(places.map(([x, y]) => (sides < 24 ? speck : dot)(x, y, z, size))));
   const x = w / 2;
   const y = h / 2;
-  if (pins) {
-    const places = rows(pins, w, h);
+  const found = contacts(kind, row);
+  const mini = roundKind(kind);
+  if (mini === "mini") {
+    // the core stands alone in its shell, with a dark gap all round for the plug's own shell
+    holed(colour, core(kind, w), 0.8, deep, found?.places ?? [], found?.hole ?? 0.6, slots(kind, row), add, sides, true);
+    for (const slot of slots(kind, row)) add("hole", slotWall(slot, -2.1, -0.8));
+    add("steel", ringWall(0.91 * x, -deep, -0.1, sides));
+    add("steel", flat(0.91 * x, x - 0.02, -0.1, sides));
+    // the three gaps in the shell's rim that the plug's springs catch in
+    add("hole", mergeGeometries([60, 180, 300].map((turn) =>
+      new THREE.PlaneGeometry(0.08 * x, 0.24 * x).rotateZ((turn - 90) * Math.PI / 180).translate(0.955 * x * Math.cos(turn * Math.PI / 180), 0.955 * x * Math.sin(turn * Math.PI / 180), -0.08).toNonIndexed())));
+  } else if (mini === "full") {
+    holed(colour, circle(x - 0.9, sides), 0.8, deep, found?.places ?? [], found?.hole ?? 0.95, [], add, sides, true);
+    // (the inner shell of metal is left off a device close to its size limit)
+    if (sides >= 24) add("steel", ringWall(x - 0.55, -deep, -0.1, sides));
+    if (sides >= 24) add("steel", flat(x - 0.55, x - 0.02, -0.1, sides));
+    // the key of the shell, at its foot
+    add("steel", new THREE.PlaneGeometry(0.2 * x, 0.16 * x).translate(0, -(x - 0.55 - 0.07 * x), -0.6));
+  } else if (pins || kind === "dvi-i" || kind === "dvi-d") {
     const d: Point[] = [[x - h * 0.24 - 0.8, -y + 0.8], [x - 0.95, y - 0.8], [0.95 - x, y - 0.8], [h * 0.24 + 0.8 - x, -y + 0.8]];
-    const face = kind.includes("dvi") || kind === "adc" || kind === "hdi-45" || kind === "hdi-30" ? roundRect(w - 1.6, h - 1.6, 0.4, 1) : d;
+    const outline = kind.includes("dvi") || kind === "adc" || kind === "hdi-45" || kind === "hdi-30" || kind === "mac-mini-dc" ? roundRect(w - 1.6, h - 1.6, kind === "mac-mini-dc" ? 2 : 0.4, 1) : d;
+    const places = found?.places ?? [];
     if (male) {
-      insert(colour, face, -deep + 1.6, 0.1);
-      if (sides < 24) dots(places.map(([u, v]): Point => [u * 0.96, v]), -deep + 1.62, 0.7, "gold");
-      else add("gold", mergeGeometries(places.flatMap(([u, v]) => pin(u * 0.96, v, -deep + 1.6, -1.2, 0.7))));
+      insert(colour, outline, -deep + 1.6, 0.1);
+      if (sides < 24) dots(places, -deep + 1.62, 0.7, "gold");
+      else add("gold", mergeGeometries(places.flatMap(([u, v]) => pin(u, v, -deep + 1.6, -1.2, 0.8))));
     } else {
-      // the blade at one side of a DVI, and the four analogue pins round it on the kind that has them
-      const blade = kind.includes("dvi") || kind === "adc" ? x - 2.6 : 0;
-      insert(colour, face, -0.7, 0.1);
-      dots(places.map(([u, v]): Point => [blade ? u * 0.74 - 2 : u, v]), -0.68, Math.min(0.8, (w - 3.6) / Math.max(...pins) * 0.6), "gold");
-      if (blade) add("steel", new THREE.PlaneGeometry(3.4, 0.6).translate(blade, 0, -0.67));
-      if (kind === "dvi-i" || kind === "adc") dots([[blade - 1.1, 1.5], [blade + 1.1, 1.5], [blade - 1.1, -1.5], [blade + 1.1, -1.5]], -0.67, 0.8, "gold");
+      holed(colour, outline, 0.7, deep, places, found?.hole ?? 0.5, [...slots(kind, row), ...analogue(kind).map(([u, v]) => roundHole(u, v, 0.55, sides < 24 ? 5 : 6))], add, sides);
     }
-    return;
-  }
-  const places = ROUND[kind];
-  if (places) {
-    const r = x - 0.9;
-    const mini = w < 11;
-    insert(colour, circle(r, sides), -0.8, 0.1);
-    dots(places.map(([u, v]): Point => [u * x, v * x]), -0.78, mini ? 0.75 : 1.2, "gold");
-    // the keyway: in the insert of a mini-DIN, at the foot of the shell of a DIN
-    const [up, wide, tall] = KEYS[kind] ?? (mini ? [-0.74, 0.34, 0.16] : [-0.8, 0.36, 0.14]);
-    add("plastic-mid-grey", new THREE.PlaneGeometry(wide * x, tall * x).translate(0, up * x, -0.775));
-    add("hole", new THREE.PlaneGeometry(wide * x - 0.3, tall * x - 0.3).translate(0, up * x, -0.77));
-    add("steel", ringWall(r + 0.35, -deep, -0.9, sides));
   } else if (kind === "rca") {
-    // a collar standing proud of the face, in the colour of its channel
+    // a collar standing proud of the face, in the colour of its channel, and one dark hole in the middle
     add("steel", ringWall(4.9, 0, 1.8, sides));
     add("steel", flat(4.15, 4.9, 1.8, sides));
     add(colour, flat(1.6, 4.15, -0.3, sides));
-    add("gold", ringWall(1.6, -4, -0.3, Math.min(16, sides)));
+    add("steel", lining(0, 0, 1.6, -3, -0.3, Math.min(12, sides)));
+    add("hole", new THREE.CircleGeometry(1.6, 12).translate(0, 0, -3).toNonIndexed());
   } else if (kind === "bnc") {
     add("steel", ringWall(x, 0, 7, sides));
     add("steel", flat(3.9, x, 7, sides));
     for (const u of [-x - 0.5, x + 0.5]) add("steel", ringWall(0.8, 3, 5, 6).translate(u, 0, 0));
     add("plastic-white", flat(0.9, x - 0.9, -0.3, sides));
+    add("hole", new THREE.CircleGeometry(0.9, 8).translate(0, 0, -2.5).toNonIndexed());
   } else if (kind === "coax") {
     for (const [radius, from, to] of [[4.75, 0, 1.2], [4.4, 1.2, 5.4]] as const) add("steel", ringWall(radius, from, to, 24));
     add("steel", flat(3.3, 4.75, 1.2, 24));
     add("steel", flat(3.3, 4.4, 5.4, 24));
     add("plastic-white", flat(0.8, 3.3, -0.3, 24));
+    add("hole", new THREE.CircleGeometry(0.8, 8).translate(0, 0, -2.5).toNonIndexed());
   } else if (kind === "toslink") {
     insert("plastic-gloss", roundRect(w - 1.2, h - 1.2, 0.5, 1), -1.2, 0.2);
     add("led-red", dot(0, 0, -1.18, 1));
@@ -131,18 +145,14 @@ export function filling(kind: PortKind, { w, h, deep, pins, male }: Opening, col
   } else if (kind === "mains-c14") {
     for (const [u, v] of [[-7, -2], [0, 2], [7, -2]] as const) add("steel", blade(u, v, -deep, -2.5));
   } else if (kind === "mains-c13") {
-    insert("plastic-black", inset(roundRect(w - 1, h - 1, 1.5, 1), 0.4), -1.5, 0.3);
-    for (const [u, v] of [[-7, -2], [0, 2], [7, -2]] as const) {
-      add("hole", new THREE.PlaneGeometry(2.2, 5.6).translate(u, v, -1.46));
-      add("gold", new THREE.PlaneGeometry(0.6, 4).translate(u, v, -1.44));
-    }
+    holed("plastic-black", inset(roundRect(w - 1, h - 1, 1.5, 1), 0.4), 1.5, deep, [], 0, slots(kind, row), add, sides);
   } else if (kind === "mains-c8") {
     for (const u of [-4.3, 4.3]) add("steel", ringWall(1.2, -deep, -2, 8).translate(u, 0, 0));
   } else if (kind === "mains-c6") {
     for (const [u, v] of [[-5, -2.25], [5, -2.25], [0, 2.25]] as const) add("steel", ringWall(1.3, -deep, -2, 8).translate(u, v, 0));
   } else if (kind === "scart") {
-    insert("plastic-black", roundRect(w - 5, h - 5, 0.5, 1), -1.5, 0.2);
-    for (const v of [-1.8, 1.8]) dots(Array.from({ length: v > 0 ? 11 : 10 }, (_, i): Point => [(i - (v > 0 ? 5 : 4.5)) * 3.7, v]), -1.48, 1.2, "gold");
+    // its narrow side is slanted, as its outline is
+    holed("plastic-black", [[x - 2.5, -y + 2.5], [x - 2.5, y - 2.5], [-x + 2.5, y - 2.5], [-x + 2.5 + h * 0.2, -y + 2.5]], 1.5, deep, [], 0, slots(kind, row), add, sides);
   }
 }
 

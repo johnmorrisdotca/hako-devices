@@ -10,7 +10,7 @@ export interface Opening {
   w: number;
   h: number;
   deep: number;
-  shape?: "capsule" | "upper" | "lower" | "end" | "corner" | "round" | "step" | "clip" | "d" | "clover";
+  shape?: "capsule" | "upper" | "lower" | "end" | "corner" | "round" | "step" | "clip" | "d" | "clover" | "wedge";
   tongue?: readonly [width: number, height: number, offset: number, contacts: number];
   /** Pins or pin holes in each row of the face, top row first. */
   pins?: readonly number[];
@@ -77,15 +77,16 @@ export const PORTS = {
   "hdi-30": { w: 17.5, h: 10, deep: 7, shape: "lower", pins: [10, 10, 10] },
   "dvi-i": { w: 28.7, h: 11.4, deep: 6, shape: "lower", pins: [8, 8, 8], screws: 33.32, page: DVI },
   "dvi-d": { w: 28.7, h: 11.4, deep: 6, shape: "lower", pins: [8, 8, 8], screws: 33.32, page: DVI },
-  "mini-dvi": { w: 16.5, h: 5.4, deep: 5, shape: "lower", pins: [8, 8, 8, 8] },
-  "micro-dvi": { w: 9.5, h: 4.6, deep: 5, shape: "lower", pins: [8, 8] },
-  "mini-vga": { w: 10.6, h: 4.2, deep: 5, shape: "lower", pins: [6, 6] },
+  // these three are not pins and holes: flat contacts on a wafer of plastic, the Mini-DVI on two wafers
+  "mini-dvi": { w: 16.5, h: 5.4, deep: 5, shape: "lower", tongue: [13.6, 0.7, 1.1, 8] },
+  "micro-dvi": { w: 9.5, h: 4.6, deep: 5, shape: "lower", tongue: [8, 1, 0, 17] },
+  "mini-vga": { w: 10.6, h: 4.2, deep: 5, shape: "lower", tongue: [8.6, 1.4, 0, 7] },
   "surface-connect": { w: 22, h: 4.2, deep: 3.5, shape: "capsule", back: 40 },
-  adc: { w: 34, h: 10, deep: 7, shape: "lower", pins: [12, 12, 11] },
+  adc: { w: 34, h: 10, deep: 7, shape: "lower", pins: [10, 10, 10] },
   "hdi-45": { w: 41, h: 8.6, deep: 6, shape: "lower", pins: [15, 15, 15] },
   aaui: { w: 14.5, h: 5.6, deep: 6, shape: "d", tongue: [10, 1.4, 0, 7], page: `${WIKI}Apple_Attachment_Unit_Interface` },
   esata: { w: 11.6, h: 4.6, deep: 6.6, tongue: [8.4, 1.2, 0, 7], page: `${WIKI}SATA` },
-  scart: { w: 47.2, h: 16.5, deep: 10, shape: "corner", page: "https://www.farnell.com/cad/28997.pdf" },
+  scart: { w: 47.2, h: 16.5, deep: 10, shape: "wedge", page: "https://www.farnell.com/cad/28997.pdf" },
   // round sockets
   adb: { w: 9.5, h: 9.5, deep: 8, shape: "round", page: MINI_DIN },
   "s-video": { w: 9.5, h: 9.5, deep: 8, shape: "round", page: MINI_DIN },
@@ -143,6 +144,8 @@ export function outline({ w, h, shape }: Opening, sides: number): Point[] {
       return [[x, -y], [x, y], [-x, y], [-x, -y], [-latch, -y], [-latch, -y - 1.5], [latch, -y - 1.5], [latch, -y]];
     }
     case "d": return [[x - h * 0.24, -y], [x, y], [-x, y], [h * 0.24 - x, -y]];
+    // one end only is slanted
+    case "wedge": return [[x, -y], [x, y], [-x, y], [h * 0.22 - x, -y]];
     case "clover": return [
       [x * 0.7, -y], [x, -y * 0.6], [x, -y * 0.15], [x * 0.45, y * 0.85], [x * 0.15, y],
       [-x * 0.15, y], [-x * 0.45, y * 0.85], [-x, -y * 0.15], [-x, -y * 0.6], [-x * 0.7, -y],
@@ -194,20 +197,33 @@ export function port(kind: PortKind, at = place(), colour: Material = "plastic-b
   };
   if (tongue) {
     const [width, height, offset, count] = tongue;
-    const tab = (x: number, span: number, pins: number) => {
+    const flat = kind === "mini-dvi" || kind === "micro-dvi" || kind === "mini-vga";
+    const tab = (x: number, span: number, pins: number, offset = tongue[2]) => {
       const points = roundRect(span, height, 0.12, 1).map(([u, v]): Point => [u + x, v + offset]);
       insert(colour, points, -0.8, 0.08);
       const pitch = span / (pins + 0.5);
       const usb3 = kind === "usb-a" && (colour === "usb-blue" || colour === "connector-usb3" || colour === "console-blue" || colour === "usb-amber");
       contacts(pins, pitch, offset + height / 2 + 0.02, 1, usb3 ? 5 : deep - 0.3, x);
       if (usb3) contacts(5, span / 5.5, offset + height / 2 + 0.02, 5.4, 10.7);
-      if (kind === "usb-c" || kind === "usb-b" || kind.startsWith("firewire") || kind.includes("hdmi") || kind.endsWith("port") || kind === "mini-dp" || kind.startsWith("scsi") || kind === "centronics-36") {
+      if (kind === "usb-c" || kind === "usb-b" || kind.startsWith("firewire") || kind.includes("hdmi") || kind.endsWith("port") || kind === "mini-dp" || kind.startsWith("scsi") || kind === "centronics-36" || kind === "aaui" || flat) {
         const lower = kind === "firewire-800" || kind.includes("hdmi") ? pins - 1 : pins;
         contacts(lower, pitch, offset - height / 2 - 0.02, 1, deep - 0.3, x, 0, true);
       }
     };
-    tab(kind === "micro-usb-3" ? -2.7 : 0, width, count);
-    if (kind === "micro-usb-3") tab(3.3, 4.6, 5);
+    // a small plug's contacts run out to the front of the tongue, where their ends show
+    const wafers = kind === "mini-dvi" ? [offset, -offset] : [offset];
+    if (kind.startsWith("micro-usb") || kind === "mini-usb" || flat) for (const level of wafers) for (let i = 0; i < count; i++) {
+      const [u, half, tall] = [(i - (count - 1) / 2) * (width / (count + 0.5)) - (kind === "micro-usb-3" ? 2.7 : 0), (width / (count + 0.5)) * 0.28, height * 0.35];
+      gold.push(u - half, level - tall, -0.78, u + half, level - tall, -0.78, u + half, level + tall, -0.78, u - half, level - tall, -0.78, u + half, level + tall, -0.78, u - half, level + tall, -0.78);
+    }
+    for (const level of wafers) tab(kind === "micro-usb-3" ? -2.7 : 0, width, count, level);
+    if (kind === "micro-usb-3") {
+      tab(3.3, 4.6, 5);
+      for (let i = -2; i <= 2; i++) {
+        const [u, half, tall] = [3.3 + i * (4.6 / 5.5), (4.6 / 5.5) * 0.28, height * 0.35];
+        gold.push(u - half, offset - tall, -0.78, u + half, offset - tall, -0.78, u + half, offset + tall, -0.78, u - half, offset - tall, -0.78, u + half, offset + tall, -0.78, u - half, offset + tall, -0.78);
+      }
+    }
   } else if (kind === "ethernet" || kind === "rj-11") {
     // a spring is seen from above and from below
     for (const below of [true, false]) contacts(kind === "ethernet" ? 8 : 4, 1.02, h / 2 - (below ? 1.21 : 1.2), 1.4, deep - 0.2, 0, -3.3, below);

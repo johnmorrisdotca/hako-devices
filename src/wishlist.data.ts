@@ -72,6 +72,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "scsi-cable": TAG_SETS[0],
   "vga-cable": TAG_SETS[0],
   "dvi-cable": TAG_SETS[0],
+  "dvi-i-cable": TAG_SETS[0],
   "adb-cable": TAG_SETS[0],
   "round-serial-cable": TAG_SETS[0],
   "ps2-cable": TAG_SETS[0],

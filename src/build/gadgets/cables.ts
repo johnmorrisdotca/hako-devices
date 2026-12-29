@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { Shape, ShapeGeometry, Vector2, Vector3 } from "three";
 import { CABLE_ROWS, CABLE_WIRES, type CableEnd } from "../../cables-moving.ts";
 import type { Making } from "../doors.ts";
 import { filleted } from "../forms.ts";
@@ -61,7 +61,8 @@ function network(w: number, h: number, depth: number): Piece[] {
   ];
 }
 
-const older = (kind: CableEnd): kind is OlderPlug => kind in OLDER_PLUGS;
+const ROUND_PLUGS: ReadonlySet<CableEnd> = new Set(["adb", "mini-din-8", "ps2", "s-video", "rca", "toslink"]);
+const older = (kind: CableEnd): kind is Extract<CableEnd, OlderPlug> => kind in OLDER_PLUGS;
 /** A moulding's width, height and length, and the length of the sleeve behind it. */
 const grips = (kind: CableEnd) => (older(kind) ? OLDER_PLUGS[kind].slice(1) : heads[kind].slice(3)) as [number, number, number, number];
 
@@ -148,6 +149,21 @@ function head(kind: CableEnd, colour: Material, thick: number): Piece[] {
   const r = thick / 2;
   const sleeve = [[r, -relief], [r + 0.25, -relief + 0.15], [r + 0.4, -relief + 0.5],
     [r + 0.8, -1.2], [r + 1, -0.9], [r + 1, 0]];
+  // a round plug has a round moulding with a raised arrow on top and a ribbed strain relief
+  if (ROUND_PLUGS.has(kind)) {
+    const radius = Math.min(width, height) / 2;
+    const ribbed: readonly (readonly [number, number])[] = [[r, -relief], ...Array.from({ length: 4 }, (_, i): [number, number][] => {
+      const at = -relief + relief * (0.15 + i * 0.21);
+      const out = r + 0.7 + i * 0.25;
+      return [[r + 0.3 + i * 0.25, at - 1], [out, at - 0.6], [out, at + 0.6], [r + 0.3 + i * 0.25, at + 1]];
+    }).flat(), [radius - 1, 0]];
+    return [
+      ...pieces,
+      solid(mould, skin([[radius - 0.8, -grip], [radius, -grip + 0.8], [radius, -0.8], [radius - 0.8, 0]].map(([each, z]) => atDepth(circle(each, 24), z)), 40), place(), plain),
+      solid(mould, new ShapeGeometry(new Shape([[-2, -2], [2, -2], [0, 2]].map(([u, v]) => new Vector2(u, v)))).toNonIndexed(), place(0, radius + 0.05, -grip / 2, -90, 0, 0), { weight: 0.5 }),
+      solid(colour, skin(ribbed.map(([each, z]) => atDepth(circle(each, 12), z)), 20), place(0, 0, -grip), plain),
+    ];
+  }
   return [
     ...pieces,
     bar(mould, width, height, grip, Math.min(1.8, height / 3), place(0, 0, -grip / 2), plain, 2),

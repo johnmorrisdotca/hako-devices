@@ -147,6 +147,7 @@
   "dualshock-4": {"method":"measured","photos":["https://www.xtremeps3.com/2013/02/21/the-dualshock-4-controller-in-detail/","https://commons.wikimedia.org/wiki/File:DualShock_4.jpg","https://www.ifixit.com/Guide/DualShock+4+(CUH-ZCT1U)+Battery+Replacement/22074","https://www.ifixit.com/Device/DualShock_4"]},
   "dvd": {"method":"measured","photos":["https://commons.wikimedia.org/wiki/File:DVD-R_bottom-side.jpg","https://commons.wikimedia.org/wiki/File:Sony_DVD%2BRW.jpg"]},
   "dvi-cable": {"method":"no-picture","photos":[]},
+  "dvi-i-cable": {"method":"no-picture","photos":[]},
   "dynatac-8000x": {"method":"no-picture","photos":[]},
   "eight-track-cartridge": {"method":"traced","traced":["front","top"],"photos":["https://commons.wikimedia.org/wiki/File:8-track_cartridge_(8743811803).jpg","https://commons.wikimedia.org/wiki/File:8-track_cartridge_(8743811847).jpg"]},
   "elcaset": {"method":"traced","traced":["front"],"photos":["https://commons.wikimedia.org/wiki/File:ELCASET-TAPE.jpg"]},

@@ -131,7 +131,7 @@ function contacts(at: Frame, kind: Port[2]): Piece[] {
 
 export function ports(mat: Material, at: Frame, outline: Point[], list: Port[], slots: Point[][] = []): Piece[] {
   const holes = list.filter((each) => !shared(each)).map(mouth);
-  const opened = list.flatMap((each) => { const s = shared(each); if (!s) return []; const { w, h, shape } = PORTS[s] as { w: number; h: number; shape?: string }; return [shape === "round" ? circle(w / 2 + 0.15, 16, each[0], each[1]) : spot(each[0], each[1], w + 0.3, h + 0.3, 0.2, 1)]; });
+  const opened = list.flatMap((each) => { const s = shared(each); if (!s) return []; const { w, h, shape } = PORTS[s] as { w: number; h: number; shape?: string }; return [shape === "round" ? circle(w / 2 + 0.15, 12, each[0], each[1]) : spot(each[0], each[1], w + 0.3, h + 0.3, 0.2, 1)]; });
   const pieces = face(mat, at, outline, [...holes, ...opened, ...slots], 5);
   for (const slot of slots) pieces.push(sheet("hole", slot, at, { ...fine, lift: -5 }));
   let next = 0;
@@ -139,7 +139,7 @@ export function ports(mat: Material, at: Frame, outline: Point[], list: Port[], 
     const [x, y, kind, label] = each;
     const socket = shared(each);
     if (socket) {
-      const [mouth, ...rest] = port(socket, offset(at, x, y), "plastic-black", true, 16);
+      const [mouth, ...rest] = port(socket, offset(at, x, y), "plastic-black", true, 12);
       // the face above already has this opening
       mouth.mesh.userData.open = true;
       pieces.push(mouth, ...rest);

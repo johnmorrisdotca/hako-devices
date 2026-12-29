@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- Sockets that take pins have a real hole for every pin, with the key slot where the connector has one, and the plugs have pins that meet those holes, their keys, and thumbscrews where the real ones screw on. The S-Video, ADB, PS/2 and other round sockets have their notched core standing in a metal ring. / ピンを差し込む端子は、ピンの数だけ本物の穴が開いていて、キーのある端子には溝もあります。プラグのピンは穴の位置と合っていて、キーや、ネジで固定する端子のネジも付きます。Sビデオ、ADB、PS/2 などの丸い端子は、切り欠きのある芯が金属の輪の中に立っています。
+- Micro USB, mini USB, Mini-DVI, Micro-DVI and Mini-VGA sockets show their contacts, and headphone jacks show their springs inside. / Micro USB、mini USB、Mini-DVI、Micro-DVI、Mini-VGA の端子に接点が見えるようになり、イヤホン端子の中には金属のばねが見えます。
 - Older Macs and NeXT computers have real sockets on their backs (ADB, serial, SCSI, DB-19, DB-25, DA-15, AAUI, BNC, mains), and the Power Mac G3 and G4 towers, the eMac and the clamshell iBook have openings where flat dark patches were. / 古い Mac と NeXT の背面の端子を、実物どおりの本物の穴にしました（ADB、シリアル、SCSI、DB-19、DB-25、DA-15、AAUI、BNC、電源）。Power Mac G3・G4、eMac、初代 iBook の平らな黒い印も、本物の端子にしました。
 - Laptops, desktops and the Atari computers have their real sockets (DVI, VGA, D-sub, DIN, modem, card slots, mains inlets), each an opening of its own shape that a plug can go into. / ノートパソコン、デスクトップ、Atari の端子を実物どおりの種類と形にしました（DVI、VGA、D-sub、DIN、モデム、カードスロット、電源の差し込み口など）。どれも本当に開いていて、プラグを差し込めます。
 - The RAZR V3 and the StarTAC open and shut on their hinges, drawn again from photographs; the StarTAC is now its full width. / RAZR V3 と StarTAC を写真をもとに描き直し、ヒンジで開け閉めできるようにしました。StarTAC の幅を実物どおりにしました。
@@ -20,7 +22,7 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - Cameras on the backs of phones and iPads stand out as they do on the real ones: a raised plate in the maker’s shape, each lens in its own ring with dark glass stepping down inside it, and the flash and sensors. / スマートフォンと iPad の背面カメラを、本物と同じように出っ張らせました。メーカーごとの形の台に、輪の付いたレンズが一つずつ並び、フラッシュやセンサーもあります。
-- Added twelve cables for older sockets: SCSI, VGA, DVI, ADB, round 8-pin serial, PS/2, parallel printer, S-Video, RCA, SCART, optical digital and a monitor mains cord. / 古い端子用のケーブルを12種類追加しました。SCSI、VGA、DVI、ADB、丸型8ピンのシリアル、PS/2、パラレルのプリンター、Sビデオ、RCA、SCART、光デジタル、モニター用の電源コードです。
+- Added thirteen cables for older sockets: SCSI, VGA, DVI, DVI-I, ADB, round 8-pin serial, PS/2, parallel printer, S-Video, RCA, SCART, optical digital and a monitor mains cord. / 古い端子用のケーブルを13種類追加しました。SCSI、VGA、DVI、DVI-I、ADB、丸型8ピンのシリアル、PS/2、パラレルのプリンター、Sビデオ、RCA、SCART、光デジタル、モニター用の電源コードです。
 - Added nine cables with plugs at both ends, including USB, Lightning, 30-pin dock, HDMI, Ethernet and FireWire 400 cables. / USB、Lightning、30ピンのドック、HDMI、LAN、FireWire 400など、両端にプラグが付いたケーブルを9種類追加しました。
 - Added wired earphones that plug into a device’s headphone socket and come out again. / 有線イヤホンを追加しました。機器のイヤホン端子に差し込んだり、抜いたりできます。
 - Devices are lit as in a photographer's studio: they reflect lamps that stand near them, throw soft shadows on themselves and on the ground, are dark in their gaps, and have the fine grain of plastic and metal. / 機器の見え方を写真に近づけました。近くのランプが映り、やわらかい影が落ち、すき間は暗く、プラスチックや金属の細かい質感が見えます。

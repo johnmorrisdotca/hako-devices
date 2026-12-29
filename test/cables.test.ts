@@ -25,10 +25,12 @@ const openings: Record<CableEnd, readonly [number, number]> = {
   "centronics-36": [47, 9],
   vga: [16.33, 7.9],
   "dvi-d": [28.7, 11.4],
-  adb: [9.5, 9.5],
-  "mini-din-8": [9.5, 9.5],
-  ps2: [9.5, 9.5],
-  "s-video": [9.5, 9.5],
+  "dvi-i": [28.7, 11.4],
+  // the ring round a mini-DIN core is 0.91 of the 9.5 socket across
+  adb: [8.645, 8.645],
+  "mini-din-8": [8.645, 8.645],
+  ps2: [8.645, 8.645],
+  "s-video": [8.645, 8.645],
   rca: [8.3, 8.3],
   scart: [47.2, 16.5],
   toslink: [6.6, 6.6],
@@ -56,7 +58,7 @@ for (const [key, , first, second] of CABLE_ROWS) {
       const nose = new Box3();
       const point = new Vector3();
       for (const piece of make({ plug: place() }).pieces) {
-        if (piece.is !== "solid" || piece.trails || piece.only === "drawing") continue;
+        if (piece.is !== "solid" || piece.trails || piece.only === "drawing" || piece.mesh.userData.screw) continue;
         const positions = piece.mesh.getAttribute("position");
         for (let i = 0; i < positions.count; i++) {
           point.fromBufferAttribute(positions, i).applyMatrix4(piece.at);

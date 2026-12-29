@@ -21,6 +21,7 @@ export const CABLE_ROWS = [
   ["scsi-cable", "SCSI cable / SCSIケーブル", "db-25", "scsi-50", 1000, 7.8, "plastic-beige"],
   ["vga-cable", "VGA cable / VGAケーブル", "vga", "vga", 1500, 7, "rubber"],
   ["dvi-cable", "DVI cable / DVIケーブル", "dvi-d", "dvi-d", 1500, 7, "rubber"],
+  ["dvi-i-cable", "DVI-I cable / DVI-Iケーブル", "dvi-i", "dvi-i", 1500, 7, "rubber"],
   ["adb-cable", "ADB cable / ADBケーブル", "adb", "adb", 1000, 4.5, "plastic-beige"],
   ["round-serial-cable", "Round 8-pin serial cable / 丸型8ピンのシリアルケーブル", "mini-din-8", "mini-din-8", 1500, 5, "plastic-beige"],
   ["ps2-cable", "PS/2 cable / PS/2ケーブル", "ps2", "ps2", 1500, 5, "rubber"],
@@ -44,8 +45,8 @@ for (const [key, , first, second] of CABLE_ROWS) {
   takes[first] = [...(takes[first] ?? []), key];
   if (second !== first) takes[second] = [...(takes[second] ?? []), `${key}-${second}`];
 }
-// a digital-only plug goes into the socket that has the analogue pins too
-takes["dvi-i"] = takes["dvi-d"];
+// a digital-only plug goes into the socket that has the analogue pins too, and not the other way round
+takes["dvi-i"] = [...(takes["dvi-i"] ?? []), ...(takes["dvi-d"] ?? [])];
 export const CABLE_TAKES: Readonly<Partial<Record<SocketKind, readonly string[]>>> = takes;
 const plug: Plug = { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true };
 export const CABLE_PLUGS: Readonly<Record<string, Plug>> = Object.fromEntries(

@@ -69,6 +69,8 @@ const at = (g: THREE.BufferGeometry, i: number, to = new THREE.Vector3()) => to.
 
 /** The mouth a flat piece makes, or null when it is not one: its middle, its way out and its rim. */
 function mouthOf(g: THREE.BufferGeometry): Mouth | null {
+  // the dark floor of a pin hole is a part of its socket, not another opening
+  if (g.userData.inside) return null;
   const count = g.getAttribute("position").count;
   const marked = g.userData.mouth as number | undefined;
   if ((count < 18 && !g.userData.port) || count > 600) return null;
@@ -110,6 +112,14 @@ function mouthOf(g: THREE.BufferGeometry): Mouth | null {
         return [far * Math.cos(turn), far * Math.sin(turn)];
       }) : [...rim].sort((p, q) => Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0]));
   return { source: g, frame: new THREE.Matrix4().makeBasis(x, y, out).setPosition(middle), outline: flat, r: far, deep: marked ?? (sound ? JACK_DEEP : WELL_DEEP), round };
+}
+
+/** A sliver of metal standing a little in from the wall of a sound socket, facing its axis. */
+function spring(radius: number, below: number, side: number): THREE.BufferGeometry {
+  const turn = 0.6 + side * Math.PI;
+  const strip = new THREE.PlaneGeometry(radius * 0.35, 2).rotateX(Math.PI / 2).rotateZ(turn - Math.PI / 2).translate(Math.cos(turn) * radius * 0.86, Math.sin(turn) * radius * 0.86, below - 1.6 - side);
+  strip.deleteAttribute("uv");
+  return strip.toNonIndexed();
 }
 
 const middleOf = (ring: readonly THREE.Vector3[]) => ring.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(ring.length);
@@ -391,6 +401,8 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
       const lip = Math.max(base + 0.1, Math.min(...from.map((p) => p.z)) - (round ? 1 : 0.5));
       add("steel", wall(from, ring(bore, lip), !!port && !mouthAt.source.userData.smooth));
       add("plastic-gloss", wall(ring(bore, lip), ring(bore, base)));
+      // the springs that close on the plug's sleeve and tip, just in sight
+      if (kind) add("steel", ...[0, 1].map((side) => spring(bore, lip, side)));
       if (port || kind) sockets?.({ at: new THREE.Vector3(0, 0, under?.z ?? 0).applyMatrix4(frame), into: new THREE.Vector3(0, 0, -1).transformDirection(frame), r, kind: port ?? kind, ...(port ? { up: upOf(mouthAt.source) } : {}) });
     } else add("plastic-gloss", wall(from, ring(bore, base)));
     add("hole", floor(ring(bore, base), port ? new THREE.Vector3(0, 0, base) : undefined));
