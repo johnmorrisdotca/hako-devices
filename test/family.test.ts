@@ -63,8 +63,9 @@ test("the demo page is made with the family's header and footer, with the kazoku
 
 test("the drawing tabs keep the device and its embed together and the footer credits the work once", () => {
   const html = renderIndex();
-  assert.deepEqual([...html.matchAll(/role="tabpanel" id="([^"]+)"/g)].map((match) => match[1]), ["browse", "builder", "lineup", "screen", "more", "use"]);
+  assert.deepEqual([...html.matchAll(/class="fam-page" role="tabpanel" id="([^"]+)"/g)].map((match) => match[1]), ["browse", "builder", "lineup", "screen", "more", "use"]);
   const browse = html.slice(html.indexOf('id="browse"'), html.indexOf('id="builder"'));
+  assert.deepEqual([...browse.matchAll(/role="tabpanel" id="device-page-([^"]+)"/g)].map((match) => match[1]), ["choose", "look", "facts", "code"]);
   assert.ok(browse.includes('id="hero"'));
   assert.ok(browse.includes('id="embed-panel"'));
   const { credits } = JSON.parse(read("docs/site.json"));

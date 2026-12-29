@@ -37,6 +37,7 @@ All notable changes to this project are written here. The format follows
 - Camera bumps: the backs of phones and iPads carry raised camera plates in the maker's shape, each lens in its own ring. / カメラ: スマートフォンと iPad の背面カメラを、メーカーごとの形で出っ張らせ、レンズの輪も描きました。
 - Atari 5200: the metal band across both bodies is now a slightly darker matt aluminium, to match the photographs. / Atari 5200: 本体2機種の上を横切る金属の帯を、写真に合わせて少し暗いつや消しのアルミにしました。
 - iPod and Zune: the hold switches slide in a slot, MENU sits inside its key and some fronts are darker. / iPod と Zune: ホールドスイッチは溝の中を動きます。MENU の文字をボタンの中に収め、一部の前面の色を濃くしました。
+- The demo now shows the device first, with tabs for choosing a machine, changing its look, reading its facts and copying code. / デモでは機器の絵を先に表示し、機器の選択、表示の変更、機器情報の確認、コードのコピーをタブで切り替えられるようにしました。
 
 ## [1.14.0] - 2026-12-28
 
