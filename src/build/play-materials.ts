@@ -272,6 +272,10 @@ export const PLAY_MATERIALS = {
   "key-green": { color: "#0f5a48", metal: 0, rough: 0.6 },
   "key-green-shade": { color: "#083529", metal: 0, rough: 0.7 },
   // the orange of a hand-held game's two halves
+  "shell-mint": { color: "#3c9c86", metal: 0, rough: 0.5 },
+  "clear-acrylic": { color: "#c9d4da", metal: 0, rough: 0.08, alpha: 0.34 },
+  "crystal-coral": { color: "#9e242e", metal: 0, rough: 0.4 },
+  "crystal-teal": { color: "#13503d", metal: 0, rough: 0.4 },
   "shell-cocoa": { color: "#3d1c12", metal: 0, rough: 0.5 },
   "shell-plum": { color: "#5c0f34", metal: 0, rough: 0.5 },
   "shell-tangerine": { color: "#a8430f", metal: 0, rough: 0.55 },

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 358 distinct shapes still to build. 2468 entries are already built: the 1541 devices in this package, plus the real models those meshes cover. 2102 entries have a sourced size; the other 767 are `null` on purpose.**
+**2869 machines. 356 distinct shapes still to build. 2484 entries are already built: the 1557 devices in this package, plus the real models those meshes cover. 2102 entries have a sourced size; the other 767 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,8 +31,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **499** | **92** | **303** |
-|  | Nintendo | 165 | 31 | 78 |
+| **2** | **Game consoles** | **499** | **90** | **303** |
+|  | Nintendo | 165 | 29 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 3 | 41 |
 |  | Sega | 32 | 8 | 15 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **358** | **2102** |
+|  | **Total** | **2869** | **356** | **2102** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (499 machines, 92 shapes to build)
+### Phase 2: Game consoles (499 machines, 90 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -952,9 +952,9 @@ Nintendo DS (NTR-001) (2004) *built*, Nintendo DS Lite (USG-001) (2006) *built*,
 
 Famicom Disk Card (1986) *built*.
 
-**Nintendo Game & Watch** (63 machines, 2 shapes)
+**Nintendo Game & Watch** (63 machines, 0 shapes)
 
-Game & Watch Ball (AC-01) (1980) *built*, Game & Watch Fire (RC-04) (1980) *built*, Game & Watch Flagman (FL-02) (1980) *built*, Game & Watch Judge (IP-05) (1980) *built*, Game & Watch Vermin (MT-03) (1980) *built*, Game & Watch Chef (FP-24) (1981) *built*, Game & Watch Egg (EG-26) (1981) *built*, Game & Watch Fire (FR-27) (1981) *built*, Game & Watch Helmet (CN-07) (1981) *built*, Game & Watch Lion (LN-08) (1981), Game & Watch Manhole (MH-06) (1981) *built*, Game & Watch Mickey Mouse (MC-25) (1981) *built*, Game & Watch Octopus (OC-22) (1981) *built*, Game & Watch Parachute (PR-21) (1981) *built*, Game & Watch Popeye (PP-23) (1981) *built*, Game & Watch Donkey Kong (DK-52) (1982) *built*, Game & Watch Donkey Kong Jr. (DJ-101) (1982) *built*, Game & Watch Fire Attack (ID-29) (1982) *built*, Game & Watch Green House (GH-54) (1982) *built*, Game & Watch Mickey & Donald (DM-53) (1982), Game & Watch Oil Panic (OP-51) (1982) *built*, Game & Watch Snoopy Tennis (SP-30) (1982) *built*, Game & Watch Turtle Bridge (TL-28) (1982) *built*, Game & Watch Donkey Kong II (JR-55) (1983) *built*, Game & Watch Donkey Kong Jr. (CJ-71) (1983) *built*, Game & Watch Donkey Kong Jr. (CJ-93) (1983) *built*, Game & Watch Lifeboat (TC-58) (1983) *built*, Game & Watch Manhole (NH-103) (1983) *built*, Game & Watch Mario Bros. (MW-56) (1983) *built*, Game & Watch Mario's Bombs Away (TB-94) (1983), Game & Watch Mario's Cement Factory (CM-72) (1983), Game & Watch Mario's Cement Factory (ML-102) (1983) *built*, Game & Watch Pinball (PB-59) (1983), Game & Watch Popeye (PG-74) (1983) *built*, Game & Watch Popeye (PG-92) (1983) *built*, Game & Watch Rain Shower (LP-57) (1983), Game & Watch Snoopy (SM-73) (1983) *built*, Game & Watch Snoopy (SM-91) (1983) *built*, Game & Watch Boxing (BX-301) (1984), Game & Watch Crab Grab (UD-202) (1984) *built*, Game & Watch Donkey Kong 3 (AK-302) (1984), Game & Watch Donkey Kong Circus (MK-96) (1984), Game & Watch Donkey Kong Hockey (HK-303) (1984), Game & Watch Mickey Mouse (DC-95) (1984), Game & Watch Spitball Sparky (BU-201) (1984) *built*, Game & Watch Black Jack (BJ-60) (1985), Game & Watch Tropical Fish (TF-104) (1985) *built*, Game & Watch Balloon Fight (BF-803) (1986), Game & Watch Climber (DR-802) (1986), Game & Watch Squish (MG-61) (1986), Game & Watch Super Mario Bros. (YM-801) (1986), Game & Watch Bomb Sweeper (BD-62) (1987), Game & Watch Super Mario Bros. (YM-901-S) (1987), Game & Watch Balloon Fight (BF-107) (1988) *built*, Game & Watch Climber (DR-106) (1988), Game & Watch Gold Cliff (MV-64) (1988), Game & Watch Safebuster (JB-63) (1988), Game & Watch Super Mario Bros. (YM-105) (1988) *built*, Game & Watch Tetris Jr. (TR-66) (1989), Game & Watch Zelda (ZL-65) (1989) *built*, Game & Watch Mario the Juggler (MB-108) (1991) *built*, Game & Watch: Super Mario Bros. 35th Anniversary Edition (2020) *built*, Game & Watch: The Legend of Zelda 35th Anniversary Edition (2021) *built*.
+Game & Watch Ball (AC-01) (1980) *built*, Game & Watch Fire (RC-04) (1980) *built*, Game & Watch Flagman (FL-02) (1980) *built*, Game & Watch Judge (IP-05) (1980) *built*, Game & Watch Vermin (MT-03) (1980) *built*, Game & Watch Chef (FP-24) (1981) *built*, Game & Watch Egg (EG-26) (1981) *built*, Game & Watch Fire (FR-27) (1981) *built*, Game & Watch Helmet (CN-07) (1981) *built*, Game & Watch Lion (LN-08) (1981) *built*, Game & Watch Manhole (MH-06) (1981) *built*, Game & Watch Mickey Mouse (MC-25) (1981) *built*, Game & Watch Octopus (OC-22) (1981) *built*, Game & Watch Parachute (PR-21) (1981) *built*, Game & Watch Popeye (PP-23) (1981) *built*, Game & Watch Donkey Kong (DK-52) (1982) *built*, Game & Watch Donkey Kong Jr. (DJ-101) (1982) *built*, Game & Watch Fire Attack (ID-29) (1982) *built*, Game & Watch Green House (GH-54) (1982) *built*, Game & Watch Mickey & Donald (DM-53) (1982) *built*, Game & Watch Oil Panic (OP-51) (1982) *built*, Game & Watch Snoopy Tennis (SP-30) (1982) *built*, Game & Watch Turtle Bridge (TL-28) (1982) *built*, Game & Watch Donkey Kong II (JR-55) (1983) *built*, Game & Watch Donkey Kong Jr. (CJ-71) (1983) *built*, Game & Watch Donkey Kong Jr. (CJ-93) (1983) *built*, Game & Watch Lifeboat (TC-58) (1983) *built*, Game & Watch Manhole (NH-103) (1983) *built*, Game & Watch Mario Bros. (MW-56) (1983) *built*, Game & Watch Mario's Bombs Away (TB-94) (1983), Game & Watch Mario's Cement Factory (CM-72) (1983) *built*, Game & Watch Mario's Cement Factory (ML-102) (1983) *built*, Game & Watch Pinball (PB-59) (1983) *built*, Game & Watch Popeye (PG-74) (1983) *built*, Game & Watch Popeye (PG-92) (1983) *built*, Game & Watch Rain Shower (LP-57) (1983) *built*, Game & Watch Snoopy (SM-73) (1983) *built*, Game & Watch Snoopy (SM-91) (1983) *built*, Game & Watch Boxing (BX-301) (1984) *built*, Game & Watch Crab Grab (UD-202) (1984) *built*, Game & Watch Donkey Kong 3 (AK-302) (1984) *built*, Game & Watch Donkey Kong Circus (MK-96) (1984) *built*, Game & Watch Donkey Kong Hockey (HK-303) (1984) *built*, Game & Watch Mickey Mouse (DC-95) (1984), Game & Watch Spitball Sparky (BU-201) (1984) *built*, Game & Watch Black Jack (BJ-60) (1985) *built*, Game & Watch Tropical Fish (TF-104) (1985) *built*, Game & Watch Balloon Fight (BF-803) (1986) *built*, Game & Watch Climber (DR-802) (1986) *built*, Game & Watch Squish (MG-61) (1986) *built*, Game & Watch Super Mario Bros. (YM-801) (1986), Game & Watch Bomb Sweeper (BD-62) (1987) *built*, Game & Watch Super Mario Bros. (YM-901-S) (1987), Game & Watch Balloon Fight (BF-107) (1988) *built*, Game & Watch Climber (DR-106) (1988), Game & Watch Gold Cliff (MV-64) (1988) *built*, Game & Watch Safebuster (JB-63) (1988) *built*, Game & Watch Super Mario Bros. (YM-105) (1988) *built*, Game & Watch Tetris Jr. (TR-66) (1989), Game & Watch Zelda (ZL-65) (1989) *built*, Game & Watch Mario the Juggler (MB-108) (1991) *built*, Game & Watch: Super Mario Bros. 35th Anniversary Edition (2020) *built*, Game & Watch: The Legend of Zelda 35th Anniversary Edition (2021) *built*.
 
 **Nintendo Game Boy** (5 machines, 0 shapes)
 

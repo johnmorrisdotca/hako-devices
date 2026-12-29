@@ -114,7 +114,7 @@ export function screw(at: Frame): Piece[] {
   ];
 }
 
-export type Action = "jump" | "punch" | "hit";
+export type Action = "jump" | "punch" | "hit" | "open" | "arms";
 
 // A key over stepping stones, a swinging bag, or a ball and a bat.
 export function scene(action: Action, at: Frame): Piece[] {
@@ -128,6 +128,22 @@ export function scene(action: Action, at: Frame): Piece[] {
       mark("watch-champagne", circle(4, 14), -14, 9),
       mark("black-glass", circle(2, 12), -14, 9, 0.1),
       mark("watch-champagne", [[-1, 0], [1, 0], [1, -5], [3, -5], [3, -7], [-1, -7]], -14, 5.5, 0.08),
+    ];
+  }
+  if (action === "open") {
+    return [
+      ...[-13, 13].map((x) => mark("watch-rose", [[-6, -4], [6, -4], [0, 3]], x, 9)),
+      ...[-13, 13].map((x) => mark("watch-rose", roundRect(1.4, 16, 0.5, 1), x, -3)),
+      ...[-24, 24].map((x) => mark("watch-sea", roundRect(5, 9, 1, 2), x, -8, 0.08)),
+      mark("watch-champagne", circle(4, 14), 0, -3, 0.1),
+    ];
+  }
+  if (action === "arms") {
+    return [
+      mark("watch-champagne", circle(9, 20), 0, -8),
+      ...[-19, 19].map((x) => mark("watch-crimson", circle(3, 14), x, 4, 0.08)),
+      mark("watch-amber", roundRect(22, 3, 1.2, 2), 0, 3, 0.08),
+      mark("watch-sea", roundRect(40, 1.4, 0.5, 1), 0, 13),
     ];
   }
   if (action === "punch") {

@@ -119,4 +119,5 @@ export const TABLETOP_GADGETS: Record<string, Making> = {
   "game-and-watch-donkey-kong-jr-cj-71": tabletop("game-and-watch-donkey-kong-jr-cj-71", "watch-ivory", "jump"),
   "game-and-watch-popeye-pg-74": tabletop("game-and-watch-popeye-pg-74", "watch-emerald", "punch"),
   "game-and-watch-snoopy-sm-73": tabletop("game-and-watch-snoopy-sm-73", "watch-amber", "hit"),
+  "game-and-watch-mario-s-cement-factory-cm-72": tabletop("game-and-watch-mario-s-cement-factory-cm-72", "watch-crimson", "open"),
 };

@@ -7,7 +7,7 @@ const shell = "watch-wine";
 const front = (x: number, y: number, out = 0) => facing.front(x, y, 4.85 + out);
 const mount = roundRect(55, 43, 3.6, 3);
 
-function display(four: boolean): Piece[] {
+function display(four: boolean, lion = false): Piece[] {
   const opening = roundRect(46, 31, 1.8, 3);
   const edge = (by: number, z: number) => atDepth(inset(mount, by), z);
   const at = front(0, 36);
@@ -25,7 +25,14 @@ function display(four: boolean): Piece[] {
     solid(gold, face, at, { line, weight: 1.1 }),
     rim(shell, opening, pane, 2.95, at, 0.45, 1.7),
     sheet("phone-lcd", pane, front(0, 36, 1.7), { weight: 0.6, tint: true }),
-    ...(four
+    ...(lion
+      ? [
+          ...[-6, -3, 0, 3, 6].map((x) => sheet("watch-wine", roundRect(0.7, 18, 0.3, 1), picture(x, 0), { tint: true, weight: 0.3 })),
+          ...[-9, 9].map((y) => sheet("watch-wine", roundRect(14, 0.9, 0.3, 1), picture(0, y), { tint: true, weight: 0.3 })),
+          ...[-15, 15].map((x) => sheet("lcd-dark", roundRect(4, 8, 1.2, 2), picture(x, -3), { tint: true, weight: 0.3 })),
+          sheet("lcd-dark", circle(4, 14), picture(0, -2), { tint: true }),
+        ]
+      : four
       ? [
           ...[-1, 1].flatMap((s) =>
             [-6, 5].map((y) =>
@@ -58,7 +65,7 @@ function display(four: boolean): Piece[] {
   ];
 }
 
-const goldBody = (key: string, four: boolean): Making => (_lay, state) => {
+const goldBody = (key: string, four: boolean, lion = false): Making => (_lay, state) => {
   const outline = roundRect(95, 63, 3, 4);
   const level = (z: number, by: number) => atDepth(inset(outline, by), z);
   const body = skin([
@@ -88,7 +95,7 @@ const goldBody = (key: string, four: boolean): Making => (_lay, state) => {
     solid(shell, body, front(0, 31.5, -4.85), { weight: 1.8 }),
     rim(shell, roundRect(93, 61, 2.5, 3), roundRect(91, 59, 1.8, 3), 0.9, front(0, 31.5), 0.32),
     sheet(gold, roundRect(91, 59, 1.8, 3), front(0, 31.5), { holes, lift: 0.9, weight: 0.6 }),
-    ...display(four),
+    ...display(four, lion),
     ...controls.flatMap(({ x, y, name }) => roundKey(name, "watch-crimson", shell, radius, front(x, y))),
     ...modes("plastic-beige", shell, front(12.5, 10), 10.5),
     ...pins.flatMap((x, i) => pin(i === 0 ? "reset" : "alarm", shell, front(x, 10), 0.9)),
@@ -101,4 +108,5 @@ const goldBody = (key: string, four: boolean): Making => (_lay, state) => {
 export const GOLD_GADGETS: Record<string, Making> = {
   "game-and-watch-helmet-cn-07": goldBody("game-and-watch-helmet-cn-07", false),
   "game-and-watch-manhole-mh-06": goldBody("game-and-watch-manhole-mh-06", true),
+  "game-and-watch-lion-ln-08": goldBody("game-and-watch-lion-ln-08", true, true),
 };
