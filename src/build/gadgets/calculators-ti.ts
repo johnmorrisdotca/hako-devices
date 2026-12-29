@@ -1,15 +1,12 @@
-import { type DeviceState, placesOf, plugOf } from "../../moving.ts";
-import { doorOf, type Doored, opens } from "../doors.ts";
+import type { DeviceState } from "../../moving.ts";
+import type { Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
-import { type Lay, seated } from "../placing.ts";
+import type { Lay } from "../placing.ts";
 import { atDepth, bar, circle, facing, inset, type Piece, type Point, pushed, sheet, skin, solid, stud, surface } from "../solid.ts";
-import { buttonCell } from "./batteries.ts";
-import { loadCells } from "./bays.ts";
 import { bothHalves, drawnIn, mouldedBand } from "./calculator-body.ts";
 import { spot, strokes, words } from "./calculator-parts.ts";
 import { controls, type Graphing, lining } from "./calculators-ti-keys.ts";
 import { plate } from "./flat-shell.ts";
-import { fitted } from "./organiser-parts.ts";
 
 const fine = { only: "mesh", weight: 0 } as const;
 const front = facing.front(0, 0, 0);
@@ -116,7 +113,7 @@ function display(model: Graphing, panel: Point[], topHoles: Point[][]): Piece[] 
   return pieces;
 }
 
-function rear(model: Graphing, shell: Material, outline: Point[], depth: number, state?: DeviceState): Doored {
+function rear(model: Graphing, shell: Material, outline: Point[], depth: number): Doored {
   const first = model === "ti-81";
   const back = facing.back(0, 0, -depth);
   const low = first ? 13 : 19;
@@ -141,7 +138,7 @@ function rear(model: Graphing, shell: Material, outline: Point[], depth: number,
   };
   const pieces: Piece[] = [
     sheet(shell, outline, back, { holes, lift: 0, weight: 0, line: sheet(shell, outline, back, { lift: 0 }).mesh }),
-    ...recess("calc-bay", bay, 12.7),
+    ...recess("calc-bay", bay, 1.3),
     ...recess("hole", latch, 2.6),
     bar(shell, first ? 15 : 17, 2.4, 1.6, 0.55, facing.back(0, high + 1.7, -depth + 1.5), fine, 1),
   ];
@@ -169,39 +166,11 @@ function rear(model: Graphing, shell: Material, outline: Point[], depth: number,
     ...[-13, 13].map((x) => bar(shell, 6, 2.1, 1.1, 0.35, facing.back(x, low + 2.7, -depth + 1.78), fine, 1)),
     bar(shell, 14, 3, 1.4, 0.4, facing.back(0, high - 1.9, -depth + 1.8), fine, 1),
   ];
-  const result: Doored = { pieces };
-  if (opens(state, "battery")) result.doors = [{ ...doorOf(model, "battery", state, { pieces: door }), behind: true }];
-  else pieces.push(...door);
-
-  const centre = first ? 39.5 : 46;
-  const deck = -depth + 12.7;
-  const cell = centre + 24.5;
-  for (const x of [-11.6, 0, 11.6]) {
-    pieces.push(bar("calc-bay", 0.85, 46, 8.8, 0, facing.back(x, centre, deck - 4.4), fine, 1));
-  }
-  for (const [i, x] of [-17.4, -5.8, 5.8, 17.4].entries()) {
-    const sign = i % 2 ? -1 : 1;
-    pieces.push(
-      bar("steel", 7, 1.3, 5, 0, facing.back(x, centre - 23.1 * sign, deck - 5.4), fine, 1),
-      pushed("steel", circle(3.2, 8), 1.8, 0,
-        sign === 1 ? facing.top(-x, centre + 22.4, deck - 5.4) : facing.bottom(-x, centre - 22.4, deck - 5.4), fine),
-    );
-  }
-  const backup = first ? 74.4 : 81.5;
-  pieces.push(
-    bar("calc-bay", 48, 1, 10.6, 0, facing.back(0, cell, deck - 5.3), fine, 1),
-    stud("calc-bay", 9.2, 8.5, 0.5, facing.back(-6.4, backup, deck), fine, 10),
-    bar("calc-steel", 25, 3.1, 0.6, 0, facing.back(-3.2, backup, deck - 10.45), fine, 1),
-  );
-  loadCells(result, model, state);
-  const slot = placesOf(model).backup;
-  const plug = plugOf("cr1616-battery");
-  if (plug) fitted(result, seated(slot, plug), buttonCell("cr1616"), "backup", state, model);
-  result.pieces = result.pieces.map((part) => part.is === "solid" && part.gives ? { ...part, ...fine } : part);
-  return result;
+  pieces.push(...door);
+  return { pieces };
 }
 
-export const graphing = (model: Graphing) => (_lay?: Lay, state?: DeviceState): Doored => {
+export const graphing = (model: Graphing) => (_lay?: Lay, _state?: DeviceState): Doored => {
   const first = model === "ti-81";
   const advanced = model === "ti-89";
   const silver = model === "ti-83-plus-silver-edition";
@@ -234,7 +203,7 @@ export const graphing = (model: Graphing) => (_lay?: Lay, state?: DeviceState): 
   }
   const panel = panelOf(first);
   const upper = display(model, panel, holes.slice(0, 5));
-  const result = rear(model, shell, back, depth, state);
+  const result = rear(model, shell, back, depth);
   result.pieces = [
     solid(shell, wall, front, {
       weight: 1.6, line: skin([joins[0], joins[2], joins[7], joins[9]], 45, [false, false]),

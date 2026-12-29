@@ -109,7 +109,6 @@ const wrapper = (cells: (typeof CELL_MAKES)[number]) =>
 test("each round bay takes the three makes, keeps the positive end in place and makes the same sound", () => {
   const hosts = HOSTS.filter((key) => hasRoundCells(placesOf(key)));
   assert.ok(hosts.includes("palm-iii") && hosts.includes("wii-remote"));
-  assert.ok(hosts.includes("messagepad-original-model") && hosts.includes("xbox-360-controller"));
   for (const host of new Set([...hosts, "apple-quicktake-100", "steam-controller"])) {
     const slots = Object.entries(placesOf(host)).filter(([, slot]) => roundSize(slot.takes[0]));
     assert.ok(slots.length, host);
@@ -139,7 +138,7 @@ test("each round bay takes the three makes, keeps the positive end in place and 
       }
       const built = buildDevice(host, { live: true, cells });
       for (const [name] of slots) {
-        const node = host === "xbox-360-controller" ? "open-battery" : openingsOf(host)[name] ? `open-${name}` : "body";
+        const node = openingsOf(host)[name] ? `open-${name}` : "body";
         assert.ok(built.model.nodes.get(node)?.parts.has(wrapper(cells)), `${host} ${name} ${cells}`);
       }
       withinLimits(`${host} ${cells}`, built);

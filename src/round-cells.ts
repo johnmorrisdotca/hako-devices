@@ -53,30 +53,6 @@ export const ROUND_PLUGS: Record<string, Plug> = {
   "steam-controller-aa-cell": { at: [0, 7.25, 0], into: [0, 1, 0], up: [1, 0, 0] },
 };
 
-// These holders travel as a unit. The cell places are measured in the host's frame.
-function pack(size: RoundSize, centres: Place["at"][], into: Place["into"], up: Place["up"], under?: string) {
-  return Object.fromEntries(centres.map((at, i): [string, Place] => [
-    `cell-${i + 1}`, { at, into, up, takes: cellKeys(size), own: true, behind: true, sound: "plug", under },
-  ]));
-}
-
-function handles(z: number, under?: string) {
-  const cells = pack("aa", [[-7.75, 9, z], [7.75, 9, z]], [0, 1, 0], [0, 0, -1], under);
-  // The strip across the back joins the positive end of one cell to the negative end of the other.
-  cells["cell-2"] = { ...cells["cell-2"], up: [0, 0, 1] };
-  return cells;
-}
-const layers = (x: number, y: number, z: number, under?: string) => pack("aaa",
-  [5.35, 16.05].flatMap((depth) => [8.2, 20.8].map((row): Place["at"] => [x, y + row, z + depth])),
-  [0, 0, 1], [1, 0, 0], under);
-
-export const ROUND_PACKS: Readonly<Record<string, Record<string, Place>>> = {
-  "xbox-360-aa-holder": handles(0),
-  "xbox-360-controller": handles(-11, "battery"),
-  "messagepad-battery-pack": layers(0, 0, 0),
-  "messagepad-original-model": layers(-14.5, 4, -16.3, "battery"),
-};
-
 export function roundPlaces(places: Record<string, Place>): Record<string, Place> {
   for (const [name, slot] of Object.entries(places)) {
     const size = roundSize(slot.takes[0]);

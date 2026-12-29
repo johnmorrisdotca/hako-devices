@@ -9,7 +9,7 @@ const WOODGRAIN: Record<string, Place> = {
 
 function boardCard(at: Place["at"], into: Place["into"], up: Place["up"], full = false): Record<string, Place> {
   const name = full ? "sd-card" : "microsd-card";
-  return { [name]: { at, into, up, takes: [name], depth: full ? 19.5 : 13, behind: up[1] < 0, sound: "card-click" } };
+  return { [name]: { at, into, up, takes: [name], depth: full ? 19.5 : 13, bare: true, behind: up[1] < 0, sound: "card-click" } };
 }
 
 export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
@@ -30,18 +30,8 @@ export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
   "playstation-5-digital-edition": {
     stand: { at: [0, 0, -39], into: [0, 1, 0], up: [0, 0, -1], takes: ["playstation-5-stand"], sound: "plug" },
   },
-  "atari-800": {
-    "cartridge-left": { at: [-52, 67, -35], into: [0, -1, 0], up: [0, 0, 1], takes: [], depth: 25, under: "lid", sound: "cartridge" },
-    "cartridge-right": { at: [52, 67, -35], into: [0, -1, 0], up: [0, 0, 1], takes: [], depth: 25, under: "lid", sound: "cartridge" },
-  },
   "atari-5200-two-port": {
     cartridge: { at: [0, 83, -33], into: [0, -1, 0], up: [0, 0, 1], takes: ["atari-5200-cartridge"], depth: 44, sound: "cartridge" },
-  },
-  "atari-portfolio": {
-    card: { at: [-100, 3.7, -3], into: [1, 0, 0], up: [0, 1, 0], takes: [], depth: 13, sound: "card-click" },
-  },
-  "ti-99-4a": {
-    cartridge: { at: [125, 32, -34], into: [0, 0, -1], up: [0, 1, 0], takes: [], depth: 22, sound: "cartridge" },
   },
   "sony-d-50": {
     disc: { at: [0, 26.8, 0], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc", "cd-r", "mini-cd"], under: "lid", window: true, sound: "disc" },
@@ -60,19 +50,19 @@ export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
   "banana-pi-bpi-m6": boardCard([42, -1.7, 0], [-1, 0, 0], [0, -1, 0]),
   "banana-pi-bpi-p2-zero": boardCard([15, -1.7, 21.75], [0, 0, -1], [0, -1, 0]),
   "orange-pi-r1": {
-    "microsd-card": { at: [27.4, -1.7, -4.1], into: [-1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
+    "microsd-card": { at: [27.4, -1.7, -4.1], into: [-1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, bare: true, sound: "card-click" },
   },
   "orange-pi-prime": {
-    "microsd-card": { at: [16, 1.7, -30.3], into: [0, 0, 1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, behind: true, sound: "card-click" },
+    "microsd-card": { at: [16, 1.7, -30.3], into: [0, 0, 1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, bare: true, behind: true, sound: "card-click" },
   },
   "beagleboard-org-beagleplay": {
-    "microsd-card": { at: [38, 1.7, -3.2], into: [-1, 0, 0], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
+    "microsd-card": { at: [38, 1.7, -3.2], into: [-1, 0, 0], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, bare: true, sound: "card-click" },
   },
   "beagleboard-org-beaglebone": {
-    "microsd-card": { at: [-44.7, -1.7, 6.05], into: [1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
+    "microsd-card": { at: [-44.7, -1.7, 6.05], into: [1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, bare: true, sound: "card-click" },
   },
   "beagleboard-org-beaglebone-black": {
-    "microsd-card": { at: [-44.7, -1.7, 6.05], into: [1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
+    "microsd-card": { at: [-44.7, -1.7, 6.05], into: [1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, bare: true, sound: "card-click" },
   },
   "atari-400": {
     cartridge: { at: [0, 68, -51], into: [0, -1, 0], up: [0, 0, 1], takes: [], depth: 26, under: "lid", sound: "cartridge" },
@@ -150,28 +140,6 @@ for (const key of ["psp-slim-and-lite-psp-2000", "psp-3000", "psp-street-psp-e10
     lid: { hinge: { at: [0, 1.6, rear + 1.6], axis: [-1, 0, 0] }, angle: 38, angleFrom: null, sound: "lid" },
   };
 }
-for (const key of ["ti-81", "ti-83-plus", "ti-83-plus-silver-edition", "ti-89"]) {
-  const first = key === "ti-81";
-  const back = first ? -19.1 : -18.1;
-  const places: Record<string, Place> = {};
-  const openings: Record<string, Opening> = {
-    battery: {
-      hinge: { at: [0, first ? 85 : 92, back], axis: [1, 0, 0] },
-      angle: 0, angleFrom: null, slide: [0, first ? -5 : 5, 0], lift: [0, first ? -16 : 19, -30], sound: "battery-door",
-    },
-  };
-  const cell = (name: string, takes: string, at: Place["at"], up: Place["up"]) => {
-    places[name] = { at, into: [0, 0, 1], up, takes: [takes], own: true, refit: true, under: "battery", behind: true, sound: "plug" };
-    openings[name] = { hinge: { at, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -22], after: "battery", sound: "plug" };
-  };
-  for (const [i, x] of [17.4, 5.8, -5.8, -17.4].entries()) {
-    cell(`cell-${i + 1}`, "aaa-battery", [x, first ? 39.5 : 46, back + 7.3], [0, i % 2 ? 1 : -1, 0]);
-  }
-  cell("backup", "cr1616-battery", [-6.4, first ? 74.4 : 81.5, back + 4.2], [0, 1, 0]);
-  COMPUTER_PLACES[key] = places;
-  COMPUTER_OPENINGS[key] = openings;
-}
-
 export const COMPUTER_PLUGS: Record<string, Plug> = {
   minidisc: { at: [0, 34, 0], into: [0, 0, -1], up: [0, -1, 0] },
   "mini-cd": { at: [0, 40, 0], into: [0, 0, -1], up: [0, -1, 0] },

@@ -16,6 +16,8 @@ export function loadCells(model: Doored, key: string, state?: DeviceState, offse
     if (!size || (chosen && !slot.takes.includes(chosen))) continue;
     const plug = plugOf(`${size}-battery`);
     if (!plug) continue;
+    // a cell behind a shut door is never seen
+    if (slot.under && !opens(state, slot.under) && state?.with?.[slot.under] !== "none") continue;
     const make = cellMake(chosen, state?.cells);
     const cell = make === "plain" ? roundCell(size, 12) : brandedCell(make, size, true);
     const frame = seated(slot, plug);
