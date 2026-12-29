@@ -13,11 +13,13 @@ export interface MoveDetail {
 /** What has changed between two states of a device, as the moves a page hears about: lids first, then what went in or out of its places, then keys. */
 export function movesBetween(key: string, before: DeviceState | undefined, after: DeviceState | undefined): MoveDetail[] {
   const moves: MoveDetail[] = [];
+  const places = placesOf(key);
   for (const [name, opening] of Object.entries(openingsOf(key))) {
+    if (places[name]?.own && (before?.with?.[name] === "none" || after?.with?.[name] === "none")) continue;
     const [was, is] = [openOf(before, name), openOf(after, name)];
     if (was !== is) moves.push({ kind: is > was ? "open" : "shut", name, sound: opening.sound ?? null });
   }
-  for (const [name, place] of Object.entries(placesOf(key))) {
+  for (const [name, place] of Object.entries(places)) {
     const [was, is] = [before?.with?.[name], after?.with?.[name]];
     const [had, has] = [was, is].map((what) => (what === undefined ? place.own === true : what !== "none"));
     if (was !== is && (had || has)) moves.push({ kind: has ? "in" : "out", name, sound: place.sound ?? null });
@@ -37,8 +39,14 @@ export const pressedWords = (state: DeviceState | undefined, name: string, down:
 export function openWords(key: string, state: DeviceState | undefined, name: string, value: number): string {
   const openings = openingsOf(key);
   const names = Object.keys(openings);
+  const shut = new Set([name]);
+  if (value < 1) {
+    for (const cover of shut) {
+      for (const each of names) if (openings[each].after === cover) shut.add(each);
+    }
+  }
   return names.length < 2 ? String(value) : names.map((each) => {
-    const amount = each === name ? value : openings[each].after === name && value < 1 ? 0 : openOf(state, each);
+    const amount = each === name ? value : shut.has(each) ? 0 : openOf(state, each);
     return `${each}: ${amount}`;
   }).join(", ");
 }

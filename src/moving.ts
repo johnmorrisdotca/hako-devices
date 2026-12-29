@@ -473,13 +473,28 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
   const openings = openingsOf(key);
   const sequences = Object.entries(openings).filter(([, part]) => part.after);
   if (state && sequences.length) {
-    const open = Object.fromEntries(Object.keys(openings).map(part => [part, openOf(state, part)]));
+    const open = Object.fromEntries(Object.keys(openings).map(part => [part, state.with?.[part] === "none" ? 0 : openOf(state, part)]));
     // A single fraction runs through the whole removal. A named request
     // for the part underneath first clears the cover in full.
-    for (const [name, { after }] of sequences) {
-      if (!after || !openOf(state, name) || state.with?.[name] === "none" || state.with?.[after] === "none") continue;
-      open[after] = typeof state.open === "number" ? Math.min(1, 2 * openOf(state, name)) : 1;
-      if (typeof state.open === "number") open[name] = Math.max(0, 2 * openOf(state, name) - 1);
+    const chains = sequences.map(([name]) => {
+      const chain = [name];
+      let cover = openings[name].after;
+      while (cover && state.with?.[name] !== "none" && !chain.includes(cover)) {
+        if (state.with?.[cover] !== "none") chain.unshift(cover);
+        cover = openings[cover]?.after;
+      }
+      return chain;
+    });
+    for (const chain of chains) {
+      if (chain.length === 1 || !openOf(state, chain[chain.length - 1])) continue;
+      if (typeof state.open === "number") {
+        // Parallel cells share the same first step as the deeper backup cell.
+        const steps = Math.max(...chains.filter(other => other[0] === chain[0]).map(other => other.length));
+        const travel = steps * openOf(state, chain[0]);
+        chain.forEach((part, i) => { open[part] = Math.max(0, Math.min(1, travel - i)); });
+      } else {
+        for (const cover of chain.slice(0, -1)) open[cover] = 1;
+      }
     }
     // An explicitly refitted part moves with the same door as the original.
     const withParts = { ...state.with };

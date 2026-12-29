@@ -62,7 +62,7 @@ const cut = base.flatMap(([x, y]): Point[] => {
 const opening: Point[] = [
   [-33, 0], [50, 0], ...cut.slice(2, cut.findIndex(([x]) => x < -50)),
   ...arc(-40, 27.5, 27.5, 0.65 * Math.PI, Math.PI, 7),
-  [-63, 27.5], [-63, 41], [-32, 41], [-32, 3], [-33, 2.4],
+  [-63, 27.5], [-63, 41], [-31.6, 41], [-31.6, 3], [-33, 2.4],
 ];
 const lip = plate(-26, 13, 26, 30.5, 1, 3);
 
@@ -253,11 +253,12 @@ export function quicktakeHatch(): Gadget {
 
 function compartment(): Piece[] {
   const pieces: Piece[] = [
-    bar("plastic-char", 27, 2, 57, 0, place(-47, 40, -11), fine),
-    bar("plastic-char", 2, 29, 57, 0, place(-31, 25, -11), fine),
-    bar("plastic-grey", 2.5, 8, 57, 0, place(-62, 35, -11), fine),
-    bar("plastic-char", 1.4, 24, 7, 0, place(-61.7, 24, -11), detail),
-    bar("plastic-char", 24, 0.8, 7, 0, place(-46.5, 8, -11), fine),
+    // The bands add 0.07 mm to the radius of each cell.
+    bar("plastic-char", 27, 0.6, 57, 0, place(-47, 40.7, -11), fine),
+    bar("plastic-char", 1.6, 29, 57, 0, place(-30.8, 25, -11), fine),
+    bar("plastic-grey", 1.2, 8, 57, 0, place(-62, 35, -11), fine),
+    bar("plastic-char", 1, 24, 7, 0, place(-61.9, 24, -11), detail),
+    bar("plastic-char", 0.3, 1.4, 7, 0, place(-46.5, 8, -11), fine),
     ...[-1, 1].map(s => bar("plastic-char", 28, 31, 1, 0, place(-46, 24, -11 + s * 28.5), fine)),
     ...[-1, 1].map(s => stud(shade, 2.1, 2.5, 0, (s > 0 ? f : rear)(-33, 2, -11 + s * 29), detail, 12)),
   ];
@@ -296,11 +297,11 @@ export function quicktake(_lay?: Lay, state?: DeviceState): Doored {
   const refitted = state?.with?.["battery-door"] === "quicktake-100-battery-door" && opens(state, "battery-door");
   const placed = refitted ? { ...state, with: undefined } : state;
   fitted(model, place(...hatchPivot), quicktakeHatch(), "battery-door", placed, key);
-  for (const door of model.doors ?? []) if (door.name === "battery-door") door.behind = true;
   const plug = plugOf("quicktake-100-aa");
   if (plug) for (const name of ["cell-1", "cell-2", "cell-3"]) {
-    fitted(model, seated(placesOf(key)[name], plug), quicktakeCell(), name, state);
+    fitted(model, seated(placesOf(key)[name], plug), quicktakeCell(), name, state, key);
   }
+  for (const door of model.doors ?? []) if (door.name === "battery-door" || door.name.startsWith("cell-")) door.behind = true;
   return model;
 }
 

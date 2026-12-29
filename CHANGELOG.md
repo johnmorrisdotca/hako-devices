@@ -86,6 +86,13 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - Filter machines by the year sales ended or the year of their last recorded update. The gallery and machine list show exact dates where known. / 販売終了年や最後に記録された更新年で機器を絞り込めます。ギャラリーと機器一覧には、分かっている日付を表示します。
+### Added
+
+- The PSP-1000 and first Kindle now have removable battery packs. The HP-12C and HP-15C each have three button cells. The TI-83 and TI-84 Plus each have four AAA cells and a backup cell under a second cover. Each battery can be taken out and put back, with sound when enabled. / PSP-1000 と初代 Kindle のバッテリーを取り外せるようにしました。HP-12C と HP-15C にはボタン電池が3個ずつ、TI-83 と TI-84 Plus には単4形電池が4本ずつあり、もう一つのふたの下にバックアップ用の電池があります。電池は1個ずつ出し入れでき、音を有効にすると音が鳴ります。
+
+### Changed
+
+- The QuickTake 100's three AA cells now slide out through the open door. The lower cell comes out before the one above it. / QuickTake 100 の単3形電池3本を、開いたふたから引き出せるようにしました。上下に並んだ2本は、下の電池から取り出します。
 
 ## [1.14.0] - 2026-12-28
 

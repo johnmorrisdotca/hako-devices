@@ -70,10 +70,10 @@ export function drawnIn(points: readonly Point[], by: number): Point[] {
 }
 
 /** A moulded case of any outline, from its face at z = 0 to its back: each step says how far the outline is drawn in and how far behind the face it is. Open at the face. `drawn` is an outline of fewer points for the drawing. */
-export function moulded(mat: Material, outline: readonly Point[], steps: readonly (readonly [number, number])[], more: SolidOptions & { smooth?: number; groove?: readonly number[]; drawn?: readonly Point[] } = {}): Solid {
-  const { smooth = 34, groove = [], drawn = outline, ...rest } = more;
-  const made = (points: readonly Point[], list: readonly (readonly [number, number])[]) => skin(list.map(([by, deep]) => atDepth(drawnIn(points, by), -deep)), smooth, [false, true]);
-  return solid(mat, made(outline, steps), undefined, { weight: 1.6, crease: 30, line: made(drawn, steps.filter((_, i) => !groove.includes(i))), ...rest });
+export function moulded(mat: Material, outline: readonly Point[], steps: readonly (readonly [number, number])[], more: SolidOptions & { smooth?: number; groove?: readonly number[]; drawn?: readonly Point[]; openBack?: boolean } = {}): Solid {
+  const { smooth = 34, groove = [], drawn = outline, openBack = false, ...rest } = more;
+  const made = (points: readonly Point[], list: readonly (readonly [number, number])[], close: boolean) => skin(list.map(([by, deep]) => atDepth(drawnIn(points, by), -deep)), smooth, [false, close]);
+  return solid(mat, made(outline, steps, !openBack), undefined, { weight: 1.6, crease: 30, line: made(drawn, steps.filter((_, i) => !groove.includes(i)), true), ...rest });
 }
 
 /** The line where the halves of a moulded case meet, for the drawing. */
