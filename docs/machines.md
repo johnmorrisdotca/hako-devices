@@ -38,6 +38,10 @@ Each machine:
 | `maker` | Its brand, or `null` |
 | `family` | Its product line, such as `Power Mac` or `Galaxy Tab S` |
 | `year` | The year it came out, or `null` where no sure year is known. A year nobody confirmed is left out here, though its row may still give a `decade` tag |
+| `released` | The date the machine came out |
+| `discontinued` | The date the maker stopped selling it. A year alone goes in `tags.discontinued` |
+| `lastUpdate` | The latest update recorded for this model |
+| `supportEnded` | The date updates ended, when a page for this model says so |
 | `status` | `built` when a mesh and drawings draw it, `planned` when it has a name and no shape yet |
 | `mesh` | The `key` of the device that draws it: its own for a drawn device, another for a model that device covers, `null` when `planned` |
 | `revision` | Which drawing of its `mesh` this is: 1 for the first, one more each time a release redraws it. `null` when `planned`. [`revisions.json`](#revisions) lists every revision |
@@ -48,6 +52,12 @@ Each machine:
 | `tags` | What the machine is, as lists of values by facet: `maker`, `type`, `decade`, `discontinued`, `cpuMaker`, `cpu`, `cores`, `ram`, `os`, `screen`, `ports`, `wireless`, `weight`, `colour`, `generation`, `parts`. A fact with no source is absent, never guessed. See [tags](#tags) |
 | `tagIds` | Sorted device-kind IDs, including broader kinds. `TAGS` from the `/tags` entry gives the labels and parents. |
 | `colours` | The colours it came in, as `{ "name", "swatch", "drawing" }`: the maker's word, a chip as `{ "value", "from" }` or `null`, and the key of its drawing or `null`. Empty means nobody has checked. The pages are `coloursOf`'s, in [the colours entry](assets.md#what-colours-a-machine-came-in) |
+
+## Dates
+
+The four dates use `YYYY-MM-DD`. Each is `null` when the day is unknown. The first three use the model's `factsSources` in `data/wishlist.json`. An end to updates needs a separate `supportSource`. A later update can follow the last one on record.
+
+The `/tags` entry gives the same dates with `datesOf(key)`. The gallery and `inYears(key, { field, from, to })` use the release year by default. Choose one of the four date fields to change the event. For sales, the filter also uses a single year in `tags.discontinued` when the day is unknown. `yearSpan(keys, field)` gives the range for that event.
 
 ## Tags
 
@@ -93,7 +103,7 @@ A test fails on a malformed alias, on an alias two machines share and on one tha
 
 ## What is not in it
 
-Only what the package already ships. The sizes of machines not yet drawn, their years and dates, and the page each fact came from stay in `data/wishlist.json` and are not published. A reader who needs a missing field should open an issue rather than guess it.
+The sizes of machines not yet drawn and the pages each fact came from stay in `data/wishlist.json`. A reader who needs a missing field should open an issue rather than guess it.
 
 ## Sources and licence
 

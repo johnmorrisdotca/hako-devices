@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Filter machines by the year sales ended or the year of their last recorded update. The gallery and machine list show exact dates where known. / 販売終了年や最後に記録された更新年で機器を絞り込めます。ギャラリーと機器一覧には、分かっている日付を表示します。
+
 ## [1.14.0] - 2026-12-28
 
 ### Added

@@ -23,7 +23,12 @@ const JA: Readonly<Record<string, string>> = {
   "No real size: a stand-in": "実寸なし（代わりの絵）",
   "From year": "開始年",
   "To year": "終了年",
-  "Year it came out": "発売年",
+  "Year range": "年の範囲",
+  "Year for": "絞り込む年",
+  Released: "発売",
+  "Sales ended": "販売終了",
+  "Last update": "最後の更新",
+  "Support ended": "サポート終了",
 
   "Single-board computers": "シングルボードコンピューター",
   "Mini PCs": "ミニPC",

@@ -26,7 +26,7 @@ test("every iPad Pro body is built", () => {
   for (const device of pros) assert.ok(buildDevice(device.key), device.key);
 });
 
-const list = (): { key: string; family: string; brand: string; dimensionsMm: number[] | null; dimensionsSource: string | null; released?: string; discontinued?: string; lastUpdate?: string; factsSources?: string[] }[] => JSON.parse(readFileSync("data/wishlist.json", "utf8"));
+const list = (): { key: string; family: string; brand: string; dimensionsMm: number[] | null; dimensionsSource: string | null; released?: string; discontinued?: string; lastUpdate?: string; supportEnded?: string; factsSources?: string[] }[] => JSON.parse(readFileSync("data/wishlist.json", "utf8"));
 const slabLines = (entry: { family: string }) => /^(iPhone|iPad|Galaxy Tab|Galaxy S|Pixel$)/.test(entry.family);
 
 test("a phone or tablet in the list has the longer side as its height, and it names its pages", () => {
@@ -44,10 +44,11 @@ test("a phone or tablet in the list has the longer side as its height, and it na
 
 test("a date in the list is a whole date, in order", () => {
   const whole = /^\d{4}-\d{2}-\d{2}$/;
-  for (const { key, released, discontinued, lastUpdate } of list()) {
-    for (const date of [released, discontinued, lastUpdate]) if (date) assert.match(date, whole, key);
+  for (const { key, released, discontinued, lastUpdate, supportEnded } of list()) {
+    for (const date of [released, discontinued, lastUpdate, supportEnded]) if (date) assert.match(date, whole, key);
     if (released && discontinued) assert.ok(released <= discontinued, key);
     if (released && lastUpdate) assert.ok(released <= lastUpdate, key);
+    if (released && supportEnded) assert.ok(released <= supportEnded, key);
   }
 });
 

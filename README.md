@@ -94,12 +94,12 @@ report.issues[0].message; // "Faceted metal case (Argon ONE style) closes over t
 | Entry / エントリーポイント | What / 内容 | Needs / 必要なもの |
 | --- | --- | --- |
 | `@johnmorrisdotca/hako-devices` | The catalogue (`DEVICES`, `catalogue()`, `statusOf`), the parts (`PARTS`), the fit check (`check`), what fits a set of choices and the nearest set that works (`whatFits`, `nearestWorking`, `fillNeeded`), the camera rule (`frameFor`), `findMachine(keyOrAlias)`, mapping helpers (`piKey`, `macKey`, `nasKey`, `pcKey`, `deviceKeyOf`), styles, scale helpers, screen pictures<br>カタログ（`DEVICES`、`catalogue()`、`statusOf`）、部品（`PARTS`）、部品が合うかの確認（`check`）、選んだ部品と組み合わせられるものや、元の選択に最も近い組み立て可能な組み合わせ（`whatFits`、`nearestWorking`、`fillNeeded`）、カメラの構図を決める `frameFor`、`findMachine(keyOrAlias)`、キーの対応を調べる関数（`piKey`、`macKey`、`nasKey`、`pcKey`、`deviceKeyOf`）、スタイル、縮尺を扱う関数、画面用の画像 | Nothing<br>なし |
-| `.../tags` | `TAGS`, `findMachines(text, picks)`, `tagIdsOf(key)`, `FACETS`, `tagsOf(key)`, `matchesPicks(key, picks)`, `facetCounts(keys, picks)`, `yearOf(key)`, `inYears(key, { from, to })`, `yearSpan(keys)`: filter machines by what they are (brand, type, decade, discontinued year, CPU, memory, operating system, wireless, weight, colour...). Its own entry because the table is large<br>上の定数と関数で、機器をブランド、種類、年代、販売終了年、CPU、メモリ、OS、無線通信、重さ、色などで絞り込めます。データの表が大きいため、エントリーポイントを分けています。 | Nothing<br>なし |
+| `.../tags` | `TAGS`, `findMachines(text, picks)`, `tagIdsOf(key)`, `FACETS`, `tagsOf(key)`, `matchesPicks(key, picks)`, `facetCounts(keys, picks)`, `yearOf(key)`, `datesOf(key)`, `inYears(key, { field, from, to })`, `yearSpan(keys, field)`: filter machines by what they are (brand, type, decade, discontinued year, CPU, memory, operating system, wireless, weight, colour...). Its own entry because the table is large<br>上の定数と関数で、機器をブランド、種類、年代、販売終了年、CPU、メモリ、OS、無線通信、重さ、色などで絞り込めます。データの表が大きいため、エントリーポイントを分けています。 | Nothing<br>なし |
 | `.../build` | `build(description)`, `buildDevice(key)`, `buildPart(id)`: one mesh and one drawing. `toGlb`, `Drawing`, `Box`<br>`build(description)`、`buildDevice(key)`、`buildPart(id)` は、メッシュと線画を1つずつ作ります。`toGlb`、`Drawing`、`Box` もあります。 | `three` |
 | `.../element` | `<hako-device>` and `<hako-lineup>`: load `three` only when a 3D view is wanted<br>`<hako-device>` と `<hako-lineup>` は、3Dビューが必要な場合にだけ `three` を読み込みます。 | `three` for 3D<br>3Dには `three` |
 | `.../embed` | `embedCode`: the element, an iframe, a module, the SVG or a data address<br>`embedCode` は、要素、iframe、モジュール、SVG、データ URL のいずれかを返します。 | `three` for the SVG<br>SVG には `three` |
 | `.../react` | A thin `<HakoDevice>` wrapper<br>シンプルな `<HakoDevice>` ラッパーです。 | `react` |
-| `.../machines.json` | The machine list as static JSON: key, name, maker, family, year, status, tags, kind IDs and, for drawn devices, size and ports<br>機器の一覧を収めた静的な JSON です。キー、名前、メーカー、シリーズ、年、状態、タグ、機器の種類の ID があり、線画のある機器には寸法とポートもあります。 | Nothing<br>なし |
+| `.../machines.json` | The machine list as static JSON: key, name, maker, family, release year, dates, status, tags, kind IDs and, for drawn devices, size and ports<br>機器の一覧を収めた静的な JSON です。キー、名前、メーカー、シリーズ、発売年、日付、状態、タグ、機器の種類の ID があり、線画のある機器には寸法とポートもあります。 | Nothing<br>なし |
 | `.../assets/*` | Ready files: `pi4.glb`, `pi4.svg`, `pi4.thick.svg`, `parts/armor.glb`, `coming-soon.svg`<br>すぐに使えるファイルです。 | Nothing<br>なし |
 
 ## Build computers from parts / 部品からコンピューターを組み立てる
@@ -205,11 +205,17 @@ To filter by date, `yearOf(key)` gives the year a machine came out, or `null` wh
 
 年で絞り込むには、`yearOf(key)` で機器の発売年を調べられます。年がはっきりしない場合は `null` が返ります。`inYears(key, { from, to })` は、指定した範囲の機器だけを残し、始まりの年と終わりの年も含みます。どちらかの境界を指定すると、年がわからない機器は結果に入りません。`yearSpan(keys)` は一覧の中で最も早い年と最も遅い年を返します。
 
+In the gallery, choose which year to use under **Filters**. In code, set `field` to `"discontinued"`, `"lastUpdate"` or `"supportEnded"`. The last recorded update can come before the end of support. `datesOf(key)` gives the four dates as `YYYY-MM-DD` or `null` for each unknown date.
+
+ギャラリーの **絞り込み** で、どの年で絞り込むかを選べます。コードでは `field` に `"discontinued"`（販売終了）、`"lastUpdate"`（最後の更新）、`"supportEnded"`（サポート終了）のいずれかを指定します。最後に記録された更新の後もサポートが続くことがあります。`datesOf(key)` は4つの日付を `YYYY-MM-DD` 形式で返し、不明な日付は `null` になります。
+
 ```ts
 import { catalogue } from "@johnmorrisdotca/hako-devices";
-import { inYears } from "@johnmorrisdotca/hako-devices/tags";
+import { datesOf, inYears } from "@johnmorrisdotca/hako-devices/tags";
 
 const upTo2010 = catalogue().filter(({ key }) => inYears(key, { to: 2010 }));
+const salesEnded = catalogue().filter(({ key }) => inYears(key, { field: "discontinued", to: 2010 }));
+datesOf("ipad-2").lastUpdate; // "2019-07-22"
 ```
 
 ## Search by device kind / 機器の種類で探す
@@ -249,9 +255,9 @@ findMachine("raspberry-pi-zero")?.key; // "rpi-zero"
 
 ## The machine list as JSON / 機器の一覧（JSON）
 
-Every machine is also one static file, for a page or a script that wants the list and no code: `@johnmorrisdotca/hako-devices/machines.json`, and https://johnmorrisdotca.github.io/hako-devices/machines.json on the demo site (it allows other sites to read it). Each machine has its `key`, `name`, `aliases`, `maker`, `family`, `status`, `mesh`, `tags`, `tagIds` and, for a drawn device, `size` in millimetres and `ports`. [docs/machines.md](docs/machines.md) has every field, and what is left out and why.
+Every machine is also one static file, for a page or a script that wants the list and no code: `@johnmorrisdotca/hako-devices/machines.json`, and https://johnmorrisdotca.github.io/hako-devices/machines.json on the demo site (it allows other sites to read it). Each machine has its `key`, `name`, `aliases`, `maker`, `family`, `year`, `released`, `discontinued`, `lastUpdate`, `supportEnded`, `status`, `mesh`, `tags`, `tagIds` and, for a drawn device, `size` in millimetres and `ports`. [docs/machines.md](docs/machines.md) has every field, and what is left out and why.
 
-パッケージのコードを読み込まずに、ページやスクリプトで一覧だけを使えるよう、全機器を一つの静的ファイルにまとめています。`@johnmorrisdotca/hako-devices/machines.json` と、デモサイトの https://johnmorrisdotca.github.io/hako-devices/machines.json から取得できます。デモサイトのファイルはほかのサイトからも読み込めます。各機器に `key`、`name`、`aliases`、`maker`、`family`、`status`、`mesh`、`tags`、`tagIds` があり、線画のある機器にはミリメートル単位の `size` と `ports` もあります。[docs/machines.md](docs/machines.md) に、すべての項目と、省かれる情報やその理由が載っています。
+パッケージのコードを読み込まずに、ページやスクリプトで一覧だけを使えるよう、全機器を一つの静的ファイルにまとめています。`@johnmorrisdotca/hako-devices/machines.json` と、デモサイトの https://johnmorrisdotca.github.io/hako-devices/machines.json から取得できます。デモサイトのファイルはほかのサイトからも読み込めます。各機器に `key`、`name`、`aliases`、`maker`、`family`、`year`、`released`、`discontinued`、`lastUpdate`、`supportEnded`、`status`、`mesh`、`tags`、`tagIds` があり、線画のある機器にはミリメートル単位の `size` と `ports` もあります。[docs/machines.md](docs/machines.md) に、すべての項目と、省かれる情報やその理由が載っています。
 
 **When machines are added, the list is regenerated and published with them.** Run `pnpm wishlist` and then `pnpm machines`, and commit `data/machines.json` with the machine. `pnpm check` fails when the file is out of date, so a machine cannot go in without it; the build ships the file in the package and every push to `main` puts it on the demo site.
 

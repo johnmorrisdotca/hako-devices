@@ -3,7 +3,7 @@ import { deviceByKey, meshOf, PARTS, type StyleName } from "../src/index.ts";
 import { deviceToParams, EMBED_KINDS, embedCode, type DeviceOptions, type EmbedKind } from "../src/embed.ts";
 import { HakoDevice } from "../src/element.ts";
 import { hasSticker, openingsOf, pressingOf, WIRES } from "../src/moving.ts";
-import { FACETS, tagsOf } from "../src/tags.ts";
+import { datesOf, FACETS, tagsOf } from "../src/tags.ts";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import type { EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
@@ -11,7 +11,7 @@ import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-contro
 import { colourRow } from "./colour-row.ts";
 import { byId, el } from "./dom.ts";
 import { japanese, t } from "./words.ts";
-import type { Item } from "./gallery-model.ts";
+import { type Item, YEAR_LABELS } from "./gallery-model.ts";
 
 const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off", wire: "on", sticker: "art", large: "off" } });
 /** The tags already said by the size, ports and parts rows. */
@@ -237,8 +237,13 @@ export function createStage(startStyle: () => string) {
       const parts = Object.entries(drawn.parts).filter(([word]) => word !== "base").map(([word, value]) => `${japanese() ? t(word[0].toUpperCase() + word.slice(1)) : word}: ${typeof value === "string" && Object.hasOwn(PARTS, value) ? t(PARTS[value].name) : String(value)}`);
       if (parts.length) fact("Parts", parts.join(japanese() ? "、" : ", "));
     }
+    const dates = datesOf(item.key);
+    for (const [field, value] of Object.entries(dates)) {
+      if (value) fact(YEAR_LABELS[field as keyof typeof YEAR_LABELS], value);
+    }
     const tags = tagsOf(item.key);
     for (const { id, title } of FACETS) {
+      if (id === "discontinued" && dates.discontinued) continue;
       const values = tags[id];
       if (!SAID.has(id) && values?.length) fact(title, values.map(t).join(japanese() ? "、" : ", "));
     }

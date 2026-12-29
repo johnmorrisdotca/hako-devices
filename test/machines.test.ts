@@ -7,7 +7,7 @@ import process from "node:process";
 import { test } from "vitest";
 import { machineList, machineText } from "../scripts/machines-read.ts";
 import { catalogue, catalogueCounts, DEVICES, meshOf, statusOf } from "../src/index.ts";
-import { FACETS } from "../src/tags.ts";
+import { datesOf, FACETS, yearOf } from "../src/tags.ts";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { name: string; version: string; exports: Record<string, unknown> };
 const rows = JSON.parse(readFileSync("data/wishlist.json", "utf8")) as { key: string; family: string }[];
@@ -43,6 +43,9 @@ test("it holds every machine of the catalogue once, in its order, with the model
   for (const machine of list.machines) {
     assert.equal(machine.status, statusOf(machine.key), machine.key);
     assert.equal(machine.mesh, meshOf(machine.key), machine.key);
+    assert.equal(machine.year, yearOf(machine.key), machine.key);
+    const { released, discontinued, lastUpdate, supportEnded } = machine;
+    assert.deepEqual({ released, discontinued, lastUpdate, supportEnded }, datesOf(machine.key), machine.key);
   }
   for (const device of DEVICES) {
     const machine = list.machines.find((one) => one.key === device.key);
@@ -60,7 +63,7 @@ test("every machine has the documented fields and nothing else", () => {
   assert.match(list.licence, /LICENSES\//);
   const facets = new Set<string>(FACETS.map((facet) => facet.id));
   for (const machine of list.machines) {
-    assert.deepEqual(Object.keys(machine), ["key", "name", "aliases", "maker", "family", "year", "status", "mesh", "revision", "revisedIn", "drawnFrom", "size", "ports", "tags", "tagIds", "colours"], machine.key);
+    assert.deepEqual(Object.keys(machine), ["key", "name", "aliases", "maker", "family", "year", "released", "discontinued", "lastUpdate", "supportEnded", "status", "mesh", "revision", "revisedIn", "drawnFrom", "size", "ports", "tags", "tagIds", "colours"], machine.key);
     assert.ok(machine.name && machine.family, machine.key);
     assert.ok(machine.status === "built" || machine.status === "planned", machine.key);
     assert.ok(machine.size === null || (machine.size.length === 3 && machine.size.every((mm: number) => mm > 0)), machine.key);

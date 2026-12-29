@@ -315,7 +315,7 @@ A shape shared across two rows is counted in each row, so a column of sub-rows c
 - `formFactorGroup` names the body. It is a first pass, made from model names and, for old Macs, the form factor on Apple's pages. Machines with the same outside size can still differ in ports or cameras; look before sharing a mesh. Groups in phases 1 and 2 are judged from the family and any published sizes.
 - `status` is `built` for this package's devices (phase 6, with their key) and for real models a built mesh covers (phase 4, noted). Well-known machines (the Classics) are drawn in `src/build/machines.ts` from one description each. Generic drawings such as `pc-tower` and `client-browser` are in phase 6 only because they exist.
 - `tags` holds what a machine can be filtered by (`@johnmorrisdotca/hako-devices/tags`), `tagsSource` the page its CPU facts came from, and `tagSources` the pages of its operating system, wireless, weight, colour and discontinued year (and of any other kind, `{ "os": ["https://..."] }`). A fact with no source is absent, and a test fails on a tag with none. [docs/machines.md](machines.md#tags) has the rules.
-- `released`, `discontinued`, `lastUpdate`, `weightG`, `colours` and `factsSources` on the phones and tablets are the facts the tags `colour` and `discontinued` come from. They are not published; the tags are.
+- `factsSources` on each phone or tablet gives the pages for its dates, weight and colours. The package includes sourced dates for `released`, `discontinued` and `lastUpdate`. Use `supportEnded` with a `supportSource` only when a page for that model gives the date updates ended.
 - `notes` flags anything unconfirmed. Search for "unconfirmed" and "not confirmed".
 
 ## Sources and their limits
