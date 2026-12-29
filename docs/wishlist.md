@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 401 distinct shapes still to build. 2391 entries are already built: the 1511 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 379 distinct shapes still to build. 2413 entries are already built: the 1533 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,7 +10,7 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **91** | **143** |
+| **1** | **Retro phones and PDAs** | **237** | **90** | **143** |
 |  | Nokia | 59 | 11 | 54 |
 |  | Palm | 48 | 29 | 17 |
 |  | BlackBerry | 32 | 6 | 21 |
@@ -30,7 +30,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Sharp | 1 | 0 | 0 |
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
-|  | Casio | 1 | 1 | 0 |
+|  | Casio | 1 | 0 | 0 |
 | **2** | **Game consoles** | **499** | **4** | **303** |
 |  | Nintendo | 165 | 4 | 78 |
 |  | Generic | 68 | 0 | 68 |
@@ -99,7 +99,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 0 | 0 |
 |  | Non-Linear Systems | 1 | 0 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **908** | **52** | **830** |
+| **4** | **Apple** | **908** | **49** | **830** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -128,7 +128,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
 |  | Apple TV | 7 | 1 | 7 |
-|  | Camera | 7 | 1 | 2 |
+|  | Camera | 7 | 0 | 2 |
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 1 | 5 |
 |  | eMac | 4 | 0 | 4 |
@@ -139,9 +139,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Trackpad | 3 | 0 | 3 |
 |  | AirTag | 3 | 0 | 2 |
 |  | Portable | 2 | 0 | 1 |
-|  | Remote | 2 | 1 | 1 |
+|  | Remote | 2 | 0 | 1 |
 |  | Earbuds | 1 | 0 | 0 |
-|  | Scanner | 1 | 1 | 0 |
+|  | Scanner | 1 | 0 | 0 |
 | **5** | **Microsoft** | **78** | **19** | **54** |
 |  | Surface Laptop | 17 | 5 | 7 |
 |  | Surface Pro | 16 | 2 | 14 |
@@ -248,39 +248,39 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NeXT Printers | 2 | 1 | 0 |
 |  | NeXT Keyboards | 2 | 1 | 0 |
 |  | NeXT Boards | 1 | 1 | 0 |
-| **13** | **Calculators** | **34** | **10** | **19** |
+| **13** | **Calculators** | **34** | **0** | **19** |
 |  | Voyager | 6 | 0 | 6 |
 |  | TI-83 | 3 | 0 | 3 |
-|  | Curta | 2 | 1 | 1 |
-|  | fx-82 | 2 | 1 | 0 |
+|  | Curta | 2 | 0 | 1 |
+|  | fx-82 | 2 | 0 | 0 |
 |  | TI graphing | 2 | 0 | 2 |
 |  | TI-Nspire | 2 | 0 | 0 |
 |  | HP-35 | 1 | 0 | 1 |
-|  | 48 | 1 | 1 | 0 |
+|  | 48 | 1 | 0 | 0 |
 |  | TI-84 | 1 | 0 | 1 |
 |  | TI-30 | 1 | 0 | 1 |
-|  | EL-8 | 1 | 1 | 0 |
-|  | fx graphing | 1 | 1 | 0 |
-|  | Calculator watch | 1 | 1 | 0 |
+|  | EL-8 | 1 | 0 | 0 |
+|  | fx graphing | 1 | 0 | 0 |
+|  | Calculator watch | 1 | 0 | 0 |
 |  | Executive | 1 | 0 | 0 |
-|  | 141-PF | 1 | 1 | 0 |
-|  | Pocketronic | 1 | 1 | 0 |
+|  | 141-PF | 1 | 0 | 0 |
+|  | Pocketronic | 1 | 0 | 0 |
 |  | HP-41 | 1 | 0 | 1 |
 |  | HP-65 | 1 | 0 | 1 |
-|  | Bowmar Brain | 1 | 1 | 0 |
-|  | HP 9100 | 1 | 1 | 0 |
+|  | Bowmar Brain | 1 | 0 | 0 |
+|  | HP 9100 | 1 | 0 | 0 |
 |  | HP-45 | 1 | 0 | 1 |
 |  | TI SR | 1 | 0 | 0 |
 |  | HP-25 | 1 | 0 | 1 |
-| **14** | **Personal music** | **13** | **7** | **4** |
+| **14** | **Personal music** | **13** | **0** | **4** |
 |  | Walkman | 4 | 0 | 2 |
-|  | Discman | 2 | 1 | 1 |
-|  | MiniDisc | 2 | 1 | 1 |
-|  | Rio | 1 | 1 | 0 |
-|  | Nomad | 1 | 1 | 0 |
-|  | ZEN | 1 | 1 | 0 |
-|  | H300 | 1 | 1 | 0 |
-|  | Sansa | 1 | 1 | 0 |
+|  | Discman | 2 | 0 | 1 |
+|  | MiniDisc | 2 | 0 | 1 |
+|  | Rio | 1 | 0 | 0 |
+|  | Nomad | 1 | 0 | 0 |
+|  | ZEN | 1 | 0 | 0 |
+|  | H300 | 1 | 0 | 0 |
+|  | Sansa | 1 | 0 | 0 |
 | **15** | **Laptops** | **12** | **8** | **1** |
 |  | ThinkPad | 4 | 2 | 1 |
 |  | Portable | 1 | 0 | 0 |
@@ -298,17 +298,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Cables | 22 | 0 | 0 |
 |  | Tamagotchi | 1 | 1 | 0 |
 |  | Echo | 1 | 0 | 1 |
-| **18** | **E-readers** | **8** | **6** | **4** |
+| **18** | **E-readers** | **8** | **5** | **4** |
 |  | Kindle | 5 | 3 | 2 |
 |  | Nook | 2 | 2 | 2 |
-|  | eReader | 1 | 1 | 0 |
+|  | eReader | 1 | 0 | 0 |
 | **19** | **NAS** | **54** | **3** | **52** |
 |  | TS series | 25 | 2 | 23 |
 |  | DiskStation | 24 | 0 | 24 |
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **401** | **2070** |
+|  | **Total** | **2869** | **379** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 91 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 90 shapes to build)
 
 **Apple Newton** (8 machines, 1 shapes)
 
@@ -422,9 +422,9 @@ BlackBerry Torch 9800 (2010) *built*.
 
 BlackBerry Tour 9630 (2009) *built*.
 
-**Casio Digital Diary** (1 machines, 1 shapes)
+**Casio Digital Diary** (1 machines, 0 shapes)
 
-Casio SF-4000 (1988).
+Casio SF-4000 (1988) *built*.
 
 **Compaq iPAQ** (1 machines, 0 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984) *built*.
 
-### Phase 4: Apple (908 machines, 52 shapes to build)
+### Phase 4: Apple (908 machines, 49 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1308,9 +1308,9 @@ Apple TV (1st generation) (2007) *built*, Apple TV (2nd generation) (2010) *buil
 
 Apple Watch (1st generation) (38 mm) (2015) *built*, Apple Watch (1st generation) (42 mm) (2015) *built*, Apple Watch Series 1 (38 mm) (2016) *built*, Apple Watch Series 1 (42 mm) (2016) *built*, Apple Watch Series 2 (38 mm) (2016) *built*, Apple Watch Series 2 (42 mm) (2016) *built*, Apple Watch Series 3 (38 mm) (2017) *built*, Apple Watch Series 3 (42 mm) (2017) *built*, Apple Watch Series 4 (40 mm) (2018) *built*, Apple Watch Series 4 (44 mm) (2018) *built*, Apple Watch Series 5 (40 mm) (2019) *built*, Apple Watch Series 5 (44 mm) (2019) *built*, Apple Watch SE (40 mm) (2020) *built*, Apple Watch SE (44 mm) (2020) *built*, Apple Watch Series 6 (40 mm) (2020) *built*, Apple Watch Series 6 (44 mm) (2020) *built*, Apple Watch Series 7 (41 mm) (2021) *built*, Apple Watch Series 7 (45 mm) (2021) *built*, Apple Watch SE 2 (40 mm) (2022) *built*, Apple Watch SE 2 (44 mm) (2022) *built*, Apple Watch Series 8 (41 mm) (2022) *built*, Apple Watch Series 8 (45 mm) (2022) *built*, Apple Watch Ultra (49 mm) (2022) *built*, Apple Watch Series 9 (41 mm) (2023) *built*, Apple Watch Series 9 (45 mm) (2023) *built*, Apple Watch Ultra 2 (49 mm) (2023) *built*, Apple Watch Series 10 (42 mm) (2024) *built*, Apple Watch Series 10 (46 mm) (2024) *built*, Apple Watch SE 3 (40 mm) (2025) *built*, Apple Watch SE 3 (44 mm) (2025) *built*, Apple Watch Series 11 (42 mm) (2025) *built*, Apple Watch Series 11 (46 mm) (2025) *built*, Apple Watch Ultra 3 (49 mm) (2025) *built*, Apple Watch Series 12 (42 mm) (2026) *built*, Apple Watch Series 12 (46 mm) (2026) *built*, Apple Watch Ultra 4 (49 mm) (2026) *built*.
 
-**Camera** (7 machines, 1 shapes)
+**Camera** (7 machines, 0 shapes)
 
-QuickTake 100 (1994) *built*, QuickTake 100 AA cell (1994) *built*, QuickTake 100 battery door (1994) *built*, QuickTake 150 (1995) *built*, QuickTake 200 (1996) *built*, iSight (external) (2003), QuickTake 100 Plus *built*.
+QuickTake 100 (1994) *built*, QuickTake 100 AA cell (1994) *built*, QuickTake 100 battery door (1994) *built*, QuickTake 150 (1995) *built*, QuickTake 200 (1996) *built*, iSight (external) (2003) *built*, QuickTake 100 Plus *built*.
 
 **Centris** (3 machines, 0 shapes)
 
@@ -1400,13 +1400,13 @@ Silentype (1979) *built*, Apple Dot Matrix Printer (1982) *built*, ImageWriter (
 
 Macintosh Quadra 700 (1991) *built*, Macintosh Quadra 900 (1991) *built*, Macintosh Quadra 950 (1992) *built*, Macintosh Quadra 605 (1993) *built*, Macintosh Quadra 610 (1993) *built*, Macintosh Quadra 650 (1993) *built*, Macintosh Quadra 660AV (1993) *built*, Macintosh Quadra 800 (1993) *built*, Macintosh Quadra 840AV (1993) *built*, Macintosh Quadra 610 DOS Compatible (1994) *built*, Macintosh Quadra 630 (1994) *built*.
 
-**Remote** (2 machines, 1 shapes)
+**Remote** (2 machines, 0 shapes)
 
-Apple Remote (1st generation) (2005) *built*, Apple Remote (2nd generation) (2009).
+Apple Remote (1st generation) (2005) *built*, Apple Remote (2nd generation) (2009) *built*.
 
-**Scanner** (1 machines, 1 shapes)
+**Scanner** (1 machines, 0 shapes)
 
-Apple Scanner (1988).
+Apple Scanner (1988) *built*.
 
 **Time Capsule** (5 machines, 1 shapes)
 
@@ -1880,43 +1880,43 @@ NeXT Keyboard *built*, NeXT Mouse.
 
 NeXT Laser Printer (1988) *built*, NeXT Color Printer.
 
-### Phase 13: Calculators (34 machines, 10 shapes to build)
+### Phase 13: Calculators (34 machines, 0 shapes to build)
 
-**Bowmar Brain** (1 machines, 1 shapes)
+**Bowmar Brain** (1 machines, 0 shapes)
 
-Bowmar 901B (1971).
+Bowmar 901B (1971) *built*.
 
-**Busicom 141-PF** (1 machines, 1 shapes)
+**Busicom 141-PF** (1 machines, 0 shapes)
 
-Busicom 141-PF (1971).
+Busicom 141-PF (1971) *built*.
 
-**Canon Pocketronic** (1 machines, 1 shapes)
+**Canon Pocketronic** (1 machines, 0 shapes)
 
-Canon Pocketronic (1970).
+Canon Pocketronic (1970) *built*.
 
-**Casio Calculator watch** (1 machines, 1 shapes)
+**Casio Calculator watch** (1 machines, 0 shapes)
 
-Casio CA-53W (1988).
+Casio CA-53W (1988) *built*.
 
-**Casio fx graphing** (1 machines, 1 shapes)
+**Casio fx graphing** (1 machines, 0 shapes)
 
-Casio fx-7000G (1985).
+Casio fx-7000G (1985) *built*.
 
-**Casio fx-82** (2 machines, 1 shapes)
+**Casio fx-82** (2 machines, 0 shapes)
 
-Casio fx-82 (1982) *built*, Casio fx-82A (1985).
+Casio fx-82 (1982) *built*, Casio fx-82A (1985) *built*.
 
-**Contina Curta** (2 machines, 1 shapes)
+**Contina Curta** (2 machines, 0 shapes)
 
-Curta Type I (1948) *built*, Curta Type II (1954).
+Curta Type I (1948) *built*, Curta Type II (1954) *built*.
 
-**Hewlett-Packard 48** (1 machines, 1 shapes)
+**Hewlett-Packard 48** (1 machines, 0 shapes)
 
-HP 48GX (1993).
+HP 48GX (1993) *built*.
 
-**Hewlett-Packard HP 9100** (1 machines, 1 shapes)
+**Hewlett-Packard HP 9100** (1 machines, 0 shapes)
 
-HP 9100A (1968).
+HP 9100A (1968) *built*.
 
 **Hewlett-Packard HP-25** (1 machines, 0 shapes)
 
@@ -1942,9 +1942,9 @@ HP-65 (1974) *built*.
 
 HP-11C (1981) *built*, HP-12C (1981) *built*, HP-10C (1982) *built*, HP-15C (1982) *built*, HP-16C (1982) *built*, HP 12c Platinum (2003) *built*.
 
-**Sharp EL-8** (1 machines, 1 shapes)
+**Sharp EL-8** (1 machines, 0 shapes)
 
-Sharp EL-8 (1971).
+Sharp EL-8 (1971) *built*.
 
 **Sinclair Executive** (1 machines, 0 shapes)
 
@@ -1974,39 +1974,39 @@ TI-84 Plus (2004) *built*.
 
 TI-Nspire *built*, TI-Nspire CX *built*.
 
-### Phase 14: Personal music (13 machines, 7 shapes to build)
+### Phase 14: Personal music (13 machines, 0 shapes to build)
 
-**Creative Nomad** (1 machines, 1 shapes)
+**Creative Nomad** (1 machines, 0 shapes)
 
-Creative Nomad Jukebox.
+Creative Nomad Jukebox *built*.
 
-**Creative ZEN** (1 machines, 1 shapes)
+**Creative ZEN** (1 machines, 0 shapes)
 
-Creative ZEN Micro.
+Creative ZEN Micro *built*.
 
-**Diamond Multimedia Rio** (1 machines, 1 shapes)
+**Diamond Multimedia Rio** (1 machines, 0 shapes)
 
-Rio PMP300 (1998).
+Rio PMP300 (1998) *built*.
 
-**SanDisk Sansa** (1 machines, 1 shapes)
+**SanDisk Sansa** (1 machines, 0 shapes)
 
-SanDisk Sansa Clip.
+SanDisk Sansa Clip *built*.
 
-**Sony Discman** (2 machines, 1 shapes)
+**Sony Discman** (2 machines, 0 shapes)
 
-Sony Discman D-50 (1984) *built*, Sony Discman D-NE1.
+Sony Discman D-50 (1984) *built*, Sony Discman D-NE1 *built*.
 
-**Sony MiniDisc** (2 machines, 1 shapes)
+**Sony MiniDisc** (2 machines, 0 shapes)
 
-Sony MiniDisc MZ-1, Sony MiniDisc MZ-RH1 *built*.
+Sony MiniDisc MZ-1 *built*, Sony MiniDisc MZ-RH1 *built*.
 
 **Sony Walkman** (4 machines, 0 shapes)
 
 Sony Walkman TPS-L2 (1979) *built*, Sony Walkman WM-2 (1981) *built*, Sony Walkman WM-20 *built*, Sony Walkman WM-DD *built*.
 
-**iRiver H300** (1 machines, 1 shapes)
+**iRiver H300** (1 machines, 0 shapes)
 
-iRiver H320.
+iRiver H320 *built*.
 
 ### Phase 15: Laptops (12 machines, 8 shapes to build)
 
@@ -2078,7 +2078,7 @@ Tamagotchi (1996).
 
 ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I cable / DVI-Iケーブル *built*, Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, Monitor mains cord / モニター用の電源コード *built*, Optical digital cable / 光デジタルケーブル *built*, PS/2 cable / PS/2ケーブル *built*, Parallel printer cable / パラレルのプリンターケーブル *built*, RCA cable / RCAケーブル *built*, Round 8-pin serial cable / 丸型8ピンのシリアルケーブル *built*, S-Video cable / Sビデオケーブル *built*, SCART cable / SCARTケーブル *built*, SCSI cable / SCSIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*, VGA cable / VGAケーブル *built*.
 
-### Phase 18: E-readers (8 machines, 6 shapes to build)
+### Phase 18: E-readers (8 machines, 5 shapes to build)
 
 **Amazon Kindle** (5 machines, 3 shapes)
 
@@ -2088,9 +2088,9 @@ Kindle (1st generation) (2007) *built*, Kindle (1st generation) battery (2007) *
 
 Nook 1st Edition (2009), Nook 1st Edition Wi-Fi (2010).
 
-**Kobo eReader** (1 machines, 1 shapes)
+**Kobo eReader** (1 machines, 0 shapes)
 
-Kobo eReader (2010).
+Kobo eReader (2010) *built*.
 
 ### Phase 19: NAS (54 machines, 3 shapes to build)
 
