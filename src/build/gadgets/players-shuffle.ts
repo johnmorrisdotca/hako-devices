@@ -10,7 +10,7 @@ import { body, eased } from "./pocket-parts.ts";
 const mesh = { weight: 0, only: "mesh" } as const;
 
 /** The round control: a pale ring of four keys, `out` in radius, and a key of the body's own metal in its middle, `mid` in radius. */
-function control(x: number, y: number, out: number, mid: number): Piece[] {
+function control(x: number, y: number, out: number, mid: number, [ringOf, keyOf, inkOf]: readonly [Material, Material, Material] = ["player-white", "alu", "player-silver"]): Piece[] {
   const front = facing.front(x, y, 0);
   const wheel = { names: ["volume-up", "volume-down", "previous", "next"], travel: 0.35 };
   const ring = { mesh: eased(circle(out - 0.12, 72), -0.6, 0.12, { holes: [circle(mid + 0.12, 48)], front: 0.15, steps: 1 }), line: eased(circle(out - 0.12, 56), -0.6, 0, { holes: [circle(mid + 0.12, 40)] }) };
@@ -26,9 +26,9 @@ function control(x: number, y: number, out: number, mid: number): Piece[] {
   const play: Point[][] = [[[-mid * 0.34, -mid * 0.22], [-mid * 0.02, 0], [-mid * 0.34, mid * 0.22]], strip(mid * 0.13, 0, mid * 0.1, mid * 0.44), strip(mid * 0.31, 0, mid * 0.1, mid * 0.44)];
   return [
     sheet("player-bay", circle(out + 0.05, 56), facing.front(x, y, -0.62), { ...mesh, lift: 0 }),
-    solid("player-white", ring.mesh, front, { weight: 0.6, press: wheel, line: ring.line }),
-    flats("player-silver", signs, facing.front(x, y, 0.13), { tint: true, lift: 0.03, press: wheel }),
-    pushed("alu", circle(mid, 48), 0.8, 0.25, facing.front(x, y, -0.66), { weight: 0.6, press: { names: ["play"], travel: 0.35 }, line: eased(circle(mid, 40), -0.6, 0) }),
+    solid(ringOf, ring.mesh, front, { weight: 0.6, press: wheel, line: ring.line }),
+    flats(inkOf, signs, facing.front(x, y, 0.13), { tint: true, lift: 0.03, press: wheel }),
+    pushed(keyOf, circle(mid, 48), 0.8, 0.25, facing.front(x, y, -0.66), { weight: 0.6, press: { names: ["play"], travel: 0.35 }, line: eased(circle(mid, 40), -0.6, 0) }),
     flats("player-silver-shade", play, facing.front(x, y, 0.15), { tint: true, lift: 0.03, press: { names: ["play"], travel: 0.35 } }),
   ];
 }
@@ -57,6 +57,41 @@ function clip(wide: number, y0: number, y1: number, body0: number, deep: number,
     body("alu", plate(-wide / 2, y0, wide / 2, y1, r), -deep, -deep + 1.2, { front: 0.25, back: 0.45, holes }, place(), { weight: 1 }),
     bar("steel", w, h, gap + 0.4, 0.3, place(x, y, -body0 - gap / 2), { weight: 0.6 }),
   ];
+}
+
+/**
+ * 2005: a white stick 25 by 8.4 by 84 mm with its cap on the USB plug: a grey ring round a white key near the top, the headphone socket on the top end, and on the back a three-way switch in its well, showing
+ * green when it is on, over a key that lights the battery lamp.
+ */
+export function shuffleOne(): Doored {
+  const [W, H, D] = [25, 84, 8.4];
+  const outline = plate(-W / 2, 0, W / 2, H, 3.5);
+  const mid = -D / 2;
+  const well = plate(-7.3, H - 26.5, 7.3, H - 4.5, 2.2);
+  const back = (x: number, y: number, z: number) => facing.back(x, y, z);
+  // seen from behind, across runs the other way
+  const sign = (x: number, y: number, points: Point[][]) => flats("player-silver", points, back(x, y, -D - 0.02), { tint: true, lift: 0.03 });
+  return {
+    pieces: [
+      body("plastic-white", outline, -D, 0, { front: 1.4, back: 1.4, steps: 5 }, place(), { weight: 1.6, line: eased(outline, -D, 0) }),
+      ...control(0, H - 22.6, 10.3, 6.4, ["player-white", "plastic-white", "player-silver-shade"]),
+      // the line where the cap comes off, round both faces
+      sheet("player-silver", plate(-W / 2 + 0.3, 14.85, W / 2 - 0.3, 15.15, 0), facing.front(0, 0, 0), { ...mesh, lift: 0.04 }),
+      sheet("player-silver", plate(-W / 2 + 0.3, 14.85, W / 2 - 0.3, 15.15, 0), facing.back(0, 0, -D), { ...mesh, lift: 0.04 }),
+      sheet("player-bay", circle(0.45, 10), facing.front(0, H - 6, 0), { ...mesh, lift: 0.04 }),
+      ...jack(0, H + 0.02, mid),
+      sheet("player-white", well, back(0, 0, -D), { weight: 0.5, lift: 0.04 }),
+      sheet("console-green", plate(-6.7, H - 9, 6.7, H - 5.1, 1.4), back(0, 0, -D), { ...mesh, lift: 0.07 }),
+      // the switch's plate, which slides down towards the plug: its own +Z runs up the back, so that it goes "down" the stick
+      bar("plastic-white", 13.2, 0.7, 17, 0.3, place(0, H - 14, -D - 0.1, -90), { weight: 0.6, press: { names: ["power"], travel: 4 } }),
+      pushed("plastic-white", plate(-7.3, -1.7, 7.3, 1.7, 1.7), 0.8, 0.2, back(0, H - 29.6, -D + 0.5), { weight: 0.5, press: { names: ["battery"], travel: 0.3 } }),
+      sheet("player-bay", circle(0.55, 10), back(5.6, H - 29.6, -D - 0.3), { ...mesh, lift: 0.04, press: { names: ["battery"], travel: 0.3 } }),
+      ...words([{ word: "OFF", x: 0, y: 0, high: 1.6, thick: 0.28, ink: "player-silver" }], back(10, H - 8, -D - 0.03)),
+      sign(10, H - 14, [plate(-1.3, 0.35, 1.3, 0.75, 0), plate(-1.3, -0.75, 1.3, -0.35, 0), [[0.6, 1.4], [1.7, 0.55], [0.6, -0.1]]]),
+      sign(10, H - 20, [plate(-1.5, -0.2, 0.9, 0.2, 0), [[0.6, 0.9], [1.8, 0], [0.6, -0.9]], plate(-1.5, 0.9, -0.3, 1.3, 0)]),
+      sign(10, H - 29.6, [plate(-1.3, -0.9, 1.1, -0.55, 0), plate(-1.3, 0.55, 1.1, 0.9, 0), plate(-1.3, -0.55, -0.95, 0.55, 0), plate(0.75, -0.55, 1.1, 0.55, 0), plate(1.1, -0.35, 1.5, 0.35, 0)]),
+    ],
+  };
 }
 
 /** 2006: 41.2 by 10.5 by 27.3 mm with its clip, the ring right of the middle, the headphone socket and a light on the top end, two switches on the bottom end. */

@@ -4,6 +4,7 @@ import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
 import { type Box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
 import type { SlabAdd, SlabOptions } from "./tablets.ts";
+import { drawRoundKey, drawWheel, type Moving, type RoundKey, type Wheel } from "./wheel.ts";
 
 /** A round thing: across, down and its radius. On the back, across runs from the left as seen from behind, with the slab upright. */
 export type Spot = readonly [x: number, y: number, r: number];
@@ -14,7 +15,7 @@ export type Plateau = readonly [x: number, y: number, w: number, h: number, r: n
 /** A band of another material across the back: from the top, its height, its material, how far in from the sides it stops and its corner radius. */
 export type BackPanel = readonly [y: number, h: number, material: Material, inset?: number, r?: number];
 
-export type EdgeKind = "button" | "round" | "switch" | "tray" | "lightning" | "usb-c" | "dock-30" | "jack" | "micro-usb" | "grille" | "control" | "usb-a" | "mini-dp" | "micro-hdmi" | "surface-connect";
+export type EdgeKind = "button" | "round" | "switch" | "tray" | "lightning" | "usb-c" | "dock-30" | "jack" | "micro-usb" | "grille" | "control" | "usb-a" | "mini-dp" | "micro-hdmi" | "surface-connect" | "firewire" | "cover";
 
 /**
  * One thing on an edge: its kind, its middle measured along the edge, and its length (a round button's or a jack's, its width across). Down the left and right edges from the top; across the top and bottom
@@ -43,8 +44,10 @@ export interface SlabBody {
   front: {
     /** A round home button: its middle from the top, its radius. */
     home?: readonly [y: number, r: number];
-    /** An iPod's wheel: its middle from the top, its radius, the radius of the button in its middle and its material. */
-    wheel?: readonly [y: number, r: number, button: number, material?: Material];
+    /** An iPod's wheel. */
+    wheel?: Wheel;
+    /** Round keys on the face. */
+    keys?: readonly RoundKey[];
     /** The dark cut in the top of the picture: its width, how far down it comes, its corner radius. */
     notch?: readonly [w: number, h: number, r: number];
     /** The dark island in the picture: its width, height and middle from the top. */
@@ -85,7 +88,7 @@ export interface SlabBody {
 }
 
 /** The opening of each kind of socket, from the standard it follows: its length along the edge and its width. */
-const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8], "usb-a": [12.5, 5], "mini-dp": [7.5, 4.6], "micro-hdmi": [6.4, 2.8], "surface-connect": [20, 2.4] };
+const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8], "usb-a": [12.5, 5], "mini-dp": [7.5, 4.6], "micro-hdmi": [6.4, 2.8], "surface-connect": [20, 2.4], firewire: [11, 5.4] };
 
 const upright: Vec3 = [90, 0, 0];
 
@@ -102,16 +105,17 @@ export function picturePlace(body: SlabBody, W: number, H: number) {
 /** A flat rounded shape facing the front. */
 const roundedFace = (w: number, h: number, r: number, seg = 6) => new THREE.ShapeGeometry(roundedSquare(w, h, Math.min(r, w / 2 - 0.01, h / 2 - 0.01), seg));
 
-function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
+function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number, moving?: Moving) {
   const at = placer(body, W, H);
   const across = (w: number, h: number): [number, number] => (body.landscape ? [h, w] : [w, h]);
   const { home, wheel, notch, island, camera, receiver, key, speakers } = body.front;
   if (wheel) {
     const [x, y] = at(W / 2, wheel[0]);
-    add("alu-dark", disc(wheel[1] + 0.35, 48), [x, y, 0.15]);
-    add(wheel[3] ?? "plastic-white", disc(wheel[1], 48), [x, y, 0.16]);
-    add("alu-dark", disc(wheel[2] + 0.35, 32), [x, y, 0.18]);
-    add(wheel[3] ?? "plastic-white", disc(wheel[2], 32), [x, y, 0.2]);
+    drawWheel(add, x, y, wheel, moving);
+  }
+  for (const each of body.front.keys ?? []) {
+    const [x, y] = at(each[0], each[1]);
+    drawRoundKey(add, x, y, each, wheel?.[3] ?? "plastic-white", moving);
   }
   if (home) {
     const [x, y] = at(W / 2, home[0]);
@@ -232,12 +236,6 @@ const KEY_TRAVEL = 0.35;
 /** A key this long or longer is the volume rocker, two keys in one; a shorter one is the power key. */
 const ROCKER = 16;
 
-interface Moving {
-  m: Box;
-  frame: THREE.Matrix4;
-  state: DeviceState;
-}
-
 function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number, moving?: Moving) {
   const at = placer(body, W, H);
   // which way out of the slab an edge looks, as the slab stands
@@ -246,8 +244,6 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
     const lying: Record<string, [number, number]> = { left: [0, -1], right: [0, 1], top: [-1, 0], bottom: [1, 0] };
     return (body.landscape ? lying : standingUp)[side];
   };
-  const written: Record<string, unknown>[] = [];
-  const node = moving ? moving.m.node("press", [0, 0, 0], { extras: { press: written } }) : "body";
   const part = (side: "left" | "right" | "top" | "bottom", [kind, along, length, name]: EdgePart) => {
     const vertical = side === "left" || side === "right";
     const [x, y] = at(vertical ? (side === "left" ? 0 : W) : along, vertical ? along : side === "top" ? 0 : H);
@@ -267,12 +263,45 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
       add(body.shell, cyl(r, BUTTON_OUT * 2, 16), [x, y, -t / 2], axis);
       return;
     }
+    if (kind === "cover") {
+      // a lid of the face's own plastic lying flush over a socket
+      const size = length ?? 13;
+      add("alu-dark", rbox(alongY ? 0.08 : size, alongY ? size : 0.08, 7, 0.03, 1), [x, y, -t / 2]);
+      add(body.face ?? body.shell, rbox(alongY ? 0.16 : size - 0.6, alongY ? size - 0.6 : 0.16, 6.4, 0.06, 1), [x, y, -t / 2]);
+      return;
+    }
     if (socket || kind === "grille") {
       const [w, d] = socket ?? [length ?? 8, 1.1];
       add("hole", rbox(alongY ? 0.1 : w, alongY ? w : 0.1, d, 0.04, 1), [x, y, -t / 2]);
       return;
     }
     const size = length ?? 8;
+    if (name === "hold") {
+      // a knob in a slot that slides towards the middle of the edge and shows orange behind it
+      const long = vertical ? H : W;
+      const sign = along < long / 2 ? 1 : -1;
+      const [x0, y0] = at(vertical ? (side === "left" ? 0 : W) : 0, vertical ? 0 : side === "top" ? 0 : H);
+      const [x1, y1] = at(vertical ? (side === "left" ? 0 : W) : 1, vertical ? 1 : side === "top" ? 0 : H);
+      const [ux, uy] = [(x1 - x0) * sign, (y1 - y0) * sign];
+      const knob = size * 0.55;
+      const travel = size - knob - 0.2;
+      const across = Math.min(t - 1.4, 2.4);
+      const box = (run: number, thick: number, wide: number) => rbox(alongY ? thick : run, alongY ? run : thick, wide, Math.min(0.2, thick / 2.2), 1);
+      const place = (shift: number): Vec3 => [x + ux * shift, y + uy * shift, -t / 2];
+      add("alu-dark", box(size, 0.08, across), place(0));
+      add("shell-orange", box(travel, 0.14, across - 0.5), place(-(size - travel) / 2 + 0.1));
+      const geometry = box(knob, 0.9, across - 0.3);
+      if (!moving) {
+        add("steel", geometry, place(-travel / 2));
+        return;
+      }
+      const down = moving.state.pressed?.includes("hold");
+      const out = new THREE.Vector3(-ux, -uy, 0).applyMatrix4(new THREE.Matrix4().extractRotation(moving.frame));
+      moving.written.push({ names: ["hold"], travel, mat: "steel", tris: (geometry.index ?? geometry.getAttribute("position")).count / 3, dir: out.toArray().map((v) => Math.round(v * 1000) / 1000), ...(down ? { down: ["hold"] } : {}) });
+      moving.m.rests(geometry, moving.frame.clone().multiply(new THREE.Matrix4().makeTranslation(...place(-travel / 2))));
+      moving.m.add("steel", geometry, place(down ? travel / 2 : -travel / 2), [0, 0, 0], { node: moving.node, frame: moving.frame });
+      return;
+    }
     const flush = kind === "tray" || kind === "control";
     const thick = flush ? 0.08 : BUTTON_OUT * 2;
     const across = flush ? Math.min(t - 1.2, 3.4) : Math.min(t - 1.4, kind === "switch" ? 1.6 : 2.9);
@@ -289,9 +318,9 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
         const down = moving.state.pressed?.includes(key);
         const place = new THREE.Vector3(x + (x1 - x0) * shift, y + (y1 - y0) * shift, -t / 2);
         const to = down ? place.clone().add(new THREE.Vector3(-ox * KEY_TRAVEL, -oy * KEY_TRAVEL, 0)) : place;
-        written.push({ names: [key], travel: KEY_TRAVEL, mat: body.shell, tris: (geometry.index ?? geometry.getAttribute("position")).count / 3, dir: out.toArray().map((v) => Math.round(v * 1000) / 1000), ...(down ? { down: [key] } : {}) });
+        moving.written.push({ names: [key], travel: KEY_TRAVEL, mat: body.shell, tris: (geometry.index ?? geometry.getAttribute("position")).count / 3, dir: out.toArray().map((v) => Math.round(v * 1000) / 1000), ...(down ? { down: [key] } : {}) });
         moving.m.rests(geometry, moving.frame.clone().multiply(new THREE.Matrix4().makeTranslation(place.x, place.y, place.z)));
-        moving.m.add(body.shell, geometry, to.toArray(), [0, 0, 0], { node, frame: moving.frame });
+        moving.m.add(body.shell, geometry, to.toArray(), [0, 0, 0], { node: moving.node, frame: moving.frame });
       }
       return;
     }
@@ -330,10 +359,12 @@ export function slabOptions(body: SlabBody, standing: readonly [number, number, 
     kind,
     ...(kind === "phone" ? { lean: 16 } : {}),
     back: (add, _facts, m, frame) => {
-      drawFront(add, body, W, H);
+      const keys = Boolean(body.front.wheel || body.front.keys) || [...(body.left ?? []), ...(body.right ?? []), ...(body.top ?? []), ...(body.bottom ?? [])].some(([kind, , , name]) => kind === "button" || name === "hold");
+      const written: Record<string, unknown>[] = [];
+      const moving = keys && state && (state.live || state.pressed) ? { m, frame, state, node: m.node("press", [0, 0, 0], { extras: { press: written } }), written } : undefined;
+      drawFront(add, body, W, H, moving);
       drawBack(add, body, W, H, t);
-      const keys = [...(body.left ?? []), ...(body.right ?? []), ...(body.top ?? []), ...(body.bottom ?? [])].some(([kind]) => kind === "button");
-      drawEdges(add, body, W, H, t, keys && state && (state.live || state.pressed) ? { m, frame, state } : undefined);
+      drawEdges(add, body, W, H, t, moving);
       m.printFace("back", [0, sh / 2, -t - 0.05], [0, 180, 0], sw * 0.5, sw * 0.1, frame);
     },
   };

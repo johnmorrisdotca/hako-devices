@@ -302,6 +302,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["ipod-shuffle-4th-generation", "iPod shuffle (4th generation)", "classics", [31.6, 8.7, 29.0], {"audio": 1}],
   ["ipod-shuffle-4th-generation-late-2012", "iPod shuffle (4th generation Late 2012)", "classics", [31.6, 8.7, 29.0], {"audio": 1}],
   ["ipod-shuffle-4th-generation-mid-2015", "iPod shuffle (4th generation Mid 2015)", "classics", [31.6, 8.7, 29.0], {"audio": 1}],
+  ["ipod-shuffle-1st-generation", "iPod shuffle (1st generation)", "classics", [25, 8.4, 84], {"audio": 1}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

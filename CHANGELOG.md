@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew six more iPods: the first and second generation, the two fifth generation models, the 16 GB fifth generation iPod touch and the first iPod shuffle. On iPods with a wheel the keys now press and the hold switch slides. / iPod を6機種追加しました。第1世代、第2世代、第5世代の2機種、16GB の第5世代 iPod touch、最初の iPod shuffle です。ホイールのある iPod はボタンが押せて、ホールドスイッチがスライドします。
 - Drew six iPod shuffles of the second, third and fourth generation: the ring and its keys press, the switches slide, and the clip is on the back. / iPod shuffle の第2・第3・第4世代を6機種描きました。丸いリングのボタンが押せて、スイッチがスライドします。背面にはクリップがあります。
 - Drew the ten Game & Watch wide screens, from Parachute to Snoopy Tennis: every key presses, and the screws, the wire stand and the battery door are on the back. The pictures on the screens are our own simple shapes. / ゲーム＆ウオッチのワイドスクリーン10機種を、パラシュートからスヌーピー テニスまで描きました。すべてのボタンが押せます。背面にはネジ、ワイヤースタンド、電池ぶたがあります。画面の絵はオリジナルの簡単な図形です。
 - Drew the second and third generation Chromecast, the Chromecast Ultra and the Chromecast Audio. / Chromecast の第2・第3世代、Chromecast Ultra、Chromecast Audio を描きました。

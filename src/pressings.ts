@@ -89,7 +89,7 @@ const phones = {
   "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
 };
 /** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
-const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-|^ipad-(air-13-inch|mini-a20)/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
+const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface|ipod)-|^ipad-(air-13-inch|mini-a20)/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...slabKeys,
   ...phones,
@@ -157,6 +157,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "sony-tps-l2": { sound: "tape-key" },
   "sony-wm-2": { sound: "tape-key" },
   "ipod-nano-1st-generation": { sound: "flat-key" },
+  "ipod-shuffle-1st-generation": { sound: "flat-key" },
   "ipod-shuffle-2nd-generation": { sound: "flat-key" },
   "ipod-shuffle-3rd-generation": { sound: "slide-switch" },
   "ipod-shuffle-3rd-generation-late-2009": { sound: "slide-switch" },

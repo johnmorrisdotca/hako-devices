@@ -1,0 +1,118 @@
+// What presses on the face of an iPod and what slides on its top: the wheel's keys, the key in its middle, a row of round keys and the hold switch. Each is drawn the same whether it is built to move or not.
+import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import type { DeviceState } from "../moving.ts";
+import { STROKES } from "./gadgets/letters.ts";
+import { type Box, disc, type Material, type Vec3 } from "./kit.ts";
+import type { SlabAdd } from "./tablets.ts";
+
+/** A slab built to move: its box, the node its keys go in and what is written beside that node about each. */
+export interface Moving {
+  m: Box;
+  frame: THREE.Matrix4;
+  state: DeviceState;
+  node: string;
+  written: Record<string, unknown>[];
+}
+
+/**
+ * A wheel: its middle from the top, its radius, the radius of the key in its middle, its material, how it is worked when it is not a click wheel ("touch": only the middle goes down; a number: the radius of a
+ * ring of four keys round a wheel that turns), and the middle key's material when it is not the wheel's.
+ */
+export type Wheel = readonly [y: number, r: number, button: number, material?: Material, kind?: "touch" | number, middle?: Material];
+
+/** A round key on the face: across and down, its radius and its name. */
+export type RoundKey = readonly [x: number, y: number, r: number, name: string];
+
+const TRAVEL = 0.28;
+/** Up, down, left and right, the order a key with four names is written in. */
+const ARMS = [[0, 1], [0, -1], [-1, 0], [1, 0]] as const;
+
+const round = (value: number) => Math.round(value * 1000) / 1000;
+const flat = (geometry: THREE.BufferGeometry) => {
+  const made = geometry.index ? geometry.toNonIndexed() : geometry;
+  made.deleteAttribute("uv");
+  return made;
+};
+const shape = (points: readonly (readonly [number, number])[]) => flat(new THREE.ShapeGeometry(new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)))));
+const bar = (x: number, y: number, w: number, h: number) => flat(new THREE.PlaneGeometry(w, h).translate(x, y, 0));
+
+/** The signs a wheel key can carry, `s` millimetres high, about their own middle. */
+function sign(name: string, s: number): THREE.BufferGeometry[] {
+  const half = s / 2;
+  const head = (x: number, way: 1 | -1) => shape(way > 0 ? [[x - s * 0.32, -half], [x + s * 0.32, 0], [x - s * 0.32, half]] : [[x + s * 0.32, half], [x - s * 0.32, 0], [x + s * 0.32, -half]]);
+  if (name === "next") return [head(-s * 0.5, 1), head(s * 0.15, 1), bar(s * 0.6, 0, s * 0.2, s)];
+  if (name === "previous") return [head(s * 0.5, -1), head(-s * 0.15, -1), bar(-s * 0.6, 0, s * 0.2, s)];
+  if (name === "play") return [head(-s * 0.45, 1), bar(s * 0.2, 0, s * 0.2, s), bar(s * 0.58, 0, s * 0.2, s)];
+  const thick = s * 0.17;
+  return [..."MENU"].flatMap((letter, i) =>
+    STROKES[letter].flatMap((line) =>
+      line.slice(1).map((end, j) => {
+        const [x0, y0] = line[j];
+        const [dx, dy] = [(end[0] - x0) * s * 0.9, (end[1] - y0) * s];
+        return flat(new THREE.PlaneGeometry(Math.hypot(dx, dy) + thick, thick).rotateZ(Math.atan2(dy, dx)).translate((i - 1.5) * s + x0 * s * 0.9 + dx / 2, y0 * s + dy / 2, 0));
+      }),
+    ),
+  );
+}
+
+/** One key: its surface and what is written on it, about `at`. One with four names leans towards the one that is down, by the whole travel `reach` out from its middle. */
+function key(add: SlabAdd, moving: Moving | undefined, at: Vec3, names: readonly string[], parts: readonly (readonly [Material, THREE.BufferGeometry])[], reach?: number) {
+  if (!moving) {
+    for (const [material, geometry] of parts) add(material, geometry, at);
+    return;
+  }
+  const { m, frame, state, node, written } = moving;
+  const turn = new THREE.Matrix4().extractRotation(frame);
+  const way = (x: number, y: number, z: number) => m.turned(new THREE.Vector3(x, y, z).applyMatrix4(turn).toArray() as Vec3).map(round);
+  const down = names.filter((name) => state.pressed?.includes(name));
+  const [surface, ink] = parts;
+  const tris = (geometry: THREE.BufferGeometry) => geometry.getAttribute("position").count / 3;
+  written.push({
+    names,
+    travel: TRAVEL,
+    mat: surface[0],
+    tris: tris(surface[1]),
+    ...(ink ? { ink: [ink[0], tris(ink[1])] } : {}),
+    dir: way(0, 0, 1),
+    ...(reach ? { lean: { at: m.turned(new THREE.Vector3(...at).applyMatrix4(frame).toArray() as Vec3).map(round), arms: ARMS.map(([x, y]) => way(x, y, 0)), reach } } : {}),
+    ...(down.length ? { down } : {}),
+  });
+  for (const [material, geometry] of parts) {
+    const lowered = geometry.clone();
+    const p = lowered.getAttribute("position");
+    for (const name of down) {
+      const arm = reach ? ARMS[names.indexOf(name)] : undefined;
+      for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - TRAVEL * (arm && reach ? (arm[0] * p.getX(i) + arm[1] * p.getY(i)) / reach : 1));
+    }
+    m.rests(geometry, frame.clone().multiply(new THREE.Matrix4().makeTranslation(...at)));
+    m.add(material, lowered, at, [0, 0, 0], { node, frame });
+  }
+}
+
+const ink = (wheel: Material): Material => (wheel === "plastic-grey" || wheel === "player-white" ? "plastic-white" : "player-silver-shade");
+const annulus = (inner: number, outer: number) => flat(new THREE.RingGeometry(inner, outer, 64, 1));
+
+/** A wheel about (x, y) on the face: the dark gap round its parts, its keys and their signs. */
+export function drawWheel(add: SlabAdd, x: number, y: number, [, r, button, material = "plastic-white", kind, middle = material]: Wheel, moving?: Moving) {
+  const outer = typeof kind === "number" ? kind : r;
+  add("alu-dark", disc(outer + 0.35, 64), [x, y, 0.12]);
+  if (kind === "touch") add(material, annulus(button + 0.35, r), [x, y, 0.42]);
+  else {
+    const inner = typeof kind === "number" ? r + 0.4 : button + 0.35;
+    if (typeof kind === "number") add(material, annulus(button + 0.35, r), [x, y, 0.42]);
+    const at = (inner + outer) / 2;
+    const s = Math.min(outer * 0.115, (outer - inner) * 0.42);
+    const signs = (["menu", "play", "previous", "next"] as const).flatMap((name, i) => sign(name, s).map((geometry) => geometry.translate(ARMS[i][0] * at, ARMS[i][1] * at, 0.05)));
+    // the four keys of a ring of their own are parted by a gap between each pair
+    if (typeof kind === "number") for (const turn of [1, 3, 5, 7]) signs.push(flat(new THREE.PlaneGeometry(outer - inner, 0.3).translate(at, 0, 0.05).rotateZ((turn * Math.PI) / 4)));
+    key(add, moving, [x, y, 0.42], ["menu", "play", "previous", "next"], [[material, annulus(inner, outer)], [ink(material), mergeGeometries(signs)]], outer);
+  }
+  key(add, moving, [x, y, 0.42], ["select"], [[middle, flat(new THREE.CircleGeometry(button, 48))]]);
+}
+
+/** A round key on the face about (x, y), with its sign. */
+export function drawRoundKey(add: SlabAdd, x: number, y: number, [, , r, name]: RoundKey, material: Material, moving?: Moving) {
+  add("alu-dark", disc(r + 0.35, 32), [x, y, 0.12]);
+  key(add, moving, [x, y, 0.42], [name], [[material, flat(new THREE.CircleGeometry(r, 32))], [ink(material), mergeGeometries(sign(name, r * 0.55).map((geometry) => geometry.translate(0, 0, 0.05)))]]);
+}

@@ -1,4 +1,4 @@
-// The iPods, one row per body, held upright. Every number is read from Apple's dimensional drawing of that model in the Accessory Design Guidelines (the 2017 issue; the 2019 issue's sheet for the
+// The iPods, one row per body, held upright. Unless a row says it was read from photographs, every number is read from Apple's dimensional drawing of that model in the Accessory Design Guidelines (the 2017 issue; the 2019 issue's sheet for the
 // 6th and 7th generation touch). Across and down are as the iPod is held upright; across on the back runs from the left as seen from behind.
 //
 // What a drawing does not dimension is named in the row: a corner radius is read off the outline or is a style choice, the back's roundness and the colour of a shell are style choices, a button's thickness is the slab's.
@@ -6,6 +6,42 @@
 import type { SlabBody } from "./slab-body.ts";
 
 export const IPOD_BODIES: readonly SlabBody[] = [
+  // 2001 and 2002. Width and height are the listed ones; the picture, the wheel and the ring of four keys round it are read from a straight photograph of the front of each, the top end from a photograph of the first one's: the FireWire socket at the left (with a lid on the second), the headphone socket in the middle, the hold switch at the right. The first's wheel turns and the second's is touched; neither goes down. The steel back is plain: its engraved marks are left out
+  {
+    key: "ipod-scroll-wheel",
+    shell: "steel",
+    face: "plastic-white",
+    r: 6.5,
+    edge: 3,
+    screen: [41.5, 33, 4.7, 0.8],
+    front: { wheel: [68.5, 20.2, 7.2, "plastic-white", 25.8] },
+    back: { lenses: [] },
+    top: [["firewire", 14], ["jack", 31, 5], ["switch", 48, 13, "hold"]],
+  },
+  {
+    key: "ipod-touch-wheel",
+    shell: "steel",
+    face: "plastic-white",
+    r: 6.5,
+    edge: 3,
+    screen: [41.5, 33, 4.7, 0.8],
+    front: { wheel: [68.5, 20.2, 7.2, "plastic-white", 25.8] },
+    back: { lenses: [] },
+    top: [["cover", 14, 13], ["jack", 31, 5], ["switch", 48, 13, "hold"]],
+  },
+  // 2005 and 2006. The size is the listed 30GB one; the picture is the 2.5 inch screen's size, its place and the wheel read from photographs of the front, the top and bottom ends from photographs of a taken-apart one. The white one is drawn: a pale wheel with white signs
+  {
+    key: "ipod-5th-generation",
+    shell: "steel",
+    face: "plastic-white",
+    r: 7.5,
+    edge: 3,
+    screen: [50.8, 38.1, 4.9, 0.6],
+    front: { wheel: [71.8, 19, 6.7, "player-white", undefined, "plastic-white"] },
+    back: { lenses: [] },
+    top: [["switch", 14.85, 10.7, "hold"], ["jack", 53.7, 4.6]],
+    bottom: [["dock-30", 30.9]],
+  },
   // 2007, Figure 7-47: the first touch, 8.0 mm thick. The picture's top is measured (centred between the top and the bottom of the glass, the sheet gives only its size); the corner radius is measured off the outline. A light sensor at the top, the sleep button at the top left, a dock socket and the jack at the foot
   {
     key: "ipod-touch-1st-generation",
@@ -71,6 +107,20 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     bottom: [["jack", 10.45, 4.26], ["lightning", 29.28]],
     bottomHoles: [[41.47, 43.695, 45.92, 48.145, 50.37], 0.65],
   },
+  // 2013, the 16 GB one: the 5th generation's case (the same figure) with no camera on the back, no flash and no loop button, as the Wikipedia article on that generation says; its microphone there is not drawn
+  {
+    key: "ipod-touch-5th-generation-16-gb-mid-2013",
+    shell: "shell-silver",
+    r: 7.5,
+    edge: 1.8,
+    screen: [49.92, 88.61, 17.39, 0.4],
+    front: { home: [114.36, 5.1], camera: [29.28, 7.89, 2.21] },
+    back: { lenses: [] },
+    left: [["button", 21.39, 8.6], ["button", 32.79, 8.6]],
+    top: [["button", 44.57, 8.6]],
+    bottom: [["jack", 10.45, 4.26], ["lightning", 29.28]],
+    bottomHoles: [[41.47, 43.695, 45.92, 48.145, 50.37], 0.65],
+  },
   // 2015 and 2019, Figure 7-42 and the 2019 issue's page 200 (the 6th and 7th generation on one sheet; every number on the 2017 sheet of the 6th is the same as on it): the 5th generation's body without the loop. Front camera's radius is its image cone at the surface (4.42), the lens's the sheet's 8.36, the flash's 3.51; the microphone's radius is half its slot's short side (1.02) rounded to 0.51 and its place is the middle of the sheet's 12.84 plus half of 1.65
   {
     key: "ipod-touch-6th-generation",
@@ -107,7 +157,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     screen: [29.9, 39.8, 4.4, 0.4],
     front: { wheel: [67.4, 14.25, 6.6, "plastic-grey"] },
     back: { lenses: [] },
-    top: [["switch", 7, 4.4]],
+    top: [["switch", 7, 4.4, "hold"]],
     bottom: [["dock-30", 15.6], ["jack", 32.1, 4.1]],
   },
   // 2009, Figure 7-50: the 4th generation's body with a longer picture, a smaller wheel and a video camera on the back; the jack moves to the left of the foot. The lens is measured off the sheet's circle (the 7.1 above it is the pill's second round, not drawn). The sheet draws square corners; the radius is a style choice
@@ -120,7 +170,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     screen: [29.9, 46.8, 4.4, 0.4],
     front: { wheel: [70.7, 13.55, 6.6, "plastic-grey"] },
     back: { lenses: [[6.3, 78.6, 1.8]] },
-    top: [["switch", 7, 4.4]],
+    top: [["switch", 7, 4.4, "hold"]],
     bottom: [["jack", 6.6, 3.7], ["dock-30", 23.1]],
   },
   // 2010, Figure 7-49: the square nano with a clip on its back; the size is the sheet's overall one (40.9 by 37.5, 8.8 thick with the clip), its glass is 36.3 and its back case 35.5, so the corner radius (the sheet's R 6.1) is the case's. Two round volume buttons and the sleep button on the top edge, a dock socket and the jack at the foot
@@ -158,10 +208,10 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     screen: [41.4, 34, 6.59, 0.6],
     front: { wheel: [71.04, 21.03, 6.9] },
     back: { lenses: [] },
-    top: [["grille", 24.2, 6.4], ["jack", 30.9, 4.8], ["switch", 47.55, 12.3]],
+    top: [["grille", 24.2, 6.4], ["jack", 30.9, 4.8], ["switch", 47.55, 12.3, "hold"]],
     bottom: [["dock-30", 30.9]],
   },
-  // Figure 7-60 (3rd generation, dock connector; 15.70 mm thick for the 10GB to 15GB, 18.70 for the 30GB): the picture is 40.29 by 32.61, its middle 23.54 from the top. Wheel 38.70 across, button 14.50, its middle 77.08 down. The row of four round buttons (10.90 across, middles 49.91 down and 11.0, 24.26, 37.54, 50.8 across, measured) cannot be drawn. The top is the jack (4.80), the remote oval (6.70 left of it) and the hold slider (measured)
+  // Figure 7-60 (3rd generation, dock connector; 15.70 mm thick for the 10GB to 15GB, 18.70 for the 30GB): the picture is 40.29 by 32.61, its middle 23.54 from the top. Wheel 38.70 across, button 14.50, its middle 77.08 down. Under the picture a row of four round keys (10.90 across, middles 49.91 down and 11.0, 24.26, 37.54, 50.8 across, measured); the wheel is touched, not pressed. The top is the jack (4.80), the remote oval (6.70 left of it) and the hold slider (measured)
   {
     key: "ipod-dock-connector",
     shell: "steel",
@@ -169,9 +219,9 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     r: 6.5,
     edge: 4.5,
     screen: [40.29, 32.61, 7.235, 0.6],
-    front: { wheel: [77.08, 19.35, 7.25] },
+    front: { wheel: [77.08, 19.35, 7.25, "plastic-white", "touch"], keys: [[11, 49.91, 5.45, "previous"], [24.26, 49.91, 5.45, "menu"], [37.54, 49.91, 5.45, "play"], [50.8, 49.91, 5.45, "next"]] },
     back: { lenses: [] },
-    top: [["grille", 24.2, 6.4], ["jack", 30.9, 4.8], ["switch", 47.5, 12.4]],
+    top: [["grille", 24.2, 6.4], ["jack", 30.9, 4.8], ["switch", 47.5, 12.4, "hold"]],
     bottom: [["dock-30", 30.9]],
   },
   // Figure 7-62 (iPod photo; 19.10 mm thick): the picture is 41.00 by 33.08, its middle 23.59 from the top. Wheel 42.06 across, its middle 71.05 down; the button (13.5) is measured here and labelled on the next sheet. Corner radius measured. The jack is 4.80 at the middle, the remote oval 6.70 left of it (6.40 wide) and the hold slider is the sheet's 12.30 long, ending 8.05 from the right
@@ -184,7 +234,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     screen: [41, 33.08, 7.05, 0.6],
     front: { wheel: [71.05, 21.03, 6.75] },
     back: { lenses: [] },
-    top: [["grille", 24.2, 6.4], ["jack", 30.9, 4.8], ["switch", 47.6, 12.3]],
+    top: [["grille", 24.2, 6.4], ["jack", 30.9, 4.8], ["switch", 47.6, 12.3, "hold"]],
     bottom: [["dock-30", 30.9]],
   },
   // 2007, Figure 7-56 (80GB; 10.5 mm thick): the picture is the sheet's 52.0 by 39.5 window, its top from the sheet's 24.7 to its middle. Wheel 38.0 across, button 13.7. The corner radius is measured off the outline (the 160GB sheet's corner). On the top the hold slider runs from 9.5 to 20.2 (the sheet's), the jack is 8.10 from the right and its ring (4.6) is measured. The slider's recess from 7.9 is not drawn
@@ -197,7 +247,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     screen: [52, 39.5, 4.95, 0.6],
     front: { wheel: [73.1, 19, 6.85] },
     back: { lenses: [] },
-    top: [["switch", 14.85, 10.7], ["jack", 53.7, 4.6]],
+    top: [["switch", 14.85, 10.7, "hold"], ["jack", 53.7, 4.6]],
     bottom: [["dock-30", 30.9]],
   },
   // Figure 7-68 (iPod mini, also the 2nd generation): 51.45 by 91.66, 13.80 mm thick. The picture is the sheet's 33.85 by 26.19, its middle 72.29 from the bottom (19.37 from the top). Wheel 37.95 across, button 12.50, its middle 28.75 from the bottom. The sheet draws square corners; the radius is a style choice. On the top the hold slider (5.23 to 17.57), the remote oval (6.70 left of the jack, its length measured) and the jack (3.57, 6.92 from the right); the dock is centred. The two small slots at the ends of the foot are not drawn
@@ -210,7 +260,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     screen: [33.85, 26.19, 6.28, 0.6],
     front: { wheel: [62.91, 18.975, 6.25, "plastic-white"] },
     back: { lenses: [] },
-    top: [["switch", 11.4, 12.34], ["grille", 37.83, 7], ["jack", 44.53, 3.57]],
+    top: [["switch", 11.4, 12.34, "hold"], ["grille", 37.83, 7], ["jack", 44.53, 3.57]],
     bottom: [["dock-30", 25.73]],
   },
 ];
