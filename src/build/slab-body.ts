@@ -2,13 +2,16 @@
 // The rows are in iphone-bodies.ts and its neighbours; each says where its numbers came from. No marks.
 import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
-import { type Box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
+import { cyl, disc, type Material, rbox, roundedSquare, type Vec3 } from "./kit.ts";
 import { surfaceHousing } from "./surface-shell.ts";
 import type { SlabAdd, SlabOptions } from "./tablets.ts";
 import { drawFootKey, drawPad, drawRoundKey, drawWheel, type FootKey, type Moving, type Pad, type RoundKey, type Wheel } from "./wheel.ts";
 import { inside, mouth, phones } from "./bore.ts";
 import { drawCamera } from "./camera.ts";
 import { drawPort, PORTS, type PortKind } from "./ports.ts";
+import { printed } from "./gadgets/printed.ts";
+import { SLAB_WORDS } from "./slab-words.ts";
+import { place } from "./solid.ts";
 
 /** A round thing: across, down and its radius. On the back, across runs from the left as seen from behind, with the slab upright. */
 export type Spot = readonly [x: number, y: number, r: number];
@@ -385,6 +388,15 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
   holes("bottom", body.bottomHoles);
 }
 
+function drawWords(add: SlabAdd, body: SlabBody, W: number, H: number, t: number) {
+  const at = placer(body, W, H);
+  for (const [face, word, x, y, high, material, turn = 0] of SLAB_WORDS[body.key] ?? []) {
+    const back = face === "back";
+    for (const ink of printed(material, word, high, place(), { turn }))
+      add(material, ink.mesh.clone().applyMatrix4(ink.at), [...at(back ? W - x : x, y), back ? -t - 0.08 : 0.2], [0, back ? 180 : 0, 0]);
+  }
+}
+
 /** The slab's options for a row: its size comes from the catalogue, as it stands. */
 export function slabOptions(body: SlabBody, standing: readonly [number, number, number], kind: "phone" | "desktop", state?: DeviceState): SlabOptions {
   const [sw, sh, t] = standing;
@@ -413,6 +425,7 @@ export function slabOptions(body: SlabBody, standing: readonly [number, number, 
       if (!body.kickstand) drawFront(add, body, W, H, moving);
       drawBack(add, body, W, H, t);
       drawEdges(add, body, W, H, t, moving);
+      drawWords(add, body, W, H, t);
       if (!body.kickstand) m.printFace("back", [0, sh / 2, -t - 0.05], [0, 180, 0], sw * 0.5, sw * 0.1, frame);
     },
   };

@@ -4,6 +4,7 @@ import { doorOf, type Making } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { bar, lit, moveAll, type Piece, place, type Point, roundRect, skin, solid, stud, surface, turned } from "../solid.ts";
 import { controls, rearFittings } from "./apple-display-parts.ts";
+import { printed } from "./printed.ts";
 
 type Case = "high" | "portrait" | "pages" | "mono" | "rgb" | "wide" | "color" | "performa" | "audio" | "plus" | "scan14" | "scan15" | "scan20" | "vision" | "sync";
 
@@ -267,10 +268,27 @@ function speakers(c: Display): Piece[] {
   return [-1, 1].flatMap((s) => louvers(c.mat, place(s * x, y, c.curve(x) + 0.2, 0, -s * Math.atan(8 * c.bow * x / (c.w * c.w)) * 180 / Math.PI), c.w * 0.22, Math.min(34, c.chin * 0.6), 8));
 }
 
+/** The model's name as it is printed on the lower frame. */
+const NAMES: Readonly<Record<string, string>> = {
+  "applecolor-high-resolution-rgb-monitor": "AppleColor RGB Monitor", "macintosh-portrait-display": "Macintosh Portrait Display", "two-page-monochrome-display": "Two-Page Monochrome Display",
+  "macintosh-12-inch-monochrome-display": "Macintosh 12\" Monochrome Display", "macintosh-12-inch-rgb-display": "Macintosh 12\" RGB Display", "macintosh-16-inch-color-display": "Macintosh 16\" Color Display",
+  "macintosh-color-display": "Macintosh Color Display", "performa-display": "Performa", "apple-audiovision-14-display": "AudioVision", "apple-color-plus-14-display": "Color Plus 14\" Display",
+  "apple-multiple-scan-14-display": "Multiple Scan 14 Display", "apple-multiple-scan-15-display": "Multiple Scan 15 Display", "apple-multiple-scan-20-display": "Multiple Scan 20 Display",
+  "applevision-1710-display": "AppleVision 1710", "apple-colorsync-applevision-750-display": "AppleVision 750",
+  "apple-high-resolution-monochrome-monitor": "Apple High-Resolution Monochrome Monitor", "macintosh-21-inch-color-display": "Macintosh 21\" Color Display", "apple-basic-color-monitor": "Apple Basic Color Monitor",
+  "apple-multiple-scan-17-display": "Multiple Scan 17 Display", "apple-multiple-scan-15av-display": "Multiple Scan 15AV", "apple-multiple-scan-1705-display": "Multiple Scan 1705",
+  "apple-multiple-scan-720-display": "Multiple Scan 720", "applevision-1710av-display": "AppleVision 1710AV", "apple-colorsync-av-applevision-750av-display": "AppleVision 750AV",
+};
+
+function name(key: string, c: Display): Piece[] {
+  const y = (c.bottom + c.glassY - c.sh / 2) / 2;
+  return printed("grey-shade", NAMES[key], 5, c.face(0, y, 0.15));
+}
+
 function build(key: string, row: Row, state: DeviceState | undefined) {
   const c = dimensions(row);
   const pieces = moveAll(place(0, 0, c.front), [
-    ...stand(c), ...casing(c), ...front(c), ...controls(c), ...(spoken.has(key) ? speakers(c) : []),
+    ...stand(c), ...casing(c), ...front(c), ...controls(c), ...name(key, c), ...(spoken.has(key) ? speakers(c) : []),
   ]);
   return c.kind === "performa" ? { pieces, doors: [support(c, state)] } : { pieces };
 }

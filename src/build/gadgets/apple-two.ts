@@ -2,6 +2,7 @@
 // the published ones; the places of the keys, the slits and the sockets are read off photographs or estimated. No logos.
 import type { Making } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
+import { printed } from "./printed.ts";
 import { bar, type Piece, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
 
 /** The side of the case as (from the back, up): front lip, keyboard deck, the step up to the lid and the back. */
@@ -45,12 +46,12 @@ const slits = (mat: Material, at: ReturnType<typeof place>, count: number, step:
   Array.from({ length: count }, (_, i) => sheet(mat, roundRect(long, thick, thick / 2, 2), at.clone().multiply(place(0, i * step, 0)), { weight: 0.35, lift: 0.35, only: i % 3 ? "mesh" : undefined }));
 
 const SECOND = (w: number, cap: Material, rows: readonly (readonly number[])[]): Wedge => ({
-  w, shell: "plastic-beige", cap,
+  w, shell: "case-beige", cap,
   side: [[228, 0], [228, 24], [216, 30], [72, 56], [44, 102], [-150, 114], [-228, 108], [-228, 0]],
   keys: { z: 146, y: 43.5, lean: 10.2, unit: 19, rows },
 });
 
-function second(m: Wedge, plate: boolean): Piece[] {
+function second(m: Wedge, word: string): Piece[] {
   const half = m.w / 2;
   const side = (s: number) => place(s * half, 0, 0, 0, s * 90);
   return [
@@ -61,7 +62,8 @@ function second(m: Wedge, plate: boolean): Piece[] {
     ...[-1, 1].flatMap((s) => slits("beige-shade", side(s).multiply(place(s * 170, 42, 0, 0, 0, s * 8)), 1, 0, 3, 56).concat(
       Array.from({ length: 11 }, (_, i) => sheet("beige-shade", roundRect(3.4, 54, 1.7, 2), side(s).multiply(place(s * (96 + i * 10), 62, 0)), { weight: 0.35, lift: 0.3, only: i % 3 ? "mesh" : undefined })),
     )),
-    ...(plate ? [sheet("key-brown", roundRect(78, 20, 2, 3), place(-110, 85, 55, -31.3), { weight: 0.7, lift: 0.4 })] : []),
+    sheet("key-brown", roundRect(78, 20, 2, 3), place(-110, 85, 55, -31.3), { weight: 0.7, lift: 0.4 }),
+    ...printed("console-silver", word, 8, place(-110, 85, 55, -31.3).multiply(place(0, 0, 0.55))),
     // the back: the slots the cards' cables leave by
     ...[-112, -56, 0, 56, 112].map((x) => sheet("hole", roundRect(36, 13, 2, 3), place(x, 62, -228, 0, 180), { weight: 0.6, lift: 0.2 })),
     sheet("hole", roundRect(26, 20, 3, 3), place(-150, 28, -228, 0, 180), { weight: 0.6, lift: 0.2 }),
@@ -82,6 +84,7 @@ function small(plus: boolean): Piece[] {
     ...keyboard(compact),
     // the field of slits behind the keys, running from front to back
     ...Array.from({ length: 34 }, (_, i) => sheet("grey-shade", roundRect(2.2, 82, 1.1, 2), top.clone().multiply(place(-132 + i * 8, 6, 0)), { weight: 0.35, lift: 0.35, only: i % 3 ? "mesh" : undefined })),
+    ...printed("plastic-grey", "//c", 9, top.clone().multiply(place(120, -50, 0.4))),
     // the drive's slot in the right side, and its button
     sheet("hole", roundRect(150, 4, 1.5, 2), place(half, 30, -36, 0, 90), { weight: 0.8, lift: 0.3 }),
     bar(compact.shell, 5, 9, 22, 1.5, place(half + 0.5, 22, -36), { weight: 0.6 }),
@@ -97,7 +100,7 @@ const ones = (n: number) => Array.from({ length: n }, () => 1);
 const early = [ones(13), [...ones(12), 1.5], [1.25, ...ones(11)], [1.5, ...ones(10), 1.5], [7]];
 const later = [[...ones(13), 1.5], [1.5, ...ones(12)], [1.75, ...ones(10), 1.75], [2.25, ...ones(10), 2.25], [1.25, 1, 1.25, 7, 1, 1, 1, 1]];
 
-const two = (iie: boolean): Making => () => ({ pieces: second(SECOND(387, iie ? "key-taupe" : "key-brown", iie ? later : early), iie) });
+const two = (iie: boolean): Making => () => ({ pieces: second(SECOND(387, iie ? "key-taupe" : "key-brown", iie ? later : early), iie ? "apple //e" : "apple ][") });
 
 export const APPLE_TWOS: Readonly<Record<string, Making>> = {
   "apple-ii": two(false),

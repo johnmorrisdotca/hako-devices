@@ -80,6 +80,7 @@ export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2003. 113 x 74 x 20 mm. A wide blue body with a silver face round a grey screen, a wheel on the right edge and oval keys that lean.
   "blackberry-7230": {
+    word: ["BLACKBERRY", 670, 240, "plastic-char", 220],
     size: [74, 20, 113],
     from: [670, 52, 1372, 862],
     half: [[670, 52], [800, 57], [950, 78], [1040, 112], [1078, 172], [1098, 300], [1102, 600], [1098, 950], [1080, 1150], [1042, 1260], [990, 1316], [850, 1354], [670, 1374]],

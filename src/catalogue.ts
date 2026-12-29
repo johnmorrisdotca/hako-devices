@@ -3,6 +3,7 @@
 import { DESK_ROWS } from "./desk-rows.ts";
 import { type BaseInfo, checkWith, type Description, type FitReport } from "./fit.ts";
 import { GADGET_ROWS } from "./gadget-rows.ts";
+import { HOME_DESK_ROWS } from "./desk-rows-home.ts";
 import { LAPTOP_ROWS } from "./laptop-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import type { Size } from "./parts.ts";
@@ -360,7 +361,7 @@ export const DEVICES: readonly Device[] = [
 
   ...DESK_ROWS.map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
 
-  ...GADGET_ROWS.map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
+  ...[...GADGET_ROWS, ...HOME_DESK_ROWS].map(([key, name, family, size, sockets]) => whole(key, name, family, size ? [...size] : null, ports(sockets))),
 
   whole("unknown", "A computer", "other", null, ports({ "usb-a": 2, power: 1 })),
 

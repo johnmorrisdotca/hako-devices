@@ -1,7 +1,7 @@
 // The drawing of a laptop (build/laptop.ts), from the same numbers: the base, every key as its side and its top, the pad, the open lid and a picture on it. No mark.
 import * as THREE from "three";
 import { type Box, type Material, roundedSquare, type Vec3 } from "../build/kit.ts";
-import { type LaptopSpec, laptopPlan } from "../build/laptop.ts";
+import { type LaptopSpec, laptopPlan, linkHeight } from "../build/laptop.ts";
 import { stickAt } from "../build/laptop-features.ts";
 import { outlinePoints } from "../build/laptop-outline.ts";
 import { type Drawing, type SolidStyle, X } from "./drawing.ts";
@@ -121,6 +121,8 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
     d.circle(at, X, up, s.ball.r * 1.38, { fill: "#141c2a", stroke: LINE, sw: 0.6 }, 2.03);
     d.circle([0, base + 3, at[2]], X, up, s.ball.r, { fill: "#56657c", stroke: LINE, sw: 0.6 }, 2.04);
   }
+  if (s.fulcrum)
+    for (let i = 0; i < s.fulcrum.n; i++) d.rect([0, base + linkHeight(s.fulcrum, i), -depth / 2 + s.fulcrum.pitch * (i + 0.5)], X, up, w, s.fulcrum.pitch - 0.9, { fill: shell.top, stroke: LINE, sw: 0.7 }, 2.5 + i * 0.01, 1);
   if (s.barrels) for (const [from, to] of s.barrels.parts) d.rect([(from + to) / 2, base + (s.barrels.lift ?? 0.6) + s.barrels.r, -depth / 2 + axis], X, up, to - from - 1, s.barrels.r * 1.6, { fill: "#2c3648", stroke: LINE, sw: 0.7 }, 3.5, 3);
   // the lid: its back and its edge, then the picture on its inside
   if (s.outline) {

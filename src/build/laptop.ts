@@ -5,6 +5,8 @@ import type { DeviceState } from "../moving.ts";
 import type { Pack } from "../laptop-moving.ts";
 import { placeKeys } from "./key-caps.ts";
 import { box, type Box, cyl, disc, holes, lathe, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
+import { printed } from "./gadgets/printed.ts";
+import { place } from "./solid.ts";
 import { bayShape, type Hinges, hinges, type Plate, type Port, type RearPort, rearPorts, sidePorts, stick, stickAt } from "./laptop-features.ts";
 
 export type { Port };
@@ -58,6 +60,8 @@ export interface LaptopSpec {
   buttonGap?: number;
   /** A hinge of round barrels side by side: their radius, each one's left and right end, how high above the deck their middles are and how many slots for the speaker the middle one has. */
   barrels?: { r: number; lift?: number; parts: readonly (readonly [number, number])[]; slots?: number; material?: Material };
+  /** A hinge of links across the whole width that curl up to the lid, a ridge each: how many, how deep each is and how far the hindmost stands above the deck. */
+  fulcrum?: { n: number; pitch: number; lift: number };
   /** A raised panel on the back of the lid from the hinge, deeper in the middle than at its ends. */
   lidPanel?: { w: number; ends: number; middle: number };
   /** Ribs down the back of the lid, from the panel to near the front: the width they are spread over and how many. */
@@ -105,9 +109,14 @@ export interface LaptopSpec {
   chin?: number;
   /** The width of the notch for the camera. Left out: the camera sits in the frame above the picture. */
   notch?: number;
+  /** Words printed on it in plain letters: on the deck (measured from the back edge), on the outside of the lid or under the picture (measured up from the hinge), across from the middle. Under the picture, 0 is the middle of the margin. */
+  words?: readonly (readonly [on: "deck" | "lid" | "chin", word: string, x: number, at: number, high: number, material: Material, turn?: number])[];
   /** The front of the lid around the picture: black glass, or the shell's own frame on the older ones. */
   frame?: Material;
 }
+
+/** How high a link of a fulcrum hinge stands above the deck: the hindmost most. */
+export const linkHeight = ({ n, lift }: NonNullable<LaptopSpec["fulcrum"]>, i: number) => 0.6 + (lift - 0.6) * (1 - i / n) ** 1.5;
 
 /** Where everything on a laptop is, for its mesh and its drawing. */
 export function laptopPlan(s: LaptopSpec) {
@@ -122,7 +131,7 @@ export function laptopPlan(s: LaptopSpec) {
   const chin = s.chin ?? Math.max(6, L - sh - (w - sw) / 2);
   const open = s.open ?? 112;
   const frame = new THREE.Matrix4()
-    .makeTranslation(0, base + 0.4, -d / 2 + axis)
+    .makeTranslation(0, base + 0.4 + (s.fulcrum?.lift ?? 0), -d / 2 + axis)
     .multiply(new THREE.Matrix4().makeRotationX((-open * Math.PI) / 180));
   const lift = s.taper === undefined ? 0 : base - s.taper;
   /** How far the underside stands above the desk at `z`. */
@@ -207,6 +216,17 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     for (const [from, to] of parts) m.add(material, cyl(r, to - from - 0.8, 24), [(from + to) / 2, base + lift, -d / 2 + axis], [0, 0, 90]);
     for (let i = 0; i < slots; i++) m.add("hole", box(1.5, 0.6, r * 0.9), [(i - (slots - 1) / 2) * 3, base + lift + r * 0.72, -d / 2 + axis + r * 0.72], [45, 0, 0]);
   }
+  if (s.fulcrum) {
+    const { n, pitch } = s.fulcrum;
+    for (let i = 0; i < n; i++) {
+      const high = linkHeight(s.fulcrum, i);
+      const z = -d / 2 + pitch * (i + 0.5);
+      m.add("hole", box(w - 1, 0.1, pitch), [0, top + 0.05, z]);
+      m.add(s.shell, rbox(w, high + 1, pitch - 0.9, Math.min(1.6, (high + 1) / 2), 3), [0, top + (high - 1) / 2, z]);
+      // the joints down each end, fanned out about the screen's root
+      for (const x of [-w / 2, w / 2]) m.add("hole", box(0.5, base - 2.4, 0.8), [x, base / 2, -d / 2 + pitch * (i + 1) + (n - i) * 0.5], [(n - i) * 4, 0, 0]);
+    }
+  }
   const lip = base - low(d / 2);
   if (s.catch) {
     const [x, long] = s.catch;
@@ -235,7 +255,7 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   // the outside of the lid, upright to someone behind it
   m.printFace("lid", [0, lid + 0.04, L / 2], [90, 180, 0], 120, 24, frame);
   if (s.hinges) hinges(m, w, d, base, s.hinges);
-  else m.add(s.bar ?? "plastic-black", cyl(Math.min(4, base * 0.4), w - 60, 16), [0, 0.2, 2], [0, 0, 90], { frame });
+  else if (!s.fulcrum) m.add(s.bar ?? "plastic-black", cyl(Math.min(4, base * 0.4), w - 60, 16), [0, 0.2, 2], [0, 0, 90], { frame });
   litScreen(m, [0, -0.8, sz], [90, 0, 0], sw, sh, { frame, radius: s.notch ? 5 : 0 });
   m.lidScreen = { w: sw, h: sh, z: sz };
   const high = sz + sh / 2;
@@ -271,5 +291,11 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
       m.add("plastic-stone-grey", box(1.4, 0.5, L - 14 - from), [x, lid + 0.15, (from + L - 14) / 2], [0, 0, 0], { frame });
     }
   }
+  for (const [on, word, x, at, high, material, turn = 0] of s.words ?? [])
+    for (const ink of printed(material, word, high, place(), { turn })) {
+      const geometry = ink.mesh.clone().applyMatrix4(ink.at);
+      if (on === "deck") m.add(material, geometry, [x, top + 0.14, -d / 2 + at], [-90, 0, 0]);
+      else m.add(material, geometry, [x, on === "lid" ? lid + 0.05 : -0.85, at || (sz - sh / 2) / 2], on === "lid" ? [90, 180, 0] : [90, 0, 0], { frame });
+    }
   return m;
 }

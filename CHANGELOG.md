@@ -14,6 +14,8 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- The Network Server 500 and 700 have sockets, card slot covers and power supplies on their backs, and the Surface Book and Surface Book 2 have their ridged hinge. / Network Server 500 と 700 の背面に端子、拡張スロットのふた、電源を加え、Surface Book と Surface Book 2 を蛇腹のヒンジにしました。
+- More of the newer drawings carry the words printed on them: phones, tablets, readers, laptops, monitors and home computers. / 新しく描いた電話、タブレット、電子書籍リーダー、ノートパソコン、モニター、ホームコンピュータにも、印刷されている文字を描きました。
 - The WonderSwan Color and SwanCrystal have their deep blue and deep red, the Magic Trackpads read as aluminium with round corners, the first one’s battery tube is closed with its cap, and the sockets of the Shield TV are dark inside. / WonderSwan Color と SwanCrystal を濃い青と濃い赤にしました。Magic Trackpad はアルミの色と丸い角になり、初代の電池の筒はふたで閉じました。Shield TV の端子の中は暗くなりました。
 - Behind its two covers the Neo Geo Pocket now holds its two AAA batteries and its coin cell, which can be taken out and put back. / Neo Geo Pocket の2つのふたの中に、単4電池2本とボタン電池を入れました。取り出したり、戻したりできます。
 

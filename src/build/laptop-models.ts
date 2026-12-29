@@ -59,10 +59,10 @@ const SURFACE_6_13: Row = { ...SURFACE_13, size: [308, 223, 16.7], keys: { ...SU
 const SURFACE_6_15: Row = { ...SURFACE_15, size: [340, 244, 16.9], keys: { ...SURFACE_15.keys, layout: "surface-copilot" }, left: [["usba", 34], ["usbc", 52], ["usbc", 66]], right: [["connect", 42], ["jack", 70]] };
 const SURFACE_GO: Row = { size: [278.2, 205.7, 15.7], taper: 2.5, radius: 9, shell: "alu", lid: 4.6, keys: { ...SURFACE_KEYS, u: 17.3, top: 16, cap: "plastic-mid-grey" }, pad: { w: 105, d: 70 }, left: [["usba", 32], ["usbc", 50], ["jack", 64]], right: [["connect", 40]], screen: [262, 175] };
 
-// The Surface Book: a thin magnesium base on a hinge rolled like a watch strap, and a screen that lifts away. The places of the sockets are estimates.
+// The Surface Book: a thin magnesium base on a fulcrum hinge of ridged links that curls like a watch strap, and a screen that lifts away. The places of the sockets are estimates.
 const SURFACE_BOOK: Row = {
   size: [312, 232, 23], taper: 7, radius: 6, shell: "alu", lid: 7.7, keys: { ...SURFACE_KEYS, top: 24, cap: "plastic-light-grey" }, pad: { w: 107, d: 72 }, frame: "black-glass",
-  barrels: { r: 4.6, parts: [[-150, -91], [-90, -31], [-30, 30], [31, 90], [91, 150]], material: "alu" },
+  fulcrum: { n: 5, pitch: 4.6, lift: 5.5 },
   left: [["usba", 40], ["usba", 60], ["sd", 84]], right: [["minidp", 40], ["connect", 62]], screen: [285.6, 190.4],
 };
 const SURFACE_BOOK_2: Row = { ...SURFACE_BOOK, right: [["usbc", 40], ["connect", 62]] };
@@ -83,6 +83,7 @@ const IBOOK_14: Row = {
 // The aluminium PowerBook G4s of 2003 to 2005: silver keys close together and a trackpad with a button, a hook in the lid and a catch at the front.
 const POWERBOOK_KEYS = { ...SILVER_KEYS, layout: "g4", cap: "visor-silver" } as const;
 const POWERBOOK_12: Row = {
+  words: [["chin", "PowerBook G4", 0, 0, 4, "alu-dark"]],
   size: [277, 219, 30], radius: 8, shell: "alu", lid: 7, open: 108, keys: { ...POWERBOOK_KEYS, u: 18.4, top: 18 }, pad: { w: 90, d: 58, gap: 15, button: true }, frame: "alu",
   latch: true, bar: "alu", catch: [6, 40], button: [112, 9, 4.5, "steel"],
   left: [["power", 14], ["modem", 30], ["ethernet", 48], ["firewire", 64, { firewire400: true }], ["usba", 81], ["usba", 98], ["minidvi", 116], ["jack", 134]], right: [["optical", 112]], screen: [246, 184],
@@ -90,6 +91,7 @@ const POWERBOOK_12: Row = {
 // the first 12-inch gave its picture through mini-VGA
 const POWERBOOK_12_FIRST: Row = { ...POWERBOOK_12, left: POWERBOOK_12.left?.map(([kind, ...rest]) => [kind === "minidvi" ? "minivga" : kind, ...rest]) };
 const POWERBOOK_15: Row = {
+  words: [["chin", "PowerBook G4", 0, 0, 4.6, "alu-dark"]],
   size: [348, 241, 28], radius: 8, shell: "alu", lid: 7.5, open: 108, keys: POWERBOOK_KEYS, pad: { w: 112, d: 68, gap: 16, button: true }, speakers: true, frame: "alu",
   latch: true, bar: "alu", catch: [-9, 40], slot: [97, 128], button: [150, 33, 6, "steel"],
   left: [["power", 16], ["modem", 34], ["ethernet", 54], ["firewire", 72], ["usba", 90], ["pccard", 134]], right: [["jack", 26], ["usba", 44], ["firewire", 62, { firewire400: true }], ["dvi", 96]], screen: [322, 214],
@@ -99,6 +101,7 @@ const POWERBOOK_17: Row = { ...POWERBOOK_15, size: [392, 259, 26], keys: { ...PO
 // The titanium PowerBook G4 of 2001 and 2002: black keys, a satin titanium deck and lid inside a paler frame, a patch of speaker holes each side of the keys,
 // and a slot for discs in the front.
 const TITANIUM: Row = {
+  words: [["chin", "PowerBook G4", 0, 0, 4.6, "alu-dark"]],
   size: [341, 241, 26], radius: 7, shell: "console-silver", deck: "shell-titanium", rim: 9, lidTop: "shell-titanium", lid: 6, open: 108,
   keys: { u: 18.8, gap: 1.8, layout: "g4", top: 22, well: "recess", cap: "plastic-charcoal", rise: 2, travel: 2 },
   pad: { w: 96, d: 62, gap: 18, button: true, mat: "shell-titanium" }, frame: "shell-titanium",

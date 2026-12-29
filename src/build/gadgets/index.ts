@@ -78,14 +78,8 @@ import { gamecubeController } from "./controllers-gamecube.ts";
 import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
+import { HOME_DESK_GADGETS } from "./home-desk.ts";
 import { APPLE_GADGETS } from "./apple.ts";
-import { AIRPORTS } from "./airport.ts";
-import { PLAIN_BOXES } from "./plain-boxes.ts";
-import { HOME_COMPUTERS } from "./home-computers.ts";
-import { APPLE_DISPLAYS } from "./apple-tube-displays.ts";
-import { APPLE_EASEL_DISPLAYS } from "./apple-easel-displays.ts";
-import { APPLE_TWOS } from "./apple-two.ts";
-import { SURFACE_STUDIO } from "./surface-studio.ts";
 import { CLAMSHELL_IBOOKS, IBOOK } from "./ibook.ts";
 import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
@@ -174,7 +168,6 @@ import { SLAB_2DS_GADGETS } from "./nintendo-2ds.ts";
 import { GAME_AND_WATCH_GADGETS } from "./game-and-watch.ts";
 import { MULTI_GADGETS, SIDE_GADGETS } from "./game-and-watch-multi.ts";
 import { XSERVE_GADGETS } from "./xserve.ts";
-import { DISPLAY_GADGETS } from "./apple-displays.ts";
 import { MESSAGEPAD_110_GADGETS } from "./messagepad-110.ts";
 import { SILVER_GADGETS } from "./game-and-watch-silver.ts";
 import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
@@ -225,7 +218,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...SLAB_2DS_GADGETS,
   ...MULTI_GADGETS,
   ...XSERVE_GADGETS,
-  ...DISPLAY_GADGETS,
   ...MESSAGEPAD_110_GADGETS,
   ...SIDE_GADGETS,
   ...PRINTERS,
@@ -472,13 +464,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...FOLDING_GADGETS,
   ...NOKIA_MOVING,
   ...APPLE_GADGETS,
-  ...APPLE_DISPLAYS,
-  ...AIRPORTS,
-  ...APPLE_EASEL_DISPLAYS,
-  ...APPLE_TWOS,
-  ...PLAIN_BOXES,
-  ...HOME_COMPUTERS,
-  ...SURFACE_STUDIO,
+  ...HOME_DESK_GADGETS,
   ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
   "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),

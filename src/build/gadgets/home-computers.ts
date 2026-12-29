@@ -2,6 +2,7 @@
 // Published sizes where there are some; the places of the keys, slits and sockets are read off photographs or estimated. No logos.
 import type { Making } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
+import { printed } from "./printed.ts";
 import { bar, type Piece, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
 
 /** A block of keys: its left edge across and the front edge of its first (nearest the back) row down the deck, its rows as widths in units, and the colour. */
@@ -23,6 +24,8 @@ interface Computer {
   /** A dark plate on the deck: across, down, its width and height. */
   plate?: readonly [x: number, v: number, w: number, h: number, material: Material];
   sockets: readonly (readonly [x: number, w: number, h: number])[];
+  /** Words printed on it: across, down from the back of the face, their height and colour; on the deck unless a face between two points of the side is given. */
+  words?: readonly (readonly [word: string, x: number, v: number, high: number, material: Material, face?: readonly [Point, Point], lift?: number])[];
   /** What stands on the case besides. */
   extra?: () => Piece[];
 }
@@ -69,6 +72,10 @@ function computer(c: Computer): Piece[] {
     ...keys,
     ...strips,
     ...slits,
+    ...(c.words ?? []).flatMap(([word, x, v, high, material, face, lift = 0.5]) => {
+      const to = face ? slope(...face) : { frame, length };
+      return printed(material, word, high, to.frame.clone().multiply(place(x, to.length - v, lift)));
+    }),
     ...(c.extra?.() ?? []),
     ...c.sockets.map(([x, w, h]) => sheet("hole", roundRect(w, h, 1.5, 2), place(x, 12, rear, 0, 180), { weight: 0.55, lift: 0.3 })),
   ];
@@ -83,6 +90,7 @@ const zx81: Computer = {
   side: [[87.5, 0], [87.5, 13], [84, 16], [-22, 24], [-30, 36], [-84, 40], [-87.5, 34], [-87.5, 0]],
   deck: [[78, 16.7], [-16, 23.6]], unit: [15.2, 19], flat: true,
   plate: [0, 46, 158, 84, "plastic-black"],
+  words: [["sinclair", -20, 9, 9, "plastic-light-grey", [[-30, 36], [-84, 40]]], ["ZX81", -55, 7, 8, "button-red", [[-22, 24], [-30, 36]]]],
   blocks: [{ x: -76, v: 8, cap: "plastic-light-grey", rows: [ones(10), ones(10), ones(10), ones(10)] }],
   sockets: [[0, 62, 8], [-58, 9, 9]],
 };
@@ -92,6 +100,7 @@ const zx80: Computer = {
   side: [[109, 0], [109, 12], [103, 16], [-4, 27], [-10, 36], [-103, 38], [-109, 30], [-109, 0]],
   deck: [[98, 16.5], [4, 26.2]], unit: [15.4, 18.5], flat: true,
   plate: [0, 49, 164, 82, "plastic-black"],
+  words: [["sinclair", 0, 8, 9, "plastic-black", [[-10, 36], [-38, 36.6]]], ["ZX80", 0, 21, 10, "shell-orange", [[-10, 36], [-38, 36.6]]]],
   blocks: [{ x: -77, v: 12, cap: "glass-sky", rows: [ones(10), ones(10), ones(10), ones(10)] }],
   // the hump at the back, ribbed with dark slits
   extra: () => [bar("console-white", 84, 18, 58, 4, place(0, 43, -68), { weight: 1.1 }), ...Array.from({ length: 6 }, (_, i) => sheet("hole", roundRect(72, 3, 1, 2), place(0, 52, -90 + i * 8, -90), { weight: 0.3, lift: 0.3 }))],
@@ -103,6 +112,7 @@ const spectrum = (sink: boolean): Computer => ({
   side: [[74.5, 0], [74.5, 15], [70, 19], [-46, 33], [-52, 37], [-70, 37], [-74.5, 32], [-74.5, 0]],
   deck: [[66, 19.5], [-44, 32.8]], unit: [18.6, 18.5],
   blocks: [{ x: -140, v: 8, cap: "plastic-grey", rows: [[...ones(2), ...ones(10), gap, 1, 1.5], [1.5, ...ones(10), 1.5, 1], [1.75, ...ones(9), 2.25, 1], [2.25, ...ones(7), 2.25, ...ones(2)], [1, 1, 1, 1, 4.5, 1, 1, 1, 1]] }],
+  words: [[sink ? "ZX Spectrum 128" : "ZX Spectrum +", -112, 14.6, 5.4, "console-white", [[-52, 37], [-70, 37]]], ["sinclair", -112, 6, 8, "plastic-light-grey", [[-52, 37], [-70, 37]]]],
   sockets: sink ? [[-60, 60, 9], [20, 9, 9], [45, 9, 9], [70, 9, 9]] : [[-60, 60, 9], [20, 9, 9], [45, 9, 9]],
 });
 
@@ -111,6 +121,7 @@ const beeb: Computer = {
   side: [[172, 0], [172, 26], [164, 34], [10, 50], [2, 68], [-150, 75], [-172, 68], [-172, 0]],
   deck: [[160, 34.4], [14, 49.6]], unit: [19, 19],
   plate: [-18, 12, 296, 17, "plastic-black"],
+  words: [["BBC Microcomputer System", -40, 12, 7, "console-white", undefined, 0.8]],
   blocks: [
     { x: -141, v: 24, cap: "button-red", rows: [ones(10)] },
     { x: -170, v: 43, cap: "plastic-black", rows: [[...ones(13), 1, 1, 1], [1.5, ...ones(13), 1], [1.5, ...ones(12), 1.5, 1], [1.5, ...ones(11), 1.5, 1], [2.5, 8, 1.5]] },
@@ -122,6 +133,7 @@ const beeb: Computer = {
 const master: Computer = {
   ...beeb, w: 409,
   plate: [-50, 12, 262, 17, "plastic-black"],
+  words: [["BBC Master 128", -110, 12, 7, "console-white", undefined, 0.8]],
   blocks: [
     { x: -176, v: 24, cap: "button-red", rows: [ones(12)] },
     { x: -194, v: 43, cap: "plastic-black", rows: [[...ones(15)], [1.5, ...ones(13), 1], [1.75, ...ones(12), 1.75], [2, ...ones(11), 2], [2, 8, 2]] },
@@ -131,6 +143,7 @@ const master: Computer = {
 
 const electron: Computer = {
   w: 340, shell: "plastic-beige",
+  words: [["Acorn Electron", -108, 6.5, 7, "plastic-black", [[-42, 50], [-48, 62]]]],
   side: [[80, 0], [80, 24], [72, 31], [-42, 50], [-48, 62], [-72, 65], [-80, 56], [-80, 0]],
   deck: [[68, 31.6], [-38, 49.3]], unit: [19, 19],
   blocks: [{ x: -135, v: 7, cap: "key-brown", rows: [[...ones(13), 1], [1.5, ...ones(12)], [1.75, ...ones(11), 1.25], [2.25, ...ones(10), 1.75], [2.5, 8, 2]] }],
@@ -140,6 +153,7 @@ const electron: Computer = {
 
 const sixteen: Computer = {
   w: 407, shell: "plastic-char",
+  words: [["commodore 16", -130, 8, 7.5, "console-white", [[-20, 56], [-30, 68]]]],
   side: [[102, 0], [102, 24], [94, 36], [-20, 56], [-30, 68], [-90, 77], [-102, 70], [-102, 0]],
   deck: [[88, 37], [-16, 55.3]], unit: [19, 19],
   blocks: [
