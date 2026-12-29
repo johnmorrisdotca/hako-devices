@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2832 machines. 828 distinct shapes still to build. 1835 entries are already built: the 968 devices in this package, plus the real models those meshes cover. 1884 entries have a sourced size; the other 948 are `null` on purpose.**
+**2832 machines. 820 distinct shapes still to build. 1843 entries are already built: the 976 devices in this package, plus the real models those meshes cover. 1884 entries have a sourced size; the other 948 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,12 +10,12 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **127** | **128** |
+| **1** | **Retro phones and PDAs** | **237** | **119** | **128** |
 |  | Nokia | 59 | 22 | 52 |
 |  | Palm | 48 | 29 | 16 |
 |  | BlackBerry | 32 | 13 | 14 |
-|  | Sony Ericsson | 17 | 9 | 17 |
-|  | Motorola | 16 | 9 | 7 |
+|  | Sony Ericsson | 17 | 4 | 17 |
+|  | Motorola | 16 | 6 | 7 |
 |  | Handspring | 13 | 6 | 3 |
 |  | Siemens | 11 | 7 | 6 |
 |  | Danger | 9 | 8 | 2 |
@@ -304,7 +304,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2832** | **828** | **1884** |
+|  | **Total** | **2832** | **820** | **1884** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -356,7 +356,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 127 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 119 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -494,21 +494,21 @@ PEBL U6 (2005) *built*.
 
 Motorola Pageboy (1974), Motorola Bravo (1986).
 
-**Motorola Q** (1 machines, 1 shapes)
+**Motorola Q** (1 machines, 0 shapes)
 
-Motorola Q (2006).
+Motorola Q (2006) *built*.
 
 **Motorola RAZR** (3 machines, 0 shapes)
 
 RAZR V3 (2004) *built*, RAZR V3, shut (2004) *built*, RAZR V3i (2005).
 
-**Motorola ROKR** (1 machines, 1 shapes)
+**Motorola ROKR** (1 machines, 0 shapes)
 
-ROKR E1 (2005).
+ROKR E1 (2005) *built*.
 
-**Motorola SLVR** (1 machines, 1 shapes)
+**Motorola SLVR** (1 machines, 0 shapes)
 
-SLVR L7 (2005).
+SLVR L7 (2005) *built*.
 
 **Motorola StarTAC** (1 machines, 0 shapes)
 
@@ -678,9 +678,9 @@ Siemens SX1 (2003).
 
 Sony Ericsson Z530i (2006) *built*, Sony Ericsson Z710i (2006) *built*.
 
-**Sony Ericsson K series** (3 machines, 3 shapes)
+**Sony Ericsson K series** (3 machines, 0 shapes)
 
-Sony Ericsson K700 (2004), Sony Ericsson K750 (2005), Sony Ericsson K800 (2006).
+Sony Ericsson K700 (2004) *built*, Sony Ericsson K750 (2005) *built*, Sony Ericsson K800 (2006) *built*.
 
 **Sony Ericsson P series** (3 machines, 2 shapes)
 
@@ -694,9 +694,9 @@ Sony Ericsson W580i (2007) *built*, Sony Ericsson W595 (2008) *built*.
 
 Sony Ericsson T68i (2002) *built*, Sony Ericsson T610 (2003) *built*.
 
-**Sony Ericsson Walkman** (2 machines, 2 shapes)
+**Sony Ericsson Walkman** (2 machines, 0 shapes)
 
-Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
+Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 **Sony Ericsson Xperia** (3 machines, 2 shapes)
 

@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew eight Sony Ericsson and Motorola phones, with camera covers that slide on three of them. / Sony EricssonとMotorolaの電話を8台描きました。そのうち3台は、カメラのふたがスライドします。
 - Drew eleven Nokia phones, the N-Gage pair and the N73 and N82 among them, with every key written on and pressing. / Nokiaの電話を11台描きました。N-Gageの2台とN73、N82も入っています。どのキーにも文字があり、押せます。
 - Drew nine Hewlett-Packard calculators and the 200LX palmtop, with every key written on and pressing. / Hewlett-Packardの電卓と小型パソコン200LXを合わせて9つ描きました。どのキーにも文字があり、押せます。
 - Drew nine Microsoft Surface tablets with kickstands that open. / MicrosoftのSurfaceタブレットを9つ描きました。後ろのスタンドが開きます。

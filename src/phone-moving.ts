@@ -105,4 +105,6 @@ export const PHONE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Ope
     : { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, fold.travel, 0], sound: "flip" };
   return [key, { [foldPart(fold)]: opening }];
 }).concat(Object.entries(SLAB_FOLDS).map(([key, fold]) =>
-  [key, { lid: { hinge: { at: slabHinge(fold).at, axis: fold.flip ? [1, 0, 0] : [0, 1, 0] }, angle: -180, angleFrom: null, sound: "flip" } as Opening }]))) };
+  [key, { lid: { hinge: { at: slabHinge(fold).at, axis: fold.flip ? [1, 0, 0] : [0, 1, 0] }, angle: -180, angleFrom: null, sound: "flip" } as Opening }]),
+  Object.entries({ "sony-ericsson-k750": -16, "sony-ericsson-w800": -16, "sony-ericsson-k800": 13 }).map(([key, distance]): [string, Readonly<Record<string, Opening>>] =>
+    [key, { shutter: { hinge: { at: [0, 0, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [distance, 0, 0], sound: "slide-switch" } }]))) };
