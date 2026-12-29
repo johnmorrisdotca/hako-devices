@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 846 distinct shapes still to build. 1799 entries are already built: the 919 devices in this package, plus the real models those meshes cover. 1852 entries have a sourced size; the other 975 are `null` on purpose.**
+**2827 machines. 844 distinct shapes still to build. 1810 entries are already built: the 930 devices in this package, plus the real models those meshes cover. 1863 entries have a sourced size; the other 964 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -96,7 +96,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **907** | **132** | **766** |
+| **4** | **Apple** | **907** | **130** | **777** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -121,7 +121,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | LC | 12 | 0 | 12 |
 |  | Mac Pro | 12 | 0 | 12 |
 |  | Quadra | 11 | 0 | 11 |
-|  | Xserve | 11 | 2 | 0 |
+|  | Xserve | 11 | 0 | 11 |
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
 |  | Apple TV | 7 | 2 | 6 |
@@ -303,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **846** | **1852** |
+|  | **Total** | **2827** | **844** | **1863** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1253,7 +1253,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (907 machines, 132 shapes to build)
+### Phase 4: Apple (907 machines, 130 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1391,9 +1391,9 @@ Apple Vision Pro (2024) *built*, Vision Pro Battery (2024) *built*, Vision Pro L
 
 Workgroup Server 60 (1993) *built*, Workgroup Server 60 (50/25 MHz) (1993) *built*, Workgroup Server 80 (1993) *built*, Workgroup Server 95 (1993) *built*, Workgroup Server 6150 (1994) *built*, Workgroup Server 8150 (1994) *built*, Workgroup Server 9150 (1994) *built*, Workgroup Server 6150/66 (1995) *built*, Workgroup Server 8150/110 (1995) *built*, Workgroup Server 9150/120 (1995) *built*, Workgroup Server 7250/120 (1996) *built*, Workgroup Server 8550/132 (1996) *built*, Workgroup Server 8550/200 (1996) *built*, Workgroup Server 7350/180 (1997) *built*, Workgroup Server 9650/233 (1997) *built*, Workgroup Server 9650/350 (1997) *built*, Macintosh Server G3 (1998) *built*, Macintosh Server G3 Blue and White (1999) *built*, Macintosh Server G4 (1999) *built*, Macintosh Server G4 Quicksilver (2001) *built*, Macintosh Server G4 MDD (2002) *built*.
 
-**Xserve** (11 machines, 2 shapes)
+**Xserve** (11 machines, 0 shapes)
 
-Xserve (2002), Xserve (Slot Load) (2003), Xserve G4 Cluster Node (2003), Xserve RAID (2003), Xserve G5 (2004), Xserve G5 Cluster Node (2004), Xserve RAID (SFP) (2004), Xserve (Late 2006), Xserve RAID (Early 2007), Xserve (Early 2008), Xserve (2009).
+Xserve (2002) *built*, Xserve (Slot Load) (2003) *built*, Xserve G4 Cluster Node (2003) *built*, Xserve RAID (2003) *built*, Xserve G5 (2004) *built*, Xserve G5 Cluster Node (2004) *built*, Xserve RAID (SFP) (2004) *built*, Xserve (Late 2006) *built*, Xserve RAID (Early 2007) *built*, Xserve (Early 2008) *built*, Xserve (2009) *built*.
 
 **eMac** (4 machines, 0 shapes)
 

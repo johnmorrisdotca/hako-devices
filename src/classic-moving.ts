@@ -1,5 +1,6 @@
 // The places, the cord and the keys of older consoles and of what goes with them: the SG-1000 with the stick wired into it, and the Intellivision's cartridge.
 import { WATCH_OPENINGS } from "./gw-rows.ts";
+import { XSERVE_OPENINGS } from "./xserve-rows.ts";
 import type { Opening, Place, Plug, Pressing, WireFacts } from "./moving.ts";
 
 const stick = "sg-1000-joystick";
@@ -40,4 +41,4 @@ export const CLASSIC_PLACES: Record<string, Record<string, Place>> = {
 };
 export const CLASSIC_PRESSINGS: Record<string, Pressing> = { "master-system-ii": { sound: "click-key" }, nomad: { sound: "pad-button" }, "multi-mega-genesis-cdx": { sound: "click-key" }, "mega-drive-genesis-model-2": { sound: "click-key" }, "genesis-3": { sound: "click-key" }, "sg-1000-ii": { sound: "click-key" }, "sega-mark-iii": { sound: "click-key" }, "sg-1000": { sound: "click-key" }, [stick]: { sound: "pad-button" }, "intellivision-hand-controller": { sound: "rubber-key" } };
 /** The end of the USB-C Pencil slides down its rail; nobody states how far, judged from the maker's picture. */
-export const CLASSIC_OPENINGS: Record<string, Record<string, Opening>> = { ...WATCH_OPENINGS, "multi-mega-genesis-cdx": { lid: { hinge: { at: [0, 49, -62], axis: [-1, 0, 0] }, angle: 70, angleFrom: null, sound: "lid" } }, "apple-pencil-usb-c": { cap: { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -9, 0], sound: "lid" } } };
+export const CLASSIC_OPENINGS: Record<string, Record<string, Opening>> = { ...WATCH_OPENINGS, ...XSERVE_OPENINGS, "multi-mega-genesis-cdx": { lid: { hinge: { at: [0, 49, -62], axis: [-1, 0, 0] }, angle: 70, angleFrom: null, sound: "lid" } }, "apple-pencil-usb-c": { cap: { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -9, 0], sound: "lid" } } };

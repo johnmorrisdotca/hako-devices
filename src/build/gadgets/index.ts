@@ -101,6 +101,7 @@ import { vectrex, vectrexController } from "./vectrex.ts";
 import { COLOUR_WATCH_GADGETS } from "./game-and-watch-colour.ts";
 import { GAME_AND_WATCH_GADGETS } from "./game-and-watch.ts";
 import { MULTI_GADGETS, SIDE_GADGETS } from "./game-and-watch-multi.ts";
+import { XSERVE_GADGETS } from "./xserve.ts";
 import { SILVER_GADGETS } from "./game-and-watch-silver.ts";
 import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
 import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
@@ -124,6 +125,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...SILVER_GADGETS,
   ...COLOUR_WATCH_GADGETS,
   ...MULTI_GADGETS,
+  ...XSERVE_GADGETS,
   ...SIDE_GADGETS,
   ...GOPROS,
   ...GOPROS_5,
