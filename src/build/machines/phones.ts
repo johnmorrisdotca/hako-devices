@@ -1,8 +1,8 @@
 // Mobile phones, from the DynaTAC to the BlackBerry.
-import { bold9900, curve8300, curve8520, dynatac } from "./phone-pads.ts";
+import { bold9900, curve8300, curve8520, dynatac, razrV3i } from "./phone-pads.ts";
 import { back, front, type MachineSpec } from "./spec.ts";
 
-export const PHONES: Readonly<Record<string, MachineSpec>> = {
+const ROWS: Readonly<Record<string, MachineSpec>> = {
   // RigPix names width 40 mm, height 195 mm and depth 80 mm, with the battery and without the antenna. The photograph shows the face wider than the side, so that width is not used and the list stays blank. The mesh is 80 mm across, 40 mm thick and 195 mm tall. The antenna is a drawing 160 mm long, thick at the base and thin at the tip; no page opened names that length. The back is three panels. Places are not measured.
   "dynatac-8000x": {
     size: [80, 40, 195],
@@ -82,3 +82,45 @@ export const PHONES: Readonly<Record<string, MachineSpec>> = {
     ],
   },
 };
+
+// The open flip the V3i's case follows.
+const RAZR_OPEN: MachineSpec = {
+  size: [53, 13.9, 160],
+  body: "brushed-silver",
+  corner: 4,
+  shape: "flip",
+  hinge: 78,
+  lean: 15,
+  half: 7,
+  lidThick: 6.5,
+  chin: 12,
+  pad: razrV3i,
+  marks: [
+    front("slot", 0, 152, 16, 1.3, { out: 0.35 }),
+    front("panel", 0, 116, 46, 56, { material: "bezel", out: 0.12 }),
+    front("screen", 0, 116, 40, 48, { out: 0.4 }),
+    back("dark", 0, 150, 6, 6, { round: true, material: "plastic-black", out: 0.3 }),
+    back("screen", 0, 128, 22, 16, { out: 0.25 }),
+    back("dark", 0, 104, 11, 11, { round: true, material: "alu", out: 0.2 }),
+    front("slot", 0, 8, 1.2, 3, { cols: 7, rows: 1, gap: 1.1, out: 1.6 }),
+  ],
+};
+
+// The V3i in its dark grey: a thick round chin wider than the flap, and a keypad of one etched sheet with thin blue lines.
+const V3I: MachineSpec = {
+  ...RAZR_OPEN,
+  body: "shell-graphite",
+  chin: 15,
+  lip: [53, 4.2, 7],
+  halves: 50,
+  pad: razrV3i,
+  marks: [
+    ...RAZR_OPEN.marks.filter((mark) => mark.face !== "front" || mark.y > 80),
+    front("panel", 0, 45.2, 45, 61, { material: "alu", out: 0.08 }),
+    ...[68.6, 54.7, 49.5, 40.6, 32, 23.4, 14.8].map((y) => front("slot", 0, y, 43.5, 0.45, { material: "rainbow-blue", out: 0.62 })),
+    ...[-7.3, 7.3].map((x) => front("slot", x, 32, 0.45, 34.4, { material: "rainbow-blue", out: 0.62 })),
+    front("slot", 0, 7, 1.1, 3.2, { material: "rainbow-blue", cols: 7, rows: 1, gap: 1.2, out: 2.4 }),
+  ],
+};
+
+export const PHONES: Readonly<Record<string, MachineSpec>> = { ...ROWS, "razr-v3i": V3I };

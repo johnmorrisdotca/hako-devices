@@ -91,3 +91,16 @@ export const palmV: readonly PadKey[] = [
   key("down", rounded(0, 22, 8, 8, 2.5), "plastic-black", palm),
   key("power", rounded(22, 110, 8, 4), "plastic-char", palm),
 ];
+
+// The V3i's pad is one etched sheet: the keys lie flush with it and nearly touch, and the lines between them are marks on the phone (machines/phones.ts).
+const etched = { out: 0.12, rise: 0.3, dome: 0 };
+export const razrV3i: readonly PadKey[] = lettered("phone", [
+  key("soft-left", rounded(-14.6, 72.4, 14, 4.6, 0.5), "alu", etched),
+  key("soft-right", rounded(14.6, 72.4, 14, 4.6, 0.5), "alu", etched),
+  key("nav", rounded(0, 63, 16, 16, 8), "alu-dark", etched),
+  key("select", rounded(0, 63, 6, 6, 3), "shell-silver", { ...etched, out: 0.45 }),
+  key("send", rounded(-16, 63.4, 11, 9, 0.5), "alu", { ...etched, sign: { outline: rounded(-16, 63.4, 4.4, 2, 1), mat: "pcb-green" } }),
+  key("end", rounded(16, 63.4, 11, 9, 0.5), "alu", { ...etched, sign: { outline: rounded(16, 63.4, 4.4, 2, 1), mat: "lid-red" } }),
+  key("clear", rounded(0, 52.2, 13, 3.8, 0.5), "alu", etched),
+  ...grid(DIGITS, across(14.6), [44.9, 36.3, 27.7, 19.1], 14.1, 8.1, "alu", { ...etched, corner: 0.5 }),
+]);

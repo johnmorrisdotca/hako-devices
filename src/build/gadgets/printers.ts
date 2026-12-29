@@ -451,6 +451,7 @@ const rows: Record<string, Printer> = {
   stylewriter: (p, part) => upright(p, part, true, false),
   "stylewriter-ii": (p, part) => upright(p, part, false, false),
   "stylewriter-1200": (p, part) => upright(p, part, false, true),
+  "color-stylewriter-1500": (p, part) => upright(p, part, false, true),
   "portable-stylewriter": portable,
 };
 

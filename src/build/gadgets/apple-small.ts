@@ -38,15 +38,15 @@ export function airTagCover(): Gadget {
 }
 
 /** The tracker of 2021: a white dome under, a polished steel disc on top and the white ring between them. The disc turns and lifts off the button cell beneath it. */
-export function airTag(_lay?: Lay, state?: DeviceState): Doored {
+export function airTag(_lay?: Lay, state?: DeviceState, key = TAG): Doored {
   const model: Doored = {
     pieces: [
       turned("plastic-white", [[0, 0], [7, 0.12], [11.5, 0.6], [14.2, 1.6], [15.6, 2.9], [15.95, 4.1], [15.7, 5.2], [14.7, 5.95], [13.3, 6.15], [12.6, 5.9], [11.5, 5.75], [11.3, 2.6], [0, 2.6]]),
       ...[0, 180].map((deg) => bar("steel", 3.2, 0.3, 2, 0, place(0, 2.7, deg ? -7 : 7), { weight: 0.3 })),
     ],
   };
-  fitted(model, place(0, 4.9, 0), airTagCover(), "back", state, TAG);
-  fitted(model, place(0, 2.65, 0), buttonCell("cr2032"), "battery", state, TAG);
+  fitted(model, place(0, 4.9, 0), airTagCover(), "back", state, key);
+  fitted(model, place(0, 2.65, 0), buttonCell("cr2032"), "battery", state, key);
   return model;
 }
 
@@ -102,6 +102,7 @@ export function homePodMini(): Gadget {
 export const APPLE_SMALL: Readonly<Record<string, Making>> = {
   "apple-airtag-battery-cover": airTagCover,
   "apple-airtag-1st-generation": airTag,
+  "apple-airtag-2nd-generation": (lay, state) => airTag(lay, state, "apple-airtag-2nd-generation"),
   "apple-pencil-1st-generation": pencil,
   "homepod-mini": homePodMini,
 };

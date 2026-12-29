@@ -52,6 +52,10 @@ export interface SlabBody {
   };
   /** The plate in front of the picture, when it is not black glass: a white or coloured front, the plastic of an iPod's face. */
   face?: Material;
+  /** An e-reader: the picture is on paper and not lit. */
+  paper?: boolean;
+  /** The line drawings show the front pale, as a white tablet is. */
+  paleDrawing?: boolean;
   /** The picture: width, height, from the top of the slab to its top edge, its corner radius, and how far right of the middle it sits when it is not centred. */
   screen: readonly [w: number, h: number, top: number, r: number, across?: number];
   front: {
@@ -77,6 +81,8 @@ export interface SlabBody {
     key?: readonly [y: number, w: number, h: number, r: number];
     /** More speaker slots on the face: width, height, middle from the top and, when not in the middle across, middle from the left. */
     speakers?: readonly (readonly [w: number, h: number, y: number, x?: number])[];
+    /** Flat patches of another material on the face: from the left, from the top, its width, height, corner radius and material. */
+    plates?: readonly (readonly [x: number, y: number, w: number, h: number, r: number, material: Material])[];
   };
   sensorDome?: boolean;
   back: {
@@ -181,6 +187,10 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number, moving?: 
     add("steel", roundedFace(w, h, key[3], 8), [cx, cy, 0.16]);
     add(button, roundedFace(w - 0.9, h - 0.9, key[3] - 0.45, 8), [cx, cy, 0.18]);
   }
+  (body.front.plates ?? []).forEach(([x, y, w, h, r, material], i) => {
+    const [pw, ph] = across(w, h);
+    add(material, roundedFace(pw, ph, r), [...at(x + w / 2, y + h / 2), 0.12 + i * 0.01]);
+  });
   for (const [w, h, y, u = W / 2] of speakers ?? []) {
     const [pw, ph] = across(w, h);
     const [x, yy] = at(u, y);
@@ -393,7 +403,7 @@ export function slabOptions(body: SlabBody, standing: readonly [number, number, 
     screenAt: at,
     glassR: body.screen[3],
     front: body.face ?? "front-glass",
-    kind,
+    kind: body.paper ? "paper" : kind,
     ...(body.kickstand ? { housing: surfaceHousing(body, state, SOCKET_SIZE), lean: 0 } : {}),
     ...(kind === "phone" ? { lean: 16 } : {}),
     back: (add, _facts, m, frame) => {
