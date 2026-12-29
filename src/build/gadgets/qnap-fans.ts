@@ -2,7 +2,7 @@ import type { QnapRow } from "../../qnap-rows.ts";
 import type { Vec3 } from "../kit.ts";
 import { circle, type Point, sheet, solid, surface } from "../solid.ts";
 import { plate } from "./flat-shell.ts";
-import { type Cutouts, type Face, fine, offset, shift } from "./qnap-parts.ts";
+import { type Cutouts, type Face, fine, offset, shallow, shift } from "./qnap-parts.ts";
 
 // Cut the circular slots back to the straight edges of the fan frame.
 function clip(points: Point[], limit: number): Point[] {
@@ -44,7 +44,7 @@ function rings(row: QnapRow, radius: number, small: boolean): Point[][] {
     for (let j = 0; j < spokes.length; j++) {
       const from = spokes[j];
       const to = spokes[j + 1] ?? spokes[0] + 360;
-      const steps = Math.ceil((to - from) / 15);
+      const steps = Math.ceil((to - from) / 30);
       const arc = (r: number): Point[] => {
         const trim = Math.asin(gap * 0.65 / r);
         const twist = swirl ? (r - 0.4) * 0.56 : twin || small ? (r - 0.5) * 0.38 : 0;
@@ -104,7 +104,10 @@ export function fans(row: QnapRow, s: Face, c: Cutouts) {
     const supply = row.kind === "wide" && i === row.fans.length - 1;
     const slots = supply ? honeycomb(radius) : rings(row, radius, row.kind === "wide" && i === 0);
     if (row.kind === "slim") c.holes.push(...slats(s, row.size[0] < 70, row.finish === "blue"));
-    else c.holes.push(...slots.map((p) => offset(p, x, y)));
+    else for (const slot of slots.map((p) => offset(p, x, y))) {
+      c.holes.push(slot);
+      if (row.kind === "wide") shallow.add(slot);
+    }
 
     const at = s.at([px, py]);
     const hub = radius * (supply ? 0.22 : 0.34);

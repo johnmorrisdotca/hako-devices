@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 819 distinct shapes still to build. 1838 entries are already built: the 958 devices in this package, plus the real models those meshes cover. 1881 entries have a sourced size; the other 946 are `null` on purpose.**
+**2827 machines. 787 distinct shapes still to build. 1870 entries are already built: the 990 devices in this package, plus the real models those meshes cover. 1913 entries have a sourced size; the other 914 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -196,11 +196,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | 5 series | 1 | 1 | 1 |
 |  | X series | 1 | 0 | 1 |
 |  | Dream | 1 | 1 | 0 |
-| **10** | **Other small boards** | **58** | **58** | **0** |
-|  | Banana Pi | 20 | 20 | 0 |
+| **10** | **Other small boards** | **58** | **40** | **18** |
+|  | Banana Pi | 20 | 9 | 11 |
 |  | Jetson | 10 | 10 | 0 |
-|  | BeagleBoard | 10 | 10 | 0 |
-|  | Orange Pi | 5 | 5 | 0 |
+|  | BeagleBoard | 10 | 7 | 3 |
+|  | Orange Pi | 5 | 1 | 4 |
 |  | ODROID | 5 | 5 | 0 |
 |  | Arduino Uno | 4 | 4 | 0 |
 |  | ROCK | 1 | 1 | 0 |
@@ -297,13 +297,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Kindle | 4 | 3 | 2 |
 |  | Nook | 2 | 2 | 2 |
 |  | eReader | 1 | 1 | 0 |
-| **19** | **NAS** | **54** | **30** | **25** |
-|  | TS series | 25 | 25 | 0 |
+| **19** | **NAS** | **54** | **16** | **39** |
+|  | TS series | 25 | 12 | 13 |
 |  | DiskStation | 24 | 0 | 24 |
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
-|  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **819** | **1881** |
+|  | TBS series | 1 | 0 | 1 |
+|  | **Total** | **2827** | **787** | **1913** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1649,19 +1649,19 @@ Galaxy Tab S 10.5 (2014), Galaxy Tab S 8.4 (2014), Galaxy Tab S2 8.0 (2015), Gal
 
 Galaxy Fold (2019), Galaxy Z Flip (2020), Galaxy Z Fold2 (2020), Galaxy Z Flip4 (2022), Galaxy Z Fold4 (2022), Galaxy Z Fold7 (2025).
 
-### Phase 10: Other small boards (58 machines, 58 shapes to build)
+### Phase 10: Other small boards (58 machines, 40 shapes to build)
 
 **Arduino Uno** (4 machines, 4 shapes)
 
 Arduino Uno Q, Arduino Uno R3, Arduino Uno R4 Minima, Arduino Uno R4 WiFi.
 
-**Banana Pi** (20 machines, 20 shapes)
+**Banana Pi** (20 machines, 9 shapes)
 
-Banana Pi BPI-D1, Banana Pi BPI-F2, Banana Pi BPI-G1, Banana Pi BPI-M1, Banana Pi BPI-M2, Banana Pi BPI-M2 Berry, Banana Pi BPI-M2 Magic, Banana Pi BPI-M2 Ultra, Banana Pi BPI-M2 Zero, Banana Pi BPI-M3, Banana Pi BPI-M4, Banana Pi BPI-M5, Banana Pi BPI-M5 Pro, Banana Pi BPI-M6, Banana Pi BPI-P2 Zero, Banana Pi BPI-R1, Banana Pi BPI-R2, Banana Pi BPI-R64, Banana Pi BPI-S64 core, Banana Pi BPI-W2.
+Banana Pi BPI-D1, Banana Pi BPI-F2, Banana Pi BPI-G1, Banana Pi BPI-M1 *built*, Banana Pi BPI-M2, Banana Pi BPI-M2 Berry *built*, Banana Pi BPI-M2 Magic *built*, Banana Pi BPI-M2 Ultra *built*, Banana Pi BPI-M2 Zero *built*, Banana Pi BPI-M3 *built*, Banana Pi BPI-M4 *built*, Banana Pi BPI-M5 *built*, Banana Pi BPI-M5 Pro, Banana Pi BPI-M6 *built*, Banana Pi BPI-P2 Zero *built*, Banana Pi BPI-R1, Banana Pi BPI-R2, Banana Pi BPI-R64, Banana Pi BPI-S64 core *built*, Banana Pi BPI-W2.
 
-**BeagleBoard.org BeagleBoard** (10 machines, 10 shapes)
+**BeagleBoard.org BeagleBoard** (10 machines, 7 shapes)
 
-BeagleBoard (2008), BeagleBoard-xM (2010), BeagleBone (2011), BeagleBone Black (2013), BeagleBoard-X15 (2016), PocketBeagle (2017), BeagleBone AI (2019), BeagleBone AI-64 (2022), BeaglePlay (2023), BeagleV-Ahead (2023).
+BeagleBoard (2008), BeagleBoard-xM (2010), BeagleBone (2011) *built*, BeagleBone Black (2013) *built*, BeagleBoard-X15 (2016), PocketBeagle (2017), BeagleBone AI (2019), BeagleBone AI-64 (2022), BeaglePlay (2023) *built*, BeagleV-Ahead (2023).
 
 **Hardkernel ODROID** (5 machines, 5 shapes)
 
@@ -1675,9 +1675,9 @@ Le Potato AML-S905X-CC.
 
 Jetson TK1 (2014), Jetson TX1 (2015), Jetson TX2 (2017), Jetson AGX Xavier (2018), Jetson Nano (2019), Jetson Xavier NX (2020), Jetson AGX Orin (2023), Jetson Orin NX (2023), Jetson Orin Nano (2023), Jetson AGX Thor (2025).
 
-**Orange Pi** (5 machines, 5 shapes)
+**Orange Pi** (5 machines, 1 shapes)
 
-Orange Pi 5 Ultra, Orange Pi AIpro (20T), Orange Pi Prime, Orange Pi R1, Orange Pi RV.
+Orange Pi 5 Ultra *built*, Orange Pi AIpro (20T), Orange Pi Prime *built*, Orange Pi R1 *built*, Orange Pi RV *built*.
 
 **PJRC Teensy** (1 machines, 1 shapes)
 
@@ -2051,19 +2051,19 @@ Nook 1st Edition (2009), Nook 1st Edition Wi-Fi (2010).
 
 Kobo eReader (2010).
 
-### Phase 19: NAS (54 machines, 30 shapes to build)
+### Phase 19: NAS (54 machines, 16 shapes to build)
 
 **Drobo** (1 machines, 1 shapes)
 
 Drobo 5N.
 
-**QNAP TBS series** (1 machines, 1 shapes)
+**QNAP TBS series** (1 machines, 0 shapes)
 
-TBS-464.
+TBS-464 *built*.
 
-**QNAP TS series** (25 machines, 25 shapes)
+**QNAP TS series** (25 machines, 12 shapes)
 
-TS-133, TS-216G, TS-230, TS-231K, TS-233, TS-251A, TS-251D, TS-253D, TS-262, TS-264, TS-364, TS-410E, TS-431K, TS-431P3, TS-451D2, TS-453A, TS-453D, TS-462, TS-464, TS-473A, TS-664, TS-673A, TS-873A, TS-932PX, TS-h973AX.
+TS-133 *built*, TS-216G, TS-230 *built*, TS-231K, TS-233 *built*, TS-251A, TS-251D *built*, TS-253D *built*, TS-262 *built*, TS-264, TS-364, TS-410E, TS-431K, TS-431P3 *built*, TS-451D2, TS-453A, TS-453D *built*, TS-462, TS-464, TS-473A *built*, TS-664, TS-673A *built*, TS-873A *built*, TS-932PX *built*, TS-h973AX *built*.
 
 **QNAP TVS series** (3 machines, 3 shapes)
 

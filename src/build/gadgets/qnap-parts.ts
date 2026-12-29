@@ -23,6 +23,9 @@ export function label(at: Frame, word: string, height: number, ink: Material = "
 }
 
 // A face with a bevel and turned-in edges. Only the outside and the larger openings need ink.
+/** Openings in thin sheet metal, cut without walls of their own. */
+export const shallow = new WeakSet<Point[]>();
+
 export function panel(mat: Material, outline: Point[], holes: Point[][], depth: number, edge: number, at: Frame, ink: Point[][] = []): Piece[] {
   const rim = inset(outline, edge);
   const sides = (p: Point[], q: Point[], end: number) => {
@@ -32,7 +35,7 @@ export function panel(mat: Material, outline: Point[], holes: Point[][], depth: 
   return [
     solid(mat, sides(outline, rim, -depth), at, { line: skin([atDepth(outline, -depth), atDepth(rim, 0)], 35, [false, false]), weight: 0.8 }),
     sheet(mat, rim, at, { holes, lift: 0, line: sheet(mat, rim, at, { holes: ink, lift: 0 }).mesh, weight: 0.7 }),
-    ...holes.map((p) => {
+    ...holes.filter((p) => !shallow.has(p)).map((p) => {
       const loop = [...p, p[0]];
       return solid(mat, surface([atDepth(loop, 0), atDepth(loop, -depth)], 55), at, fine);
     }),

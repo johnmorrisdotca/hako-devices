@@ -17,7 +17,10 @@ export function markings(face: Face, words: readonly (readonly [string, number, 
 }
 
 export function packages(face: Face, sizes: readonly Part[]): Piece[] {
-  return sizes.flatMap(size => [...chip(face, size), printBox(face, [size[0], size[1], size[2] + 0.55, size[3] + 0.55])]);
+  return sizes.flatMap(size => [
+    ...chip(face, size).map(piece => (size[2] < 6 ? { ...piece, ...detail } : piece)),
+    printBox(face, [size[0], size[1], size[2] + 0.55, size[3] + 0.55]),
+  ]);
 }
 
 export function lid(face: Face, x: number, y: number, size: number): Piece[] {
@@ -31,7 +34,7 @@ export function lid(face: Face, x: number, y: number, size: number): Piece[] {
 }
 
 export function coils(face: Face, sizes: readonly Part[]) {
-  return sizes.map(size => part(face, "plastic-grey", size, 1.9, 0, 0.55));
+  return sizes.map(size => part(face, "plastic-grey", size, 1.9, 0, 0.55, detail));
 }
 
 export function capacitor(face: Face, x: number, y: number, r: number, h: number): Piece[] {
@@ -46,17 +49,17 @@ export function capacitor(face: Face, x: number, y: number, r: number, h: number
 }
 
 export function leds(face: Face, x: number, y: number, count: number, dx: number, dy: number) {
-  return pitch(0, count, 1).map(i => part(face, "plastic-white", [x + i * dx, y + i * dy, 1.65, 0.82], 0.6, 0, 0.18, detail));
+  return pitch(0, count, 1).map(i => part(face, "plastic-white", [x + i * dx, y + i * dy, 1.65, 0.82], 0.6, 0, 0, detail));
 }
 
 export function aerial(face: Face, x: number, y: number): Piece[] {
   const centre = at(face, x, y);
   return [
     part(centre, "steel", [0, 0, 3, 2.6], 0.3, 0, 0.3, detail),
-    solid("contact-gold", layer(circle(1.16, 10), 0.3, 1.3, [circle(0.84, 10)], [0, 0.12]), centre, {
+    solid("contact-gold", layer(circle(1.16, 8), 0.3, 1.3, [circle(0.84, 8)], [0, 0.12]), centre, {
       line: layer(circle(1.16, 6), 0, 1.3),
     }),
-    sheet("hole", circle(0.84, 10), centre, { lift: 0.31, ...detail }),
+    sheet("hole", circle(0.84, 8), centre, { lift: 0.31, ...detail }),
     solid("gold", layer(circle(0.19, 6), 0.3, 1.05), centre, detail),
   ];
 }
@@ -68,10 +71,10 @@ export function jack(face: Face, x: number, y: number, turn: number, dc = false)
   const outline = roundRect(w, h, 0.55, 2);
   const pieces: Piece[] = [
     solid("plastic-black", layer(outline, -depth, -lip, [bore], [0.25, 0.25]), front, {
-      line: layer(roundRect(w, h, 0), -depth, -lip, [circle(r, 8)]),
+      line: layer(roundRect(w, h, 0), -depth, -lip),
     }),
     solid(dc ? "steel" : "plastic-char", layer(circle(r + 0.78, 16), -lip, 0, [bore], [0, 0.24]), front, {
-      line: layer(circle(r + 0.78, 8), -lip, 0, [circle(r, 8)]),
+      line: layer(circle(r + 0.78, 8), -lip, 0),
     }),
     sheet("hole", bore, front, { lift: -depth + 0.03, ...detail }),
   ];
@@ -127,7 +130,7 @@ export function port(face: Face, x: number, y: number, turn: number, kind: "usb"
   }
   const pieces: Piece[] = [
     solid("steel", layer(roundRect(w, h, kind === "c" ? 1.55 : 0.45, 2), -depth, 0, holes, [0.16, 0.16]), frame, {
-      line: layer(roundRect(w, h, 0), -depth, 0, rows.map(v => roundRect(gap, slot, 0).map(([a, b]): Point => [a, b + v]))),
+      line: layer(roundRect(w, h, 0), -depth, 0),
     }),
   ];
   for (const [i, v] of rows.entries()) {
@@ -173,7 +176,7 @@ export function pins(face: Face, x: number, y: number, columns: number, rows: nu
       const mat = coloured && !grounds.includes(number) ? colours[number] ?? "pin-blue" : "plastic-black";
       if (coloured) bases.push(solid(mat, collar, point, detail));
       const square = roundRect(0.64, 0.64, 0);
-      contacts.push(solid("steel", skin([atDepth(square, 2.4), atDepth(square, height - 0.3), atDepth(roundRect(0.4, 0.4, 0), height)], 35, [false, true]), point));
+      contacts.push(solid("steel", skin([atDepth(square, 2.4), atDepth(square, height)], 35, [false, true]), point));
     }
   }
   return [
@@ -190,10 +193,10 @@ export function female(face: Face, x: number, y: number, columns: number, rows: 
   const holes = pitch(1.27 - d / 2, rows, 2.54).flatMap(v =>
     pitch(1.27 - w / 2, columns, 2.54).map(u => roundRect(1.25, 1.25, 0).map(([a, b]): Point => [u + a, v + b])));
   return [
-    solid(mat, layer(roundRect(w, d, 0.42, 2), 0, height, holes, [0.18, 0.25]), frame, {
+    solid(mat, layer(roundRect(w, d, 0.42, 2), 0, height, [], [0.18, 0.25]), frame, {
       line: layer(roundRect(w, d, 0), 0, height),
     }),
-    batch("hole", holes.map(hole => sheet("hole", hole, place(), { lift: 0.04 })), frame),
+    batch("hole", holes.map(hole => sheet("hole", hole, place(), { lift: height + 0.02 })), frame),
   ];
 }
 
@@ -203,7 +206,7 @@ export function solder(face: Face, x: number, y: number, count: number, dx: numb
     solid("alu", dome, place(x + i * dx, y + i * dy))), face);
 }
 
-export function small(face: Face, runs: readonly (readonly [number, number, number, number?, number?])[], singles: readonly Part[] = []) {
+export function small(face: Face, runs: readonly (readonly [number, number, number, number?, number?])[], singles: readonly Part[] = [], flat = false) {
   const sizes: Part[] = [...singles];
   for (const [x, y, n, dx = 1.24, dy = 0] of runs) {
     for (let i = 0; i < n; i++) sizes.push([x + i * dx, y + i * dy, dy ? 1.1 : 0.6, dy ? 0.6 : 1.1]);
@@ -217,7 +220,8 @@ export function small(face: Face, runs: readonly (readonly [number, number, numb
     const h = Math.min(0.72, thin * 0.75);
     const lower = roundRect(wide, thin, 0);
     const upper = roundRect(wide - 0.16, thin - 0.16, 0);
-    bodies.push(solid("smd", skin([atDepth(lower, 0), atDepth(upper, h)], 55, [false, true]), frame));
+    bodies.push(flat ? sheet("smd", upper, frame, { lift: 0.1 }) :
+      solid("smd", skin([atDepth(lower, 0), atDepth(upper, h)], 55, [false, true]), frame));
     ends.push(sheet("alu", roundRect(wide + 0.32, thin, 0), frame, { lift: 0.025 }));
   }
   return [batch("smd", bodies, face), batch("alu", ends, face)];

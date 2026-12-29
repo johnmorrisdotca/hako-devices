@@ -94,14 +94,14 @@ function expansion(row: QnapRow, s: Face, c: Cutouts) {
 }
 
 // The rear frame wraps around the screw bosses at the edge of the metal plate.
-function recess(row: QnapRow, s: Face, plateFace: Face, outside: Cutouts, inside: Cutouts): Point[] {
+function recess(row: QnapRow, s: Face, plateFace: Face, outside: Cutouts, inside: Cutouts, low: number): Point[] {
   const [l, t, r, b] = row.panel!;
   const wide = row.kind === "wide";
   const hybrid = row.kind === "hybrid";
   const round = row.kind === "rounded";
   const x0 = s.x(l) - (wide ? 2 : 0);
   const x1 = s.x(r) + (wide ? 2 : 0);
-  const y0 = Math.max(s.y(b), s.y(row.rear[3]) + 1.8);
+  const y0 = Math.max(s.y(b), s.y(row.rear[3]) + 1.8, low);
   const y1 = s.y(t);
   const curve = round ? 7 : wide ? 1.6 : 3;
   const corner = wide ? 12 : round && row.size[0] > 110 ? 18 : curve;
@@ -134,7 +134,7 @@ export function rear(row: QnapRow, s: Face, outline: Point[], body: Material): P
   const depth = slim ? 0.9 : 1.55;
   const plateFace = { ...s, frame: shift(s.frame, 0, 0, -depth),
     at: (p: Point, z = 0, turn = 0) => s.at(p, z - depth, turn) };
-  const border = row.panel ? recess(row, s, plateFace, outside, inside) : outline;
+  const border = row.panel ? recess(row, s, plateFace, outside, inside, Math.min(...outline.map(([, y]) => y)) + 1) : outline;
   const back = row.kind === "hybrid" ? "nas-silver" : row.kind === "white" ? "nas-grey" :
     row.kind === "rounded" ? "nas-zinc" : row.kind === "wide" ? "nas-steel" : body;
   fans(row, slim ? s : plateFace, slim ? outside : inside);
