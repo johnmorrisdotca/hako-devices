@@ -171,7 +171,7 @@
   "gamecube-game-disc": [{"revision":1,"version":"1.12.0","hash":"27d8de3eee1e01a3"}],
   "gamecube-memory-card": [{"revision":1,"version":"1.12.0","hash":"a56bbd5968b883a9"}],
   "gd-rom": [{"revision":1,"version":"1.12.0","hash":"4b2808285d6f8e2e"}],
-  "genesis-3": [{"revision":1,"version":"next","hash":"80987d523bd236f5"}],
+  "genesis-3": [{"revision":1,"version":"next","hash":"82bc5820a245b2d0"}],
   "google-chromecast-1st-generation": [{"revision":1,"version":"1.11.0","hash":"d2c06be17d3ac80e"}],
   "google-chromecast-2nd-generation": [{"revision":1,"version":"next","hash":"fe667c3fd730e624"}],
   "google-chromecast-3rd-generation": [{"revision":1,"version":"next","hash":"1eda5953daef0805"}],

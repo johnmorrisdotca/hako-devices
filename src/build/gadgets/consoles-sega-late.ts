@@ -65,7 +65,6 @@ export function genesisThree(): Gadget {
   const deck = 38;
   const top = (x: number, v: number, out = 0) => facing.top(x, deck + out, -v);
   const front = (x: number, y: number) => facing.front(x, y, 87);
-  const back = (x: number, y: number) => facing.back(x, y, -87);
   const at = (a: number, b: number, v: number, y: number) => atHeight(oval(a, b, 3, 56, 0, v), y);
   const plate = (side: number): Point[] => [[side * -20, -10], [side * 14, -16], [side * 22, 10], [side * -12, 15]];
   const anti = (points: Point[], side: number): Point[] => (side < 0 ? [...points].reverse() : points);
@@ -89,10 +88,10 @@ export function genesisThree(): Gadget {
       sheet("plastic-black", roundRect(70, 18, 4, 3), front(0, 15), { weight: 0.6, lift: 0.1 }),
       ...ninePin(front(-17, 15)),
       ...ninePin(front(17, 15)),
-      // behind, in the notch at the left: the television's and the adapter's jacks
-      sheet("hole", roundRect(48, 24, 2, 2), back(52, 15), { weight: 0.7, lift: 0.1 }),
-      ...jack(back(64, 15)),
-      ...jack(back(42, 15)),
+      // in the notch of the left side, towards the back: the television's and the adapter's jacks
+      bar("hole", 3, 14, 36, 1, place(-99.5, 18, -24), { weight: 0.7 }),
+      ...jack(facing.left(-101.1, 18, -15)),
+      ...jack(facing.left(-101.1, 18, -33)),
       // no photograph shows the underside: it is left plain but for four feet
       ...[[-70, 56], [70, 56], [-70, -56], [70, -56]].map(([x, v]) => stood("rubber", circle(8, 18), 1.6, 0.4, place(x, -1.4, -v), { weight: 0.3 })),
       bar("plastic-gloss", 2, 8, 34, 0.5, place(101, 15, -10), { weight: 0.3 }),
