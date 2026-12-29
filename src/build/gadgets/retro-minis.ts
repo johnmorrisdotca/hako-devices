@@ -28,7 +28,7 @@ const deck = place(0, 36.15, -25, -81.8);
 
 // Fit the original rows to the mould's pitch. Use the cap's original lean
 // on each row, with a smaller shoulder and shallower dish on the miniature.
-function moulded(layout: KeyLayout, shape: CapShape, pitch: number, height: number, at: ReturnType<typeof place>, compact: boolean): Piece[] {
+function moulded(layout: KeyLayout, shape: CapShape, pitch: number, height: number, at: ReturnType<typeof place>, compact: boolean, dished = true): Piece[] {
   const scale = pitch / PITCH;
   const gap = 0.55;
   const rows = layout.rows.map((row): CapRow & { shape: CapLayout["shape"] } => {
@@ -42,7 +42,7 @@ function moulded(layout: KeyLayout, shape: CapShape, pitch: number, height: numb
       shape: {
         high: height + (row.rise ?? 0) * scale, side: side * scale, front: front * scale, back: back * scale,
         round: 0.55, lean: (deep - (front + back) * scale) * Math.tan((row.lean ?? 0) * Math.PI / 180),
-        dish: first.w > 3 * PITCH ? -0.15 : 0.2,
+        dish: !dished ? 0 : first.w > 3 * PITCH ? -0.15 : 0.2,
       },
     };
   });
@@ -217,7 +217,7 @@ function keys500(compact: boolean): Piece[] {
   const at = slope500.clone().multiply(place(0, 0, 0.19));
   return [
     ...wells.map((outline) => sheet(shade, outline, at, { weight: 0, lift: 0.05, only: "mesh" })),
-    ...moulded(layout, cap("key-chalk", "amiga"), 8.5, 4.35, at, compact).map((row) => ({ ...row, plain: true })),
+    ...moulded(layout, cap("key-chalk", "amiga"), 8.5, 4.35, at, compact, false).map((row) => ({ ...row, plain: true })),
     returnCap(at, compact),
     ...(["led-ruby", "led-green"] as const).map((mat, i) => sheet(mat, roundRect(7.1, 1.25, 0, 1),
       at.clone().multiply(place(92, -15.6 - i * 3.9, 0)), { weight: 0.35, lift: 0.12, tint: true })),

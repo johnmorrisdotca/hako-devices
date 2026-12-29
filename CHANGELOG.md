@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Vectrex and its controller, Steam Deck LCD, Steam Controller with its cable and dock, THEA500 Mini and its gamepad, QuickTake 100 with its battery parts, and five iBook parts. / Vectrex とコントローラー、Steam Deck LCD、Steam Controller とケーブルとドック、THEA500 Mini とゲームパッド、QuickTake 100 と電池まわりの部品、iBook の部品5点を追加しました。
+- Joy-Con singles, pair and grip, Switch Pro Controller and its parts, Wii U with its GamePad, Pro Controller, stands and adapters, the Wii Nunchuk and the Game Boy Advance battery door. / Joy-Con の左右、ペア、グリップ、Switch Pro コントローラーと部品、Wii U と GamePad、Pro コントローラー、スタンドと AC アダプター、Wii ヌンチャク、ゲームボーイアドバンスの電池ふたを追加しました。
 - Drew the Banana Pi BPI-R1, R2, R64 and W2 with working buttons and microSD slots. / Banana Pi の BPI-R1、R2、R64、W2 を描きました。ボタンを押せて、microSD カードを差し込めます。
 - Drew the BeagleV-Ahead and BeagleBone AI-64, including the AI-64’s finned heatsink and microSD slot. / BeagleV-Ahead と BeagleBone AI-64 を描きました。AI-64 には放熱板のひだがあり、microSD カードを差し込めます。
 - Drew the Jetson TK1 with its cooling fan, three working buttons and SD card slot. / Jetson TK1 を描きました。冷却ファンがあり、3つのボタンを押せて、SD カードを差し込めます。

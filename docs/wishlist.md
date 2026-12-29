@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 556 distinct shapes still to build. 2230 entries are already built: the 1350 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 518 distinct shapes still to build. 2268 entries are already built: the 1388 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,8 +31,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **499** | **92** | **303** |
-|  | Nintendo | 165 | 31 | 78 |
+| **2** | **Game consoles** | **499** | **62** | **303** |
+|  | Nintendo | 165 | 9 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 3 | 41 |
 |  | Sega | 32 | 8 | 15 |
@@ -41,9 +41,9 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Microsoft | 16 | 0 | 11 |
 |  | NEC | 14 | 8 | 4 |
 |  | Yubico | 12 | 0 | 12 |
-|  | Valve | 9 | 4 | 3 |
+|  | Valve | 9 | 0 | 3 |
 |  | SNK | 8 | 4 | 5 |
-|  | Retro Games | 8 | 2 | 4 |
+|  | Retro Games | 8 | 0 | 4 |
 |  | Insta360 | 8 | 0 | 4 |
 |  | Magnavox | 5 | 3 | 2 |
 |  | DJI | 5 | 0 | 4 |
@@ -56,12 +56,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Coleco | 3 | 2 | 1 |
 |  | Panasonic | 3 | 1 | 2 |
 |  | Sharp | 3 | 3 | 0 |
-|  | GCE | 2 | 1 | 2 |
+|  | GCE | 2 | 0 | 2 |
 |  | Fairchild | 2 | 1 | 1 |
 |  | ASUS | 2 | 2 | 0 |
 |  | Tiger Electronics | 2 | 2 | 0 |
 |  | Bandai / Apple | 1 | 1 | 0 |
-|  | GCE / Milton Bradley | 1 | 1 | 1 |
+|  | GCE / Milton Bradley | 1 | 0 | 1 |
 |  | Goldstar | 1 | 1 | 0 |
 |  | INTV | 1 | 1 | 0 |
 |  | Milton Bradley | 1 | 1 | 0 |
@@ -99,7 +99,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **908** | **64** | **830** |
+| **4** | **Apple** | **908** | **56** | **830** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -111,7 +111,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPod | 37 | 0 | 35 |
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
-|  | iBook | 26 | 5 | 20 |
+|  | iBook | 26 | 0 | 20 |
 |  | Printer | 26 | 8 | 25 |
 |  | Keyboard | 25 | 4 | 20 |
 |  | Mac mini | 21 | 0 | 20 |
@@ -128,7 +128,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
 |  | Apple TV | 7 | 1 | 7 |
-|  | Camera | 7 | 5 | 2 |
+|  | Camera | 7 | 2 | 2 |
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 1 | 5 |
 |  | eMac | 4 | 0 | 4 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **556** | **2070** |
+|  | **Total** | **2869** | **518** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (499 machines, 92 shapes to build)
+### Phase 2: Game consoles (499 machines, 62 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -800,13 +800,13 @@ Channel F Videocart (1976) *built*, Fairchild Channel F (1976).
 
 xD-Picture Card (2002) *built*.
 
-**GCE / Milton Bradley Vectrex** (1 machines, 1 shapes)
+**GCE / Milton Bradley Vectrex** (1 machines, 0 shapes)
 
-Vectrex (1982).
+Vectrex (1982) *built*.
 
-**GCE Vectrex** (2 machines, 1 shapes)
+**GCE Vectrex** (2 machines, 0 shapes)
 
-Vectrex cartridge (1982) *built*, Vectrex controller (1982).
+Vectrex cartridge (1982) *built*, Vectrex controller (1982) *built*.
 
 **Generic Batteries** (12 machines, 0 shapes)
 
@@ -960,9 +960,9 @@ Game & Watch Ball (AC-01) (1980) *built*, Game & Watch Fire (RC-04) (1980) *buil
 
 Game Boy (DMG-01) (1989) *built*, Game Boy cartridge (1989) *built*, Game Boy Pocket (MGB-001) (1996) *built*, Game Boy Color (CGB-001) (1998) *built*, Game Boy Light (MGB-101) (1998) *built*.
 
-**Nintendo Game Boy Advance** (6 machines, 1 shapes)
+**Nintendo Game Boy Advance** (6 machines, 0 shapes)
 
-Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance battery door (2001), Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003) *built*, Game Boy Advance SP (AGS-101) (2005) *built*, Game Boy Micro (OXY-001) (2005) *built*.
+Game Boy Advance (AGB-001) (2001) *built*, Game Boy Advance battery door (2001) *built*, Game Boy Advance cartridge (2001) *built*, Game Boy Advance SP (AGS-001) (2003) *built*, Game Boy Advance SP (AGS-101) (2005) *built*, Game Boy Micro (OXY-001) (2005) *built*.
 
 **Nintendo Game cards** (3 machines, 0 shapes)
 
@@ -992,9 +992,9 @@ Pokémon Mini (2001) *built*.
 
 Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995), Super NES (SNS-101) (1997) *built*, Super Famicom Jr. (SHVC-101) (1998).
 
-**Nintendo Switch** (12 machines, 10 shapes)
+**Nintendo Switch** (12 machines, 1 shapes)
 
-Joy-Con (L) (2017), Joy-Con (R) (2017), Joy-Con grip (2017), Joy-Con pair (2017), Nintendo Switch (2017) *built*, Switch Pro Controller (2017), Switch Pro Controller battery (2017), Switch Pro Controller left grip (2017), Switch Pro Controller rear cover (2017), Switch Pro Controller right grip (2017), Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021).
+Joy-Con (L) (2017) *built*, Joy-Con (R) (2017) *built*, Joy-Con grip (2017) *built*, Joy-Con pair (2017) *built*, Nintendo Switch (2017) *built*, Switch Pro Controller (2017) *built*, Switch Pro Controller battery (2017) *built*, Switch Pro Controller left grip (2017) *built*, Switch Pro Controller rear cover (2017) *built*, Switch Pro Controller right grip (2017) *built*, Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021).
 
 **Nintendo Switch 2** (1 machines, 0 shapes)
 
@@ -1004,13 +1004,13 @@ Nintendo Switch 2 (2025) *built*.
 
 Virtual Boy (1995) *built*, Virtual Boy cartridge (1995) *built*.
 
-**Nintendo Wii** (9 machines, 2 shapes)
+**Nintendo Wii** (9 machines, 1 shapes)
 
-Wii (RVL-001) (2006) *built*, Wii Classic Controller (2006) *built*, Wii Nunchuk (2006), Wii Remote (2006) *built*, Wii Remote battery door (2006) *built*, Wii Remote wrist strap (2006) *built*, Wii disc (2006) *built*, Wii Family Edition (RVL-101) (2011) *built*, Wii Mini (RVL-201) (2012).
+Wii (RVL-001) (2006) *built*, Wii Classic Controller (2006) *built*, Wii Nunchuk (2006) *built*, Wii Remote (2006) *built*, Wii Remote battery door (2006) *built*, Wii Remote wrist strap (2006) *built*, Wii disc (2006) *built*, Wii Family Edition (RVL-101) (2011) *built*, Wii Mini (RVL-201) (2012).
 
-**Nintendo Wii U** (17 machines, 11 shapes)
+**Nintendo Wii U** (17 machines, 0 shapes)
 
-Wii U (2012), Wii U AC adapter (2012), Wii U GamePad (2012), Wii U GamePad AC adapter (2012), Wii U GamePad battery (2012), Wii U GamePad battery door (2012) *built*, Wii U GamePad charging cradle (2012), Wii U GamePad stand (2012), Wii U GamePad stylus (2012) *built*, Wii U Pro Controller (2012), Wii U Pro Controller battery (2012) *built*, Wii U Pro Controller battery door (2012), Wii U Pro Controller charging cable (2012) *built*, Wii U battery drawer (2012), Wii U clock battery (2012) *built*, Wii U disc (2012) *built*, Wii U vertical stands (2012).
+Wii U (2012) *built*, Wii U AC adapter (2012) *built*, Wii U GamePad (2012) *built*, Wii U GamePad AC adapter (2012) *built*, Wii U GamePad battery (2012) *built*, Wii U GamePad battery door (2012) *built*, Wii U GamePad charging cradle (2012) *built*, Wii U GamePad stand (2012) *built*, Wii U GamePad stylus (2012) *built*, Wii U Pro Controller (2012) *built*, Wii U Pro Controller battery (2012) *built*, Wii U Pro Controller battery door (2012) *built*, Wii U Pro Controller charging cable (2012) *built*, Wii U battery drawer (2012) *built*, Wii U clock battery (2012) *built*, Wii U disc (2012) *built*, Wii U vertical stands (2012) *built*.
 
 **Olympus Tapes** (1 machines, 0 shapes)
 
@@ -1032,9 +1032,9 @@ Playdate (2022).
 
 Digital Compact Cassette (DCC) (1992) *built*.
 
-**Retro Games THE** (8 machines, 2 shapes)
+**Retro Games THE** (8 machines, 0 shapes)
 
-THEC64 Mini (2018) *built*, THEC64 Mini joystick (2018) *built*, THEC64 (2019) *built*, THEA500 Mini (2022), THEA500 Mini gamepad (2022), THEA500 Mini mouse (2022) *built*, The Spectrum (2024) *built*, THEA1200 (2026) *built*.
+THEC64 Mini (2018) *built*, THEC64 Mini joystick (2018) *built*, THEC64 (2019) *built*, THEA500 Mini (2022) *built*, THEA500 Mini gamepad (2022) *built*, THEA500 Mini mouse (2022) *built*, The Spectrum (2024) *built*, THEA1200 (2026) *built*.
 
 **SNK Neo Geo** (5 machines, 4 shapes)
 
@@ -1144,13 +1144,13 @@ Game.com (1997).
 
 R-Zone (1995).
 
-**Valve Steam Controller** (6 machines, 3 shapes)
+**Valve Steam Controller** (6 machines, 0 shapes)
 
-Steam Controller (2015), Steam Controller AA cell (2015) *built*, Steam Controller USB cable (2015), Steam Controller battery cover (2015) *built*, Steam Controller receiver dock (2015), Steam Controller wireless receiver (2015) *built*.
+Steam Controller (2015) *built*, Steam Controller AA cell (2015) *built*, Steam Controller USB cable (2015) *built*, Steam Controller battery cover (2015) *built*, Steam Controller receiver dock (2015) *built*, Steam Controller wireless receiver (2015) *built*.
 
-**Valve Steam Deck** (3 machines, 1 shapes)
+**Valve Steam Deck** (3 machines, 0 shapes)
 
-Steam Deck (LCD) (2022), Steam Deck LCD AC adapter (US) (2022) *built*, Steam Deck (OLED) (2023).
+Steam Deck (LCD) (2022) *built*, Steam Deck LCD AC adapter (US) (2022) *built*, Steam Deck (OLED) (2023).
 
 **Various Open reel tape** (1 machines, 0 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (908 machines, 64 shapes to build)
+### Phase 4: Apple (908 machines, 56 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1308,9 +1308,9 @@ Apple TV (1st generation) (2007) *built*, Apple TV (2nd generation) (2010) *buil
 
 Apple Watch (1st generation) (38 mm) (2015) *built*, Apple Watch (1st generation) (42 mm) (2015) *built*, Apple Watch Series 1 (38 mm) (2016) *built*, Apple Watch Series 1 (42 mm) (2016) *built*, Apple Watch Series 2 (38 mm) (2016) *built*, Apple Watch Series 2 (42 mm) (2016) *built*, Apple Watch Series 3 (38 mm) (2017) *built*, Apple Watch Series 3 (42 mm) (2017) *built*, Apple Watch Series 4 (40 mm) (2018) *built*, Apple Watch Series 4 (44 mm) (2018) *built*, Apple Watch Series 5 (40 mm) (2019) *built*, Apple Watch Series 5 (44 mm) (2019) *built*, Apple Watch SE (40 mm) (2020) *built*, Apple Watch SE (44 mm) (2020) *built*, Apple Watch Series 6 (40 mm) (2020) *built*, Apple Watch Series 6 (44 mm) (2020) *built*, Apple Watch Series 7 (41 mm) (2021) *built*, Apple Watch Series 7 (45 mm) (2021) *built*, Apple Watch SE 2 (40 mm) (2022) *built*, Apple Watch SE 2 (44 mm) (2022) *built*, Apple Watch Series 8 (41 mm) (2022) *built*, Apple Watch Series 8 (45 mm) (2022) *built*, Apple Watch Ultra (49 mm) (2022) *built*, Apple Watch Series 9 (41 mm) (2023) *built*, Apple Watch Series 9 (45 mm) (2023) *built*, Apple Watch Ultra 2 (49 mm) (2023) *built*, Apple Watch Series 10 (42 mm) (2024) *built*, Apple Watch Series 10 (46 mm) (2024) *built*, Apple Watch SE 3 (40 mm) (2025) *built*, Apple Watch SE 3 (44 mm) (2025) *built*, Apple Watch Series 11 (42 mm) (2025) *built*, Apple Watch Series 11 (46 mm) (2025) *built*, Apple Watch Ultra 3 (49 mm) (2025) *built*, Apple Watch Series 12 (42 mm) (2026) *built*, Apple Watch Series 12 (46 mm) (2026) *built*, Apple Watch Ultra 4 (49 mm) (2026) *built*.
 
-**Camera** (7 machines, 5 shapes)
+**Camera** (7 machines, 2 shapes)
 
-QuickTake 100 (1994), QuickTake 100 AA cell (1994), QuickTake 100 battery door (1994), QuickTake 150 (1995), QuickTake 200 (1996), iSight (external) (2003), QuickTake 100 Plus.
+QuickTake 100 (1994) *built*, QuickTake 100 AA cell (1994) *built*, QuickTake 100 battery door (1994) *built*, QuickTake 150 (1995), QuickTake 200 (1996), iSight (external) (2003), QuickTake 100 Plus.
 
 **Centris** (3 machines, 0 shapes)
 
@@ -1432,9 +1432,9 @@ Xserve (2002) *built*, Xserve (Slot Load) (2003) *built*, Xserve G4 Cluster Node
 
 eMac (2002) *built*, eMac (ATI Graphics) (2003) *built*, eMac (USB 2.0) (2004) *built*, eMac (2005) *built*.
 
-**iBook** (26 machines, 5 shapes)
+**iBook** (26 machines, 0 shapes)
 
-iBook (1999) *built*, iBook G3 AirPort card (1999), iBook G3 RAM shield (1999), iBook G3 battery (1999), iBook G3 battery door (1999), iBook G3 keyboard (1999) *built*, iBook G3 power adapter (1999), iBook (FireWire) (2000) *built*, iBook SE (2000) *built*, iBook (Dual USB) (2001) *built*, iBook (Late 2001) *built*, iBook (14.1 LCD) (2002) *built*, iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (12-inch) (2002) *built*, iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (14-inch) (2002) *built*, iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (12-inch) (2002) *built*, iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (14-inch) (2002) *built*, iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (12-inch) (2003) *built*, iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (14-inch) (2003) *built*, iBook G4 (2003, 12-inch) *built*, iBook G4 (2003, 14-inch) *built*, iBook G4 (Early 2004) (12-inch) *built*, iBook G4 (Early 2004) (14-inch) *built*, iBook G4 (Late 2004) (12-inch) *built*, iBook G4 (Late 2004) (14-inch) *built*, iBook G4 (Mid 2005) (12-inch) *built*, iBook G4 (Mid 2005) (14-inch) *built*.
+iBook (1999) *built*, iBook G3 AirPort card (1999) *built*, iBook G3 RAM shield (1999) *built*, iBook G3 battery (1999) *built*, iBook G3 battery door (1999) *built*, iBook G3 keyboard (1999) *built*, iBook G3 power adapter (1999) *built*, iBook (FireWire) (2000) *built*, iBook SE (2000) *built*, iBook (Dual USB) (2001) *built*, iBook (Late 2001) *built*, iBook (14.1 LCD) (2002) *built*, iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (12-inch) (2002) *built*, iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (14-inch) (2002) *built*, iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (12-inch) (2002) *built*, iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (14-inch) (2002) *built*, iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (12-inch) (2003) *built*, iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (14-inch) (2003) *built*, iBook G4 (2003, 12-inch) *built*, iBook G4 (2003, 14-inch) *built*, iBook G4 (Early 2004) (12-inch) *built*, iBook G4 (Early 2004) (14-inch) *built*, iBook G4 (Late 2004) (12-inch) *built*, iBook G4 (Late 2004) (14-inch) *built*, iBook G4 (Mid 2005) (12-inch) *built*, iBook G4 (Mid 2005) (14-inch) *built*.
 
 **iMac** (68 machines, 0 shapes)
 

@@ -13,14 +13,15 @@ import type { Lay } from "../placing.ts";
 import { loadCells } from "./bays.ts";
 import { bar, circle, facing, type Gadget, inset, type Piece, place, type Point, roundRect, sheet, solid, stud, surface, turned } from "../solid.ts";
 import { flats, spot, strokes } from "./calculator-parts.ts";
+import { written } from "./calculator-letters.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { detail, fitted } from "./organiser-parts.ts";
 import { body, crossScrew } from "./pocket-parts.ts";
 import { tub } from "./usb-parts.ts";
 
 const key = "apple-quicktake-100";
-const shell = "plastic-grey";
-const shade = "plastic-charcoal";
+const shell = "plastic-charcoal";
+const shade = "plastic-char";
 const dark = "plastic-char";
 const fine = { plain: true, weight: 0.6 };
 const main = { plain: true, weight: 1.45 };
@@ -97,7 +98,9 @@ function bridge(): Piece[] {
   const points: Point[] = [[-8, 61], ...curve([-8, 61], [-9, 20], [-18, -31], [-29, -64], 14)];
   const edge = (offset: number) => points.map(([x, z]): Vec3 => [x + offset, heightAt(ridge, x + offset) + 0.06, -z]);
   const mesh = surface([edge(-0.3), edge(0.3)]);
-  return [solid(shade, mesh, place(), { ...fine, weight: 0.3 })];
+  // the model word on the top, read from the back of the camera
+  const word = strokes("key-chalk", written("QuickTake 100", 4.4), 0.55, top(25, 51.55, 44).multiply(place(0, 0, 0, 0, 0, 180)), { weight: 0.25 }, 0.05);
+  return [solid(shade, mesh, place(), { ...fine, weight: 0.3 }), word];
 }
 
 // Controls on the raised edge of the grip and on the rear panel.

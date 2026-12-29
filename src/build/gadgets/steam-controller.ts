@@ -66,8 +66,8 @@ function body() {
     [x - dx * 0.12, rim(x, z) + h, z - dz * 0.12]);
   return { under, pieces: [
     solid("plastic-gloss", crown, place(), { ...fine, crease: 180 }),
-    solid("matte-black", grips, place(), { ...fine, crease: 180 }),
-    solid("matte-black", bottom, place(), { ...fine, crease: 180 }),
+    solid("nas-graphite", grips, place(), { ...fine, crease: 180 }),
+    solid("nas-graphite", bottom, place(), { ...fine, crease: 180 }),
     solid("hole", surface([seam(0.25), seam(-0.25)]), place(), fine),
     solid("plastic-black", line, place(), { only: "drawing", plain: true, weight: 1.3, crease: 180 }),
   ] };

@@ -468,10 +468,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
   "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),
-};
-
-/** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
-export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   ...IBOOK,
   ...QUICKTAKE,
   "steam-controller-usb-cable": controllerCable,
@@ -491,6 +487,9 @@ export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-switch-joy-con": joyPair,
   "nintendo-switch-joy-con-grip": joyGrip,
 };
+
+/** Standalone drawings awaiting review. */
+export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {};
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {

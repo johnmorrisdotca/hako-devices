@@ -1,4 +1,5 @@
 import { BufferGeometry, Float32BufferAttribute } from "three";
+import { loadCells } from "./bays.ts";
 import type { DeviceState } from "../../moving.ts";
 import { inside } from "../bore.ts";
 import { doorOf, type Doored } from "../doors.ts";
@@ -106,7 +107,7 @@ function back(state: DeviceState | undefined): Doored {
     pieces.push(head);
   }
   const door = facing.back(44, 39, -10.4);
-  return {
+  const rear: Doored = {
     pieces,
     doors: [
       doorOf(key, "battery", state, {
@@ -121,6 +122,8 @@ function back(state: DeviceState | undefined): Doored {
       }),
     ],
   };
+  loadCells(rear, key, state);
+  return rear;
 }
 
 function pocket(colour: boolean, state?: DeviceState): Doored {
