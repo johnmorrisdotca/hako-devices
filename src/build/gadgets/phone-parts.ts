@@ -121,6 +121,7 @@ export interface PhoneKey {
   mat: Material;
   /** How far the top of the cap stands from the face. */
   high?: number;
+  shoulder?: number;
   says?: readonly Says[];
   ink?: Material;
   /** A key that rocks has the names of its arms, and turns by `turn` degrees about `pivot`. */
@@ -155,7 +156,7 @@ export function phoneKeys(keys: readonly PhoneKey[], { face, well = 0.35, wellMa
     const own = outline.map(turned);
     const plain = drawn?.map(turned);
     const press = { names: arms ?? [name], travel };
-    const cap: Solid = solid(mat, domed(own, high), at, { weight: 0.55, plain: true, tint: true, press, line: skin(plain ? [atDepth(plain, high - 0.05), atDepth(plain, high)] : [atDepth(own, 0), atDepth(own, high)], 30, [false, true]) });
+    const cap: Solid = solid(mat, domed(own, high, key.shoulder), at, { weight: 0.55, plain: true, tint: true, press, line: skin(plain ? [atDepth(plain, high - 0.05), atDepth(plain, high)] : [atDepth(own, 0), atDepth(own, high)], 30, [false, true]) });
     // the gap is in the mesh only: in a drawing the cap's own line says as much for fewer bytes
     const gap: Piece[] = well > 0 ? [pushed(wellMat, inset(outline, -well), 0.12, 0, place(0, 0, face - 0.02), { weight: 0, only: "mesh" })] : [];
     const writing = says.flatMap(({ word, lines, high: size = 2.4, thick = size * 0.13, at: [dx, dy] = [0, 0], turn: tilt = 0, ink = key.ink ?? "case-ink", only }) => {

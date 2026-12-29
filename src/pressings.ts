@@ -90,6 +90,11 @@ const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", 
 const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650", "blackberry-bold-9700", "blackberry-curve-8310"];
 const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
 const phones = {
+  ...Object.fromEntries([
+    "nokia-1011", "nokia-8210", "nokia-8250", "nokia-7610", "nokia-7600",
+    "n-gage", "n-gage-qd", "nokia-n70", "nokia-n73", "nokia-n82",
+  ].map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
+  "nokia-7280": { sound: "phone-key" as const, typed: { Enter: "navi", ArrowLeft: "soft-left", ArrowRight: "soft-right", Home: "send", End: "end" } },
   ...Object.fromEntries(CANDYBARS.map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   ...Object.fromEntries(THUMB_BARS.map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
   ...Object.fromEntries(["bold-9900", "curve-8300", "curve-8520"].map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),

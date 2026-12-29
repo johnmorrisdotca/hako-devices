@@ -345,6 +345,17 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["hp-25", "HP-25", "classics", [68, 30, 130], {}],
   ["hp-41c", "HP-41C", "classics", [79, 34, 144], {}],
   ["hp-200lx", "HP 200LX", "classics", [160, 86.4, 25.4], {}],
+  ["nokia-1011", "Nokia 1011", "classics", [60, 45, 212.5], {}],
+  ["nokia-8210", "Nokia 8210", "classics", [44.5, 17.4, 101.5], {}],
+  ["nokia-8250", "Nokia 8250", "classics", [44.5, 17.4, 101.5], {}],
+  ["nokia-7610", "Nokia 7610", "classics", [53, 19, 109], {}],
+  ["nokia-7600", "Nokia 7600", "classics", [78, 19, 87], {}],
+  ["nokia-7280", "Nokia 7280", "classics", [34, 19, 115], {}],
+  ["n-gage", "N-Gage", "classics", [133.7, 20.2, 69.7], {}],
+  ["n-gage-qd", "N-Gage QD", "classics", [118, 22, 68], {}],
+  ["nokia-n70", "Nokia N70", "classics", [53, 21.8, 108.8], {}],
+  ["nokia-n73", "Nokia N73", "classics", [50.7, 19, 110.7], {}],
+  ["nokia-n82", "Nokia N82", "classics", [50.2, 17.3, 112], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

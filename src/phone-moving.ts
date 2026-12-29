@@ -82,10 +82,27 @@ export function slabHinge({ wide, h, open, flip }: SlabFold): { spine: number; a
   return { spine, at: flip ? [0, h - spine, 0] : [spine - wide / 2, 0, 0] };
 }
 
-export const PHONE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries(Object.entries(FOLDS).map(([key, fold]): [string, Readonly<Record<string, Opening>>] => {
+const slide = (travel: number): Opening => ({
+  hinge: { at: [0,0,0], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-travel,0], sound: "slide-switch",
+});
+const bars: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  "nokia-n70": { cover: slide(24) },
+  "nokia-n73": { cover: slide(21) },
+  "nokia-n82": { shutter: slide(10.6) },
+  "nokia-7280": {
+    slide: slide(18),
+    wheel: { hinge: { at: [0,22.5,8.4], axis: [0,0,1] }, angle: 360, angleFrom: null, sound: "wheel" },
+  },
+  "n-gage-qd": {
+    card: { hinge: { at: [0,0,-4.6], axis: [1,0,0] }, angle: 98, angleFrom: null, sound: "card-click" },
+    cover: { ...slide(5), lift: [0,0,-19], sound: "battery-door" },
+  },
+};
+
+export const PHONE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = { ...bars, ...Object.fromEntries(Object.entries(FOLDS).map(([key, fold]): [string, Readonly<Record<string, Opening>>] => {
   const opening: Opening = isHinged(fold)
     ? { hinge: { at: foldPlan(fold).at, axis: [1, 0, 0] }, angle: -fold.angle, angleFrom: null, sound: "flip" }
     : { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, fold.travel, 0], sound: "flip" };
   return [key, { [foldPart(fold)]: opening }];
 }).concat(Object.entries(SLAB_FOLDS).map(([key, fold]) =>
-  [key, { lid: { hinge: { at: slabHinge(fold).at, axis: fold.flip ? [1, 0, 0] : [0, 1, 0] }, angle: -180, angleFrom: null, sound: "flip" } as Opening }])));
+  [key, { lid: { hinge: { at: slabHinge(fold).at, axis: fold.flip ? [1, 0, 0] : [0, 1, 0] }, angle: -180, angleFrom: null, sound: "flip" } as Opening }]))) };
