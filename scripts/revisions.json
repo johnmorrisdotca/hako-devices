@@ -304,7 +304,7 @@
   "insta360-x4-battery": [{"revision":1,"version":"1.14.0","hash":"4495040454aaabdf"}],
   "intellivision": [{"revision":1,"version":"0.16.0","hash":"5111e0cd83c20d75"},{"revision":2,"version":"1.12.0","hash":"4a81eb7a9e69f119"}],
   "intellivision-cartridge": [{"revision":1,"version":"next","hash":"55121d2723a51748"}],
-  "intellivision-hand-controller": [{"revision":1,"version":"next","hash":"cbb6392e15e9c955"}],
+  "intellivision-hand-controller": [{"revision":1,"version":"next","hash":"5ebe232b902d2bea"}],
   "ipad": [{"revision":1,"version":"0.1.0","hash":"e4598f732b5cc4b8"}],
   "ipad-1st-generation": [{"revision":1,"version":"0.10.0","hash":"2bc6ec73fce44fc4"}],
   "ipad-2": [{"revision":1,"version":"0.10.0","hash":"2bba91a6fcbba456"}],

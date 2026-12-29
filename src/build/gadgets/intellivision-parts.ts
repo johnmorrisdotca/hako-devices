@@ -92,9 +92,8 @@ export function intellivisionController(): Gadget {
       stud("console-disc", 20.4, 3.4, 1.1, top(0, 41, 17.4), { weight: 0.8, press: { names: ["up", "down", "left", "right"], travel: 1.4 }, group: "disc" }, 48),
       // two keys on each side
       ...[-1, 1].flatMap((s) => [-10, 6].map((z, i) => pushed("plastic-black", roundRect(10, 7, 1.2, 2), 2.6, 0.6, (s > 0 ? facing.right : facing.left)(s * 35.4, 11, z), { weight: 0.6, press: { names: [`${s > 0 ? "right" : "left"}-${i ? "lower" : "upper"}`], travel: 1.2 } }))),
-      // where the two halves meet, and the four screws underneath
+      // where the two halves meet
       ...[-1, 1].map((s) => seam([[-74, 8], [74, 8]], 0.5, (s > 0 ? facing.right : facing.left)(s * 36, 0, 0), { mat: "console-coal", weight: 0.4 })),
-      ...[[-27, -64], [27, -64], [-27, 64], [27, 64]].map(([x, z]) => sheet("hole", circle(3, 16), facing.bottom(x, 0, z), { weight: 0.5, lift: 0.06 })),
       cable("rubber", wire, 4.2, { across: 13, pitch: 6.6, ends: 18, samples: 10, sides: 5 }),
       ...trailing([solid("rubber", skin([atHeight(circle(3.4, 10), 0), atHeight(circle(3, 10), 6)], 30), place(0, 9, -75, -90), { weight: 0.4 })]),
     ],
