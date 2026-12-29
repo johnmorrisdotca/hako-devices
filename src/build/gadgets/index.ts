@@ -74,6 +74,8 @@ import { steamController } from "./steam-controller.ts";
 import { batteryCover } from "./steam-batteries.ts";
 import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
 import { BOARDS } from "./boards.ts";
+import { picoTwo } from "./pico-2.ts";
+import { cmFour, cmThree, cmThreePlus } from "./compute-modules.ts";
 import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
@@ -115,6 +117,7 @@ import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
+  "rpi-pico-2", "rpi-cm3", "rpi-cm3-plus", "rpi-cm4",
   "valve-steam-deck-lcd",
   "steam-controller",
   "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
@@ -262,6 +265,10 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...MEDIA_CARDS,
   ...DISC_CASES,
   ...BOARDS,
+  "rpi-pico-2": picoTwo,
+  "rpi-cm3": cmThree,
+  "rpi-cm3-plus": cmThreePlus,
+  "rpi-cm4": cmFour,
   ...RAM,
   ...REELS,
   ...REMOTES,

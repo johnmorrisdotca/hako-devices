@@ -34,6 +34,12 @@ export const MATERIALS = {
   "matte-black": { color: "#141517", metal: 0, rough: 0.72 },
   rubber: { color: "#0c0d0f", metal: 0, rough: 0.92 },
   "pcb-green": { color: "#1f6c40", metal: 0, rough: 0.5 },
+  "pcb-teal": { color: "#216c4d", metal: 0, rough: 0.48 },
+  "pcb-sage": { color: "#2b6a42", metal: 0, rough: 0.48 },
+  "pcb-leaf": { color: "#27663c", metal: 0, rough: 0.48 },
+  "pcb-jade": { color: "#216655", metal: 0, rough: 0.48 },
+  "lid-silver": { color: "#b0a69d", metal: 0.85, rough: 0.38 },
+  "lid-pearl": { color: "#d0c1be", metal: 0.8, rough: 0.36 },
   "pcb-blue": { color: "#1f55b8", metal: 0, rough: 0.5 },
   // a display's thin metal frame, silver going beige
   "frame-beige": { color: "#cbc3ad", metal: 0.55, rough: 0.38 },

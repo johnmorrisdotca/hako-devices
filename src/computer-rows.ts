@@ -20,4 +20,8 @@ export const COMPUTER_ROWS: typeof GADGET_ROWS = [
   ["ti-83-plus", "TI-83 Plus", "classics", [81, 20, 182], {}],
   ["ti-83-plus-silver-edition", "TI-83 Plus Silver Edition", "classics", [81, 20, 182], {}],
   ["ti-89", "TI-89", "classics", [81, 20, 182], {}],
+  ["rpi-pico-2", "Raspberry Pi Pico 2", "classics", [51, 21, 3.9], {"usb-micro": 1}],
+  ["rpi-cm3", "Compute Module 3", "classics", [67.6, 31, 4], {}],
+  ["rpi-cm3-plus", "Compute Module 3+", "classics", [67.6, 31, 4], {}],
+  ["rpi-cm4", "Compute Module 4", "classics", [55, 40, 4.7], {}],
 ];

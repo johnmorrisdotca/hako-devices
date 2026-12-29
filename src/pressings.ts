@@ -169,6 +169,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "ti-89": { sound: "dome-key", typed: { ...GRAPHING_KEYS, Equal: "equal" } },
   "atari-lynx": { sound: "pad-button" },
   "atari-jaguar": { sound: "click-key" },
+  "rpi-pico-2": { sound: "click-key" },
   "atari-2600-four-switch": { sound: "slide-switch" },
   "sony-tps-l2": { sound: "tape-key" },
   "sony-wm-2": { sound: "tape-key" },

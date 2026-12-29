@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 822 distinct shapes still to build. 1834 entries are already built: the 954 devices in this package, plus the real models those meshes cover. 1877 entries have a sourced size; the other 950 are `null` on purpose.**
+**2827 machines. 819 distinct shapes still to build. 1838 entries are already built: the 958 devices in this package, plus the real models those meshes cover. 1881 entries have a sourced size; the other 946 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -165,11 +165,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPhone | 1 | 0 | 0 |
 |  | Generic | 1 | 0 | 0 |
 |  | Compute Module | 1 | 0 | 0 |
-| **7** | **Raspberry Pi** | **19** | **10** | **4** |
-|  | Compute Module | 6 | 3 | 0 |
+| **7** | **Raspberry Pi** | **19** | **7** | **8** |
+|  | Compute Module | 6 | 1 | 3 |
 |  | Model A and B | 4 | 3 | 1 |
 |  | Zero | 4 | 0 | 2 |
-|  | Pico | 4 | 3 | 1 |
+|  | Pico | 4 | 2 | 2 |
 |  | Keyboard computer | 1 | 1 | 0 |
 | **8** | **TV sticks and boxes** | **78** | **73** | **3** |
 |  | Roku players | 54 | 54 | 0 |
@@ -303,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **822** | **1877** |
+|  | **Total** | **2827** | **819** | **1881** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1531,11 +1531,11 @@ Raspberry Pi 1 B+ (2014) *built*, Raspberry Pi 2 B (2015) *built*, Raspberry Pi 
 
 Five-bay NAS *built*, Four-bay NAS *built*, One-bay NAS *built*, Rack NAS *built*, Two-bay NAS *built*.
 
-### Phase 7: Raspberry Pi (19 machines, 10 shapes to build)
+### Phase 7: Raspberry Pi (19 machines, 7 shapes to build)
 
-**Compute Module** (6 machines, 3 shapes)
+**Compute Module** (6 machines, 1 shapes)
 
-Compute Module 1 (2014), Compute Module 3 (2017), Compute Module 3+ (2019), Compute Module 4 (2020), Compute Module 5 (2024), Compute Module 4S.
+Compute Module 1 (2014), Compute Module 3 (2017) *built*, Compute Module 3+ (2019) *built*, Compute Module 4 (2020) *built*, Compute Module 5 (2024), Compute Module 4S.
 
 **Keyboard computer** (1 machines, 1 shapes)
 
@@ -1545,9 +1545,9 @@ Raspberry Pi 500+ (2025).
 
 Raspberry Pi 1 Model B (2012), Raspberry Pi 1 Model A (2013), Raspberry Pi 1 Model A+ (2014), Raspberry Pi 2 Model B v1.2 (2016) *built*.
 
-**Pico** (4 machines, 3 shapes)
+**Pico** (4 machines, 2 shapes)
 
-Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024), Raspberry Pi Pico 2 W.
+Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022), Raspberry Pi Pico 2 (2024) *built*, Raspberry Pi Pico 2 W.
 
 **Zero** (4 machines, 0 shapes)
 
