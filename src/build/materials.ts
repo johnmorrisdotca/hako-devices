@@ -154,6 +154,8 @@ export const MATERIALS = {
   "screen-face": { color: "#000000", metal: 0, rough: 0.25, glow: "#000000", strength: 1 },
   // A face for the caller's own print: clear until it is painted, in any viewer.
   print: { color: "#000000", metal: 0, rough: 0.5, alpha: 0 },
+  "foil-copper": { color: "#ce824c", metal: 0.88, rough: 0.32 },
+  "print-red": { color: "#d51c29", metal: 0, rough: 0.38 },
   /** Silver with a fine brush. The lines are a normal map the viewer makes in code, not a picture. */
   "brushed-silver": { color: "#c5c8cc", metal: 1, rough: 0.38, brush: "line" },
   /** A flat plastic with no shine. */

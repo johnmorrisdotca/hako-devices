@@ -173,19 +173,29 @@ import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
 <HakoDevice build={{ board: "pi4", case: "armor", hat: "pitft-28" }} />;
 ```
 
-## No logos, and a word on trademarks / ロゴなし・商標について
+## Battery labels and trademarks / 電池のラベルと商標
 
-**No mesh or drawing carries a logo, a mark or brand printing.** Letters on keys and buttons only say which button it is. There is a neutral `print` option, so you can paint your own words on a device at your own risk:
+Eight cells show the real products with their makers’ names and labels. Duracell Coppertop and Energizer MAX each come in AA, AAA, C and D. The other drawings and meshes carry no logos or brand printing. Letters on keys and buttons identify the controls.
 
-**メッシュにも線画にも、ロゴ、マーク、ブランド表記は入っていません。** キーやボタンの文字は、それぞれを見分けるためだけのものです。特定のブランドに結びつかない `print` オプションで、自己責任で機器に好きな文字を入れられます。
+On a machine with round cells, use `cells="energizer"` or `cells="plain"` to change the batteries behind the door. The default is `duracell`. A cell named in `with` takes priority in its own place.
+
+```html
+<hako-device key="palm-iii" cells="energizer" open="battery: 1"></hako-device>
+```
+
+All trademarks belong to their owners. Duracell and Energizer are trademarks of their respective owners. This project is not affiliated with, sponsored by or endorsed by either maker. The package’s MIT licence does not cover these marks.
+
+実物を紹介するため、8種類の乾電池にメーカー名とラベルを描いています。Duracell Coppertop と Energizer MAX はそれぞれ単3形、単4形、単2形、単1形です。ほかの線画やメッシュにはロゴやブランド表記を入れていません。キーやボタンの文字は、それぞれを見分けるためのものです。
+
+乾電池を使う機器では、`cells="energizer"` または `cells="plain"` で、ふたの中の電池を選べます。初期設定は `duracell` です。`with` で電池を指定した場所では、その指定が優先されます。
+
+商標はすべて各権利者のものです。Duracell と Energizer はそれぞれの権利者の商標です。このプロジェクトはどちらのメーカーとも提携しておらず、協賛や推奨も受けていません。このパッケージの MIT ライセンスは、これらの商標には適用されません。
+
+You can add your own words with `print` at your own risk. / `print` で好きな文字を入れられます。ご自身の責任でお使いください。
 
 ```html
 <hako-device key="mac-studio" print="Studio One"></hako-device>
 ```
-
-Product names appear only as plain descriptive words in the catalogue and the docs. All trademarks belong to their owners, and this project is not affiliated with, sponsored by or endorsed by any of them. The drawings and meshes are original work drawn from plain geometry and published sizes.
-
-製品名は、カタログとドキュメントで説明のためにだけ、普通の文字で記載しています。商標はすべて各権利者のもので、このプロジェクトはどの権利者とも提携しておらず、協賛や推奨も受けていません。線画とメッシュは、単純な図形と公開されている寸法をもとに独自に作ったものです。
 
 ## Filter by what a machine is / 機器の特徴で絞り込む
 

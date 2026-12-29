@@ -1,5 +1,6 @@
 // The demo's words that its own scripts write, in Japanese, each under its English. The page's fixed words are in scripts/page-words.ts. A machine's name, a code and a value from the data stay as they are.
 
+import { BRANDED_CELLS } from "../src/round-cells.ts";
 const JA: Readonly<Record<string, string>> = {
   Gallery: "ギャラリー",
   "Start here": "まずはここから",
@@ -91,6 +92,8 @@ const JA: Readonly<Record<string, string>> = {
   "Memory module": "メモリーモジュール",
   "Storage drive": "ストレージドライブ",
   "Battery": "電池",
+  Duracell: "デュラセル",
+  Energizer: "エナジャイザー",
   "Security key": "セキュリティキー",
   "Computer parts": "パソコンの部品",
   "Batteries": "電池",
@@ -318,6 +321,8 @@ export const japanese = (): boolean => typeof document !== "undefined" && docume
 
 /** The Japanese of a line the page writes, or the line itself when it has none. */
 export function toJapanese(english: string): string {
+  const cell = BRANDED_CELLS.find((item) => item.name === english);
+  if (cell) return cell.ja;
   if (Object.hasOwn(JA, english)) return JA[english];
   for (const [pattern, say] of PATTERNS) {
     const found = pattern.exec(english);

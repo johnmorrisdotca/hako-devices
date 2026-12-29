@@ -9,7 +9,7 @@
  * console.log(OPTION_ATTRIBUTES.includes("drawing-style")); // true
  * ```
  */
-export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "with", "wire", "sticker", "open", "pressed", "sound"] as const;
+export const OPTION_ATTRIBUTES = ["key", "part", "build", "drawing-style", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "with", "cells", "wire", "sticker", "open", "pressed", "sound"] as const;
 
 /**
  * A device and its look as plain values: the element's attributes and the embed page's query. Used by `embedCode`.
@@ -37,6 +37,8 @@ export interface DeviceOptions {
   ruler?: string;
   /** What is in the device's places: `controller-1: snes-controller, cartridge: snes-cartridge`. */
   with?: string;
+  /** Round cells behind the battery door. */
+  cells?: string;
   /** `none` shows a wired device without its wire. */
   wire?: string;
   /** A label's picture (`art`), an empty label (`plain`, or `plain: #2f6fb0`), or `none`. */
@@ -52,7 +54,7 @@ export interface DeviceOptions {
   flipped?: boolean;
 }
 
-const TEXT: readonly (keyof DeviceOptions)[] = ["key", "part", "build", "drawingStyle", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "wire", "sticker", "open", "pressed"];
+const TEXT: readonly (keyof DeviceOptions)[] = ["key", "part", "build", "drawingStyle", "mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "cells", "wire", "sticker", "open", "pressed"];
 const ATTR: Readonly<Record<string, string>> = { drawingStyle: "drawing-style", noGround: "no-ground" };
 
 /**
@@ -102,7 +104,7 @@ export function optionsFromAttributes(read: (name: string) => string | null): De
   take("part", "part");
   take("build", "build");
   take("drawing-style", "drawingStyle");
-  for (const name of ["mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "wire", "sticker", "open", "pressed"] as const) take(name, name);
+  for (const name of ["mode", "spin", "way", "label", "print", "scale", "unit", "ruler", "with", "cells", "wire", "sticker", "open", "pressed"] as const) take(name, name);
   if (flag(read("fireflies"))) options.fireflies = true;
   if (flag(read("no-ground"))) options.noGround = true;
   if (flag(read("sound"))) options.sound = true;
