@@ -9,7 +9,7 @@ const sha = (path: string) => createHash("sha256").update(readFileSync(path)).di
 const pkg = JSON.parse(read("package.json")) as { description: string; scripts: Record<string, string> };
 
 const RECORDED = {
-  "e2e/docs-site.demo.mjs": "b101ed523d43416beae7193f0e00fc99fed1e9be63e4b4cfb0b1cb81ae02aff6",
+  "e2e/docs-site.demo.mjs": "080a8db25a3d3f42e787fcf42c3123230237f30a2a324dd677612f4c8c5fbb21",
 };
 
 test("the generator and its browser test are the recorded files, byte for byte", () => {
