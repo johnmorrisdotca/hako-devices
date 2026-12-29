@@ -12,17 +12,6 @@ All notable changes to this project are written here. The format follows
 - Drew seven later Apple keyboards: the USB, Pro and white keyboards, the 2007 Wireless Keyboard and three Magic Keyboards. Every key is written on and goes down when pressed. / Appleの後のキーボードを7種描きました。USB Keyboard、Pro Keyboard、白いApple Keyboard、2007年のWireless Keyboard、Magic Keyboardの3種です。どのキーにも文字があり、押せます。
 - Drew seven Apple desk keyboards and keypads: the Macintosh Plus Keyboard and Numeric Keypad, the M0116 and Desktop Bus keyboards, Apple Keyboard II and both Extended Keyboards. Every key is written on and goes down when pressed. / Appleのキーボードとテンキーを7種描きました。Macintosh Plus Keyboard、Macintosh Numeric Keypad、M0116、Desktop Bus Keyboard、Apple Keyboard II、Extended Keyboardの2種です。どのキーにも文字があり、押せます。
 - Drew eleven Apple mice: the Lisa, Macintosh, Mouse II and IIe, both Desktop Bus mice, the Pro Mouse, the Mighty Mouse and three Magic Mice. Their buttons and tops click. / Appleのマウスを11種描きました。Lisa、Macintosh、Mouse II、Mouse IIe、Desktop Bus Mouseの2種、Pro Mouse、Mighty Mouse、Magic Mouseの3世代です。ボタンや本体の上面はクリックできます。
-- Drew the Nokia 2110, 3330, 6310 and 6310i and the Treo 650, with keys that press. / Nokia 2110、3330、6310、6310i と Treo 650 を描きました。キーは押せます。
-- Drew the Nokia 6230 and the BlackBerry Bold 9700 and Curve 8310, with keys that press. / Nokia 6230 と BlackBerry Bold 9700、Curve 8310 を描きました。キーは押せます。
-- Drew the Sony Ericsson T610 and T68i and the Siemens C35, ME45, S55 and SL45, with keys that press. / Sony Ericsson T610、T68i と Siemens C35、ME45、S55、SL45 を描きました。キーは押せます。
-- Drew the BlackBerry 7230, Bold 9000 and Curve 8900, each with its whole keyboard. / BlackBerry 7230、Bold 9000、Curve 8900 を描きました。文字キーもすべて押せます。
-- Drew Nokia phones with keys: the 1100, 1110, 3110, 3410, 3510, 3650, 5210, 6110, 6210, 6300, 6600, 8310 and E71. Each key has its digit, letters or sign and goes down when pressed, and side buttons press too. / キーのある Nokia の携帯電話を描きました（1100、1110、3110、3410、3510、3650、5210、6110、6210、6300、6600、8310、E71）。キーには数字、文字、記号があり、押すと沈みます。側面のボタンも押せます。
-- Drew 13 more Pixel phones (Pixel, Pixel XL, 2, 3a, 3a XL, 4a, 5, 8, 8 Pro, 8a, 9, 9 Pro and 9 Pro XL), each with its own back, camera group and colour, and side keys that press. / Pixel をさらに13機種（Pixel、Pixel XL、2、3a、3a XL、4a、5、8、8 Pro、8a、9、9 Pro、9 Pro XL）描きました。背面、カメラの配置、色は機種ごとに違い、側面のキーは押せます。
-- Drew the Nexus One, Nexus S, Nexus 4, Nexus 5 and Nexus 6P. / Nexus One、Nexus S、Nexus 4、Nexus 5、Nexus 6P を描きました。
-- Drew 15 Galaxy S phones (S, S II, S III, S4, S5, S6, S8, S10, S20, S21, S22, S23, S24, S24+ and S24 Ultra), each with its own camera group and colour, and side buttons that press. / Galaxy S を15機種（S、S II、S III、S4、S5、S6、S8、S10、S20、S21、S22、S23、S24、S24+、S24 Ultra）描きました。カメラの配置と色は機種ごとに違い、側面のボタンは押せます。
-- Drew the Galaxy Note II, Note 4 and Note7. / Galaxy Note II、Note 4、Note7 を描きました。
-- Drew the Galaxy Nexus, Xperia X10 and Nokia XR20, with side buttons that press. / Galaxy Nexus、Xperia X10、Nokia XR20 を描きました。側面のボタンは押せます。
-- Drew the ThinkPad T440p, with its clickpad, round power button, sockets and a battery pack that slides out. / ThinkPad T440p を描きました。クリックパッド、丸い電源ボタン、端子、取り外せるバッテリーを描いています。
 - Drew the Nokia 6131, the first phone here that folds: the lid opens on its hinge, the screen outside shows while it is shut, and every key inside goes down. / 折りたたみ携帯の第一弾、Nokia 6131 を描きました。ふたはヒンジで開き、閉じたときは外側の画面が見えます。内側のキーはすべて押せます。
 - Drew the Motorola PEBL U6 and KRZR K1, which open on their hinges, with keys that press. / 折りたたみ携帯の Motorola PEBL U6 と KRZR K1 を描きました。ヒンジで開き、キーは押せます。
 - Drew the Sony Ericsson Z530i, a folding phone with a camera and a small screen outside. / 折りたたみ携帯の Sony Ericsson Z530i を描きました。外側にカメラと小さな画面があります。
@@ -30,11 +19,37 @@ All notable changes to this project are written here. The format follows
 - Drew the Sony Ericsson W595, a sliding phone, with its camera behind. / スライド式の Sony Ericsson W595 を描きました。背面のカメラも描いています。
 - Drew the Sony Ericsson Z710i, a folding phone with a camera and a screen outside. / 折りたたみ携帯の Sony Ericsson Z710i を描きました。外側にカメラと画面があります。
 - Drew the Samsung SGH-E250 and SGH-E900, sliding phones with their cameras on the back of the upper half. / スライド式携帯の Samsung SGH-E250 と SGH-E900 を描きました。上側の背面にはカメラがあります。
-- Drew the ThinkPad X220 and X230, each with its own keyboard, the red pointing stick and the buttons under the space bar, hinges and sockets, and a battery pack that slides out of the back. / ThinkPad X220 と X230 を描きました。それぞれのキーボード、赤いポインティングスティックとスペースキーの下のボタン、ヒンジ、端子を描いています。背面のバッテリーは取り外せます。
+
+## [1.14.0] - 2026-12-28
+
+### Added
+
+- Drew 18 Nokia phones with keys: the 1100, 1110, 2110, 3110, 3330, 3410, 3510, 3650, 5210, 6110, 6210, 6230, 6300, 6310, 6310i, 6600, 8310 and E71. Each key has its digit, letters or sign and goes down when pressed. / キーのある Nokia の携帯電話を18機種（1100、1110、2110、3110、3330、3410、3510、3650、5210、6110、6210、6230、6300、6310、6310i、6600、8310、E71）描きました。キーには数字、文字、記号があり、押すと沈みます。
+- Drew the BlackBerry 7230, Bold 9000, Bold 9700, Curve 8310 and Curve 8900 and the Treo 650, each with its whole keyboard, and every key presses. / BlackBerry 7230、Bold 9000、Bold 9700、Curve 8310、Curve 8900 と Treo 650 を描きました。どれもキーボードのキーをすべて描いていて、押せます。
+- Drew the Sony Ericsson T610 and T68i and the Siemens C35, ME45, S55 and SL45, with keys that press. / Sony Ericsson T610、T68i と Siemens C35、ME45、S55、SL45 を描きました。キーが押せます。
+- Drew 13 more Pixel phones (Pixel, Pixel XL, 2, 3a, 3a XL, 4a, 5, 8, 8 Pro, 8a, 9, 9 Pro and 9 Pro XL), each with its own back, camera group and colour, and side buttons that press. / Pixel をさらに13機種（Pixel、Pixel XL、2、3a、3a XL、4a、5、8、8 Pro、8a、9、9 Pro、9 Pro XL）描きました。背面、カメラの配置、色は機種ごとに違い、側面のボタンも押せます。
+- Drew 15 Galaxy S phones (S, S II, S III, S4, S5, S6, S8, S10, S20, S21, S22, S23, S24, S24+ and S24 Ultra), each with its own camera group and colour, and side buttons that press. / Galaxy S を15機種（S、S II、S III、S4、S5、S6、S8、S10、S20、S21、S22、S23、S24、S24+、S24 Ultra）描きました。カメラの配置と色は機種ごとに違い、側面のボタンも押せます。
+- Drew the Nexus One, Nexus S, Galaxy Nexus, Nexus 4, Nexus 5 and Nexus 6P, the Galaxy Note II, Note 4 and Note7, the Xperia X10 and the Nokia XR20. Their side buttons press. / Nexus One、Nexus S、Galaxy Nexus、Nexus 4、Nexus 5、Nexus 6P、Galaxy Note II、Note 4、Note7、Xperia X10、Nokia XR20 を描きました。側面のボタンが押せます。
+- Drew the iPad Air 13-inch (M2, M3 and M4) and the iPad mini (A20 Pro) from Apple's dimensional drawings: the power key and the volume keys press. / 13インチの iPad Air（M2・M3・M4）と iPad mini（A20 Pro）を、Apple の寸法図から描きました。電源ボタンと音量ボタンが押せます。
+- Drew 18 Samsung Galaxy Tab tablets from photographs, from the first Tab to the Tab S10 FE. Their side buttons press. / Samsung の Galaxy Tab を、初代から Tab S10 FE まで18機種、写真をもとに描きました。側面のボタンが押せます。
+- Drew the Nexus 7 of 2012 and of 2013 and the Nexus 9 from photographs. Their side buttons press. / Nexus 7（2012年モデルと2013年モデル）と Nexus 9 を、写真をもとに描きました。側面のボタンが押せます。
+- Drew 12 Microsoft Surface tablets with their kickstands closed (Surface 2, the Pro 4 to the 11th edition and both Pro X): their side buttons press. / Microsoft の Surface を12機種（Surface 2、Pro 4 から第11世代まで、Pro X の2機種）、キックスタンドを閉じた状態で描きました。側面のボタンが押せます。
+- Drew the Insta360 X4 with its battery: the four keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 X4 とそのバッテリーを描きました。4つのボタンが押せて、USBカバーが開き、バッテリーはバッテリーカバーごと引き出せます。
+- Drew the Insta360 ONE X with its battery: both front keys press, the battery door opens and the battery comes out. / Insta360 ONE X とそのバッテリーを描きました。前面の2つのボタンが押せて、バッテリーカバーが開き、バッテリーを取り出せます。
+- Drew the Insta360 ONE X2 with its battery: the shutter and power keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 ONE X2 とそのバッテリーを描きました。シャッターボタンと電源ボタンが押せて、USBカバーが開き、バッテリーはバッテリーカバーごと引き出せます。
+- Drew the Insta360 X3 with its battery: the four keys press, the cable's door opens and the battery comes out with the camera's side door on it. / Insta360 X3 とそのバッテリーを描きました。4つのボタンが押せて、USBカバーが開き、バッテリーはバッテリーカバーごと引き出せます。
+- Drew the DJI Osmo Action 3, Action 4 and Action 5 Pro with their battery: the shutter and quick-switch keys press, both doors open and the battery comes out. / DJI Osmo Action 3・Action 4・Action 5 Pro とそのバッテリーを描きました。シャッターボタンとクイックスイッチボタンが押せて、2つのカバーが開き、バッテリーを取り出せます。
+- Drew the GoPro HERO3 Black, HERO3+ Black, HERO4 Black and HERO4 Silver with their batteries, and the clear waterproof case: a camera goes into the case, its keys press and its back swings down. / GoPro HERO3 Black・HERO3+ Black・HERO4 Black・HERO4 Silver とそのバッテリー、透明な防水ケースを描きました。カメラをケースに入れられます。ケースのボタンが押せて、背面のふたが下に開きます。
+- Drew the GoPro HERO5 Black, HERO6 Black, HERO7 Black, HERO (2018) and HERO8 Black with the HERO5 to 8 battery: the shutter and mode keys press, the battery door opens and the battery comes out. / GoPro HERO5 Black・HERO6 Black・HERO7 Black・HERO（2018）・HERO8 Black と、HERO5〜8用のバッテリーを描きました。シャッターボタンとモードボタンが押せて、バッテリーカバーが開き、バッテリーを取り出せます。
+- Drew the GoPro HERO9, 10, 11, 12 and 13 Black with their batteries: the shutter and mode keys press, the battery door opens and the battery slides out. / GoPro HERO9・10・11・12・13 Black と、それぞれに対応するバッテリーを描きました。シャッターボタンとモードボタンが押せて、バッテリーカバーが開き、バッテリーを取り出せます。
+- Drew the GoPro HD HERO, HERO2, HERO4 Session, HERO5 Session and MAX and the first DJI Osmo Action. Their buttons press, the battery comes out of the HD HERO and HERO2, and the side door of the two Sessions opens. / GoPro HD HERO・HERO2・HERO4 Session・HERO5 Session・MAX と、初代の DJI Osmo Action を描きました。ボタンが押せます。HD HERO と HERO2 はバッテリーを取り出せて、2つの Session は側面のカバーが開きます。
+- Drew the ThinkPad T440p, with its clickpad, round power button, sockets and a battery pack that slides out. / ThinkPad T440p を描きました。クリックパッド、丸い電源ボタン、端子、取り外せるバッテリーを描いています。
+- Drew the ThinkPad X220 and X230, each with its own keyboard, the red pointing stick and the buttons under the space bar, hinges and sockets, and a battery pack that slides out of the back. / ThinkPad X220 と X230 を描きました。それぞれのキーボード、赤いトラックポイント、スペースキーの下のボタン、ヒンジ、端子を描いています。背面のバッテリーは取り外せます。
+- The SG-1000 is here, with its stick wired into it. A cartridge goes into the slot, the red key and the stick's buttons press and the stick tilts. The SG-1000 cartridge now has its back. / SG-1000 と、本体につながったジョイスティックを追加しました。カートリッジをスロットに差し込めます。赤いボタンとジョイスティックのボタンが押せて、スティックも傾きます。SG-1000 のカートリッジに背面を描き足しました。
 
 ### Changed
 
-- The black glass around the screen of the phones, iPads, iPods and watches now looks black, not middle grey. The white fronts of the silver iPads, iPod touch 5th and 6th, iPod nano 7th, Galaxy S4 and Galaxy S5 are drawn white, and the Galaxy Note7's front is blue. / スマートフォン、iPad、iPod、時計の画面のまわりの黒いガラスが、灰色ではなく黒く見えるようになりました。シルバーの iPad、iPod touch 第5・第6世代、iPod nano 第7世代、Galaxy S4、Galaxy S5 の白い前面は白に、Galaxy Note7 の前面は青にしました。
+- The black glass around the screen of the phones, iPads, iPods and watches now looks black, not middle grey. The white fronts of the silver iPads, iPod touch 5th and 6th, iPod nano 7th, Galaxy S4 and Galaxy S5 are drawn white, and the Galaxy Note7's front is blue. / スマートフォン、iPad、iPod、時計の画面のまわりの黒いガラスが、灰色ではなく黒く見えるようになりました。iPod touch 第5・第6世代、iPod nano 第7世代、Galaxy S4、Galaxy S5、シルバーの iPad は、実物どおり前面が白になり、Galaxy Note7 の前面は青になりました。
 - The sockets and sizes of the two Surface Laptop 6 models now follow the maker's documents. / Surface Laptop 6 の2機種の端子とサイズを、メーカーの資料に合わせました。
 
 ## [1.13.0] - 2026-12-28

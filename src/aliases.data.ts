@@ -1881,4 +1881,8 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "motorola-edge-2025": ["edge-2025"],
   "motorola-razr-2025": ["razr-2025"],
   "motorola-razr-plus-2025": ["razr-plus-2025"],
+  "sg-1000-joystick": ["sj-200"],
+  "insta360-one-x2": ["insta360-x2"],
+  "gopro-hero3-black": ["gopro-hero3"],
+  "gopro-hero-2018": ["gopro-hero-2018-edition"],
 };

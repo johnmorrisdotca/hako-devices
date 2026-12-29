@@ -14,7 +14,7 @@ export type Plateau = readonly [x: number, y: number, w: number, h: number, r: n
 /** A band of another material across the back: from the top, its height, its material, how far in from the sides it stops and its corner radius. */
 export type BackPanel = readonly [y: number, h: number, material: Material, inset?: number, r?: number];
 
-export type EdgeKind = "button" | "round" | "switch" | "tray" | "lightning" | "usb-c" | "dock-30" | "jack" | "micro-usb" | "grille" | "control";
+export type EdgeKind = "button" | "round" | "switch" | "tray" | "lightning" | "usb-c" | "dock-30" | "jack" | "micro-usb" | "grille" | "control" | "usb-a" | "mini-dp" | "micro-hdmi" | "surface-connect";
 
 /**
  * One thing on an edge: its kind, its middle measured along the edge, and its length (a round button's or a jack's, its width across). Down the left and right edges from the top; across the top and bottom
@@ -34,6 +34,8 @@ export interface SlabBody {
   edge?: number;
   /** Stands long side down: the top of the slab as it is held is on the left, seen from the front. */
   landscape?: boolean;
+  /** The row's numbers are written as it stands, long side across: a tablet held wide. */
+  wide?: boolean;
   /** The plate in front of the picture, when it is not black glass: a white or coloured front, the plastic of an iPod's face. */
   face?: Material;
   /** The picture: width, height, from the top of the slab to its top edge, its corner radius, and how far right of the middle it sits when it is not centred. */
@@ -53,8 +55,8 @@ export interface SlabBody {
     receiver?: readonly [w: number, h: number, y: number];
     /** A home key that is a rounded bar or square: its middle from the top, width, height and corner radius. */
     key?: readonly [y: number, w: number, h: number, r: number];
-    /** More speaker slots on the face: width, height and middle from the top, in the middle across. */
-    speakers?: readonly (readonly [w: number, h: number, y: number])[];
+    /** More speaker slots on the face: width, height, middle from the top and, when not in the middle across, middle from the left. */
+    speakers?: readonly (readonly [w: number, h: number, y: number, x?: number])[];
   };
   back: {
     plateau?: Plateau;
@@ -71,6 +73,10 @@ export interface SlabBody {
     reader?: Spot;
     /** Rounded windows on the back, or on its plateau: a speaker grille, a flash's frame. From the left as seen from behind, from the top, width, height, corner radius and material (a dark hole when none is given). */
     slots?: readonly (readonly [x: number, y: number, w: number, h: number, r: number, material?: Material])[];
+    /** The round metal contacts for a keyboard or a dock. */
+    contacts?: readonly Spot[];
+    /** A patch of another material anywhere on the back: from the left as seen from behind, from the top, its width, height and corner radius. */
+    patches?: readonly (readonly [x: number, y: number, w: number, h: number, r: number, material: Material])[];
   };
   left?: readonly EdgePart[];
   right?: readonly EdgePart[];
@@ -81,7 +87,7 @@ export interface SlabBody {
 }
 
 /** The opening of each kind of socket, from the standard it follows: its length along the edge and its width. */
-const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8] };
+const SOCKET_SIZE: Readonly<Record<string, readonly [number, number]>> = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8], "usb-a": [12.5, 5], "mini-dp": [7.5, 4.6], "micro-hdmi": [6.4, 2.8], "surface-connect": [20, 2.4] };
 
 const upright: Vec3 = [90, 0, 0];
 
@@ -137,10 +143,10 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number) {
     add("steel", roundedFace(w, h, key[3], 8), [cx, cy, 0.16]);
     add(button, roundedFace(w - 0.9, h - 0.9, key[3] - 0.45, 8), [cx, cy, 0.18]);
   }
-  for (const [w, h, y] of speakers ?? []) {
+  for (const [w, h, y, u = W / 2] of speakers ?? []) {
     const [pw, ph] = across(w, h);
-    const [x, yy] = at(W / 2, y);
-    add("alu-dark", roundedFace(pw, ph, h / 2), [x, yy, 0.22]);
+    const [x, yy] = at(u, y);
+    add("alu-dark", roundedFace(pw, ph, Math.min(w, h) / 2), [x, yy, 0.22]);
   }
   if (camera) {
     const [x, y] = at(camera[0], camera[1]);
@@ -161,7 +167,7 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
   const at = placer(body, W, H);
   const fromBehind = (x: number, y: number) => at(W - x, y);
   const across = (w: number, h: number): [number, number] => (body.landscape ? [h, w] : [w, h]);
-  const { plateau, rise, lenses, flash, flashPill, lidar, mics, panels, reader, slots } = body.back;
+  const { plateau, rise, lenses, flash, flashPill, lidar, mics, panels, reader, slots, contacts, patches } = body.back;
   let face = -t;
   for (const [y, h, material, inset, r] of panels ?? []) {
     const [cx, cy] = at(W / 2, y + h / 2);
@@ -171,6 +177,11 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
   // what lies flat on the back lies over its bands, not under them
   if (panels?.length) face = -t - 0.045;
   const base = face;
+  for (const [x, y, w, h, r, material] of patches ?? []) {
+    const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
+    const [pw, ph] = across(w, h);
+    add(material, roundedFace(pw, ph, Math.max(0.01, r), 8), [cx, cy, face - 0.05], [0, 180, 0]);
+  }
   if (plateau) {
     const [x, y, w, h, r, up, material = body.shell] = plateau;
     const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
@@ -215,6 +226,11 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     add("alu-dark", disc(reader[2], 24), [cx, cy, surface(reader[0], reader[1]) - 0.05], [0, 180, 0]);
     add("steel", disc(reader[2] * 0.82, 24), [cx, cy, surface(reader[0], reader[1]) - 0.06], [0, 180, 0]);
     add("alu-dark", disc(reader[2] * 0.68, 24), [cx, cy, surface(reader[0], reader[1]) - 0.07], [0, 180, 0]);
+  }
+  for (const [x, y, r] of contacts ?? []) {
+    const [cx, cy] = fromBehind(x, y);
+    add("alu-dark", disc(r, 16), [cx, cy, surface(x, y) - 0.06], [0, 180, 0]);
+    add("steel", disc(r * 0.7, 16), [cx, cy, surface(x, y) - 0.07], [0, 180, 0]);
   }
   for (const [x, y, r] of mics ?? []) {
     const [cx, cy] = fromBehind(x, y);

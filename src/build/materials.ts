@@ -97,6 +97,8 @@ export const MATERIALS = {
   "shell-dark-blue": { color: "#2d333b", metal: 0.9, rough: 0.38 },
   "shell-sand": { color: "#d9d0bf", metal: 0.5, rough: 0.4 },
   "shell-graphite": { color: "#28292d", metal: 0.9, rough: 0.4 },
+  // the blue-grey of the Galaxy Tab S5e and S10 FE backs
+  "shell-cool-grey": { color: "#78828f", metal: 0.35, rough: 0.45 },
   "shell-blue": { color: "#7f9fc4", metal: 0.4, rough: 0.42 },
   "shell-violet": { color: "#a79cc2", metal: 0.4, rough: 0.42 },
   "shell-silver": { color: "#d3d5d8", metal: 0.9, rough: 0.34 },

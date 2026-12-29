@@ -30,6 +30,7 @@ import { pcEngine, turboGrafx } from "./consoles-nec.ts";
 import { superFamicom, wii } from "./consoles-nintendo.ts";
 import { WII_U, WII_U_DRAFTS } from "./wii-u.ts";
 import { masterSystem, saturn } from "./consoles-sega.ts";
+import { sg1000, sg1000Joystick } from "./consoles-sg.ts";
 import { ps2, ps4 } from "./consoles-sony.ts";
 import { PLAYSTATION } from "./playstation.ts";
 import { POWER_MAC } from "./power-mac.ts";
@@ -74,6 +75,15 @@ import { REELS } from "./reels.ts";
 import { REMOTES } from "./remotes.ts";
 import { SECURITY_KEYS } from "./security-keys.ts";
 import { SSDS } from "./ssds.ts";
+import { GOPROS } from "./gopro.ts";
+import { housing } from "./gopro-housing.ts";
+import { GOPROS_4 } from "./gopro4.ts";
+import { GOPROS_5 } from "./gopro5.ts";
+import { GOPROS_EARLY } from "./gopro-early.ts";
+import { GOPRO_MAX } from "./gopro-max.ts";
+import { OSMOS } from "./osmo-action.ts";
+import { INSTA360S } from "./insta360.ts";
+import { INSTA360_ONES } from "./insta360-one.ts";
 import { MEDIA_CARDS } from "./media-cards.ts";
 import { MEMORY_CARDS } from "./memory-cards.ts";
 import { macKeyboard, roundMouse } from "./pointing.ts";
@@ -94,10 +104,19 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "wii-u-pro-controller", "wii-u-gamepad",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
   "vectrex-controller",
-  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse",
+  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse", "sg-1000-joystick",
 ]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
+  ...GOPROS,
+  ...GOPROS_5,
+  ...GOPROS_4,
+  ...GOPROS_EARLY,
+  ...GOPRO_MAX,
+  ...OSMOS,
+  ...INSTA360S,
+  ...INSTA360_ONES,
+  "gopro-hero-housing": housing,
   "google-chromecast-1st-generation": chromecast,
   "macintosh-keyboard": macKeyboard,
   "zx-spectrum-16k-48k": zxSpectrum,
@@ -161,6 +180,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "steam-controller-aa-cell": aaCell,
   "steam-controller-receiver": receiver,
   "master-system-original": masterSystem,
+  "sg-1000": sg1000,
+  "sg-1000-joystick": sg1000Joystick,
   "saturn-model-1": saturn,
   "pc-engine": pcEngine,
   "turbografx-16": turboGrafx,

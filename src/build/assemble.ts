@@ -162,7 +162,7 @@ const gadgetArt = (make: Making): BaseArt => {
 const bodyArt = (body: SlabBody): BaseArt => {
   const device = SLAB_ROWS.find(([key]) => key === body.key);
   if (!device) throw new Error(`no catalogue row for the body ${body.key}`);
-  const kind = body.landscape ? "desktop" : "phone";
+  const kind = body.landscape || body.wide ? "desktop" : "phone";
   return { mesh: (m, { stand, state }) => void tablets.standing(m, slabOptions(body, device[2], kind, state), stand), draw: (d, m) => void drawSlabBody(d, m, body) };
 };
 
