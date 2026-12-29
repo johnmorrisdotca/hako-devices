@@ -39,6 +39,11 @@ All notable changes to this project are written here. The format follows
 - The Sega Mark III and the SG-1000 II are here: a cartridge goes in, the Mark III also takes a My Card, and their keys press. / Sega Mark III と SG-1000 II を追加しました。カートリッジが挿せて、Mark III には My Card も挿せます。本体のボタンが押せます。
 - The second, USB-C and Pro Apple Pencils and the AirTag's leather key ring are here. The end of the USB-C Pencil slides open. / Apple Pencil（第2世代、USB-C、Pro）と AirTag のレザーキーリングを追加しました。USB-C の Apple Pencil は、端をスライドして開けられます。
 - The Intellivision cartridge and hand controller are here. The cartridge goes into the right side of the console; the controller's keys, disc and side buttons press. / Intellivision のカートリッジとハンドコントローラーを追加しました。カートリッジは本体の右側に差し込めます。コントローラーの数字ボタン、ディスク、側面のボタンが押せます。
+- Drew six Nokia sliders and five Communicators, which slide and unfold to show their keys. / Nokiaのスライド式の電話を6台と、Communicatorを5台描きました。スライドさせたり開いたりすると、キーが出てきます。
+- Drew the Xbox One S and Xbox One X. / Xbox One SとXbox One Xを描きました。
+- Drew ten BlackBerry devices, from the first pagers to the Torch, which slides open, with every key written on and pressing. / BlackBerryを10台描きました。初めのころのポケベル型から、スライドして開くTorchまでです。どのキーにも文字があり、押せます。
+- Drew fourteen Apple printers, from the ImageWriter to the StyleWriter. / Appleのプリンターを14台描きました。ImageWriterからStyleWriterまでです。
+- Drew eight Sony Ericsson and Motorola phones, with camera covers that slide on three of them. / Sony EricssonとMotorolaの電話を8台描きました。そのうち3台は、カメラのふたがスライドします。
 - Drew eleven Nokia phones, the N-Gage pair and the N73 and N82 among them, with every key written on and pressing. / Nokiaの電話を11台描きました。N-Gageの2台とN73、N82も入っています。どのキーにも文字があり、押せます。
 - Drew nine Hewlett-Packard calculators and the 200LX palmtop, with every key written on and pressing. / Hewlett-Packardの電卓と小型パソコン200LXを合わせて9つ描きました。どのキーにも文字があり、押せます。
 - Drew nine Microsoft Surface tablets with kickstands that open. / MicrosoftのSurfaceタブレットを9つ描きました。後ろのスタンドが開きます。

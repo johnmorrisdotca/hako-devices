@@ -1,7 +1,7 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
 import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
-import { FOLDS, SLAB_FOLDS } from "./phone-moving.ts";
+import { COMMUNICATORS, FOLDS, SLAB_FOLDS, SLIDERS } from "./phone-moving.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
@@ -12,6 +12,7 @@ import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
+import { PRINTER_PRESSINGS } from "./printer-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
 import { CLASSIC_PRESSINGS } from "./classic-moving.ts";
 import { NAS_PRESSINGS } from "./nas-moving.ts";
@@ -85,6 +86,21 @@ const BLACKBERRY_KEYS = {
   ...Object.fromEntries(["w", "e", "r", "s", "d", "f", "z", "x", "c"].flatMap((name, i) => [[`Digit${i + 1}`, name], [`Numpad${i + 1}`, name]])),
   ...{ Numpad0: "0", ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "alt", AltRight: "alt", NumpadEnter: "enter", Backspace: "delete", Escape: "back", Home: "menu", End: "end" },
 };
+const PAGER_KEYS = {
+  ...Object.fromEntries(Array.from("pqwertyuio", (name, i) => [[`Digit${i}`, name], [`Numpad${i}`, name]]).flat()),
+  AltLeft: "alt", AltRight: "alt", ShiftLeft: "cap", ShiftRight: "cap", Escape: "back",
+  Backspace: "back", NumpadEnter: "enter", Home: "wheel",
+};
+const PEARL_KEYS = {
+  ...BLACKBERRY_KEYS,
+  ...Object.fromEntries(["qw", "er", "ty", "ui", "op", "as", "df", "gh", "jk", "zx", "cv", "bn"].flatMap(
+    (pair) => Array.from(pair, (letter) => [`Key${letter.toUpperCase()}`, pair]),
+  )),
+  ...Object.fromEntries(["space", "er", "ty", "ui", "df", "gh", "jk", "cv", "bn", "m"].flatMap(
+    (name, i) => [[`Digit${i}`, name], [`Numpad${i}`, name]],
+  )),
+  ShiftLeft: "shift-right", ShiftRight: "shift-right",
+};
 /** A keyboard's number pad for a phone's, with Enter for its main key. */
 const PHONE_KEYS = {
   ...Object.fromEntries([...Array(10).keys()].map((n) => [`Numpad${n}`, String(n)])),
@@ -96,12 +112,36 @@ const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", 
 /** The bars with a whole keyboard, typed with the letters. */
 const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650", "blackberry-bold-9700", "blackberry-curve-8310"];
 const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
+const COMMUNICATOR_KEYS = {
+  ...BAR_KEYS,
+  ...Object.fromEntries([...Array(10).keys()].map((n) => [`Digit${n}`, `digit-${n}`])),
+  Enter: "enter", Backspace: "delete", ShiftLeft: "shift", ShiftRight: "shift",
+  CapsLock: "caps", ControlLeft: "ctrl", AltLeft: "chr", Escape: "esc", Space: "space", Tab: "tab",
+  ArrowUp: "arrow-up", ArrowDown: "arrow-down", ArrowLeft: "arrow-left", ArrowRight: "arrow-right",
+  Comma: "comma", Period: "period", Slash: "slash", Minus: "minus", Equal: "equals", Semicolon: "colon",
+  ContextMenu: "keyboard-menu",
+};
 const phones = {
+  ...Object.fromEntries(Object.keys(SLIDERS).map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
+  ...Object.fromEntries(Object.keys(COMMUNICATORS).map((key) => [key, { sound: "thumb-key" as const, typed: COMMUNICATOR_KEYS }])),
   ...Object.fromEntries([
     "nokia-1011", "nokia-8210", "nokia-8250", "nokia-7610", "nokia-7600",
     "n-gage", "n-gage-qd", "nokia-n70", "nokia-n73", "nokia-n82",
   ].map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   "nokia-7280": { sound: "phone-key" as const, typed: { Enter: "navi", ArrowLeft: "soft-left", ArrowRight: "soft-right", Home: "send", End: "end" } },
+  ...Object.fromEntries(["sony-ericsson-k700", "sony-ericsson-k750", "sony-ericsson-w800", "sony-ericsson-k800", "sony-ericsson-w810"].map((key) => [key, { sound: "phone-key" as const, typed: { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Escape: "back" } }])),
+  "slvr-l7": { sound: "metal-pad-key" as const, typed: BAR_KEYS },
+  "rokr-e1": { sound: "phone-key" as const, typed: BAR_KEYS },
+  "motorola-q": { sound: "thumb-key" as const, typed: { ...BLACKBERRY_KEYS, ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", ShiftRight: "shift", Enter: "navi", Home: "home", Escape: "back" } },
+  ...Object.fromEntries(["blackberry-950", "blackberry-850"].map((key) => [key, { sound: "thumb-key" as const, typed: PAGER_KEYS }])),
+  ...Object.fromEntries(["blackberry-957", "blackberry-857"].map((key) => [key, {
+    sound: "thumb-key" as const, typed: { ...PAGER_KEYS, ShiftLeft: "num", Backspace: "backspace", End: "power" },
+  }])),
+  ...Object.fromEntries(["blackberry-8800", "blackberry-8820", "blackberry-tour-9630", "blackberry-torch-9800"].map(
+    (key) => [key, { sound: "thumb-key" as const, typed: { ...BLACKBERRY_KEYS, Minus: "sym", Equal: "dollar", ContextMenu: "menu" } }],
+  )),
+  "blackberry-pearl-8100": { sound: "thumb-key" as const, typed: PEARL_KEYS },
+  "blackberry-storm-9530": { sound: "phone-key" as const, typed: { Home: "menu", End: "end", Escape: "back", Enter: "send", Space: "screen" } },
   ...Object.fromEntries(CANDYBARS.map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   ...Object.fromEntries(THUMB_BARS.map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
   ...Object.fromEntries(["bold-9900", "curve-8300", "curve-8520"].map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
@@ -142,6 +182,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...PLAYSTATION_PRESSINGS,
   ...DUALSHOCK_PRESSINGS,
   ...POWER_MAC_PRESSINGS,
+  ...PRINTER_PRESSINGS,
   ...ORIGINAL_PRESSINGS,
   ...XBOX_PRESSINGS,
   ...APPLE_PRESSINGS,
@@ -225,6 +266,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "ipod-shuffle-4th-generation": { sound: "flat-key" },
   "ipod-shuffle-4th-generation-late-2012": { sound: "flat-key" },
   "ipod-shuffle-4th-generation-mid-2015": { sound: "flat-key" },
+  "xbox-one-s": { sound: "click-key" },
+  "xbox-one-x": { sound: "click-key" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

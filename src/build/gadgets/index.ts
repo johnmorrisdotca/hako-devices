@@ -8,6 +8,7 @@ import { miniJoystick } from "./retro-joystick.ts";
 import { miniMouse } from "./retro-mouse.ts";
 import { miniGamepad } from "./retro-gamepad.ts";
 import { CALCULATOR_GADGETS } from "./calculators.ts";
+import { PRINTERS } from "./printers.ts";
 import { famicomCartridge, gameBoyCartridge, superFamicomCartridge } from "./cartridges.ts";
 import { CLASSIC_CARTRIDGES } from "./cartridges-classic.ts";
 import { atari2600Cartridge, atari7800Cartridge, gameBoyAdvanceCartridge } from "./cartridges-pocket.ts";
@@ -52,6 +53,7 @@ import { CLAMSHELL_IBOOKS, IBOOK } from "./ibook.ts";
 import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
+import { FLAT_CONSOLES } from "./flat-consoles.ts";
 import { PACKS } from "../../laptop-moving.ts";
 import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
@@ -75,7 +77,9 @@ import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
 import { CANDYBAR_GADGETS } from "./candybars.ts";
+import { BLACKBERRY_GADGETS } from "./blackberry.ts";
 import { FOLDING_GADGETS } from "./foldings.ts";
+import { NOKIA_MOVING } from "./nokia-moving.ts";
 import { adjustableKeyboard } from "./apple-adjustable.ts";
 import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
@@ -135,6 +139,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...XSERVE_GADGETS,
   ...DISPLAY_GADGETS,
   ...SIDE_GADGETS,
+  ...PRINTERS,
   ...GOPROS,
   ...GOPROS_5,
   ...GOPROS_4,
@@ -297,8 +302,11 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...CABLES,
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
+  ...FLAT_CONSOLES,
   ...CANDYBAR_GADGETS,
+  ...BLACKBERRY_GADGETS,
   ...FOLDING_GADGETS,
+  ...NOKIA_MOVING,
   ...APPLE_GADGETS,
   ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),

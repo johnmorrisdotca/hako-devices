@@ -85,7 +85,38 @@ export function slabHinge({ wide, h, open, flip }: SlabFold): { spine: number; a
 const slide = (travel: number): Opening => ({
   hinge: { at: [0,0,0], axis: [1,0,0] }, angle: 0, angleFrom: null, slide: [0,-travel,0], sound: "slide-switch",
 });
+export const CURVED_SLIDE_RADIUS = 650;
+export const SLIDERS = {
+  "nokia-7110": { cover: slide(44) },
+  "nokia-8110": { cover: {
+    hinge: { at: [0, 60, CURVED_SLIDE_RADIUS], axis: [1, 0, 0] },
+    angle: -77 * 180 / (Math.PI * CURVED_SLIDE_RADIUS), angleFrom: null, sound: "slide-switch",
+  } },
+  "nokia-8810": { cover: slide(40) },
+  "nokia-8850": { cover: slide(37) },
+  "nokia-7650": { slide: slide(44) },
+  "nokia-8800": { slide: slide(-40) },
+} satisfies Record<string, Record<string, Opening>>;
+
+const sideways = (width: number, height: number, radius: number): { lid: Opening } => ({
+  lid: {
+    hinge: { at: [radius - width / 2, height / 2, 0], axis: [0, 1, 0] },
+    angle: -115, angleFrom: null, sound: "flip",
+  },
+});
+export const COMMUNICATORS = {
+  "nokia-9000-communicator": sideways(64, 173, 4.6),
+  "nokia-9110-communicator": sideways(56, 158, 3.4),
+  "nokia-9210-communicator": sideways(56, 158, 3.4),
+  "nokia-9500-communicator": sideways(57, 148, 3.3),
+  "nokia-e90-communicator": sideways(57, 132, 3.2),
+};
+
 const bars: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  "blackberry-torch-9800": {
+    keyboard: { hinge: { at: [0, 0, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 37.5, 0], sound: "slide-switch" },
+  },
+  ...SLIDERS, ...COMMUNICATORS,
   "nokia-n70": { cover: slide(24) },
   "nokia-n73": { cover: slide(21) },
   "nokia-n82": { shutter: slide(10.6) },
@@ -105,4 +136,6 @@ export const PHONE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Ope
     : { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, fold.travel, 0], sound: "flip" };
   return [key, { [foldPart(fold)]: opening }];
 }).concat(Object.entries(SLAB_FOLDS).map(([key, fold]) =>
-  [key, { lid: { hinge: { at: slabHinge(fold).at, axis: fold.flip ? [1, 0, 0] : [0, 1, 0] }, angle: -180, angleFrom: null, sound: "flip" } as Opening }]))) };
+  [key, { lid: { hinge: { at: slabHinge(fold).at, axis: fold.flip ? [1, 0, 0] : [0, 1, 0] }, angle: -180, angleFrom: null, sound: "flip" } as Opening }]),
+  Object.entries({ "sony-ericsson-k750": -16, "sony-ericsson-w800": -16, "sony-ericsson-k800": 13 }).map(([key, distance]): [string, Readonly<Record<string, Opening>>] =>
+    [key, { shutter: { hinge: { at: [0, 0, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [distance, 0, 0], sound: "slide-switch" } }]))) };

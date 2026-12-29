@@ -5,6 +5,7 @@ import type { Candybar } from "./candybar.ts";
 import { middle, type PhoneKey } from "./phone-parts.ts";
 
 export interface Mould {
+  compact?: boolean;
   rise?: number;
   back?: number;
   well?: number;
@@ -34,8 +35,9 @@ export function barShell(
   const [front, back] = row.round ?? [1.7, 2.4];
   const seam = (face + rear) / 2;
   const well = row.mould?.well ?? 0.16;
+  const steps = row.mould?.compact ? 2 : 3;
   const pieces: Piece[] = [
-    body(row.rear ?? row.shell, outline, rear, seam - 0.17, { back, front: 0.34, steps: 3 }, place(), { weight: 1.15 }),
+    body(row.rear ?? row.shell, outline, rear, seam - 0.17, { back, front: 0.34, steps }, place(), { weight: 1.15 }),
     body("rubber", inset(outline, 0.42), seam - 0.21, seam + 0.21, {}, place(), { only: "mesh" }),
   ];
   const cuts = [
@@ -48,7 +50,7 @@ export function barShell(
     const floor = high ? face - 0.04 : seam + 0.17;
     const holes = cuts.filter((cut) => cut.z === top).map((cut) => cut.points);
     const edge = high ? Math.min(0.32, high * 0.8) : front;
-    const how = { front: edge, back: high ? 0 : 0.34, steps: high ? 2 : 3 };
+    const how = { front: edge, back: high ? 0 : 0.34, steps: high ? 2 : steps };
     const base = high ? floor : top - 0.56;
     const mesh = eased(points, floor, top, { ...how, holes });
     pieces.push(solid(mat, mesh, place(), {
