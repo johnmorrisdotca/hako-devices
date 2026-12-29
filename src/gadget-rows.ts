@@ -296,6 +296,12 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["game-and-watch-turtle-bridge-tl-28", "Game & Watch Turtle Bridge (TL-28)", "classics", null, {}],
   ["game-and-watch-fire-attack-id-29", "Game & Watch Fire Attack (ID-29)", "classics", null, {}],
   ["game-and-watch-snoopy-tennis-sp-30", "Game & Watch Snoopy Tennis (SP-30)", "classics", null, {}],
+  ["ipod-shuffle-2nd-generation", "iPod shuffle (2nd generation)", "classics", [41.2, 10.5, 27.3], {"audio": 1}],
+  ["ipod-shuffle-3rd-generation", "iPod shuffle (3rd generation)", "classics", [17.5, 7.8, 45.2], {"audio": 1}],
+  ["ipod-shuffle-3rd-generation-late-2009", "iPod shuffle (3rd generation Late 2009)", "classics", [17.5, 7.8, 45.2], {"audio": 1}],
+  ["ipod-shuffle-4th-generation", "iPod shuffle (4th generation)", "classics", [31.6, 8.7, 29.0], {"audio": 1}],
+  ["ipod-shuffle-4th-generation-late-2012", "iPod shuffle (4th generation Late 2012)", "classics", [31.6, 8.7, 29.0], {"audio": 1}],
+  ["ipod-shuffle-4th-generation-mid-2015", "iPod shuffle (4th generation Mid 2015)", "classics", [31.6, 8.7, 29.0], {"audio": 1}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

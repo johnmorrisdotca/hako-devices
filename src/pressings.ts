@@ -157,6 +157,12 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "sony-tps-l2": { sound: "tape-key" },
   "sony-wm-2": { sound: "tape-key" },
   "ipod-nano-1st-generation": { sound: "flat-key" },
+  "ipod-shuffle-2nd-generation": { sound: "flat-key" },
+  "ipod-shuffle-3rd-generation": { sound: "slide-switch" },
+  "ipod-shuffle-3rd-generation-late-2009": { sound: "slide-switch" },
+  "ipod-shuffle-4th-generation": { sound: "flat-key" },
+  "ipod-shuffle-4th-generation-late-2012": { sound: "flat-key" },
+  "ipod-shuffle-4th-generation-mid-2015": { sound: "flat-key" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

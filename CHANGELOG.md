@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew six iPod shuffles of the second, third and fourth generation: the ring and its keys press, the switches slide, and the clip is on the back. / iPod shuffle の第2・第3・第4世代を6機種描きました。丸いリングのボタンが押せて、スイッチがスライドします。背面にはクリップがあります。
 - Drew the ten Game & Watch wide screens, from Parachute to Snoopy Tennis: every key presses, and the screws, the wire stand and the battery door are on the back. The pictures on the screens are our own simple shapes. / ゲーム＆ウオッチのワイドスクリーン10機種を、パラシュートからスヌーピー テニスまで描きました。すべてのボタンが押せます。背面にはネジ、ワイヤースタンド、電池ぶたがあります。画面の絵はオリジナルの簡単な図形です。
 - Drew the second and third generation Chromecast, the Chromecast Ultra and the Chromecast Audio. / Chromecast の第2・第3世代、Chromecast Ultra、Chromecast Audio を描きました。
 - Drew 14 small boxes: the second and third Apple TV, three AirPort Express, five AirPort Extreme and four Time Capsules, each with the sockets at its back. / Apple TV（第2・第3世代）、AirPort Express 3機種、AirPort Extreme 5機種、Time Capsule 4機種の計14機種を描きました。背面の端子も描いています。

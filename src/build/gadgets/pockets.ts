@@ -6,6 +6,7 @@ import { pilot1000, pilotDoor, pilotMemory, pilotStylus } from "./pilot-1000.ts"
 import { visorCover, visorDeluxe, visorDoor, visorProtector, visorStylus } from "./visor-deluxe.ts";
 import { tpsL2, wm2 } from "./cassette-players.ts";
 import { nano2005 } from "./players-pocket.ts";
+import { shuffleFour, shuffleThree, shuffleTwo } from "./players-shuffle.ts";
 import { nokia3210 } from "./nokia-3210.ts";
 import { nokia5110, nokia5110Battery } from "./nokia-5110.ts";
 import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
@@ -42,4 +43,10 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   "sony-tps-l2": tpsL2,
   "sony-wm-2": wm2,
   "ipod-nano-1st-generation": nano2005,
+  "ipod-shuffle-2nd-generation": shuffleTwo,
+  "ipod-shuffle-3rd-generation": shuffleThree,
+  "ipod-shuffle-3rd-generation-late-2009": shuffleThree,
+  "ipod-shuffle-4th-generation": shuffleFour,
+  "ipod-shuffle-4th-generation-late-2012": shuffleFour,
+  "ipod-shuffle-4th-generation-mid-2015": shuffleFour,
 };
