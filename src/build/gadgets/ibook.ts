@@ -1,7 +1,7 @@
 // The clamshell iBook. Apple gives 13.5 by 11.6 inches and an average
 // thickness of 1.8 inches. The handle spans the thick end of the wedge.
 // The 2000 models have the same case in other colours, with a FireWire port.
-import { port } from "../ports.ts";
+import { outline, port, type PortKind, PORTS } from "../ports.ts";
 import { CubicBezierCurve, Vector2, Vector3 } from "three";
 import { ibookGrip, ibookHinge, ibookJack, trayCentre } from "../../ibook-moving.ts";
 import { type DeviceState, openOf, placesOf, plugOf } from "../../moving.ts";
@@ -15,7 +15,6 @@ import { layer, plate } from "./flat-shell.ts";
 import { bayShape, doorShape, ibookAirport, ibookAdapter, ibookBattery, ibookBatteryDoor, ibookBay, ibookKeyboard, ibookShield, keyboardWell } from "./ibook-parts.ts";
 import { detail, fitted } from "./organiser-parts.ts";
 import { crossScrew, eased } from "./pocket-parts.ts";
-import { tub } from "./usb-parts.ts";
 import { earphones } from "../bore.ts";
 
 const fine = { weight: 0.5, plain: true };
@@ -129,8 +128,8 @@ function chassis(): Piece[] {
   const inside = base.flatMap(([x, y]): Point[] => {
     if (x === half && y === -61) return [[half, -76], [22, -76], [22, 76]];
     if (x === half && y === 4) return [];
-    if (x === -half && y === 76) return [[-half, 76], [-half + 7, 76], [-half + 7, 64], [-half, 64], [-half, 42], [-half + 5, 42], [-half + 5, 19], [-half, 19]];
-    if (x === -half && y === 4) return [[-half, 4], [-half + 6, 4], [-half + 6, -39], [-half, -39]];
+    if (x === -half && y === 76) return [[-half, 76], [-half + 10, 76], [-half + 10, 64], [-half, 64], [-half, 42], [-half + 12, 42], [-half + 12, 19], [-half, 19]];
+    if (x === -half && y === 4) return [[-half, 4], [-half + 9, 4], [-half + 9, -39], [-half, -39]];
     return [[x, y]];
   });
   const middle = solid("console-aqua", layer(inside, 7.1, 17, [bay]), top(0, 0, 0), rim);
@@ -174,39 +173,22 @@ function deckDetails(): Piece[] {
 
 function sockets(fireWire: boolean): Piece[] {
   const pieces: Piece[] = [];
-  // The 2000 FireWire port would sit between USB and the headphone socket.
-  pieces.push(...port("ethernet", facing.left(-half, 11.4, -74)));
-  {
-    const at = facing.left(-168, 11.4, -99);
-    const w = 11;
-    const count = 4;
-    const shape = roundRect(w, 10, 0.6, 1);
-    pieces.push(
-      solid("band-grey", tub(roundRect(w + 2, 12, 1, 1), shape, 6, 5.8), at.clone().multiply(place(0, 0, -6)), fine),
-      sheet("hole", shape, at, { weight: 0.5, lift: 0.1 }),
-      sheet("plastic-white", roundRect(w - 2, 6, 0.4, 1), at.clone().multiply(place(0, -1, 0.15)), detail),
-      ...Array.from({ length: count }, (_, i) => bar("gold", 0.58, 0.5, 4, 0, at.clone().multiply(place(i - (count - 1) / 2, 3.9, -3)), detail)),
-    );
-  }
-  const usb = facing.left(-half + 0.31, 11.6, -31);
-  pieces.push(
-    sheet("plastic-bondi", roundRect(24, 13, 5, 4), usb, fine),
-    ...port("usb-a", usb, "plastic-white"),
-  );
-  if (fireWire) {
-    const port = facing.left(-half + 0.31, 11.6, -2);
-    const shape: Point[] = [[-5.6, -3], [3, -3], [5.6, -1.2], [5.6, 1.2], [3, 3], [-5.6, 3]];
-    pieces.push(
-      sheet("steel", inset(shape, -1.2), port, { ...fine, lift: 0.13 }),
-      sheet("hole", shape, port, { weight: 0.3, lift: 0.2 }),
-      sheet("plastic-white", roundRect(6.6, 1.6, 0.15, 1), port, { ...detail, lift: 0.3 }),
-    );
-  }
+  // The modem, Ethernet, USB and, from 2000, FireWire, in that order along the left side. A plate closes the recess each of the last three stands in.
+  const behind = (kind: PortKind, x: number, y: number, z: number, width: number, height: number, colour: Material = "plastic-black") => {
+    const at = facing.left(x, y, z);
+    const socket = port(kind, at, colour, false, 16);
+    socket[0].mesh.userData.open = true;
+    pieces.push(sheet("plastic-bondi", roundRect(width, height, 3, 2), at, { ...fine, holes: [outline(PORTS[kind], 16)] }), ...socket);
+  };
+  pieces.push(...port("rj-11", facing.left(-168, 11.4, -99), "plastic-black", false, 16));
+  behind("ethernet", -half + 0.31, 12.4, -70, 15, 12.5);
+  behind("usb-a", -half + 0.31, 11.6, -31, 24, 13, "plastic-white");
+  if (fireWire) behind("firewire-400", -half + 0.31, 11.6, -2, 15, 10);
   for (const [at, r] of [[facing.left(-half + 1.2, 11.5, 27), 2.1], [facing.right(...ibookJack), 4.9]] as const) {
     pieces.push(
       stud("band-grey", r + 3, 1.1, 0, at, fine, 18),
       sheet("steel", circle(r + 1.4, 16), at, { ...fine, lift: 1.15 }),
-      r < 3 ? earphones(sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 })) : sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 }),
+      r < 3 ? earphones(sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 }), 16) : sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 }),
     );
   }
   return pieces;

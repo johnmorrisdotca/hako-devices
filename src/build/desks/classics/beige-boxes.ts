@@ -62,16 +62,20 @@ export const MAC_II = beigeBox({
     f.mark("dark", -170, 100, 10, 2),
   ],
   back: (b) => [
-    // measured off a photograph of the back: the vent, five blank slots and one with the video card, the two power sockets, and the row along the foot
-    b.mark("dark", -92, 72, 176, 72),
+    // measured off photographs of its back: the vent, five blank slots and one with the video card, the power outlet over the inlet, and the row just over the plinth
+    b.mark("dark", -92, 72, 2.6, 72, { cols: 30, gap: 3.4 }),
     b.mark("shell", 68.5, 72, 20, 74, { cols: 5, gap: 2.8, mat: BEIGE }),
-    b.mark("slot", 137, 72, 20, 74),
-    b.port(187, 98, 25, 24, 2),
-    b.port(187, 50, 25, 24, 2),
-    b.round("key", -213, 19, 11),
-    b.jack(-170, 19, 7),
-    ...[-153, -133, -113, -94].map((x) => b.jack(x, 19, 10)),
-    b.port(-35, 19, 52, 9, 2),
+    b.mark("shell", 137, 72, 20, 74, { mat: "alu-dark" }),
+    b.socket("da-15", 137, 72, true),
+    b.socket("mains-c13", 187, 98),
+    b.socket("mains-c14", 187, 50),
+    b.round("key", -213, 31, 11),
+    b.jack(-171, 31, 7),
+    b.socket("adb", -153, 31),
+    b.socket("adb", -133, 31),
+    b.socket("mini-din-8", -113, 31),
+    b.socket("mini-din-8", -94, 31),
+    b.socket("db-25", -35, 31),
   ],
 });
 
@@ -85,22 +89,22 @@ export const MAC_IICX = beigeBox({
   sideVents: 6,
   front: (f) => [f.mark("dark", 0, 104, 296, 1.4), f.mark("dark", 0, 86, 296, 1.4), ...slot35(f, 58, 112), f.mark("dark", -130, 96, 8, 2), ...power(f, 128, 50)],
   back: (b) => [
-    // measured off a photograph of a IIci: the two power sockets, the vent, three card slots, and the row of sockets along the foot
-    b.port(-110, 100, 30, 20, 2),
-    b.port(-110, 57, 30, 20, 2),
+    // measured off photographs of its back: the power outlet and inlet, the vent, three card slots with the video card in one, and the row of sockets along the foot
+    b.socket("mains-c13", -110, 96),
+    b.socket("mains-c14", -110, 57),
     b.mark("dark", -49, 85, 3, 82, { cols: 10, gap: 5 }),
-    b.mark("shell", 75, 84, 14, 78, { r: 1, mat: PLATINUM }),
-    b.mark("slot", 97, 84, 14, 78),
-    b.mark("shell", 120, 84, 14, 78, { r: 1, mat: "alu-dark" }),
+    b.mark("slot", 76, 84, 14, 78),
+    b.mark("shell", 101, 84, 16, 78, { r: 1, mat: "alu-dark" }),
+    b.socket("da-15", 101, 70, true),
+    b.mark("shell", 126, 84, 14, 78, { r: 1, mat: PLATINUM }),
     b.round("key", -119, 21, 7),
-    b.port(-85, 21, 34, 9, 2),
-    b.port(-35, 21, 46, 9, 2),
-    b.port(12, 21, 34, 9, 2),
-    b.jack(42, 21, 9),
-    b.jack(60, 21, 9),
-    b.jack(77, 21, 6),
-    b.jack(94, 21, 9),
-    b.jack(112, 21, 9),
+    b.socket("db-19", -90, 21),
+    b.socket("db-25", -37, 21),
+    b.socket("mini-din-8", 46, 21),
+    b.socket("mini-din-8", 65, 21),
+    b.jack(82, 21, 6),
+    b.socket("adb", 101, 21),
+    b.socket("adb", 119, 21),
   ],
 });
 
@@ -125,7 +129,18 @@ export const MAC_LC = beigeBox({
   r: 3,
   topRibs: 30,
   front: (f) => [...slot35(f, 60, 46), f.mark("dark", -130, 44, 8, 2), f.mark("dark", 0, 22, 300, 1.2), ...power(f, 132, 24)],
-  back: plainBack,
+  // measured off a photograph of an LC III's back, which the LC shares
+  back: (b) => [
+    b.mark("key", -131, 25, 11, 18, { r: 2 }),
+    b.socket("mains-c14", -105, 23),
+    b.socket("da-15", -56, 23),
+    b.socket("mini-din-8", -27, 23),
+    b.socket("mini-din-8", -10, 23),
+    b.socket("db-25", 25, 23),
+    b.socket("adb", 61, 23),
+    b.jack(75, 23, 9),
+    b.jack(87, 23, 9),
+  ],
 });
 
 export const MAC_CENTRIS_610 = beigeBox({
@@ -150,7 +165,21 @@ export const MAC_IIVX = beigeBox({
   sideVents: 6,
   // from a photograph of a IIvx: the drive's door high on the right, under it a grille's door to the left and a blank door to the right, the power switch and a light low down, the dots on top
   front: (f) => [onFace("top", 152.4).round("dark", -90, -90, 2.4, { cols: 12, rows: 14, gap: 4.6 }), f.mark("shell", 90, 118, 110, 18, { r: 2 }), f.mark("slot", 90, 122, 92, 4, { r: 1, over: 1 }), f.mark("dark", 0, 86, 320, 1.2), f.mark("shell", -78, 56, 148, 50, { r: 2 }), f.round("dark", -78, 56, 2.2, { cols: 14, rows: 6, gap: 3.6, over: 1 }), f.mark("shell", 80, 56, 150, 50, { r: 2 }), f.round("key", -140, 20, 7), f.round("key", -118, 20, 7)],
-  back: plainBack,
+  // measured off a photograph of a Quadra 650's back, the same case; its network socket is left off, which the IIvx had not
+  back: (b) => [
+    b.mark("dark", -48, 75, 74, 2, { rows: 8, gapY: 5 }),
+    b.socket("mains-c13", -113, 90),
+    b.socket("mains-c14", -113, 53),
+    b.round("key", -125, 25, 6),
+    b.socket("da-15", -88, 25),
+    b.socket("db-25", -36, 25),
+    b.socket("mini-din-8", 36, 25),
+    b.socket("mini-din-8", 54, 25),
+    b.socket("adb", 73, 25),
+    b.socket("adb", 91, 25),
+    b.jack(110, 25, 9),
+    b.jack(127, 25, 9),
+  ],
 });
 
 export const MAC_630 = beigeBox({
@@ -164,18 +193,19 @@ export const MAC_630 = beigeBox({
   sideVents: 5,
   runners: true,
   front: (f, base) => [...cdDoor(f, -62, 72, 120), ...slot35(f, 62, 78), f.mark("key", 138, 62, 7, 5, { cols: 2, gap: 1 }), f.mark("panel", 138, 84, 18, 10), ...power(f, 138, 44), f.round("dark", 40, base + 4, 2, { cols: 18, gap: 2 })],
-  // measured off a photograph of its back
+  // measured off photographs of its back
   back: (b) => [
     b.mark("dark", -43, 68, 2, 18, { cols: 9, gap: 4 }),
-    b.mark("shell", 118, 89, 60, 16, { mat: PLATINUM }),
-    b.port(118, 89, 28, 9, 2, { over: 2 }),
-    b.mark("shell", -110, 28, 40, 32, { mat: PLATINUM }),
-    b.port(-110, 26, 22, 20, 2, { over: 2 }),
-    ...[-59, -40, -21].map((x) => b.jack(x, 20, 9)),
-    b.port(20, 28, 46, 9, 2),
-    b.jack(55, 36, 7),
-    b.jack(70, 36, 7),
-    b.port(133, 54, 13, 12, 1),
+    b.mark("shell", 111, 79, 60, 16, { mat: PLATINUM }),
+    b.socket("da-15", 111, 79),
+    b.mark("shell", -106, 33, 40, 32, { mat: PLATINUM }),
+    b.socket("mains-c14", -106, 33),
+    b.socket("adb", -64, 24),
+    b.socket("mini-din-8", -46, 24),
+    b.socket("mini-din-8", -29, 24),
+    b.socket("db-25", 11, 24),
+    b.jack(47, 24, 7),
+    b.jack(61, 24, 7),
   ],
 });
 
@@ -203,7 +233,18 @@ export const MAC_4400 = beigeBox({
   r: 3,
   topRibs: 8,
   front: (f) => [...cdDoor(f, -60, 86), ...slot35(f, 90, 92), f.round("dark", -150, 60, 2, { cols: 10, rows: 5, gap: 3.4 }), ...power(f, 170, 40), f.mark("dark", 0, 22, 370, 1.2)],
-  back: plainBack,
+  // measured off a photograph of a Power Macintosh 7220's back, the same machine under its other name
+  back: (b) => [
+    b.round("dark", -135, 82, 36),
+    b.socket("mains-c14", -61, 68),
+    b.socket("db-25", 8, 62),
+    b.socket("adb", 31, 20),
+    b.socket("mini-din-8", 48, 20),
+    b.socket("mini-din-8", 65, 20),
+    b.jack(101, 20, 7),
+    b.jack(114, 20, 7),
+    b.socket("da-15", 147, 20),
+  ],
 });
 
 /** The beige G3 desktop, from a photograph: a drive and zip door under a sloping top, a speaker to the left, ribs on its sides. */

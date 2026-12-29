@@ -321,7 +321,7 @@ export function dualsense(): Gadget {
     // the socket in the far edge, and at the player's end the socket for a headset between the contacts it is charged through
     ...port("usb-c", facing.back(0, rim(0, -53), -53)),
     sheet("hole", roundRect(17, 3.6, 1.2, 2), facing.front(0, rim(0, 10), 10), { weight: 0.3, lift: 0.15 }),
-    earphones(sheet("hole", circle(1.75, 16), facing.front(0, rim(0, 10), 10), { weight: 0, lift: 0.22 })),
+    earphones(sheet("hole", circle(1.75, 16), facing.front(0, rim(0, 10), 10), { weight: 0, lift: 0.22 }), 18),
     ...[-5.6, 5.6].map((x) => sheet("pad-gold", roundRect(3, 1.2, 0.3, 1), facing.front(x, rim(0, 10), 10), { weight: 0, lift: 0.22, only: "mesh" })),
   ];
   kept.lay ??= laid(pieces);

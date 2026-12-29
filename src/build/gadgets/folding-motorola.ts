@@ -12,6 +12,101 @@ const waves = ([890, 950, 1007, 1062] as const).flatMap((y) => {
 });
 
 export const MOTOROLA_FOLDS: Readonly<Record<string, Folding>> = {
+  // 2004. 98 x 53 x 13.9 mm shut, about 160 open. Two thin silver halves, one etched keypad plate with a round ring, a thick chin under it, a window outside the lid.
+  "razr-v3": {
+    wide: 53,
+    hinge: [["brushed-silver", -25.3, -19.8], ["brushed-silver", -19.5, 19.2], ["brushed-silver", 19.5, 25.3]],
+    base: {
+      from: [472, 813, 1645, 524],
+      half: [[472, 813], [700, 813], [718, 820], [722, 850], [724, 1100], [724, 1350], [728, 1500], [726, 1560], [714, 1606], [688, 1630], [620, 1642], [472, 1645]],
+      shell: "brushed-silver",
+      cap: "alu",
+      ink: "calc-print-white",
+      round: [1.6, 2.4],
+      plates: [
+        ["alu-dark", [[472, 848], [672, 848], [682, 860], [682, 1360], [662, 1396], [600, 1404], [472, 1406]], 0.2],
+        ["brushed-silver", [[472, 1468], [600, 1464], [690, 1452], [724, 1440], [728, 1500], [726, 1560], [714, 1606], [688, 1630], [620, 1642], [472, 1645]], 1.1],
+      ],
+      holes: [0, 1, 2, 3, 4, 5, 6].map((i) => [394 + i * 24, 1456, 404 + i * 24, 1494, 5] as const),
+      keys: {
+        "soft-left": { at: [345, 896, 112, 46], r: 0.3, sign: "dot", mat: "alu", high: 0.4 },
+        clear: { at: [472, 898, 130, 46], r: 0.3, sign: "dash", mat: "alu", high: 0.4 },
+        "soft-right": { at: [599, 896, 112, 46], r: 0.3, sign: "dot", mat: "alu", high: 0.4 },
+        web: { at: [325, 981, 82, 70], r: 0.2, sign: "home", mat: "alu", high: 0.4 },
+        mail: { at: [616, 981, 82, 70], r: 0.2, sign: "letter", mat: "alu", high: 0.4 },
+        send: { at: [325, 1060, 82, 70], r: 0.2, sign: "send", mat: "alu", ink: "console-green", high: 0.4 },
+        end: { at: [616, 1060, 82, 70], r: 0.2, sign: "end", mat: "alu", ink: "button-red", high: 0.4 },
+        nav: { at: [470, 1025, 196, 196], r: 0.5, mat: "alu", high: 0.35 },
+        select: { at: [470, 1025, 82, 82], r: 0.5, mat: "brushed-silver", high: 0.6 },
+      },
+      numbers: { x: [320, 470, 621], y: [1155, 1225, 1294, 1362], w: 140, h: 58, r: 0.25, mat: "alu", ink: "calc-print-white", print: 3.2, high: 0.3 },
+    },
+    part: {
+      from: [472, 62, 715, 524],
+      half: [[472, 62], [560, 64], [640, 72], [692, 86], [714, 112], [721, 160], [722, 400], [720, 690], [704, 714], [472, 715]],
+      shell: "brushed-silver",
+      round: [1.4, 2],
+      plates: [["alu-dark", [[472, 136], [560, 142], [648, 160], [672, 196], [674, 680], [650, 702], [472, 704]], 0.2]],
+      marks: [["brushed-silver", [448, 66, 496, 114, 24]]],
+      holes: [[298, 110, 344, 120, 5], [352, 102, 428, 114, 6], [516, 102, 592, 114, 6], [600, 110, 646, 120, 5]],
+      lcd: [284, 204, 660, 690, 18],
+      screen: "lit",
+      keys: {},
+    },
+    outer: {
+      from: [479, 302, 1336, 830],
+      plates: [
+        ["brushed-silver", 352, 96, 606, 272, 44],
+        ["plastic-black", 366, 122, 592, 256, 30],
+        ["bezel", 173, 395, 785, 875, 44],
+        ["screen-glass", 317, 502, 640, 780, 8],
+        ["alu", 404, 1008, 550, 1154, 73],
+        ["plastic-black", 420, 1221, 537, 1245, 12],
+      ],
+      camera: [481, 182, 32],
+    },
+  },
+  // 1996. About 93 x 52 x 20 mm shut. A black bar with a short barrel and an antenna stub; its lid ends in a round earpiece and shuts over the keys and the red display.
+  startac: {
+    wide: 52,
+    hinge: [["plastic-char", -26, -17.8], ["plastic-char", -17.4, 17.4], ["plastic-char", 17.8, 26]],
+    base: {
+      from: [448, 864, 1590, 457],
+      half: [[448, 864], [640, 866], [670, 880], [677, 910], [675, 1100], [670, 1400], [661, 1496], [642, 1552], [594, 1582], [448, 1590]],
+      shell: "plastic-char",
+      ink: "calc-print-white",
+      round: [3, 4],
+      plates: [["black-glass", [[282, 904], [614, 904], [619, 916], [619, 1108], [606, 1120], [290, 1120], [277, 1108], [277, 916]], 0.3]],
+      marks: [
+        ...[0, 1, 2, 3, 4].map((i) => ["lid-red", [390 + i * 44, 958, 418 + i * 44, 1002, 0]] as const),
+        ...[0, 1, 2, 3].map((i) => ["lid-red", [434 + i * 44, 1022, 462 + i * 44, 1064, 0]] as const),
+        ...[0, 1, 2, 3, 4].map((i) => ["console-green", [308 + i * 62, 1084, 326 + i * 62, 1098, 0]] as const),
+      ],
+      keys: {
+        rcl: { at: [308, 1438, 74, 42], r: 0.5, word: "RCL", mat: "plastic-black", high: 0.7 },
+        sto: { at: [398, 1438, 74, 42], r: 0.5, word: "STO", mat: "plastic-black", high: 0.7 },
+        clr: { at: [488, 1438, 74, 42], r: 0.5, word: "CLR", mat: "plastic-black", high: 0.7 },
+        send: { at: [578, 1438, 74, 42], r: 0.5, word: "SND", mat: "plastic-black", ink: "console-green", high: 0.7 },
+        pwr: { at: [350, 1497, 74, 42], r: 0.5, word: "PWR", mat: "plastic-black", high: 0.7 },
+        fcn: { at: [443, 1497, 74, 42], r: 0.5, word: "FCN", mat: "plastic-black", high: 0.7 },
+        end: { at: [535, 1497, 74, 42], r: 0.5, word: "END", mat: "plastic-black", ink: "button-red", high: 0.7 },
+      },
+      numbers: { x: [327, 448, 566], y: [1171, 1236, 1303, 1371], w: 98, h: 46, r: 0.5, mat: "plastic-black", ink: "calc-print-white", print: 2.4, high: 0.7 },
+      antenna: [672, 40, 120, "rubber"],
+    },
+    part: {
+      from: [456, 50, 795, 498],
+      half: [[456, 50], [560, 56], [642, 80], [692, 116], [705, 165], [700, 320], [690, 600], [680, 778], [660, 795], [456, 795]],
+      shell: "plastic-char",
+      round: [4, 3],
+      plates: [
+        ["case-black", [[456, 74], [580, 84], [662, 122], [692, 180], [672, 254], [590, 298], [456, 312]], 0.9],
+        ["plastic-black", [[456, 655], [575, 655], [598, 690], [580, 736], [456, 738]], 0.25],
+      ],
+      holes: [[449, 212, 461, 224, 6], [434, 239, 446, 251, 6], [464, 239, 476, 251, 6], [419, 264, 431, 276, 6], [449, 266, 461, 278, 6], [479, 264, 491, 276, 6]],
+      keys: {},
+    },
+  },
   // 2005. 87 x 49 x 20 mm. A round black pebble with a silver hinge cap, keys in a flat black face with silver waves between the rows.
   "pebl-u6": {
     wide: [49, 47.5],

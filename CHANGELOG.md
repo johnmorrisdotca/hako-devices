@@ -8,6 +8,9 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- Older Macs and NeXT computers have real sockets on their backs (ADB, serial, SCSI, DB-19, DB-25, DA-15, AAUI, BNC, mains), and the Power Mac G3 and G4 towers, the eMac and the clamshell iBook have openings where flat dark patches were. / 古い Mac と NeXT の背面の端子を、実物どおりの本物の穴にしました（ADB、シリアル、SCSI、DB-19、DB-25、DA-15、AAUI、BNC、電源）。Power Mac G3・G4、eMac、初代 iBook の平らな黒い印も、本物の端子にしました。
+- Laptops, desktops and the Atari computers have their real sockets (DVI, VGA, D-sub, DIN, modem, card slots, mains inlets), each an opening of its own shape that a plug can go into. / ノートパソコン、デスクトップ、Atari の端子を実物どおりの種類と形にしました（DVI、VGA、D-sub、DIN、モデム、カードスロット、電源の差し込み口など）。どれも本当に開いていて、プラグを差し込めます。
+- The RAZR V3 and the StarTAC open and shut on their hinges, drawn again from photographs; the StarTAC is now its full width. / RAZR V3 と StarTAC を写真をもとに描き直し、ヒンジで開け閉めできるようにしました。StarTAC の幅を実物どおりにしました。
 - USB, Lightning, dock, FireWire, HDMI, DisplayPort, Ethernet, card and power sockets are openings of their own size, with the metal shell and the tongue, contacts or pin that one sees inside. / USB、Lightning、Dock、FireWire、HDMI、DisplayPort、LAN、カードスロット、電源の端子を、それぞれの大きさの穴にしました。金属の枠と、中に見える舌の部分や接点、ピンもあります。
 - Headphone sockets are real holes that a 3.5 mm plug goes into, on every device that has one, and so are the Lightning, USB-C, micro USB, dock and other sockets on phones, tablets and players. / イヤホン端子を、端子のあるすべての機器で、3.5mm のプラグが入る本物の穴にしました。スマートフォン、タブレット、音楽プレーヤーの Lightning、USB-C、micro USB、Dock などの端子も穴になりました。
 - The hold switch of the iPod and Zune players now slides in a slot sunk into the case. / iPod と Zune のホールドスイッチは、本体にくぼんだ溝の中でスライドするようになりました。
@@ -17,6 +20,7 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - Cameras on the backs of phones and iPads stand out as they do on the real ones: a raised plate in the maker’s shape, each lens in its own ring with dark glass stepping down inside it, and the flash and sensors. / スマートフォンと iPad の背面カメラを、本物と同じように出っ張らせました。メーカーごとの形の台に、輪の付いたレンズが一つずつ並び、フラッシュやセンサーもあります。
+- Added twelve cables for older sockets: SCSI, VGA, DVI, ADB, round 8-pin serial, PS/2, parallel printer, S-Video, RCA, SCART, optical digital and a monitor mains cord. / 古い端子用のケーブルを12種類追加しました。SCSI、VGA、DVI、ADB、丸型8ピンのシリアル、PS/2、パラレルのプリンター、Sビデオ、RCA、SCART、光デジタル、モニター用の電源コードです。
 - Added nine cables with plugs at both ends, including USB, Lightning, 30-pin dock, HDMI, Ethernet and FireWire 400 cables. / USB、Lightning、30ピンのドック、HDMI、LAN、FireWire 400など、両端にプラグが付いたケーブルを9種類追加しました。
 - Added wired earphones that plug into a device’s headphone socket and come out again. / 有線イヤホンを追加しました。機器のイヤホン端子に差し込んだり、抜いたりできます。
 - Devices are lit as in a photographer's studio: they reflect lamps that stand near them, throw soft shadows on themselves and on the ground, are dark in their gaps, and have the fine grain of plastic and metal. / 機器の見え方を写真に近づけました。近くのランプが映り、やわらかい影が落ち、すき間は暗く、プラスチックや金属の細かい質感が見えます。

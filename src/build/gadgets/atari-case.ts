@@ -1,5 +1,6 @@
 import type { Material } from "../kit.ts";
 import { across, atDepth, atHeight, circle, dots, facing, grid, inset, moveAll, type Piece, place, type Point, roundRect, sheet, skin, solid, type SolidOptions, stud, surface } from "../solid.ts";
+import { PORTS, port, type PortKind } from "../ports.ts";
 import { spot } from "./calculator-parts.ts";
 import { fascia } from "./cartridge-shell.ts";
 import { letter } from "./controllers.ts";
@@ -94,16 +95,17 @@ export function sides(mat: Material, half: number, bottom: number, profile: Poin
 
 export type Port = readonly [number, number, "joy" | "serial" | "din" | "midi" | "monitor" | "tv" | "power" | "jack" | "switch" | "reset" | "db25" | "db19" | "bus" | "channel" | "slot", string?];
 
+// The sockets of the shared list, by what the machine used them for. The others are Atari's own and are drawn here.
+const SHARED: Partial<Record<Port[2], PortKind>> = { joy: "de-9", midi: "din-5", monitor: "din-13", din: "din-14", tv: "rca", power: "din-7", db19: "db-19", db25: "db-25" };
+const shared = ([, , kind, label]: Port): PortKind | undefined => (kind === "db25" && label === "MODEM" ? "db-25-male" : SHARED[kind]);
+
 function mouth([x, y, kind]: Port): Point[] {
-  if (kind === "din" || kind === "midi" || kind === "monitor" || kind === "power" || kind === "tv" || kind === "channel")
-    return circle(kind === "tv" ? 5.3 : kind === "channel" ? 3 : 8.6, 16, x, y);
+  if (kind === "channel") return circle(3, 16, x, y);
   if (kind === "jack") return circle(5.4, 16, x, y);
-  if (kind === "joy") return [[x + 12, y - 5], [x + 14, y + 5], [x - 14, y + 5], [x - 12, y - 5]];
   if (kind === "serial") return spot(x, y, 33, 15, 1.4, 1);
   if (kind === "bus") return spot(x, y, 87, 14, 1, 1);
   if (kind === "slot") return spot(x, y, 67, 9, 1, 1);
-  if (kind === "switch" || kind === "reset") return spot(x, y, 10, kind === "reset" ? 9 : 16, 0.8, 1);
-  return spot(x, y, kind === "db25" ? 49 : 41, 12, 0.8, 1);
+  return spot(x, y, 10, kind === "reset" ? 9 : 16, 0.8, 1);
 }
 
 function contacts(at: Frame, kind: Port[2]): Piece[] {
@@ -116,48 +118,38 @@ function contacts(at: Frame, kind: Port[2]): Piece[] {
     sheet("atari-silver", circle(4.6, 12), offset(at, 0, 0, -3), { ...fine, holes: [circle(3.3, 12)] }),
     stud("atari-silver", 1.1, 4, 0.25, offset(at, 0, 0, -5), fine, 8),
   ];
-  if (kind === "tv") return [
-    stud("atari-silver", 4.7, 4, 0.4, offset(at, 0, 0, -5), fine, 12),
-    sheet("console-red", circle(3.6, 12), offset(at, 0, 0, -1), fine),
-    sheet("hole", circle(2.1, 12), offset(at, 0, 0, -0.9), fine),
-  ];
   if (kind === "channel" || kind === "slot") return [];
-  if (kind === "din" || kind === "power" || kind === "midi" || kind === "monitor") {
-    const pins = kind === "monitor" ? grid(5, 3, 2.35, 2.8, { keep: (x, y) => !y || Math.abs(x) < 4 }) :
-      kind === "midi" ? [circle(4.7, 8).slice(0, 5)] : [circle(4.8, 6), [[0, 0] as Point]];
-    return [
-      sheet("atari-grain", circle(7.7, 16), offset(at, 0, 0, -3), fine),
-      dots("hole", 0.95, pins, offset(at, 0, 0, -2.95), { seg: 6, only: "mesh" }),
-      sheet("hole", spot(0, 6.8, 3, 2), offset(at, 0, 0, -2.95), fine),
-    ];
-  }
   if (kind === "bus") return [
     mould("atari-silver", 80, 8, 4, 0.6, offset(at, 0, 0, -3), fine),
     mould("hole", 74, 2.4, 2, 0.4, offset(at, 0, 0, -1), fine),
     dots("atari-silver", 0.44, grid(25, 2, 2.9, 1.4), offset(at, 0, 0, -0.1), { seg: 4, only: "mesh" }),
   ];
-  const count = kind === "joy" ? 5 : kind === "serial" ? 7 : kind === "db25" ? 13 : 10;
-  const pins = grid(count, 2, kind === "serial" ? 3.6 : 2.75, 2.9, { stagger: true });
+  const pins = grid(7, 2, 3.6, 2.9, { stagger: true });
   pins[1].pop();
-  const pieces: Piece[] = [];
-  if (kind === "db25" || kind === "db19") {
-    const width = kind === "db25" ? 35 : 28;
-    pieces.push(sheet("atari-silver", roundRect(width + 4, 9, 1.3, 1), offset(at, 0, 0, -2), { ...fine, holes: [roundRect(width, 7, 1, 1)] }));
-    pieces.push(dots("atari-silver", 2.2, [[[-width / 2 - 4, 0], [width / 2 + 4, 0]]], offset(at, 0, 0, -2), { seg: 8, only: "mesh" }));
-  }
-  pieces.push(dots("atari-silver", 0.62, pins, offset(at, 0, 0, -2.5), { seg: 5, only: "mesh" }));
-  return pieces;
+  return [dots("atari-silver", 0.62, pins, offset(at, 0, 0, -2.5), { seg: 5, only: "mesh" })];
 }
 
 export function ports(mat: Material, at: Frame, outline: Point[], list: Port[], slots: Point[][] = []): Piece[] {
-  const holes = list.map(mouth);
-  const pieces = face(mat, at, outline, [...holes, ...slots], 5);
+  const holes = list.filter((each) => !shared(each)).map(mouth);
+  const opened = list.flatMap((each) => { const s = shared(each); if (!s) return []; const { w, h, shape } = PORTS[s] as { w: number; h: number; shape?: string }; return [shape === "round" ? circle(w / 2 + 0.15, 16, each[0], each[1]) : spot(each[0], each[1], w + 0.3, h + 0.3, 0.2, 1)]; });
+  const pieces = face(mat, at, outline, [...holes, ...opened, ...slots], 5);
   for (const slot of slots) pieces.push(sheet("hole", slot, at, { ...fine, lift: -5 }));
-  for (const [i, [x, y, kind, label]] of list.entries()) {
-    const hole = holes[i];
-    pieces.push(sheet("hole", hole, at, { ...fine, lift: -5 }));
-    pieces.push(sheet("hole", hole, at, { only: "drawing", lift: 0.1, weight: 0.65, plain: true }));
-    pieces.push(...contacts(offset(at, x, y), kind));
+  let next = 0;
+  for (const each of list) {
+    const [x, y, kind, label] = each;
+    const socket = shared(each);
+    if (socket) {
+      const [mouth, ...rest] = port(socket, offset(at, x, y), "plastic-black", true, 16);
+      // the face above already has this opening
+      mouth.mesh.userData.open = true;
+      pieces.push(mouth, ...rest);
+    }
+    else {
+      const hole = holes[next++];
+      pieces.push(sheet("hole", hole, at, { ...fine, lift: -5 }));
+      pieces.push(sheet("hole", hole, at, { only: "drawing", lift: 0.1, weight: 0.65, plain: true }));
+      pieces.push(...contacts(offset(at, x, y), kind));
+    }
     if (label) pieces.push(letter("atari-panel", label, 2.1, 0.32, offset(at, x, y - 11.5, 0.1), fine));
   }
   return pieces;

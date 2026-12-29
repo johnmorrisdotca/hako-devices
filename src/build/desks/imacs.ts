@@ -310,17 +310,17 @@ function panel(s: Panel): DeskSpec {
 }
 
 /** The white iMacs' sockets: a column on the left of the back, seen from behind, from a photograph of the 20-inch. */
-const whiteColumn = (scale: number) => (b: ReturnType<typeof onFace>, y0: number): Piece[] => {
+const whiteColumn = (scale: number, video: "mini-vga" | "mini-dvi" = "mini-vga", modem = true) => (b: ReturnType<typeof onFace>, y0: number): Piece[] => {
   const x = -195 * scale;
   const at = (fromFoot: number) => y0 + fromFoot * scale;
   return [
     b.jack(x, at(202), 6),
     b.jack(x, at(189), 6),
-    b.port(x, at(177), 10, 5, 1),
+    b.socket(video, x, at(177)),
     ...[164, 153, 141].map((y) => b.usba(x, at(y))),
     ...[128, 114].map((y) => b.socket("firewire-400", x, at(y))),
     b.socket("ethernet", x, at(99)),
-    b.port(x, at(82), 13, 12, 1),
+    ...(modem ? [b.socket("rj-11", x, at(82))] : []),
     b.round("key", x, at(51), 12),
   ];
 };
@@ -328,12 +328,12 @@ const whiteColumn = (scale: number) => (b: ReturnType<typeof onFace>, y0: number
 const WHITE = { shell: "plastic-white" as Material, rear: "plastic-white" as Material, hole: true, vent: 44 };
 export const IMAC_G5_17 = panel({ ...WHITE, W: 426, D: 173, H: 430, P: 372, T: 52, chin: 90, screen: [367, 230], neck: [90, 136], sockets: whiteColumn(0.864) });
 export const IMAC_G5_20 = panel({ ...WHITE, W: 493, D: 189, H: 472, P: 406, T: 54, chin: 104, screen: [433, 271], neck: [103, 157], sockets: whiteColumn(1) });
-export const IMAC_INTEL_17 = panel({ ...WHITE, W: 426, D: 173, H: 430, P: 372, T: 52, chin: 90, screen: [367, 230], camera: true, neck: [90, 136], sockets: whiteColumn(0.864) });
-export const IMAC_INTEL_20 = panel({ ...WHITE, W: 493, D: 189, H: 472, P: 406, T: 54, chin: 104, screen: [433, 271], camera: true, neck: [103, 157], sockets: whiteColumn(1) });
-export const IMAC_INTEL_24 = panel({ ...WHITE, W: 574, D: 207, H: 523, P: 454, T: 60, chin: 114, screen: [518, 324], camera: true, neck: [120, 180], sockets: whiteColumn(1.164) });
+export const IMAC_INTEL_17 = panel({ ...WHITE, W: 426, D: 173, H: 430, P: 372, T: 52, chin: 90, screen: [367, 230], camera: true, neck: [90, 136], sockets: whiteColumn(0.864, "mini-vga", false) });
+export const IMAC_INTEL_20 = panel({ ...WHITE, W: 493, D: 189, H: 472, P: 406, T: 54, chin: 104, screen: [433, 271], camera: true, neck: [103, 157], sockets: whiteColumn(1, "mini-vga", false) });
+export const IMAC_INTEL_24 = panel({ ...WHITE, W: 574, D: 207, H: 523, P: 454, T: 60, chin: 114, screen: [518, 324], camera: true, neck: [120, 180], sockets: whiteColumn(1.164, "mini-dvi", false) });
 
 /** A row of sockets low on the left of the back, seen from behind, the power button at the far right of them. */
-const row = (startX: number, spacing: number, y: number, kinds: readonly ("jack" | "usb" | "fw" | "fw400" | "tb" | "net" | "card" | "mini" | "usbc")[]) => (b: ReturnType<typeof onFace>, y0: number): Piece[] => {
+const row = (startX: number, spacing: number, y: number, kinds: readonly ("jack" | "usb" | "fw" | "fw400" | "tb" | "net" | "card" | "mini" | "dvi" | "usbc")[]) => (b: ReturnType<typeof onFace>, y0: number): Piece[] => {
   let x = startX;
   return kinds.map((kind) => {
     const at = x;
@@ -343,6 +343,7 @@ const row = (startX: number, spacing: number, y: number, kinds: readonly ("jack"
     if (kind === "usb") return b.usba(at, yy, true);
     if (kind === "fw" || kind === "fw400") return b.socket(kind === "fw400" ? "firewire-400" : "firewire-800", at, yy, true);
     if (kind === "tb" || kind === "mini") return b.socket("mini-dp", at, yy, true);
+    if (kind === "dvi") return b.socket("mini-dvi", at, yy, true);
     if (kind === "usbc") return b.usbc(at, yy);
     if (kind === "net") return b.socket("ethernet", at, yy);
     return b.socket("sd", at, yy, true);
@@ -350,9 +351,9 @@ const row = (startX: number, spacing: number, y: number, kinds: readonly ("jack"
 };
 
 const ALU = { shell: "alu" as Material, rear: "plastic-black" as Material, glass: true, camera: true, hole: true, vent: 14 };
-const aluSockets = row(-160, 12, 28, ["jack", "jack", "usb", "usb", "usb", "fw400", "fw", "mini", "net"]);
+const aluSockets = row(-160, 12, 28, ["jack", "jack", "usb", "usb", "usb", "fw400", "fw", "dvi", "net"]);
 export const IMAC_ALU_20 = panel({ ...ALU, W: 485, D: 189, H: 469, P: 399, T: 50, chin: 84, screen: [435, 278], neck: [123, 178], power: [195, 30], sockets: aluSockets });
-export const IMAC_ALU_24 = panel({ ...ALU, W: 569, D: 207, H: 520, P: 450, T: 50, chin: 96, screen: [518, 324], neck: [140, 205], power: [230, 32], sockets: row(-190, 13, 30, ["jack", "jack", "usb", "usb", "usb", "fw400", "fw", "mini", "net"]) });
+export const IMAC_ALU_24 = panel({ ...ALU, W: 569, D: 207, H: 520, P: 450, T: 50, chin: 96, screen: [518, 324], neck: [140, 205], power: [230, 32], sockets: row(-190, 13, 30, ["jack", "jack", "usb", "usb", "usb", "fw400", "fw", "dvi", "net"]) });
 
 const UNI = { shell: "alu" as Material, rear: "alu" as Material, glass: true, camera: true, hole: true, vent: 11 };
 const uniSockets = (start: number, y: number) => row(start, 11, y, ["jack", "jack", "usb", "usb", "usb", "usb", "fw", "mini", "net"]);

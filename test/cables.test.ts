@@ -12,7 +12,7 @@ import { plugOf, WIRES } from "../src/moving.ts";
 const openings: Record<CableEnd, readonly [number, number]> = {
   "usb-a": [12.5, 5.1],
   "usb-b": [8.45, 7.8],
-  "usb-c": [8.94, 3.26],
+  "usb-c": [8.34, 2.56],
   "micro-usb": [6.9, 1.85],
   "mini-usb": [6.9, 3.1],
   lightning: [6.8, 1.6],
@@ -20,6 +20,20 @@ const openings: Record<CableEnd, readonly [number, number]> = {
   hdmi: [14, 4.55],
   ethernet: [11.7, 8],
   "firewire-400": [11, 5.5],
+  "db-25": [38.38, 7.9],
+  "scsi-50": [60, 9],
+  "centronics-36": [47, 9],
+  vga: [16.33, 7.9],
+  "dvi-d": [28.7, 11.4],
+  adb: [9.5, 9.5],
+  "mini-din-8": [9.5, 9.5],
+  ps2: [9.5, 9.5],
+  "s-video": [9.5, 9.5],
+  rca: [8.3, 8.3],
+  scart: [47.2, 16.5],
+  toslink: [6.6, 6.6],
+  "mains-c14": [27.4, 19.8],
+  "mains-c13": [27.4, 19.8],
 };
 
 for (const [key, , first, second] of CABLE_ROWS) {

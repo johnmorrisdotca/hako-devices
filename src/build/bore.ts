@@ -15,7 +15,7 @@ const WELL_DEEP = 3.5;
 /** A marked sound socket wider than a mouth has a collar, up to this radius, with the 3.5 mm hole in the middle of it. */
 const COLLARED = 5.6;
 /** The sides of a sound socket's ring, and of any other round well's. */
-const SIDES = 20;
+const SIDES = 24;
 const FEW_SIDES = 12;
 /** More unmarked dots of one size than this are screws, a speaker or a vent, and stay as they are drawn. */
 const ALIKE = 3;
@@ -31,8 +31,8 @@ export function phones(geometry: THREE.BufferGeometry, kind: "phones" | "audio" 
   return geometry;
 }
 /** The same piece of a drawing, its mesh marked as the socket earphones go into. */
-export function earphones<Piece extends { mesh: THREE.BufferGeometry }>(piece: Piece): Piece {
-  phones(piece.mesh);
+export function earphones<Piece extends { mesh: THREE.BufferGeometry }>(piece: Piece, sides?: number): Piece {
+  phones(piece.mesh).userData.sides = sides;
   return piece;
 }
 /** Marks what stands inside a socket, which is not cut away with the surface over it. */
@@ -103,8 +103,10 @@ function mouthOf(g: THREE.BufferGeometry): Mouth | null {
   const round = rim.length >= 8 && rim.every(([u, v]) => Math.abs(Math.hypot(u, v) - far) < far * 0.03);
   const sound = g.userData.phones !== undefined;
   if (marked === undefined && (!round || far > (sound ? COLLARED : JACK[1]) || far < (sound ? 1.1 : JACK[0]))) return null;
-  flat = round ? Array.from({ length: sound ? SIDES : FEW_SIDES }, (_, i): P2 => {
-        const turn = (2 * Math.PI * i) / (sound ? SIDES : FEW_SIDES);
+  // a device close to its size limit gives its own socket fewer sides
+  const sides = (g.userData.sides as number | undefined) ?? (sound ? SIDES : FEW_SIDES);
+  flat = round ? Array.from({ length: sides }, (_, i): P2 => {
+        const turn = (2 * Math.PI * i) / sides;
         return [far * Math.cos(turn), far * Math.sin(turn)];
       }) : [...rim].sort((p, q) => Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0]));
   return { source: g, frame: new THREE.Matrix4().makeBasis(x, y, out).setPosition(middle), outline: flat, r: far, deep: marked ?? (sound ? JACK_DEEP : WELL_DEEP), round };
@@ -284,12 +286,14 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     if (!made.get("hole")?.includes(mouthAt.source)) continue;
     const { frame, outline, r, deep: wanted, round } = mouthAt;
     const port = mouthAt.source.userData.port as PortKind | undefined;
-    const split = port === "ethernet" ? 4 : port === "micro-usb-3" ? 3 : 0;
+    // a socket whose face was drawn with its hole already is as deep as asked, with nothing to find or cut
+    const given = !!port || !!mouthAt.source.userData.open;
+    const split = port === "ethernet" || port === "rj-11" ? 4 : port === "micro-usb-3" ? 3 : 0;
     const cuts = split ? [outline.slice(0, 4), outline.slice(split)] : [outline];
     const back = frame.clone().invert();
     const near: Near[] = [];
     const reach = Math.max(...outline.map(([u, v]) => Math.hypot(u, v)));
-    for (const [material, list] of made)
+    for (const [material, list] of mouthAt.source.userData.open ? [] : made)
       for (const geometry of list) {
         if (geometry === mouthAt.source || geometry.userData.inside || geometry.userData.port) continue;
         if (!geometry.boundingBox) geometry.computeBoundingBox();
@@ -302,17 +306,17 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     const crossed = near.flatMap(({ material, triangles }) => heights(triangles, 0.013, 0.007).map((hit) => ({ ...hit, material }))).sort((a, b) => b.z - a.z);
     // something stands in front of it, or there is nothing under it to cut
     const under = crossed.find(({ z, out }) => out && z <= 0.3 && z > -3);
-    if (!port && (!under || UNCUT.test(under.material) || crossed.some(({ z, out }) => out && z > 0.3 && z < 6))) continue;
+    if (!given && (!under || UNCUT.test(under.material) || crossed.some(({ z, out }) => out && z > 0.3 && z < 6))) continue;
     // the far side: the first face looking away with no other solid beginning there, as the bottom of a shape stacked on another has
     const exit = crossed.find(({ z, out }) => !out && z < -0.6 && !crossed.some((next) => next !== under && next.out && next.z > z - 1 && next.z < z + 0.6));
-    const deep = port ? wanted : Math.min(wanted, exit ? -exit.z - 0.4 : Number.POSITIVE_INFINITY);
+    const deep = given ? wanted : Math.min(wanted, exit ? -exit.z - 0.4 : Number.POSITIVE_INFINITY);
     if (deep < 0.8) continue;
     const rim = outline.map(([u, v]) => {
       const over = heights(solid, u * 0.999, v * 0.999).filter(({ z, out }) => out && z <= 0.6 && z > -3);
       return over.length ? Math.max(...over.map(({ z }) => z)) : Number.NaN;
     });
     const known = rim.filter((z) => !Number.isNaN(z));
-    if (!port && known.length < outline.length / 2) continue;
+    if (!given && known.length < outline.length / 2) continue;
     const low = known.length ? Math.min(...known) : 0;
     const top = outline.map(([u, v], i) => new THREE.Vector3(u, v, Number.isNaN(rim[i]) ? low : rim[i]));
     const born = new Map<string, THREE.Vector3>();
@@ -385,7 +389,7 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     // a metal lip round a sound socket and round every socket of another shape, and dark walls below it
     if (!round || (kind && bore >= JACK[0])) {
       const lip = Math.max(base + 0.1, Math.min(...from.map((p) => p.z)) - (round ? 1 : 0.5));
-      add("steel", wall(from, ring(bore, lip), !!port));
+      add("steel", wall(from, ring(bore, lip), !!port && !mouthAt.source.userData.smooth));
       add("plastic-gloss", wall(ring(bore, lip), ring(bore, base)));
       if (port || kind) sockets?.({ at: new THREE.Vector3(0, 0, under?.z ?? 0).applyMatrix4(frame), into: new THREE.Vector3(0, 0, -1).transformDirection(frame), r, kind: port ?? kind, ...(port ? { up: upOf(mouthAt.source) } : {}) });
     } else add("plastic-gloss", wall(from, ring(bore, base)));

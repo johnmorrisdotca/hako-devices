@@ -41,11 +41,11 @@ function alloy(front: (f: ReturnType<typeof onFace>) => Piece[], back: (b: Retur
 const alloyBack = (sockets: (b: ReturnType<typeof onFace>) => Piece[]) => (b: ReturnType<typeof onFace>): Piece[] => [
   b.mark("panel", 20, 355, 150, 118, { r: 2 }),
   b.mark("shell", 20, 355, 136, 12, { rows: 4, gapY: 15, mat: "alu-dark" }),
-  b.round("panel", -6, 226, 134),
-  b.round("slot", -6, 226, 124, { over: 1 }),
-  b.round("panel", -6, 94, 134),
-  b.round("slot", -6, 94, 124, { over: 1 }),
-  b.port(-6, 26, 34, 24, 3),
+  b.round("panel", -6, 240, 108),
+  b.round("slot", -6, 240, 98, { over: 1 }),
+  b.round("panel", -6, 130, 108),
+  b.round("slot", -6, 130, 98, { over: 1 }),
+  b.socket("mains-c14", -6, 58),
   b.mark("shell", -70, 410, 22, 80, { r: 3 }),
   ...sockets(b),
 ];
@@ -61,12 +61,12 @@ export const POWER_MAC_G5 = alloy(
     f.socket("firewire-400", -74, 344),
   ],
   alloyBack((b) => [
-    ...[192, 178].map((y) => b.jack(56, y, 6)),
-    ...[162, 148].map((y) => b.port(56, y, 11, 10, 1)),
-    ...[130, 118].map((y) => b.jack(56, y, 6)),
-    ...[102, 92, 82].map((y) => b.usba(56, y, false)),
-    ...[68, 56].map((y) => b.socket(y === 68 ? "firewire-400" : "firewire-800", 56, y)),
-    b.socket("ethernet", 56, 44),
+    ...[202, 188].map((y) => b.jack(56, y, 6)),
+    ...[172, 158].map((y) => b.socket("toslink", 56, y)),
+    ...[140, 128].map((y) => b.jack(56, y, 6)),
+    ...[112, 102, 92].map((y) => b.usba(56, y, false)),
+    ...[78, 66].map((y) => b.socket(y === 78 ? "firewire-400" : "firewire-800", 56, y)),
+    b.socket("ethernet", 56, 54),
   ]),
 );
 
@@ -118,7 +118,7 @@ export const MAC_PRO_CYLINDER: DeskSpec = (() => {
       b.socket("ethernet", 0, 100, false, { cols: 2, gap: 7 }),
       b.socket("hdmi", 0, 76),
       // the power inlet and button at the foot
-      b.port(0, 34, 26, 16, 2),
+      b.socket("mains-c14", 0, 34),
       b.round("key", -28, 34, 9),
     ],
     prints: [{ id: "front", at: [0, CH / 2, R + 0.1], turn: [0, 0, 0], w: 70, h: 20 }],
@@ -188,7 +188,7 @@ export const MAC_PRO_2023 = steelTower((b) => [
   b.usba(18.6, 306),
   b.usba(38, 306),
   b.mark("light", -36, 85, 2, 2, { round: true }),
-  b.port(1, 82, 38, 25, 2),
+  b.socket("mains-c14", 1, 82),
   b.socket("ethernet", 32, 88),
   b.socket("ethernet", 32, 69),
   ...[1, 2, 3, 4, 5, 6].map((i) => b.mark("dark", 0, 280 - i * 28, 100, 1)),
@@ -204,7 +204,7 @@ export const MAC_PRO_2019 = steelTower((b) => [
   ...[-40, -25, -10, 5].map((x) => b.usbc(x, 298, false)),
   b.socket("hdmi", 30, 298),
   b.mark("light", -36, 85, 2, 2, { round: true }),
-  b.port(1, 82, 38, 25, 2),
+  b.socket("mains-c14", 1, 82),
   b.socket("ethernet", 32, 88),
   b.socket("ethernet", 32, 69),
   ...[1, 2, 3, 4, 5, 6].map((i) => b.mark("dark", 0, 280 - i * 28, 100, 1)),
@@ -248,7 +248,7 @@ function rackPro(backPorts: (b: ReturnType<typeof onFace>) => Piece[]): DeskSpec
 }
 
 const rackCommon = (b: ReturnType<typeof onFace>): Piece[] => [
-  b.port(-181, 110, 28, 35, 2, { over: 2 }),
+  b.socket("mains-c14", -181, 110, true),
   b.mark("light", -181, 146, 2, 2, { round: true }),
   b.socket("ethernet", -189, 77),
   b.socket("ethernet", -173, 77),
