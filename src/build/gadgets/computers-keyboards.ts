@@ -5,12 +5,12 @@ import { keyboard } from "./apple-keyboards.ts";
 import { at, back, front, slab, sockets, top } from "./consoles-later.ts";
 import { printed } from "./printed.ts";
 
-type On = (x: number, z: number, lift?: number) => ReturnType<typeof place>;
-const flat = (mat: Material, frame: ReturnType<typeof place>, w: number, d: number, r = 1.5, lift = 0.15): Piece => sheet(mat, at(0, 0, w, d, r), frame, { weight: 0.45, lift });
+export type On = (x: number, z: number, lift?: number) => ReturnType<typeof place>;
+export const flat = (mat: Material, frame: ReturnType<typeof place>, w: number, d: number, r = 1.5, lift = 0.15): Piece => sheet(mat, at(0, 0, w, d, r), frame, { weight: 0.45, lift });
 /** The same, left out of the flat drawing: ribs, stripes and the rims of keys. */
-const fleck = (mat: Material, frame: ReturnType<typeof place>, w: number, d: number, r = 1, lift = 0.15): Piece => sheet(mat, at(0, 0, w, d, r), frame, { weight: 0, lift, only: "mesh" });
+export const fleck = (mat: Material, frame: ReturnType<typeof place>, w: number, d: number, r = 1, lift = 0.15): Piece => sheet(mat, at(0, 0, w, d, r), frame, { weight: 0, lift, only: "mesh" });
 /** A key standing on the slope of a case, in a colour of its own. */
-const cap = (mat: Material, on: On, x: number, z: number, w: number, d: number, name: string): Piece[] => [
+export const cap = (mat: Material, on: On, x: number, z: number, w: number, d: number, name: string): Piece[] => [
   fleck("plastic-char", on(x, z), w + 2.4, d + 2.4, 1.5, 0.3),
   sheet(mat, at(0, 0, w, d, 0), on(x, z, 4.5), { weight: 0.5, press: { names: [name], travel: 2 } }),
 ];

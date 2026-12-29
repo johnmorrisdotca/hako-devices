@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 485 distinct shapes still to build. 2302 entries are already built: the 1422 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 476 distinct shapes still to build. 2311 entries are already built: the 1431 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,13 +31,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **499** | **43** | **303** |
-|  | Nintendo | 165 | 8 | 78 |
+| **2** | **Game consoles** | **499** | **39** | **303** |
+|  | Nintendo | 165 | 7 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 3 | 41 |
 |  | Sega | 32 | 6 | 15 |
 |  | GoPro | 27 | 0 | 16 |
-|  | Atari | 18 | 2 | 8 |
+|  | Atari | 18 | 1 | 8 |
 |  | Microsoft | 16 | 0 | 11 |
 |  | NEC | 14 | 3 | 4 |
 |  | Yubico | 12 | 0 | 12 |
@@ -45,7 +45,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | SNK | 8 | 0 | 5 |
 |  | Retro Games | 8 | 0 | 4 |
 |  | Insta360 | 8 | 0 | 4 |
-|  | Magnavox | 5 | 2 | 2 |
+|  | Magnavox | 5 | 1 | 2 |
 |  | DJI | 5 | 0 | 4 |
 |  | Mattel | 4 | 0 | 0 |
 |  | Commodore | 4 | 0 | 3 |
@@ -55,7 +55,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Bandai | 3 | 0 | 3 |
 |  | Coleco | 3 | 1 | 1 |
 |  | Panasonic | 3 | 0 | 2 |
-|  | Sharp | 3 | 2 | 0 |
+|  | Sharp | 3 | 1 | 0 |
 |  | GCE | 2 | 0 | 2 |
 |  | Fairchild | 2 | 1 | 1 |
 |  | ASUS | 2 | 2 | 0 |
@@ -78,21 +78,21 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Analogue | 1 | 1 | 0 |
 |  | Entex | 1 | 1 | 0 |
 |  | Tapwave | 1 | 1 | 0 |
-| **3** | **Retro home computers** | **72** | **34** | **26** |
-|  | Commodore | 21 | 3 | 17 |
+| **3** | **Retro home computers** | **72** | **29** | **26** |
+|  | Commodore | 21 | 2 | 17 |
 |  | Apple | 8 | 5 | 1 |
 |  | Acorn | 6 | 4 | 1 |
-|  | Atari | 6 | 1 | 4 |
-|  | Sinclair | 6 | 5 | 2 |
+|  | Atari | 6 | 0 | 4 |
+|  | Sinclair | 6 | 4 | 2 |
 |  | Amstrad | 4 | 0 | 0 |
 |  | IBM | 4 | 3 | 0 |
 |  | Panasonic | 2 | 2 | 0 |
-|  | Philips | 2 | 2 | 0 |
+|  | Philips | 2 | 1 | 0 |
 |  | Sony | 2 | 2 | 0 |
 |  | Tandy | 2 | 0 | 0 |
 |  | Sharp | 1 | 1 | 0 |
 |  | Texas Instruments | 1 | 0 | 1 |
-|  | Yamaha | 1 | 1 | 0 |
+|  | Yamaha | 1 | 0 | 0 |
 |  | MITS | 1 | 1 | 0 |
 |  | Osborne | 1 | 1 | 0 |
 |  | IMSAI | 1 | 1 | 0 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **485** | **2070** |
+|  | **Total** | **2869** | **476** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (499 machines, 43 shapes to build)
+### Phase 2: Game consoles (499 machines, 39 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -736,9 +736,9 @@ Atari 5200 (four-port) (1982) *built*, Atari 5200 cartridge (1982) *built*, Atar
 
 Atari 7800 (1986) *built*, Atari 7800 cartridge (1986) *built*.
 
-**Atari Jaguar** (3 machines, 1 shapes)
+**Atari Jaguar** (3 machines, 0 shapes)
 
-Atari Jaguar (1993) *built*, Atari Jaguar cartridge (1993) *built*, Atari Jaguar CD (1995).
+Atari Jaguar (1993) *built*, Atari Jaguar cartridge (1993) *built*, Atari Jaguar CD (1995) *built*.
 
 **Atari Lynx** (2 machines, 0 shapes)
 
@@ -888,9 +888,9 @@ Legion Go (2023).
 
 Claw (2024).
 
-**Magnavox Odyssey** (5 machines, 2 shapes)
+**Magnavox Odyssey** (5 machines, 1 shapes)
 
-Magnavox Odyssey (1972) *built*, Odyssey 100 (1975), Odyssey 200 (1975), Magnavox Odyssey² / Philips Videopac G7000 (1978) *built*, Odyssey 2 cartridge (1978) *built*.
+Magnavox Odyssey (1972) *built*, Odyssey 100 (1975), Odyssey 200 (1975) *built*, Magnavox Odyssey² / Philips Videopac G7000 (1978) *built*, Odyssey 2 cartridge (1978) *built*.
 
 **Mattel Intellivision** (4 machines, 0 shapes)
 
@@ -988,9 +988,9 @@ Nintendo 64 (1996) *built*, Nintendo 64 cartridge (1996) *built*, Nintendo 64 co
 
 Pokémon Mini (2001) *built*.
 
-**Nintendo SNES and Super Famicom** (9 machines, 1 shapes)
+**Nintendo SNES and Super Famicom** (9 machines, 0 shapes)
 
-Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995), Super NES (SNS-101) (1997) *built*, Super Famicom Jr. (SHVC-101) (1998).
+Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995) *built*, Super NES (SNS-101) (1997) *built*, Super Famicom Jr. (SHVC-101) (1998).
 
 **Nintendo Switch** (12 machines, 1 shapes)
 
@@ -1084,9 +1084,9 @@ Saturn (model 1) (1994) *built*, Saturn (model 2) (1995).
 
 Mega-CD / Sega CD (model 1) (1991), Mega-CD / Sega CD (model 2) (1993) *built*, Multi-Mega / Genesis CDX (1994) *built*.
 
-**Sharp NES and Famicom** (3 machines, 2 shapes)
+**Sharp NES and Famicom** (3 machines, 1 shapes)
 
-Sharp Nintendo Television (C1 NES TV) (1983), Sharp Twin Famicom (1986) *built*, Sharp Famicom Titler (1989).
+Sharp Nintendo Television (C1 NES TV) (1983), Sharp Twin Famicom (1986) *built*, Sharp Famicom Titler (1989) *built*.
 
 **Sony Discs** (2 machines, 0 shapes)
 
@@ -1164,7 +1164,7 @@ YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built
 
 iQue Player (2003).
 
-### Phase 3: Retro home computers (72 machines, 34 shapes to build)
+### Phase 3: Retro home computers (72 machines, 29 shapes to build)
 
 **Acorn Archimedes** (1 machines, 1 shapes)
 
@@ -1202,13 +1202,13 @@ Apple III (1980) *built*.
 
 Atari 400 (1979) *built*, Atari 800 (1979) *built*, Atari 800XL (1983) *built*.
 
-**Atari ST** (3 machines, 1 shapes)
+**Atari ST** (3 machines, 0 shapes)
 
-Atari 520ST (1985) *built*, Atari 1040ST (1986), Atari Falcon030 (1992) *built*.
+Atari 520ST (1985) *built*, Atari 1040ST (1986) *built*, Atari Falcon030 (1992) *built*.
 
-**Commodore 8-bit** (8 machines, 2 shapes)
+**Commodore 8-bit** (8 machines, 1 shapes)
 
-Commodore VIC-20 (1980) *built*, Commodore 64 (1982) *built*, Commodore 16 (1984), Commodore Plus/4 (1984) *built*, Commodore SX-64 (1984) *built*, Commodore 128 (1985) *built*, Commodore 64C (1986) *built*, Commodore 65 (prototype) (1990).
+Commodore VIC-20 (1980) *built*, Commodore 64 (1982) *built*, Commodore 16 (1984), Commodore Plus/4 (1984) *built*, Commodore SX-64 (1984) *built*, Commodore 128 (1985) *built*, Commodore 64C (1986) *built*, Commodore 65 (prototype) (1990) *built*.
 
 **Commodore Amiga** (12 machines, 1 shapes)
 
@@ -1242,9 +1242,9 @@ Osborne 1 (1981).
 
 Panasonic FS-A1 (1986), Panasonic FS-A1GT (turboR) (1991).
 
-**Philips MSX** (2 machines, 2 shapes)
+**Philips MSX** (2 machines, 1 shapes)
 
-Philips VG-8020 (1984), Philips NMS 8250 (1986).
+Philips VG-8020 (1984) *built*, Philips NMS 8250 (1986).
 
 **Radio Shack TRS-80** (1 machines, 0 shapes)
 
@@ -1254,9 +1254,9 @@ TRS-80 Model 100 (1983) *built*.
 
 Sharp X68000 (1987).
 
-**Sinclair QL** (1 machines, 1 shapes)
+**Sinclair QL** (1 machines, 0 shapes)
 
-Sinclair QL (1984).
+Sinclair QL (1984) *built*.
 
 **Sinclair ZX** (2 machines, 2 shapes)
 
@@ -1282,9 +1282,9 @@ TI-99/4A (1981) *built*.
 
 Timex Sinclair 1000 (1982).
 
-**Yamaha MSX** (1 machines, 1 shapes)
+**Yamaha MSX** (1 machines, 0 shapes)
 
-Yamaha CX5M (1984).
+Yamaha CX5M (1984) *built*.
 
 ### Phase 4: Apple (908 machines, 56 shapes to build)
 

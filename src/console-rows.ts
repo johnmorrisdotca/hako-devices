@@ -40,4 +40,13 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["ibm-pcjr", "IBM PCjr", "classics", null, {}],
   ["atari-xegs", "Atari XEGS", "classics", null, {}],
   ["wondermega", "Wondermega", "classics", null, {}],
+  ["commodore-65-prototype", "Commodore 65 (prototype)", "classics", null, {}],
+  ["philips-vg-8020", "Philips VG-8020", "classics", null, {}],
+  ["sinclair-ql", "Sinclair QL", "classics", null, {}],
+  ["yamaha-cx5m", "Yamaha CX5M", "classics", null, {}],
+  ["atari-jaguar-cd", "Atari Jaguar CD", "classics", null, {}],
+  ["satellaview", "Satellaview", "classics", null, {}],
+  ["sharp-famicom-titler", "Sharp Famicom Titler", "classics", null, {}],
+  ["odyssey-200", "Odyssey 200", "classics", null, {}],
+  ["atari-1040st", "Atari 1040ST", "classics", null, {}],
 ];

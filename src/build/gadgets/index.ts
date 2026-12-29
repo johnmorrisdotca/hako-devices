@@ -84,7 +84,7 @@ import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { FLAT_CONSOLES } from "./flat-consoles.ts";
-import { LATER_CONSOLES } from "./consoles-later.ts"; import { SNK_NEC_CONSOLES } from "./consoles-snk-nec.ts"; import { RETRO_COMPUTERS } from "./computers-retro.ts"; import { KEYBOARD_COMPUTERS } from "./computers-keyboards.ts";
+import { LATER_CONSOLES } from "./consoles-later.ts"; import { SNK_NEC_CONSOLES } from "./consoles-snk-nec.ts"; import { RETRO_COMPUTERS } from "./computers-retro.ts"; import { KEYBOARD_COMPUTERS } from "./computers-keyboards.ts"; import { MSX_COMPUTERS } from "./computers-msx.ts"; import { ADDON_CONSOLES } from "./consoles-addons.ts";
 import { PACKS } from "../../laptop-moving.ts";
 import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
@@ -461,7 +461,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "ti-89": graphing("ti-89"),
   ...POCKET_GADGETS,
   ...FLAT_CONSOLES,
-  ...LATER_CONSOLES, ...SNK_NEC_CONSOLES, ...RETRO_COMPUTERS, ...KEYBOARD_COMPUTERS,
+  ...LATER_CONSOLES, ...SNK_NEC_CONSOLES, ...RETRO_COMPUTERS, ...KEYBOARD_COMPUTERS, ...MSX_COMPUTERS, ...ADDON_CONSOLES,
   ...CANDYBAR_GADGETS,
   ...BLACKBERRY_GADGETS,
   ...FOLDING_GADGETS,
