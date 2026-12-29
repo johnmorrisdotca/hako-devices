@@ -44,6 +44,7 @@ import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
 import { APPLE_GADGETS } from "./apple.ts";
+import { APPLE_DISPLAYS } from "./apple-displays.ts";
 import { CLAMSHELL_IBOOKS, IBOOK } from "./ibook.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
@@ -264,6 +265,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...FOLDING_GADGETS,
   ...NOKIA_MOVING,
   ...APPLE_GADGETS,
+  ...APPLE_DISPLAYS,
   ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
   "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2832 machines. 733 distinct shapes still to build. 1945 entries are already built: the 1078 devices in this package, plus the real models those meshes cover. 1896 entries have a sourced size; the other 936 are `null` on purpose.**
+**2832 machines. 718 distinct shapes still to build. 1960 entries are already built: the 1093 devices in this package, plus the real models those meshes cover. 1896 entries have a sourced size; the other 936 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -97,7 +97,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **90** | **791** |
+| **4** | **Apple** | **906** | **75** | **791** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -105,7 +105,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | PowerBook | 61 | 1 | 60 |
 |  | iPhone | 55 | 0 | 55 |
 |  | iPad | 46 | 0 | 46 |
-|  | Display | 38 | 37 | 28 |
+|  | Display | 38 | 22 | 28 |
 |  | iPod | 37 | 6 | 27 |
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
@@ -304,7 +304,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2832** | **733** | **1896** |
+|  | **Total** | **2832** | **718** | **1896** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1274,7 +1274,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 90 shapes to build)
+### Phase 4: Apple (906 machines, 75 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1308,9 +1308,9 @@ Macintosh Centris 610 (1993) *built*, Macintosh Centris 660AV (1993) *built*, Ce
 
 Apple Lisa (1983) *built*, Apple Lisa 2 (1984) *built*, Macintosh 128K (1984) *built*, Macintosh 128K (revised) (1984) *built*, Macintosh 512K (1984) *built*, Macintosh XL (1985) *built*, Macintosh 512Ke (1986) *built*, Macintosh Plus (1986) *built*, Macintosh Plus (Platinum) (1987) *built*, Macintosh SE (1987) *built*, Macintosh SE FDHD (1989) *built*, Macintosh SE/30 (1989) *built*, Macintosh Classic (1990) *built*, Macintosh Classic II (1991) *built*, Macintosh Color Classic (1993) *built*, Macintosh Color Classic II (1993) *built*.
 
-**Display** (38 machines, 37 shapes)
+**Display** (38 machines, 22 shapes)
 
-AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome Monitor (1989), Macintosh Portrait Display (1989), Two-Page Monochrome Display (1989), Macintosh 12-inch Monochrome Display (1990), Macintosh 12-inch RGB Display (1990), Macintosh 16-inch Color Display (1991), Macintosh 21-inch Color Display (1991), Macintosh Color Display (1992), Performa Display (1992), Apple AudioVision 14 Display (1993), Apple Basic Color Monitor (1993), Apple Color Plus 14" Display (1993), Apple Multiple Scan 15 Display (1994), Apple Multiple Scan 17 Display (1994), Apple Multiple Scan 20 Display (1994), Apple Multiple Scan 14 Display (1995), Apple Multiple Scan 1705 Display (1995), AppleVision 1710 Display (1995), AppleVision 1710AV Display (1995), Apple Multiple Scan 15AV Display (1996), Apple ColorSync AV/AppleVision 750AV Display (1997), Apple ColorSync/AppleVision 750 Display (1997), Apple Multiple Scan 720 Display (1997), Apple Studio Display (15-inch LCD) (1998), Apple Cinema Display (22-inch, polycarbonate) (1999), Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000), Apple Cinema Display (20-inch, polycarbonate) (2002), Apple Cinema HD Display (23-inch, polycarbonate) (2002), Apple Cinema Display (20-inch, aluminum) (2004), Apple Cinema HD Display (23-inch, aluminum) (2004), Apple Cinema HD Display (30-inch, aluminum) (2004), LED Cinema Display (24-inch) (2008), LED Cinema Display (27-inch) (2010), Apple Thunderbolt Display (2011), Pro Display XDR (2019), Studio Display (2022).
+AppleColor High-Resolution RGB Monitor (1987) *built*, Apple High-Resolution Monochrome Monitor (1989), Macintosh Portrait Display (1989) *built*, Two-Page Monochrome Display (1989) *built*, Macintosh 12-inch Monochrome Display (1990) *built*, Macintosh 12-inch RGB Display (1990) *built*, Macintosh 16-inch Color Display (1991) *built*, Macintosh 21-inch Color Display (1991), Macintosh Color Display (1992) *built*, Performa Display (1992) *built*, Apple AudioVision 14 Display (1993) *built*, Apple Basic Color Monitor (1993), Apple Color Plus 14" Display (1993) *built*, Apple Multiple Scan 15 Display (1994) *built*, Apple Multiple Scan 17 Display (1994), Apple Multiple Scan 20 Display (1994) *built*, Apple Multiple Scan 14 Display (1995) *built*, Apple Multiple Scan 1705 Display (1995), AppleVision 1710 Display (1995) *built*, AppleVision 1710AV Display (1995), Apple Multiple Scan 15AV Display (1996), Apple ColorSync AV/AppleVision 750AV Display (1997), Apple ColorSync/AppleVision 750 Display (1997) *built*, Apple Multiple Scan 720 Display (1997), Apple Studio Display (15-inch LCD) (1998), Apple Cinema Display (22-inch, polycarbonate) (1999), Apple Studio Display (17-inch CRT) (2000), Apple Studio Display (17-inch LCD) (2000), Apple Cinema Display (20-inch, polycarbonate) (2002), Apple Cinema HD Display (23-inch, polycarbonate) (2002), Apple Cinema Display (20-inch, aluminum) (2004), Apple Cinema HD Display (23-inch, aluminum) (2004), Apple Cinema HD Display (30-inch, aluminum) (2004), LED Cinema Display (24-inch) (2008), LED Cinema Display (27-inch) (2010), Apple Thunderbolt Display (2011), Pro Display XDR (2019), Studio Display (2022).
 
 **HomePod** (3 machines, 1 shapes)
 

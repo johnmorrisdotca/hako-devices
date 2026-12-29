@@ -150,6 +150,21 @@ const phones = {
 /** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
 const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-|^ipad-(air-13-inch|mini-a20)|^(nokia-(xr20|5-4|c20|c22|c32|g10|g20|g22|g50)|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  "applecolor-high-resolution-rgb-monitor": { sound: "click-key" },
+  "macintosh-portrait-display": { sound: "click-key" },
+  "two-page-monochrome-display": { sound: "click-key" },
+  "macintosh-12-inch-monochrome-display": { sound: "click-key" },
+  "macintosh-12-inch-rgb-display": { sound: "click-key" },
+  "macintosh-16-inch-color-display": { sound: "click-key" },
+  "macintosh-color-display": { sound: "click-key" },
+  "performa-display": { sound: "click-key" },
+  "apple-audiovision-14-display": { sound: "click-key" },
+  "apple-color-plus-14-display": { sound: "click-key" },
+  "apple-multiple-scan-14-display": { sound: "click-key" },
+  "apple-multiple-scan-15-display": { sound: "click-key" },
+  "apple-multiple-scan-20-display": { sound: "click-key" },
+  "applevision-1710-display": { sound: "click-key" },
+  "apple-colorsync-applevision-750-display": { sound: "click-key" },
   ...slabKeys,
   ...phones,
   "macintosh-portable": { sound: "tactile-key", typed: PORTABLE_KEYS },
