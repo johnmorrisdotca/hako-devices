@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 424 distinct shapes still to build. 2392 entries are already built: the 1539 devices in this package, plus the real models those meshes cover. 2083 entries have a sourced size; the other 786 are `null` on purpose.**
+**2869 machines. 424 distinct shapes still to build. 2392 entries are already built: the 1493 devices in this package, plus the real models those meshes cover. 2083 entries have a sourced size; the other 786 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
