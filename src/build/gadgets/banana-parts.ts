@@ -24,14 +24,14 @@ export function pcb(mat: Material, w: number, d: number, radius: number, mounts:
     pieces.push(part(base, "plastic-black", [0, 0, columns * 2.54, rows * 2.54], 2.4));
     for (const u of pitch(-dx, columns, 2.54)) {
       for (const v of pitch(-dy, rows, 2.54)) {
-        pins.push(solid("gold", layer(roundRect(0.64, 0.64, 0), 2.4, high, [], [0, 0.13]), at(base, u, v)));
+        pins.push(solid("gold", layer(roundRect(0.64, 0.64, 0), 2.4, high), at(base, u, v)));
         solder.push([w - x - (turn ? -v : u), y + (turn ? u : v)]);
       }
     }
   }
   if (pins.length) pieces.push(batch("gold", pins, place()));
   if (solder.length) pieces.push(batch("steel", solder.map(([x, y]) =>
-    solid("steel", layer(circle(0.76, 6), 0, 0.66), place(x, y))), back));
+    sheet("steel", circle(0.76, 4), place(x, y), { lift: 0.02, ...detail })), back));
   if (bare.length) {
     const bore = circle(0.49, 6);
     const wall = [...bore, bore[0]].reverse();
@@ -56,11 +56,14 @@ export function marks(face: Face, words: Label[]) {
 }
 
 export function chips(face: Face, parts: Part[]) {
-  return parts.flatMap(size => chip(face, size, size[2] > 9 ? 1.15 : 0.85, 1, size[2] > 9 ? "pcb-oxide" : "chip"));
+  return parts.flatMap(size => {
+    const pieces = chip(face, size, size[2] > 9 ? 1.15 : 0.85, 1, size[2] > 9 ? "pcb-oxide" : "chip");
+    return size[2] < 7 ? pieces.map(piece => ({ ...piece, ...detail })) : pieces;
+  });
 }
 
 export function coils(face: Face, points: Point[]) {
-  return points.map(([x, y]) => part(face, "plastic-grey", [x, y, 4, 4], 2.1, 0, 0.52));
+  return points.map(([x, y]) => part(face, "plastic-grey", [x, y, 4, 4], 2.1, 0, 0.52, detail));
 }
 
 export function rows(face: Face, runs: Row[]): Piece[] {
@@ -90,7 +93,7 @@ export function traces(face: Face, x: number, y: number, dx: number, dy: number,
 export function posts(face: Face, x: number, y: number, double = false) {
   const points = double ? pads(x, y, 4, 2) : pads(x, y, 4, 2, true);
   return batch("alu", points.map(([u, v]) =>
-    solid("alu", layer(circle(0.72, 6), 0, 0.65), place(u, v))), face);
+    solid("alu", layer(circle(0.72, 4), 0, 0.65), place(u, v))), face);
 }
 
 export function radio(face: Face, x: number, y: number, w = 12) {
@@ -107,7 +110,7 @@ export function aerial(face: Face, x: number, y: number) {
   return [
     part(frame, "steel", [0, 0, 3.1, 3.1], 0.24, 0, 0.32, detail),
     solid("gold", layer(circle(1.18, 12), 0.24, 1.3, [circle(0.8, 12)], [0, 0.14]), frame, {
-      line: layer(circle(1.18, 8), 0.24, 1.3, [circle(0.8, 8)]),
+      line: layer(circle(1.18, 6), 0.24, 1.3),
     }),
     sheet("hole", circle(0.8, 12), frame, { lift: 0.26, ...detail }),
     solid("gold", layer(circle(0.18, 6), 0.26, 1), frame, detail),
@@ -119,7 +122,7 @@ export function cylinder(face: Face, x: number, y: number, r: number, h: number,
   const opening = circle(0.58, 8);
   return [
     solid(mic ? "steel" : "alu", layer(circle(r, 16), 0, h, mic ? [opening] : [], [0, 0.25]), frame, {
-      line: layer(circle(r, 8), 0, h),
+      line: layer(circle(r, 6), 0, h),
     }),
     mic ? sheet("hole", opening, frame, { lift: h - 0.85, ...detail }) :
       sheet("plastic-char", roundRect(0.32, r * 1.7, 0.1, 1), frame, { lift: h + 0.01, ...detail }),
@@ -149,5 +152,5 @@ export function key(face: Face, name: string, x: number, y: number, turn?: numbe
 }
 
 export function ir(face: Face, x: number, y: number) {
-  return part(face, "plastic-gloss", [x, y, 5, 3.1], 5.4, 0, 0.7);
+  return part(face, "plastic-gloss", [x, y, 5, 3.1], 5.4, 0, 0.7, detail);
 }

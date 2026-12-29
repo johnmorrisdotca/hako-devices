@@ -28,7 +28,7 @@ export function usb(face: Face, x: number, y: number, turn: number, blue = false
   const levels = single ? [0] : [-4, 4];
   const slots = levels.map(v => roundRect(12.5, 5.6, 0.35, 1).map(([a, b]): Point => [a, b + v]));
   const pieces: Piece[] = [
-    solid("pcb-shield", layer(roundRect(14.4, h, 0.48, 2), -depth, 0, slots, [0.18, 0.18]), port, {
+    solid("pcb-shield", layer(roundRect(14.4, h, 0.48, 2), -depth, 0, slots, [0, 0.18]), port, {
       line: layer(roundRect(14.4, h, 0), -depth, 0, levels.map(v => [[-6, v - 2.8], [6, v - 2.8], [6, v + 2.8], [-6, v + 2.8]])),
     }),
   ];
@@ -94,7 +94,7 @@ export function slot(face: Face, kind: Slot, x: number, y: number, turn = 0, upr
     [-a + 0.25, b], [-a, b - 0.25], [-a, -b + 0.9],
   ] : roundRect(gap, high, kind === "usb-c" ? 1.23 : 0.18, 2);
   const pieces: Piece[] = [
-    solid(mat, layer(roundRect(w, h, kind === "usb-c" ? 1.65 : 0.4, 2), -depth, 0, [opening], [0.13, 0.13]), port, {
+    solid(mat, layer(roundRect(w, h, kind === "usb-c" ? 1.65 : 0.4, 2), -depth, 0, [opening], [0, 0.13]), port, {
       line: layer(roundRect(w, h, 0), -depth, 0, [hdmi ? opening : roundRect(gap, high, 0)]),
     }),
     sheet("hole", opening, port, { lift: -depth + 0.02, ...detail }),
@@ -126,11 +126,10 @@ export function slot(face: Face, kind: Slot, x: number, y: number, turn = 0, upr
 
 export function ribbon(face: Face, x: number, y: number, width: number, turn: number): Piece[] {
   const port = mouth(face, x, y, 3, turn);
-  const teeth = Math.round(width / 0.6);
+  const teeth = Math.round(width / 1.2);
   return [
     ...socket(port, "ribbon", width),
     contacts(port, teeth, width - 2, -0.32, -2.6, 3),
-    contacts(port, teeth, width - 2, -1.5, -5.6, 2),
   ];
 }
 

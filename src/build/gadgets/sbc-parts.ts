@@ -158,12 +158,12 @@ export function socket(mouth: Frame, kind: "usb" | "micro-usb" | "hdmi" | "ether
   }
   const pieces: Piece[] = [
     solid(mat, layer(shell, -depth, 0, [opening], [0.18, 0.18]), mouth, {
-      line: layer(roundRect(w, h, 0), -depth, 0, [kind === "ethernet" ? opening : roundRect(gap, slot, 0)]),
+      line: layer(roundRect(w, h, 0), -depth, 0, kind === "ribbon" ? [] : [kind === "ethernet" ? opening : roundRect(gap, slot, 0)]),
     }),
     sheet("hole", opening, mouth, { lift: -depth + 0.05, ...detail }),
   ];
   if (kind === "ribbon") {
-    pieces.push(part(mouth, "plastic-black", [0, h / 2 + 0.25, w - 1, 0.5], 1.6, -1.6, 0.2));
+    pieces.push(part(mouth, "plastic-black", [0, h / 2 + 0.25, w - 1, 0.5], 1.6, -1.6, 0.2, detail));
   } else if (kind !== "card" && kind !== "ethernet") {
     pieces.push(part(mouth, "plastic-black", [0, -slot * 0.14, gap * 0.84, slot * 0.28], depth - 0.65, -depth, 0.14, detail));
   }
