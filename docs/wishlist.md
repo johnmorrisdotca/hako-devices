@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2832 machines. 853 distinct shapes still to build. 1805 entries are already built: the 938 devices in this package, plus the real models those meshes cover. 1870 entries have a sourced size; the other 962 are `null` on purpose.**
+**2832 machines. 852 distinct shapes still to build. 1806 entries are already built: the 939 devices in this package, plus the real models those meshes cover. 1871 entries have a sourced size; the other 961 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -97,7 +97,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **100** | **790** |
+| **4** | **Apple** | **906** | **99** | **791** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -111,7 +111,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | MacBook Air | 28 | 0 | 15 |
 |  | iBook | 26 | 5 | 20 |
 |  | Printer | 26 | 16 | 25 |
-|  | Keyboard | 25 | 5 | 19 |
+|  | Keyboard | 25 | 4 | 20 |
 |  | Mac mini | 21 | 0 | 20 |
 |  | Workgroup Server | 21 | 0 | 16 |
 |  | Compact Mac | 16 | 0 | 12 |
@@ -304,7 +304,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2832** | **853** | **1870** |
+|  | **Total** | **2832** | **852** | **1871** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1274,7 +1274,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 100 shapes to build)
+### Phase 4: Apple (906 machines, 99 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1316,9 +1316,9 @@ AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome 
 
 HomePod (1st generation) (2018), HomePod mini (2020) *built*, HomePod (2nd generation) (2023).
 
-**Keyboard** (25 machines, 5 shapes)
+**Keyboard** (25 machines, 4 shapes)
 
-Lisa Keyboard (1983) *built*, Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984) *built*, Apple Desktop Bus Keyboard (1986) *built*, Macintosh Plus Keyboard (1986) *built*, Apple Extended Keyboard (1987) *built*, Apple Keyboard (M0116) (1987) *built*, Numeric Keypad II (1987), Apple Extended Keyboard II (1990) *built*, Apple Keyboard II (1990) *built*, Apple Adjustable Keyboard (1993), AppleDesign Keyboard (1994) *built*, Newton Keyboard (1994) *built*, Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998) *built*, Apple Pro Keyboard (2000) *built*, Apple Keyboard (white, 109 keys) (2003) *built*, Apple Wireless Keyboard (2003), Apple Keyboard (aluminium, 109 and 78 keys) (2007) *built*, Apple Wireless Keyboard (2007) *built*, Magic Keyboard (2015) *built*, Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017) *built*, Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021) *built*.
+Lisa Keyboard (1983) *built*, Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984) *built*, Apple Desktop Bus Keyboard (1986) *built*, Macintosh Plus Keyboard (1986) *built*, Apple Extended Keyboard (1987) *built*, Apple Keyboard (M0116) (1987) *built*, Numeric Keypad II (1987), Apple Extended Keyboard II (1990) *built*, Apple Keyboard II (1990) *built*, Apple Adjustable Keyboard (1993) *built*, AppleDesign Keyboard (1994) *built*, Newton Keyboard (1994) *built*, Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998) *built*, Apple Pro Keyboard (2000) *built*, Apple Keyboard (white, 109 keys) (2003) *built*, Apple Wireless Keyboard (2003), Apple Keyboard (aluminium, 109 and 78 keys) (2007) *built*, Apple Wireless Keyboard (2007) *built*, Magic Keyboard (2015) *built*, Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017) *built*, Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021) *built*.
 
 **LC** (12 machines, 0 shapes)
 

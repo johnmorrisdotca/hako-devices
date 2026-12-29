@@ -3,7 +3,7 @@ import type { Vec3 } from "../kit.ts";
 import { type CapLayout, type CapRow, type CapShape, caps } from "../caps.ts";
 import type { LegendSet } from "../legends.ts";
 import type { Material } from "../materials.ts";
-import { atHeight, bar, circle, facing, type Gadget, inset, type Piece, place, pushed, roundRect, sheet, skin, solid, stud, wire } from "../solid.ts";
+import { atHeight, bar, circle, facing, type Gadget, inset, type Piece, place, pushed, roundRect, sheet, skin, solid, stud, trailing, wire } from "../solid.ts";
 
 const { atan2, PI } = Math;
 const U = 19.05;
@@ -44,7 +44,7 @@ const LOW: CapShape = { high: 5.6, side: 1.8, front: 2, back: 1.2, dish: 0.5, ro
 const FLAT: CapShape = { high: 1.6, side: 0.5, front: 0.5, back: 0.5, round: 2 };
 
 /** A block's rows as the layouts the caps are built from. */
-function layoutOf(board: Board, block: Block): CapLayout[] {
+export function layoutOf(board: Board, block: Block): CapLayout[] {
   const unit = board.unit ?? U;
   const rows: CapRow[] = [];
   const bare: CapRow[] = [];
@@ -352,7 +352,7 @@ export const appleKeyboardAluminium = (): Gadget => {
     () => [
       bar("plastic-white", 420, 7.4, 15, 2, place(0, 3.8, -44), { weight: 1 }),
       ...[-1, 1].map((s) => sheet("hole", roundRect(12, 4.6, 0.6, 2), (s > 0 ? facing.right : facing.left)(s * 210.05, 3.8, -44), { weight: 0.6 })),
-      ...usbLead("plastic-white", 9.6, -57.5),
+      ...trailing(usbLead("plastic-white", 9.6, -57.5)),
     ],
   );
   return keyboard({ ...board, well: "console-silver", thick: 4.6 });
@@ -375,7 +375,7 @@ export const lisaKeyboard = (): Gadget =>
       groove("beige-shade", 448, 150, 6, on(0, 1.5)),
       bar("case-beige", 458, 10, 4, 1.8, on(0, -76, 1.2), { weight: 0.9 }),
       sheet("console-white", roundRect(13, 11, 1, 2), on(-205, 52), { weight: 0.5, only: "mesh" }),
-      ...coil("plastic-mid-grey", 12, -82.5, -185),
+      ...trailing(coil("plastic-mid-grey", 12, -82.5, -185)),
       sheet("hole", roundRect(12, 9, 1, 2), facing.back(-185, top(-82.5) / 2, -82.6), { weight: 0.6 }),
     ],
   });
@@ -404,8 +404,10 @@ export const appleDesignKeyboard = (): Gadget => {
       sheet("console-mist", roundRect(118, 66, 2, 3), facing.bottom(112, -0.02, 12), { weight: 0.5, only: "mesh" }),
       ...[-1, 1].map((s) => sheet("console-mist", roundRect(26, 22, 2, 2), facing.bottom(s * 212, -0.02, -66), { weight: 0.6, only: "mesh" })),
       ...[-1, 1].map((s) => sheet("rubber", roundRect(12, 12, 1, 2), facing.bottom(s * 205, -0.04, 68), { weight: 0.5, only: "mesh" })),
-      wire("plastic-dove-grey", [[0, top(-90) - 12, -89], [0, top(-90) - 14, -102], [22, 2.6, -116]], 2.6, { weight: 1 }),
-      bar("plastic-dove-grey", 12, 9, 22, 3, place(31, 4.6, -118, 0, 77, 0), { weight: 0.9 }),
+      ...trailing([
+        wire("plastic-dove-grey", [[0, top(-90) - 12, -89], [0, top(-90) - 14, -102], [22, 2.6, -116]], 2.6, { weight: 1 }),
+        bar("plastic-dove-grey", 12, 9, 22, 3, place(31, 4.6, -118, 0, 77, 0), { weight: 0.9 }),
+      ]),
     ],
   });
 };
@@ -423,8 +425,10 @@ export const newtonKeyboard = (): Gadget =>
       sheet("plastic-black", roundRect(104, 38, 1, 2), facing.bottom(0, -0.02, 6), { weight: 0.6 }),
       ...[-124, 0, 124].flatMap((x) => [-44, 44].map((z) => sheet("hole", circle(2.4, 16), facing.bottom(x, -0.03, z), { weight: 0.5 }))),
       ...[-1, 1].flatMap((s) => [-27, 29].map((z) => sheet("rubber", roundRect(5, 17, 2.4, 3), facing.bottom(s * 110, -0.03, z), { weight: 0.5 }))),
-      wire("plastic-black", [[-80, top(-52) - 6, -51], [-80, top(-52) - 8, -60], [-72, 2.2, -74], [-30, 2.2, -88], [30, 2.2, -86], [62, 2.2, -92]], 2.2, { weight: 1 }),
-      bar("plastic-black", 24, 9, 11, 3, place(74, 4.6, -92), { weight: 0.9 }),
-      wire("steel", [[86, 4.6, -92], [93, 4.6, -92]], 3.6, { weight: 0.7 }, 4, 10),
+      ...trailing([
+        wire("plastic-black", [[-80, top(-52) - 6, -51], [-80, top(-52) - 8, -60], [-72, 2.2, -74], [-30, 2.2, -88], [30, 2.2, -86], [62, 2.2, -92]], 2.2, { weight: 1 }),
+        bar("plastic-black", 24, 9, 11, 3, place(74, 4.6, -92), { weight: 0.9 }),
+        wire("steel", [[86, 4.6, -92], [93, 4.6, -92]], 3.6, { weight: 0.7 }, 4, 10),
+      ]),
     ],
   });

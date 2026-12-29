@@ -6035,6 +6035,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "apple-extended-keyboard": "Keyboard",
   "apple-keyboard-ii": "Keyboard",
   "apple-extended-keyboard-ii": "Keyboard",
+  "apple-adjustable-keyboard": "Keyboard",
   "newton-keyboard": "Keyboard",
   "appledesign-keyboard": "Keyboard",
   "apple-usb-keyboard": "Keyboard",

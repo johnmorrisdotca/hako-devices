@@ -70,6 +70,7 @@ import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
 import { CANDYBAR_GADGETS } from "./candybars.ts";
 import { FOLDING_GADGETS } from "./foldings.ts";
+import { adjustableKeyboard } from "./apple-adjustable.ts";
 import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
 import { REMOTES } from "./remotes.ts";
@@ -134,6 +135,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "apple-keyboard-white": appleKeyboardWhite,
   "apple-keyboard-aluminium": appleKeyboardAluminium,
   "lisa-keyboard": lisaKeyboard,
+  "apple-adjustable-keyboard": adjustableKeyboard,
   "appledesign-keyboard": appleDesignKeyboard,
   "newton-keyboard": newtonKeyboard,
   "apple-wireless-keyboard-2007": appleWirelessKeyboard2007,
