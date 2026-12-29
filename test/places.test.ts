@@ -179,7 +179,8 @@ const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
   ...Object.fromEntries(["xserve-slot-load", "xserve-g4-cluster-node", "xserve-g5", "xserve-g5-cluster-node", "xserve-late-2006"].map((host) => [`${host} usb-a`, ["#182132"]])),
   ...Object.fromEntries(["xserve-late-2006", "xserve-early-2008", "xserve-2009"].map((host) => [`${host} ethernet`, ["#182132"]])),
   // with a cable in, this console's thin front edge is one shade off as well
-  "xbox-one-s usb-a": ["#8d9096"], "xbox-one-s hdmi": ["#8d9096"], "xbox-one-s ethernet": ["#141c2d", "#8d9096"],
+  "xbox-one-s usb-a": ["#8d9096"], "xbox-one-s hdmi": ["#8d9096"], "xbox-one-s ethernet": ["#141c2d", "#8d9096"], "xbox-one-s toslink": ["#141c2d", "#8d9096"],
+  "xserve-slot-load vga": ["#182132"],
 };
 
 // in parts, so that no one test grows with the catalogue
