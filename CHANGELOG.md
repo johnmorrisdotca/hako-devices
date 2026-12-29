@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the Surface Studio and the Surface Books, with their rolled hinges; the 17-inch aluminium PowerBook G4; the ThinkPad T480, the two Chromebook Pixels and the Eee PC 701. / Surface StudioとSurface Book（巻き込むようなヒンジも）、17インチのアルミ製PowerBook G4、ThinkPad T480、2つのChromebook Pixel、Eee PC 701を描きました。
+- Drew the first Galaxy Note, the Nexus 6 and Nexus 10, the Galaxy Tab 7.7, S 8.4 and S 10.5, and marked three more BlackBerrys as sharing the 7230's case. / 初代Galaxy Note、Nexus 6とNexus 10、Galaxy Tab 7.7、S 8.4、S 10.5を描きました。BlackBerryの3機種は、7230と同じ本体として加えました。
 - Drew 42 Samsung Galaxy Tab tablets, from the 2011 models with a home key to the Tab S12 Ultra; white ones have a pale front in the line drawings. / SamsungのGalaxy Tabを42機種描きました。ホームボタンのある2011年のものから、Tab S12 Ultraまでです。白い機種は、線画でも前が白くなります。
 - Drew the BlackBerry 6210, 6230, 6280 and Curve 8320. / BlackBerryの6210、6230、6280とCurve 8320を描きました。
 - Drew seven more Samsung Galaxy Tab tablets, the Amiga 500 Plus, the RAZR V3i, the Color StyleWriter 1500 and the second-generation AirTag, most on the case of a sister model. / Samsung Galaxy Tabをさらに7機種と、Amiga 500 Plus、RAZR V3i、Color StyleWriter 1500、第2世代のAirTagを描きました。多くは姉妹機の本体を使っています。

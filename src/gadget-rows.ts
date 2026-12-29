@@ -196,6 +196,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["apple-multiple-scan-20-display", "Apple Multiple Scan 20 Display", "classics", [475, 500.4, 475], {}],
   ["applevision-1710-display", "AppleVision 1710 Display", "classics", [411.5, 447, 426.7], {}],
   ["apple-colorsync-applevision-750-display", "Apple ColorSync/AppleVision 750 Display", "classics", [411.5, 447, 426.7], {}],
+  ["surface-studio", "Surface Studio", "classics", [637.3, 220, 487], {}],
   ["apple-airtag-1st-generation", "AirTag (1st generation)", "classics", [31.9, 31.9, 8], {}],
   ["apple-airtag-2nd-generation", "AirTag (2nd generation)", "classics", [31.9, 31.9, 8], {}],
   ["apple-pencil-1st-generation", "Apple Pencil (1st generation)", "classics", [8.9, 8.9, 175.8], {}],
