@@ -38,4 +38,12 @@ export const COMPUTER_ROWS: typeof GADGET_ROWS = [
   ["banana-pi-bpi-m5", "Banana Pi BPI-M5", "classics", [89, 59.4, 18.7], {"sd-card": 1, "gpio-40": 1, "usb-a": 4, "ethernet": 1, "usb-c": 1, "hdmi": 1, "audio": 1}],
   ["banana-pi-bpi-m6", "Banana Pi BPI-M6", "classics", [98, 62, 18.9], {"sd-card": 1, "gpio-40": 1, "usb-a": 4, "ethernet": 1, "usb-c": 1, "hdmi-micro": 2, "pcie": 1}],
   ["banana-pi-bpi-p2-zero", "Banana Pi BPI-P2 Zero", "classics", [65.5, 56, 17.2], {"sd-card": 1, "gpio-40": 1, "hdmi-mini": 1, "usb-micro": 2, "ethernet": 1}],
+  ["orange-pi-r1", "Orange Pi R1", "classics", [60, 45, 16.9], {"ethernet": 2, "usb-micro": 1, "sd-card": 1}],
+  ["orange-pi-prime", "Orange Pi Prime", "classics", [98, 60, 19.4], {"usb-a": 3, "ethernet": 1, "usb-micro": 1, "hdmi": 1, "audio": 1, "power": 1, "sd-card": 1, "gpio-40": 1}],
+  ["orange-pi-rv", "Orange Pi RV", "classics", [89, 56, 16.4], {"usb-a": 4, "ethernet": 1, "usb-c": 1, "hdmi": 1, "audio": 1, "gpio-40": 1}],
+  ["orange-pi-5-ultra", "Orange Pi 5 Ultra", "classics", [89, 57, 16.4], {"usb-a": 4, "ethernet": 1, "usb-c": 1, "hdmi": 2, "audio": 1, "gpio-40": 1}],
+  ["beagleboard-org-beagleplay", "BeaglePlay", "classics", [80, 80, 20], {"usb-a": 1, "usb-c": 1, "hdmi": 1, "ethernet": 2, "sd-card": 1}],
+  ["beagleboard-org-beaglebone-black", "BeagleBone Black", "classics", [86.4, 53.3, 19.1], {"usb-a": 1, "usb-mini": 1, "ethernet": 1, "power": 1, "sd-card": 1, "hdmi-micro": 1}],
+  ["beagleboard-org-beaglebone", "BeagleBone", "classics", [86.4, 53.3, 19.1], {"usb-a": 1, "usb-mini": 1, "ethernet": 1, "power": 1, "sd-card": 1}],
+  ["banana-pi-bpi-s64-core", "Banana Pi BPI-S64 core", "classics", [67.5, 30, 3.85], {}],
 ];

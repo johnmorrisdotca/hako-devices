@@ -81,6 +81,11 @@ import { bananaM6 } from "./banana-m6.ts";
 import { bananaM4, bananaM5 } from "./banana-modern.ts";
 import { bananaMagic, bananaP2, bananaZero } from "./banana-small.ts";
 import { bananaBerry, bananaM3, bananaUltra } from "./banana-wide.ts";
+import { orangePrime, orangeR1 } from "./orange-pi.ts";
+import { orangeRv, orangeUltra } from "./orange-pi-five.ts";
+import { beaglePlay } from "./beagle-play.ts";
+import { beagleBlack, beagleBone } from "./beagle-bone.ts";
+import { bananaS64 } from "./banana-pi-s64.ts";
 import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
@@ -125,6 +130,9 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "rpi-pico-2", "rpi-cm3", "rpi-cm3-plus", "rpi-cm4",
   "banana-pi-bpi-m1", "banana-pi-bpi-m2-zero", "banana-pi-bpi-m2-ultra", "banana-pi-bpi-m2-berry", "banana-pi-bpi-m2-magic",
   "banana-pi-bpi-m3", "banana-pi-bpi-m4", "banana-pi-bpi-m5", "banana-pi-bpi-m6", "banana-pi-bpi-p2-zero",
+  "orange-pi-r1", "orange-pi-prime", "orange-pi-rv", "orange-pi-5-ultra",
+  "beagleboard-org-beagleplay", "beagleboard-org-beaglebone", "beagleboard-org-beaglebone-black",
+  "banana-pi-bpi-s64-core",
   "valve-steam-deck-lcd",
   "steam-controller",
   "dualshock", "nintendo-gamecube-controller", "dreamcast-controller", "dualsense", "dualshock-4", "dualshock-3", "xbox-controller-duke", "xbox-controller-s", "xbox-360-controller",
@@ -286,6 +294,14 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "banana-pi-bpi-m5": bananaM5,
   "banana-pi-bpi-m6": bananaM6,
   "banana-pi-bpi-p2-zero": bananaP2,
+  "orange-pi-r1": orangeR1,
+  "orange-pi-prime": orangePrime,
+  "orange-pi-rv": orangeRv,
+  "orange-pi-5-ultra": orangeUltra,
+  "beagleboard-org-beagleplay": beaglePlay,
+  "beagleboard-org-beaglebone": beagleBone,
+  "beagleboard-org-beaglebone-black": beagleBlack,
+  "banana-pi-bpi-s64-core": bananaS64,
   ...RAM,
   ...REELS,
   ...REMOTES,

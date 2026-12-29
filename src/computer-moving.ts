@@ -23,6 +23,21 @@ export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
   "banana-pi-bpi-m5": boardCard([-38, -1.7, 0], [1, 0, 0], [0, -1, 0]),
   "banana-pi-bpi-m6": boardCard([42, -1.7, 0], [-1, 0, 0], [0, -1, 0]),
   "banana-pi-bpi-p2-zero": boardCard([15, -1.7, 21.75], [0, 0, -1], [0, -1, 0]),
+  "orange-pi-r1": {
+    "microsd-card": { at: [27.4, -1.7, -4.1], into: [-1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
+  },
+  "orange-pi-prime": {
+    "microsd-card": { at: [16, 1.7, -30.3], into: [0, 0, 1], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, behind: true, sound: "card-click" },
+  },
+  "beagleboard-org-beagleplay": {
+    "microsd-card": { at: [38, 1.7, -3.2], into: [-1, 0, 0], up: [0, 1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
+  },
+  "beagleboard-org-beaglebone": {
+    "microsd-card": { at: [-44.7, -1.7, 6.05], into: [1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
+  },
+  "beagleboard-org-beaglebone-black": {
+    "microsd-card": { at: [-44.7, -1.7, 6.05], into: [1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, sound: "card-click" },
+  },
   "atari-400": {
     cartridge: { at: [0, 68, -51], into: [0, -1, 0], up: [0, 0, 1], takes: [], depth: 26, under: "lid", sound: "cartridge" },
   },
