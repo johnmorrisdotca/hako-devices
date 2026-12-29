@@ -36,6 +36,7 @@
               <button type="button" role="tab" id="device-tab-facts" aria-controls="device-page-facts" aria-selected="false" tabindex="-1" data-say="tabFacts">Facts</button>
               <button type="button" role="tab" id="device-tab-code" aria-controls="device-page-code" aria-selected="false" tabindex="-1" data-say="tabCode">Code</button>
             </div>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The panel scrolls and needs keyboard focus. -->
             <div class="browser" role="tabpanel" id="device-page-choose" aria-labelledby="device-tab-choose" tabindex="0">
               <div class="gallery-head">
                 <h2 id="gallery-title" data-say="navGallery">Gallery</h2>
@@ -62,14 +63,17 @@
                 </div>
               </div>
             </div>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The panel scrolls and needs keyboard focus. -->
             <div class="look" role="tabpanel" id="device-page-look" aria-labelledby="device-tab-look" tabindex="0" hidden>
               <div id="device-colours" data-testid="device-colours" hidden></div>
               <div class="options" id="device-options" data-testid="device-options"></div>
               <p class="note view-note" id="view-note" data-say="viewNote">It starts as its drawing and becomes the 3D view without a jump. Drag to turn it, or use the arrow keys. The controls under it turn and zoom it, and show the zoom; More adds tilt, Front and moving it. Ctrl or Command with the wheel zooms, and Home puts it back.</p>
             </div>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The panel scrolls and needs keyboard focus. -->
             <div role="tabpanel" id="device-page-facts" aria-labelledby="device-tab-facts" tabindex="0" hidden>
               <dl class="facts" id="device-facts" data-testid="device-facts"></dl>
             </div>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The panel scrolls and needs keyboard focus. -->
             <div class="embed" role="tabpanel" id="device-page-code" aria-labelledby="device-tab-code" tabindex="0" hidden>
               <h3 id="embed-title" data-say="embedTitle">Put this on your site</h3>
               <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="element iframe module svg data" no-size no-preview open-href="embed.html" docs-href="docs/" theme="dark"></kazoku-embed-panel>
