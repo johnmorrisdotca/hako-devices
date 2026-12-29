@@ -8,7 +8,7 @@ import { body } from "./pocket-parts.ts";
 import { printed } from "./printed.ts";
 
 /** A block of keys in two colours: a token led by `+` is a key of the second colour, set where the row has it. */
-function twoTone(x: number, z: number, across: number, unit: number, mat: Material, rows: readonly string[]) {
+export function twoTone(x: number, z: number, across: number, unit: number, mat: Material, rows: readonly string[]) {
   const painted: [number, number, number, string][] = [];
   const plain = rows.map((row, r) => {
     let from = x - (across * unit) / 2;

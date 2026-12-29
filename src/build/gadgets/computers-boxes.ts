@@ -11,8 +11,6 @@ import { printed } from "./printed.ts";
 const words = (mat: Material, word: string, high: number, x: number, y: number, z: number) => printed(mat, word, high, front(x, y, z + 0.6), { only: "mesh" });
 const behind = (mat: Material, word: string, high: number, x: number, y: number, z: number) => printed(mat, word, high, back(x, y, z - 0.6), { only: "mesh" });
 const screw = (x: number, y: number, z: number) => stud("console-silver", 3, 1, 0.5, back(x, y, z), { only: "mesh", weight: 0 });
-/** A flat piece on a side face, `z` back to front. */
-const side = (mat: Material, x: number, y: number, z: number, w: number, h: number, r = 1, lift = 0.2): Piece => sheet(mat, at(0, 0, w, h, r), place(x, y, z, 0, x > 0 ? 90 : -90, 0), { weight: 0.5, lift });
 const button = (mat: Material, x: number, y: number, z: number, w: number, h: number, name: string, r = 1): Piece =>
   body(mat, plate(x - w / 2, y - h / 2, x + w / 2, y + h / 2, r, 3), z - 1, z + 2.4, { front: 0.8, back: 0.2 }, place(), { press: { names: [name], travel: 1.2 } });
 

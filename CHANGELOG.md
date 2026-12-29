@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Saturn (model 2), Sega SC-3000, Famicom Disk System, iQue Player, Sharp C1 television, Mega-CD (model 1), PC Engine Shuttle and PC Engine LT. / セガサターン（後期型）、SC-3000、ディスクシステム、iQue Player、シャープ C1、メガCD（初代）、PCエンジン シャトルと PCエンジン LT を追加しました。
 - TI SR-50, Sinclair Executive, TI-Nspire and TI-Nspire CX, and the Sharp Zaurus SL-5500. / TI SR-50、Sinclair Executive、TI-Nspire と TI-Nspire CX、シャープのザウルス SL-5500 を追加しました。
 - Commodore CDTV, Philips NMS 8250, Sharp X68000, Sega Teradrive and Mega Jet. / Commodore CDTV、フィリップス NMS 8250、シャープ X68000、セガ テラドライブとメガジェットを追加しました。
 - IBM PC 5150, XT and AT; Sony HiTBiT HB-75 and HB-F1; Panasonic FS-A1 and FS-A1GT. / IBM PC 5150、XT、AT、ソニー HiTBiT の HB-75 と HB-F1、パナソニック FS-A1 と FS-A1GT を追加しました。

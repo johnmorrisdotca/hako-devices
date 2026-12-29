@@ -66,4 +66,12 @@ export const CONSOLE_ROWS: typeof GADGET_ROWS = [
   ["ti-nspire", "TI-Nspire", "classics", null, {}],
   ["ti-nspire-cx", "TI-Nspire CX", "classics", null, {}],
   ["sharp-zaurus-sl-5500", "Sharp Zaurus SL-5500", "classics", null, {}],
+  ["saturn-model-2", "Saturn (model 2)", "classics", null, {}],
+  ["sc-3000", "SC-3000", "classics", null, {}],
+  ["famicom-disk-system", "Famicom Disk System", "classics", null, {}],
+  ["ique-player", "iQue Player", "classics", null, {}],
+  ["sharp-nintendo-television-c1-nes-tv", "Sharp Nintendo Television (C1 NES TV)", "classics", null, {}],
+  ["mega-cd-sega-cd-model-1", "Mega-CD / Sega CD (model 1)", "classics", null, {}],
+  ["pc-engine-shuttle", "PC Engine Shuttle", "classics", null, {}],
+  ["pc-engine-lt", "PC Engine LT", "classics", null, {}],
 ];
