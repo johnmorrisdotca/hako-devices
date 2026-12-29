@@ -37,7 +37,10 @@ test.describe("demo snapshots", () => {
       await page.evaluate(async () => {
         await document.fonts.ready;
         scrollTo({ top: 0, behavior: "instant" });
-        await Promise.all(Array.from(document.images).filter((image) => image.checkVisibility()).map((image) => image.decode()));
+        await Promise.all(Array.from(document.images).filter((image) => image.checkVisibility() && image.getBoundingClientRect().top < innerHeight).map((image) => {
+          image.loading = "eager";
+          return image.decode();
+        }));
       });
       await expect(page).toHaveScreenshot(`${view}.png`, { animations: "disabled" });
     });
