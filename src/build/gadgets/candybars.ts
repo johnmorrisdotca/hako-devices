@@ -14,11 +14,12 @@ import { SHAPED_BARS } from "./candybar-nokia-shapes.ts";
 import { SIEMENS_BARS } from "./candybar-siemens.ts";
 import { SONY_ERICSSON_BARS } from "./candybar-sony-ericsson.ts";
 import { TREO_BARS } from "./candybar-treo.ts";
+import { FIRST_BARS } from "./candybar-first.ts";
 import { MOTOROLA_BARS } from "./candybar-motorola.ts";
 import { CAMERA_BARS as SONY_ERICSSON_CAMERA_BARS } from "./candybar-cameras.ts";
 
 export const CANDYBARS: Readonly<Record<string, Candybar>> = {
-  ...NOKIA_CLASSIC_BARS, ...NOKIA_MORE_BARS, ...BLACKBERRY_BARS, ...BLACKBERRY_SISTERS, ...SONY_ERICSSON_BARS, ...SIEMENS_BARS, ...TREO_BARS,
+  ...NOKIA_CLASSIC_BARS, ...NOKIA_MORE_BARS, ...BLACKBERRY_BARS, ...BLACKBERRY_SISTERS, ...SONY_ERICSSON_BARS, ...SIEMENS_BARS, ...TREO_BARS, ...FIRST_BARS,
   ...LATE_BARS, ...NOKIA_CAMERA_BARS, ...SHAPED_BARS, ...GAME_BARS, ...SONY_ERICSSON_CAMERA_BARS, ...MOTOROLA_BARS, ...ERICSSON_BARS,
 };
 

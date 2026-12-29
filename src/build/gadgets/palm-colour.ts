@@ -154,6 +154,8 @@ interface Slate {
   stack?: boolean;
   stick?: boolean;
   insetFace?: boolean;
+  ink?: Material;
+  pad?: Material;
 }
 
 const tungsten: Slate = {
@@ -183,7 +185,7 @@ function slate(m: Slate, back = palmBack(m.shape, m.depth, m.rim, m.h - 24)): Pi
     const cy = m.row + (m.stack ? (i % 2 ? -1 : 1) * pitch / 2 : 0);
     const r = m.stack ? kh * 0.48 : m.stick ? 1.6 : 2.3;
     holes.push(spot(cx, cy, kw + 0.65, kh + 0.65, r + 0.32, 3));
-    controls.push(...appKey(m.names[i], m.rim, roundRect(kw, kh, r, 4), place(cx, cy, -0.95)));
+    controls.push(...appKey(m.names[i], m.rim, roundRect(kw, kh, r, 4), place(cx, cy, -0.95), m.ink));
   }
   const glass = plate(-wide / 2 - 1.1, bottom - 1.1, wide / 2 + 1.1, top + 1.1, 3, 4);
   const face = m.insetFace ? plate(-wide / 2 - 3.1, 1.7, wide / 2 + 3.1, top + 3, [6, 3, 3, 6]) : m.shape;
@@ -209,7 +211,7 @@ function slate(m: Slate, back = palmBack(m.shape, m.depth, m.rim, m.h - 24)): Pi
       press: { ...arms(0.48), tilt: true, click: 0.5, names: ["up", "down", "left", "right", "select"] },
     }, 16));
   } else {
-    pieces.push(...navigator(m.row, nw, nh, round, "alu-dark", m.rim));
+    pieces.push(...navigator(m.row, nw, nh, round, m.pad ?? "alu-dark", m.rim));
   }
   return pieces;
 }
@@ -350,6 +352,11 @@ export const PALM_COLOUR_GADGETS: Record<string, Making> = {
     keys: [24.5, 9.25, 8.1, 7], nav: [21.2, 14.8, 5.5],
   }) }),
   "tungsten-t3": slider,
+  "palm-tx": () => ({ pieces: slate({
+    ...tungsten, w: 78.2, h: 120.9, depth: 15.5, shape: bowed(78.2, 120.9, 3.6, 2.6, 4, 0.5),
+    shell: "plastic-charcoal", rim: "case-dusk", glass: [57, 27, 110, 0], row: 12,
+    keys: [28.5, 10, 8.2, 6], nav: [18, 12.5, 4.5], names: ["home", "date", "address", "web"], ink: "palm-silver", pad: "palm-silver",
+  }) }),
   "palm-i705": radio,
   lifedrive: lifeDrive,
 };

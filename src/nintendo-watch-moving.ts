@@ -27,18 +27,25 @@ const upright = { battery: battery([-11, 88.5, -6.5], [0, -5, -1.2], [0, 0, -24]
 export const OPENINGS: Record<string, Record<string, Opening>> = {
   "game-and-watch-helmet-cn-07": gold,
   "game-and-watch-manhole-mh-06": gold,
+  "game-and-watch-lion-ln-08": gold,
   "game-and-watch-donkey-kong-jr-cj-71": tabletop,
   "game-and-watch-popeye-pg-74": tabletop,
   "game-and-watch-snoopy-sm-73": tabletop,
+  "game-and-watch-mario-s-cement-factory-cm-72": tabletop,
   "game-and-watch-donkey-kong-jr-cj-93": panorama,
   "game-and-watch-popeye-pg-92": panorama,
   "game-and-watch-snoopy-sm-91": panorama,
+  "game-and-watch-donkey-kong-circus-mk-96": panorama,
   "game-and-watch-spitball-sparky-bu-201": upright,
   "game-and-watch-crab-grab-ud-202": upright,
 };
 
+for (const game of ["donkey-kong-3-ak-302", "donkey-kong-hockey-hk-303", "boxing-bx-301"]) {
+  OPENINGS[`game-and-watch-${game}`] = { lid: { hinge: { at: [0, 11.6, -36], axis: [-1, 0, 0] }, angle: 112, angleFrom: null, sound: "lid" } };
+}
+
 export const PLACES: Record<string, Record<string, Place>> = {};
 
 export const PRESSINGS: Record<string, Pressing> = Object.fromEntries(
-  Object.keys(OPENINGS).map((key) => [key, { sound: "click-key" as const }]),
+  [...Object.keys(OPENINGS), "game-and-watch-balloon-fight-bf-803", "game-and-watch-climber-dr-802"].map((key) => [key, { sound: "click-key" as const }]),
 );

@@ -466,6 +466,22 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["ericsson-a1018", "Ericsson A1018", "classics", [49, 23, 130], { power: 1 }],
   ["ericsson-r320", "Ericsson R320", "classics", [50, 17, 132], { power: 1 }],
   ...CONSOLE_ROWS,
+  ["game-and-watch-mickey-and-donald-dm-53", "Game & Watch Mickey & Donald (DM-53)", "classics", null, {}],
+  ["game-and-watch-pinball-pb-59", "Game & Watch Pinball (PB-59)", "classics", null, {}],
+  ["game-and-watch-black-jack-bj-60", "Game & Watch Black Jack (BJ-60)", "classics", null, {}],
+  ["game-and-watch-squish-mg-61", "Game & Watch Squish (MG-61)", "classics", null, {}],
+  ["game-and-watch-bomb-sweeper-bd-62", "Game & Watch Bomb Sweeper (BD-62)", "classics", null, {}],
+  ["game-and-watch-safebuster-jb-63", "Game & Watch Safebuster (JB-63)", "classics", null, {}],
+  ["game-and-watch-gold-cliff-mv-64", "Game & Watch Gold Cliff (MV-64)", "classics", null, {}],
+  ["game-and-watch-rain-shower-lp-57", "Game & Watch Rain Shower (LP-57)", "classics", null, {}],
+  ["game-and-watch-lion-ln-08", "Game & Watch Lion (LN-08)", "classics", null, {}],
+  ["game-and-watch-mario-s-cement-factory-cm-72", "Game & Watch Mario's Cement Factory (CM-72)", "classics", null, {}],
+  ["game-and-watch-donkey-kong-circus-mk-96", "Game & Watch Donkey Kong Circus (MK-96)", "classics", null, {}],
+  ["game-and-watch-balloon-fight-bf-803", "Game & Watch Balloon Fight (BF-803)", "classics", null, {}],
+  ["game-and-watch-climber-dr-802", "Game & Watch Climber (DR-802)", "classics", null, {}],
+  ["game-and-watch-donkey-kong-3-ak-302", "Game & Watch Donkey Kong 3 (AK-302)", "classics", null, {}],
+  ["game-and-watch-donkey-kong-hockey-hk-303", "Game & Watch Donkey Kong Hockey (HK-303)", "classics", null, {}],
+  ["game-and-watch-boxing-bx-301", "Game & Watch Boxing (BX-301)", "classics", null, {}],
 ];
 
 export { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS } from "./gadget-places.ts";

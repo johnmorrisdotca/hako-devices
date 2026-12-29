@@ -9,10 +9,12 @@ const black = "plastic-gloss";
 const hinge = -70.5;
 
 function controls(mat: Material, action: Action): Piece[] {
+  // the Circus has a round key each side; the others a stick's work on the left and one key on the right
+  const arms = action === "arms";
   const cross = action === "jump";
   const cut = cross ? roundCross(22, 9, 1, 2) : roundRect(23, 11, 2.3, 2);
   const holes = [
-    offset(cut, -31, 9),
+    arms ? circle(7.85, 20, -30, 9) : offset(cut, -31, 9),
     circle(7.85, 20, 30, 9),
   ];
   const well = roundRect(42, 15, 1.4, 2);
@@ -29,17 +31,19 @@ function controls(mat: Material, action: Action): Piece[] {
       weight: 0.8,
     }),
     sheet(black, panel, deck(0, 32), {
-      holes: [offset(cut, -31, 0), circle(7.85, 20, 30)],
+      holes: [arms ? circle(7.85, 20, -30) : offset(cut, -31, 0), circle(7.85, 20, 30)],
       lift: 1.16,
       weight: 0.5,
     }),
-    ...(cross
+    ...(arms
+      ? roundKey("left", "watch-crimson", mat, 6.2, deck(-30, 32))
+      : cross
       ? [
           rim(mat, cut, roundCross(20, 7, 0.7, 2), 1.3, deck(-31, 32), 0.35),
           ...dpad("watch-crimson", 19, 6, 2.8, deck(-31, 32), { gap: 0.5, travel: 0.85, edge: 0.6 }),
         ]
       : rocker("watch-crimson", mat, deck(-31, 32))),
-    ...roundKey(action, "watch-crimson", mat, 6.2, deck(30, 32)),
+    ...roundKey(arms ? "right" : action, "watch-crimson", mat, 6.2, deck(30, 32)),
     rim(mat, well, roundRect(37, 10, 1, 2), 1.15, deck(18, 55), 0.45),
     ...modes("plastic-beige", mat, deck(18, 55), 11.8),
     ...pin("reset", mat, deck(12, 66), 1.1),
@@ -98,4 +102,5 @@ export const PANORAMA_GADGETS: Record<string, Making> = {
   "game-and-watch-donkey-kong-jr-cj-93": panorama("game-and-watch-donkey-kong-jr-cj-93", "watch-ivory", "jump"),
   "game-and-watch-popeye-pg-92": panorama("game-and-watch-popeye-pg-92", "watch-emerald", "punch"),
   "game-and-watch-snoopy-sm-91": panorama("game-and-watch-snoopy-sm-91", "watch-amber", "hit"),
+  "game-and-watch-donkey-kong-circus-mk-96": panorama("game-and-watch-donkey-kong-circus-mk-96", "watch-lilac", "arms"),
 };
