@@ -159,7 +159,7 @@ test("pieces that stand behind each other in a ring are painted before the piece
 const GAMECUBE_TONES: Readonly<Record<string, readonly string[]>> = { "nintendo-gamecube controller-1": ["#0d121c", "#1e2127"] };
 
 // a plug fills its socket, and a loose cord makes the drawing smaller: what goes is the dark inside of the socket and the smallest shades
-const EARPHONES = [["game-gear", ["#222f43", "#401d2b", "#1e2636"]], ["nintendo-3ds-ctr-001", ["#32363f", "#0d121d"]], ["nomad", ["#444c58"]], ["sony-wm-2", ["#172030"]], ["ipod-shuffle-1st-generation", ["#484e57"]], ["playstation-vita-pch-2000", ["#323b4b", "#0c111c"]]] as const;
+const EARPHONES = [["game-gear", ["#222f43", "#401d2b", "#1e2636"]], ["nintendo-3ds-ctr-001", ["#32363f", "#0d121d"]], ["nomad", ["#444c58"]], ["sony-wm-2", ["#172030"]], ["ipod-shuffle-1st-generation", ["#484e57"]], ["playstation-vita-pch-2000", ["#323b4b", "#0c111c"]], ["psp-go-psp-n1000", ["#323842"]]] as const;
 const DARK = ["#222f43"];
 const DEEP = ["#0c111c", "#222f43"];
 const NAS: readonly (readonly [key: string, usb: readonly string[], ethernet: readonly string[]])[] = [
@@ -173,6 +173,10 @@ const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
   "airpods-max lightning": ["#212d42"],
   "xserve-g4-cluster-node firewire-400": ["#182132"],
   "xserve-g5-cluster-node firewire-400": ["#182132"],
+  ...Object.fromEntries(["xserve-slot-load", "xserve-g4-cluster-node", "xserve-g5", "xserve-g5-cluster-node", "xserve-late-2006"].map((host) => [`${host} usb-a`, ["#182132"]])),
+  ...Object.fromEntries(["xserve-late-2006", "xserve-early-2008", "xserve-2009"].map((host) => [`${host} ethernet`, ["#182132"]])),
+  // with a cable in, this console's thin front edge is one shade off as well
+  "xbox-one-s usb-a": ["#8d9096"], "xbox-one-s hdmi": ["#8d9096"], "xbox-one-s ethernet": ["#141c2d", "#8d9096"],
 };
 
 // in parts, so that no one test grows with the catalogue
@@ -192,6 +196,8 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
     "nes-101-top-loader cartridge": ["#182132", "#0e141e", "#263247"],
     "nes-101-top-loader controller-1": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"], "nes-101-top-loader controller-2": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"],
     "super-nes-sns-101 controller-1": ["#1e1f44"], "super-nes-sns-101 controller-2": ["#1e1f44"],
+    // what is under a cover or a battery door is seen only with it off
+    "nokia-3310 front": ["#2e333b"], "nokia-3310 back": ["#2e333b", "#1e2126", "#404650", "#222834"], "pilot-1000 battery": ["#54423c"],
   };
   for (const host of some)
     for (const [name, place] of Object.entries(placesOf(host)))
