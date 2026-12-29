@@ -45,6 +45,14 @@ const T480: LaptopSpec = {
   screen: [310, 174], chin: 24,
 };
 
+// The first 14-inch ThinkPad X1 Carbon of 2012: a thin black wedge with a clickpad, the red point in the keys and its sockets mostly on the right.
+const X1_CARBON: LaptopSpec = {
+  ...T480, size: [331, 226, 18.8], radius: 5, lid: 5.5, taper: 3.5,
+  left: [["power", 22], ["vent", 58, { long: 42 }], ["usba", 98], ["switch", 122]],
+  right: [["lock", 10], ["usba", 27, { tongue: "usb-blue" }], ["minidp", 42], ["jack", 56], ["sd", 85]],
+  screen: [310, 174], chin: 22,
+};
+
 // Google's two Chromebooks with a 3:2 screen: the square gunmetal one of 2013 on a single long hinge, and the thin silver one of 2017 on two. Sockets are estimates.
 const CHROMEBOOK_PIXEL: LaptopSpec = {
   size: [297.7, 224.6, 16.2], radius: 3, shell: "alu-dark", lid: 6.4, frame: "black-glass",
@@ -74,6 +82,7 @@ export const PC_LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   "lenovo-thinkpad-x230": X230,
   "lenovo-thinkpad-t440p": T440P,
   "lenovo-thinkpad-t480": T480,
+  "lenovo-thinkpad-x1-carbon-1st-gen": X1_CARBON,
   "google-chromebook-pixel": CHROMEBOOK_PIXEL,
   "google-pixelbook": PIXELBOOK,
   "asus-eee-pc-701": EEE_701,

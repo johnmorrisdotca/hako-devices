@@ -77,6 +77,7 @@ export function drawSlabBody(d: Drawing, model: Box, body: SlabBody) {
   }
   if (home) pill(W / 2, home[0], home[1] * 2, home[1] * 2, home[1], 5);
   if (key) pill(W / 2, key[0], key[1], key[2], key[3], 5, pale);
+  for (const [x, y, pw, ph, r] of body.front.plates ?? []) pill(x + pw / 2, y + ph / 2, pw, ph, r, 5);
   for (const [sw, sh, y, x = W / 2] of speakers ?? []) pill(x, y, sw, sh, Math.min(sw, sh) / 2, 5);
   if (notch) pill(W / 2, body.screen[2] + notch[1] / 2 - 1, notch[0], notch[1] + 2, notch[2], 5);
   if (island) pill(W / 2, island[2], island[0], island[1], island[1] / 2, 5);

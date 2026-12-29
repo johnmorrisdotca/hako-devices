@@ -44,6 +44,7 @@ export const LAPTOP_ROWS: readonly (readonly [string, string, Size, Partial<Reco
   ["lenovo-thinkpad-t440p", "ThinkPad T440p", [335, 229, 28], { "usb-a": 4, vga: 1, displayport: 1, "sd-card": 1, audio: 1 }],
   ["lenovo-thinkpad-t480", "ThinkPad T480", [336.6, 232.5, 20], { "usb-a": 3, "usb-c": 2, hdmi: 1, ethernet: 1, "sd-card": 1, audio: 1 }],
   ["google-chromebook-pixel", "Chromebook Pixel", [297.7, 224.6, 16.2], { "usb-a": 2, displayport: 1, "sd-card": 1, audio: 1 }],
+  ["lenovo-thinkpad-x1-carbon-1st-gen", "ThinkPad X1 Carbon (1st Gen)", [331, 226, 19], { "usb-a": 2, displayport: 1, "sd-card": 1, audio: 1, power: 1 }],
   ["google-pixelbook", "Pixelbook", [290.4, 220.8, 10.3], { "usb-c": 2, audio: 1 }],
   ["asus-eee-pc-701", "Eee PC 701", [225, 165, 35], { "usb-a": 3, vga: 1, ethernet: 1, "sd-card": 1, audio: 2, power: 1 }],
   ["ibook-dual-usb", "iBook (Dual USB)", [285, 230, 34], { "usb-a": 2, ethernet: 1, audio: 1, power: 1 }],

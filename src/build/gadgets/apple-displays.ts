@@ -31,7 +31,19 @@ const rows: Readonly<Record<string, Row>> = {
   "apple-multiple-scan-20-display": ["scan20", 475, 500.4, 475, "tube-putty", 62, 17, 89, 395, 296, 7, 10, 0.8, 0.76, 0],
   "applevision-1710-display": ["vision", 411.5, 447, 426.7, "tube-frost", 63, 14, 85, 342, 257, 6, 9, 0.78, 0.77, 0],
   "apple-colorsync-applevision-750-display": ["sync", 411.5, 447, 426.7, "tube-ivory", 63, 14, 85, 342, 257, 6, 9, 0.78, 0.77, 6],
+  "apple-high-resolution-monochrome-monitor": ["mono", 309.9, 365.8, 254, "tube-sand", 5, 0, 47, 222, 166, 0, 6, 0.82, 0.81, 18],
+  "macintosh-21-inch-color-display": ["wide", 497.8, 530.9, 469.9, "tube-putty", 50, 22, 92, 406, 302, 0, 9, 0.76, 0.75, 0],
+  "apple-basic-color-monitor": ["plus", 368.3, 386.1, 327.7, "tube-warm", 26, 14, 72, 262, 196, 0, 11, 0.78, 0.71, 0],
+  "apple-multiple-scan-17-display": ["scan15", 403.9, 452.1, 424.2, "tube-grey", 46, 40, 76, 328, 248, 7, 13, 0.78, 0.78, 10],
+  "apple-multiple-scan-15av-display": ["scan15", 375.9, 401.3, 388.6, "tube-grey", 42, 62, 72, 290, 216, 6, 12, 0.78, 0.78, 10],
+  "apple-multiple-scan-1705-display": ["vision", 419.1, 477.5, 436.9, "tube-frost", 63, 18, 85, 342, 257, 6, 9, 0.78, 0.77, 0],
+  "apple-multiple-scan-720-display": ["sync", 411.5, 429.3, 431.8, "tube-ivory", 63, 18, 85, 342, 257, 6, 9, 0.78, 0.77, 6],
+  "applevision-1710av-display": ["vision", 401.3, 447, 500.4, "tube-frost", 63, 86, 85, 336, 252, 6, 9, 0.78, 0.77, 0],
+  "apple-colorsync-av-applevision-750av-display": ["sync", 401.3, 447, 500.4, "tube-ivory", 63, 86, 85, 336, 252, 6, 9, 0.78, 0.77, 6],
 };
+
+// The ones with built-in speakers, a panel of slits at each end of the face under the picture.
+const spoken = new Set(["apple-multiple-scan-15av-display", "applevision-1710av-display", "apple-colorsync-av-applevision-750av-display"]);
 
 const fine = { only: "mesh", weight: 0 } as const;
 const plain = { weight: 0.65, plain: true };
@@ -249,14 +261,20 @@ function support(c: Display, state: DeviceState | undefined) {
   return doorOf("performa-display", "stand", state, { pieces });
 }
 
-function build(row: Row, state: DeviceState | undefined) {
+function speakers(c: Display): Piece[] {
+  const x = c.w * 0.32;
+  const y = c.foot + c.chin * 0.55;
+  return [-1, 1].flatMap((s) => louvers(c.mat, place(s * x, y, c.curve(x) + 0.2, 0, -s * Math.atan(8 * c.bow * x / (c.w * c.w)) * 180 / Math.PI), c.w * 0.22, Math.min(34, c.chin * 0.6), 8));
+}
+
+function build(key: string, row: Row, state: DeviceState | undefined) {
   const c = dimensions(row);
   const pieces = moveAll(place(0, 0, c.front), [
-    ...stand(c), ...casing(c), ...front(c), ...controls(c),
+    ...stand(c), ...casing(c), ...front(c), ...controls(c), ...(spoken.has(key) ? speakers(c) : []),
   ]);
   return c.kind === "performa" ? { pieces, doors: [support(c, state)] } : { pieces };
 }
 
 export const APPLE_DISPLAYS: Readonly<Record<string, Making>> = Object.fromEntries(
-  Object.entries(rows).map(([key, row]): [string, Making] => [key, (_, state) => build(row, state)]),
+  Object.entries(rows).map(([key, row]): [string, Making] => [key, (_, state) => build(key, row, state)]),
 );

@@ -8,6 +8,10 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew the Apple II, II Plus, IIe, IIc, IIc Plus and IIGS, and the BBC Micro, Master 128, Acorn Electron, ZX80, ZX81, Spectrum+, Spectrum 128 and Commodore 16. / Apple II、II Plus、IIe、IIc、IIc Plus、IIGSと、BBC Micro、Master 128、Acorn Electron、ZX80、ZX81、Spectrum+、Spectrum 128、Commodore 16を描きました。
+- Drew nine more Apple picture-tube monitors and Apple's five clear easel displays, most of the monitors on the case of a sister model. / Appleのブラウン管モニターをさらに9機種と、透明な脚で立つ液晶ディスプレイを5機種描きました。ブラウン管の多くは姉妹機の本体を使っています。
+- Drew the round AirPort base stations and the tall one of 2013, the Network Server towers, the iSight camera, the aluminium Apple Remote, the third Apple TV 4K and the Fire TV Cubes. / 丸いAirPortと2013年の縦長のAirPort、Network Server、iSightカメラ、アルミのApple Remote、第3世代のApple TV 4K、Fire TV Cubeを描きました。
+- Drew the Nexus 5X, the Pixel Tablet, the Kindle Paperwhite of 2012, the first Nook, the MessagePad 2000 and 2100 and the first ThinkPad X1 Carbon. / Nexus 5X、Pixel Tablet、2012年のKindle Paperwhite、初代Nook、MessagePad 2000と2100、初代ThinkPad X1 Carbonを描きました。
 - Drew the Surface Studio and the Surface Books, with their rolled hinges; the 17-inch aluminium PowerBook G4; the ThinkPad T480, the two Chromebook Pixels and the Eee PC 701. / Surface StudioとSurface Book（巻き込むようなヒンジも）、17インチのアルミ製PowerBook G4、ThinkPad T480、2つのChromebook Pixel、Eee PC 701を描きました。
 - Drew the first Galaxy Note, the Nexus 6 and Nexus 10, the Galaxy Tab 7.7, S 8.4 and S 10.5, and marked three more BlackBerrys as sharing the 7230's case. / 初代Galaxy Note、Nexus 6とNexus 10、Galaxy Tab 7.7、S 8.4、S 10.5を描きました。BlackBerryの3機種は、7230と同じ本体として加えました。
 - Drew 42 Samsung Galaxy Tab tablets, from the 2011 models with a home key to the Tab S12 Ultra; white ones have a pale front in the line drawings. / SamsungのGalaxy Tabを42機種描きました。ホームボタンのある2011年のものから、Tab S12 Ultraまでです。白い機種は、線画でも前が白くなります。

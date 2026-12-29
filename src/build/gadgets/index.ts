@@ -44,7 +44,12 @@ import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
 import { APPLE_GADGETS } from "./apple.ts";
+import { AIRPORTS } from "./airport.ts";
+import { PLAIN_BOXES } from "./plain-boxes.ts";
+import { HOME_COMPUTERS } from "./home-computers.ts";
 import { APPLE_DISPLAYS } from "./apple-displays.ts";
+import { APPLE_EASEL_DISPLAYS } from "./apple-easel-displays.ts";
+import { APPLE_TWOS } from "./apple-two.ts";
 import { SURFACE_STUDIO } from "./surface-studio.ts";
 import { CLAMSHELL_IBOOKS, IBOOK } from "./ibook.ts";
 import { QUICKTAKE } from "./quicktake.ts";
@@ -267,6 +272,11 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...NOKIA_MOVING,
   ...APPLE_GADGETS,
   ...APPLE_DISPLAYS,
+  ...AIRPORTS,
+  ...APPLE_EASEL_DISPLAYS,
+  ...APPLE_TWOS,
+  ...PLAIN_BOXES,
+  ...HOME_COMPUTERS,
   ...SURFACE_STUDIO,
   ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),

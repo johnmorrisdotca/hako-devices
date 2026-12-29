@@ -276,4 +276,9 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["samsung-galaxy-tab-7-7", "Galaxy Tab 7.7, 2011", [133, 196.7, 7.9], { "dock-30": 1 }],
   ["samsung-galaxy-tab-s-8-4", "Galaxy Tab S 8.4, 2014", [125.6, 212.8, 6.6], { "micro-usb": 1, audio: 1 }],
   ["samsung-galaxy-tab-s-10-5", "Galaxy Tab S 10.5, 2014", [247.3, 177.3, 6.6], { "micro-usb": 1 }],
+  ["google-nexus-5x", "Nexus 5X, 2015", [72.6, 147, 7.9], { "usb-c": 1, audio: 1 }],
+  ["google-pixel-tablet", "Pixel Tablet, 2023", [258, 169, 8.1], { "usb-c": 1 }],
+  ["amazon-kindle-paperwhite", "Kindle Paperwhite (2012), 2012", [117, 169, 9.1], { "micro-usb": 1 }],
+  ["nook-1st-edition", "Nook 1st Edition, 2009", [124, 196, 12.7], { "micro-usb": 1, audio: 1 }],
+  ["messagepad-2000", "MessagePad 2000, 1997", [119.4, 211, 27.9], {}],
 ];
