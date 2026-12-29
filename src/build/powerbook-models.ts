@@ -14,6 +14,20 @@ const PB_100: LaptopSpec = {
   screen: [211, 132], chin: 58,
 };
 
+// The PowerBook 100: smaller and thinner, with no floppy drive, a smaller ball and two round knobs under the screen.
+const PB_100_SMALL: LaptopSpec = {
+  ...PB_100, size: [279.4, 215.9, 45.7], hinge: [14, 200], keys: { ...PB_100.keys, top: 22 }, ball: { z: 148, r: 12, gap: 2 },
+  barrels: { r: 9, lift: 6, parts: [[-126, -92], [-90, -48], [48, 90], [92, 126]] },
+  plates: [{ x: 0, z: 17, w: 260, d: 6, h: 2.5, material: "shell-slate" }, { x: 0, z: 117.5, w: 272, d: 4, h: 2, material: "shell-slate" }],
+  lidPanel: undefined, grooves: undefined,
+  lidPlates: [54, 76].map((x) => ({ x, z: 31, w: 17, d: 17, h: 3, r: 8.5, material: "plastic-char" as const })),
+  right: [], rear: [["jack", 258]],
+  // the 9-inch screen
+  screen: [194, 121], chin: 45,
+};
+// The PowerBook 150: the 140's case with the 9.5-inch screen. Its back was not seen, so only the power socket is drawn there.
+const PB_150: LaptopSpec = { ...PB_100, rear: [["jack", 272]], screen: [193, 145], chin: 45 };
+
 // The PowerBook 190 and 5300: a square trackpad with a button under it, function keys, two sliders beside the screen and the speaker under it.
 const PB_5300: LaptopSpec = {
   size: [292.1, 215.9, 55.9], radius: 12, shell: "plastic-charcoal", lid: 21, open: 110, hinge: [12, 200], lidWidth: 278, frame: "plastic-charcoal", latch: true,
@@ -45,7 +59,7 @@ const DUO_KEYS = {
   // the buttons are the case's colour, whatever the keys are
   over: { "ball-button": { cap: "shell-slate", rise: 2.6 }, "front-button": { cap: "shell-slate", rise: 2.6 } },
 } as const;
-const roundKey = (x: number, z: number) => ({ x, z, w: 5.4, d: 5.4, h: 1.6, r: 2.6, material: "plastic-black" as const });
+const roundKey = (x: number, z: number) => ({ x, z, w: 5.4, d: 5.4, h: 1.6, r: 2.7, material: "plastic-black" as const });
 // the flat bar under the screen, which ends below a picture `chin` up, and the two bumpers at the top
 const duoLid = (chin: number) => [{ x: 0, z: chin / 2, w: 184, d: chin - 6, h: 0.6, material: "shell-slate" as const }, { x: -93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" as const }, { x: 93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" as const }];
 const DUO: LaptopSpec = {
@@ -144,10 +158,26 @@ const PB_G3: LaptopSpec = {
   screen: [270, 203], chin: 24,
 };
 
+// The PowerBook 2400c: a small case with function keys, a trackpad and a button that reaches round its front corners.
+const PB_2400: LaptopSpec = {
+  size: [266.7, 215.9, 48.3], radius: 12, shell: "plastic-charcoal", lid: 14, open: 110, hinge: [12, 204], frame: "plastic-charcoal", latch: true,
+  keys: { u: 17.6, gap: 2.2, layout: "powerbook-pad", last: "power", top: 22, well: "tray", cap: "plastic-char", rise: 2.6, travel: 2, legends: "ibook", buttons: { "front-button": [[-39, 147], [-34, 147], [-25, 160], [26, 160], [34, 147], [39, 147], [54, 175], [44, 181], [-44, 181], [-53, 175]] }, over: { "front-button": { cap: "plastic-charcoal", rise: 1.2 } } },
+  pad: { w: 59, d: 47, gap: 35, mat: "plastic-black" },
+  barrels: { r: 7, parts: [[-102, -72], [72, 102]] },
+  // the two round keys behind the keyboard at the left
+  plates: [-94, -84].map((x) => ({ x, z: 13, w: 6, d: 6, h: 1.2, r: 3, material: "plastic-black" as const })),
+  lidPlates: [{ x: -34, z: 15, w: 36, d: 7, h: 0.8, material: "plastic-black" }, { x: 34, z: 15, w: 36, d: 7, h: 0.8, material: "plastic-black" }],
+  // the 10.4-inch screen
+  screen: [211, 158], chin: 32,
+};
+
 export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   ...Object.fromEntries(["140", "145", "145b", "160", "165", "170", "180"].map((model) => [`macintosh-powerbook-${model}`, PB_100])),
   "macintosh-powerbook-165c": { ...PB_100, screen: [192, 120], chin: 70 },
   "macintosh-powerbook-180c": { ...PB_100, size: [285.8, 236.2, 59.4], screen: [171, 128], chin: 62 },
+  "macintosh-powerbook-100": PB_100_SMALL,
+  "macintosh-powerbook-150": PB_150,
+  "macintosh-powerbook-2400c-180": PB_2400,
   ...Object.fromEntries(["210", "250", "280"].map((model) => [`macintosh-powerbook-duo-${model}`, DUO])),
   "macintosh-powerbook-duo-230": { ...DUO, keys: { ...DUO_KEYS, cap: "plastic-stone-grey" } },
   "macintosh-powerbook-duo-270c": DUO_COLOUR,

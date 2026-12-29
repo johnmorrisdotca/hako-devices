@@ -14,6 +14,9 @@ import type { LegendSet } from "./legends.ts";
 import { perforation } from "./macs.ts";
 import { litScreen } from "./screens.ts";
 
+// a square plate with its corners rounded all the way is a round key or knob
+const roundPlate = ({ w, d, h, r = 0 }: Plate) => (w === d && r * 2 >= w ? cyl(w / 2, h, 20) : undefined);
+
 export interface LaptopSpec {
   /** Width, depth and thickness shut, as published. */
   size: readonly [number, number, number];
@@ -170,7 +173,7 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   if (s.stick)
     for (const key of keys)
       if (key.below && key.name !== "click-middle") m.add("button-red", rbox(key.w - 2, 0.5, 1.2, 0.3, 1), [key.x, top + 0.4, key.z + key.d / 2 + 0.7]);
-  for (const plate of s.plates ?? []) m.add(plate.material, rbox(plate.w, plate.h, plate.d, plate.r ?? 1.5, 2), [plate.x, top + plate.h / 2, -d / 2 + plate.z]);
+  for (const plate of s.plates ?? []) m.add(plate.material, roundPlate(plate) ?? rbox(plate.w, plate.h, plate.d, plate.r ?? 1.5, 2), [plate.x, top + plate.h / 2, -d / 2 + plate.z]);
   if (s.speakers) {
     const gap = w / 2 - (board.w + 6) / 2;
     if (gap > 12)
@@ -243,7 +246,7 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     const pad2 = Math.max(7, (s.outline?.lid.front ?? s.radius) * 0.3 + 5);
     for (const x of [-lw / 2 + pad2, lw / 2 - pad2]) m.add("band-grey", cyl(2.2, 0.8, 16), [x, -0.45, L - pad2 - (s.outline?.lid.bow ?? 0)], [0, 0, 0], { frame });
   } else if (!s.slide && !s.bare) m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
-  for (const plate of s.lidPlates ?? []) m.add(plate.material, rbox(plate.w, plate.h, plate.d, plate.r ?? Math.min(0.4, plate.h / 3), 1), [plate.x, -0.5 - plate.h / 2, plate.z], [0, 0, 0], { frame });
+  for (const plate of s.lidPlates ?? []) m.add(plate.material, roundPlate(plate) ?? rbox(plate.w, plate.h, plate.d, plate.r ?? Math.min(0.4, plate.h / 3), 1), [plate.x, -0.5 - plate.h / 2, plate.z], [0, 0, 0], { frame });
   for (const { x = 0, cols, rows, z, h } of s.lidHoles ?? [])
     for (let i = 0; i < cols; i++)
       for (let k = 0; k < rows; k++) m.add("hole", disc(1.1, 8), [x + (i - (cols - 1) / 2) * 4.2, -0.55 - h, z + (k - (rows - 1) / 2) * 4.2], [90, 0, 0], { frame });

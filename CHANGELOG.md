@@ -8,7 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- Drew forty PowerBooks from before the G4: the 100 series, the Duo, the 190 and 5300, the 1400, the 500 series, the 3400c and the G3. Every key is written on and goes down when pressed. / G4より前の PowerBook を40台描きました。100シリーズ、Duo、190と5300、1400、500シリーズ、3400c、G3です。どのキーにも文字があり、押せます。
+- Drew forty-three PowerBooks from before the G4: the 100 series, the Duo, the 190 and 5300, the 1400, the 500 series, the 2400c, the 3400c and the G3. Every key is written on and goes down when pressed. / G4より前の PowerBook を43台描きました。100シリーズ、Duo、190と5300、1400、500シリーズ、2400c、3400c、G3です。どのキーにも文字があり、押せます。
 - Added the three clamshell iBooks to the catalogue: the 1999 iBook, the FireWire iBook and the Special Edition. The lid, the handle and the CD tray move, and every key goes down when pressed. / 貝殻形の iBook 3機種を一覧に加えました。1999年の iBook、FireWire の iBook、Special Edition です。ふた、取っ手、CDトレイが動きます。どのキーも押せます。
 - Drew thirty iBooks and PowerBooks: the white 12 and 14-inch iBooks, the aluminium 12 and 15-inch PowerBooks and the titanium ones. Every key is written on and goes down when pressed. / iBook と PowerBook を30種描きました。白い12インチと14インチの iBook、アルミの12インチと15インチの PowerBook、チタンの PowerBook です。どのキーにも文字があり、押せます。
 - Drew seven later Apple keyboards: the USB, Pro and white keyboards, the 2007 Wireless Keyboard and three Magic Keyboards. Every key is written on and goes down when pressed. / Appleの後のキーボードを7種描きました。USB Keyboard、Pro Keyboard、白いApple Keyboard、2007年のWireless Keyboard、Magic Keyboardの3種です。どのキーにも文字があり、押せます。
