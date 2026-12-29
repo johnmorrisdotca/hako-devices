@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2856 machines. 583 distinct shapes still to build. 2189 entries are already built: the 1309 devices in this package, plus the real models those meshes cover. 2046 entries have a sourced size; the other 810 are `null` on purpose.**
+**2869 machines. 583 distinct shapes still to build. 2202 entries are already built: the 1322 devices in this package, plus the real models those meshes cover. 2046 entries have a sourced size; the other 823 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -294,8 +294,8 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **4** | **0** |
 |  | Quest | 3 | 3 | 0 |
 |  | Rift | 1 | 1 | 0 |
-| **17** | **Other gadgets** | **11** | **2** | **0** |
-|  | Cables | 9 | 0 | 0 |
+| **17** | **Other gadgets** | **24** | **2** | **0** |
+|  | Cables | 22 | 0 | 0 |
 |  | Tamagotchi | 1 | 1 | 0 |
 |  | Echo | 1 | 1 | 0 |
 | **18** | **E-readers** | **8** | **6** | **4** |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2856** | **583** | **2046** |
+|  | **Total** | **2869** | **583** | **2046** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -2064,7 +2064,7 @@ Oculus Rift CV1 (2016).
 
 Quest 2 (2020).
 
-### Phase 17: Other gadgets (11 machines, 2 shapes to build)
+### Phase 17: Other gadgets (24 machines, 2 shapes to build)
 
 **Amazon Echo** (1 machines, 1 shapes)
 
@@ -2074,9 +2074,9 @@ Amazon Echo (1st generation) (2014).
 
 Tamagotchi (1996).
 
-**Generic Cables** (9 machines, 0 shapes)
+**Generic Cables** (22 machines, 0 shapes)
 
-Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*.
+ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I cable / DVI-Iケーブル *built*, Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, Monitor mains cord / モニター用の電源コード *built*, Optical digital cable / 光デジタルケーブル *built*, PS/2 cable / PS/2ケーブル *built*, Parallel printer cable / パラレルのプリンターケーブル *built*, RCA cable / RCAケーブル *built*, Round 8-pin serial cable / 丸型8ピンのシリアルケーブル *built*, S-Video cable / Sビデオケーブル *built*, SCART cable / SCARTケーブル *built*, SCSI cable / SCSIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*, VGA cable / VGAケーブル *built*.
 
 ### Phase 18: E-readers (8 machines, 6 shapes to build)
 
