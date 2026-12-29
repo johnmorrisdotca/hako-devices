@@ -15,6 +15,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["ibook-1999", "iBook (1999)", "classic-macs", [342.9, 294.6, 52.3], { "usb-a": 1, ethernet: 1, audio: 1, power: 1 }],
   ["ibook-firewire", "iBook (FireWire)", "classic-macs", [342.9, 294.6, 52.3], { "usb-a": 1, ethernet: 1, audio: 1, power: 1 }],
   ["ibook-se", "iBook SE", "classic-macs", [342.9, 294.6, 52.3], { "usb-a": 1, ethernet: 1, audio: 1, power: 1 }],
+  ["ibook-keyboard", "iBook G3 keyboard", "classic-macs", null, {}],
   ["apple-usb-mouse", "Apple USB Mouse", "classics", [75, 75, 30], { "usb-a": 1 }],
   ["amazon-kindle", "Kindle (1st generation)", "tablets-phones", [135, 191, 18], { audio: 1, power: 1 }],
   ["nes-controller", "NES controller", "classics", [123.4, 53.2, 17.5], {}],

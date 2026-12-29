@@ -253,6 +253,7 @@
   "ibook-g4-late-2004-14-inch": [{"revision":1,"version":"next","hash":"6e2a52862a0c2869"}],
   "ibook-g4-mid-2005-12-inch": [{"revision":1,"version":"next","hash":"8240c2c117ca1661"}],
   "ibook-g4-mid-2005-14-inch": [{"revision":1,"version":"next","hash":"6e2a52862a0c2869"}],
+  "ibook-keyboard": [{"revision":1,"version":"next","hash":"112b29cff17f241c"}],
   "ibook-late-2001": [{"revision":1,"version":"next","hash":"8240c2c117ca1661"}],
   "ibook-opaque-16-vram-32-vram-14-1-lcd-32-vram-12-inch": [{"revision":1,"version":"next","hash":"8240c2c117ca1661"}],
   "ibook-opaque-16-vram-32-vram-14-1-lcd-32-vram-14-inch": [{"revision":1,"version":"next","hash":"6e2a52862a0c2869"}],

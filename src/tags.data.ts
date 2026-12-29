@@ -5812,6 +5812,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "vision-pro-power-cable": "Vision Pro",
   "emac-2002": "eMac",
   "ibook-1999": "iBook",
+  "ibook-keyboard": "iBook",
   "ibook-firewire": "iBook",
   "ibook-se": "iBook",
   "ibook-dual-usb": "iBook",

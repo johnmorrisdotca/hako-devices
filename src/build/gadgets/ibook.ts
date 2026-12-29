@@ -289,12 +289,12 @@ export const CLAMSHELL_IBOOKS = {
   "ibook-1999": clamshell("ibook-1999"),
   "ibook-firewire": clamshell("ibook-firewire", "clamshell-indigo", true),
   "ibook-se": clamshell("ibook-se", "plastic-graphite", true),
+  "ibook-keyboard": ibookKeyboard,
 };
 
 export const IBOOK = {
   "ibook-battery": ibookBattery,
   "ibook-battery-door": ibookBatteryDoor,
-  "ibook-keyboard": ibookKeyboard,
   "ibook-power-adapter": ibookAdapter,
   "ibook-airport-card": ibookAirport,
   "ibook-ram-shield": ibookShield,
