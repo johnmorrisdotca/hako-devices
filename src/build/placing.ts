@@ -25,6 +25,8 @@ export interface Lay {
   sunk?: number;
   /** Entirely inside a closed drive. */
   enclosed?: boolean;
+  /** Drawn without its label. */
+  bare?: boolean;
 }
 
 /** The frame of a meeting point: its way in along +z, its way up along +y. */
@@ -83,7 +85,7 @@ export function guestsOf(host: string, state: DeviceState | undefined, model?: B
     if (!plug || !place.takes.includes(key)) throw new Error(`"${key}" does not go into the place "${name}" of "${host}": it takes ${place.takes.join(", ")}.`);
     if (place.carried) return [];
     const covered = !!place.enclosed || (place.under !== undefined && !place.window && openOf(state, place.under) <= 0);
-    if (!plug.wired || !place.rest) return [{ place: name, key, frame: seated(place, plug), lay: { sunk: place.depth, ...(place.enclosed ? { enclosed: true } : {}) }, under: place.under !== undefined, covered, window: place.window === true, behind: place.behind === true, tucked: false }];
+    if (!plug.wired || !place.rest) return [{ place: name, key, frame: seated(place, plug), lay: { sunk: place.depth, ...(place.enclosed ? { enclosed: true } : {}), ...(place.bare ? { bare: true } : {}) }, under: place.under !== undefined, covered, window: place.window === true, behind: place.behind === true, tucked: false }];
     const frame = moved(place.rest.at[0], 0, place.rest.at[1]).multiply(turnY(place.rest.turn));
     const back = frame.clone().invert();
     const coil = new THREE.Vector3(place.rest.coil[0], 0, place.rest.coil[1]).applyMatrix4(back);

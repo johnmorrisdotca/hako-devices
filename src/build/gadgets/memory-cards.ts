@@ -92,7 +92,7 @@ export function gameCubeCard(): Gadget {
 const onFront = (wide: number, z: number, mat: Material, points: readonly Point[], width: number, more = {}): Piece => seam(points, width, place(-wide / 2, 0, z), { mat, weight: 0, ...more });
 
 /** The card of 1999, in blue. The case, its contacts and its notches are the standard's; the label's field is measured on a photograph. */
-export function sdCard(): Gadget {
+export function sdCard(lay?: Lay): Gadget {
   const [W, H, T] = [24, 32, 2.1];
   const h = T / 2;
   const mat: Material = "card-blue";
@@ -109,13 +109,15 @@ export function sdCard(): Gadget {
       ...pads.map((points) => sheet("contact-gold", inset(points, 0.12), place(W / 2, 0, -h + 0.35, 0, 180, 0), { only: "mesh", weight: 0, lift: 0.03 })),
       solid("plastic-white", layer(plate(0.02, 21.4, 0.8, 24.1), -0.55, 0.55), place(-W / 2, 0, 0), { weight: 0.4 }),
     ],
-    sticker: art.dandelion(19.8, 26.2, 0.9, laid(W, 12, 15.4, h)),
-    prints: [{ id: "sticker", at: [0, 15.4, h], turn: [0, 0, 0], w: 17, h: 20 }],
+    ...lay?.bare ? {} : {
+      sticker: art.dandelion(19.8, 26.2, 0.9, laid(W, 12, 15.4, h)),
+      prints: [{ id: "sticker", at: [0, 15.4, h], turn: [0, 0, 0], w: 17, h: 20 }],
+    },
   };
 }
 
 /** The fingernail of 2005. The outline is traced from a scan, the contacts from a photograph of the back. */
-export function microSdCard(): Gadget {
+export function microSdCard(lay?: Lay): Gadget {
   const [W, H, T] = [11, 15, 1];
   const h = T / 2;
   const outline: Point[] = [...plate(0, 0, W, 4, [0.6, 0, 0, 0]).slice(0, 5), [W, 4.7], [10.4, 5.8], [10.4, 7], [W, 7.2], [W, 8.4], [9.68, 9.65], ...plate(0, 0, 9.68, H, [0, 0.6, 0.6, 0]).slice(1, 11), ...plate(0, 0, W, 4, [0, 0, 0, 0.6]).slice(-5)];
@@ -125,8 +127,10 @@ export function microSdCard(): Gadget {
       ...flatCase({ mat: "card-coal", wide: W, thick: T, outline, skin: 0.3, edge: 0.1, front: { outline: lip } }),
       ...[1.81, 2.93, 4.07, 5.17, 6.27, 7.4, 8.5, 9.62].map((x, k) => sheet("contact-gold", plate(x, 10.6, x + 0.87, k > 0 && k < 7 ? 13.7 : 14, 0.1, 1), place(W / 2, 0, -h, 0, 180, 0), { only: "mesh", weight: 0, lift: 0.02 })),
     ],
-    sticker: art.clover(8.1, 11.6, 0.5, laid(W, 4.84, 8, h, 0.3)),
-    prints: [{ id: "sticker", at: [4.84 - W / 2, 8, h], turn: [0, 0, 0], w: 7, h: 9 }],
+    ...lay?.bare ? {} : {
+      sticker: art.clover(8.1, 11.6, 0.5, laid(W, 4.84, 8, h, 0.3)),
+      prints: [{ id: "sticker", at: [4.84 - W / 2, 8, h], turn: [0, 0, 0], w: 7, h: 9 }],
+    },
   };
 }
 

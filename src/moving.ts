@@ -84,6 +84,8 @@ export interface Place extends Join {
   rest?: { at: readonly [number, number]; turn: number; coil: readonly [number, number] };
   /** How much of the object is inside the device once it is in, in millimetres along the way in. */
   depth?: number;
+  /** A card slot on a bare board: most of the card's label would be inside it, so the card is drawn without one. */
+  bare?: boolean;
   /** The device has an object of its own there from the start, which is left out when something else, or "none", is named for the place. */
   own?: boolean;
   refit?: boolean; // Returning the original part uses the host's moving assembly.
