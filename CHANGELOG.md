@@ -23,6 +23,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew 16 handhelds and phones: the Visor Neo and Pro, the Tungsten T, T2 and T5, the Treo 90, 270, 300 and 680, the Kyocera QCP-6035, the Ericsson T28, T39 and R380, the Sony Ericsson P900, and the Palm Pre and Pixi. Flips open and shut, and the Tungsten T and the Pre slide. / 携帯端末と電話を16機種追加しました。Visor Neo と Pro、Tungsten T・T2・T5、Treo 90・270・300・680、Kyocera QCP-6035、Ericsson T28・T39・R380、Sony Ericsson P900、Palm Pre と Pixi です。ふたは開閉し、Tungsten T と Pre はスライドします。
 - Drew 21 more Roku players: the first box of 2008, the Roku 2 and 3 of the rounded case, the Roku 4, the Premieres and Ultras, and the Streambar SE and Pro. / Roku プレーヤーをさらに21機種追加しました。2008年の最初の箱型、丸いケースの Roku 2 と 3、Roku 4、Premiere と Ultra、Streambar SE と Pro です。
 - Treo 600, 700p and 750, Visor Prism and Visor Edge, Palm TX, IBM Simon and Motorola Timeport L7089. / Treo 600・700p・750、Visor Prism、Visor Edge、Palm TX、IBM Simon、Motorola Timeport L7089 を追加しました。
 - Five Sidekicks (Hiptop, Color, II, 3 and LX): the screen turns half a turn to uncover the keyboard. / Sidekick 5機種（Hiptop、Color、II、3、LX）を追加しました。画面が半回転してキーボードが現れます。

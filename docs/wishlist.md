@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 323 distinct shapes still to build. 2518 entries are already built: the 1584 devices in this package, plus the real models those meshes cover. 2107 entries have a sourced size; the other 762 are `null` on purpose.**
+**2869 machines. 310 distinct shapes still to build. 2534 entries are already built: the 1599 devices in this package, plus the real models those meshes cover. 2107 entries have a sourced size; the other 762 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,22 +10,22 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **63** | **145** |
+| **1** | **Retro phones and PDAs** | **237** | **50** | **145** |
 |  | Nokia | 59 | 11 | 54 |
-|  | Palm | 48 | 11 | 18 |
+|  | Palm | 48 | 6 | 18 |
 |  | BlackBerry | 32 | 4 | 22 |
-|  | Sony Ericsson | 17 | 4 | 17 |
+|  | Sony Ericsson | 17 | 3 | 17 |
 |  | Motorola | 16 | 5 | 7 |
-|  | Handspring | 13 | 4 | 5 |
+|  | Handspring | 13 | 1 | 5 |
 |  | Siemens | 11 | 5 | 6 |
 |  | Danger | 9 | 4 | 2 |
 |  | Apple | 8 | 0 | 6 |
-|  | Ericsson | 8 | 4 | 0 |
+|  | Ericsson | 8 | 1 | 0 |
 |  | Psion | 6 | 6 | 2 |
 |  | Samsung | 2 | 0 | 2 |
 |  | Compaq | 1 | 1 | 0 |
 |  | IBM | 1 | 0 | 1 |
-|  | Kyocera | 1 | 1 | 1 |
+|  | Kyocera | 1 | 0 | 1 |
 |  | Qualcomm | 1 | 1 | 0 |
 |  | Sharp | 1 | 1 | 0 |
 |  | Atari | 1 | 0 | 1 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **323** | **2107** |
+|  | **Total** | **2869** | **310** | **2107** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 63 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 50 shapes to build)
 
 **Apple Newton** (8 machines, 0 shapes)
 
@@ -446,21 +446,21 @@ Ericsson GA628 (1997) *built*.
 
 Ericsson GH337 (1995) *built*.
 
-**Ericsson R series** (2 machines, 1 shapes)
+**Ericsson R series** (2 machines, 0 shapes)
 
-Ericsson R320 (1999) *built*, Ericsson R380 (2000).
+Ericsson R320 (1999) *built*, Ericsson R380 (2000) *built*.
 
-**Ericsson T series** (3 machines, 3 shapes)
+**Ericsson T series** (3 machines, 1 shapes)
 
-Ericsson T18 (1998), Ericsson T28 (1999), Ericsson T39 (2001).
+Ericsson T18 (1998), Ericsson T28 (1999) *built*, Ericsson T39 (2001) *built*.
 
-**Handspring Treo** (5 machines, 3 shapes)
+**Handspring Treo** (5 machines, 1 shapes)
 
-Treo 180 (2001), Treo 180g (2002), Treo 270 (2002), Treo 300 (2002), Treo 90 (2002).
+Treo 180 (2001), Treo 180g (2002), Treo 270 (2002) *built*, Treo 300 (2002) *built*, Treo 90 (2002) *built*.
 
-**Handspring Visor** (8 machines, 1 shapes)
+**Handspring Visor** (8 machines, 0 shapes)
 
-Visor (1999) *built*, Visor Deluxe (1999) *built*, Visor Solo (1999) *built*, Visor Platinum (2000) *built*, Visor Prism (2000) *built*, Visor Edge (2001) *built*, Visor Neo (2001), Visor Pro (2001).
+Visor (1999) *built*, Visor Deluxe (1999) *built*, Visor Solo (1999) *built*, Visor Platinum (2000) *built*, Visor Prism (2000) *built*, Visor Edge (2001) *built*, Visor Neo (2001) *built*, Visor Pro (2001) *built*.
 
 **Hewlett-Packard Palmtop PC** (1 machines, 0 shapes)
 
@@ -470,9 +470,9 @@ HP 200LX (1994) *built*.
 
 IBM Simon (1994) *built*.
 
-**Kyocera QCP** (1 machines, 1 shapes)
+**Kyocera QCP** (1 machines, 0 shapes)
 
-Kyocera QCP-6035 (2001).
+Kyocera QCP-6035 (2001) *built*.
 
 **Motorola Droid** (1 machines, 1 shapes)
 
@@ -594,21 +594,21 @@ Palm VII (1999), Palm VIIx (2000).
 
 Pilot 1000 (1996) *built*, Pilot 5000 (1996) *built*, PalmPilot Personal (1997) *built*, PalmPilot Professional (1997) *built*.
 
-**Palm Pixi** (1 machines, 1 shapes)
+**Palm Pixi** (1 machines, 0 shapes)
 
-Palm Pixi (2009).
+Palm Pixi (2009) *built*.
 
-**Palm Pre** (1 machines, 1 shapes)
+**Palm Pre** (1 machines, 0 shapes)
 
-Palm Pre (2009).
+Palm Pre (2009) *built*.
 
-**Palm Treo** (8 machines, 3 shapes)
+**Palm Treo** (8 machines, 2 shapes)
 
-Treo 600 (2003) *built*, Treo 650 (2004) *built*, Treo 680 (2006), Treo 700p (2006) *built*, Treo 700w (2006), Treo 750 (2007) *built*, Treo 755p (2007), Treo Pro (2008).
+Treo 600 (2003) *built*, Treo 650 (2004) *built*, Treo 680 (2006) *built*, Treo 700p (2006) *built*, Treo 700w (2006), Treo 750 (2007) *built*, Treo 755p (2007), Treo Pro (2008).
 
-**Palm Tungsten** (9 machines, 3 shapes)
+**Palm Tungsten** (9 machines, 1 shapes)
 
-Tungsten T (2002), Tungsten C (2003) *built*, Tungsten T2 (2003), Tungsten T3 (2003) *built*, Tungsten W (2003), Tungsten E (2004) *built*, Tungsten T5 (2004), Palm TX (2005) *built*, Tungsten E2 (2005) *built*.
+Tungsten T (2002) *built*, Tungsten C (2003) *built*, Tungsten T2 (2003) *built*, Tungsten T3 (2003) *built*, Tungsten W (2003), Tungsten E (2004) *built*, Tungsten T5 (2004) *built*, Palm TX (2005) *built*, Tungsten E2 (2005) *built*.
 
 **Palm Zire** (6 machines, 1 shapes)
 
@@ -686,9 +686,9 @@ Sony Ericsson Z530i (2006) *built*, Sony Ericsson Z710i (2006) *built*.
 
 Sony Ericsson K700 (2004) *built*, Sony Ericsson K750 (2005) *built*, Sony Ericsson K800 (2006) *built*.
 
-**Sony Ericsson P series** (3 machines, 2 shapes)
+**Sony Ericsson P series** (3 machines, 1 shapes)
 
-Sony Ericsson P800 (2002), Sony Ericsson P900 (2003), Sony Ericsson P910 (2004).
+Sony Ericsson P800 (2002), Sony Ericsson P900 (2003) *built*, Sony Ericsson P910 (2004).
 
 **Sony Ericsson Slider** (2 machines, 0 shapes)
 

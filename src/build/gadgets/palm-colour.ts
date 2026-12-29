@@ -352,6 +352,11 @@ export const PALM_COLOUR_GADGETS: Record<string, Making> = {
     keys: [24.5, 9.25, 8.1, 7], nav: [21.2, 14.8, 5.5],
   }) }),
   "tungsten-t3": slider,
+  "tungsten-t5": () => ({ pieces: slate({
+    ...tungsten, w: 79, h: 121, depth: 15.5, shape: bowed(79, 121, 3.6, 2.6, 4, 0.5),
+    shell: "shell-graphite", rim: "case-dusk", glass: [57, 27, 110, 0], row: 12,
+    keys: [28.5, 10, 8.2, 6], nav: [18, 12.5, 4.5], names: ["home", "date", "address", "files"], ink: "palm-silver", pad: "palm-silver",
+  }) }),
   "palm-tx": () => ({ pieces: slate({
     ...tungsten, w: 78.2, h: 120.9, depth: 15.5, shape: bowed(78.2, 120.9, 3.6, 2.6, 4, 0.5),
     shell: "plastic-charcoal", rim: "case-dusk", glass: [57, 27, 110, 0], row: 12,
