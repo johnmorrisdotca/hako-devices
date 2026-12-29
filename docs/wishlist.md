@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 451 distinct shapes still to build. 2336 entries are already built: the 1456 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 430 distinct shapes still to build. 2361 entries are already built: the 1481 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,7 +10,7 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **98** | **143** |
+| **1** | **Retro phones and PDAs** | **237** | **91** | **143** |
 |  | Nokia | 59 | 11 | 54 |
 |  | Palm | 48 | 29 | 17 |
 |  | BlackBerry | 32 | 6 | 21 |
@@ -19,11 +19,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Handspring | 13 | 6 | 5 |
 |  | Siemens | 11 | 7 | 6 |
 |  | Danger | 9 | 8 | 2 |
-|  | Apple | 8 | 2 | 6 |
+|  | Apple | 8 | 1 | 6 |
 |  | Ericsson | 8 | 8 | 0 |
-|  | Psion | 6 | 6 | 2 |
+|  | Psion | 6 | 1 | 2 |
 |  | Samsung | 2 | 0 | 2 |
-|  | Compaq | 1 | 1 | 0 |
+|  | Compaq | 1 | 0 | 0 |
 |  | IBM | 1 | 1 | 1 |
 |  | Kyocera | 1 | 1 | 1 |
 |  | Qualcomm | 1 | 1 | 0 |
@@ -31,15 +31,15 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **499** | **29** | **303** |
-|  | Nintendo | 165 | 6 | 78 |
+| **2** | **Game consoles** | **499** | **25** | **303** |
+|  | Nintendo | 165 | 4 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 3 | 41 |
 |  | Sega | 32 | 1 | 15 |
 |  | GoPro | 27 | 0 | 16 |
-|  | Atari | 18 | 1 | 8 |
+|  | Atari | 18 | 0 | 8 |
 |  | Microsoft | 16 | 0 | 11 |
-|  | NEC | 14 | 1 | 4 |
+|  | NEC | 14 | 0 | 4 |
 |  | Yubico | 12 | 0 | 12 |
 |  | Valve | 9 | 0 | 3 |
 |  | SNK | 8 | 0 | 5 |
@@ -99,7 +99,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 0 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **908** | **56** | **830** |
+| **4** | **Apple** | **908** | **52** | **830** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -112,8 +112,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
 |  | iBook | 26 | 0 | 20 |
-|  | Printer | 26 | 8 | 25 |
-|  | Keyboard | 25 | 4 | 20 |
+|  | Printer | 26 | 6 | 25 |
+|  | Keyboard | 25 | 3 | 20 |
 |  | Mac mini | 21 | 0 | 20 |
 |  | Workgroup Server | 21 | 0 | 16 |
 |  | Compact Mac | 16 | 0 | 12 |
@@ -128,7 +128,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Mac Studio | 8 | 0 | 8 |
 |  | Macintosh II | 8 | 0 | 8 |
 |  | Apple TV | 7 | 1 | 7 |
-|  | Camera | 7 | 2 | 2 |
+|  | Camera | 7 | 1 | 2 |
 |  | Vision Pro | 6 | 0 | 1 |
 |  | Time Capsule | 5 | 1 | 5 |
 |  | eMac | 4 | 0 | 4 |
@@ -242,11 +242,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NUC 15 Pro+ | 2 | 0 | 2 |
 |  | NUC 14 Performance | 1 | 0 | 1 |
 |  | NUC 15 Performance | 1 | 0 | 1 |
-| **12** | **NeXT** | **14** | **6** | **8** |
+| **12** | **NeXT** | **14** | **4** | **8** |
 |  | NeXT | 7 | 0 | 7 |
 |  | NeXT Displays | 2 | 1 | 1 |
-|  | NeXT Printers | 2 | 2 | 0 |
-|  | NeXT Keyboards | 2 | 2 | 0 |
+|  | NeXT Printers | 2 | 1 | 0 |
+|  | NeXT Keyboards | 2 | 1 | 0 |
 |  | NeXT Boards | 1 | 1 | 0 |
 | **13** | **Calculators** | **34** | **10** | **19** |
 |  | Voyager | 6 | 0 | 6 |
@@ -272,8 +272,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | HP-45 | 1 | 0 | 1 |
 |  | TI SR | 1 | 0 | 0 |
 |  | HP-25 | 1 | 0 | 1 |
-| **14** | **Personal music** | **13** | **9** | **4** |
-|  | Walkman | 4 | 2 | 2 |
+| **14** | **Personal music** | **13** | **7** | **4** |
+|  | Walkman | 4 | 0 | 2 |
 |  | Discman | 2 | 1 | 1 |
 |  | MiniDisc | 2 | 1 | 1 |
 |  | Rio | 1 | 1 | 0 |
@@ -281,8 +281,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | ZEN | 1 | 1 | 0 |
 |  | H300 | 1 | 1 | 0 |
 |  | Sansa | 1 | 1 | 0 |
-| **15** | **Laptops** | **12** | **12** | **1** |
-|  | ThinkPad | 4 | 4 | 1 |
+| **15** | **Laptops** | **12** | **10** | **1** |
+|  | ThinkPad | 4 | 2 | 1 |
 |  | Portable | 1 | 1 | 0 |
 |  | T series | 1 | 1 | 0 |
 |  | VAIO | 1 | 1 | 0 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **451** | **2070** |
+|  | **Total** | **2869** | **430** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,11 +360,11 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 98 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 91 shapes to build)
 
-**Apple Newton** (8 machines, 2 shapes)
+**Apple Newton** (8 machines, 1 shapes)
 
-MessagePad (Original Model) (1993) *built*, MessagePad 100 (1994) *built*, MessagePad 110 (1994) *built*, MessagePad 120 (1995) *built*, MessagePad 130 (1996) *built*, MessagePad 2000 (1997), MessagePad 2100 (1997), eMate 300 (1997).
+MessagePad (Original Model) (1993) *built*, MessagePad 100 (1994) *built*, MessagePad 110 (1994) *built*, MessagePad 120 (1995) *built*, MessagePad 130 (1996) *built*, MessagePad 2000 (1997), MessagePad 2100 (1997), eMate 300 (1997) *built*.
 
 **Atari Portfolio** (1 machines, 0 shapes)
 
@@ -426,9 +426,9 @@ BlackBerry Tour 9630 (2009) *built*.
 
 Casio SF-4000 (1988).
 
-**Compaq iPAQ** (1 machines, 1 shapes)
+**Compaq iPAQ** (1 machines, 0 shapes)
 
-Compaq iPAQ H3600 (2000).
+Compaq iPAQ H3600 (2000) *built*.
 
 **Danger Sidekick** (9 machines, 8 shapes)
 
@@ -622,21 +622,21 @@ Palm i705 (2001).
 
 Palm m100 (2000), Palm m105 (2001), Palm m125 (2001), Palm m500 (2001), Palm m505 (2001), Palm m130 (2002), Palm m515 (2002).
 
-**Psion Organiser** (2 machines, 2 shapes)
+**Psion Organiser** (2 machines, 0 shapes)
 
-Psion Organiser (1984), Psion Organiser II (1986).
+Psion Organiser (1984) *built*, Psion Organiser II (1986) *built*.
 
-**Psion Revo** (1 machines, 1 shapes)
+**Psion Revo** (1 machines, 0 shapes)
 
-Psion Revo (1999).
+Psion Revo (1999) *built*.
 
-**Psion Series 3** (1 machines, 1 shapes)
+**Psion Series 3** (1 machines, 0 shapes)
 
-Psion Series 3 (1991).
+Psion Series 3 (1991) *built*.
 
-**Psion Series 5** (1 machines, 1 shapes)
+**Psion Series 5** (1 machines, 0 shapes)
 
-Psion Series 5 (1997).
+Psion Series 5 (1997) *built*.
 
 **Psion Series 7** (1 machines, 1 shapes)
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (499 machines, 29 shapes to build)
+### Phase 2: Game consoles (499 machines, 25 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -744,9 +744,9 @@ Atari Jaguar (1993) *built*, Atari Jaguar cartridge (1993) *built*, Atari Jaguar
 
 Atari Lynx (1989) *built*, Atari Lynx II (1991) *built*.
 
-**Atari Pong** (1 machines, 1 shapes)
+**Atari Pong** (1 machines, 0 shapes)
 
-Atari Home Pong (1975).
+Atari Home Pong (1975) *built*.
 
 **Atari XE** (1 machines, 0 shapes)
 
@@ -920,9 +920,9 @@ Microvision (1979) *built*.
 
 HuCard (1987) *built*.
 
-**NEC PC Engine** (12 machines, 1 shapes)
+**NEC PC Engine** (12 machines, 0 shapes)
 
-PC Engine (1987) *built*, PC Engine CD-ROM² unit (1988), PC Engine CoreGrafx (1989) *built*, PC Engine Shuttle (1989) *built*, PC Engine SuperGrafx (1989) *built*, TurboGrafx-16 (1989) *built*, PC Engine GT / TurboExpress (1990) *built*, PC Engine CoreGrafx II (1991) *built*, PC Engine Duo / TurboDuo (1991) *built*, PC Engine LT (1991) *built*, PC Engine Duo-R (1993) *built*, PC Engine Duo-RX (1994).
+PC Engine (1987) *built*, PC Engine CD-ROM² unit (1988) *built*, PC Engine CoreGrafx (1989) *built*, PC Engine Shuttle (1989) *built*, PC Engine SuperGrafx (1989) *built*, TurboGrafx-16 (1989) *built*, PC Engine GT / TurboExpress (1990) *built*, PC Engine CoreGrafx II (1991) *built*, PC Engine Duo / TurboDuo (1991) *built*, PC Engine LT (1991) *built*, PC Engine Duo-R (1993) *built*, PC Engine Duo-RX (1994) *built*.
 
 **NEC PC-FX** (1 machines, 0 shapes)
 
@@ -940,9 +940,9 @@ Game Boy Color cartridge (1998) *built*.
 
 NES Classic Edition (2016) *built*, Super NES Classic Edition (2017) *built*.
 
-**Nintendo Color TV-Game** (5 machines, 2 shapes)
+**Nintendo Color TV-Game** (5 machines, 0 shapes)
 
-Color TV-Game 6 (1977) *built*, Color TV-Game 15 (1978) *built*, Color TV-Game Racing 112 (1978), Color TV-Game Block Breaker (1979) *built*, Computer TV-Game (1980).
+Color TV-Game 6 (1977) *built*, Color TV-Game 15 (1978) *built*, Color TV-Game Racing 112 (1978) *built*, Color TV-Game Block Breaker (1979) *built*, Computer TV-Game (1980) *built*.
 
 **Nintendo DS** (4 machines, 0 shapes)
 
@@ -990,7 +990,7 @@ Pokémon Mini (2001) *built*.
 
 **Nintendo SNES and Super Famicom** (9 machines, 0 shapes)
 
-Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995) *built*, Super NES (SNS-101) (1997) *built*, Super Famicom Jr. (SHVC-101) (1998).
+Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995) *built*, Super NES (SNS-101) (1997) *built*, Super Famicom Jr. (SHVC-101) (1998) *built*.
 
 **Nintendo Switch** (12 machines, 1 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984) *built*.
 
-### Phase 4: Apple (908 machines, 56 shapes to build)
+### Phase 4: Apple (908 machines, 52 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1308,9 +1308,9 @@ Apple TV (1st generation) (2007) *built*, Apple TV (2nd generation) (2010) *buil
 
 Apple Watch (1st generation) (38 mm) (2015) *built*, Apple Watch (1st generation) (42 mm) (2015) *built*, Apple Watch Series 1 (38 mm) (2016) *built*, Apple Watch Series 1 (42 mm) (2016) *built*, Apple Watch Series 2 (38 mm) (2016) *built*, Apple Watch Series 2 (42 mm) (2016) *built*, Apple Watch Series 3 (38 mm) (2017) *built*, Apple Watch Series 3 (42 mm) (2017) *built*, Apple Watch Series 4 (40 mm) (2018) *built*, Apple Watch Series 4 (44 mm) (2018) *built*, Apple Watch Series 5 (40 mm) (2019) *built*, Apple Watch Series 5 (44 mm) (2019) *built*, Apple Watch SE (40 mm) (2020) *built*, Apple Watch SE (44 mm) (2020) *built*, Apple Watch Series 6 (40 mm) (2020) *built*, Apple Watch Series 6 (44 mm) (2020) *built*, Apple Watch Series 7 (41 mm) (2021) *built*, Apple Watch Series 7 (45 mm) (2021) *built*, Apple Watch SE 2 (40 mm) (2022) *built*, Apple Watch SE 2 (44 mm) (2022) *built*, Apple Watch Series 8 (41 mm) (2022) *built*, Apple Watch Series 8 (45 mm) (2022) *built*, Apple Watch Ultra (49 mm) (2022) *built*, Apple Watch Series 9 (41 mm) (2023) *built*, Apple Watch Series 9 (45 mm) (2023) *built*, Apple Watch Ultra 2 (49 mm) (2023) *built*, Apple Watch Series 10 (42 mm) (2024) *built*, Apple Watch Series 10 (46 mm) (2024) *built*, Apple Watch SE 3 (40 mm) (2025) *built*, Apple Watch SE 3 (44 mm) (2025) *built*, Apple Watch Series 11 (42 mm) (2025) *built*, Apple Watch Series 11 (46 mm) (2025) *built*, Apple Watch Ultra 3 (49 mm) (2025) *built*, Apple Watch Series 12 (42 mm) (2026) *built*, Apple Watch Series 12 (46 mm) (2026) *built*, Apple Watch Ultra 4 (49 mm) (2026) *built*.
 
-**Camera** (7 machines, 2 shapes)
+**Camera** (7 machines, 1 shapes)
 
-QuickTake 100 (1994) *built*, QuickTake 100 AA cell (1994) *built*, QuickTake 100 battery door (1994) *built*, QuickTake 150 (1995), QuickTake 200 (1996), iSight (external) (2003), QuickTake 100 Plus.
+QuickTake 100 (1994) *built*, QuickTake 100 AA cell (1994) *built*, QuickTake 100 battery door (1994) *built*, QuickTake 150 (1995) *built*, QuickTake 200 (1996) *built*, iSight (external) (2003), QuickTake 100 Plus *built*.
 
 **Centris** (3 machines, 0 shapes)
 
@@ -1328,9 +1328,9 @@ AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome 
 
 HomePod (1st generation) (2018) *built*, HomePod mini (2020) *built*, HomePod (2nd generation) (2023) *built*.
 
-**Keyboard** (25 machines, 4 shapes)
+**Keyboard** (25 machines, 3 shapes)
 
-Lisa Keyboard (1983) *built*, Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984) *built*, Apple Desktop Bus Keyboard (1986) *built*, Macintosh Plus Keyboard (1986) *built*, Apple Extended Keyboard (1987) *built*, Apple Keyboard (M0116) (1987) *built*, Numeric Keypad II (1987), Apple Extended Keyboard II (1990) *built*, Apple Keyboard II (1990) *built*, Apple Adjustable Keyboard (1993) *built*, AppleDesign Keyboard (1994) *built*, Newton Keyboard (1994) *built*, Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998) *built*, Apple Pro Keyboard (2000) *built*, Apple Keyboard (white, 109 keys) (2003) *built*, Apple Wireless Keyboard (2003), Apple Keyboard (aluminium, 109 and 78 keys) (2007) *built*, Apple Wireless Keyboard (2007) *built*, Magic Keyboard (2015) *built*, Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017) *built*, Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021) *built*.
+Lisa Keyboard (1983) *built*, Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984) *built*, Apple Desktop Bus Keyboard (1986) *built*, Macintosh Plus Keyboard (1986) *built*, Apple Extended Keyboard (1987) *built*, Apple Keyboard (M0116) (1987) *built*, Numeric Keypad II (1987), Apple Extended Keyboard II (1990) *built*, Apple Keyboard II (1990) *built*, Apple Adjustable Keyboard (1993) *built*, AppleDesign Keyboard (1994) *built*, Newton Keyboard (1994) *built*, Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998) *built*, Apple Pro Keyboard (2000) *built*, Apple Keyboard (white, 109 keys) (2003) *built*, Apple Wireless Keyboard (2003) *built*, Apple Keyboard (aluminium, 109 and 78 keys) (2007) *built*, Apple Wireless Keyboard (2007) *built*, Magic Keyboard (2015) *built*, Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017) *built*, Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021) *built*.
 
 **LC** (12 machines, 0 shapes)
 
@@ -1392,9 +1392,9 @@ Power Macintosh 6100/60 (1994) *built*, Power Macintosh 6100/60AV (1994) *built*
 
 Macintosh PowerBook 100 (1991) *built*, Macintosh PowerBook 140 (1991) *built*, Macintosh PowerBook 170 (1991) *built*, Macintosh PowerBook 145 (1992) *built*, Macintosh PowerBook 160 (1992) *built*, Macintosh PowerBook 180 (1992) *built*, Macintosh PowerBook Duo 210 (1992) *built*, Macintosh PowerBook Duo 230 (1992) *built*, Macintosh PowerBook 145B (1993) *built*, Macintosh PowerBook 165 (1993) *built*, Macintosh PowerBook 165c (1993) *built*, Macintosh PowerBook 180c (1993) *built*, Macintosh PowerBook Duo 250 (1993) *built*, Macintosh PowerBook Duo 270c (1993) *built*, Macintosh PowerBook 150 (1994) *built*, Macintosh PowerBook 520 (1994) *built*, Macintosh PowerBook 520c (1994) *built*, Macintosh PowerBook 540 (1994) *built*, Macintosh PowerBook 540c (1994) *built*, Macintosh PowerBook Duo 280 (1994) *built*, Macintosh PowerBook Duo 280c (1994) *built*, Macintosh PowerBook 190 (1995) *built*, Macintosh PowerBook 190cs (1995) *built*, Macintosh PowerBook 500 with PowerPC (1995) *built*, Macintosh PowerBook 5300/100 (1995) *built*, Macintosh PowerBook 5300c/100 (1995) *built*, Macintosh PowerBook 5300ce/117 (1995) *built*, Macintosh PowerBook 5300cs/100 (1995) *built*, Macintosh PowerBook 550c (1995) *built*, Macintosh PowerBook Duo 2300c/100 (1995) *built*, Macintosh PowerBook 1400c/117 (1996) *built*, Macintosh PowerBook 1400c/133 (1996) *built*, Macintosh PowerBook 1400cs/117 (1996) *built*, Macintosh PowerBook 1400c/166 (1997) *built*, Macintosh PowerBook 1400cs/133 (1997) *built*, Macintosh PowerBook 1400cs/166 (1997) *built*, Macintosh PowerBook 2400c/180 (1997) *built*, Macintosh PowerBook 3400c/180 (1997) *built*, Macintosh PowerBook 3400c/200 (1997) *built*, Macintosh PowerBook 3400c/240 (1997) *built*, PowerBook G3 (1997) *built*, PowerBook G3 Series (1998) *built*, PowerBook (FireWire) (2000) *built*, PowerBook G4 (2001) *built*, PowerBook G4 (Gigabit Ethernet) (2001) *built*, PowerBook G4 (1GHz/867MHz) (2002) *built*, PowerBook G4 (DVI) (2002) *built*, PowerBook G4 (12-inch DVI) (2003) *built*, PowerBook G4 (12-inch) (2003) *built*, PowerBook G4 (15-inch FW800) (2003) *built*, PowerBook G4 (17-inch 1.33GHz) (2003), PowerBook G4 (17-inch) (2003), PowerBook G4 (12-inch 1.33GHz) (2004) *built*, PowerBook G4 (15-inch 1.5/1.33GHz) (2004) *built*, PowerBook G4 (17-inch 1.5GHz) (2004), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (12-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (15-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (17-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (12-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (15-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (17-inch) (2005).
 
-**Printer** (26 machines, 8 shapes)
+**Printer** (26 machines, 6 shapes)
 
-Silentype (1979), Apple Dot Matrix Printer (1982), ImageWriter (1983) *built*, ImageWriter II (1985) *built*, LaserWriter (1985) *built*, LaserWriter Plus (1986) *built*, ImageWriter LQ (1987) *built*, LaserWriter IINT (1988) *built*, LaserWriter IINTX (1988) *built*, LaserWriter IISC (1988) *built*, LaserWriter IIf (1991) *built*, LaserWriter IIg (1991) *built*, StyleWriter (1991) *built*, Personal LaserWriter NTR (1992), Portable StyleWriter (1993) *built*, StyleWriter II (1993) *built*, Color StyleWriter 2400 (1994), Color StyleWriter Pro (1994), Color StyleWriter 2200 (1995), StyleWriter 1200 (1995) *built*, Color StyleWriter 1500 (1996), Color StyleWriter 2500 (1996), Color StyleWriter 4100 (1997), Color StyleWriter 4500 (1997), Color StyleWriter 6500 (1997), LaserWriter 8500 (1997).
+Silentype (1979) *built*, Apple Dot Matrix Printer (1982) *built*, ImageWriter (1983) *built*, ImageWriter II (1985) *built*, LaserWriter (1985) *built*, LaserWriter Plus (1986) *built*, ImageWriter LQ (1987) *built*, LaserWriter IINT (1988) *built*, LaserWriter IINTX (1988) *built*, LaserWriter IISC (1988) *built*, LaserWriter IIf (1991) *built*, LaserWriter IIg (1991) *built*, StyleWriter (1991) *built*, Personal LaserWriter NTR (1992), Portable StyleWriter (1993) *built*, StyleWriter II (1993) *built*, Color StyleWriter 2400 (1994), Color StyleWriter Pro (1994), Color StyleWriter 2200 (1995), StyleWriter 1200 (1995) *built*, Color StyleWriter 1500 (1996), Color StyleWriter 2500 (1996), Color StyleWriter 4100 (1997), Color StyleWriter 4500 (1997), Color StyleWriter 6500 (1997), LaserWriter 8500 (1997).
 
 **Quadra** (11 machines, 0 shapes)
 
@@ -1858,7 +1858,7 @@ NUC 9 Extreme Compute Element NUC9i5QNB (2020) *built*, NUC 9 Extreme Compute El
 
 NUC7i3DNFE fanless (Porcoolpine) (2018), NUC7i5DNFE fanless (Porcoolpine) (2018), NUC7i7DNFE fanless (Porcoolpine) (2018).
 
-### Phase 12: NeXT (14 machines, 6 shapes to build)
+### Phase 12: NeXT (14 machines, 4 shapes to build)
 
 **NeXT** (7 machines, 0 shapes)
 
@@ -1872,13 +1872,13 @@ NeXTdimension (1991).
 
 NeXT MegaPixel Display (1988) *built*, NeXT MegaPixel Color Display.
 
-**NeXT Keyboards** (2 machines, 2 shapes)
+**NeXT Keyboards** (2 machines, 1 shapes)
 
-NeXT Keyboard, NeXT Mouse.
+NeXT Keyboard *built*, NeXT Mouse.
 
-**NeXT Printers** (2 machines, 2 shapes)
+**NeXT Printers** (2 machines, 1 shapes)
 
-NeXT Laser Printer (1988), NeXT Color Printer.
+NeXT Laser Printer (1988) *built*, NeXT Color Printer.
 
 ### Phase 13: Calculators (34 machines, 10 shapes to build)
 
@@ -1974,7 +1974,7 @@ TI-84 Plus (2004) *built*.
 
 TI-Nspire *built*, TI-Nspire CX *built*.
 
-### Phase 14: Personal music (13 machines, 9 shapes to build)
+### Phase 14: Personal music (13 machines, 7 shapes to build)
 
 **Creative Nomad** (1 machines, 1 shapes)
 
@@ -2000,15 +2000,15 @@ Sony Discman D-50 (1984) *built*, Sony Discman D-NE1.
 
 Sony MiniDisc MZ-1, Sony MiniDisc MZ-RH1 *built*.
 
-**Sony Walkman** (4 machines, 2 shapes)
+**Sony Walkman** (4 machines, 0 shapes)
 
-Sony Walkman TPS-L2 (1979) *built*, Sony Walkman WM-2 (1981) *built*, Sony Walkman WM-20, Sony Walkman WM-DD.
+Sony Walkman TPS-L2 (1979) *built*, Sony Walkman WM-2 (1981) *built*, Sony Walkman WM-20 *built*, Sony Walkman WM-DD *built*.
 
 **iRiver H300** (1 machines, 1 shapes)
 
 iRiver H320.
 
-### Phase 15: Laptops (12 machines, 12 shapes to build)
+### Phase 15: Laptops (12 machines, 10 shapes to build)
 
 **ASUS Eee PC** (1 machines, 1 shapes)
 
@@ -2034,9 +2034,9 @@ Pixelbook (2017).
 
 HP OmniBook 300 (1993).
 
-**IBM ThinkPad** (2 machines, 2 shapes)
+**IBM ThinkPad** (2 machines, 0 shapes)
 
-IBM ThinkPad 700C, IBM ThinkPad 701C.
+IBM ThinkPad 700C *built*, IBM ThinkPad 701C *built*.
 
 **Lenovo ThinkPad** (2 machines, 2 shapes)
 

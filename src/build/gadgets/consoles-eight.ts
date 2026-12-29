@@ -1,13 +1,14 @@
 // The Saturn (second model), Sega SC-3000, Famicom Disk System, iQue Player, Sharp C1 television, Mega-CD (first model), PC Engine Shuttle and PC Engine LT,
 // drawn from photographs. Sizes are in millimetres: across from the middle, up from the table, plans as (x, how far towards the viewer).
 import type { Material } from "../kit.ts";
-import { type Gadget, type Piece, place, type Point, sheet, stud } from "../solid.ts";
+import { facing, type Gadget, type Piece, place, type Point, sheet, stud } from "../solid.ts";
 import { keyboard } from "./apple-keyboards.ts";
 import { cap, fleck } from "./computers-keyboards.ts";
 import { twoTone } from "./computers-msx-two.ts";
 import { panel } from "./computers-retro.ts";
 import { at, back, feet, front, on, slab, sockets, top } from "./consoles-later.ts";
 import { plate } from "./flat-shell.ts";
+import { smooth } from "./phone-parts.ts";
 import { body } from "./pocket-parts.ts";
 import { printed } from "./printed.ts";
 
@@ -114,12 +115,12 @@ export function famicomDiskSystem(): Gadget {
 export function iQuePlayer(): Gadget {
   const silver = "console-iron";
   const h = 36;
-  const half: Point[] = [[0, -62], [44, -60], [68, -46], [78, -18], [80, 18], [72, 58], [58, 70], [44, 64], [36, 34], [22, 22], [0, 20]];
+  const half: Point[] = [[0, -62], [30, -62], [52, -58], [68, -48], [77, -30], [81, -8], [82, 16], [79, 38], [73, 57], [65, 68], [56, 72], [48, 68], [43, 57], [38, 43], [31, 31], [20, 24], [0, 22]];
   const outline: Point[] = [...half, ...half.slice(1, -1).map(([x, z]): Point => [-x, z]).reverse()].map(([x, z]): Point => [x, -z]);
   return {
     pieces: [
       slab("console-coal", at(0, -18, 104, 70, 24), 2, 16, 4),
-      slab(silver, outline, 12, h, 8),
+      body(silver, smooth(outline), 12, h, { front: 9, back: 2.5, steps: 3 }, facing.top(0, 0, 0), { plain: true }),
       // the round speaker field with its slots and the name
       on("console-iron", at(0, -12, 76, 76, 38), h, 0.1),
       ...Array.from({ length: 13 }, (_, i) => fleck("console-night", top(-30 + i * 5, h + 0.1, -12), 2.2, 2 * Math.sqrt(36 ** 2 - (-30 + i * 5) ** 2), 1, 0.4)),
@@ -206,12 +207,12 @@ export function megaCd(): Gadget {
 export function pcEngineShuttle(): Gadget {
   const grey = "console-ash";
   const h = 40;
-  const half: Point[] = [[0, 100], [30, 98], [42, 82], [78, 68], [104, 30], [114, -34], [108, -72], [80, -86], [44, -88], [0, -90]];
+  const half: Point[] = [[0, 100], [18, 99], [32, 94], [44, 83], [61, 76], [79, 65], [95, 48], [106, 26], [112, 0], [114, -34], [111, -60], [103, -77], [90, -85], [68, -88], [44, -88], [22, -90], [0, -90]];
   const outline: Point[] = [...half, ...half.slice(1, -1).map(([x, z]): Point => [-x, z]).reverse()].map(([x, z]): Point => [x, -z]);
   return {
     pieces: [
-      slab("console-pitch", outline.map(([x, y]): Point => [x * 0.95, y * 0.95]), 3, 18, 3),
-      slab(grey, outline, 16, h, 9),
+      slab("console-pitch", smooth(outline).map(([x, y]): Point => [x * 0.95, y * 0.95]), 3, 18, 3),
+      body(grey, smooth(outline), 16, h, { front: 10, back: 1, steps: 3 }, facing.top(0, 0, 0), { plain: true }),
       // the two fins standing at the back and running forward
       ...[-1, 1].map((i) => body(grey, [[-100, 0], [20, 0], [-78, 26], [-100, 26]], -7, 7, { front: 3, back: 3 }, place(i * 34, h - 2, 0, 0, -90, 0))),
       // the card door in the nose and the raised middle with the name

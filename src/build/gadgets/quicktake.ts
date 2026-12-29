@@ -67,7 +67,7 @@ const opening: Point[] = [
 ];
 const lip = plate(-26, 13, 26, 30.5, 1, 3);
 
-function housing(): Piece[] {
+function housing(model: string): Piece[] {
   const front = body(shell, base, 27.5, nose, { front: 2.6, steps: 2, smooth: 0.6 }, place(), main);
   const back = body(shell, base, heel, -40.5, { back: 3.7, steps: 2, smooth: 0.6 }, place(), main);
   const middle = body(shell, opening, -40.5, 18.5, { smooth: 0.6 }, place(), main);
@@ -82,7 +82,7 @@ function housing(): Piece[] {
     ...[-1, 1].map(s => sheet("hole", roundRect(41, 0.32, 0), side(67.47, 27.5, s * 47), detail)),
     ...[-1, 1].map(s => sheet("hole", roundRect(42, 0.32, 0), facing.left(-67.47, 27.5, s * 43 - 8), detail)),
     // A shallow step along the top separates the broad grip from the bridge.
-    ...bridge(),
+    ...bridge(model),
     ...[-49, -24, 1, 26, 51].map(z => {
       const groove = plate(-0.36, -9, 0.36, 9, 0.3, 2);
       return sheet(shade, groove, place(-58.2, 48.1, z, -90, 0, -42), { ...fine, weight: 0.25, only: "mesh" });
@@ -94,12 +94,12 @@ function housing(): Piece[] {
 
 // Follow the rise of the grip across the top, with the dark join
 // curving away from the shutter as it approaches the front.
-function bridge(): Piece[] {
+function bridge(model: string): Piece[] {
   const points: Point[] = [[-8, 61], ...curve([-8, 61], [-9, 20], [-18, -31], [-29, -64], 14)];
   const edge = (offset: number) => points.map(([x, z]): Vec3 => [x + offset, heightAt(ridge, x + offset) + 0.06, -z]);
   const mesh = surface([edge(-0.3), edge(0.3)]);
   // the model word on the top, read from the back of the camera
-  const word = strokes("key-chalk", written("QuickTake 100", 4.4), 0.55, top(25, 51.55, 44).multiply(place(0, 0, 0, 0, 0, 180)), { weight: 0.25, only: "mesh" }, 0.05);
+  const word = strokes("key-chalk", written(model, 4.4), 0.55, top(25, 51.55, 44).multiply(place(0, 0, 0, 0, 0, 180)), { weight: 0.25, only: "mesh" }, 0.05);
   return [solid(shade, mesh, place(), { ...fine, weight: 0.3, only: "mesh" }), word];
 }
 
@@ -289,9 +289,9 @@ function underside(): Piece[] {
   ];
 }
 
-export function quicktake(_lay?: Lay, state?: DeviceState): Doored {
+export function quicktake(_lay?: Lay, state?: DeviceState, name = "QuickTake 100"): Doored {
   const model: Doored = {
-    pieces: [...housing(), ...lens(), ...shutter(), ...controls(state), ...sockets(), ...compartment(), ...underside()],
+    pieces: [...housing(name), ...lens(), ...shutter(), ...controls(state), ...sockets(), ...compartment(), ...underside()],
   };
   for (const [name, part] of [["cover", lensCover()], ["port", portCover()]] as const) {
     if (opens(state, name)) model.doors = [...(model.doors ?? []), doorOf(key, name, state, part)];
@@ -307,6 +307,8 @@ export function quicktake(_lay?: Lay, state?: DeviceState): Doored {
 
 export const QUICKTAKE = {
   "apple-quicktake-100": quicktake,
+  "apple-quicktake-150": (lay?: Lay, state?: DeviceState) => quicktake(lay, state, "QuickTake 150"),
+  "apple-quicktake-100-plus": (lay?: Lay, state?: DeviceState) => quicktake(lay, state, "QuickTake 100 Plus"),
   "quicktake-100-battery-door": quicktakeHatch,
   "quicktake-100-aa": quicktakeCell,
 };
