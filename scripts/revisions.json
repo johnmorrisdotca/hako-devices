@@ -844,5 +844,9 @@
   "yubikey-nano": [{"revision":1,"version":"1.13.0","hash":"095157db87e9436a"}],
   "yubikey-neo": [{"revision":1,"version":"1.13.0","hash":"8b7ccb9d22556f18"}],
   "zip-disk": [{"revision":1,"version":"1.12.0","hash":"b5d982cfc7ffd393"}],
+  "zune-30": [{"revision":1,"version":"next","hash":"33a669d0aeefc61a"}],
+  "zune-4": [{"revision":1,"version":"next","hash":"6cb251f7710f03f7"}],
+  "zune-80": [{"revision":1,"version":"next","hash":"7e7a58a614370bd0"}],
+  "zune-hd-16": [{"revision":1,"version":"next","hash":"cc670afd94e91acc"}],
   "zx-spectrum-16k-48k": [{"revision":1,"version":"0.1.0","hash":"723e44756aa97804"},{"revision":2,"version":"1.12.0","hash":"0fa425f7fbe1e1d1"}]
 }

@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2821 machines. 921 distinct shapes still to build. 1687 entries are already built: the 819 devices in this package, plus the real models those meshes cover. 1790 entries have a sourced size; the other 1031 are `null` on purpose.**
+**2821 machines. 917 distinct shapes still to build. 1696 entries are already built: the 823 devices in this package, plus the real models those meshes cover. 1790 entries have a sourced size; the other 1031 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -138,10 +138,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Portable | 2 | 0 | 1 |
 |  | Remote | 2 | 1 | 1 |
 |  | Scanner | 1 | 1 | 0 |
-| **5** | **Microsoft** | **73** | **30** | **46** |
+| **5** | **Microsoft** | **73** | **26** | **46** |
 |  | Surface Laptop | 17 | 5 | 5 |
 |  | Surface Pro | 16 | 4 | 14 |
-|  | Zune | 9 | 4 | 9 |
+|  | Zune | 9 | 0 | 9 |
 |  | Surface Book | 6 | 2 | 4 |
 |  | Surface Go | 4 | 1 | 4 |
 |  | Surface Hub | 4 | 4 | 1 |
@@ -302,7 +302,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2821** | **921** | **1790** |
+|  | **Total** | **2821** | **917** | **1790** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1418,7 +1418,7 @@ iPhone (1st generation) (2007) *built*, iPhone 3G (2008) *built*, iPhone 3GS (20
 
 iPod (Scroll Wheel) (2001) *built*, iPod (Touch Wheel) (2002) *built*, iPod (Dock Connector) (2003) *built*, iPod (Click Wheel) (2004) *built*, iPod Special Edition U2 (2004) *built*, iPod mini (1st generation) (2004) *built*, iPod photo (2004) *built*, iPod (5th generation) (2005) *built*, iPod mini (2nd generation) (2005) *built*, iPod nano (1st generation) (2005) *built*, iPod shuffle (1st generation) (2005) *built*, iPod with color display (2005) *built*, iPod (5th generation, Late 2006) *built*, iPod nano (2nd generation) (2006) *built*, iPod shuffle (2nd generation) (2006) *built*, iPod classic (2007) *built*, iPod nano (3rd generation) (2007) *built*, iPod touch (1st generation) (2007) *built*, iPod classic (120 GB) (2008) *built*, iPod nano (4th generation) (2008) *built*, iPod touch (2nd generation) (2008) *built*, iPod classic 160 GB (Late 2009) *built*, iPod nano (5th generation) (2009) *built*, iPod shuffle (3rd generation Late 2009) *built*, iPod shuffle (3rd generation) (2009) *built*, iPod touch (3rd generation) (2009) *built*, iPod nano (6th generation) (2010) *built*, iPod shuffle (4th generation) (2010) *built*, iPod touch (4th generation) (2010) *built*, iPod nano (7th generation) (2012) *built*, iPod shuffle (4th generation Late 2012) *built*, iPod touch (5th generation) (2012) *built*, iPod touch (5th generation 16 GB, Mid 2013) *built*, iPod nano (7th generation Mid 2015) *built*, iPod shuffle (4th generation Mid 2015) *built*, iPod touch (6th generation) (2015) *built*, iPod touch (7th generation) (2019) *built*.
 
-### Phase 5: Microsoft (73 machines, 30 shapes to build)
+### Phase 5: Microsoft (73 machines, 26 shapes to build)
 
 **Surface** (3 machines, 2 shapes)
 
@@ -1472,9 +1472,9 @@ Surface Studio (2016), Surface Studio 2 (2018), Surface Studio 2+ (2022).
 
 Microsoft Surface (table, later PixelSense) (2008).
 
-**Zune** (9 machines, 4 shapes)
+**Zune** (9 machines, 0 shapes)
 
-Zune 30 (2006), Zune 4 (2007), Zune 8 (2007), Zune 80 (2007), Zune 120 (2008), Zune 16 (2008), Zune HD 16 (2009), Zune HD 32 (2009), Zune HD 64 (2010).
+Zune 30 (2006) *built*, Zune 4 (2007) *built*, Zune 8 (2007) *built*, Zune 80 (2007) *built*, Zune 120 (2008) *built*, Zune 16 (2008) *built*, Zune HD 16 (2009) *built*, Zune HD 32 (2009) *built*, Zune HD 64 (2010) *built*.
 
 **Surface table** (1 machines, 1 shapes)
 

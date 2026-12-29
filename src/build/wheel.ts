@@ -1,9 +1,9 @@
-// What presses on the face of an iPod and what slides on its top: the wheel's keys, the key in its middle, a row of round keys and the hold switch. Each is drawn the same whether it is built to move or not.
+// What presses on the face of a music player: a wheel's keys and the key in its middle, a square-shouldered pad, round keys and a key below the picture. Each is drawn the same whether it is built to move or not.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { DeviceState } from "../moving.ts";
 import { STROKES } from "./gadgets/letters.ts";
-import { type Box, disc, type Material, type Vec3 } from "./kit.ts";
+import { type Box, disc, type Material, roundedSquare, type Vec3 } from "./kit.ts";
 import type { SlabAdd } from "./tablets.ts";
 
 /** A slab built to move: its box, the node its keys go in and what is written beside that node about each. */
@@ -25,6 +25,12 @@ export type Wheel = readonly [y: number, r: number, button: number, material?: M
 export type RoundKey = readonly [x: number, y: number, r: number, name: string];
 
 const TRAVEL = 0.28;
+/** A pad with rounded shoulders: its middle from the top, how wide it is, its corner radius, the radius of the key in its middle, its material and the metal rim round it when it has one. */
+export type Pad = readonly [y: number, wide: number, r: number, button: number, material: Material, rim?: Material];
+
+/** A key below the picture, narrower at its foot: its middle from the top, its widths at the top and at the foot, its height and its name. */
+export type FootKey = readonly [y: number, top: number, foot: number, h: number, name: string];
+
 /** Up, down, left and right, the order a key with four names is written in. */
 const ARMS = [[0, 1], [0, -1], [-1, 0], [1, 0]] as const;
 
@@ -43,6 +49,7 @@ function sign(name: string, s: number): THREE.BufferGeometry[] {
   const head = (x: number, way: 1 | -1) => shape(way > 0 ? [[x - s * 0.32, -half], [x + s * 0.32, 0], [x - s * 0.32, half]] : [[x + s * 0.32, half], [x - s * 0.32, 0], [x + s * 0.32, -half]]);
   if (name === "next") return [head(-s * 0.5, 1), head(s * 0.15, 1), bar(s * 0.6, 0, s * 0.2, s)];
   if (name === "previous") return [head(s * 0.5, -1), head(-s * 0.15, -1), bar(-s * 0.6, 0, s * 0.2, s)];
+  if (name === "back") return [shape([[-half, 0], [0, half], [0, half / 2], [half, half / 2], [half, -half / 2], [0, -half / 2], [0, -half]])];
   if (name === "play") return [head(-s * 0.45, 1), bar(s * 0.2, 0, s * 0.2, s), bar(s * 0.58, 0, s * 0.2, s)];
   const thick = s * 0.17;
   return [..."MENU"].flatMap((letter, i) =>
@@ -90,7 +97,7 @@ function key(add: SlabAdd, moving: Moving | undefined, at: Vec3, names: readonly
   }
 }
 
-const ink = (wheel: Material): Material => (wheel === "plastic-grey" || wheel === "player-white" ? "plastic-white" : "player-silver-shade");
+const ink = (wheel: Material): Material => (wheel === "plastic-black" ? "player-silver" : wheel === "plastic-grey" || wheel === "player-white" ? "plastic-white" : "player-silver-shade");
 const annulus = (inner: number, outer: number) => flat(new THREE.RingGeometry(inner, outer, 64, 1));
 
 /** A wheel about (x, y) on the face: the dark gap round its parts, its keys and their signs. */
@@ -115,4 +122,24 @@ export function drawWheel(add: SlabAdd, x: number, y: number, [, r, button, mate
 export function drawRoundKey(add: SlabAdd, x: number, y: number, [, , r, name]: RoundKey, material: Material, moving?: Moving) {
   add("alu-dark", disc(r + 0.35, 32), [x, y, 0.12]);
   key(add, moving, [x, y, 0.42], [name], [[material, flat(new THREE.CircleGeometry(r, 32))], [ink(material), mergeGeometries(sign(name, r * 0.55).map((geometry) => geometry.translate(0, 0, 0.05)))]]);
+}
+
+/** A pad about (x, y): it goes down towards any of its four sides, and its middle goes down by itself. */
+export function drawPad(add: SlabAdd, x: number, y: number, [, wide, r, button, material, rim]: Pad, moving?: Moving) {
+  const corner = Math.min(r, wide / 2 - 0.01);
+  const outline = (more: number) => roundedSquare(wide + 2 * more, wide + 2 * more, Math.min(corner + more, wide / 2 + more - 0.01), 10);
+  add("alu-dark", flat(new THREE.ShapeGeometry(outline(rim ? 1.1 : 0.35), 12)), [x, y, 0.12]);
+  if (rim) add(rim, flat(new THREE.ShapeGeometry(outline(0.85), 12)), [x, y, 0.2]);
+  const ring = outline(0);
+  ring.holes.push(new THREE.Path().absarc(0, 0, button + 0.35, 0, Math.PI * 2, true));
+  key(add, moving, [x, y, 0.42], ["up", "down", "left", "right"], [[material, flat(new THREE.ShapeGeometry(ring, 24))]], wide / 2);
+  add("alu-dark", disc(button + 0.35, 48), [x, y, 0.14]);
+  key(add, moving, [x, y, 0.42], ["select"], [[material, flat(new THREE.CircleGeometry(button, 48))]]);
+}
+
+/** A key below the picture, about (x, y). */
+export function drawFootKey(add: SlabAdd, x: number, y: number, [, top, foot, h, name]: FootKey, moving?: Moving) {
+  const at = (more: number) => shape([[-top / 2 - more, h / 2 + more], [-foot / 2 - more, -h / 2 - more], [foot / 2 + more, -h / 2 - more], [top / 2 + more, h / 2 + more]]);
+  add("steel", at(0.4), [x, y, 0.2]);
+  key(add, moving, [x, y, 0.42], [name], [["plastic-black", at(0)]]);
 }

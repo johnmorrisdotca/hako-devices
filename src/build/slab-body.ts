@@ -4,7 +4,7 @@ import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
 import { type Box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
 import type { SlabAdd, SlabOptions } from "./tablets.ts";
-import { drawRoundKey, drawWheel, type Moving, type RoundKey, type Wheel } from "./wheel.ts";
+import { drawFootKey, drawPad, drawRoundKey, drawWheel, type FootKey, type Moving, type Pad, type RoundKey, type Wheel } from "./wheel.ts";
 
 /** A round thing: across, down and its radius. On the back, across runs from the left as seen from behind, with the slab upright. */
 export type Spot = readonly [x: number, y: number, r: number];
@@ -48,6 +48,10 @@ export interface SlabBody {
     wheel?: Wheel;
     /** Round keys on the face. */
     keys?: readonly RoundKey[];
+    pad?: Pad;
+    footKey?: FootKey;
+    /** Patches of another material under the picture and the keys: from the left, from the top, width, height, corner radius. */
+    patches?: readonly (readonly [x: number, y: number, w: number, h: number, r: number, material: Material])[];
     /** The dark cut in the top of the picture: its width, how far down it comes, its corner radius. */
     notch?: readonly [w: number, h: number, r: number];
     /** The dark island in the picture: its width, height and middle from the top. */
@@ -108,14 +112,21 @@ const roundedFace = (w: number, h: number, r: number, seg = 6) => new THREE.Shap
 function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number, moving?: Moving) {
   const at = placer(body, W, H);
   const across = (w: number, h: number): [number, number] => (body.landscape ? [h, w] : [w, h]);
-  const { home, wheel, notch, island, camera, receiver, key, speakers } = body.front;
+  const { home, wheel, notch, island, camera, receiver, key, speakers, pad, footKey } = body.front;
+  for (const [x, y, w, h, r, material] of body.front.patches ?? []) {
+    const [cx, cy] = at(x + w / 2, y + h / 2);
+    const [pw, ph] = across(w, h);
+    add(material, roundedFace(pw, ph, Math.max(0.01, r), 16), [cx, cy, 0.06]);
+  }
+  if (pad) drawPad(add, ...at(W / 2, pad[0]), pad, moving);
+  if (footKey) drawFootKey(add, ...at(W / 2, footKey[0]), footKey, moving);
   if (wheel) {
     const [x, y] = at(W / 2, wheel[0]);
     drawWheel(add, x, y, wheel, moving);
   }
   for (const each of body.front.keys ?? []) {
     const [x, y] = at(each[0], each[1]);
-    drawRoundKey(add, x, y, each, wheel?.[3] ?? "plastic-white", moving);
+    drawRoundKey(add, x, y, each, pad?.[4] ?? wheel?.[3] ?? "plastic-white", moving);
   }
   if (home) {
     const [x, y] = at(W / 2, home[0]);
@@ -359,7 +370,7 @@ export function slabOptions(body: SlabBody, standing: readonly [number, number, 
     kind,
     ...(kind === "phone" ? { lean: 16 } : {}),
     back: (add, _facts, m, frame) => {
-      const keys = Boolean(body.front.wheel || body.front.keys) || [...(body.left ?? []), ...(body.right ?? []), ...(body.top ?? []), ...(body.bottom ?? [])].some(([kind, , , name]) => kind === "button" || name === "hold");
+      const keys = Boolean(body.front.wheel || body.front.keys || body.front.pad || body.front.footKey) || [...(body.left ?? []), ...(body.right ?? []), ...(body.top ?? []), ...(body.bottom ?? [])].some(([kind, , , name]) => kind === "button" || name === "hold");
       const written: Record<string, unknown>[] = [];
       const moving = keys && state && (state.live || state.pressed) ? { m, frame, state, node: m.node("press", [0, 0, 0], { extras: { press: written } }), written } : undefined;
       drawFront(add, body, W, H, moving);
