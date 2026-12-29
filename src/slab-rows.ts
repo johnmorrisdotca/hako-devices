@@ -262,4 +262,12 @@ export const SLAB_ROWS: readonly SlabRow[] = [
   ["samsung-galaxy-tab-a-7-0-2016", "Galaxy Tab A 7.0 (2016), 2016", [108.8, 186.9, 8.7], { "micro-usb": 1, audio: 1 }],
   ["samsung-galaxy-tab-s10-fe-plus", "Galaxy Tab S10 FE+, 2025", [300.6, 194.7, 6], { "usb-c": 1 }],
   ["samsung-galaxy-tab-s12-plus", "Galaxy Tab S12+, 2026", [289.5, 187.8, 5.3], { "usb-c": 1 }],
+  ["nokia-g50", "Nokia G50", [77.68, 173.83, 8.85], { "usb-c": 1, audio: 1 }],
+  ["nokia-g10", "Nokia G10", [76, 164.9, 9.2], { "usb-c": 1, audio: 1 }],
+  ["nokia-g20", "Nokia G20", [76, 164.9, 9.2], { "usb-c": 1, audio: 1 }],
+  ["nokia-g22", "Nokia G22", [76.19, 165, 8.48], { "usb-c": 1, audio: 1 }],
+  ["nokia-c20", "Nokia C20", [77.9, 169.9, 8.8], { "micro-usb": 1, audio: 1 }],
+  ["nokia-c22", "Nokia C22", [75.89, 164.6, 8.55], { "micro-usb": 1, audio: 1 }],
+  ["nokia-c32", "Nokia C32", [75.9, 164.6, 8.55], { "usb-c": 1, audio: 1 }],
+  ["nokia-5-4", "Nokia 5.4", [75.99, 160.97, 8.7], { "usb-c": 1, audio: 1 }],
 ];
