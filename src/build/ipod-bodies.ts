@@ -37,7 +37,7 @@ export const IPOD_BODIES: readonly SlabBody[] = [
     r: 7.5,
     edge: 3,
     screen: [50.8, 38.1, 4.9, 0.6],
-    front: { wheel: [71.8, 19, 6.7, "player-white", undefined, "plastic-white"] },
+    front: { wheel: [71.8, 19, 6.7, "player-wheel-pale", undefined, "plastic-white"] },
     back: { lenses: [] },
     top: [["switch", 14.85, 10.7, "hold"], ["jack", 53.7, 4.6]],
     bottom: [["dock-30", 30.9]],

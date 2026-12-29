@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- On the third generation iPod MENU now sits inside its key, the fifth generation iPod's wheel is a shade darker so that its signs show, and the fronts of the Zune 30, 80 and 4 are black. / 第3世代 iPod の MENU の文字をボタンの中に収め、第5世代 iPod のホイールを少し濃くして記号が見えるようにし、Zune 30・80・4 の前面を黒くしました。
+
 ### Added
 
 - Added seven handhelds that share a case with one already drawn: the Pilot 5000, PalmPilot Personal and Professional, Palm Vx, and the Visor, Visor Solo and Visor Platinum. / すでに描いた機種と同じ本体の携帯情報端末を7機種追加しました。Pilot 5000、PalmPilot Personal と Professional、Palm Vx、Visor、Visor Solo、Visor Platinum です。

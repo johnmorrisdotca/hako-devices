@@ -97,7 +97,7 @@ function key(add: SlabAdd, moving: Moving | undefined, at: Vec3, names: readonly
   }
 }
 
-const ink = (wheel: Material): Material => (wheel === "plastic-black" ? "player-silver" : wheel === "plastic-grey" || wheel === "player-white" ? "plastic-white" : "player-silver-shade");
+const ink = (wheel: Material): Material => (wheel === "plastic-black" || wheel === "front-glass" ? "player-silver" : wheel === "plastic-grey" || wheel === "player-wheel-pale" ? "plastic-white" : "player-silver-shade");
 const annulus = (inner: number, outer: number) => flat(new THREE.RingGeometry(inner, outer, 64, 1));
 
 /** A wheel about (x, y) on the face: the dark gap round its parts, its keys and their signs. */
@@ -121,7 +121,7 @@ export function drawWheel(add: SlabAdd, x: number, y: number, [, r, button, mate
 /** A round key on the face about (x, y), with its sign. */
 export function drawRoundKey(add: SlabAdd, x: number, y: number, [, , r, name]: RoundKey, material: Material, moving?: Moving) {
   add("alu-dark", disc(r + 0.35, 32), [x, y, 0.12]);
-  key(add, moving, [x, y, 0.42], [name], [[material, flat(new THREE.CircleGeometry(r, 32))], [ink(material), mergeGeometries(sign(name, r * 0.55).map((geometry) => geometry.translate(0, 0, 0.05)))]]);
+  key(add, moving, [x, y, 0.42], [name], [[material, flat(new THREE.CircleGeometry(r, 32))], [ink(material), mergeGeometries(sign(name, r * (name === "menu" ? 0.33 : 0.55)).map((geometry) => geometry.translate(0, 0, 0.05)))]]);
 }
 
 /** A pad about (x, y): it goes down towards any of its four sides, and its middle goes down by itself. */

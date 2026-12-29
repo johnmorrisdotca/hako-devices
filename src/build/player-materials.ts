@@ -21,6 +21,8 @@ export const PLAYER_MATERIALS = {
   "player-black": { color: "#111214", metal: 0.1, rough: 0.42 },
   // the small player of 2005 and the picture on it
   "player-white": { color: "#b6b8b8", metal: 0, rough: 0.28 },
+  // the pale wheel of the white player with video, under white signs
+  "player-wheel-pale": { color: "#8c8f92", metal: 0, rough: 0.55 },
   "player-wheel": { color: "#727783", metal: 0, rough: 0.5 },
   "player-mirror": { color: "#9a9ea4", metal: 1, rough: 0.16 },
   "player-plate": { color: "#a9acb0", metal: 0.5, rough: 0.4 },
