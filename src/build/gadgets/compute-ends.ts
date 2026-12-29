@@ -17,7 +17,7 @@ export function cmOne(): Gadget {
     [17.2, 0], [w - 0.35, 0], [w, 0.35], ...edge(w, -1),
     [w, 29.6], [w - 0.4, 30], [0.4, 30], [0, 29.6], ...edge(0, 1).reverse(), [0, 0.35],
   ];
-  const { pieces, top, back } = board("pcb-sage", w, 30, 1.2, outline, [
+  const { pieces, top, back } = board("pcb-emerald", w, 30, 1.2, outline, [
     [3.1, 27.1, 1.3, 2.35], [64.5, 27.1, 1.3, 2.35],
     [1.95, 6, 0.62, 0.95], [65.65, 6, 0.62, 0.95],
   ], outline, 0.12);

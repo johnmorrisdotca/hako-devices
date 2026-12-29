@@ -110,6 +110,7 @@ export const PLAY_MATERIALS = {
   "atari-ochre": { color: "#ab6d31", metal: 0, rough: 0.55 },
   "atari-gold": { color: "#b58000", metal: 0, rough: 0.48 },
   "atari-ivory": { color: "#cfc2a4", metal: 0, rough: 0.62 },
+  "atari-band": { color: "#77797a", metal: 0.55, rough: 0.5, brush: "line" },
   "atari-silver": { color: "#becacd", metal: 0.82, rough: 0.4, brush: "line" },
   "atari-grey": { color: "#9b998f", metal: 0, rough: 0.66 },
   "atari-key": { color: "#bfb8a6", metal: 0, rough: 0.57 },

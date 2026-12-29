@@ -5,6 +5,14 @@ import { seam, usbSocket } from "./parts.ts";
 import { detail } from "./playstation-controls.ts";
 import { cap, face, port, well } from "./playstation-faces.ts";
 
+function slot(at: ReturnType<typeof place>, w: number, h: number): Piece[] {
+  const opening = roundRect(w, h, 0.7, 1);
+  return [
+    face("console-night", inset(opening, -1), 1.6, [opening], at, 0.35),
+    sheet("hole", opening, at, { ...detail, lift: -1.55 }),
+  ];
+}
+
 function stack(pro: boolean): Gadget {
   const width = pro ? 328 : 287;
   const depth = pro ? 295 : 264;
@@ -72,8 +80,11 @@ function stack(pro: boolean): Gadget {
     ...port("power", socket(103)),
     ...port("net", socket(-89)),
     ...port("hdmi", socket(-57)),
+    // the camera's own socket, not one of the shared kinds
+    ...slot(socket(-73), 11, 4.4),
   );
-  if (pro) pieces.push(...port("usb", socket(-122)));
+  // the Pro has an optical sound output and a third USB socket at the back; the Slim has neither
+  if (pro) pieces.push(...port("usb", socket(-122)), ...slot(socket(-35), 8.6, 8.4));
   return { pieces };
 }
 
