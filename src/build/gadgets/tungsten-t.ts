@@ -2,7 +2,8 @@
 // The back, the depth and the travel are estimates. No marks are drawn.
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, type Making, opens } from "../doors.ts";
-import { dots, grid, inset, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
+import { own } from "../ports-own.ts";
+import { dots, facing, grid, inset, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
 import { plate } from "./flat-shell.ts";
 import { appKey, navigator, palmBack, windowAt } from "./palm-colour.ts";
 import { detail } from "./organiser-parts.ts";
@@ -22,6 +23,8 @@ function tungstenT(_lay?: Parameters<Making>[0], state?: DeviceState): Doored {
     ...printed("case-ink", "TUNGSTEN T", 2.6, place(-18, 95.5, 0.66), { weight: 0.15 }),
     stud("case-silver", 3.2, 0.7, 0.3, place(2, 95.5, 0.6), { weight: 0.4 }, 20),
     dots("hole", 0.45, grid(5, 2, 1.9, 1.9, {}), place(24, 95.5, 0.66), { seg: 7 }),
+    // the connector in the lower edge, its place an estimate
+    ...own(roundRect(21, 3.2, 0.9, 3), facing.bottom(0, 0, -6), { pins: [10], deep: 4, weight: 0.5 }),
   ];
   const foot = plate(-38.5, 0, 38.5, 36, [7, 1.5, 1.5, 7], 5);
   const keys = [["date", -29], ["address", -18], ["todo", 18], ["memo", 29]] as const;

@@ -185,7 +185,7 @@ const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
   "computer-tv-game rca": ["#18101b"], "sony-hitbit-hb-75 centronics-36": ["#18202f"], "panasonic-fs-a1gt-turbor centronics-36": ["#ff4b4b"],
   "sony-hitbit-hb-75 rca": ["#18202f"], "amazon-fire-tv-cube-1st-generation headphones": ["#0d121d", "#161f30"], "amazon-fire-tv-cube-3rd-generation headphones": ["#0d121d", "#161f30"],
   "valve-steam-deck-oled headphones": ["#0b111b"], "rio-pmp300 headphones": ["#283345", "#263144", "#243044"], "sony-mz-1 headphones": ["#0d121c"],
-  "creative-zen-micro headphones": ["#383242", "#1e2126"], "iriver-h320 headphones": ["#1e2126", "#404650", "#1f1118"], "apple-bandai-pippin headphones": ["#212429", "#32363f"], "iriver-h320 usb-a": ["#404650"], "sandisk-sansa-clip headphones": ["#1b4c6f"],
+  "creative-zen-micro headphones": ["#383242", "#1e2126"], "iriver-h320 headphones": ["#1e2126", "#404650", "#1f1118"], "apple-bandai-pippin headphones": ["#212429", "#32363f"], "iriver-h320 usb-a": ["#404650"], "iriver-h320 mini-usb": ["#404650"], "roku-streambar-pro-9101 hdmi": ["#f4f7ff"], "roku-streambar-pro-9101 toslink": ["#f4f7ff"], "sandisk-sansa-clip headphones": ["#1b4c6f"],
 };
 
 // in parts, so that no one test grows with the catalogue

@@ -18,7 +18,7 @@ const KNOWN: Readonly<Record<number, string>> = {
     power-mac-g4-mirrored-drive-doors power-mac-g4-quicksilver power-macintosh-g3-blue-and-white samsung-galaxy-note-4 samsung-galaxy-note-ii samsung-galaxy-s samsung-galaxy-s-iii
     sim-card sony-ericsson-k700 sony-ericsson-w595 super-nintendo-entertainment-system-sns-001 ti-83 ti-84-plus treo-650 twentieth-anniversary-macintosh usb-a-to-dock-30-cable
     usb-a-to-micro-usb-cable usb-a-to-mini-usb-cable xbox-breakaway-cable xserve-g4-cluster-node xserve-slot-load ibm-5170 pc-engine-lt samsung-galaxy-note
-    bowmar-901b treo-600 treo-700p nokia-n91
+    bowmar-901b treo-600 treo-700p nokia-n91 treo-680
   `,
   2: `
     amiga-1200 atari-5200-cartridge atari-7800 digital-compact-cassette game-boy-advance-sp-ags-001 game-boy-advance-sp-ags-101 gopro-max ibook-1999 ibook-firewire ibook-se
