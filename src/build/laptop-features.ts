@@ -16,6 +16,8 @@ export interface PortDetail {
   /** The colour of the tongue seen in a USB socket. */
   tongue?: Material;
   slim?: boolean;
+  /** Fewer corners round the pin holes, for a machine close to its size limit. */
+  sides?: number;
   firewire400?: boolean;
   /** How far along the side a vent or a door runs. */
   long?: number;
@@ -77,7 +79,7 @@ export function sidePorts(m: Box, w: number, d: number, base: number, low: (z: n
       } else if (kind in SOCKETS) {
         const socket = SOCKETS[kind as keyof typeof SOCKETS];
         // the slot for a lock stands on end
-        drawPort(m, detail.firewire400 ? "firewire-400" : socket, [face, middle, z], [0, out * 90, kind === "lock" ? 90 : 0], detail.tongue, detail.slim);
+        drawPort(m, detail.firewire400 ? "firewire-400" : socket, [face, middle, z], [0, out * 90, kind === "lock" ? 90 : 0], detail.tongue, detail.slim, detail.sides);
       } else {
         const [along, up] = MOUTHS[kind as keyof typeof MOUTHS];
         const tall = Math.max(1.2, Math.min(up, base - low(z) - 3));
