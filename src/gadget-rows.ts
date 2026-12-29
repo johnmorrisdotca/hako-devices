@@ -271,6 +271,13 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["apple-keyboard-ii", "Apple Keyboard II", "classics", [420, 150, 39], {}],
   ["apple-extended-keyboard", "Apple Extended Keyboard", "classics", [475, 195, 40], {}],
   ["apple-extended-keyboard-ii", "Apple Extended Keyboard II", "classics", [475, 195, 40], {}],
+  ["apple-usb-keyboard", "Apple USB Keyboard", "classics", [388, 140, 34], {}],
+  ["apple-pro-keyboard", "Apple Pro Keyboard", "classics", [436, 146, 32], {}],
+  ["apple-keyboard-white", "Apple Keyboard (white)", "classics", [436, 146, 32], {}],
+  ["apple-wireless-keyboard-2007", "Apple Wireless Keyboard (2007)", "classics", [281, 130, 20], {}],
+  ["magic-keyboard-2015", "Magic Keyboard (2015)", "classics", [279, 114.9, 10.9], {}],
+  ["magic-keyboard-numeric", "Magic Keyboard with Numeric Keypad", "classics", [418.6, 114.9, 10.9], {}],
+  ["magic-keyboard-2021", "Magic Keyboard (2021)", "classics", [279, 114.9, 10.9], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

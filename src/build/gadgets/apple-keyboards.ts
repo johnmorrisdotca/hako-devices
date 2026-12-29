@@ -14,6 +14,8 @@ export interface Block {
   z: number;
   across: number;
   rows: readonly string[];
+  /** Front to back of its keys, in units, when that is not one. */
+  deep?: number;
 }
 
 export interface Board {
@@ -65,7 +67,7 @@ function layoutOf(board: Board, block: Block): CapLayout[] {
       }
       at += w;
     }
-    if (names.length > 0) rows.push({ y, keys, names });
+    if (names.length > 0) rows.push({ y, keys, names, ...(block.deep ? { deep: block.deep * unit } : {}) });
   });
   const layout: CapLayout = { unit, gap: board.gap ?? 1.3, across: block.across, mat: board.caps, shape: board.shape, travel: board.travel, legends: board.legends, rows };
   return bare.length > 0 ? [layout, { ...layout, legends: undefined, rows: bare }] : [layout];
@@ -78,7 +80,7 @@ export function keyboard(board: Board): Gadget {
   const slope = (atan2(back - front, d) * 180) / PI;
   /** A frame lying on the top of the case at (x, z): +Z out of it, +Y towards the back. */
   const on = (x: number, z: number, lift = 0) => facing.top(x, top(z) + lift, z).multiply(place(0, 0, 0, slope, 0, 0));
-  const plan = roundRect(w, d, board.corner, 4);
+  const plan = roundRect(w, d, board.corner, 2);
   const low = Math.min(front, back);
   const ring = (by: number, y: (z: number) => number): Vec3[] => atHeight(inset(plan, by), 0).map(([x, , z]) => [x, y(z), z]);
   const ease = Math.min(1.2, low / 4);
@@ -87,11 +89,11 @@ export function keyboard(board: Board): Gadget {
     pieces: [
       solid(board.body, shell, place(), { weight: 1.6, crease: 18 }),
       ...board.blocks.flatMap((block): Piece[] => [
-        sheet(board.well, roundRect(block.across * unit + 1.4, block.rows.length * unit + 1.4, 2, 3), on(block.x, block.z), { weight: 0.6, only: block.rows.length > 1 ? undefined : "mesh" }),
+        sheet(board.well, roundRect(block.across * unit + 1.4, block.rows.length * unit * (block.deep ?? 1) + 1.4, 2, 3), on(block.x, block.z), { weight: 0.6, only: block.rows.length > 1 && board.body !== "clear-shell" ? undefined : "mesh" }),
         ...layoutOf(board, block).flatMap((layout) => caps(layout, on(block.x, block.z, 0.1))),
       ]),
       ...(board.extra?.(on, top) ?? []),
-      ...[-1, 1].flatMap((sx) => [-1, 1].map((sz) => stud("rubber", 6, 0.8, 0.2, facing.bottom(sx * (w / 2 - 18), 0.1, sz * (d / 2 - 14)), {}, 14))),
+      ...[-1, 1].flatMap((sx) => [-1, 1].map((sz) => stud("rubber", 6, 0.8, 0.2, facing.bottom(sx * (w / 2 - 18), 0.1, sz * (d / 2 - 14)), { only: "mesh" }, 14))),
     ],
     prints: [{ id: "front", at: [0, front * 0.55, d / 2 + 0.2], turn: [0, 0, 0], w: Math.min(120, w / 2), h: Math.min(8, front * 0.6) }],
   };
@@ -205,3 +207,120 @@ const extended = (body: Material, key: Material, corner: number, lamps: Material
 export const extendedKeyboard = (): Gadget => extended("case-beige", "console-cream", 4, "plastic-grey");
 /** The Extended Keyboard II: the same keys in a paler, rounder case. 475 by 195 by 40 mm (Smithsonian). */
 export const extendedKeyboardII = (): Gadget => extended("console-cream", "console-white", 9, "visor-green");
+
+/** The number pad of the full keyboards, under a row of four keys of their own. */
+const FULL_ROWS = [`${DIGITS} delete:2`, `tab:1.5 ${QWERTY} backslash:1.5`, `caps-lock:1.75 ${HOME} return:2.25`, `shift:2.25 ${BOTTOM} shift-right:2.75`];
+const FUNCTION_GROUPS = (left: number, z: number, unit: number): Block[] => [
+  { x: left + 0.5 * unit, z, across: 1, rows: ["escape"] },
+  ...[1, 5, 9].map((n, i): Block => ({ x: left + (4 + 4.5 * i) * unit, z, across: 4, rows: [[0, 1, 2, 3].map((k) => `f${n + k}`).join(" ")] })),
+];
+/** The tray seen through a clear case, under the keys. */
+const tray = (mat: Material, w: number, d: number): Piece => pushed(mat, roundRect(w, d, 5, 3), 4, 0.6, facing.top(0, 2, 0), { only: "mesh" });
+/** The rod along the back of the clear keyboards, on its two white ends. */
+const rod = (w: number, y: number, z: number): Piece[] => [
+  wire("clear-shell", [[-w / 2, y, z], [w / 2, y, z]], 4.6, { weight: 0.9 }),
+  ...[-1, 1].map((s) => wire("plastic-white", [[s * (w / 2 - 7), y, z], [s * (w / 2 + 2), y, z]], 5.4, { weight: 0.8, only: "mesh" })),
+];
+const power = (at: ReturnType<typeof place>): Piece[] => [
+  sheet("plastic-grey", circle(5.8, 24), at, { weight: 0.6 }),
+  { ...stud("console-white", 9.4, 1.6, 0.5, at, {}, 20), press: { names: ["power"], travel: 1 } },
+];
+
+/** The black keyboard of the slot-loading years, in blue-tinted clear plastic. Measured from photographs of its top against the 19.05 mm from key to key. */
+export const appleUsbKeyboard = (): Gadget => {
+  const left = -44 - 7.5 * 18;
+  return keyboard({
+    size: [388, 140, 14, 27], corner: 8, body: "frosted", caps: "plastic-char", well: "console-mist", shape: { ...LOW, high: 5 }, travel: 3, legends: "compact", unit: 18,
+    blocks: [
+      ...FUNCTION_GROUPS(left, -36, 18).map((block): Block => ({ ...block, deep: 0.6 })),
+      { x: -44, z: 16, across: 15, rows: [`${DIGITS} delete:2`, `tab:1.5 ${QWERTY} backslash:1.5`, `caps-lock:1.75 ${HOME} return:2.25`, `shift:2.25 ${BOTTOM} shift-right:2.75`, "control:1.25 option:1.25 command:1.5 space:6.5 command-right:1.5 arrow-left _1 arrow-right"] },
+      { x: -44 + 5.5 * 18, z: 16 + 1.75 * 18, across: 1, rows: ["arrow-up"], deep: 0.5 },
+      { x: -44 + 5.5 * 18, z: 16 + 2.25 * 18, across: 1, rows: ["arrow-down"], deep: 0.5 },
+      { x: 143, z: -36, across: 4, rows: ["help home page-up page-down"], deep: 0.6 },
+      { x: 143, z: 16, across: 4, rows: OLD_PAD },
+    ],
+    extra: (on, top) => [tray("console-white", 374, 126), ...rod(300, top(-70) + 1, -66), ...power(on(92, -55, 0.1)), ...usbLead("clear-shell", top(-70) - 8, -70)],
+  });
+};
+
+/** The full keyboard of 2000, black keys in clear plastic, and its white successor: one body. 436 by 146 by 32 mm (Smithsonian). */
+const clearKeyboard = (key: Material, plate: Material): Gadget => {
+  const left = -79 - 7.5 * U;
+  return keyboard({
+    size: [436, 146, 13, 25], corner: 9, body: "clear-shell", caps: key, well: plate, shape: { ...LOW, high: 6 }, travel: 3, legends: "compact", unit: U,
+    blocks: [
+      ...FUNCTION_GROUPS(left, -38, U),
+      { x: -79, z: 9.6, across: 15, rows: [...FULL_ROWS, "control:1.5 option:1.25 command:1.5 space:6.5 command-right:1.5 option-right:1.25 control-right:1.5"] },
+      { x: 99, z: -38, across: 3, rows: ["f13 f14 f15"] },
+      { x: 99, z: 9.6 - 1.5 * U, across: 3, rows: ["help home page-up", "forward-delete end page-down"] },
+      { x: 99, z: 9.6 + U, across: 1, rows: ["arrow-up"] },
+      { x: 99, z: 9.6 + 2 * U, across: 3, rows: ["arrow-left arrow-down arrow-right"] },
+      { x: 177, z: -38, across: 4, rows: ["volume-down volume-up mute eject"] },
+      { x: 177, z: 9.6, across: 4, rows: PAD },
+    ],
+    extra: (on, top) => [
+      sheet(plate, roundRect(428, 134, 5, 4), on(0, 3), { lift: 0.02, weight: 0.7, only: "mesh" }),
+      tray(plate, 424, 132),
+      ...rod(350, top(-73) + 1, -69),
+      ...usbLead("clear-shell", top(-73) - 8, -73),
+    ],
+  });
+};
+export const appleProKeyboard = (): Gadget => clearKeyboard("plastic-char", "console-white");
+export const appleKeyboardWhite = (): Gadget => clearKeyboard("plastic-white", "console-white");
+
+/** An aluminium keyboard of the flat years: white keys on a thin slab. */
+const slab = (size: Board["size"], blocks: readonly Block[], extra: Board["extra"]): Gadget =>
+  keyboard({ size, corner: 7, body: "alu", caps: "console-white", well: "alu-dark", shape: FLAT, travel: 1, legends: "mac-full", gap: 3, blocks, extra });
+
+/** The keys of the compact keyboards: a low row of function keys, five full rows and half-high arrows up and down. */
+const compactBlocks = (z: number, top: string, bottom: string): Block[] => {
+  const left = -7.25 * U;
+  const last = z + 2 * U;
+  return [
+    { x: 0, z: z - 2.9 * U, across: 14.5, rows: [top], deep: 0.82 },
+    { x: 0, z, across: 14.5, rows: [`${DIGITS} delete:1.5`, `tab:1.5 ${QWERTY} backslash`, `caps-lock:1.75 ${HOME} return:1.75`, `shift:2.25 ${BOTTOM} shift-right:2.25`, bottom] },
+    { x: left + 13 * U, z: last - U / 4, across: 1, rows: ["arrow-up"], deep: 0.5 },
+    { x: left + 13 * U, z: last + U / 4, across: 1, rows: ["arrow-down"], deep: 0.5 },
+  ];
+};
+const MAGIC_BOTTOM = "fn control option command:1.25 space:5 command-right:1.25 option-right arrow-left _1 arrow-right";
+const underSlab = (w: number, port: number): Piece[] => [
+  sheet("hole", roundRect(port, 3.4, 1.6, 3), facing.back(0, 6, -57.55), { weight: 0.6 }),
+  { ...pushed("plastic-white", roundRect(9, 3.2, 1.5, 3), 1.2, 0.3, facing.back(w / 2 - 34, 6, -57.4), { weight: 0.6 }), press: { names: ["power-switch"], travel: 0.6 } },
+];
+/** The first Magic Keyboard, 279 by 114.9 by 10.9 mm (Wikipedia). */
+export const magicKeyboard2015 = (): Gadget => slab([279, 114.9, 4.2, 9.3], compactBlocks(7.7, "escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 eject", MAGIC_BOTTOM), () => underSlab(279, 9));
+/** Its successor of 2021: the same slab with a lock key in the eject key's corner. */
+export const magicKeyboard2021 = (): Gadget => slab([279, 114.9, 4.2, 9.3], compactBlocks(7.7, "escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 lock", MAGIC_BOTTOM), () => underSlab(279, 9));
+
+/** The Magic Keyboard with a number pad, 418.6 by 114.9 by 10.9 mm (Wikipedia). */
+export const magicKeyboardNumeric = (): Gadget => {
+  const [main, z] = [-69.8, 7.7];
+  const fn = z - 2.9 * U;
+  return slab(
+    [418.6, 114.9, 4.2, 9.3],
+    [
+      { x: main, z: fn, across: 14.5, rows: ["escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 eject"], deep: 0.82 },
+      { x: main, z, across: 14.5, rows: [`${DIGITS} delete:1.5`, `tab:1.5 ${QWERTY} backslash`, `caps-lock:1.75 ${HOME} return:1.75`, `shift:2.25 ${BOTTOM} shift-right:2.25`, "control:1.5 option:1.25 command:1.5 space:6 command-right:1.5 option-right:1.25 control-right:1.5"] },
+      { x: 98.5, z: fn, across: 3, rows: ["f13 f14 f15"], deep: 0.82 },
+      { x: 98.5, z: z - 1.5 * U, across: 3, rows: ["fn home page-up", "forward-delete end page-down"] },
+      { x: 98.5, z: z + U, across: 1, rows: ["arrow-up"] },
+      { x: 98.5, z: z + 2 * U, across: 3, rows: ["arrow-left arrow-down arrow-right"] },
+      { x: 168.5, z: fn, across: 4, rows: ["f16 f17 f18 f19"], deep: 0.82 },
+      { x: 168.5, z, across: 4, rows: PAD },
+    ],
+    () => underSlab(418.6, 9),
+  );
+};
+
+/** The wireless aluminium keyboard of 2007, its batteries in the tube along its back. Measured from photographs against the 19.05 mm from key to key. */
+export const appleWirelessKeyboard2007 = (): Gadget =>
+  slab(
+    [281, 130, 3.6, 12],
+    compactBlocks(12, "escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 eject", "fn control option command:1.25 space:5 command-right:1.25 option-right arrow-left _1 arrow-right"),
+    () => [
+      pushed("alu", circle(9.6, 28), 281, 1.2, facing.right(-140.5, 9.8, -57), { weight: 1.4 }),
+      { ...stud("alu-dark", 9, 2, 0.6, facing.right(140.4, 9.8, -57), {}, 20), press: { names: ["power"], travel: 0.8 } },
+    ],
+  );

@@ -51,6 +51,8 @@ const OLD_MAC_LAPTOP_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "enter" };
 /** Apple's desk keyboards with a number pad: Delete and Return as on its laptops, and the pad's own Enter. */
 const MAC_DESK_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "numpad-enter", Delete: "forward-delete", NumLock: "numpad-clear", NumpadEqual: "numpad-equal" };
 const MAC_DESK = Object.fromEntries(["macintosh-plus-keyboard", "macintosh-numeric-keypad", "apple-keyboard-m0116", "apple-desktop-bus-keyboard", "apple-keyboard-ii", "apple-extended-keyboard", "apple-extended-keyboard-ii"].map((key) => [key, { sound: "tactile-key" as const, typed: MAC_DESK_KEYS }]));
+const MAC_DOME = Object.fromEntries(["apple-usb-keyboard", "apple-pro-keyboard", "apple-keyboard-white"].map((key) => [key, { sound: "dome-key" as const, typed: MAC_DESK_KEYS }]));
+const MAC_THIN = Object.fromEntries(["apple-wireless-keyboard-2007", "magic-keyboard-2015", "magic-keyboard-numeric", "magic-keyboard-2021"].map((key) => [key, { sound: "thin-key" as const, typed: MAC_DESK_KEYS }]));
 const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "alt", MetaLeft: "meta", NumpadEnter: "enter" };
 const THINKPAD_KEYS = { ...PC_LAPTOP_KEYS, ContextMenu: "menu" };
 const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "thinkpad-classic": THINKPAD_KEYS, thinkpad: PC_LAPTOP_KEYS, "thinkpad-bar": PC_LAPTOP_KEYS, "thinkpad-clickpad": PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
@@ -110,6 +112,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...nucLaptops,
   ...commodores,
   ...MAC_DESK,
+  ...MAC_DOME,
+  ...MAC_THIN,
   ...amigas,
   "commodore-128": { sound: "desk-key", typed: C128_KEYS },
   ...NINTENDO_PRESSINGS,

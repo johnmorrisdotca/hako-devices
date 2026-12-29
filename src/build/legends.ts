@@ -7,7 +7,7 @@ import { MATERIALS } from "./materials.ts";
 import type { Point } from "./solid.ts";
 
 /** Which keyboard's words. */
-export type LegendSet = "mac" | "pc" | "surface" | "thinkpad" | "pi" | "compact" | "ibook" | "commodore" | "commodore-128" | "pet" | "amiga" | "phone" | "thumbs" | "reader";
+export type LegendSet = "mac" | "mac-full" | "pc" | "surface" | "thinkpad" | "pi" | "compact" | "ibook" | "commodore" | "commodore-128" | "pet" | "amiga" | "phone" | "thumbs" | "reader";
 
 /** A word on a key: its place as a part of the room on the key (-1 left or front, 1 right or back) and its height in millimetres. */
 interface Mark {
@@ -32,6 +32,7 @@ const SIGNS: Readonly<Record<string, readonly (readonly Point[])[]>> = {
   option: [[[-0.5, 0.36], [-0.2, 0.36], [0.2, -0.36], [0.5, -0.36]], [[0.12, 0.36], [0.5, 0.36]]],
   control: [[[-0.36, -0.06], [0, 0.34], [0.36, -0.06]]],
   power: [arc(0, -0.04, 0.4, 125, 415), [[0, 0.5], [0, 0.04]]],
+  lock: [[[-0.3, 0.02], [0.3, 0.02], [0.3, -0.42], [-0.3, -0.42], [-0.3, 0.02]], [[-0.18, 0.02], [-0.18, 0.28], [-0.06, 0.42], [0.06, 0.42], [0.18, 0.28], [0.18, 0.02]]],
   eject: [[[-0.42, -0.1], [0, 0.42], [0.42, -0.1], [-0.42, -0.1]], [[-0.42, -0.36], [0.42, -0.36]]],
   backspace: [[[0.6, 0], [-0.6, 0]], [[-0.3, 0.28], [-0.6, 0], [-0.3, -0.28]]],
   enter: [[[0.55, 0.4], [0.55, -0.06], [-0.55, -0.06]], [[-0.27, 0.2], [-0.55, -0.06], [-0.27, -0.32]]],
@@ -82,6 +83,7 @@ const middle = (says: string, high = 2.3): Mark => ({ says, at: [0, 0], high });
 const signed = (word: string, sign: string, side: -1 | 1): Mark[] => [low(word, side), { says: `@${sign}`, at: [side, 1], high: 3.2 }];
 
 const MAC: Readonly<Record<string, readonly Mark[]>> = {
+  lock: [{ says: "@lock", at: [0, 0], high: 3.4 }],
   escape: [low("esc", -1)], tab: [low("tab", -1)], "caps-lock": [low("caps lock", -1)], shift: [low("shift", -1)], fn: [low("fn", -1)],
   control: signed("control", "control", 1), option: signed("option", "option", 1), command: signed("command", "command", 1),
   "command-right": signed("command", "command", -1), "option-right": signed("option", "option", -1), enter: [middle("enter")],
@@ -111,8 +113,13 @@ const PAD: Words = {
   ...{ "numpad-add": one("+"), "numpad-subtract": one("-"), "numpad-multiply": one("@asterisk"), "numpad-divide": one("/"), "numpad-decimal": one("."), "numpad-enter": stack("Enter"), "numpad-paren-left": one("("), "numpad-paren-right": one(")"), "numpad-clear": stack("clear"), "numpad-equal": one("="), "numpad-comma": one(",") },
 };
 /** The first Macintosh's keyboard and the Portable's: words at the back left of their keys. */
+/** The keys of a full desk keyboard that a laptop's lacks. */
+const DESK: Words = {
+  ...PAD, help: stack("help"), home: stack("home"), end: stack("end"), "page-up": stack("page", "up"), "page-down": stack("page", "down"), "forward-delete": stack("del"),
+  mute: one("@mute", 3.4), "volume-down": one("-", 3.4), "volume-up": one("+", 3.4), lock: one("@lock", 3.4),
+};
 const COMPACT: Words = {
-  ...PAD, escape: stack("esc"), help: stack("help"), home: stack("home"), end: stack("end"), "page-up": stack("page", "up"), "page-down": stack("page", "down"), "forward-delete": stack("del"), power: one("@power", 3.4),
+  ...DESK, escape: stack("esc"), power: one("@power", 3.4), eject: one("@eject", 3.4),
   esc: stack("Esc"), tab: stack("Tab"), "caps-lock": stack("Caps", "Lock"), shift: stack("Shift"), "shift-right": stack("Shift"), control: stack("Control"), option: stack("Option"), "option-right": stack("Option"),
   command: one("@command", 4), return: stack("Return"), enter: stack("Enter"), delete: stack("Delete"), backspace: stack("Backspace"),
 };
@@ -162,7 +169,7 @@ const READER: Words = {
   shift: one("@shift", 4.2), delete: one("@backspace", 3.4), period: one(".", 4.4), enter: one("@enter", 3.6), alt: one("ALT", 3.6), space: one("⎵", 4.4), at: one("@at", 4), slash: one("/", 4), home: one("@home", 4.4), sym: one("SYM", 3.6), search: one("SEARCH", 3.6), size: one("aA", 4),
   ...Object.fromEntries([...Array(10).keys()].map((n) => [String(n), one(String(n), 3.4)])),
 };
-const SETS: Readonly<Record<LegendSet, Words>> = { mac: MAC, pc: PC, surface: SURFACE, thinkpad: THINKPAD, pi: PI, compact: COMPACT, ibook: IBOOK, commodore: COMMODORE, "commodore-128": C128, pet: PET, amiga: AMIGA, phone: PHONE, thumbs: THUMBS, reader: READER };
+const SETS: Readonly<Record<LegendSet, Words>> = { mac: MAC, "mac-full": { ...MAC, ...DESK }, pc: PC, surface: SURFACE, thinkpad: THINKPAD, pi: PI, compact: COMPACT, ibook: IBOOK, commodore: COMMODORE, "commodore-128": C128, pet: PET, amiga: AMIGA, phone: PHONE, thumbs: THUMBS, reader: READER };
 
 /** The keyboards that write at the back left of each key, not in its middle. */
 const CORNER: ReadonlySet<LegendSet> = new Set<LegendSet>(["amiga", "commodore-128", "compact"]);
