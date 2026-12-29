@@ -6,9 +6,41 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-29
+
+### Added
+
+- Phones: more from Nokia, BlackBerry, Sony Ericsson, Motorola and Samsung, with flip, slider and folding models, the Pixel Fold, the Surface Duo and Duo 2, and the Nexus 5X. / 携帯電話とスマートフォン: Nokia、BlackBerry、Sony Ericsson、Motorola、Samsung の機種を増やしました。折りたたみ式やスライド式もあります。Pixel Fold、Surface Duo と Duo 2、Nexus 5X も追加しました。
+- Apple laptops: PowerBooks from before the G4, the titanium and aluminium PowerBooks, and the white and clamshell iBooks. / Apple のノートパソコン: G4 より前の PowerBook、チタンとアルミの PowerBook、白い iBook と貝殻形の iBook を追加しました。
+- Apple keyboards, mice and printers, from the Lisa to the Magic ones, with keys that go down. / Apple のキーボード、マウス、プリンター: Lisa の時代から Magic シリーズまで追加しました。キーやボタンは押せます。
+- Apple servers and extras: Xserve and Xserve RAID, displays, AirPort, Time Capsule, Apple TV, Apple Pencils and the AirTag key ring. / Apple のサーバーと周辺機器: Xserve、Xserve RAID、ディスプレイ、AirPort、Time Capsule、Apple TV、Apple Pencil、AirTag のキーリングを追加しました。
+- Music players: more iPods and iPod shuffles, nine Zunes, the Discman D-50 and the MiniDisc MZ-RH1. / 音楽プレーヤー: iPod と iPod shuffle の機種を増やし、Zune を9機種追加しました。Discman D-50 と MiniDisc MZ-RH1 も追加しました。
+- Nintendo: home consoles from the Color TV-Game to the Switch 2, the DS, 3DS and Game Boy Advance families, and many more Game & Watch. / Nintendo: カラーテレビゲームからニンテンドースイッチ2までの家庭用ゲーム機、DS・3DS・ゲームボーイアドバンスの各シリーズ、ゲーム＆ウオッチの多くの機種を追加しました。
+- More consoles: Sega, PlayStation, Atari, Xbox One, PC Engine CoreGrafx and the Intellivision controller. The PlayStation side gains the PocketStation, more PSPs, the Portal, the Classic, the 4 Slim and Pro and the 5 Digital Edition and Pro. / そのほかのゲーム機: Sega、PlayStation、Atari、Xbox One、PC Engine CoreGrafx、Intellivision のコントローラーを追加しました。PlayStation は PocketStation、PSP の各機種、Portal、Classic、PS4 Slim と Pro、PS5 デジタル・エディションと Pro も描きました。
+- For the television: Fire TV Sticks and boxes, Chromecasts, and the 2019 Shield TV and Shield TV Pro. / テレビにつなぐ機器: Fire TV Stick、Fire TV、Chromecast、2019年の Shield TV と Shield TV Pro を追加しました。
+- Drew both sides of ten Banana Pi boards with working buttons. / Banana Pi のボード10機種の表と裏を描きました。ボタンを押せます。
+- Boards and storage: Orange Pi, BeagleBoard, Raspberry Pi 1, Pico W, Pico 2 and Compute Modules, Jetson, Arduino Uno, Teensy 4.1, Le Potato, and Synology and QNAP boxes. / 基板と NAS: Orange Pi、BeagleBoard、Raspberry Pi 1、Pico W、Pico 2、Compute Module、Jetson、Arduino Uno、Teensy 4.1、Le Potato、Synology と QNAP の NAS を追加しました。
+- Pocket and desk machines: TI and HP calculators, Newton MessagePads, Palm and Visor, the HP 200LX, Surface tablets, Atari home computers, the Atari Portfolio and the TI-99/4A. / 電卓や小型の機器とパソコン: TI と HP の電卓、Newton MessagePad、Palm と Visor、HP 200LX、Surface タブレット、Atari のパソコン、Atari Portfolio、TI-99/4A を追加しました。
+- Cables and earphones: nine cables with a plug at each end, thirteen for older sockets (SCSI, VGA, DVI, DVI-I, ADB, serial, PS/2, parallel printer, S-Video, RCA, SCART, optical digital and monitor mains), and wired earphones that plug into a headphone socket and come out again. / ケーブルとイヤホン: 両端にプラグが付いたケーブルを9種類と、古い端子のケーブルを13種類（SCSI、VGA、DVI、DVI-I、ADB、シリアル、PS/2、パラレルのプリンター、Sビデオ、RCA、SCART、光デジタル、モニター用の電源コード）追加しました。有線イヤホンは、イヤホン端子に差し込んだり抜いたりできます。
+- Batteries: Duracell Coppertop and Energizer MAX cells in AA, AAA, C and D. Choose them with `cells` or the gallery buttons; the default is Duracell. / 電池: Duracell Coppertop と Energizer MAX の単3形、単4形、単2形、単1形を追加しました。`cells` またはギャラリーのボタンで選べます。初期設定は Duracell です。
+- Battery doors: the PSP-1000, first Kindle, HP-12C and HP-15C have batteries that come out and go back, and the QuickTake 100's cells slide out. / 電池ぶた: PSP-1000、初代 Kindle、HP-12C、HP-15C は電池を取り外して戻せます。QuickTake 100 の電池も引き出せます。
+- Filters by year: find machines by the year sales ended or the year of their last recorded update, with exact dates where known. / 年で絞り込み: 販売が終わった年や、最後に記録された更新の年で機器を絞り込めます。分かっている場合は日付も表示します。
+- Sound and light: the iPod wheel ticks under a sliding finger, and devices are lit as in a photographer's studio, with soft shadows and surface grain. / 音と光: iPod のホイールを指でなぞると音がします。写真スタジオのような光で、やわらかい影や素材の細かい質感が見えます。
+- Battery doors: the TI-81, TI-83, TI-83 Plus, TI-83 Plus Silver Edition, TI-84 Plus and TI-89 have AAA cells and a backup coin cell that come out and go back, and so do the battery packs of the Xbox 360 controller and the first MessagePad. / 電池ぶた: TI-81、TI-83、TI-83 Plus、TI-83 Plus Silver Edition、TI-84 Plus、TI-89 の単4形電池とバックアップ用のボタン電池を取り出して戻せます。Xbox 360 コントローラーと初代 MessagePad の電池パックも同じです。
+
 ### Changed
 
+- Without graphics hardware, the 3D view leaves out the cast shadow, the surface grain and the shading in gaps, so a device appears sooner. With it, the shadow is worked out at half the size, which looks nearly the same. / グラフィックス機能がない環境では、3D表示の落ちる影、素材の細かい質感、すき間の陰を省いて、機器を早く表示します。グラフィックス機能がある環境では、影の計算を軽くしました。見た目はほとんど変わりません。
+- Ports: USB, Lightning, dock, FireWire, HDMI, DisplayPort, Ethernet, card, power and headphone sockets are real openings of their own size, with the contacts inside. / 端子: USB、Lightning、Dock、FireWire、HDMI、DisplayPort、LAN、カードスロット、電源、イヤホンの端子を、それぞれの大きさの本物の穴にしました。中の接点も見えます。
+- Older ports: Macs, NeXT computers, laptops, desktops and Atari computers have real sockets on their backs, each an opening of its own shape that a plug goes into. / 古い端子: Mac、NeXT、ノートパソコン、デスクトップ、Atari の背面の端子を、実物の形をした本物の穴にしました。プラグを差し込めます。
+- Pins and holes: sockets that take pins have a hole for every pin, and the plugs have pins that meet them. S-Video, ADB, PS/2 and other round sockets have a notched core in a metal ring. / ピンと穴: ピンを差し込む端子にはピンの数だけ穴があり、プラグのピンと位置が合います。Sビデオ、ADB、PS/2 などの丸い端子は、切り欠きのある芯が金属の輪の中にあります。
+- Flip phones: the RAZR V3 and StarTAC are drawn again from photographs, and open and shut on their hinges. / 折りたたみ式の携帯電話: RAZR V3 と StarTAC を写真をもとに描き直しました。ヒンジで開け閉めできます。
+- Flush screens: the screen of a phone, tablet or player is part of its body, with nothing laid on top or overhanging, and laptop lids have no corners sticking out. / 画面: スマートフォン、タブレット、音楽プレーヤーの画面を本体と一体にしました。上に板が乗ったようには見えません。ノートパソコンの画面の角もふたからはみ出しません。
+- Camera bumps: the backs of phones and iPads carry raised camera plates in the maker's shape, each lens in its own ring. / カメラ: スマートフォンと iPad の背面カメラを、メーカーごとの形で出っ張らせ、レンズの輪も描きました。
+- Atari 5200: the metal band across both bodies is now a slightly darker matt aluminium, to match the photographs. / Atari 5200: 本体2機種の上を横切る金属の帯を、写真に合わせて少し暗いつや消しのアルミにしました。
+- iPod and Zune: the hold switches slide in a slot, MENU sits inside its key and some fronts are darker. / iPod と Zune: ホールドスイッチは溝の中を動きます。MENU の文字をボタンの中に収め、一部の前面の色を濃くしました。
 - The demo now shows the device first, with tabs for choosing a machine, changing its look, reading its facts and copying code. / デモでは機器の絵を先に表示し、機器の選択、表示の変更、機器情報の確認、コードのコピーをタブで切り替えられるようにしました。
+- A device's file no longer holds its battery cells: the view loads each cell's own model once, when it can first be seen. A `.glb` you build yourself names them in its nodes' `holds`. / 機器のファイルには電池が入らなくなりました。電池が初めて見えるときに、電池そのもののモデルを一度だけ読み込みます。自分で作った `.glb` では、ノードの `holds` に電池の名前と位置が入ります。
 
 ## [1.14.0] - 2026-12-28
 

@@ -1,4 +1,4 @@
-// The Nokia X30 and the XR21. The outer size is HMD's own height x width x depth. Everything else is measured from HMD's straight-on product pictures, scaled so the outline matches that height and that width. Across on the back runs from the left as seen from behind. No mark. There is no side picture, so the camera island's height is not drawn, and no bottom picture, so the USB-C is not drawn.
+// The Nokia X30 and the XR21. The outer size is HMD's own height x width x depth. Everything else is measured from HMD's straight-on product pictures, scaled so the outline matches that height and that width. Across on the back runs from the left as seen from behind. No mark. The island outlines and heights are estimates from the spacing of the lenses and flashes. There is no side picture and no bottom picture, so the USB-C is not drawn.
 import type { SlabBody } from "./slab-body.ts";
 
 export const NOKIA_BODIES: readonly SlabBody[] = [
@@ -10,6 +10,8 @@ export const NOKIA_BODIES: readonly SlabBody[] = [
     screen: [67.5, 149.6, 4.1, 5],
     front: { camera: [36.9, 7.8, 1.3] },
     back: {
+      plateau: [8, 7, 19, 38, 7, 1, "black-glass"],
+      rise: 1.5,
       lenses: [
         [17.5, 16.9, 3.8],
         [17.5, 29.4, 3.8],
@@ -29,6 +31,8 @@ export const NOKIA_BODIES: readonly SlabBody[] = [
     screen: [68.5, 151.3, 7.1, 7],
     front: { camera: [39.3, 11.5, 2.2] },
     back: {
+      plateau: [7, 6, 21, 40, 7, 1, "black-glass"],
+      rise: 1.5,
       lenses: [
         [16.9, 16.3, 4.8],
         [16.9, 29.4, 4.8],

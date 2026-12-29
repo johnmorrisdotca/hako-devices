@@ -7,6 +7,8 @@ import { laptop, type LaptopSpec } from "./laptop.ts";
 import { perforation } from "./macs.ts";
 import { faceFrame } from "./nuc-frames.ts";
 import { type BoardBody, type BladeBody, type CardBody, type FaceId, type LaptopBody, type NucBody, type NucBox, type Plate, SOCKET_SIZE, type Socket, type Vent } from "./nuc-bodies.ts";
+import { phones } from "./bore.ts";
+import { drawPort, type PortKind } from "./ports.ts";
 
 
 /** A plan with its corners cut straight, for the long flat bodies. */
@@ -35,43 +37,38 @@ export function socket(m: Box, [kind, x, y, up]: Socket) {
   const [sw, sh] = SOCKET_SIZE[kind];
   const w = up ? sh : sw;
   const h = up ? sw : sh;
-  const tongue = (material: Material) => {
-    const across = up ? 2 : w - 2;
-    const high = up ? h - 2 : 2;
-    m.add(material, box(across, high, 0.2), [x + (up ? 0.8 : 0), y - (up ? 0 : 0.8), 0.25]);
+  const sockets: Partial<Record<Socket[0], PortKind>> = {
+    "usb-a": "usb-a", "usb-blue": "usb-a", "usb-amber": "usb-a", "usb-c": "usb-c",
+    hdmi: "hdmi", "hdmi-mini": "mini-hdmi", dp: "displayport", "dp-mini": "mini-dp", rj45: "ethernet", sd: "sd",
   };
-  if (kind === "audio") {
-    m.add("hole", disc(sw / 2, 14), [x, y, 0.05]);
+  const port = sockets[kind];
+  // the D-shaped sockets and the mains inlet sit on a plate of their own
+  const plated = ({ vga: "vga", serial: "de-9", iec: "mains-c6" } as const)[kind as "vga" | "serial" | "iec"];
+  if (plated) {
+    const plate = kind === "iec" ? [w + 4, h + 4] : [w + 7, h + 1.6];
+    m.add(kind === "vga" ? "plastic-grey" : "plastic-black", rbox(plate[0], plate[1], 1, 0.8, 1), [x, y, -0.25]);
+    drawPort(m, plated, [x, y, 0.26]);
+  } else if (kind === "lock") drawPort(m, "kensington", [x, y, 0.02]);
+  else if (kind === "audio") {
+    m.add("hole", phones(disc(sw / 2, 14)), [x, y, 0.05]);
     m.add("steel", ring(sw / 2, sw / 2 + 0.35, 14), [x, y, 0.06]);
-  } else if (kind === "usb-a" || kind === "usb-blue" || kind === "usb-amber") {
-    mouth(m, x, y, w, h, 0.4);
-    tongue(kind === "usb-blue" ? "usb-blue" : kind === "usb-amber" ? "usb-amber" : "plastic-grey");
-  } else if (kind === "usb-c") mouth(m, x, y, w, h, Math.min(w, h) / 2 - 0.05);
-  else if (kind === "hdmi" || kind === "hdmi-mini" || kind === "dp" || kind === "dp-mini") mouth(m, x, y, w, h, 0.9);
-  else if (kind === "rj45") {
-    mouth(m, x, y, w, h, 0.5);
+  } else if (port) {
+    drawPort(m, port, [x, y, 0], [0, 0, up ? 90 : 0], kind === "usb-blue" || kind === "usb-amber" ? kind : undefined);
+    if (kind !== "rj45") return;
     m.add("led-amber", box(1.4, 1, 0.1), [x - 4.2, y + h / 2 - 1.1, 0.25]);
     m.add("led-power", box(1.4, 1, 0.1), [x + 4.2, y + h / 2 - 1.1, 0.25]);
-  } else if (kind === "vga" || kind === "serial") {
-    m.add(kind === "vga" ? "plastic-grey" : "plastic-black", rbox(w + 7, h + 1.6, 1, 0.8, 1), [x, y, -0.25]);
-    mouth(m, x, y, w, h, 1.2);
-  } else if (kind === "sd") mouth(m, x, y, w, h, 0.3);
-  else if (kind === "ir") m.add("plastic-gloss", rbox(w, h, 0.4, 0.4, 1), [x, y, 0]);
+  } else if (kind === "ir") m.add("plastic-gloss", rbox(w, h, 0.4, 0.4, 1), [x, y, 0]);
   else if (kind === "dc") {
     m.add("plastic-black", cyl(sw / 2 + 0.8, 1.2, 18), [x, y, 0.1], [90, 0, 0]);
-    m.add("hole", disc(sw / 2 - 1, 16), [x, y, 0.74]);
+    drawPort(m, "barrel", [x, y, 0.7]);
   } else if (kind === "dc-rect") mouth(m, x, y, w, h, 1);
-  else if (kind === "iec") {
-    m.add("plastic-black", rbox(w + 4, h + 4, 1, 1, 1), [x, y, -0.2]);
-    mouth(m, x, y, w, h, 2);
-  } else if (kind === "power") {
+  else if (kind === "power") {
     m.add("plastic-gloss", cyl(sw / 2, 0.8, 22), [x, y, 0.1], [90, 0, 0]);
     m.add("led-white", ring(sw / 2 - 1, sw / 2 - 0.5, 22), [x, y, 0.52]);
   } else if (kind === "pill") {
     m.add("plastic-char", rbox(w, h, 0.8, 1.2, 1), [x, y, 0]);
     m.add("led-white", disc(1.1, 12), [x, y, 0.42]);
   } else if (kind === "led") m.add("led-white", disc(sw / 2, 10), [x, y, 0.06]);
-  else if (kind === "lock") mouth(m, x, y, w, h, 0.6);
   else if (kind === "antenna") {
     m.add("gold", cyl(3.2, 5, 12), [x, y, 2.4], [90, 0, 0]);
     m.add("plastic-black", cyl(3.6, 34, 12, 2.6), [x, y + 17, 5]);

@@ -1,15 +1,15 @@
+import { port } from "../ports.ts";
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { roundButton } from "../buttons.ts";
 import { filleted } from "../forms.ts";
 import type { Vec3 } from "../kit.ts";
-import { bar, circle, facing, inset, type Piece, place, type Point, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
+import { circle, facing, type Piece, place, type Point, type Press, pushed, roundRect, sheet, skin, solid, turned } from "../solid.ts";
 import { facingOut } from "./controllers.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { type Side, sides } from "./dualshock-shell.ts";
 import { detail, directions } from "./playstation-controls.ts";
 import { crossScrew } from "./pocket-parts.ts";
-import { tub } from "./usb-parts.ts";
 
 export const top = (x: number, y: number, z: number) => facing.top(x, y, z);
 const key = "plastic-gloss";
@@ -127,24 +127,11 @@ export function screw(x: number, y: number, z: number, tilt = 0): Piece[] {
 export const microMouth = filleted([[-3.6, 1.1, 0.2], [-3.6, -0.45, 0.2], [-2.95, -1.1, 0.2], [2.95, -1.1, 0.2], [3.6, -0.45, 0.2], [3.6, 1.1, 0.2]], 1);
 
 export function microSocket(at: ReturnType<typeof place>): Piece[] {
-  const inside = (x: number, y: number, depth: number) => at.clone().multiply(place(x, y, -depth));
-  return [
-    solid("steel", tub(inset(microMouth, -0.25), microMouth, 6.8, 6.5), inside(0, 0, 6.8), detail),
-    sheet("hole", microMouth, inside(0, 0, 6.46), detail),
-    bar("plastic-char", 5.5, 0.45, 5.6, 0, inside(0, 0.43, 3.6), detail),
-    ...[-2, -1, 0, 1, 2].map((x) => bar("pad-gold", 0.42, 0.08, 4.6, 0, inside(x, 0.17, 3.6), detail)),
-  ];
+  return port("micro-usb", at);
 }
 
 /** The Mini-B opening on the earlier pad. */
 export function usb(at: ReturnType<typeof place>, micro: boolean): Piece[] {
   if (micro) return microSocket(at);
-  const shape: Point[] = [[-3.9, 1.5], [-3.9, -0.6], [-2.6, -1.5], [2.6, -1.5], [3.9, -0.6], [3.9, 1.5]];
-  const mouth = filleted(shape.map(([x, y]) => [x, y, 0.25]), 1);
-  return [
-    sheet("hole", inset(mouth, -0.85), at, { weight: 0.4 }),
-    sheet("steel", inset(mouth, -0.28), at, { ...detail, lift: 0.12 }),
-    sheet("hole", mouth, at, { ...detail, lift: 0.2 }),
-    sheet("console-slate", roundRect(5.7, 0.58, 0.12, 1), at, { ...detail, lift: 0.28 }),
-  ];
+  return port("mini-usb", at);
 }

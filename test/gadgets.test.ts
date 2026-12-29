@@ -17,7 +17,7 @@ import { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS, GADGET_ROWS } from "../src/ga
 const listed = new Map(DEVICES.map((device) => [device.key, device.size]));
 
 /** Listed without what the drawing also shows: a cord, an aerial, a lid or a stand standing open. The number is the side that differs: width, depth or height. */
-const LONGER: Readonly<Record<string, readonly number[]>> = { "game-boy-advance-agb-001": [1], "apple-usb-mouse": [1], "amiga-1000-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2], "snes-controller": [2], "super-famicom-controller": [2], "famicom-controller-1": [2], "famicom-controller-2": [2], "nokia-2110": [2], "nokia-3110": [2], "nokia-6110": [2], "siemens-c35": [2], "siemens-sl45": [2], "treo-650": [2] };
+const LONGER: Readonly<Record<string, readonly number[]>> = { "surface-duo-2": [1], "google-pixel-fold": [1], "samsung-galaxy-z-fold2": [1], "samsung-galaxy-z-fold4": [1], "samsung-galaxy-z-fold7": [1], "game-boy-advance-agb-001": [1], "apple-usb-mouse": [1], "apple-usb-keyboard": [1], "apple-pro-keyboard": [1], "apple-keyboard-white": [1], "macintosh-plus-keyboard": [1], "macintosh-numeric-keypad": [1], "apple-lisa-mouse": [1], "apple-macintosh-mouse": [1], "apple-mouse-ii": [1], "apple-mouse-iie": [1], "apple-desktop-bus-mouse": [1], "apple-desktop-bus-mouse-ii": [1], "apple-pro-mouse": [1], "apple-mighty-mouse": [1], "amiga-1000-mouse": [1], "family-computer-famicom": [1], "nintendo-ds-ntr-001": [1, 2], "nintendo-3ds-ctr-001": [1, 2], "wii-rvl-001": [0, 1, 2], "nes-controller": [2], "snes-controller": [2], "super-famicom-controller": [2], "famicom-controller-1": [2], "famicom-controller-2": [2], "nokia-2110": [2], "nokia-3110": [2], "nokia-6110": [2], "siemens-c35": [2], "siemens-sl45": [2], "treo-650": [2], "google-chromecast-3rd-generation": [1], "google-chromecast-ultra": [1], "pro-display-xdr": [1, 2], "nintendo-switch-2": [1] };
 
 // Nintendo lists the case thickness separately from the depth over the sticks and triggers.
 const OVER_STICKS: Readonly<Record<string, number>> = { "nintendo-switch": 28.4, "nintendo-switch-joy-con-grip": 49.1, "nintendo-switch-lite": 28.4 };
@@ -43,6 +43,8 @@ test("a mesh made of solids is the size of its row", () => {
     size.forEach((of, side) => {
       // Sony excludes projections. The Vita’s sticks and rear camera add 7.3 mm.
       if (key === "playstation-vita-pch-1000" && side === 1) of += 7.3;
+      // The same for the second Vita.
+      if (key === "playstation-vita-pch-2000" && side === 1) of += 5.7;
       // The first PSP has a raised analogue disc and battery release.
       if (key === "psp-psp-1000" && side === 1) of += 1.9;
       if (side === 1 && OVER_STICKS[key]) assert.equal(built.size[side], OVER_STICKS[key], key);

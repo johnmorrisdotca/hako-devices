@@ -48,8 +48,9 @@ gallery = createGallery({
 
 // ------------------------------------------------------------- the builder
 const builder = createBuilder();
-// a saved parts list opens on the device's look, unless the address is also in the middle of choosing
-const linkedParts = builder.linked && !new URLSearchParams(location.search).has("pane");
+// a saved parts list or a device's address opens on the device's look, unless the address is also in the middle of choosing
+const choosing = () => new URLSearchParams(location.search).has("pane");
+const linkedParts = builder.linked && !choosing();
 
 // ------------------------------------------------------------- the lineup
 const lineup = byId("lineup-view");
@@ -136,7 +137,7 @@ function sync(fromPicker = false) {
   if (item) {
     if (item.id !== shown) {
       stage.show(item);
-      if (!fromPicker) openDeviceTab(byId(item.part || item.status === "planned" ? "device-tab-facts" : "device-tab-look"));
+      if (!fromPicker) openDeviceTab(byId(choosing() ? "device-tab-choose" : item.part || item.status === "planned" ? "device-tab-facts" : "device-tab-look"));
     }
     shown = item.id;
     chosen = item.id;

@@ -203,6 +203,7 @@ select, input[type="text"], input[type="search"] { min-height: 2.5rem; padding: 
 .swatch-none { border-style: dashed; background: transparent; }
 .colour-note a { color: var(--accent); }
 .year-filter { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; padding: 0 2px; }
+.year-filter select { max-width: 100%; min-height: 2.25rem; padding: 0 0.4rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--ground); color: var(--ink); font: inherit; font-size: 0.82rem; }
 .year-box { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
 .year-box input { width: 4.75rem; min-height: 2.25rem; padding: 0 0.4rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--ground); color: var(--ink); font: inherit; font-size: 1rem; }
 /* What a machine does when it is touched: small marks on its card, and on its family. */

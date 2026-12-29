@@ -1,4 +1,5 @@
 // The black Atari consoles of the eighties, their corners solved from photographs from four sides at once.
+import { port } from "../ports.ts";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
 import { across, atHeight, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type Solid, stud, surface } from "../solid.ts";
@@ -19,6 +20,10 @@ const many = (mat: Material, shapes: readonly (readonly Point[])[], at: ReturnTy
  * bay where the two controllers are kept. The lid is a group of its own; its hinge is in gadget-rows.ts.
  */
 export function atari5200(): Gadget {
+  return atari5200Case([-78.4, -27.1, 24, 75.2]);
+}
+
+export function atari5200Case(ports: readonly number[]): Gadget {
   const top: Material = "atari-black";
   const side: Material = "atari-grain";
   const deck = (z: number) => (z > 101 ? 62.8 - (z - 101) * 0.25 : 62.8 + (101 - z) * 0.166);
@@ -115,7 +120,7 @@ export function atari5200(): Gadget {
     sheet("hole", box(-57, 57, -10.5, 10.5), facing.top(0, 38.2, -33.5), { weight: 0, only: "mesh" }),
     slots(-1), slots(1),
     // the silver band
-    solid("brushed-silver", skin([[-190.8, 3.3], [-187.2, 0], [187.2, 0], [190.8, 3.3]].map(([x, drop]) => across(band.map(([z, y]): Point => [z, y - drop]), x)), 20), place(), { weight: 1 }),
+    solid("atari-band", skin([[-190.8, 3.3], [-187.2, 0], [187.2, 0], [190.8, 3.3]].map(([x, drop]) => across(band.map(([z, y]): Point => [z, y - drop]), x)), 20), place(), { weight: 1 }),
     // the glossy strip before it, the teeth under its edge and the power button
     sheet("atari-smooth", laid(box(-187, 187, 71, 100.8), 86), onDeck(86), { weight: 0, lift: 0.08, only: "mesh" }),
     seam([[-187, 0], [187, 0]], 0.7, onFront(101.4), { weight: 0.4 }),
@@ -123,14 +128,13 @@ export function atari5200(): Gadget {
     sheet("hole", laid(box(145.4, 176.4, 72.4, 97.4), 85), onDeck(85), { weight: 0, lift: 0.14, only: "mesh" }),
     pushed("atari-smooth", laid(box(147.4, 174.4, 74.6, 95.6), 85), 1.8, 0.4, onDeck(85), { weight: 0.7, press: { names: ["power"], travel: 1 } }, 1),
     letter("button-scarlet", "POWER", 2.4, 0.45, onDeck(85, 1.86).multiply(place(160.6, 6.6, 0)), { step: 3, only: "mesh", press: { names: ["power"], travel: 1 } }),
-    // the front: a sunk panel with the four sockets, and the vents of the foot below
+    // the front: a sunk panel with the controller sockets, and the vents of the foot below
     sheet("console-coal", box(-109.8, 105, -8.6, 8.8), face(0, 32.4), { weight: 0.5, lift: 0.1 }),
-    ...[-78.4, -27.1, 24, 75.2].flatMap(socket),
+    ...ports.flatMap(socket),
     { ...vents, only: "mesh" },
     // behind: two latches, the power socket and the switch on the leg, the hatch on the other
     ...[1, -1].map((s) => sheet("hole", box(-19, 19, -2.8, 2.8), facing.back(s * 147, 66.4, -169.5), { weight: 0.5 })),
-    sheet("hole", roundRect(11, 11, 1, 1), leg(158, 26), { weight: 0.4 }),
-    stud("steel", 1.2, 3, 0.3, leg(158, 26), { weight: 0, only: "mesh" }, 10),
+    ...port("barrel", leg(158, 26)),
     sheet("hole", roundRect(10, 6.6, 0.6, 1), leg(134, 27), { weight: 0.4 }),
     seam([[-34, -9], [34, -9], [34, 9], [-34, 9], [-34, -9]], 0.6, leg(-142, 24), { weight: 0.3 }),
     ...lid,
@@ -209,7 +213,7 @@ export function atari7800(): Gadget {
     prism(115, [[93, 0], [49.4, 0], [49.4, under(49.4)], [93, under(93)]], 1),
     // the panel between the legs: power, two groups of slots, the channel switch and the aerial socket
     sheet("console-coal", [[-98.6, -6.4], [98.6, -6.4], [100, 20], [-100, 20]], behind(0, 37), { weight: 0, lift: 0.06, only: "mesh" }),
-    sheet("hole", roundRect(14.6, 12, 0.5, 1), behind(78, 37), { weight: 0.4 }),
+    ...port("barrel", behind(78, 37)),
     vents(22.4), vents(-23.8),
     sheet("hole", roundRect(10.6, 12, 0.5, 1), behind(-57, 38), { weight: 0.4 }),
     pushed("plug-grey", roundRect(4, 4, 0.3, 1), 1, 0.2, behind(-57, 40), { weight: 0, only: "mesh" }, 1),

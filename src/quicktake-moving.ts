@@ -25,6 +25,9 @@ export const QUICKTAKE_OPENINGS: Record<string, Record<string, Opening>> = {
     cover: slide([-4, 30, 70], [-26, 0, 0]),
     port: slide([66, 22, 0], [0, 0, 29]),
     "battery-door": { hinge: { at: hatchPivot, axis: front }, angle: 105, angleFrom: null, sound: "battery-door" },
+    "cell-1": { hinge: { at: cells[0], axis: up }, angle: 0, angleFrom: null, slide: [0, -57, 0], after: "battery-door", sound: "plug" },
+    "cell-2": { hinge: { at: cells[1], axis: up }, angle: 0, angleFrom: null, slide: [0, -64, 0], after: "battery-door", sound: "plug" },
+    "cell-3": { hinge: { at: cells[2], axis: up }, angle: 0, angleFrom: null, slide: [0, -56, 0], after: "cell-2", sound: "plug" },
   },
 };
 export const QUICKTAKE_PLUGS: Record<string, Plug> = {

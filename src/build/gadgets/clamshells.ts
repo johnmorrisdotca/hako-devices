@@ -4,6 +4,7 @@ import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveA
 import { crossOf } from "./consoles-early.ts";
 import { corners, key, pad } from "./handhelds.ts";
 import { seam } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 /** Cut a notch out of the lower edge of an outline made by `corners` with the same `seg`. */
 const notched = (points: readonly Point[], seg: number, x0: number, x1: number, y: number): Point[] => {
@@ -45,7 +46,7 @@ export function nintendoDs(): Gadget {
     sheet("hole", roundRect(11, 2.6, 0.5, 1), facing.front(-45, 4.4, 39.6), { weight: 0.4 }),
     pushed("plastic-grey", roundRect(3.4, 1.8, 0.4, 1), 1, 0.3, facing.front(-44, 4.4, 39.6), { weight: 0.4 }),
     sheet("hole", roundRect(5, 3.4, 0.4, 1), facing.front(44.4, 4.2, 39.6), { weight: 0.4 }),
-    sheet("hole", circle(1.8, 18), facing.front(51.4, 4.2, 39.6), { weight: 0.4 }),
+    earphones(sheet("hole", circle(1.8, 18), facing.front(51.4, 4.2, 39.6), { weight: 0.4 })),
     // the silver half with its keys
     bar(shell, 66, 10, 8, 1.2, place(-0.7, 11.8, -37.4), { weight: 0.6 }),
     ...[1, -1].map((s) => {
@@ -155,9 +156,9 @@ export function nintendo3ds(): Gadget {
     pushed(deep, roundRect(5.4, 5.4, 0.7, 2), 0.7, 0.3, top(39.9, -25.8), { weight: 0.6 }),
     sheet("hole", circle(0.6, 10), top(27.7, -32.2, 0.6), { weight: 0, only: "mesh" }),
     // the front: the socket for the headphones, two lights, two small slots
-    stud("plastic-black", 3.3, 0.7, 0.3, facing.front(0, 5.6, 37), { weight: 0.6 }, 26),
-    sheet("steel", circle(1.9, 20), facing.front(0, 5.6, 37.7), { weight: 0.4 }),
-    sheet("hole", circle(1.5, 18), facing.front(0, 5.6, 37.7), { weight: 0, lift: 0.12 }),
+    stud("plastic-black", 3.3, 1.4, 0.3, facing.front(0, 5.6, 36.3), { weight: 0.6 }, 26),
+    sheet("steel", circle(2.3, 20), facing.front(0, 5.6, 37.7), { weight: 0.4 }),
+    earphones(sheet("hole", circle(1.75, 18), facing.front(0, 5.6, 37.7), { weight: 0, lift: 0.12 })),
     ...[-59.6, 59.6].map((x) => sheet("hole", roundRect(3, 1.4, 0.2, 1), facing.front(x, 7.6, 37), { weight: 0.3 })),
     ...[44, 54].map((x) => sheet("console-mist", roundRect(1.8, 1.2, 0.3, 1), facing.front(x, 7.8, 37), { weight: 0.3 })),
     // the two edges: the loudness slide and the card's door on the left, the switch on the right

@@ -204,12 +204,7 @@ function modernBack(): Piece[] {
   const row = 8.3;
   const hdmi = 55;
   const power = 73;
-  const sockets = [
-    ...usb.map((x) => spot(x, row, 14.8, 7.2, 0.55, 2)),
-    spot(hdmi, row, 15.6, 6.6, 1, 2),
-    spot(power, row, 9.4, 4.1, 1.8, 3),
-    ...buttons.map((x) => spot(x, row, 7.8, 7.8, 0.9, 2)),
-  ];
+  const sockets = buttons.map((x) => spot(x, row, 7.8, 7.8, 0.9, 2));
   const top = plate(-116, 14, 116, 33, [0, radius, radius, 0], 6);
   const base = plate(-114, 2, 114, 13.6, [1.8, 0, 0, 1.8], 4);
   const at = (x: number, by: number) => rear.clone().multiply(place(x, row, -by));
@@ -219,9 +214,9 @@ function modernBack(): Piece[] {
     sheet("black-glass", base, rear, { holes: sockets, only: "mesh" }),
     bar("hole", 228, 0.5, 7, 0, rear.clone().multiply(place(0, 13.8, -3.5)), { weight: 0.3 }),
     flats("hole", sockets, rear, { lift: -6.94 }),
-    ...usb.flatMap((x) => usbSocket(at(x, 0.65), "usb-white")),
-    ...hdmiSocket(at(hdmi, 0.65)),
-    ...socketC(at(power, 0.65)),
+    ...usb.flatMap((x) => usbSocket(at(x, 0), "usb-white")),
+    ...hdmiSocket(at(hdmi, 0)),
+    ...socketC(at(power, 0)),
     sheet("led-red", circle(1.3, 16), at(80, 0), { weight: 0 }),
     ...buttons.map((x) => pushed("console-soot", roundRect(6.9, 6.9, 0.8, 2), 2.6, 0.35, at(x, 1.6), {
       weight: 0.5, press: { names: [x < 0 ? "home" : "power"], travel: 0.8 },

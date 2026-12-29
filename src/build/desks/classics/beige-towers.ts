@@ -69,17 +69,20 @@ export const MAC_9500 = tower({
   front: (f) => [...cdDoor(f, -10, 392, 150), f.mark("dark", -10, 372, 164, 1.2), ...slot35(f, -10, 348), f.mark("dark", -10, 322, 164, 1.2), f.mark("dark", -10, 278, 164, 1.2), f.mark("dark", 74, 216, 1.2, 412), ...power(f, 84, 34), f.round("light", 84, 56, 2)],
   // measured off a photograph of the back: the sockets in a column on the left, two power sockets over the vent, the cards below
   back: (b) => [
-    b.port(-73, 341, 12, 50, 2),
-    b.port(-73, 297, 12, 14, 1),
-    b.port(-73, 270, 13, 12, 1),
-    b.jack(-73, 241, 9),
-    b.jack(-58, 241, 9),
+    b.socket("db-25", -74, 351, true),
+    b.socket("aaui", -73, 297, true),
+    b.socket("ethernet", -73, 270),
+    b.socket("mini-din-8", -76, 241),
+    b.socket("mini-din-8", -63, 241),
     b.mark("slot", -73, 209, 10, 40),
-    b.jack(-73, 179, 9),
+    b.socket("adb", -73, 179),
     b.jack(-73, 164, 7),
     b.jack(-60, 164, 7),
-    b.port(14, 338, 22, 28, 2),
-    b.port(51, 338, 22, 28, 2),
+    b.socket("mains-c14", 14, 338),
+    b.socket("mains-c13", 51, 338),
+    // its video card, in one of the slots
+    b.socket("da-15", -36, 76),
+    b.socket("vga", -5, 76),
     b.mark("dark", 8.5, 260, 127, 2, { rows: 16, gapY: 4.7 }),
     b.mark("shell", 2, 180, 85, 40, { mat: PLATINUM }),
     b.mark("dark", -23, 76, 91, 3, { rows: 6, gapY: 17 }),
@@ -104,7 +107,21 @@ export const MAC_6400 = tower({
   plinth: 18,
   // from a photograph of a 6500: a slot high up, the disc door, the floppy slot, the button, a band of slits and the foot
   front: (f) => [f.mark("slot", 0, 372, 110, 5, { r: 1 }), f.mark("dark", 0, 350, 188, 1.2), ...cdDoor(f, 0, 320, 150), f.mark("slot", 0, 276, 92, 4, { r: 1 }), f.round("key", 0, 238, 9), f.mark("dark", 0, 110, 120, 2, { rows: 5, gapY: 2 })],
-  back: plainBack,
+  // measured off a photograph of a 6500's back: the sockets down one side, the power outlet and inlet under the vent
+  back: (b) => [
+    b.socket("da-15", -53, 388),
+    b.socket("adb", -79, 243),
+    b.socket("mini-din-8", -79, 224),
+    b.socket("mini-din-8", -79, 204),
+    b.socket("db-25", -79, 160, true),
+    b.jack(-79, 118, 9),
+    b.jack(-79, 102, 9),
+    b.round("dark", 52, 248, 3.2, { cols: 7, rows: 12, gap: 5 }),
+    b.mark("shell", -26, 122, 44, 110, { mat: PLATINUM }),
+    b.socket("mains-c13", 40, 134),
+    b.socket("mains-c14", 73, 134),
+    b.socket("kensington", 46, 28),
+  ],
 });
 
 export const MAC_G3_TOWER = tower({

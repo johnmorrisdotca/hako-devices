@@ -1,5 +1,6 @@
 // Parts supplied with the 2015 pad. The straight USB lead fits the controller
 // and the weighted receiver base. Their sizes are estimated against the plugs.
+import { port } from "../ports.ts";
 import { Vector3 } from "three";
 import { STEAM_WIRES } from "../../steam-moving.ts";
 import type { Lay } from "../placing.ts";
@@ -26,22 +27,19 @@ export function receiver(): Gadget {
 // The four tiny holes on the top lie between that slot and the curved end.
 export function extension(): Gadget {
   const outer = plate(-11, -22, 11, 15, 2, 4);
-  const slot = roundRect(13.1, 5.5, 0.45, 2).map(([x, y]) => [x, y - 14] as const);
   const top = facing.top(0, 8, 0);
-  const port = facing.back(0, 7, -22);
-  const body = solid("matte-black", layer(outer, 0, 13, [slot], [0, 0.65]), top, { plain: true, tint: true });
+  const input = facing.back(0, 7, -22);
+  const body = solid("matte-black", layer(outer, 0, 13, [], [0, 0.65]), top, { plain: true, tint: true });
   const mouth = microMouth.map(([x, y]) => [x, y + 7] as const);
   const front = layer(plate(-11, 0, 11, 21, [1.6, 4, 4, 1.6]), 0, 7, [inset(mouth, -0.45)], [0.65, 0]);
   return { pieces: [
     body,
     bar("plastic-black", 22, 8, 37, 1.6, place(0, 4, 3.5), { plain: true }, 2),
     solid("matte-black", front, facing.front(0, 0, -22), { plain: true, tint: true, weight: 0.7 }),
-    sheet("hole", slot, top, fine),
-    bar("plastic-char", 11.3, 11, 0.75, 0, place(0, 14.2, 15.9), fine),
-    ...[-3.4, -1.1, 1.1, 3.4].map(x => bar("gold", 0.8, 9.7, 0.1, 0, place(x, 14.1, 15.46), fine)),
+    ...port("usb-a", facing.top(0, 21, 14)),
     ...sides.flatMap(s => [-8, 7].map(z => sheet("hole", circle(0.51, 10), facing.top(6.3 * s, 21, z), fine))),
-    sheet("hole", roundRect(9.4, 5, 0.65, 2), port, { only: "drawing", weight: 0.45 }),
-    ...microSocket(port),
+    sheet("hole", roundRect(9.4, 5, 0.65, 2), input, { only: "drawing", weight: 0.45 }),
+    ...microSocket(input),
     bar("rubber", 20.2, 0.6, 41, 0.26, place(0, 0.3, 0), fine, 1),
   ] };
 }

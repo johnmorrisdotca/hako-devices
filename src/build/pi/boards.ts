@@ -1,6 +1,7 @@
 // The boards themselves, from their published drawings (85 by 56 mm, 65 by 56 mm for the A+, 65 by 30 mm for the small one, 160 by 90 mm for the module's IO board) and
 // photographs for where the parts sit. No logo, no text. `detail` leaves out what a hat or a case hides, so a covered board costs little.
 import { box, type Box, cyl, disc, rbox, ring, roundedSquare, slab } from "../kit.ts";
+import { drawPort } from "../ports.ts";
 import { at, audioJack, board, boardLeds, chip, ethernet, frontSocket, header, headerPads, lidChip, ribbon, sdCard, silk, sprinkle, T, usbStack } from "./pieces.ts";
 
 export interface BoardContext {
@@ -35,9 +36,9 @@ export function pi4(m: Box, { detail }: BoardContext) {
   ethernet(m, W, D, 45.75);
   usbStack(m, W, D, 27, "usb-blue");
   usbStack(m, W, D, 9, "plastic-black");
-  frontSocket(m, D, 3.5 + 7.7, { w: 9, h: 3.3, depth: 7.5, mouth: [8, 2.4], r: 1.2, tongue: "plastic-black" });
-  frontSocket(m, D, 26, { w: 7.5, h: 3.2, depth: 7, mouth: [6.2, 2.2] });
-  frontSocket(m, D, 39.5, { w: 7.5, h: 3.2, depth: 7, mouth: [6.2, 2.2] });
+  frontSocket(m, D, 3.5 + 7.7, "usb-c", { w: 9.6, h: 3.8, depth: 7.5 });
+  frontSocket(m, D, 26, "micro-hdmi", { w: 7.5, h: 3.2, depth: 7 });
+  frontSocket(m, D, 39.5, "micro-hdmi", { w: 7.5, h: 3.2, depth: 7 });
   audioJack(m, D, 53.5);
   sdCard(m, D, 28);
   if (detail === "edges") return;
@@ -70,8 +71,8 @@ export function pi4(m: Box, { detail }: BoardContext) {
 
 /** Micro USB power and the full HDMI socket and sound jack of the classic shape. */
 function classicFront(m: Box, D: number) {
-  frontSocket(m, D, 10.6, { w: 8, h: 3, depth: 6, mouth: [6.8, 1.9], r: 0.6, tongue: "plastic-black" });
-  frontSocket(m, D, 32, { w: 15, h: 6, depth: 11.5, mouth: [13.6, 4.4], r: 0.5, tongue: "plastic-black" });
+  frontSocket(m, D, 10.6, "micro-usb", { w: 8, h: 3, depth: 6 });
+  frontSocket(m, D, 32, "hdmi", { w: 15, h: 6, depth: 11.5, r: 0.5 });
   audioJack(m, D, 53.5);
 }
 
@@ -91,8 +92,7 @@ function usbOne(m: Box, w: number, d: number, bz: number, tongue: "plastic-black
   const p = at(d);
   const depth = 15;
   m.add("steel", rbox(depth, 7.4, 14.6, 0.5, 2), p(w - depth / 2 + 2.5, T + 3.7, bz));
-  m.add("hole", box(0.6, 5.4, 12.6), p(w + 2.55, T + 3.7, bz));
-  m.add(tongue, box(0.6, 1.8, 11), p(w + 2.2, T + 2.9, bz));
+  drawPort(m, "usb-a", p(w + 2.5, T + 3.7, bz), [0, 90, 0], tongue);
 }
 
 function boardText(m: Box, D: number) {
@@ -111,8 +111,8 @@ export function pi3b(m: Box, { detail }: BoardContext) {
   ethernet(m, W, D, 10.25);
   usbStack(m, W, D, 29, "plastic-black");
   usbStack(m, W, D, 47, "plastic-black");
-  frontSocket(m, D, 10.6, { w: 8, h: 3, depth: 6, mouth: [6.8, 1.9], r: 0.6, tongue: "plastic-black" });
-  frontSocket(m, D, 32, { w: 15, h: 6, depth: 11.5, mouth: [13.6, 4.4], r: 0.5, tongue: "plastic-black" });
+  frontSocket(m, D, 10.6, "micro-usb", { w: 8, h: 3, depth: 6 });
+  frontSocket(m, D, 32, "hdmi", { w: 15, h: 6, depth: 11.5, r: 0.5 });
   audioJack(m, D, 53.5);
   sdCard(m, D, 28);
   if (detail === "edges") return;
@@ -249,9 +249,9 @@ export function pi5(m: Box, { detail, cooled }: BoardContext) {
   ethernet(m, W, D, 10.2, { leds: true });
   usbStack(m, W, D, 29.1, "usb-blue");
   usbStack(m, W, D, 47, "plastic-black");
-  frontSocket(m, D, 11.2, { w: 9, h: 3.3, depth: 7.5, mouth: [8, 2.4], r: 1.2, tongue: "plastic-black" });
-  frontSocket(m, D, 25.8, { w: 7.5, h: 3.2, depth: 7, mouth: [6.2, 2.2] });
-  frontSocket(m, D, 39.2, { w: 7.5, h: 3.2, depth: 7, mouth: [6.2, 2.2] });
+  frontSocket(m, D, 11.2, "usb-c", { w: 9.6, h: 3.8, depth: 7.5 });
+  frontSocket(m, D, 25.8, "micro-hdmi", { w: 7.5, h: 3.2, depth: 7 });
+  frontSocket(m, D, 39.2, "micro-hdmi", { w: 7.5, h: 3.2, depth: 7 });
   sdCard(m, D, 28);
   if (detail === "edges") return;
   // two small ribbon sockets for cameras and screens, the PCIe ribbon on the left, the fan socket, the power button
@@ -313,9 +313,9 @@ function zeroBoard(m: Box, soldered: boolean) {
   board(m, W, D, "pcb-green");
   if (soldered) header(m, D);
   else headerPads(m, D, D - 3.5);
-  frontSocket(m, D, 12.4, { w: 11.2, h: 3.2, depth: 7.6, mouth: [10, 2.2], r: 0.4, tongue: "plastic-black" });
-  frontSocket(m, D, 41.4, { w: 8, h: 3, depth: 5.6, mouth: [6.8, 1.9], r: 0.6, tongue: "plastic-black" });
-  frontSocket(m, D, 54, { w: 8, h: 3, depth: 5.6, mouth: [6.8, 1.9], r: 0.6, tongue: "plastic-black" });
+  frontSocket(m, D, 12.4, "mini-hdmi", { w: 11.2, h: 3.2, depth: 7.6, r: 0.4 });
+  frontSocket(m, D, 41.4, "micro-usb", { w: 8, h: 3, depth: 5.6 });
+  frontSocket(m, D, 54, "micro-usb", { w: 8, h: 3, depth: 5.6 });
   return { D, W, p: at(D) };
 }
 
@@ -381,12 +381,6 @@ export function piZeroW(m: Box, { soldered, detail }: BoardContext) {
   ]);
 }
 
-/** A socket standing on the front edge, big enough to see into: the metal shell and its mouth. */
-function frontBlock(m: Box, D: number, bx: number, w: number, h: number, depth: number, mouth: [number, number, number], over = 2.5) {
-  const p = at(D);
-  m.add("steel", rbox(w, h, depth, 0.5, 2), p(bx, T + h / 2, depth / 2 - over));
-  m.add("hole", box(mouth[0], mouth[1], 0.6), p(bx, T + mouth[2], -over - 0.05));
-}
 
 /** The compute module on its IO board: the wide board with two full HDMI, stacked USB, the network and 12 V sockets along the front, the PCIe slot and coin cell, the
  * 40-pin header at the back, and the small module on top with its metal lid. */
@@ -397,18 +391,15 @@ export function cm4Io(m: Box, { detail }: BoardContext) {
   board(m, W, D, "pcb-green");
   // along the front
   m.add("plastic-black", rbox(9.6, 11, 14, 0.6, 2), p(12, T + 5.5, 6));
-  m.add("hole", disc(3.2, 20), p(12, T + 5.5, -1.05));
-  m.add("steel", cyl(1, 0.6, 12), p(12, T + 5.5, -1), [90, 0, 0]);
-  frontBlock(m, D, 33, 16, 13.5, 21, [12.4, 8.2, 5.8]);
+  drawPort(m, "barrel", p(12, T + 5.5, -1));
+  frontSocket(m, D, 33, "ethernet", { w: 16, h: 13.5, depth: 21, over: 2.5 });
   m.add("led-power", box(2.2, 1.4, 0.4), p(27.5, T + 11.6, -2.6));
   m.add("led-amber", box(2.2, 1.4, 0.4), p(38.5, T + 11.6, -2.6));
-  frontBlock(m, D, 55, 13.2, 15.6, 17.5, [12, 5.4, 4.2]);
-  m.add("hole", box(12, 5.4, 0.6), p(55, T + 11.4, -2.55));
-  m.add("plastic-black", box(11, 1.8, 0.6), p(55, T + 3.4, -2.2));
-  m.add("plastic-black", box(11, 1.8, 0.6), p(55, T + 10.6, -2.2));
-  frontSocket(m, D, 77, { w: 15, h: 6, depth: 11.5, mouth: [13.6, 4.4], r: 0.5, tongue: "plastic-black" });
-  frontSocket(m, D, 95, { w: 15, h: 6, depth: 11.5, mouth: [13.6, 4.4], r: 0.5, tongue: "plastic-black" });
-  frontSocket(m, D, 112, { w: 8, h: 3, depth: 6, mouth: [6.8, 1.9], r: 0.6, tongue: "plastic-black" });
+  m.add("steel", rbox(13.2, 15.6, 17.5, 0.5, 2), p(55, T + 7.8, 6.25));
+  for (const y of [4.2, 11.4]) drawPort(m, "usb-a", p(55, T + y, -2.5));
+  frontSocket(m, D, 77, "hdmi", { w: 15, h: 6, depth: 11.5, r: 0.5 });
+  frontSocket(m, D, 95, "hdmi", { w: 15, h: 6, depth: 11.5, r: 0.5 });
+  frontSocket(m, D, 112, "micro-usb", { w: 8, h: 3, depth: 6 });
   // the 40-pin header at the back, on the left, and the fan's socket, the jumpers
   const shift = (bx: number) => bx + 3;
   m.add("plastic-black", rbox(50.8, 2.5, 5.08, 0.3, 1), p(shift(32.5), T + 1.25, D - 3.5));

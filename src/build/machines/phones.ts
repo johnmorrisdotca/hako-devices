@@ -1,5 +1,5 @@
 // Mobile phones, from the DynaTAC to the BlackBerry.
-import { bold9900, curve8300, curve8520, dynatac, razrV3, startac } from "./phone-pads.ts";
+import { bold9900, curve8300, curve8520, dynatac } from "./phone-pads.ts";
 import { back, front, type MachineSpec } from "./spec.ts";
 
 export const PHONES: Readonly<Record<string, MachineSpec>> = {
@@ -20,48 +20,7 @@ export const PHONES: Readonly<Record<string, MachineSpec>> = {
       back("dark", 13, 98, 0.9, 170, { out: 0.5 }),
     ],
   },
-  // Motorola's 1997 page gives 93 x 52 x 20 mm and names no axes, so the list size stays blank. Two halves, 26.9 mm across, from a straight-on photograph of a StarTAC 8500 scaled so the long side is 93 mm. The hinge is 60 mm up. The lid leans back 20 degrees. The earpiece is on the lid. The display and the keys are on the lower half. No word.
-  startac: {
-    size: [26.9, 20, 93],
-    body: "plastic-char",
-    corner: 8,
-    shape: "flip",
-    hinge: 60,
-    lean: 20,
-    half: 11,
-    lidThick: 7,
-    antenna: 16,
-    pad: startac,
-    marks: [
-      front("panel", 0, 80, 16, 12, { material: "plastic-black", out: 0.35 }),
-      front("slot", 0, 81, 1.3, 1.3, { round: true, cols: 3, rows: 2, gap: 1.5, out: 0.7 }),
-      front("screen", 2.2, 35.6, 12.3, 12.1, { material: "pale-glass", out: 0.4 }),
-      front("light", 10.2, 42, 1.6, 1.6, { round: true, out: 0.55 }),
-    ],
-  },
-  // The article gives 53 x 98 x 13 mm and names no axes, so the list size stays blank. The model uses 53 mm for the width and about 14 mm for the closed thickness, so each half is about 7 mm. The open phone is about 160 mm tall, from the photograph's width-to-height once the width is 53 mm. Two thin silver halves, the lid leaned back 15 degrees. A thin earpiece slot, a screen with an even border, one etched keypad plate, a round nav ring, and a chin. No mark.
-  "razr-v3": {
-    size: [53, 13.9, 160],
-    body: "brushed-silver",
-    corner: 4,
-    shape: "flip",
-    hinge: 78,
-    lean: 15,
-    half: 7,
-    lidThick: 6.5,
-    chin: 12,
-    pad: razrV3,
-    marks: [
-      front("slot", 0, 152, 16, 1.3, { out: 0.35 }),
-      front("panel", 0, 116, 46, 56, { material: "bezel", out: 0.12 }),
-      front("screen", 0, 116, 40, 48, { out: 0.4 }),
-      back("dark", 0, 150, 6, 6, { round: true, material: "plastic-black", out: 0.3 }),
-      back("screen", 0, 128, 22, 16, { out: 0.25 }),
-      back("dark", 0, 104, 11, 11, { round: true, material: "alu", out: 0.2 }),
-      front("slot", 0, 8, 1.2, 3, { cols: 7, rows: 1, gap: 1.1, out: 1.6 }),
-    ],
-  },
-  // The same phone, shut. The article's 98 mm is the closed length and 13.9 mm the thickness; the list size stays blank, as on the open phone. A camera at the top rim, the external screen, a blank circle and a chin. A key past the right edge sits on the side. No mark.
+  // The RAZR V3 shut, on its own. The article's 98 mm is the closed length and 13.9 mm the thickness; the list size stays blank. A camera at the top rim, the external screen, a blank circle and a chin. A key past the right edge sits on the side. No mark.
   "razr-v3-shut": {
     size: [53, 13.9, 98],
     body: "brushed-silver",

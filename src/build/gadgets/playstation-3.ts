@@ -1,5 +1,6 @@
 // CECHA01, the 60 GB launch console. The continuous arch and the vents on
 // the right end are visible in Evan-Amos's four corner views. Dimensions in mm.
+import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import { PLAYSTATION_PLACES } from "../../playstation-moving.ts";
 import { type Doored, doorOf } from "../doors.ts";
@@ -82,7 +83,7 @@ function cardReader(): Piece[] {
     const face = facing.front(x, y, z);
     return [
       sheet("console-slate", roundRect(width + 3, height + 2, 0.7, 1), face, { weight: 0.45 }),
-      cardSlot(facing.front(x, y, z + 0.1), width, height),
+      ...(name === "sd-card" ? port("sd", facing.front(x, y, z + 0.1)) : [cardSlot(facing.front(x, y, z + 0.1), width, height)]),
       sheet("console-mist", circle(0.9, 10), facing.front(x - width / 2 + 3, y - 5, z), mesh),
     ];
   };

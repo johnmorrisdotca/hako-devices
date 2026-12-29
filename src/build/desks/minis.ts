@@ -2,22 +2,23 @@
 import type { Material } from "../kit.ts";
 import { block, type DeskSpec, onFace, type Piece } from "../desk.ts";
 
-type Socket = "power" | "ac" | "net" | "fw" | "hdmi" | "mdp" | "tb" | "usb" | "usbv" | "card" | "jack" | "dvi" | "phone" | "dc";
+type Socket = "power" | "ac" | "net" | "fw" | "fw800" | "hdmi" | "mdp" | "tb" | "usb" | "usbv" | "card" | "jack" | "dvi" | "minidvi" | "phone" | "dc";
 
 const socket = (b: ReturnType<typeof onFace>, kind: Socket, x: number, y: number): Piece[] => {
   if (kind === "power") return [b.round("key", x, y, 10)];
-  if (kind === "ac") return [b.port(x, y, 18, 9, 4.2)];
-  if (kind === "net") return [b.port(x, y, 13, 10, 1)];
-  if (kind === "fw") return [b.port(x, y, 6.3, 10, 1)];
-  if (kind === "hdmi") return [b.port(x, y, 14.6, 5, 1)];
-  if (kind === "mdp") return [b.port(x, y, 7, 4.6, 0.8)];
+  if (kind === "ac") return [b.socket("mains-c8", x, y)];
+  if (kind === "net") return [b.socket("ethernet", x, y)];
+  if (kind === "fw" || kind === "fw800") return [b.socket(kind === "fw" ? "firewire-400" : "firewire-800", x, y, true)];
+  if (kind === "hdmi") return [b.socket("hdmi", x, y)];
+  if (kind === "mdp") return [b.socket("mini-dp", x, y)];
   if (kind === "tb") return [b.usbc(x, y, false)];
   if (kind === "usb") return [b.usba(x, y)];
   if (kind === "usbv") return [b.usba(x, y, true)];
-  if (kind === "card") return [b.mark("slot", x, y, 27, 3, { r: 1, over: 1 })];
-  if (kind === "dvi") return [b.port(x, y, 28, 8, 1.5)];
-  if (kind === "phone") return [b.mark("metal", x, y, 11, 10, { r: 1, over: 1 })];
-  if (kind === "dc") return [b.port(x, y, 7, 13, 3.4)];
+  if (kind === "card") return [b.socket("sd", x, y)];
+  if (kind === "dvi") return [b.socket("dvi-i", x, y)];
+  if (kind === "minidvi") return [b.socket("mini-dvi", x, y)];
+  if (kind === "phone") return [b.socket("rj-11", x, y)];
+  if (kind === "dc") return [b.socket("mac-mini-dc", x, y, true)];
   return [b.jack(x, y, 4.6)];
 };
 
@@ -72,7 +73,7 @@ export const MAC_MINI_2009 = polyMini({
   front: tallFront(true),
   vents: 8,
   panelH: 34,
-  sockets: [["power", -62, 32], ["jack", 52, 32], ["jack", 64, 32], ["dc", -60, 13], ["net", -48, 13], ["fw", -29, 13], ["dvi", -13, 13], ["mdp", 3, 13], ["usbv", 17, 13], ["usbv", 27, 13], ["usbv", 37, 13], ["usbv", 47, 13], ["usbv", 57, 13]],
+  sockets: [["power", -62, 32], ["jack", 52, 32], ["jack", 64, 32], ["dc", -60, 13], ["net", -48, 13], ["fw800", -29, 13], ["minidvi", -13, 13], ["mdp", 3, 13], ["usbv", 17, 13], ["usbv", 27, 13], ["usbv", 37, 13], ["usbv", 47, 13], ["usbv", 57, 13]],
 });
 
 interface Flat {
@@ -123,7 +124,7 @@ export const MAC_MINI_2010 = flatMini({
   rowY: ROW,
   lightX: 73,
   lightY: 26.7,
-  sockets: [["power", -88, 19], ["ac", -70, ROW], ["net", -50, ROW], ["fw", -35, ROW], ["hdmi", -18, ROW], ["mdp", -1, ROW], ["usbv", 12, ROW], ["usbv", 23, ROW], ["usbv", 33, ROW], ["usbv", 44, ROW], ["card", 68, ROW], ["jack", 62, 8], ["jack", 75, 8]],
+  sockets: [["power", -88, 19], ["ac", -70, ROW], ["net", -50, ROW], ["fw800", -35, ROW], ["hdmi", -18, ROW], ["mdp", -1, ROW], ["usbv", 12, ROW], ["usbv", 23, ROW], ["usbv", 33, ROW], ["usbv", 44, ROW], ["card", 68, ROW], ["jack", 62, 8], ["jack", 75, 8]],
 });
 
 /** Mid 2011 and Late 2012: no drive, an infrared window instead, Thunderbolt where the mini DisplayPort was. */
@@ -135,7 +136,7 @@ export const MAC_MINI_2011 = flatMini({
   rowY: ROW,
   lightX: 73,
   lightY: 26.7,
-  sockets: [["power", -88, 19], ["ac", -70, ROW], ["net", -50, ROW], ["fw", -35, ROW], ["hdmi", -18, ROW], ["mdp", -1, ROW], ["usbv", 12, ROW], ["usbv", 23, ROW], ["usbv", 33, ROW], ["usbv", 44, ROW], ["card", 68, ROW], ["jack", 62, 8], ["jack", 75, 8]],
+  sockets: [["power", -88, 19], ["ac", -70, ROW], ["net", -50, ROW], ["fw800", -35, ROW], ["hdmi", -18, ROW], ["mdp", -1, ROW], ["usbv", 12, ROW], ["usbv", 23, ROW], ["usbv", 33, ROW], ["usbv", 44, ROW], ["card", 68, ROW], ["jack", 62, 8], ["jack", 75, 8]],
 });
 
 export const MAC_MINI_2014 = flatMini({
@@ -180,9 +181,9 @@ export const MAC_MINI_2024: DeskSpec = (() => {
       f.usbc(-21.8, 28),
       f.mark("light", 24.5, 28, 1.6, 1.6, { round: true }),
       f.jack(36.6, 28, 4.4),
-      b.port(-28.6, 28, 26, 14, 6.5),
-      b.port(-10, 28, 11.4, 10, 1),
-      b.port(9.4, 28, 16, 6, 1),
+      b.socket("mains-c8", -28.6, 28),
+      b.socket("ethernet", -10, 28),
+      b.socket("hdmi", 9.4, 28),
       b.usbc(23.4, 28),
       b.usbc(32, 28),
       b.usbc(40.8, 28),
@@ -208,16 +209,16 @@ export const MAC_STUDIO: DeskSpec = (() => {
       // measured off Apple's picture: two ports and the card slot on the left, the light on the right
       f.usbc(-65.8, 23),
       f.usbc(-51, 23),
-      f.mark("slot", -24, 23, 27, 2.4, { r: 1, over: 1 }),
+      f.socket("sd", -24, 23),
       f.mark("light", 67, 23, 1.8, 1.8, { round: true }),
       // the back: the field of holes over the row of sockets
       b.mark("perf", 0, 67, 174, 50, { holes: [120, 36, 70] }),
       ...[-67.7, -58.4, -48.6, -39].map((x) => b.usbc(x, 23)),
-      b.port(-24, 23, 12.8, 9, 1),
-      b.port(0, 23, 22, 15, 6),
+      b.socket("ethernet", -24, 23),
+      b.socket("mains-c6", 0, 23),
       b.usba(20.8, 23, true),
       b.usba(33.8, 23, true),
-      b.port(51, 23, 15.5, 4.6, 1),
+      b.socket("hdmi", 51, 23),
       b.jack(67.7, 23, 3.8),
       b.round("metal", 82, 23, 9),
     ],

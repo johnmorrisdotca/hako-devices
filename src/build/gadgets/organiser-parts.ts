@@ -1,5 +1,5 @@
 // Palm-style digitizers, keys and pockets. Dimensions of the openings, travel and pen lengths are estimates.
-import type { DeviceState } from "../../moving.ts";
+import { type DeviceState, placesOf } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import { circle, facing, type Gadget, moveAll, type Piece, place, type Point, roundRect, sheet, stud, turned } from "../solid.ts";
@@ -67,6 +67,9 @@ export function pen(length: number, radius: number, grip: number, barrel: Materi
  * The fitted part gives way to a named guest or to "none". */
 export function fitted(model: Doored, at: Frame, part: Gadget, slot: string, state?: DeviceState, host?: string): void {
   if (state?.with?.[slot] !== undefined) return;
+  const place = host ? placesOf(host)[slot] : undefined;
+  // a battery behind a shut door is never seen
+  if (place?.under && !opens(state, place.under) && state?.with?.[place.under] !== "none" && place.takes.some((taken) => taken.endsWith("-battery"))) return;
   const pieces = moveAll(at, part.pieces);
   if (host && opens(state, slot)) {
     model.doors = [...(model.doors ?? []), doorOf(host, slot, state, { pieces })];

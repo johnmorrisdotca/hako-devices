@@ -1,5 +1,6 @@
 // The GoPro body of the HERO3, 3+ and 4, 59 by 41 mm and about 30 mm with its lens: a silver face with a small status screen over a round mode key, the lens standing out beside them, the shutter on top. The HERO3 and 3+
 // keep the battery behind a cover that comes off the back, the HERO4 behind a door in the bottom. Outlines follow photographs of a HERO3 and of an opened HERO4. Travel, swings and the back are estimates.
+import { port } from "../ports.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
@@ -79,9 +80,9 @@ const keys = (): Piece[] => [
 function ports(): Piece[] {
   const at = facing.right(W / 2, 20, -4);
   return [
-    sheet("hole", roundRect(3, 11.6, 0.6, 2), at.clone().multiply(place(-3.6, 6, 0)), { weight: 0.3, lift: 0.04 }),
-    sheet("steel", roundRect(3.6, 7.2, 0.8, 2), at.clone().multiply(place(2.6, 6, 0)), { ...detail, lift: 0.06 }),
-    sheet("steel", roundRect(4, 8.6, 1.2, 2), at.clone().multiply(place(0, -7, 0)), { ...detail, lift: 0.06 }),
+    ...port("microsd", at.clone().multiply(place(-3.6, 6, 0, 0, 0, 90))),
+    ...port("micro-hdmi", at.clone().multiply(place(2.6, 6, 0, 0, 0, 90))),
+    ...port("mini-usb", at.clone().multiply(place(0, -7, 0, 0, 0, 90))),
   ];
 }
 

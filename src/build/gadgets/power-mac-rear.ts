@@ -1,8 +1,8 @@
+import { outline, port, type PortKind, PORTS } from "../ports.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { bar, circle, dots, facing, grid, type Piece, place, type Point, pushed, roundRect, sheet, stud } from "../solid.ts";
 import { plate } from "./flat-shell.ts";
-import { netSocket, usbSocket } from "./parts.ts";
 import { BACK, type Case, mesh, plain, screw } from "./power-mac-frame.ts";
 import { cardSlot } from "./usb-parts.ts";
 
@@ -27,82 +27,85 @@ function fan(c: Case, x: number, y: number): Piece[] {
   ];
 }
 
-function mains(x: number, y: number, outlet: boolean): Piece[] {
-  const at = back(x, y);
-  const face = roundRect(25, 31, 5, 3);
-  const opening = filleted([[-9, -11, 2], [9, -11, 2], [9, 7, 1], [6, 11, 1], [-6, 11, 1], [-9, 7, 1]], 2);
-  return [
-    pushed("plastic-char", face, 2, 0, at, plain, 1),
-    sheet("hole", opening, at, { weight: 0.45, lift: 2.1 }),
-    ...[[-5, -5], [5, -5], [0, 6]].map(([u, v]) => bar(outlet ? "plastic-char" : "steel", 4, 1.4, 0.8, 0, back(x + u, y + v, 2.4), mesh)),
-  ];
+// The plates of a rear are drawn with their holes already in them, so each socket is told where its own is.
+type Hole = { x: number; y: number; points: Point[] };
+
+function sockets() {
+  const holes: Hole[] = [];
+  const pieces: Piece[] = [];
+  return {
+    pieces,
+    // the holes that fall on a plate whose middle is at x and y, in the plate's own terms
+    on: (x: number, y: number, width: number, height: number): Point[][] => holes
+      .filter((h) => Math.abs(h.x - x) < width / 2 && Math.abs(h.y - y) < height / 2)
+      .map((h) => h.points.map(([u, v]): Point => [u - x, v - y])),
+    put(kind: PortKind, x: number, y: number, off: number, turn = 0, colour: Material = "plastic-black") {
+      const sound = kind === "audio";
+      const [cos, sin] = [Math.cos(turn * Math.PI / 180), Math.sin(turn * Math.PI / 180)];
+      const rim = sound ? circle(2, 12) : outline(PORTS[kind], 12).map(([u, v]): Point => [u * 1.02, v * 1.03]);
+      holes.push({ x, y, points: rim.map(([u, v]): Point => [x + u * cos - v * sin, y + u * sin + v * cos]) });
+      const made = port(kind, back(x, y, off).multiply(place(0, 0, 0, 0, 0, turn)), colour, false, 12);
+      made[0].mesh.userData.open = true;
+      if (sound) pieces.push(sheet("alu", circle(4.5, 12), back(x, y, off + 0.05), { ...mesh, holes: [circle(2, 12)] }));
+      pieces.push(...made);
+    },
+  };
 }
 
-function firewire(x: number, y: number, off = 0): Piece[] {
-  const at = back(x, y, off);
-  const rim: Point[] = [[-6, -3], [3.5, -3], [6, -1], [6, 1], [3.5, 3], [-6, 3]];
-  return [
-    sheet("steel", roundRect(16, 9, 0.5, 1), at, { lift: 0.3, weight: 0.45 }),
-    sheet("hole", rim, at, { lift: 0.5, weight: 0.3 }),
-    bar("plastic-char", 7, 1, 1, 0, back(x, y, 0.7), mesh),
-  ];
+type Sockets = ReturnType<typeof sockets>;
+
+// a card's monitor sockets, each on its own steel plate
+function video(s: Sockets, x: number, y: number, colour: Material) {
+  s.put("vga", x, y, 2.1, 0, colour);
+  s.pieces.push(sheet("steel", roundRect(34, 12, 1, 1), back(x, y, 2), { holes: s.on(x, y, 34, 12), ...plain }));
 }
 
-function video(x: number, y: number, mat: Material): Piece[] {
-  const at = back(x, y, 1);
-  return [
-    bar("steel", 34, 12, 2, 0, back(x, y, 1), plain),
-    sheet(mat, [[-10, 4], [10, 4], [8, -4], [-8, -4]], at, { lift: 1.1, weight: 0.45 }),
-    dots("hole", 0.63, grid(5, 3, 3.1, 2.1), back(x, y, 2.3), { seg: 5, only: "mesh" }),
-    ...[-14, 14].map((u) => stud("alu-dark", 2.2, 1.1, 0, back(x + u, y, 2), mesh, 6)),
-  ];
-}
-
-function dvi(x: number, y: number): Piece[] {
-  return [
-    bar("alu", 36, 12, 2, 0, back(x, y, 1), plain),
-    sheet("plastic-white", roundRect(25, 8, 1, 1), back(x, y, 2), { weight: 0.4 }),
-    dots("hole", 0.6, grid(8, 3, 2.3, 2.1), back(x - 2, y, 2.2), { seg: 4, only: "mesh" }),
-    sheet("hole", roundRect(1.3, 5, 0, 1), back(x + 9, y, 2.2), mesh),
-  ];
+function dvi(s: Sockets, x: number, y: number) {
+  s.put("dvi-i", x, y, 2.1, 0, "plastic-white");
+  s.pieces.push(sheet("alu", roundRect(36, 12, 1, 1), back(x, y, 2), { holes: s.on(x, y, 36, 12), ...plain }));
 }
 
 // The 2002 supply takes the upper right corner. The card bank and
 // connector shield at left fold down, along with the perforated lower sheet.
 export function mirrorSupply(c: Case): Piece[] {
   const guard = filleted([[27, 35, 4], [98, 35, 20], [98, 394, 20], [-98, 394, 20], [-98, 362, 4], [27, 362, 4]], 3);
+  const s = sockets();
+  s.put("mains-c14", 61, 255, 2.1, -90);
   return [
-    pushed("console-silver", guard, 6, 0, back(0, 0, -6), { plain: true, weight: 1.2 }),
-    ...mains(61, 255, false),
+    sheet("console-silver", guard, back(0, 0), { holes: s.on(0, 0, 300, 900), plain: true, weight: 1.2 }),
+    sheet("plastic-char", roundRect(25, 31, 5, 3), back(61, 255), { holes: s.on(61, 255, 25, 31), lift: 2, plain: true }),
+    ...s.pieces,
     ...[310, 334, 358, 286].map((y) => dots("hole", 7.5, grid(3, 1, 22, 20), back(61, y, 0.4), { seg: 7, only: "mesh" })),
     dots("hole", 7.5, grid(3, 8, 22, 23), back(61, 149, 0.4), { seg: 7, only: "mesh" }),
     pushed(c.panel, roundRect(33, 9, 4, 2), 2, 0, back(-43, 374), plain),
   ];
 }
 
+// a card's bracket, holed where its monitor sockets come through
+const bracket = (s: Sockets, y: number, off: number, width = 91): Piece => sheet("steel", roundRect(width, 15, 1, 1), back(-41, y, off), { holes: s.on(-41, y, width, 15), ...plain });
+
 export function mirrorPorts(c: Case): Piece[] {
   const cover = filleted([[-98, 36, 20], [26, 36, 3], [26, 361, 3], [-98, 361, 3]], 3);
   const vent = back(-7, 147, 0.4);
+  const s = sockets();
+  dvi(s, -62, 265);
+  s.put("adc", -23, 265, 2, 0, "plastic-white");
+  s.put("ethernet", -72, 214, 0.4);
+  for (const y of [195, 183]) s.put("usb-a", -72, y, 0.5, 0, "plastic-white");
+  for (const y of [168, 155]) s.put("firewire-400", -72, y, 0.4, 180);
+  s.put("rj-11", -49, 117, 0.5);
+  for (const [x, y] of [[-72, 117], [-72, 97], [-55, 97]]) s.put("audio", x, y, 0.4);
   return [
-    pushed("console-silver", cover, 6, 0, back(0, 0, -6), { weight: 1.15, plain: true }),
-    sheet("hole", plate(-92, 247, 17, 354, 3, 2), back(0, 0), { weight: 0.65 }),
+    sheet("console-silver", cover, back(0, 0), { holes: s.on(0, 0, 300, 900), plain: true, weight: 1.15 }),
+    sheet("hole", plate(-92, 247, 17, 354, 3, 2), back(0, 0), { holes: s.on(-37.5, 300.5, 109, 107), weight: 0.65 }),
     bar("alu", 105, 3, 17, 0, back(-38, 247, 8.5), mesh),
     bar("steel", 5, 108, 18, 0, back(16, 300, 9), mesh),
     ...[260, 282, 304, 326, 348].flatMap((y) => screw(back(16, y, 18), 1.6)),
-    ...[341, 322, 303, 284, 265].map((y) => bar("steel", 89, 15, 2, 0, back(-41, y, 1), plain)),
+    ...[341, 322, 303, 284].map((y) => bar("steel", 89, 15, 2, 0, back(-41, y, 1), plain)),
+    bracket(s, 265, 2, 89),
     ...[341, 322, 303, 284].map((y) => dots("hole", 2.2, grid(14, 2, 5.6, 5.6, { stagger: true }), back(-42, y, 2.2), { seg: 4, only: "mesh" })),
-    ...dvi(-62, 265),
-    sheet("hole", roundRect(33, 8, 1, 1), back(-23, 265, 2), { weight: 0.4 }),
-    dots("steel", 0.6, grid(10, 3, 2.4, 2), back(-23, 265, 2.2), { seg: 4, only: "mesh" }),
     dots("hole", 7.5, grid(3, 8, 20, 23), vent, { seg: 7, only: "mesh" }),
-    ...netSocket(back(-72, 214, 0.4)),
-    ...[195, 183].flatMap((y) => usbSocket(back(-72, y, 0.5), "plastic-white")),
-    ...firewire(-72, 168, 0.4), ...firewire(-72, 155, 0.4),
-    sheet("hole", roundRect(12, 12, 1, 1), back(-49, 117, 0.5), { weight: 0.45 }),
-    ...[[-72, 117], [-72, 97], [-55, 97]].flatMap(([x, y]) => [
-      sheet("alu", circle(6.4, 12), back(x, y, 0.4), mesh),
-      sheet("hole", circle(4.3, 12), back(x, y, 0.5), { weight: 0.45 }),
-    ]),
+    ...s.pieces,
     ...screw(back(-17, 235)), ...screw(back(-17, 69)),
     stud(c.trim, 10, 0.8, 0, back(0, 54), plain, 12),
     cardSlot(back(0, 54, 1), 8, 2.6),
@@ -114,13 +117,16 @@ export function supply(c: Case): Piece[] {
     [-98, 36, 21], [98, 36, 21], [98, 394, 22], [-98, 394, 22],
     [-98, 377, 3], [-16, 367, 8], [-16, 223, 10], [31, 180, 8], [31, 75, 7], [-98, 75, 4],
   ], 4);
+  // the sockets lie on their sides, the earth to the right
+  const s = sockets();
+  const inlets: (readonly [number, PortKind])[] = c.model === "silver" ? [[28, "mains-c14"]] : [[16, "mains-c14"], [54, "mains-c13"]];
+  for (const [x, kind] of inlets) s.put(kind, x, 250, 2.1, -90);
   return [
-    pushed(c.model === "blue" ? c.trim : c.rim, fixed, 6, 0, back(0, 0, -6), { weight: 1.25, plain: true }, 1),
+    sheet(c.model === "blue" ? c.trim : c.rim, fixed, back(0, 0), { holes: s.on(0, 0, 300, 900), plain: true, weight: 1.25 }),
     ...fan(c, 33, 318),
-    ...(c.model === "silver" ? mains(28, 250, false) : [
-      ...mains(16, 250, false), ...mains(54, 250, true),
-      bar("button-red", 9, 12, 1, 0, back(35, 250, 1), mesh),
-    ]),
+    ...inlets.map(([x]) => sheet("plastic-char", roundRect(25, 31, 5, 3), back(x, 250), { holes: s.on(x, 250, 25, 31), lift: 2, plain: true })),
+    ...s.pieces,
+    ...(c.model === "silver" ? [] : [bar("button-red", 9, 12, 1, 0, back(35, 250, 1), mesh)]),
     ...screw(back(1, 365)), ...screw(back(64, 222)),
     dots("hole", 2.8, grid(10, 17, 7.6, 7.6, { stagger: true, keep: (x, y) => x > -12 || y > 52 || x + y > 28 }), back(50, 136, 0.4), { seg: 4, only: "mesh" }),
     stud(c.trim, 10, 0.8, 0, back(0, 58), plain, 16),
@@ -134,42 +140,47 @@ export function ports(c: Case): Piece[] {
     [-98, 76, 4], [30, 76, 7], [30, 179, 6], [-17, 222, 8], [-17, 366, 7], [-98, 376, 4],
   ], 4);
   if (c.model === "silver") return silverPorts(c, cover);
-  const io = back(-55, 257);
   const blue = c.model === "blue";
+  const s = sockets();
+  for (const y of [330, 315]) s.put("firewire-400", -72, y, blue ? 0 : 1, 180);
+  if (blue) s.put("adb", -73, 296, 1);
+  s.put("ethernet", -72, 277, 1);
+  s.put("rj-11", -36, blue ? 292 : 219, 1);
+  for (const x of [-75, -67]) s.put("usb-a", x, 240, 1, 90, "plastic-white");
+  for (const [x, y] of blue ? [[-72, 219], [-57, 219]] : [[-72, 219], [-72, 204]]) s.put("audio", x, y, 1);
+  video(s, -59, 158, blue ? "plastic-char" : "plastic-blue");
+  if (!blue) dvi(s, -22, 158);
   return [
-    pushed(blue ? c.trim : c.rim, cover, 6, 0, back(0, 0, -6), { plain: true, weight: 1 }, 1),
-    pushed(blue ? c.grip : "steel", roundRect(63, 174, 4, 2), 1, 0, io, plain, 1),
-    ...firewire(-72, 330, blue ? 0 : 1), ...firewire(-72, 315, blue ? 0 : 1),
-    ...(blue ? [sheet("hole", circle(6.4, 16), back(-73, 296, 1), { weight: 0.45 })] : []),
-    ...netSocket(back(-72, 277, 1)),
-    sheet("hole", roundRect(12, 12, 0.5, 1), back(-36, blue ? 292 : 219, 1), { weight: 0.4 }),
-    ...[-75, -67].flatMap((x) => usbSocket(back(x, 240, 1).multiply(place(0, 0, 0, 0, 0, 90)), "plastic-white")),
-    ...(blue ? [[-72, 219], [-57, 219]] : [[-72, 219], [-72, 204]]).map(([x, y]) => sheet("hole", circle(4.5, 12), back(x, y, 1), { weight: 0.45 })),
+    sheet(blue ? c.trim : c.rim, cover, back(0, 0), { holes: s.on(0, 0, 300, 900), plain: true, weight: 1 }),
+    sheet(blue ? c.grip : "steel", roundRect(63, 174, 4, 2), back(-55, 257, 1), { holes: s.on(-55, 257, 63, 174), plain: true }),
     ...screw(back(-34, 332, 1), 3), ...screw(back(-34, 184, 1), 3),
-    sheet("hole", plate(-90, 91, 7, 168, 3, 2), back(0, 0), { weight: 0.55 }),
-    ...[158, 139, 120, 101].map((y) => bar("steel", 91, 15, 1.5, 0, back(-41, y, 0.9), plain)),
-    ...video(-59, 158, blue ? "plastic-char" : "plastic-blue"),
-    ...(blue ? [] : dvi(-22, 158)),
+    sheet("hole", plate(-90, 91, 7, 168, 3, 2), back(0, 0), { holes: s.on(-41.5, 129.5, 97, 77), weight: 0.55 }),
+    bracket(s, 158, 1.6),
+    ...[139, 120, 101].map((y) => bar("steel", 91, 15, 1.5, 0, back(-41, y, 0.9), plain)),
     ...[139, 120, 101].map((y) => sheet("alu-dark", roundRect(74, 3, 1, 1), back(-39, y, 2), { ...mesh, lift: 0.1 })),
+    ...s.pieces,
   ];
 }
 
 // The Quicksilver has five brackets. The audio sockets are above the
 // Ethernet jack and the stacked FireWire pair, with the USB pair below.
 function silverPorts(c: Case, cover: Point[]): Piece[] {
+  const s = sockets();
+  for (const y of [330, 315]) s.put("audio", -73, y, 1);
+  s.put("rj-11", -42, 320, 1);
+  s.put("ethernet", -72, 259, 1);
+  for (const y of [239, 224]) s.put("firewire-400", -72, y, 1, 180);
+  for (const x of [-76, -67]) s.put("usb-a", x, 202, 1, 90, "plastic-white");
+  video(s, -23, 166, "plastic-char");
+  dvi(s, -62, 166);
   return [
-    pushed(c.rim, cover, 6, 0, back(0, 0, -6), { plain: true, weight: 1 }),
-    pushed("steel", roundRect(63, 181, 4, 2), 1, 0, back(-55, 257), plain),
-    ...[330, 315].map((y) => sheet("hole", circle(4, 12), back(-73, y, 1), { weight: 0.45 })),
-    sheet("hole", roundRect(12, 12, 0.5, 1), back(-42, 320, 1), { weight: 0.4 }),
-    ...netSocket(back(-72, 259, 1)),
-    ...firewire(-72, 239, 1), ...firewire(-72, 224, 1),
-    ...[-76, -67].flatMap((x) => usbSocket(back(x, 202, 1).multiply(place(0, 0, 0, 0, 0, 90)), "plastic-white")),
+    sheet(c.rim, cover, back(0, 0), { holes: s.on(0, 0, 300, 900), plain: true, weight: 1 }),
+    sheet("steel", roundRect(63, 181, 4, 2), back(-55, 257, 1), { holes: s.on(-55, 257, 63, 181), plain: true }),
     dots("hole", 1.8, grid(5, 13, 5.2, 5.2, { stagger: true }), back(-40, 265, 1.4), { seg: 4, only: "mesh" }),
-    sheet("hole", plate(-90, 81, 11, 176, 3, 2), back(0, 0), { weight: 0.55 }),
-    ...[166, 147, 128, 109, 90].map((y) => bar("steel", 91, 15, 1.5, 0, back(-41, y, 0.9), plain)),
-    ...video(-23, 166, "plastic-char"),
-    ...dvi(-62, 166),
+    sheet("hole", plate(-90, 81, 11, 176, 3, 2), back(0, 0), { holes: s.on(-39.5, 128.5, 101, 95), weight: 0.55 }),
+    bracket(s, 166, 1.6),
+    ...[147, 128, 109, 90].map((y) => bar("steel", 91, 15, 1.5, 0, back(-41, y, 0.9), plain)),
     ...[147, 128, 109, 90].map((y) => sheet("alu-dark", roundRect(74, 3, 1, 1), back(-39, y, 2), { ...mesh, lift: 0.1 })),
+    ...s.pieces,
   ];
 }

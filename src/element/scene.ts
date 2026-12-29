@@ -1,8 +1,7 @@
-// The 3D view (three.js, MIT), loaded only when the element comes on screen. One WebGL canvas per element in view: the device lit like a studio with a warm rim light behind it, turning
+// The 3D view (three.js, MIT), loaded only when the element comes on screen. One WebGL canvas per element in view: the device lit as in a photographer's studio, turning
 // until someone takes it: drag (mouse, finger, pen), pinch or the wheel once it has the focus, the arrow keys, double-click to put it back. It draws only while something moves, never
 // while out of view or the tab is hidden, and settles after a while with no one touching it.
 import {
-  ACESFilmicToneMapping,
   Box3,
   CanvasTexture,
   type Color,
@@ -14,10 +13,10 @@ import {
   type Object3D,
   PerspectiveCamera,
   Scene,
+  SRGBColorSpace,
   Spherical,
   Sprite,
   SpriteMaterial,
-  SRGBColorSpace,
   type Texture,
   Timer,
   Vector3,
@@ -29,8 +28,9 @@ import { FOV_DEG, frameFor, type ViewChoice } from "../framing.ts";
 import { lowestView } from "../moving.ts";
 import { pixelRatioFor } from "../pixels.ts";
 import { addGlow, type Firefly, lightScene } from "./lights.ts";
+import { dress, type Gaps, shadowGround } from "./realism.ts";
 import { type LitScreen, type Painter, paintScreens } from "./screens.ts";
-import { framedBounds, hideFromBelow } from "./stage.ts";
+import { framedBounds, freeAll, hideFromBelow } from "./stage.ts";
 import { bodyParts, brushTexture, perforate, printOn } from "./surfaces.ts";
 
 export type { Painter };
@@ -74,6 +74,7 @@ export class DeviceViewer {
   private spinners: { node: Object3D; axis: "y" | "z" }[] = [];
   private leds: { material: MeshStandardMaterial; base: number; kind: string }[] = [];
   private flies: Firefly[] = [];
+  private gaps: Gaps | null = null;
   /** The pools of light on the ground, which are not there for a camera under it. */
   private pools: Object3D[] = [];
   private screens: LitScreen[] = [];
@@ -103,9 +104,6 @@ export class DeviceViewer {
     this.holder = holder;
     this.options = options;
     this.renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-    this.renderer.outputColorSpace = SRGBColorSpace;
-    this.renderer.toneMapping = ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
     this.canvas = this.renderer.domElement;
     this.canvas.className = "canvas";
     this.canvas.setAttribute("part", "canvas");
@@ -148,10 +146,11 @@ export class DeviceViewer {
     this.fit();
   }
 
-  /** Loads the device from an address or a .glb's bytes, and frames it. */
-  async load(source: string | ArrayBuffer): Promise<void> {
+  /** Loads the device from an address or a .glb's bytes, and frames it once `fill` has put into it what it holds. */
+  async load(source: string | ArrayBuffer, fill?: (device: Object3D) => Promise<void>): Promise<void> {
     const loader = new GLTFLoader();
     const gltf = typeof source === "string" ? await loader.loadAsync(source) : await loader.parseAsync(source, "");
+    await fill?.(gltf.scene);
     if (this.disposed) return;
     const device = gltf.scene;
     this.device = device;
@@ -175,10 +174,13 @@ export class DeviceViewer {
     this.root.add(device);
     this.frameDevice();
     const before = this.root.children.length;
+    if (this.options.ground) shadowGround(device, this.root);
     const glow = addGlow(device, this.root, this.options);
     this.pools = this.root.children.slice(before).filter((child) => child instanceof Mesh);
     this.textures.push(...glow.textures);
     this.flies.push(...glow.flies);
+    this.gaps = dress(this.renderer, this.scene, this.camera, device, this.root.children.slice(before));
+    this.fit();
     this.paintAll();
     this.setPrint(this.printWords);
     this.applyHome();
@@ -229,6 +231,7 @@ export class DeviceViewer {
   setFlipped(flipped: boolean): void {
     this.flipped = flipped;
     this.root.rotation.y = flipped ? Math.PI : 0;
+    this.renderer.shadowMap.needsUpdate = true;
     this.paintAll();
     this.wake();
   }
@@ -302,16 +305,9 @@ export class DeviceViewer {
     document.removeEventListener("visibilitychange", this.onVisibility);
     this.resize.disconnect();
     this.controls.dispose();
-    // everything the graphics card holds for the device: geometries, materials and every picture a material has (the model's own, not only the map)
-    this.scene.traverse((node) => {
-      if (!(node instanceof Mesh || node instanceof Sprite)) return;
-      node.geometry.dispose();
-      for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
-        for (const value of Object.values(material)) if (value && (value as Texture).isTexture) (value as Texture).dispose();
-        material.dispose();
-      }
-    });
+    freeAll(this.scene);
     for (const texture of this.textures) texture.dispose();
+    this.gaps?.dispose();
     this.environment.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();
@@ -319,7 +315,6 @@ export class DeviceViewer {
   }
 
   // ---------------------------------------------------------------------------------------------------------------------------------
-
   /** The camera where the device is seen best: a front three-quarter view, from higher up for a flat board. The same rule the drawing is made from. */
   private frameDevice(): void {
     if (!this.device) return;
@@ -428,11 +423,15 @@ export class DeviceViewer {
     if (!ambient) this.controls.autoRotate = false;
     const changed = this.controls.update(dt);
     if (ambient) this.animate(dt, now);
-    if (this.step?.(dt)) this.needsDraw = true;
+    if (this.step?.(dt)) {
+      this.needsDraw = true;
+      this.renderer.shadowMap.needsUpdate = true;
+    }
     const due = now - this.lastDraw >= 1000 / AMBIENT_FPS - 2;
     if (this.needsDraw || changed || this.tween || (ambient && due)) {
       hideFromBelow(this.pools, this.camera);
       this.renderer.render(this.scene, this.camera);
+      this.gaps?.draw(this.renderer);
       this.lastDraw = now;
       this.needsDraw = false;
       this.canvas.dataset.frames = String(++this.frames);
@@ -451,6 +450,7 @@ export class DeviceViewer {
     const h = Math.max(1, this.holder.clientHeight);
     this.renderer.setPixelRatio(pixelRatioFor(w, h, window.devicePixelRatio));
     this.renderer.setSize(w, h, false);
+    this.gaps?.size(this.canvas.width, this.canvas.height);
     this.camera.aspect = w / h;
     this.lens();
     this.wake();

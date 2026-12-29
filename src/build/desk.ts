@@ -5,12 +5,15 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { sideGeometry } from "./desk-side.ts";
 import { seam } from "./gadgets/parts.ts";
 import { perforation } from "./macs.ts";
+import { openings } from "./perf-openings.ts";
 import { type CapShape, type KeyLayout, placeCaps, pressCaps } from "./keys.ts";
 import type { DeviceState } from "../moving.ts";
 import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
 import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, seamGeometry, sweptSide } from "./shell.ts";
 import { type Laid, wireGeometry } from "./wire.ts";
+import { phones } from "./bore.ts";
+import { drawPort, PORTS, type PortKind } from "./ports.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -29,6 +32,9 @@ export type Face = "front" | "back" | "left" | "right" | "top";
 export type MarkKind = "screen" | "lcd" | "dark" | "panel" | "slot" | "key" | "metal" | "shell" | "light" | "louvre" | "perf";
 
 export interface Mark {
+  socket?: PortKind;
+  /** A round sound socket: the one earphones go into, or one of a row of them. */
+  sound?: "phones" | "audio";
   /** The face, how far out it is along its axis, and the tilt it shares with its piece. */
   face: Face;
   at: number;
@@ -179,16 +185,21 @@ export function sliced(outline: readonly (readonly [number, number])[], across: 
 /** Marks on one face: `on(z).mark(...)`. */
 export const onFace = (face: Face, at: number, frame?: THREE.Matrix4) => {
   const mark = (kind: MarkKind, x: number, y: number, w: number, h: number, more: Partial<Mark> = {}): Piece => ({ is: "mark", face, at, frame, kind, x, y, w, h, ...more });
+  const socket = (kind: PortKind, x: number, y: number, standing = false, more: Partial<Mark> = {}): Piece => {
+    const { w, h } = PORTS[kind];
+    return mark("slot", x, y, standing ? h : w, standing ? w : h, { socket: kind, r: kind === "usb-c" ? h / 2 : 0.6, over: 1, ...more });
+  };
   return {
     mark,
+    socket,
     /** A round mark: `d` across. */
     round: (kind: MarkKind, x: number, y: number, d: number, more: Partial<Mark> = {}): Piece => mark(kind, x, y, d, d, { round: true, ...more }),
     /** A socket: a dark rounded mouth. */
     port: (x: number, y: number, w: number, h: number, r = Math.min(w, h) * 0.2, more: Partial<Mark> = {}): Piece => mark("slot", x, y, w, h, { r, over: 1, ...more }),
     /** A USB-C or Thunderbolt socket, on its side as the small Macs have them, or standing. */
-    usbc: (x: number, y: number, standing = true): Piece => mark("slot", x, y, standing ? 3.2 : 8.8, standing ? 8.8 : 3.2, { r: 1.5, over: 1 }),
-    usba: (x: number, y: number, standing = false): Piece => mark("slot", x, y, standing ? 5.6 : 13, standing ? 13 : 5.6, { r: 0.6, over: 1 }),
-    jack: (x: number, y: number, d = 4): Piece => mark("slot", x, y, d, d, { round: true, over: 1 }),
+    usbc: (x: number, y: number, standing = true): Piece => socket("usb-c", x, y, standing),
+    usba: (x: number, y: number, standing = false): Piece => socket("usb-a", x, y, standing),
+    jack: (x: number, y: number, d = 4, sound: Mark["sound"] = "audio"): Piece => mark("slot", x, y, d, d, { round: true, over: 1, sound }),
   };
 };
 
@@ -373,11 +384,11 @@ function signGeometry(sign: Sign, thick: number): THREE.BufferGeometry {
   return all;
 }
 
-function markMesh(m: Box, mark: Mark) {
+function markMesh(m: Box, mark: Mark, sockets: readonly Mark[] = []) {
   const turn = FACE_TURN[mark.face];
   if (mark.kind === "perf" && mark.holes) {
     const [across, down, dot] = mark.holes;
-    perforation(m, `${mark.face}-${Math.round(Math.abs(mark.x))}-${Math.round(mark.y)}`, facePoint(mark.face, mark.at, mark.x, mark.y, LIFT.perf), turn, mark.w, mark.h, across, down, dot, mark.mat ?? "alu");
+    perforation(m, `${mark.face}-${Math.round(Math.abs(mark.x))}-${Math.round(mark.y)}`, facePoint(mark.face, mark.at, mark.x, mark.y, LIFT.perf), turn, mark.w, mark.h, across, down, dot, mark.mat ?? "alu", openings(mark, sockets));
     return;
   }
   const material = mark.mat ?? DEFAULT_MATERIAL[mark.kind];
@@ -391,12 +402,17 @@ function markMesh(m: Box, mark: Mark) {
   }
   eachOfMark(mark, (x, y) => {
     const at = facePoint(mark.face, mark.at, x, y, lift);
-    if (mark.line) {
+    if (mark.socket) {
+      drawPort(m, mark.socket, facePoint(mark.face, mark.at, x, y), [turn[0], turn[1], mark.h > mark.w ? 90 : 0]);
+    } else if (mark.line) {
       const r = Math.min(mark.round ? mark.w : (mark.r ?? 0.01), Math.min(mark.w, mark.h) / 2 - 0.01);
       const shape = roundedSquare(mark.w, mark.h, r, mark.round ? 6 : 3);
       shape.holes.push(new THREE.Path(roundedSquare(mark.w - 2 * mark.line, mark.h - 2 * mark.line, Math.max(0.01, r - mark.line), mark.round ? 6 : 3).getPoints().reverse()));
       m.add(material, new THREE.ShapeGeometry(shape), at, turn);
-    } else if (mark.round) m.add(material, disc(mark.w / 2, mark.seg ?? (mark.w > 12 ? 28 : 14)), at, turn);
+    } else if (mark.round) {
+      const round = disc(mark.w / 2, mark.seg ?? (mark.w > 12 ? 28 : 14));
+      m.add(material, mark.sound ? phones(round, mark.sound) : round, at, turn);
+    }
     else if (mark.r) {
       const g = new THREE.ShapeGeometry(roundedSquare(mark.w, mark.h, Math.min(mark.r, Math.min(mark.w, mark.h) / 2 - 0.01), 3));
       m.add(material, g, at, turn);
@@ -424,6 +440,7 @@ export function deskMesh(m: Box, spec: DeskSpec, state?: DeviceState) {
     if (part.swing) m.swing([...(own.nodes.get("body")?.parts.values() ?? [])].flat(), part.at, part.swing.axis, part.swing.shut, part.swing.open);
     for (const [mat, list] of own.nodes.get("body")?.parts ?? []) for (const g of list) m.add(mat, g, [-part.at[0], -part.at[1], -part.at[2]], [0, 0, 0], { node });
   }
+  const sockets = spec.pieces.filter((piece): piece is Mark & { is: "mark" } => piece.is === "mark" && Boolean((piece as Mark).socket || (piece as Mark).sound));
   for (const piece of spec.pieces) {
     if (piece.only === "drawing") continue;
     if (moving && piece.is === "keys") {
@@ -470,7 +487,7 @@ export function deskMesh(m: Box, spec: DeskSpec, state?: DeviceState) {
         const node = m.node(`perf-${across}-${down}-${dot}-foot`, [0, (piece.y0 + piece.y1) / 2, 0], { uv: true });
         m.add(piece.mat, new THREE.CylinderGeometry(piece.r1, piece.r0, piece.y1 - piece.y0, 64, 1, true), [0, 0, 0], [0, 0, 0], { node });
       } else if (piece.is === "screen") litScreen(m, piece.at, [0, 0, 0], piece.w, piece.h, { radius: piece.radius ?? 0, kind: piece.kind ?? "desktop" });
-      else markMesh(m, piece);
+      else markMesh(m, piece, sockets);
     });
   }
   for (const print of spec.prints ?? []) m.within(print.frame ?? flat, () => m.printFace(print.id, print.at, print.turn, print.w, print.h));

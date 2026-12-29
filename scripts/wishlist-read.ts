@@ -1,6 +1,8 @@
 // Reads data/wishlist.json into the catalogue's entries: for a machine with no mesh yet, a key, a name, its shelf, maker and family; for a real machine a built mesh already covers, which mesh. Nothing
 // else of the file goes in the package: its sizes and sources stay in data/.
 import type { CoveredDevice, PlannedDevice } from "../src/wishlist.ts";
+import type { MachineDates } from "../src/tags.ts";
+import { isModelPage } from "./tag-rules.ts";
 import { type MachineTagRow, readMachineTagIds } from "./machine-tag-rules.ts";
 
 const SHELF_OF_PHASE: Readonly<Record<number, string>> = { 1: "phones", 2: "consoles", 3: "computers", 4: "apple", 5: "microsoft", 7: "raspberry-pi", 8: "tv", 9: "android", 10: "boards", 11: "mini-pcs", 12: "next", 13: "calculators", 14: "music", 15: "laptops", 16: "headsets", 17: "gadgets", 18: "readers", 19: "nas" };
@@ -19,10 +21,48 @@ export function readTags(data: unknown, colours: Readonly<Record<string, readonl
 const UNSURE_YEAR = /\byear (?:not confirmed|from memory)|year not (?:found|confirmed)|year itself is unconfirmed|treat as unconfirmed|the year is when/i;
 
 /** The release year of every machine that has a sure one, for src/tags.data.ts. A year its own row doubts stays out: a blank, not a guess. */
-export function readYears(data: unknown): Record<string, number> {
+export function readYears(data: unknown, dates = readDates(data as readonly DateRow[])): Record<string, number> {
   const years: Record<string, number> = {};
-  for (const raw of data as { key: string; year?: number | null; notes?: string }[]) if (raw.year && !UNSURE_YEAR.test(raw.notes ?? "")) years[raw.key] = raw.year;
+  for (const raw of data as { key: string; year?: number | null; notes?: string }[]) {
+    if (UNSURE_YEAR.test(raw.notes ?? "")) continue;
+    const released = dates[raw.key]?.released;
+    if (raw.year) years[raw.key] = raw.year;
+    else if (released) years[raw.key] = Number(released.slice(0, 4));
+  }
   return years;
+}
+
+interface DateRow extends Partial<MachineDates> {
+  key: string;
+  name: string;
+  factsSources?: readonly string[];
+  supportSource?: string;
+}
+
+export function wholeDate(date: string | null | undefined): date is string {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const day = new Date(date);
+  return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === date;
+}
+
+const modelPage = (name: string, page: string) => /^https?:\/\/\S+$/.test(page) && isModelPage(name, page);
+
+/** A last update can be followed by another. An end to support needs its own page. */
+export function readDates(rows: readonly DateRow[]): Record<string, Partial<MachineDates>> {
+  const dates: Record<string, Partial<MachineDates>> = {};
+  for (const row of rows) {
+    const own: Partial<MachineDates> = {};
+    if (row.factsSources?.some((page) => modelPage(row.name, page))) {
+      for (const field of ["released", "discontinued", "lastUpdate"] as const) {
+        if (wholeDate(row[field])) own[field] = row[field];
+      }
+    }
+    if (wholeDate(row.supportEnded) && row.supportSource && modelPage(row.name, row.supportSource)) {
+      own.supportEnded = row.supportEnded;
+    }
+    if (Object.keys(own).length) dates[row.key] = own;
+  }
+  return dates;
 }
 
 /** The aliases of every machine that has any, for src/aliases.data.ts. */

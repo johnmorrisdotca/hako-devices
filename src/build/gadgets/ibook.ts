@@ -1,10 +1,12 @@
-// Blue and white, 300 MHz. Apple gives 13.5 by 11.6 inches and an average
+// The clamshell iBook. Apple gives 13.5 by 11.6 inches and an average
 // thickness of 1.8 inches. The handle spans the thick end of the wedge.
+// The 2000 models have the same case in other colours, with a FireWire port.
+import { outline, port, type PortKind, PORTS } from "../ports.ts";
 import { CubicBezierCurve, Vector2, Vector3 } from "three";
 import { ibookGrip, ibookHinge, ibookJack, trayCentre } from "../../ibook-moving.ts";
 import { type DeviceState, openOf, placesOf, plugOf } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
-import type { Vec3 } from "../kit.ts";
+import type { Material, Vec3 } from "../kit.ts";
 import { type Lay, seated } from "../placing.ts";
 import { atHeight, bar, circle, dots, facing, type Gadget, grid, inset, moveAll, type Piece, place, type Point, roundRect, sheet, skin, solid, stud } from "../solid.ts";
 import { stuck } from "../sticker.ts";
@@ -13,9 +15,8 @@ import { layer, plate } from "./flat-shell.ts";
 import { bayShape, doorShape, ibookAirport, ibookAdapter, ibookBattery, ibookBatteryDoor, ibookBay, ibookKeyboard, ibookShield, keyboardWell } from "./ibook-parts.ts";
 import { detail, fitted } from "./organiser-parts.ts";
 import { crossScrew, eased } from "./pocket-parts.ts";
-import { tub } from "./usb-parts.ts";
+import { earphones } from "../bore.ts";
 
-const key = "ibook-1999";
 const fine = { weight: 0.5, plain: true };
 const rim = { weight: 1.3, plain: true };
 const blue = "plastic-bondi";
@@ -127,8 +128,8 @@ function chassis(): Piece[] {
   const inside = base.flatMap(([x, y]): Point[] => {
     if (x === half && y === -61) return [[half, -76], [22, -76], [22, 76]];
     if (x === half && y === 4) return [];
-    if (x === -half && y === 76) return [[-half, 76], [-half + 7, 76], [-half + 7, 64], [-half, 64], [-half, 42], [-half + 5, 42], [-half + 5, 19], [-half, 19]];
-    if (x === -half && y === 4) return [[-half, 4], [-half + 6, 4], [-half + 6, -39], [-half, -39]];
+    if (x === -half && y === 76) return [[-half, 76], [-half + 10, 76], [-half + 10, 64], [-half, 64], [-half, 42], [-half + 12, 42], [-half + 12, 19], [-half, 19]];
+    if (x === -half && y === 4) return [[-half, 4], [-half + 9, 4], [-half + 9, -39], [-half, -39]];
     return [[x, y]];
   });
   const middle = solid("console-aqua", layer(inside, 7.1, 17, [bay]), top(0, 0, 0), rim);
@@ -170,38 +171,30 @@ function deckDetails(): Piece[] {
   ];
 }
 
-function sockets(): Piece[] {
+function sockets(fireWire: boolean): Piece[] {
   const pieces: Piece[] = [];
-  // Both network openings have a stepped latch pocket. The 2000
-  // FireWire port would sit between USB and the headphone socket.
-  for (const [z, w, count] of [[-99, 11, 4], [-74, 15, 8]]) {
-    const at = facing.left(z === -99 ? -168 : -half, 11.4, z);
-    const shape = roundRect(w, 10, 0.6, 1);
-    pieces.push(
-      solid("band-grey", tub(roundRect(w + 2, 12, 1, 1), shape, 6, 5.8), at.clone().multiply(place(0, 0, -6)), fine),
-      sheet("hole", shape, at, { weight: 0.5, lift: 0.1 }),
-      sheet("plastic-white", roundRect(w - 2, 6, 0.4, 1), at.clone().multiply(place(0, -1, 0.15)), detail),
-      ...Array.from({ length: count }, (_, i) => bar("gold", 0.58, 0.5, 4, 0, at.clone().multiply(place(i - (count - 1) / 2, 3.9, -3)), detail)),
-    );
-  }
-  const usb = facing.left(-half + 0.31, 11.6, -31);
-  pieces.push(
-    sheet("plastic-bondi", roundRect(24, 13, 5, 4), usb, fine),
-    sheet("steel", roundRect(15, 7.8, 1, 2), usb, { ...fine, lift: 0.13 }),
-    sheet("hole", roundRect(12.4, 4.8, 0.5, 2), usb, { weight: 0.3, lift: 0.2 }),
-    sheet("plastic-white", roundRect(11.5, 1.6, 0.15, 1), usb, { ...detail, lift: 0.3 }),
-  );
+  // The modem, Ethernet, USB and, from 2000, FireWire, in that order along the left side. A plate closes the recess each of the last three stands in.
+  const behind = (kind: PortKind, x: number, y: number, z: number, width: number, height: number, colour: Material = "plastic-black") => {
+    const at = facing.left(x, y, z);
+    const socket = port(kind, at, colour, false, 16);
+    socket[0].mesh.userData.open = true;
+    pieces.push(sheet("plastic-bondi", roundRect(width, height, 3, 2), at, { ...fine, holes: [outline(PORTS[kind], 16)] }), ...socket);
+  };
+  pieces.push(...port("rj-11", facing.left(-168, 11.4, -99), "plastic-black", false, 16));
+  behind("ethernet", -half + 0.31, 12.4, -70, 15, 12.5);
+  behind("usb-a", -half + 0.31, 11.6, -31, 24, 13, "plastic-white");
+  if (fireWire) behind("firewire-400", -half + 0.31, 11.6, -2, 15, 10);
   for (const [at, r] of [[facing.left(-half + 1.2, 11.5, 27), 2.1], [facing.right(...ibookJack), 4.9]] as const) {
     pieces.push(
       stud("band-grey", r + 3, 1.1, 0, at, fine, 18),
       sheet("steel", circle(r + 1.4, 16), at, { ...fine, lift: 1.15 }),
-      sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 }),
+      r < 3 ? earphones(sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 }), 16) : sheet("hole", circle(r, 16), at, { weight: 0.4, lift: 1.2 }),
     );
   }
   return pieces;
 }
 
-function tray(state?: DeviceState): Gadget {
+function tray(key: string, state?: DeviceState): Gadget {
   const [x, y, z] = trayCentre;
   const at = top(x, y, z);
   const outer = roundRect(136, 146, 5, 3);
@@ -244,8 +237,15 @@ function well(): Piece[] {
   ];
 }
 
-export function ibook(_lay?: Lay, state?: DeviceState): Doored {
-  const model: Doored = { pieces: [...chassis(), ...hinge(), ...sockets(), ...deckDetails(), ...well()] };
+// The shell's blue plastics, in the colour of the model.
+function dyed<T extends Gadget>(gadget: T, tint?: Material): T {
+  if (!tint) return gadget;
+  const blues: readonly string[] = ["console-aqua", "plastic-bondi", "frosted-teal"];
+  return { ...gadget, pieces: gadget.pieces.map((piece) => "mat" in piece && blues.includes(piece.mat) ? { ...piece, mat: tint } : piece) };
+}
+
+const clamshell = (key: string, tint?: Material, fireWire = false) => (_lay?: Lay, state?: DeviceState): Doored => {
+  const model: Doored = { pieces: [...chassis(), ...hinge(), ...sockets(fireWire), ...deckDetails(), ...well()] };
   const slots = placesOf(key);
   const seat = (name: string, part: Gadget) => fitted(model, place(...slots[name].at), part, name, state, key);
   seat("battery", ibookBattery());
@@ -254,7 +254,7 @@ export function ibook(_lay?: Lay, state?: DeviceState): Doored {
   seat("keyboard", ibookKeyboard());
 
   for (const name of ["lid", "handle", "tray"]) {
-    const part = name === "lid" ? lidPanel() : name === "handle" ? handle() : tray(state);
+    const part = name === "lid" ? lidPanel() : name === "handle" ? handle() : tray(key, state);
     if (opens(state, name) || (name === "tray" && state?.with?.disc) || (name === "lid" && openOf(state, "keyboard"))) {
       const door = doorOf(key, name, state, part);
       if (name === "lid" && openOf(state, "keyboard")) door.open = Math.max(door.open, 0.88);
@@ -266,14 +266,19 @@ export function ibook(_lay?: Lay, state?: DeviceState): Doored {
     if (door.name === "keyboard") door.pressed = state?.pressed ?? [];
     if (door.name === "battery" || door.name === "battery-door") door.behind = true;
   }
-  return model;
-}
+  return { ...dyed(model, tint), doors: model.doors?.map((door) => dyed(door, tint)) };
+};
+
+export const CLAMSHELL_IBOOKS = {
+  "ibook-1999": clamshell("ibook-1999"),
+  "ibook-firewire": clamshell("ibook-firewire", "clamshell-indigo", true),
+  "ibook-se": clamshell("ibook-se", "plastic-graphite", true),
+  "ibook-keyboard": ibookKeyboard,
+};
 
 export const IBOOK = {
-  "ibook-1999": ibook,
   "ibook-battery": ibookBattery,
   "ibook-battery-door": ibookBatteryDoor,
-  "ibook-keyboard": ibookKeyboard,
   "ibook-power-adapter": ibookAdapter,
   "ibook-airport-card": ibookAirport,
   "ibook-ram-shield": ibookShield,

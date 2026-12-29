@@ -8,7 +8,7 @@ import type { SoundKind } from "../src/moving.ts";
 
 const KINDS = Object.keys(CLIPS) as SoundKind[];
 /** Keys whose way back is too faint to be worth a sound. */
-const ONE_WAY: readonly SoundKind[] = ["desk-key", "thumb-key"];
+const ONE_WAY: readonly SoundKind[] = ["desk-key", "thumb-key", "scroll-tick"];
 
 const bytesOf = (clip: string) => Buffer.from(clip, "base64");
 const all = async (): Promise<[SoundKind, KindTakes][]> => Promise.all(KINDS.map(async (kind) => [kind, await CLIPS[kind]()] as [SoundKind, KindTakes]));

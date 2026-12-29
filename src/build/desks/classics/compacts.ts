@@ -57,7 +57,16 @@ export const MAC_128K = compact({
   picture: [175, 130],
   y: 240,
   front: (f) => [f.mark("dark", 0, 130, 225, 1.4), f.mark("slot", 42, 82, 92, 5, { r: 2 }), f.mark("dark", 0, 28, 225, 1.4)],
-  back: plainBack,
+  // measured off a scan of an original Macintosh's back: mouse, floppy, printer, modem and sound along the foot, the power inlet and its switch above
+  back: (b) => [
+    b.socket("de-9-female", -82, 20),
+    b.socket("db-19", -33, 20),
+    b.socket("de-9-female", 17, 20),
+    b.socket("de-9-female", 59, 20),
+    b.jack(87, 20, 9),
+    b.socket("mains-c14", 98, 105),
+    b.mark("key", 100, 160, 14, 26, { r: 2 }),
+  ],
 });
 
 export const MAC_SE = compact({
@@ -92,7 +101,15 @@ export const MAC_CLASSIC = compact({
   y: 232,
   r: 12,
   front: (f) => [f.mark("slot", 44, 98, 92, 4, { r: 1 }), f.mark("dark", 0, 62, 220, 1.2, { rows: 3, gapY: 9 }), f.round("dark", 100, 98, 3)],
-  back: plainBack,
+  // from a photograph of a Classic II's row of sockets, less its microphone's
+  back: (b) => [
+    b.socket("adb", -76, 30),
+    b.socket("db-19", -40, 30),
+    b.socket("db-25", 17, 30),
+    b.socket("mini-din-8", 56, 30),
+    b.socket("mini-din-8", 75, 30),
+    b.jack(93, 30, 9),
+  ],
 });
 
 /** The Color Classic: a taller face with the picture in a deep wide recess, the slot and the buttons below it, a speaker in the base between two round feet. */

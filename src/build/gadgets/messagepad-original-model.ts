@@ -1,12 +1,14 @@
 // Original MessagePad H1000, 1993. Smithsonian overall size 114 × 24 × 182 mm.
 // Apple TIL 12790 gives 114.3 × 19.05 × 184.75 mm. The front follows the
 // Smithsonian photograph. The chin depth, pen length and switch travel are estimates.
+import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
 import { filleted, heightAt } from "../forms.ts";
 import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { bar, circle, facing, type Gadget, inset, type Piece, place, type Point, rod, roundRect, sheet, skin, softNormals, solid, stud, turned } from "../solid.ts";
+import { bar, circle, facing, type Gadget, inset, type Piece, place, type Point, roundRect, sheet, skin, softNormals, solid, stud, turned } from "../solid.ts";
+import { loadCells } from "./bays.ts";
 import { flats, spot, strokes } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { detail, fitted } from "./organiser-parts.ts";
@@ -131,21 +133,19 @@ export function messagePadDoor(): Gadget {
 
 /** The two pairs of AAA cells sit one behind the other. The outer pair is
  * visible under the retaining strip, with a second pair on the reverse. */
-export function messagePadPack(): Gadget {
+export function messagePadPack(_lay?: Lay, state?: DeviceState, mounted = false): Gadget {
   const rows = [8.2, 20.8];
-  const cells = [4.5, 13.3].flatMap((z) => rows.flatMap((y) => [
-    rod("console-night", 4.25, 43, place(0, y, z, 0, 0, 90), { weight: 0.45, tint: true }, 20),
-    rod("steel", 1.85, 1.4, place(22.2, y, z, 0, 0, 90), { weight: 0.3, tint: true }, 12),
-    rod("steel", 3.8, 0.35, place(-21.6, y, z, 0, 0, 90), { weight: 0.3, tint: true }, 12),
-  ]));
+  const cells: Gadget = { pieces: [] };
+  if (mounted) loadCells(cells, key, state, [-14.5, 4, -16.3]);
+  else loadCells(cells, "messagepad-battery-pack", state);
   return { pieces: [
     // The backing and the narrow rails wrap the two layers on their edges.
-    body("case-dusk", plate(-29.6, 0, 29.6, 29, 1.1, 3), 8.78, 9.02, {}, place(), { weight: 0.4, plain: true }),
-    ...cells,
+    body("case-dusk", plate(-29.6, 0, 29.6, 29, 1.1, 3), 10.6, 10.8, {}, place(), { weight: 0.4, plain: true }),
+    ...cells.pieces,
     bar("alu-dark", 31, 27, 0.65, 0.25, place(0, 14.5, -0.1), { weight: 0.45, tint: true }, 1),
     ...[-1, 1].flatMap((s) => [
-      bar("case-ink", 6.6, 29, 17.6, 0.6, place(s * 26.3, 14.5, 8.8), { weight: 0.45 }, 2),
-      bar("case-ink", 46, 2.8, 17.6, 0.5, place(0, 14.5 + s * 13, 8.8), { weight: 0.45 }, 1),
+      bar("case-ink", 6.6, 29, 21.4, 0.6, place(s * 26.3, 14.5, 10.7), { weight: 0.45 }, 2),
+      bar("case-ink", 46, 2.8, 21.4, 0.5, place(0, 14.5 + s * 13, 10.7), { weight: 0.45 }, 1),
       ...rows.map((y) => bar("steel", 3.4, 5.6, 0.55, 0.16, place(s * 27.5, y, -0.25), detail, 1)),
     ]),
     flats("gold", [spot(26, 5, 3, 4), spot(26, -5, 3, 4)], facing.back(0, 14.5, 0), { ...detail, lift: 0.7 }),
@@ -172,8 +172,7 @@ function sockets(): Piece[] {
     body("alu-dark", circle(5.6, 24), 0, 5, { holes: [circle(4.75, 24)] }, serial, detail),
     sheet("hole", circle(4.75, 24), serial, { ...detail, lift: 0.6 }),
     flats("steel", [[-2.3, 1.7], [0, 2.5], [2.3, 1.7], [-2.3, -0.4], [0, -0.4], [2.3, -0.4], [-1.2, -2.2], [1.2, -2.2]].map(([x, y]) => circle(0.39, 8, x, y)), serial, { ...detail, lift: 0.67 }),
-    sheet("hole", circle(3.7, 20), power, { ...detail, lift: 0.02 }),
-    stud("steel", 0.9, 4.6, 0.2, power, detail, 10),
+    ...port("barrel", power),
   ];
 }
 
@@ -242,8 +241,8 @@ export function messagePad(_lay?: Lay, state?: DeviceState): Doored {
   const model: Doored = { pieces: [...front(), ...channel(), ...edges(), ...rear()] };
   fitted(model, place(52.6, 45, -8.5), messagePadPen(), "stylus", state);
   // The holder lies behind the opaque chin in the front-facing drawing.
-  const pack = messagePadPack();
-  fitted(model, place(-14.5, 4, -14.4), { pieces: pack.pieces.map((p) => ({ ...p, ...detail })) }, "pack", state);
+  const pack = messagePadPack(undefined, state, true);
+  fitted(model, place(-14.5, 4, -16.3), { pieces: pack.pieces.map((p) => ({ ...p, ...detail })) }, "pack", state);
   fitted(model, place(-14.5, 0, back), messagePadDoor(), "battery", state, key);
   fitted(model, facing.right(46.5, 5, -8.5), messagePadPorts(), "ports", state, key);
   return model;

@@ -1,4 +1,5 @@
 // The curved G3 All-in-One and eMac.
+import * as THREE from "three";
 import { lean, type DeskSpec, onFace, sliced } from "../../desk.ts";
 import { PLATINUM } from "./shared.ts";
 
@@ -57,7 +58,9 @@ export const EMAC: DeskSpec = (() => {
   const degrees = 9;
   const frame = lean(degrees, 10, F);
   const f = onFace("front", F, frame);
-  const right = onFace("right", W * 0.46);
+  // the shell's right side draws in towards the back: a face `out` from the middle, turned as the side turns at `x`, which runs back along it
+  const side = (x: number, out: number, turn: number) =>
+    onFace("right", out, new THREE.Matrix4().makeTranslation(out, 0, -x).multiply(new THREE.Matrix4().makeRotationY((turn * Math.PI) / 180)).multiply(new THREE.Matrix4().makeTranslation(-out, 0, x)));
   return {
     pieces: [
       { is: "loft", mat: "pale-glass", frame, rings: sliced(outline, (t) => ({ w: W - (t - 0.35) * 420, r: 26 + t * 90 }), 4, { degrees, pivot: [10, F], from: 0.84, to: 1 }) },
@@ -67,16 +70,12 @@ export const EMAC: DeskSpec = (() => {
       f.round("dark", -130, 72, 42),
       f.round("dark", 130, 72, 42),
       f.mark("shell", 0, 72, 150, 34, { r: 17, mat: "plastic-white" }),
-      // measured off a photograph of its right side: the sockets in a long dish, the power button behind it
-      right.mark("shell", -61, 67, 155, 20, { r: 10, mat: "plastic-grey" }),
-      right.jack(-129, 67, 5),
-      right.jack(-114, 67, 5),
-      ...[-102, -90, -80].map((x) => right.port(x, 67, 5.6, 13, 0.6, { over: 1 })),
-      ...[-69, -57].map((x) => right.port(x, 67, 6.3, 10, 1, { over: 1 })),
-      right.port(-42, 67, 10, 10, 1, { over: 1 }),
-      right.port(-22, 67, 13, 12, 1, { over: 1 }),
-      right.port(-5, 67, 5, 10, 1, { over: 1 }),
-      right.round("key", 35, 70, 12),
+      // measured off a photograph of its right side: the sockets in a row, the power button behind them, each on the shell where it stands
+      ...([
+        [-129, "audio", 203, 0], [-114, "audio", 203, 0], [-102, "usb-a", 203, 0], [-90, "usb-a", 203, 0], [-78, "usb-a", 202.6, 4], [-66, "firewire-400", 201.7, 5],
+        [-53, "firewire-400", 198.3, 27], [-37, "rj-11", 190, 28], [-20, "ethernet", 181.3, 28], [-3, "mini-vga", 172.5, 28],
+      ] as const).map(([x, kind, out, turn]) => (kind === "audio" ? side(x, out, turn).jack(x, 67, 5) : side(x, out, turn).socket(kind, x, 67, true))),
+      side(35, 152, 28).round("key", 35, 70, 12),
     ],
     prints: [{ id: "front", at: [0, 60, F + 0.3], turn: [0, 0, 0], w: 110, h: 20 }],
   };

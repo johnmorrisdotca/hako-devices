@@ -72,7 +72,8 @@ function panel(door: Door): Gadget {
 export function doorMesh(m: Box, doors: readonly Door[]): void {
   for (const door of doors) {
     const { opening, open } = door;
-    const at = [...opening.hinge.at] as Vec3;
+    // a part that turns twice under one name: its second axis goes round with the first turn
+    const at = door.on?.name === door.name ? new THREE.Vector3(...opening.hinge.at).applyMatrix4(position(door.on)).toArray() as Vec3 : [...opening.hinge.at] as Vec3;
     const axis = [...opening.hinge.axis] as Vec3;
     const on = door.on ? { on: `open-${door.on.name}` } : {};
     const motion = {
@@ -95,14 +96,24 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
       for (const [mat, shapes] of sticker.parts) for (const shape of shapes) m.add(mat, shape, undefined, undefined, { node: label });
       parts.push(...sticker.parts);
     }
+    // A lit screen on the panel keeps its own node, which the viewer paints, and goes with the panel.
+    for (const [name, lit] of own.nodes) {
+      if (!name.startsWith("screen-")) continue;
+      const screen = m.node(name, lit.at, { uv: true, extras: { on: node } });
+      for (const [mat, shapes] of lit.parts) for (const shape of shapes) m.add(mat, shape, undefined, undefined, { node: screen });
+      parts.push(...lit.parts);
+    }
     const keys = own.nodes.get("press");
     if (keys) {
       const buttons = m.node("press", [0, 0, 0], { extras: { ...keys.extras, on: node } });
       for (const [mat, shapes] of keys.parts) for (const shape of shapes) m.add(mat, shape, undefined, undefined, { node: buttons });
       parts.push(...keys.parts);
     }
+    // a cell in or on the panel is carried by it
+    for (const cell of own.held) m.hold(cell.key, cell.under, cell.at, cell.room, node);
+    const carried = own.held.map(({ at, room }) => room.clone().applyMatrix4(at));
     const back = position(door).invert();
-    m.roams(parts.flatMap(([, shapes]) => shapes), back, position(door, 1).multiply(back));
+    m.roams([...parts.flatMap(([, shapes]) => shapes), ...carried], back, position(door, 1).multiply(back));
     if (door.margin) m.swung.open.expandByVector(new THREE.Vector3(door.margin, 0, 0));
     // the caller's words lie on the door and turn with it
     for (const print of door.prints ?? []) m.printFace(print.id, print.at, print.turn, print.w, print.h, position(door), { on: node });
@@ -117,7 +128,7 @@ export function doorDrawing(d: Drawing, m: Box, doors: readonly Door[]): void {
   }
   const front = doors.filter(door => !door.behind);
   if (!front.length) return;
-  const own = new Set([...m.nodes].filter(([name, node]) => name.startsWith("open-") || (name.startsWith("press") && node.extras?.on)).flatMap(([, node]) => [...node.parts.values()].flat()));
+  const own = new Set([...m.nodes].filter(([name, node]) => name.startsWith("open-") || ((name.startsWith("press") || name.startsWith("screen-")) && node.extras?.on)).flatMap(([, node]) => [...node.parts.values()].flat()));
   const [mine, rest] = [true, false].map((is) => shapesOf(m).filter(({ shape }) => own.has(shape) === is));
   d.over(COVER, () => d.without(hiddenBy(d, mine, rest), () => void gadgetDrawing(d, { pieces: front.flatMap((door) => panel(door).pieces) })));
 }

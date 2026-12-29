@@ -119,7 +119,7 @@ export const MEGA_DRIVE_MODEL_1: DeskSpec = {
     { is: "block", mat: "plastic-light-grey", x: -74, z: 92, w: 22, d: 10, y0: LOW, y1: LOW + 1.6, fine: true },
     // the front: the headphone socket at the left, and the two sockets for the controllers in the tray
     front.round("metal", -97, 26, 5),
-    front.round("slot", -97, 26, 2.6, { over: 1 }),
+    front.jack(-97, 26, 3.6, "phones"),
     ...socket(40.5),
     ...socket(74.5),
   ],

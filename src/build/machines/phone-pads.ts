@@ -84,25 +84,6 @@ export const dynatac: readonly PadKey[] = lettered("phone", [
   key("snd", rounded(15.5, 80.5, 13, 8, 1.5), "lid-red", { ...beige, out: -7.6 }),
 ]);
 
-const small = { rise: 0.7, dome: 0.15 };
-export const startac: readonly PadKey[] = lettered("phone", [
-  ...grid(DIGITS, across(7.3), [24.15, 20.25, 16.35, 12.45], 6.2, 2.8, "plastic-grey", small),
-  ...grid([["rcl", "sto", "clr", "fcn"]], [-7.8, -2.6, 2.6, 7.8], [8.6], 4.2, 2.6, "plastic-grey", small),
-  ...grid([["send", "pwr", "end"]], across(6.2), [4.7], 5, 2.4, "plastic-grey", small),
-]);
-
-const flat = { rise: 0.55, dome: 0.15 };
-export const razrV3: readonly PadKey[] = lettered("phone", [
-  key("soft-left", rounded(-14, 72, 8, 3.2), "alu-dark", flat),
-  key("soft-right", rounded(14, 72, 8, 3.2), "alu-dark", flat),
-  key("nav", rounded(0, 64, 16, 16, 8), "alu", { rise: 0.45, dome: 0.1 }),
-  key("select", rounded(0, 64, 5, 5, 2.5), "shell-silver", { out: 0.55, rise: 0.45, dome: 0.15 }),
-  key("send", rounded(-16, 64, 4.2, 4.2, 2.1), "pcb-green", flat),
-  key("end", rounded(16, 64, 4.2, 4.2, 2.1), "lid-red", flat),
-  key("clear", rounded(0, 54, 7, 3.4), "alu-dark", flat),
-  ...grid(DIGITS, across(14.6), [44.9, 36.3, 27.7, 19.1], 13, 7, "alu", { ...flat, corner: 1.6 }),
-]);
-
 const palm = { out: 0.1, rise: 0.8, dome: 0.3 };
 export const palmV: readonly PadKey[] = [
   ...[["calendar", -30], ["address", -16], ["todo", 16], ["memo", 30]].map(([name, x]) => key(name as string, rounded(x as number, 26, 8, 8, 4), "plastic-char", palm)),

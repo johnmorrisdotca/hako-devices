@@ -1,6 +1,9 @@
 // The white AA holder. The two cells go in from the player's end.
 // The contact strip at the other end bridges the cells. Size and travel estimated.
+import type { DeviceState } from "../../moving.ts";
+import type { Lay } from "../placing.ts";
 import type { Gadget, Piece, Point } from "../solid.ts";
+import { loadCells } from "./bays.ts";
 import { bar, circle, facing, place, pushed, rod, roundRect, sheet, solid, wire } from "../solid.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { body } from "./pocket-parts.ts";
@@ -12,11 +15,11 @@ const mouth = sides.map(side => circle(7.3, 18, side * 7.75, 9));
 const shell: Point[] = [[-17, 9], [-16, 4], [-14, 1.5], [-11, 0.4], [-7, 0], [7, 0], [11, 0.4], [14, 1.5], [16, 4], [17, 9], [16.2, 10.5], [15.9, 18.8], [-15.9, 18.8], [-16.2, 10.5]];
 const latch = roundRect(14, 5.6, 2.6, 4);
 
-export function aaHolder(): Gadget {
-  return holder(false);
+export function aaHolder(_lay?: Lay, state?: DeviceState): Gadget {
+  return holder(false, state);
 }
 
-export function holder(mounted: boolean): Gadget {
+export function holder(mounted: boolean, state?: DeviceState): Gadget {
   const pieces: Piece[] = [
     body(white, shell, -24, 24, { holes: mouth, front: 0.5, back: 0.5 }, place(), detail),
     // When fitted the spring lip hides the two cell openings. Draw the
@@ -43,7 +46,10 @@ export function holder(mounted: boolean): Gadget {
       bar("stick-steel", 1.2, 6.2, 6, 0, facing.front(side * 6.2, 6.3, 16), detail),
     ]),
   ];
-  return { pieces };
+  const cells: Gadget = { pieces: [] };
+  if (mounted) loadCells(cells, "xbox-360-controller", state, [0, 0, -11]);
+  else loadCells(cells, "xbox-360-aa-holder", state);
+  return { pieces: [...pieces, ...cells.pieces.map((p) => mounted ? { ...p, ...detail } : p)] };
 }
 
 export function batteryBay(covered: boolean): Piece[] {
@@ -57,8 +63,8 @@ export function batteryBay(covered: boolean): Piece[] {
     sheet("hole", roundRect(11, 7, 0.6), facing.bottom(0, 18.4, -1), { ...detail, lift: 0.05 }),
     sheet("hole", roundRect(10, 2, 0.4), facing.bottom(0, 18.4, -36), { ...detail, lift: 0.05 }),
     sheet("hole", circle(1.9, 12), facing.bottom(0, 18.4, 5.9), detail),
-    ...[-3.6, -1.2, 1.2, 3.6].map(x => bar("pad-gold", 1.25, 4.8, 0, 0.25, facing.bottom(x, 18.3, -1), detail)),
-    bar("pcb-green", 32, 8.5, 0, 0.2, facing.bottom(0, 18.45, 11), detail),
+    ...[-3.6, -1.2, 1.2, 3.6].map(x => sheet("pad-gold", roundRect(1.25, 4.8, 0.25, 1), facing.bottom(x, 18.3, -1), { ...detail, lift: 0 })),
+    sheet("pcb-green", roundRect(32, 8.5, 0.2, 1), facing.bottom(0, 18.45, 11), { ...detail, lift: 0 }),
     // A short lip cups the ends of the cells at the front.
     bar(white, 34, 15, 1.3, 0, facing.front(0, 10.5, 16), detail),
     ...sides.flatMap(side => [

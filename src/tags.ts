@@ -5,7 +5,9 @@ import { findMachine } from "./find.ts";
 import { machineSearchText, searchRows } from "./machine-search.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import { catalogue, type CatalogueEntry } from "./status.ts";
-import { LINE_DATA, TAG_DATA, YEAR_DATA } from "./tags.data.ts";
+import * as tables from "./tags.data.ts";
+
+const { LINE_DATA, TAG_DATA, YEAR_DATA } = tables;
 
 export { type MachineTag, type MachineTagId, TAGS } from "./machine-tags.ts";
 
@@ -241,6 +243,56 @@ export function findMachines(text = "", { tag, ...facts }: MachineSearchPicks = 
 export const lineOf = (key: string): string | null => (Object.hasOwn(LINE_DATA, key) ? LINE_DATA[key] : undefined) ?? null;
 
 /**
+ * Whole dates in YYYY-MM-DD form. A missing date is null.
+ *
+ * @example
+ * ```ts
+ * import { datesOf, type MachineDates } from "@johnmorrisdotca/hako-devices/tags";
+ * const dates: MachineDates = datesOf("ipad-2");
+ * console.log(dates.discontinued); // 2014-03-18
+ * ```
+ */
+export interface MachineDates {
+  released: string | null;
+  discontinued: string | null;
+  lastUpdate: string | null;
+  supportEnded: string | null;
+}
+
+/**
+ * The dates recorded for this model. The last update is the latest one on record.
+ * Only a source that gives an end to updates can set supportEnded.
+ *
+ * @param key A machine's catalogue key.
+ * @returns Whole dates, with null for each unknown date.
+ * @example
+ * ```ts
+ * import { datesOf } from "@johnmorrisdotca/hako-devices/tags";
+ * console.log(datesOf("ipad-2").lastUpdate); // 2019-07-22
+ * ```
+ */
+export function datesOf(key: string): MachineDates {
+  const dates = Object.hasOwn(tables.DATE_DATA, key) ? tables.DATE_DATA[key] : undefined;
+  return {
+    released: dates?.released ?? null,
+    discontinued: dates?.discontinued ?? null,
+    lastUpdate: dates?.lastUpdate ?? null,
+    supportEnded: dates?.supportEnded ?? null,
+  };
+}
+
+/**
+ * Which event to look for in a range of years.
+ *
+ * @example
+ * ```ts
+ * import type { YearField } from "@johnmorrisdotca/hako-devices/tags";
+ * const field: YearField = "discontinued";
+ * ```
+ */
+export type YearField = keyof MachineDates;
+
+/**
  * The year a machine came out, or null where no sure year is known.
  *
  * @param key A machine's catalogue key.
@@ -253,6 +305,15 @@ export const lineOf = (key: string): string | null => (Object.hasOwn(LINE_DATA, 
  */
 export const yearOf = (key: string): number | null => (Object.hasOwn(YEAR_DATA, key) ? YEAR_DATA[key] : undefined) ?? null;
 
+function eventYear(key: string, field: YearField = "released"): number | null {
+  if (field === "released") return yearOf(key);
+  const date = datesOf(key)[field];
+  if (date) return Number(date.slice(0, 4));
+  if (field !== "discontinued") return null;
+  const years = Object.hasOwn(TAG_DATA, key) ? TAG_DATA[key].discontinued : undefined;
+  return years?.length === 1 ? Number(years[0]) : null;
+}
+
 /**
  * A span of years, both ends included. Leave an end out for no limit on that side.
  *
@@ -264,6 +325,7 @@ export const yearOf = (key: string): number | null => (Object.hasOwn(YEAR_DATA, 
  * ```
  */
 export interface YearRange {
+  field?: YearField;
   from?: number | null;
   to?: number | null;
 }
@@ -271,22 +333,22 @@ export interface YearRange {
 const limit = (year: number | null | undefined): number | null => (typeof year === "number" && Number.isFinite(year) ? year : null);
 
 /**
- * Whether a machine came out in these years. With a limit set, a machine of unknown year is left out, because nothing says it belongs; with no limit, every machine passes.
+ * Whether the chosen event fell in these years. With no limit, every machine passes.
  *
  * @param key A machine's catalogue key.
- * @param options The first and last year, both included. Either may be left out.
- * @returns Whether it came out then. With a limit set, a machine of unknown year does not pass.
+ * @param options The event (release by default) and the first and last year, both included. Either year may be left out.
+ * @returns Whether the event fell in the range. With a limit set, a machine of unknown year does not pass.
  * @example
  * ```ts
  * import { inYears } from "@johnmorrisdotca/hako-devices/tags";
  * console.log(inYears("pi4", { from: 2020 })); // false
  * ```
  */
-export function inYears(key: string, { from, to }: YearRange): boolean {
+export function inYears(key: string, { field, from, to }: YearRange): boolean {
   const start = limit(from);
   const end = limit(to);
   if (start === null && end === null) return true;
-  const year = yearOf(key);
+  const year = eventYear(key, field);
   return year !== null && (start === null || year >= start) && (end === null || year <= end);
 }
 
@@ -294,6 +356,7 @@ export function inYears(key: string, { from, to }: YearRange): boolean {
  * The first and last year among these machines, or null when none has a year.
  *
  * @param keys The machines to look at.
+ * @param field The event to look for. Defaults to release.
  * @returns The first and last year among them, or `null` when none has a year.
  * @example
  * ```ts
@@ -302,8 +365,8 @@ export function inYears(key: string, { from, to }: YearRange): boolean {
  * console.log(yearSpan([])); // null
  * ```
  */
-export function yearSpan(keys: readonly string[]): { from: number; to: number } | null {
-  const years = keys.map(yearOf).filter((year): year is number => year !== null);
+export function yearSpan(keys: readonly string[], field: YearField = "released"): { from: number; to: number } | null {
+  const years = keys.map((key) => eventYear(key, field)).filter((year): year is number => year !== null);
   return years.length ? { from: Math.min(...years), to: Math.max(...years) } : null;
 }
 

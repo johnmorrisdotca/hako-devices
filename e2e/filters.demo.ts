@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 import { catalogue } from "../src/index.ts";
 import { inYears, matchesPicks, type Picks } from "../src/tags.ts";
-import { count, URL, watch } from "./demo-support.ts";
+import { count, tileOf, URL, watch } from "./demo-support.ts";
 
 test("a from and to year sit in the filters, narrow like a facet, stay in the address and clear", async ({ page }) => {
   const problems = watch(page);
@@ -73,6 +73,47 @@ test("a from and to year sit in the filters, narrow like a facet, stay in the ad
   await expect(to).toHaveValue("");
   await expect(count(page)).toContainText("built");
   await expect(page).not.toHaveURL(/year-to/);
+  expect(problems).toEqual([]);
+});
+
+test("choosing a year with empty boxes keeps the kind and family", async ({ page }) => {
+  await page.goto(`${URL}?pane=filters&kind=tablets&family=iPad`);
+  const ipad = tileOf(page, "ipad-2");
+  await expect(ipad).toBeVisible();
+  await page.locator('[data-testid="year-field"]').selectOption("lastUpdate");
+  await expect(page).toHaveURL(/kind=tablets/);
+  await expect(page).toHaveURL(/family=iPad/);
+  await expect(ipad).toBeVisible();
+});
+
+test("the same year boxes can look for an end to sales or the last update", async ({ page }) => {
+  const problems = watch(page);
+  await page.goto(`${URL}?pane=filters&q=ipad-2&year-from=2014&year-to=2014#ipad-2`);
+  const field = page.locator('[data-testid="year-field"]');
+  const from = page.locator('[data-testid="year-from"]');
+  const to = page.locator('[data-testid="year-to"]');
+  const ipad = tileOf(page, "ipad-2");
+  await expect(field).toHaveValue("released");
+  await expect(ipad).toHaveCount(0);
+  await field.selectOption("discontinued");
+  await expect(ipad).toBeVisible();
+  await expect(page.locator('[data-fact="Sales ended"]')).toHaveText("2014-03-18");
+  await expect(page.locator('[data-fact="Last update"]')).toHaveText("2019-07-22");
+  await field.selectOption("lastUpdate");
+  await expect(ipad).toHaveCount(0);
+  await to.fill("2019");
+  await expect(ipad).toBeVisible();
+  await expect(page).toHaveURL(/year-field=lastUpdate/);
+  await page.reload();
+  await expect(field).toHaveValue("lastUpdate");
+  await expect(from).toHaveValue("2014");
+  await expect(to).toHaveValue("2019");
+  await expect(ipad).toBeVisible();
+  await page.locator('[data-testid="facet-clear"]').click();
+  await expect(field).toHaveValue("released");
+  await expect(from).toHaveValue("");
+  await expect(to).toHaveValue("");
+  await expect(page).not.toHaveURL(/year-field/);
   expect(problems).toEqual([]);
 });
 

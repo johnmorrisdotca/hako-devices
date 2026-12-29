@@ -66,7 +66,7 @@ test("every place and every object that goes into one says a way in and a way up
     }
   }
   assert.deepEqual(Object.keys(placesOf(SNES)), ["controller-1", "controller-2", "cartridge"]);
-  assert.deepEqual(placesOf("pi4"), {});
+  assert.deepEqual(placesOf("snes-controller"), {});
 });
 
 test("an object's point lies on its place, turned the way the place says", () => {
@@ -158,19 +158,48 @@ test("pieces that stand behind each other in a ring are painted before the piece
 // with a controller on the table before it the GameCube is drawn smaller and seen from another height: the black plate on its lid is drawn in another tone, and the smallest shades (a key's rim, a foot) are not the ones they were
 const GAMECUBE_TONES: Readonly<Record<string, readonly string[]>> = { "nintendo-gamecube controller-1": ["#0d121c", "#1e2127"] };
 
-// in parts, so that no one test grows with the catalogue
-const SIXTHS = Array.from({ length: 6 }, (_, sixth) => ({ sixth: sixth + 1, some: HOSTS.filter((_, i) => i % 6 === sixth) }));
+// a plug fills its socket, and a loose cord makes the drawing smaller: what goes is the dark inside of the socket and the smallest shades
+const EARPHONES = [["game-gear", ["#222f43", "#401d2b", "#1e2636"]], ["nintendo-3ds-ctr-001", ["#32363f", "#0d121d"]], ["nomad", ["#444c58"]], ["sony-wm-2", ["#172030"]], ["ipod-shuffle-1st-generation", ["#484e57"]], ["playstation-vita-pch-2000", ["#323b4b", "#0c111c"]], ["psp-go-psp-n1000", ["#323842"]]] as const;
+const DARK = ["#222f43"];
+const DEEP = ["#0c111c", "#222f43"];
+const NAS: readonly (readonly [key: string, usb: readonly string[], ethernet: readonly string[]])[] = [
+  ...["ds118", "ds119j", "ds120j"].map((model) => [model, DARK, DARK] as const),
+  ...["ds218j", "ds218play", "ds220j"].map((model) => [model, DEEP, DARK] as const),
+  ["ds720-plus", DEEP, DEEP],
+];
+const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
+  ...Object.fromEntries(EARPHONES.map(([host, tones]) => [`${host} headphones`, tones])),
+  ...Object.fromEntries(NAS.flatMap(([model, usb, ethernet]) => [[`synology-${model} usb-a`, usb], [`synology-${model} ethernet`, ethernet]])),
+  "airpods-max lightning": ["#212d42"],
+  "xserve-g4-cluster-node firewire-400": ["#182132"],
+  "xserve-g5-cluster-node firewire-400": ["#182132"],
+  ...Object.fromEntries(["xserve-slot-load", "xserve-g4-cluster-node", "xserve-g5", "xserve-g5-cluster-node", "xserve-late-2006"].map((host) => [`${host} usb-a`, ["#182132"]])),
+  ...Object.fromEntries(["xserve-late-2006", "xserve-early-2008", "xserve-2009"].map((host) => [`${host} ethernet`, ["#182132"]])),
+  // with a cable in, this console's thin front edge is one shade off as well
+  "xbox-one-s usb-a": ["#8d9096"], "xbox-one-s hdmi": ["#8d9096"], "xbox-one-s ethernet": ["#141c2d", "#8d9096"],
+};
 
-test.each(SIXTHS)("an object in a place takes no part away from the drawing of its host ($sixth of 6)", ({ some }) => {
+// in parts, so that no one test grows with the catalogue
+const PARTS_OF_HOSTS = Array.from({ length: 24 }, (_, part) => ({ part: part + 1, some: HOSTS.filter((_, i) => i % 24 === part) }));
+
+test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the drawing of its host ($part of 24)", ({ some }) => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
   const hidden: Readonly<Record<string, readonly string[]>> = {
-    "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES,
+    "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES, ...SOCKET_TONES,
     // the well of the tracker is seen only with its steel back off
     "apple-airtag-1st-generation back": ["#38404f"],
+    // a cell covers the dark of its empty place, and the Pilot's cover covers its cells
+    "xbox-360-aa-holder cell-2": ["#0c111c"], "pilot-1000 battery": ["#54423c"],
     // with its cell lifted out the Palm III is drawn a little smaller, too small for one facet by its cover's pin
     "palm-iii cell-1 open=1": ["#343e4f"],
+    // the cartridge stands over the top loader's open slot; with a pad in front, it and the small Super NES are drawn smaller and lose their darkest small shades
+    "nes-101-top-loader cartridge": ["#182132", "#0e141e", "#263247"],
+    "nes-101-top-loader controller-1": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"], "nes-101-top-loader controller-2": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"],
+    "super-nes-sns-101 controller-1": ["#1e1f44"], "super-nes-sns-101 controller-2": ["#1e1f44"],
+    // what is under a cover or a battery door is seen only with it off
+    "nokia-3310 front": ["#2e333b"], "nokia-3310 back": ["#2e333b", "#1e2126", "#404650", "#222834"],
   };
   for (const host of some)
     for (const [name, place] of Object.entries(placesOf(host)))

@@ -1,5 +1,5 @@
 // The parts box of the 3D views: a shared set of materials, shapes in millimetres, and the Box a device or part is drawn into. Every shape is drawn here
-// from plain geometry: no file of anyone else's, no logo, no brand name.
+// from plain geometry. Only the eight branded cells carry their makers’ labels.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
@@ -53,6 +53,12 @@ export class Box {
   readonly swung = { shut: new THREE.Box3(), open: new THREE.Box3() };
   /** The room the parts that are pressed take while they are up: the view is framed on it too, so that a key going down moves nothing else. */
   readonly rest = new THREE.Box3();
+  /** The battery cells in its places. They are drawn and are not in its mesh: the file says where each cell's own model goes (glb.ts). `at` is where that model stands and `room` what it takes there. */
+  readonly held: { node: string; key: string; under?: string; at: THREE.Matrix4; room: THREE.BufferGeometry }[] = [];
+  hold(key: string, under: string | undefined, at: THREE.Matrix4, room: THREE.BufferGeometry, node = "held"): this {
+    this.held.push({ node, key, under, at: this.frame.clone().multiply(at), room });
+    return this;
+  }
   /** What a device's drawing reads for the same numbers as its mesh. */
   lidFrame?: THREE.Matrix4;
   lidLength?: number;
@@ -96,6 +102,7 @@ export class Box {
     const holder = this.nodes.get(node);
     if (!holder) throw new Error(`no node ${node}`);
     const g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+    g.userData = { ...geometry.userData };
     for (const name of Object.keys(g.attributes))
       if (name !== "position" && name !== "normal" && !(holder.uv && name === "uv")) g.deleteAttribute(name);
     const m = new THREE.Matrix4().compose(
@@ -384,6 +391,8 @@ export function extent(model: Box): Extent {
             c.computeBoundingBox();
             if (c.boundingBox) bounds.union(c.boundingBox);
           }
+    // a cell takes its room in the device, though its mesh is elsewhere
+    for (const { node, at, room } of model.held) if (test(node)) bounds.union(new THREE.Box3().setFromBufferAttribute(room.clone().applyMatrix4(at).getAttribute("position") as THREE.BufferAttribute));
     return bounds;
   };
   const bounds = boundsOf(() => true);

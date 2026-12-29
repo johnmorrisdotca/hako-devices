@@ -2,8 +2,9 @@
 import { deviceByKey, meshOf, PARTS, type StyleName } from "../src/index.ts";
 import { deviceToParams, EMBED_KINDS, embedCode, type DeviceOptions, type EmbedKind } from "../src/embed.ts";
 import { HakoDevice } from "../src/element.ts";
-import { hasSticker, openingsOf, pressingOf, WIRES } from "../src/moving.ts";
-import { FACETS, tagsOf } from "../src/tags.ts";
+import { hasSticker, openingsOf, placesOf, pressingOf, WIRES } from "../src/moving.ts";
+import { hasRoundCells } from "../src/round-cells.ts";
+import { datesOf, FACETS, tagsOf } from "../src/tags.ts";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import type { EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
@@ -11,9 +12,9 @@ import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-contro
 import { colourRow } from "./colour-row.ts";
 import { byId, el } from "./dom.ts";
 import { japanese, t } from "./words.ts";
-import type { Item } from "./gallery-model.ts";
+import { type Item, YEAR_LABELS } from "./gallery-model.ts";
 
-const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off", wire: "on", sticker: "art", large: "off" } });
+const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off", wire: "on", cells: "duracell", sticker: "art", large: "off" } });
 /** The tags already said by the size, ports and parts rows. */
 const SAID = new Set<string>(["ports", "parts"]);
 
@@ -54,6 +55,7 @@ export function createStage(startStyle: () => string) {
   const flag = (name: string) => address.get(name) === "on";
   /** Whether the machine on show has a wire that can be left out. */
   const wired = () => current?.status === "built" && Object.hasOwn(WIRES, current.key);
+  const battery = () => current?.status === "built" && !current.part && hasRoundCells(placesOf(current.key));
   /** Whether it carries a label that can be plain or taken off. */
   const stickered = () => current?.status === "built" && !current.part && hasSticker(current.key);
   /** What the reader can press on the machine on show: its keys, and its lid. */
@@ -79,6 +81,7 @@ export function createStage(startStyle: () => string) {
     if (flag("fireflies")) options.fireflies = true;
     if (!flag("ground")) options.noGround = true;
     if (flag("turned")) options.flipped = true;
+    if (battery() && address.get("cells") !== "duracell") options.cells = address.get("cells") as string;
     if (wired() && !flag("wire")) options.wire = "none";
     if (stickered() && address.get("sticker") !== "art") options.sticker = address.get("sticker") as string;
     return options;
@@ -115,6 +118,7 @@ export function createStage(startStyle: () => string) {
     set("fireflies", flag("fireflies"));
     set("no-ground", !flag("ground"));
     set("flipped", flag("turned"));
+    set("cells", battery() && address.get("cells") !== "duracell", address.get("cells") as string);
     set("wire", wired() && !flag("wire"), "none");
     set("sticker", stickered() && address.get("sticker") !== "art", address.get("sticker") as string);
     // what can be pressed is built to move; a lid the reader has opened, or a key that is down, is left as it is
@@ -181,6 +185,11 @@ export function createStage(startStyle: () => string) {
       ),
     );
     if (wired()) optionsBox.append(choiceRow("Wire", onOff, address.get("wire") as string, "option-wire", (value) => change("wire", value)));
+    if (battery()) {
+      optionsBox.append(choiceRow("Battery", [
+        ["duracell", "Duracell"], ["energizer", "Energizer"], ["plain", "Plain"],
+      ], address.get("cells") as string, "option-cells", (value) => change("cells", value)));
+    }
     if (stickered())
       optionsBox.append(
         choiceRow(
@@ -240,8 +249,13 @@ export function createStage(startStyle: () => string) {
       const parts = Object.entries(drawn.parts).filter(([word]) => word !== "base").map(([word, value]) => `${japanese() ? t(word[0].toUpperCase() + word.slice(1)) : word}: ${typeof value === "string" && Object.hasOwn(PARTS, value) ? t(PARTS[value].name) : String(value)}`);
       if (parts.length) fact("Parts", parts.join(japanese() ? "、" : ", "));
     }
+    const dates = datesOf(item.key);
+    for (const [field, value] of Object.entries(dates)) {
+      if (value) fact(YEAR_LABELS[field as keyof typeof YEAR_LABELS], value);
+    }
     const tags = tagsOf(item.key);
     for (const { id, title } of FACETS) {
+      if (id === "discontinued" && dates.discontinued) continue;
       const values = tags[id];
       if (!SAID.has(id) && values?.length) fact(title, values.map(t).join(japanese() ? "、" : ", "));
     }
@@ -257,7 +271,7 @@ export function createStage(startStyle: () => string) {
         hero.removeAttribute("key");
         hero.setAttribute("part", item.part.id);
       } else hero.removeAttribute("part");
-      nameNode.title = nameNode.textContent = item.name;
+      nameNode.title = nameNode.textContent = t(item.name);
       statusNode.textContent = item.status === "planned" ? t("Coming soon") : "";
       statusNode.hidden = item.status !== "planned";
       viewNote.hidden = item.status === "planned";

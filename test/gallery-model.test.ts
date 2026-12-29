@@ -1,7 +1,7 @@
 // The demo's picker, with no page: every machine has one place, the kinds are the list's own and a search finds what the old one found.
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { allItems, countByKind, familiesOf, FEATURED, filtersOn, isNarrowed, itemById, kindOf, KINDS, offeredItems, PARTS_KIND, pickedItems, readPicks, readYear, readYears, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "../demo/gallery-model.ts";
+import { allItems, countByKind, familiesOf, FEATURED, filtersOn, isNarrowed, itemById, kindOf, KINDS, offeredItems, PARTS_KIND, pickedItems, readPicks, readYear, readYears, YEAR_FIELD, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "../demo/gallery-model.ts";
 import { catalogue, PARTS } from "../src/index.ts";
 import { inYears, tagsOf, yearOf, yearSpan } from "../src/tags.ts";
 
@@ -91,6 +91,29 @@ test("a year in a box or an address is four digits, and anything else is no limi
     readYears((name) => params[name] ?? null),
     { from: 1990, to: null },
   );
+});
+
+test("the address can choose which year counts, and an unknown field keeps the old release filter", () => {
+  const params: Record<string, string> = { [YEAR_FIELD]: "lastUpdate", [YEAR_FROM]: "2019", [YEAR_TO]: "2019" };
+  const read = () => readYears((name) => params[name] ?? null);
+  const items = allItems();
+  const includes = (key: string) => yearItems(items, read()).some((item) => item.key === key);
+  assert.deepEqual(read(), { field: "lastUpdate", from: 2019, to: 2019 });
+  assert.ok(includes("ipad-2"));
+  assert.ok(!includes("pi4"));
+  params[YEAR_FIELD] = "discontinued";
+  assert.ok(!includes("ipad-2"));
+  params[YEAR_FIELD] = "toString";
+  assert.deepEqual(read(), { from: 2019, to: 2019 });
+  assert.ok(includes("pi4"));
+  params[YEAR_FIELD] = "supportEnded";
+  delete params[YEAR_FROM];
+  params[YEAR_TO] = "2010";
+  assert.deepEqual(read(), { from: null, to: 2010 });
+  assert.ok(includes("macintosh-iifx"));
+  assert.ok(!includes("ipad-2"));
+  assert.equal(filtersOn({}, { field: "lastUpdate" }), 0);
+  assert.deepEqual(yearHints("lastUpdate"), yearSpan(catalogue().map((entry) => entry.key), "lastUpdate"));
 });
 
 test("a from and to year narrow the list as the facets do, and leave out a part and an unknown year", () => {

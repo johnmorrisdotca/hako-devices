@@ -6,6 +6,7 @@ import type { Lay } from "../placing.ts";
 import { atDepth, bar, circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, turned } from "../solid.ts";
 import { facingOut } from "./controllers.ts";
 import { both } from "./handhelds-wide.ts";
+import { fitted } from "./organiser-parts.ts";
 import { seam } from "./parts.ts";
 import { actions, detail, directions, jack, oval, shoulders, socket } from "./playstation-controls.ts";
 
@@ -149,8 +150,22 @@ function grip(side: number): Piece[] {
   ];
   const shape = curve.map(([x, y]): Point => [side * x, y]);
   const roll = (by: number, z: number) => atDepth(inset(shape, by), z);
-  const back = skin([roll(0, -4.8), roll(0, -8.4), roll(0.7, -10.5), roll(1.5, -12.4), roll(3.4, -13.45)], 46);
+  const rows = [roll(0, -4.8), roll(0, -8.4), roll(0.7, -10.5), roll(1.5, -12.4), roll(3.4, -13.45)];
+  if (side > 0) rows.unshift(roll(3.8, -12.65), roll(2.2, -11.95), roll(1, -8.4), roll(1, -4.8));
+  const back = skin(rows, 46);
   return [solid("plastic-black", back, place(), { weight: 1, plain: true })];
+}
+
+// The pack's depth is estimated from the space under the curved cover.
+export function pspBattery(): Doored {
+  const shape: Point[] = [[-16, 0], [16, 0], [17, 1], [17, 50], [14, 50], [14, 54], [-14, 54], [-17, 51], [-17, 1]];
+  return { pieces: [
+    pushed("plastic-black", shape, 6.6, 0.5, place(0, 0, -3.3), { weight: 0.8 }, 1),
+    sheet("console-ash", roundRect(30, 39, 1.5, 2), back(0, 24, -3.3), { weight: 0.5 }),
+    sheet("console-slate", roundRect(30, 39, 1.5, 2), facing.front(0, 24, 3.3), detail),
+    bar("console-night", 10, 3.6, 0.5, 0.2, place(-8, 51.5, 3.3), detail, 1),
+    ...[-11, -8, -5].map((x) => sheet("gold", roundRect(1.6, 2.4, 0.3, 1), facing.front(x, 51.5, 3.55), detail)),
+  ] };
 }
 
 function battery(state?: DeviceState): Door {
@@ -170,12 +185,11 @@ function memory(state?: DeviceState): Door {
 }
 
 export function psp(_lay?: Lay, state?: DeviceState): Doored {
-  return {
+  const model: Doored = {
     pieces: [
       ...shell(), ...controls(), ...connections(), ...well(), ...grip(-1),
       sheet("hole", roundRect(38, 59, 3, 3), back(58, 37, -5.8), { weight: 0.6 }),
-      bar("console-ash", 34, 54, 4.6, 1, place(58, 37, -8.2), { weight: 0.6 }, 1),
-      ...[47, 50, 53].map((x) => sheet("gold", roundRect(1.6, 2.4, 0.3, 1), back(x, 65, -6.1), detail)),
+      ...[47, 50, 53].map((x) => sheet("gold", roundRect(1.6, 2.4, 0.3, 1), back(x, 61.5, -5.8), detail)),
       pushed("console-ash", roundRect(4.5, 14, 1.3, 2), 0.85, 0.3, back(79.5, 37, -13.25), { weight: 0.5, press: { names: ["release"], travel: 0.34 } }, 1),
       bar("console-night", 5, 25, 7, 0.8, place(-79.8, 24, -7), detail, 1),
       sheet("hole", roundRect(5, 22, 1, 2), facing.left(-82.4, 24, -7), { weight: 0.5 }),
@@ -183,4 +197,7 @@ export function psp(_lay?: Lay, state?: DeviceState): Doored {
     ],
     doors: [lid(state), battery(state), memory(state)],
   };
+  fitted(model, place(58, 10, -9.3), pspBattery(), "pack", state, key);
+  for (const door of model.doors ?? []) if (door.name === "pack") door.behind = true;
+  return model;
 }

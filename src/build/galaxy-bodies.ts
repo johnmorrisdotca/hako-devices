@@ -6,6 +6,7 @@
 import type { SlabBody } from "./slab-body.ts";
 
 export const GALAXY_BODIES: readonly SlabBody[] = [
+  // S25 ring heights are estimates from the FE and the larger Ultra rings.
   // SM-S931B. 146.9 × 70.5 × 7.2 mm. Three lenses in one column, a flash beside the top one, volume and power on the right.
   {
     key: "samsung-galaxy-s25",
@@ -14,6 +15,7 @@ export const GALAXY_BODIES: readonly SlabBody[] = [
     screen: [65.6, 142.1, 2.4, 6.6],
     front: { camera: [35.2, 5.8, 1.7] },
     back: {
+      rise: 2.5,
       lenses: [
         [12.3, 12.3, 6.5],
         [12.3, 28.3, 6.5],
@@ -41,6 +43,7 @@ export const GALAXY_BODIES: readonly SlabBody[] = [
     screen: [70.9, 153.5, 2.4, 7.4],
     front: { camera: [37.9, 5.8, 1.7] },
     back: {
+      rise: 2.5,
       lenses: [
         [13.8, 13.1, 6.5],
         [13.8, 29.8, 6.5],
@@ -59,7 +62,7 @@ export const GALAXY_BODIES: readonly SlabBody[] = [
     ],
     bottomHoles: [[30.8], 0.7],
   },
-  // SM-S938B. 162.8 × 77.6 × 8.2 mm. Sharper corners, a second column of lenses, the flash between those two.
+  // SM-S938B. 162.8 × 77.6 × 8.2 mm. Sharper corners, a second column with the autofocus sensor and a lens, the flash between them.
   {
     key: "samsung-galaxy-s25-ultra",
     shell: "shell-titanium",
@@ -67,13 +70,14 @@ export const GALAXY_BODIES: readonly SlabBody[] = [
     screen: [73.1, 158.2, 2.3, 3.7],
     front: { camera: [38.8, 5.7, 1.7] },
     back: {
+      rise: 3,
       lenses: [
         [14.6, 14.6, 7],
         [14.6, 32.1, 6.5],
         [14.6, 50.4, 6.5],
-        [31, 14.2, 4.8],
         [31, 32.5, 4.8],
       ],
+      sensors: [[31, 14.2, 4.8]],
       flash: [[31.4, 22, 2.3]],
     },
     right: [
@@ -203,7 +207,7 @@ export const GALAXY_BODIES: readonly SlabBody[] = [
     ],
     bottomHoles: [[30.8], 0.5],
   },
-  // 163.6 × 78.1 × 7.9 mm. Three large lenses on an island, 2.65 mm from the back with the lens rings at 4.5 mm (side and top views); beside it two more lenses and the flash between
+  // 163.6 × 78.1 × 7.9 mm. Three large lenses on an island, 2.65 mm from the back with the lens rings at 4.5 mm (side and top views); beside it an autofocus sensor and a lens with the flash between
   // them. Those two rings stand as high above the back as the island's stand above the island, 1.85 mm, where the top view shows about 1.5. The pen's opening at the left of the
   // bottom, the SIM tray at the right.
   {
@@ -215,13 +219,14 @@ export const GALAXY_BODIES: readonly SlabBody[] = [
     back: {
       plateau: [4.22, 4.18, 21.3, 57.7, 10.65, 2.65],
       rise: 4.5,
+      separateRise: 1.85,
       lenses: [
         [14.87, 14.87, 8.5],
         [14.87, 33.03, 8.5],
         [14.87, 51.19, 8.5],
-        [32.85, 14.87, 4.85],
         [32.85, 33.03, 4.85],
       ],
+      sensors: [[32.85, 14.87, 4.85]],
       flash: [[32.85, 23.93, 1.97]],
     },
     right: [

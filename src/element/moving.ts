@@ -2,6 +2,7 @@
 // with what moves it written beside it (build/kit.ts, `extras`); it follows the state in a short movement inside the view's own frames, or at once for a reader who asks for less motion.
 // A press on a part is reported, and what the device does about it is the element's business.
 import { type BufferAttribute, type Camera, type Intersection, type Mesh, type Object3D, Raycaster, Vector2, Vector3 } from "three";
+import { type Dial, dialsOf, dialling } from "./dial.ts";
 import { coverTravel, type DeviceState, openingTravel, openOf, type Pressing } from "../moving.ts";
 import { foldingLead } from "./vectrex.ts";
 
@@ -50,6 +51,7 @@ interface Written {
   pivot?: { at: [number, number, number]; axis: [number, number, number]; angle: number };
   lean?: { at: [number, number, number]; arms: [number, number, number][]; reach: number; bends?: true; click?: number; tilt?: number };
   down?: string[];
+  dial?: unknown;
 }
 
 /** The keys of a node as the file wrote them (build/solid.ts, `gadgetMesh`): in the node's own millimetres, which its scale turns into the mesh's packed numbers. */
@@ -115,6 +117,8 @@ export interface Stage {
   device: Object3D | null;
   step: ((dt: number) => boolean) | null;
   wake(): void;
+  /** Hears that a door is being opened, to bring what it hid (element/held.ts). */
+  opened?(name: string): unknown;
 }
 
 /** Seconds a lid takes from shut to open, and a key from up to down. */
@@ -122,10 +126,11 @@ const LID_SECONDS = 0.45;
 const KEY_SECONDS = 0.05;
 
 /** Takes charge of the moving parts of the device a view has loaded. `pressed` hears of a press on a part: its kind and its name. A lid is opened or shut by a press that ends where it began; a key is down for as long as it is held. */
-export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open" | "press" | "release", name: string) => void): { set(state: DeviceState | undefined, atOnce?: boolean): void; has(name: string): boolean; dispose(): void } {
+export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open" | "press" | "release" | "turn", name: string) => void): { set(state: DeviceState | undefined, atOnce?: boolean): void; has(name: string): boolean; dispose(): void } {
   const lids: Lid[] = [];
   const keys: Key[] = [];
   const riders: Object3D[] = [];
+  const dials: Dial[] = [];
   stage.device?.traverse((node) => {
     const open = node.userData.open as { name: string; axis: [number, number, number]; angle: number; slide?: [number, number, number]; lift?: [number, number, number]; release?: string; after?: string; at: number } | undefined;
     if (open) lids.push({
@@ -133,7 +138,10 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
       lift: open.lift && new Vector3(...open.lift).divideScalar(1000), release: open.release, after: open.after,
       rest: node.position.clone(), angle: (open.angle * Math.PI) / 180, built: open.at, now: open.at, goal: open.at,
     });
-    if (node.userData.press) keys.push(...keysOf(node));
+    if (node.userData.press) {
+      keys.push(...keysOf(node));
+      dials.push(...dialsOf(node));
+    }
     if (node.userData.on) riders.push(node);
   });
   // the caller's words on a lid go with it, and so does a part that is carried by another and moves on it: its way is then measured in the carrier's own scale
@@ -203,30 +211,42 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   // a press that does not turn the device: down and up at one spot, on a part that moves and is not hidden behind another. The end of a press is heard on the window, because a page's own controls may take the pointer from the canvas
   let down: { x: number; y: number } | null = null;
   let held: string | null = null;
-  const under = (event: PointerEvent): Intersection | undefined => {
-    if (!stage.device) return undefined;
+  const aim = (event: PointerEvent): Raycaster => {
     const box = stage.canvas.getBoundingClientRect();
     const ray = new Raycaster();
     ray.setFromCamera(new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), stage.camera);
-    return ray.intersectObject(stage.device, true)[0];
+    return ray;
   };
+  const under = (event: PointerEvent): Intersection | undefined => (stage.device ? aim(event).intersectObject(stage.device, true)[0] : undefined);
   const lift = () => {
     if (held !== null) pressed("release", held);
     held = null;
   };
+  const hold = (name: string) => {
+    held = name;
+    pressed("press", name);
+  };
+  const named = (key: Key, hit: Intersection): string => {
+    const spot = key.mesh.worldToLocal(hit.point.clone()).sub(key.about);
+    const arm = key.arms.reduce((best, axis, j) => (axis.dot(spot) > key.arms[best].dot(spot) ? j : best), 0);
+    return key.names[key.clickRadius && key.arms[arm].dot(spot) < key.clickRadius ? key.arms.length : arm];
+  };
+  const dial = dialling(stage.canvas, dials, (event) => aim(event).ray, (way) => pressed("turn", way));
   // a key goes down under the pointer and the device does not turn with it: this hears of the press before the view does
   const onDown = (event: PointerEvent) => {
     down = { x: event.clientX, y: event.clientY };
     const hit = keys.length ? under(event) : undefined;
     const key = hit && keys.find((each) => each.mesh === hit.object && (hit.faceIndex ?? -1) >= each.from && (hit.faceIndex ?? -1) < each.to);
-    if (!hit || !key) return;
-    const spot = key.mesh.worldToLocal(hit.point.clone()).sub(key.about);
-    const arm = key.arms.reduce((best, axis, j) => (axis.dot(spot) > key.arms[best].dot(spot) ? j : best), 0);
-    held = key.names[key.clickRadius && key.arms[arm].dot(spot) < key.clickRadius ? key.arms.length : arm];
+    const press = key && hit ? named(key, hit) : undefined;
+    if (hit && dial.start(event, hit.point, press === undefined ? undefined : () => hold(press), lift)) {
+      down = null;
+      return;
+    }
+    if (press === undefined) return;
     down = null;
     event.stopImmediatePropagation();
     stage.canvas.setPointerCapture(event.pointerId);
-    pressed("press", held);
+    hold(press);
   };
   const onUp = (event: PointerEvent) => {
     lift();
@@ -246,6 +266,7 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     set(state, atOnce = false) {
       for (const lid of lids) {
         lid.goal = openOf(state, lid.name);
+        if (lid.goal > 0) stage.opened?.(lid.name);
         if (reduced || atOnce) {
           lid.now = lid.goal;
           place(lid);
@@ -262,6 +283,7 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     },
     dispose() {
       stage.step = null;
+      dial.dispose();
       stage.canvas.removeEventListener("pointerdown", onDown, true);
       window.removeEventListener("pointerup", onUp, true);
       window.removeEventListener("pointercancel", lift, true);
