@@ -6,28 +6,6 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-### Added
-
-- Drew eleven more QNAP storage boxes with working buttons, recessed sockets and fan guards. / QNAP の NAS を11機種追加しました。ボタンを押せて、差し込み口に奥行きがあり、ファンのカバーも描きました。
-- Drew four Jetson modules and the AGX Orin and AGX Thor developer kits. The kits have working buttons and recessed vents. / Jetson のモジュール4機種と AGX Orin、AGX Thor の開発キットを描きました。開発キットのボタンを押せます。通気口には奥行きがあります。
-- Drew the 2019 Shield TV and Shield TV Pro with recessed sockets and a working microSD slot on the Shield TV. / 2019年の Shield TV と Shield TV Pro を描きました。端子に奥行きがあり、Shield TV には microSD カードを差し込めます。
-- Drew the BeagleBoard, BeagleBoard-xM and BeagleBone AI with working buttons and an SD card slot on the BeagleBoard. / BeagleBoard、BeagleBoard-xM、BeagleBone AI を描きました。ボタンを押せます。BeagleBoard には SD カードを差し込めます。
-- Drew the PocketStation with five buttons and a folding cover. / PocketStation を描きました。5つのボタンを押せて、カバーを開けます。
-- Drew the PlayStation Classic with two controller sockets and working POWER, RESET and OPEN buttons. / PlayStation Classic を描きました。コントローラーの差し込み口が2つあり、POWER、RESET、OPEN のボタンを押せます。
-- Drew the PSP Go, Street, Slim & Lite and 3000. The Go’s screen slides up and the other three take UMDs under their rear lids. / PSP Go、Street、Slim & Lite、3000 を描きました。Go は画面を上にスライドでき、ほかの3機種は背面のふたを開けて UMD を入れられます。
-- Drew the PlayStation Portal with two sticks and working buttons on both grips. / PlayStation Portal を描きました。スティックが2本あり、左右のグリップのボタンを押せます。
-- Drew the PlayStation 4 Slim and Pro with disc slots and working power and eject buttons. / PlayStation 4 Slim と Pro を描きました。ディスクを差し込めて、電源ボタンと取り出しボタンを押せます。
-- Drew the PlayStation 5 Digital Edition and Pro with removable panels and working power buttons. / PlayStation 5 デジタル・エディションと Pro を描きました。パネルを外せて、電源ボタンを押せます。
-- Drew the Arduino Uno R3, R4 Minima and R4 WiFi. The reset buttons press down and the WiFi board lights up a heart. / Arduino Uno R3、R4 Minima、R4 WiFi を描きました。リセットボタンが押せて、WiFi のボードにはハートが光ります。
-- Drew both sides of the Teensy 4.1 with a working button and microSD slot. / Teensy 4.1 の表と裏を描きました。ボタンが押せて、microSD カードを差し込めます。
-- Drew both sides of Le Potato with its microSD slot underneath. / Le Potato の表と裏を描きました。裏面に microSD カードの差し込み口があります。
-- Drew the Raspberry Pi 1 Model A, B and A+ with their card slots underneath. / Raspberry Pi 1 の Model A、B、A+ を描きました。裏面にカードの差し込み口があります。
-- Drew both sides of the Raspberry Pi Pico W with a working BOOTSEL button. / Raspberry Pi Pico W の表と裏を描きました。BOOTSEL ボタンが押せます。
-- Drew Compute Modules 1 and 5, including the gold contacts on Module 1 and the antenna socket on Module 5. / Compute Module 1 と 5 を描きました。1 には金色の接点があり、5 にはアンテナの端子があります。
-- Drew the Atari 800, the two-port Atari 5200 and the Atari Portfolio. The two computers have working keyboards, and all three lids open. / Atari 800、端子が2つの Atari 5200、Atari Portfolio を描きました。2台のコンピューターはどのキーも押せて、3機種ともふたが開きます。
-- Drew the TI-99/4A with a recessed cartridge slot and working keys. / TI-99/4A を描きました。カセットの差し込み口に奥行きがあり、どのキーも押せます。
-- Drew the Discman D-50 and MiniDisc MZ-RH1 with opening lids, disc bays and working buttons. / Discman D-50 と MiniDisc MZ-RH1 を描きました。ふたが開き、ディスクを入れられ、ボタンも押せます。
-
 ## [1.15.0] - 2026-12-29
 
 ### Added
@@ -36,13 +14,13 @@ All notable changes to this project are written here. The format follows
 - Apple laptops: PowerBooks from before the G4, the titanium and aluminium PowerBooks, and the white and clamshell iBooks. / Apple のノートパソコン: G4 より前の PowerBook、チタンとアルミの PowerBook、白い iBook と貝殻形の iBook を追加しました。
 - Apple keyboards, mice and printers, from the Lisa to the Magic ones, with keys that go down. / Apple のキーボード、マウス、プリンター: Lisa の時代から Magic シリーズまで追加しました。キーやボタンは押せます。
 - Apple servers and extras: Xserve and Xserve RAID, displays, AirPort, Time Capsule, Apple TV, Apple Pencils and the AirTag key ring. / Apple のサーバーと周辺機器: Xserve、Xserve RAID、ディスプレイ、AirPort、Time Capsule、Apple TV、Apple Pencil、AirTag のキーリングを追加しました。
-- Music players: more iPods and iPod shuffles, and nine Zunes. / 音楽プレーヤー: iPod と iPod shuffle の機種を増やし、Zune を9機種追加しました。
+- Music players: more iPods and iPod shuffles, nine Zunes, the Discman D-50 and the MiniDisc MZ-RH1. / 音楽プレーヤー: iPod と iPod shuffle の機種を増やし、Zune を9機種追加しました。Discman D-50 と MiniDisc MZ-RH1 も追加しました。
 - Nintendo: home consoles from the Color TV-Game to the Switch 2, the DS, 3DS and Game Boy Advance families, and many more Game & Watch. / Nintendo: カラーテレビゲームからニンテンドースイッチ2までの家庭用ゲーム機、DS・3DS・ゲームボーイアドバンスの各シリーズ、ゲーム＆ウオッチの多くの機種を追加しました。
-- More consoles: Sega, PlayStation, Atari, Xbox One, PC Engine CoreGrafx and the Intellivision controller. / そのほかのゲーム機: Sega、PlayStation、Atari、Xbox One、PC Engine CoreGrafx、Intellivision のコントローラーを追加しました。
-- For the television: Fire TV Sticks and boxes, and Chromecasts. / テレビにつなぐ機器: Fire TV Stick、Fire TV、Chromecast を追加しました。
+- More consoles: Sega, PlayStation, Atari, Xbox One, PC Engine CoreGrafx and the Intellivision controller. The PlayStation side gains the PocketStation, more PSPs, the Portal, the Classic, the 4 Slim and Pro and the 5 Digital Edition and Pro. / そのほかのゲーム機: Sega、PlayStation、Atari、Xbox One、PC Engine CoreGrafx、Intellivision のコントローラーを追加しました。PlayStation は PocketStation、PSP の各機種、Portal、Classic、PS4 Slim と Pro、PS5 デジタル・エディションと Pro も描きました。
+- For the television: Fire TV Sticks and boxes, Chromecasts, and the 2019 Shield TV and Shield TV Pro. / テレビにつなぐ機器: Fire TV Stick、Fire TV、Chromecast、2019年の Shield TV と Shield TV Pro を追加しました。
 - Drew both sides of ten Banana Pi boards with working buttons. / Banana Pi のボード10機種の表と裏を描きました。ボタンを押せます。
-- Boards and storage: Orange Pi, BeagleBoard, Raspberry Pi Pico 2 and Compute Modules, and Synology and QNAP boxes. / 基板と NAS: Orange Pi、BeagleBoard、Raspberry Pi Pico 2 と Compute Module、Synology と QNAP の NAS を追加しました。
-- Pocket and desk machines: TI and HP calculators, Newton MessagePads, Palm and Visor, the HP 200LX, Surface tablets and Atari home computers. / 電卓や小型の機器とパソコン: TI と HP の電卓、Newton MessagePad、Palm と Visor、HP 200LX、Surface タブレット、Atari のパソコンを追加しました。
+- Boards and storage: Orange Pi, BeagleBoard, Raspberry Pi 1, Pico W, Pico 2 and Compute Modules, Jetson, Arduino Uno, Teensy 4.1, Le Potato, and Synology and QNAP boxes. / 基板と NAS: Orange Pi、BeagleBoard、Raspberry Pi 1、Pico W、Pico 2、Compute Module、Jetson、Arduino Uno、Teensy 4.1、Le Potato、Synology と QNAP の NAS を追加しました。
+- Pocket and desk machines: TI and HP calculators, Newton MessagePads, Palm and Visor, the HP 200LX, Surface tablets, Atari home computers, the Atari Portfolio and the TI-99/4A. / 電卓や小型の機器とパソコン: TI と HP の電卓、Newton MessagePad、Palm と Visor、HP 200LX、Surface タブレット、Atari のパソコン、Atari Portfolio、TI-99/4A を追加しました。
 - Cables and earphones: nine cables with a plug at each end, and wired earphones that plug into a headphone socket and come out again. / ケーブルとイヤホン: 両端にプラグが付いたケーブルを9種類追加しました。有線イヤホンは、イヤホン端子に差し込んだり抜いたりできます。
 - Batteries: Duracell Coppertop and Energizer MAX cells in AA, AAA, C and D. Choose them with `cells` or the gallery buttons; the default is Duracell. / 電池: Duracell Coppertop と Energizer MAX の単3形、単4形、単2形、単1形を追加しました。`cells` またはギャラリーのボタンで選べます。初期設定は Duracell です。
 - Battery doors: the PSP-1000, first Kindle, HP-12C, HP-15C, TI-83 and TI-84 Plus have batteries that come out and go back, and the QuickTake 100's cells slide out. / 電池ぶた: PSP-1000、初代 Kindle、HP-12C、HP-15C、TI-83、TI-84 Plus は電池を取り外して戻せます。QuickTake 100 の電池も引き出せます。

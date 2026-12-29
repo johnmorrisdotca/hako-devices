@@ -63,8 +63,8 @@ export function batteryBay(covered: boolean): Piece[] {
     sheet("hole", roundRect(11, 7, 0.6), facing.bottom(0, 18.4, -1), { ...detail, lift: 0.05 }),
     sheet("hole", roundRect(10, 2, 0.4), facing.bottom(0, 18.4, -36), { ...detail, lift: 0.05 }),
     sheet("hole", circle(1.9, 12), facing.bottom(0, 18.4, 5.9), detail),
-    ...[-3.6, -1.2, 1.2, 3.6].map(x => bar("pad-gold", 1.25, 4.8, 0, 0.25, facing.bottom(x, 18.3, -1), detail)),
-    bar("pcb-green", 32, 8.5, 0, 0.2, facing.bottom(0, 18.45, 11), detail),
+    ...[-3.6, -1.2, 1.2, 3.6].map(x => sheet("pad-gold", roundRect(1.25, 4.8, 0.25, 1), facing.bottom(x, 18.3, -1), { ...detail, lift: 0 })),
+    sheet("pcb-green", roundRect(32, 8.5, 0.2, 1), facing.bottom(0, 18.45, 11), { ...detail, lift: 0 }),
     // A short lip cups the ends of the cells at the front.
     bar(white, 34, 15, 1.3, 0, facing.front(0, 10.5, 16), detail),
     ...sides.flatMap(side => [
