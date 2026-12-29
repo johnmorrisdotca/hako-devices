@@ -333,7 +333,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["dji-osmo-action", "DJI Osmo Action", "classics", [65, 35, 42], {}],
   ["apple-keyboard-aluminium", "Apple Keyboard (aluminium, 109 and 78 keys)", "classics", [428, 115, 15], {}],
   ["lisa-keyboard", "Lisa Keyboard", "classics", [462, 165, 46], {}],
-  ["appledesign-keyboard", "AppleDesign Keyboard", "classics", [482, 180, 46], {}],
+  ["appledesign-keyboard", "AppleDesign Keyboard", "classics", [482, 180, 39], {}],
   ["newton-keyboard", "Newton Keyboard", "classics", [264, 103, 27], {}],
   ["apple-adjustable-keyboard", "Apple Adjustable Keyboard", "classics", [385.6, 241, 37.5], {}],
 ];

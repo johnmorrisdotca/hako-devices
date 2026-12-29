@@ -5,8 +5,7 @@ import { atHeight, circle, facing, inset, type Piece, place, type Point, pushed,
 import { type Block, type Board, layoutOf } from "./apple-keyboards.ts";
 
 const { atan2, PI } = Math;
-const U = 19.05;
-const [BACK, FRONT, HIGH, LOW] = [-64, 61, 31, 20];
+const [BACK, FRONT, HIGH, LOW] = [-64, 61, 33.5, 20];
 const top = (z: number) => HIGH + ((LOW - HIGH) * (z - BACK)) / (FRONT - BACK);
 const slope = (atan2(HIGH - LOW, FRONT - BACK) * 180) / PI;
 /** A frame lying on the top of the case at (x, z): +Z out of it, +Y towards the back. */
@@ -44,7 +43,7 @@ const oval = (x: number, z: number, name?: string): Piece[] => [
 
 /** A palm rest: a low shelf with a rounded rim, in front of its half. */
 const rest = (side: 1 | -1): Piece =>
-  stood("console-pale", plan(([[-191.5, 60], [-67, 70], [-2, 81], [-2, 167], [-30, 164], [-70, 156], [-110, 143], [-142, 128], [-167, 109], [-184, 89]] as const).map(([x, z]) => [-side * x, z] as const)), 12, 4, place(), { weight: 1.2 });
+  stood("console-pale", plan(([[-191.5, 60], [-67, 70], [-2, 81], [-2, 167], [-70, 156], [-110, 143], [-142, 128], [-167, 109], [-184, 89]] as const).map(([x, z]) => [-side * x, z] as const)), 12, 4, place(), { weight: 1.2 });
 
 function half(side: 1 | -1): Piece[] {
   // the left half is side -1: the right one's outline runs out to the other edge and shares the joint
