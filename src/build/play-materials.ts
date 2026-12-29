@@ -2,6 +2,12 @@
 import type { MaterialSpec } from "./materials.ts";
 
 export const PLAY_MATERIALS = {
+  "console-frost": { color: "#b4b4bc", metal: 0, rough: 0.58 },
+  "nes-loader-grey": { color: "#878787", metal: 0, rough: 0.55 },
+  "console-lilac": { color: "#6746a4", metal: 0, rough: 0.4 },
+  "console-gloss": { color: "#101115", metal: 0, rough: 0.21 },
+  "visor-red": { color: "#b6091c", metal: 0, rough: 0.32 },
+  "visor-glass": { color: "#400008", metal: 0, rough: 0.18, glow: "#e30b16", strength: 0.45 },
   "pad-smoke": { color: "#232429", rough: 0.57, metal: 0, alpha: 0.46 },
   "plastic-indigo": { color: "#372b6b", metal: 0, rough: 0.42 },
   "indigo-shade": { color: "#241b52", metal: 0, rough: 0.5 },

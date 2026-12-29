@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Added the NES top loader, the smaller Super NES, the Virtual Boy, the NES Classic Edition, the Super NES Classic Edition and the Wii Family Edition. / 上からカセットを差し込むNES、小型のスーパーNES、バーチャルボーイ、NESとスーパーNESのミニ版、Wiiファミリーエディションを追加しました。
 - Drew the Game & Watch for the 35th anniversary of The Legend of Zelda, green with a gold face; SELECT and START press with the rest, and the picture on the glass is our own. / 「ゼルダの伝説」35周年の Game & Watch を描きました。緑の本体に金色の前面で、SELECT と START を含むボタンが押せます。画面の絵はオリジナルです。
 - Drew five more handhelds of the 3DS family: the New 3DS, New 3DS XL, 3DS XL and New 2DS XL, shut until opened, with a lid on its hinge, and the 2DS. The keys, the pads and the shoulder keys go down, and each takes a game card. / 3DS シリーズの携帯ゲーム機をさらに5機種描きました。New 3DS、New 3DS XL、3DS XL、New 2DS XL は閉じた状態から開けられ、ほかに 2DS があります。ボタン、パッド、L・R ボタンが押せて、ゲームカードを差し込めます。
 - Drew the Newton MessagePad 110, 120 and 130: the button at the foot presses. / Newton MessagePad 110・120・130 を描きました。下のボタンが押せます。

@@ -1,3 +1,4 @@
+import { OPENINGS as LATE_OPENINGS, PLACES as LATE_PLACES, PRESSINGS as LATE_PRESSINGS } from "./nintendo-late-moving.ts";
 import { FOLD_OPENINGS, FOLD_PLACES, FOLDS } from "./handheld-rows.ts";
 // The rails and card slots of the 2017 handheld, its detachable controls and the smaller handheld.
 // Coordinates are in millimetres from the middle of each foot, with the screen facing +Z.
@@ -21,6 +22,7 @@ const card = (x: number, y: number): Place => ({
 });
 
 export const NINTENDO_PLACES: Record<string, Record<string, Place>> = {
+  ...LATE_PLACES,
   [tablet]: {
     ...rails(86.5, 96),
     card: card(64.5, 100.6),
@@ -47,6 +49,7 @@ const flap = (x: number, y: number): Opening => ({
 });
 
 export const NINTENDO_OPENINGS: Record<string, Record<string, Opening>> = {
+  ...LATE_OPENINGS,
   "game-boy-advance-agb-001": {
     battery: { hinge: { at: [0, 2.7, -16.8], axis: [1, 0, 0] }, angle: -95, angleFrom: null, sound: "battery-door" },
     volume: { hinge: { at: [54.3, 15.5, -2.6], axis: [0, 0, 1] }, angle: 210, angleFrom: null, sound: "wheel" },
@@ -63,6 +66,7 @@ export const NINTENDO_OPENINGS: Record<string, Record<string, Opening>> = {
 };
 
 export const NINTENDO_PRESSINGS: Record<string, Pressing> = {
+  ...LATE_PRESSINGS,
   [tablet]: { sound: "pad-button" },
   [left]: { sound: "pad-button" },
   [right]: { sound: "pad-button" },

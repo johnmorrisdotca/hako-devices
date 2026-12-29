@@ -1,4 +1,5 @@
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
+import { NINTENDO_LATE } from "./consoles-nintendo-late.ts";
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
 import { theA500Mini, theC64Mini } from "./retro-minis.ts";
@@ -129,6 +130,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...SILVER_GADGETS,
   ...COLOUR_WATCH_GADGETS,
   ...FOLD_GADGETS,
+  ...NINTENDO_LATE,
   ...SLAB_2DS_GADGETS,
   ...MULTI_GADGETS,
   ...XSERVE_GADGETS,

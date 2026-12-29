@@ -171,6 +171,10 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
     "apple-airtag-1st-generation back": ["#38404f"],
     // with its cell lifted out the Palm III is drawn a little smaller, too small for one facet by its cover's pin
     "palm-iii cell-1 open=1": ["#343e4f"],
+    // the cartridge stands over the top loader's open slot; with a pad in front, it and the small Super NES are drawn smaller and lose their darkest small shades
+    "nes-101-top-loader cartridge": ["#182132", "#0e141e", "#263247"],
+    "nes-101-top-loader controller-1": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"], "nes-101-top-loader controller-2": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"],
+    "super-nes-sns-101 controller-1": ["#1e1f44"], "super-nes-sns-101 controller-2": ["#1e1f44"],
   };
   for (const host of some)
     for (const [name, place] of Object.entries(placesOf(host)))
