@@ -277,7 +277,7 @@ export const appleProKeyboard = (): Gadget => clearKeyboard("plastic-char", "con
 export const appleKeyboardWhite = (): Gadget => clearKeyboard("plastic-white", "console-white");
 
 /** An aluminium keyboard of the flat years: white keys on a thin slab. */
-const slabBoard = (size: Board["size"], blocks: readonly Block[], extra: Board["extra"]): Board => ({ size, corner: 7, body: "alu", caps: "console-white", well: "plastic-dove-grey", plate: true, shape: FLAT, travel: 1, legends: "mac-full", gap: 3, blocks, extra });
+const slabBoard = (size: Board["size"], blocks: readonly Block[], extra: Board["extra"]): Board => ({ size, corner: 7, body: "alu-board", caps: "console-white", well: "plastic-dove-grey", plate: true, shape: FLAT, travel: 1, legends: "mac-full", gap: 3, blocks, extra });
 const slab = (size: Board["size"], blocks: readonly Block[], extra: Board["extra"]): Gadget => keyboard(slabBoard(size, blocks, extra));
 
 /** The keys of the compact keyboards: a low row of function keys, five full rows and half-high arrows up and down. */
@@ -327,7 +327,7 @@ export const appleWirelessKeyboard2007 = (): Gadget =>
     [281, 130, 3.6, 12],
     compactBlocks(12, "escape:1.5 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 eject", "fn control option command:1.25 space:5 command-right:1.25 option-right arrow-left _1 arrow-right"),
     () => [
-      pushed("alu", circle(9.6, 28), 281, 1.2, facing.right(-140.5, 9.8, -57), { weight: 1.4 }),
+      pushed("alu-board", circle(9.6, 28), 281, 1.2, facing.right(-140.5, 9.8, -57), { weight: 1.4 }),
       { ...stud("alu-dark", 9, 2, 0.6, facing.right(140.4, 9.8, -57), {}, 20), press: { names: ["power"], travel: 0.8 } },
     ],
   );
@@ -355,7 +355,7 @@ export const appleKeyboardAluminium = (): Gadget => {
       ...trailing(usbLead("plastic-white", 9.6, -57.5)),
     ],
   );
-  return keyboard({ ...board, well: "console-silver", thick: 4.6 });
+  return keyboard({ ...board, well: "alu-board", thick: 4.6 });
 };
 
 /** A ring a little inside the edge of a top, as a shallow groove. */
@@ -364,7 +364,7 @@ const groove = (mat: Material, w: number, d: number, r: number, at: ReturnType<t
 /** The keyboard of the Lisa, on its coiled cord. Its size is measured from a photograph of its top against the 19.05 mm from key to key. */
 export const lisaKeyboard = (): Gadget =>
   keyboard({
-    size: [462, 165, 24, 40], corner: 8, body: "case-beige", caps: "key-taupe", well: "plastic-char", shape: TALL, travel: 3.5, legends: "compact",
+    size: [462, 165, 24, 40], corner: 8, body: "case-putty", caps: "key-taupe", well: "plastic-char", shape: TALL, travel: 3.5, legends: "compact",
     blocks: [
       { x: -56.5, z: 2 - U / 2, across: 14.5, rows: [`${DIGITS} backspace:1.5`, `tab:1.5 ${QWERTY} backslash`, `caps-lock:1.75 ${HOME} return:1.75`, `shift:2.25 ${BOTTOM} shift-right:2.25`] },
       // the bottom row is shorter than the rest at both ends, and the case shows beside it
@@ -373,7 +373,7 @@ export const lisaKeyboard = (): Gadget =>
     ],
     extra: (on, top) => [
       groove("beige-shade", 448, 150, 6, on(0, 1.5)),
-      bar("case-beige", 458, 10, 4, 1.8, on(0, -76, 1.2), { weight: 0.9 }),
+      bar("case-putty", 458, 10, 4, 1.8, on(0, -76, 1.2), { weight: 0.9 }),
       sheet("console-white", roundRect(13, 11, 1, 2), on(-205, 52), { weight: 0.5, only: "mesh" }),
       ...trailing(coil("plastic-mid-grey", 12, -82.5, -185)),
       sheet("hole", roundRect(12, 9, 1, 2), facing.back(-185, top(-82.5) / 2, -82.6), { weight: 0.6 }),

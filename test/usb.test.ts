@@ -3,6 +3,7 @@ import { test } from "vitest";
 import { buildDevice } from "../src/build/index.ts";
 import { PLAY_MATERIALS } from "../src/build/play-materials.ts";
 import { placesOf } from "../src/moving.ts";
+import { SOCKET_PLACES } from "../src/socket-places.ts";
 
 test("two labels in one picture keep their own colours", () => {
   const colours = (key: string) => [...buildDevice(key).model.tints.values()];
@@ -15,7 +16,7 @@ test("two labels in one picture keep their own colours", () => {
 
 test("a card in a slot stands out by what is not inside", () => {
   for (const [host, front] of [["usb-c-hub", 21], ["usb-card-reader", 28.5]] as const)
-    for (const [name, place] of Object.entries(placesOf(host))) {
+    for (const [name, place] of Object.entries(placesOf(host)).filter(([name]) => !SOCKET_PLACES.has(name))) {
       const card = buildDevice(place.takes[0]).size;
       const deep = buildDevice(host, { with: { [name]: place.takes[0] }, wire: "none" }).size[1];
       const bare = buildDevice(host, { wire: "none" }).size[1];

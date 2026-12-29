@@ -20,6 +20,8 @@ export interface MaterialSpec {
 /** Every material a device may use. The viewer reads the `led-` names. */
 export const MATERIALS = {
   alu: { color: "#c9cdd3", metal: 1, rough: 0.3 },
+  // a keyboard's plate, a touch darker than the case metal so that white keys stand out
+  "alu-board": { color: "#8f959c", metal: 1, rough: 0.46 },
   "alu-dark": { color: "#5d6168", metal: 1, rough: 0.36 },
   steel: { color: "#a4aab2", metal: 1, rough: 0.26 },
   gold: { color: "#d8ab4e", metal: 1, rough: 0.28 },
@@ -188,6 +190,7 @@ export const MATERIALS = {
   "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
   /** The warm beige of their first cases. */
   "case-beige": { color: "#a6966b", metal: 0, rough: 0.62 },
+  "case-putty": { color: "#a39c8a", metal: 0, rough: 0.62 },
   /** The two greys of the first home consoles, and the warmer white of their neighbours. */
   "console-pale": { color: "#8f8d86", metal: 0, rough: 0.62 },
   "console-grey": { color: "#4f4a49", metal: 0, rough: 0.62 },

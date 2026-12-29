@@ -41,9 +41,25 @@ const oval = (x: number, z: number, name?: string): Piece[] => [
   { ...pushed("console-silver", roundRect(20, 6.4, 3.2, 3), 2, 0.8, on(x, z), { weight: 0.7 }), ...(name ? { press: { names: [name], travel: 1 } } : {}) },
 ];
 
-/** A palm rest: a low shelf with a rounded rim, in front of its half. */
-const rest = (side: 1 | -1): Piece =>
-  stood("console-pale", plan(([[-191.5, 60], [-67, 70], [-2, 81], [-2, 167], [-70, 156], [-110, 143], [-142, 128], [-167, 109], [-184, 89]] as const).map(([x, z]) => [-side * x, z] as const)), 12, 4, place(), { weight: 1.2 });
+/** A smooth line through the corners of an outline, `steps` pieces from one to the next. */
+const curved = (points: readonly Point[], steps = 5): Point[] =>
+  points.flatMap((from, i) => {
+    const [before, to, after] = [-1, 1, 2].map((k) => points[(i + k + points.length) % points.length]);
+    return Array.from({ length: steps }, (_, n): Point => {
+      const t = n / steps;
+      const along = (axis: 0 | 1) => from[axis] + (t * (to[axis] - before[axis]) + t * t * (2 * before[axis] - 5 * from[axis] + 4 * to[axis] - after[axis]) + t * t * t * (3 * from[axis] - 3 * to[axis] + after[axis] - before[axis])) / 2;
+      return [along(0), along(1)];
+    });
+  });
+
+/** A palm rest: a low shelf with a curved edge and a rounded rim, in front of its half. */
+const REST: readonly Point[] = [[-188, 61], [-130, 65], [-67, 70], [-8, 79], [-2, 92], [-2, 156], [-10, 167], [-70, 157], [-126, 137], [-167, 109], [-187, 80]];
+const rest = (side: 1 | -1): Piece => {
+  const slab = (points: readonly Point[]) => stood("console-pale", plan(points.map(([x, z]) => [-side * x, z] as const)), 12, 4, place(), { weight: 1.2 });
+  const [round, plain] = [slab(curved(REST)), slab(REST)];
+  // the drawing keeps the plain corners, which keeps it small
+  return { ...round, line: plain.line ?? plain.mesh };
+};
 
 function half(side: 1 | -1): Piece[] {
   // the left half is side -1: the right one's outline runs out to the other edge and shares the joint

@@ -107,8 +107,8 @@ function inside(): Piece[] {
     const face = (side > 0 ? facing.right : facing.left)(side * 19.5 - 3, 286, -12);
     const rings = [18, 32, 46, 58];
     return [
-      sheet("hole", circle(59, 40), face, { weight: 0.7 }),
-      ...rings.map((r) => sheet("steel", circle(r, 32), face, { ...mesh, lift: 0.18, holes: [circle(r - 3, 32)] })),
+      sheet("hole", circle(59, 32), face, { weight: 0.7 }),
+      ...rings.map((r) => sheet("steel", circle(r, 24), face, { ...mesh, lift: 0.18, holes: [circle(r - 3, 24)] })),
       ...Array.from({ length: 8 }, (_, i) => sheet("steel", roundRect(3, 55, 0), face.clone().multiply(place(0, 0, 0, 0, 0, i * 45)).multiply(place(0, 29, 0)), { ...mesh, lift: 0.25 })),
       sheet("steel", circle(17, 24), face, { ...mesh, lift: 0.5 }),
       ...[-75, 77].flatMap((x) => [32, 157, 344].map((y) => sheet("hole", circle(4, 10), (side > 0 ? facing.right : facing.left)(side * 19.5 - 3, y, x), mesh))),

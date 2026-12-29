@@ -16,7 +16,7 @@ const WELL_DEEP = 3.5;
 const COLLARED = 5.6;
 /** The sides of a sound socket's ring, and of any other round well's. */
 const SIDES = 20;
-const FEW_SIDES = 14;
+const FEW_SIDES = 12;
 /** More unmarked dots of one size than this are screws, a speaker or a vent, and stay as they are drawn. */
 const ALIKE = 3;
 

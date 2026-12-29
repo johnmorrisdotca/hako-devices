@@ -1,11 +1,14 @@
 // The folding phones with a screen inside: two thin halves with rounded edges, drawn open and flat in one builder. How they shut is phone-moving.ts (SLAB_FOLDS).
 // The inner screens are lit: one picture across a book or a flip, one on each half of a Duo. Screens are their published diagonals and pixels. The covers, lenses and keys are measured by eye on photographs (data/drawn-from.json) and are estimates.
 import * as THREE from "three";
-import { type DeviceState } from "../../moving.ts";
+import type { DeviceState } from "../../moving.ts";
+import { drawCamera } from "../camera.ts";
 import { SLAB_FOLDS, slabHinge } from "../../phone-moving.ts";
 import { type Door, doorOf, type Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
-import { bar, circle, facing, lit, moveAll, type Piece, place, type Point, pushed, sheet, stood } from "../solid.ts";
+import type { SlabBody } from "../slab-body.ts";
+import { bar, circle, facing, lit, moveAll, type Piece, place, type Point, pushed, sheet, solid, stood } from "../solid.ts";
+import type { SlabAdd } from "../tablets.ts";
 import { plate } from "./flat-shell.ts";
 import { outside } from "./folding.ts";
 
@@ -13,10 +16,14 @@ import { outside } from "./folding.ts";
 type Cover = readonly [mat: Material, x: number, y: number, w: number, h: number, r: number, out?: number];
 interface Face {
   covers?: readonly Cover[];
+  /** A camera's raised plate and, on it, its glass. */
+  bump?: readonly Cover[];
   /** Lenses and a light: the middle and the radius, and how far out they stand. */
   lenses?: readonly (readonly [x: number, y: number, r: number])[];
   flash?: readonly [x: number, y: number, r: number];
   out?: number;
+  /** How far the surface the lenses stand on is out from the back glass. */
+  sits?: number;
 }
 
 export interface SlabLook {
@@ -41,7 +48,7 @@ export interface SlabLook {
 
 const fine = { weight: 0.5, plain: true };
 const KEYS = [["volume-up", 30, 11], ["volume-down", 43, 11], ["power", 64, 13]] as const;
-const rear3 = (bump: Cover, x: number, ys: readonly number[], r: number, flash: readonly [number, number, number]): Face => ({ covers: [bump], lenses: ys.map((y) => [x, y, r] as const), flash, out: bump[6] });
+const rear3 = (bump: Cover, x: number, ys: readonly number[], r: number, flash: readonly [number, number, number]): Face => ({ bump: [bump], lenses: ys.map((y) => [x, y, r] as const), flash, out: bump[6] });
 const cover = (wide: number, tall: number, w: number, h: number, r: number): Face => ({ covers: [["front-glass", 0.7, 0.7, wide - 1.4, tall - 1.4, r, 0.1], ["screen-glass", (wide - w) / 2, (tall - h) / 2, w, h, r - 1, 0.18]], lenses: [[wide / 2, (tall - h) / 2 + 4.5, 1.6]] });
 
 export const SLAB_LOOKS: Readonly<Record<string, SlabLook>> = {
@@ -50,7 +57,7 @@ export const SLAB_LOOKS: Readonly<Record<string, SlabLook>> = {
   // 2021. Two 5.8-inch screens, black glass, a camera bump with three lenses on one back.
   "surface-duo-2": { half: 5.5, back: "black-glass", band: "matt-black", r: 11, screen: [86, 120.2, 1.2], eye: [28, 6], rear: rear3(["black-glass", 12, 9, 24, 53, 9, 2.4], 24, [21, 36, 51], 4.6, [40, 21, 2]), keys: KEYS, pins: true },
   // 2023. A camera bar across the back, a 5.8-inch screen outside and a 7.6-inch one inside.
-  "google-pixel-fold": { half: 5.8, back: "shell-graphite", band: "hub-metal", r: 9, screen: [74.2, 123.6, 0], eye: [9, 4.5], front: cover(79.3, 139.7, 67.6, 130.9, 8), rear: { covers: [["hub-metal", 5, 9, 72, 22, 7, 2.6], ["black-glass", 24, 14, 30, 12, 6, 2.75]], lenses: [[31, 20, 3.6], [45, 20, 3.6], [63, 20, 4.4]], flash: [12, 20, 2], out: 2.6 }, keys: [["power", 40, 13], ["volume-up", 58, 11], ["volume-down", 70, 11]] },
+  "google-pixel-fold": { half: 5.8, back: "shell-graphite", band: "hub-metal", r: 9, screen: [74.2, 123.6, 0], eye: [9, 4.5], front: cover(79.3, 139.7, 67.6, 130.9, 8), rear: { bump: [["hub-metal", 5, 9, 72, 22, 7, 2.6], ["black-glass", 24, 14, 30, 12, 6, 2.75]], lenses: [[31, 20, 3.6], [45, 20, 3.6], [63, 20, 4.4]], flash: [12, 20, 2], out: 2.6 }, keys: [["power", 40, 13], ["volume-up", 58, 11], ["volume-down", 70, 11]] },
   // 2020. A 6.2-inch screen outside, a 7.6-inch one inside, three lenses in an upright bump.
   "samsung-galaxy-z-fold2": { half: 6.9, back: "glass-bronze", band: "glass-bronze", r: 9, screen: [60.3, 150.6, 0], eye: [14, 5], front: cover(64, 159.2, 53.5, 148.2, 8), rear: rear3(["glass-bronze", 9, 8, 20, 43, 6, 2], 16, [16.5, 29.5, 42.5], 4.2, [27.5, 16.5, 1.7]), keys: KEYS },
   // 2022. Three ringed lenses in a narrow upright bump.
@@ -58,7 +65,7 @@ export const SLAB_LOOKS: Readonly<Record<string, SlabLook>> = {
   // 2025. Thin halves and three deep lenses.
   "samsung-galaxy-z-fold7": { half: 4.2, back: "glass-navy", band: "shell-dark-blue", r: 6, screen: [68.3, 151.7, 0], eye: [20, 6], front: cover(71.5, 158.4, 65, 151.7, 5.5), rear: rear3(["glass-navy", 5, 4, 19, 55, 9, 3], 14.5, [14, 31, 48], 7, [29, 31, 1.7]), keys: KEYS },
   // 2022. A flip: a small screen and two lenses in a black glass strip on the lower part of the shut phone.
-  "samsung-galaxy-z-flip4": { half: 6.9, back: "glass-cream", band: "shell-silver", r: 9, screen: [64.4, 78.7, 0], eye: [36, 5], front: { covers: [["front-glass", 0.8, 50, 70.3, 34, 7, 0.2], ["screen-glass", 6, 56, 42.8, 21.7, 4, 0.3]], lenses: [[60, 60, 5.2], [60, 73, 5.2]], flash: [60, 45, 1.4], out: 0.3 }, keys: [["volume-up", 22, 9], ["volume-down", 33, 9], ["power", 50, 11]] },
+  "samsung-galaxy-z-flip4": { half: 6.9, back: "glass-cream", band: "shell-silver", r: 9, screen: [64.4, 78.7, 0], eye: [36, 5], front: { covers: [["front-glass", 0.8, 50, 70.3, 34, 7, 0.2], ["screen-glass", 6, 56, 42.8, 21.7, 4, 0.3]], lenses: [[60, 60, 5.2], [60, 73, 5.2]], flash: [60, 45, 1.4], out: 0.3, sits: 0.3 }, keys: [["volume-up", 22, 9], ["volume-down", 33, 9], ["power", 50, 11]] },
 };
 
 /** A quarter of an ellipse from the axis: `a` out from it, `b` to one side. */
@@ -76,14 +83,36 @@ function picture(outline: readonly Point[], [u0, u1, v0, v1]: readonly [number, 
 }
 
 /** What an outer face carries, standing on the plane z = 0 and looking forward, the face's middle at x = 0 and its foot at y = 0. */
-function features(face: Face, wide: number, tall: number): Piece[] {
+function features(face: Face, body: Material, wide: number, tall: number): Piece[] {
   const from = [wide / 2, 0, tall, wide] as const;
-  const out: Piece[] = (face.covers ?? []).map(([mat, x, y, w, h, r, deep = 0.3]) =>
-    pushed(mat, plate(x - wide / 2, tall - y - h, x - wide / 2 + w, tall - y, r, 6), deep, Math.min(0.8, deep / 3), place(), { weight: 0.55, plain: true }, 2));
+  const cover = ([mat, x, y, w, h, r, deep = 0.3]: Cover): Piece =>
+    pushed(mat, plate(x - wide / 2, tall - y - h, x - wide / 2 + w, tall - y, r, 6), deep, Math.min(0.8, deep / 3), place(), { weight: 0.55, plain: true }, 2);
   const z = face.out ?? 0.25;
-  for (const lens of face.lenses ?? []) out.push(...outside({ from, camera: lens }, wide, 0, tall, z + 0.05));
-  if (face.flash) out.push(...outside({ from, flash: face.flash }, wide, 0, tall, z + 0.05));
-  return out;
+  const eyes: Piece[] = (face.bump ?? []).map(cover);
+  for (const lens of face.lenses ?? []) eyes.push(...outside({ from, camera: lens }, wide, 0, tall, z + 0.05));
+  if (face.flash) eyes.push(...outside({ from, flash: face.flash }, wide, 0, tall, z + 0.05));
+  const covers = (face.covers ?? []).map(cover);
+  if (!face.lenses) return [...covers, ...eyes];
+  // the drawing keeps its flat plate and rounds; the model has the camera builder's
+  const drawn = eyes.flatMap((piece): Piece[] => (piece.is === "solid" && piece.only !== "mesh" ? [{ ...piece, only: "drawing" }] : []));
+  return [...covers, ...drawn, ...camera(face, body, wide, tall)];
+}
+
+/** The bump and lenses of a face as the camera builder makes them, turned to look forward. */
+function camera(face: Face, body: Material, wide: number, tall: number): Piece[] {
+  const [base, glass] = face.bump ?? [];
+  const up = base?.[6] ?? 0;
+  const back: SlabBody["back"] = {
+    ...(base ? { plateau: [base[1], base[2], base[3], base[4], base[5], up, base[0], glass && [glass[1], glass[2], glass[3], glass[4]]] } : {}),
+    rise: up + 0.7,
+    // a lens's ring is wider than the glass in it
+    lenses: (face.lenses ?? []).map(([x, y, r]) => [x, y, r * 1.2] as const),
+    flash: face.flash ? [face.flash] : [],
+  };
+  const made: Piece[] = [];
+  const add: SlabAdd = (mat, geometry, [x, y, z], [rx, ry, rz] = [0, 0, 0]) => made.push(solid(mat, geometry, place(x, y, z, rx, ry, rz), { weight: 0, only: "mesh" }));
+  drawCamera(add, back, body, 0, (x, y) => [wide / 2 - x, tall - y]);
+  return moveAll(place(0, 0, face.sits ?? 0.07, 0, 180), made);
 }
 
 export function slabFolding(key: string, look: SlabLook, state?: DeviceState): Doored {
@@ -144,7 +173,7 @@ export function slabFolding(key: string, look: SlabLook, state?: DeviceState): D
     const face = moving ? look.front : look.rear;
     if (face) {
       // a flip's front is measured on the shut phone, from the foot of its upper half
-      const made = features(face, W, flip ? h : H);
+      const made = features(face, look.back, W, flip ? h : H);
       out.push(...moveAll(moving ? place((x0 + x1) / 2, 0, d / 2 + 0.1) : place((x0 + x1) / 2, 0, -d / 2 - 0.1, 0, 180), made));
     }
     return out;
