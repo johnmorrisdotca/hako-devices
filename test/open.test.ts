@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { buildDevice } from "../src/build/index.ts";
+import { assembleBase } from "../src/build/assemble.ts";
 import { turnedOpen } from "../src/build/doors.ts";
 import { Vector3 } from "three";
 import { extent } from "../src/build/kit.ts";
@@ -70,12 +71,41 @@ test("the four AAA cells alternate, and the backup cell waits for both covers", 
   }
 });
 
+test("an empty battery slot stays still and only sounds when a cell goes in or out", () => {
+  const key = "ti-83";
+  const read = (open: string) => stateFrom(node({ key, open, with: "cell-1: none" }));
+  const shut = read("0");
+  const open = read("1");
+  assert.equal(openOf(open, "cell-1"), 0);
+  assert.equal(openOf(open, "cell-2"), 1);
+  assert.equal(openOf(read("cell-1: 1"), "battery"), 0);
+  assert.ok(!movesBetween(key, shut, open).some(move => move.name === "cell-1"));
+  const missing = { with: { "cell-1": "none" } };
+  assert.deepEqual(movesBetween(key, missing, { ...missing, open: { "cell-1": 1 } }), []);
+  const full = settled(key, { live: true, open: 1 });
+  assert.deepEqual(movesBetween(key, open, full), [{ name: "cell-1", kind: "in", sound: "plug" }]);
+  assert.deepEqual(movesBetween(key, full, open), [{ name: "cell-1", kind: "out", sound: "plug" }]);
+});
+
 test("the QuickTake's upper cell waits for the lower one to come out", () => {
   const key = "apple-quicktake-100";
-  const open = settled(key, { open: { "cell-3": 1 } });
+  const open = settled(key, { live: true, open: { "cell-3": 1 } });
   assert.equal(openOf(open, "battery-door"), 1);
   assert.equal(openOf(open, "cell-2"), 1);
   assert.equal(openOf(open, "cell-1"), 0);
+  const { model } = assembleBase({ base: key }, { ok: true, issues: [], stack: null, turn: 0, size: null }, open);
+  for (const [name, after, at, travel] of [
+    ["cell-1", "battery-door", 0, -57],
+    ["cell-2", "battery-door", 1, -64],
+    ["cell-3", "cell-2", 1, -56],
+  ] as const) {
+    const cell = model.nodes.get(`open-${name}`);
+    assert.ok(cell?.parts.size, name);
+    const motion = cell.extras?.open as { after: string; at: number; slide: number[] };
+    assert.equal(motion.after, after, name);
+    assert.equal(motion.at, at, name);
+    assert.deepEqual(motion.slide, [0, travel, 0], name);
+  }
   const empty = settled(key, { open: { "cell-3": 1 }, with: { "cell-2": "none" } });
   assert.equal(openOf(empty, "battery-door"), 1);
   assert.equal(openOf(empty, "cell-2"), 0);

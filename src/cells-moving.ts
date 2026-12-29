@@ -29,10 +29,10 @@ export const CELL_PLACES: Readonly<Record<string, Readonly<Record<string, Place>
   "hp-12c": voyager,
   "hp-15c": voyager,
   "amazon-kindle": {
-    pack: seat([-13.5, 6.3, 21], "amazon-kindle-battery", "plug", { under: "battery", behind: true }),
+    pack: seat([-13.5, 0.6, 21], "amazon-kindle-battery", "plug", { under: "battery", behind: true }),
   },
-  "ti-83": { backup: backup(80, -14.8, "cr1616-battery") },
-  "ti-84-plus": { backup: backup(80, -12.1, "sr44sw-battery") },
+  "ti-83": { backup: backup(80, -14.2, "cr1616-battery") },
+  "ti-84-plus": { backup: backup(80, -11.5, "sr44sw-battery") },
   "apple-airtag-1st-generation": {
     back: seat([0, 4.9, 0], "apple-airtag-battery-cover", "lid"),
     battery: seat([0, 2.65, 0], "cr2032-battery", "plug", { under: "back" }),
@@ -61,7 +61,7 @@ export const CELL_OPENINGS: Readonly<Record<string, Readonly<Record<string, Open
   "hp-15c": voyagerDoors,
   "amazon-kindle": {
     battery: { hinge: { at: [-10, 0, 7], axis: [0, 0, 1] }, angle: 0, angleFrom: null, slide: [6, 0, 0], lift: [116, -24, 0], sound: "battery-door" },
-    pack: { hinge: { at: [-13.5, 6.3, 21], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, -30, 0], after: "battery", sound: "plug" },
+    pack: { hinge: { at: CELL_PLACES["amazon-kindle"].pack.at, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, -30, 0], after: "battery", sound: "plug" },
   },
   "ti-83": calculatorDoors(17.2, -17.9),
   "ti-84-plus": calculatorDoors(10.1, -19),

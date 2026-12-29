@@ -473,7 +473,7 @@ export function settled(key: string, state: DeviceState | undefined): DeviceStat
   const openings = openingsOf(key);
   const sequences = Object.entries(openings).filter(([, part]) => part.after);
   if (state && sequences.length) {
-    const open = Object.fromEntries(Object.keys(openings).map(part => [part, openOf(state, part)]));
+    const open = Object.fromEntries(Object.keys(openings).map(part => [part, state.with?.[part] === "none" ? 0 : openOf(state, part)]));
     // A single fraction runs through the whole removal. A named request
     // for the part underneath first clears the cover in full.
     const chains = sequences.map(([name]) => {

@@ -13,11 +13,13 @@ export interface MoveDetail {
 /** What has changed between two states of a device, as the moves a page hears about: lids first, then what went in or out of its places, then keys. */
 export function movesBetween(key: string, before: DeviceState | undefined, after: DeviceState | undefined): MoveDetail[] {
   const moves: MoveDetail[] = [];
+  const places = placesOf(key);
   for (const [name, opening] of Object.entries(openingsOf(key))) {
+    if (places[name]?.own && (before?.with?.[name] === "none" || after?.with?.[name] === "none")) continue;
     const [was, is] = [openOf(before, name), openOf(after, name)];
     if (was !== is) moves.push({ kind: is > was ? "open" : "shut", name, sound: opening.sound ?? null });
   }
-  for (const [name, place] of Object.entries(placesOf(key))) {
+  for (const [name, place] of Object.entries(places)) {
     const [was, is] = [before?.with?.[name], after?.with?.[name]];
     const [had, has] = [was, is].map((what) => (what === undefined ? place.own === true : what !== "none"));
     if (was !== is && (had || has)) moves.push({ kind: has ? "in" : "out", name, sound: place.sound ?? null });
