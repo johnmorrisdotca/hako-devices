@@ -1,12 +1,12 @@
 // Tablets and phones, from their published sizes: a thin slab in its colour, black glass with the picture on it, the cameras on the back, on a slight lean on a plain
 // little stand, or lying flat with no stand. No marks.
 import * as THREE from "three";
-import { type Box, box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
+import { type Box, box, disc, type Material, rbox, roundedSquare, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
 import { inside, mouth, phones } from "./bore.ts";
+import { drawCamera } from "./camera.ts";
+import type { SlabBody, Spot } from "./slab-body.ts";
 import { slabShell } from "./slab-shell.ts";
-
-const upright: Vec3 = [90, 0, 0];
 
 export type SlabAdd = (material: Material, geometry: THREE.BufferGeometry, at: Vec3, turn?: Vec3) => void;
 export type SlabBack = (add: SlabAdd, facts: { w: number; h: number; t: number }, m: Box, frame: THREE.Matrix4) => void;
@@ -74,21 +74,17 @@ export function standing(m: Box, { w, h, t, r, shell, screen, kind = "desktop", 
   return m;
 }
 
-/** A round lens in its ring, on the back. */
-const lens = (add: SlabAdd, x: number, y: number, z: number, r: number, material: Material = "black-glass", ring: Material = "steel") => {
-  add(ring, cyl(r + 0.5, 0.5, 20), [x, y, z - 0.25], upright);
-  add(material, disc(r, 18), [x, y, z - 0.51], [0, 180, 0]);
-};
-
 /** One round thing on a tablet's back: [across, down, radius] in mm from the corner, with the tablet upright, seen from behind, and the cameras top left. */
 type CameraSpot = readonly [number, number, number];
 
 /** The iPad Pro's cameras over the years, measured off Apple's pictures of each model's back. */
-export const PRO_CAMERAS: Readonly<Record<string, { square?: { inset: number; size: number; face: boolean }; lenses: readonly CameraSpot[]; marks: readonly (readonly [Material, ...CameraSpot])[] }>> = {
+export const PRO_CAMERAS: Readonly<Record<string, { square?: { inset: number; size: number; face: boolean }; rise: number; lenses: readonly CameraSpot[]; marks: readonly (readonly [Material, ...CameraSpot])[] }>> = {
+  // Heights are estimates.
   // 2015: one small lens and a microphone, no flash
-  lens: { lenses: [[11.5, 11.5, 3]], marks: [["hole", 18, 11.5, 0.4]] },
+  lens: { rise: 0.05, lenses: [[11.5, 11.5, 3]], marks: [["hole", 18, 11.5, 0.4]] },
   // 2016
   "lens-flash-mic": {
+    rise: 1,
     lenses: [[11.8, 11.8, 3.7]],
     marks: [
       ["gold", 11.8, 20.1, 1.8],
@@ -96,9 +92,10 @@ export const PRO_CAMERAS: Readonly<Record<string, { square?: { inset: number; si
     ],
   },
   // 2017
-  "lens-flash": { lenses: [[10.3, 10.8, 4]], marks: [["gold", 10.3, 18.8, 1.8]] },
+  "lens-flash": { rise: 1, lenses: [[10.3, 10.8, 4]], marks: [["gold", 10.3, 18.8, 1.8]] },
   // 2018: a wider ring, the microphone between it and the flash
   "ring-lens": {
+    rise: 1.5,
     lenses: [[14.1, 13.4, 5.6]],
     marks: [
       ["hole", 14.1, 22.7, 0.4],
@@ -107,6 +104,7 @@ export const PRO_CAMERAS: Readonly<Record<string, { square?: { inset: number; si
   },
   // 2020 to 2022: a black square with two lenses, the flash, the LiDAR and a microphone
   "two-lenses": {
+    rise: 1.6,
     square: { inset: 6.5, size: 26.5, face: true },
     lenses: [
       [13.4, 13.4, 4.5],
@@ -120,6 +118,7 @@ export const PRO_CAMERAS: Readonly<Record<string, { square?: { inset: number; si
   },
   // 2024 on: the square in the tablet's own colour, one lens over the LiDAR, a light sensor, the flash and a microphone
   "one-lens-lidar": {
+    rise: 1.4,
     square: { inset: 6.8, size: 27.7, face: false },
     lenses: [[14.5, 14.7, 4.8]],
     marks: [
@@ -131,26 +130,24 @@ export const PRO_CAMERAS: Readonly<Record<string, { square?: { inset: number; si
   },
 };
 
-type TabletCamera = "one" | keyof typeof PRO_CAMERAS;
+type TabletCamera = "one" | "air" | keyof typeof PRO_CAMERAS;
 
-/** An iPad Pro's cameras. Long side down, the top left corner from behind is top right, so down runs along the slab from its end and across runs down from its top. */
 function proCameras(add: SlabAdd, camera: string, shell: Material, w: number, h: number, z: number) {
-  const { square, lenses, marks } = PRO_CAMERAS[camera];
-  const x = (down: number) => -w / 2 + down;
-  const y = (across: number) => h - across;
-  let face = z;
+  const { square, lenses, marks, rise } = PRO_CAMERAS[camera];
+  const back: SlabBody["back"] = { lenses, rise };
   if (square) {
-    const { inset, size } = square;
-    const middle = inset + size / 2;
-    face = z - 0.9;
-    add(shell, slab(roundedSquare(size, size, 7.5, 6), 0.9, 0.3, { curve: 6, bevelSeg: 1 }), [x(middle), y(middle), face], upright);
-    if (square.face) {
-      face = z - 1;
-      add("black-glass", slab(roundedSquare(size - 1.6, size - 1.6, 6.5, 6), 0.12, 0.03, { curve: 6, bevelSeg: 1 }), [x(middle), y(middle), face], upright);
-    }
+    const { inset, size, face } = square;
+    back.plateau = [inset, inset, size, size, 7.5, 0.9, face ? "black-glass" : shell];
   }
-  for (const [across, down, r] of lenses) lens(add, x(down), y(across), face + 0.1, r, "black-glass", square ? "alu-dark" : "steel");
-  for (const [material, across, down, r] of marks) add(material, disc(r, 16), [x(down), y(across), face - 0.03], [0, 180, 0]);
+  const sensors: Spot[] = [];
+  for (const [material, x, y, r] of marks) {
+    if (material === "hole") back.mics = [[x, y, r]];
+    else if (material === "gold" || material === "steel") back.flash = [[x, y, r]];
+    else if (!back.lidar) back.lidar = [x, y, r];
+    else sensors.push([x, y, r]);
+  }
+  back.sensors = sensors;
+  drawCamera(add, back, shell, z, (across, down) => [down - w / 2, h - across], true);
 }
 
 /** The home button's place: the middle of the wide border beside the picture, on the end the charging port is on. */
@@ -161,8 +158,12 @@ const tabletBack =
   (camera: TabletCamera, shell: Material, homeX: number | null, ear = false): SlabBack =>
   (add, { w, h, t }, m, frame) => {
     const z = -t;
-    if (camera === "one") lens(add, -(w / 2 - 15), h - 15, z, 4.4);
-    else proCameras(add, camera, shell, w, h, z);
+    const place = (across: number, down: number): [number, number] => [down - w / 2, h - across];
+    if (camera === "one") drawCamera(add, { lenses: [[15, 15, 4.9]] }, shell, z, place, true);
+    else if (camera === "air") {
+      // Estimated from the larger tablet's camera.
+      drawCamera(add, { plateau: [4, 4, 17, 17, 8.5, 0.35], rise: 2, lenses: [[12.5, 12.5, 6]], mics: [[12.5, 27, 0.6]] }, shell, z, place, true);
+    } else proCameras(add, camera, shell, w, h, z);
     if (homeX !== null) {
       add("steel", disc(5.5, 24), [homeX, h / 2, 0.16]);
       add("black-glass", disc(5, 24), [homeX, h / 2, 0.18]);
@@ -195,7 +196,7 @@ const tablet = (w: number, h: number, t: number, r: number, shell: Material, scr
 
 export const ipadMini = tablet(195.4, 134.8, 6.3, 15, "shell-sand", [177, 123]);
 export const ipadPlain = tablet(248.6, 179.5, 7, 18, "shell-blue", [227, 158]);
-export const ipadAir = tablet(247.6, 178.5, 6.1, 18, "shell-violet", [230, 160]);
+export const ipadAir = tablet(247.6, 178.5, 6.1, 18, "shell-violet", [230, 160], "air");
 export const ipadPro11 = tablet(249.7, 177.5, 5.3, 15, "shell-graphite", [233.5, 161], "one-lens-lidar");
 export const ipadPro13 = tablet(281.6, 215.5, 5.1, 15, "shell-silver", [264.4, 198.3], "one-lens-lidar");
 export const ipadPro12First = tablet(305.7, 220.6, 6.9, 15, "shell-graphite", [262.9, 197.1], "lens", true);
@@ -211,10 +212,7 @@ export const ipadPro12Fifth = tablet(280.6, 214.9, 6.4, 15, "shell-graphite", [2
 /** The back of a phone: the square of cameras in the corner. */
 const phoneBack: SlabBack = (add, { w, h, t }, m, frame) => {
   const z = -t;
-  add("shell-graphite", slab(roundedSquare(30, 32, 7, 6), 1.3, 0.4, { curve: 6, bevelSeg: 1 }), [w / 2 - 19, h - 21, z - 1.3], upright);
-  lens(add, w / 2 - 13, h - 13, z - 1, 5.4);
-  lens(add, w / 2 - 25, h - 28, z - 1, 5.4);
-  add("gold", disc(1.3, 10), [w / 2 - 25, h - 13, z - 1.32], [0, 180, 0]);
+  drawCamera(add, { plateau: [4, 5, 30, 32, 7, 1.3, "shell-graphite"], rise: 1.5, lenses: [[13, 13, 5.9], [25, 28, 5.9]], flash: [[25, 13, 1.3]] }, "shell-blue", z, (x, y) => [w / 2 - x, h - y]);
   m.printFace("back", [0, h * 0.5, z - 0.05], [0, 180, 0], w * 0.6, w * 0.12, frame);
 };
 

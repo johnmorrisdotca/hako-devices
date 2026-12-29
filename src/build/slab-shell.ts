@@ -16,7 +16,8 @@ export interface ShellShape {
 }
 
 /** One ring of the skin: how far inside the outline, how deep, and the way the skin faces there, out from the outline and towards the front. */
-type Step = readonly [inset: number, z: number, out: number, up: number];
+export type Step = readonly [inset: number, z: number, out: number, up: number];
+type Outline = Pick<ShellShape, "w" | "h" | "r">;
 
 /** The segments of each corner of the outline, and of each rounded edge. */
 const CORNER = 16;
@@ -37,7 +38,7 @@ function profile({ t, back, front }: ShellShape): Step[] {
 }
 
 /** The points of the outline drawn `inset` inside itself, each with the way it faces: the same number at any inset, so that rings join. */
-function outline({ w, h, r }: ShellShape, inset: number): [number, number, number, number][] {
+function outline({ w, h, r }: Outline, inset: number, segments: number): [number, number, number, number][] {
   const radius = Math.max(r - inset, 0.001);
   const [cx, cy] = [w / 2 - inset - radius, h / 2 - inset - radius];
   const corners = [
@@ -47,18 +48,18 @@ function outline({ w, h, r }: ShellShape, inset: number): [number, number, numbe
     [cx, -cy],
   ];
   return corners.flatMap(([x, y], corner) =>
-    Array.from({ length: CORNER + 1 }, (_, i): [number, number, number, number] => {
-      const a = (Math.PI / 2) * (corner + i / CORNER);
+    Array.from({ length: segments + 1 }, (_, i): [number, number, number, number] => {
+      const a = (Math.PI / 2) * (corner + i / segments);
       return [x + radius * Math.cos(a), y + radius * Math.sin(a), Math.cos(a), Math.sin(a)];
     }),
   );
 }
 
 /** The skin over a run of rings, closed by a flat cap at its first or last ring. */
-function skin(shape: ShellShape, steps: readonly Step[], cap: "first" | "last"): THREE.BufferGeometry {
+export function skin(shape: Outline, steps: readonly Step[], cap: "first" | "last" | "none", segments = CORNER, holes: THREE.Vector2[][] = []): THREE.BufferGeometry {
   const position: number[] = [];
   const normal: number[] = [];
-  const rings = steps.map(([inset, z, out, up]) => outline(shape, inset).map(([x, y, u, v]) => [x, y, z, u * out, v * out, up]));
+  const rings = steps.map(([inset, z, out, up]) => outline(shape, inset, segments).map(([x, y, u, v]) => [x, y, z, u * out, v * out, up]));
   const put = (...corners: number[][]) => {
     for (const c of corners) {
       position.push(c[0], c[1], c[2]);
@@ -74,11 +75,18 @@ function skin(shape: ShellShape, steps: readonly Step[], cap: "first" | "last"):
     }
   }
   const lid = cap === "first" ? rings[0] : rings[rings.length - 1];
-  const centre = [0, 0, lid[0][2], 0, 0, cap === "first" ? -1 : 1];
-  for (let i = 0; i < lid.length; i++) {
-    const [a, b] = [lid[i], lid[(i + 1) % lid.length]];
-    if (cap === "first") put(centre, b, a);
-    else put(centre, a, b);
+  if (cap === "last" && holes.length) {
+    const rim = lid.map(([x, y]) => new THREE.Vector2(x, y));
+    const faces = THREE.ShapeUtils.triangulateShape(rim, holes);
+    const points = [...rim, ...holes.flat()].map(({ x, y }) => [x, y, lid[0][2], 0, 0, 1]);
+    for (const [a, b, c] of faces) put(points[a], points[b], points[c]);
+  } else if (cap !== "none") {
+    const centre = [0, 0, lid[0][2], 0, 0, cap === "first" ? -1 : 1];
+    for (let i = 0; i < lid.length; i++) {
+      const [a, b] = [lid[i], lid[(i + 1) % lid.length]];
+      if (cap === "first") put(centre, b, a);
+      else put(centre, a, b);
+    }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));

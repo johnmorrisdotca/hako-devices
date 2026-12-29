@@ -267,4 +267,4 @@ const ROWS: readonly SlabBody[] = [
 ];
 
 // A watch's glass is domed: its front edge is rounded as far as its back one.
-export const WATCH_BODIES: readonly SlabBody[] = ROWS.map((row) => ({ ...row, roll: row.edge }));
+export const WATCH_BODIES: readonly SlabBody[] = ROWS.map((row) => ({ ...row, roll: row.edge, sensorDome: true }));

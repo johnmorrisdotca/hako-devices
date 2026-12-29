@@ -2,10 +2,11 @@
 // The rows are in iphone-bodies.ts and its neighbours; each says where its numbers came from. No marks.
 import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
-import { type Box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
+import { type Box, cyl, disc, type Material, rbox, roundedSquare, type Vec3 } from "./kit.ts";
 import type { SlabAdd, SlabOptions } from "./tablets.ts";
 import { drawFootKey, drawPad, drawRoundKey, drawWheel, type FootKey, type Moving, type Pad, type RoundKey, type Wheel } from "./wheel.ts";
 import { inside, mouth, phones } from "./bore.ts";
+import { drawCamera } from "./camera.ts";
 
 /** A round thing: across, down and its radius. On the back, across runs from the left as seen from behind, with the slab upright. */
 export type Spot = readonly [x: number, y: number, r: number];
@@ -68,15 +69,21 @@ export interface SlabBody {
     /** More speaker slots on the face: width, height, middle from the top and, when not in the middle across, middle from the left. */
     speakers?: readonly (readonly [w: number, h: number, y: number, x?: number])[];
   };
+  sensorDome?: boolean;
   back: {
     plateau?: Plateau;
     /** How far the lenses stand from the back, when they do. */
     rise?: number;
+    /** Height of separate rings beside a raised plate. */
+    separateRise?: number;
     lenses: readonly Spot[];
     flash?: readonly Spot[];
     /** A flash that is a pill: its middle across and down, its length down, its width. */
     flashPill?: readonly [x: number, y: number, length: number, width: number];
     lidar?: Spot;
+    sensors?: readonly Spot[];
+    /** Index of a lens with a rounded square window. */
+    telephoto?: number;
     mics?: readonly Spot[];
     panels?: readonly BackPanel[];
     /** A fingerprint reader: a ring with the back's own surface in it. */
@@ -186,10 +193,10 @@ function drawFront(add: SlabAdd, body: SlabBody, W: number, H: number, moving?: 
   }
 }
 
-/** The lens of a back camera: its ring, its glass and a dark eye in the glass. */
-function drawLens(add: SlabAdd, x: number, y: number, z: number, r: number, stand: number, ring: Material) {
+/** The sensor dome under a watch. */
+function drawSensor(add: SlabAdd, x: number, y: number, z: number, r: number, stand: number) {
   const height = Math.max(0.3, stand);
-  add(ring, cyl(r, height, 28), [x, y, z - height / 2 + 0.02], upright);
+  add("steel", cyl(r, height, 28), [x, y, z - height / 2 + 0.02], upright);
   add("black-glass", disc(r - Math.min(0.9, r * 0.14), 24), [x, y, z - height - 0.002], [0, 180, 0]);
   add("alu-dark", disc(r * 0.34, 14), [x, y, z - height - 0.012], [0, 180, 0]);
 }
@@ -198,7 +205,7 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
   const at = placer(body, W, H);
   const fromBehind = (x: number, y: number) => at(W - x, y);
   const across = (w: number, h: number): [number, number] => (body.landscape ? [h, w] : [w, h]);
-  const { plateau, rise, lenses, flash, flashPill, lidar, mics, panels, reader, slots, contacts, patches } = body.back;
+  const { rise, lenses, panels, reader, slots, contacts, patches } = body.back;
   let face = -t;
   for (const [y, h, material, inset, r] of panels ?? []) {
     const [cx, cy] = at(W / 2, y + h / 2);
@@ -207,50 +214,20 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
   }
   // what lies flat on the back lies over its bands, not under them
   if (panels?.length) face = -t - 0.045;
-  const base = face;
   for (const [x, y, w, h, r, material] of patches ?? []) {
     const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
     const [pw, ph] = across(w, h);
     add(material, roundedFace(pw, ph, Math.max(0.01, r), 8), [cx, cy, face - 0.05], [0, 180, 0]);
   }
-  if (plateau) {
-    const [x, y, w, h, r, up, material = body.shell] = plateau;
-    const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
-    const [pw, ph] = across(w, h);
-    face = -t - up;
-    add(material, slab(roundedSquare(pw, ph, Math.min(r, pw / 2 - 0.01, ph / 2 - 0.01), 8), up + 0.05, Math.min(0.5, up / 2), { curve: 8, bevelSeg: 2 }), [cx, cy, -t - up], upright);
-    const glass = plateau[7];
-    if (glass) {
-      const [gx, gy] = fromBehind(glass[0] + glass[2] / 2, glass[1] + glass[3] / 2);
-      const [gw, gh] = across(glass[2], glass[3]);
-      add("black-glass", roundedFace(gw, gh, Math.min(glass[2], glass[3]) / 2, 12), [gx, gy, face - 0.01], [0, 180, 0]);
-    }
+  if (body.sensorDome) {
+    for (const [x, y, r] of lenses) drawSensor(add, ...fromBehind(x, y), face, r, rise ?? 0.45);
+    return;
   }
-  const onPlateau = (x: number, y: number) => !plateau || (x >= plateau[0] && x <= plateau[0] + plateau[2] && y >= plateau[1] && y <= plateau[1] + plateau[3]);
-  const surface = (x: number, y: number) => (onPlateau(x, y) ? face : base);
-  const stand = rise === undefined ? 0.45 : rise - (plateau ? plateau[5] : 0);
+  const surface = drawCamera(add, body.back, body.shell, -t, fromBehind, body.landscape, body.edge);
   for (const [x, y, w, h, r, material = "hole"] of slots ?? []) {
     const [cx, cy] = fromBehind(x + w / 2, y + h / 2);
     const [pw, ph] = across(w, h);
     add(material, roundedFace(pw, ph, r), [cx, cy, surface(x + w / 2, y + h / 2) - 0.015], [0, 180, 0]);
-  }
-  for (const [x, y, r] of lenses) {
-    const [cx, cy] = fromBehind(x, y);
-    drawLens(add, cx, cy, surface(x, y), r, stand, plateau?.[7] && onPlateau(x, y) ? "alu-dark" : (plateau?.[6] ?? (plateau ? "alu-dark" : "steel")));
-  }
-  for (const [x, y, r] of flash ?? []) {
-    const [cx, cy] = fromBehind(x, y);
-    add("pale-glass", disc(r, 16), [cx, cy, surface(x, y) - 0.02], [0, 180, 0]);
-  }
-  if (flashPill) {
-    const [cx, cy] = fromBehind(flashPill[0], flashPill[1]);
-    const [pw, ph] = across(flashPill[3], flashPill[2]);
-    add("pale-glass", roundedFace(pw, ph, flashPill[3] / 2), [cx, cy, face - 0.02], [0, 180, 0]);
-  }
-  if (lidar) {
-    const [cx, cy] = fromBehind(lidar[0], lidar[1]);
-    add("black-glass", disc(lidar[2], 18), [cx, cy, face - 0.02], [0, 180, 0]);
-    add("alu-dark", disc(lidar[2] * 0.5, 12), [cx, cy, face - 0.03], [0, 180, 0]);
   }
   if (reader) {
     const [cx, cy] = fromBehind(reader[0], reader[1]);
@@ -263,10 +240,7 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     add("alu-dark", disc(r, 16), [cx, cy, surface(x, y) - 0.06], [0, 180, 0]);
     add("steel", disc(r * 0.7, 16), [cx, cy, surface(x, y) - 0.07], [0, 180, 0]);
   }
-  for (const [x, y, r] of mics ?? []) {
-    const [cx, cy] = fromBehind(x, y);
-    add("hole", disc(r, 8), [cx, cy, surface(x, y) - 0.02], [0, 180, 0]);
-  }
+
 }
 
 const BUTTON_OUT = 0.45;
