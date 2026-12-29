@@ -3,7 +3,7 @@ import { Vector3 } from "three";
 import { test } from "vitest";
 import { attributesFromOptions, optionsFromAttributes } from "../src/attrs.ts";
 import { brandedCell } from "../src/build/gadgets/branded-cells.ts";
-import { DRAFT_GADGETS } from "../src/build/gadgets/index.ts";
+import { GADGETS } from "../src/build/gadgets/index.ts";
 import { buildDevice, type Built } from "../src/build/index.ts";
 import { guestsOf } from "../src/build/placing.ts";
 import type { Piece } from "../src/build/solid.ts";
@@ -131,7 +131,7 @@ test("each round bay takes the three makes, keeps the positive end in place and 
     }
     for (const cells of CELL_MAKES) {
       if (!deviceByKey(host)) {
-        const model = DRAFT_GADGETS[host](undefined, { live: true, cells });
+        const model = GADGETS[host](undefined, { live: true, cells });
         const pieces = [...model.pieces, ...(model.doors ?? []).flatMap((door) => door.pieces)];
         assert.ok(slots.every(([, slot]) => pieces.some((part) => part.is === "solid" && part.held?.key === modelOf(cells, roundSize(slot.takes[0]) as string))), host);
         continue;

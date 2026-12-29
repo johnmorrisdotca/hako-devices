@@ -85,6 +85,7 @@ import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { FLAT_CONSOLES } from "./flat-consoles.ts";
+import { LATER_CONSOLES } from "./consoles-later.ts"; import { SNK_NEC_CONSOLES } from "./consoles-snk-nec.ts"; import { RETRO_COMPUTERS } from "./computers-retro.ts"; import { KEYBOARD_COMPUTERS } from "./computers-keyboards.ts"; import { MSX_COMPUTERS } from "./computers-msx.ts"; import { ADDON_CONSOLES } from "./consoles-addons.ts"; import { IBM_COMPUTERS } from "./computers-ibm.ts"; import { MSX_TWO_COMPUTERS } from "./computers-msx-two.ts"; import { BOX_COMPUTERS } from "./computers-boxes.ts"; import { SLATE_CALCULATORS } from "./calculators-slates.ts"; import { EIGHT_CONSOLES } from "./consoles-eight.ts"; import { NINE_CONSOLES } from "./consoles-nine.ts"; import { PDA_HANDHELDS } from "./handhelds-pda.ts"; import { DESK_PERIPHERALS } from "./desk-peripherals.ts"; import { EARLY_THINKPADS } from "./computers-thinkpad-early.ts";
 import { PACKS } from "../../laptop-moving.ts";
 import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
@@ -459,6 +460,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "ti-89": graphing("ti-89"),
   ...POCKET_GADGETS,
   ...FLAT_CONSOLES,
+  ...LATER_CONSOLES, ...SNK_NEC_CONSOLES, ...RETRO_COMPUTERS, ...KEYBOARD_COMPUTERS, ...MSX_COMPUTERS, ...ADDON_CONSOLES, ...IBM_COMPUTERS, ...MSX_TWO_COMPUTERS, ...BOX_COMPUTERS, ...SLATE_CALCULATORS, ...EIGHT_CONSOLES, ...NINE_CONSOLES, ...PDA_HANDHELDS, ...DESK_PERIPHERALS, ...EARLY_THINKPADS,
   ...CANDYBAR_GADGETS,
   ...BLACKBERRY_GADGETS,
   ...FOLDING_GADGETS,
@@ -468,10 +470,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
   "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),
-};
-
-/** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
-export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   ...IBOOK,
   ...QUICKTAKE,
   "steam-controller-usb-cable": controllerCable,
@@ -491,6 +489,8 @@ export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-switch-joy-con": joyPair,
   "nintendo-switch-joy-con-grip": joyGrip,
 };
+
+export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {}; // standalone drawings awaiting review
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {

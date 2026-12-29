@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { assembleBase, finish } from "../src/build/assemble.ts";
-import { DRAFT_GADGETS } from "../src/build/gadgets/index.ts";
+import { GADGETS } from "../src/build/gadgets/index.ts";
 import { wireLength } from "../src/build/wire.ts";
 import type { FitReport } from "../src/fit.ts";
 import { type DeviceState, settled, stateOf } from "../src/moving.ts";
@@ -12,7 +12,7 @@ const pad = "vectrex-controller";
 
 // Use the same assembly and guest placement as a catalogue device.
 function draft(key: string, state?: DeviceState) {
-  assert.ok(DRAFT_GADGETS[key]);
+  assert.ok(GADGETS[key]);
   const description = { base: key };
   const report: FitReport = { ok: true, issues: [], stack: null, turn: 0, size: null };
   return finish(description, report, assembleBase(description, report, settled(key, stateOf(state))));
