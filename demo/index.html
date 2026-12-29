@@ -15,32 +15,6 @@
         <!--tab:browse-->
         <span hidden id="device-address"></span>
         <section class="view view-gallery" id="gallery" aria-labelledby="gallery-title">
-          <div class="browser panel">
-            <div class="gallery-head">
-              <h2 id="gallery-title" data-say="navGallery">Gallery</h2>
-              <label class="search"><span class="sr-only" data-say="search">Search</span><input type="search" id="gallery-search" placeholder="Search: MacBook, Pi 4, NAS" data-say-placeholder="searchHint" autocomplete="off" aria-label="Search" data-say-label="search" data-testid="gallery-search" /></label>
-              <p class="count" id="gallery-count" role="status" data-testid="gallery-count"></p>
-            </div>
-            <div class="gallery-tools">
-              <div class="fam-seg" role="group" aria-label="Choose by" data-say-label="chooseBy">
-                <button type="button" id="gallery-kinds" data-testid="gallery-kinds" data-say="kinds">Kinds</button>
-                <button type="button" id="gallery-filters" data-testid="gallery-filters" data-say="filters">Filters</button>
-              </div>
-              <div class="fam-seg" role="group" aria-label="Show" data-say-label="showWhich" id="gallery-filter"></div>
-              <div class="fam-seg" role="group" aria-label="Drawing style" data-say-label="lineStyle" id="gallery-style"></div>
-              <button type="button" class="fam-chip sound-only" id="gallery-sound" data-testid="gallery-sound" aria-pressed="false" data-say="withSound">With sound</button>
-            </div>
-            <div class="picker">
-              <div class="rail-list" id="gallery-rail" role="group" aria-label="Kinds of machine" data-say-label="kindsOf"></div>
-              <div class="models">
-                <div class="steps" id="gallery-steps" role="group" aria-label="Narrow it down" data-say-label="narrow" hidden></div>
-                <div class="tile-scroll" id="gallery-scroll" data-testid="gallery-models">
-                  <div class="tiles" id="gallery-tiles" role="group" aria-label="Machines" data-say-label="machines"></div>
-                  <div class="tile-end" id="gallery-end" aria-hidden="true"></div>
-                </div>
-              </div>
-            </div>
-          </div>
           <section class="hero panel" aria-labelledby="device-name">
             <div class="device-head">
               <!-- biome-ignore lint/a11y/useHeadingContent: The stage sets the heading to the selected device name. -->
@@ -49,20 +23,58 @@
               <button type="button" class="fam-button large-toggle" id="device-large" data-testid="device-large" aria-pressed="false">Large view</button>
             </div>
             <div class="hero-view">
-              <hako-device id="hero" key="pi4-pitft" fireflies data-testid="hero-device"></hako-device>
-              <kazoku-view-controls id="view-bar" data-testid="view-bar" for="hero" address autoplay autoplay-for="60" speed="2" theme="dark"></kazoku-view-controls>
+              <div class="hero-picture">
+                <hako-device id="hero" key="pi4-pitft" fireflies data-testid="hero-device"></hako-device>
+              </div>
+              <kazoku-view-controls id="view-bar" data-testid="view-bar" for="hero" layout="horizontal" address autoplay autoplay-for="60" speed="2" theme="dark"></kazoku-view-controls>
             </div>
           </section>
           <aside class="side panel" aria-label="This device's options" data-say-label="deviceOptions" data-testid="device-panel">
-            <div id="device-colours" data-testid="device-colours" hidden></div>
-            <div class="options" id="device-options" data-testid="device-options"></div>
-            <dl class="facts" id="device-facts" data-testid="device-facts"></dl>
-            <p class="note view-note" id="view-note" data-say="viewNote">It starts as its drawing and becomes the 3D view without a jump. Drag to turn it, or use the arrow keys. The controls under it turn and zoom it, and show the zoom; More adds tilt, Front and moving it. Ctrl or Command with the wheel zooms, and Home puts it back.</p>
+            <div class="fam-tabs" id="device-tabs" role="tablist" aria-label="This device's options" data-say-label="deviceOptions">
+              <button type="button" role="tab" id="device-tab-choose" aria-controls="device-page-choose" aria-selected="true" tabindex="0" data-say="tabChoose">Choose</button>
+              <button type="button" role="tab" id="device-tab-look" aria-controls="device-page-look" aria-selected="false" tabindex="-1" data-say="tabLook">Look</button>
+              <button type="button" role="tab" id="device-tab-facts" aria-controls="device-page-facts" aria-selected="false" tabindex="-1" data-say="tabFacts">Facts</button>
+              <button type="button" role="tab" id="device-tab-code" aria-controls="device-page-code" aria-selected="false" tabindex="-1" data-say="tabCode">Code</button>
+            </div>
+            <div class="browser" role="tabpanel" id="device-page-choose" aria-labelledby="device-tab-choose" tabindex="0">
+              <div class="gallery-head">
+                <h2 id="gallery-title" data-say="navGallery">Gallery</h2>
+                <label class="search"><span class="sr-only" data-say="search">Search</span><input type="search" id="gallery-search" placeholder="Search: MacBook, Pi 4, NAS" data-say-placeholder="searchHint" autocomplete="off" aria-label="Search" data-say-label="search" data-testid="gallery-search" /></label>
+                <p class="count" id="gallery-count" role="status" data-testid="gallery-count"></p>
+              </div>
+              <div class="gallery-tools">
+                <div class="fam-seg" role="group" aria-label="Choose by" data-say-label="chooseBy">
+                  <button type="button" id="gallery-kinds" data-testid="gallery-kinds" data-say="kinds">Kinds</button>
+                  <button type="button" id="gallery-filters" data-testid="gallery-filters" data-say="filters">Filters</button>
+                </div>
+                <button type="button" class="fam-chip sound-only" id="gallery-sound" data-testid="gallery-sound" aria-pressed="false" data-say="withSound">With sound</button>
+                <div class="fam-seg" role="group" aria-label="Show" data-say-label="showWhich" id="gallery-filter"></div>
+                <div class="fam-seg" role="group" aria-label="Drawing style" data-say-label="lineStyle" id="gallery-style"></div>
+              </div>
+              <div class="picker">
+                <div class="rail-list" id="gallery-rail" role="group" aria-label="Kinds of machine" data-say-label="kindsOf"></div>
+                <div class="models">
+                  <div class="steps" id="gallery-steps" role="group" aria-label="Narrow it down" data-say-label="narrow" hidden></div>
+                  <div class="tile-scroll" id="gallery-scroll" data-testid="gallery-models">
+                    <div class="tiles" id="gallery-tiles" role="group" aria-label="Machines" data-say-label="machines"></div>
+                    <div class="tile-end" id="gallery-end" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="look" role="tabpanel" id="device-page-look" aria-labelledby="device-tab-look" tabindex="0" hidden>
+              <div id="device-colours" data-testid="device-colours" hidden></div>
+              <div class="options" id="device-options" data-testid="device-options"></div>
+              <p class="note view-note" id="view-note" data-say="viewNote">It starts as its drawing and becomes the 3D view without a jump. Drag to turn it, or use the arrow keys. The controls under it turn and zoom it, and show the zoom; More adds tilt, Front and moving it. Ctrl or Command with the wheel zooms, and Home puts it back.</p>
+            </div>
+            <div role="tabpanel" id="device-page-facts" aria-labelledby="device-tab-facts" tabindex="0" hidden>
+              <dl class="facts" id="device-facts" data-testid="device-facts"></dl>
+            </div>
+            <div class="embed" role="tabpanel" id="device-page-code" aria-labelledby="device-tab-code" tabindex="0" hidden>
+              <h3 id="embed-title" data-say="embedTitle">Put this on your site</h3>
+              <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="element iframe module svg data" no-size no-preview open-href="embed.html" docs-href="docs/" theme="dark"></kazoku-embed-panel>
+            </div>
           </aside>
-          <section class="embed panel" aria-labelledby="embed-title">
-            <h3 id="embed-title" data-say="embedTitle">Put this on your site</h3>
-            <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="element iframe module svg data" no-size no-preview open-href="embed.html" docs-href="docs/" theme="dark"></kazoku-embed-panel>
-          </section>
         </section>
 
         <!--tab:builder-->

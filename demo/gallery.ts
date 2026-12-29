@@ -1,4 +1,4 @@
-// The picker: clicks in a row. A kind on the left, a family above the machines, a machine: nothing folds, and each list scrolls inside itself so the page never does.
+// The picker: a kind, a family and a machine. Each list scrolls inside itself.
 import { catalogueCounts, deviceByKey, groupLayout, groupSample, hakoLanguageOf, meshOf, STYLE_NAMES, type StyleName } from "../src/index.ts";
 import { FILTER_FACETS, facetCounts, facetOrder, type FilterFacetId, type Picks, TAGS } from "../src/tags.ts";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
@@ -169,9 +169,36 @@ export function createGallery(hooks: GalleryHooks) {
     if (pressed && !railBox.contains(document.activeElement)) scrollWithin(railBox, pressed);
   }
 
-  // ----------------------------------------------------------- the filters: a fact on the left, its values above the machines
+  // ----------------------------------------------------------- the filters
   const galleryLanguage = () => hakoLanguageOf(document.documentElement.lang);
   const facetLabel = (id: FilterFacetId, value: string) => id === "tag" ? (tagLabels.get(value)?.[galleryLanguage()] ?? value) : t(value);
+
+  // Search within a long row without changing the gallery search or the shared address.
+  const findStep = el("input", { type: "search", className: "step-search" });
+  let stepGroup = "";
+  function filterSteps() {
+    const query = findStep.value.trim().toLowerCase();
+    for (const chip of stepsBox.querySelectorAll<HTMLButtonElement>(".steps-row button")) {
+      const label = chip.firstElementChild?.textContent?.toLowerCase() ?? "";
+      chip.hidden = Boolean(chip.dataset.value || chip.dataset.family) && !label.includes(query);
+    }
+    refreshSteps();
+  }
+  findStep.addEventListener("input", filterSteps);
+  function showSteps(box: HTMLElement, group: string) {
+    if (group !== stepGroup || box.childElementCount <= 8) findStep.value = "";
+    stepGroup = group;
+    findStep.hidden = box.childElementCount <= 8;
+    findStep.placeholder = search.getAttribute("aria-label") ?? "";
+    findStep.setAttribute("aria-label", findStep.placeholder);
+    if (findStep.parentElement !== stepsBox) stepsBox.append(findStep);
+    stepsBox.querySelector(".steps-row")?.remove();
+    stepsBox.append(box);
+    stepsBox.hidden = false;
+    filterSteps();
+    const pressed = box.querySelector<HTMLElement>('[aria-pressed="true"]:not([hidden])');
+    if (pressed) scrollWithin(box, pressed);
+  }
 
   function renderFacetRows(counts: ReturnType<typeof facetCounts>) {
     const chosen = picks();
@@ -225,11 +252,8 @@ export function createGallery(hooks: GalleryHooks) {
     }
     // the years stay where they are while the chips change, so typing in a box keeps the focus
     if (years.node.parentElement !== stepsBox) stepsBox.replaceChildren(years.node);
-    stepsBox.querySelector(".steps-row")?.remove();
-    stepsBox.append(box);
     years.show(yearsNow());
-    stepsBox.hidden = false;
-    refreshSteps();
+    showSteps(box, `facet:${id}`);
     if (focused) [...box.querySelectorAll<HTMLElement>("button")].find((button) => button.dataset.value === focused)?.focus();
   }
 
@@ -262,11 +286,8 @@ export function createGallery(hooks: GalleryHooks) {
     };
     box.append(chip("All", members.length, null));
     for (const [family, count] of families) box.append(chip(family, count, family, marksOf(members.filter((item) => item.family === family), "sound")));
-    stepsBox.replaceChildren(box);
-    stepsBox.hidden = false;
-    refreshSteps();
-    const pressed = box.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (pressed) scrollWithin(box, pressed);
+    stepsBox.replaceChildren();
+    showSteps(box, `kind:${kindNow()}`);
   }
 
   // ----------------------------------------------------------- the machines
@@ -285,7 +306,7 @@ export function createGallery(hooks: GalleryHooks) {
     const size = realSize(item);
     const covered = item.entry !== null && "mesh" in item.entry;
     const note = t(!built ? "Coming soon" : covered ? `Drawn as ${deviceByKey(meshOf(item.key) ?? "")?.name ?? mesh}` : size ? `${size[0]} by ${size[1]} by ${size[2]} mm` : "No real size");
-    const node = el("button", { type: "button", className: "fam-chip tile" }, art, name, el("span", { className: "tile-size", textContent: note }));
+    const node = el("button", { type: "button", className: "fam-chip tile", title: `${item.name} · ${note}` }, art, name, el("span", { className: "tile-size", textContent: note }));
     const marks = marksOf([item]);
     if (marks) art.append(marks);
     node.dataset.testid = item.part ? "part-tile" : "tile";
@@ -436,6 +457,15 @@ export function createGallery(hooks: GalleryHooks) {
   search.value = text();
 
   return {
+    reveal() {
+      refreshRail();
+      refreshSteps();
+      const pressed = railBox.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (pressed) scrollWithin(railBox, pressed);
+      const step = stepsBox.querySelector<HTMLElement>('.steps-row [aria-pressed="true"]:not([hidden])');
+      if (step?.parentElement) scrollWithin(step.parentElement, step);
+      markCurrent();
+    },
     /** Reads the address again: on load, on Back and Forward, and when a link changed it. */
     sync(shownId: string | null, named: string | null) {
       currentId = shownId;

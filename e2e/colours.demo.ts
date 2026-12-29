@@ -71,6 +71,7 @@ test("the address keeps a chosen colour: reload and Back do what you expect", as
   await expect(hero).toHaveAttribute("key", "macbook-pro-14-silver");
   await pressed("Silver");
   // another machine starts plain, and Back brings the colour back with its machine
+  await page.locator("#device-tab-choose").click();
   await tileOf(page, "macbook-pro-14").waitFor();
   await tileOf(page, "macbook-air-13").click();
   await expect(hero).toHaveAttribute("key", "macbook-air-13");
