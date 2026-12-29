@@ -18,6 +18,8 @@ interface Visor {
   keys: readonly number[];
   keysAt: number;
   width: number;
+  /** A grey display, on the models without colour. */
+  mono?: boolean;
 }
 
 function visor(m: Visor, rocker: { wells: Point[][]; pieces: Piece[] }, extra: Piece[]): Gadget {
@@ -30,7 +32,7 @@ function visor(m: Visor, rocker: { wells: Point[][]; pieces: Piece[] }, extra: P
     body("case-ink", m.outline, -6.4, -5.5, {}, place(), detail),
     body(m.shell, m.outline, back, -6.4, { back: 1.4 }, place(), { plain: true, weight: 0.7 }),
     ...front.map((well) => sheet("hole", well, place(0, 0, -1.3), detail)),
-    ...digitizer(place(0, m.glass, -0.6), m.width, 20.3, "visor-lcd", "visor-pad"),
+    ...digitizer(place(0, m.glass, -0.6), m.width, 20.3, m.mono ? "palm-lcd" : "visor-lcd", m.mono ? "palm-pad" : "visor-pad"),
     ...buttons(place(0, 0, -0.95), m.keys.map((x) => [x, m.keysAt]), 8.8, cap(m.key, 2, 0.5, 4.4), [], {}),
     ...rocker.pieces,
     ...extra,
@@ -47,11 +49,12 @@ const prismShape: Point[] = [
 ];
 const edgeShape = plate(-37, 0, 37, 119, 4.5, 5);
 
-export function visorPrism(): Gadget {
+/** The narrow Visors: two half keys between four round ones, a power button on the right and ridged sides. */
+function ridged(more: Pick<Visor, "shell" | "depth" | "mono">): Gadget {
   const halves = [-1, 1].map((s) => spot(0, 13.5 + s * 2.7, 9.6, 4.8, 2.3, 4));
   const power = spot(34.6, 14.5, 5.4, 10, 2.6, 3);
   const up = (s: number): Piece => body("alu", halfDisc(4.5).map(([x, y]): Point => [s * x, s * y]), 0, 1.9, { front: 0.6 }, place(0, 13.5 + s * 0.8, -0.95), { weight: 0.55, press: { names: [s > 0 ? "up" : "down"], travel: 0.5 } });
-  return visor({ half: 38.1, height: 121.9, depth: 20.3, shell: "visor-navy", key: "alu", outline: prismShape, glass: 27, keys: [-24, -12.2, 12.2, 23.6], keysAt: 13.5, width: 60.8 }, {
+  return visor({ half: 38.1, height: 121.9, key: "alu", outline: prismShape, glass: 27, keys: [-24, -12.2, 12.2, 23.6], keysAt: 13.5, width: 60.8, ...more }, {
     wells: [...halves, power],
     pieces: [
       up(1), up(-1),
@@ -60,6 +63,10 @@ export function visorPrism(): Gadget {
     ],
   }, [-1, 1].map((s) => strokes("case-ink", Array.from({ length: 30 }, (_, i): Point[] => [[s * 37.6, 32 + i * 2.7], [s * 32, 32 + i * 2.7]]), 0.4, place(0, 0, 0.06), { tint: true })));
 }
+
+export const visorPrism = (): Gadget => ridged({ shell: "visor-navy", depth: 20.3 });
+export const visorNeo = (): Gadget => ridged({ shell: "shell-nokia-navy", depth: 17.8, mono: true });
+export const visorPro = (): Gadget => ridged({ shell: "case-silver", depth: 17.8, mono: true });
 
 export function visorEdge(): Gadget {
   const pill = spot(0, 14.5, 8.6, 17, 4.2, 6);

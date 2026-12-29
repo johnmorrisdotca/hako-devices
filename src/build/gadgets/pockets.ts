@@ -4,7 +4,9 @@ import { messagePad, messagePadDoor, messagePadPack, messagePadPen, messagePadPo
 import { palmCover, palmDoor, palmIII, palmStylus } from "./palm-iii.ts";
 import { PALM_M, PALM_M_PARTS } from "./palm-m.ts";
 import { CRYSTAL_GADGETS } from "./game-and-watch-crystal.ts";
-import { visorEdge, visorPrism } from "./handspring.ts";
+import { visorEdge, visorNeo, visorPrism, visorPro } from "./handspring.ts";
+import { LID_BAR_GADGETS } from "./lid-bars.ts";
+import { TUNGSTEN_T_GADGETS } from "./tungsten-t.ts";
 import { SIDEKICK_GADGETS } from "./sidekick.ts";
 import { PALM_COLOUR_GADGETS, PALM_COLOUR_PARTS } from "./palm-colour.ts";
 import { PALM_KEYS_GADGETS } from "./palm-keys.ts";
@@ -14,6 +16,7 @@ import { visorCover, visorDeluxe, visorDoor, visorProtector, visorStylus } from 
 import { tpsL2, wm2 } from "./cassette-players.ts";
 import { nano2005 } from "./players-pocket.ts";
 import { shuffleFour, shuffleOne, shuffleThree, shuffleTwo } from "./players-shuffle.ts";
+import { COLOUR_PRINTERS } from "./printers-colour.ts";
 import { nokia3210 } from "./nokia-3210.ts";
 import { nokia5110, nokia5110Battery } from "./nokia-5110.ts";
 import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
@@ -50,8 +53,13 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   ...PALM_M,
   ...PALM_COLOUR_GADGETS,
   "visor-prism": visorPrism,
+  "visor-neo": visorNeo,
+  "visor-pro": visorPro,
   "visor-edge": visorEdge,
   ...SIDEKICK_GADGETS,
+  ...COLOUR_PRINTERS,
+  ...LID_BAR_GADGETS,
+  ...TUNGSTEN_T_GADGETS,
   ...PALM_KEYS_GADGETS,
   ...EMATE_GADGETS,
   "messagepad-original-model": messagePad,

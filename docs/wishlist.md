@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 122 distinct shapes still to build. 2726 entries are already built: the 1799 devices in this package, plus the real models those meshes cover. 2102 entries have a sourced size; the other 767 are `null` on purpose.**
+**2869 machines. 81 distinct shapes still to build. 2773 entries are already built: the 1837 devices in this package, plus the real models those meshes cover. 2108 entries have a sourced size; the other 761 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,22 +10,22 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **34** | **145** |
+| **1** | **Retro phones and PDAs** | **237** | **16** | **146** |
 |  | Nokia | 59 | 0 | 54 |
-|  | Palm | 48 | 11 | 18 |
+|  | Palm | 48 | 4 | 19 |
 |  | BlackBerry | 32 | 4 | 22 |
 |  | Sony Ericsson | 17 | 0 | 17 |
-|  | Motorola | 16 | 5 | 7 |
-|  | Handspring | 13 | 4 | 5 |
+|  | Motorola | 16 | 3 | 7 |
+|  | Handspring | 13 | 1 | 5 |
 |  | Siemens | 11 | 0 | 6 |
-|  | Danger | 9 | 4 | 2 |
+|  | Danger | 9 | 2 | 2 |
 |  | Apple | 8 | 0 | 6 |
-|  | Ericsson | 8 | 4 | 0 |
+|  | Ericsson | 8 | 1 | 0 |
 |  | Psion | 6 | 0 | 2 |
 |  | Samsung | 2 | 0 | 2 |
 |  | Compaq | 1 | 0 | 0 |
 |  | IBM | 1 | 0 | 1 |
-|  | Kyocera | 1 | 1 | 1 |
+|  | Kyocera | 1 | 0 | 1 |
 |  | Qualcomm | 1 | 1 | 0 |
 |  | Sharp | 1 | 0 | 0 |
 |  | Atari | 1 | 0 | 1 |
@@ -99,7 +99,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 0 | 0 |
 |  | Non-Linear Systems | 1 | 0 | 0 |
 |  | Timex | 1 | 0 | 0 |
-| **4** | **Apple** | **908** | **5** | **831** |
+| **4** | **Apple** | **908** | **4** | **831** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
@@ -112,7 +112,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
 |  | iBook | 26 | 0 | 20 |
-|  | Printer | 26 | 3 | 25 |
+|  | Printer | 26 | 2 | 25 |
 |  | Keyboard | 25 | 0 | 20 |
 |  | Mac mini | 21 | 0 | 20 |
 |  | Workgroup Server | 21 | 0 | 16 |
@@ -142,7 +142,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Remote | 2 | 0 | 1 |
 |  | Earbuds | 1 | 0 | 0 |
 |  | Scanner | 1 | 0 | 0 |
-| **5** | **Microsoft** | **78** | **2** | **56** |
+| **5** | **Microsoft** | **78** | **1** | **56** |
 |  | Surface Laptop | 17 | 0 | 7 |
 |  | Surface Pro | 16 | 0 | 14 |
 |  | Zune | 9 | 0 | 9 |
@@ -154,7 +154,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Surface Laptop Go | 3 | 0 | 1 |
 |  | Surface Studio | 3 | 0 | 3 |
 |  | Surface Duo | 2 | 0 | 2 |
-|  | Surface Laptop Studio | 2 | 1 | 1 |
+|  | Surface Laptop Studio | 2 | 0 | 1 |
 |  | Surface table | 2 | 0 | 0 |
 |  | Surface Laptop SE | 1 | 0 | 0 |
 |  | Surface Neo | 1 | 1 | 0 |
@@ -175,8 +175,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Zero | 4 | 0 | 2 |
 |  | Pico | 4 | 0 | 4 |
 |  | Keyboard computer | 1 | 1 | 0 |
-| **8** | **TV sticks and boxes** | **78** | **24** | **17** |
-|  | Roku players | 54 | 21 | 11 |
+| **8** | **TV sticks and boxes** | **78** | **3** | **22** |
+|  | Roku players | 54 | 0 | 16 |
 |  | Fire TV | 12 | 1 | 0 |
 |  | Chromecast | 7 | 0 | 3 |
 |  | Shield TV | 5 | 2 | 3 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **122** | **2102** |
+|  | **Total** | **2869** | **81** | **2108** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 34 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 16 shapes to build)
 
 **Apple Newton** (8 machines, 0 shapes)
 
@@ -430,9 +430,9 @@ Casio SF-4000 (1988) *built*.
 
 Compaq iPAQ H3600 (2000) *built*.
 
-**Danger Sidekick** (9 machines, 4 shapes)
+**Danger Sidekick** (9 machines, 2 shapes)
 
-Sidekick (Hiptop) (2002) *built*, Sidekick Color (2003) *built*, Sidekick II (2004) *built*, Sidekick 3 (2006) *built*, Sidekick LX (2007) *built*, Sidekick Slide (2007), Sidekick iD (2007), Sidekick 2008, Sidekick LX 2009.
+Sidekick (Hiptop) (2002) *built*, Sidekick Color (2003) *built*, Sidekick II (2004) *built*, Sidekick 3 (2006) *built*, Sidekick LX (2007) *built*, Sidekick Slide (2007) *built*, Sidekick iD (2007), Sidekick 2008, Sidekick LX 2009 *built*.
 
 **Ericsson A** (1 machines, 0 shapes)
 
@@ -446,21 +446,21 @@ Ericsson GA628 (1997) *built*.
 
 Ericsson GH337 (1995) *built*.
 
-**Ericsson R series** (2 machines, 1 shapes)
+**Ericsson R series** (2 machines, 0 shapes)
 
-Ericsson R320 (1999) *built*, Ericsson R380 (2000).
+Ericsson R320 (1999) *built*, Ericsson R380 (2000) *built*.
 
-**Ericsson T series** (3 machines, 3 shapes)
+**Ericsson T series** (3 machines, 1 shapes)
 
-Ericsson T18 (1998), Ericsson T28 (1999), Ericsson T39 (2001).
+Ericsson T18 (1998), Ericsson T28 (1999) *built*, Ericsson T39 (2001) *built*.
 
-**Handspring Treo** (5 machines, 3 shapes)
+**Handspring Treo** (5 machines, 1 shapes)
 
-Treo 180 (2001), Treo 180g (2002), Treo 270 (2002), Treo 300 (2002), Treo 90 (2002).
+Treo 180 (2001), Treo 180g (2002), Treo 270 (2002) *built*, Treo 300 (2002) *built*, Treo 90 (2002) *built*.
 
-**Handspring Visor** (8 machines, 1 shapes)
+**Handspring Visor** (8 machines, 0 shapes)
 
-Visor (1999) *built*, Visor Deluxe (1999) *built*, Visor Solo (1999) *built*, Visor Platinum (2000) *built*, Visor Prism (2000) *built*, Visor Edge (2001) *built*, Visor Neo (2001), Visor Pro (2001).
+Visor (1999) *built*, Visor Deluxe (1999) *built*, Visor Solo (1999) *built*, Visor Platinum (2000) *built*, Visor Prism (2000) *built*, Visor Edge (2001) *built*, Visor Neo (2001) *built*, Visor Pro (2001) *built*.
 
 **Hewlett-Packard Palmtop PC** (1 machines, 0 shapes)
 
@@ -470,9 +470,9 @@ HP 200LX (1994) *built*.
 
 IBM Simon (1994) *built*.
 
-**Kyocera QCP** (1 machines, 1 shapes)
+**Kyocera QCP** (1 machines, 0 shapes)
 
-Kyocera QCP-6035 (2001).
+Kyocera QCP-6035 (2001) *built*.
 
 **Motorola Droid** (1 machines, 1 shapes)
 
@@ -486,17 +486,17 @@ DynaTAC 8000X (1983) *built*.
 
 Motorola KRZR K1 (2006) *built*.
 
-**Motorola MicroTAC** (1 machines, 1 shapes)
+**Motorola MicroTAC** (1 machines, 0 shapes)
 
-MicroTAC (1989).
+MicroTAC (1989) *built*.
 
 **Motorola PEBL** (1 machines, 0 shapes)
 
 PEBL U6 (2005) *built*.
 
-**Motorola Pagers** (2 machines, 2 shapes)
+**Motorola Pagers** (2 machines, 1 shapes)
 
-Motorola Pageboy (1974), Motorola Bravo (1986).
+Motorola Pageboy (1974), Motorola Bravo (1986) *built*.
 
 **Motorola Q** (1 machines, 0 shapes)
 
@@ -578,9 +578,9 @@ Centro (2007) *built*.
 
 LifeDrive (2005) *built*.
 
-**Palm III** (5 machines, 1 shapes)
+**Palm III** (5 machines, 0 shapes)
 
-Palm III (1998) *built*, Palm IIIe (1999) *built*, Palm IIIx (1999) *built*, Palm IIIc (2000), Palm IIIxe (2000) *built*.
+Palm III (1998) *built*, Palm IIIe (1999) *built*, Palm IIIx (1999) *built*, Palm IIIc (2000) *built*, Palm IIIxe (2000) *built*.
 
 **Palm V** (2 machines, 0 shapes)
 
@@ -594,21 +594,21 @@ Palm VII (1999), Palm VIIx (2000).
 
 Pilot 1000 (1996) *built*, Pilot 5000 (1996) *built*, PalmPilot Personal (1997) *built*, PalmPilot Professional (1997) *built*.
 
-**Palm Pixi** (1 machines, 1 shapes)
+**Palm Pixi** (1 machines, 0 shapes)
 
-Palm Pixi (2009).
+Palm Pixi (2009) *built*.
 
-**Palm Pre** (1 machines, 1 shapes)
+**Palm Pre** (1 machines, 0 shapes)
 
-Palm Pre (2009).
+Palm Pre (2009) *built*.
 
-**Palm Treo** (8 machines, 3 shapes)
+**Palm Treo** (8 machines, 1 shapes)
 
-Treo 600 (2003) *built*, Treo 650 (2004) *built*, Treo 680 (2006), Treo 700p (2006) *built*, Treo 700w (2006), Treo 750 (2007) *built*, Treo 755p (2007), Treo Pro (2008).
+Treo 600 (2003) *built*, Treo 650 (2004) *built*, Treo 680 (2006) *built*, Treo 700p (2006) *built*, Treo 700w (2006), Treo 750 (2007) *built*, Treo 755p (2007), Treo Pro (2008) *built*.
 
-**Palm Tungsten** (9 machines, 3 shapes)
+**Palm Tungsten** (9 machines, 1 shapes)
 
-Tungsten T (2002), Tungsten C (2003) *built*, Tungsten T2 (2003), Tungsten T3 (2003) *built*, Tungsten W (2003), Tungsten E (2004) *built*, Tungsten T5 (2004), Palm TX (2005) *built*, Tungsten E2 (2005) *built*.
+Tungsten T (2002) *built*, Tungsten C (2003) *built*, Tungsten T2 (2003) *built*, Tungsten T3 (2003) *built*, Tungsten W (2003), Tungsten E (2004) *built*, Tungsten T5 (2004) *built*, Palm TX (2005) *built*, Tungsten E2 (2005) *built*.
 
 **Palm Zire** (6 machines, 1 shapes)
 
@@ -688,7 +688,7 @@ Sony Ericsson K700 (2004) *built*, Sony Ericsson K750 (2005) *built*, Sony Erics
 
 **Sony Ericsson P series** (3 machines, 0 shapes)
 
-Sony Ericsson P800 (2002) *built*, Sony Ericsson P900 (2003), Sony Ericsson P910 (2004) *built*.
+Sony Ericsson P800 (2002) *built*, Sony Ericsson P900 (2003) *built*, Sony Ericsson P910 (2004) *built*.
 
 **Sony Ericsson Slider** (2 machines, 0 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982) *built*.
 
 Yamaha CX5M (1984) *built*.
 
-### Phase 4: Apple (908 machines, 5 shapes to build)
+### Phase 4: Apple (908 machines, 4 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1392,9 +1392,9 @@ Power Macintosh 6100/60 (1994) *built*, Power Macintosh 6100/60AV (1994) *built*
 
 Macintosh PowerBook 100 (1991) *built*, Macintosh PowerBook 140 (1991) *built*, Macintosh PowerBook 170 (1991) *built*, Macintosh PowerBook 145 (1992) *built*, Macintosh PowerBook 160 (1992) *built*, Macintosh PowerBook 180 (1992) *built*, Macintosh PowerBook Duo 210 (1992) *built*, Macintosh PowerBook Duo 230 (1992) *built*, Macintosh PowerBook 145B (1993) *built*, Macintosh PowerBook 165 (1993) *built*, Macintosh PowerBook 165c (1993) *built*, Macintosh PowerBook 180c (1993) *built*, Macintosh PowerBook Duo 250 (1993) *built*, Macintosh PowerBook Duo 270c (1993) *built*, Macintosh PowerBook 150 (1994) *built*, Macintosh PowerBook 520 (1994) *built*, Macintosh PowerBook 520c (1994) *built*, Macintosh PowerBook 540 (1994) *built*, Macintosh PowerBook 540c (1994) *built*, Macintosh PowerBook Duo 280 (1994) *built*, Macintosh PowerBook Duo 280c (1994) *built*, Macintosh PowerBook 190 (1995) *built*, Macintosh PowerBook 190cs (1995) *built*, Macintosh PowerBook 500 with PowerPC (1995) *built*, Macintosh PowerBook 5300/100 (1995) *built*, Macintosh PowerBook 5300c/100 (1995) *built*, Macintosh PowerBook 5300ce/117 (1995) *built*, Macintosh PowerBook 5300cs/100 (1995) *built*, Macintosh PowerBook 550c (1995) *built*, Macintosh PowerBook Duo 2300c/100 (1995) *built*, Macintosh PowerBook 1400c/117 (1996) *built*, Macintosh PowerBook 1400c/133 (1996) *built*, Macintosh PowerBook 1400cs/117 (1996) *built*, Macintosh PowerBook 1400c/166 (1997) *built*, Macintosh PowerBook 1400cs/133 (1997) *built*, Macintosh PowerBook 1400cs/166 (1997) *built*, Macintosh PowerBook 2400c/180 (1997) *built*, Macintosh PowerBook 3400c/180 (1997) *built*, Macintosh PowerBook 3400c/200 (1997) *built*, Macintosh PowerBook 3400c/240 (1997) *built*, PowerBook G3 (1997) *built*, PowerBook G3 Series (1998) *built*, PowerBook (FireWire) (2000) *built*, PowerBook G4 (2001) *built*, PowerBook G4 (Gigabit Ethernet) (2001) *built*, PowerBook G4 (1GHz/867MHz) (2002) *built*, PowerBook G4 (DVI) (2002) *built*, PowerBook G4 (12-inch DVI) (2003) *built*, PowerBook G4 (12-inch) (2003) *built*, PowerBook G4 (15-inch FW800) (2003) *built*, PowerBook G4 (17-inch 1.33GHz) (2003) *built*, PowerBook G4 (17-inch) (2003) *built*, PowerBook G4 (12-inch 1.33GHz) (2004) *built*, PowerBook G4 (15-inch 1.5/1.33GHz) (2004) *built*, PowerBook G4 (17-inch 1.5GHz) (2004) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (12-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (15-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (17-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (12-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (15-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (17-inch) (2005) *built*.
 
-**Printer** (26 machines, 3 shapes)
+**Printer** (26 machines, 2 shapes)
 
-Silentype (1979) *built*, Apple Dot Matrix Printer (1982) *built*, ImageWriter (1983) *built*, ImageWriter II (1985) *built*, LaserWriter (1985) *built*, LaserWriter Plus (1986) *built*, ImageWriter LQ (1987) *built*, LaserWriter IINT (1988) *built*, LaserWriter IINTX (1988) *built*, LaserWriter IISC (1988) *built*, LaserWriter IIf (1991) *built*, LaserWriter IIg (1991) *built*, StyleWriter (1991) *built*, Personal LaserWriter NTR (1992) *built*, Portable StyleWriter (1993) *built*, StyleWriter II (1993) *built*, Color StyleWriter 2400 (1994), Color StyleWriter Pro (1994), Color StyleWriter 2200 (1995), StyleWriter 1200 (1995) *built*, Color StyleWriter 1500 (1996) *built*, Color StyleWriter 2500 (1996), Color StyleWriter 4100 (1997), Color StyleWriter 4500 (1997), Color StyleWriter 6500 (1997), LaserWriter 8500 (1997) *built*.
+Silentype (1979) *built*, Apple Dot Matrix Printer (1982) *built*, ImageWriter (1983) *built*, ImageWriter II (1985) *built*, LaserWriter (1985) *built*, LaserWriter Plus (1986) *built*, ImageWriter LQ (1987) *built*, LaserWriter IINT (1988) *built*, LaserWriter IINTX (1988) *built*, LaserWriter IISC (1988) *built*, LaserWriter IIf (1991) *built*, LaserWriter IIg (1991) *built*, StyleWriter (1991) *built*, Personal LaserWriter NTR (1992) *built*, Portable StyleWriter (1993) *built*, StyleWriter II (1993) *built*, Color StyleWriter 2400 (1994), Color StyleWriter Pro (1994), Color StyleWriter 2200 (1995), StyleWriter 1200 (1995) *built*, Color StyleWriter 1500 (1996) *built*, Color StyleWriter 2500 (1996) *built*, Color StyleWriter 4100 (1997) *built*, Color StyleWriter 4500 (1997) *built*, Color StyleWriter 6500 (1997), LaserWriter 8500 (1997) *built*.
 
 **Quadra** (11 machines, 0 shapes)
 
@@ -1456,7 +1456,7 @@ iPod (Scroll Wheel) (2001) *built*, iPod (Touch Wheel) (2002) *built*, iPod (Doc
 
 Wired earphones / 有線イヤホン *built*.
 
-### Phase 5: Microsoft (78 machines, 2 shapes to build)
+### Phase 5: Microsoft (78 machines, 1 shapes to build)
 
 **ThinkPad** (5 machines, 0 shapes)
 
@@ -1494,9 +1494,9 @@ Surface Laptop Go (2020) *built*, Surface Laptop Go 2 (2022) *built*, Surface La
 
 Surface Laptop SE (2022) *built*.
 
-**Surface Laptop Studio** (2 machines, 1 shapes)
+**Surface Laptop Studio** (2 machines, 0 shapes)
 
-Surface Laptop Studio (2021), Surface Laptop Studio 2 (2023).
+Surface Laptop Studio (2021) *built*, Surface Laptop Studio 2 (2023).
 
 **Surface Neo** (1 machines, 1 shapes)
 
@@ -1590,7 +1590,7 @@ Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022) *built*, Raspberry 
 
 Raspberry Pi Zero (2015) *built*, Raspberry Pi Zero v1.3 (2016) *built*, Raspberry Pi Zero WH (2018) *built*, Raspberry Pi Zero 2 WH *built*.
 
-### Phase 8: TV sticks and boxes (78 machines, 24 shapes to build)
+### Phase 8: TV sticks and boxes (78 machines, 3 shapes to build)
 
 **Amazon Fire TV** (12 machines, 1 shapes)
 
@@ -1604,9 +1604,9 @@ Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *
 
 Shield TV (2015), Shield TV Pro (2015), Shield TV (2017) *built*, Shield TV (2019) *built*, Shield TV Pro (2019) *built*.
 
-**Roku players** (54 machines, 21 shapes)
+**Roku players** (54 machines, 0 shapes)
 
-Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010) *built*, Roku XD (2050) (2010) *built*, Roku XDS (2100) (2010) *built*, Roku 2 HD (3000) (2011) *built*, Roku 2 XD (3050) (2011) *built*, Roku 2 XS (3100) (2011) *built*, Roku LT (2400) (2011) *built*, Roku HD (2500) (2012) *built*, Roku LT (2450) (2012) *built*, Roku Streaming Stick, MHL (3400, 3420) (2012) *built*, Roku 1, SE (2710) (2013) *built*, Roku 2 (2720) (2013) *built*, Roku 3 (4200) (2013), Roku LT (2700) (2013) *built*, Roku Streaming Stick, HDMI (3500) (2014) *built*, Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016) *built*, Roku Express+ (3710) (2016) *built*, Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016) *built*, Roku Ultra (4640) (2016), Roku Express (3900) (2017) *built*, Roku Express+ (3910) (2017) *built*, Roku Streaming Stick (3800) (2017) *built*, Roku Streaming Stick+ (3810) (2017) *built*, Roku Ultra (4660) (2017), Roku Premiere (3920) (2018) *built*, Roku Premiere+ (3921) (2018) *built*, Roku Ultra (4661) (2018), Roku Express+ (3931) (2019) *built*, Roku Express, SE, LE (3930) (2019) *built*, Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020) *built*, Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021) *built*, Roku Express 4K+ (3941) (2021) *built*, Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021) *built*, Roku Streaming Stick 4K+ (3821) (2021) *built*, Roku Ultra LT (4801) (2021), Roku Express (3960) (2022) *built*, Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025) *built*, Roku Streaming Stick Plus (3830) (2025) *built*.
+Roku DVP (N1000) (2008) *built*, Roku HD (N1100) (2009) *built*, Roku HD-XR (N1101) (2009) *built*, Roku SD (N1050) (2009) *built*, Roku HD (2000) (2010) *built*, Roku XD (2050) (2010) *built*, Roku XDS (2100) (2010) *built*, Roku 2 HD (3000) (2011) *built*, Roku 2 XD (3050) (2011) *built*, Roku 2 XS (3100) (2011) *built*, Roku LT (2400) (2011) *built*, Roku HD (2500) (2012) *built*, Roku LT (2450) (2012) *built*, Roku Streaming Stick, MHL (3400, 3420) (2012) *built*, Roku 1, SE (2710) (2013) *built*, Roku 2 (2720) (2013) *built*, Roku 3 (4200) (2013) *built*, Roku LT (2700) (2013) *built*, Roku Streaming Stick, HDMI (3500) (2014) *built*, Roku 2 (4210) (2015) *built*, Roku 3 (4230) (2015) *built*, Roku 4 (4400) (2015) *built*, Roku Express (3700) (2016) *built*, Roku Express+ (3710) (2016) *built*, Roku Premiere (4620) (2016) *built*, Roku Premiere+ (4630) (2016) *built*, Roku Streaming Stick (3600) (2016) *built*, Roku Ultra (4640) (2016) *built*, Roku Express (3900) (2017) *built*, Roku Express+ (3910) (2017) *built*, Roku Streaming Stick (3800) (2017) *built*, Roku Streaming Stick+ (3810) (2017) *built*, Roku Ultra (4660) (2017) *built*, Roku Premiere (3920) (2018) *built*, Roku Premiere+ (3921) (2018) *built*, Roku Ultra (4661) (2018) *built*, Roku Express+ (3931) (2019) *built*, Roku Express, SE, LE (3930) (2019) *built*, Roku Ultra (4670) (2019) *built*, Roku Ultra LT (4662) (2019) *built*, Roku Streambar (9102) (2020) *built*, Roku Ultra (4800) (2020) *built*, Roku Express 4K (3940) (2021) *built*, Roku Express 4K+ (3941) (2021) *built*, Roku Streambar Pro (9101) (2021) *built*, Roku Streaming Stick 4K (3820) (2021) *built*, Roku Streaming Stick 4K+ (3821) (2021) *built*, Roku Ultra LT (4801) (2021) *built*, Roku Express (3960) (2022) *built*, Roku Ultra (4802) (2022) *built*, Roku Streambar SE (9104) (2024) *built*, Roku Ultra (4850) (2024) *built*, Roku Streaming Stick HD (3840) (2025) *built*, Roku Streaming Stick Plus (3830) (2025) *built*.
 
 ### Phase 9: Android phones and tablets (190 machines, 20 shapes to build)
 

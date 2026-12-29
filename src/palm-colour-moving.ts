@@ -10,6 +10,7 @@ function slide(distance: number): Opening {
 export const OPENINGS: Record<string, Record<string, Opening>> = {
   "zire-71": { camera: slide(16) },
   "tungsten-t3": { slider: slide(22) },
+  "tungsten-t": { slider: slide(20) },
   "emate-300": {
     lid: {
       hinge: { at: [0, 27, -65], axis: [-1, 0, 0] },
