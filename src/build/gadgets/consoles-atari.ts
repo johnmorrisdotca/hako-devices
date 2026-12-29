@@ -120,7 +120,7 @@ export function atari5200Case(ports: readonly number[]): Gadget {
     sheet("hole", box(-57, 57, -10.5, 10.5), facing.top(0, 38.2, -33.5), { weight: 0, only: "mesh" }),
     slots(-1), slots(1),
     // the silver band
-    solid("brushed-silver", skin([[-190.8, 3.3], [-187.2, 0], [187.2, 0], [190.8, 3.3]].map(([x, drop]) => across(band.map(([z, y]): Point => [z, y - drop]), x)), 20), place(), { weight: 1 }),
+    solid("atari-band", skin([[-190.8, 3.3], [-187.2, 0], [187.2, 0], [190.8, 3.3]].map(([x, drop]) => across(band.map(([z, y]): Point => [z, y - drop]), x)), 20), place(), { weight: 1 }),
     // the glossy strip before it, the teeth under its edge and the power button
     sheet("atari-smooth", laid(box(-187, 187, 71, 100.8), 86), onDeck(86), { weight: 0, lift: 0.08, only: "mesh" }),
     seam([[-187, 0], [187, 0]], 0.7, onFront(101.4), { weight: 0.4 }),

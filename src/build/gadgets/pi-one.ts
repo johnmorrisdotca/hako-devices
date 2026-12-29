@@ -112,7 +112,7 @@ export const piOneA = () => firstPi(false);
 export const piOneB = () => firstPi(true);
 
 export function piOnePlus(): Gadget {
-  const { pieces, top, back } = pcb("pcb-leaf", 65, 56.5, 3.5, [
+  const { pieces, top, back } = pcb("pcb-emerald", 65, 56.5, 3.5, [
     [3.5, 3.5], [3.5, 53], [61.5, 3.5], [61.5, 53],
   ], [[32.5, 53, 20, 2]], pads(3, 42.8, 2));
   pieces.push(
