@@ -3,11 +3,11 @@
 import type { DeviceState } from "../../moving.ts";
 import { type Doored, doorOf } from "../doors.ts";
 import type { Lay } from "../placing.ts";
-import { atDepth, circle, dots, facing, grid, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud, turned } from "../solid.ts";
+import { atDepth, circle, dots, facing, grid, inset, lit, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud, turned } from "../solid.ts";
 import { button } from "./controllers.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { hdmiSocket, netSocket, seam, usbSocket } from "./parts.ts";
-import { detail, directions, jack, oval, shoulders, socket, stick, topKey } from "./playstation-controls.ts";
+import { detail, directions, jack, oval, shoulders, socket, topKey } from "./playstation-controls.ts";
 
 export function playstationTv(_lay?: Lay, state?: DeviceState): Doored {
   const [W, D, H] = [105, 65, 13.6];
@@ -62,12 +62,24 @@ function vitaBody(): Piece[] {
     seam([[-91.4, -6], [-91.5, 6]], 0.5, face(0, H / 2, -3), detail),
     pushed("bezel", glass, 0.45, 0.2, face(0, H / 2, -0.1), { weight: 0.9, crease: 55 }, 1),
     sheet("screen-glass", roundRect(111.4, 63.2, 0.6, 2), face(-0.4, 46.6, 0.42), { weight: 0.7 }),
+    lit(110.4, 62.4, face(-0.4, 46.6, 0.56), { radius: 0.4, pixels: [960, 544] }),
     // the two eyes for a strap, cut through the lower corners
     ...[-1, 1].flatMap((s) => {
-      const eye = circle(1, 28).map(([u, v]): Point => [u * 5.6, v * 2.6]);
-      const at = face(s * 72, 14, 0.02).multiply(place(0, 0, 0, 0, 0, -s * 36));
-      return [sheet("console-slate", inset(eye, -0.9), at, { weight: 0.55 }), sheet("hole", eye, at, { weight: 0.45, lift: 0.14 })];
+      const eye = circle(1, 28).map(([u, v]): Point => [u * 4, v * 1.7]);
+      const at = face(s * 73, 13, 0.02).multiply(place(0, 0, 0, 0, 0, -s * 36));
+      return [sheet("console-slate", inset(eye, -0.7), at, { weight: 0.55 }), sheet("hole", eye, at, { weight: 0.45, lift: 0.14 })];
     }),
+  ];
+}
+
+// the second Vita's small sticks: 11 mm caps in shallow wells
+function smallStick(at: ReturnType<typeof place>): Piece[] {
+  const turn = at.clone().multiply(place(0, 0, 0, 90));
+  return [
+    sheet("console-ash", circle(7.2, 32), at, { weight: 0.5 }),
+    sheet("hole", circle(5.6, 28), at, { weight: 0.3, lift: 0.1 }),
+    turned("plastic-black", [[3, 0], [2.6, 2.2], [3.6, 2.6]], turn, { weight: 0, only: "mesh" }, 24),
+    turned("rubber", [[3.6, 2.5], [5.2, 3], [5.3, 3.9], [4.8, 4.4], [3.6, 4.2], [0.2, 4]], turn, { weight: 0.55, plain: true }, 28, 16),
   ];
 }
 
@@ -76,7 +88,7 @@ function vitaControls(): Piece[] {
   return [
     ...directions(face(-73.6, 61.6), 0.98),
     ...shapeKeys("plastic-gloss", face(74, 59.6), 8.4, 3.7, 1.8, true, "console-silver"),
-    ...[-71.3, 70].flatMap((x, i) => [sheet("console-ash", circle(10, 32), face(x, 38.2), { weight: 0.5 }), ...stick(face(x, 38.2, 0.1 - i * 0.02))]),
+    ...[-71.3, 70].flatMap((x) => smallStick(face(x, 38.2))),
     ...[-84.4, 84.6].map((x) => dots("hole", 0.8, [[-1.6, 1.6].map((u): Point => [u, 3]), [-3.2, 0, 3.2].map((u): Point => [u, 0]), [-1.6, 1.6].map((u): Point => [u, -3])], face(x, 37.8, 0.08), { seg: 10 })),
     ...button("home", 0.6, "plastic-gloss", 4.5, 1.3, home, { edge: 0.5 }),
     sheet("console-silver", circle(2.4, 24), home.clone().multiply(place(0, 0, 1.34)), { holes: [circle(1.9, 24)], ...detail, press: { names: ["home"], travel: 0.6 } }),

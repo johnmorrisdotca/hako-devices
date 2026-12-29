@@ -12,6 +12,9 @@ export const PLAYSTATION_PLACES: Record<string, Record<string, Place>> = {
   "ps-one-scph-100": {
     disc: { at: [0, 33.6, 4], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
   },
+  "playstation-2-slim": {
+    disc: { at: [45, 24, 5], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc"], under: "lid", sound: "disc" },
+  },
   "playstation-3-original": {
     disc: { at: [84, 64, 23], into: [0, -1, 0], up: [0, 0, -1], takes: ["blu-ray-disc"], enclosed: true, sound: "disc" },
     // Estimated seating depths leave each card's grip accessible under the raised cover.
@@ -63,6 +66,13 @@ export const PLAYSTATION_OPENINGS: Record<string, Record<string, Opening>> = {
   // The lid of the PS one turns up about its back edge. The angle is estimated.
   "ps-one-scph-100": {
     lid: { hinge: { at: [0, 36, -71], axis: [1, 0, 0] }, angle: -72, angleFrom: null, sound: "lid" },
+  },
+  // The ribbed cover of the super slim slides towards the left end. The distance is estimated.
+  "playstation-2-slim": {
+    lid: { hinge: { at: [50, 23, -76], axis: [1, 0, 0] }, angle: -68, angleFrom: null, sound: "lid" },
+  },
+  "playstation-3-super-slim": {
+    lid: { hinge: { at: [-78, 58, 0], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [-92, 2, 0], sound: "slide-switch" },
   },
   // Hinge stop and distance out from the service bay are estimates.
   "playstation-3-original": {

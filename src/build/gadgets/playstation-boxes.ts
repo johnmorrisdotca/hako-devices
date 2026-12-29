@@ -5,7 +5,7 @@ import { type Doored, doorOf } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { circle, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud, turned } from "../solid.ts";
+import { circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud, turned } from "../solid.ts";
 import { letter } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
@@ -92,13 +92,20 @@ export function psOne(_lay?: Lay, state?: DeviceState): Doored {
       pieces: [
         deck(ONE_WHITE, LID, 34, 38, 2.6, [], 0.9),
         stood("plastic-light-grey", roundRect(76, 3.4, 1.2, 2), 2.6, 1, place(0, 34.6, -70), { weight: 0.5 }, 2),
-        sheet("psone-grey", circle(9, 32), facing.bottom(0, 34, 4), { weight: 0.5 }),
+        // inside the lid: the raised rim that shuts over the disc, its ribs and the clamp over the spindle
+        sheet("grey-shade", circle(58, 48), facing.bottom(0, 34, 4), { weight: 0.3, lift: 0.04, only: "mesh" }),
+        sheet("psone-grey", circle(55.6, 48), facing.bottom(0, 34, 4), { weight: 0.4, lift: 0.08 }),
+        pushed("psone-grey", circle(61, 48), 1.6, 0.5, facing.bottom(0, 34, 4), { weight: 0.5, only: "mesh" }, 1),
+        sheet("grey-shade", circle(58.5, 48), facing.bottom(0, 34, 4), { lift: 1.66, weight: 0.4 }),
+        sheet("psone-grey", circle(56.5, 48), facing.bottom(0, 34, 4), { lift: 1.74, weight: 0.4 }),
+        ...[30, 90, 150, 210, 270, 330].map((a) => seam([[18, 0], [54, 0]], 1.2, facing.bottom(0, 34, 4).multiply(place(0, 0, 1.8, 0, 0, a)), { mat: "grey-shade", weight: 0, only: "mesh" })),
+        turned("console-slate", [[17, 0], [16.4, 1.6], [13, 2.4], [6, 2.6], [5.4, 4.2], [0, 4.4]], place(0, 34, 4, 180), { weight: 0.55 }, 36),
       ],
     })],
   };
 }
 
-export function ps2Slim(): Gadget {
+export function ps2Slim(_lay?: Lay, state?: DeviceState): Doored {
   const [W, D] = [230, 152];
   // three slabs with a dark gap between them: the lower one stands back at the front, the back and the ends
   const slab = (mat: Material, w: number, d: number, y0: number, y1: number, edge: number, z = 0, weight = 1.2) => stood(mat, roundRect(w, d, 2.5, 4), y1 - y0, edge, place(0, y0, z), { weight, crease: 45 }, 2);
@@ -116,7 +123,14 @@ export function ps2Slim(): Gadget {
       slab("hole", 221, 143, 9.4, 10.6, 0.2, -1, 0),
       slab("console-night", W, D, 10.6, 17.6, 1),
       slab("hole", 224, 146, 17.6, 19, 0.2, -1, 0),
-      slab("console-ash", W, D, 19, 28, 2),
+      // the top slab: whole to the left of the stripe, and on the right a tray under the disc cover
+      stood("console-ash", roundRect(99.4, D, 2, 4), 9, 2, place(-65.3, 19, 0), { weight: 1.2, crease: 45 }, 2),
+      stood("console-night", roundRect(130.4, D, 2, 4), 2, 0.4, place(49.8, 19, 0), { weight: 0.8, crease: 45 }, 1),
+      deck("console-night", roundRect(130.4, D, 2, 4).map(([x, v]): Point => [x + 49.8, v]), 21, 23, 0.3, [circle(62, 56, 45, -5)], 0.8),
+      // the well: the spindle and the lens on its rail
+      turned("console-ash", [[14, 0], [14, 0.4], [12.5, 0.8], [7.5, 0.9], [7.5, 2], [6.6, 2.5], [3.6, 2.6], [3.4, 3.2], [0, 3.3]], place(45, 21, 5), { weight: 0.5 }, 36),
+      sheet("hole", roundRect(15, 36, 6, 3), facing.top(45, 21.1, 42), { weight: 0.45 }),
+      stud("black-glass", 3.2, 0.9, 0.5, facing.top(45, 21.15, 36), { weight: 0.35 }, 20),
       // the raised band across the top
       deck("console-night", stripe, 27.6, 28.5, 0.6, [], 0.6),
       ...[-1, 1].map((s) => seam([[s < 0 ? -31.6 : -15.4, -73], [s < 0 ? -31.6 : -15.4, 73]], 0.7, facing.top(0, 28.05, 0), { mat: "hole", weight: 0.3 })),
@@ -131,16 +145,16 @@ export function ps2Slim(): Gadget {
         sheet("hole", roundRect(13, 5.1, 0.3, 1), front(x, 5, 0.18), { weight: 0.3 }),
         sheet("console-night", roundRect(11.4, 1.8, 0.2, 1), front(x, 5.9, 0.24), { weight: 0, only: "mesh" }),
       ]),
-      ...[39, 49, 59, 69].flatMap((x) => slot(x, 4.8, 7, 4.6, front)),
-      sheet("black-glass", roundRect(9, 6.4, 1.4, 2), front(85, 5, 0.1), { weight: 0.45 }),
-      // power and reset, and eject, on the face of the middle slab
-      ...[["power", 40], ["eject", 92]].flatMap(([name, x]) => [
-        sheet("hole", roundRect(17, 5.4, 2.4, 3), lip(x as number, 14, 0.04), { weight: 0.3 }),
-        pushed("console-ash", roundRect(15.6, 4, 1.9, 3), 1.2, 0.5, lip(x as number, 14, -0.3), { weight: 0.5, press: { names: [name as string], travel: 0.6 } }, 2),
+      ...[46, 57, 68, 79].flatMap((x) => slot(x, 4.8, 8, 4.6, front)),
+      sheet("black-glass", roundRect(9, 6.4, 1.4, 2), front(98, 5, 0.1), { weight: 0.45 }),
+      // eject beside the stripe and the one key for power and reset at the far end, on the face of the middle slab
+      ...[["eject", -4, 14], ["power", 94, 28]].flatMap(([name, x, w]) => [
+        sheet("hole", roundRect((w as number) + 1.4, 5.4, 2.4, 3), lip(x as number, 14, 0.04), { weight: 0.3 }),
+        pushed("console-ash", roundRect(w as number, 4, 1.9, 3), 1.2, 0.5, lip(x as number, 14, -0.3), { weight: 0.5, press: { names: [name as string], travel: 0.6 } }, 2),
       ]),
-      sheet("led-red", circle(1.1, 12), lip(37, 14, 0.96), { weight: 0, press: { names: ["power"], travel: 0.6 } }),
-      seam([[-2.6, 0], [2.6, 0]], 0.7, lip(92, 13.4, 0.96), { mat: "console-blue", weight: 0, press: { names: ["eject"], travel: 0.6 } }),
-      sheet("console-blue", [[-2, 0], [2, 0], [0, 2]], lip(92, 14.1, 0.96), { weight: 0, press: { names: ["eject"], travel: 0.6 } }),
+      sheet("led-red", circle(1.1, 12), lip(104, 14, 0.96), { weight: 0, press: { names: ["power"], travel: 0.6 } }),
+      seam([[-2.6, 0], [2.6, 0]], 0.7, lip(-4, 13.4, 0.96), { mat: "console-blue", weight: 0, press: { names: ["eject"], travel: 0.6 } }),
+      sheet("console-blue", [[-2, 0], [2, 0], [0, 2]], lip(-4, 14.1, 0.96), { weight: 0, press: { names: ["eject"], travel: 0.6 } }),
       // the back, from the low voltage socket to the network socket, and the vents beside them
       sheet("button-yellow", circle(4.6, 28), back(-97, 5.6, 0.1), { weight: 0.45 }),
       sheet("hole", circle(2.9, 22), back(-97, 5.6, 0.2), { weight: 0.3 }),
@@ -157,5 +171,13 @@ export function ps2Slim(): Gadget {
       // feet
       ...[-96, 96].flatMap((x) => [-60, 60].map((z) => stud("rubber", 5, 0.8, 0.3, facing.bottom(x, 0.8, z), { weight: 0.3 }, 18))),
     ],
+    doors: [doorOf("playstation-2-slim", "lid", state, {
+      pieces: [
+        stood("console-ash", roundRect(130, D, 2, 4), 5, 2, place(50, 23, 0), { weight: 1.1, crease: 45 }, 2),
+        // inside the cover: the rim that shuts over the disc and the clamp over the spindle
+        sheet("console-night", circle(59, 56), facing.bottom(45, 23, 5), { holes: [circle(55, 56)], lift: 0.06, weight: 0.4 }),
+        turned("console-slate", [[15, 0], [14.4, 0.8], [11, 1.2], [5.5, 1.3], [5, 2.2], [0, 2.4]], place(45, 23, 5, 180), { weight: 0.55 }, 36),
+      ],
+    })],
   };
 }
