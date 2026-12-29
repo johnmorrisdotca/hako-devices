@@ -25,6 +25,10 @@ import { SLAB_ROWS } from "./slab-rows.ts";
 
 export interface Pressing {
   sound: SoundKind;
+  /** The keys that sound unlike the rest, by name. */
+  own?: Readonly<Record<string, SoundKind>>;
+  /** What a wheel sounds for each step a finger slides round it. */
+  dial?: SoundKind;
   /** A keyboard, which the reader's own keys press too: the names of its keys that are not the plain ones, by `KeyboardEvent.code`. A letter is its letter, a digit its digit, and any other key its code in small letters with hyphens ("caps-lock"). */
   typed?: Readonly<Record<string, string>>;
 }
@@ -99,8 +103,13 @@ const phones = {
 };
 /** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
 const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface|ipod|zune)-|^ipad-(air-13-inch|mini-a20)|^(nokia-xr20|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
+/** The music players with a wheel: it ticks under a sliding finger and clicks where it is pressed at its edge, and the key in its middle has a click of its own. The third one's four keys only feel a touch, so they tick too. */
+const WHEEL: Pressing = { sound: "player-wheel", own: { select: "player-select" }, dial: "scroll-tick" };
+const players = Object.fromEntries(["scroll-wheel", "touch-wheel", "click-wheel", "photo", "mini-1st-generation", "5th-generation", "classic-2007", "nano-3rd-generation", "nano-4th-generation", "nano-5th-generation"].map((key) => [`ipod-${key}`, WHEEL]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...slabKeys,
+  ...players,
+  "ipod-dock-connector": { ...WHEEL, sound: "scroll-tick" },
   ...phones,
   "macintosh-portable": { sound: "tactile-key", typed: PORTABLE_KEYS },
   "commodore-pet-2001": { sound: "calculator-key", typed: PET_KEYS },
@@ -166,7 +175,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "atari-2600-four-switch": { sound: "slide-switch" },
   "sony-tps-l2": { sound: "tape-key" },
   "sony-wm-2": { sound: "tape-key" },
-  "ipod-nano-1st-generation": { sound: "flat-key" },
+  "ipod-nano-1st-generation": { sound: "player-wheel", own: { select: "player-select" } },
   "ipod-shuffle-1st-generation": { sound: "flat-key" },
   "ipod-shuffle-2nd-generation": { sound: "flat-key" },
   "ipod-shuffle-3rd-generation": { sound: "slide-switch" },

@@ -103,6 +103,12 @@ const annulus = (inner: number, outer: number) => flat(new THREE.RingGeometry(in
 /** A wheel about (x, y) on the face: the dark gap round its parts, its keys and their signs. */
 export function drawWheel(add: SlabAdd, x: number, y: number, [, r, button, material = "plastic-white", kind, middle = material]: Wheel, moving?: Moving) {
   const outer = typeof kind === "number" ? kind : r;
+  if (moving) {
+    const { m, frame, written } = moving;
+    const turn = new THREE.Matrix4().extractRotation(frame);
+    const way = (v: Vec3) => m.turned(new THREE.Vector3(...v).applyMatrix4(turn).toArray() as Vec3).map(round);
+    written.push({ names: [], dial: { at: m.turned(new THREE.Vector3(x, y, 0.42).applyMatrix4(frame).toArray() as Vec3).map(round), across: way([1, 0, 0]), up: way([0, 1, 0]), inner: button + 0.35, outer: r } });
+  }
   add("alu-dark", disc(outer + 0.35, 64), [x, y, 0.12]);
   if (kind === "touch") add(material, annulus(button + 0.35, r), [x, y, 0.42]);
   else {

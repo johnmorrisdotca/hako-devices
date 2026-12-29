@@ -166,7 +166,9 @@ With `pressed` set, even to nothing, the device is built in the page with its ke
 
 `hako-move` (below) says `press` and `release` with the key's name, and `detail.sound` is the kind of sound the device's keys make, for example `desk-key`, `phone-key`, `calculator-key`, `mouse-button` or `pad-button`.
 
-Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press` or `release`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
+An iPod's wheel answers a finger that slides round it. With `pressed` set, each step of a slide sends `hako-move` with the kind `turn` and the name `clockwise` or `counter-clockwise`, 24 steps to a turn, and the sound `scroll-tick`. A tap on the edge of the wheel, or a finger that rests there, presses `menu`, `play`, `previous` or `next`, and the key in the middle is `select`; the edge and the middle each have a click of their own (`player-wheel`, `player-select`). On the first two iPods the four keys are a ring outside the wheel, and on the third they are a row above it that only feels a touch, so there the wheel itself only turns. A slide on a wheel neither turns the device nor scrolls the page.
+
+Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press`, `release` or `turn`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
 
 ## Sound
 

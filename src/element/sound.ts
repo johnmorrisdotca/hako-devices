@@ -46,6 +46,9 @@ const LOUD: Readonly<Record<SoundKind, number>> = {
   "office-mouse": 0.65,
   "ball-roll": 0.35,
   floppy: 0.85,
+  "player-wheel": 0.6,
+  "player-select": 0.6,
+  "scroll-tick": 0.3,
 };
 
 /** How loud the loudest sound is, of all a page's sound can be. */
