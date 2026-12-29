@@ -5492,6 +5492,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "game-and-watch-zelda-zl-65": "Game & Watch",
   "game-and-watch-mario-the-juggler-mb-108": "Game & Watch",
   "game-and-watch-super-mario-bros-35th-anniversary-edition": "Game & Watch",
+  "game-and-watch-the-legend-of-zelda-35th-anniversary-edition": "Game & Watch",
   "game-boy-dmg-01": "Game Boy",
   "game-boy-pocket-mgb-001": "Game Boy",
   "game-boy-cartridge": "Game Boy",
