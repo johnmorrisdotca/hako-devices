@@ -44,7 +44,7 @@ export function ink(print: Print, mat: Material, letters: readonly Letter[], lif
     const low = Math.min(a.y, b.y, c.y);
     const high = Math.max(a.y, b.y, c.y);
     if (high - low > limit) {
-      if (Math.abs(a.y - b.y) < high - low) return face(b, c, a);
+      if (Math.abs(a.y - b.y) < high - low) { face(b, c, a); return; }
       const mid = a.clone().lerp(b, 0.5);
       face(a, mid, c);
       face(mid, b, c);
