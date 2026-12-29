@@ -3,8 +3,11 @@ import { test } from "vitest";
 import { DEVICES, parseUnit, plantMetrics, readMetrics, realPlacement, realScaleSvg, STYLES } from "../src/index.ts";
 import { build, buildDevice } from "../src/build/index.ts";
 
-test("every drawing records its scale, box and baseline", () => {
-  for (const { key } of DEVICES) {
+// in parts: all the drawings in one take longer than one test's time when coverage is counted
+const PARTS = Array.from({ length: 12 }, (_, part) => ({ part: part + 1, some: DEVICES.filter((_, i) => i % 12 === part) }));
+
+test.each(PARTS)("every drawing records its scale, box and baseline ($part of 12)", ({ some }) => {
+  for (const { key } of some) {
     const built = buildDevice(key);
     const svg = built.svg();
     const metrics = readMetrics(svg);
