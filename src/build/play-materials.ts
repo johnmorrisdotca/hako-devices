@@ -31,6 +31,7 @@ export const PLAY_MATERIALS = {
   "sign-pink": { color: "#d472c4", metal: 0, rough: 0.5 },
   "button-lavender": { color: "#8379c4", metal: 0, rough: 0.35 },
   "button-violet": { color: "#38207a", metal: 0, rough: 0.35 },
+  "case-cobalt": { color: "#141d44", metal: 0.35, rough: 0.4 },
   "console-soot": { color: "#111112", metal: 0, rough: 0.88 },
   "console-cinder": { color: "#1c1c1e", metal: 0, rough: 0.88 },
   "console-rib": { color: "#29292b", metal: 0, rough: 0.85 },

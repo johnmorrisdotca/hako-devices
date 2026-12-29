@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 837 distinct shapes still to build. 1820 entries are already built: the 940 devices in this package, plus the real models those meshes cover. 1869 entries have a sourced size; the other 958 are `null` on purpose.**
+**2827 machines. 832 distinct shapes still to build. 1825 entries are already built: the 945 devices in this package, plus the real models those meshes cover. 1869 entries have a sourced size; the other 958 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,8 +30,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **151** | **283** |
-|  | Nintendo | 165 | 57 | 77 |
+| **2** | **Game consoles** | **489** | **146** | **283** |
+|  | Nintendo | 165 | 52 | 77 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
 |  | Sega | 32 | 8 | 15 |
@@ -303,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **837** | **1869** |
+|  | **Total** | **2827** | **832** | **1869** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -681,7 +681,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 151 shapes to build)
+### Phase 2: Game consoles (489 machines, 146 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -895,9 +895,9 @@ PC Engine (1987) *built*, PC Engine CD-ROM² unit (1988), PC Engine CoreGrafx (1
 
 PC-FX (1994).
 
-**Nintendo 3DS** (6 machines, 5 shapes)
+**Nintendo 3DS** (6 machines, 0 shapes)
 
-Nintendo 3DS (CTR-001) (2011) *built*, Nintendo 3DS XL (SPR-001) (2012), Nintendo 2DS (FTR-001) (2013), New Nintendo 3DS (KTR-001) (2014), New Nintendo 3DS XL (RED-001) (2014), New Nintendo 2DS XL (JAN-001) (2017).
+Nintendo 3DS (CTR-001) (2011) *built*, Nintendo 3DS XL (SPR-001) (2012) *built*, Nintendo 2DS (FTR-001) (2013) *built*, New Nintendo 3DS (KTR-001) (2014) *built*, New Nintendo 3DS XL (RED-001) (2014) *built*, New Nintendo 2DS XL (JAN-001) (2017) *built*.
 
 **Nintendo Cartridges** (1 machines, 0 shapes)
 

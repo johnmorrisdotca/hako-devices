@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew five more handhelds of the 3DS family: the New 3DS, New 3DS XL, 3DS XL and New 2DS XL, shut until opened, with a lid on its hinge, and the 2DS. The keys, the pads and the shoulder keys go down, and each takes a game card. / 3DS シリーズの携帯ゲーム機をさらに5機種描きました。New 3DS、New 3DS XL、3DS XL、New 2DS XL は閉じた状態から開けられ、ほかに 2DS があります。ボタン、パッド、L・R ボタンが押せて、ゲームカードを差し込めます。
 - Drew the Newton MessagePad 110, 120 and 130: the button at the foot presses. / Newton MessagePad 110・120・130 を描きました。下のボタンが押せます。
 - Drew seven displays: the aluminium Cinema Displays in 20, 23 and 30 inches, the LED Cinema Displays in 24 and 27 inches and the Thunderbolt Display, each on its stand, and the Pro Display XDR with its pierced back on its Pro Stand. / ディスプレイを7機種描きました。アルミの Cinema Display（20、23、30インチ）、LED Cinema Display（24、27インチ）、Thunderbolt Display はそれぞれスタンドに立ち、Pro Display XDR は Pro Stand に立ち、背面に丸い穴が並んでいます。
 - Drew eight Xserve rack units, from the first one to the 2009 model with the two cluster nodes, and three Xserve RAIDs: the keys press and the drive trays slide out. / ラックに入る Xserve を、初代から2009年モデルまでとクラスタノードを合わせて8機種、Xserve RAID を3機種描きました。ボタンが押せて、ドライブトレイが引き出せます。

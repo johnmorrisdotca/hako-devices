@@ -99,6 +99,8 @@ import { USB_ADAPTERS } from "./usb-adapters.ts";
 import { USB_STICKS } from "./usb-sticks.ts";
 import { vectrex, vectrexController } from "./vectrex.ts";
 import { COLOUR_WATCH_GADGETS } from "./game-and-watch-colour.ts";
+import { FOLD_GADGETS } from "./folding-handhelds.ts";
+import { SLAB_2DS_GADGETS } from "./nintendo-2ds.ts";
 import { GAME_AND_WATCH_GADGETS } from "./game-and-watch.ts";
 import { MULTI_GADGETS, SIDE_GADGETS } from "./game-and-watch-multi.ts";
 import { XSERVE_GADGETS } from "./xserve.ts";
@@ -126,6 +128,8 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...GAME_AND_WATCH_GADGETS,
   ...SILVER_GADGETS,
   ...COLOUR_WATCH_GADGETS,
+  ...FOLD_GADGETS,
+  ...SLAB_2DS_GADGETS,
   ...MULTI_GADGETS,
   ...XSERVE_GADGETS,
   ...DISPLAY_GADGETS,

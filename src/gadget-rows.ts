@@ -378,6 +378,11 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["messagepad-110", "Newton MessagePad 110", "classics", [101.6, 30, 203.2], {}],
   ["messagepad-120", "Newton MessagePad 120", "classics", [101.6, 30, 203.2], {}],
   ["messagepad-130", "Newton MessagePad 130", "classics", [101.6, 30, 203.2], {}],
+  ["new-nintendo-3ds-ktr-001", "New Nintendo 3DS (KTR-001)", "classics", [142, 80.6, 21.6], {}],
+  ["new-nintendo-3ds-xl-red-001", "New Nintendo 3DS XL (RED-001)", "classics", [160, 93.5, 21.5], {}],
+  ["nintendo-3ds-xl-spr-001", "Nintendo 3DS XL (SPR-001)", "classics", [156, 93, 22], {}],
+  ["new-nintendo-2ds-xl-jan-001", "New Nintendo 2DS XL (JAN-001)", "classics", [159.4, 86.4, 20.8], {}],
+  ["nintendo-2ds-ftr-001", "Nintendo 2DS (FTR-001)", "classics", [144, 127, 20.3], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */
