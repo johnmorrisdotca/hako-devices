@@ -139,8 +139,8 @@ export function kindleScribe(): Gadget {
       sheet("pale-glass", roundRect(155, 201, 0.8), front(8, 115, 0.3), { weight: 0.6, lift: 0.2 }),
       lit(152, 198, front(8, 115, 0.8), { kind: "paper" }),
       // the pen held to the right edge
-      wire("console-lead", [[102, 40, -2.9], [102, 186, -2.9]], 4, {}, 4, 24),
-      wire("console-ash", [[102, 34, -2.9], [102, 40, -2.9]], 2.6, {}, 2, 16),
+      wire("console-lead", [[101, 40, -2.9], [101, 186, -2.9]], 2.9, {}, 4, 24),
+      wire("console-ash", [[101, 34, -2.9], [101, 40, -2.9]], 1.9, {}, 2, 16),
       ...sockets("usb-c", [facing.bottom(20, 0, -2.9)]),
       stud("plastic-black", 3.4, 1.6, 0.5, facing.bottom(52, 0, -2.9), { press: { names: ["power"], travel: 0.6 } }, 16),
       ...printed("console-mist", "kindle", 13, back(0, 122, -5.9), { only: "mesh" }),

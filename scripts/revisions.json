@@ -39,7 +39,7 @@
   "amazon-kindle": [{"revision":1,"version":"1.11.0","hash":"5da63216dcaebe7b"},{"revision":2,"version":"next","hash":"16f16cfe626decdd"}],
   "amazon-kindle-battery": [{"revision":1,"version":"next","hash":"593be046df9b1f84"}],
   "amazon-kindle-oasis-2017": [{"revision":1,"version":"next","hash":"4c2a7ec25d1081a8"}],
-  "amazon-kindle-scribe": [{"revision":1,"version":"next","hash":"d2450310c15765d8"}],
+  "amazon-kindle-scribe": [{"revision":1,"version":"next","hash":"840fca28a93049ac"}],
   "amiga-1000": [{"revision":1,"version":"1.12.0","hash":"75685231ca591016"}],
   "amiga-1000-keyboard": [{"revision":1,"version":"1.12.0","hash":"db60e0a703eff59b"}],
   "amiga-1000-mouse": [{"revision":1,"version":"1.12.0","hash":"fcdec374c789ccee"}],
