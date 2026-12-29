@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2791 machines. 912 distinct shapes still to build. 1638 entries are already built: the 771 devices in this package, plus the real models those meshes cover. 1815 entries have a sourced size; the other 976 are `null` on purpose.**
+**2791 machines. 905 distinct shapes still to build. 1668 entries are already built: the 801 devices in this package, plus the real models those meshes cover. 1831 entries have a sourced size; the other 960 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -94,19 +94,19 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **906** | **126** | **768** |
+| **4** | **Apple** | **906** | **119** | **784** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
 |  | iMac | 68 | 0 | 66 |
-|  | PowerBook | 61 | 15 | 60 |
+|  | PowerBook | 61 | 12 | 60 |
 |  | iPhone | 55 | 0 | 55 |
 |  | iPad | 46 | 2 | 46 |
 |  | Display | 38 | 37 | 28 |
 |  | iPod | 37 | 6 | 27 |
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
-|  | iBook | 26 | 11 | 2 |
+|  | iBook | 26 | 7 | 18 |
 |  | Printer | 26 | 16 | 25 |
 |  | Keyboard | 25 | 9 | 15 |
 |  | Mac mini | 21 | 0 | 20 |
@@ -301,7 +301,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2791** | **912** | **1815** |
+|  | **Total** | **2791** | **905** | **1831** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1255,7 +1255,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (906 machines, 126 shapes to build)
+### Phase 4: Apple (906 machines, 119 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1357,9 +1357,9 @@ Macintosh Portable (1989) *built*, Macintosh Portable (backlit screen) (1991) *b
 
 Power Macintosh 6100/60 (1994) *built*, Power Macintosh 6100/60AV (1994) *built*, Power Macintosh 7100/66 (1994) *built*, Power Macintosh 7100/66AV (1994) *built*, Power Macintosh 8100/110 (1994) *built*, Power Macintosh 8100/80 (1994) *built*, Power Macintosh 8100/80AV (1994) *built*, Power Macintosh 5200/75 LC (1995) *built*, Power Macintosh 5300/100 LC (1995) *built*, Power Macintosh 6100/66 (1995) *built*, Power Macintosh 6100/66 DOS Compatible (1995) *built*, Power Macintosh 6100/66AV (1995) *built*, Power Macintosh 6200/75 (1995) *built*, Power Macintosh 7100/80 (1995) *built*, Power Macintosh 7100/80AV (1995) *built*, Power Macintosh 7200/75 (1995) *built*, Power Macintosh 7200/90 (1995) *built*, Power Macintosh 7500/100 (1995) *built*, Power Macintosh 8100/100 (1995) *built*, Power Macintosh 8100/100AV (1995) *built*, Power Macintosh 8115/110 (1995) *built*, Power Macintosh 8500/120 (1995) *built*, Power Macintosh 9500/120 (1995) *built*, Power Macintosh 9500/132 (1995) *built*, Power Macintosh 9515/132 (1995) *built*, Power Macintosh 4400/160 (1996) *built*, Power Macintosh 5260/100 (1996) *built*, Power Macintosh 5260/120 (1996) *built*, Power Macintosh 5400/120 (1996) *built*, Power Macintosh 5400/180 (1996) *built*, Power Macintosh 6300/120 (1996) *built*, Power Macintosh 6300/160 (1996) *built*, Power Macintosh 6400/200 (1996) *built*, Power Macintosh 7200/120 (1996) *built*, Power Macintosh 7200/120 PC Compatible (1996) *built*, Power Macintosh 7215/90 (1996) *built*, Power Macintosh 7600/120 (1996) *built*, Power Macintosh 7600/132 (1996) *built*, Power Macintosh 8200/100 (1996) *built*, Power Macintosh 8200/120 (1996) *built*, Power Macintosh 8500/132 (1996) *built*, Power Macintosh 8500/150 (1996) *built*, Power Macintosh 8500/180 (1996) *built*, Power Macintosh 8515/120 (1996) *built*, Power Macintosh 9500/150 (1996) *built*, Power Macintosh 9500/180MP (1996) *built*, Power Macintosh 9500/200 (1996) *built*, Power Macintosh 4400/200 (1997) *built*, Power Macintosh 4400/200 PC Compatible (1997) *built*, Power Macintosh 5400/200 (1997) *built*, Power Macintosh 5500/225 (1997) *built*, Power Macintosh 5500/250 (1997) *built*, Power Macintosh 6500/225 (1997) *built*, Power Macintosh 6500/250 (1997) *built*, Power Macintosh 6500/275 (1997) *built*, Power Macintosh 6500/300 (1997) *built*, Power Macintosh 7220/200 (1997) *built*, Power Macintosh 7220/200 PC Compatible (1997) *built*, Power Macintosh 7300/166 (1997) *built*, Power Macintosh 7300/180 (1997) *built*, Power Macintosh 7300/180 PC Compatible (1997) *built*, Power Macintosh 7300/200 (1997) *built*, Power Macintosh 7600/200 (1997) *built*, Power Macintosh 8600/200 (1997) *built*, Power Macintosh 8600/250 (1997) *built*, Power Macintosh 8600/300 (1997) *built*, Power Macintosh 9600/200 (1997) *built*, Power Macintosh 9600/200MP (1997) *built*, Power Macintosh 9600/233 (1997) *built*, Power Macintosh 9600/300 (1997) *built*, Power Macintosh 9600/350 (1997) *built*, Power Macintosh G3 Desktop (1997) *built*, Power Macintosh G3 Mini Tower (1997) *built*, Twentieth Anniversary Macintosh (1997) *built*, Twentieth Anniversary Macintosh Bass Unit (1997) *built*, Twentieth Anniversary Macintosh Speaker Grille (1997) *built*, Power Macintosh G3 All-In-One (1998) *built*, Power Mac G4 (AGP Graphics) (1999) *built*, Power Mac G4 (PCI Graphics) (1999) *built*, Power Macintosh G3 (Blue and White) (1999) *built*, Power Mac G4 (Cube) (2000) *built*, Power Mac G4 (Gigabit Ethernet) (2000) *built*, Power Mac G4 (Digital Audio) (2001) *built*, Power Mac G4 (Quicksilver) (2001) *built*, Power Mac G4 (Mirrored Drive Doors) (2002) *built*, Power Mac G4 (Quicksilver 2002) *built*, Power Mac G4 (FW800) (2003) *built*, Power Mac G4 (Mirrored Drive Doors 2003) *built*, Power Mac G5 (2003) *built*, Power Mac G5 (June 2004) *built*, Power Mac G5 (Late 2004) *built*, Developer Transition Kit (2005) *built*, Power Mac G5 (Early 2005) *built*, Power Mac G5 (Late 2005) *built*.
 
-**PowerBook** (61 machines, 15 shapes)
+**PowerBook** (61 machines, 12 shapes)
 
-Macintosh PowerBook 100 (1991), Macintosh PowerBook 140 (1991), Macintosh PowerBook 170 (1991), Macintosh PowerBook 145 (1992), Macintosh PowerBook 160 (1992), Macintosh PowerBook 180 (1992), Macintosh PowerBook Duo 210 (1992), Macintosh PowerBook Duo 230 (1992), Macintosh PowerBook 145B (1993), Macintosh PowerBook 165 (1993), Macintosh PowerBook 165c (1993), Macintosh PowerBook 180c (1993), Macintosh PowerBook Duo 250 (1993), Macintosh PowerBook Duo 270c (1993), Macintosh PowerBook 150 (1994), Macintosh PowerBook 520 (1994), Macintosh PowerBook 520c (1994), Macintosh PowerBook 540 (1994), Macintosh PowerBook 540c (1994), Macintosh PowerBook Duo 280 (1994), Macintosh PowerBook Duo 280c (1994), Macintosh PowerBook 190 (1995), Macintosh PowerBook 190cs (1995), Macintosh PowerBook 500 with PowerPC (1995), Macintosh PowerBook 5300/100 (1995), Macintosh PowerBook 5300c/100 (1995), Macintosh PowerBook 5300ce/117 (1995), Macintosh PowerBook 5300cs/100 (1995), Macintosh PowerBook 550c (1995), Macintosh PowerBook Duo 2300c/100 (1995), Macintosh PowerBook 1400c/117 (1996), Macintosh PowerBook 1400c/133 (1996), Macintosh PowerBook 1400cs/117 (1996), Macintosh PowerBook 1400c/166 (1997), Macintosh PowerBook 1400cs/133 (1997), Macintosh PowerBook 1400cs/166 (1997), Macintosh PowerBook 2400c/180 (1997), Macintosh PowerBook 3400c/180 (1997), Macintosh PowerBook 3400c/200 (1997), Macintosh PowerBook 3400c/240 (1997), PowerBook G3 (1997), PowerBook G3 Series (1998), PowerBook (FireWire) (2000), PowerBook G4 (2001), PowerBook G4 (Gigabit Ethernet) (2001), PowerBook G4 (1GHz/867MHz) (2002), PowerBook G4 (DVI) (2002), PowerBook G4 (12-inch DVI) (2003), PowerBook G4 (12-inch) (2003), PowerBook G4 (15-inch FW800) (2003), PowerBook G4 (17-inch 1.33GHz) (2003), PowerBook G4 (17-inch) (2003), PowerBook G4 (12-inch 1.33GHz) (2004), PowerBook G4 (15-inch 1.5/1.33GHz) (2004), PowerBook G4 (17-inch 1.5GHz) (2004), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (12-inch) (2005), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (15-inch) (2005), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (17-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (12-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (15-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (17-inch) (2005).
+Macintosh PowerBook 100 (1991), Macintosh PowerBook 140 (1991), Macintosh PowerBook 170 (1991), Macintosh PowerBook 145 (1992), Macintosh PowerBook 160 (1992), Macintosh PowerBook 180 (1992), Macintosh PowerBook Duo 210 (1992), Macintosh PowerBook Duo 230 (1992), Macintosh PowerBook 145B (1993), Macintosh PowerBook 165 (1993), Macintosh PowerBook 165c (1993), Macintosh PowerBook 180c (1993), Macintosh PowerBook Duo 250 (1993), Macintosh PowerBook Duo 270c (1993), Macintosh PowerBook 150 (1994), Macintosh PowerBook 520 (1994), Macintosh PowerBook 520c (1994), Macintosh PowerBook 540 (1994), Macintosh PowerBook 540c (1994), Macintosh PowerBook Duo 280 (1994), Macintosh PowerBook Duo 280c (1994), Macintosh PowerBook 190 (1995), Macintosh PowerBook 190cs (1995), Macintosh PowerBook 500 with PowerPC (1995), Macintosh PowerBook 5300/100 (1995), Macintosh PowerBook 5300c/100 (1995), Macintosh PowerBook 5300ce/117 (1995), Macintosh PowerBook 5300cs/100 (1995), Macintosh PowerBook 550c (1995), Macintosh PowerBook Duo 2300c/100 (1995), Macintosh PowerBook 1400c/117 (1996), Macintosh PowerBook 1400c/133 (1996), Macintosh PowerBook 1400cs/117 (1996), Macintosh PowerBook 1400c/166 (1997), Macintosh PowerBook 1400cs/133 (1997), Macintosh PowerBook 1400cs/166 (1997), Macintosh PowerBook 2400c/180 (1997), Macintosh PowerBook 3400c/180 (1997), Macintosh PowerBook 3400c/200 (1997), Macintosh PowerBook 3400c/240 (1997), PowerBook G3 (1997), PowerBook G3 Series (1998), PowerBook (FireWire) (2000), PowerBook G4 (2001) *built*, PowerBook G4 (Gigabit Ethernet) (2001) *built*, PowerBook G4 (1GHz/867MHz) (2002) *built*, PowerBook G4 (DVI) (2002) *built*, PowerBook G4 (12-inch DVI) (2003) *built*, PowerBook G4 (12-inch) (2003) *built*, PowerBook G4 (15-inch FW800) (2003) *built*, PowerBook G4 (17-inch 1.33GHz) (2003), PowerBook G4 (17-inch) (2003), PowerBook G4 (12-inch 1.33GHz) (2004) *built*, PowerBook G4 (15-inch 1.5/1.33GHz) (2004) *built*, PowerBook G4 (17-inch 1.5GHz) (2004), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (12-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (15-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (17-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (12-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (15-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (17-inch) (2005).
 
 **Printer** (26 machines, 16 shapes)
 
@@ -1401,9 +1401,9 @@ Xserve (2002), Xserve (Slot Load) (2003), Xserve G4 Cluster Node (2003), Xserve 
 
 eMac (2002) *built*, eMac (ATI Graphics) (2003) *built*, eMac (USB 2.0) (2004) *built*, eMac (2005) *built*.
 
-**iBook** (26 machines, 11 shapes)
+**iBook** (26 machines, 7 shapes)
 
-iBook (1999), iBook G3 AirPort card (1999), iBook G3 RAM shield (1999), iBook G3 battery (1999), iBook G3 battery door (1999), iBook G3 keyboard (1999), iBook G3 power adapter (1999), iBook (FireWire) (2000), iBook SE (2000), iBook (Dual USB) (2001), iBook (Late 2001), iBook (14.1 LCD) (2002), iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (12-inch) (2002), iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (14-inch) (2002), iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (12-inch) (2002), iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (14-inch) (2002), iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (12-inch) (2003), iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (14-inch) (2003), iBook G4 (2003, 12-inch), iBook G4 (2003, 14-inch), iBook G4 (Early 2004) (12-inch), iBook G4 (Early 2004) (14-inch), iBook G4 (Late 2004) (12-inch), iBook G4 (Late 2004) (14-inch), iBook G4 (Mid 2005) (12-inch), iBook G4 (Mid 2005) (14-inch).
+iBook (1999), iBook G3 AirPort card (1999), iBook G3 RAM shield (1999), iBook G3 battery (1999), iBook G3 battery door (1999), iBook G3 keyboard (1999), iBook G3 power adapter (1999), iBook (FireWire) (2000), iBook SE (2000), iBook (Dual USB) (2001) *built*, iBook (Late 2001) *built*, iBook (14.1 LCD) (2002) *built*, iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (12-inch) (2002) *built*, iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (14-inch) (2002) *built*, iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (12-inch) (2002) *built*, iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (14-inch) (2002) *built*, iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (12-inch) (2003) *built*, iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (14-inch) (2003) *built*, iBook G4 (2003, 12-inch) *built*, iBook G4 (2003, 14-inch) *built*, iBook G4 (Early 2004) (12-inch) *built*, iBook G4 (Early 2004) (14-inch) *built*, iBook G4 (Late 2004) (12-inch) *built*, iBook G4 (Late 2004) (14-inch) *built*, iBook G4 (Mid 2005) (12-inch) *built*, iBook G4 (Mid 2005) (14-inch) *built*.
 
 **iMac** (68 machines, 0 shapes)
 
