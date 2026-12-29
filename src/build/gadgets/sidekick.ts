@@ -41,7 +41,7 @@ const rows = (xs: readonly (readonly [number, number])[], ys: readonly number[],
 const hiptop: Model = {
   size: [114, 66], deep: 21, from: [250, 200, 445, 456],
   half: [[250, 200], [420, 202], [462, 222], [478, 300], [470, 390], [440, 430], [360, 444], [250, 447]],
-  shell: "organiser-silver", cap: "console-white", ink: "case-ink",
+  shell: "satin-grey", cap: "console-white", ink: "case-ink",
   panel: ["case-silver", [[250, 228], [380, 226], [430, 240], [436, 380], [400, 434], [250, 438]]],
   rows: rows([[121, 384], [103, 368], [118, 354], [130, 345]], [262, 297, 335, 376, 411], [116, 148, 181, 257, 332]),
   key: [28, 28],
@@ -52,13 +52,13 @@ const hiptop: Model = {
     back: { at: [458, 356, 34, 36], r: 0.3, sign: "c", mat: "organiser-silver" },
     ball: { at: [392, 388, 62, 62], r: 0.5, sign: "dot", mat: "console-white" },
   },
-  lid: ["organiser-silver", 334, 40, 240], glass: [14, 216, 54, 188],
+  lid: ["satin-grey", 334, 40, 240], glass: [14, 216, 54, 188],
 };
 
 const second: Model = {
   size: [130, 66], from: [250, 172, 378, 430],
   half: [[250, 172], [420, 172], [455, 184], [465, 240], [464, 318], [452, 362], [420, 375], [250, 378]],
-  shell: "console-silver", cap: "shell-graphite", ink: "calc-print-white",
+  shell: "satin-grey", cap: "shell-graphite", ink: "calc-print-white",
   panel: ["case-black", [[250, 222], [393, 222], [396, 300], [386, 366], [250, 368]]],
   other: ["shell-graphite", "pilot-green", ""],
   rows: rows([[138, 356], [134, 352], [145, 362], [134, 358]], [240, 265, 293, 321, 350], [151, 177, 200, 248, 320]),
@@ -71,13 +71,13 @@ const second: Model = {
     done: { at: [428, 326, 40, 32], r: 0.25, sign: "enter" },
   },
   pad: [68, 268, 46, 56],
-  lid: ["console-silver", 286, 30, 228], glass: [22, 190, 70, 188],
+  lid: ["satin-grey", 286, 30, 228], glass: [22, 190, 70, 188],
 };
 
 const third: Model = {
   size: [130, 60], from: [205, 138, 310, 390],
   half: [[205, 138], [360, 138], [385, 150], [398, 190], [400, 250], [388, 292], [360, 306], [205, 309]],
-  shell: "disc-silver", cap: "case-black", ink: "calc-print-white",
+  shell: "satin-grey", cap: "case-black", ink: "calc-print-white",
   panel: ["plastic-gloss", [[205, 190], [368, 190], [370, 250], [365, 306], [205, 308]]],
   other: ["pad-blue", "calc-print-white", "y u i h j k n m comma"],
   rows: rows([[124, 368], [123, 364], [132, 372], [122, 368]], [205, 228, 252, 277, 298], [146, 172, 197, 248, 318]),
@@ -96,7 +96,7 @@ const third: Model = {
 const lx: Model = {
   size: [130, 60], from: [250, 166, 363, 456],
   half: [[250, 166], [420, 166], [458, 176], [476, 220], [478, 300], [466, 342], [430, 360], [250, 363]],
-  shell: "bezel-slate", cap: "case-black", ink: "calc-print-white",
+  shell: "satin-navy", cap: "case-black", ink: "calc-print-white",
   panel: ["case-black", [[250, 212], [392, 212], [394, 300], [388, 352], [250, 355]]],
   other: ["disc-slate", "calc-print-white", "y u i h j k n m comma"],
   rows: rows([[133, 370], [129, 366], [140, 376], [126, 366]], [233, 258, 283, 309, 337], [145, 170, 197, 248, 328]),
@@ -111,7 +111,7 @@ const lx: Model = {
     done: { at: [437, 316, 34, 30], r: 0.2, sign: "enter" },
   },
   pad: [57, 252, 46, 46],
-  lid: ["bezel-slate", 316, 14, 208], glass: [12, 240, 38, 176],
+  lid: ["satin-navy", 316, 14, 208], glass: [12, 240, 38, 176],
 };
 
 function sidekick(key: keyof typeof SIDEKICK_PIVOTS, m: Model): (lay?: unknown, state?: DeviceState) => Doored {
@@ -149,7 +149,7 @@ function sidekick(key: keyof typeof SIDEKICK_PIVOTS, m: Model): (lay?: unknown, 
 
 export const SIDEKICK_GADGETS = {
   "sidekick-hiptop": sidekick("sidekick-hiptop", hiptop),
-  "sidekick-color": sidekick("sidekick-color", { ...hiptop, shell: "palm-gunmetal", lid: ["palm-gunmetal", 334, 40, 240] }),
+  "sidekick-color": sidekick("sidekick-color", { ...hiptop, shell: "satin-grey", lid: ["satin-grey", 334, 40, 240], panel: ["palm-silver", hiptop.panel[1]] }),
   "sidekick-ii": sidekick("sidekick-ii", second),
   "sidekick-3": sidekick("sidekick-3", third),
   "sidekick-lx": sidekick("sidekick-lx", lx),

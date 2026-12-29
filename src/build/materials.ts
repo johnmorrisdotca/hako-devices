@@ -129,6 +129,8 @@ export const MATERIALS = {
   "lcd-olive": { color: "#5f6a1c", metal: 0, rough: 0.3 },
   "button-magenta": { color: "#8e1648", metal: 0, rough: 0.35 },
   "stripe-blue": { color: "#232a7a", metal: 0, rough: 0.5 },
+  "satin-grey": { color: "#84878b", metal: 0.78, rough: 0.36 },
+  "satin-navy": { color: "#22314f", metal: 0.55, rough: 0.3 },
   "shell-deep-teal": { color: "#16484f", metal: 0, rough: 0.5 },
   "shell-navy": { color: "#18294a", metal: 0, rough: 0.5 },
   "shell-nokia-teal": { color: "#30617f", metal: 0, rough: 0.42 },
