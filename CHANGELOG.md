@@ -35,7 +35,7 @@ All notable changes to this project are written here. The format follows
 - Flip phones: the RAZR V3 and StarTAC are drawn again from photographs, and open and shut on their hinges. / 折りたたみ式の携帯電話: RAZR V3 と StarTAC を写真をもとに描き直しました。ヒンジで開け閉めできます。
 - Flush screens: the screen of a phone, tablet or player is part of its body, with nothing laid on top or overhanging, and laptop lids have no corners sticking out. / 画面: スマートフォン、タブレット、音楽プレーヤーの画面を本体と一体にしました。上に板が乗ったようには見えません。ノートパソコンの画面の角もふたからはみ出しません。
 - Camera bumps: the backs of phones and iPads carry raised camera plates in the maker's shape, each lens in its own ring. / カメラ: スマートフォンと iPad の背面カメラを、メーカーごとの形で出っ張らせ、レンズの輪も描きました。
-- Atari 5200: the metal band across both consoles is a darker brushed aluminium, as in the photographs. / Atari 5200: 本体2機種の上を横切る金属の帯を、写真に合わせて少し暗いつや消しのアルミにしました。
+- Atari 5200: the metal band across both bodies is now a slightly darker matt aluminium, to match the photographs. / Atari 5200: 本体2機種の上を横切る金属の帯を、写真に合わせて少し暗いつや消しのアルミにしました。
 - iPod and Zune: the hold switches slide in a slot, MENU sits inside its key and some fronts are darker. / iPod と Zune: ホールドスイッチは溝の中を動きます。MENU の文字をボタンの中に収め、一部の前面の色を濃くしました。
 
 ## [1.14.0] - 2026-12-28
