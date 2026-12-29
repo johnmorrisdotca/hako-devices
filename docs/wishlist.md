@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2827 machines. 830 distinct shapes still to build. 1826 entries are already built: the 946 devices in this package, plus the real models those meshes cover. 1869 entries have a sourced size; the other 958 are `null` on purpose.**
+**2827 machines. 829 distinct shapes still to build. 1827 entries are already built: the 947 devices in this package, plus the real models those meshes cover. 1870 entries have a sourced size; the other 957 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -30,13 +30,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 1 | 0 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **489** | **142** | **285** |
+| **2** | **Game consoles** | **489** | **141** | **286** |
 |  | Nintendo | 165 | 57 | 77 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 13 | 41 |
 |  | Sega | 32 | 8 | 15 |
 |  | GoPro | 27 | 0 | 16 |
-|  | Atari | 18 | 5 | 6 |
+|  | Atari | 18 | 4 | 7 |
 |  | Microsoft | 16 | 4 | 9 |
 |  | NEC | 14 | 8 | 4 |
 |  | Yubico | 12 | 0 | 12 |
@@ -303,7 +303,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2827** | **830** | **1869** |
+|  | **Total** | **2827** | **829** | **1870** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -681,7 +681,7 @@ Sony Ericsson W800 (2005), Sony Ericsson W810 (2006).
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (489 machines, 142 shapes to build)
+### Phase 2: Game consoles (489 machines, 141 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -715,9 +715,9 @@ Atari 7800 (1986) *built*, Atari 7800 cartridge (1986) *built*.
 
 Atari Jaguar (1993) *built*, Atari Jaguar cartridge (1993) *built*, Atari Jaguar CD (1995).
 
-**Atari Lynx** (2 machines, 1 shapes)
+**Atari Lynx** (2 machines, 0 shapes)
 
-Atari Lynx (1989) *built*, Atari Lynx II (1991).
+Atari Lynx (1989) *built*, Atari Lynx II (1991) *built*.
 
 **Atari Pong** (1 machines, 1 shapes)
 

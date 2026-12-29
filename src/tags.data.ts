@@ -5440,6 +5440,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "atari-7800": "7800",
   "atari-jaguar": "Jaguar",
   "atari-lynx": "Lynx",
+  "atari-lynx-ii": "Lynx",
   "intellivision": "Intellivision",
   "intellivision-cartridge": "Intellivision",
   "intellivision-hand-controller": "Intellivision",

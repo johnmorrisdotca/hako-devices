@@ -11,7 +11,7 @@ import { POCKET_OPENINGS, POCKET_PLACES, POCKET_PLUGS } from "./pocket-moving.ts
 import { POWER_MAC_OPENINGS, POWER_MAC_PLACES, POWER_MAC_PLUGS } from "./power-mac-moving.ts";
 import { VECTREX_OPENINGS, VECTREX_PLACES, VECTREX_PLUGS, vectrexState } from "./vectrex-moving.ts";
 import { WII_U_OPENINGS, WII_U_PLACES, WII_U_PLUGS, WII_U_WIRES } from "./wii-u-moving.ts";
-import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts"; import { COMPUTER_PLACES } from "./computer-moving.ts";
+import { XBOX_OPENINGS, XBOX_PLACES, XBOX_PLUGS } from "./xbox-moving.ts"; import { COMPUTER_OPENINGS, COMPUTER_PLACES } from "./computer-moving.ts";
 import { ORIGINAL_OPENINGS, ORIGINAL_PLACES, ORIGINAL_PLUGS, ORIGINAL_WIRES } from "./xbox-original-moving.ts"; import { MINI_PLACES, MINI_PLUGS, MINI_WIRES } from "./retro-minis-moving.ts"; import { MEDIA_OPENINGS, MEDIA_PLACES } from "./media-moving.ts"; import { BAY_OPENINGS, BAY_PLACES, CELL_OPENINGS, CELL_PLACES, CELL_PLUGS } from "./cells-moving.ts"; import { CLASSIC_OPENINGS, CLASSIC_PLACES, CLASSIC_PLUGS, CLASSIC_WIRES } from "./classic-moving.ts"; import { NAS_OPENINGS } from "./nas-moving.ts"; import { PACK_OPENINGS, PACK_PLACES, PACK_PLUGS } from "./laptop-moving.ts";
 export { type Pressing, pressingOf } from "./pressings.ts";
 /** The kinds of device a person holds in the hand, which a reader may turn nearly right round to see underneath. Everything else stands on a table and keeps its ground. */
@@ -342,7 +342,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   ...NINTENDO_OPENINGS, ...PAD_OPENINGS, ...WII_U_OPENINGS, ...STEAM_OPENINGS,
   ...PLAYSTATION_OPENINGS,
   ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS, ...IBOOK_OPENINGS, ...QUICKTAKE_OPENINGS,
-  ...POCKET_OPENINGS, ...VECTREX_OPENINGS, ...MEDIA_OPENINGS, ...CELL_OPENINGS, ...CLASSIC_OPENINGS, ...CAMERA_OPENINGS, ...NAS_OPENINGS, ...PACK_OPENINGS,
+  ...POCKET_OPENINGS, ...VECTREX_OPENINGS, ...MEDIA_OPENINGS, ...CELL_OPENINGS, ...CLASSIC_OPENINGS, ...CAMERA_OPENINGS, ...NAS_OPENINGS, ...PACK_OPENINGS, ...COMPUTER_OPENINGS,
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
     battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "battery-door" },

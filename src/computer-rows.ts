@@ -12,4 +12,5 @@ export const COMPUTER_ROWS: typeof GADGET_ROWS = [
   ["atari-2600-light-sixer", "Atari 2600 (light sixer)", "classics", [346, 232, 89], {}],
   ["atari-2600-cx2600-heavy-sixer", "Atari 2600 (CX2600 heavy sixer)", "classics", [346, 232, 89], {}],
   ["atari-2600-jr", "Atari 2600 Jr.", "classics", [280, 170, 50], {}],
+  ["atari-lynx-ii", "Atari Lynx II", "classics", [235, 51, 108], {"audio": 1}],
 ];

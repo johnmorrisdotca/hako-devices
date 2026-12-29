@@ -17,6 +17,7 @@ import { atari2600, atari2600Black, atari2600HeavySixer, atari2600LightSixer } f
 import { atari2600Jr } from "./atari-2600-jr.ts";
 import { atariJaguar } from "./atari-jaguar.ts";
 import { atariLynx } from "./atari-lynx.ts";
+import { atariLynxII } from "./atari-lynx-ii.ts";
 import { atari5200, atari7800 } from "./consoles-atari.ts";
 import { amigaCd32 } from "./consoles-commodore.ts";
 import { famicom, nes } from "./consoles-early.ts";
@@ -202,6 +203,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "atari-2600-four-switch": atari2600,
   "atari-2600-darth-vader": atari2600Black,
   "atari-2600-jr": atari2600Jr,
+  "atari-lynx-ii": atariLynxII,
   "atari-2600-light-sixer": atari2600LightSixer,
   "atari-2600-cx2600-heavy-sixer": atari2600HeavySixer,
   "atari-jaguar": atariJaguar,

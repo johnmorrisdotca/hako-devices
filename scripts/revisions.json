@@ -82,6 +82,7 @@
   "atari-jaguar": [{"revision":1,"version":"0.16.0","hash":"67728a44fec0ebdb"},{"revision":2,"version":"1.12.0","hash":"6edfabf2062365b1"}],
   "atari-jaguar-cartridge": [{"revision":1,"version":"1.12.0","hash":"6e28e10653466642"}],
   "atari-lynx": [{"revision":1,"version":"0.16.0","hash":"5366556070b9c445"},{"revision":2,"version":"1.12.0","hash":"d617f16c4a682f52"}],
+  "atari-lynx-ii": [{"revision":1,"version":"next","hash":"79eca374be45dbe2"}],
   "betamax-cassette": [{"revision":1,"version":"1.12.0","hash":"c9516c6c5f92c73b"}],
   "blackberry-7230": [{"revision":1,"version":"1.14.0","hash":"3c2b8a7d53771dfc"}],
   "blackberry-bold-9000": [{"revision":1,"version":"1.14.0","hash":"847d19fa794009fc"}],

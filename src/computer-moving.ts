@@ -1,5 +1,5 @@
 // The moving parts of consoles, computers and boards listed in computer-rows.ts that belong to no family's own file.
-import type { Place } from "./moving.ts";
+import type { Opening, Place } from "./moving.ts";
 import type { Pressing } from "./pressings.ts";
 
 const WOODGRAIN: Record<string, Place> = {
@@ -15,9 +15,17 @@ export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
   },
 };
 
+export const COMPUTER_OPENINGS: Record<string, Record<string, Opening>> = {
+  // the cell cover slides down and off; its travel is an estimate
+  "atari-lynx-ii": {
+    battery: { hinge: { at: [0, 23.5, -22], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -44, 0], sound: "battery-door" },
+  },
+};
+
 export const COMPUTER_PRESSINGS: Record<string, Pressing> = {
   "atari-2600-darth-vader": { sound: "slide-switch" },
   "atari-2600-light-sixer": { sound: "slide-switch" },
   "atari-2600-cx2600-heavy-sixer": { sound: "slide-switch" },
   "atari-2600-jr": { sound: "slide-switch" },
+  "atari-lynx-ii": { sound: "pad-button" },
 };
