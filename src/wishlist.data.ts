@@ -61,6 +61,9 @@ const TAG_SETS: readonly (readonly MachineTagId[])[] = [
 
 export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = {
   "messagepad-original-model": TAG_SETS[0],
+  "messagepad-110": TAG_SETS[0],
+  "messagepad-120": TAG_SETS[0],
+  "messagepad-130": TAG_SETS[0],
   "blackberry-7230": TAG_SETS[1],
   "blackberry-bold-9000": TAG_SETS[1],
   "blackberry-bold-9700": TAG_SETS[1],
@@ -1901,9 +1904,6 @@ export const COVERED: readonly CoveredDevice[] = [
  * ```
  */
 export const PLANNED: readonly PlannedDevice[] = [
-  {"key":"messagepad-110","name":"MessagePad 110","family":"Newton","shelf":"phones","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
-  {"key":"messagepad-120","name":"MessagePad 120","family":"Newton","shelf":"phones","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
-  {"key":"messagepad-130","name":"MessagePad 130","family":"Newton","shelf":"phones","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
   {"key":"messagepad-2000","name":"MessagePad 2000","family":"Newton","shelf":"phones","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
   {"key":"messagepad-2100","name":"MessagePad 2100","family":"Newton","shelf":"phones","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
   {"key":"emate-300","name":"eMate 300","family":"Newton","shelf":"phones","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},

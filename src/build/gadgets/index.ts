@@ -103,6 +103,7 @@ import { GAME_AND_WATCH_GADGETS } from "./game-and-watch.ts";
 import { MULTI_GADGETS, SIDE_GADGETS } from "./game-and-watch-multi.ts";
 import { XSERVE_GADGETS } from "./xserve.ts";
 import { DISPLAY_GADGETS } from "./apple-displays.ts";
+import { MESSAGEPAD_110_GADGETS } from "./messagepad-110.ts";
 import { SILVER_GADGETS } from "./game-and-watch-silver.ts";
 import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
 import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
@@ -128,6 +129,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...MULTI_GADGETS,
   ...XSERVE_GADGETS,
   ...DISPLAY_GADGETS,
+  ...MESSAGEPAD_110_GADGETS,
   ...SIDE_GADGETS,
   ...GOPROS,
   ...GOPROS_5,

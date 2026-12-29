@@ -5382,6 +5382,9 @@ export const YEAR_DATA: Readonly<Record<string, number>> = {
 /** The product line of each drawn device ("Power Mac", "iPhone"), as the list gives it. A machine the list only covers or plans has its line on its row in wishlist.data.ts. */
 export const LINE_DATA: Readonly<Record<string, string>> = {
   "messagepad-original-model": "Newton",
+  "messagepad-110": "Newton",
+  "messagepad-120": "Newton",
+  "messagepad-130": "Newton",
   "blackberry-7230": "7000 series",
   "blackberry-bold-9000": "Bold",
   "blackberry-bold-9700": "Bold",
