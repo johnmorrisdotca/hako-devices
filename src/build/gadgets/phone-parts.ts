@@ -97,9 +97,9 @@ export const middle = (points: readonly Point[]): [number, number] => {
 /** A cap facing +Z from 0: a short wall, a round shoulder and a top that swells to `high`. */
 export function domed(outline: readonly Point[], high: number, round = 0.9, compact = false): THREE.BufferGeometry {
   const r = Math.min(round, high * 0.7);
-  const rings = compact
-    ? [[0, 0], [0, high - r], [r * 0.3, high - r * 0.3], [r, high]] as const
-    : [[0, 0], [0, high - r], [r * 0.25, high - r * 0.45], [r * 0.65, high - r * 0.15], [r * 1.25, high]] as const;
+  const rings: Point[] = compact
+    ? [[0, 0], [0, high - r], [r * 0.3, high - r * 0.3], [r, high]]
+    : [[0, 0], [0, high - r], [r * 0.25, high - r * 0.45], [r * 0.65, high - r * 0.15], [r * 1.25, high]];
   return skin(rings.map(([by, z]) => atDepth(by > 0 ? inset(outline, by) : outline, z)), 55, [false, true]);
 }
 
@@ -159,7 +159,7 @@ export function phoneKeys(keys: readonly PhoneKey[], { face, well = 0.35, wellMa
     const own = outline.map(turned);
     const plain = drawn?.map(turned);
     const press = { names: arms ?? [name], travel };
-    const cap: Solid = solid(mat, domed(own, high, compact ? 0.48 : key.shoulder, compact), at, { weight: 0.55, plain: true, tint: true, press, line: skin(plain ? [atDepth(plain, high - 0.05), atDepth(plain, high)] : [atDepth(own, 0), atDepth(own, high)], 30, [false, true]) });
+    const cap: Solid = solid(mat, domed(own, high, key.shoulder ?? (compact ? 0.48 : undefined), compact), at, { weight: 0.55, plain: true, tint: true, press, line: skin(plain ? [atDepth(plain, high - 0.05), atDepth(plain, high)] : [atDepth(own, 0), atDepth(own, high)], 30, [false, true]) });
     // the gap is in the mesh only: in a drawing the cap's own line says as much for fewer bytes
     const gap: Piece[] = well > 0 ? [pushed(wellMat, inset(outline, -well), 0.12, 0, place(0, 0, face - 0.02), { weight: 0, only: "mesh" })] : [];
     const writing = says.flatMap(({ word, lines, high: size = 2.4, thick = size * 0.13, at: [dx, dy] = [0, 0], turn: tilt = 0, ink = key.ink ?? "case-ink", only }) => {

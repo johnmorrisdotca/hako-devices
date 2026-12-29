@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2832 machines. 805 distinct shapes still to build. 1867 entries are already built: the 1000 devices in this package, plus the real models those meshes cover. 1891 entries have a sourced size; the other 941 are `null` on purpose.**
+**2832 machines. 792 distinct shapes still to build. 1880 entries are already built: the 1013 devices in this package, plus the real models those meshes cover. 1893 entries have a sourced size; the other 939 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,8 +10,8 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **112** | **135** |
-|  | Nokia | 59 | 22 | 52 |
+| **1** | **Retro phones and PDAs** | **237** | **101** | **137** |
+|  | Nokia | 59 | 11 | 54 |
 |  | Palm | 48 | 29 | 16 |
 |  | BlackBerry | 32 | 6 | 21 |
 |  | Sony Ericsson | 17 | 4 | 17 |
@@ -31,14 +31,14 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 1 | 0 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **487** | **166** | **268** |
+| **2** | **Game consoles** | **487** | **164** | **268** |
 |  | Nintendo | 165 | 63 | 64 |
 |  | Generic | 67 | 0 | 67 |
 |  | Sony | 45 | 19 | 39 |
 |  | Sega | 32 | 16 | 15 |
 |  | GoPro | 27 | 0 | 16 |
 |  | Atari | 18 | 8 | 6 |
-|  | Microsoft | 16 | 4 | 9 |
+|  | Microsoft | 16 | 2 | 9 |
 |  | NEC | 14 | 9 | 2 |
 |  | Yubico | 12 | 0 | 12 |
 |  | Valve | 9 | 4 | 3 |
@@ -304,7 +304,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2832** | **805** | **1891** |
+|  | **Total** | **2832** | **792** | **1893** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -356,7 +356,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 112 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 101 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -526,9 +526,9 @@ V70 (2002).
 
 Nokia 1011 (1992) *built*, Nokia 2110 (1994) *built*, Nokia 3110 (1997) *built*, Nokia 6110 (1997) *built*, Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999) *built*, Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000) *built*, Nokia 8250 (2000) *built*, Nokia 3330 (2001) *built*, Nokia 5210 (2001) *built*, Nokia 6310 (2001) *built*, Nokia 8310 (2001) *built*, Nokia 3410 (2002) *built*, Nokia 3510 (2002) *built*, Nokia 6310i (2002) *built*, Nokia 1100 (2003) *built*, Nokia 3650 (2003) *built*, Nokia 6230 (2003) *built*, Nokia 6600 (2003) *built*, Nokia 7610 (2004) *built*, Nokia 1110 (2005) *built*, Nokia 6300 (2007) *built*.
 
-**Nokia Communicator** (5 machines, 5 shapes)
+**Nokia Communicator** (5 machines, 0 shapes)
 
-Nokia 9000 Communicator (1996), Nokia 9110 Communicator (1998), Nokia 9210 Communicator (2000), Nokia 9500 Communicator (2004), Nokia E90 Communicator (2007).
+Nokia 9000 Communicator (1996) *built*, Nokia 9110 Communicator (1998) *built*, Nokia 9210 Communicator (2000) *built*, Nokia 9500 Communicator (2004) *built*, Nokia E90 Communicator (2007) *built*.
 
 **Nokia Eseries** (1 machines, 0 shapes)
 
@@ -558,9 +558,9 @@ N-Gage (2003) *built*, N-Gage QD (2004) *built*.
 
 Nokia N70 (2005) *built*, Nokia N80 (2005), Nokia N90 (2005), Nokia N73 (2006) *built*, Nokia N91 (2006), Nokia N93 (2006), Nokia N82 (2007) *built*, Nokia N95 (2007), Nokia N900 (2009), Nokia N97 (2009), Nokia N8 (2010).
 
-**Nokia Slider** (6 machines, 6 shapes)
+**Nokia Slider** (6 machines, 0 shapes)
 
-Nokia 8110 (1996), Nokia 8810 (1998), Nokia 7110 (1999), Nokia 8850 (1999), Nokia 7650 (2002), Nokia 8800 (2005).
+Nokia 8110 (1996) *built*, Nokia 8810 (1998) *built*, Nokia 7110 (1999) *built*, Nokia 8850 (1999) *built*, Nokia 7650 (2002) *built*, Nokia 8800 (2005) *built*.
 
 **Nokia XpressMusic** (1 machines, 1 shapes)
 
@@ -702,7 +702,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (487 machines, 166 shapes to build)
+### Phase 2: Game consoles (487 machines, 164 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 2 shapes)
 
@@ -892,9 +892,9 @@ Xbox (2001) *built*, Xbox Controller (Duke) (2001) *built*, Xbox Memory Unit (8 
 
 Xbox 360 (original) (2005) *built*, Xbox 360 20 GB hard drive (2005) *built*, Xbox 360 AA battery holder (2005) *built*, Xbox 360 Wireless Controller (2005) *built*, Xbox 360 S (2010), Xbox 360 E (2013).
 
-**Microsoft Xbox One** (3 machines, 2 shapes)
+**Microsoft Xbox One** (3 machines, 0 shapes)
 
-Xbox One (2013) *built*, Xbox One S (2016), Xbox One X (2017).
+Xbox One (2013) *built*, Xbox One S (2016) *built*, Xbox One X (2017) *built*.
 
 **Microsoft Xbox Series** (2 machines, 0 shapes)
 

@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew six Nokia sliders and five Communicators, which slide and unfold to show their keys. / Nokiaのスライド式の電話を6台と、Communicatorを5台描きました。スライドさせたり開いたりすると、キーが出てきます。
+- Drew the Xbox One S and Xbox One X. / Xbox One SとXbox One Xを描きました。
 - Drew ten BlackBerry devices, from the first pagers to the Torch, which slides open, with every key written on and pressing. / BlackBerryを10台描きました。初めのころのポケベル型から、スライドして開くTorchまでです。どのキーにも文字があり、押せます。
 - Drew fourteen Apple printers, from the ImageWriter to the StyleWriter. / Appleのプリンターを14台描きました。ImageWriterからStyleWriterまでです。
 - Drew eight Sony Ericsson and Motorola phones, with camera covers that slide on three of them. / Sony EricssonとMotorolaの電話を8台描きました。そのうち3台は、カメラのふたがスライドします。

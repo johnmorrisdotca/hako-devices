@@ -47,6 +47,7 @@ import { APPLE_GADGETS } from "./apple.ts";
 import { CLAMSHELL_IBOOKS, IBOOK } from "./ibook.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
+import { FLAT_CONSOLES } from "./flat-consoles.ts";
 import { PACKS } from "../../laptop-moving.ts";
 import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
@@ -72,6 +73,7 @@ import { BATTERIES } from "./batteries.ts";
 import { CANDYBAR_GADGETS } from "./candybars.ts";
 import { BLACKBERRY_GADGETS } from "./blackberry.ts";
 import { FOLDING_GADGETS } from "./foldings.ts";
+import { NOKIA_MOVING } from "./nokia-moving.ts";
 import { adjustableKeyboard } from "./apple-adjustable.ts";
 import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
@@ -256,9 +258,11 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...USB_ADAPTERS,
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
+  ...FLAT_CONSOLES,
   ...CANDYBAR_GADGETS,
   ...BLACKBERRY_GADGETS,
   ...FOLDING_GADGETS,
+  ...NOKIA_MOVING,
   ...APPLE_GADGETS,
   ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),

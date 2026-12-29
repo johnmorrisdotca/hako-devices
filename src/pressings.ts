@@ -1,7 +1,7 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
 import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
-import { FOLDS, SLAB_FOLDS } from "./phone-moving.ts";
+import { COMMUNICATORS, FOLDS, SLAB_FOLDS, SLIDERS } from "./phone-moving.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
@@ -105,7 +105,18 @@ const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", 
 /** The bars with a whole keyboard, typed with the letters. */
 const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650", "blackberry-bold-9700", "blackberry-curve-8310"];
 const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
+const COMMUNICATOR_KEYS = {
+  ...BAR_KEYS,
+  ...Object.fromEntries([...Array(10).keys()].map((n) => [`Digit${n}`, `digit-${n}`])),
+  Enter: "enter", Backspace: "delete", ShiftLeft: "shift", ShiftRight: "shift",
+  CapsLock: "caps", ControlLeft: "ctrl", AltLeft: "chr", Escape: "esc", Space: "space", Tab: "tab",
+  ArrowUp: "arrow-up", ArrowDown: "arrow-down", ArrowLeft: "arrow-left", ArrowRight: "arrow-right",
+  Comma: "comma", Period: "period", Slash: "slash", Minus: "minus", Equal: "equals", Semicolon: "colon",
+  ContextMenu: "keyboard-menu",
+};
 const phones = {
+  ...Object.fromEntries(Object.keys(SLIDERS).map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
+  ...Object.fromEntries(Object.keys(COMMUNICATORS).map((key) => [key, { sound: "thumb-key" as const, typed: COMMUNICATOR_KEYS }])),
   ...Object.fromEntries([
     "nokia-1011", "nokia-8210", "nokia-8250", "nokia-7610", "nokia-7600",
     "n-gage", "n-gage-qd", "nokia-n70", "nokia-n73", "nokia-n82",
@@ -233,6 +244,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "sony-tps-l2": { sound: "tape-key" },
   "sony-wm-2": { sound: "tape-key" },
   "ipod-nano-1st-generation": { sound: "flat-key" },
+  "xbox-one-s": { sound: "click-key" },
+  "xbox-one-x": { sound: "click-key" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

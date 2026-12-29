@@ -388,6 +388,19 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["stylewriter-ii", "StyleWriter II", "classics", [345.4, 200.7, 177.8], {}],
   ["stylewriter-1200", "StyleWriter 1200", "classics", [345.4, 200.7, 177.8], {}],
   ["portable-stylewriter", "Portable StyleWriter", "classics", [309.9, 221, 48.3], {}],
+  ["nokia-7110", "Nokia 7110", "classics", [53, 24, 125], {}],
+  ["nokia-8110", "Nokia 8110", "classics", [48.6, 22.7, 141.1], {}],
+  ["nokia-8810", "Nokia 8810", "classics", [47.7, 18.3, 107], {}],
+  ["nokia-8850", "Nokia 8850", "classics", [45.6, 17.3, 100], {}],
+  ["nokia-7650", "Nokia 7650", "classics", [56, 26, 114], {}],
+  ["nokia-8800", "Nokia 8800", "classics", [45, 16.5, 107], {}],
+  ["nokia-9000-communicator", "Nokia 9000 Communicator", "classics", [64, 38, 173], {}],
+  ["nokia-9110-communicator", "Nokia 9110 Communicator", "classics", [56, 27, 158], {}],
+  ["nokia-9210-communicator", "Nokia 9210 Communicator", "classics", [56, 27, 158], {}],
+  ["nokia-9500-communicator", "Nokia 9500 Communicator", "classics", [57.2, 25.7, 148], {}],
+  ["nokia-e90-communicator", "Nokia E90 Communicator", "classics", [57.6, 21.7, 132], {}],
+  ["xbox-one-s", "Xbox One S", "classics", [294.6, 228.6, 63.5], {}],
+  ["xbox-one-x", "Xbox One X", "classics", [300, 240, 59.9], {}],
 ];
 
 /** Where a part that plugs into another machine meets it, in the part's own millimetres (from the middle of its foot): the place, the way it goes in and which way is up. */

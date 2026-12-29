@@ -301,11 +301,12 @@ export function candybar(row: Candybar): Gadget {
     const [a, b] = [(w * across) / 2, (h * up) / 2];
     const r = cap.r ?? 0.3;
     if (r >= 0.5) {
-      const steps = row.mould ? (seg === 1 ? 10 : 18) : row.compact ? 16 : 22;
+      const steps = row.mould ? (seg === 1 ? 10 : row.mould.compact ? 12 : 18) : row.compact ? 16 : 22;
       return oval(cx, cy, a, b, steps, -(cap.turn ?? 0));
     }
     const t = (-(cap.turn ?? 0) * Math.PI) / 180;
-    return roundRect(a * 2, b * 2, Math.min(a, b) * 2 * r, row.mould ? Math.min(3, seg) : seg).map(([u, v]): Point => [cx + u * Math.cos(t) - v * Math.sin(t), cy + u * Math.sin(t) + v * Math.cos(t)]);
+    const steps = row.mould ? Math.min(row.mould.compact ? 2 : 3, seg) : seg;
+    return roundRect(a * 2, b * 2, Math.min(a, b) * 2 * r, steps).map(([u, v]): Point => [cx + u * Math.cos(t) - v * Math.sin(t), cy + u * Math.sin(t) + v * Math.cos(t)]);
   };
   const size = (outline_: readonly Point[]) => {
     const xs = outline_.map(([x]) => x);
@@ -321,7 +322,7 @@ export function candybar(row: Candybar): Gadget {
     const z = stand((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
     if (row.mould) {
       seats.push(each);
-      const pieces = phoneKeys([each], { face: z - 0.12, well: 0, travel: row.mould.travel ?? 0.48 });
+      const pieces = phoneKeys([each], { face: z - 0.12, well: 0, travel: row.mould.travel ?? 0.48, compact: row.mould.compact });
       return pieces.map((piece) => piece.is === "solid" ? { ...piece, group: `key-${piece.mat}-${piece.pen?.thick ?? "cap"}` } : piece);
     }
     return phoneKeys([each], { face: z, well: row.compact ? 0.14 : 0.35, travel: row.compact ? 0.42 : 0.6, compact: row.compact });
