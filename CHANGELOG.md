@@ -8,11 +8,11 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
-- On the third generation iPod MENU now sits inside its key, the fifth generation iPod's wheel is a shade darker so that its signs show, and the fronts of the Zune 30, 80 and 4 are black. / 第3世代 iPod の MENU の文字をボタンの中に収め、第5世代 iPod のホイールを少し濃くして記号が見えるようにし、Zune 30・80・4 の前面を黒くしました。
+- On the third generation iPod MENU now sits inside its key. / 第3世代 iPod の MENU の文字をボタンの中に収めました。
 
 ### Added
 
-- Drew six displays: the aluminium Cinema Displays in 20, 23 and 30 inches, the LED Cinema Displays in 24 and 27 inches and the Thunderbolt Display, each on its stand. / ディスプレイを6機種描きました。アルミの Cinema Display（20、23、30インチ）、LED Cinema Display（24、27インチ）、Thunderbolt Display です。それぞれスタンドに立っています。
+- Drew seven displays: the aluminium Cinema Displays in 20, 23 and 30 inches, the LED Cinema Displays in 24 and 27 inches and the Thunderbolt Display, each on its stand, and the Pro Display XDR with its pierced back. / ディスプレイを7機種描きました。アルミの Cinema Display（20、23、30インチ）、LED Cinema Display（24、27インチ）、Thunderbolt Display はそれぞれスタンドに立ち、Pro Display XDR は背面に丸い穴が並んでいます。
 - Drew eight Xserve rack units, from the first one to the 2009 model with the two cluster nodes, and three Xserve RAIDs: the keys press and the drive trays slide out. / ラックに入る Xserve を、初代から2009年モデルまでとクラスタノードを合わせて8機種、Xserve RAID を3機種描きました。ボタンが押せて、ドライブトレイが引き出せます。
 - Drew 20 more Game & Watch: Ball, Flagman, Vermin, Fire and Judge of the silver series, seven new wide screens from Donkey Kong Jr. to Mario the Juggler, and the Donkey Kong, Donkey Kong II, Green House, Oil Panic, Zelda, Mario Bros. and Lifeboat multi screens, which open and shut on their hinges, and the colour screen Super Mario Bros. of 2020. Every key presses, and the pictures on the screens are our own plain shapes. / Game & Watch をさらに20機種描きました。シルバーシリーズの Ball、Flagman、Vermin、Fire、Judge と、Donkey Kong Jr. から Mario the Juggler までのニューワイドスクリーン7機種と、マルチスクリーンの Donkey Kong、Donkey Kong II、Green House、Oil Panic、Zelda、Mario Bros.、Lifeboat、それに2020年のカラー画面の Super Mario Bros. です。マルチスクリーンは開け閉めでき、どのキーも押せます。画面の絵はオリジナルの簡単な図形です。
 - Added seven handhelds that share a case with one already drawn: the Pilot 5000, PalmPilot Personal and Professional, Palm Vx, and the Visor, Visor Solo and Visor Platinum. / すでに描いた機種と同じ本体の携帯情報端末を7機種追加しました。Pilot 5000、PalmPilot Personal と Professional、Palm Vx、Visor、Visor Solo、Visor Platinum です。

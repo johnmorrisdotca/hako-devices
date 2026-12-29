@@ -732,6 +732,7 @@
   "power-macintosh-g3-blue-and-white": [{"revision":1,"version":"0.4.0","hash":"278af0fcfa725e08"},{"revision":2,"version":"1.12.0","hash":"8f43bbb59afe769f"}],
   "power-macintosh-g3-desktop": [{"revision":1,"version":"0.4.0","hash":"cf4fef0d783118b3"}],
   "power-macintosh-g3-mini-tower": [{"revision":1,"version":"0.4.0","hash":"f845b16adb833da2"}],
+  "pro-display-xdr": [{"revision":1,"version":"next","hash":"1a03f934d13af926"}],
   "psp-psp-1000": [{"revision":1,"version":"0.16.0","hash":"4c38a4c41cdb7ab3"},{"revision":2,"version":"1.12.0","hash":"ec22a61cb9862a49"}],
   "punched-card": [{"revision":1,"version":"1.13.0","hash":"88e22594ae7a9bfe"}],
   "razr-v3": [{"revision":1,"version":"0.20.1","hash":"06c1b78608a6240f"},{"revision":2,"version":"1.13.0","hash":"b89d4b35d8d5f859"}],

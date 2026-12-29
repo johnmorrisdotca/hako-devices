@@ -5724,6 +5724,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "led-cinema-display-24-inch": "Display",
   "led-cinema-display-27-inch": "Display",
   "apple-thunderbolt-display": "Display",
+  "pro-display-xdr": "Display",
   "homepod-mini": "HomePod",
   "macintosh-lc": "LC",
   "macintosh-lc-520": "LC",

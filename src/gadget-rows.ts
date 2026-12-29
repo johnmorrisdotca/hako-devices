@@ -335,6 +335,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["led-cinema-display-24-inch", "LED Cinema Display (24-inch)", "classic-macs", null, {}],
   ["led-cinema-display-27-inch", "LED Cinema Display (27-inch)", "classic-macs", null, {}],
   ["apple-thunderbolt-display", "Apple Thunderbolt Display", "classic-macs", null, {}],
+  ["pro-display-xdr", "Pro Display XDR", "classic-macs", null, {}],
   ["game-and-watch-ball-ac-01", "Game & Watch Ball (AC-01)", "classics", null, {}],
   ["game-and-watch-flagman-fl-02", "Game & Watch Flagman (FL-02)", "classics", null, {}],
   ["game-and-watch-vermin-mt-03", "Game & Watch Vermin (MT-03)", "classics", null, {}],

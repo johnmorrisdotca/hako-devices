@@ -152,4 +152,36 @@ const body = (row: Display) => (): Gadget => {
   };
 };
 
-export const DISPLAY_GADGETS: Readonly<Record<string, () => Gadget>> = Object.fromEntries(DISPLAYS.map((row) => [row.key, body(row)]));
+/** The 32 inch one, the panel alone: a black glass front with a thin even border, and an aluminium back pierced by two bands of round hollows in a staggered lattice round a smooth middle. */
+function lattice(): Gadget {
+  const [W, H, F] = [718.8, 411.5, 27.9 / 2];
+  const mid = H / 2;
+  const outline = (by: number): Point[] => roundRect(W - 2 * by, H - 2 * by, 4 - by / 2, 4).map(([x, y]): Point => [x, y + mid]);
+  // seven rows to a band, 31 and 30 by turns
+  const holes: Point[] = [1, -1].flatMap((band) => Array.from({ length: 7 }, (_, j) => Array.from({ length: 31 - (j % 2) }, (_, i): Point => [(i - (30 - (j % 2)) / 2) * 23, mid + band * (mid - 13 - j * 19.9)])).flat());
+  const bowl = skin([atDepth(circle(6.4, 10), -F + 4.2), atDepth(circle(9.5, 10), -F)], 80, [false, false]);
+  const socket = (x: number) => facing.back(x, mid, -F - 0.1);
+  const back: Piece[] = [
+    sheet("shell-silver", outline(1.4), facing.back(0, 0, -F), { holes: holes.map(([x, y]) => circle(9.5, 10, x, y)), weight: 0 }),
+    // black behind each band, seen through the hollows
+    ...[1, -1].map((band) => sheet("hole", roundRect(W - 10, 142, 1, 1), facing.back(0, mid + band * (mid - 72.7), -F + 4.2), { weight: 0, only: "mesh" })),
+    ...holes.map(([x, y]) => solid("shell-silver", bowl, place(x, y, 0), { weight: 0, only: "mesh" })),
+    // the four sockets, upright slots in a row
+    ...[0, 1, 2, 3].map((i) => sheet("hole", roundRect(3.2, 9, 1.6, 4), socket(-110 - i * 17), { weight: 0.3 })),
+    // where the stand takes hold, a shallow ring in the middle
+    sheet("rack-alu", circle(21, 40), facing.back(0, mid, -F - 0.05), { weight: 0.5 }),
+    sheet("shell-silver", circle(17, 40), facing.back(0, mid, -F - 0.1), { weight: 0.3 }),
+  ];
+  return {
+    pieces: [
+      solid("shell-silver", skin([atDepth(outline(1.4), -F), atDepth(outline(0.3), -F + 0.5), atDepth(outline(0), -F + 1.5), atDepth(outline(0), F - 1.2), atDepth(outline(0.35), F - 0.35), atDepth(outline(1.2), F)], 45, [false, true]), place(), { weight: 1.8 }),
+      sheet("front-glass", outline(1.6), facing.front(0, 0, F + 0.05), { weight: 0.8 }),
+      sheet("black-glass", roundRect(701, 394, 1, 1), facing.front(0, mid, F + 0.1), { weight: 0.6 }),
+      lit(701, 394, facing.front(0, mid, F + 0.2)),
+      ...back,
+    ],
+    prints: [{ id: "back", at: [220, mid, -F - 0.3], turn: [0, 180, 0], w: 140, h: 40 }],
+  };
+}
+
+export const DISPLAY_GADGETS: Readonly<Record<string, () => Gadget>> = { ...Object.fromEntries(DISPLAYS.map((row) => [row.key, body(row)])), "pro-display-xdr": lattice };
