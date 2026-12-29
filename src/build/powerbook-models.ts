@@ -28,7 +28,7 @@ const PB_5300: LaptopSpec = {
     { x: -44, z: 11, w: 35, d: 9, h: 1.5, material: "plastic-black" }, { x: 44, z: 11, w: 35, d: 9, h: 1.5, material: "plastic-black" },
     { x: 123, z: 74, w: 5, d: 25, h: 1.8, material: "plastic-black" }, { x: 123, z: 38, w: 5, d: 25, h: 1.8, material: "plastic-black" },
   ],
-  lidHoles: { cols: 4, rows: 4, z: 11, h: 1 },
+  lidHoles: [{ cols: 4, rows: 4, z: 11, h: 1 }],
   left: [["card", 105]], right: [["floppy", 150]], rear: [["jack", 23], ["door", 34, 118], ["ir", 241]],
   // the 10.4-inch screen; the grey-scale models have the 9.5-inch one
   screen: [211, 158], chin: 28,
@@ -53,7 +53,7 @@ const DUO: LaptopSpec = {
   plates: [{ x: 92, z: 11, w: 20, d: 5.5, h: 1.6, r: 2.6, material: "shell-slate" }, { x: 28, z: 196, w: 11, d: 3.5, h: 0.2, material: "hole" }],
   // the flat bar under the screen, the two bumpers at the top and the four round keys
   lidPlates: [{ x: 10, z: 23, w: 184, d: 40, h: 0.6, material: "shell-slate" }, { x: -93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" }, { x: 93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" }, roundKey(115, 22), roundKey(129, 22), roundKey(115, 12), roundKey(129, 12)],
-  lidHoles: { x: -96, cols: 7, rows: 7, z: 24, h: 0 },
+  lidHoles: [{ x: -96, cols: 7, rows: 7, z: 24, h: 0 }],
   slide: true,
   // the 9-inch screen; the colour models have another
   screen: [194, 121], chin: 46,
@@ -81,6 +81,22 @@ const PB_1400: LaptopSpec = {
   screen: [230, 172], chin: 28,
 };
 
+// The PowerBook 500: round in front, a speaker in each top corner of the lid, function keys and a trackpad with its button.
+const PB_500: LaptopSpec = {
+  size: [292.1, 246.4, 58.4], radius: 22, shell: "plastic-dove-grey", lid: 20, open: 110, hinge: [16, 222], frame: "plastic-dove-grey", bare: true,
+  keys: { u: 18.4, gap: 2.2, layout: "powerbook-pad", last: "power", top: 36, well: "tray", cap: "shell-slate", rise: 2.8, travel: 2.2, legends: "ibook", buttons: { "front-button": [[-30, 162], [30, 162], [28, 184], [10, 188], [-10, 188], [-28, 184]] }, over: { "front-button": { cap: "plastic-dove-grey", rise: 1.4 } } },
+  pad: { w: 58, d: 42, gap: 54, mat: "shell-slate" },
+  barrels: { r: 6, parts: [[-138, -104], [-102, 102], [104, 138]], material: "plastic-char" },
+  lidPlates: [
+    { x: 0, z: 213, w: 30, d: 10, h: 2, r: 1, material: "shell-slate" },
+    { x: 111, z: 32, w: 7, d: 22, h: 2, material: "shell-slate" }, { x: 123, z: 32, w: 7, d: 22, h: 2, material: "shell-slate" },
+  ],
+  lidHoles: [-122, 122].map((x) => ({ x, cols: 7, rows: 6, z: 203, h: 0 })),
+  right: [["floppy", 130]],
+  // the 9.5-inch screen; the 550c has a larger one
+  screen: [193, 145], chin: 45,
+};
+
 export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   ...Object.fromEntries(["140", "145", "145b", "160", "165", "170", "180"].map((model) => [`macintosh-powerbook-${model}`, PB_100])),
   "macintosh-powerbook-165c": { ...PB_100, screen: [192, 120], chin: 70 },
@@ -90,6 +106,9 @@ export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   "macintosh-powerbook-duo-280c": DUO_COLOUR,
   "macintosh-powerbook-duo-2300c-100": DUO_2300,
   ...Object.fromEntries(["1400c-117", "1400c-133", "1400cs-117", "1400c-166", "1400cs-133", "1400cs-166"].map((model) => [`macintosh-powerbook-${model}`, PB_1400])),
+  ...Object.fromEntries(["520", "520c", "540", "540c", "500-with-powerpc"].map((model) => [`macintosh-powerbook-${model}`, PB_500])),
+  // the 550c was black, with the 10.4-inch screen
+  "macintosh-powerbook-550c": { ...PB_500, shell: "plastic-charcoal", frame: "plastic-charcoal", keys: { ...PB_500.keys, cap: "plastic-char", over: { "front-button": { cap: "plastic-charcoal", rise: 1.4 } } }, screen: [211, 158], chin: 36 },
   "macintosh-powerbook-190": PB_5300_GREY,
   "macintosh-powerbook-190cs": PB_5300,
   "macintosh-powerbook-5300-100": PB_5300_GREY,

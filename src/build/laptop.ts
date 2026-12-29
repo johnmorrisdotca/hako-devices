@@ -49,7 +49,7 @@ export interface LaptopSpec {
   /** A trackball on the middle line: from the back edge, and its radius. */
   ball?: { z: number; r: number };
   /** A hinge of round barrels side by side: their radius, each one's left and right end, and how many slots for the speaker the middle one has. */
-  barrels?: { r: number; parts: readonly (readonly [number, number])[]; slots?: number };
+  barrels?: { r: number; parts: readonly (readonly [number, number])[]; slots?: number; material?: Material };
   /** A raised panel on the back of the lid from the hinge, deeper in the middle than at its ends. */
   lidPanel?: { w: number; ends: number; middle: number };
   /** Ribs down the back of the lid, from the panel to near the front: the width they are spread over and how many. */
@@ -59,7 +59,9 @@ export interface LaptopSpec {
   /** Plates standing on the inside of the lid: across from the middle, up from the hinge, width, height, how far they stand out and their material. */
   lidPlates?: readonly Plate[];
   /** A block of small speaker holes on the inside of the lid: how many across and up, and how high above the hinge the block's middle is, standing out this far. */
-  lidHoles?: { x?: number; cols: number; rows: number; z: number; h: number };
+  lidHoles?: readonly { x?: number; cols: number; rows: number; z: number; h: number }[];
+  /** No camera in the frame above the picture. */
+  bare?: boolean;
   /** The lid shuts with a sliding catch at the middle of its top edge, with a rubber strip each side. */
   slide?: boolean;
   /** How far in from the edge the palm rest's own material starts. */
@@ -188,8 +190,8 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     m.add("plastic-grey", dome, [0, top + 2.9, at]);
   }
   if (s.barrels) {
-    const { r, parts, slots = 0 } = s.barrels;
-    for (const [from, to] of parts) m.add(s.shell, cyl(r, to - from - 0.8, 24), [(from + to) / 2, base + 0.6, -d / 2 + axis], [0, 0, 90]);
+    const { r, parts, slots = 0, material = s.shell } = s.barrels;
+    for (const [from, to] of parts) m.add(material, cyl(r, to - from - 0.8, 24), [(from + to) / 2, base + 0.6, -d / 2 + axis], [0, 0, 90]);
     for (let i = 0; i < slots; i++) m.add("hole", box(1.5, 0.6, r * 0.9), [(i - (slots - 1) / 2) * 3, base + 0.6 + r * 0.72, -d / 2 + axis + r * 0.72], [45, 0, 0]);
   }
   const lip = base - low(d / 2);
@@ -226,13 +228,11 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   if (s.latch) {
     m.add("hole", rbox(14, 0.4, 2.4, 0.2, 1), [0, -0.5, L - 3.4], [0, 0, 0], { frame });
     for (const x of [-lw / 2 + 7, lw / 2 - 7]) m.add("band-grey", cyl(2.2, 0.8, 16), [x, -0.45, L - 7], [0, 0, 0], { frame });
-  } else if (!s.slide) m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
+  } else if (!s.slide && !s.bare) m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
   for (const plate of s.lidPlates ?? []) m.add(plate.material, rbox(plate.w, plate.h, plate.d, plate.r ?? Math.min(0.4, plate.h / 3), 1), [plate.x, -0.5 - plate.h / 2, plate.z], [0, 0, 0], { frame });
-  if (s.lidHoles) {
-    const { x = 0, cols, rows, z, h } = s.lidHoles;
+  for (const { x = 0, cols, rows, z, h } of s.lidHoles ?? [])
     for (let i = 0; i < cols; i++)
       for (let k = 0; k < rows; k++) m.add("hole", disc(1.1, 8), [x + (i - (cols - 1) / 2) * 4.2, -0.55 - h, z + (k - (rows - 1) / 2) * 4.2], [90, 0, 0], { frame });
-  }
   if (s.slide) {
     m.add(s.shell, rbox(24, 7, 8, 1, 2), [0, 2.6, L - 2], [0, 0, 0], { frame });
     for (let i = -2; i <= 2; i++) m.add("hole", box(1, 0.4, 5), [i * 3.4, -0.95, L - 2], [0, 0, 0], { frame });

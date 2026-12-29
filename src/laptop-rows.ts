@@ -97,4 +97,10 @@ export const LAPTOP_ROWS: readonly (readonly [string, string, Size, Partial<Reco
   ["macintosh-powerbook-1400c-166", "Macintosh PowerBook 1400c/166", [292, 229, 54], { serial: 1, audio: 2, power: 1 }],
   ["macintosh-powerbook-1400cs-133", "Macintosh PowerBook 1400cs/133", [292, 229, 54], { serial: 1, audio: 2, power: 1 }],
   ["macintosh-powerbook-1400cs-166", "Macintosh PowerBook 1400cs/166", [292, 229, 54], { serial: 1, audio: 2, power: 1 }],
+  ["macintosh-powerbook-520", "Macintosh PowerBook 520", [292, 246, 58], { serial: 1, audio: 2, power: 1 }],
+  ["macintosh-powerbook-520c", "Macintosh PowerBook 520c", [292, 246, 58], { serial: 1, audio: 2, power: 1 }],
+  ["macintosh-powerbook-540", "Macintosh PowerBook 540", [292, 246, 58], { serial: 1, audio: 2, power: 1 }],
+  ["macintosh-powerbook-540c", "Macintosh PowerBook 540c", [292, 246, 58], { serial: 1, audio: 2, power: 1 }],
+  ["macintosh-powerbook-500-with-powerpc", "Macintosh PowerBook 500 with PowerPC", [292, 246, 58], { serial: 1, audio: 2, power: 1 }],
+  ["macintosh-powerbook-550c", "Macintosh PowerBook 550c", [292, 246, 58], { serial: 1, audio: 2, power: 1 }],
 ];
