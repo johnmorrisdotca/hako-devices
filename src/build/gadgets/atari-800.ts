@@ -81,7 +81,7 @@ function rear(): Piece[] {
   }
   pieces.push(
     stud("atari-brown", 4.5, 2.2, 0.6, facing.back(0, 43, -157), fine, 14),
-    { ...wire("rubber", [[0, 43, -158], [0, 42, -166], [2, 33, -176], [5, 4, -193]], 2, { weight: 0.6 }, 12), trails: true },
+    { ...wire("rubber", [[0, 43, -158], [0, 42, -166], [2, 33, -176], [5, 4, -193]], 2, { weight: 0.6 }, 8), trails: true },
   );
   return pieces;
 }

@@ -3,10 +3,15 @@
 import { printed } from "./printed.ts";
 import { port } from "../ports.ts";
 import * as THREE from "three";
+import { type DeviceState, placesOf } from "../../moving.ts";
+import { type Doored, doorOf, opens } from "../doors.ts";
+import type { Lay } from "../placing.ts";
 import type { Material, Vec3 } from "../kit.ts";
-import { atDepth, bar, circle, facing, type Gadget, inset, type Point, pushed, sheet, skin, solid, type SolidOptions, stud, surface } from "../solid.ts";
+import { atDepth, bar, circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type SolidOptions, stud, surface } from "../solid.ts";
+import { backupCell, loadCells, unseen } from "./bays.ts";
 import { bothHalves, drawnIn, moulded, mouldedBand } from "./calculator-body.ts";
 import { type CalculatorKey, type CapKind, flats, framed, keypad, type Says, spot, strokes, words } from "./calculator-parts.ts";
+import { fitted } from "./organiser-parts.ts";
 import { seam } from "./parts.ts";
 
 type Placed = Says & { x: number; y: number };
@@ -36,8 +41,65 @@ const turned = (points: readonly Point[], degrees: number): Point[] => {
 const capOf = (outline: readonly Point[], height: number, edge: number, plain: boolean) =>
   skin(plain ? [atDepth(outline, 0), atDepth(outline, height)] : [atDepth(outline, 0), atDepth(outline, height - edge), atDepth(inset(outline, edge * 0.3), height - edge * 0.3), atDepth(inset(outline, edge), height)], 40, [false, true]);
 
+/** The two banks of contacts and the screw cover behind the removable back. */
+function batteryBay(key: string, model: Doored, state: DeviceState | undefined, door: Point[], depth: number, latch: number): Doored {
+  const first = key === "ti-83";
+  const mat = first ? "calc-charcoal" : "calc-jet";
+  const places = placesOf(key);
+  const floor = 5.8 + depth - 17.9;
+  // what is behind a shut door is never seen
+  const bay = opens(state, "battery") || state?.with?.battery === "none";
+  if (bay) model.pieces = [...model.pieces,
+    // the floor and the walls of the bay face into it
+    sheet("calc-coal", door, facing.back(0, 0, -floor), { only: "mesh", lift: 0 }),
+    solid("calc-coal", surface([-floor, -depth].map(z => atDepth([...door, door[0]], z)), 30), place(), { only: "mesh" }),
+    ...[-11.5, 0, 11.5].map(x => bar(mat, 0.7, 47, 9, 0, place(x, 48, -floor - 4.5), { only: "mesh" })),
+  ];
+  for (const [name, slot] of Object.entries(places)) {
+    if (!name.startsWith("cell-") || !bay) continue;
+    const [x, y, z] = slot.at;
+    const sign = slot.up[1];
+    const spring = sign > 0 ? facing.top(x, y - 24, z) : facing.bottom(x, y + 24, z);
+    model.pieces = [...model.pieces,
+      sheet("steel", roundRect(4.8, 4.8, 0), sign > 0 ? facing.bottom(x, y + 22.9, z) : facing.top(x, y - 22.9, z), { only: "mesh", lift: 0.7 }),
+      ...[0, 1].map(i => stud("steel", 3 - i * 0.8, 0.9, 0, spring.clone().multiply(place(0, 0, i * 0.9)), { only: "mesh" }, 6)),
+    ];
+  }
+  const cover: Piece[] = [
+    pushed(mat, door, 0.8, 0.15, facing.back(0, 0, 0.8 - depth), { weight: 0.6 }, 1),
+    bar(first ? "calc-coal" : mat, first ? 17 : 20.8, 2.4, 0.8, 0, facing.back(0, latch, -depth), { weight: 0.4, only: "mesh" }),
+    ...[-12, 12].map(x => bar(mat, 6, 2, 0.7, 0, facing.back(x, first ? 21 : 16, 1.1 - depth), { only: "mesh" })),
+  ];
+  const [x, y, z] = places.backup.at;
+  const radius = first ? 8.3 : 6.1;
+  const panel = roundRect(30, first ? 17.6 : 14, 0.8, 2);
+  const screw = facing.back(-7, y, 1.15 - depth);
+  const mark = facing.back(12, y + 2, 1.2 - depth);
+  const small: Piece[] = [
+    pushed(mat, panel, 0.8, 0.15, facing.back(3, y, 2 - depth), { weight: 0.5 }, 1),
+    seam([[-1.4, 0], [1.4, 0]], 0.45, mark, { only: "mesh" }),
+    seam([[0, -1.4], [0, 1.4]], 0.45, mark, { only: "mesh" }),
+    seam([[-2.2, -3], [0, -5], [2.2, -3]], 0.45, mark, { only: "mesh" }),
+    stud("steel", 1.8, 0.3, 0, screw, { only: "mesh" }, 8),
+    ...[-1, 1].map(s => seam([[-s, -1], [s, 1]], 0.35, screw, { only: "mesh" })),
+  ];
+  if (opens(state, "backup-cover")) model.pieces = [...model.pieces,
+    stud("hole", radius, -z - floor, 0, facing.back(x, y, -floor), { only: "mesh" }, 12),
+    sheet("hole", panel, facing.back(3, y, 2.1 - depth), { holes: [circle(radius, 12, 3, 0)], only: "mesh" }),
+    sheet("hole", circle(1.7, 8), facing.back(-7, y, 2.1 - depth), { only: "mesh" }),
+  ];
+  for (const [name, pieces] of [["battery", cover], ["backup-cover", small]] as const) {
+    if (opens(state, name)) model.doors = [...(model.doors ?? []), { ...doorOf(key, name, state, { pieces: unseen(pieces, name, state) }), behind: true }];
+    else model.pieces = [...model.pieces, ...pieces];
+  }
+  loadCells(model, key, state);
+  fitted(model, place(x, y, z, -90), backupCell(first ? "cr1616" : "sr44sw", "backup-cover", state), "backup", state, key);
+  for (const part of model.doors ?? []) if (part.name === "backup") part.behind = true;
+  return model;
+}
+
 /** The TI-83 of 1996: 182 by 81 by 20 mm (Datamath Calculator Museum). */
-export function ti83(): Gadget {
+export function ti83(_lay?: Lay, state?: DeviceState): Doored {
   const outline = bothHalves([[0, 0], [11, 0.4], [21, 1.6], [29.4, 4.2], [33.6, 6.8], [36.6, 10], [38.3, 14.6], [39.2, 22.8], [39.8, 40], [40.3, 70], [40.5, 100], [40.3, 125], [39.8, 150], [39.3, 172], [39, 177], [37.8, 179.4], [35.6, 180.4], [24, 181.3], [12, 181.8], [0, 182]]);
   const drawn = bothHalves([[0, 0], [21, 1.6], [33.6, 6.8], [38.3, 14.6], [39.8, 40], [40.5, 100], [39.3, 172], [37.8, 179.4], [24, 181.3], [0, 182]]);
   const COLS = [-28.2, -14.1, 0, 14.1, 28.2];
@@ -93,9 +155,11 @@ export function ti83(): Gadget {
   const inner = drawnIn(outline, 2.2);
   const curve: Point[] = [[-37.9, 111.6], [-24, 111.1], [-12, 109.9], [0, 109.4], [12, 109.9], [24, 111.1], [37.9, 111.6]];
   const [SX, SY] = [0, 149.3];
-  return {
+  const door: Point[] = [[-24.8, 94], [-24.8, 21.4], [-22.4, 19.6], [-12, 17.8], [0, 17.2], [12, 17.8], [22.4, 19.6], [24.8, 21.4], [24.8, 94]];
+  return batteryBay("ti-83", {
     pieces: [
-      moulded("calc-charcoal", outline, [[2.2, 0], [1, 0.45], [0.3, 1.4], [0, 3], [0, 8.6], [0.35, 8.7], [0.35, 9.1], [0, 9.2], [0.3, 12.5], [1.6, 15.8], [3.6, 17.5], [5.4, DEEP]], { groove: [5, 6], drawn }),
+      moulded("calc-charcoal", outline, [[2.2, 0], [1, 0.45], [0.3, 1.4], [0, 3], [0, 8.6], [0.35, 8.7], [0.35, 9.1], [0, 9.2], [0.3, 12.5], [1.6, 15.8], [3.6, 17.5], [5.4, DEEP]], { groove: [5, 6], drawn, openBack: true }),
+      sheet("calc-charcoal", drawnIn(outline, 5.4), back, { holes: [door], only: "mesh", lift: 0 }),
       mouldedBand(drawn, 8.6),
       sheet("calc-charcoal", inner, front(0, 0), { lift: 0, weight: 0 }),
       // the upper part of the face is darker, down to a curved seam
@@ -116,15 +180,14 @@ export function ti83(): Gadget {
       strokes("calc-print-green", [1, -1].flatMap((s) => [[1.4, 1.5], [2.05, 1.5], [2.7, 1.5], [3.35, 0.9], [3.9, 0.3]].map(([y, half]): Point[] => [[PAD[0] + 2.8 - half, PAD[1] + y * s], [PAD[0] + 2.8 + half, PAD[1] + y * s]])), 0.36, front(0, 0, 0.08), { only: "mesh" }),
       bar("hole", 10.6, 0.7, 0.3, 0, front(COLS[0], 13.7), { weight: 0, only: "mesh" }),
       // the back: a strip for a name, a sunken plate, the door of the cells with its latch, four feet and the screws
-      ...[spot(0, 167.5, 49.2, 9, 0.8), spot(0, 136.8, 49.6, 47.6, 0.8), [[-24.8, 94], [-24.8, 21.4], [-22.4, 19.6], [-12, 17.8], [0, 17.2], [12, 17.8], [22.4, 19.6], [24.8, 21.4], [24.8, 94]] as Point[]].map((points) => seam([...points, points[0]], 0.45, back, { weight: 0.5, only: "mesh" })),
+      ...[spot(0, 167.5, 49.2, 9, 0.8), spot(0, 136.8, 49.6, 47.6, 0.8)].map((points) => seam([...points, points[0]], 0.45, back, { weight: 0.5, only: "mesh" })),
       flats("hole", [[...Array.from({ length: 11 }, (_, i): Point => [Math.cos((i * Math.PI) / 10) * 10.7, 94.6 + Math.sin((i * Math.PI) / 10) * 10.2])]], back, { only: "mesh" }),
-      bar("calc-coal", 17, 2.4, 0.8, 0.3, back.clone().multiply(new THREE.Matrix4().makeTranslation(0, 96.4, 0)), { weight: 0.4, only: "mesh" }),
       flats("hole", [[-34, 117], [34, 117], [-18.8, 13.3], [18.8, 13.3]].map(([x, y]) => circle(1.7, 14).map(([u, v]): Point => [u + x, v + y])), back, { only: "mesh" }),
       ...[-27.9, 27.9].map((x) => bar("rubber", 3.2, 10.6, 0.5, 0.2, back.clone().multiply(new THREE.Matrix4().makeTranslation(x, 25.5, 0)), { weight: 0.3, only: "mesh" })),
       // the socket for the link cable in the foot
       stud("hole", 1.9, 0.2, 0, facing.bottom(0, 0.12, -10.6), { weight: 0.3, only: "mesh" }, 16),
     ],
-  };
+  }, state, door, DEEP, 96.4);
 }
 
 /** A key with a flat head and a round foot, about its middle; a plain one for the drawing has fewer points, and a low one the fewest. */
@@ -136,7 +199,7 @@ const tongue = (w: number, h: number, plain: boolean, out = 0): Point[] => {
 };
 
 /** The TI-84 Plus of 2004: 190 by 84 by 22 mm (Datamath Calculator Museum). */
-export function ti84Plus(): Gadget {
+export function ti84Plus(_lay?: Lay, state?: DeviceState): Doored {
   const outline = bothHalves([[0, 0], [12, 0.3], [22, 1.5], [28.8, 3.7], [31.6, 5.8], [34, 8.6], [36.4, 12.4], [38.6, 17.8], [40.3, 25], [41.4, 34], [42, 48], [42, 90], [42, 130], [41.4, 136], [41.2, 150], [40.9, 180], [40.5, 184], [39.2, 185.9], [36.3, 186.9], [24, 188.7], [12, 189.7], [0, 190]]);
   const drawn = bothHalves([[0, 0], [22, 1.5], [31.6, 5.8], [38.6, 17.8], [42, 48], [42, 130], [40.7, 183], [24, 188.7], [0, 190]]);
   const COLS = [-27.1, -13.6, 0, 13.6, 27.1];
@@ -224,9 +287,10 @@ export function ti84Plus(): Gadget {
   const window: Point[] = [[-32.1, 132.4], [-16, 131.5], [0, 131.2], [16, 131.5], [32.1, 132.4], [31.2, 153], [29.9, 173.2], [29.2, 173.9], [-29.2, 173.9], [-29.9, 173.2], [-31.2, 153]];
   const wave = (y: number): Point[] => [-13.6, 0, 13.6].flatMap((x, i) => [-6.4, -4.4, -2.2, 0, 2.2, 4.4, 6.4].map((u): Point => [x + u, y + BOW[i + 1] - 6.2 + (u / 6.4) ** 2 * 2.6]));
   const door: Point[] = [[29.7, 103.6], [-29.7, 103.6], [-29.4, 24], [-27.4, 19.6], [-22, 15], [-12, 11.4], [0, 10.1], [12, 11.4], [22, 15], [27.4, 19.6], [29.4, 24]];
-  return {
+  return batteryBay("ti-84-plus", {
     pieces: [
-      moulded("calc-jet", outline, [[2.4, 0], [1, 0.5], [0.3, 1.6], [0, 3.5], [0, 9], [0.35, 9.1], [0.35, 9.5], [0, 9.6], [0.4, 13], [1.6, 16.6], [3, 18.3], [4.4, DEEP]], { groove: [5, 6], drawn }),
+      moulded("calc-jet", outline, [[2.4, 0], [1, 0.5], [0.3, 1.6], [0, 3.5], [0, 9], [0.35, 9.1], [0.35, 9.5], [0, 9.6], [0.4, 13], [1.6, 16.6], [3, 18.3], [4.4, DEEP]], { groove: [5, 6], drawn, openBack: true }),
+      sheet("calc-jet", drawnIn(outline, 4.4), back, { holes: [door], only: "mesh", lift: 0 }),
       mouldedBand(drawn, 9),
       sheet("calc-jet", inner, front(0, 0), { lift: 0, weight: 0, line: sheet("calc-jet", drawnIn(drawn, 2.4), front(0, 0), { lift: 0 }).mesh }),
       // the rounded sides are glossy walls of their own, along a line down the face
@@ -253,10 +317,9 @@ export function ti84Plus(): Gadget {
       flats("calc-print-azure", [circle(1.2, 14)], middle, { only: "mesh", lift: HIGH + 0.03, ...ways }),
       flats("calc-print-white", [Array.from({ length: 9 }, (_, i): Point => [Math.cos((Math.PI * i) / 8) * 0.9, 0.1 + Math.sin((Math.PI * i) / 8) * 0.9])], middle, { only: "mesh", lift: HIGH + 0.06, ...ways }),
       // the back: a strip for a name, a plate, two long grooves with a strip between them, the latch and the door of the cells, the rubber foot and the screws
-      strokes("hole", [[[-30, 173.4], [30, 173.4], [30, 182.6], [15, 183.8], [0, 184.2], [-15, 183.8], [-30, 182.6]], spot(0, 163.8, 42, 11, 1.2), spot(0, 140.3, 42.4, 4.6, 1.6), door, [[-23.6, 8.8], [-18, 8.6], [-9, 6.6], [9, 6.6], [18, 8.6], [23.6, 8.8]]].map((points, i): Point[] => (i === 4 ? points : [...points, points[0]]) as Point[]), 0.4, back, { only: "mesh" }),
+      strokes("hole", [[[-30, 173.4], [30, 173.4], [30, 182.6], [15, 183.8], [0, 184.2], [-15, 183.8], [-30, 182.6]], spot(0, 163.8, 42, 11, 1.2), spot(0, 140.3, 42.4, 4.6, 1.6), [[-23.6, 8.8], [-18, 8.6], [-9, 6.6], [9, 6.6], [18, 8.6], [23.6, 8.8]]].map((points, i): Point[] => (i === 3 ? points : [...points, points[0]]) as Point[]), 0.4, back, { only: "mesh" }),
       flats("hole", [spot(0, 151.1, 43.6, 5.8, 2.8, 5), spot(0, 129.5, 43.6, 5.6, 2.7, 5), spot(0, 110.5, 21.6, 13.4)], back, { only: "mesh" }),
       ...[151.1, 129.5].map((y) => bar("calc-jet", 40.4, 3.2, 0.3, 1.4, back.clone().multiply(new THREE.Matrix4().makeTranslation(0, y - 0.5, 0)), { weight: 0, only: "mesh" })),
-      bar("calc-jet", 20.8, 2.4, 0.9, 0.3, back.clone().multiply(new THREE.Matrix4().makeTranslation(0, 106.4, 0)), { weight: 0, only: "mesh" }),
       ...[-28, 28].map((x) => pushed("rubber", circle(1, 18, 0, 0).map(([u, v]): Point => [u * 2.2, v * 5.4]), 0.8, 0.3, back.clone().multiply(new THREE.Matrix4().makeTranslation(x, 163.6, -0.1)), { weight: 0, only: "mesh" })),
       flats("hole", [[-34.6, 90], [34.6, 90], [-24.8, 11.4], [24.8, 11.4], [-32.6, 181], [32.6, 181]].map(([x, y]) => circle(1.6, 12, x, y)), back, { only: "mesh" }),
       // the top edge: the round socket of the link cable at one end, and at the other the small one for a computer
@@ -265,5 +328,5 @@ export function ti84Plus(): Gadget {
       bar("hole", 11.2, 8.4, 0.5, 0.1, socket(1, -8.6), { weight: 0, only: "mesh" }),
       ...port("mini-usb", socket(1, -10.4)).map((piece) => ({ ...piece, only: "mesh" as const })),
     ],
-  };
+  }, state, door, DEEP, 106.4);
 }

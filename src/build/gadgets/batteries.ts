@@ -91,7 +91,7 @@ export function blockCell(): Gadget {
   ] };
 }
 
-const BUTTON = { cr2032: { across: 20, high: 3.2 }, cr2025: { across: 20, high: 2.5 }, cr1616: { across: 16, high: 1.6 }, lr44: { across: 11.6, high: 5.4 }, sr44sw: { across: 11.6, high: 5.4 } } as const;
+export const BUTTON = { cr2032: { across: 20, high: 3.2 }, cr2025: { across: 20, high: 2.5 }, cr1616: { across: 16, high: 1.6 }, lr44: { across: 11.6, high: 5.4 }, sr44sw: { across: 11.6, high: 5.4 } } as const;
 
 /** A button cell lying on its negative cap, its type and a plus on the positive face. */
 export function buttonCell(kind: keyof typeof BUTTON, sides = 40): Gadget {

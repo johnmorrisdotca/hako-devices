@@ -11,7 +11,7 @@ const X220: LaptopSpec = {
   keys: { u: 19, gap: 2.2, layout: "thinkpad-classic", top: 16, well: "tray", cap: "plastic-char", rise: 2.6, travel: 2.2, over: { enter: { cap: "key-blue" } } },
   pad: { w: 76, d: 43, gap: 5, x: -15 }, stick: "button-red", hinges: { w: 17, inset: 23, material: "shell-silver" },
   plates: [{ x: 49, z: 168, w: 14, d: 7, h: 1, material: "plastic-gloss" }],
-  left: [["vent", 40, { long: 50 }], ["usba", 77], ["vga", 103], ["displayport", 132], ["usba", 152], ["switch", 177, { y: 9 }], ["pccard", 172, { y: 16 }]],
+  left: [["vent", 40, { long: 50 }], ["usba", 77], ["vga", 103, { sides: 16 }], ["displayport", 132], ["usba", 152], ["switch", 177, { y: 9 }], ["pccard", 172, { y: 16 }]],
   right: X2_RIGHT, rear: [["dc", 62]], screen: [277, 156], chin: 27, pack: PACKS["lenovo-thinkpad-x220"],
 };
 const X230: LaptopSpec = {
