@@ -21,12 +21,14 @@ export interface LitOptions {
   point?: Vec3;
   /** The face's pixels; left out: 1600 across for a desktop, 390 for a phone. */
   pixels?: readonly [number, number];
+  /** The face itself, when it is not a plain rounded rectangle with the whole picture. */
+  face?: THREE.BufferGeometry;
 }
 
 /** The node "screen-..." with a face on it. */
-export function litScreen(m: Box, at: Vec3, turn: Vec3, w: number, h: number, { radius = 0, kind = "desktop", frame, point = [0, 0, 0], pixels }: LitOptions = {}): void {
+export function litScreen(m: Box, at: Vec3, turn: Vec3, w: number, h: number, { radius = 0, kind = "desktop", frame, point = [0, 0, 0], pixels, face }: LitOptions = {}): void {
   const across = kind === "phone" ? 390 : 1600;
   const [pw, ph] = pixels ?? [across, Math.round((across * h) / w)];
   const node = m.node(`screen-${kind}-${pw}x${ph}`, point, { uv: true });
-  m.add("screen-face", pictureFace(w, h, radius), at, turn, { node, frame });
+  m.add("screen-face", face ?? pictureFace(w, h, radius), at, turn, { node, frame });
 }

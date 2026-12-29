@@ -72,7 +72,8 @@ function panel(door: Door): Gadget {
 export function doorMesh(m: Box, doors: readonly Door[]): void {
   for (const door of doors) {
     const { opening, open } = door;
-    const at = [...opening.hinge.at] as Vec3;
+    // a part that turns twice under one name: its second axis goes round with the first turn
+    const at = door.on?.name === door.name ? new THREE.Vector3(...opening.hinge.at).applyMatrix4(position(door.on)).toArray() as Vec3 : [...opening.hinge.at] as Vec3;
     const axis = [...opening.hinge.axis] as Vec3;
     const on = door.on ? { on: `open-${door.on.name}` } : {};
     const motion = {

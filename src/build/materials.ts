@@ -110,6 +110,7 @@ export const MATERIALS = {
   "glass-blue": { color: "#3d66a8", metal: 0.2, rough: 0.14 },
   "glass-navy": { color: "#202b4a", metal: 0.25, rough: 0.14 },
   "glass-rose": { color: "#cda8a6", metal: 0.1, rough: 0.2 },
+  "glass-bronze": { color: "#8f685c", metal: 0.45, rough: 0.28 },
   "glass-mint": { color: "#a9c1ab", metal: 0.1, rough: 0.35 },
   "glass-gold": { color: "#b9a478", metal: 0.55, rough: 0.28 },
   "glass-red": { color: "#a3202b", metal: 0.35, rough: 0.2 },

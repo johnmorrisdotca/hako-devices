@@ -1,10 +1,11 @@
 // The folding phones with a screen inside: two thin halves with rounded edges, drawn open and flat in one builder. How they shut is phone-moving.ts (SLAB_FOLDS).
-// Screens are their published diagonals and pixels. The covers, lenses and keys are measured by eye on photographs (data/drawn-from.json) and are estimates.
+// The inner screens are lit: one picture across a book or a flip, one on each half of a Duo. Screens are their published diagonals and pixels. The covers, lenses and keys are measured by eye on photographs (data/drawn-from.json) and are estimates.
+import * as THREE from "three";
 import { type DeviceState } from "../../moving.ts";
 import { SLAB_FOLDS, slabHinge } from "../../phone-moving.ts";
-import { doorOf, type Doored } from "../doors.ts";
+import { type Door, doorOf, type Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
-import { bar, circle, facing, moveAll, type Piece, place, type Point, pushed, sheet, stood } from "../solid.ts";
+import { bar, circle, facing, lit, moveAll, type Piece, place, type Point, pushed, sheet, stood } from "../solid.ts";
 import { plate } from "./flat-shell.ts";
 import { outside } from "./folding.ts";
 
@@ -51,7 +52,7 @@ export const SLAB_LOOKS: Readonly<Record<string, SlabLook>> = {
   // 2023. A camera bar across the back, a 5.8-inch screen outside and a 7.6-inch one inside.
   "google-pixel-fold": { half: 5.8, back: "shell-graphite", band: "hub-metal", r: 9, screen: [74.2, 123.6, 0], eye: [9, 4.5], front: cover(79.3, 139.7, 67.6, 130.9, 8), rear: { covers: [["hub-metal", 5, 9, 72, 22, 7, 2.6], ["black-glass", 24, 14, 30, 12, 6, 2.75]], lenses: [[31, 20, 3.6], [45, 20, 3.6], [63, 20, 4.4]], flash: [12, 20, 2], out: 2.6 }, keys: [["power", 40, 13], ["volume-up", 58, 11], ["volume-down", 70, 11]] },
   // 2020. A 6.2-inch screen outside, a 7.6-inch one inside, three lenses in an upright bump.
-  "samsung-galaxy-z-fold2": { half: 6.9, back: "glass-rose", band: "glass-rose", r: 9, screen: [60.3, 150.6, 0], eye: [14, 5], front: cover(64, 159.2, 53.5, 148.2, 8), rear: rear3(["glass-rose", 9, 8, 20, 43, 6, 2], 16, [16.5, 29.5, 42.5], 4.2, [27.5, 16.5, 1.7]), keys: KEYS },
+  "samsung-galaxy-z-fold2": { half: 6.9, back: "glass-bronze", band: "glass-bronze", r: 9, screen: [60.3, 150.6, 0], eye: [14, 5], front: cover(64, 159.2, 53.5, 148.2, 8), rear: rear3(["glass-bronze", 9, 8, 20, 43, 6, 2], 16, [16.5, 29.5, 42.5], 4.2, [27.5, 16.5, 1.7]), keys: KEYS },
   // 2022. Three ringed lenses in a narrow upright bump.
   "samsung-galaxy-z-fold4": { half: 6.3, back: "glass-cream", band: "shell-silver", r: 7, screen: [61.7, 148.2, 0], eye: [15, 5], front: cover(65, 155.1, 57.3, 146.7, 6), rear: rear3(["shell-silver", 6.5, 4, 16, 52, 8, 2.2], 14.5, [13, 27, 41], 5.6, [14.5, 50, 1.6]), keys: KEYS },
   // 2025. Thin halves and three deep lenses.
@@ -63,6 +64,16 @@ export const SLAB_LOOKS: Readonly<Record<string, SlabLook>> = {
 /** A quarter of an ellipse from the axis: `a` out from it, `b` to one side. */
 const quarter = (a: number, b: number): Point[] => [[0, 0], ...Array.from({ length: 9 }, (_, i): Point => [a * Math.sin((i * Math.PI) / 16), b * Math.cos((i * Math.PI) / 16)])];
 const wound = (points: Point[]): Point[] => (points.reduce((sum, [x, y], i) => sum + x * points[(i + 1) % points.length][1] - points[(i + 1) % points.length][0] * y, 0) < 0 ? [...points].reverse() : points);
+
+/** A lit face of this outline about its middle, showing the part of the whole picture from u0 to u1 across and v0 to v1 up. */
+function picture(outline: readonly Point[], [u0, u1, v0, v1]: readonly [number, number, number, number]): THREE.BufferGeometry {
+  const face = new THREE.ShapeGeometry(new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y))));
+  face.computeBoundingBox();
+  const { min, max } = face.boundingBox as THREE.Box3;
+  const [at, uv] = [face.getAttribute("position"), face.getAttribute("uv")];
+  for (let i = 0; i < at.count; i++) uv.setXY(i, u0 + ((u1 - u0) * (at.getX(i) - min.x)) / (max.x - min.x), v0 + ((v1 - v0) * (at.getY(i) - min.y)) / (max.y - min.y));
+  return face;
+}
 
 /** What an outer face carries, standing on the plane z = 0 and looking forward, the face's middle at x = 0 and its foot at y = 0. */
 function features(face: Face, wide: number, tall: number): Piece[] {
@@ -92,16 +103,27 @@ export function slabFolding(key: string, look: SlabLook, state?: DeviceState): D
     const look2 = moving ? facing.back : facing.front;
     const [sw, sh, off] = look.screen;
     // the rectangle of the screen: from the hinge outwards, or for a flip from the hinge down
-    const [sx0, sx1, sy0, sy1] = flip ? [-sw / 2, sw / 2, y1 - off - sh, y1 - off] : [x0 + off, Math.min(x1 - 1.6, x0 + off + sw), (h - sh) / 2, (h + sh) / 2];
+    // where the two halves of one sheet meet: the hinge's axis, with no edge between them
+    const fold0 = look.pins ? x0 : at[0];
+    const [sx0, sx1, sy0, sy1] = flip ? [-sw / 2, sw / 2, y1 - off - sh, y1 - off] : [look.pins ? x0 + off : fold0, Math.min(x1 - 1.6, fold0 + off + sw), (h - sh) / 2, (h + sh) / 2];
     const corner = Math.max(1, r - 2.5);
-    const screen = plate(-(sx1 - sx0) / 2, -(sy1 - sy0) / 2, (sx1 - sx0) / 2, (sy1 - sy0) / 2, off > 0.5 && !flip ? corner : flip ? [corner, 0, 0, corner] : moving ? [0, 0, corner, corner] : [corner, corner, 0, 0], 5);
+    const screen = plate(-(sx1 - sx0) / 2, -(sy1 - sy0) / 2, (sx1 - sx0) / 2, (sy1 - sy0) / 2, look.pins ? corner : flip ? (moving ? [0, corner, corner, 0] : [corner, 0, 0, corner]) : moving ? [0, 0, corner, corner] : [corner, corner, 0, 0], 5);
     const [cx, cy] = [(sx0 + sx1) / 2, (sy0 + sy1) / 2];
     const step = moving ? -1 : 1;
+    // the upper half of a flip turns about an axis across, so it is turned over that way to stand upright once open
+    const lies = (x: number, y: number, z: number) => (flip && moving ? place(x, y, z, 180) : look2(x, y, z));
+    // the glass goes as far as the hinge, where the other half's glass takes over
+    const [gx0, gy1] = look.pins ? [x0 + 0.7, y1 - 0.7] : flip ? [x0 + 0.7, y1] : [at[0], y1 - 0.7];
+    const glassRadii = radii.map((q, i) => (look.pins || (flip ? i === 0 || i === 3 : i < 2) ? Math.max(0.3, q - 0.7) : 0)) as [number, number, number, number];
+    const [across, up] = [look.pins || flip ? sx1 - sx0 : 2 * (sx1 - sx0), flip ? 2 * (sy1 - sy0) : sy1 - sy0];
+    const wide0 = look.pins || flip ? 390 : 780;
+    const part = look.pins ? [0, 1, 0, 1] as const : flip ? [0, 1, moving ? 0.5 : 0, moving ? 1 : 0.5] as const : [moving ? 0 : 0.5, moving ? 0.5 : 1, 0, 1] as const;
     const glass = 0.3;
     const out: Piece[] = [
       pushed(look.band, plate(x0, y0, x1, y1, radii, 6), t, 0.65, place(0, 0, z0), { weight: 1.3 }),
-      pushed("front-glass", plate(x0 + 0.7, y0 + 0.7, x1 - 0.7, y1 - 0.7, radii.map((q) => Math.max(0.3, q - 0.7)) as [number, number, number, number], 6), glass, 0.1, place(0, 0, moving ? inner - 0.12 : inner - 0.18), fine, 2),
-      sheet("screen-glass", screen, look2(cx, cy, inner + step * 0.16), { weight: 0.6, tint: true }),
+      pushed("front-glass", plate(gx0, y0 + 0.7, x1 - 0.7, gy1, glassRadii, 6), glass, 0.1, place(0, 0, moving ? inner - 0.12 : inner - 0.18), fine, 2),
+      sheet("screen-glass", screen, lies(cx, cy, inner + step * 0.14), { weight: 0.6, tint: true, lift: 0 }),
+      lit(sx1 - sx0, sy1 - sy0, lies(cx, cy, inner + step * 0.26), { kind: "phone", pixels: [wide0, Math.round((wide0 * up) / across)], face: picture(screen, part) }),
       // the back glass, inside the band
       pushed(look.back, plate(x0 + 0.9, y0 + 0.9, x1 - 0.9, y1 - 0.9, radii.map((q) => Math.max(0.3, q - 0.9)) as [number, number, number, number], 6), glass, 0.1, place(0, 0, moving ? d / 2 - 0.12 : -d / 2 - 0.18), fine, 2),
     ];
@@ -109,7 +131,7 @@ export function slabFolding(key: string, look: SlabLook, state?: DeviceState): D
     if (holds) {
       const [ex, ey] = look.eye;
       const [px, py] = flip ? [x0 + ex, y1 - ey] : [x1 - ex, sh > h - 2 * ey ? sy1 - 3.5 : h - ey];
-      out.push(sheet("plastic-graphite", circle(2, 16), look2(px, py, inner + step * 0.2), fine), sheet("black-glass", circle(1.3, 12), look2(px, py, inner + step * 0.24), fine));
+      out.push(sheet("plastic-graphite", circle(2, 16), look2(px, py, inner + step * 0.32), fine), sheet("black-glass", circle(1.3, 12), look2(px, py, inner + step * 0.36), fine));
     }
     // the hinge: a quarter of the round spine on each half, behind its screen, so that it goes inside the other half when the phone is open
     const side = moving ? 1 : -1;
@@ -127,6 +149,13 @@ export function slabFolding(key: string, look: SlabLook, state?: DeviceState): D
     }
     return out;
   };
-  const door = doorOf(key, "lid", state, { pieces: half(true) });
-  return { pieces: half(false), doors: [{ ...door, pressed: state?.pressed ?? (state?.live ? [] : undefined) }] };
+  const pressed = state?.pressed ?? (state?.live ? [] : undefined);
+  if (!look.pins) return { pieces: half(false), doors: [{ ...doorOf(key, "lid", state, { pieces: half(true) }), pressed }] };
+  // a Duo turns right round: two half turns at once, about axes a quarter of the thickness behind and before its middle. Halfway it lies flat, at the end back to back.
+  const turning = (z: number, pieces: Piece[]): Door => {
+    const door = doorOf(key, "lid", state, { pieces });
+    return { ...door, opening: { ...door.opening, hinge: { ...door.opening.hinge, at: [at[0] + d / 4, 0, z] } } };
+  };
+  const first = turning(-d / 4, []);
+  return { pieces: half(false), doors: [first, { ...turning(d / 4, half(true)), on: first, pressed }] };
 }
