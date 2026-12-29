@@ -168,6 +168,7 @@ export const MATERIALS = {
   "visor-green": { color: "#006c61", metal: 0, rough: 0.36, alpha: 0.76 },
   "visor-ice": { color: "#767e87", metal: 0, rough: 0.42 },
   "palm-lcd": { color: "#4f5845", metal: 0, rough: 0.6 },
+  "newton-green": { color: "#161d1b", metal: 0, rough: 0.58 },
   "newton-shell": { color: "#111b22", metal: 0, rough: 0.56 },
   "newton-lcd": { color: "#283927", metal: 0, rough: 0.44 },
   "newton-strip": { color: "#394b3b", metal: 0, rough: 0.53 },
