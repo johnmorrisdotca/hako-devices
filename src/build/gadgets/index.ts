@@ -84,7 +84,7 @@ import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { FLAT_CONSOLES } from "./flat-consoles.ts";
-import { LATER_CONSOLES } from "./consoles-later.ts"; import { SNK_NEC_CONSOLES } from "./consoles-snk-nec.ts"; import { RETRO_COMPUTERS } from "./computers-retro.ts"; import { KEYBOARD_COMPUTERS } from "./computers-keyboards.ts"; import { MSX_COMPUTERS } from "./computers-msx.ts"; import { ADDON_CONSOLES } from "./consoles-addons.ts"; import { IBM_COMPUTERS } from "./computers-ibm.ts"; import { MSX_TWO_COMPUTERS } from "./computers-msx-two.ts"; import { BOX_COMPUTERS } from "./computers-boxes.ts"; import { SLATE_CALCULATORS } from "./calculators-slates.ts"; import { EIGHT_CONSOLES } from "./consoles-eight.ts"; import { NINE_CONSOLES } from "./consoles-nine.ts"; import { PDA_HANDHELDS } from "./handhelds-pda.ts"; import { DESK_PERIPHERALS } from "./desk-peripherals.ts"; import { EARLY_THINKPADS } from "./computers-thinkpad-early.ts";
+import { LATER_CONSOLES } from "./consoles-later.ts"; import { SNK_NEC_CONSOLES } from "./consoles-snk-nec.ts"; import { RETRO_COMPUTERS } from "./computers-retro.ts"; import { KEYBOARD_COMPUTERS } from "./computers-keyboards.ts"; import { MSX_COMPUTERS } from "./computers-msx.ts"; import { ADDON_CONSOLES } from "./consoles-addons.ts"; import { IBM_COMPUTERS } from "./computers-ibm.ts"; import { MSX_TWO_COMPUTERS } from "./computers-msx-two.ts"; import { BOX_COMPUTERS } from "./computers-boxes.ts"; import { SLATE_CALCULATORS } from "./calculators-slates.ts"; import { EIGHT_CONSOLES } from "./consoles-eight.ts"; import { NINE_CONSOLES } from "./consoles-nine.ts"; import { PDA_HANDHELDS } from "./handhelds-pda.ts"; import { DESK_PERIPHERALS } from "./desk-peripherals.ts"; import { EARLY_THINKPADS } from "./computers-thinkpad-early.ts"; import { FIRST_COMPUTERS } from "./computers-first.ts"; import { SHELF_CONSOLES } from "./consoles-shelf.ts"; import { WOOD_CONSOLES } from "./consoles-wood.ts"; import { RECENT_HANDHELDS } from "./handhelds-recent.ts";
 import { PACKS } from "../../laptop-moving.ts";
 import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
@@ -461,7 +461,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "ti-89": graphing("ti-89"),
   ...POCKET_GADGETS,
   ...FLAT_CONSOLES,
-  ...LATER_CONSOLES, ...SNK_NEC_CONSOLES, ...RETRO_COMPUTERS, ...KEYBOARD_COMPUTERS, ...MSX_COMPUTERS, ...ADDON_CONSOLES, ...IBM_COMPUTERS, ...MSX_TWO_COMPUTERS, ...BOX_COMPUTERS, ...SLATE_CALCULATORS, ...EIGHT_CONSOLES, ...NINE_CONSOLES, ...PDA_HANDHELDS, ...DESK_PERIPHERALS, ...EARLY_THINKPADS,
+  ...LATER_CONSOLES, ...SNK_NEC_CONSOLES, ...RETRO_COMPUTERS, ...KEYBOARD_COMPUTERS, ...MSX_COMPUTERS, ...ADDON_CONSOLES, ...IBM_COMPUTERS, ...MSX_TWO_COMPUTERS, ...BOX_COMPUTERS, ...SLATE_CALCULATORS, ...EIGHT_CONSOLES, ...NINE_CONSOLES, ...PDA_HANDHELDS, ...DESK_PERIPHERALS, ...EARLY_THINKPADS, ...FIRST_COMPUTERS, ...SHELF_CONSOLES, ...WOOD_CONSOLES, ...RECENT_HANDHELDS,
   ...CANDYBAR_GADGETS,
   ...BLACKBERRY_GADGETS,
   ...FOLDING_GADGETS,

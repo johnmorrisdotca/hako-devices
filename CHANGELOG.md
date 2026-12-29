@@ -12,6 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Eight early computers (Altair 8800, IMSAI 8080, Apple I, Osborne 1, Kaypro II, Compaq Portable, Toshiba T1100, Acorn Archimedes A3000), thirteen consoles (Pippin, 3DO, Telstar, Intellivision III, Odyssey 100, Sega Pico, PSX, both PlayStation 5 Slims, Channel F, Astrocade, Adventure Vision, R-Zone) and nine handhelds (Game.com, Playdate, Analogue Pocket, Steam Deck OLED, ROG Ally and Ally X, Legion Go, MSI Claw, Zodiac). / 初期のコンピュータ8機種、ゲーム機13機種、携帯ゲーム機9機種を追加しました。
 - Super Famicom Jr, Home Pong, PC Engine CD-ROM² unit and Duo-RX, two Color TV-Games, ThinkPad 700C and 701C, two Walkmans, five Psions, iPAQ H3600, eMate 300, NeXT keyboard and printer, Apple keyboard, printers and QuickTake cameras. / スーパーファミコンジュニア、ホームポン、PCエンジンのCD-ROM²とDuo-RX、カラーテレビゲーム2機種、ThinkPad 700C と 701C、ウォークマン2機種、Psion 5機種、iPAQ、eMate 300、NeXT のキーボードとプリンター、Apple のキーボード、プリンター、QuickTake を追加しました。
 - Saturn (model 2), Sega SC-3000, Famicom Disk System, iQue Player, Sharp C1 television, Mega-CD (model 1), PC Engine Shuttle and PC Engine LT. / セガサターン（後期型）、SC-3000、ディスクシステム、iQue Player、シャープ C1、メガCD（初代）、PCエンジン シャトルと PCエンジン LT を追加しました。
 - TI SR-50, Sinclair Executive, TI-Nspire and TI-Nspire CX, and the Sharp Zaurus SL-5500. / TI SR-50、Sinclair Executive、TI-Nspire と TI-Nspire CX、シャープのザウルス SL-5500 を追加しました。

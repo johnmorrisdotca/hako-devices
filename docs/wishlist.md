@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 430 distinct shapes still to build. 2361 entries are already built: the 1481 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
+**2869 machines. 401 distinct shapes still to build. 2391 entries are already built: the 1511 devices in this package, plus the real models those meshes cover. 2070 entries have a sourced size; the other 799 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,11 +31,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
-| **2** | **Game consoles** | **499** | **25** | **303** |
+| **2** | **Game consoles** | **499** | **4** | **303** |
 |  | Nintendo | 165 | 4 | 78 |
 |  | Generic | 68 | 0 | 68 |
-|  | Sony | 46 | 3 | 41 |
-|  | Sega | 32 | 1 | 15 |
+|  | Sony | 46 | 0 | 41 |
+|  | Sega | 32 | 0 | 15 |
 |  | GoPro | 27 | 0 | 16 |
 |  | Atari | 18 | 0 | 8 |
 |  | Microsoft | 16 | 0 | 11 |
@@ -45,7 +45,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | SNK | 8 | 0 | 5 |
 |  | Retro Games | 8 | 0 | 4 |
 |  | Insta360 | 8 | 0 | 4 |
-|  | Magnavox | 5 | 1 | 2 |
+|  | Magnavox | 5 | 0 | 2 |
 |  | DJI | 5 | 0 | 4 |
 |  | Mattel | 4 | 0 | 0 |
 |  | Commodore | 4 | 0 | 3 |
@@ -53,17 +53,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Duracell | 4 | 0 | 4 |
 |  | Energizer | 4 | 0 | 4 |
 |  | Bandai | 3 | 0 | 3 |
-|  | Coleco | 3 | 1 | 1 |
+|  | Coleco | 3 | 0 | 1 |
 |  | Panasonic | 3 | 0 | 2 |
 |  | Sharp | 3 | 0 | 0 |
 |  | GCE | 2 | 0 | 2 |
-|  | Fairchild | 2 | 1 | 1 |
-|  | ASUS | 2 | 2 | 0 |
-|  | Tiger Electronics | 2 | 2 | 0 |
-|  | Bandai / Apple | 1 | 1 | 0 |
+|  | Fairchild | 2 | 0 | 1 |
+|  | ASUS | 2 | 0 | 0 |
+|  | Tiger Electronics | 2 | 0 | 0 |
+|  | Bandai / Apple | 1 | 0 | 0 |
 |  | GCE / Milton Bradley | 1 | 0 | 1 |
-|  | Goldstar | 1 | 1 | 0 |
-|  | INTV | 1 | 1 | 0 |
+|  | Goldstar | 1 | 0 | 0 |
+|  | INTV | 1 | 0 | 0 |
 |  | Milton Bradley | 1 | 0 | 0 |
 |  | Iomega | 1 | 0 | 1 |
 |  | Fujifilm and Olympus | 1 | 0 | 1 |
@@ -71,17 +71,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Olympus | 1 | 0 | 1 |
 |  | Philips | 1 | 0 | 1 |
 |  | iQue | 1 | 0 | 0 |
-|  | Lenovo | 1 | 1 | 0 |
-|  | MSI | 1 | 1 | 0 |
-|  | Bally | 1 | 1 | 0 |
-|  | Panic | 1 | 1 | 0 |
-|  | Analogue | 1 | 1 | 0 |
-|  | Entex | 1 | 1 | 0 |
-|  | Tapwave | 1 | 1 | 0 |
-| **3** | **Retro home computers** | **72** | **19** | **26** |
+|  | Lenovo | 1 | 0 | 0 |
+|  | MSI | 1 | 0 | 0 |
+|  | Bally | 1 | 0 | 0 |
+|  | Panic | 1 | 0 | 0 |
+|  | Analogue | 1 | 0 | 0 |
+|  | Entex | 1 | 0 | 0 |
+|  | Tapwave | 1 | 0 | 0 |
+| **3** | **Retro home computers** | **72** | **13** | **26** |
 |  | Commodore | 21 | 1 | 17 |
-|  | Apple | 8 | 5 | 1 |
-|  | Acorn | 6 | 4 | 1 |
+|  | Apple | 8 | 4 | 1 |
+|  | Acorn | 6 | 3 | 1 |
 |  | Atari | 6 | 0 | 4 |
 |  | Sinclair | 6 | 4 | 2 |
 |  | Amstrad | 4 | 0 | 0 |
@@ -93,11 +93,11 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Sharp | 1 | 0 | 0 |
 |  | Texas Instruments | 1 | 0 | 1 |
 |  | Yamaha | 1 | 0 | 0 |
-|  | MITS | 1 | 1 | 0 |
-|  | Osborne | 1 | 1 | 0 |
-|  | IMSAI | 1 | 1 | 0 |
+|  | MITS | 1 | 0 | 0 |
+|  | Osborne | 1 | 0 | 0 |
+|  | IMSAI | 1 | 0 | 0 |
 |  | Radio Shack | 1 | 0 | 0 |
-|  | Non-Linear Systems | 1 | 1 | 0 |
+|  | Non-Linear Systems | 1 | 0 | 0 |
 |  | Timex | 1 | 1 | 0 |
 | **4** | **Apple** | **908** | **52** | **830** |
 |  | Power Mac | 94 | 0 | 91 |
@@ -281,10 +281,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | ZEN | 1 | 1 | 0 |
 |  | H300 | 1 | 1 | 0 |
 |  | Sansa | 1 | 1 | 0 |
-| **15** | **Laptops** | **12** | **10** | **1** |
+| **15** | **Laptops** | **12** | **8** | **1** |
 |  | ThinkPad | 4 | 2 | 1 |
-|  | Portable | 1 | 1 | 0 |
-|  | T series | 1 | 1 | 0 |
+|  | Portable | 1 | 0 | 0 |
+|  | T series | 1 | 0 | 0 |
 |  | VAIO | 1 | 1 | 0 |
 |  | OmniBook | 1 | 1 | 0 |
 |  | Eee PC | 1 | 1 | 0 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **430** | **2070** |
+|  | **Total** | **2869** | **401** | **2070** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -706,15 +706,15 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008), Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011).
 
-### Phase 2: Game consoles (499 machines, 25 shapes to build)
+### Phase 2: Game consoles (499 machines, 4 shapes to build)
 
-**ASUS ROG Ally** (2 machines, 2 shapes)
+**ASUS ROG Ally** (2 machines, 0 shapes)
 
-ROG Ally (2023), ROG Ally X (2024).
+ROG Ally (2023) *built*, ROG Ally X (2024) *built*.
 
-**Analogue Pocket** (1 machines, 1 shapes)
+**Analogue Pocket** (1 machines, 0 shapes)
 
-Analogue Pocket (2021).
+Analogue Pocket (2021) *built*.
 
 **Apple AirTag** (1 machines, 0 shapes)
 
@@ -752,13 +752,13 @@ Atari Home Pong (1975) *built*.
 
 Atari XEGS (1987) *built*.
 
-**Bally Astrocade** (1 machines, 1 shapes)
+**Bally Astrocade** (1 machines, 0 shapes)
 
-Bally Astrocade (1978).
+Bally Astrocade (1978) *built*.
 
-**Bandai / Apple Pippin** (1 machines, 1 shapes)
+**Bandai / Apple Pippin** (1 machines, 0 shapes)
 
-Apple Bandai Pippin (1996).
+Apple Bandai Pippin (1996) *built*.
 
 **Bandai WonderSwan** (3 machines, 0 shapes)
 
@@ -768,9 +768,9 @@ WonderSwan (1999) *built*, WonderSwan Color (2000) *built*, SwanCrystal (2002) *
 
 ColecoVision (1982) *built*, ColecoVision cartridge (1982) *built*.
 
-**Coleco Telstar** (1 machines, 1 shapes)
+**Coleco Telstar** (1 machines, 0 shapes)
 
-Coleco Telstar (1976).
+Coleco Telstar (1976) *built*.
 
 **Commodore 8-bit** (4 machines, 0 shapes)
 
@@ -788,13 +788,13 @@ Duracell Coppertop AA battery *built*, Duracell Coppertop AAA battery *built*, D
 
 Energizer MAX AA battery *built*, Energizer MAX AAA battery *built*, Energizer MAX C battery *built*, Energizer MAX D battery *built*.
 
-**Entex Adventure Vision** (1 machines, 1 shapes)
+**Entex Adventure Vision** (1 machines, 0 shapes)
 
-Entex Adventure Vision (1982).
+Entex Adventure Vision (1982) *built*.
 
-**Fairchild Channel F** (2 machines, 1 shapes)
+**Fairchild Channel F** (2 machines, 0 shapes)
 
-Channel F Videocart (1976) *built*, Fairchild Channel F (1976).
+Channel F Videocart (1976) *built*, Fairchild Channel F (1976) *built*.
 
 **Fujifilm and Olympus xD-Picture Card** (1 machines, 0 shapes)
 
@@ -864,13 +864,13 @@ GoPro HD HERO (2010) *built*, GoPro HD HERO2 (2011) *built*, GoPro HERO3 Black (
 
 GoPro MAX (2019) *built*.
 
-**Goldstar 3DO** (1 machines, 1 shapes)
+**Goldstar 3DO** (1 machines, 0 shapes)
 
-3DO (Goldstar GDO-101) (1994).
+3DO (Goldstar GDO-101) (1994) *built*.
 
-**INTV Intellivision** (1 machines, 1 shapes)
+**INTV Intellivision** (1 machines, 0 shapes)
 
-INTV Super Pro System (Intellivision III) (1985).
+INTV Super Pro System (Intellivision III) (1985) *built*.
 
 **Insta360** (8 machines, 0 shapes)
 
@@ -880,17 +880,17 @@ Insta360 ONE X (2018) *built*, Insta360 ONE X2 (2020) *built*, Insta360 X3 (2022
 
 Zip disk (100 MB) (1994) *built*.
 
-**Lenovo Legion Go** (1 machines, 1 shapes)
+**Lenovo Legion Go** (1 machines, 0 shapes)
 
-Legion Go (2023).
+Legion Go (2023) *built*.
 
-**MSI Claw** (1 machines, 1 shapes)
+**MSI Claw** (1 machines, 0 shapes)
 
-Claw (2024).
+Claw (2024) *built*.
 
-**Magnavox Odyssey** (5 machines, 1 shapes)
+**Magnavox Odyssey** (5 machines, 0 shapes)
 
-Magnavox Odyssey (1972) *built*, Odyssey 100 (1975), Odyssey 200 (1975) *built*, Magnavox Odyssey² / Philips Videopac G7000 (1978) *built*, Odyssey 2 cartridge (1978) *built*.
+Magnavox Odyssey (1972) *built*, Odyssey 100 (1975) *built*, Odyssey 200 (1975) *built*, Magnavox Odyssey² / Philips Videopac G7000 (1978) *built*, Odyssey 2 cartridge (1978) *built*.
 
 **Mattel Intellivision** (4 machines, 0 shapes)
 
@@ -1024,9 +1024,9 @@ Microcassette (1969) *built*.
 
 Panasonic Q (2001) *built*.
 
-**Panic Playdate** (1 machines, 1 shapes)
+**Panic Playdate** (1 machines, 0 shapes)
 
-Playdate (2022).
+Playdate (2022) *built*.
 
 **Philips Tapes** (1 machines, 0 shapes)
 
@@ -1068,9 +1068,9 @@ Sega Mark III (1985) *built*, Master System (original) (1986) *built*, Master Sy
 
 Dreamcast Visual Memory Unit (1998) *built*, Dreamcast Visual Memory Unit cap (1998) *built*.
 
-**Sega Pico** (1 machines, 1 shapes)
+**Sega Pico** (1 machines, 0 shapes)
 
-Pico (1993).
+Pico (1993) *built*.
 
 **Sega SG-1000** (6 machines, 0 shapes)
 
@@ -1108,9 +1108,9 @@ PSP (PSP-1000) (2004) *built*, PSP-1000 battery (2004) *built*, PSP Slim & Lite 
 
 PlayStation (SCPH-1000) (1994) *built*, PlayStation controller (SCPH-1010) (1994) *built*, DualShock (SCPH-1200) (1997) *built*, PocketStation (1999) *built*, PS one (SCPH-100) (2000) *built*, PlayStation Classic (2018) *built*.
 
-**Sony PlayStation 2** (3 machines, 1 shapes)
+**Sony PlayStation 2** (3 machines, 0 shapes)
 
-PlayStation 2 (fat) (2000) *built*, PSX (DESR) (2003), PlayStation 2 Slim (2004) *built*.
+PlayStation 2 (fat) (2000) *built*, PSX (DESR) (2003) *built*, PlayStation 2 Slim (2004) *built*.
 
 **Sony PlayStation 3** (5 machines, 0 shapes)
 
@@ -1120,9 +1120,9 @@ PlayStation 3 (original) (2006) *built*, PlayStation 3 USB charging cable (2006)
 
 DualShock 4 (CUH-ZCT1) (2013) *built*, PlayStation 4 (original) (2013) *built*, PlayStation 4 USB charging cable (2013) *built*, PlayStation 4 Pro (2016) *built*, PlayStation 4 Slim (2016) *built*.
 
-**Sony PlayStation 5** (8 machines, 2 shapes)
+**Sony PlayStation 5** (8 machines, 0 shapes)
 
-DualSense (CFI-ZCT1W) (2020) *built*, PlayStation 5 (2020) *built*, PlayStation 5 Digital Edition (2020) *built*, PlayStation 5 vertical stand (2020) *built*, PlayStation 5 Slim (2023), PlayStation 5 Slim Digital Edition (2023), PlayStation Portal (2023) *built*, PlayStation 5 Pro (2024) *built*.
+DualSense (CFI-ZCT1W) (2020) *built*, PlayStation 5 (2020) *built*, PlayStation 5 Digital Edition (2020) *built*, PlayStation 5 vertical stand (2020) *built*, PlayStation 5 Slim (2023) *built*, PlayStation 5 Slim Digital Edition (2023) *built*, PlayStation Portal (2023) *built*, PlayStation 5 Pro (2024) *built*.
 
 **Sony Tapes** (4 machines, 0 shapes)
 
@@ -1132,17 +1132,17 @@ Betamax cassette (1975) *built*, Elcaset (1976) *built*, Video8 cassette (1985) 
 
 PlayStation Vita (PCH-1000) (2011) *built*, PlayStation TV (Vita TV) (2013) *built*, PlayStation Vita (PCH-2000) (2013) *built*.
 
-**Tapwave Zodiac** (1 machines, 1 shapes)
+**Tapwave Zodiac** (1 machines, 0 shapes)
 
-Tapwave Zodiac (2003).
+Tapwave Zodiac (2003) *built*.
 
-**Tiger Electronics Game.com** (1 machines, 1 shapes)
+**Tiger Electronics Game.com** (1 machines, 0 shapes)
 
-Game.com (1997).
+Game.com (1997) *built*.
 
-**Tiger Electronics R-Zone** (1 machines, 1 shapes)
+**Tiger Electronics R-Zone** (1 machines, 0 shapes)
 
-R-Zone (1995).
+R-Zone (1995) *built*.
 
 **Valve Steam Controller** (6 machines, 0 shapes)
 
@@ -1150,7 +1150,7 @@ Steam Controller (2015) *built*, Steam Controller AA cell (2015) *built*, Steam 
 
 **Valve Steam Deck** (3 machines, 0 shapes)
 
-Steam Deck (LCD) (2022) *built*, Steam Deck LCD AC adapter (US) (2022) *built*, Steam Deck (OLED) (2023).
+Steam Deck (LCD) (2022) *built*, Steam Deck LCD AC adapter (US) (2022) *built*, Steam Deck (OLED) (2023) *built*.
 
 **Various Open reel tape** (1 machines, 0 shapes)
 
@@ -1164,11 +1164,11 @@ YubiKey NEO (2012) *built*, YubiKey Nano (2012) *built*, YubiKey 4 (2015) *built
 
 iQue Player (2003) *built*.
 
-### Phase 3: Retro home computers (72 machines, 19 shapes to build)
+### Phase 3: Retro home computers (72 machines, 13 shapes to build)
 
-**Acorn Archimedes** (1 machines, 1 shapes)
+**Acorn Archimedes** (1 machines, 0 shapes)
 
-Acorn Archimedes A3000 (1989).
+Acorn Archimedes A3000 (1989) *built*.
 
 **Acorn BBC Micro** (4 machines, 2 shapes)
 
@@ -1186,9 +1186,9 @@ Amstrad CPC 464 (1984) *built*, Amstrad CPC 6128 (1985) *built*.
 
 ZX Spectrum +2 (1986) *built*, ZX Spectrum +3 (1987) *built*.
 
-**Apple I** (1 machines, 1 shapes)
+**Apple I** (1 machines, 0 shapes)
 
-Apple I (1976).
+Apple I (1976) *built*.
 
 **Apple II** (6 machines, 4 shapes)
 
@@ -1222,21 +1222,21 @@ Commodore PET 2001 (1977) *built*.
 
 IBM Personal Computer 5150 (1981) *built*, IBM Personal Computer XT 5160 (1983) *built*, IBM PCjr (1984) *built*, IBM Personal Computer AT 5170 (1984) *built*.
 
-**IMSAI** (1 machines, 1 shapes)
+**IMSAI** (1 machines, 0 shapes)
 
-IMSAI 8080 (1975).
+IMSAI 8080 (1975) *built*.
 
-**MITS Altair** (1 machines, 1 shapes)
+**MITS Altair** (1 machines, 0 shapes)
 
-Altair 8800 (1975).
+Altair 8800 (1975) *built*.
 
-**Non-Linear Systems Kaypro** (1 machines, 1 shapes)
+**Non-Linear Systems Kaypro** (1 machines, 0 shapes)
 
-Kaypro II (1982).
+Kaypro II (1982) *built*.
 
-**Osborne** (1 machines, 1 shapes)
+**Osborne** (1 machines, 0 shapes)
 
-Osborne 1 (1981).
+Osborne 1 (1981) *built*.
 
 **Panasonic MSX** (2 machines, 0 shapes)
 
@@ -2008,15 +2008,15 @@ Sony Walkman TPS-L2 (1979) *built*, Sony Walkman WM-2 (1981) *built*, Sony Walkm
 
 iRiver H320.
 
-### Phase 15: Laptops (12 machines, 10 shapes to build)
+### Phase 15: Laptops (12 machines, 8 shapes to build)
 
 **ASUS Eee PC** (1 machines, 1 shapes)
 
 ASUS Eee PC 701.
 
-**Compaq Portable** (1 machines, 1 shapes)
+**Compaq Portable** (1 machines, 0 shapes)
 
-Compaq Portable (1983).
+Compaq Portable (1983) *built*.
 
 **Dell XPS** (1 machines, 1 shapes)
 
@@ -2046,9 +2046,9 @@ ThinkPad T480, ThinkPad X1 Carbon (1st Gen).
 
 Sony VAIO PCG-505 (1997).
 
-**Toshiba T series** (1 machines, 1 shapes)
+**Toshiba T series** (1 machines, 0 shapes)
 
-Toshiba T1100 (1985).
+Toshiba T1100 (1985) *built*.
 
 ### Phase 16: Headsets (4 machines, 4 shapes to build)
 
