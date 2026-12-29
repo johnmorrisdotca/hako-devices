@@ -103,10 +103,10 @@ export const LAPTOP_ROWS: readonly (readonly [string, string, Size, Partial<Reco
   ["macintosh-powerbook-540c", "Macintosh PowerBook 540c", [292, 246, 58], { serial: 1, audio: 1, power: 1 }],
   ["macintosh-powerbook-500-with-powerpc", "Macintosh PowerBook 500 with PowerPC", [292, 246, 58], { serial: 1, audio: 1, power: 1 }],
   ["macintosh-powerbook-550c", "Macintosh PowerBook 550c", [292, 246, 58], { serial: 1, audio: 1, power: 1 }],
-  ["macintosh-powerbook-3400c-180", "Macintosh PowerBook 3400c/180", [292, 241, 61], { serial: 1, audio: 2, ethernet: 1, power: 1 }],
+  ["macintosh-powerbook-3400c-180", "Macintosh PowerBook 3400c/180", [292, 241, 61], { serial: 1, audio: 2, power: 1 }],
   ["macintosh-powerbook-3400c-200", "Macintosh PowerBook 3400c/200", [292, 241, 61], { serial: 1, audio: 2, ethernet: 1, power: 1 }],
   ["macintosh-powerbook-3400c-240", "Macintosh PowerBook 3400c/240", [292, 241, 61], { serial: 1, audio: 2, ethernet: 1, power: 1 }],
   ["powerbook-g3-1997", "PowerBook G3 (1997)", [292, 241, 61], { serial: 1, audio: 2, ethernet: 1, power: 1 }],
-  ["powerbook-g3-series", "PowerBook G3 Series", [323, 264, 51], { serial: 1, audio: 2, ethernet: 1, power: 1 }],
-  ["powerbook-firewire", "PowerBook (FireWire)", [323, 264, 43], { "usb-a": 2, audio: 2, ethernet: 1, power: 1 }],
+  ["powerbook-g3-series", "PowerBook G3 Series", [323, 264, 51], { serial: 1, vga: 1, audio: 2, ethernet: 1, power: 1 }],
+  ["powerbook-firewire", "PowerBook (FireWire)", [323, 264, 43], { "usb-a": 2, vga: 1, audio: 1, ethernet: 1, power: 1 }],
 ];

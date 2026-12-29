@@ -91,7 +91,7 @@ const TITANIUM: Row = {
   pad: { w: 96, d: 62, gap: 18, button: true, mat: "shell-titanium" }, frame: "shell-titanium",
   latch: true, bar: "console-white", catch: [11, 40], slot: [106, 118], button: [153, 37, 6, "steel"],
   grilles: [{ x: -149, z: 66, w: 18, d: 34 }, { x: 149, z: 72, w: 18, d: 34 }],
-  left: [["jack", 12], ["vent", 34, { long: 30 }], ["card", 84]], right: [["lock", 20], ["vent", 58, { long: 40 }]], rear: [["slots", 200]], screen: [322, 214],
+  left: [["vent", 34, { long: 30 }], ["card", 84]], right: [["lock", 20], ["vent", 58, { long: 40 }]], rear: [["slots", 200]], screen: [322, 214],
 };
 /** One row for each of the models that share a body. */
 const each = (body: Row, keys: string): Record<string, Row> => Object.fromEntries(keys.split(" ").map((key) => [key, body]));

@@ -4,9 +4,9 @@ import type { LaptopSpec } from "./laptop.ts";
 // The PowerBook 140 to 180c: one case, a hinge of five barrels with the speaker in the middle one, the ball between two curved buttons.
 const PB_100: LaptopSpec = {
   size: [285.8, 236.2, 57.1], radius: 8, shell: "shell-slate", lid: 22, open: 112, hinge: [16, 218], frame: "shell-slate",
-  keys: { u: 18.6, gap: 2.2, layout: "powerbook", top: 32, well: "tray", cap: "shell-slate", rise: 3, travel: 2.4, legends: "ibook", over: { "ball-button": { rise: 3.4 }, "front-button": { rise: 3.8 } } },
-  ball: { z: 158, r: 14 },
-  barrels: { r: 8.5, parts: [[-128, -98], [-98, -45], [-45, 45], [45, 98], [98, 128]], slots: 20 },
+  keys: { u: 18.6, gap: 2.2, layout: "powerbook", top: 32, well: "tray", cap: "shell-slate", rise: 3, travel: 2.4, legends: "ibook", over: { "ball-button": { rise: 4.6 }, "front-button": { rise: 5 } } },
+  ball: { z: 158, r: 14, gap: 2 }, buttonGap: 1.8,
+  barrels: { r: 9.5, lift: 6.5, parts: [[-129, -99], [-97, -46], [-44, 44], [46, 97], [99, 129]], slots: 20 },
   plates: [{ x: 0, z: 27, w: 266, d: 6, h: 2.5, material: "shell-slate" }, { x: 0, z: 127.5, w: 278, d: 4, h: 2, material: "shell-slate" }],
   lidPanel: { w: 232, ends: 48, middle: 72 }, grooves: { w: 250, n: 22 }, slide: true,
   left: [["vent", 100, { long: 30 }]], right: [["floppy", 81]], rear: [["door", 9, 177], ["lock", 208], ["jack", 272]],
@@ -42,28 +42,42 @@ const DUO_KEYS = {
     "ball-button": [[-23, 86], [23, 86], [22, 112], [15, 111], [11, 104], [0, 101], [-11, 104], [-15, 111], [-22, 112]],
     "front-button": [[-30, 157], [18, 157], [18, 188], [-30, 188]],
   },
-  over: { "ball-button": { rise: 2.6 }, "front-button": { rise: 2.6 } },
+  // the buttons are the case's colour, whatever the keys are
+  over: { "ball-button": { cap: "shell-slate", rise: 2.6 }, "front-button": { cap: "shell-slate", rise: 2.6 } },
 } as const;
 const roundKey = (x: number, z: number) => ({ x, z, w: 5.4, d: 5.4, h: 1.6, r: 2.6, material: "plastic-black" as const });
+// the flat bar under the screen, which ends below a picture `chin` up, and the two bumpers at the top
+const duoLid = (chin: number) => [{ x: 0, z: chin / 2, w: 184, d: chin - 6, h: 0.6, material: "shell-slate" as const }, { x: -93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" as const }, { x: 93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" as const }];
 const DUO: LaptopSpec = {
   size: [276.9, 215.9, 35.6], radius: 9, shell: "shell-slate", lid: 12, open: 108, hinge: [9, 200], frame: "shell-slate",
   keys: DUO_KEYS, ball: { z: 140, r: 11.5 },
   barrels: { r: 4.5, parts: [[-137, -76], [-76, -20], [-20, 44], [44, 103], [103, 137]] },
   // the power key behind the keyboard and the sleep light at the front
   plates: [{ x: 92, z: 11, w: 20, d: 5.5, h: 1.6, r: 2.6, material: "shell-slate" }, { x: 28, z: 196, w: 11, d: 3.5, h: 0.2, material: "hole" }],
-  // the flat bar under the screen, the two bumpers at the top and the four round keys
-  lidPlates: [{ x: 10, z: 23, w: 184, d: 40, h: 0.6, material: "shell-slate" }, { x: -93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" }, { x: 93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" }, roundKey(115, 22), roundKey(129, 22), roundKey(115, 12), roundKey(129, 12)],
-  lidHoles: [{ x: -96, cols: 7, rows: 7, z: 24, h: 0 }],
+  // the four round keys
+  lidPlates: [...duoLid(46), roundKey(115, 22), roundKey(129, 22), roundKey(115, 12), roundKey(129, 12)],
+  // the speaker in the margin left of the picture, outside it
+  lidHoles: [{ x: -118, cols: 7, rows: 7, z: 24, h: 0 }],
   slide: true,
   // the 9-inch screen; the colour models have another
   screen: [194, 121], chin: 46,
 };
-const DUO_COLOUR: LaptopSpec = { ...DUO, size: [276.9, 215.9, 38.1], lid: 14, screen: [171, 128], chin: 40 };
+// the colour models have the speaker right of the picture with two round keys under it
+const DUO_COLOUR: LaptopSpec = { ...DUO, size: [276.9, 215.9, 38.1], lid: 14, screen: [171, 128], chin: 40, lidPlates: [...duoLid(40), roundKey(112, 30), roundKey(112, 18)], lidHoles: [{ x: 112, cols: 7, rows: 9, z: 66, h: 0 }] };
 // the 2300c has a trackpad where the others have the ball
-const DUO_2300: LaptopSpec = { ...DUO_COLOUR, keys: { ...DUO_KEYS, buttons: { "front-button": DUO_KEYS.buttons["front-button"] } }, ball: undefined, pad: { w: 50, d: 38, gap: 42, mat: "plastic-black" }, screen: [193, 145], chin: 30 };
+// its keys are light grey, and its two round keys are over the speaker
+const DUO_2300: LaptopSpec = {
+  ...DUO_COLOUR, keys: { ...DUO_KEYS, cap: "plastic-stone-grey", buttons: { "front-button": DUO_KEYS.buttons["front-button"] } }, ball: undefined, pad: { w: 50, d: 38, gap: 42, mat: "plastic-black" }, screen: [193, 145], chin: 30,
+  lidPlates: [...duoLid(30), roundKey(118, 72), roundKey(118, 61)], lidHoles: [{ x: 118, cols: 7, rows: 7, z: 36, h: 0 }],
+};
 
 // The PowerBook 1400: the 5300's keys with a long speaker behind them and a disc drive in the front.
 const PB_1400: LaptopSpec = {
+  // wider at the front than at the hinge, and the lid wider at its top than at its foot
+  outline: {
+    base: { side: [[0, 6], [0.15, 7], [0.4, 4], [0.65, 3], [0.85, 0], [1, 2]], back: 5, front: 9 },
+    lid: { side: [[0, 7], [0.5, 3.5], [1, 0]], back: 4, front: 10, bow: 3.5 },
+  },
   size: [292, 229, 54], radius: 12, shell: "plastic-charcoal", lid: 18, open: 110, hinge: [14, 212], frame: "plastic-charcoal", latch: true,
   keys: { u: 18, gap: 2.2, layout: "powerbook-pad", last: "power", top: 37, well: "tray", cap: "plastic-char", rise: 2.6, travel: 2, legends: "ibook", buttons: { "front-button": [[-26, 166], [26, 166], [26, 185], [-26, 185]] }, over: { "front-button": { cap: "plastic-charcoal", rise: 1.2 } } },
   pad: { w: 54, d: 47, gap: 38, mat: "plastic-black" },
@@ -83,8 +97,10 @@ const PB_1400: LaptopSpec = {
 
 // The PowerBook 500: round in front, a speaker in each top corner of the lid, function keys and a trackpad with its button.
 const PB_500: LaptopSpec = {
-  size: [292.1, 246.4, 58.4], radius: 22, shell: "plastic-dove-grey", lid: 20, open: 110, hinge: [16, 222], frame: "plastic-dove-grey", bare: true,
-  keys: { u: 18.4, gap: 2.2, layout: "powerbook-pad", last: "power", top: 36, well: "tray", cap: "shell-slate", rise: 2.8, travel: 2.2, legends: "ibook", buttons: { "front-button": [[-30, 162], [30, 162], [28, 184], [10, 188], [-10, 188], [-28, 184]] }, over: { "front-button": { cap: "plastic-dove-grey", rise: 1.4 } } },
+  // round in front, with a slightly bowed top edge on the lid
+  outline: { base: { side: [[0, 0], [1, 0]], back: 10, front: 28, bow: 4 }, lid: { side: [[0, 0], [1, 0]], back: 8, front: 16, bow: 5 } },
+  size: [292.1, 246.4, 58.4], radius: 22, shell: "plastic-blue-grey", lid: 20, open: 110, hinge: [16, 222], frame: "plastic-blue-grey", bare: true,
+  keys: { u: 18.4, gap: 2.2, layout: "powerbook-pad", last: "power", top: 36, well: "tray", cap: "shell-slate", rise: 2.8, travel: 2.2, legends: "ibook", buttons: { "front-button": [[-30, 162], [30, 162], [28, 184], [10, 188], [-10, 188], [-28, 184]] }, over: { "front-button": { cap: "plastic-blue-grey", rise: 1.4 } } },
   pad: { w: 58, d: 42, gap: 54, mat: "shell-slate" },
   barrels: { r: 6, parts: [[-138, -104], [-102, 102], [104, 138]], material: "plastic-char" },
   lidPlates: [
@@ -115,7 +131,10 @@ const PB_3400: LaptopSpec = {
   screen: [246, 185], chin: 28,
 };
 // The PowerBook G3 of 1998: wide and black with rounded sides, a kidney-shaped button under a rounded trackpad.
+// The base's soft waist, traced from the FireWire model's photograph; estimated for the G3 Series.
+const G3_BASE = { side: [[0, 1], [0.25, 3.3], [0.4, 3.8], [0.72, 0], [0.86, 1], [1, 4]] as const, back: 10, front: 16, bow: 5 };
 const PB_G3: LaptopSpec = {
+  outline: { base: G3_BASE, lid: { side: [[0, 6], [0.2, 3], [0.48, 7], [0.75, 2], [0.9, 0], [1, 3]], back: 16, front: 14 } },
   size: [322.6, 264.2, 50.8], radius: 34, shell: "matt-black", lid: 17, open: 108, hinge: [20, 240], frame: "matt-black", latch: true,
   keys: { u: 18.6, gap: 2.2, layout: "powerbook-pad", last: "power", top: 48, well: "tray", cap: "plastic-black", rise: 2.6, travel: 2, legends: "ibook", buttons: { "front-button": [[-36, 173], [-20, 167], [0, 173], [20, 167], [36, 173], [37, 185], [28, 193], [0, 189], [-28, 193], [-37, 185]] }, over: { "front-button": { cap: "plastic-char", rise: 2 } } },
   pad: { w: 62, d: 44, gap: 50, mat: "plastic-char" },
@@ -129,7 +148,8 @@ export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   ...Object.fromEntries(["140", "145", "145b", "160", "165", "170", "180"].map((model) => [`macintosh-powerbook-${model}`, PB_100])),
   "macintosh-powerbook-165c": { ...PB_100, screen: [192, 120], chin: 70 },
   "macintosh-powerbook-180c": { ...PB_100, size: [285.8, 236.2, 59.4], screen: [171, 128], chin: 62 },
-  ...Object.fromEntries(["210", "230", "250", "280"].map((model) => [`macintosh-powerbook-duo-${model}`, DUO])),
+  ...Object.fromEntries(["210", "250", "280"].map((model) => [`macintosh-powerbook-duo-${model}`, DUO])),
+  "macintosh-powerbook-duo-230": { ...DUO, keys: { ...DUO_KEYS, cap: "plastic-stone-grey" } },
   "macintosh-powerbook-duo-270c": DUO_COLOUR,
   "macintosh-powerbook-duo-280c": DUO_COLOUR,
   "macintosh-powerbook-duo-2300c-100": DUO_2300,
@@ -141,7 +161,7 @@ export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   "powerbook-g3-1997": PB_3400,
   "powerbook-g3-series": PB_G3,
   // the FireWire model is thinner, with the 14.1-inch screen and bronze-coloured keys
-  "powerbook-firewire": { ...PB_G3, keys: { ...PB_G3.keys, cap: "key-brown" }, size: [322.6, 264.2, 43.2], lid: 14, screen: [287, 215], chin: 17 },
+  "powerbook-firewire": { ...PB_G3, outline: { base: G3_BASE, lid: { side: [[0, 4], [0.25, 0.5], [0.45, 1.8], [0.72, 0], [1, 1.5]], back: 16, front: 10 } }, keys: { ...PB_G3.keys, cap: "key-brown" }, size: [322.6, 264.2, 43.2], lid: 14, screen: [287, 215], chin: 17 },
   "macintosh-powerbook-190": PB_5300_GREY,
   "macintosh-powerbook-190cs": PB_5300,
   "macintosh-powerbook-5300-100": PB_5300_GREY,

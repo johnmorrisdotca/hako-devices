@@ -9,6 +9,7 @@ import { bayShape, type Hinges, hinges, type Plate, type Port, type RearPort, re
 
 export type { Port };
 import { type KeyboardSize, type LaptopKey, laptopKeys } from "./laptop-keys.ts";
+import { type Outline, outlineShape } from "./laptop-outline.ts";
 import type { LegendSet } from "./legends.ts";
 import { perforation } from "./macs.ts";
 import { litScreen } from "./screens.ts";
@@ -18,6 +19,8 @@ export interface LaptopSpec {
   size: readonly [number, number, number];
   /** The corner of the plan. */
   radius: number;
+  /** The base and the lid traced from a photograph, in place of the rounded rectangle. */
+  outline?: { base: Outline; lid: Outline };
   shell: Material;
   /** A palm rest of another material than the case: fabric, say. */
   deck?: Material;
@@ -46,10 +49,12 @@ export interface LaptopSpec {
   pad?: { w: number; d: number; gap?: number; x?: number; button?: boolean; mat?: Material };
   /** Where the lid turns, from the back edge, and how far it reaches from there. Left out: at the back, over the whole depth. */
   hinge?: readonly [number, number];
-  /** A trackball on the middle line: from the back edge, and its radius. */
-  ball?: { z: number; r: number };
-  /** A hinge of round barrels side by side: their radius, each one's left and right end, and how many slots for the speaker the middle one has. */
-  barrels?: { r: number; parts: readonly (readonly [number, number])[]; slots?: number; material?: Material };
+  /** A trackball on the middle line: from the back edge, its radius and the dark gap round its ring and round itself. */
+  ball?: { z: number; r: number; gap?: number };
+  /** A dark gap this wide round each button of another shape, so that it stands out of the deck. */
+  buttonGap?: number;
+  /** A hinge of round barrels side by side: their radius, each one's left and right end, how high above the deck their middles are and how many slots for the speaker the middle one has. */
+  barrels?: { r: number; lift?: number; parts: readonly (readonly [number, number])[]; slots?: number; material?: Material };
   /** A raised panel on the back of the lid from the hinge, deeper in the middle than at its ends. */
   lidPanel?: { w: number; ends: number; middle: number };
   /** Ribs down the back of the lid, from the panel to near the front: the width they are spread over and how many. */
@@ -129,7 +134,8 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   const edge = Math.min(3.2, base * 0.24);
   // over a bay the deck is a plate of its own
   const tall = s.pack ? base - 3 : base;
-  const body = slab(s.pack ? bayShape(w, d, s.radius, s.pack) : roundedSquare(w, d, s.radius, 8), tall, s.pack ? Math.min(edge, 2) : edge, { curve: 8, bevelSeg: s.pack ? 2 : 3 });
+  const plan = s.outline ? outlineShape(s.outline.base, w, d) : roundedSquare(w, d, s.radius, 8);
+  const body = slab(s.pack ? bayShape(w, d, s.radius, s.pack) : plan, tall, s.pack ? Math.min(edge, 2) : edge, { curve: 8, bevelSeg: s.pack ? 2 : 3 });
   if (s.taper !== undefined) {
     const at = body.getAttribute("position");
     for (let i = 0; i < at.count; i++) at.setY(i, tall - (tall - at.getY(i)) * (1 - low(at.getZ(i)) / tall));
@@ -180,19 +186,23 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
     m.add(pad.mat ?? (s.deck ? "plastic-dove-grey" : s.shell), rbox(pad.w, 0.3, pad.d, 4.5, 2), [pad.x, top + 0.06, pad.z]);
     if (pad.button) m.add("hole", plane(pad.w, 0.8), [pad.x, top + 0.23, pad.z + pad.d / 2 - 13], [-90, 0, 0]);
   }
+  const gap = s.buttonGap;
+  if (gap)
+    for (const key of keys)
+      if (key.outline) m.add("hole", slab(new THREE.Shape(key.outline.map(([x, z]) => new THREE.Vector2(x * (1 + (2 * gap) / key.w), -z * (1 + (2 * gap) / key.d)))), 0.5, 0), [key.x, top, key.z]);
   if (s.ball) {
-    const { z, r } = s.ball;
+    const { z, r, gap: round = 0.8 } = s.ball;
     const at = -d / 2 + z;
-    m.add("hole", cyl(r * 1.38 + 0.8, 0.4, 32), [0, top + 0.1, at]);
-    m.add(s.shell, cyl(r * 1.38, 3, 32), [0, top + 1.5, at]);
-    m.add("hole", cyl(r + 0.8, 0.4, 32), [0, top + 3, at]);
+    m.add("hole", cyl(r * 1.38 + round, 0.4, 32), [0, top + 0.1, at]);
+    m.add(s.shell, cyl(r * 1.38, 3, 32, r * 1.3), [0, top + 1.5, at]);
+    m.add("hole", cyl(r + round, 0.4, 32), [0, top + 3, at]);
     const dome = lathe(Array.from({ length: 7 }, (_, i): [number, number] => [r * Math.cos((i * Math.PI) / 12), r * 0.75 * Math.sin((i * Math.PI) / 12)]), 28);
     m.add("plastic-grey", dome, [0, top + 2.9, at]);
   }
   if (s.barrels) {
-    const { r, parts, slots = 0, material = s.shell } = s.barrels;
-    for (const [from, to] of parts) m.add(material, cyl(r, to - from - 0.8, 24), [(from + to) / 2, base + 0.6, -d / 2 + axis], [0, 0, 90]);
-    for (let i = 0; i < slots; i++) m.add("hole", box(1.5, 0.6, r * 0.9), [(i - (slots - 1) / 2) * 3, base + 0.6 + r * 0.72, -d / 2 + axis + r * 0.72], [45, 0, 0]);
+    const { r, parts, slots = 0, material = s.shell, lift = 0.6 } = s.barrels;
+    for (const [from, to] of parts) m.add(material, cyl(r, to - from - 0.8, 24), [(from + to) / 2, base + lift, -d / 2 + axis], [0, 0, 90]);
+    for (let i = 0; i < slots; i++) m.add("hole", box(1.5, 0.6, r * 0.9), [(i - (slots - 1) / 2) * 3, base + lift + r * 0.72, -d / 2 + axis + r * 0.72], [45, 0, 0]);
   }
   const lip = base - low(d / 2);
   if (s.catch) {
@@ -214,8 +224,10 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   m.lidFrame = frame;
   m.lidLength = L;
   const lw = s.lidWidth ?? w;
-  m.add(s.shell, slab(roundedSquare(lw, L, s.radius, 8), lid, Math.min(1.5, lid / 3), { curve: 8, bevelSeg: 3 }), [0, 0, L / 2], [0, 0, 0], { frame });
-  m.add(s.frame ?? "bezel", rbox(lw - 2.4, 0.6, L - 2.4, Math.max(1, s.radius - 1.2), 2), [0, -0.2, L / 2], [0, 0, 0], { frame });
+  const lidShape = (grow: number, r: number) => (s.outline ? outlineShape(s.outline.lid, lw - grow, L - grow) : roundedSquare(lw - grow, L - grow, r, 8));
+  m.add(s.shell, slab(lidShape(0, s.radius), lid, Math.min(1.5, lid / 3), { curve: 8, bevelSeg: 3 }), [0, 0, L / 2], [0, 0, 0], { frame });
+  // the frame about the picture follows the lid's own outline
+  m.add(s.frame ?? "bezel", slab(lidShape(2.4, Math.max(1, s.radius - 1.2)), 0.6, 0), [0, -0.5, L / 2], [0, 0, 0], { frame });
   // the outside of the lid, upright to someone behind it
   m.printFace("lid", [0, lid + 0.04, L / 2], [90, 180, 0], 120, 24, frame);
   if (s.hinges) hinges(m, w, d, base, s.hinges);
@@ -227,7 +239,9 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   if (s.lidTop) m.add(s.lidTop, rbox(lw - 5, 0.06, L - 5, 0.03, 1), [0, lid, L / 2], [0, 0, 0], { frame });
   if (s.latch) {
     m.add("hole", rbox(14, 0.4, 2.4, 0.2, 1), [0, -0.5, L - 3.4], [0, 0, 0], { frame });
-    for (const x of [-lw / 2 + 7, lw / 2 - 7]) m.add("band-grey", cyl(2.2, 0.8, 16), [x, -0.45, L - 7], [0, 0, 0], { frame });
+    // inside the corner's curve, however wide it is
+    const pad2 = Math.max(7, (s.outline?.lid.front ?? s.radius) * 0.3 + 5);
+    for (const x of [-lw / 2 + pad2, lw / 2 - pad2]) m.add("band-grey", cyl(2.2, 0.8, 16), [x, -0.45, L - pad2 - (s.outline?.lid.bow ?? 0)], [0, 0, 0], { frame });
   } else if (!s.slide && !s.bare) m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
   for (const plate of s.lidPlates ?? []) m.add(plate.material, rbox(plate.w, plate.h, plate.d, plate.r ?? Math.min(0.4, plate.h / 3), 1), [plate.x, -0.5 - plate.h / 2, plate.z], [0, 0, 0], { frame });
   for (const { x = 0, cols, rows, z, h } of s.lidHoles ?? [])

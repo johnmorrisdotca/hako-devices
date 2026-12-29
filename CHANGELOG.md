@@ -8,17 +8,12 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew forty PowerBooks from before the G4: the 100 series, the Duo, the 190 and 5300, the 1400, the 500 series, the 3400c and the G3. Every key is written on and goes down when pressed. / G4より前の PowerBook を40台描きました。100シリーズ、Duo、190と5300、1400、500シリーズ、3400c、G3です。どのキーにも文字があり、押せます。
 - Drew thirty iBooks and PowerBooks: the white 12 and 14-inch iBooks, the aluminium 12 and 15-inch PowerBooks and the titanium ones. Every key is written on and goes down when pressed. / iBook と PowerBook を30種描きました。白い12インチと14インチの iBook、アルミの12インチと15インチの PowerBook、チタンの PowerBook です。どのキーにも文字があり、押せます。
 - Drew seven later Apple keyboards: the USB, Pro and white keyboards, the 2007 Wireless Keyboard and three Magic Keyboards. Every key is written on and goes down when pressed. / Appleの後のキーボードを7種描きました。USB Keyboard、Pro Keyboard、白いApple Keyboard、2007年のWireless Keyboard、Magic Keyboardの3種です。どのキーにも文字があり、押せます。
 - Drew seven Apple desk keyboards and keypads: the Macintosh Plus Keyboard and Numeric Keypad, the M0116 and Desktop Bus keyboards, Apple Keyboard II and both Extended Keyboards. Every key is written on and goes down when pressed. / Appleのキーボードとテンキーを7種描きました。Macintosh Plus Keyboard、Macintosh Numeric Keypad、M0116、Desktop Bus Keyboard、Apple Keyboard II、Extended Keyboardの2種です。どのキーにも文字があり、押せます。
 - Drew eleven Apple mice: the Lisa, Macintosh, Mouse II and IIe, both Desktop Bus mice, the Pro Mouse, the Mighty Mouse and three Magic Mice. Their buttons and tops click. / Appleのマウスを11種描きました。Lisa、Macintosh、Mouse II、Mouse IIe、Desktop Bus Mouseの2種、Pro Mouse、Mighty Mouse、Magic Mouseの3世代です。ボタンや本体の上面はクリックできます。
-- Drew the Nokia 6131, the first phone here that folds: the lid opens on its hinge, the screen outside shows while it is shut, and every key inside goes down. / 折りたたみ携帯の第一弾、Nokia 6131 を描きました。ふたはヒンジで開き、閉じたときは外側の画面が見えます。内側のキーはすべて押せます。
-- Drew the Motorola PEBL U6 and KRZR K1, which open on their hinges, with keys that press. / 折りたたみ携帯の Motorola PEBL U6 と KRZR K1 を描きました。ヒンジで開き、キーは押せます。
-- Drew the Sony Ericsson Z530i, a folding phone with a camera and a small screen outside. / 折りたたみ携帯の Sony Ericsson Z530i を描きました。外側にカメラと小さな画面があります。
-- Drew the Sony Ericsson W580i, the first sliding phone here: the screen goes up off the number keys. / スライド式携帯の第一弾、Sony Ericsson W580i を描きました。画面側が上に動き、数字キーが現れます。
-- Drew the Sony Ericsson W595, a sliding phone, with its camera behind. / スライド式の Sony Ericsson W595 を描きました。背面のカメラも描いています。
-- Drew the Sony Ericsson Z710i, a folding phone with a camera and a screen outside. / 折りたたみ携帯の Sony Ericsson Z710i を描きました。外側にカメラと画面があります。
-- Drew the Samsung SGH-E250 and SGH-E900, sliding phones with their cameras on the back of the upper half. / スライド式携帯の Samsung SGH-E250 と SGH-E900 を描きました。上側の背面にはカメラがあります。
+- Drew nine folding and sliding phones: the Nokia 6131, the Motorola PEBL U6 and KRZR K1, the Sony Ericsson Z530i, Z710i, W580i and W595, and the Samsung SGH-E250 and SGH-E900. They open or slide, and their keys go down. / 折りたたみ携帯とスライド式携帯を9台描きました。Nokia 6131、Motorola PEBL U6とKRZR K1、Sony Ericsson Z530i、Z710i、W580i、W595、Samsung SGH-E250とSGH-E900です。開いたりスライドしたりして、キーは押せます。
 
 ## [1.14.0] - 2026-12-28
 

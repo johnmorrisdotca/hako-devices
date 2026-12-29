@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { type Box, type Material, roundedSquare, type Vec3 } from "../build/kit.ts";
 import { type LaptopSpec, laptopPlan } from "../build/laptop.ts";
 import { stickAt } from "../build/laptop-features.ts";
+import { outlinePoints } from "../build/laptop-outline.ts";
 import { type Drawing, type SolidStyle, X } from "./drawing.ts";
 import { homePicture } from "./pictures.ts";
 
@@ -28,10 +29,44 @@ const CAPS: Partial<Record<Material, readonly [string, string]>> = {
   "key-blue": ["#2a3a63", "#44598c"],
 };
 
+/** A traced outline pushed `height` along `up` from `foot`: the walls that face the viewer, then whichever of its two faces does. */
+function stood(d: Drawing, foot: readonly THREE.Vector3[], height: number, fills: { wall?: string; face?: string; back?: string; up?: THREE.Vector3 }, layer: number) {
+  const up = fills.up ?? new THREE.Vector3(0, 1, 0);
+  const head = foot.map((p) => p.clone().addScaledVector(up, height));
+  const middle = foot.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(foot.length);
+  const walls: Vec3[][] = [];
+  const edges: [Vec3, Vec3][] = [];
+  const far = fills.back !== undefined && d.facing(middle.clone().addScaledVector(up, height).toArray(), up.toArray());
+  for (let i = 0; i < foot.length; i++) {
+    const j = (i + 1) % foot.length;
+    const along = foot[j].clone().sub(foot[i]);
+    if (along.lengthSq() < 0.01) continue;
+    const out = along.clone().cross(up);
+    if (out.dot(foot[i].clone().sub(middle)) < 0) out.negate();
+    if (!d.facing(foot[i].clone().add(foot[j]).multiplyScalar(0.5).toArray(), out.toArray())) continue;
+    walls.push([foot[i], foot[j], head[j], head[i]].map((p) => p.toArray()));
+    // the edge away from the face that shows
+    const [a, b] = fills.back === undefined || far ? [foot[i], foot[j]] : [head[i], head[j]];
+    edges.push([a.toArray(), b.toArray()]);
+  }
+  d.shapes(walls, { fill: fills.wall, stroke: fills.wall, sw: 0.6 }, layer);
+  d.lines(edges, { stroke: LINE, sw: 2 }, layer + 0.05);
+  const face = fills.back === undefined || far ? head : foot;
+  d.flat(
+    face.map((p) => p.toArray()),
+    up.clone().multiplyScalar(face === head ? 1 : -1).toArray(),
+    { fill: face === head ? (fills.back ?? fills.face) : fills.face, stroke: LINE, sw: 1.6 },
+    layer + 0.1,
+  );
+}
+
 export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: readonly string[] = []) {
   const { w, d: depth, low, lid, base, keys, board, axis, L, sw, sh, sz, frame, rise, travel, pad } = laptopPlan(s);
   const shell = SHELLS[s.shell] ?? SILVER;
-  if (s.taper === undefined) d.rounded(0, 0, w, depth, s.radius, 0, base, shell, 4);
+  if (s.outline) {
+    const plan = outlinePoints(s.outline.base, w, depth, 10, 3);
+    stood(d, plan.map(([x, z]) => new THREE.Vector3(x, 0, z - depth / 2)), base, { wall: shell.front, face: shell.top }, 0);
+  } else if (s.taper === undefined) d.rounded(0, 0, w, depth, s.radius, 0, base, shell, 4);
   else {
     const plan = roundedSquare(w, depth, s.radius, 4).getPoints(4);
     const top = plan.map((p): Vec3 => [p.x, base, p.y]);
@@ -86,9 +121,13 @@ export function laptopDrawing(d: Drawing, model: Box, s: LaptopSpec, pressed: re
     d.circle(at, X, up, s.ball.r * 1.38, { fill: "#141c2a", stroke: LINE, sw: 0.6 }, 2.03);
     d.circle([0, base + 3, at[2]], X, up, s.ball.r, { fill: "#56657c", stroke: LINE, sw: 0.6 }, 2.04);
   }
-  if (s.barrels) for (const [from, to] of s.barrels.parts) d.rect([(from + to) / 2, base + 0.6 + s.barrels.r, -depth / 2 + axis], X, up, to - from - 1, s.barrels.r * 1.6, { fill: "#2c3648", stroke: LINE, sw: 0.7 }, 3.5, 3);
+  if (s.barrels) for (const [from, to] of s.barrels.parts) d.rect([(from + to) / 2, base + (s.barrels.lift ?? 0.6) + s.barrels.r, -depth / 2 + axis], X, up, to - from - 1, s.barrels.r * 1.6, { fill: "#2c3648", stroke: LINE, sw: 0.7 }, 3.5, 3);
   // the lid: its back and its edge, then the picture on its inside
-  d.placed(frame, [-w / 2, w / 2], [-0.5, lid], [0, L], { fills: { bottom: "#0b111c", top: "url(#top)", side: "#1b2433" }, sw: 2, layer: 3 });
+  if (s.outline) {
+    const to = model.lidFrame ?? frame;
+    const plan = outlinePoints(s.outline.lid, s.lidWidth ?? w, L, 10, 3);
+    stood(d, plan.map(([x, z]) => new THREE.Vector3(x, -0.5, z).applyMatrix4(to)), lid + 0.5, { wall: "#1b2433", face: "#0b111c", back: "url(#top)", up: new THREE.Vector3(0, 1, 0).transformDirection(to) }, 3);
+  } else d.placed(frame, [-w / 2, w / 2], [-0.5, lid], [0, L], { fills: { bottom: "#0b111c", top: "url(#top)", side: "#1b2433" }, sw: 2, layer: 3 });
   const pt = (x: number, y: number, z: number): Vec3 => new THREE.Vector3(x, y, z).applyMatrix4(model.lidFrame ?? frame).toArray();
   const inward: Vec3 = new THREE.Vector3(0, -1, 0).transformDirection(frame).toArray();
   const y = -0.7;
