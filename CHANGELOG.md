@@ -23,6 +23,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Drew 21 more Roku players: the first box of 2008, the Roku 2 and 3 of the rounded case, the Roku 4, the Premieres and Ultras, and the Streambar SE and Pro. / Roku プレーヤーをさらに21機種追加しました。2008年の最初の箱型、丸いケースの Roku 2 と 3、Roku 4、Premiere と Ultra、Streambar SE と Pro です。
 - Treo 600, 700p and 750, Visor Prism and Visor Edge, Palm TX, IBM Simon and Motorola Timeport L7089. / Treo 600・700p・750、Visor Prism、Visor Edge、Palm TX、IBM Simon、Motorola Timeport L7089 を追加しました。
 - Five Sidekicks (Hiptop, Color, II, 3 and LX): the screen turns half a turn to uncover the keyboard. / Sidekick 5機種（Hiptop、Color、II、3、LX）を追加しました。画面が半回転してキーボードが現れます。
 - Drew 16 more Game & Watch: seven upright Multi Screens and Rain Shower, which open and shut; Lion; the Cement Factory table top; the Donkey Kong Circus panorama; two Crystal Screens; and the three Micro Vs. System games with a controller for each player. / ゲーム&ウオッチをさらに16機種描きました。縦開きのマルチスクリーン7機種とレインシャワー（開閉できます）、ライオン、テーブルトップのセメントファクトリー、パノラマスクリーンのドンキーコングサーカス、クリスタルスクリーン2機種、2人分のコントローラーがある通信ゲーム3機種です。
