@@ -105,7 +105,7 @@ function edges(): Piece[] {
   };
   return [
     ...wheel("volume", true), ...wheel("brightness", false),
-    ...pinJack("console-disc", 2.7, 0.8, facing.top(-37, 104, 2.6)),
+    ...pinJack("console-disc", 2.7, 0.8, facing.top(-37, 104, 2.6), true),
     ...pinJack("console-disc", 2.5, 0.8, facing.top(-13, 104, 2.6)),
     ...pinJack("plastic-gloss", 3.5, 0.6, facing.top(7, 104, 2.6)),
   ];

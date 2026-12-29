@@ -1,6 +1,7 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
 import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
+import { FOLDS, SLAB_FOLDS } from "./phone-moving.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
@@ -12,7 +13,10 @@ import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
-import { SG_PRESSINGS } from "./sega-moving.ts";
+import { CLASSIC_PRESSINGS } from "./classic-moving.ts";
+import { NAS_PRESSINGS } from "./nas-moving.ts";
+import { WATCH_PRESSINGS } from "./gw-rows.ts";
+import { XSERVE_PRESSINGS } from "./xserve-rows.ts";
 import { VECTREX_PRESSINGS } from "./vectrex-moving.ts";
 import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
@@ -22,6 +26,10 @@ import { SLAB_ROWS } from "./slab-rows.ts";
 
 export interface Pressing {
   sound: SoundKind;
+  /** The keys that sound unlike the rest, by name. */
+  own?: Readonly<Record<string, SoundKind>>;
+  /** What a wheel sounds for each step a finger slides round it. */
+  dial?: SoundKind;
   /** A keyboard, which the reader's own keys press too: the names of its keys that are not the plain ones, by `KeyboardEvent.code`. A letter is its letter, a digit its digit, and any other key its code in small letters with hyphens ("caps-lock"). */
   typed?: Readonly<Record<string, string>>;
 }
@@ -49,11 +57,16 @@ const amigas = Object.fromEntries(["amiga-500", "amiga-600", "amiga-1200", "thea
 const MAC_LAPTOP_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command-right", Enter: "return", NumpadEnter: "return", Backspace: "delete" };
 /** The older ones have an Enter key too, right of the space bar. */
 const OLD_MAC_LAPTOP_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "enter" };
+/** Apple's desk keyboards with a number pad: Delete and Return as on its laptops, and the pad's own Enter. */
+const MAC_DESK_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "numpad-enter", Delete: "forward-delete", NumLock: "numpad-clear", NumpadEqual: "numpad-equal" };
+const MAC_DESK = Object.fromEntries(["macintosh-plus-keyboard", "macintosh-numeric-keypad", "apple-keyboard-m0116", "apple-desktop-bus-keyboard", "apple-keyboard-ii", "apple-extended-keyboard", "apple-extended-keyboard-ii", "lisa-keyboard", "newton-keyboard", "apple-adjustable-keyboard"].map((key) => [key, { sound: "tactile-key" as const, typed: MAC_DESK_KEYS }]));
+const MAC_DOME = Object.fromEntries(["apple-usb-keyboard", "apple-pro-keyboard", "apple-keyboard-white", "appledesign-keyboard"].map((key) => [key, { sound: "dome-key" as const, typed: MAC_DESK_KEYS }]));
+const MAC_THIN = Object.fromEntries(["apple-wireless-keyboard-2007", "magic-keyboard-2015", "magic-keyboard-numeric", "magic-keyboard-2021", "apple-keyboard-aluminium"].map((key) => [key, { sound: "thin-key" as const, typed: MAC_DESK_KEYS }]));
 const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "alt", MetaLeft: "meta", NumpadEnter: "enter" };
 const THINKPAD_KEYS = { ...PC_LAPTOP_KEYS, ContextMenu: "menu" };
-const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "thinkpad-classic": THINKPAD_KEYS, thinkpad: PC_LAPTOP_KEYS, "thinkpad-bar": PC_LAPTOP_KEYS, "thinkpad-clickpad": PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
+const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "thinkpad-classic": THINKPAD_KEYS, thinkpad: PC_LAPTOP_KEYS, "thinkpad-bar": PC_LAPTOP_KEYS, "thinkpad-clickpad": PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS, powerbook: { ...OLD_MAC_LAPTOP_KEYS, AltRight: "option", MetaRight: "command" }, "powerbook-pad": { ...OLD_MAC_LAPTOP_KEYS, AltRight: "option", MetaRight: "command" } };
 /** A key that hardly moves is thin, and the first aluminium ones have the older, taller keys. */
-const laptopSound = (keys: (typeof LAPTOPS)[string]["keys"]): SoundKind => ((keys.travel ?? 2) < 1 ? "thin-key" : keys.layout === "chiclet-enter" ? "old-laptop-key" : "laptop-key");
+const laptopSound = (keys: (typeof LAPTOPS)[string]["keys"]): SoundKind => ((keys.travel ?? 2) < 1 ? "thin-key" : keys.layout === "chiclet-enter" || keys.layout.startsWith("powerbook") ? "old-laptop-key" : "laptop-key");
 const laptops = Object.fromEntries(Object.entries(LAPTOPS).map(([key, { keys }]) => [key, { sound: laptopSound(keys), typed: LAPTOP_KEYS_BY_LAYOUT[keys.layout] ?? MAC_LAPTOP_KEYS }]));
 const nucLaptops = Object.fromEntries(["nuc-queens-county", "nuc-king-county", "nuc-bishop-county", "nuc-p14e"].map((key) => [key, { sound: "laptop-key" as const, typed: PC_LAPTOP_KEYS }]));
 /** The Pi's own key in the place of the command key, and both halves of each pair. */
@@ -84,20 +97,31 @@ const CANDYBARS: readonly string[] = ["nokia-6110", "nokia-3410", "nokia-1100", 
 const THUMB_BARS: readonly string[] = ["nokia-e71", "blackberry-bold-9000", "blackberry-curve-8900", "blackberry-7230", "treo-650", "blackberry-bold-9700", "blackberry-curve-8310"];
 const BAR_KEYS = { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Home: "send", End: "end" };
 const phones = {
+  ...Object.fromEntries([
+    "nokia-1011", "nokia-8210", "nokia-8250", "nokia-7610", "nokia-7600",
+    "n-gage", "n-gage-qd", "nokia-n70", "nokia-n73", "nokia-n82",
+  ].map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
+  "nokia-7280": { sound: "phone-key" as const, typed: { Enter: "navi", ArrowLeft: "soft-left", ArrowRight: "soft-right", Home: "send", End: "end" } },
   ...Object.fromEntries(CANDYBARS.map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   ...Object.fromEntries(THUMB_BARS.map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
   ...Object.fromEntries(["bold-9900", "curve-8300", "curve-8520"].map((key) => [key, { sound: "thumb-key" as const, typed: BLACKBERRY_KEYS }])),
   "nokia-3210": { sound: "phone-key" as const, typed: PHONE_KEYS },
   "nokia-5110": { sound: "phone-key" as const, typed: PHONE_KEYS },
   "dynatac-8000x": { sound: "phone-key" as const, typed: { ...FLIP_KEYS, Enter: "snd", NumpadEnter: "snd" } },
+  ...Object.fromEntries(Object.keys({ ...FOLDS, ...SLAB_FOLDS }).map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   startac: { sound: "phone-key" as const, typed: FLIP_KEYS },
   "razr-v3": { sound: "metal-pad-key" as const, typed: { ...FLIP_KEYS, Enter: "select", NumpadEnter: "select", Backspace: "clear", ArrowLeft: "soft-left", ArrowRight: "soft-right" } },
   "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },
 };
 /** The side keys of the phones and tablets that are rows of numbers: power and the two ends of the volume rocker. A reader's own keyboard does not press them. */
-const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface)-|^ipad-(air-13-inch|mini-a20)|^(nokia-xr20|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
+const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsung|surface|ipod|zune)-|^ipad-(air-13-inch|mini-a20)|^(nokia-xr20|sony-ericsson-xperia-x10)$/.test(key)).map(([key]) => [key, { sound: "click-key" as const }]));
+/** The music players with a wheel: it ticks under a sliding finger and clicks where it is pressed at its edge, and the key in its middle has a click of its own. The third one's four keys only feel a touch, so they tick too. */
+const WHEEL: Pressing = { sound: "player-wheel", own: { select: "player-select" }, dial: "scroll-tick" };
+const players = Object.fromEntries(["scroll-wheel", "touch-wheel", "click-wheel", "photo", "mini-1st-generation", "5th-generation", "classic-2007", "nano-3rd-generation", "nano-4th-generation", "nano-5th-generation"].map((key) => [`ipod-${key}`, WHEEL]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...slabKeys,
+  ...players,
+  "ipod-dock-connector": { ...WHEEL, sound: "scroll-tick" },
   ...phones,
   "macintosh-portable": { sound: "tactile-key", typed: PORTABLE_KEYS },
   "commodore-pet-2001": { sound: "calculator-key", typed: PET_KEYS },
@@ -106,6 +130,9 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...laptops,
   ...nucLaptops,
   ...commodores,
+  ...MAC_DESK,
+  ...MAC_DOME,
+  ...MAC_THIN,
   ...amigas,
   "commodore-128": { sound: "desk-key", typed: C128_KEYS },
   ...NINTENDO_PRESSINGS,
@@ -129,6 +156,17 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "visor-deluxe": { sound: "pad-button" },
   "macintosh-keyboard": { sound: "tactile-key", typed: { ShiftLeft: "shift", ShiftRight: "shift-right", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command", Enter: "return", NumpadEnter: "enter" } },
   "apple-usb-mouse": { sound: "shell-mouse" },
+  "apple-lisa-mouse": { sound: "old-mouse" },
+  "apple-macintosh-mouse": { sound: "old-mouse" },
+  "apple-mouse-ii": { sound: "old-mouse" },
+  "apple-mouse-iie": { sound: "old-mouse" },
+  "apple-desktop-bus-mouse": { sound: "shell-mouse" },
+  "apple-desktop-bus-mouse-ii": { sound: "shell-mouse" },
+  "apple-pro-mouse": { sound: "quiet-mouse" },
+  "apple-mighty-mouse": { sound: "office-mouse" },
+  "apple-magic-mouse-1st-generation": { sound: "quiet-mouse" },
+  "apple-magic-mouse-2nd-generation": { sound: "quiet-mouse" },
+  "apple-magic-mouse-3rd-generation": { sound: "quiet-mouse" },
   "zx-spectrum-16k-48k": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
   "the-spectrum-2024": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
   "snes-controller": { sound: "pad-button" },
@@ -136,7 +174,10 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "siri-remote-1st-generation": { sound: "pad-button" },
   "siri-remote-2nd-generation": { sound: "pad-button" },
   ...MINI_PRESSINGS,
-  ...SG_PRESSINGS,
+  ...CLASSIC_PRESSINGS,
+  ...NAS_PRESSINGS,
+  ...WATCH_PRESSINGS,
+  ...XSERVE_PRESSINGS,
   "amiga-1000": { sound: "desk-key" },
   "amiga-1000-keyboard": { sound: "desk-key", typed: AMIGA_KEYS },
   "amiga-1000-mouse": { sound: "old-mouse" },
@@ -149,9 +190,25 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   dreamcast: { sound: "pad-button" },
   "dreamcast-vmu": { sound: "pad-button" },
   "casio-fx-82": { sound: "calculator-key", typed: CALCULATOR_KEYS },
+  "hp-10c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-11c": { sound: "calculator-key", typed: ENTER_KEYS },
   "hp-12c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-12c-platinum": { sound: "calculator-key", typed: ENTER_KEYS },
   "hp-15c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-16c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-200lx": {
+    sound: "old-laptop-key",
+    typed: {
+      ...GRAPHING_KEYS, Backspace: "backspace", Period: "period", Comma: "comma",
+      ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", AltLeft: "alt",
+      ContextMenu: "menu", Equal: "equal", NumpadEqual: "equal", KeyY: "z", KeyZ: "y",
+    },
+  },
+  "hp-25": { sound: "calculator-key", typed: ENTER_KEYS },
   "hp-35": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-41c": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-45": { sound: "calculator-key", typed: ENTER_KEYS },
+  "hp-65": { sound: "calculator-key", typed: ENTER_KEYS },
   "ti-30": { sound: "calculator-key", typed: CALCULATOR_KEYS },
   "ti-83": { sound: "dome-key", typed: GRAPHING_KEYS },
   "ti-84-plus": { sound: "dome-key", typed: GRAPHING_KEYS },
@@ -160,7 +217,14 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "atari-2600-four-switch": { sound: "slide-switch" },
   "sony-tps-l2": { sound: "tape-key" },
   "sony-wm-2": { sound: "tape-key" },
-  "ipod-nano-1st-generation": { sound: "flat-key" },
+  "ipod-nano-1st-generation": { sound: "player-wheel", own: { select: "player-select" } },
+  "ipod-shuffle-1st-generation": { sound: "flat-key" },
+  "ipod-shuffle-2nd-generation": { sound: "flat-key" },
+  "ipod-shuffle-3rd-generation": { sound: "slide-switch" },
+  "ipod-shuffle-3rd-generation-late-2009": { sound: "slide-switch" },
+  "ipod-shuffle-4th-generation": { sound: "flat-key" },
+  "ipod-shuffle-4th-generation-late-2012": { sound: "flat-key" },
+  "ipod-shuffle-4th-generation-mid-2015": { sound: "flat-key" },
 };
 
 /** How a device's keys and buttons are pressed, where that is written down. */

@@ -142,6 +142,7 @@ export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2008. 114 x 57 x 10 mm. A thin steel bar with a whole keyboard under a wide screen, the digits marked on the letters as on a telephone.
   "nokia-e71": {
+    coarse: 2.2,
     size: [57, 10, 114],
     from: [545, -210, 1542, 885],
     half: [[545, -210], [700, -208], [860, -196], [940, -172], [976, -120], [986, 0], [986, 300], [976, 700], [960, 1000], [940, 1300], [920, 1450], [870, 1522], [700, 1540], [545, 1542]],

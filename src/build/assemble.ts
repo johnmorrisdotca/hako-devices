@@ -17,10 +17,11 @@ import * as drawTablets from "../draw/tablets.ts";
 import { SLAB_ROWS } from "../slab-rows.ts";
 import { SLAB_BODIES } from "./bodies.ts";
 import { slabOptions, type SlabBody } from "./slab-body.ts";
-import { check } from "../catalogue.ts";
+import { check, DEVICES } from "../catalogue.ts";
 import type { Description, FitReport } from "../fit.ts";
 import { BOARDS, CASES, HATS, HAT_STACK, PARTS, type BoardId, type DriveId, type CaseId, type HatId, type Part, type ScreenId } from "../parts.ts";
 import { type DeviceState, placesOf, settled, stateOf } from "../moving.ts";
+import { hangsLow } from "../socket-places.ts";
 import { DEFAULT_STYLE, STYLES, type StyleName } from "../styles.ts";
 import { hdd35, ssd25 } from "./parts-extra.ts";
 import * as clients from "./clients.ts";
@@ -215,10 +216,8 @@ const BASE_ART: Record<string, BaseArt> = {
 };
 /** What goes into a place and is not a device of the catalogue yet. */
 const OBJECT_ART: Record<string, BaseArt> = Object.fromEntries(Object.entries(OBJECTS).map(([key, make]) => [key, gadgetArt(make)]));
-
 /** The keys a whole-device base can be. */
 export const BASE_KEYS = Object.keys(BASE_ART);
-
 /** A description that does not fit: its report says why. */
 export class FitError extends Error {
   readonly report: FitReport;
@@ -233,8 +232,7 @@ interface Art {
   model: Box;
   paint: (d: Drawing) => void;
 }
-
-function assembleBoard(description: Description, report: FitReport): Art {
+function assembleBoard(description: Description, report: FitReport, state?: DeviceState): Art {
   const boardId = description.board as BoardId;
   const part = BOARDS[boardId];
   const [W, D] = part.size;
@@ -259,12 +257,10 @@ function assembleBoard(description: Description, report: FitReport): Art {
   const dz = D / 2 - part.header.bz + 24.5;
   const hatFrame = moved(dx, under, dz);
   const p = at(D);
-  const carried = new THREE.Matrix4();
   const hatDrop = under - (T + 2.5);
   model.within(place, () => {
     if (back) {
       hats.touch7(model, (frame) => {
-        carried.copy(frame);
         model.within(frame, () => art.mesh(model, ctx));
       });
     } else if (!casePart?.hidesBoard) art.mesh(model, ctx);
@@ -282,7 +278,7 @@ function assembleBoard(description: Description, report: FitReport): Art {
       });
     }
   });
-  return {
+  const board: Art = {
     model,
     paint: (d) => {
       d.within(place, () => {
@@ -303,21 +299,27 @@ function assembleBoard(description: Description, report: FitReport): Art {
       });
     },
   };
+  if (!state?.with) return board;
+  const entry = DEVICES.find(({ parts }) => parts.board === boardId && parts.case === caseId && parts.hat === hatId && parts.screen === screenId);
+  return withGuests(board, entry?.key ?? boardId, new THREE.Matrix4(), state); // Socket positions already include the board's turn.
 }
-
 export function assembleBase(description: Description, report: FitReport, state?: DeviceState): Art {
   const key = description.base as string;
   const places = placesOf(key);
   const parts = Object.entries(state?.with ?? {}).filter(([name, part]) => !places[name]?.refit || part !== places[name].takes[0]);
   if (state?.with && parts.length !== Object.keys(state.with).length) state = stateOf({ ...state, with: Object.fromEntries(parts) });
   const art = BASE_ART[key] ?? OBJECT_ART[key];
-  const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null, state };
+  const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null && !hangsLow(state, places), state };
   const model = new Box("device");
   const place = report.turn ? turnY(report.turn) : new THREE.Matrix4();
   model.within(place, () => art.mesh(model, ctx));
   model.seen = FROM_ABOVE.has(key) ? "above" : art.seen;
-  // what is in its places: each object after the device, in the frame that lays it there, with no print of its own
-  const guests = guestsOf(key, state).map((guest) => ({
+  return withGuests({ model, paint: (d) => d.within(place, () => art.draw(d, model, ctx)) }, key, place, state);
+}
+function withGuests({ model, paint }: Art, key: string, place: THREE.Matrix4, state?: DeviceState): Art {
+  if (!state?.with) return { model, paint };
+  const places = placesOf(key);
+  const guests = guestsOf(key, state, model).map((guest) => ({
     ...guest,
     art: BASE_ART[guest.key] ?? OBJECT_ART[guest.key],
     frame: place.clone().multiply(guest.frame),
@@ -336,7 +338,7 @@ export function assembleBase(description: Description, report: FitReport, state?
   return {
     model,
     paint: (d) => {
-      d.within(place, () => art.draw(d, model, ctx));
+      paint(d);
       // what lies under a shut lid is in the mesh, and not in the drawing; under an open one it is painted before the lid, which may reach over it
       for (const [i, guest] of guests.entries()) {
         d.cordsAt = guest.tucked ? -2000 * (i + 1) : null;
@@ -350,7 +352,6 @@ export function assembleBase(description: Description, report: FitReport, state?
     },
   };
 }
-
 /** The finished machine: one mesh and one drawing from one description. */
 export interface Built {
   description: Description;
@@ -424,7 +425,7 @@ export function measure(model: Box): ArtMetrics {
 export function build(description: Description, state?: DeviceState): Built {
   const report = check(description);
   if (!report.ok) throw new FitError(report);
-  const art = description.board !== undefined ? assembleBoard(description, report) : assembleBase(description, report, settled(description.base as string, stateOf(state)));
+  const art = description.board !== undefined ? assembleBoard(description, report, stateOf(state)) : assembleBase(description, report, settled(description.base as string, stateOf(state)));
   return finish(description, report, art);
 }
 

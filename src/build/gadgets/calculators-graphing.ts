@@ -1,5 +1,6 @@
 // The two graphing calculators of 1996 and 2004, standing up with the face on z = 0: a big screen in a pale surround, a row of keys under it, the four arrow keys, and rows of five keys on a case that
 // swells to a round foot. The places on the fronts follow photographs taken straight on; the backs of the first are measured in proportion only.
+import { port } from "../ports.ts";
 import * as THREE from "three";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, bar, circle, facing, type Gadget, inset, type Point, pushed, sheet, skin, solid, type SolidOptions, stud, surface } from "../solid.ts";
@@ -257,8 +258,7 @@ export function ti84Plus(): Gadget {
       stud("calc-coal", 5, 0.24, 0, socket(-1, -8.8), { weight: 0, only: "mesh" }, 24),
       stud("hole", 3.9, 0.3, 0, socket(-1, -8.8), { weight: 0, only: "mesh" }, 24),
       bar("hole", 11.2, 8.4, 0.5, 0.1, socket(1, -8.6), { weight: 0, only: "mesh" }),
-      bar("steel", 8, 3.6, 0.6, 0.1, socket(1, -10.4), { weight: 0, only: "mesh" }),
-      bar("hole", 6.6, 2.3, 0.7, 0.1, socket(1, -10.4), { weight: 0, only: "mesh" }),
+      ...port("mini-usb", socket(1, -10.4)).map((piece) => ({ ...piece, only: "mesh" as const })),
     ],
   };
 }

@@ -1,6 +1,6 @@
 // The SG-1000 of 1983 and its SJ-200 stick. Its sizes are solved from public-domain photographs, scaled by the slot the cartridge goes into; nobody states them.
 import { Vector3 } from "three";
-import { SG_PLACES, SG_PLUGS, SG_WIRES } from "../../sega-moving.ts";
+import { CLASSIC_PLACES, CLASSIC_PLUGS, CLASSIC_WIRES } from "../../classic-moving.ts";
 import { type Material, moved, turnY, type Vec3 } from "../kit.ts";
 import { type Lay, seated } from "../placing.ts";
 import { across, atHeight, bar, cable, circle, dots, facing, type Gadget, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, trailing, turned } from "../solid.ts";
@@ -83,18 +83,18 @@ export function sg1000(): Gadget {
 
 // The stick that is there from the start, lying in front with its cord run into the left side.
 function ownStick(): Piece[] {
-  const slot = SG_PLACES["sg-1000"].joystick;
+  const slot = CLASSIC_PLACES["sg-1000"].joystick;
   const rest = slot.rest as NonNullable<typeof slot.rest>;
   const frame = moved(rest.at[0], 0, rest.at[1]).multiply(turnY(rest.turn));
   const back = frame.clone().invert();
   const coil = new Vector3(rest.coil[0], 0, rest.coil[1]).applyMatrix4(back);
-  const own = sg1000Joystick({ plug: back.clone().multiply(seated(slot, SG_PLUGS["sg-1000-joystick"])), coil: [coil.x, coil.z] });
+  const own = sg1000Joystick({ plug: back.clone().multiply(seated(slot, CLASSIC_PLUGS["sg-1000-joystick"])), coil: [coil.x, coil.z] });
   return moveAll(frame, own.pieces).map((piece): Piece => ({ ...piece, gives: "joystick" }) as Piece);
 }
 
 // The cord from the stick's far end: a ribbed boot at each end, the second where it goes into the console.
 function lead(lay: Lay | undefined): Piece[] {
-  const { length, thick } = SG_WIRES["sg-1000-joystick"];
+  const { length, thick } = CLASSIC_WIRES["sg-1000-joystick"];
   const exit: Vec3 = [0, 9, -74];
   const end = lay?.plug ?? place(70, 6, -150, 0, 62);
   const nose = new Vector3(0, 0, 1).transformDirection(end);

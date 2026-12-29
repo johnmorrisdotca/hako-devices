@@ -3,6 +3,7 @@ import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud } from "../solid.ts";
 import { corners, key } from "./handhelds.ts";
 import { seam } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 /** An outline with more points along its long edges, so that they can bow. */
 const dense = (points: readonly Point[], gap: number): Point[] =>
@@ -82,8 +83,8 @@ export function gameGear(): Gadget {
     sheet("hole", circle(2.6, 18), facing.top(70, 111.4, -8), { weight: 0.4 }),
     sheet("steel", roundRect(15, 5, 0.4, 1), facing.top(-46, 112.1, -8), { weight: 0.4 }),
     sheet("hole", roundRect(13.4, 3.4, 0.3, 1), facing.top(-46, 112.1, -8), { weight: 0, lift: 0.12 }),
-    sheet("steel", circle(2.9, 20), facing.top(-67, 111.6, -8), { weight: 0.4 }),
-    sheet("hole", circle(1.9, 16), facing.top(-67, 111.6, -8), { weight: 0, lift: 0.12 }),
+    sheet("steel", circle(2.9, 20), facing.top(-67, 111.6, -8), { weight: 0.4, lift: 0.3 }),
+    earphones(sheet("hole", circle(1.9, 16), facing.top(-67, 111.6, -8), { weight: 0, lift: 0.36 })),
     pushed("plastic-grey", roundRect(11, 3.6, 0.4, 1), 1, 0.4, facing.top(-84, 110.4, -8), { weight: 0.4 }),
     ...[-64, -56, 56, 64].map((x) => sheet("hole", roundRect(5.4, 7, 0.5, 1), facing.bottom(x, 1.1, -1), { weight: 0.4 })),
     // the back: the bay of the cartridge, open above, two battery doors, the labels, the brass thread, hooks and screws

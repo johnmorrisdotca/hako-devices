@@ -10,7 +10,7 @@ import { plug } from "./vectrex-ports.ts";
 const run = VECTREX_WIRES["vectrex-controller"];
 const sleeve: Vec3 = [0, 25, -26];
 // Estimated outside diameter and spacing of the spring in its slack state.
-const curls = { across: 17.5, pitch: 6.4, ends: 65, samples: 10, sides: 4 };
+const curls = { across: 17.5, pitch: 6.4, ends: 72, samples: 10, sides: 4 };
 const tip = (at: Matrix4) => new Vector3(20, 0, -13).applyMatrix4(at).toArray();
 
 export function lead(lay?: Lay): Piece[] {

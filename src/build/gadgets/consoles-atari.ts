@@ -1,4 +1,5 @@
 // The black Atari consoles of the eighties, their corners solved from photographs from four sides at once.
+import { port } from "../ports.ts";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
 import { across, atHeight, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type Solid, stud, surface } from "../solid.ts";
@@ -129,8 +130,7 @@ export function atari5200(): Gadget {
     { ...vents, only: "mesh" },
     // behind: two latches, the power socket and the switch on the leg, the hatch on the other
     ...[1, -1].map((s) => sheet("hole", box(-19, 19, -2.8, 2.8), facing.back(s * 147, 66.4, -169.5), { weight: 0.5 })),
-    sheet("hole", roundRect(11, 11, 1, 1), leg(158, 26), { weight: 0.4 }),
-    stud("steel", 1.2, 3, 0.3, leg(158, 26), { weight: 0, only: "mesh" }, 10),
+    ...port("barrel", leg(158, 26)),
     sheet("hole", roundRect(10, 6.6, 0.6, 1), leg(134, 27), { weight: 0.4 }),
     seam([[-34, -9], [34, -9], [34, 9], [-34, 9], [-34, -9]], 0.6, leg(-142, 24), { weight: 0.3 }),
     ...lid,
@@ -209,7 +209,7 @@ export function atari7800(): Gadget {
     prism(115, [[93, 0], [49.4, 0], [49.4, under(49.4)], [93, under(93)]], 1),
     // the panel between the legs: power, two groups of slots, the channel switch and the aerial socket
     sheet("console-coal", [[-98.6, -6.4], [98.6, -6.4], [100, 20], [-100, 20]], behind(0, 37), { weight: 0, lift: 0.06, only: "mesh" }),
-    sheet("hole", roundRect(14.6, 12, 0.5, 1), behind(78, 37), { weight: 0.4 }),
+    ...port("barrel", behind(78, 37)),
     vents(22.4), vents(-23.8),
     sheet("hole", roundRect(10.6, 12, 0.5, 1), behind(-57, 38), { weight: 0.4 }),
     pushed("plug-grey", roundRect(4, 4, 0.3, 1), 1, 0.2, behind(-57, 40), { weight: 0, only: "mesh" }, 1),

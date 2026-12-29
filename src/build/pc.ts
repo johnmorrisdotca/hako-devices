@@ -1,7 +1,8 @@
 // The small PCs: a palm-sized box (a dark grey body under a glossy lid, the ports and power button in front, vents on the sides), a mini PC, a tower, and the box shown
 // when a device does not say what it is: a small tower with a warm light down its face.
 import { box, type Box, cyl, disc, type Material, rbox, ring, roundedSquare, slab } from "./kit.ts";
-import { perforation } from "./macs.ts";
+import { facePort, perforation } from "./macs.ts";
+import { phones } from "./bore.ts";
 
 const mouth = (m: Box, z: number, x: number, y: number, w: number, h: number, r = Math.min(w, h) / 2 - 0.05, material: Material = "hole") =>
   m.add(material, rbox(w, h, 1, Math.max(0.05, r), 2), [x, y, z + (z < 0 ? 0.3 : -0.3)]);
@@ -20,25 +21,24 @@ export function nuc(m: Box) {
   const y = 26;
   m.add("plastic-gloss", cyl(4.4, 1, 32), [-44, y, F + 0.2], [90, 0, 0]);
   m.add("led-blue", ring(4.4, 5, 32), [-44, y, F + 0.06]);
-  mouth(m, F, -26, y, 8.6, 3.1);
+  facePort(m, F, -26, y, "usb-c");
   for (const x of [-8, 12]) {
-    mouth(m, F, x, y, 13.4, 5.8, 0.4);
-    m.add("usb-blue", rbox(11.4, 2, 0.6, 0.2, 1), [x, y - 0.8, F - 0.2]);
+    facePort(m, F, x, y, "usb-a", "usb-blue");
   }
-  m.add("hole", disc(1.9, 20), [36, y, F + 0.05]);
+  m.add("hole", phones(disc(1.9, 20)), [36, y, F + 0.05]);
   m.add("plastic-grey", disc(0.8, 12), [48, y, F + 0.05]);
   // back: two HDMI, two USB-C, network, two USB-A, the power socket
   const b = -F;
   const at = (seen: number) => -seen;
-  mouth(m, b, at(-44), 20, 15, 5.6, 1.2);
-  mouth(m, b, at(-26), 20, 15, 5.6, 1.2);
-  mouth(m, b, at(-10), 22, 8.6, 3.1);
-  mouth(m, b, at(-10), 15, 8.6, 3.1);
-  mouth(m, b, at(6), 20, 12.4, 10, 0.6);
-  mouth(m, b, at(22), 22, 13.4, 5.8, 0.4);
-  mouth(m, b, at(22), 13, 13.4, 5.8, 0.4);
+  facePort(m, b, at(-44), 20, "hdmi");
+  facePort(m, b, at(-26), 20, "hdmi");
+  facePort(m, b, at(-10), 22, "usb-c");
+  facePort(m, b, at(-10), 13, "usb-c");
+  facePort(m, b, at(6), 20, "ethernet");
+  facePort(m, b, at(22), 22, "usb-a");
+  facePort(m, b, at(22), 13, "usb-a");
   m.add("plastic-black", cyl(4.6, 1.4, 24), [at(44), 20, b - 0.5], [90, 0, 0]);
-  m.add("hole", disc(2.6, 20), [at(44), 20, b - 1.25], [0, 180, 0]);
+  facePort(m, b - 1.2, at(44), 20, "barrel");
   perforation(m, "back", [0, 40, b - 0.04], [0, 180, 0], 96, 12, 40, 5, 62, "plastic-char");
   // vents on both sides
   perforation(m, "left", [-W / 2 - 0.04, 24, 0], [0, -90, 0], 80, 26, 34, 11, 62, "plastic-char");
@@ -64,8 +64,8 @@ export function unknownBox(m: Box) {
   m.add("led-warm", rbox(2.2, 120, 0.6, 1, 2), [W / 2 - 14, 110, F + 1.5]);
   m.add("plastic-grey", ring(5, 5.8, 32), [-W / 2 + 16, H - 20, F + 1.45]);
   m.add("led-white", disc(1, 16), [-W / 2 + 16, H - 20, F + 1.46]);
-  mouth(m, F + 1.4, -W / 2 + 16, H - 38, 13.4, 5.8, 0.4);
-  mouth(m, F + 1.4, -W / 2 + 16, H - 48, 13.4, 5.8, 0.4);
+  facePort(m, F + 1.4, -W / 2 + 16, H - 38, "usb-a");
+  facePort(m, F + 1.4, -W / 2 + 16, H - 48, "usb-a");
   perforation(m, "side", [W / 2 + 0.04, 110, -10], [0, 90, 0], 150, 150, 50, 50, 62, "plastic-char");
   m.add("hole", disc(40, 48), [0, 130, -F - 0.05], [0, 180, 0]);
   return m;
@@ -85,20 +85,20 @@ export function miniPc(m: Box) {
   m.add("steel", cyl(3.6, 0.8, 28), [-46, y, F + 0.2], [90, 0, 0]);
   m.add("led-blue", ring(3.6, 4.2, 28), [-46, y, F + 0.34]);
   for (const x of [-26, -8]) {
-    mouth(m, F + 0.6, x, y, 13.4, 5.8, 0.4);
-    m.add("usb-blue", rbox(11.4, 2, 0.6, 0.2, 1), [x, y - 0.8, F + 0.4]);
+    facePort(m, F + 0.6, x, y, "usb-a", "usb-blue");
   }
-  mouth(m, F + 0.6, 10, y, 8.6, 3.1);
-  m.add("hole", disc(1.9, 20), [26, y, F + 0.35]);
+  facePort(m, F + 0.6, 10, y, "usb-c");
+  m.add("hole", phones(disc(1.9, 20)), [26, y, F + 0.35]);
   m.add("led-white", disc(0.9, 12), [46, y, F + 0.35]);
   const b = -F;
   const seen = (x: number) => -x;
-  mouth(m, b, seen(-44), 22, 12.4, 10, 0.6);
-  mouth(m, b, seen(-26), 22, 15, 5.6, 1.2);
-  mouth(m, b, seen(-8), 22, 15, 5.6, 1.2);
-  mouth(m, b, seen(10), 22, 13.4, 5.8, 0.4);
-  mouth(m, b, seen(28), 22, 13.4, 5.8, 0.4);
+  facePort(m, b, seen(-44), 22, "ethernet");
+  facePort(m, b, seen(-26), 22, "hdmi");
+  facePort(m, b, seen(-8), 22, "hdmi");
+  facePort(m, b, seen(10), 22, "usb-a");
+  facePort(m, b, seen(28), 22, "usb-a");
   m.add("plastic-black", cyl(4.6, 1.4, 24), [seen(46), 22, b - 0.5], [90, 0, 0]);
+  facePort(m, b - 1.2, seen(46), 22, "barrel");
   for (const [side, name] of [
     [1, "right"],
     [-1, "left"],
@@ -128,10 +128,9 @@ export function pcTower(m: Box) {
   m.add("plastic-gloss", cyl(9, 1.4, 36), [-W / 2 + 28, H - 34, front], [90, 0, 0]);
   m.add("led-white", ring(9, 10, 36), [-W / 2 + 28, H - 34, front - 0.3]);
   for (const x of [8, 28]) {
-    mouth(m, front, x, H - 34, 13.4, 5.8, 0.4);
-    m.add("usb-blue", rbox(11.4, 2, 0.6, 0.2, 1), [x, H - 34.8, front - 0.2]);
+    facePort(m, front, x, H - 34, "usb-a", "usb-blue");
   }
-  m.add("hole", disc(1.9, 16), [52, H - 34, front + 0.05]);
+  m.add("hole", phones(disc(1.9, 16)), [52, H - 34, front + 0.05]);
   m.add("led-power", disc(1.4, 12), [-W / 2 + 54, H - 34, front + 0.05]);
   // the vents on its side
   perforation(m, "side", [W / 2 + 0.05, 200, 30], [0, 90, 0], 170, 200, 44, 52, 58, "plastic-char");

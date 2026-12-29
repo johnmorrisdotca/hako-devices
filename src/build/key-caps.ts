@@ -6,6 +6,14 @@ import { type Box, type Material, plane } from "./kit.ts";
 import type { LaptopKey } from "./laptop-keys.ts";
 import { inked, inkOn, type LegendSet, legendGeometry } from "./legends.ts";
 
+/** A button of any plan `h` high, standing on y = 0, its corners [x, z] about its middle, `grow` times as large. */
+function shaped(outline: readonly (readonly [number, number])[], h: number, grow = 1): THREE.BufferGeometry {
+  const g = new THREE.ExtrudeGeometry(new THREE.Shape(outline.map(([x, z]) => new THREE.Vector2(x * grow, -z * grow))), { depth: h, bevelEnabled: false });
+  g.rotateX(-Math.PI / 2);
+  g.deleteAttribute("uv");
+  return g;
+}
+
 /** A cap `w` by `d` and `h` high, standing on y = 0: a rounded plan, its sides leaning in to a flat top. */
 function keyCap(w: number, d: number, h: number, r: number): THREE.BufferGeometry {
   const ring = (inset: number, y: number) => {
@@ -62,8 +70,9 @@ export function placeKeys(m: Box, keys: readonly LaptopKey[], deck: THREE.Matrix
   for (const key of keys) {
     if (key.strip) continue;
     const { cap = plain, rise = each } = over?.[key.name] ?? {};
-    if (around) m.add(around, plane(key.w + 1.1, key.d + 1.1), [key.x, 0, key.z], [-90, 0, 0], { frame: deck });
-    const shape = keyCap(key.w, key.d, rise, 1.8);
+    if (key.outline) m.add("hole", shaped(key.outline, 0.15, 1.05), [key.x, 0, key.z], [0, 0, 0], { frame: deck });
+    else if (around) m.add(around, plane(key.w + 1.1, key.d + 1.1), [key.x, 0, key.z], [-90, 0, 0], { frame: deck });
+    const shape = key.outline ? shaped(key.outline, rise) : keyCap(key.w, key.d, rise, 1.8);
     const up = deck.clone().multiply(new THREE.Matrix4().makeTranslation(key.x, 0, key.z));
     const legend = legends && legendGeometry(key.name, key.w, key.d, legends)?.rotateX(-Math.PI / 2).translate(0, rise + 0.03, 0);
     if (!moving) {

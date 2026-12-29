@@ -190,12 +190,14 @@ export class HakoDevice extends HTMLBase {
   /** Says what has started to move since the device was last shown: `hako-move`, once for each part, and its sound where the page asked for sound. */
   private tell(key: string, state: DeviceState | undefined): void {
     if (this.told?.key === key)
-      for (const detail of movesBetween(key, this.told.state, state)) {
-        this.emit("hako-move", detail);
-        // its sound, only where the page asked for sound: the file that makes it is fetched then
-        if (detail.sound && this.hasAttribute("sound")) void import("./element/sound.ts").then(({ play }) => play(detail));
-      }
+      for (const detail of movesBetween(key, this.told.state, state)) this.say(detail);
     this.told = { key, state };
+  }
+
+  /** Tells the page of one move, and plays its sound where the page asked for sound: the file that makes it is fetched then. */
+  private say(detail: MoveDetail): void {
+    this.emit("hako-move", detail);
+    if (detail.sound && this.hasAttribute("sound")) void import("./element/sound.ts").then(({ play }) => play(detail));
   }
 
   private setView(view: HakoView, why = ""): void {
@@ -351,7 +353,7 @@ export class HakoDevice extends HTMLBase {
           if (generation !== this.generation) return;
           // a press on the lid opens it, or shuts it; a key is down while it is held, and a drawn keyboard's keys go down with the reader's own while it is in view
           const press = (name: string, down: boolean) => this.setAttribute("pressed", pressedWords(stateFrom(this), name, down));
-          const parts = moveParts(made, reduced, (kind, name) => (kind === "open" ? this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)) : press(name, kind === "press")));
+          const parts = moveParts(made, reduced, (kind, name) => (kind === "turn" ? this.say({ kind, name, sound: pressingOf(key)?.dial ?? null }) : kind === "open" ? this.setAttribute("open", openWords(key, stateFrom(this), name, openOf(stateFrom(this), name) > 0 ? 0 : 1)) : press(name, kind === "press")));
           this.parts = parts;
           parts.set(stateFrom(this), true);
           const typed = pressingOf(key)?.typed;

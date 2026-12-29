@@ -2,6 +2,7 @@
 // the cable's door on the right and the battery door on the left. Outlines follow photographs of an Action 3 and a 5 Pro and the drawings in the Action 3's manual. The three differ as photographs of each show:
 // the Action 3 is dark grey with orange rings and two slots on top, the Action 4 black with a red shutter ring, a thin gold ring round the lens and eight holes on top, the 5 Pro black with red rings and four slots.
 // Travel and swings are estimates.
+import { port } from "../ports.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
@@ -106,7 +107,7 @@ function door(skin: Material): Gadget {
 /** The cable's socket under the quick-switch key, and its door. */
 const socket = (): Piece[] => [
   sheet("hole", roundRect(11, 17, 1.6, 3), facing.right(W / 2, 14.4, -3), { weight: 0.3, lift: 0.02 }),
-  sheet("steel", roundRect(3.4, 9, 1.6, 3), facing.right(W / 2, 14.4, -3), { ...detail, lift: 0.06 }),
+  ...port("usb-c", place(W / 2, 14.4, -3, 0, 90, 90)),
 ];
 function portDoor(skin: Material): Gadget {
   const at = facing.right(W / 2 + 0.85, 11, -3);

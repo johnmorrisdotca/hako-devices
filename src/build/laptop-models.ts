@@ -2,6 +2,7 @@
 // A further model is a further row. What each row was traced from is in data/drawn-from.json.
 import type { LaptopSpec, Port } from "./laptop.ts";
 import { PC_LAPTOPS } from "./pc-laptop-models.ts";
+import { POWERBOOKS } from "./powerbook-models.ts";
 
 /** The keyboards Apple has shipped: one key pitch and the space between two caps. */
 const MAGIC = { u: 19, gap: 2.6 } as const;
@@ -10,7 +11,7 @@ type Row = Omit<LaptopSpec, "size"> & Pick<LaptopSpec, "size">;
 
 // MacBook Pro 14 and 16 inch, 2021 on: a black tray between two speaker grilles, a full row of function keys.
 const PRO_PORTS: { left: Port[]; right: Port[] } = {
-  left: [["magsafe", 24], ["usbc", 44], ["usbc", 58], ["jack", 74]],
+  left: [["magsafe", 24, { slim: true }], ["usbc", 44], ["usbc", 58], ["jack", 74]],
   right: [["sd", 30], ["usbc", 55], ["hdmi", 73]],
 };
 const PRO_14: Row = { size: [312.6, 221.2, 15.5], radius: 11, shell: "shell-graphite", lid: 4.8, keys: { ...MAGIC, layout: "notch", top: 12, well: "tray" }, pad: { w: 131, d: 81 }, speakers: true, ...PRO_PORTS, screen: [302, 196], notch: 34 };
@@ -24,7 +25,7 @@ const PRO_13_2016: Row = { size: [304, 212.3, 15], radius: 10, shell: "alu", lid
 const PRO_13_2020: Row = { ...PRO_13_2016, size: [304, 212.3, 15.5], keys: { ...SCISSOR, layout: "touchbar-escape" } };
 const PRO_15_2016: Row = { size: [349.2, 240.8, 15.5], radius: 11, shell: "alu", lid: 4.6, keys: { ...BUTTERFLY, u: 19, top: 18, layout: "touchbar" }, pad: { w: 160, d: 100 }, speakers: true, ...FOUR, screen: [332, 208] };
 // The Retina MacBook Pro of 2012 to 2015: black keys over a black tray, MagSafe and HDMI.
-const RETINA_PORTS: { left: Port[]; right: Port[] } = { left: [["magsafe", 30], ["minidp", 52], ["minidp", 66], ["usba", 83], ["jack", 100]], right: [["sd", 40], ["hdmi", 70], ["usba", 92]] };
+const RETINA_PORTS: { left: Port[]; right: Port[] } = { left: [["magsafe", 30, { slim: true }], ["minidp", 52], ["minidp", 66], ["usba", 83], ["jack", 100]], right: [["sd", 40], ["hdmi", 70], ["usba", 92]] };
 const RETINA_KEYS = { u: 19, gap: 2.8, layout: "chiclet", last: "power", top: 18, well: "tray" } as const;
 const RETINA_13: Row = { size: [314, 219, 18], radius: 12, shell: "alu", lid: 5, keys: RETINA_KEYS, pad: { w: 105, d: 77 }, speakers: true, ...RETINA_PORTS, screen: [286, 179] };
 // The unibody MacBook Pro of 2008 to 2012: each key in a hole of its own, the sockets all on the left and the disc slot on the right.
@@ -39,12 +40,12 @@ const AIR_KEYS = { u: 19, gap: 2.8, layout: "chiclet", last: "power", top: 16, w
 const AIR_13_2010: Row = { size: [325, 227, 17], taper: 2.2, radius: 12, shell: "alu", lid: 4.2, keys: AIR_KEYS, pad: { w: 105, d: 76 }, left: [["magsafe", 26], ["usba", 48], ["jack", 68]], right: [["sd", 40], ["usba", 68], ["minidp", 86]], screen: [286, 179], frame: "alu" };
 const AIR_13_2018: Row = { size: [304, 212.3, 15.5], taper: 2, radius: 11, shell: "alu", lid: 3.8, keys: { ...BUTTERFLY, layout: "butterfly", top: 12 }, pad: { w: 125, d: 82 }, speakers: true, left: [["usbc", 28], ["usbc", 42]], right: [["jack", 30]], screen: [286, 179] };
 // The white and black polycarbonate MacBook of 2006 to 2009.
-const WHITE: Row = { size: [325, 227, 27.5], radius: 14, shell: "plastic-white", lid: 7, open: 108, keys: { u: 19, gap: 3, layout: "chiclet-enter", last: "eject", top: 24, well: "holes", cap: "plastic-white", rise: 2.2, travel: 1.9 }, pad: { w: 105, d: 66, gap: 18, button: true }, left: [["magsafe", 34], ["ethernet", 54], ["minidp", 72], ["firewire", 86], ["usba", 102], ["usba", 119], ["jack", 140], ["jack", 154]], right: [["optical", 120]], screen: [286, 179], frame: "plastic-white" };
+const WHITE: Row = { size: [325, 227, 27.5], radius: 14, shell: "plastic-white", lid: 7, open: 108, keys: { u: 19, gap: 3, layout: "chiclet-enter", last: "eject", top: 24, well: "holes", cap: "plastic-white", rise: 2.2, travel: 1.9 }, pad: { w: 105, d: 66, gap: 18, button: true }, left: [["magsafe", 34], ["ethernet", 54], ["minidp", 72], ["firewire", 86, { firewire400: true }], ["usba", 102], ["usba", 119], ["jack", 140], ["jack", 154]], right: [["optical", 120]], screen: [286, 179], frame: "plastic-white" };
 // MacBook Air, 2022 on: the keys in a shallow recess the colour of the deck.
 const AIR_13_M2: Row = {
   size: [304.1, 215, 11.3], radius: 12, shell: "shell-dark-blue", lid: 3.6,
   keys: { ...MAGIC, layout: "notch", top: 9, well: "recess" }, pad: { w: 129, d: 81, gap: 7 },
-  left: [["magsafe", 30], ["usbc", 50], ["usbc", 64]], right: [["jack", 32]], screen: [290, 189], notch: 34,
+  left: [["magsafe", 30, { slim: true }], ["usbc", 50], ["usbc", 64]], right: [["jack", 32]], screen: [290, 189], notch: 34,
 };
 
 // The Surface Laptop: a thin wedge in a 3:2 shape, keys in a shallow recess, two sockets and a jack on the left and the flat magnetic connector on the right.
@@ -57,6 +58,43 @@ const SURFACE_715: Row = { ...SURFACE_138, size: [329, 239, 18.3], keys: { ...SU
 const SURFACE_6_13: Row = { ...SURFACE_13, size: [308, 223, 16.7], keys: { ...SURFACE_KEYS, layout: "surface-copilot" } };
 const SURFACE_6_15: Row = { ...SURFACE_15, size: [340, 244, 16.9], keys: { ...SURFACE_15.keys, layout: "surface-copilot" }, left: [["usba", 34], ["usbc", 52], ["usbc", 66]], right: [["connect", 42], ["jack", 70]] };
 const SURFACE_GO: Row = { size: [278.2, 205.7, 15.7], taper: 2.5, radius: 9, shell: "alu", lid: 4.6, keys: { ...SURFACE_KEYS, u: 17.3, top: 16, cap: "plastic-mid-grey" }, pad: { w: 105, d: 70 }, left: [["usba", 32], ["usbc", 50], ["jack", 64]], right: [["connect", 40]], screen: [262, 175] };
+
+// The white iBooks of 2001 to 2006, 12 and 14 inch: white keys in a white case, the sockets down the left and the disc on the right. The lid shuts with a hook.
+const IBOOK_LEFT: Port[] = [["lock", 12], ["ethernet", 28], ["ethernet", 46], ["firewire", 62], ["usba", 79], ["usba", 97], ["minidp", 116], ["jack", 133], ["vent", 172, { long: 50 }]];
+const IBOOK_KEYS = { u: 18.6, gap: 1.8, layout: "g4", top: 16, well: "recess", cap: "plastic-white", shade: "plastic-light-grey", rise: 2.2, travel: 2 } as const;
+const IBOOK_12: Row = {
+  frame: "plastic-white", size: [285, 230, 34], radius: 18, shell: "plastic-white", lid: 8, open: 108, keys: IBOOK_KEYS, pad: { w: 90, d: 60, gap: 16, button: true },
+  latch: true, bar: "plastic-white", catch: [4, 40], button: [89, 9, 6, "plastic-white"], left: IBOOK_LEFT, right: [["optical", 122]], screen: [246, 184],
+};
+// the 14-inch has a deeper deck behind its keys, with a round patch of speaker holes at each end
+const IBOOK_14: Row = {
+  ...IBOOK_12, size: [323, 259, 34], keys: { ...IBOOK_KEYS, u: 19, top: 34 }, pad: { w: 100, d: 68, gap: 18, button: true }, screen: [286, 214],
+  catch: [8, 42], button: [105, 16, 6, "plastic-white"], grilles: [{ x: -134, z: 18, w: 18, d: 16, oval: true }, { x: 134, z: 18, w: 18, d: 16, oval: true }],
+};
+// The aluminium PowerBook G4s of 2003 to 2005: silver keys close together and a trackpad with a button, a hook in the lid and a catch at the front.
+const POWERBOOK_KEYS = { ...SILVER_KEYS, layout: "g4", cap: "visor-silver" } as const;
+const POWERBOOK_12: Row = {
+  size: [277, 219, 30], radius: 8, shell: "alu", lid: 7, open: 108, keys: { ...POWERBOOK_KEYS, u: 18.4, top: 18 }, pad: { w: 90, d: 58, gap: 15, button: true }, frame: "alu",
+  latch: true, bar: "alu", catch: [6, 40], button: [112, 9, 4.5, "steel"],
+  left: [["power", 14], ["ethernet", 30], ["ethernet", 48], ["firewire", 64], ["usba", 81], ["usba", 98], ["minidp", 116], ["jack", 134]], right: [["optical", 112]], screen: [246, 184],
+};
+const POWERBOOK_15: Row = {
+  size: [348, 241, 28], radius: 8, shell: "alu", lid: 7.5, open: 108, keys: POWERBOOK_KEYS, pad: { w: 112, d: 68, gap: 16, button: true }, speakers: true, frame: "alu",
+  latch: true, bar: "alu", catch: [-9, 40], slot: [97, 128], button: [150, 33, 6, "steel"],
+  left: [["power", 16], ["ethernet", 34], ["ethernet", 54], ["firewire", 72], ["usba", 90], ["card", 134]], right: [["jack", 26], ["usba", 44], ["firewire", 62], ["dvi", 96]], screen: [322, 214],
+};
+// The titanium PowerBook G4 of 2001 and 2002: black keys, a satin titanium deck and lid inside a paler frame, a patch of speaker holes each side of the keys,
+// and a slot for discs in the front.
+const TITANIUM: Row = {
+  size: [341, 241, 26], radius: 7, shell: "console-silver", deck: "shell-titanium", rim: 9, lidTop: "shell-titanium", lid: 6, open: 108,
+  keys: { u: 18.8, gap: 1.8, layout: "g4", top: 22, well: "recess", cap: "plastic-charcoal", rise: 2, travel: 2 },
+  pad: { w: 96, d: 62, gap: 18, button: true, mat: "shell-titanium" }, frame: "shell-titanium",
+  latch: true, bar: "console-white", catch: [11, 40], slot: [106, 118], button: [153, 37, 6, "steel"],
+  grilles: [{ x: -149, z: 66, w: 18, d: 34 }, { x: 149, z: 72, w: 18, d: 34 }],
+  left: [["vent", 34, { long: 30 }], ["card", 84]], right: [["lock", 20], ["vent", 58, { long: 40 }]], rear: [["slots", 200]], screen: [322, 214],
+};
+/** One row for each of the models that share a body. */
+const each = (body: Row, keys: string): Record<string, Row> => Object.fromEntries(keys.split(" ").map((key) => [key, body]));
 
 export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   // the first Surface Laptop has its palm rest in fabric
@@ -85,7 +123,7 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
     size: [392, 265, 25.9], radius: 8, shell: "alu", lid: 8, open: 108,
     keys: { u: 19, gap: 2, layout: "chiclet-enter", last: "eject", top: 22, well: "recess", cap: "shell-silver", rise: 2.4, travel: 2.1 },
     pad: { w: 112, d: 70, gap: 16, button: true }, speakers: true, frame: "alu",
-    left: [["magsafe", 40], ["usba", 64], ["jack", 84], ["jack", 96], ["card", 134]], right: [["usba", 42], ["firewire", 62], ["firewire", 76], ["ethernet", 96], ["dvi", 130]], screen: [367, 229],
+    left: [["magsafe", 40], ["usba", 64], ["jack", 84], ["jack", 96], ["card", 134]], right: [["usba", 42], ["firewire", 62, { firewire400: true }], ["firewire", 76], ["ethernet", 96], ["dvi", 130]], screen: [367, 229],
   },
   "macbook-pro-13-inch-2016-four-thunderbolt-3-ports": PRO_13_2016,
   "macbook-pro-13-inch-2016-two-thunderbolt-3-ports": { ...PRO_13_2016, ...TWO, keys: { ...BUTTERFLY, layout: "butterfly" } },
@@ -104,7 +142,7 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   "macbook-pro-17-inch-mid-2010": { ...UNIBODY_15, size: [393, 267, 25], keys: { ...UNIBODY_KEYS, top: 28 }, pad: { w: 130, d: 80 }, left: [["magsafe", 36], ["ethernet", 56], ["firewire", 73], ["minidp", 87], ["usba", 102], ["usba", 119], ["usba", 136], ["jack", 155], ["jack", 170], ["card", 204]], screen: [367, 229] },
   "macbook-pro-original": {
     size: [357, 243, 25.9], radius: 8, shell: "alu", lid: 8, open: 108, keys: SILVER_KEYS, pad: { w: 112, d: 68, gap: 16, button: true }, speakers: true, frame: "alu",
-    left: [["magsafe", 40], ["usba", 62], ["jack", 82], ["jack", 94], ["card", 132]], right: [["usba", 42], ["firewire", 60], ["dvi", 96], ["ethernet", 130]], screen: [332, 208],
+    left: [["magsafe", 40], ["usba", 62], ["jack", 82], ["jack", 94], ["card", 132]], right: [["usba", 42], ["firewire", 60, { firewire400: true }], ["dvi", 96], ["ethernet", 130]], screen: [332, 208],
   },
   "macbook-13-inch-late-2006": WHITE,
   "macbook-13-inch-late-2009": { ...WHITE, size: [330.3, 231.7, 27.4], radius: 22, pad: { w: 105, d: 76 }, left: [["magsafe", 34], ["ethernet", 54], ["minidp", 72], ["usba", 89], ["usba", 106], ["jack", 126]] },
@@ -115,5 +153,11 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   "macbook-air-retina-13-inch-2018": AIR_13_2018,
   "macbook-air-m1-2020": { ...AIR_13_2018, size: [304.1, 212.4, 16.1], keys: { ...SCISSOR, layout: "magic", top: 12 } },
   "macbook-air-15-inch-m2-2023": { ...AIR_13_M2, size: [340.4, 237.6, 11.5], keys: { ...MAGIC, layout: "notch", top: 16, well: "recess" }, pad: { w: 153, d: 93, gap: 9 }, speakers: true, screen: [330, 214] },
+  ...each(IBOOK_12, "ibook-dual-usb ibook-late-2001 ibook-16-vram-ibook-14-1-lcd-16-vram-12-inch ibook-opaque-16-vram-32-vram-14-1-lcd-32-vram-12-inch ibook-800-mhz-32-vram-ibook-900-mhz-32-vram-ibook-14-1-lcd-900-mhz-32-vram-12-inch ibook-g4-2003-12-inch ibook-g4-early-2004-12-inch ibook-g4-late-2004-12-inch ibook-g4-mid-2005-12-inch"),
+  ...each(IBOOK_14, "ibook-14-1-lcd ibook-16-vram-ibook-14-1-lcd-16-vram-14-inch ibook-opaque-16-vram-32-vram-14-1-lcd-32-vram-14-inch ibook-800-mhz-32-vram-ibook-900-mhz-32-vram-ibook-14-1-lcd-900-mhz-32-vram-14-inch ibook-g4-2003-14-inch ibook-g4-early-2004-14-inch ibook-g4-late-2004-14-inch ibook-g4-mid-2005-14-inch"),
+  ...each(POWERBOOK_12, "powerbook-g4-12-inch-dvi powerbook-g4-12-inch powerbook-g4-12-inch-1-33ghz powerbook-g4-12-inch-1-5-ghz-15-inch-1-67-1-5ghz-17-inch-1-67-ghz-12-inch powerbook-g4-12-inch-15-inch-17-inch-double-layer-sd-12-inch"),
+  ...each(POWERBOOK_15, "powerbook-g4-15-inch-fw800 powerbook-g4-15-inch-1-5-1-33ghz powerbook-g4-12-inch-1-5-ghz-15-inch-1-67-1-5ghz-17-inch-1-67-ghz-15-inch powerbook-g4-12-inch-15-inch-17-inch-double-layer-sd-15-inch"),
+  ...each(TITANIUM, "powerbook-g4-2001 powerbook-g4-gigabit-ethernet powerbook-g4-1ghz-867mhz powerbook-g4-dvi"),
   ...PC_LAPTOPS,
+  ...POWERBOOKS,
 };

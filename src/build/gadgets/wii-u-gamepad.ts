@@ -11,6 +11,7 @@ import { fitted, pen } from "./organiser-parts.ts";
 import { body, crossScrew } from "./pocket-parts.ts";
 import { display } from "./switch.ts";
 import { faceKeys, fine, type Side, sides, smallKey, sync, thumb } from "./wii-u-controls.ts";
+import { earphones } from "../bore.ts";
 
 const key = "wii-u-gamepad";
 const black = "matte-black";
@@ -143,7 +144,7 @@ function edges(): Piece[] {
     sheet("hole", roundRect(12, 14, 2, 2), top(0, 22), fine),
     sheet("hole", circle(3.25, 18), top(-45, 26), fine),
     sheet("steel", circle(2.45, 15), top(-45, 26), { ...fine, lift: 0.12 }),
-    sheet("hole", circle(1.85, 15), top(-45, 26), { ...fine, lift: 0.18 }),
+    earphones(sheet("hole", circle(1.85, 15), top(-45, 26), { ...fine, lift: 0.18 })),
     ...chargeSocket(top(-60, 26)),
     sheet("hole", circle(3.25, 16), facing.back(82, 13.8, -65.1), fine),
     sheet("hole", roundRect(7, 15, 3.4, 4), facing.bottom(82, 3.45, -50), fine),

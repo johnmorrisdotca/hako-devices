@@ -1,4 +1,5 @@
 // What sticks and adapters for USB share: the two plugs, the sockets and slots of a card reader, and a short cable that comes round beside the device with its plug.
+import { port } from "../ports.ts";
 import type * as THREE from "three";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, bar, circle, facing, inset, type Piece, type Point, place, roundRect, sheet, skin, type Solid, solid } from "../solid.ts";
@@ -7,14 +8,22 @@ type Frame = THREE.Matrix4;
 const PLAIN = { only: "mesh", weight: 0 } as const;
 
 /** A hollow shell facing +Z: closed at 0, where its rim is eased by `round`, open at `long`, and `deep` inside. */
-export function tub(outer: readonly Point[], inner: readonly Point[], long: number, deep: number, round = 0): THREE.BufferGeometry {
+export function tub(outer: readonly Point[], inner: readonly Point[], long: number, deep: number, round = 0, lip = 0): THREE.BufferGeometry {
   const rims = round > 0 ? [0, 1, 2, 3].map((k) => atDepth(inset(outer, round * (1 - Math.sin((Math.PI * k) / 6))), round * (1 - Math.cos((Math.PI * k) / 6)))) : [atDepth(outer, 0)];
+  if (lip) {
+    const edge = (points: readonly Point[], side: number) => [0, 1, 2, 3].map(k => {
+      const a = k * Math.PI / 6;
+      return atDepth(inset(points, side * lip * (1 - Math.cos(a))), long - lip * (1 - Math.sin(a)));
+    });
+    return skin([...rims, ...edge(outer, 1), ...edge(inner, -1).reverse(), atDepth(inner, long - deep)], 40);
+  }
   return skin([...rims, atDepth(outer, long), atDepth(inner, long), atDepth(inner, long - deep)], 32);
 }
 /** The same for a drawing: a full body, and its opening as a dark sheet. */
 const drawnTub = (outer: readonly Point[], long: number) => skin([atDepth(outer, 0), atDepth(outer, long)]);
 
 interface PlugLook {
+  size?: readonly [number, number];
   /** The metal of its shell, how much of it stands out, and the plastic inside. */
   mat?: Material;
   long?: number;
@@ -22,33 +31,34 @@ interface PlugLook {
   /** What is seen through its square windows. */
   window?: Material;
 }
-/** The flat plug of USB, 12 by 4.5 mm: `at` is where its shell leaves the device, +Z the way it goes in, its upper side up. */
-export function plugA(at: Frame, { mat = "steel", long = 12, tongue = "plastic-white", window = "hole" }: PlugLook = {}): Piece[] {
+/** The flat plug of USB, normally 12 by 4.5 mm: `at` is where its shell leaves the device, +Z the way it goes in, its upper side up. */
+export function plugA(at: Frame, { mat = "steel", long = 12, tongue = "plastic-white", window = "hole", size }: PlugLook = {}): Piece[] {
   const on = (x: number, y: number, z: number) => at.clone().multiply(place(x, y, z));
-  const [outer, inner] = [roundRect(12, 4.5, 0.5, 2), roundRect(11.4, 3.9, 0.3, 2)];
+  const [w, h] = size ?? [12, 4.5];
+  const [outer, inner] = [roundRect(w, h, 0.5, 2), roundRect(w - 0.6, h - 0.6, 0.3, 2)];
+  const y = size ? 1.2 - h / 2 : -0.98;
   const block = long - 1;
+  const contact = Math.min(8, block - 1);
   return [
-    solid(mat, tub(outer, inner, long, long - 0.6), at, { weight: 1, line: drawnTub(outer, long) }),
+    solid(mat, tub(outer, inner, long, long - 0.6, 0, size ? 0.09 : 0), at, { weight: 1, line: drawnTub(outer, long) }),
     sheet("hole", inner, on(0, 0, long), { only: "drawing", weight: 0 }),
-    sheet(tongue, roundRect(11, 1.8, 0, 1), on(0, -0.95, long), { only: "drawing", weight: 0.3, lift: 0.12 }),
+    sheet(tongue, roundRect(11, 1.8, 0, 1), on(0, y + 0.03, long), { only: "drawing", weight: 0.3, lift: 0.12 }),
     sheet("hole", inner, on(0, 0, 0.7), PLAIN),
-    bar(tongue, 11.2, 1.9, block, 0.1, on(0, -0.98, block / 2), PLAIN),
-    ...[-3.5, -1, 1, 3.5].map((x) => bar("gold", 1.1, 0.12, Math.min(8, block - 1), 0, on(x, 0.02, block - Math.min(8, block - 1) / 2 - 0.4), PLAIN)),
-    ...([1, -1] as const).flatMap((side) => [-2.85, 2.85].map((x) => sheet(window, roundRect(2.4, 1.9, 0.2, 1), at.clone().multiply((side > 0 ? facing.top : facing.bottom)(x, side * 2.25, long - 5.5)), { weight: 0.3, lift: 0.03 }))),
+    bar(tongue, 11.2, 1.9, block, 0.1, on(0, y, block / 2), PLAIN),
+    ...[-3.5, -1, 1, 3.5].map((x) => bar("gold", 1.1, 0.12, contact, size ? 0.04 : 0, on(x, size ? y + 1 : 0.02, block - contact / 2 - 0.4), PLAIN, size ? 1 : 2)),
+    ...([1, -1] as const).flatMap((side) => [-2.85, 2.85].map((x) => sheet(window, roundRect(2.4, 1.9, 0.2, 1), at.clone().multiply((side > 0 ? facing.top : facing.bottom)(x, side * h / 2, long - 5.5)), { weight: 0.3, lift: 0.03 }))),
   ];
 }
 /** The small oval plug of USB-C. */
-export function plugC(at: Frame, long = 6.6): Piece[] {
-  const [outer, inner] = [roundRect(8.3, 2.5, 1.25, 6), roundRect(7.6, 1.8, 0.9, 6)];
+export function plugC(at: Frame, long = 6.6, size?: readonly [number, number]): Piece[] {
+  const [outer, inner] = size
+    ? [roundRect(size[0], size[1], size[1] / 2 - 0.01, 6), roundRect(size[0] - 0.5, size[1] - 0.5, size[1] / 2 - 0.26, 6)]
+    : [roundRect(8.3, 2.5, 1.25, 6), roundRect(7.6, 1.8, 0.9, 6)];
   const on = (z: number) => at.clone().multiply(place(0, 0, z));
-  return [solid("steel", tub(outer, inner, long, long - 0.6), at, { weight: 0.8, line: drawnTub(outer, long) }), sheet("hole", inner, on(long), { only: "drawing", weight: 0 }), sheet("hole", inner, on(1.2), PLAIN)];
+  return [solid("steel", tub(outer, inner, long, long - 0.6, 0, size ? 0.08 : 0), at, { weight: 0.8, line: drawnTub(outer, long) }), sheet("hole", inner, on(long), { only: "drawing", weight: 0 }), sheet("hole", inner, on(1.2), PLAIN)];
 }
 /** The socket for that plug. */
-export const socketC = (at: Frame): Piece[] => [
-  sheet("steel", roundRect(9.4, 3.6, 1.8, 6), at, { weight: 0.4, lift: 0.05 }),
-  sheet("hole", roundRect(8.6, 2.8, 1.4, 6), at, { weight: 0, lift: 0.1 }),
-  sheet("plastic-char", roundRect(6.6, 0.8, 0.3, 2), at, { weight: 0, lift: 0.14, only: "mesh" }),
-];
+export const socketC = (at: Frame): Piece[] => port("usb-c", at);
 /** A slot for a card: `wide` and `high`, its corners round. */
 export const cardSlot = (at: Frame, wide: number, high: number, more: Partial<Solid> = {}): Piece => sheet("hole", roundRect(wide, high, Math.min(0.4, high / 3), 2), at, { weight: 0.4, lift: 0.05, ...more });
 

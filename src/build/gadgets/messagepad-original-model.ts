@@ -1,6 +1,7 @@
 // Original MessagePad H1000, 1993. Smithsonian overall size 114 × 24 × 182 mm.
 // Apple TIL 12790 gives 114.3 × 19.05 × 184.75 mm. The front follows the
 // Smithsonian photograph. The chin depth, pen length and switch travel are estimates.
+import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
 import { filleted, heightAt } from "../forms.ts";
@@ -172,8 +173,7 @@ function sockets(): Piece[] {
     body("alu-dark", circle(5.6, 24), 0, 5, { holes: [circle(4.75, 24)] }, serial, detail),
     sheet("hole", circle(4.75, 24), serial, { ...detail, lift: 0.6 }),
     flats("steel", [[-2.3, 1.7], [0, 2.5], [2.3, 1.7], [-2.3, -0.4], [0, -0.4], [2.3, -0.4], [-1.2, -2.2], [1.2, -2.2]].map(([x, y]) => circle(0.39, 8, x, y)), serial, { ...detail, lift: 0.67 }),
-    sheet("hole", circle(3.7, 20), power, { ...detail, lift: 0.02 }),
-    stud("steel", 0.9, 4.6, 0.2, power, detail, 10),
+    ...port("barrel", power),
   ];
 }
 

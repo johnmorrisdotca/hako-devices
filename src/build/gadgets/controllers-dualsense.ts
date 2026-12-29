@@ -3,6 +3,7 @@
 // ones, and the body is built along them the way the Dreamcast's controller is. How far the grips fall away is set against a CC0 photograph seen from the same side (Wikimedia Commons, DualSense Wireless
 // Controller Cobalt Blue, by Sonson2); the other heights, the underside, how thick the far end is and how the shoulder keys and the triggers are rounded are estimates. It has no cord: only a socket in its far edge.
 // No name and no mark on any side: the key in the middle is a plain one, and the four round keys carry their plain shapes.
+import { port } from "../ports.ts";
 import * as THREE from "three";
 import { roundButton } from "../buttons.ts";
 import { filleted } from "../forms.ts";
@@ -14,6 +15,7 @@ import { facingOut } from "./controllers.ts";
 import { curveAt, ease, part } from "./controllers-gamecube.ts";
 import { shapeKeys } from "./controllers-sony.ts";
 import { seam } from "./parts.ts";
+import { earphones } from "../bore.ts";
 
 /**
  * The right half from above, the player towards +z, as a few curves: the places each passes [x, z] and the way it heads there in degrees (0 is across to the right, 90 towards the player). The far edge
@@ -189,10 +191,10 @@ const stick = (side: 1 | -1): Piece[] => {
   const press = { names: [side < 0 ? "l3" : "r3"], travel: 1 };
   return [
     turned("matte-black", [[11.4, -1.5], [11.4, 0.5], [10.9, 1.1], [10.4, 0.7], [10.4, -1.5]], at.clone().multiply(place(0, 0, 0, 90, 0, 0)), { weight: 0, only: "mesh" }, 32, 18),
-    sheet("hole", circle(10.4, 24), at.clone().multiply(place(0, 0, -1)), { weight: 0, lift: 0, only: "mesh" }),
+    sheet("hole", circle(10.4, 20), at.clone().multiply(place(0, 0, -1)), { weight: 0, lift: 0, only: "mesh" }),
     turned("rubber", [[5.2, -1], [5.2, 9.2], [8.4, 10.7]], at.clone().multiply(place(0, 0, 0, 90, 0, 0)), { only: "mesh", press }, 20, 12),
     solid("rubber", roundButton(9.4, 4.2, { dome: -0.9, edge: 1.3 }), at.clone().multiply(place(0, 0, 10.7)), { weight: 0.8, press, line: roundButton(9.4, 4.2, { edge: 0.01, seg: 18 }) }),
-    sheet("rubber", circle(9.4, 28), at.clone().multiply(place(0, 0, 10.7, 180, 0, 0)), { weight: 0, lift: 0, only: "mesh", press }),
+    sheet("rubber", circle(9.4, 24), at.clone().multiply(place(0, 0, 10.7, 180, 0, 0)), { weight: 0, lift: 0, only: "mesh", press }),
   ];
 };
 
@@ -312,15 +314,14 @@ export function dualsense(): Gadget {
     ...shapeKeys(white, top(49.5, -30.6, -0.25), 11.2, 5.1, 2.4, true, "usb-white-shade").map((piece) => (piece.is === "solid" && piece.line ? { ...piece, plain: true } : piece)),
     ...([-1, 1] as const).map((side) => pushed(white, roundRect(3.6, 7.2, 1.8, 3), 1.2, 0.5, top(side * 36.8, -46.4).multiply(place(0, 0, 0, 0, 0, side * -13)), { weight: 0.5, plain: true, press: { names: [side < 0 ? "create" : "options"], travel: 0.8 } }, 2)),
     // the holes of the loudspeaker, the plain key in the middle, the key that mutes the microphone, and the microphone's hole
-    ...[-21.7, -19.6].flatMap((z, row) => Array.from({ length: 5 - row }, (_, i) => sheet("hole", circle(0.7, 8), low((i - (4 - row) / 2) * 2.9, z), { weight: 0, lift: 0.06, only: "mesh" }))),
+    ...[-21.7, -19.6].flatMap((z, row) => Array.from({ length: 5 - row }, (_, i) => sheet("hole", circle(0.7, 6), low((i - (4 - row) / 2) * 2.9, z), { weight: 0, lift: 0.06, only: "mesh" }))),
     pushed(key, roundRect(8.4, 5.8, 2.9, 3), 0.9, 0.4, low(0, -12.2), { weight: 0.5, plain: true, press: { names: ["home"], travel: 0.6 } }, 2),
     pushed(key, roundRect(7.8, 2.1, 1.05, 3), 0.7, 0.3, low(0, -2.2), { weight: 0.4, plain: true, press: { names: ["mute"], travel: 0.5 } }, 2),
     sheet("hole", circle(0.5, 8), low(0, 6.2), { weight: 0, lift: 0.06, only: "mesh" }),
     // the socket in the far edge, and at the player's end the socket for a headset between the contacts it is charged through
-    sheet("stick-steel", roundRect(9.6, 3.8, 1.9, 3), facing.back(0, rim(0, -53), -53), { weight: 0, lift: 0.12, only: "mesh" }),
-    sheet("hole", roundRect(8.4, 2.6, 1.3, 3), facing.back(0, rim(0, -53), -53), { weight: 0.3, lift: 0.2 }),
+    ...port("usb-c", facing.back(0, rim(0, -53), -53)),
     sheet("hole", roundRect(17, 3.6, 1.2, 2), facing.front(0, rim(0, 10), 10), { weight: 0.3, lift: 0.15 }),
-    sheet("stick-steel", circle(1.75, 12), facing.front(0, rim(0, 10), 10), { weight: 0, lift: 0.22, only: "mesh" }),
+    earphones(sheet("hole", circle(1.75, 16), facing.front(0, rim(0, 10), 10), { weight: 0, lift: 0.22 })),
     ...[-5.6, 5.6].map((x) => sheet("pad-gold", roundRect(3, 1.2, 0.3, 1), facing.front(x, rim(0, 10), 10), { weight: 0, lift: 0.22, only: "mesh" })),
   ];
   kept.lay ??= laid(pieces);

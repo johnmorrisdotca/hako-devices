@@ -1,7 +1,71 @@
-// Microsoft's Surface tablets, their kickstands closed. Sizes are the ones Microsoft states; where things are is read from photographs and from the labelled pictures on Microsoft's feature pages (data/drawn-from.json). No marks.
+// The earliest tablets have a deep bevel. The later ones have narrower edges and front-facing speakers.
 import type { SlabBody } from "./slab-body.ts";
 
+const early: SlabBody = {
+  key: "surface-rt", shell: "shell-graphite", wide: true, r: 5.5,
+  kickstand: { taper: 0.33, sensors: [[143, 7.5, 0.55]] },
+  screen: [234.66, 132, 19.95, 0.5],
+  front: { camera: [137.25, 7.5, 1.65] },
+  back: { rise: 0.3, lenses: [[137.25, 16, 3]], mics: [[148, 16, 0.45]] },
+  left: [["grille", 24, 21], ["jack", 43], ["button", 66, 22, "volume"]],
+  right: [["grille", 24, 21], ["micro-hdmi", 62], ["usb-a", 82], ["surface-connect", 128]],
+  top: [["button", 244, 12, "power"]],
+};
+
+const pro: SlabBody = {
+  ...early,
+  key: "surface-pro",
+  kickstand: { ...early.kickstand, taper: 0.29, vents: "channel" },
+  screen: [234.66, 132, 20.45, 0.5],
+  back: { rise: 0.3, lenses: [[149.5, 7.5, 3.5]], mics: [[138, 7.5, 0.45]] },
+  right: [["grille", 24, 21], ["mini-dp", 62], ["usb-a", 82], ["surface-connect", 128]],
+};
+
+const go: SlabBody = {
+  key: "surface-go", shell: "shell-silver", wide: true, r: 10,
+  kickstand: { taper: 0.12, sensors: [[130, 8.5, 0.65], [115, 8.5, 0.45]] },
+  screen: [211.35, 140.9, 17.05, 1.2],
+  front: { camera: [122.5, 8.5, 1.65], speakers: [[1.1, 25, 35, 2.1], [1.1, 25, 35, 242.9]] },
+  back: { rise: 0.3, lenses: [[122.5, 10, 3.2]], mics: [[132, 10, 0.45]] },
+  top: [["button", 26, 11, "power"], ["button", 49, 22, "volume"]],
+  right: [["jack", 39], ["usb-c", 64], ["surface-connect", 118]],
+};
+
+const go2: SlabBody = {
+  ...go,
+  key: "surface-go-2",
+  kickstand: { taper: 0.12, sensors: [[130, 6.8, 0.65], [115, 6.8, 0.45]] },
+  screen: [221.9, 147.93, 13.535, 1.2],
+  front: { ...go.front, camera: [122.5, 6.8, 1.65] },
+};
+
 export const SURFACE_BODIES: readonly SlabBody[] = [
+  early,
+  pro,
+  { ...pro, key: "surface-pro-2" },
+  {
+    key: "surface-pro-3", shell: "shell-silver", wide: true, r: 5.4,
+    kickstand: { taper: 0.16, vents: "slots", sensors: [[155, 8.5, 0.7], [163, 8.5, 0.45]] },
+    screen: [253.61, 169.07, 16.115, 0.5],
+    front: { camera: [146, 8.5, 1.6], speakers: [[1.1, 24, 33, 1.9], [1.1, 24, 33, 290.1]] },
+    back: { rise: 0.3, lenses: [[146, 9, 3.3]], mics: [[156, 9, 0.45], [167, 9, 0.45]] },
+    left: [["jack", 14], ["button", 45, 22, "volume"]],
+    right: [["mini-dp", 49], ["usb-a", 75], ["surface-connect", 151]],
+    top: [["button", 26, 12, "power"]],
+  },
+  {
+    key: "surface-3", shell: "shell-silver", wide: true, r: 5.2,
+    kickstand: { taper: 0.16, cameraBar: true, sensors: [[142, 9, 0.65], [152, 9, 0.45]] },
+    screen: [226.1, 150.73, 18.085, 0.5],
+    front: { camera: [133.45, 9, 1.5], speakers: [[1.1, 24, 33, 1.9], [1.1, 24, 33, 265]] },
+    back: { rise: 0.3, lenses: [[133.45, 9, 3.2]], mics: [[143, 9, 0.45]] },
+    right: [["mini-dp", 50], ["usb-a", 73], ["micro-usb", 104], ["jack", 130]],
+    top: [["button", 50, 12, "power"], ["button", 77, 22, "volume"]],
+  },
+  go,
+  go2,
+  { ...go2, key: "surface-go-3" },
+  { ...go2, key: "surface-go-4" },
   // 2015: the first 12.3 inch Surface Pro.
   { key: "surface-pro-4", shell: "shell-silver", r: 8, edge: 1.2, wide: true, screen: [259.95, 173.3, 14.05, 0.8], front: { camera: [146, 5.8, 1.4] }, back: { rise: 0.3, lenses: [[146, 9, 2.6]], patches: [[0.8, 101, 290.5, 0.6, 0.2, "alu-dark"]] }, left: [["jack", 12, 3.5]], right: [["mini-dp", 46], ["usb-a", 68], ["surface-connect", 130]], top: [["button", 20, 11, "power"], ["button", 45, 22, "volume"]] },
   // 2017: the fifth Surface Pro, the Pro 4's body.

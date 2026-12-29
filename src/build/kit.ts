@@ -96,6 +96,7 @@ export class Box {
     const holder = this.nodes.get(node);
     if (!holder) throw new Error(`no node ${node}`);
     const g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+    g.userData = { ...geometry.userData };
     for (const name of Object.keys(g.attributes))
       if (name !== "position" && name !== "normal" && !(holder.uv && name === "uv")) g.deleteAttribute(name);
     const m = new THREE.Matrix4().compose(

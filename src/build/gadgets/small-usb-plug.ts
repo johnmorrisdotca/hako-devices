@@ -7,6 +7,7 @@ import { tub } from "./usb-parts.ts";
 interface PlugOptions {
   outer?: Point[];
   wall?: number;
+  lip?: number;
   sleeve?: [number, number];
   reliefRadius?: number;
   tongue?: { mat: Material; height: number; centre: number; depth: number };
@@ -26,10 +27,10 @@ export function small(at: Matrix4, micro: boolean, options: PlugOptions = {}): P
   const tongue = options.tongue ?? { mat: "plastic-char", height: 0.65, centre: -0.26, depth: nose - 0.5 };
   const contacts = options.contacts ?? { mat: "pad-gold", height: 0.08, length: 3.5, centre: nose - 2.3 };
   const plug = [
-    solid("steel", tub(outer, inner, nose, nose - 0.5), at, { weight: 0.55, plain: true }),
+    solid("steel", tub(outer, inner, nose, nose - 0.5, 0, options.lip), at, { weight: 0.55, plain: true }),
     sheet("hole", inner, at.clone().multiply(place(0, 0, nose)), { only: "drawing", weight: 0 }),
     sheet("hole", inner, at.clone().multiply(place(0, 0, 0.6)), detail),
-    bar(tongue.mat, 5, tongue.height, tongue.depth, 0, at.clone().multiply(place(0, tongue.centre, nose / 2)), detail),
+    bar(tongue.mat, 5, tongue.height, tongue.depth, options.lip ?? 0, at.clone().multiply(place(0, tongue.centre, nose / 2)), detail, 1),
     ...[-2, -1, 0, 1, 2].map(x => sheet(contacts.mat, roundRect(0.4, contacts.length, 0.1, 1),
       at.clone().multiply(facing.top(x, contacts.height, contacts.centre)), detail)),
   ];

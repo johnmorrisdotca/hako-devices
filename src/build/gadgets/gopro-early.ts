@@ -2,6 +2,7 @@
 // top, two jacks and a mini USB socket on the right, and on the back the long expansion port beside a door that comes off the battery. And the HERO4 and HERO5 Session, a cube of 38 mm: a screwed front plate round
 // a square lens window, the shutter and a small status screen on top, a key on the back and a door on the right over the card and the socket. Fronts follow a photograph of a HERO2 and one of a HERO4 Session in
 // its frame. The backs, doors and sockets are placed after the maker's manuals and a teardown of a HERO2, by eye. Travel and swings are estimates.
+import { port } from "../ports.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
@@ -58,10 +59,8 @@ function sockets(): Piece[] {
       sheet("steel", circle(2.5, 24, 0, v), at, { weight: 0.45, lift: 0.04 }),
       sheet("hole", circle(1.7, 20, 0, v), at, { ...detail, lift: 0.08 }),
     ]),
-    sheet("steel", roundRect(4.2, 8.6, 1, 3), at, { weight: 0.45, lift: 0.04 }),
-    sheet("hole", roundRect(2.4, 6.8, 0.6, 2), at, { ...detail, lift: 0.08 }),
-    sheet("steel", roundRect(3, 10.6, 0.8, 2), facing.left(-W / 2, 20.5, -4), { weight: 0.45, lift: 0.04 }),
-    sheet("hole", roundRect(1.4, 9, 0.5, 2), facing.left(-W / 2, 20.5, -4), { ...detail, lift: 0.08 }),
+    ...port("mini-usb", at.clone().multiply(place(0, 0, 0, 0, 0, 90))),
+    ...port("mini-hdmi", place(-W / 2, 20.5, -4, 0, -90, 90)),
   ];
 }
 
@@ -118,13 +117,10 @@ function under(half: number, upright: boolean): Piece[] {
   const at = facing.right(half, 19, -1.6);
   const socket = at.clone().multiply(place(-3, 5, 0));
   const card = at.clone().multiply(place(-1, -4.6, 0));
-  const [w, h] = upright ? [3.4, 9] : [8.2, 3.2];
   return [
     sheet("matte-black", roundRect(21, 23, 1.6, 3), at, { weight: 0.4, lift: 0.02 }),
-    sheet("steel", roundRect(w, h, 1.4, 3), socket, { weight: 0.45, lift: 0.05 }),
-    sheet("hole", roundRect(w - 1.4, h - 1.4, 0.8, 2), socket, { ...detail, lift: 0.09 }),
-    sheet("steel", roundRect(13, 2.6, 0.6, 2), card, { weight: 0.45, lift: 0.05 }),
-    sheet("hole", roundRect(11.4, 1.2, 0.4, 2), card, { ...detail, lift: 0.09 }),
+    ...port(upright ? "usb-c" : "micro-usb", socket.multiply(place(0, 0, 0, 0, 0, upright ? 90 : 0))),
+    ...port("microsd", card),
   ];
 }
 

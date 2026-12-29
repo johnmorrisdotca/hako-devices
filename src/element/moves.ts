@@ -3,8 +3,8 @@ import { type DeviceState, openingsOf, openOf, placesOf, pressingOf, type SoundK
 
 /** What `hako-move` says: a part of the device has started to move. */
 export interface MoveDetail {
-  kind: "press" | "release" | "open" | "shut" | "in" | "out";
-  /** The part's name: a lid, a key, a place. */
+  kind: "press" | "release" | "open" | "shut" | "in" | "out" | "turn";
+  /** The part's name: a lid, a key, a place. For a step round a wheel, the way: `clockwise` or `counter-clockwise`. */
   name: string;
   /** The kind of sound it makes, for a page that plays one. */
   sound: SoundKind | null;
@@ -23,9 +23,10 @@ export function movesBetween(key: string, before: DeviceState | undefined, after
     if (was !== is && (had || has)) moves.push({ kind: has ? "in" : "out", name, sound: place.sound ?? null });
   }
   const [was, is] = [before?.pressed ?? [], after?.pressed ?? []];
-  const sound = pressingOf(key)?.sound ?? null;
-  for (const name of is) if (!was.includes(name)) moves.push({ kind: "press", name, sound });
-  for (const name of was) if (!is.includes(name)) moves.push({ kind: "release", name, sound });
+  const pressing = pressingOf(key);
+  const sound = (name: string) => pressing?.own?.[name] ?? pressing?.sound ?? null;
+  for (const name of is) if (!was.includes(name)) moves.push({ kind: "press", name, sound: sound(name) });
+  for (const name of was) if (!is.includes(name)) moves.push({ kind: "release", name, sound: sound(name) });
   return moves;
 }
 

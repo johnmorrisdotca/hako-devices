@@ -9,7 +9,7 @@ import { layer } from "./flat-shell.ts";
 import { corners } from "./handhelds.ts";
 import { faceKeys, stick } from "./joy-con.ts";
 import { shoulder } from "./switch-shoulders.ts";
-import { slats } from "./parts.ts";
+import { port } from "../ports.ts";
 import { display, ports, reader } from "./switch.ts";
 
 const key = "nintendo-switch-lite";
@@ -108,7 +108,7 @@ function edges(): Piece[] {
 }
 
 function microSd(model: Doored, state?: DeviceState): void {
-  const [x, y, z] = placesOf(key)["microsd-card"].at;
+  const [x, , z] = placesOf(key)["microsd-card"].at;
   // The card's thumb edge and the foot of its label remain accessible below the socket.
   const slot = facing.bottom(x, 7.6, z);
   const recess = facing.back(x, 3.8, -4.5);
@@ -120,7 +120,7 @@ function microSd(model: Doored, state?: DeviceState): void {
     sheet("hole", roundRect(12.1, 7.6, 0.3, 2), facing.back(x, 3.8, -2.1), fine),
     bar("switch-teal", 18.1, 0.5, 2.2, 0.12, place(x, 7.45, -5.8), fine, 1),
     sheet("steel", roundRect(12, 2.4, 0.6, 2), slot, { ...fine, holes: [mouth] }),
-    slats("gold", 8, 1.15, 0.5, 0.45, 0, facing.bottom(x, y + 10.8, z + 0.9), fine),
+    ...port("microsd", slot),
   ];
   const hatch = [
     pushed(mat, roundRect(17.6, 7.2, 1.1, 3), 1.75, 0.48, facing.back(x, 3.85, -5.2), { weight: 0.6 }, 2),

@@ -1,5 +1,5 @@
 // What the 3D view frames and what it stands on: the box the camera is set by, and the ground's light, which is not there from below.
-import { Box3, type Camera, type Object3D, Vector3 } from "three";
+import { Box3, type Camera, Mesh, type Object3D, Sprite, type Texture, Vector3 } from "three";
 import { trailing, type Vec3 } from "../framing.ts";
 
 /** The box to frame: the device without the cords that trail off it and off what is plugged into it, and part of the way to their ends. A device whose file says it is seen from above is, whatever its height. */
@@ -29,4 +29,16 @@ export function framedBounds(device: Object3D): { min: Vec3; max: Vec3; flat: bo
 /** The pools of light on the ground are drawn only for a camera above them. */
 export function hideFromBelow(pools: readonly Object3D[], camera: Camera): void {
   for (const pool of pools) pool.visible = camera.position.y > pool.getWorldPosition(new Vector3()).y;
+}
+
+/** Gives back everything the graphics card holds for a scene: geometries, materials and every picture a material has (the model's own, not only the map). */
+export function freeAll(scene: Object3D): void {
+  scene.traverse((node) => {
+    if (!(node instanceof Mesh || node instanceof Sprite)) return;
+    node.geometry.dispose();
+    for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
+      for (const value of Object.values(material)) if (value && (value as Texture).isTexture) (value as Texture).dispose();
+      material.dispose();
+    }
+  });
 }

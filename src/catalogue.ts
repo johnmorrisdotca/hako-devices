@@ -8,6 +8,7 @@ import type { MachineTagId } from "./machine-tags.ts";
 import type { Size } from "./parts.ts";
 import { RENAMED_IDS } from "./renamed.ts";
 import { SLAB_ROWS } from "./slab-rows.ts";
+import { NAS_ROWS, nasSockets } from "./nas-rows.ts";
 import { DRAWN_TAG_IDS } from "./wishlist.data.ts";
 
 /**
@@ -269,6 +270,7 @@ export const DEVICES: readonly Device[] = [
   whole("nas-4bay", "Four-bay NAS", "nas", [190, 223, 166], ports({ "usb-a": 3, ethernet: 2, esata: 1, power: 1 })),
   whole("nas-5bay", "Five-bay NAS", "nas", [226, 223, 166], ports({ "usb-a": 3, ethernet: 2, esata: 1, power: 1 })),
   whole("nas-rack", "Rack NAS", "nas", [482, 460, 44], ports({ "usb-a": 2, ethernet: 4, power: 2 })),
+  ...NAS_ROWS.map((row) => whole(row.key, row.name, "nas", [...row.size], ports(nasSockets(row)))),
 
   whole("game-boy-dmg-01", "Game Boy (DMG-01)", "classics", [90, 32, 148], ports({ audio: 1 })),
   whole("nokia-3310", "Nokia 3310", "classics", [48, 22, 113], ports({ audio: 1, power: 1 })),
