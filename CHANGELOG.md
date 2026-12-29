@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Devices carry the plain words printed on them: the first Apple TV has “tv” on its lid and “video”, “audio” and “optical audio” over its sockets. / 機器に印刷されている文字を描くようにしました。初代 Apple TV は、ふたに「tv」、背面の端子の上に「video」「audio」「optical audio」があります。
+
 ### Added
 
 - Vectrex and its controller, Steam Deck LCD, Steam Controller with its cable and dock, THEA500 Mini and its gamepad, QuickTake 100 with its battery parts, and five iBook parts. / Vectrex とコントローラー、Steam Deck LCD、Steam Controller とケーブルとドック、THEA500 Mini とゲームパッド、QuickTake 100 と電池まわりの部品、iBook の部品5点を追加しました。
