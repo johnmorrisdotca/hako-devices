@@ -6,6 +6,14 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Battery doors: the TI-81, TI-83, TI-83 Plus, TI-83 Plus Silver Edition, TI-84 Plus and TI-89 have AAA cells and a backup coin cell that come out and go back, and so do the battery packs of the Xbox 360 controller and the first MessagePad. / 電池ぶた: TI-81、TI-83、TI-83 Plus、TI-83 Plus Silver Edition、TI-84 Plus、TI-89 の単4形電池とバックアップ用のボタン電池を取り出して戻せます。Xbox 360 コントローラーと初代 MessagePad の電池パックも同じです。
+
+### Changed
+
+- A device's file no longer holds its battery cells: the view loads each cell's own model once, when it can first be seen. A `.glb` you build yourself names them in its nodes' `holds`. / 機器のファイルには電池が入らなくなりました。電池が初めて見えるときに、電池そのもののモデルを一度だけ読み込みます。自分で作った `.glb` では、ノードの `holds` に電池の名前と位置が入ります。
+
 ## [1.15.0] - 2026-12-29
 
 ### Added

@@ -89,8 +89,22 @@ export function toGlb(model: Box): Glb {
   let triangles = 0;
   const meshes: Record<string, unknown>[] = [];
   const nodes: Record<string, unknown>[] = [];
+  // a battery cell is not in the mesh: the node it stands on says which cell's own model to bring, and where on the node it goes
+  const holdsOn = (name: string, from: Vec3) => {
+    const holds = model.held.filter(({ node }) => node === name).map(({ key, under, at }) => ({
+      key, under,
+      at: [0, 1, 2].map((i) => round6((at.elements[12 + i] - from[i]) * MM)),
+      turn: new THREE.Quaternion().setFromRotationMatrix(at).toArray().map(round6),
+    }));
+    return holds.length ? { holds } : undefined;
+  };
   for (const [nodeName, node] of model.nodes) {
-    if (node.parts.size === 0) continue;
+    const holds = holdsOn(nodeName, node.at);
+    const extras = node.extras || holds ? { extras: { ...node.extras, ...holds } } : {};
+    if (node.parts.size === 0) {
+      if (holds) nodes.push({ name: nodeName, translation: toFile(node.at), ...extras });
+      continue;
+    }
     const merged: [Material, THREE.BufferGeometry][] = [];
     const span = new THREE.Box3();
     for (const [matName, list] of bored(node.parts)) {
@@ -154,9 +168,11 @@ export function toGlb(model: Box): Glb {
       mesh: meshes.length - 1,
       translation: [0, 1, 2].map((i) => round6((at[i] + q.getComponent(i) - centre.getComponent(i)) * MM)),
       scale: [round6(half * MM), round6(half * MM), round6(half * MM)],
-      ...(node.extras ? { extras: node.extras } : {}),
+      ...extras,
     });
   }
+  const still = holdsOn("held", [0, 0, 0]);
+  if (still) nodes.push({ name: "held", translation: toFile([0, 0, 0]), extras: still });
 
   const json = {
     asset: { version: "2.0", generator: "hako-devices" },

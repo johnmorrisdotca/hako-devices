@@ -109,8 +109,11 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
       for (const [mat, shapes] of keys.parts) for (const shape of shapes) m.add(mat, shape, undefined, undefined, { node: buttons });
       parts.push(...keys.parts);
     }
+    // a cell in or on the panel is carried by it
+    for (const cell of own.held) m.hold(cell.key, cell.under, cell.at, cell.room, node);
+    const carried = own.held.map(({ at, room }) => room.clone().applyMatrix4(at));
     const back = position(door).invert();
-    m.roams(parts.flatMap(([, shapes]) => shapes), back, position(door, 1).multiply(back));
+    m.roams([...parts.flatMap(([, shapes]) => shapes), ...carried], back, position(door, 1).multiply(back));
     if (door.margin) m.swung.open.expandByVector(new THREE.Vector3(door.margin, 0, 0));
     // the caller's words lie on the door and turn with it
     for (const print of door.prints ?? []) m.printFace(print.id, print.at, print.turn, print.w, print.h, position(door), { on: node });

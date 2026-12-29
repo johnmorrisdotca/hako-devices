@@ -190,6 +190,8 @@ test.each(SIXTHS)("an object in a place takes no part away from the drawing of i
     "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES, ...SOCKET_TONES,
     // the well of the tracker is seen only with its steel back off
     "apple-airtag-1st-generation back": ["#38404f"],
+    // a cell covers the dark of its empty place, and the Pilot's cover covers its cells
+    "xbox-360-aa-holder cell-2": ["#0c111c"], "pilot-1000 battery": ["#54423c"],
     // with its cell lifted out the Palm III is drawn a little smaller, too small for one facet by its cover's pin
     "palm-iii cell-1 open=1": ["#343e4f"],
     // the cartridge stands over the top loader's open slot; with a pad in front, it and the small Super NES are drawn smaller and lose their darkest small shades

@@ -13,6 +13,8 @@ The package ships ready files under `dist/assets`, at `@johnmorrisdotca/hako-dev
 
 A `.glb` is plain glTF 2.0 with `KHR_mesh_quantization`, so any viewer reads it; it has no textures. Its nodes are named: `spin-y*` and `spin-z*` are fans the viewer turns; `screen-<kind>-<width>x<height>` is a screen, its texture coordinates 0 to 1 across the face; `perf-<across>-<down>-<dot>` is a field of fine holes the viewer paints; `print-<area>` is a clear face for the caller's words. Materials named `led-*` are lights.
 
+A device's mesh holds no battery cells. A node's `extras.holds` lists those that stand on it: `key`, the cell's own `<key>.glb`; `at`, where on the node, in metres; `turn`, its turn as a quaternion; and `under`, the door that hides it, if one does.
+
 Generating them is deterministic: the same description gives the same bytes.
 
 ```ts

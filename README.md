@@ -177,7 +177,7 @@ import { HakoDevice } from "@johnmorrisdotca/hako-devices/react";
 
 Eight cells show the real products with their makers’ names and labels. Duracell Coppertop and Energizer MAX each come in AA, AAA, C and D. The other drawings and meshes carry no logos or brand printing. Letters on keys and buttons identify the controls.
 
-On a machine with round cells, use `cells="energizer"` or `cells="plain"` to change the batteries behind the door. The default is `duracell`. A cell named in `with` takes priority in its own place.
+On a machine with round cells, use `cells="energizer"` or `cells="plain"` to change the batteries behind the door. The default is `duracell`. A cell named in `with` takes priority in its own place. Each cell is a model of its own (`duracell-aaa.glb` and so on), loaded when it can first be seen: if you serve the files yourself, serve the cells too.
 
 ```html
 <hako-device key="palm-iii" cells="energizer" open="battery: 1"></hako-device>
@@ -187,7 +187,7 @@ All trademarks belong to their owners. Duracell and Energizer are trademarks of 
 
 実物を紹介するため、8種類の乾電池にメーカー名とラベルを描いています。Duracell Coppertop と Energizer MAX はそれぞれ単3形、単4形、単2形、単1形です。ほかの線画やメッシュにはロゴやブランド表記を入れていません。キーやボタンの文字は、それぞれを見分けるためのものです。
 
-乾電池を使う機器では、`cells="energizer"` または `cells="plain"` で、ふたの中の電池を選べます。初期設定は `duracell` です。`with` で電池を指定した場所では、その指定が優先されます。
+乾電池を使う機器では、`cells="energizer"` または `cells="plain"` で、ふたの中の電池を選べます。初期設定は `duracell` です。`with` で電池を指定した場所では、その指定が優先されます。電池は1本ずつ別のモデル（`duracell-aaa.glb` など）で、見えるようになったときに読み込みます。ファイルを自分で配信する場合は、電池のモデルも一緒に置いてください。
 
 商標はすべて各権利者のものです。Duracell と Energizer はそれぞれの権利者の商標です。このプロジェクトはどちらのメーカーとも提携しておらず、協賛や推奨も受けていません。このパッケージの MIT ライセンスは、これらの商標には適用されません。
 
