@@ -28,7 +28,7 @@ import {
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 
-/** A photographer's studio: pale walls and floor, a wide lamp overhead, a tall one on each side and a low one in front. */
+/** A photographer's studio: pale walls and floor, two wide lamps high up, one toward the front and one toward the back, a tall one on each side and a low one in front. None hangs straight overhead, or a face turned up would mirror it and a black one would look grey. */
 export function studio(): Scene {
   const scene = new Scene();
   const box = new BoxGeometry();
@@ -48,7 +48,8 @@ export function studio(): Scene {
     mesh.position.set(x, y, z);
     scene.add(mesh);
   };
-  lamp(9, 0.1, 6, 0, 5.8, 1.5, 8.5);
+  lamp(9, 0.1, 3.5, 0, 5.8, 4.2, 6);
+  lamp(9, 0.1, 2.5, 0, 5.8, -3, 6.5);
   lamp(0.1, 7, 3, -9.5, 1.5, 3, 12);
   lamp(0.1, 6, 1.6, 9.5, 1.5, 4, 8.5);
   lamp(5, 3, 0.1, 3, 2.5, 9.6, 5);
