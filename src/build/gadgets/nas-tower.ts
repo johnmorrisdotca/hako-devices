@@ -126,7 +126,8 @@ function front(row: NasRow, look: Skin, state: DeviceState | undefined): { piece
   );
   if (row.copy) pieces.push(pushed("plastic-gloss", roundRect(8.6, 6, 1.2, 3), 2, 0.6, at(row.copy), press("copy")), sheet("led-power", roundRect(1.2, 4.6, 0.5, 2), at(row.copy, 2.1).multiply(place(3.2, 0, 0)), { weight: 0.3 }));
   if (row.usb && row.style !== "strip") pieces.push(...usbSocket(at(row.usb, 0.1).multiply(place(0, 0, 0, 0, 0, 90)), "usb-blue"));
-  if (row.usb && row.style === "strip") pieces.push(...usbSocket(at(row.usb, 0.1), "usb-blue"));
+  // the strip under the trays is low: the socket stays on the case, above its feet
+  if (row.usb && row.style === "strip") pieces.push(...usbSocket(facing.front(s.x(row.usb[0]), Math.max(s.y(row.usb[1]), h * 0.03 + 3.4), F + 0.1), "usb-blue"));
   return { pieces, doors };
 }
 

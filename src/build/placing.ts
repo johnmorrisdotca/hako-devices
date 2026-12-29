@@ -2,7 +2,7 @@
 // on the table, its plug goes in, and it is told where its plug has gone so that its wire can run there.
 import * as THREE from "three";
 import { type DeviceState, type Join, openOf, type Place, placesOf, plugOf, pressingOf, stateOf } from "../moving.ts";
-import { socketPlaces, type SocketRow } from "../socket-places.ts";
+import { SOCKET_PLACES, socketPlaces, type SocketRow } from "../socket-places.ts";
 import { bored } from "./bore.ts";
 import { type Box, moved, turnY } from "./kit.ts";
 
@@ -10,8 +10,9 @@ export function socketRows(model: Box): SocketRow[] {
   const rows: SocketRow[] = [];
   for (const node of model.nodes.values()) {
     // The parts already carry the node's rotation. Only its origin is separate.
-    bored(node.parts, ({ kind, at, into }) => {
-      rows.push([kind, at.x + node.at[0], at.y + node.at[1], at.z + node.at[2], into.x, into.y, into.z]);
+    bored(node.parts, ({ kind, at, into, up }) => {
+      const row = [kind, at.x + node.at[0], at.y + node.at[1], at.z + node.at[2], into.x, into.y, into.z] as const;
+      rows.push(up ? [...row, up.x, up.y, up.z] : row);
     });
   }
   return rows;
@@ -69,7 +70,7 @@ export function stateForGuest(slot: Place, key: string, state: DeviceState | und
 export function guestsOf(host: string, state: DeviceState | undefined, model?: Box): Guest[] {
   const places = { ...placesOf(host) };
   const slab = model?.slabFacts;
-  if (model && slab && !slab.stand && state?.with?.headphones === "wired-earphones") {
+  if (model && slab && !slab.stand && Object.keys(state?.with ?? {}).some((name) => SOCKET_PLACES.has(name))) {
     // A slab lying flat has its sockets on different sides of the table.
     Object.assign(places, socketPlaces(host, [slab.w, slab.h, slab.t], socketRows(model)));
   }

@@ -21,7 +21,7 @@ import { check, DEVICES } from "../catalogue.ts";
 import type { Description, FitReport } from "../fit.ts";
 import { BOARDS, CASES, HATS, HAT_STACK, PARTS, type BoardId, type DriveId, type CaseId, type HatId, type Part, type ScreenId } from "../parts.ts";
 import { type DeviceState, placesOf, settled, stateOf } from "../moving.ts";
-import { SLEEVE_LENGTH } from "../socket-places.ts";
+import { hangsLow } from "../socket-places.ts";
 import { DEFAULT_STYLE, STYLES, type StyleName } from "../styles.ts";
 import { hdd35, ssd25 } from "./parts-extra.ts";
 import * as clients from "./clients.ts";
@@ -309,8 +309,7 @@ export function assembleBase(description: Description, report: FitReport, state?
   const parts = Object.entries(state?.with ?? {}).filter(([name, part]) => !places[name]?.refit || part !== places[name].takes[0]);
   if (state?.with && parts.length !== Object.keys(state.with).length) state = stateOf({ ...state, with: Object.fromEntries(parts) });
   const art = BASE_ART[key] ?? OBJECT_ART[key];
-  const jack = state?.wire !== "none" && state?.with?.headphones === "wired-earphones" && places.headphones;
-  const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null && !(jack && jack.at[1] < SLEEVE_LENGTH * jack.into[1]), state };
+  const ctx: BaseContext = { drives: description.drives, stand: description.stand !== null && !hangsLow(state, places), state };
   const model = new Box("device");
   const place = report.turn ? turnY(report.turn) : new THREE.Matrix4();
   model.within(place, () => art.mesh(model, ctx));

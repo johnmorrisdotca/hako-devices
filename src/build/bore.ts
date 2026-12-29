@@ -45,6 +45,8 @@ export function inside(geometry: THREE.BufferGeometry): THREE.BufferGeometry {
 export interface Socket {
   at: THREE.Vector3;
   into: THREE.Vector3;
+  /** For a port, the way its own up looks. */
+  up?: THREE.Vector3;
   /** The radius of the mouth as it was drawn. */
   r: number;
   /** What the drawing said it is for. */
@@ -69,7 +71,7 @@ const at = (g: THREE.BufferGeometry, i: number, to = new THREE.Vector3()) => to.
 function mouthOf(g: THREE.BufferGeometry): Mouth | null {
   const count = g.getAttribute("position").count;
   const marked = g.userData.mouth as number | undefined;
-  if (count < 18 || count > 600) return null;
+  if ((count < 18 && !g.userData.port) || count > 600) return null;
   const [a, b, c] = [at(g, 0), at(g, 1), at(g, 2)];
   const out = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
   if (out.lengthSq() < 0.5) return null;
@@ -135,8 +137,9 @@ function side(polygon: readonly Corner[], a: P2, b: P2, left: boolean, born: Map
 /** Splits each triangle that has a new point of a cut part way along an edge, so that no hairline opens between it and its neighbour; slivers with no area go. */
 function mend(corners: readonly Corner[], born: readonly THREE.Vector3[]): Corner[] {
   const made: Corner[] = [];
+  const flat = (a: Corner, b: Corner, c: Corner) => b.p.clone().sub(a.p).cross(c.p.clone().sub(a.p)).lengthSq() <= 1e-12;
   const keep = (a: Corner, b: Corner, c: Corner) => {
-    if (b.p.clone().sub(a.p).cross(c.p.clone().sub(a.p)).lengthSq() > 1e-12) made.push(a, b, c);
+    if (!flat(a, b, c)) made.push(a, b, c);
   };
   for (let t = 0; t < corners.length; t += 3) {
     const three = [corners[t], corners[t + 1], corners[t + 2]];
@@ -154,11 +157,18 @@ function mend(corners: readonly Corner[], born: readonly THREE.Vector3[]): Corne
       }
       for (const k of on.sort((a, b) => a - b)) rim.push(between(from, to, k));
     });
-    if (rim.length === 3) keep(rim[0], rim[1], rim[2]);
-    else {
-      const centre = { p: middleOf(three.map((c) => c.p)), n: middleOf(three.map((c) => c.n)) };
-      for (const [i, from] of rim.entries()) keep(centre, from, rim[(i + 1) % rim.length]);
+    // corners cut off one by one, with no new point in the middle: each cut leaves a shape that still has an area
+    while (rim.length > 3) {
+      const near = (i: number) => [rim[(i + rim.length - 1) % rim.length], rim[i], rim[(i + 1) % rim.length]] as const;
+      const found = rim.findIndex((_, i) => {
+        const [a, b, c] = near(i);
+        return !flat(a, b, c) && rim.some((d) => d !== a && d !== b && d !== c && !flat(a, c, d));
+      });
+      if (found < 0) break;
+      keep(...near(found));
+      rim.splice(found, 1);
     }
+    keep(rim[0], rim[1], rim[2]);
   }
   return made;
 }
@@ -204,6 +214,12 @@ function wall(from: readonly THREE.Vector3[], to: readonly THREE.Vector3[], shel
       return [[a, here], [to[j], next], [to[i], here], [a, here], [from[j], next], [to[j], next]] as const;
     }),
   );
+}
+/** The way a port's own up looks, from the first face of its fan: the axis, then two points of the outline as drawn. */
+function upOf(g: THREE.BufferGeometry): THREE.Vector3 {
+  const [a, b] = [1, 2].map((i) => at(g, i).sub(at(g, 0)));
+  const [ax, ay, bx, by] = g.userData.rim as number[];
+  return b.multiplyScalar(ax).addScaledVector(a, -bx).divideScalar(ax * by - ay * bx).normalize();
 }
 const floor = (ring: readonly THREE.Vector3[], middle = middleOf(ring)): THREE.BufferGeometry => {
   return faces(ring.flatMap((a, i) => [[middle, UP], [a, UP], [ring[(i + 1) % ring.length], UP]] as const));
@@ -371,7 +387,7 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
       const lip = Math.max(base + 0.1, Math.min(...from.map((p) => p.z)) - (round ? 1 : 0.5));
       add("steel", wall(from, ring(bore, lip), !!port));
       add("plastic-gloss", wall(ring(bore, lip), ring(bore, base)));
-      if (port || kind) sockets?.({ at: new THREE.Vector3(0, 0, under?.z ?? 0).applyMatrix4(frame), into: new THREE.Vector3(0, 0, -1).transformDirection(frame), r, kind: port ?? kind });
+      if (port || kind) sockets?.({ at: new THREE.Vector3(0, 0, under?.z ?? 0).applyMatrix4(frame), into: new THREE.Vector3(0, 0, -1).transformDirection(frame), r, kind: port ?? kind, ...(port ? { up: upOf(mouthAt.source) } : {}) });
     } else add("plastic-gloss", wall(from, ring(bore, base)));
     add("hole", floor(ring(bore, base), port ? new THREE.Vector3(0, 0, base) : undefined));
   }

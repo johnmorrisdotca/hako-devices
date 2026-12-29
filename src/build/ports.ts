@@ -57,7 +57,8 @@ function outline({ w, h, shape }: Opening): Point[] {
     case "end": return [[x, -y], [x, y], [cut - x, y], [-x, y - cut], [-x, cut - y], [cut - x, -y]];
     case "clip": return [[x, -y], [x, y], [-x, y], [-x, -y], [-3, -y], [-3, -y - 1.5], [3, -y - 1.5], [3, -y]];
     case "step": return [[x, -0.55], [x, y], [-x, y], [-x, -0.55], [-x, -y], [0.7, -y], [0.7, -0.55]];
-    default: return roundRect(w, h, 0.22, 1);
+    // square: each point of a rim is one more cut through the face round it
+    default: return [[x, -y], [x, y], [-x, y], [-x, -y]];
   }
 }
 
@@ -74,6 +75,8 @@ export function port(kind: PortKind, at = place(), colour: Material = "plastic-b
   fan.computeVertexNormals();
   fan.userData.port = kind;
   fan.userData.width = w;
+  // which points of the drawn outline the first face has: its own up is found from them however it is turned
+  fan.userData.rim = [...rim[0], ...rim[1]];
   const pieces = [solid("hole", mouth(fan, deep), at, { plain: true, weight: 0.4 })];
   const add = (mat: Material, mesh: THREE.BufferGeometry) => pieces.push(solid(mat, inside(mesh), at, { only: "mesh" }));
   // Estimated setbacks, edge radii and contact dimensions.

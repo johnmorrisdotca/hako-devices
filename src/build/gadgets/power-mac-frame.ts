@@ -59,8 +59,7 @@ function arch(c: Case, end: number, top: boolean): Piece {
     [0, 7], [1, 2], [5, 0], [36, 0], [41, 2], [44, 6],
     [44, 19], [39, 23], [33, 24], [6, 24], [2, 22], [0, 17],
   ];
-  const section = (i: number): Vec3[] => {
-    const t = i / 9;
+  const section = (t: number): Vec3[] => {
     const angle = t * Math.PI / 2;
     const slope = Math.sin(angle);
     const rise = Math.cos(angle);
@@ -72,8 +71,8 @@ function arch(c: Case, end: number, top: boolean): Piece {
       end * (span - z - offset),
     ]);
   };
-  const sections = Array.from({ length: 19 }, (_, i) => section(i - 9));
-  return solid(c.grip, skin(sections, 52), place(), { line: skin(sections.filter((_, i) => i % (late ? 2 : 3) === 0 || i === 9), 52), weight: 1.25, plain: true });
+  const sections = (half: number) => Array.from({ length: 2 * half + 1 }, (_, i) => section((i - half) / half));
+  return solid(c.grip, skin(sections(7), 52), place(), { line: skin(sections(9).filter((_, i) => i % (late ? 2 : 3) === 0 || i === 9), 52), weight: 1.25, plain: true });
 }
 
 // The upper and lower edges of the side panel dip between the handles.

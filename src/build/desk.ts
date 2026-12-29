@@ -5,6 +5,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { sideGeometry } from "./desk-side.ts";
 import { seam } from "./gadgets/parts.ts";
 import { perforation } from "./macs.ts";
+import { openings } from "./perf-openings.ts";
 import { type CapShape, type KeyLayout, placeCaps, pressCaps } from "./keys.ts";
 import type { DeviceState } from "../moving.ts";
 import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
@@ -383,11 +384,11 @@ function signGeometry(sign: Sign, thick: number): THREE.BufferGeometry {
   return all;
 }
 
-function markMesh(m: Box, mark: Mark) {
+function markMesh(m: Box, mark: Mark, sockets: readonly Mark[] = []) {
   const turn = FACE_TURN[mark.face];
   if (mark.kind === "perf" && mark.holes) {
     const [across, down, dot] = mark.holes;
-    perforation(m, `${mark.face}-${Math.round(Math.abs(mark.x))}-${Math.round(mark.y)}`, facePoint(mark.face, mark.at, mark.x, mark.y, LIFT.perf), turn, mark.w, mark.h, across, down, dot, mark.mat ?? "alu");
+    perforation(m, `${mark.face}-${Math.round(Math.abs(mark.x))}-${Math.round(mark.y)}`, facePoint(mark.face, mark.at, mark.x, mark.y, LIFT.perf), turn, mark.w, mark.h, across, down, dot, mark.mat ?? "alu", openings(mark, sockets));
     return;
   }
   const material = mark.mat ?? DEFAULT_MATERIAL[mark.kind];
@@ -439,6 +440,7 @@ export function deskMesh(m: Box, spec: DeskSpec, state?: DeviceState) {
     if (part.swing) m.swing([...(own.nodes.get("body")?.parts.values() ?? [])].flat(), part.at, part.swing.axis, part.swing.shut, part.swing.open);
     for (const [mat, list] of own.nodes.get("body")?.parts ?? []) for (const g of list) m.add(mat, g, [-part.at[0], -part.at[1], -part.at[2]], [0, 0, 0], { node });
   }
+  const sockets = spec.pieces.filter((piece): piece is Mark & { is: "mark" } => piece.is === "mark" && Boolean((piece as Mark).socket || (piece as Mark).sound));
   for (const piece of spec.pieces) {
     if (piece.only === "drawing") continue;
     if (moving && piece.is === "keys") {
@@ -485,7 +487,7 @@ export function deskMesh(m: Box, spec: DeskSpec, state?: DeviceState) {
         const node = m.node(`perf-${across}-${down}-${dot}-foot`, [0, (piece.y0 + piece.y1) / 2, 0], { uv: true });
         m.add(piece.mat, new THREE.CylinderGeometry(piece.r1, piece.r0, piece.y1 - piece.y0, 64, 1, true), [0, 0, 0], [0, 0, 0], { node });
       } else if (piece.is === "screen") litScreen(m, piece.at, [0, 0, 0], piece.w, piece.h, { radius: piece.radius ?? 0, kind: piece.kind ?? "desktop" });
-      else markMesh(m, piece);
+      else markMesh(m, piece, sockets);
     });
   }
   for (const print of spec.prints ?? []) m.within(print.frame ?? flat, () => m.printFace(print.id, print.at, print.turn, print.w, print.h));

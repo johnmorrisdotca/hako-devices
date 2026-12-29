@@ -28,8 +28,8 @@ export const CABLE_WIRES: Readonly<Record<string, WireFacts>> = Object.fromEntri
 // placement key so the same cable can be laid the other way round.
 const takes: Partial<Record<SocketKind, string[]>> = {};
 for (const [key, , first, second] of CABLE_ROWS) {
-  (takes[first] ??= []).push(key);
-  if (second !== first) (takes[second] ??= []).push(`${key}-${second}`);
+  takes[first] = [...(takes[first] ?? []), key];
+  if (second !== first) takes[second] = [...(takes[second] ?? []), `${key}-${second}`];
 }
 export const CABLE_TAKES: Readonly<Partial<Record<SocketKind, readonly string[]>>> = takes;
 const plug: Plug = { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true };

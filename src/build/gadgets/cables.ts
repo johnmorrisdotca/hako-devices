@@ -64,7 +64,8 @@ function nose(kind: CableEnd, light: boolean): Piece[] {
   const [opening, height, depth] = heads[kind];
   const [w, h] = [opening - 0.2, height - 0.2];
   const [x, y] = [w / 2, h / 2];
-  if (kind === "usb-a") return plugA(place(), { size: [w, h], long: depth, tongue: light ? "plastic-white" : "plastic-black" });
+  // turned over: its block goes into the half of the socket that the socket's own tongue leaves free
+  if (kind === "usb-a") return moveAll(place(0, 0, 0, 0, 0, 180), plugA(place(), { size: [w, h], long: depth, tongue: light ? "plastic-white" : "plastic-black" }));
   if (kind === "usb-c") return [
     ...plugC(place(), depth, [w, h]),
     ...[-1, 1].flatMap(side => [

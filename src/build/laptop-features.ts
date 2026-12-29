@@ -5,7 +5,7 @@ import type { Pack } from "../laptop-moving.ts";
 import { box, type Box, cyl, disc, type Material, rbox } from "./kit.ts";
 import type { LaptopKey } from "./laptop-keys.ts";
 import { phones } from "./bore.ts";
-import { drawPort, type PortKind as SocketKind } from "./ports.ts";
+import { PORTS, drawPort, type PortKind as SocketKind } from "./ports.ts";
 
 export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "card" | "dvi" | "vga" | "firewire" | "ethernet" | "minidp" | "displayport" | "optical" | "lock" | "connect" | "power" | "vent" | "switch";
 
@@ -53,8 +53,10 @@ export function sidePorts(m: Box, w: number, d: number, base: number, low: (z: n
   ] as const)
     for (const [kind, from, detail = {}] of ports) {
       const z = -d / 2 + from;
-      const middle = detail.y ?? (base + low(z)) / 2;
+      const asked = detail.y ?? (base + low(z)) / 2;
       const out = Math.sign(face);
+      // a socket stays inside the side: none hangs below a side that tapers
+      const middle = kind in SOCKETS ? Math.max(asked, low(z) + PORTS[SOCKETS[kind as keyof typeof SOCKETS]].h / 2 + 0.6) : asked;
       if (kind === "jack") m.add("hole", phones(disc(1.8, 14)), [face + out * 0.06, middle, z], [0, out * 90, 0]);
       else if (kind === "vent") {
         const long = detail.long ?? 40;

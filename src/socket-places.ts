@@ -1,10 +1,11 @@
 import type { Socket } from "./build/bore.ts";
 import { CABLE_TAKES } from "./cables-moving.ts";
-import type { Place, Plug, WireFacts } from "./moving.ts";
+import type { DeviceState, Place, Plug, WireFacts } from "./moving.ts";
 import type { Size } from "./parts.ts";
 import { SOCKETS } from "./sockets.data.ts";
 
-export type SocketRow = readonly [kind: Socket["kind"], x: number, y: number, z: number, ix: number, iy: number, iz: number];
+/** A socket as a device reports it: its kind, the middle of its mouth, the way in and, for a port, the way its own up looks. */
+export type SocketRow = readonly [kind: Socket["kind"], x: number, y: number, z: number, ix: number, iy: number, iz: number, ux?: number, uy?: number, uz?: number];
 
 // Estimated length and diameter of the cord from the fork to the plug.
 export const EARPHONE_WIRES: Record<string, WireFacts> = {
@@ -23,6 +24,15 @@ const fittings: Partial<Record<Socket["kind"], { name: string; takes: readonly s
   // a socket a cable fits has a place of its kind's name
   ...Object.fromEntries(Object.entries(CABLE_TAKES).map(([kind, takes]) => [kind, { name: kind, takes }])),
 };
+
+/** The places that are sockets: what goes into one has a plug on a wire. */
+export const SOCKET_PLACES: ReadonlySet<string> = new Set(Object.values(fittings).map((fitting) => fitting?.name ?? ""));
+
+/** A plug under a device on its stand would go through the table, so the device lies down instead. */
+export function hangsLow(state: DeviceState | undefined, places: Readonly<Record<string, Place>>): boolean {
+  if (state?.wire === "none") return false;
+  return Object.entries(state?.with ?? {}).some(([name, part]) => part !== "none" && SOCKET_PLACES.has(name) && places[name] && places[name].at[1] < SLEEVE_LENGTH * places[name].into[1]);
+}
 
 export const SOCKET_HOSTS = Object.keys(SOCKETS).filter((key) => SOCKETS[key].some(([kind]) => fittings[kind]));
 
@@ -50,6 +60,14 @@ function rest(x: number, z: number, ix: number, iz: number, size: Size | null | 
   };
 }
 
+/** A way up made square to the way in and one long again, after the rounding in the table. */
+function squared(up: readonly [number, number, number], into: readonly [number, number, number]): [number, number, number] {
+  const along = up[0] * into[0] + up[1] * into[1] + up[2] * into[2];
+  const [x, y, z] = [up[0] - along * into[0], up[1] - along * into[1], up[2] - along * into[2]];
+  const long = Math.hypot(x, y, z) || 1;
+  return [x / long, y / long, z / long];
+}
+
 export function socketPlaces(key: string, size: Size | null | undefined, rows = SOCKETS[key]): Record<string, Place> {
   const places: Record<string, Place> = {};
   if (!rows?.length) return places;
@@ -57,14 +75,15 @@ export function socketPlaces(key: string, size: Size | null | undefined, rows = 
     if (!fitting || places[fitting.name]) continue;
     const socket = rows.find(([k]) => k === kind);
     if (!socket) continue;
-    const [, x, y, z, ix, iy, iz] = socket;
+    const [, x, y, z, ix, iy, iz, ux, uy = 0, uz = 0] = socket;
     const length = Math.hypot(ix, iy, iz);
     const flat = Math.hypot(ix, iz);
     places[fitting.name] = {
       takes: fitting.takes,
       at: [x, y, z],
       into: [ix / length, iy / length, iz / length],
-      up: flat ? [-ix * iy / (flat * length), flat / length, -iz * iy / (flat * length)] : [0, 0, 1],
+      // a port's plug turns as the port does; a round socket's stands as upright as it can
+      up: ux !== undefined ? squared([ux, uy, uz], [ix / length, iy / length, iz / length]) : flat ? [-ix * iy / (flat * length), flat / length, -iz * iy / (flat * length)] : [0, 0, 1],
       rest: rest(x, z, ix, iz, size),
       sound: "plug",
     };

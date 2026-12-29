@@ -14,7 +14,7 @@ export function socketText(): string {
     "export const SOCKETS: Readonly<Record<string, readonly SocketRow[]>> = {",
   ];
   for (const { key } of DEVICES) {
-    const rows = socketRows(buildDevice(key).model).map(([kind, ...values]) => [kind, ...values.map(round)]);
+    const rows = socketRows(buildDevice(key).model).map(([kind, ...values]) => [kind, ...(values as number[]).map(round)]);
     if (rows.length) lines.push(`  ${JSON.stringify(key)}: ${JSON.stringify(rows)},`);
   }
   return [...lines, "};", ""].join("\n");
