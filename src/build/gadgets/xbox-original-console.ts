@@ -58,12 +58,13 @@ function grilles(loaded: boolean): Piece[] {
     // The two rows of recesses sit in front of the drive and the chassis.
     const wall = plate(-106, 8, 106, 93);
     const at = side(sign*155,0,0);
-    bars.push(solid(dark, layer(wall,-9,0,vents), at, mesh));
+    // drawn small, the wall is its face alone
+    bars.push(loaded ? sheet(dark, wall, at, { ...mesh, holes: vents }) : solid(dark, layer(wall,-9,0,vents), at, mesh));
     bars.push(sheet(dark,wall,side(sign*158,0,0),{ only:"drawing", weight:0.65 }));
     for (const y of [27,67]) {
       bars.push(sheet("pad-ash", plate(-89.1,-15.1,89.1,15.1), side(sign*146, y, 0), mesh));
     }
-    if (loaded) bars.push(slats("console-soot", 21, 8.7, 3.2, 83, 0, side(sign*159.3,50,0),mesh));
+    if (loaded) bars.push(slats("console-soot", 11, 17.4, 3.2, 83, 0, side(sign*159.3,50,0),mesh));
     for (let i = -10; i <= 10; i++) {
       const z = 8.7 * i;
       const start = 64 + Math.abs(z) * 0.96;
@@ -175,9 +176,10 @@ function connections(loaded: boolean): Piece[] {
     ...Array.from({length: loaded ? 0 : 7},(_,i) => sheet("plastic-grey", [[5,2],[16,3],[29,10],[23,17],[10,8]],
       fan.clone().multiply(place(0,0,0.3,0,0,i*360/7)), mesh)),
     sheet("console-ash", circle(11, loaded ? 10 : 20), fan, { ...mesh, lift:0.6 }),
-    ...Array.from({length: 9}, (_,i) => {
-      const wide = i < 4 ? 75 : 238;
-      return bar("console-ash", wide, 3, 5.2, 0, rear(i<4 ? 40 : 0, 12+i*8, -124), mesh);
+    // every second rib on a case drawn small, with its controllers round it
+    ...Array.from({length: loaded ? 5 : 9}, (_,i) => {
+      const at = i * (loaded ? 2 : 1);
+      return bar("console-ash", at < 4 ? 75 : 238, 3, 5.2, 0, rear(at<4 ? 40 : 0, 12+at*8, -124), mesh);
     }),
     ...mainsSocket(rear(101,24)), ...netSocket(port),
     sheet("hole", roundRect(31, 10.6, 1.25, 2), av, mesh),

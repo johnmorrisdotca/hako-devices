@@ -31,6 +31,8 @@ export const isHinged = (fold: Fold): fold is Hinged => "barrel" in fold;
 
 export const FOLDS: Readonly<Record<string, Fold>> = {
   "nokia-6131": { d: 20, h: 92, barrel: 5, lid: 8, tall: 76, angle: 162 },
+  "razr-v3": { d: 13.9, h: 93.6, barrel: 4.65, lid: 5.8, tall: 66, angle: 165 },
+  startac: { d: 20, h: 93, barrel: 4.9, lid: 7.5, tall: 78, angle: 155 },
   "pebl-u6": { d: 20, h: 87, barrel: 4.6, lid: 8, tall: 75, angle: 160 },
   "motorola-krzr-k1": { d: 16, h: 103, barrel: 4.6, lid: 6, tall: 76, angle: 162 },
   "sony-ericsson-z530": { d: 24, h: 90, barrel: 5.6, lid: 10, tall: 72, angle: 158 },

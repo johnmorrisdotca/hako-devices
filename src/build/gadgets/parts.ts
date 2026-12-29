@@ -51,11 +51,9 @@ export const hdmiSocket = (at: ReturnType<typeof place>): Piece[] => port("hdmi"
 export const usbSocket = (at: ReturnType<typeof place>, tongue: Material = "plastic-black"): Piece[] => port("usb-a", at, tongue);
 export const netSocket = (at: ReturnType<typeof place>): Piece[] => port("ethernet", at);
 /** The mains socket of a small machine, a figure of eight lying on its side. */
-export const mainsSocket = (at: ReturnType<typeof place>): Piece[] => [
+export const mainsSocket = (at: ReturnType<typeof place>, sides = 24): Piece[] => [
   sheet("plastic-grey", roundRect(19, 11.4, 3, 3), at, { weight: 0.6, lift: 0.1 }),
-  ...[-4, 4].map((x) => sheet("hole", circle(3.9, 18, x), at, { weight: 0, lift: 0.16 })),
-  sheet("hole", roundRect(6, 5, 0, 1), at, { weight: 0, lift: 0.17 }),
-  ...[-4, 4].map((x) => sheet("steel", circle(1.2, 10, x), at, { weight: 0, lift: 0.22 })),
+  ...port("mains-c8", at.clone().multiply(place(0, 0, 0.2)), "plastic-black", false, sides),
 ];
 
 /** Thin flat lines lying on a rounded surface, each strip facing the way `outwards` says at its points: two triangles a step. */

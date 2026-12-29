@@ -52,10 +52,10 @@ function socket([kind]: Part, at: ReturnType<typeof place>): Piece[] {
   if (kind === "hdmi") return hdmiSocket(at);
   if (kind === "mains") return mainsSocket(at);
   if (kind === "micro") return port("micro-usb", at);
-  if (kind === "optical") return [sheet("plastic-char", roundRect(9.6, 9.6, 1, 2), at, { weight: 0.5, lift: 0.1 }), sheet("hole", roundRect(6.6, 6.6, 1.4, 2), at, { weight: 0.3, lift: 0.16 })];
+  if (kind === "optical") return [sheet("plastic-char", roundRect(9.6, 9.6, 1, 2), at, { weight: 0.5, lift: 0.1 }), ...port("toslink", at.clone().multiply(place(0, 0, 0.2)))];
   if (kind === "jack") return [sheet("steel", circle(3.1, 18), at, { weight: 0.4, lift: 0.1 }), earphones(sheet("hole", circle(1.8, 14), at, { weight: 0, lift: 0.16 }))];
   if (kind === "barrel") return port("barrel", at);
-  if (kind === "lock") return [sheet("hole", roundRect(3, 7, 1.2, 2), at, { weight: 0.4, lift: 0.1 })];
+  if (kind === "lock") return port("kensington", at.clone().multiply(place(0, 0, 0.02, 0, 0, 90)));
   if (kind === "reset") return [sheet("hole", circle(1.2, 10), at, { weight: 0.3, lift: 0.1 })];
   return [sheet("led-power", circle(1.5, 12), at, { weight: 0.3, lift: 0.1 })];
 }

@@ -4,10 +4,11 @@ import * as THREE from "three";
 import type { Pack } from "../laptop-moving.ts";
 import { box, type Box, cyl, disc, type Material, rbox } from "./kit.ts";
 import type { LaptopKey } from "./laptop-keys.ts";
-import { phones } from "./bore.ts";
+import { mouth, phones } from "./bore.ts";
 import { PORTS, drawPort, type PortKind as SocketKind } from "./ports.ts";
+import { roundRect } from "./solid.ts";
 
-export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "card" | "dvi" | "vga" | "firewire" | "ethernet" | "minidp" | "displayport" | "floppy" | "optical" | "lock" | "connect" | "power" | "vent" | "switch";
+export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "expresscard" | "pccard" | "dvi" | "minidvi" | "microdvi" | "minivga" | "vga" | "firewire" | "ethernet" | "modem" | "minidp" | "displayport" | "floppy" | "optical" | "lock" | "connect" | "power" | "vent" | "switch";
 
 export interface PortDetail {
   /** The height of its middle above the desk; left out: half way up the side. */
@@ -23,14 +24,10 @@ export interface PortDetail {
 /** A socket on a side: its kind, how far from the back edge its middle is, in millimetres, and what is its own about it. */
 export type Port = readonly [PortKind, number, PortDetail?];
 
+// the slots for discs, along the side and up
 const MOUTHS = {
-  card: [36, 3.4],
-  dvi: [30, 8],
-  vga: [17, 8],
   floppy: [92, 3.6],
   optical: [128, 3],
-  lock: [3.5, 7],
-  connect: [24, 4.2],
 } as const;
 
 const SOCKETS: Record<Exclude<PortKind, keyof typeof MOUTHS | "jack" | "vent" | "switch">, SocketKind> = {
@@ -44,6 +41,16 @@ const SOCKETS: Record<Exclude<PortKind, keyof typeof MOUTHS | "jack" | "vent" | 
   minidp: "mini-dp",
   displayport: "displayport",
   power: "barrel",
+  expresscard: "expresscard",
+  pccard: "pc-card",
+  dvi: "dvi-i",
+  minidvi: "mini-dvi",
+  microdvi: "micro-dvi",
+  minivga: "mini-vga",
+  vga: "vga",
+  modem: "rj-11",
+  lock: "kensington",
+  connect: "surface-connect",
 };
 
 /** Every socket of both sides. `low` is how far the underside stands above the desk at `z`. */
@@ -69,12 +76,13 @@ export function sidePorts(m: Box, w: number, d: number, base: number, low: (z: n
         m.add("button-green", rbox(1, 3, 3.4, 0.5, 1), [face - out * 0.2, middle, z - 1.8]);
       } else if (kind in SOCKETS) {
         const socket = SOCKETS[kind as keyof typeof SOCKETS];
-        drawPort(m, detail.firewire400 ? "firewire-400" : socket, [face, middle, z], [0, out * 90, 0], detail.tongue, detail.slim);
+        // the slot for a lock stands on end
+        drawPort(m, detail.firewire400 ? "firewire-400" : socket, [face, middle, z], [0, out * 90, kind === "lock" ? 90 : 0], detail.tongue, detail.slim);
       } else {
         const [along, up] = MOUTHS[kind as keyof typeof MOUTHS];
         const tall = Math.max(1.2, Math.min(up, base - low(z) - 3));
-        m.add("hole", rbox(1, tall, along, Math.min(tall, along) / 2 - 0.1, 2), [face - out * 0.4, middle, z]);
-        if (kind === "vga") for (const at of [-12.5, 12.5]) m.add("steel", cyl(2.6, 1.4, 14), [face - out * 0.4, middle, z + at], [0, 0, 90]);
+        const slot = new THREE.Shape(roundRect(along, tall, tall / 2 - 0.1, 3).map(([u, v]) => new THREE.Vector2(u, v)));
+        m.add("hole", mouth(new THREE.ShapeGeometry(slot), 14), [face + out * 0.02, middle, z], [0, out * 90, 0]);
       }
     }
 }
@@ -88,9 +96,10 @@ export function rearPorts(m: Box, w: number, d: number, base: number, low: (z: n
   const middle = (base + low(z)) / 2;
   for (const [kind, from, long = 0] of rear) {
     const x = -w / 2 + from;
-    if (kind === "jack") m.add("hole", disc(4, 16), [x, middle, z - 0.06], [0, 180, 0]);
+    // the plain round one at the back is where the power adapter goes in
+    if (kind === "jack") drawPort(m, "barrel", [x, middle, z - 0.02], [0, 180, 0]);
     else if (kind === "ir") m.add("black-glass", rbox(34, 13, 1, 0.5, 1), [x, middle, z + 0.3]);
-    else if (kind === "lock") m.add("hole", rbox(8, 2.6, 1, 0.4, 1), [x, middle - 5, z + 0.4]);
+    else if (kind === "lock") drawPort(m, "kensington", [x, middle - 5, z - 0.02], [0, 180, 0]);
     else if (kind === "door") {
       const tall = base - low(z) - 5;
       for (const up of [-tall / 2, tall / 2]) m.add("hole", box(long, 0.6, 0.6), [x + long / 2, middle + up, z]);

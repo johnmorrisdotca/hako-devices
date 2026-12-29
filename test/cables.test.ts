@@ -12,7 +12,7 @@ import { plugOf, WIRES } from "../src/moving.ts";
 const openings: Record<CableEnd, readonly [number, number]> = {
   "usb-a": [12.5, 5.1],
   "usb-b": [8.45, 7.8],
-  "usb-c": [8.94, 3.26],
+  "usb-c": [8.34, 2.56],
   "micro-usb": [6.9, 1.85],
   "mini-usb": [6.9, 3.1],
   lightning: [6.8, 1.6],
@@ -20,6 +20,22 @@ const openings: Record<CableEnd, readonly [number, number]> = {
   hdmi: [14, 4.55],
   ethernet: [11.7, 8],
   "firewire-400": [11, 5.5],
+  "db-25": [38.38, 7.9],
+  "scsi-50": [60, 9],
+  "centronics-36": [47, 9],
+  vga: [16.33, 7.9],
+  "dvi-d": [28.7, 11.4],
+  "dvi-i": [28.7, 11.4],
+  // the ring round a mini-DIN core is 0.91 of the 9.5 socket across
+  adb: [8.645, 8.645],
+  "mini-din-8": [8.645, 8.645],
+  ps2: [8.645, 8.645],
+  "s-video": [8.645, 8.645],
+  rca: [8.3, 8.3],
+  scart: [47.2, 16.5],
+  toslink: [6.6, 6.6],
+  "mains-c14": [27.4, 19.8],
+  "mains-c13": [27.4, 19.8],
 };
 
 for (const [key, , first, second] of CABLE_ROWS) {
@@ -42,7 +58,7 @@ for (const [key, , first, second] of CABLE_ROWS) {
       const nose = new Box3();
       const point = new Vector3();
       for (const piece of make({ plug: place() }).pieces) {
-        if (piece.is !== "solid" || piece.trails || piece.only === "drawing") continue;
+        if (piece.is !== "solid" || piece.trails || piece.only === "drawing" || piece.mesh.userData.screw) continue;
         const positions = piece.mesh.getAttribute("position");
         for (let i = 0; i < positions.count; i++) {
           point.fromBufferAttribute(positions, i).applyMatrix4(piece.at);

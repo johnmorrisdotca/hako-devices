@@ -43,7 +43,7 @@ const PB_5300: LaptopSpec = {
     { x: 123, z: 74, w: 5, d: 25, h: 1.8, material: "plastic-black" }, { x: 123, z: 38, w: 5, d: 25, h: 1.8, material: "plastic-black" },
   ],
   lidHoles: [{ cols: 4, rows: 4, z: 11, h: 1 }],
-  left: [["card", 105]], right: [["floppy", 150]], rear: [["jack", 23], ["door", 34, 118], ["ir", 241]],
+  left: [["pccard", 105]], right: [["floppy", 150]], rear: [["jack", 23], ["door", 34, 118], ["ir", 241]],
   // the 10.4-inch screen; the grey-scale models have the 9.5-inch one
   screen: [211, 158], chin: 28,
 };

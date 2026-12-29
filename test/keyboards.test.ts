@@ -19,7 +19,7 @@ const KEYBOARDS: Readonly<Record<string, number>> = {
   "amiga-500": 96, "amiga-600": 78, "amiga-1200": 96, thea1200: 96, "amiga-1000-keyboard": 89,
   "commodore-64": 66, "commodore-64c": 66, "commodore-64c-ultimate": 66, "commodore-64-ultimate": 66, thec64: 66, "commodore-vic-20": 66,
   "macintosh-portable": 64,
-  "bold-9900": 40, "curve-8300": 40, "curve-8520": 40, "nokia-3210": 16, "nokia-5110": 17, "dynatac-8000x": 21, startac: 19, "razr-v3": 19, "palm-v": 7,
+  "bold-9900": 40, "curve-8300": 40, "curve-8520": 40, "nokia-3210": 16, "nokia-5110": 17, "dynatac-8000x": 21, startac: 19, "razr-v3": 21, "palm-v": 7,
   "commodore-pet-2001": 78,
   "commodore-128": 92, "commodore-sx-64": 66, "commodore-sx-64-keyboard": 66,
   // every phone with keys that is one bar: the keys its row has
@@ -55,11 +55,12 @@ for (const [key, count] of Object.entries(KEYBOARDS))
     for (const name of new Set(keys.flatMap((each) => each.names).filter((each) => /^[a-z0-9]$/.test(each)))) assert.ok(keys.some((each) => each.names.includes(name) && each.ink) || keys.filter((each) => each.names.includes(name)).length > 1, name);
     assert.ok(pressingOf(key)?.typed);
     assert.ok(live.glb().bytes.length <= 300 * 1024, `${live.glb().bytes.length}`);
-    // at rest the drawing is the same, but for a device with a part that opens, which is framed to hold it open; a key that is held changes it
-    const plain = buildDevice(key);
-    if (![...live.model.nodes.keys()].some((name) => name.startsWith("open-"))) assert.equal(live.svg(), plain.svg());
-    const held = buildDevice(key, { pressed: [keys[0].names[0]] }).svg();
-    assert.notEqual(held, plain.svg());
+    // at rest the drawing is the same, but for a device with a part that opens: it is drawn open here, or its keys are under the lid; a key that is held changes it
+    const rest = [...live.model.nodes.keys()].some((name) => name.startsWith("open-")) ? { open: 1 } : {};
+    const plain = buildDevice(key, rest).svg();
+    if (!rest.open) assert.equal(live.svg(), plain);
+    const held = buildDevice(key, { ...rest, pressed: [keys[0].names[0]] }).svg();
+    assert.notEqual(held, plain);
     assert.ok(held.length <= 14 * 1024 + 512, `${held.length}`);
   });
 

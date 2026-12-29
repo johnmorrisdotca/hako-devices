@@ -7,7 +7,8 @@ import type { Lay } from "../placing.ts";
 import type { Vec3 } from "../kit.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, pushed, roundRect, rod, sheet, skin, solid, turned } from "../solid.ts";
 import { ease, part } from "./controllers-gamecube.ts";
-import { hdmiSocket, mainsSocket, netSocket, usbSocket } from "./parts.ts";
+import { port } from "../ports.ts";
+import { mainsSocket } from "./parts.ts";
 import { socketC } from "./usb-parts.ts";
 
 const mesh = { only: "mesh", weight: 0 } as const;
@@ -107,11 +108,11 @@ function inside(): Piece[] {
     const face = (side > 0 ? facing.right : facing.left)(side * 19.5 - 3, 286, -12);
     const rings = [18, 32, 46, 58];
     return [
-      sheet("hole", circle(59, 32), face, { weight: 0.7 }),
-      ...rings.map((r) => sheet("steel", circle(r, 24), face, { ...mesh, lift: 0.18, holes: [circle(r - 3, 24)] })),
+      sheet("hole", circle(59, 24), face, { weight: 0.7 }),
+      ...rings.map((r) => sheet("steel", circle(r, 18), face, { ...mesh, lift: 0.18, holes: [circle(r - 3, 18)] })),
       ...Array.from({ length: 8 }, (_, i) => sheet("steel", roundRect(3, 55, 0), face.clone().multiply(place(0, 0, 0, 0, 0, i * 45)).multiply(place(0, 29, 0)), { ...mesh, lift: 0.25 })),
-      sheet("steel", circle(17, 24), face, { ...mesh, lift: 0.5 }),
-      ...[-75, 77].flatMap((x) => [32, 157, 344].map((y) => sheet("hole", circle(4, 10), (side > 0 ? facing.right : facing.left)(side * 19.5 - 3, y, x), mesh))),
+      sheet("steel", circle(17, 16), face, { ...mesh, lift: 0.5 }),
+      ...[-75, 77].flatMap((x) => [32, 157, 344].map((y) => sheet("hole", circle(4, 8), (side > 0 ? facing.right : facing.left)(side * 19.5 - 3, y, x), mesh))),
     ];
   };
   const shield: Point[] = [[-84, 6], [81, 6], [86, 12], [86, 165], [80, 171], [18, 171], [1, 164], [-30, 130], [-84, 130]];
@@ -134,7 +135,7 @@ function controls(): Piece[] {
     pushed("console-slate", roundRect(2.2, h, 0.9, 2), 0.85, 0.2, facing.front(-3, y, front), { weight: 0.5, press: { names: [name], travel: 0.45 } }, 1),
   ];
   return [
-    ...usbSocket(socket(186)),
+    ...port("usb-a", socket(186), "plastic-black", false, 16),
     ...socketC(socket(164)),
     ...key("power", 39, 18), ...key("eject", 69, 12),
   ];
@@ -158,8 +159,8 @@ function rear(): Piece[] {
     ...vents,
     bar("console-night", 17, 174, 2, 0, place(0, 89, back - 0.3), { weight: 0.55 }),
     bar("console-slate", 2, 163, 2, 0, place(0, 258, back - 0.8), mesh),
-    ...mainsSocket(sockets(20)), ...hdmiSocket(sockets(62)), ...netSocket(sockets(98)),
-    ...[122, 146].flatMap((y) => usbSocket(sockets(y), "console-blue")),
+    ...mainsSocket(sockets(20), 16), ...port("hdmi", sockets(62), "plastic-black", false, 16), ...port("ethernet", sockets(98), "plastic-black", false, 16),
+    ...[122, 146].flatMap((y) => port("usb-a", sockets(y), "console-blue", false, 16)),
     sheet("hole", roundRect(3, 7, 0.7, 2), facing.back(0, 197, back - 1.1), { weight: 0.4 }),
   ];
 }
@@ -193,17 +194,17 @@ export function ps5Stand(): Gadget {
   };
   return {
     pieces: [
-      turned("console-night", [[76, 0], [77.5, 1], [77.5, 3], [76, 4], [72, 14], [71, 14.5]], place(), { weight: 1.2 }, 48),
+      turned("console-night", [[76, 0], [77.5, 1], [77.5, 3], [76, 4], [72, 14], [71, 14.5]], place(), { weight: 1.2 }, 40),
       ...[-1, 1].map(rail),
       ...[-25, 25].map((x) => sheet("hole", roundRect(1.6, 58, 0.6, 1), facing.top(x, 14.5, -30), { weight: 0.4 })),
       bar("rubber", 48, 1.8, 9, 0.5, place(0, 13.6, -61), { weight: 0.5 }, 1),
       ...[22, 142, 262].map(foot),
-      sheet("steel", circle(5, 24), facing.bottom(0, 0, 0), { weight: 0.6 }),
+      sheet("steel", circle(5, 16), facing.bottom(0, 0, 0), { weight: 0.6 }),
       sheet("hole", roundRect(8, 1, 0.2, 1), facing.bottom(0, -0.1, 0), { weight: 0.35 }),
       sheet("hole", roundRect(22, 32, 1.5, 2), facing.bottom(49, 0, 0), { weight: 0.5 }),
       sheet("console-slate", circle(4.5, 12), facing.bottom(44, -0.1, 1), mesh),
-      sheet("hole", circle(5, 24), facing.top(0, 14.5, 0), { weight: 0.5 }),
-      rod("steel", 2.2, 12, place(0, 20.5, 0), { weight: 0.5 }, 12),
+      sheet("hole", circle(5, 16), facing.top(0, 14.5, 0), { weight: 0.5 }),
+      rod("steel", 2.2, 12, place(0, 20.5, 0), { weight: 0.5 }, 8),
       pushed("console-ash", [[-17, 64], [17, 64], [33, 83], [33, 90], [-33, 90], [-33, 83]], 5, 0, facing.top(0, 1, 0), { weight: 0.6 }),
       bar("console-ash", 66, 8, 6, 0, place(0, 10, -87), { weight: 0.6 }),
       ...[-30, 30].map((x) => bar("console-night", 6, 13, 6, 0, place(x, 20.5, -87), { weight: 0.65 })),

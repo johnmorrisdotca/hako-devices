@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { Shape, ShapeGeometry, Vector2, Vector3 } from "three";
 import { CABLE_ROWS, CABLE_WIRES, type CableEnd } from "../../cables-moving.ts";
 import type { Making } from "../doors.ts";
 import { filleted } from "../forms.ts";
@@ -6,6 +6,7 @@ import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { atDepth, bar, cable, circle, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, trailing } from "../solid.ts";
 import { layWire } from "../wire.ts";
+import { OLDER_PLUGS, olderNose, type OlderPlug } from "./cable-plugs.ts";
 import { layer } from "./flat-shell.ts";
 import { small } from "./small-usb-plug.ts";
 import { plugA, plugC, tub } from "./usb-parts.ts";
@@ -16,7 +17,7 @@ import { plugA, plugC, tub } from "./usb-parts.ts";
 const heads = {
   "usb-a": [12.5, 5.1, 11, 15.6, 8, 23, 10],
   "usb-b": [8.45, 7.8, 11, 13, 12, 22, 11],
-  "usb-c": [8.94, 3.26, 6.5, 11.6, 6, 17, 9],
+  "usb-c": [8.34, 2.56, 6.5, 11.6, 6, 17, 9],
   "micro-usb": [6.9, 1.85, 6, 11.6, 6.2, 16, 8],
   "mini-usb": [6.9, 3.1, 8, 11.6, 6.2, 16, 8],
   lightning: [6.8, 1.6, 6.7, 9.3, 5.2, 14, 8],
@@ -34,7 +35,7 @@ function contacts(count: number, pitch: number, width: number, y: number, z: num
     bar("gold", width, thick, length, thick / 3, place((i - (count - 1) / 2) * pitch, y, z), fine, 1));
 }
 
-function shell(outer: Point[], depth: number, wall: number): Piece[] {
+export function shell(outer: Point[], depth: number, wall: number): Piece[] {
   const inner = inset(outer, wall);
   return [
     solid("steel", tub(outer, inner, depth, depth - 0.5, 0, wall / 3), place(), plain),
@@ -60,7 +61,13 @@ function network(w: number, h: number, depth: number): Piece[] {
   ];
 }
 
+const ROUND_PLUGS: ReadonlySet<CableEnd> = new Set(["adb", "mini-din-8", "ps2", "s-video", "rca", "toslink"]);
+const older = (kind: CableEnd): kind is Extract<CableEnd, OlderPlug> => kind in OLDER_PLUGS;
+/** A moulding's width, height and length, and the length of the sleeve behind it. */
+const grips = (kind: CableEnd) => (older(kind) ? OLDER_PLUGS[kind].slice(1) : heads[kind].slice(3)) as [number, number, number, number];
+
 function nose(kind: CableEnd, light: boolean): Piece[] {
+  if (older(kind)) return olderNose(kind);
   const [opening, height, depth] = heads[kind];
   const [w, h] = [opening - 0.2, height - 0.2];
   const [x, y] = [w / 2, h / 2];
@@ -69,8 +76,8 @@ function nose(kind: CableEnd, light: boolean): Piece[] {
   if (kind === "usb-c") return [
     ...plugC(place(), depth, [w, h]),
     ...[-1, 1].flatMap(side => [
-      bar("plastic-black", 6.5, 0.8, 5.4, 0.14, place(0, side * 0.87, 3.2), fine, 1),
-      ...contacts(12, 0.5, 0.26, side * 0.44, 3, 3.8),
+      bar("plastic-black", 6.5, 0.8, 5.4, 0.14, place(0, side * 0.76, 3.2), fine, 1),
+      ...contacts(12, 0.5, 0.26, side * 0.34, 3, 3.8),
     ]),
   ];
   if (kind === "ethernet") return network(w, h, depth);
@@ -137,11 +144,26 @@ function head(kind: CableEnd, colour: Material, thick: number): Piece[] {
   const light = colour === "plastic-white";
   const pieces = nose(kind, light);
   if (kind === "mini-usb" || kind === "micro-usb") return pieces;
-  const [, , , width, height, grip, relief] = heads[kind];
+  const [width, height, grip, relief] = grips(kind);
   const mould = light || kind === "ethernet" ? colour : "plastic-black";
   const r = thick / 2;
   const sleeve = [[r, -relief], [r + 0.25, -relief + 0.15], [r + 0.4, -relief + 0.5],
     [r + 0.8, -1.2], [r + 1, -0.9], [r + 1, 0]];
+  // a round plug has a round moulding with a raised arrow on top and a ribbed strain relief
+  if (ROUND_PLUGS.has(kind)) {
+    const radius = Math.min(width, height) / 2;
+    const ribbed: readonly (readonly [number, number])[] = [[r, -relief], ...Array.from({ length: 4 }, (_, i): [number, number][] => {
+      const at = -relief + relief * (0.15 + i * 0.21);
+      const out = r + 0.7 + i * 0.25;
+      return [[r + 0.3 + i * 0.25, at - 1], [out, at - 0.6], [out, at + 0.6], [r + 0.3 + i * 0.25, at + 1]];
+    }).flat(), [radius - 1, 0]];
+    return [
+      ...pieces,
+      solid(mould, skin([[radius - 0.8, -grip], [radius, -grip + 0.8], [radius, -0.8], [radius - 0.8, 0]].map(([each, z]) => atDepth(circle(each, 24), z)), 40), place(), plain),
+      solid(mould, new ShapeGeometry(new Shape([[-2, -2], [2, -2], [0, 2]].map(([u, v]) => new Vector2(u, v)))).toNonIndexed(), place(0, radius + 0.05, -grip / 2, -90, 0, 0), { weight: 0.5 }),
+      solid(colour, skin(ribbed.map(([each, z]) => atDepth(circle(each, 12), z)), 20), place(0, 0, -grip), plain),
+    ];
+  }
   return [
     ...pieces,
     bar(mould, width, height, grip, Math.min(1.8, height / 3), place(0, 0, -grip / 2), plain, 2),
@@ -153,9 +175,9 @@ function lead(row: (typeof CABLE_ROWS)[number], first: CableEnd, second: CableEn
   const [key, , , , , , colour] = row;
   const { length, thick } = CABLE_WIRES[key];
   // Estimated spacing on the table, with the coil behind the two grips.
-  const a = lay ? lay.plug ?? place() : place(-64, heads[first][4] / 2, 66);
-  const b = place(64, heads[second][4] / 2, 66);
-  const end = (kind: CableEnd) => -heads[kind][5] - heads[kind][6];
+  const a = lay ? lay.plug ?? place() : place(-64, grips(first)[1] / 2, 66);
+  const b = place(64, grips(second)[1] / 2, 66);
+  const end = (kind: CableEnd) => -grips(kind)[2] - grips(kind)[3];
   const from = new Vector3(0, 0, end(first)).applyMatrix4(a).toArray();
   const to = new Vector3(0, 0, end(second)).applyMatrix4(b).toArray();
   const way = new Vector3().setFromMatrixPosition(a);
