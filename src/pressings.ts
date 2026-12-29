@@ -1,7 +1,7 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
 import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
-import { FOLDS } from "./phone-moving.ts";
+import { FOLDS, SLAB_FOLDS } from "./phone-moving.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
 import { QUICKTAKE_PRESSINGS } from "./quicktake-moving.ts";
 import { DUALSHOCK_PRESSINGS } from "./dualshock-moving.ts";
@@ -96,7 +96,7 @@ const phones = {
   "nokia-3210": { sound: "phone-key" as const, typed: PHONE_KEYS },
   "nokia-5110": { sound: "phone-key" as const, typed: PHONE_KEYS },
   "dynatac-8000x": { sound: "phone-key" as const, typed: { ...FLIP_KEYS, Enter: "snd", NumpadEnter: "snd" } },
-  ...Object.fromEntries(Object.keys(FOLDS).map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
+  ...Object.fromEntries(Object.keys({ ...FOLDS, ...SLAB_FOLDS }).map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   startac: { sound: "phone-key" as const, typed: FLIP_KEYS },
   "razr-v3": { sound: "metal-pad-key" as const, typed: { ...FLIP_KEYS, Enter: "select", NumpadEnter: "select", Backspace: "clear", ArrowLeft: "soft-left", ArrowRight: "soft-right" } },
   "palm-v": { sound: "click-key" as const, typed: { ArrowUp: "up", ArrowDown: "down" } },

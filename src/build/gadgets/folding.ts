@@ -36,7 +36,7 @@ export interface Face {
 }
 
 /** The features of an outer face on the shut lid, which spans `low` to `high` and stands at `z`. */
-function outside(face: Face, wide: number, low: number, high: number, z: number): Piece[] {
+export function outside(face: Face, wide: number, low: number, high: number, z: number): Piece[] {
   const [mid, top, foot, broad] = face.from;
   const [across, up] = [wide / broad, (high - low) / (foot - top)];
   const spot = (x: number, y: number): [number, number] => [(x - mid) * across, high - (y - top) * up];

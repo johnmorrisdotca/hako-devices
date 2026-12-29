@@ -57,9 +57,35 @@ export function foldPlan(fold: Fold): { face: number; at: [number, number, numbe
 /** The part of a folding or sliding phone that moves: its name, and how. */
 export const foldPart = (fold: Fold): "lid" | "cover" => (isHinged(fold) ? "lid" : "cover");
 
-export const PHONE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries(Object.entries(FOLDS).map(([key, fold]) => {
+/** A modern folding phone: two thin halves shut one on the other. A book turns about an upright hinge at the left, a flip about a level one at the top of the lower half.
+ *  The shut phone's width, depth and height, and the size of the open one along the fold, are the published ones. */
+export interface SlabFold {
+  wide: number;
+  d: number;
+  h: number;
+  /** Across the hinge when open: the width of a book, the height of a flip. */
+  open: number;
+  flip?: true;
+}
+export const SLAB_FOLDS: Readonly<Record<string, SlabFold>> = {
+  "surface-duo": { wide: 93.3, d: 9.9, h: 145.2, open: 185.3 },
+  "surface-duo-2": { wide: 92.1, d: 11, h: 145.2, open: 184.5 },
+  "google-pixel-fold": { wide: 79.5, d: 12.1, h: 139.7, open: 158.7 },
+  "samsung-galaxy-z-fold2": { wide: 68, d: 16.8, h: 159.2, open: 128.2 },
+  "samsung-galaxy-z-fold4": { wide: 67.1, d: 15.8, h: 155.1, open: 130.1 },
+  "samsung-galaxy-z-fold7": { wide: 72.8, d: 8.9, h: 158.4, open: 143.2 },
+  "samsung-galaxy-z-flip4": { wide: 71.9, d: 17.1, h: 84.9, open: 165.2, flip: true },
+};
+/** How far the hinge stands beyond one half, and the middle of its axis. */
+export function slabHinge({ wide, h, open, flip }: SlabFold): { spine: number; at: [number, number, number] } {
+  const spine = Math.max(0.6, (flip ? h : wide) - open / 2);
+  return { spine, at: flip ? [0, h - spine, 0] : [spine - wide / 2, 0, 0] };
+}
+
+export const PHONE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries(Object.entries(FOLDS).map(([key, fold]): [string, Readonly<Record<string, Opening>>] => {
   const opening: Opening = isHinged(fold)
     ? { hinge: { at: foldPlan(fold).at, axis: [1, 0, 0] }, angle: -fold.angle, angleFrom: null, sound: "flip" }
     : { hinge: { at: [0, 0, 0], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, fold.travel, 0], sound: "flip" };
   return [key, { [foldPart(fold)]: opening }];
-}));
+}).concat(Object.entries(SLAB_FOLDS).map(([key, fold]) =>
+  [key, { lid: { hinge: { at: slabHinge(fold).at, axis: fold.flip ? [1, 0, 0] : [0, 1, 0] }, angle: -180, angleFrom: null, sound: "flip" } as Opening }])));
