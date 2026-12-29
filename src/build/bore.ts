@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "./materials.ts";
+import type { PortKind } from "./ports.ts";
 
 type Parts = ReadonlyMap<Material, THREE.BufferGeometry[]>;
 type P2 = readonly [number, number];
@@ -40,14 +41,14 @@ export function inside(geometry: THREE.BufferGeometry): THREE.BufferGeometry {
   return geometry;
 }
 
-/** A 3.5 mm socket of a finished device: the middle of its mouth and the way in, in the node's millimetres. */
+/** The middle of the opening and the way in, in the node's millimetres. */
 export interface Socket {
   at: THREE.Vector3;
   into: THREE.Vector3;
   /** The radius of the mouth as it was drawn. */
   r: number;
   /** What the drawing said it is for. */
-  kind: "phones" | "audio";
+  kind: PortKind;
 }
 /** Nothing is cut into glass or into a light: a dot there is a lens's pupil or a lamp, not a hole. */
 const UNCUT = /^(black-glass|pale-glass|front-glass|lens-|led-|lcd)/;
@@ -72,6 +73,17 @@ function mouthOf(g: THREE.BufferGeometry): Mouth | null {
   const [a, b, c] = [at(g, 0), at(g, 1), at(g, 2)];
   const out = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
   if (out.lengthSq() < 0.5) return null;
+  if (g.userData.port && marked !== undefined) {
+    // The fan starts at the plug axis, even when a notch shifts the centre of the rim.
+    const x = b.clone().sub(a).normalize();
+    const y = out.clone().cross(x);
+    const outline: P2[] = [];
+    for (let i = 1; i < count; i += 3) {
+      const p = at(g, i).sub(a);
+      outline.push([p.dot(x), p.dot(y)]);
+    }
+    return { source: g, frame: new THREE.Matrix4().makeBasis(x, y, out).setPosition(a), outline, r: g.userData.width / 2, deep: marked, round: false };
+  }
   const unique = new Map<string, THREE.Vector3>();
   for (let i = 0; i < count; i++) {
     const p = at(g, i);
@@ -175,20 +187,25 @@ function faces(corners: readonly (readonly [THREE.Vector3, THREE.Vector3])[]): T
 const UP = new THREE.Vector3(0, 0, 1);
 
 /** A band from one ring down to another of the same number of points, seen from within the hole; rings at one depth make a flat shelf seen from the mouth. */
-function wall(from: readonly THREE.Vector3[], to: readonly THREE.Vector3[]): THREE.BufferGeometry {
+function wall(from: readonly THREE.Vector3[], to: readonly THREE.Vector3[], shell = false): THREE.BufferGeometry {
   const middle = middleOf(from);
   const flat = from.every((p, i) => Math.abs(p.z - to[i].z) < 1e-6);
   const inward = (p: THREE.Vector3) => (flat ? UP : new THREE.Vector3(middle.x - p.x, middle.y - p.y, 0).normalize());
   return faces(
     from.flatMap((a, i) => {
       const j = (i + 1) % from.length;
+      if (shell) {
+        const edge = from[j].clone().sub(a);
+        const n = new THREE.Vector3(-edge.y, edge.x, 0).normalize();
+        const lip = n.clone().addScaledVector(UP, 0.65).normalize();
+        return [[a, lip], [to[j], n], [to[i], n], [a, lip], [from[j], lip], [to[j], n]] as const;
+      }
       const [here, next] = [inward(a), inward(from[j])];
       return [[a, here], [to[j], next], [to[i], here], [a, here], [from[j], next], [to[j], next]] as const;
     }),
   );
 }
-const floor = (ring: readonly THREE.Vector3[]): THREE.BufferGeometry => {
-  const middle = middleOf(ring);
+const floor = (ring: readonly THREE.Vector3[], middle = middleOf(ring)): THREE.BufferGeometry => {
   return faces(ring.flatMap((a, i) => [[middle, UP], [a, UP], [ring[(i + 1) % ring.length], UP]] as const));
 };
 
@@ -231,7 +248,7 @@ function patched(geometry: THREE.BufferGeometry, from: readonly number[], corner
   return made;
 }
 
-/** The parts of a node with every mouth cut open. The parts themselves are left as they are. `sockets` hears of each sound socket. */
+/** The parts of a node with every mouth cut open. The parts themselves are left as they are. */
 export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
   const found = (parts.get("hole") ?? []).flatMap((g) => mouthOf(g) ?? []);
   const size = (each: Mouth) => (each.source.userData.mouth === undefined && each.source.userData.phones === undefined ? Math.round(each.r * 20) : -1);
@@ -250,12 +267,15 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     // the same shape may have been opened already by a smaller mouth inside it, and then it is a ring
     if (!made.get("hole")?.includes(mouthAt.source)) continue;
     const { frame, outline, r, deep: wanted, round } = mouthAt;
+    const port = mouthAt.source.userData.port as PortKind | undefined;
+    const split = port === "ethernet" ? 4 : port === "micro-usb-3" ? 3 : 0;
+    const cuts = split ? [outline.slice(0, 4), outline.slice(split)] : [outline];
     const back = frame.clone().invert();
     const near: Near[] = [];
     const reach = Math.max(...outline.map(([u, v]) => Math.hypot(u, v)));
     for (const [material, list] of made)
       for (const geometry of list) {
-        if (geometry === mouthAt.source || geometry.userData.inside) continue;
+        if (geometry === mouthAt.source || geometry.userData.inside || geometry.userData.port) continue;
         if (!geometry.boundingBox) geometry.computeBoundingBox();
         const room = (geometry.boundingBox as THREE.Box3).clone().applyMatrix4(back);
         if (room.min.x > reach || room.max.x < -reach || room.min.y > reach || room.max.y < -reach || room.min.z > 1 || room.max.z < -wanted) continue;
@@ -266,18 +286,18 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     const crossed = near.flatMap(({ material, triangles }) => heights(triangles, 0.013, 0.007).map((hit) => ({ ...hit, material }))).sort((a, b) => b.z - a.z);
     // something stands in front of it, or there is nothing under it to cut
     const under = crossed.find(({ z, out }) => out && z <= 0.3 && z > -3);
-    if (!under || UNCUT.test(under.material) || crossed.some(({ z, out }) => out && z > 0.3 && z < 6)) continue;
+    if (!port && (!under || UNCUT.test(under.material) || crossed.some(({ z, out }) => out && z > 0.3 && z < 6))) continue;
     // the far side: the first face looking away with no other solid beginning there, as the bottom of a shape stacked on another has
     const exit = crossed.find(({ z, out }) => !out && z < -0.6 && !crossed.some((next) => next !== under && next.out && next.z > z - 1 && next.z < z + 0.6));
-    const deep = Math.min(wanted, exit ? -exit.z - 0.4 : Number.POSITIVE_INFINITY);
+    const deep = port ? wanted : Math.min(wanted, exit ? -exit.z - 0.4 : Number.POSITIVE_INFINITY);
     if (deep < 0.8) continue;
     const rim = outline.map(([u, v]) => {
       const over = heights(solid, u * 0.999, v * 0.999).filter(({ z, out }) => out && z <= 0.6 && z > -3);
       return over.length ? Math.max(...over.map(({ z }) => z)) : Number.NaN;
     });
     const known = rim.filter((z) => !Number.isNaN(z));
-    if (known.length < outline.length / 2) continue;
-    const low = Math.min(...known);
+    if (!port && known.length < outline.length / 2) continue;
+    const low = known.length ? Math.min(...known) : 0;
     const top = outline.map(([u, v], i) => new THREE.Vector3(u, v, Number.isNaN(rim[i]) ? low : rim[i]));
     const born = new Map<string, THREE.Vector3>();
     const opened = near.map(({ material, geometry, triangles, from }) => {
@@ -289,19 +309,28 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
         const corners = points.map((p, k): Corner => ({ p, n: new THREE.Vector3().fromBufferAttribute(normals, from[t] + k).applyMatrix3(turn) }));
         const span = (get: (p: THREE.Vector3) => number) => [Math.min(...points.map(get)), Math.max(...points.map(get))];
         const [[x0, x1], [y0, y1], [z0, z1]] = [span((p) => p.x), span((p) => p.y), span((p) => p.z)];
-        let within: Corner[] = corners;
-        const pieces: Corner[][] = [];
+        let pieces: Corner[][] = [corners];
         const points2 = new Map<string, THREE.Vector3>();
-        if (x0 < reach && x1 > -reach && y0 < reach && y1 > -reach && z0 < 0.6 && z1 > -deep)
-          for (let i = 0; i < outline.length && within.length > 2; i++) {
-            const [a, b] = [outline[i], outline[(i + 1) % outline.length]];
-            const outer = side(within, a, b, false, points2);
-            if (outer.length > 2) pieces.push(outer);
-            within = side(within, a, b, true, points2);
+        let clipped = false;
+        if (x0 < reach && x1 > -reach && y0 < reach && y1 > -reach && z0 < 0.6 && z1 > -deep) {
+          for (const shape of cuts) {
+            pieces = pieces.flatMap((piece) => {
+              let within = piece;
+              const outside: Corner[][] = [];
+              for (let i = 0; i < shape.length && within.length > 2; i++) {
+                const [a, b] = [shape[i], shape[(i + 1) % shape.length]];
+                const outer = side(within, a, b, false, points2);
+                if (outer.length > 2) outside.push(outer);
+                within = side(within, a, b, true, points2);
+              }
+              const middle = within.reduce((sum, c) => sum + c.p.z, 0) / (within.length || 1);
+              if (within.length < 3 || middle > 0.6 || middle < -deep) return [piece];
+              clipped = true;
+              return outside;
+            });
           }
-        else within = [];
-        const middle = within.reduce((sum, c) => sum + c.p.z, 0) / (within.length || 1);
-        if (within.length < 3 || middle > 0.6 || middle < -deep) {
+        }
+        if (!clipped) {
           kept.push(...corners);
           return;
         }
@@ -323,7 +352,10 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     const holes = made.get("hole") as THREE.BufferGeometry[];
     holes.splice(holes.indexOf(mouthAt.source), 1);
     const ring = (radius: number, z: number) => outline.map(([u, v]) => new THREE.Vector3((u * radius) / r, (v * radius) / r, z));
-    const add = (material: Material, ...bands: THREE.BufferGeometry[]) => put(material, mergeGeometries(bands).applyMatrix4(frame));
+    const add = (material: Material, ...bands: THREE.BufferGeometry[]) => {
+      const geometry = mergeGeometries(bands).applyMatrix4(frame);
+      put(material, port ? inside(geometry) : geometry);
+    };
     const kind = mouthAt.source.userData.phones as Socket["kind"];
     let [bore, from] = [r, top];
     if (kind && r > JACK[1]) {
@@ -337,11 +369,11 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     // a metal lip round a sound socket and round every socket of another shape, and dark walls below it
     if (!round || (kind && bore >= JACK[0])) {
       const lip = Math.max(base + 0.1, Math.min(...from.map((p) => p.z)) - (round ? 1 : 0.5));
-      add("steel", wall(from, ring(bore, lip)));
+      add("steel", wall(from, ring(bore, lip), !!port));
       add("plastic-gloss", wall(ring(bore, lip), ring(bore, base)));
-      if (kind) sockets?.({ at: new THREE.Vector3(0, 0, under.z).applyMatrix4(frame), into: new THREE.Vector3(0, 0, -1).transformDirection(frame), r, kind });
+      if (port || kind) sockets?.({ at: new THREE.Vector3(0, 0, under?.z ?? 0).applyMatrix4(frame), into: new THREE.Vector3(0, 0, -1).transformDirection(frame), r, kind: port ?? kind });
     } else add("plastic-gloss", wall(from, ring(bore, base)));
-    add("hole", floor(ring(bore, base)));
+    add("hole", floor(ring(bore, base), port ? new THREE.Vector3(0, 0, base) : undefined));
   }
   for (const [material, list] of made) if (list.length === 0) made.delete(material);
   return made;

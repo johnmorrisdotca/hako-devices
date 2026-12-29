@@ -1,6 +1,7 @@
 // The Insta360 X3, 46 by 33.1 by 114 mm as its maker states it, and the ONE X2, 46.2 by 29.8 by 113 mm: a dome lens near the top of each face, knurled sides, and on the front a tall screen with two keys (X3)
 // or a round screen over one key (X2), and the X4, 46 by 37.6 by 123.6 mm, with slanted ribs behind. The battery of each carries the door of its own room and comes out of the left side with it. Outlines follow
 // photographs of each and the maker's manual for the X4; travel and the batteries' sizes are estimates, and so is the thickness of the X2's body under its domes.
+import { port } from "../ports.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
@@ -113,7 +114,7 @@ function left(): Piece[] {
     ...micPanel(at(97.6)),
     sheet("hole", roundRect(12.4, 2.3, 0.4, 2), at(83.6), { weight: 0.4, lift: 0.09 }),
     sheet("hole", roundRect(10.4, 15, 1.4, 3), at(73.8), { weight: 0.3, lift: 0.05 }),
-    sheet("steel", roundRect(3.4, 9, 1.6, 3), at(72.5), { ...detail, lift: 0.08 }),
+    ...port("usb-c", at(72.5).multiply(place(0, 0, 0, 0, 0, 90))),
     sheet("matt-black", roundRect(9, 2.4, 0.8, 2), at(4.6), { weight: 0.5, lift: 0.1 }),
   ];
 }
@@ -233,7 +234,7 @@ function left2(): Piece[] {
   return [
     ...mic2(at(103)),
     sheet("hole", roundRect(10, 14.6, 1.4, 3), at(79.4), { weight: 0.3, lift: 0.05 }),
-    sheet("steel", roundRect(3.4, 9, 1.6, 3), at(79.4), { ...detail, lift: 0.08 }),
+    ...port("usb-c", at(79.4).multiply(place(0, 0, 0, 0, 0, 90))),
     ...[68.9, 5.9].map((y) => sheet("plastic-grey", roundRect(13, 2.6, 0.5, 2), at(y), { weight: 0.5, lift: 0.1 })),
   ];
 }
@@ -356,7 +357,7 @@ function sides4(): Piece[] {
     strokes("band-grey", STROKES.Q.map((line) => line.map(([x, y]): Point => [x * 3.8, y * 3.8])), 0.45, right(44), { press: quick, weight: 0 }, 0.63),
     // on the left, the socket under its door and the flat bar between the doors
     sheet("hole", roundRect(11, 15, 1.4, 3), left(84.8), { weight: 0.3, lift: 0.05 }),
-    sheet("steel", roundRect(3.4, 9, 1.6, 3), left(84.8), { ...detail, lift: 0.08 }),
+    ...port("usb-c", left(84.8).multiply(place(0, 0, 0, 0, 0, 90))),
     sheet("plastic-grey", roundRect(14.4, 2.5, 0.5, 2), left(74.6), { weight: 0.5, lift: 0.1 }),
   ];
 }

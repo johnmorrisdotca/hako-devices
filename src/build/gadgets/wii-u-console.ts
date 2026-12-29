@@ -1,3 +1,4 @@
+import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import { placesOf, plugOf } from "../../moving.ts";
 import { type Doored, doorOf, opens } from "../doors.ts";
@@ -10,7 +11,6 @@ import { eased } from "./handhelds-wide.ts";
 import { fitted } from "./organiser-parts.ts";
 import { hdmiSocket, seam, slats, usbSocket } from "./parts.ts";
 import { crossScrew } from "./pocket-parts.ts";
-import { cardSlot } from "./usb-parts.ts";
 import { fine } from "./wii-u-controls.ts";
 import { loadDisc } from "./wii-u-media.ts";
 
@@ -68,8 +68,7 @@ function reader(): Piece[] {
     ...[23, 42].flatMap(x => usbSocket(front(x, 11, 124.45)).map(p => ({ ...p, only: "mesh" as const }))),
     ...[13, 32.5].map(x => bar(black, 1.2, 13, 7.4, 0.25, place(x, 11, 128), fine, 1)),
     sheet("console-night", roundRect(35, 10, 1, 2), front(-8, 11.2, 124.5), fine),
-    cardSlot(front(-8, 11.2, 124.65), 25, 3.3, fine),
-    ...[-12, -9, -6, -3, 0].map(x => bar("gold", 1.5, 0.25, 3, 0, place(x, 10, 125.6), fine)),
+    ...port("sd", front(-8, 11.2, 124.65)),
     ...button("sync", 0.45, "wire-red", 1.85, 0.9, front(-37, 10), { edge: 0.3, seg: 14 }),
     ...button("power", 0.7, black, 4.7, 1.2, front(-70, 9.4), { edge: 0.5, seg: 20 }),
     pushed(black, roundRect(11.3, 6.3, 3, 4), 1.1, 0.45, front(-70, 28.4), { weight: 0.55, press: { names: ["eject"], travel: 0.65 } }, 1),

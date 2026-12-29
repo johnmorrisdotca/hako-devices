@@ -1,4 +1,5 @@
 // Bare circuit boards that are machines of their own, standing on their lower edge with the chips to the viewer: memory sticks. The key notch, the contacts, the chips and the label of each are its data.
+import { port } from "../ports.ts";
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material } from "../kit.ts";
@@ -180,7 +181,7 @@ export function pico(): Gadget {
       specks("smd", [...row(6, (k): Area => [30.6, 3.4 + k * 1.3, 31.8, 4.1 + k * 1.3]), ...row(3, (k): Area => [19.4, 10.6 + k * 1.4, 20.6, 11.2 + k * 1.4]), ...row(4, (k): Area => [23 + k * 1.5, 4.6, 23.8 + k * 1.5, 5.8]), ...row(3, (k): Area => [29.6 + k * 1.4, 16.4, 30.4 + k * 1.4, 17.4]), [34.6, 3, 36.6, 4]], face, 0.45),
       // the micro-USB socket, standing over the edge
       solid("steel", layer(plate(45.8, 6.6, 52.4, 14.4, 0.4, 2), 0, 2.6, [], [0, 0.4]), face, { weight: 1.1 }),
-      sheet("hole", plate(-2.6, 0.4, 2.6, 1.9, 0.5, 3), place(-W / 2 + 52.42, 10.5, h, 0, 90, 0).multiply(place(0, 0, 0, 0, 0, 90)).multiply(place(0, -1.15, 0)), { lift: 0.02, weight: 0.6 }),
+      ...port("micro-usb", place(-W / 2 + 52.4, 10.5, h + 1.15, 0, 90, 90)),
       // the backs of the rows of pads
       ...pitch.flatMap((x) => [1.25, H - 1.25].map((y) => sheet("contact-gold", plate(-x + W / 2 - 0.8, y - 0.75, -x + W / 2 + 0.8, y + 0.75, 0.6, 3), place(0, 0, -h, 0, 180, 0), { lift: 0.02, only: "mesh", weight: 0, tint: true }))),
     ],

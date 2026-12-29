@@ -3,6 +3,7 @@
 // ones, and the body is built along them the way the Dreamcast's controller is. How far the grips fall away is set against a CC0 photograph seen from the same side (Wikimedia Commons, DualSense Wireless
 // Controller Cobalt Blue, by Sonson2); the other heights, the underside, how thick the far end is and how the shoulder keys and the triggers are rounded are estimates. It has no cord: only a socket in its far edge.
 // No name and no mark on any side: the key in the middle is a plain one, and the four round keys carry their plain shapes.
+import { port } from "../ports.ts";
 import * as THREE from "three";
 import { roundButton } from "../buttons.ts";
 import { filleted } from "../forms.ts";
@@ -318,8 +319,7 @@ export function dualsense(): Gadget {
     pushed(key, roundRect(7.8, 2.1, 1.05, 3), 0.7, 0.3, low(0, -2.2), { weight: 0.4, plain: true, press: { names: ["mute"], travel: 0.5 } }, 2),
     sheet("hole", circle(0.5, 8), low(0, 6.2), { weight: 0, lift: 0.06, only: "mesh" }),
     // the socket in the far edge, and at the player's end the socket for a headset between the contacts it is charged through
-    sheet("stick-steel", roundRect(9.6, 3.8, 1.9, 3), facing.back(0, rim(0, -53), -53), { weight: 0, lift: 0.12, only: "mesh" }),
-    sheet("hole", roundRect(8.4, 2.6, 1.3, 3), facing.back(0, rim(0, -53), -53), { weight: 0.3, lift: 0.2 }),
+    ...port("usb-c", facing.back(0, rim(0, -53), -53)),
     sheet("hole", roundRect(17, 3.6, 1.2, 2), facing.front(0, rim(0, 10), 10), { weight: 0.3, lift: 0.15 }),
     earphones(sheet("hole", circle(1.75, 16), facing.front(0, rim(0, 10), 10), { weight: 0, lift: 0.22 })),
     ...[-5.6, 5.6].map((x) => sheet("pad-gold", roundRect(3, 1.2, 0.3, 1), facing.front(x, rim(0, 10), 10), { weight: 0, lift: 0.22, only: "mesh" })),

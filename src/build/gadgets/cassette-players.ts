@@ -1,4 +1,5 @@
 // Pocket cassette players, standing up with their face on z = 0 and their back behind it. The door is a part of its own, and in the bay behind it are the two hubs a cassette turns on.
+import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
@@ -133,8 +134,7 @@ export function tpsL2(_lay?: Lay, state?: DeviceState): Doored {
     ...words([say("10", 12.9, H - 53.2, 1.2), say("0", 12.9, H - 73.4, 1.2), say("10", 26, H - 53.2, 1.2), say("0", 26, H - 73.4, 1.2), say("VOLUME", 19.6, H - 98), say("LEFT", 16.4, H - 95.2, 1.3), say("RIGHT", 23, H - 95.2, 1.3)], onRight(R + 1, 0, 0).multiply(place(0, 0, 0.04))),
     ...words([say("MIC", 6, H - 14.3, 1.4), say("STOP", 7, H - 46.6), say("EJECT", 7, H - 49.4)], onRight(R, 0, 0).multiply(place(0, 0, 0.04))),
     // the socket for the power
-    stud("hole", 3.3, 0.1, 0, side(H - 120.5, -21.2, R + 1), { weight: 0.5 }, 24),
-    stud("steel", 0.7, 0.3, 0.1, side(H - 120.5, -21.2, R + 1), mesh, 10),
+    ...port("barrel", side(H - 120.5, -21.2, R + 1)),
   ];
 
   const orange = { names: ["talk"], travel: 1.2 };
@@ -309,8 +309,7 @@ export function wm2(_lay?: Lay, state?: DeviceState): Doored {
     bar("player-key", 5.4, 11, 1.2, 0.3, onLeft(-R - 0.2, H - 65.4, -19), mesh),
     slats("player-key-shade", 6, 1.05, 0.4, 5, 0, onLeft(-R - 0.8, H - 67.4, -19).multiply(place(0, 0, 0, 0, 0, 90)), { ...mesh, lift: 0.03 }),
     ...words([say("OPEN", 0, 0, 1.4)], onLeft(-R - 0.84, H - 62, -19)),
-    stud("hole", 3.1, 0.06, 0, onLeft(-R, H - 100.5, -13), mesh, 22),
-    stud("steel", 0.6, 0.3, 0.1, onLeft(-R, H - 100.5, -13), mesh, 10),
+    ...port("barrel", onLeft(-R, H - 100.5, -13)),
     ...words([say("DC IN 3V", 0, 0, 1.4, white)], onLeft(-R - 0.03, H - 94, -13)),
     ...[24, 88].flatMap((y) => crossScrew(onLeft(-R, H - y, -13), 0.9)),
     // the plate underneath, without its words

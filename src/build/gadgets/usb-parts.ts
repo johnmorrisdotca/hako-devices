@@ -1,4 +1,5 @@
 // What sticks and adapters for USB share: the two plugs, the sockets and slots of a card reader, and a short cable that comes round beside the device with its plug.
+import { port } from "../ports.ts";
 import type * as THREE from "three";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, bar, circle, facing, inset, type Piece, type Point, place, roundRect, sheet, skin, type Solid, solid } from "../solid.ts";
@@ -57,11 +58,7 @@ export function plugC(at: Frame, long = 6.6, size?: readonly [number, number]): 
   return [solid("steel", tub(outer, inner, long, long - 0.6, 0, size ? 0.08 : 0), at, { weight: 0.8, line: drawnTub(outer, long) }), sheet("hole", inner, on(long), { only: "drawing", weight: 0 }), sheet("hole", inner, on(1.2), PLAIN)];
 }
 /** The socket for that plug. */
-export const socketC = (at: Frame): Piece[] => [
-  sheet("steel", roundRect(9.4, 3.6, 1.8, 6), at, { weight: 0.4, lift: 0.05 }),
-  sheet("hole", roundRect(8.6, 2.8, 1.4, 6), at, { weight: 0, lift: 0.1 }),
-  sheet("plastic-char", roundRect(6.6, 0.8, 0.3, 2), at, { weight: 0, lift: 0.14, only: "mesh" }),
-];
+export const socketC = (at: Frame): Piece[] => port("usb-c", at);
 /** A slot for a card: `wide` and `high`, its corners round. */
 export const cardSlot = (at: Frame, wide: number, high: number, more: Partial<Solid> = {}): Piece => sheet("hole", roundRect(wide, high, Math.min(0.4, high / 3), 2), at, { weight: 0.4, lift: 0.05, ...more });
 

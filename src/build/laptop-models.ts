@@ -10,7 +10,7 @@ type Row = Omit<LaptopSpec, "size"> & Pick<LaptopSpec, "size">;
 
 // MacBook Pro 14 and 16 inch, 2021 on: a black tray between two speaker grilles, a full row of function keys.
 const PRO_PORTS: { left: Port[]; right: Port[] } = {
-  left: [["magsafe", 24], ["usbc", 44], ["usbc", 58], ["jack", 74]],
+  left: [["magsafe", 24, { slim: true }], ["usbc", 44], ["usbc", 58], ["jack", 74]],
   right: [["sd", 30], ["usbc", 55], ["hdmi", 73]],
 };
 const PRO_14: Row = { size: [312.6, 221.2, 15.5], radius: 11, shell: "shell-graphite", lid: 4.8, keys: { ...MAGIC, layout: "notch", top: 12, well: "tray" }, pad: { w: 131, d: 81 }, speakers: true, ...PRO_PORTS, screen: [302, 196], notch: 34 };
@@ -24,7 +24,7 @@ const PRO_13_2016: Row = { size: [304, 212.3, 15], radius: 10, shell: "alu", lid
 const PRO_13_2020: Row = { ...PRO_13_2016, size: [304, 212.3, 15.5], keys: { ...SCISSOR, layout: "touchbar-escape" } };
 const PRO_15_2016: Row = { size: [349.2, 240.8, 15.5], radius: 11, shell: "alu", lid: 4.6, keys: { ...BUTTERFLY, u: 19, top: 18, layout: "touchbar" }, pad: { w: 160, d: 100 }, speakers: true, ...FOUR, screen: [332, 208] };
 // The Retina MacBook Pro of 2012 to 2015: black keys over a black tray, MagSafe and HDMI.
-const RETINA_PORTS: { left: Port[]; right: Port[] } = { left: [["magsafe", 30], ["minidp", 52], ["minidp", 66], ["usba", 83], ["jack", 100]], right: [["sd", 40], ["hdmi", 70], ["usba", 92]] };
+const RETINA_PORTS: { left: Port[]; right: Port[] } = { left: [["magsafe", 30, { slim: true }], ["minidp", 52], ["minidp", 66], ["usba", 83], ["jack", 100]], right: [["sd", 40], ["hdmi", 70], ["usba", 92]] };
 const RETINA_KEYS = { u: 19, gap: 2.8, layout: "chiclet", last: "power", top: 18, well: "tray" } as const;
 const RETINA_13: Row = { size: [314, 219, 18], radius: 12, shell: "alu", lid: 5, keys: RETINA_KEYS, pad: { w: 105, d: 77 }, speakers: true, ...RETINA_PORTS, screen: [286, 179] };
 // The unibody MacBook Pro of 2008 to 2012: each key in a hole of its own, the sockets all on the left and the disc slot on the right.
@@ -39,12 +39,12 @@ const AIR_KEYS = { u: 19, gap: 2.8, layout: "chiclet", last: "power", top: 16, w
 const AIR_13_2010: Row = { size: [325, 227, 17], taper: 2.2, radius: 12, shell: "alu", lid: 4.2, keys: AIR_KEYS, pad: { w: 105, d: 76 }, left: [["magsafe", 26], ["usba", 48], ["jack", 68]], right: [["sd", 40], ["usba", 68], ["minidp", 86]], screen: [286, 179], frame: "alu" };
 const AIR_13_2018: Row = { size: [304, 212.3, 15.5], taper: 2, radius: 11, shell: "alu", lid: 3.8, keys: { ...BUTTERFLY, layout: "butterfly", top: 12 }, pad: { w: 125, d: 82 }, speakers: true, left: [["usbc", 28], ["usbc", 42]], right: [["jack", 30]], screen: [286, 179] };
 // The white and black polycarbonate MacBook of 2006 to 2009.
-const WHITE: Row = { size: [325, 227, 27.5], radius: 14, shell: "plastic-white", lid: 7, open: 108, keys: { u: 19, gap: 3, layout: "chiclet-enter", last: "eject", top: 24, well: "holes", cap: "plastic-white", rise: 2.2, travel: 1.9 }, pad: { w: 105, d: 66, gap: 18, button: true }, left: [["magsafe", 34], ["ethernet", 54], ["minidp", 72], ["firewire", 86], ["usba", 102], ["usba", 119], ["jack", 140], ["jack", 154]], right: [["optical", 120]], screen: [286, 179], frame: "plastic-white" };
+const WHITE: Row = { size: [325, 227, 27.5], radius: 14, shell: "plastic-white", lid: 7, open: 108, keys: { u: 19, gap: 3, layout: "chiclet-enter", last: "eject", top: 24, well: "holes", cap: "plastic-white", rise: 2.2, travel: 1.9 }, pad: { w: 105, d: 66, gap: 18, button: true }, left: [["magsafe", 34], ["ethernet", 54], ["minidp", 72], ["firewire", 86, { firewire400: true }], ["usba", 102], ["usba", 119], ["jack", 140], ["jack", 154]], right: [["optical", 120]], screen: [286, 179], frame: "plastic-white" };
 // MacBook Air, 2022 on: the keys in a shallow recess the colour of the deck.
 const AIR_13_M2: Row = {
   size: [304.1, 215, 11.3], radius: 12, shell: "shell-dark-blue", lid: 3.6,
   keys: { ...MAGIC, layout: "notch", top: 9, well: "recess" }, pad: { w: 129, d: 81, gap: 7 },
-  left: [["magsafe", 30], ["usbc", 50], ["usbc", 64]], right: [["jack", 32]], screen: [290, 189], notch: 34,
+  left: [["magsafe", 30, { slim: true }], ["usbc", 50], ["usbc", 64]], right: [["jack", 32]], screen: [290, 189], notch: 34,
 };
 
 // The Surface Laptop: a thin wedge in a 3:2 shape, keys in a shallow recess, two sockets and a jack on the left and the flat magnetic connector on the right.
@@ -85,7 +85,7 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
     size: [392, 265, 25.9], radius: 8, shell: "alu", lid: 8, open: 108,
     keys: { u: 19, gap: 2, layout: "chiclet-enter", last: "eject", top: 22, well: "recess", cap: "shell-silver", rise: 2.4, travel: 2.1 },
     pad: { w: 112, d: 70, gap: 16, button: true }, speakers: true, frame: "alu",
-    left: [["magsafe", 40], ["usba", 64], ["jack", 84], ["jack", 96], ["card", 134]], right: [["usba", 42], ["firewire", 62], ["firewire", 76], ["ethernet", 96], ["dvi", 130]], screen: [367, 229],
+    left: [["magsafe", 40], ["usba", 64], ["jack", 84], ["jack", 96], ["card", 134]], right: [["usba", 42], ["firewire", 62, { firewire400: true }], ["firewire", 76], ["ethernet", 96], ["dvi", 130]], screen: [367, 229],
   },
   "macbook-pro-13-inch-2016-four-thunderbolt-3-ports": PRO_13_2016,
   "macbook-pro-13-inch-2016-two-thunderbolt-3-ports": { ...PRO_13_2016, ...TWO, keys: { ...BUTTERFLY, layout: "butterfly" } },
@@ -104,7 +104,7 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   "macbook-pro-17-inch-mid-2010": { ...UNIBODY_15, size: [393, 267, 25], keys: { ...UNIBODY_KEYS, top: 28 }, pad: { w: 130, d: 80 }, left: [["magsafe", 36], ["ethernet", 56], ["firewire", 73], ["minidp", 87], ["usba", 102], ["usba", 119], ["usba", 136], ["jack", 155], ["jack", 170], ["card", 204]], screen: [367, 229] },
   "macbook-pro-original": {
     size: [357, 243, 25.9], radius: 8, shell: "alu", lid: 8, open: 108, keys: SILVER_KEYS, pad: { w: 112, d: 68, gap: 16, button: true }, speakers: true, frame: "alu",
-    left: [["magsafe", 40], ["usba", 62], ["jack", 82], ["jack", 94], ["card", 132]], right: [["usba", 42], ["firewire", 60], ["dvi", 96], ["ethernet", 130]], screen: [332, 208],
+    left: [["magsafe", 40], ["usba", 62], ["jack", 82], ["jack", 94], ["card", 132]], right: [["usba", 42], ["firewire", 60, { firewire400: true }], ["dvi", 96], ["ethernet", 130]], screen: [332, 208],
   },
   "macbook-13-inch-late-2006": WHITE,
   "macbook-13-inch-late-2009": { ...WHITE, size: [330.3, 231.7, 27.4], radius: 22, pad: { w: 105, d: 76 }, left: [["magsafe", 34], ["ethernet", 54], ["minidp", 72], ["usba", 89], ["usba", 106], ["jack", 126]] },

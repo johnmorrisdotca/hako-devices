@@ -12,6 +12,7 @@ import { litScreen, type ScreenKind } from "./screens.ts";
 import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, seamGeometry, sweptSide } from "./shell.ts";
 import { type Laid, wireGeometry } from "./wire.ts";
 import { phones } from "./bore.ts";
+import { drawPort, PORTS, type PortKind } from "./ports.ts";
 
 /** A rounded rectangle across the machine at one depth, for a body that swells or tapers from front to back. */
 export interface Ring {
@@ -30,6 +31,7 @@ export type Face = "front" | "back" | "left" | "right" | "top";
 export type MarkKind = "screen" | "lcd" | "dark" | "panel" | "slot" | "key" | "metal" | "shell" | "light" | "louvre" | "perf";
 
 export interface Mark {
+  socket?: PortKind;
   /** A round sound socket: the one earphones go into, or one of a row of them. */
   sound?: "phones" | "audio";
   /** The face, how far out it is along its axis, and the tilt it shares with its piece. */
@@ -182,15 +184,20 @@ export function sliced(outline: readonly (readonly [number, number])[], across: 
 /** Marks on one face: `on(z).mark(...)`. */
 export const onFace = (face: Face, at: number, frame?: THREE.Matrix4) => {
   const mark = (kind: MarkKind, x: number, y: number, w: number, h: number, more: Partial<Mark> = {}): Piece => ({ is: "mark", face, at, frame, kind, x, y, w, h, ...more });
+  const socket = (kind: PortKind, x: number, y: number, standing = false, more: Partial<Mark> = {}): Piece => {
+    const { w, h } = PORTS[kind];
+    return mark("slot", x, y, standing ? h : w, standing ? w : h, { socket: kind, r: kind === "usb-c" ? h / 2 : 0.6, over: 1, ...more });
+  };
   return {
     mark,
+    socket,
     /** A round mark: `d` across. */
     round: (kind: MarkKind, x: number, y: number, d: number, more: Partial<Mark> = {}): Piece => mark(kind, x, y, d, d, { round: true, ...more }),
     /** A socket: a dark rounded mouth. */
     port: (x: number, y: number, w: number, h: number, r = Math.min(w, h) * 0.2, more: Partial<Mark> = {}): Piece => mark("slot", x, y, w, h, { r, over: 1, ...more }),
     /** A USB-C or Thunderbolt socket, on its side as the small Macs have them, or standing. */
-    usbc: (x: number, y: number, standing = true): Piece => mark("slot", x, y, standing ? 3.2 : 8.8, standing ? 8.8 : 3.2, { r: 1.5, over: 1 }),
-    usba: (x: number, y: number, standing = false): Piece => mark("slot", x, y, standing ? 5.6 : 13, standing ? 13 : 5.6, { r: 0.6, over: 1 }),
+    usbc: (x: number, y: number, standing = true): Piece => socket("usb-c", x, y, standing),
+    usba: (x: number, y: number, standing = false): Piece => socket("usb-a", x, y, standing),
     jack: (x: number, y: number, d = 4, sound: Mark["sound"] = "audio"): Piece => mark("slot", x, y, d, d, { round: true, over: 1, sound }),
   };
 };
@@ -394,7 +401,9 @@ function markMesh(m: Box, mark: Mark) {
   }
   eachOfMark(mark, (x, y) => {
     const at = facePoint(mark.face, mark.at, x, y, lift);
-    if (mark.line) {
+    if (mark.socket) {
+      drawPort(m, mark.socket, facePoint(mark.face, mark.at, x, y), [turn[0], turn[1], mark.h > mark.w ? 90 : 0]);
+    } else if (mark.line) {
       const r = Math.min(mark.round ? mark.w : (mark.r ?? 0.01), Math.min(mark.w, mark.h) / 2 - 0.01);
       const shape = roundedSquare(mark.w, mark.h, r, mark.round ? 6 : 3);
       shape.holes.push(new THREE.Path(roundedSquare(mark.w - 2 * mark.line, mark.h - 2 * mark.line, Math.max(0.01, r - mark.line), mark.round ? 6 : 3).getPoints().reverse()));

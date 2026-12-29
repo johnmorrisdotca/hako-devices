@@ -1,4 +1,5 @@
 // The Genesis Nomad, the CDX / Multi-Mega and the 32X. No page states the size of the first two: it is judged from photographs against the 118 mm cartridge and the 120 mm disc.
+import { port } from "../ports.ts";
 import { type DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
@@ -59,7 +60,7 @@ export function nomad(): Doored {
     // on top: the cartridge's way in, the adapter's jack and the red power switch
     sheet("hole", roundRect(124, 17, 3, 3), facing.top(0, H, -4), { weight: 0.9, lift: 0.2 }),
     sheet("plastic-char", roundRect(116, 8, 2, 2), facing.top(0, H, -4), { weight: 0.4, lift: 0.3 }),
-    ...jack(facing.top(72, H, -4), 4.4),
+    ...port("barrel", facing.top(72, H, -4)),
     pushed("button-red", roundRect(12, 9, 1.4, 2), 2.6, 0.8, facing.top(85, H, -5), press("power", 1)),
     ...jack(facing.top(-78, H, -4), 6),
     // underneath: the socket for a second pad, the volume wheel and the ear socket
@@ -122,7 +123,7 @@ export function cdx(_lay?: Lay, state?: DeviceState): Doored {
     ...ninePin(facing.front(18, 17, F)),
     // behind: the television's round socket and the adapter's jack
     ...jack(facing.back(-20, 18, B), 7),
-    ...jack(facing.back(46, 18, B), 5),
+    ...port("barrel", facing.back(46, 18, B)),
     // the right side: the line out, the ear socket and the volume wheel
     ...jack(facing.right(hw, 20, 2), 4),
     ...jack(facing.right(hw + 0.9, 20, 34), 4, true),

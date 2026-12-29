@@ -1,5 +1,6 @@
 // The Game & Watch with a colour screen (the 35th anniversary of Super Mario Bros.): the red case, the gold face with its raised mount, the direction pad, A and B, the three mode keys, and the socket and power key on the right side.
 // Upright, the face forward. Places measured from a straight photograph of the front, the right side from a close one. No photograph read shows the back, so it is left plain.
+import { port } from "../ports.ts";
 import { atDepth, circle, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
 import { dpad, letter } from "./controllers.ts";
@@ -59,9 +60,7 @@ function side(): Piece[] {
   return [
     sheet("hole", circle(3.4, 24), at(17, 0.05), { weight: 0.5 }),
     pushed("plastic-light-grey", circle(3, 24), 0.9, 0.3, at(17, 0), press("power")),
-    sheet("steel", roundRect(3.6, 9.6, 1.8, 8), at(-9, 0.05), { weight: 0.5 }),
-    sheet("hole", roundRect(2.6, 8.6, 1.3, 8), at(-9, 0.1), { weight: 0 }),
-    sheet("plastic-char", roundRect(0.8, 6.6, 0.4, 3), at(-9, 0.15), { weight: 0, only: "mesh" }),
+    ...port("usb-c", at(-9, 0).multiply(place(0, 0, 0, 0, 0, 90))),
   ];
 }
 

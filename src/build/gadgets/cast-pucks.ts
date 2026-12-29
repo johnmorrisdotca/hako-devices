@@ -1,4 +1,5 @@
 // The round Chromecasts: the second and third generation and the Ultra with their flat cables and HDMI plugs, and the Chromecast Audio with its grooved face.
+import { port } from "../ports.ts";
 import type { Material } from "../kit.ts";
 import { atHeight, bar, circle, facing, type Gadget, type Piece, place, roundRect, sheet, skin, solid } from "../solid.ts";
 import { earphones } from "../bore.ts";
@@ -35,10 +36,7 @@ const onRim = (puck: Puck, turn: number) => {
   const R = puck.across / 2 - 0.15;
   return place(R * sin((turn * PI) / 180), puck.high / 2, R * cos((turn * PI) / 180), 0, turn, 0);
 };
-const microUsb = (at: ReturnType<typeof place>): Piece[] => [
-  sheet("steel", [[-4, -0.4], [-3, -1.6], [3, -1.6], [4, -0.4], [4, 1.6], [-4, 1.6]], at, { weight: 0.5, lift: 0.1 }),
-  sheet("hole", roundRect(6.6, 1.7, 0.4, 1), at, { weight: 0, lift: 0.16 }),
-];
+const microUsb = (at: ReturnType<typeof place>): Piece[] => port("micro-usb", at);
 const key = (at: ReturnType<typeof place>): Piece[] => [sheet("plastic-black", roundRect(8, 3.4, 1.7, 3), at, { weight: 0.5, lift: 0.2 })];
 
 /** The flat cable out of the back of the disc and the plug on its end, lying on the table. */

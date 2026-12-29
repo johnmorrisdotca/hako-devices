@@ -3,8 +3,9 @@
 import * as THREE from "three";
 import { type Box, box, disc, type Material, rbox, roundedSquare, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
-import { inside, mouth, phones } from "./bore.ts";
+import { inside, phones } from "./bore.ts";
 import { drawCamera } from "./camera.ts";
+import { drawPort } from "./ports.ts";
 import type { SlabBody, Spot } from "./slab-body.ts";
 import { slabShell } from "./slab-shell.ts";
 
@@ -175,9 +176,7 @@ const tabletBack =
     // the headphone socket on the left-hand end, 14 mm from the long edge, where the row of the iPad Air 2 (the same shape) has it from Apple's drawing
     if (ear) add("hole", phones(disc(1.785, 14)), [-w / 2 - 0.03, 14, -t / 2], [0, -90, 0]);
     // the port on the right-hand end: Lightning on the ones with a home button, USB-C with its tongue on the rest
-    const [long, wide] = ear ? [7.7, 1.6] : [8.4, 2.6];
-    add("hole", mouth(new THREE.ShapeGeometry(roundedSquare(wide, long, wide / 2 - 0.05, 6)), 6.5), [w / 2 + 0.03, h / 2, -t / 2], [0, 90, 0]);
-    if (!ear) add("plastic-black", inside(rbox(5, 6.6, 0.7, 0.15, 1)), [w / 2 - 3.5, h / 2, -t / 2]);
+    drawPort(add, ear ? "lightning" : "usb-c", [w / 2 + 0.03, h / 2, -t / 2], [0, 90, 90]);
   };
 
 /** The tablets' sizes and colours, long side down. */

@@ -2,13 +2,13 @@
 // traced by hand from ChrisRebb's CC0 Steamdecklcd.png, with the wider
 // near edge scaled back to the far edge. Depths and travel are estimates.
 import type { Vec3 } from "../kit.ts";
-import { bar, circle, dots, facing, type Gadget, grid, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
+import { circle, dots, facing, type Gadget, grid, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
 import { button, dpad, roundCross } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
 import { both, ease } from "./handhelds-wide.ts";
-import { seam, slats } from "./parts.ts";
+import { seam } from "./parts.ts";
 import { actions, fine, menu, sides, thumb } from "./steam-controls.ts";
-import { socketC } from "./usb-parts.ts";
+import { port } from "../ports.ts";
 import { earphones } from "../bore.ts";
 
 const black = "matte-black";
@@ -31,12 +31,8 @@ const ring = (by: number, z: number, roll = 0): Vec3[] => inset(plan, p => by * 
   return [x, y, z - drop(a, b) * roll];
 });
 
-// Cut the channel through the middle of the case. The fingers of the
-// card and the USB tongue lie inside the channel, behind the mouth.
-function band(low: number, high: number, notch?: Point[]): Piece {
-  const outline = notch ? [...plan] : plan;
-  if (notch) outline.splice(notch[0][1] < 0 ? 1 : 18, 0, ...notch);
-  const mesh = layer(outline, low, high);
+function band(low: number, high: number): Piece {
+  const mesh = layer(plan, low, high);
   const pos = mesh.getAttribute("position");
   for (let i = 0; i < pos.count; i++) {
     pos.setZ(i, pos.getZ(i) - drop(pos.getX(i), pos.getY(i)) * ease((pos.getZ(i) - 14.8) / 12));
@@ -52,11 +48,11 @@ function shell(): Piece[] {
     solid(black, front, place(), { plain: true, weight: 1.35, line }),
     solid(black, back, place(), fine),
     band(20.4, 22.2),
-    band(22.2, 24.6, [[74, -58.5], [74, -43.4], [86, -43.4], [86, -58.5]]),
+    band(22.2, 24.6),
     band(24.6, 25.2),
     solid("hole", skin([ring(0.12, 25.2, ease(10.4 / 12)), ring(0.12, 25.6, ease(10.8 / 12))]), place(), fine),
     band(25.6, 26.2),
-    band(26.2, 29.8, [[59, 58.5], [59, 51.2], [49, 51.2], [49, 58.5]]),
+    band(26.2, 29.8),
     band(29.8, 31.8),
     ...sides.map(grip),
   ];
@@ -120,10 +116,7 @@ function openings(): Piece[] {
   const jack = edge(-52, 28);
   const vent = (i: number) => edge((i - 5) * 5.25, 28);
   return [
-    ...socketC(usb).map(p => ({ ...p, only: "drawing" as const })),
-    sheet("steel", roundRect(10.2, 3.8, 1.5, 3), usb, { ...fine, holes: [roundRect(8.7, 2.9, 1.4, 3)] }),
-    bar("plastic-char", 6.5, 6.6, 0.65, 0, place(54, 54.5, 28), fine),
-    bar("hole", 9.8, 0.5, 3.5, 0, place(54, 51.4, 28), fine),
+    ...port("usb-c", usb),
     sheet("hole", circle(3.5, 18), jack, { weight: 0.4 }),
     sheet("steel", circle(2.64, 18), jack, { ...fine, lift: 0.1 }),
     earphones(sheet("hole", circle(1.83, 18), jack, { ...fine, lift: 0.18 })),
@@ -141,11 +134,7 @@ function openings(): Piece[] {
       sheet("hole", roundRect(3.5, 9, 1.68, 3), vent(i), { weight: 0.3 }),
       dots("plastic-charcoal", 0.46, grid(2, 4, 1.22, 1.8, { stagger: true }), vent(i).multiply(place(0, 0, 0.14)), { seg: 4, only: "mesh" }),
     ]).flat(),
-    sheet("steel", roundRect(12.8, 2.7, 1.2, 3), slot, { ...fine, holes: [roundRect(11.7, 1.75, 0.7, 3)] }),
-    sheet("hole", roundRect(11.9, 1.85, 0.8, 3), slot, { weight: 0.4, only: "drawing" }),
-    bar("hole", 12, 14.7, 0.3, 0, place(80, -51, 22.55), fine),
-    bar("hole", 12, 0.5, 2.4, 0, place(80, -43.6, 23.4), fine),
-    slats("gold", 8, 1.1, 0.5, 0.25, 0, facing.bottom(80, -44.6, 22.9), fine),
+    ...port("microsd", slot),
   ];
 }
 

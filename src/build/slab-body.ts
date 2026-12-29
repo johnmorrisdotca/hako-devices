@@ -7,6 +7,7 @@ import type { SlabAdd, SlabOptions } from "./tablets.ts";
 import { drawFootKey, drawPad, drawRoundKey, drawWheel, type FootKey, type Moving, type Pad, type RoundKey, type Wheel } from "./wheel.ts";
 import { inside, mouth, phones } from "./bore.ts";
 import { drawCamera } from "./camera.ts";
+import { drawPort, PORTS, type PortKind } from "./ports.ts";
 
 /** A round thing: across, down and its radius. On the back, across runs from the left as seen from behind, with the slab upright. */
 export type Spot = readonly [x: number, y: number, r: number];
@@ -103,18 +104,6 @@ export interface SlabBody {
   bottomHoles?: EdgeHoles;
 }
 
-/** The opening of each kind of socket, from the standard it follows: its length along the edge, its width, how round its corners are, how deep it goes and, where there is one, its tongue (length, thickness, how far off the middle). */
-const SOCKETS: Readonly<Record<string, readonly [w: number, d: number, r: number, deep: number, tongue?: readonly [w: number, d: number, off: number]]>> = {
-  lightning: [7.7, 1.6, 0.8, 6.7],
-  "usb-c": [8.4, 2.6, 1.3, 6.5, [6.6, 0.7, 0]],
-  "dock-30": [21.3, 2.4, 0.5, 5],
-  "micro-usb": [7.4, 1.8, 0.45, 5, [5.4, 0.6, 0.2]],
-  "usb-a": [12.5, 5, 0.4, 10, [11, 1.8, 1]],
-  "mini-dp": [7.5, 4.6, 0.7, 6],
-  "micro-hdmi": [6.4, 2.8, 0.5, 6],
-  "surface-connect": [20, 2.4, 1.2, 3],
-  firewire: [11, 5.4, 1, 8],
-};
 
 const upright: Vec3 = [90, 0, 0];
 
@@ -263,7 +252,7 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
     const [ox, oy] = outward(side);
     // the length runs along the edge, and the edge runs up the slab or across it as the slab stands
     const alongY = ox !== 0;
-    const socket = SOCKETS[kind];
+    const socket = kind === "firewire" ? "firewire-400" : kind;
     // a round face looking out of the edge
     const facing: Vec3 = alongY ? [0, ox * 90, 0] : [-oy * 90, 0, 0];
     if (kind === "jack") {
@@ -285,17 +274,13 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
     }
     // the mouth of a socket of another shape than round, looking out of the edge: `run` along the edge and `wide` across it
     const opening = (run: number, wide: number, r: number, deep: number) => add("hole", mouth(roundedFace(alongY ? wide : run, alongY ? run : wide, r), deep), [x + ox * 0.03, y + oy * 0.03, -t / 2], facing);
-    if (socket) {
-      const [w, d, r, deep, tongue] = socket;
-      const wide = Math.min(d, t - 0.8);
-      opening(w, wide, r, deep);
-      if (tongue) {
-        const [run, thick, off] = tongue;
-        // from well inside the mouth to the floor
-        const long = Math.min(deep, (alongY ? W : H) / 2) - 1;
-        const back = 1 + long / 2;
-        add("plastic-black", inside(rbox(alongY ? long : run, alongY ? run : long, Math.min(thick, wide - 0.5), 0.15, 1)), [x - ox * back, y - oy * back, -t / 2 - off * (wide / d)]);
-      }
+    if (socket in PORTS) {
+      const turn: Vec3 = alongY ? [0, ox * 90, ox * 90] : [-oy * 90, 0, oy > 0 ? 180 : 0];
+      drawPort(add, socket as PortKind, [x + ox * 0.03, y + oy * 0.03, -t / 2], turn);
+      return;
+    }
+    if (kind === "surface-connect") {
+      opening(20, Math.min(2.4, t - 0.8), 1.2, 3);
       return;
     }
     if (kind === "grille") {

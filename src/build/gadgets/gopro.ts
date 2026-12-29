@@ -1,6 +1,7 @@
 // The GoPro body with folding fingers: the HERO8 Black (66.3 by 28.4 by 48.6 mm) and the HERO9 to 13 Black (71.8 by 33.6 by 50.8 mm). A screen beside a square lens cover in front, a large screen behind, a red-ringed
 // shutter on top, the mode key on the right side and the battery door on the left. Outlines follow straight photographs of a HERO9 (front, back, both sides, top), of an open HERO10 and of a HERO8 beside a HERO11.
 // The door's swing and the key travel are estimates. No maker's logo, name or model number is drawn.
+import { port } from "../ports.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
@@ -66,8 +67,7 @@ function shell({ body: b, flecks }: Gopro): Piece[] {
     ...(flecks ? specks.map(([x, y]) => sheet("switch-turquoise", circle(0.3, 5, x, y), place(0, 0, front), { ...detail, lift: 0.03 })) : []),
     // the walls of the battery's room, the card slot and the USB-C port under the battery
     sheet("case-matte", roundRect(z2 - z1, tall - low, 0.5, 1), facing.left(deep, (tall + low) / 2, (z1 + z2) / 2), { weight: 0.4, lift: 0.02 }),
-    sheet("hole", roundRect(9.4, 3.6, 1.6, 3), room.clone().multiply(place((z1 + z2) / 2 - 2, 7.4, 0)), { weight: 0.4, lift: 0.06 }),
-    sheet("steel", roundRect(7.4, 1.1, 0.5, 2), room.clone().multiply(place((z1 + z2) / 2 - 2, 7.4, 0)), { ...detail, lift: 0.1 }),
+    ...port("usb-c", room.clone().multiply(place((z1 + z2) / 2 - 2, 7.4, 0))),
     sheet("hole", roundRect(1.4, 6, 0.4, 2), room.clone().multiply(place((z1 + z2) / 2 + 7, 7.6, 0)), { weight: 0.3, lift: 0.06 }),
     // a microphone hole on top
     ...holes(facing.top(1.5, h, -2), [[0, 0]], 0.55),

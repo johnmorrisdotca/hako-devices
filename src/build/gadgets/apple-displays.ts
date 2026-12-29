@@ -1,5 +1,6 @@
 // The maker's flat displays, built from a row: the aluminium Cinema Displays, with a plain frame on a bent stand, and the LED Cinema and Thunderbolt ones, with black glass to the edge on a stand with a round hole for the cables.
 // Sizes with the stand as the maker's pages give them; the picture's size from its diagonal. Borders and stands measured from straight photographs. The thickness of the panel is estimated, and no picture read shows the back of an aluminium one.
+import { port } from "../ports.ts";
 import { atDepth, atHeight, bar, circle, facing, type Gadget, inset, type Piece, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
 import { netSocket, seam, usbSocket } from "./parts.ts";
 
@@ -45,7 +46,11 @@ const body = (row: Display) => (): Gadget => {
     : [
       // seen from behind, at the lower left
       ...[0, 1, 2].flatMap((i) => usbSocket(back(W * 0.36 - i * 18, foot + 40).multiply(place(0, 0, 0, 0, 0, 90)))),
-      ...(glass === "thunderbolt" ? [...netSocket(back(W * 0.36 - 66, foot + 40)), sheet("steel", roundRect(12, 9, 1, 2), back(W * 0.36 - 88, foot + 40), { weight: 0.4 }), sheet("steel", roundRect(9, 6, 1, 2), back(W * 0.36 - 106, foot + 40), { weight: 0.4 }), sheet("hole", roundRect(7, 4, 0.8, 2), back(W * 0.36 - 106, foot + 40).multiply(place(0, 0, 0.1)), { weight: 0 })] : []),
+      ...(glass === "thunderbolt" ? [
+        ...netSocket(back(W * 0.36 - 66, foot + 40)),
+        ...port("firewire-800", back(W * 0.36 - 88, foot + 40)),
+        ...port("mini-dp", back(W * 0.36 - 106, foot + 40)),
+      ] : []),
     ];
   // the stand: the foot on the desk, and the leg that leans from its back edge up to the middle of the panel
   const wide = W * 0.3;

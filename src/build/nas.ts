@@ -1,7 +1,8 @@
 // NAS boxes, from published sizes: a matte black box, full-height drive trays with a green light at the top of each, a column of lights and buttons, and at the back a
 // round fan grille over the ports. No printing: `print` puts the caller's own words on the front or the side.
 import { box, type Box, cyl, disc, rbox, ring, roundedSquare, slab, torus } from "./kit.ts";
-import { perforation } from "./macs.ts";
+import { facePort, perforation } from "./macs.ts";
+import { drawPort } from "./ports.ts";
 import type { DriveId } from "../parts.ts";
 
 /** A dark port mouth on the back face (z = b, looking along -Z). */
@@ -77,8 +78,7 @@ export function nas(m: Box, bays: number, drives: readonly (DriveId | null)[] | 
   m.add("plastic-gloss", rbox(9, 7, 1.4, 1.4, 2), [cx, y1, F + 0.4]);
   m.add("plastic-grey", box(3, 3, 0.2), [cx, y1, F + 1.15]);
   m.add("steel", rbox(7.2, 15, 1, 0.8, 2), [cx, y1 - 26, F + 0.2]);
-  m.add("hole", rbox(5.6, 13.4, 1, 0.5, 2), [cx, y1 - 26, F + 0.35]);
-  m.add("usb-blue", box(1.8, 11.4, 0.8), [cx - 0.9, y1 - 26, F + 0.5]);
+  drawPort(m, "usb-a", [cx, y1 - 26, F + 0.7], [0, 0, -90], "usb-blue");
   m.add("plastic-gloss", cyl(5.4, 1.6, 40), [cx, 26, F + 0.6], [90, 0, 0]);
   m.add("led-blue", ring(3.2, 3.8, 32), [cx, 26, F + 1.42]);
   m.add("plastic-grey", ring(5.4, 5.9, 40), [cx, 26, F + 1.42]);
@@ -97,16 +97,14 @@ export function nas(m: Box, bays: number, drives: readonly (DriveId | null)[] | 
   for (const dx of bays === 1 ? [0] : [0, 15.5]) {
     const x = seen(left + dx);
     m.add("steel", rbox(15, 13.6, 1, 0.6, 2), [x, 48, b + 0.1]);
-    backHole(m, b - 0.02, x, 47.4, 12.4, 9.6);
-    m.add("plastic-black", box(5.6, 2.4, 0.4), [x, 53.2, b - 0.1]);
+    facePort(m, b - 0.4, x, 47.4, "ethernet");
     m.add("led-power", box(2, 1.4, 0.3), [x - 4.6, 53.6, b - 0.25]);
     m.add("led-amber", box(2, 1.4, 0.3), [x + 4.6, 53.6, b - 0.25]);
   }
   // USB (blue), eSATA, the lock slot, the reset pin, the round power socket
   const ux = seen(left + (bays === 1 ? 18 : 34));
   m.add("steel", rbox(15.2, 7.6, 1, 0.6, 2), [ux, 48, b + 0.1]);
-  backHole(m, b - 0.02, ux, 48, 13.4, 5.8, 0.4);
-  m.add("usb-blue", box(11.4, 2, 0.6), [ux, 47.2, b - 0.2]);
+  facePort(m, b - 0.4, ux, 48, "usb-a", "usb-blue");
   if (bays > 1) {
     const ex = seen(left + 56);
     m.add("steel", rbox(17, 6.4, 1, 0.8, 2), [ex, 44, b + 0.1]);
@@ -117,8 +115,7 @@ export function nas(m: Box, bays: number, drives: readonly (DriveId | null)[] | 
   m.add("hole", disc(0.9, 12), [seen(left + 22), 30, b - 0.05], [0, 180, 0]);
   const dc = seen(left + 4);
   m.add("plastic-black", cyl(5.4, 2, 32), [dc, 26, b - 0.6], [90, 0, 0]);
-  m.add("hole", disc(3.4, 24), [dc, 26, b - 1.62], [0, 180, 0]);
-  m.add("steel", cyl(0.9, 1, 12), [dc, 26, b - 1.7], [90, 0, 0]);
+  facePort(m, b - 1.6, dc, 26, "barrel");
   // screws on the back panel
   for (const [x, y] of [
     [-W / 2 + 7, H - 8],
@@ -163,9 +160,10 @@ export function nasRack(m: Box, drives: readonly (DriveId | null)[] | undefined)
   // the back: two power sockets, the network and USB, the fans behind their grille
   const b = -F;
   for (const x of [170, 110]) backHole(m, b, x, H / 2, 40, 28, 2);
+  // Estimated split of the four rear positions between network and USB.
   for (const x of [30, 10, -10, -30]) {
     m.add("steel", rbox(15, 13.6, 1, 0.6, 1), [x, H / 2, b + 0.1]);
-    backHole(m, b - 0.02, x, H / 2 - 1, 12.4, 9.6);
+    facePort(m, b - 0.4, x, H / 2 - 1, x > 0 ? "ethernet" : "usb-a");
   }
   for (const x of [-70, -130, -190]) {
     m.add("hole", disc(17, 32), [x, H / 2, b - 0.05], [0, 180, 0]);

@@ -1,5 +1,6 @@
 // The Xserve and Xserve RAID, built from a row (xserve-rows.ts): the case and the front plate with its thumb screws, the keys and lamps, the vents, the drive trays, and on the Intel ones the sockets at the back.
 // Sizes as the maker's pages give them. Places measured from straight pictures of the fronts, the back from a photograph of the early 2008 one. No picture read shows the other backs, so they are left plain.
+import { port } from "../ports.ts";
 import { trays, type XserveRow, XSERVES } from "../../xserve-rows.ts";
 import { type Door, doorOf, type Making, opens } from "../doors.ts";
 import { atHeight, bar, circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
@@ -50,9 +51,7 @@ function keys(row: XserveRow, F: number): Piece[] {
   }
   return [
     ...keyed,
-    ...(row.usb
-      ? [sheet("steel", roundRect(14, 6, 0.6, 2), at(-152, v), { weight: 0.5 }), sheet("hole", roundRect(12.4, 4.6, 0.4, 2), at(-152, v, 0.1), { weight: 0 }), sheet("plastic-char", roundRect(10.6, 1.6, 0.2, 1), at(-152, v - 1, 0.15), { weight: 0 })]
-      : [sheet("plastic-white", roundRect(14, 9, 4, 6), at(-153, v), { weight: 0.5 }), sheet("hole", [[-5, -2.6], [3, -2.6], [5, -0.8], [5, 0.8], [3, 2.6], [-5, 2.6]], at(-153, v, 0.1), { weight: 0.3 })]),
+    ...(row.usb ? usbSocket(at(-152, v)) : port("firewire-400", at(-153, v).multiply(place(0, 0, 0, 0, 0, 180)))),
     ...[38, 33].map((y) => sheet("led-power", circle(1.4, 10), at(-133, y), { weight: 0.3 })),
     ...[0, 1].flatMap((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => sheet("hole", roundRect(1.6, 1.6, 0.4, 1), at(-124 + i * 4, 37 - r * 4.6), { weight: 0 }))),
   ];
@@ -85,15 +84,16 @@ function back(row: XserveRow): Piece[] {
   const B = -row.deep / 2;
   const at = (u: number, up: number, lift = 0.1) => facing.back(0, 0, B - lift).multiply(place(u, up, 0));
   const grille = (x0: number, x1: number, y0: number, rows: number) => Array.from({ length: rows }, (_, r) => Array.from({ length: Math.floor((x1 - x0) / 7) }, (_, i) => sheet("hole", circle(3, 6), at(x0 + i * 7 + (r % 2) * 3.5, y0 + r * 5.6), { weight: 0.2 }))).flat();
-  const fw = (x: number) => [sheet("steel", roundRect(11.5, 8, 1, 2), at(x, 11), { weight: 0.5 }), sheet("hole", roundRect(9.6, 6, 1.6, 2), at(x, 11, 0.16), { weight: 0 })];
+  const fw = (x: number) => port("firewire-800", at(x, 11));
   const video = row.back === "mini-dvi" ? roundRect(13, 7, 0.8, 2) : [[-3.8, -2.6], [3.8, -2.6], [3.8, 1.4], [2.4, 2.6], [-2.4, 2.6], [-3.8, 1.4]] as Point[];
   return [
     sheet("steel", circle(3.6, 18), at(-212, 11), { weight: 0.5 }),
     sheet("steel", [[-12, 5], [-10, -5], [10, -5], [12, 5]], at(-192, 11), { weight: 0.5 }),
     sheet("hole", [[-7, 3.2], [-6, -3.2], [6, -3.2], [7, 3.2]], at(-192, 11, 0.16), { weight: 0 }),
     ...[-205, -179].map((x) => sheet("steel", circle(2.4, 12), at(x, 11, 0.16), { weight: 0.3 })),
-    sheet("steel", video, at(-162, 11), { weight: 0.5 }),
-    sheet("hole", inset(video, 1), at(-162, 11, 0.16), { weight: 0 }),
+    ...(row.back === "mini-dvi"
+      ? [sheet("steel", video, at(-162, 11), { weight: 0.5 }), sheet("hole", inset(video, 1), at(-162, 11, 0.16), { weight: 0 })]
+      : port("mini-dp", at(-162, 11).multiply(place(0, 0, 0, 0, 0, 180)))),
     ...netSocket(at(-82, 11)), ...netSocket(at(-65, 11)),
     ...fw(10), ...fw(28),
     ...[48, 58].flatMap((x) => usbSocket(at(x, 13, 0).multiply(place(0, 0, 0, 0, 0, 90)))),

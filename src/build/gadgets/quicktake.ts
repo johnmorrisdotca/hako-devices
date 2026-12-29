@@ -1,6 +1,7 @@
 // The original 100, 1994. Dimensions and control layout from the
 // Macintosh guide, pp. 3, 5, 10, 12 and 55. The saved photographs
 // give the proportions of the grip and the openings.
+import { port } from "../ports.ts";
 import { CubicBezierCurve, Vector2 } from "three";
 import { type DeviceState, openOf, placesOf, plugOf } from "../../moving.ts";
 import { cells, hatchPivot } from "../../quicktake-moving.ts";
@@ -207,17 +208,16 @@ function controls(state?: DeviceState): Piece[] {
 
 function sockets(): Piece[] {
   const at = side(60.1, 0, 0);
-  const port = side(60.5, 22, -17);
+  const serial = side(60.5, 22, -17);
   const power = side(60.5, 22, 3);
   const contacts = [[-2.5, 2], [0, 2], [2.5, 2], [-3, 0], [0, 0], [3, 0], [-1.65, -2.25], [1.65, -2.25]];
   return [
     sheet(dark, lip, at, fine),
-    sheet("steel", circle(6.9, 20), port, fine),
-    sheet("hole", circle(5.9, 20), port, { ...fine, lift: 0.15 }),
-    ...contacts.map(([x, y]) => sheet("band-grey", circle(0.52, 8, x, y), port, { ...detail, lift: 0.2 })),
+    sheet("steel", circle(6.9, 20), serial, fine),
+    sheet("hole", circle(5.9, 20), serial, { ...fine, lift: 0.15 }),
+    ...contacts.map(([x, y]) => sheet("band-grey", circle(0.52, 8, x, y), serial, { ...detail, lift: 0.2 })),
     sheet("steel", circle(4.5, 18), power, fine),
-    sheet("hole", circle(3.9, 16), power, { ...fine, lift: 0.15 }),
-    stud("gold", 0.85, 2.5, 0.1, power, detail, 10),
+    ...port("barrel", power),
     sheet(shade, plate(-25, 13, 25, 14, 0.25, 1), side(60.3, 0, 0), detail),
     bar(shell, 5.7, 1.2, 52, 0, place(63.4, 12.5, 0), fine),
     bar(shell, 5.7, 1.2, 52, 0, place(63.4, 31.1, 0), fine),

@@ -1,4 +1,5 @@
 // The first home consoles with cartridges. Places are read off photographs of all four corners, set against each machine's own published size.
+import { port } from "../ports.ts";
 import type * as THREE from "three";
 import { across, atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, place, type Point, pushed, roundRect, sheet, skin, type Solid, solid, wire } from "../solid.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
@@ -20,7 +21,7 @@ export function nes(_lay?: Lay, state?: DeviceState): Doored {
   const back = (x = 0, y = 0, out = 0) => facing.back(x, y, -d - out);
   const [b0, b1] = [55, 97];
   const band = (points: Point[]) => solid("bezel", skin([across(points, b0), across(points, b1)], 30), place(), { weight: 1 });
-  const port = (x: number) => {
+  const padPort = (x: number) => {
     const at = front(x, 25.4, 1);
     const hole: Point[] = [[-5, -8.4], [1.6, -8.4], [5.2, -4.8], [5.2, 3.6], [0.4, 8.4], [-5, 8.4]];
     return [
@@ -75,11 +76,11 @@ export function nes(_lay?: Lay, state?: DeviceState): Doored {
       sheet("led-red", roundRect(3.6, 3.6, 0.2, 1), front(-95, 20.4), { weight: 0.5 }),
       ...button(-76.6),
       ...button(-49.6),
-      ...port(66),
-      ...port(84.6),
+      ...padPort(66),
+      ...padPort(84.6),
       // the back: a bay for the power socket, the channel switch and the aerial, and the slot under it
       sheet("shell-graphite", roundRect(56, 29, 0.5, 1), back(83, 21.6), { weight: 0.7 }),
-      sheet("hole", roundRect(8.6, 8.6, 0.5, 1), back(101, 29.4), { weight: 0.5, lift: 0.1 }),
+      ...port("barrel", back(101, 29.4)),
       sheet("hole", roundRect(9, 6.6, 0.5, 1), back(84, 30), { weight: 0.5, lift: 0.1 }),
       ...pinJack("plastic-white", 4.4, 5, back(67, 28)),
       sheet("hole", [[10, 0], [28, 0], [28, 11], [23, 15], [10, 15]], back(), { weight: 0.5 }),
@@ -227,7 +228,7 @@ export function famicom(_lay?: Lay, state?: DeviceState): Doored {
       pushed("famicom-red", roundRect(36, 13, 3.4, 3), 4, 1, facing.front(19, 9.6, 109), { weight: 0.9 }),
       // the back: a dark strip, the sockets and the two cords
       sheet("bezel", roundRect(86, 7, 0.4, 1), facing.back(0, 15, -109.6), { weight: 0.5 }),
-      sheet("hole", roundRect(9, 9, 0.5, 1), facing.back(33, 7.4, -109.6), { weight: 0.5, lift: 0.14 }),
+      ...port("barrel", facing.back(33, 7.4, -109.6)),
       ...[8, -12].map((x) => sheet("hole", roundRect(7, 3.6, 0.4, 1), facing.back(x, 6.6, -109.6), { weight: 0.4, lift: 0.14 })),
       ...pinJack("steel", 4.4, 5, facing.back(-32, 7.4, -109.6)),
       ...mirrored((s) => [

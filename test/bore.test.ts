@@ -69,6 +69,7 @@ test("on real devices, curved edges and all, a plug goes in and the skin round t
       const sockets: Socket[] = [];
       const meshes = solid(bored(node.parts, (socket) => sockets.push(socket)));
       for (const socket of sockets) {
+        if (socket.kind !== "phones" && socket.kind !== "audio") continue;
         found++;
         const way = socket.into;
         const across = new THREE.Vector3(Math.abs(way.y) > 0.9 ? 1 : 0, Math.abs(way.y) > 0.9 ? 0 : 1, 0).cross(way).normalize();

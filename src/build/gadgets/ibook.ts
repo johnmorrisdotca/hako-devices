@@ -1,5 +1,6 @@
 // Blue and white, 300 MHz. Apple gives 13.5 by 11.6 inches and an average
 // thickness of 1.8 inches. The handle spans the thick end of the wedge.
+import { port } from "../ports.ts";
 import { CubicBezierCurve, Vector2, Vector3 } from "three";
 import { ibookGrip, ibookHinge, ibookJack, trayCentre } from "../../ibook-moving.ts";
 import { type DeviceState, openOf, placesOf, plugOf } from "../../moving.ts";
@@ -173,10 +174,12 @@ function deckDetails(): Piece[] {
 
 function sockets(): Piece[] {
   const pieces: Piece[] = [];
-  // Both network openings have a stepped latch pocket. The 2000
-  // FireWire port would sit between USB and the headphone socket.
-  for (const [z, w, count] of [[-99, 11, 4], [-74, 15, 8]]) {
-    const at = facing.left(z === -99 ? -168 : -half, 11.4, z);
+  // The 2000 FireWire port would sit between USB and the headphone socket.
+  pieces.push(...port("ethernet", facing.left(-half, 11.4, -74)));
+  {
+    const at = facing.left(-168, 11.4, -99);
+    const w = 11;
+    const count = 4;
     const shape = roundRect(w, 10, 0.6, 1);
     pieces.push(
       solid("band-grey", tub(roundRect(w + 2, 12, 1, 1), shape, 6, 5.8), at.clone().multiply(place(0, 0, -6)), fine),
@@ -188,9 +191,7 @@ function sockets(): Piece[] {
   const usb = facing.left(-half + 0.31, 11.6, -31);
   pieces.push(
     sheet("plastic-bondi", roundRect(24, 13, 5, 4), usb, fine),
-    sheet("steel", roundRect(15, 7.8, 1, 2), usb, { ...fine, lift: 0.13 }),
-    sheet("hole", roundRect(12.4, 4.8, 0.5, 2), usb, { weight: 0.3, lift: 0.2 }),
-    sheet("plastic-white", roundRect(11.5, 1.6, 0.15, 1), usb, { ...detail, lift: 0.3 }),
+    ...port("usb-a", usb, "plastic-white"),
   );
   for (const [at, r] of [[facing.left(-half + 1.2, 11.5, 27), 2.1], [facing.right(...ibookJack), 4.9]] as const) {
     pieces.push(
