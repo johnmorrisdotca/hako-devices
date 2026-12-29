@@ -1,7 +1,7 @@
 // The maker's flat displays, built from a row: the aluminium Cinema Displays, a flat panel with a plain frame, and the LED Cinema and Thunderbolt ones, black glass to the edge before a softly bulging back. Each stands on one bent sheet of aluminium.
 // Sizes with the stand as the maker's pages give them; the picture's size from its diagonal. Borders and stands measured from straight photographs, the glass ones' stand and its cable hole from a photograph from behind. The thickness of the panel and how far its back bulges are estimated, and no picture read shows the back of an aluminium one.
 import * as THREE from "three";
-import { atDepth, bar, circle, facing, type Gadget, inset, lit, type Piece, place, type Point, roundRect, shapeOf, sheet, skin, solid } from "../solid.ts";
+import { atDepth, bar, circle, facing, type Gadget, inset, lit, type Piece, place, type Point, rod, roundRect, shapeOf, sheet, skin, solid } from "../solid.ts";
 import type { Vec3 } from "../kit.ts";
 import { netSocket, usbSocket } from "./parts.ts";
 
@@ -77,8 +77,8 @@ function shell(W: number, tall: number, mid: number, F: number, glass: boolean):
 }
 
 /** The stand, one sheet 8 mm thick: down and back from the hinge on the panel, bent sharply, and forward along the desk. The glass ones have a round hole for the cables, cut through. */
-function stand(width: readonly [top: number, foot: number], hinge: readonly [z: number, y: number], rear: number, front: number, hole: boolean): Piece[] {
-  const [T, R] = [8, 22];
+function stand(width: readonly [top: number, foot: number], hinge: readonly [z: number, y: number], rear: number, front: number, hole: boolean, pro?: { thick: number; opening: Point[] }): Piece[] {
+  const [T, R] = [pro?.thick ?? 8, 22];
   const [zh, yh] = hinge;
   const corner: Point = [rear - 4, T / 2];
   const long = Math.hypot(corner[0] - zh, corner[1] - yh);
@@ -91,8 +91,10 @@ function stand(width: readonly [top: number, foot: number], hinge: readonly [z: 
   const centre: Point = [to[0], to[1] + R];
   const leg = long - reach;
   const at = (s: number) => width[0] + (width[1] - width[0]) * (s / leg);
-  const flat: Point[] = [[-at(0) / 2, 0], [-at(leg + 1) / 2, -leg - 1], [at(leg + 1) / 2, -leg - 1], [at(0) / 2, 0]];
-  const cut = new THREE.ExtrudeGeometry(shapeOf(flat, hole ? [circle(27, 48, 0, -long * 0.5)] : []), { depth: T - 2.4, bevelThickness: 1.2, bevelSize: 1.2, bevelOffset: -1.2, bevelSegments: 2, curveSegments: 1 });
+  // the Pro Stand's plate has rounded top corners
+  const top: Point[] = pro ? Array.from({ length: 10 }, (_, i): Point => { const a = Math.PI - (Math.PI / 2) * (i % 5) / 4 - (i < 5 ? 0 : Math.PI / 2); return [(i < 5 ? -1 : 1) * (width[0] / 2 - 10) + 10 * Math.cos(a), -10 + 10 * Math.sin(a)]; }) : [[-at(0) / 2, 0], [at(0) / 2, 0]];
+  const flat: Point[] = [[-at(leg + 1) / 2, -leg - 1], [at(leg + 1) / 2, -leg - 1], ...top.reverse()];
+  const cut = new THREE.ExtrudeGeometry(shapeOf(flat, pro ? [pro.opening] : hole ? [circle(27, 48, 0, -long * 0.5)] : []), { depth: T - 2.4, bevelThickness: 1.2, bevelSize: 1.2, bevelOffset: -1.2, bevelSegments: 2, curveSegments: 1 });
   cut.deleteAttribute("uv");
   cut.translate(0, 0, 1.2 - T / 2);
   const lean = new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -d[1], -d[0]), new THREE.Vector3(0, d[0], -d[1])).setPosition(0, yh, zh);
@@ -152,35 +154,41 @@ const body = (row: Display) => (): Gadget => {
   };
 };
 
-/** The 32 inch one, the panel alone: a black glass front with a thin even border, and an aluminium back pierced by two bands of round hollows in a staggered lattice round a smooth middle. */
+/** The 32 inch one on its Pro Stand, at its lowest: a black glass front with a thin even border, and an aluminium back pierced by two bands of round hollows in a staggered lattice round a smooth middle. The stand's sizes are estimated. */
 function lattice(): Gadget {
-  const [W, H, F] = [718.8, 411.5, 27.9 / 2];
-  const mid = H / 2;
+  const [W, H] = [718.8, 411.5];
+  // the glass and, 27.9 behind it, the back
+  const [F, B] = [-30, -57.9];
+  const mid = 533 - H / 2;
   const outline = (by: number): Point[] => roundRect(W - 2 * by, H - 2 * by, 4 - by / 2, 4).map(([x, y]): Point => [x, y + mid]);
   // seven rows to a band, 31 and 30 by turns
-  const holes: Point[] = [1, -1].flatMap((band) => Array.from({ length: 7 }, (_, j) => Array.from({ length: 31 - (j % 2) }, (_, i): Point => [(i - (30 - (j % 2)) / 2) * 23, mid + band * (mid - 13 - j * 19.9)])).flat());
-  const bowl = skin([atDepth(circle(6.4, 10), -F + 4.2), atDepth(circle(9.5, 10), -F)], 80, [false, false]);
-  const socket = (x: number) => facing.back(x, mid, -F - 0.1);
+  const holes: Point[] = [1, -1].flatMap((band) => Array.from({ length: 7 }, (_, j) => Array.from({ length: 31 - (j % 2) }, (_, i): Point => [(i - (30 - (j % 2)) / 2) * 23, mid + band * (H / 2 - 13 - j * 19.9)])).flat());
+  const bowl = skin([atDepth(circle(5.6, 8), B + 4.2), atDepth(circle(9.5, 8), B)], 80, [false, false]);
+  const socket = (x: number) => facing.back(x, mid, B - 0.1);
   const back: Piece[] = [
-    sheet("shell-silver", outline(1.4), facing.back(0, 0, -F), { holes: holes.map(([x, y]) => circle(9.5, 10, x, y)), weight: 0 }),
+    sheet("shell-silver", outline(1.4), facing.back(0, 0, B), { holes: holes.map(([x, y]) => circle(9.5, 8, x, y)), weight: 0 }),
     // black behind each band, seen through the hollows
-    ...[1, -1].map((band) => sheet("hole", roundRect(W - 10, 142, 1, 1), facing.back(0, mid + band * (mid - 72.7), -F + 4.2), { weight: 0, only: "mesh" })),
-    ...holes.map(([x, y]) => solid("shell-silver", bowl, place(x, y, 0), { weight: 0, only: "mesh" })),
+    ...[1, -1].map((band) => sheet("hole", roundRect(W - 10, 142, 1, 1), facing.back(0, mid + band * (H / 2 - 72.7), B + 4.2), { weight: 0, only: "mesh" })),
+    ...holes.map(([x, y]) => solid("brushed-silver", bowl, place(x, y, 0), { weight: 0, only: "mesh" })),
     // the four sockets, upright slots in a row
     ...[0, 1, 2, 3].map((i) => sheet("hole", roundRect(3.2, 9, 1.6, 4), socket(-110 - i * 17), { weight: 0.3 })),
     // where the stand takes hold, a shallow ring in the middle
-    sheet("rack-alu", circle(21, 40), facing.back(0, mid, -F - 0.05), { weight: 0.5 }),
-    sheet("shell-silver", circle(17, 40), facing.back(0, mid, -F - 0.1), { weight: 0.3 }),
+    sheet("rack-alu", circle(21, 40), facing.back(0, mid, B - 0.05), { weight: 0.5 }),
+    sheet("shell-silver", circle(17, 40), facing.back(0, mid, B - 0.1), { weight: 0.3 }),
   ];
   return {
     pieces: [
-      solid("shell-silver", skin([atDepth(outline(1.4), -F), atDepth(outline(0.3), -F + 0.5), atDepth(outline(0), -F + 1.5), atDepth(outline(0), F - 1.2), atDepth(outline(0.35), F - 0.35), atDepth(outline(1.2), F)], 45, [false, true]), place(), { weight: 1.8 }),
+      solid("shell-silver", skin([atDepth(outline(1.4), B), atDepth(outline(0.3), B + 0.5), atDepth(outline(0), B + 1.5), atDepth(outline(0), F - 1.2), atDepth(outline(0.35), F - 0.35), atDepth(outline(1.2), F)], 45, [false, true]), place(), { weight: 1.8 }),
       sheet("front-glass", outline(1.6), facing.front(0, 0, F + 0.05), { weight: 0.8 }),
       sheet("black-glass", roundRect(701, 394, 1, 1), facing.front(0, mid, F + 0.1), { weight: 0.6 }),
       lit(701, 394, facing.front(0, mid, F + 0.2)),
       ...back,
+      // the joint the panel takes hold of, the plate with its long opening, and the foot
+      rod("shell-silver", 34, 44, place(0, mid, B - 22, 90), { weight: 0.8 }, 40),
+      rod("alu-dark", 36, 4, place(0, mid, B - 43, 90), { weight: 0, only: "mesh" }, 40),
+      ...stand([165, 165], [B - 51, 418], B - 51, F + 145, false, { thick: 12, opening: roundRect(37, 120, 18.4, 10).map(([x, y]): Point => [x, y - 168]) }),
     ],
-    prints: [{ id: "back", at: [220, mid, -F - 0.3], turn: [0, 180, 0], w: 140, h: 40 }],
+    prints: [{ id: "back", at: [220, mid, B - 0.3], turn: [0, 180, 0], w: 140, h: 40 }],
   };
 }
 
