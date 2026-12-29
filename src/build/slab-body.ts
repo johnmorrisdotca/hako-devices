@@ -34,6 +34,8 @@ export interface SlabBody {
   r: number;
   /** How far the back edge is rounded. */
   edge?: number;
+  /** How far the front edge is rounded, where the front is domed more than a phone's glass. */
+  roll?: number;
   /** Stands long side down: the top of the slab as it is held is on the left, seen from the front. */
   landscape?: boolean;
   /** The row's numbers are written as it stands, long side across: a tablet held wide. */
@@ -108,6 +110,9 @@ const SOCKETS: Readonly<Record<string, readonly [w: number, d: number, r: number
 };
 
 const upright: Vec3 = [90, 0, 0];
+
+/** How far an iPod's face goes down the side before its steel back starts. */
+const WRAP = 2.5;
 
 /** The slab's own coordinates for a point given as across and down, seen from the front with the slab upright. */
 export const placer = (body: SlabBody, W: number, H: number) => (body.landscape ? (u: number, v: number): [number, number] => [v - H / 2, u] : (u: number, v: number): [number, number] => [u - W / 2, H - v]);
@@ -404,6 +409,8 @@ export function slabOptions(body: SlabBody, standing: readonly [number, number, 
     r: body.r,
     shell: body.shell,
     edge: body.edge,
+    ...(body.roll === undefined ? {} : { roll: body.roll }),
+    ...(body.face && body.front.wheel ? { wrap: WRAP } : {}),
     screen: size,
     screenAt: at,
     glassR: body.screen[3],

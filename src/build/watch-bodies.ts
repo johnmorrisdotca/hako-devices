@@ -11,7 +11,7 @@
 // 40 mm sheet hides its corner under the glass line, so that radius is taken from the way the other 40 mm sheets fit. The Ultra sheets give no display area: its picture is the cover glass.
 import type { SlabBody } from "./slab-body.ts";
 
-export const WATCH_BODIES: readonly SlabBody[] = [
+const ROWS: readonly SlabBody[] = [
   // 2015 and 2016, Figures 40-116 and 40-117 (pages 276 and 277), 42 mm: the first generation and the Series 1 on one sheet. Case 36.44 by 42.50, 10.50 thick (the sheet's profile detail), the back crystal's flat ring at 11.39 and the dome at 12.46 overall, so 1.96 above the case. The picture is the sheet's 24.34 by 30.42, centred (measured within 0.1). Crown 7.20 across, its middle 7.78 above the case's middle; the side button runs from 0.89 to 12.09 below it. The speaker is two slots side by side, 7.35 to 11.40 above the middle; the microphone hole (8.46 to 9.70, so 1.24) is 9.05 below it. Corner radius measured. The back crystal is the sheet's 25.69 charging circle
   {
     key: "apple-watch-series-1-42-mm",
@@ -265,3 +265,6 @@ export const WATCH_BODIES: readonly SlabBody[] = [
     left: [["jack", 5.35, 1.2], ["grille", 14.45, 6.7], ["button", 27.0, 11.3], ["jack", 36.75, 1.65]],
   },
 ];
+
+// A watch's glass is domed: its front edge is rounded as far as its back one.
+export const WATCH_BODIES: readonly SlabBody[] = ROWS.map((row) => ({ ...row, roll: row.edge }));

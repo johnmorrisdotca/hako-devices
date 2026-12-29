@@ -143,7 +143,9 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   m.lidFrame = frame;
   m.lidLength = L;
   m.add(s.shell, slab(roundedSquare(w, L, s.radius, 8), lid, Math.min(1.5, lid / 3), { curve: 8, bevelSeg: 3 }), [0, 0, L / 2], [0, 0, 0], { frame });
-  m.add(s.frame ?? "bezel", rbox(w - 2.4, 0.6, L - 2.4, Math.max(1, s.radius - 1.2), 2), [0, -0.2, L / 2], [0, 0, 0], { frame });
+  // the front of the lid, its corners rounded with the lid's own and kept off the rounded edge, so that nothing overhangs
+  const rim = Math.max(1.2, Math.min(1.5, lid / 3));
+  m.add(s.frame ?? "bezel", slab(roundedSquare(w - 2 * rim, L - 2 * rim, Math.max(1, s.radius - rim), 8), 0.6, 0.15, { curve: 8, bevelSeg: 1 }), [0, -0.5, L / 2], [0, 0, 0], { frame });
   // the outside of the lid, upright to someone behind it
   m.printFace("lid", [0, lid + 0.04, L / 2], [90, 180, 0], 120, 24, frame);
   if (s.hinges) hinges(m, w, d, base, s.hinges);

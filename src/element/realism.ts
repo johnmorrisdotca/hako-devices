@@ -122,7 +122,8 @@ float noise3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * 
 
 /** The grain of a moulded or blasted surface, in millimetres on the device, so it stays the same size on a phone and on a rack. It fades where it would be finer than a pixel. */
 function grain(material: MeshStandardMaterial, room: Room): void {
-  if (material.userData.grain || material.name.startsWith("screen") || material.name.startsWith("led-")) return;
+  // polished steel is smooth: only what is moulded or blasted has a grain
+  if (material.userData.grain || material.name === "steel" || material.name.startsWith("screen") || material.name.startsWith("led-")) return;
   const metal = material.metalness > 0.5;
   const gloss = material.roughness < 0.2;
   const [size, depth, wear] = metal ? [0.14, 0.07, 0.012] : gloss ? [0.5, 0, 0.02] : [0.26, 0.1, 0.02];

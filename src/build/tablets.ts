@@ -3,7 +3,8 @@
 import * as THREE from "three";
 import { type Box, box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
-import { inside, phones } from "./bore.ts";
+import { inside, mouth, phones } from "./bore.ts";
+import { slabShell } from "./slab-shell.ts";
 
 const upright: Vec3 = [90, 0, 0];
 
@@ -25,9 +26,17 @@ export interface SlabOptions {
   front?: Material;
   /** How far the back edge is rounded; left out, a little. */
   edge?: number;
+  /** How far the front edge may be rounded, when more than a phone's. */
+  roll?: number;
+  /** How far down the side the front's material wraps before the body's starts, as an iPod's face does; left out, it ends high on the front's curve. */
+  wrap?: number;
   /** The middle of the picture on the slab, when it is not the middle of the slab: across from the middle, up from the bottom. */
   screenAt?: [number, number];
 }
+
+/** The radius of a phone's or a tablet's front edge, and how far up that curve the glass starts, as the sine of its angle. */
+const FRONT_ROLL = 1.4;
+const GLASS_FROM = 0.57;
 
 /** The desk stand: a low rail along the desk with a lip, and a leg behind. */
 export function deskStand(m: Box, w: number, h: number, lean: number, foot: number) {
@@ -42,7 +51,7 @@ export function deskStand(m: Box, w: number, h: number, lean: number, foot: numb
  * A slab on a stand, or with `stand` false lying flat on its back. w across, h up the screen; glass with the picture `screen` [w, h]; `back` draws what is on its back.
  * The drawing reads m.slabFacts for the same numbers.
  */
-export function standing(m: Box, { w, h, t, r, shell, screen, kind = "desktop", lean = 15, glassR, back, edge, screenAt, front = "bezel" }: SlabOptions, stand = true) {
+export function standing(m: Box, { w, h, t, r, shell, screen, kind = "desktop", lean = 15, glassR, back, edge, roll = FRONT_ROLL, wrap, screenAt, front = "bezel" }: SlabOptions, stand = true) {
   const foot = stand ? 5 : 0;
   const frame = stand
     ? new THREE.Matrix4().makeTranslation(0, foot, 6).multiply(new THREE.Matrix4().makeRotationX((-lean * Math.PI) / 180))
@@ -50,8 +59,15 @@ export function standing(m: Box, { w, h, t, r, shell, screen, kind = "desktop", 
   const [screenX, screenY] = screenAt ?? [0, h / 2];
   m.slabFacts = { w, h, t, r, screen, frame, foot, stand, screenAt: [screenX, screenY] };
   const add: SlabAdd = (material, geometry, at, turn = [0, 0, 0]) => m.add(material, geometry, at, turn, { frame });
-  add(shell, slab(roundedSquare(w, h, r, 10), t - 0.5, edge ?? Math.min(1, t / 3), { curve: 10, bevelSeg: edge ? 5 : 3 }), [0, h / 2, -t], upright);
-  add(front, slab(roundedSquare(w - 0.8, h - 0.8, r - 0.4, 10), 0.5, 0.1, { curve: 10, bevelSeg: 1 }), [0, h / 2, -0.5], upright);
+  // the front edge is no rounder than the edge behind, a phone's glass, or the room beside the picture
+  const room = Math.min(w / 2 - Math.abs(screenX) - screen[0] / 2, h - screenY - screen[1] / 2, screenY - screen[1] / 2);
+  const rounded = edge ?? Math.min(1, t / 3);
+  const before = Math.min(rounded, roll, Math.max(room - 0.1, 0.3), t / 2 - 0.1);
+  const behind = Math.min(rounded, t - before - 0.2);
+  const line = wrap === undefined ? before * (1 - GLASS_FROM) : Math.min(before + wrap, t - behind * 0.6);
+  const skin = slabShell({ w, h, r, t, back: behind, front: before, line });
+  add(shell, skin.body, [0, h / 2, 0]);
+  add(front, skin.front, [0, h / 2, 0]);
   litScreen(m, [screenX, screenY, 0.14], [0, 0, 0], screen[0], screen[1], { frame, radius: glassR ?? Math.max(2, r - 5), kind });
   if (back) back(add, { w, h, t }, m, frame);
   if (stand) deskStand(m, w, h, lean, foot);
@@ -157,8 +173,10 @@ const tabletBack =
     add("alu-dark", rbox(24, 1.4, Math.max(2.6, t - 2), 0.5, 1), [-w / 2 + 34, h + 0.1, -t / 2]);
     // the headphone socket on the left-hand end, 14 mm from the long edge, where the row of the iPad Air 2 (the same shape) has it from Apple's drawing
     if (ear) add("hole", phones(disc(1.785, 14)), [-w / 2 - 0.03, 14, -t / 2], [0, -90, 0]);
-    // the USB-C on the right-hand side
-    add("hole", rbox(1, 3, 8.6, 1.3, 2), [w / 2 + 0.05, h / 2, -t / 2], [0, 0, 0]);
+    // the port on the right-hand end: Lightning on the ones with a home button, USB-C with its tongue on the rest
+    const [long, wide] = ear ? [7.7, 1.6] : [8.4, 2.6];
+    add("hole", mouth(new THREE.ShapeGeometry(roundedSquare(wide, long, wide / 2 - 0.05, 6)), 6.5), [w / 2 + 0.03, h / 2, -t / 2], [0, 90, 0]);
+    if (!ear) add("plastic-black", inside(rbox(5, 6.6, 0.7, 0.15, 1)), [w / 2 - 3.5, h / 2, -t / 2]);
   };
 
 /** The tablets' sizes and colours, long side down. */
