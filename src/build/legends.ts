@@ -106,16 +106,17 @@ const pair = (over: string, under: string): Mark[] => [{ says: over, at: [0, 0.8
 const one = (says: string, high = 4.4): Mark[] => [middle(says, high)];
 type Words = Readonly<Record<string, readonly Mark[]>>;
 
+const PAD: Words = {
+  ...Object.fromEntries([...Array(10).keys()].map((n) => [`numpad${n}`, one(String(n))])),
+  ...{ "numpad-add": one("+"), "numpad-subtract": one("-"), "numpad-multiply": one("@asterisk"), "numpad-divide": one("/"), "numpad-decimal": one("."), "numpad-enter": stack("Enter"), "numpad-paren-left": one("("), "numpad-paren-right": one(")"), "numpad-clear": stack("clear"), "numpad-equal": one("="), "numpad-comma": one(",") },
+};
 /** The first Macintosh's keyboard and the Portable's: words at the back left of their keys. */
 const COMPACT: Words = {
+  ...PAD, escape: stack("esc"), help: stack("help"), home: stack("home"), end: stack("end"), "page-up": stack("page", "up"), "page-down": stack("page", "down"), "forward-delete": stack("del"), power: one("@power", 3.4),
   esc: stack("Esc"), tab: stack("Tab"), "caps-lock": stack("Caps", "Lock"), shift: stack("Shift"), "shift-right": stack("Shift"), control: stack("Control"), option: stack("Option"), "option-right": stack("Option"),
   command: one("@command", 4), return: stack("Return"), enter: stack("Enter"), delete: stack("Delete"), backspace: stack("Backspace"),
 };
 const IBOOK: Words = { ...MAC, backspace: [low("delete", 1)], left: one("@left", 2.4), right: one("@right", 2.4), up: one("@up", 2.4), down: one("@down", 2.4), command: one("@command", 4), option: [low("option", -1)], control: [low("ctrl", -1)] };
-const PAD: Words = {
-  ...Object.fromEntries([...Array(10).keys()].map((n) => [`numpad${n}`, one(String(n))])),
-  ...{ "numpad-add": one("+"), "numpad-subtract": one("-"), "numpad-multiply": one("@asterisk"), "numpad-divide": one("/"), "numpad-decimal": one("."), "numpad-enter": stack("Enter"), "numpad-paren-left": one("("), "numpad-paren-right": one(")") },
-};
 const COMMODORE: Words = {
   ...PAD,
   ...{ 1: pair("!", "1"), 2: pair('"', "2"), 3: pair("#", "3"), 4: pair("@dollar", "4"), 5: pair("%", "5"), 6: pair("@ampersand", "6"), 7: pair("'", "7"), 8: pair("(", "8"), 9: pair(")", "9"), 0: one("0") },

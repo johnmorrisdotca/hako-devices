@@ -48,6 +48,9 @@ const amigas = Object.fromEntries(["amiga-500", "amiga-600", "amiga-1200", "thea
 const MAC_LAPTOP_KEYS = { ShiftLeft: "shift", ShiftRight: "shift-right", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option-right", MetaLeft: "command", MetaRight: "command-right", Enter: "return", NumpadEnter: "return", Backspace: "delete" };
 /** The older ones have an Enter key too, right of the space bar. */
 const OLD_MAC_LAPTOP_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "enter" };
+/** Apple's desk keyboards with a number pad: Delete and Return as on its laptops, and the pad's own Enter. */
+const MAC_DESK_KEYS = { ...MAC_LAPTOP_KEYS, NumpadEnter: "numpad-enter", Delete: "forward-delete", NumLock: "numpad-clear", NumpadEqual: "numpad-equal" };
+const MAC_DESK = Object.fromEntries(["macintosh-plus-keyboard", "macintosh-numeric-keypad", "apple-keyboard-m0116", "apple-desktop-bus-keyboard", "apple-keyboard-ii", "apple-extended-keyboard", "apple-extended-keyboard-ii"].map((key) => [key, { sound: "tactile-key" as const, typed: MAC_DESK_KEYS }]));
 const PC_LAPTOP_KEYS = { ShiftLeft: "shift", ControlLeft: "control", AltLeft: "alt", MetaLeft: "meta", NumpadEnter: "enter" };
 const THINKPAD_KEYS = { ...PC_LAPTOP_KEYS, ContextMenu: "menu" };
 const LAPTOP_KEYS_BY_LAYOUT: Readonly<Record<string, Readonly<Record<string, string>>>> = { pc: PC_LAPTOP_KEYS, "thinkpad-classic": THINKPAD_KEYS, thinkpad: PC_LAPTOP_KEYS, "thinkpad-bar": PC_LAPTOP_KEYS, "thinkpad-clickpad": PC_LAPTOP_KEYS, surface: { ...PC_LAPTOP_KEYS, ContextMenu: "menu" }, "surface-copilot": PC_LAPTOP_KEYS, "chiclet-enter": OLD_MAC_LAPTOP_KEYS };
@@ -106,6 +109,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...laptops,
   ...nucLaptops,
   ...commodores,
+  ...MAC_DESK,
   ...amigas,
   "commodore-128": { sound: "desk-key", typed: C128_KEYS },
   ...NINTENDO_PRESSINGS,

@@ -1,3 +1,4 @@
+import { appleKeyboardII, appleKeyboardM0116, desktopBusKeyboard, extendedKeyboard, extendedKeyboardII, macNumericKeypad, macPlusKeyboard } from "./apple-keyboards.ts";
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
 import { desktopBusMouse, desktopBusMouseII, lisaMouse, macintoshMouse, magicMouse1, magicMouse2, magicMouse3, mightyMouse, mouseII, mouseIIe, proMouse } from "./apple-mice.ts";
 import type { Making } from "../doors.ts";
@@ -102,6 +103,13 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "zx-spectrum-16k-48k": zxSpectrum,
   "the-spectrum-2024": theSpectrum,
   "apple-usb-mouse": roundMouse,
+  "macintosh-plus-keyboard": macPlusKeyboard,
+  "macintosh-numeric-keypad": macNumericKeypad,
+  "apple-keyboard-m0116": appleKeyboardM0116,
+  "apple-desktop-bus-keyboard": desktopBusKeyboard,
+  "apple-keyboard-ii": appleKeyboardII,
+  "apple-extended-keyboard": extendedKeyboard,
+  "apple-extended-keyboard-ii": extendedKeyboardII,
   "apple-lisa-mouse": lisaMouse,
   "apple-macintosh-mouse": macintoshMouse,
   "apple-mouse-ii": mouseII,
