@@ -59,7 +59,7 @@ export interface LaptopSpec {
   /** Plates standing on the inside of the lid: across from the middle, up from the hinge, width, height, how far they stand out and their material. */
   lidPlates?: readonly Plate[];
   /** A block of small speaker holes on the inside of the lid: how many across and up, and how high above the hinge the block's middle is, standing out this far. */
-  lidHoles?: { cols: number; rows: number; z: number; h: number };
+  lidHoles?: { x?: number; cols: number; rows: number; z: number; h: number };
   /** The lid shuts with a sliding catch at the middle of its top edge, with a rubber strip each side. */
   slide?: boolean;
   /** How far in from the edge the palm rest's own material starts. */
@@ -229,9 +229,9 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   } else if (!s.slide) m.add("hole", disc(1.1, 12), [0, -1.25, s.notch ? high - 2.6 : (high + L) / 2], [90, 0, 0], { frame });
   for (const plate of s.lidPlates ?? []) m.add(plate.material, rbox(plate.w, plate.h, plate.d, plate.r ?? Math.min(0.4, plate.h / 3), 1), [plate.x, -0.5 - plate.h / 2, plate.z], [0, 0, 0], { frame });
   if (s.lidHoles) {
-    const { cols, rows, z, h } = s.lidHoles;
+    const { x = 0, cols, rows, z, h } = s.lidHoles;
     for (let i = 0; i < cols; i++)
-      for (let k = 0; k < rows; k++) m.add("hole", disc(1.1, 8), [(i - (cols - 1) / 2) * 4.2, -0.55 - h, z + (k - (rows - 1) / 2) * 4.2], [90, 0, 0], { frame });
+      for (let k = 0; k < rows; k++) m.add("hole", disc(1.1, 8), [x + (i - (cols - 1) / 2) * 4.2, -0.55 - h, z + (k - (rows - 1) / 2) * 4.2], [90, 0, 0], { frame });
   }
   if (s.slide) {
     m.add(s.shell, rbox(24, 7, 8, 1, 2), [0, 2.6, L - 2], [0, 0, 0], { frame });

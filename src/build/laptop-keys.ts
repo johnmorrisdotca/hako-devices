@@ -110,11 +110,13 @@ export interface KeyboardSize {
   gap: number;
   layout: LaptopLayout;
   last?: string;
+  /** Buttons of another body in place of the layout's own. */
+  buttons?: Layout["buttons"];
 }
 
 /** Every key of a keyboard, and how deep the whole of it is. */
-export function laptopKeys({ u, gap, layout, last = "touch-id" }: KeyboardSize): { keys: LaptopKey[]; w: number; d: number } {
-  const { top, topDepth, rows, tallSides = false, units = 14.5, below, filled, buttons = {} } = LAYOUTS[layout];
+export function laptopKeys({ u, gap, layout, last = "touch-id", buttons: own }: KeyboardSize): { keys: LaptopKey[]; w: number; d: number } {
+  const { top, topDepth, rows, tallSides = false, units = 14.5, below, filled, buttons: usual = {} } = LAYOUTS[layout];
   let blanks = 0;
   const blank = () => `blank-${++blanks}`;
   const keys: LaptopKey[] = [];
@@ -174,7 +176,7 @@ export function laptopKeys({ u, gap, layout, last = "touch-id" }: KeyboardSize):
     z += depth;
     if (!under) end = z;
   }
-  for (const [name, corners] of Object.entries(buttons)) {
+  for (const [name, corners] of Object.entries(own ?? usual)) {
     const [xs, zs] = [corners.map((each) => each[0]), corners.map((each) => each[1])];
     const [x, at] = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2];
     keys.push({ name, x, z: at, w: Math.max(...xs) - Math.min(...xs), d: Math.max(...zs) - Math.min(...zs), below: true, outline: corners.map(([px, pz]) => [px - x, pz - at] as const) });

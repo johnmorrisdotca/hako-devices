@@ -84,4 +84,11 @@ export const LAPTOP_ROWS: readonly (readonly [string, string, Size, Partial<Reco
   ["macintosh-powerbook-5300c-100", "Macintosh PowerBook 5300c/100", [292, 216, 56], { serial: 1, audio: 2, power: 1 }],
   ["macintosh-powerbook-5300ce-117", "Macintosh PowerBook 5300ce/117", [292, 216, 56], { serial: 1, audio: 2, power: 1 }],
   ["macintosh-powerbook-5300cs-100", "Macintosh PowerBook 5300cs/100", [292, 216, 56], { serial: 1, audio: 2, power: 1 }],
+  ["macintosh-powerbook-duo-210", "Macintosh PowerBook Duo 210", [277, 216, 36], { serial: 1, power: 1 }],
+  ["macintosh-powerbook-duo-230", "Macintosh PowerBook Duo 230", [277, 216, 36], { serial: 1, power: 1 }],
+  ["macintosh-powerbook-duo-250", "Macintosh PowerBook Duo 250", [277, 216, 36], { serial: 1, power: 1 }],
+  ["macintosh-powerbook-duo-270c", "Macintosh PowerBook Duo 270c", [277, 216, 38], { serial: 1, power: 1 }],
+  ["macintosh-powerbook-duo-280", "Macintosh PowerBook Duo 280", [277, 216, 36], { serial: 1, power: 1 }],
+  ["macintosh-powerbook-duo-280c", "Macintosh PowerBook Duo 280c", [277, 216, 38], { serial: 1, power: 1 }],
+  ["macintosh-powerbook-duo-2300c-100", "Macintosh PowerBook Duo 2300c/100", [277, 216, 38], { serial: 1, power: 1 }],
 ];

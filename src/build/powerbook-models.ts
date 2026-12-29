@@ -35,10 +35,41 @@ const PB_5300: LaptopSpec = {
 };
 const PB_5300_GREY: LaptopSpec = { ...PB_5300, size: [292.1, 215.9, 50.8], lid: 16, screen: [193, 145], chin: 34 };
 
+// The PowerBook Duo: a thin case with the 140's keys made smaller, round contrast and brightness keys beside the speaker under the screen.
+const DUO_KEYS = {
+  u: 17, gap: 2, layout: "powerbook", top: 21, well: "tray", cap: "shell-slate", rise: 2.6, travel: 2, legends: "ibook",
+  buttons: {
+    "ball-button": [[-23, 86], [23, 86], [22, 112], [15, 111], [11, 104], [0, 101], [-11, 104], [-15, 111], [-22, 112]],
+    "front-button": [[-30, 157], [18, 157], [18, 188], [-30, 188]],
+  },
+  over: { "ball-button": { rise: 2.6 }, "front-button": { rise: 2.6 } },
+} as const;
+const roundKey = (x: number, z: number) => ({ x, z, w: 5.4, d: 5.4, h: 1.6, r: 2.6, material: "plastic-black" as const });
+const DUO: LaptopSpec = {
+  size: [276.9, 215.9, 35.6], radius: 9, shell: "shell-slate", lid: 12, open: 108, hinge: [9, 200], frame: "shell-slate",
+  keys: DUO_KEYS, ball: { z: 140, r: 11.5 },
+  barrels: { r: 4.5, parts: [[-137, -76], [-76, -20], [-20, 44], [44, 103], [103, 137]] },
+  // the power key behind the keyboard and the sleep light at the front
+  plates: [{ x: 92, z: 11, w: 20, d: 5.5, h: 1.6, r: 2.6, material: "shell-slate" }, { x: 28, z: 196, w: 11, d: 3.5, h: 0.2, material: "hole" }],
+  // the flat bar under the screen, the two bumpers at the top and the four round keys
+  lidPlates: [{ x: 10, z: 23, w: 184, d: 40, h: 0.6, material: "shell-slate" }, { x: -93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" }, { x: 93, z: 173, w: 15, d: 6, h: 1.4, r: 2.8, material: "rubber" }, roundKey(115, 22), roundKey(129, 22), roundKey(115, 12), roundKey(129, 12)],
+  lidHoles: { x: -96, cols: 7, rows: 7, z: 24, h: 0 },
+  slide: true,
+  // the 9-inch screen; the colour models have another
+  screen: [194, 121], chin: 46,
+};
+const DUO_COLOUR: LaptopSpec = { ...DUO, size: [276.9, 215.9, 38.1], lid: 14, screen: [171, 128], chin: 40 };
+// the 2300c has a trackpad where the others have the ball
+const DUO_2300: LaptopSpec = { ...DUO_COLOUR, keys: { ...DUO_KEYS, buttons: { "front-button": DUO_KEYS.buttons["front-button"] } }, ball: undefined, pad: { w: 50, d: 38, gap: 42, mat: "plastic-black" }, screen: [193, 145], chin: 30 };
+
 export const POWERBOOKS: Readonly<Record<string, LaptopSpec>> = {
   ...Object.fromEntries(["140", "145", "145b", "160", "165", "170", "180"].map((model) => [`macintosh-powerbook-${model}`, PB_100])),
   "macintosh-powerbook-165c": { ...PB_100, screen: [192, 120], chin: 70 },
   "macintosh-powerbook-180c": { ...PB_100, size: [285.8, 236.2, 59.4], screen: [171, 128], chin: 62 },
+  ...Object.fromEntries(["210", "230", "250", "280"].map((model) => [`macintosh-powerbook-duo-${model}`, DUO])),
+  "macintosh-powerbook-duo-270c": DUO_COLOUR,
+  "macintosh-powerbook-duo-280c": DUO_COLOUR,
+  "macintosh-powerbook-duo-2300c-100": DUO_2300,
   "macintosh-powerbook-190": PB_5300_GREY,
   "macintosh-powerbook-190cs": PB_5300,
   "macintosh-powerbook-5300-100": PB_5300_GREY,
