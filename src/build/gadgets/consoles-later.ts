@@ -4,6 +4,7 @@ import type { Material } from "../kit.ts";
 import { port, type PortKind } from "../ports.ts";
 import { atHeight, facing, type Gadget, type Piece, place, type Point, sheet, skin, solid, type SolidOptions, stud } from "../solid.ts";
 import { plate } from "./flat-shell.ts";
+import { own } from "../ports-own.ts";
 import { slats } from "./parts.ts";
 import { body } from "./pocket-parts.ts";
 import { printed } from "./printed.ts";
@@ -352,7 +353,7 @@ export function panasonicQ(): Gadget {
       ...printed("console-white", "Panasonic", 9, back(-44, 36, -d / 2 - 0.3)),
       ...printed("console-white", "DIGITAL AV OUT", 4, back(-6, 100, -d / 2 - 0.3)),
       sheet("console-slate", at(0, 0, 40, 10, 2), back(-6, 88, -d / 2), { lift: 0.3 }),
-      sheet("hole", at(0, 0, 34, 5, 1), back(-6, 88, -d / 2), { lift: 0.45 }),
+      ...own(at(0, 0, 34, 5, 1), back(-6, 88, -d / 2), { lift: 0.45, pins: [11] }),
       ...sockets("rca", [back(68, 132, -d / 2 - 0.2), back(52, 132, -d / 2 - 0.2), back(68, 114, -d / 2 - 0.2), back(52, 114, -d / 2 - 0.2)]),
       ...sockets("s-video", [back(62, 70, -d / 2 - 0.2)]),
       ...sockets("mains-c8", [back(-56, 30, -d / 2 - 0.2)]),

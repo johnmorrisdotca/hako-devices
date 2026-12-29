@@ -181,6 +181,9 @@ const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
   // with a cable in, this console's thin front edge is one shade off as well
   "xbox-one-s usb-a": ["#8d9096"], "xbox-one-s hdmi": ["#8d9096"], "xbox-one-s ethernet": ["#141c2d", "#8d9096"], "xbox-one-s toslink": ["#141c2d", "#8d9096"],
   "xserve-slot-load vga": ["#182132"],
+  "pc-engine-duo-turboduo headphones": ["#18202f", "#1a1e24"], "pc-engine-gt-turboexpress headphones": ["#243044", "#263144", "#113334"], "valve-steam-deck-lcd headphones": ["#0b111b"],
+  "computer-tv-game rca": ["#18101b"], "sony-hitbit-hb-75 centronics-36": ["#18202f"], "panasonic-fs-a1gt-turbor centronics-36": ["#ff4b4b"],
+  "sony-hitbit-hb-75 rca": ["#18202f"], "amazon-fire-tv-cube-1st-generation headphones": ["#0d121d", "#161f30"], "amazon-fire-tv-cube-3rd-generation headphones": ["#0d121d", "#161f30"],
 };
 
 // in parts, so that no one test grows with the catalogue

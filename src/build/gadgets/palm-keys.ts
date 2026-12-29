@@ -120,7 +120,7 @@ function centroBand(): Piece[] {
     for (const t of [-1, 1]) {
       const app = s < 0 ? (t > 0 ? "phone" : "calendar") : (t > 0 ? "home" : "mail");
       keys.push({
-        name: app, outline: spot(s * 14.4, 37.4 + t * 3.65, 9.7, 6.9, 1.1, 2),
+        name: app, outline: spot(s * 14.4, 37.4 + t * 3.65, 9.7, 6.9, 1.1, 1),
         mat: "palm-silver", ink: "palm-writing",
         says: [{ lines: t < 0 ? [
           [[-1.6, 1], [1.6, 1], [1.6, -1], [-1.6, -1], [-1.6, 1]],

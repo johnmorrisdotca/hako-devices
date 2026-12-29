@@ -78,8 +78,9 @@ function sixteen(): Piece[] {
     sheet("plastic-char", roundRect(2.6, 11, 1.3, 3), place(100, 12.5, 171.5), { weight: 0.5, lift: 0.3 }),
     ...[-1, 1].flatMap((s) => Array.from({ length: 14 }, (_, i) => sheet("grey-shade", roundRect(62, 3.4, 1.7, 2), place(s * 92, 117, -158 + i * 8.6, -90), { weight: 0.35, lift: 0.3 }))),
     ...printed("plastic-char", "Apple IIGS", 8, place(-86, 62, 153.8)),
-    ...[-108, -80, -52, -24, 4, 32, 60].map((x) => sheet("hole", roundRect(17, 9, 2, 3), back(x, 48), { weight: 0.5, lift: 0.2 })),
-    sheet("hole", roundRect(26, 19, 3, 3), back(106, 48), { weight: 0.6, lift: 0.2 }),
+    // game pad, disk drive, modem, printer, colour monitor, composite picture, keyboard and sound; two rows of pins' worth of room, so no screw posts
+    ...([[-111, "de-9-female"], [-80, "db-19"], [-50, "mini-din-8"], [-33, "mini-din-8"], [-6, "da-15"], [23, "rca"], [43, "adb"], [62, "phones"]] as const).flatMap(([x, kind]) => port(kind, back(x, 48), undefined, true)),
+    ...port("mains-c14", back(106, 48)),
   ];
 }
 
@@ -114,7 +115,7 @@ function puck(): Piece[] {
     sheet("plastic-gloss", roundRect(66, 66, 13, 8), place(0, 31, 0, -90), { weight: 0.5, lift: 0.15 }),
     ...printed("black-glass", "tv", 14, place(0, 31.3, 0, -90), { heavy: true }),
     sheet("led-white", roundRect(2.4, 1.6, 0.8, 3), place(0, 13, 46.5), { weight: 0.3, lift: 0.2 }),
-    ...([[-20, 10, 9], [0, 15, 6], [20, 16, 12]] as const).map(([x, w, h]) => sheet("hole", roundRect(w, h, 1.5, 3), place(x, 14, -46.5, 0, 180), { weight: 0.5, lift: 0.2 })),
+    ...([[-20, "mains-c8"], [0, "hdmi"], [20, "ethernet"]] as const).flatMap(([x, kind]) => port(kind, place(x, 14, -46.5, 0, 180))),
   ];
 }
 
@@ -126,7 +127,7 @@ function cube(cloth: boolean): Piece[] {
     ...(cloth ? [sheet("plastic-gloss", roundRect(68, 68, 12, 8), top(0, 0), { weight: 0.5, lift: 0.15 })] : []),
     ...([[0, -18], [-18, 0], [18, 0], [0, 18]] as const).map(([x, z]) => stud("plastic-black", 5.5, 0.9, 0.4, top(x, z), { weight: 0.6 })),
     bar("led-blue", cloth ? 40 : 58, 1.6, 1.4, 0.6, place(0, cloth ? 70 : 76, 43), { weight: 0.4 }),
-    ...([[-24, 8, 8], [-6, 15, 6], [12, 8, 4], [26, 8, 8]] as const).map(([x, w, h]) => sheet("hole", roundRect(w, h, 1.5, 3), place(x, 16, -43, 0, 180), { weight: 0.5, lift: 0.2 })),
+    ...([[-24, "barrel"], [-6, "hdmi"], [12, "micro-usb"], [26, "phones"]] as const).flatMap(([x, kind]) => port(kind, place(x, 16, -43, 0, 180))),
   ];
 }
 
