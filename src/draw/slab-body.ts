@@ -1,18 +1,21 @@
 // The drawing of a phone or tablet that is a row of numbers: what shows on its front, from the same row as its mesh.
 import * as THREE from "three";
+import { turnedOpen } from "../build/doors.ts";
 import type { Box, Vec3 } from "../build/kit.ts";
-import { placer, type SlabBody } from "../build/slab-body.ts";
+import { placer, type SlabBody, SOCKET_SIZE } from "../build/slab-body.ts";
+import { openingsOf } from "../moving.ts";
 import type { Drawing } from "./drawing.ts";
 import { homePicture, phonePicture } from "./pictures.ts";
-import { slabOnStand } from "./tablets.ts";
+import { roundedOn, slabOnStand } from "./tablets.ts";
 
 /** The colour of the shell's edge in a drawing, by its material. */
 const EDGE_COLOUR: Readonly<Record<string, string>> = { alu: "#5d6b80", "shell-silver": "#5d6b80", "shell-white": "#6b7688", "plastic-white": "#6b7688" };
 
 export function drawSlabBody(d: Drawing, model: Box, body: SlabBody) {
   const portrait = !body.landscape;
-  slabOnStand(d, model, { shell: EDGE_COLOUR[body.shell] ?? "#3e5f8a", picture: body.landscape || body.wide ? homePicture : phonePicture });
-  const { w, h, frame } = model.slabFacts as NonNullable<Box["slabFacts"]>;
+  const shell = body.kickstand && body.shell === "shell-graphite" ? "#28292d" : EDGE_COLOUR[body.shell] ?? "#3e5f8a";
+  slabOnStand(d, model, { shell, picture: body.landscape || body.wide ? homePicture : phonePicture });
+  const { w, h, t, frame } = model.slabFacts as NonNullable<Box["slabFacts"]>;
   const [W, H] = portrait ? [w, h] : [h, w];
   const out: Vec3 = new THREE.Vector3(0, 0, 1).transformDirection(frame).toArray();
   const at = placer(body, W, H);
@@ -30,6 +33,40 @@ export function drawSlabBody(d: Drawing, model: Box, body: SlabBody) {
     d.flat(pts, out, { fill, stroke: "#8fa1b8", sw: 0.6 }, layer);
   };
   const { home, wheel, notch, island, receiver, key, speakers } = body.front;
+  if (body.kickstand) {
+    const { camera } = body.front;
+    const slope = body.kickstand.taper;
+    for (const side of ["left", "right", "top"] as const) {
+      const ox = side === "left" ? -1 : side === "right" ? 1 : 0;
+      const oy = side === "top" ? 1 : 0;
+      const across = new THREE.Vector3(-oy, ox, 0).transformDirection(frame).toArray();
+      const depth = new THREE.Vector3(ox * slope, oy * slope, 1).transformDirection(frame).toArray();
+      const inset = slope * (t / 2 - 0.55);
+      for (const [kind, along, length] of body[side] ?? []) {
+        const x = ox ? ox * (w / 2 - inset) : along - w / 2;
+        const y = oy ? h - inset : h - along;
+        const centre = new THREE.Vector3(x, y, -t / 2).applyMatrix4(frame).toArray();
+        const [a, b] = SOCKET_SIZE[kind] ?? [length ?? 3.5, kind === "button" ? 3 : 2];
+        const style = { fill: kind === "button" ? shell : "#070a10", stroke: "#8fa1b8", sw: 0.45 };
+        if (kind === "jack") d.circle(centre, across, depth, a / 2, style, 3);
+        else d.rect(centre, across, depth, a, b, style, 3, 0.45);
+      }
+    }
+    if (body.kickstand.cameraBar) pill(w / 2, 9, 56, 5, 2.5, 5);
+    for (const [x, y, radius] of [...(camera ? [camera] : []), ...(body.kickstand.sensors ?? [])]) {
+      pill(x, y, 2 * radius, 2 * radius, radius, 6);
+    }
+    const motion = model.nodes.get("open-kickstand")?.extras?.open as { at: number } | undefined;
+    if (motion?.at) {
+      const panel = frame.clone().multiply(turnedOpen(openingsOf(body.key).kickstand, motion.at));
+      const inset = (t - 2.05) * body.kickstand.taper + 0.25;
+      const points = roundedOn(panel, w - 2 * inset, h / 2 - inset, body.r - inset, -t, inset);
+      const normal = new THREE.Vector3(0, 0, 1).transformDirection(panel);
+      const style = { fill: shell, stroke: "#8fa1b8", sw: 0.8 };
+      d.flat(points, normal.toArray(), style, 0);
+      d.flat(points, normal.negate().toArray(), style, 0);
+    }
+  }
   if (wheel) {
     pill(W / 2, wheel[0], wheel[1] * 2, wheel[1] * 2, wheel[1], 5, "#c9ced6");
     pill(W / 2, wheel[0], wheel[2] * 2, wheel[2] * 2, wheel[2], 6, "#aab1bc");

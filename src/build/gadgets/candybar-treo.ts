@@ -4,6 +4,7 @@ import type { Candybar } from "./candybar.ts";
 export const TREO_BARS: Readonly<Record<string, Candybar>> = {
   // 2004. 112 x 58 x 23 mm with its stub. A silver body, a square colour screen, a chrome belt of keys round a four-way key and a curved keyboard.
   "treo-650": {
+    coarse: 2,
     size: [58, 23, 112],
     from: [368, 250, 1442, 625],
     half: [[368, 250], [520, 250], [640, 258], [670, 274], [682, 400], [686, 600], [682, 1000], [686, 1200], [676, 1330], [640, 1392], [560, 1426], [450, 1440], [368, 1442]],

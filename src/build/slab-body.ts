@@ -2,7 +2,8 @@
 // The rows are in iphone-bodies.ts and its neighbours; each says where its numbers came from. No marks.
 import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
-import { type Box, cyl, disc, type Material, rbox, roundedSquare, type Vec3 } from "./kit.ts";
+import { type Box, cyl, disc, type Material, rbox, roundedSquare, slab, type Vec3 } from "./kit.ts";
+import { surfaceHousing } from "./surface-shell.ts";
 import type { SlabAdd, SlabOptions } from "./tablets.ts";
 import { drawFootKey, drawPad, drawRoundKey, drawWheel, type FootKey, type Moving, type Pad, type RoundKey, type Wheel } from "./wheel.ts";
 import { inside, mouth, phones } from "./bore.ts";
@@ -42,6 +43,13 @@ export interface SlabBody {
   landscape?: boolean;
   /** The row's numbers are written as it stands, long side across: a tablet held wide. */
   wide?: boolean;
+  kickstand?: {
+    /** How far the metal sides slope in from the glass to the back. */
+    taper: number;
+    vents?: "channel" | "slots";
+    cameraBar?: boolean;
+    sensors?: readonly Spot[];
+  };
   /** The plate in front of the picture, when it is not black glass: a white or coloured front, the plastic of an iPod's face. */
   face?: Material;
   /** The picture: width, height, from the top of the slab to its top edge, its corner radius, and how far right of the middle it sits when it is not centred. */
@@ -104,6 +112,9 @@ export interface SlabBody {
   bottomHoles?: EdgeHoles;
 }
 
+/** The opening of each kind of socket, from the standard it follows: its length along the edge and its width. */
+export type SocketSizes = Readonly<Record<string, readonly [number, number]>>;
+export const SOCKET_SIZE: SocketSizes = { lightning: [7.7, 1.6], "usb-c": [8.4, 2.6], "dock-30": [21.3, 2.4], "micro-usb": [7.4, 1.8], "usb-a": [12.5, 5], "mini-dp": [7.5, 4.6], "micro-hdmi": [6.4, 2.8], "surface-connect": [20, 2.4] };
 
 const upright: Vec3 = [90, 0, 0];
 
@@ -247,9 +258,13 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
     return (body.landscape ? lying : standingUp)[side];
   };
   const part = (side: "left" | "right" | "top" | "bottom", [kind, along, length, name]: EdgePart) => {
+    if (body.kickstand && kind !== "button") return;
     const vertical = side === "left" || side === "right";
-    const [x, y] = at(vertical ? (side === "left" ? 0 : W) : along, vertical ? along : side === "top" ? 0 : H);
+    const [u, v] = at(vertical ? (side === "left" ? 0 : W) : along, vertical ? along : side === "top" ? 0 : H);
     const [ox, oy] = outward(side);
+    const slope = body.kickstand?.taper ?? 0;
+    const inset = slope * (t / 2 - 0.55);
+    const [x, y, z] = [u - ox * inset, v - oy * inset, -t / 2];
     // the length runs along the edge, and the edge runs up the slab or across it as the slab stands
     const alongY = ox !== 0;
     const socket = kind === "firewire" ? "firewire-400" : kind;
@@ -322,25 +337,29 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
     const thick = flush ? 0.08 : BUTTON_OUT * 2;
     const across = flush ? Math.min(t - 1.2, 3.4) : Math.min(t - 1.4, kind === "switch" ? 1.6 : 2.9);
     const dims: Vec3 = alongY ? [thick, size, across] : [size, thick, across];
+    const tilt = Math.atan(slope);
+    const turn: Vec3 = [-oy * tilt * 180 / Math.PI, ox * tilt * 180 / Math.PI, 0];
     if (moving && kind === "button") {
       // the key as a part of its own, a rocker as its two halves
       const called = name ?? (size >= ROCKER ? "volume" : "power");
       // the way out of the edge, and the way along it from its start
-      const out = new THREE.Vector3(ox, oy, 0).applyMatrix4(new THREE.Matrix4().extractRotation(moving.frame));
+      const direction = new THREE.Vector3(ox, oy, -slope).normalize();
+      const out = direction.clone().applyMatrix4(new THREE.Matrix4().extractRotation(moving.frame));
       const [x0, y0] = at(vertical ? (side === "left" ? 0 : W) : 0, vertical ? 0 : side === "top" ? 0 : H);
       const [x1, y1] = at(vertical ? (side === "left" ? 0 : W) : 1, vertical ? 1 : side === "top" ? 0 : H);
       for (const [key, shift, long] of called === "volume" ? ([["volume-up", -size / 4, size / 2 - 0.1], ["volume-down", size / 4, size / 2 - 0.1]] as const) : ([[called, 0, size]] as const)) {
         const geometry = rbox(alongY ? thick : long, alongY ? long : thick, across, Math.min(0.35, thick / 2.2), 1);
+        if (slope) geometry.rotateX(-oy * tilt).rotateY(ox * tilt);
         const down = moving.state.pressed?.includes(key);
-        const place = new THREE.Vector3(x + (x1 - x0) * shift, y + (y1 - y0) * shift, -t / 2);
-        const to = down ? place.clone().add(new THREE.Vector3(-ox * KEY_TRAVEL, -oy * KEY_TRAVEL, 0)) : place;
+        const place = new THREE.Vector3(x + (x1 - x0) * shift, y + (y1 - y0) * shift, z);
+        const to = down ? place.clone().addScaledVector(direction, -KEY_TRAVEL) : place;
         moving.written.push({ names: [key], travel: KEY_TRAVEL, mat: body.shell, tris: (geometry.index ?? geometry.getAttribute("position")).count / 3, dir: out.toArray().map((v) => Math.round(v * 1000) / 1000), ...(down ? { down: [key] } : {}) });
         moving.m.rests(geometry, moving.frame.clone().multiply(new THREE.Matrix4().makeTranslation(place.x, place.y, place.z)));
         moving.m.add(body.shell, geometry, to.toArray(), [0, 0, 0], { node: moving.node, frame: moving.frame });
       }
       return;
     }
-    add(flush ? (kind === "control" ? "black-glass" : "alu-dark") : body.shell, rbox(dims[0], dims[1], dims[2], Math.min(0.35, thick / 2.2), 1), [x, y, -t / 2]);
+    add(flush ? (kind === "control" ? "black-glass" : "alu-dark") : body.shell, rbox(dims[0], dims[1], dims[2], Math.min(0.35, thick / 2.2), 1), [x, y, z], turn);
   };
   for (const side of ["left", "right", "top", "bottom"] as const) for (const item of body[side] ?? []) part(side, item);
   const holes = (side: "top" | "bottom", row: EdgeHoles | undefined) => {
@@ -375,15 +394,16 @@ export function slabOptions(body: SlabBody, standing: readonly [number, number, 
     glassR: body.screen[3],
     front: body.face ?? "front-glass",
     kind,
+    ...(body.kickstand ? { housing: surfaceHousing(body, state, SOCKET_SIZE), lean: 0 } : {}),
     ...(kind === "phone" ? { lean: 16 } : {}),
     back: (add, _facts, m, frame) => {
       const keys = Boolean(body.front.wheel || body.front.keys || body.front.pad || body.front.footKey) || [...(body.left ?? []), ...(body.right ?? []), ...(body.top ?? []), ...(body.bottom ?? [])].some(([kind, , , name]) => kind === "button" || name === "hold");
       const written: Record<string, unknown>[] = [];
       const moving = keys && state && (state.live || state.pressed) ? { m, frame, state, node: m.node("press", [0, 0, 0], { extras: { press: written } }), written } : undefined;
-      drawFront(add, body, W, H, moving);
+      if (!body.kickstand) drawFront(add, body, W, H, moving);
       drawBack(add, body, W, H, t);
       drawEdges(add, body, W, H, t, moving);
-      m.printFace("back", [0, sh / 2, -t - 0.05], [0, 180, 0], sw * 0.5, sw * 0.1, frame);
+      if (!body.kickstand) m.printFace("back", [0, sh / 2, -t - 0.05], [0, 180, 0], sw * 0.5, sw * 0.1, frame);
     },
   };
 }

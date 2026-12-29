@@ -5,8 +5,10 @@ import * as THREE from "three";
 import { facing, type Gadget, lit, type Piece, type Point, place, pushed, roundRect, sheet, solid, turned } from "../solid.ts";
 import type { Material } from "../kit.ts";
 import { rbox } from "../kit.ts";
-import { mirrored, numbered, oval, type PhoneKey, phoneKeys, PHONE_SIGNS, plateOn, type Says, smooth, traced } from "./phone-parts.ts";
+import { middle, mirrored, numbered, oval, type PhoneKey, phoneKeys, PHONE_SIGNS, plateOn, type Says, traced, traceShape } from "./phone-parts.ts";
 import { body } from "./pocket-parts.ts";
+import { barShell, faceOf, glassOf, type Mould } from "./bar-shell.ts";
+import { strokes } from "./calculator-parts.ts";
 
 /** A box of the photograph: left, top, right and foot, and the radius of its corners, in pixels. */
 export type Box4 = readonly [x0: number, y0: number, x1: number, y1: number, r?: number];
@@ -15,6 +17,7 @@ export type Box4 = readonly [x0: number, y0: number, x1: number, y1: number, r?:
 export type Sign = "send" | "end" | "c" | "dash" | "dot" | "up" | "down" | "left" | "right" | "power" | "menu" | "slash" | "backslash" | "back" | "enter" | "shift" | "space" | "home" | "calendar" | "book" | "letter";
 
 export interface Cap {
+  says?: readonly Says[];
   /** Its middle, width and height in the photograph, or its outline. */
   at?: readonly [x: number, y: number, w: number, h: number];
   poly?: readonly Point[];
@@ -29,6 +32,8 @@ export interface Cap {
 }
 
 export interface Numbers {
+  accents?: Readonly<Record<string, readonly [Material, Material]>>;
+  legends?: Readonly<Record<string, readonly Says[]>>;
   /** The middles of the three columns, and of the four rows as they stand in the middle column. */
   x: readonly [number, number, number];
   y: readonly [number, number, number, number];
@@ -42,6 +47,8 @@ export interface Numbers {
   abc?: readonly string[];
   /** Letters beside the digit, under it, over it or none. */
   letters?: "beside" | "under" | "over" | "none";
+  /** Letters too fine for a drawing that has two halves to show: in the model only. */
+  fine?: boolean;
   /** Outlines for keys that are not ovals, in pixels: four for the left column and four for the middle, the right column being the left one turned over; or one for each key. */
   shapes?: { left: readonly (readonly Point[])[]; middle: readonly (readonly Point[])[] } | { each: readonly (readonly Point[])[] };
   mat?: Material;
@@ -73,6 +80,7 @@ export interface Board {
 }
 
 export interface Candybar {
+  mould?: Mould;
   board?: Board;
   /** Width, depth and height of the body, in millimetres. */
   size: readonly [number, number, number];
@@ -90,8 +98,8 @@ export interface Candybar {
   /** Raised covers on the face: a material and an outline in pixels (a right half when it starts and ends on the middle line), and how high it stands. */
   plates?: readonly (readonly [mat: Material, points: readonly Point[], high?: number])[];
   window?: readonly [mat: Material, box: Box4];
-  /** The screen: a grey display of its own colour, or a lit colour screen. */
-  lcd: Box4;
+  /** The screen: a grey display of its own colour, or a lit colour screen. Left out on a half with none. */
+  lcd?: Box4;
   screen?: Material | "lit";
   /** Openings over the ear. */
   holes?: readonly Box4[];
@@ -100,11 +108,15 @@ export interface Candybar {
   keys: Readonly<Record<string, Cap>>;
   numbers?: Numbers;
   /** The key that moves the choice: a bar, a rocker up and down, or a pad of four with a key in its middle. */
-  nav?: { kind: "bar" | "rocker" | "pad" | "stick"; at: readonly [x: number, y: number, w: number, h: number]; poly?: readonly Point[]; r?: number; mat?: Material; mid?: Material; ink?: Material };
+  nav?: { kind: "bar" | "rocker" | "pad" | "stick"; at: readonly [x: number, y: number, w: number, h: number]; poly?: readonly Point[]; r?: number; mat?: Material; mid?: Material; ink?: Material; centre?: Says; marks?: readonly Says[] };
   /** Keys on the sides: the side, the name, and its middle and length down the photograph. */
   sides?: readonly (readonly [side: "left" | "right", name: string, y: number, long: number])[];
   /** A key on the top: its middle across and its width. */
   power?: readonly [x: number, w: number];
+  /** Curves cut more coarsely, where the model or the drawing is near its limit: how many times. */
+  coarse?: number;
+  /** A half of a folding or sliding phone that has no sockets of its own. */
+  blind?: boolean;
   /** The antenna's stub over the top: its middle across, its width and how far it stands over the top. */
   antenna?: readonly [x: number, w: number, over: number, mat?: Material];
   /** The back, in parts of the width from the left as seen from behind and of the height from the top: a camera, a flash, a speaker, the seam of the cover. */
@@ -188,10 +200,14 @@ export function candybar(row: Candybar): Gadget {
   const up = height / (foot - top);
   const px = traced(mid, foot, across, up);
   const one = (x: number, y: number): Point => px([[x, y]])[0];
-  const face = depth / 2 - 1.15;
+  const face = faceOf(row);
   const rear = -depth / 2;
   const halved = (points: readonly Point[]) => Math.abs(points[0][0] - mid) < 3 && Math.abs(points[points.length - 1][0] - mid) < 3;
-  const shaped = (points: readonly Point[], per = 2) => smooth(halved(points) ? mirrored(px(points)) : px(points), per);
+  const coarse = row.coarse ?? 1;
+  const curve = (points: readonly Point[], corner?: number, bend = 12, off = 0.06) => traceShape(points, corner, bend * coarse, off * coarse);
+  // a drawing's one line says a key with far fewer points than its cap needs
+  const lined = (points: readonly Point[], corner?: number): Point[] => curve(px(points), corner, 30, 0.16);
+  const shaped = (points: readonly Point[]) => curve(halved(points) ? mirrored(px(points)) : px(points), 0.08, 10, 0.05);
   const outline = shaped(row.half);
   const [front, round] = row.round ?? [2.2, Math.min(4, depth * 0.22)];
   const boxed = ([x0, y0, x1, y1, r = 6]: Box4, seg = 4): Point[] => {
@@ -209,18 +225,25 @@ export function candybar(row: Candybar): Gadget {
   const middleOf = (box: Box4): Point => one((box[0] + box[2]) / 2, (box[1] + box[3]) / 2);
 
   const screen = (): Piece[] => {
-    const [x, y] = middleOf(row.lcd);
+    const lcd = row.lcd;
+    if (!lcd) return [];
+    const [x, y] = middleOf(lcd);
     let z = stand(x, y);
     const out: Piece[] = [];
+    if (row.mould) {
+      const glass = glassOf(boxed(lcd, 3), z - 0.07, row.screen === "lit" ? "black-glass" : row.screen ?? "black-glass");
+      if (row.screen !== "lit") return [glass];
+      return [glass, lit((lcd[2] - lcd[0]) * across - 0.2, (lcd[3] - lcd[1]) * up - 0.2, place(x, y, z - 0.03), { kind: "phone", radius: Math.max(0.2, (lcd[4] ?? 6) * across - 0.1) })];
+    }
     if (row.window) {
       const [mat, box] = row.window;
       out.push(plateOn(mat, boxed(box), z - 0.1, z + 0.4, 0.2, 0.6));
       z += 0.4;
     }
-    const [w, h] = [(row.lcd[2] - row.lcd[0]) * across, (row.lcd[3] - row.lcd[1]) * up];
-    if (row.screen === "lit") out.push(sheet("hole", boxed(row.lcd), place(0, 0, z + 0.02), { weight: 0.4, lift: 0 }), lit(w - 0.4, h - 0.4, place(x, y, z + 0.08), { kind: "phone", radius: 0.3 }));
+    const [w, h] = [(lcd[2] - lcd[0]) * across, (lcd[3] - lcd[1]) * up];
+    if (row.screen === "lit") out.push(sheet("hole", boxed(lcd), place(0, 0, z + 0.02), { weight: 0.4, lift: 0 }), lit(w - 0.4, h - 0.4, place(x, y, z + 0.08), { kind: "phone", radius: 0.3 }));
     else {
-      out.push(sheet(row.screen ?? "lcd-grey", boxed(row.lcd), place(0, 0, z + 0.04), { weight: 0.45, tint: true, lift: 0 }));
+      out.push(sheet(row.screen ?? "lcd-grey", boxed(lcd), place(0, 0, z + 0.04), { weight: 0.45, tint: true, lift: 0 }));
       // the bars for the signal at one side of the display and for the charge at the other, and two lines of words
       for (const s of [-1, 1]) for (let j = 0; j < 4; j++) out.push(sheet("lcd-dark", roundRect(0.7 + 0.22 * j, Math.min(1, h * 0.06), 0.1, 1), place(x + s * (w / 2 - 1.5), y - h * 0.28 + j * h * 0.11, z + 0.07), { weight: 0, only: "mesh", lift: 0 }));
       for (const [dy, part] of [[0.12, 0.5], [-0.05, 0.36]]) out.push(sheet("lcd-dark", roundRect(w * part, h * 0.085, 0.2, 1), place(x, y + h * dy, z + 0.07), { weight: 0, only: "mesh", lift: 0 }));
@@ -229,14 +252,14 @@ export function candybar(row: Candybar): Gadget {
   };
 
   const capOutline = (cap: Cap, seg = 4): Point[] => {
-    if (cap.poly) return smooth(px(cap.poly), 2);
+    if (cap.poly) return curve(px(cap.poly), cap.r);
     const [x, y, w, h] = cap.at ?? [mid, top, 1, 1];
     const [cx, cy] = one(x, y);
     const [a, b] = [(w * across) / 2, (h * up) / 2];
     const r = cap.r ?? 0.3;
-    if (r >= 0.5) return oval(cx, cy, a, b, 22, -(cap.turn ?? 0));
+    if (r >= 0.5) return oval(cx, cy, a, b, row.mould ? (seg === 1 ? 10 : 18) : 22, -(cap.turn ?? 0));
     const t = (-(cap.turn ?? 0) * Math.PI) / 180;
-    return roundRect(a * 2, b * 2, Math.min(a, b) * 2 * r, seg).map(([u, v]): Point => [cx + u * Math.cos(t) - v * Math.sin(t), cy + u * Math.sin(t) + v * Math.cos(t)]);
+    return roundRect(a * 2, b * 2, Math.min(a, b) * 2 * r, row.mould ? Math.min(3, seg) : seg).map(([u, v]): Point => [cx + u * Math.cos(t) - v * Math.sin(t), cy + u * Math.sin(t) + v * Math.cos(t)]);
   };
   const size = (outline_: readonly Point[]) => {
     const xs = outline_.map(([x]) => x);
@@ -244,11 +267,18 @@ export function candybar(row: Candybar): Gadget {
     return [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)] as const;
   };
 
-  const key = (name: string, outline_: Point[], more: Partial<PhoneKey>): PhoneKey => ({ name, outline: outline_, mat: row.cap ?? "console-white", high: 1.1, ...more });
+  const key = (name: string, outline_: Point[], more: Partial<PhoneKey>): PhoneKey => ({ name, outline: outline_, mat: row.cap ?? "console-white", high: 1.1, shoulder: row.mould?.shoulder, ...more });
+  const seats: PhoneKey[] = [];
   const press = (keys: readonly PhoneKey[]): Piece[] => keys.flatMap((each) => {
     const xs = each.outline.map(([x]) => x);
     const ys = each.outline.map(([, y]) => y);
-    return phoneKeys([each], { face: stand((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2), well: 0.35, travel: 0.6 });
+    const z = stand((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
+    if (row.mould) {
+      seats.push(each);
+      const pieces = phoneKeys([each], { face: z - 0.12, well: 0, travel: row.mould.travel ?? 0.48 });
+      return pieces.map((piece) => piece.is === "solid" ? { ...piece, group: `key-${piece.mat}-${piece.pen?.thick ?? "cap"}` } : piece);
+    }
+    return phoneKeys([each], { face: z, well: 0.35, travel: 0.6 });
   });
 
   const named = Object.entries(row.keys).map(([name, cap]) => {
@@ -258,7 +288,8 @@ export function candybar(row: Candybar): Gadget {
     const ink = cap.ink ?? (cap.sign === "send" ? "calc-print-leaf" : cap.sign === "end" ? "calc-print-red" : (row.ink ?? inkOn(mat)));
     const s = Math.min(w * 0.26, h * 0.5, 1.8);
     const says: Says[] = cap.sign ? [{ lines: SIGNS[cap.sign](s), thick: Math.max(0.3, s * (cap.sign === "send" || cap.sign === "end" ? 0.36 : 0.24)) }] : cap.word ? [{ word: cap.word, high: Math.min(2.4, h * 0.55, (w * 1.1) / cap.word.length), thick: 0.28 }] : [];
-    return key(name, shape, { mat, ink, says, high: cap.high ?? 1.1 });
+    const drawn = cap.poly ? lined(cap.poly, cap.r) : row.mould && capOutline(cap, 1);
+    return key(name, shape, { mat, ink, says: cap.says ?? says, high: cap.high ?? 1.1, drawn });
   });
 
   const digits = (): PhoneKey[] => {
@@ -271,7 +302,10 @@ export function candybar(row: Candybar): Gadget {
       const each = n.shapes && "each" in n.shapes ? n.shapes.each[i] : undefined;
       const column = n.shapes && !("each" in n.shapes) ? (c === 1 ? n.shapes.middle[r] : n.shapes.left[r]) : undefined;
       const own = each ?? (c === 2 ? column?.map(([x, y]): Point => [2 * mid - x, y]) : column);
-      const shape = own ? smooth(px(own), 2) : capOutline({ at: [n.x[c], n.y[r] + (c === 1 ? 0 : typeof n.drop === "number" ? n.drop : (n.drop?.[r] ?? 0)), n.w, n.h], r: n.r ?? 0.45, turn: (c - 1) * (n.lean ?? 0) });
+      const drop = typeof n.drop === "number" ? n.drop : (n.drop?.[r] ?? 0);
+      const capAt: Cap = { at: [n.x[c], n.y[r] + (c === 1 ? 0 : drop), n.w, n.h], r: n.r ?? 0.45, turn: (c - 1) * (n.lean ?? 0) };
+      const radius = row.mould ? 0.095 : undefined;
+      const shape = own ? curve(px(own), radius) : capOutline(capAt);
       const w = n.w * across;
       const h = n.h * up;
       const high = n.print ?? Math.min(2.8, h * 0.62, w * 0.34);
@@ -287,7 +321,10 @@ export function candybar(row: Candybar): Gadget {
       else if (style === "over") says = [{ word: name, high, thick: high * 0.14, at: [0, -h * 0.14] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, h * 0.24] }];
       else if (style === "under") says = [{ word: name, high, thick: high * 0.14, at: [0, h * 0.16] }, { word: letters, high: Math.min(small, h * 0.3), at: [0, -h * 0.24] }];
       else says = [{ word: name, high, thick: high * 0.14 }];
-      return key(name, shape, { mat, ink, says, high: n.high ?? 1.1 });
+      if (n.fine && letters) says[1] = { ...says[1], only: "mesh" };
+      const [cap, print] = n.accents?.[name] ?? [mat, ink];
+      const drawn = own ? lined(own, radius) : row.mould && capOutline(capAt, 1);
+      return key(name, shape, { mat: cap, ink: print, says: n.legends?.[name] ?? says, high: n.high ?? 1.1, drawn });
     });
   };
 
@@ -327,18 +364,32 @@ export function candybar(row: Candybar): Gadget {
     const s = Math.min(1.1, a * 0.35, b * 0.5);
     const mark = (sign: Sign, at: Point): Says => ({ lines: SIGNS[sign](s), thick: Math.max(0.2, s * 0.24), at });
     if (n.kind === "bar") return press([key("navi", shape, { mat, ink, says: [mark("dash", [0, 0])] })]);
-    if (n.kind === "rocker") return press([key("rocker", shape, { mat, ink, arms: ["up", "down"], says: [mark("up", [0, b * 0.5]), mark("down", [0, -b * 0.5])] })]);
+    if (n.kind === "rocker") return press([key("rocker", shape, { mat, ink, arms: ["up", "down"], says: n.marks ?? [mark("up", [0, b * 0.5]), mark("down", [0, -b * 0.5])] })]);
     const [cx, cy] = one(x, y);
     const arms = ["up", "down", "left", "right"];
-    if (n.kind === "stick") return press([key("stick", oval(cx, cy, a, b, 20), { mat, arms, high: 1.5 })]);
-    const pad = key("pad", shape, { mat, ink, arms, high: 0.85, says: [mark("up", [0, b * 0.74]), mark("down", [0, -b * 0.74]), mark("left", [-a * 0.77, 0]), mark("right", [a * 0.77, 0])] });
-    const inner = oval(cx, cy, a * 0.5, b * 0.5, 20);
+    if (n.kind === "stick") return press([key("stick", oval(cx, cy, a, b, 20), { mat, ink, arms, says: n.marks, high: 1.5 })]);
+    const pad = key("pad", shape, { mat, ink, arms, high: 0.85, says: n.marks ?? [mark("up", [0, b * 0.74]), mark("down", [0, -b * 0.74]), mark("left", [-a * 0.77, 0]), mark("right", [a * 0.77, 0])] });
+    const inner = row.mould && n.r !== undefined && n.r < 0.5 ? capOutline({ at: [x, y, w * 0.53, h * 0.53], r: n.r }, 3) : oval(cx, cy, a * 0.5, b * 0.5, 20);
+    if (row.mould) return [...press([pad]), ...phoneKeys([key("navi", inner, { mat: n.mid ?? mat, high: 0.63, says: n.centre ? [n.centre] : [] })], { face: stand(cx, cy) + 0.54, well: 0.24, travel: 0.43 })];
     return [...press([pad]), ...phoneKeys([key("navi", inner, { mat: n.mid ?? mat, high: 0.6 })], { face: stand(cx, cy) + 0.7, well: 0.3, travel: 0.5 })];
   };
 
   // a key on an edge looks out of it, and goes in
-  const edgeKey = (name: string, long: number, thick: number, at: THREE.Matrix4): Piece => solid(row.cap ?? "console-white", rbox(long, thick, 1.3, 0.45, 2), at, { weight: 0.6, plain: true, line: new THREE.BoxGeometry(long, thick, 1.3), press: { names: [name], travel: 0.4 } });
-  const sides = (row.sides ?? []).map(([side, name, y, long]) => {
+  const edgeKey = (name: string, long: number, thick: number, at: THREE.Matrix4): Piece[] => {
+    const press = { names: [name], travel: 0.4 };
+    const cap = solid(row.cap ?? "console-white", rbox(long, thick, 1.3, 0.45, 2), at, { weight: 0.6, plain: true, line: new THREE.BoxGeometry(long, thick, 1.3), press });
+    if (!row.mould) return [cap];
+    const signs: Record<string, Point[][]> = {
+      power: SIGNS.power(0.92), "volume-up": PHONE_SIGNS.plus(1.7), "volume-down": SIGNS.dash(0.72),
+      gallery: [[[-1,-0.7],[-0.3,0.2],[0.2,-0.3],[0.7,0.55],[1,-0.7],[-1,-0.7]]],
+      camera: [[[-1.2,-0.7],[1.2,-0.7],[1.2,0.7],[-1.2,0.7],[-1.2,-0.7]], arc(0.39,0,360,8)],
+    };
+    return [
+      sheet("hole", roundRect(long + 0.45, thick + 0.45, 0.55, 3), at.clone().multiply(place(0,0,0.19)), { lift: 0, only: "mesh" }),
+      cap, strokes(inkOn(cap.mat), signs[name], 0.22, at.clone().multiply(place(0,0,0.69)), { press, only: "mesh" }),
+    ];
+  };
+  const sides = (row.sides ?? []).flatMap(([side, name, y, long]) => {
     const [, at] = one(mid, y);
     const x = edgeAt(outline, at) - 0.15;
     const turnedUp = (side === "right" ? facing.right(x, at, 0) : facing.left(-x, at, 0)).multiply(place(0, 0, 0, 0, 0, 90));
@@ -347,7 +398,7 @@ export function candybar(row: Candybar): Gadget {
   const power = (): Piece[] => {
     if (!row.power) return [];
     const [x] = one(row.power[0], foot);
-    return [edgeKey("power", row.power[1] * across, Math.min(4, depth * 0.24), facing.top(x, topAt(outline, x) - 0.2, 0))];
+    return edgeKey("power", row.power[1] * across, Math.min(4, depth * 0.24), facing.top(x, topAt(outline, x) - 0.2, 0));
   };
   const antenna = (): Piece[] => {
     if (!row.antenna) return [];
@@ -392,6 +443,15 @@ export function candybar(row: Candybar): Gadget {
     return out;
   };
 
+  if (row.mould) {
+    const buttons = [...press(named), ...nav(), ...press(digits())];
+    const vents = [...(row.holes ?? []).map((box) => boxed(box, 2)), ...(row.mould.vents ?? [])];
+    const shell = barShell(row, outline, covers, stand, seats, row.lcd && boxed(row.lcd, 3), vents);
+    return { pieces: [
+      ...shell, ...screen(), ...buttons, ...sides, ...power(), ...antenna(),
+      ...vents.map((points) => sheet("hole", points, place(0, 0, stand(...middle(points)) - 0.07), { only: "drawing", weight: 0.35, tint: true, lift: 0 })),
+    ] };
+  }
   return {
     pieces: [
       // one body, or two halves of two colours that meet on the sides
@@ -411,8 +471,7 @@ export function candybar(row: Candybar): Gadget {
       ...antenna(),
       ...behind(),
       // the plug of the charger and the connector in the foot
-      sheet("hole", oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { weight: 0.4 }),
-      sheet("hole", roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { weight: 0.4 }),
+      ...(row.blind ? [] : [sheet("hole", oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { weight: 0.4 }), sheet("hole", roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { weight: 0.4 })]),
     ],
   };
 }

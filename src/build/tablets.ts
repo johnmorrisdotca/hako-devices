@@ -23,6 +23,7 @@ export interface SlabOptions {
   lean?: number;
   glassR?: number;
   back?: SlabBack;
+  housing?: SlabBack;
   /** The glass around the picture; left out, the dark of the older slabs. */
   front?: Material;
   /** How far the back edge is rounded; left out, a little. */
@@ -52,26 +53,30 @@ export function deskStand(m: Box, w: number, h: number, lean: number, foot: numb
  * A slab on a stand, or with `stand` false lying flat on its back. w across, h up the screen; glass with the picture `screen` [w, h]; `back` draws what is on its back.
  * The drawing reads m.slabFacts for the same numbers.
  */
-export function standing(m: Box, { w, h, t, r, shell, screen, kind = "desktop", lean = 15, glassR, back, edge, roll = FRONT_ROLL, wrap, screenAt, front = "bezel" }: SlabOptions, stand = true) {
-  const foot = stand ? 5 : 0;
+export function standing(m: Box, { w, h, t, r, shell, screen, kind = "desktop", lean = 15, glassR, back, housing, edge, roll = FRONT_ROLL, wrap, screenAt, front = "bezel" }: SlabOptions, stand = true) {
+  const foot = stand && !housing ? 5 : 0;
   const frame = stand
-    ? new THREE.Matrix4().makeTranslation(0, foot, 6).multiply(new THREE.Matrix4().makeRotationX((-lean * Math.PI) / 180))
+    ? new THREE.Matrix4().makeTranslation(0, foot, housing ? 0 : 6).multiply(new THREE.Matrix4().makeRotationX((-lean * Math.PI) / 180))
     : new THREE.Matrix4().makeTranslation(0, t, h / 2).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
   const [screenX, screenY] = screenAt ?? [0, h / 2];
-  m.slabFacts = { w, h, t, r, screen, frame, foot, stand, screenAt: [screenX, screenY] };
+  m.slabFacts = { w, h, t, r, screen, frame, foot, stand: stand && !housing, screenAt: [screenX, screenY] };
   const add: SlabAdd = (material, geometry, at, turn = [0, 0, 0]) => m.add(material, geometry, at, turn, { frame });
-  // the front edge is no rounder than the edge behind, a phone's glass, or the room beside the picture
-  const room = Math.min(w / 2 - Math.abs(screenX) - screen[0] / 2, h - screenY - screen[1] / 2, screenY - screen[1] / 2);
-  const rounded = edge ?? Math.min(1, t / 3);
-  const before = Math.min(rounded, roll, Math.max(room - 0.1, 0.3), t / 2 - 0.1);
-  const behind = Math.min(rounded, t - before - 0.2);
-  const line = wrap === undefined ? before * (1 - GLASS_FROM) : Math.min(before + wrap, t - behind * 0.6);
-  const skin = slabShell({ w, h, r, t, back: behind, front: before, line });
-  add(shell, skin.body, [0, h / 2, 0]);
-  add(front, skin.front, [0, h / 2, 0]);
-  litScreen(m, [screenX, screenY, 0.14], [0, 0, 0], screen[0], screen[1], { frame, radius: glassR ?? Math.max(2, r - 5), kind });
+  if (housing) {
+    housing(add, { w, h, t }, m, frame);
+  } else {
+    // the front edge is no rounder than the edge behind, a phone's glass, or the room beside the picture
+    const room = Math.min(w / 2 - Math.abs(screenX) - screen[0] / 2, h - screenY - screen[1] / 2, screenY - screen[1] / 2);
+    const rounded = edge ?? Math.min(1, t / 3);
+    const before = Math.min(rounded, roll, Math.max(room - 0.1, 0.3), t / 2 - 0.1);
+    const behind = Math.min(rounded, t - before - 0.2);
+    const line = wrap === undefined ? before * (1 - GLASS_FROM) : Math.min(before + wrap, t - behind * 0.6);
+    const skin = slabShell({ w, h, r, t, back: behind, front: before, line });
+    add(shell, skin.body, [0, h / 2, 0]);
+    add(front, skin.front, [0, h / 2, 0]);
+  }
+  litScreen(m, [screenX, screenY, housing ? 0 : 0.14], [0, 0, 0], screen[0], screen[1], { frame, radius: glassR ?? Math.max(2, r - 5), kind });
   if (back) back(add, { w, h, t }, m, frame);
-  if (stand) deskStand(m, w, h, lean, foot);
+  if (stand && !housing) deskStand(m, w, h, lean, foot);
   return m;
 }
 

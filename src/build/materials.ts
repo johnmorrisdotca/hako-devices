@@ -74,6 +74,10 @@ export const MATERIALS = {
   "plastic-stone-grey": { color: "#646462", metal: 0, rough: 0.62 },
   "stone-shade": { color: "#575755", metal: 0, rough: 0.62 },
   "plastic-dove-grey": { color: "#696b70", metal: 0, rough: 0.6 },
+  // the blue-grey of the PowerBook 500
+  "plastic-blue-grey": { color: "#464f60", metal: 0, rough: 0.6 },
+  // the dark grey of the first PowerBooks
+  "shell-slate": { color: "#36383c", metal: 0, rough: 0.68 },
   // a ThinkPad's blue Enter key
   "key-blue": { color: "#3b4a74", metal: 0, rough: 0.55 },
   "button-red": { color: "#a3141a", metal: 0, rough: 0.35 },
@@ -106,6 +110,7 @@ export const MATERIALS = {
   "glass-blue": { color: "#3d66a8", metal: 0.2, rough: 0.14 },
   "glass-navy": { color: "#202b4a", metal: 0.25, rough: 0.14 },
   "glass-rose": { color: "#cda8a6", metal: 0.1, rough: 0.2 },
+  "glass-bronze": { color: "#8f685c", metal: 0.45, rough: 0.28 },
   "glass-mint": { color: "#a9c1ab", metal: 0.1, rough: 0.35 },
   "glass-gold": { color: "#b9a478", metal: 0.55, rough: 0.28 },
   "glass-red": { color: "#a3202b", metal: 0.35, rough: 0.2 },
@@ -177,6 +182,8 @@ export const MATERIALS = {
   "visor-lcd": { color: "#46595a", metal: 0, rough: 0.5 },
   "visor-pad": { color: "#647065", metal: 0, rough: 0.52 },
   "visor-silver": { color: "#a8a7aa", metal: 0.5, rough: 0.42 },
+  /** A clear shell over what is inside it. */
+  "clear-shell": { color: "#c3ced6", metal: 0, rough: 0.05, alpha: 0.45 },
   /** The key caps of the early Macs, greyer and darker than their cases. */
   "key-taupe": { color: "#5f5845", metal: 0, rough: 0.6 },
   /** The warm beige of their first cases. */
@@ -216,6 +223,7 @@ export const MATERIALS = {
   "console-yellow": { color: "#c9b80a", metal: 0, rough: 0.5 },
   "console-green": { color: "#0c7a4c", metal: 0, rough: 0.5 },
   "console-blue": { color: "#0b3a8c", metal: 0, rough: 0.5 },
+  "clamshell-indigo": { color: "#252f6e", metal: 0.1, rough: 0.35 },
   "console-aqua": { color: "#0a5a70", metal: 0.1, rough: 0.4 },
   "console-lagoon": { color: "#0f7f97", metal: 0, rough: 0.45 },
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },

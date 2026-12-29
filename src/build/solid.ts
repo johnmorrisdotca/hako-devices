@@ -1,7 +1,7 @@
 // Mesh and drawing share the same plain solids. Millimetres: x across, y up from the desk, z towards the viewer.
 import * as THREE from "three";
 import { type Box, cyl, disc, type Material, rbox, torus, tube, type Vec3 } from "./kit.ts";
-import { litScreen, type ScreenKind } from "./screens.ts";
+import { type LitOptions, litScreen, type ScreenKind } from "./screens.ts";
 import { type Label, SPARE_INKS } from "./sticker.ts";
 import { type Curls, type Laid, springGeometry, wireGeometry } from "./wire.ts";
 
@@ -82,14 +82,12 @@ export interface Dots {
 }
 
 /** A lit face the viewer paints. */
-export interface Lit {
+export interface Lit extends Pick<LitOptions, "pixels" | "face"> {
   is: "lit";
   w: number;
   h: number;
   radius: number;
   kind: ScreenKind;
-  /** The face's pixels, when they are not the kind's own. */
-  pixels?: readonly [number, number];
   at: THREE.Matrix4;
 }
 
@@ -383,7 +381,7 @@ export const dots = (mat: Material, r: number, rows: Dots["rows"], at: THREE.Mat
 export function grid(cols: number, rows: number, px: number, py: number, { stagger = false, keep = () => true }: { stagger?: boolean; keep?: (x: number, y: number) => boolean } = {}): Point[][] {
   return Array.from({ length: rows }, (_, j) => Array.from({ length: cols }, (_, i) => [(i - (cols - 1) / 2) * px + (stagger && j % 2 ? px / 2 : 0), ((rows - 1) / 2 - j) * py] as Point).filter(([x, y]) => keep(x, y))).filter((row) => row.length > 0);
 }
-export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind = "desktop", pixels }: { radius?: number; kind?: ScreenKind; pixels?: readonly [number, number] } = {}): Lit => ({ is: "lit", w, h, radius, kind, pixels, at });
+export const lit = (w: number, h: number, at: THREE.Matrix4, { radius = 0, kind = "desktop", pixels, face }: { radius?: number; kind?: ScreenKind; pixels?: readonly [number, number]; face?: THREE.BufferGeometry } = {}): Lit => ({ is: "lit", w, h, radius, kind, pixels, face, at });
 /** The arms of a direction pad, in the order of their names (`arms` in gadgets/controllers.ts): up, down, left, right, across and up its own face. */
 const ARMS: readonly Point[] = [[0, 1], [0, -1], [-1, 0], [1, 0]];
 /** The move that takes a part down by `by` for one of its names: straight down, or leaning towards that arm. */
@@ -491,7 +489,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
     }
     m.within(piece.at, () => {
       if (piece.is === "solid") m.add(piece.mat, piece.mesh);
-      else if (piece.is === "lit") litScreen(m, [0, 0, 0], [0, 0, 0], piece.w, piece.h, { radius: piece.radius, kind: piece.kind, pixels: piece.pixels });
+      else if (piece.is === "lit") litScreen(m, [0, 0, 0], [0, 0, 0], piece.w, piece.h, { radius: piece.radius, kind: piece.kind, pixels: piece.pixels, face: piece.face });
       else for (const row of piece.rows) for (const [x, y] of row) m.add(piece.mat, disc(piece.r, piece.seg), [x, y, 0.06]);
     });
   }

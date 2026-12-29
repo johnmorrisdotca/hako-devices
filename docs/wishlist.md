@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2837 machines. 839 distinct shapes still to build. 1826 entries are already built: the 946 devices in this package, plus the real models those meshes cover. 1867 entries have a sourced size; the other 970 are `null` on purpose.**
+**2845 machines. 760 distinct shapes still to build. 1978 entries are already built: the 1098 devices in this package, plus the real models those meshes cover. 1937 entries have a sourced size; the other 908 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,25 +10,26 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **229** | **139** | **118** |
-|  | Nokia | 58 | 32 | 47 |
+| **1** | **Retro phones and PDAs** | **237** | **127** | **131** |
+|  | Nokia | 59 | 22 | 52 |
 |  | Palm | 48 | 29 | 17 |
 |  | BlackBerry | 32 | 13 | 14 |
-|  | Motorola | 15 | 10 | 6 |
+|  | Sony Ericsson | 17 | 9 | 17 |
+|  | Motorola | 16 | 9 | 7 |
 |  | Handspring | 13 | 6 | 5 |
-|  | Sony Ericsson | 13 | 9 | 13 |
 |  | Siemens | 11 | 7 | 6 |
 |  | Danger | 9 | 8 | 2 |
 |  | Apple | 8 | 3 | 4 |
 |  | Ericsson | 8 | 8 | 0 |
 |  | Psion | 6 | 6 | 2 |
+|  | Samsung | 2 | 0 | 2 |
 |  | Compaq | 1 | 1 | 0 |
 |  | IBM | 1 | 1 | 1 |
 |  | Kyocera | 1 | 1 | 1 |
 |  | Qualcomm | 1 | 1 | 0 |
 |  | Sharp | 1 | 1 | 0 |
 |  | Atari | 1 | 1 | 0 |
-|  | Hewlett-Packard | 1 | 1 | 0 |
+|  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 1 | 0 |
 | **2** | **Game consoles** | **489** | **151** | **283** |
 |  | Nintendo | 165 | 57 | 77 |
@@ -96,26 +97,26 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 1 | 0 |
 |  | Non-Linear Systems | 1 | 1 | 0 |
 |  | Timex | 1 | 1 | 0 |
-| **4** | **Apple** | **908** | **125** | **781** |
+| **4** | **Apple** | **908** | **78** | **824** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
 |  | MacBook Pro | 69 | 2 | 65 |
 |  | iMac | 68 | 0 | 66 |
-|  | PowerBook | 61 | 15 | 60 |
+|  | PowerBook | 61 | 1 | 60 |
 |  | iPhone | 55 | 0 | 55 |
 |  | iPad | 46 | 0 | 46 |
 |  | Display | 38 | 32 | 32 |
 |  | iPod | 37 | 0 | 35 |
 |  | Apple Watch | 36 | 0 | 35 |
 |  | MacBook Air | 28 | 0 | 15 |
-|  | iBook | 26 | 11 | 2 |
+|  | iBook | 26 | 5 | 20 |
 |  | Printer | 26 | 16 | 25 |
-|  | Keyboard | 25 | 22 | 3 |
+|  | Keyboard | 25 | 4 | 20 |
 |  | Mac mini | 21 | 0 | 20 |
 |  | Workgroup Server | 21 | 0 | 16 |
 |  | Compact Mac | 16 | 0 | 12 |
 |  | AirPods | 14 | 0 | 11 |
-|  | Mouse | 14 | 11 | 4 |
+|  | Mouse | 14 | 2 | 12 |
 |  | AirPort | 13 | 2 | 9 |
 |  | MacBook | 13 | 0 | 13 |
 |  | LC | 12 | 0 | 12 |
@@ -139,18 +140,18 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Remote | 2 | 1 | 1 |
 |  | Earbuds | 1 | 0 | 0 |
 |  | Scanner | 1 | 1 | 0 |
-| **5** | **Microsoft** | **78** | **26** | **53** |
+| **5** | **Microsoft** | **78** | **19** | **54** |
 |  | Surface Laptop | 17 | 5 | 7 |
-|  | Surface Pro | 16 | 4 | 14 |
+|  | Surface Pro | 16 | 2 | 14 |
 |  | Zune | 9 | 0 | 9 |
 |  | Surface Book | 6 | 2 | 4 |
 |  | ThinkPad | 5 | 0 | 5 |
-|  | Surface Go | 4 | 1 | 4 |
+|  | Surface Go | 4 | 0 | 4 |
 |  | Surface Hub | 4 | 4 | 1 |
-|  | Surface | 3 | 2 | 3 |
+|  | Surface | 3 | 0 | 3 |
 |  | Surface Laptop Go | 3 | 0 | 1 |
 |  | Surface Studio | 3 | 1 | 3 |
-|  | Surface Duo | 2 | 2 | 1 |
+|  | Surface Duo | 2 | 0 | 2 |
 |  | Surface Laptop Studio | 2 | 1 | 1 |
 |  | Surface table | 2 | 2 | 0 |
 |  | Surface Laptop SE | 1 | 1 | 0 |
@@ -177,15 +178,15 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Fire TV | 12 | 12 | 0 |
 |  | Chromecast | 7 | 2 | 3 |
 |  | Shield TV | 5 | 5 | 0 |
-| **9** | **Android phones and tablets** | **190** | **106** | **157** |
-|  | Pixel | 39 | 12 | 28 |
+| **9** | **Android phones and tablets** | **190** | **101** | **162** |
+|  | Pixel | 39 | 11 | 29 |
 |  | Galaxy Tab S | 33 | 24 | 33 |
 |  | Galaxy S | 25 | 2 | 23 |
 |  | Galaxy Tab A | 21 | 17 | 19 |
 |  | Galaxy Tab | 19 | 14 | 17 |
 |  | Nexus | 12 | 3 | 10 |
 |  | Galaxy Tab Active | 7 | 7 | 5 |
-|  | Galaxy Z | 6 | 6 | 0 |
+|  | Galaxy Z | 6 | 2 | 4 |
 |  | Galaxy Note | 5 | 2 | 3 |
 |  | Galaxy Tab Pro | 4 | 4 | 4 |
 |  | Galaxy Tab E | 4 | 4 | 1 |
@@ -245,8 +246,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NeXT Printers | 2 | 2 | 0 |
 |  | NeXT Keyboards | 2 | 2 | 0 |
 |  | NeXT Boards | 1 | 1 | 0 |
-| **13** | **Calculators** | **34** | **26** | **7** |
-|  | Voyager | 6 | 4 | 2 |
+| **13** | **Calculators** | **34** | **18** | **15** |
+|  | Voyager | 6 | 0 | 6 |
 |  | TI-83 | 3 | 2 | 1 |
 |  | Curta | 2 | 1 | 1 |
 |  | fx-82 | 2 | 1 | 0 |
@@ -262,13 +263,13 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Executive | 1 | 1 | 0 |
 |  | 141-PF | 1 | 1 | 0 |
 |  | Pocketronic | 1 | 1 | 0 |
-|  | HP-41 | 1 | 1 | 0 |
-|  | HP-65 | 1 | 1 | 0 |
+|  | HP-41 | 1 | 0 | 1 |
+|  | HP-65 | 1 | 0 | 1 |
 |  | Bowmar Brain | 1 | 1 | 0 |
 |  | HP 9100 | 1 | 1 | 0 |
-|  | HP-45 | 1 | 1 | 0 |
+|  | HP-45 | 1 | 0 | 1 |
 |  | TI SR | 1 | 1 | 0 |
-|  | HP-25 | 1 | 1 | 0 |
+|  | HP-25 | 1 | 0 | 1 |
 | **14** | **Personal music** | **13** | **11** | **2** |
 |  | Walkman | 4 | 2 | 2 |
 |  | Discman | 2 | 2 | 0 |
@@ -305,7 +306,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 3 | 0 |
 |  | Drobo | 1 | 1 | 1 |
 |  | TBS series | 1 | 1 | 0 |
-|  | **Total** | **2837** | **839** | **1867** |
+|  | **Total** | **2845** | **760** | **1937** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -357,7 +358,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (229 machines, 139 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 127 shapes to build)
 
 **Apple Newton** (8 machines, 3 shapes)
 
@@ -459,9 +460,9 @@ Treo 180 (2001), Treo 180g (2002), Treo 270 (2002), Treo 300 (2002), Treo 90 (20
 
 Visor (1999) *built*, Visor Deluxe (1999) *built*, Visor Solo (1999) *built*, Visor Platinum (2000) *built*, Visor Prism (2000), Visor Edge (2001), Visor Neo (2001), Visor Pro (2001).
 
-**Hewlett-Packard Palmtop PC** (1 machines, 1 shapes)
+**Hewlett-Packard Palmtop PC** (1 machines, 0 shapes)
 
-HP 200LX (1994).
+HP 200LX (1994) *built*.
 
 **IBM Simon** (1 machines, 1 shapes)
 
@@ -479,13 +480,17 @@ Motorola Droid (2009).
 
 DynaTAC 8000X (1983) *built*.
 
+**Motorola Flip** (1 machines, 0 shapes)
+
+Motorola KRZR K1 (2006) *built*.
+
 **Motorola MicroTAC** (1 machines, 1 shapes)
 
 MicroTAC (1989).
 
-**Motorola PEBL** (1 machines, 1 shapes)
+**Motorola PEBL** (1 machines, 0 shapes)
 
-PEBL U6 (2005).
+PEBL U6 (2005) *built*.
 
 **Motorola Pagers** (2 machines, 2 shapes)
 
@@ -519,9 +524,9 @@ Timeport L7089 (1999).
 
 V70 (2002).
 
-**Nokia Candybar** (28 machines, 3 shapes)
+**Nokia Candybar** (28 machines, 0 shapes)
 
-Nokia 1011 (1992), Nokia 2110 (1994) *built*, Nokia 3110 (1997) *built*, Nokia 6110 (1997) *built*, Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999), Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000) *built*, Nokia 8250 (2000), Nokia 3330 (2001) *built*, Nokia 5210 (2001) *built*, Nokia 6310 (2001) *built*, Nokia 8310 (2001) *built*, Nokia 3410 (2002) *built*, Nokia 3510 (2002) *built*, Nokia 6310i (2002) *built*, Nokia 1100 (2003) *built*, Nokia 3650 (2003) *built*, Nokia 6230 (2003) *built*, Nokia 6600 (2003) *built*, Nokia 7610 (2004), Nokia 1110 (2005) *built*, Nokia 6300 (2007) *built*.
+Nokia 1011 (1992) *built*, Nokia 2110 (1994) *built*, Nokia 3110 (1997) *built*, Nokia 6110 (1997) *built*, Nokia 5110 (1998) *built*, Nokia 5110 battery (1998) *built*, Nokia 3210 (1999) *built*, Nokia 8210 (1999) *built*, Nokia 3310 (2000) *built*, Nokia 3310 BMC-3 battery (2000) *built*, Nokia 3310 back cover (2000) *built*, Nokia 3310 front cover (2000) *built*, Nokia 6210 (2000) *built*, Nokia 8250 (2000) *built*, Nokia 3330 (2001) *built*, Nokia 5210 (2001) *built*, Nokia 6310 (2001) *built*, Nokia 8310 (2001) *built*, Nokia 3410 (2002) *built*, Nokia 3510 (2002) *built*, Nokia 6310i (2002) *built*, Nokia 1100 (2003) *built*, Nokia 3650 (2003) *built*, Nokia 6230 (2003) *built*, Nokia 6600 (2003) *built*, Nokia 7610 (2004) *built*, Nokia 1110 (2005) *built*, Nokia 6300 (2007) *built*.
 
 **Nokia Communicator** (5 machines, 5 shapes)
 
@@ -531,9 +536,13 @@ Nokia 9000 Communicator (1996), Nokia 9110 Communicator (1998), Nokia 9210 Commu
 
 Nokia E71 (2008) *built*.
 
-**Nokia Fashion** (2 machines, 2 shapes)
+**Nokia Fashion** (2 machines, 0 shapes)
 
-Nokia 7600 (2003), Nokia 7280 (2004).
+Nokia 7600 (2003) *built*, Nokia 7280 (2004) *built*.
+
+**Nokia Flip** (1 machines, 0 shapes)
+
+Nokia 6131 (2006) *built*.
 
 **Nokia Internet Tablet** (1 machines, 1 shapes)
 
@@ -543,13 +552,13 @@ Nokia 770 Internet Tablet (2005).
 
 Mobira Cityman 900 (1987).
 
-**Nokia N-Gage** (2 machines, 2 shapes)
+**Nokia N-Gage** (2 machines, 0 shapes)
 
-N-Gage (2003), N-Gage QD (2004).
+N-Gage (2003) *built*, N-Gage QD (2004) *built*.
 
-**Nokia Nseries** (11 machines, 11 shapes)
+**Nokia Nseries** (11 machines, 8 shapes)
 
-Nokia N70 (2005), Nokia N80 (2005), Nokia N90 (2005), Nokia N73 (2006), Nokia N91 (2006), Nokia N93 (2006), Nokia N82 (2007), Nokia N95 (2007), Nokia N900 (2009), Nokia N97 (2009), Nokia N8 (2010).
+Nokia N70 (2005) *built*, Nokia N80 (2005), Nokia N90 (2005), Nokia N73 (2006) *built*, Nokia N91 (2006), Nokia N93 (2006), Nokia N82 (2007) *built*, Nokia N95 (2007), Nokia N900 (2009), Nokia N97 (2009), Nokia N8 (2010).
 
 **Nokia Slider** (6 machines, 6 shapes)
 
@@ -635,6 +644,10 @@ Psion Series 7 (2000).
 
 Qualcomm pdQ 800 (1998).
 
+**Samsung Slider** (2 machines, 0 shapes)
+
+Samsung SGH-E250 (2006) *built*, Samsung SGH-E900 (2006) *built*.
+
 **Sharp Zaurus** (1 machines, 1 shapes)
 
 Sharp Zaurus SL-5500 (2001).
@@ -663,6 +676,10 @@ Siemens SL45 (2001) *built*, Siemens SL55 (2003).
 
 Siemens SX1 (2003).
 
+**Sony Ericsson Flip** (2 machines, 0 shapes)
+
+Sony Ericsson Z530i (2006) *built*, Sony Ericsson Z710i (2006) *built*.
+
 **Sony Ericsson K series** (3 machines, 3 shapes)
 
 Sony Ericsson K700 (2004), Sony Ericsson K750 (2005), Sony Ericsson K800 (2006).
@@ -670,6 +687,10 @@ Sony Ericsson K700 (2004), Sony Ericsson K750 (2005), Sony Ericsson K800 (2006).
 **Sony Ericsson P series** (3 machines, 2 shapes)
 
 Sony Ericsson P800 (2002), Sony Ericsson P900 (2003), Sony Ericsson P910 (2004).
+
+**Sony Ericsson Slider** (2 machines, 0 shapes)
+
+Sony Ericsson W580i (2007) *built*, Sony Ericsson W595 (2008) *built*.
 
 **Sony Ericsson T series** (2 machines, 0 shapes)
 
@@ -1255,7 +1276,7 @@ Timex Sinclair 1000 (1982).
 
 Yamaha CX5M (1984).
 
-### Phase 4: Apple (908 machines, 125 shapes to build)
+### Phase 4: Apple (908 machines, 78 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1297,9 +1318,9 @@ AppleColor High-Resolution RGB Monitor (1987), Apple High-Resolution Monochrome 
 
 HomePod (1st generation) (2018), HomePod mini (2020) *built*, HomePod (2nd generation) (2023).
 
-**Keyboard** (25 machines, 22 shapes)
+**Keyboard** (25 machines, 4 shapes)
 
-Lisa Keyboard (1983), Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984), Apple Desktop Bus Keyboard (1986), Macintosh Plus Keyboard (1986), Apple Extended Keyboard (1987), Apple Keyboard (M0116) (1987), Numeric Keypad II (1987), Apple Extended Keyboard II (1990), Apple Keyboard II (1990), Apple Adjustable Keyboard (1993), AppleDesign Keyboard (1994), Newton Keyboard (1994), Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998), Apple Pro Keyboard (2000), Apple Keyboard (white, 109 keys) (2003), Apple Wireless Keyboard (2003), Apple Keyboard (aluminium, 109 and 78 keys) (2007), Apple Wireless Keyboard (2007), Magic Keyboard (2015), Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017), Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021).
+Lisa Keyboard (1983) *built*, Macintosh Keyboard (1984) *built*, Macintosh Numeric Keypad (1984) *built*, Apple Desktop Bus Keyboard (1986) *built*, Macintosh Plus Keyboard (1986) *built*, Apple Extended Keyboard (1987) *built*, Apple Keyboard (M0116) (1987) *built*, Numeric Keypad II (1987), Apple Extended Keyboard II (1990) *built*, Apple Keyboard II (1990) *built*, Apple Adjustable Keyboard (1993) *built*, AppleDesign Keyboard (1994) *built*, Newton Keyboard (1994) *built*, Twentieth Anniversary Macintosh Keyboard (1997), Apple USB Keyboard (1998) *built*, Apple Pro Keyboard (2000) *built*, Apple Keyboard (white, 109 keys) (2003) *built*, Apple Wireless Keyboard (2003), Apple Keyboard (aluminium, 109 and 78 keys) (2007) *built*, Apple Wireless Keyboard (2007) *built*, Magic Keyboard (2015) *built*, Smart Keyboard for iPad (2015), Magic Keyboard with Numeric Keypad (2017) *built*, Magic Keyboard for iPad (2020), Magic Keyboard with Touch ID (2021) *built*.
 
 **LC** (12 machines, 0 shapes)
 
@@ -1333,9 +1354,9 @@ MacBook Pro (15-inch Glossy) (2006) *built*, MacBook Pro (17-inch) (2006) *built
 
 Macintosh II (1987) *built*, Macintosh IIx (1988) *built*, Macintosh IIci (1989) *built*, Macintosh IIcx (1989) *built*, Macintosh IIfx (1990) *built*, Macintosh IIsi (1990) *built*, Macintosh IIvi (1992) *built*, Macintosh IIvx (1992) *built*.
 
-**Mouse** (14 machines, 11 shapes)
+**Mouse** (14 machines, 2 shapes)
 
-Lisa Mouse (1983), Apple Mouse II (1984), Apple Mouse (A2M4015) (1985), Apple Desktop Bus Mouse (1986), Apple Mouse IIe (1986), Apple USB Mouse (1998) *built*, Apple Pro Mouse (2000), Apple Mighty Mouse (2005), Magic Mouse (1st generation) (2009), Magic Mouse (2nd generation) (2015), Magic Mouse (3rd generation) (2024), Apple Desktop Bus Mouse II, Apple Mouse IIc, Macintosh Mouse.
+Lisa Mouse (1983) *built*, Apple Mouse II (1984) *built*, Apple Mouse (A2M4015) (1985), Apple Desktop Bus Mouse (1986) *built*, Apple Mouse IIe (1986) *built*, Apple USB Mouse (1998) *built*, Apple Pro Mouse (2000) *built*, Apple Mighty Mouse (2005) *built*, Magic Mouse (1st generation) (2009) *built*, Magic Mouse (2nd generation) (2015) *built*, Magic Mouse (3rd generation) (2024) *built*, Apple Desktop Bus Mouse II *built*, Apple Mouse IIc, Macintosh Mouse *built*.
 
 **Network Server** (3 machines, 1 shapes)
 
@@ -1357,9 +1378,9 @@ Macintosh Portable (1989) *built*, Macintosh Portable (backlit screen) (1991) *b
 
 Power Macintosh 6100/60 (1994) *built*, Power Macintosh 6100/60AV (1994) *built*, Power Macintosh 7100/66 (1994) *built*, Power Macintosh 7100/66AV (1994) *built*, Power Macintosh 8100/110 (1994) *built*, Power Macintosh 8100/80 (1994) *built*, Power Macintosh 8100/80AV (1994) *built*, Power Macintosh 5200/75 LC (1995) *built*, Power Macintosh 5300/100 LC (1995) *built*, Power Macintosh 6100/66 (1995) *built*, Power Macintosh 6100/66 DOS Compatible (1995) *built*, Power Macintosh 6100/66AV (1995) *built*, Power Macintosh 6200/75 (1995) *built*, Power Macintosh 7100/80 (1995) *built*, Power Macintosh 7100/80AV (1995) *built*, Power Macintosh 7200/75 (1995) *built*, Power Macintosh 7200/90 (1995) *built*, Power Macintosh 7500/100 (1995) *built*, Power Macintosh 8100/100 (1995) *built*, Power Macintosh 8100/100AV (1995) *built*, Power Macintosh 8115/110 (1995) *built*, Power Macintosh 8500/120 (1995) *built*, Power Macintosh 9500/120 (1995) *built*, Power Macintosh 9500/132 (1995) *built*, Power Macintosh 9515/132 (1995) *built*, Power Macintosh 4400/160 (1996) *built*, Power Macintosh 5260/100 (1996) *built*, Power Macintosh 5260/120 (1996) *built*, Power Macintosh 5400/120 (1996) *built*, Power Macintosh 5400/180 (1996) *built*, Power Macintosh 6300/120 (1996) *built*, Power Macintosh 6300/160 (1996) *built*, Power Macintosh 6400/200 (1996) *built*, Power Macintosh 7200/120 (1996) *built*, Power Macintosh 7200/120 PC Compatible (1996) *built*, Power Macintosh 7215/90 (1996) *built*, Power Macintosh 7600/120 (1996) *built*, Power Macintosh 7600/132 (1996) *built*, Power Macintosh 8200/100 (1996) *built*, Power Macintosh 8200/120 (1996) *built*, Power Macintosh 8500/132 (1996) *built*, Power Macintosh 8500/150 (1996) *built*, Power Macintosh 8500/180 (1996) *built*, Power Macintosh 8515/120 (1996) *built*, Power Macintosh 9500/150 (1996) *built*, Power Macintosh 9500/180MP (1996) *built*, Power Macintosh 9500/200 (1996) *built*, Power Macintosh 4400/200 (1997) *built*, Power Macintosh 4400/200 PC Compatible (1997) *built*, Power Macintosh 5400/200 (1997) *built*, Power Macintosh 5500/225 (1997) *built*, Power Macintosh 5500/250 (1997) *built*, Power Macintosh 6500/225 (1997) *built*, Power Macintosh 6500/250 (1997) *built*, Power Macintosh 6500/275 (1997) *built*, Power Macintosh 6500/300 (1997) *built*, Power Macintosh 7220/200 (1997) *built*, Power Macintosh 7220/200 PC Compatible (1997) *built*, Power Macintosh 7300/166 (1997) *built*, Power Macintosh 7300/180 (1997) *built*, Power Macintosh 7300/180 PC Compatible (1997) *built*, Power Macintosh 7300/200 (1997) *built*, Power Macintosh 7600/200 (1997) *built*, Power Macintosh 8600/200 (1997) *built*, Power Macintosh 8600/250 (1997) *built*, Power Macintosh 8600/300 (1997) *built*, Power Macintosh 9600/200 (1997) *built*, Power Macintosh 9600/200MP (1997) *built*, Power Macintosh 9600/233 (1997) *built*, Power Macintosh 9600/300 (1997) *built*, Power Macintosh 9600/350 (1997) *built*, Power Macintosh G3 Desktop (1997) *built*, Power Macintosh G3 Mini Tower (1997) *built*, Twentieth Anniversary Macintosh (1997) *built*, Twentieth Anniversary Macintosh Bass Unit (1997) *built*, Twentieth Anniversary Macintosh Speaker Grille (1997) *built*, Power Macintosh G3 All-In-One (1998) *built*, Power Mac G4 (AGP Graphics) (1999) *built*, Power Mac G4 (PCI Graphics) (1999) *built*, Power Macintosh G3 (Blue and White) (1999) *built*, Power Mac G4 (Cube) (2000) *built*, Power Mac G4 (Gigabit Ethernet) (2000) *built*, Power Mac G4 (Digital Audio) (2001) *built*, Power Mac G4 (Quicksilver) (2001) *built*, Power Mac G4 (Mirrored Drive Doors) (2002) *built*, Power Mac G4 (Quicksilver 2002) *built*, Power Mac G4 (FW800) (2003) *built*, Power Mac G4 (Mirrored Drive Doors 2003) *built*, Power Mac G5 (2003) *built*, Power Mac G5 (June 2004) *built*, Power Mac G5 (Late 2004) *built*, Developer Transition Kit (2005) *built*, Power Mac G5 (Early 2005) *built*, Power Mac G5 (Late 2005) *built*.
 
-**PowerBook** (61 machines, 15 shapes)
+**PowerBook** (61 machines, 1 shapes)
 
-Macintosh PowerBook 100 (1991), Macintosh PowerBook 140 (1991), Macintosh PowerBook 170 (1991), Macintosh PowerBook 145 (1992), Macintosh PowerBook 160 (1992), Macintosh PowerBook 180 (1992), Macintosh PowerBook Duo 210 (1992), Macintosh PowerBook Duo 230 (1992), Macintosh PowerBook 145B (1993), Macintosh PowerBook 165 (1993), Macintosh PowerBook 165c (1993), Macintosh PowerBook 180c (1993), Macintosh PowerBook Duo 250 (1993), Macintosh PowerBook Duo 270c (1993), Macintosh PowerBook 150 (1994), Macintosh PowerBook 520 (1994), Macintosh PowerBook 520c (1994), Macintosh PowerBook 540 (1994), Macintosh PowerBook 540c (1994), Macintosh PowerBook Duo 280 (1994), Macintosh PowerBook Duo 280c (1994), Macintosh PowerBook 190 (1995), Macintosh PowerBook 190cs (1995), Macintosh PowerBook 500 with PowerPC (1995), Macintosh PowerBook 5300/100 (1995), Macintosh PowerBook 5300c/100 (1995), Macintosh PowerBook 5300ce/117 (1995), Macintosh PowerBook 5300cs/100 (1995), Macintosh PowerBook 550c (1995), Macintosh PowerBook Duo 2300c/100 (1995), Macintosh PowerBook 1400c/117 (1996), Macintosh PowerBook 1400c/133 (1996), Macintosh PowerBook 1400cs/117 (1996), Macintosh PowerBook 1400c/166 (1997), Macintosh PowerBook 1400cs/133 (1997), Macintosh PowerBook 1400cs/166 (1997), Macintosh PowerBook 2400c/180 (1997), Macintosh PowerBook 3400c/180 (1997), Macintosh PowerBook 3400c/200 (1997), Macintosh PowerBook 3400c/240 (1997), PowerBook G3 (1997), PowerBook G3 Series (1998), PowerBook (FireWire) (2000), PowerBook G4 (2001), PowerBook G4 (Gigabit Ethernet) (2001), PowerBook G4 (1GHz/867MHz) (2002), PowerBook G4 (DVI) (2002), PowerBook G4 (12-inch DVI) (2003), PowerBook G4 (12-inch) (2003), PowerBook G4 (15-inch FW800) (2003), PowerBook G4 (17-inch 1.33GHz) (2003), PowerBook G4 (17-inch) (2003), PowerBook G4 (12-inch 1.33GHz) (2004), PowerBook G4 (15-inch 1.5/1.33GHz) (2004), PowerBook G4 (17-inch 1.5GHz) (2004), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (12-inch) (2005), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (15-inch) (2005), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (17-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (12-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (15-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (17-inch) (2005).
+Macintosh PowerBook 100 (1991) *built*, Macintosh PowerBook 140 (1991) *built*, Macintosh PowerBook 170 (1991) *built*, Macintosh PowerBook 145 (1992) *built*, Macintosh PowerBook 160 (1992) *built*, Macintosh PowerBook 180 (1992) *built*, Macintosh PowerBook Duo 210 (1992) *built*, Macintosh PowerBook Duo 230 (1992) *built*, Macintosh PowerBook 145B (1993) *built*, Macintosh PowerBook 165 (1993) *built*, Macintosh PowerBook 165c (1993) *built*, Macintosh PowerBook 180c (1993) *built*, Macintosh PowerBook Duo 250 (1993) *built*, Macintosh PowerBook Duo 270c (1993) *built*, Macintosh PowerBook 150 (1994) *built*, Macintosh PowerBook 520 (1994) *built*, Macintosh PowerBook 520c (1994) *built*, Macintosh PowerBook 540 (1994) *built*, Macintosh PowerBook 540c (1994) *built*, Macintosh PowerBook Duo 280 (1994) *built*, Macintosh PowerBook Duo 280c (1994) *built*, Macintosh PowerBook 190 (1995) *built*, Macintosh PowerBook 190cs (1995) *built*, Macintosh PowerBook 500 with PowerPC (1995) *built*, Macintosh PowerBook 5300/100 (1995) *built*, Macintosh PowerBook 5300c/100 (1995) *built*, Macintosh PowerBook 5300ce/117 (1995) *built*, Macintosh PowerBook 5300cs/100 (1995) *built*, Macintosh PowerBook 550c (1995) *built*, Macintosh PowerBook Duo 2300c/100 (1995) *built*, Macintosh PowerBook 1400c/117 (1996) *built*, Macintosh PowerBook 1400c/133 (1996) *built*, Macintosh PowerBook 1400cs/117 (1996) *built*, Macintosh PowerBook 1400c/166 (1997) *built*, Macintosh PowerBook 1400cs/133 (1997) *built*, Macintosh PowerBook 1400cs/166 (1997) *built*, Macintosh PowerBook 2400c/180 (1997) *built*, Macintosh PowerBook 3400c/180 (1997) *built*, Macintosh PowerBook 3400c/200 (1997) *built*, Macintosh PowerBook 3400c/240 (1997) *built*, PowerBook G3 (1997) *built*, PowerBook G3 Series (1998) *built*, PowerBook (FireWire) (2000) *built*, PowerBook G4 (2001) *built*, PowerBook G4 (Gigabit Ethernet) (2001) *built*, PowerBook G4 (1GHz/867MHz) (2002) *built*, PowerBook G4 (DVI) (2002) *built*, PowerBook G4 (12-inch DVI) (2003) *built*, PowerBook G4 (12-inch) (2003) *built*, PowerBook G4 (15-inch FW800) (2003) *built*, PowerBook G4 (17-inch 1.33GHz) (2003), PowerBook G4 (17-inch) (2003), PowerBook G4 (12-inch 1.33GHz) (2004) *built*, PowerBook G4 (15-inch 1.5/1.33GHz) (2004) *built*, PowerBook G4 (17-inch 1.5GHz) (2004), PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (12-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (15-inch) (2005) *built*, PowerBook G4 (12-inch 1.5 GHz, 15-inch 1.67/1.5GHz, 17-inch 1.67 GHz) (17-inch) (2005), PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (12-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (15-inch) (2005) *built*, PowerBook G4 (12-inch, 15-inch, 17-inch Double-Layer SD) (17-inch) (2005).
 
 **Printer** (26 machines, 16 shapes)
 
@@ -1401,9 +1422,9 @@ Xserve (2002) *built*, Xserve (Slot Load) (2003) *built*, Xserve G4 Cluster Node
 
 eMac (2002) *built*, eMac (ATI Graphics) (2003) *built*, eMac (USB 2.0) (2004) *built*, eMac (2005) *built*.
 
-**iBook** (26 machines, 11 shapes)
+**iBook** (26 machines, 5 shapes)
 
-iBook (1999), iBook G3 AirPort card (1999), iBook G3 RAM shield (1999), iBook G3 battery (1999), iBook G3 battery door (1999), iBook G3 keyboard (1999), iBook G3 power adapter (1999), iBook (FireWire) (2000), iBook SE (2000), iBook (Dual USB) (2001), iBook (Late 2001), iBook (14.1 LCD) (2002), iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (12-inch) (2002), iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (14-inch) (2002), iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (12-inch) (2002), iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (14-inch) (2002), iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (12-inch) (2003), iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (14-inch) (2003), iBook G4 (2003, 12-inch), iBook G4 (2003, 14-inch), iBook G4 (Early 2004) (12-inch), iBook G4 (Early 2004) (14-inch), iBook G4 (Late 2004) (12-inch), iBook G4 (Late 2004) (14-inch), iBook G4 (Mid 2005) (12-inch), iBook G4 (Mid 2005) (14-inch).
+iBook (1999) *built*, iBook G3 AirPort card (1999), iBook G3 RAM shield (1999), iBook G3 battery (1999), iBook G3 battery door (1999), iBook G3 keyboard (1999) *built*, iBook G3 power adapter (1999), iBook (FireWire) (2000) *built*, iBook SE (2000) *built*, iBook (Dual USB) (2001) *built*, iBook (Late 2001) *built*, iBook (14.1 LCD) (2002) *built*, iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (12-inch) (2002) *built*, iBook (16 VRAM), iBook (14.1 LCD 16 VRAM) (14-inch) (2002) *built*, iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (12-inch) (2002) *built*, iBook (Opaque 16 VRAM), (32 VRAM), (14.1 LCD 32 VRAM) (14-inch) (2002) *built*, iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (12-inch) (2003) *built*, iBook (800 MHz 32 VRAM), iBook (900 MHz 32 VRAM), iBook (14.1 LCD 900 MHz 32 VRAM) (14-inch) (2003) *built*, iBook G4 (2003, 12-inch) *built*, iBook G4 (2003, 14-inch) *built*, iBook G4 (Early 2004) (12-inch) *built*, iBook G4 (Early 2004) (14-inch) *built*, iBook G4 (Late 2004) (12-inch) *built*, iBook G4 (Late 2004) (14-inch) *built*, iBook G4 (Mid 2005) (12-inch) *built*, iBook G4 (Mid 2005) (14-inch) *built*.
 
 **iMac** (68 machines, 0 shapes)
 
@@ -1425,27 +1446,27 @@ iPod (Scroll Wheel) (2001) *built*, iPod (Touch Wheel) (2002) *built*, iPod (Doc
 
 Wired earphones / 有線イヤホン *built*.
 
-### Phase 5: Microsoft (78 machines, 26 shapes to build)
+### Phase 5: Microsoft (78 machines, 19 shapes to build)
 
 **ThinkPad** (5 machines, 0 shapes)
 
 ThinkPad X220 (2011) *built*, ThinkPad X220 and X230 battery (2011) *built*, ThinkPad X230 (2012) *built*, ThinkPad T440p (2013) *built*, ThinkPad T440p battery (2013) *built*.
 
-**Surface** (3 machines, 2 shapes)
+**Surface** (3 machines, 0 shapes)
 
-Surface RT (2012), Surface 2 (2013) *built*, Surface 3 (2015).
+Surface RT (2012) *built*, Surface 2 (2013) *built*, Surface 3 (2015) *built*.
 
 **Surface Book** (6 machines, 2 shapes)
 
 Surface Book (2015), Surface Book with Performance Base (2016), Surface Book 2 (13.5-inch) (2017), Surface Book 2 (15-inch) (2017), Surface Book 3 (13.5-inch) (2020), Surface Book 3 (15-inch) (2020).
 
-**Surface Duo** (2 machines, 2 shapes)
+**Surface Duo** (2 machines, 0 shapes)
 
-Surface Duo (2020), Surface Duo 2 (2021).
+Surface Duo (2020) *built*, Surface Duo 2 (2021) *built*.
 
-**Surface Go** (4 machines, 1 shapes)
+**Surface Go** (4 machines, 0 shapes)
 
-Surface Go (2018), Surface Go 2 (2020), Surface Go 3 (2021), Surface Go 4 (2023).
+Surface Go (2018) *built*, Surface Go 2 (2020) *built*, Surface Go 3 (2021) *built*, Surface Go 4 (2023) *built*.
 
 **Surface Hub** (4 machines, 4 shapes)
 
@@ -1471,9 +1492,9 @@ Surface Laptop Studio (2021), Surface Laptop Studio 2 (2023).
 
 Surface Neo (2019).
 
-**Surface Pro** (16 machines, 4 shapes)
+**Surface Pro** (16 machines, 2 shapes)
 
-Surface Pro (2013), Surface Pro 2 (2013), Surface Pro 3 (2014), Surface Pro 4 (2015) *built*, Surface Pro (2017) *built*, Surface Pro 6 (2018) *built*, Surface Pro 7 (2019) *built*, Surface Pro X (1st generation) (2019) *built*, Surface Pro X (2nd generation) (2020) *built*, Surface Pro 7+ (2021) *built*, Surface Pro 8 (2021) *built*, Surface Pro 9 (2022) *built*, Surface Pro 10 (2024) *built*, Surface Pro 11th Edition (2024) *built*, Surface Pro 12-inch (2025), Surface Pro 12th Edition (2026).
+Surface Pro (2013) *built*, Surface Pro 2 (2013) *built*, Surface Pro 3 (2014) *built*, Surface Pro 4 (2015) *built*, Surface Pro (2017) *built*, Surface Pro 6 (2018) *built*, Surface Pro 7 (2019) *built*, Surface Pro X (1st generation) (2019) *built*, Surface Pro X (2nd generation) (2020) *built*, Surface Pro 7+ (2021) *built*, Surface Pro 8 (2021) *built*, Surface Pro 9 (2022) *built*, Surface Pro 10 (2024) *built*, Surface Pro 11th Edition (2024) *built*, Surface Pro 12-inch (2025), Surface Pro 12th Edition (2026).
 
 **Surface Studio** (3 machines, 1 shapes)
 
@@ -1577,15 +1598,15 @@ Shield TV (2015), Shield TV Pro (2015), Shield TV (2017), Shield TV (2019), Shie
 
 Roku DVP (N1000) (2008), Roku HD (N1100) (2009), Roku HD-XR (N1101) (2009), Roku SD (N1050) (2009), Roku HD (2000) (2010), Roku XD (2050) (2010), Roku XDS (2100) (2010), Roku 2 HD (3000) (2011), Roku 2 XD (3050) (2011), Roku 2 XS (3100) (2011), Roku LT (2400) (2011), Roku HD (2500) (2012), Roku LT (2450) (2012), Roku Streaming Stick, MHL (3400, 3420) (2012), Roku 1, SE (2710) (2013), Roku 2 (2720) (2013), Roku 3 (4200) (2013), Roku LT (2700) (2013), Roku Streaming Stick, HDMI (3500) (2014), Roku 2 (4210) (2015), Roku 3 (4230) (2015), Roku 4 (4400) (2015), Roku Express (3700) (2016), Roku Express+ (3710) (2016), Roku Premiere (4620) (2016), Roku Premiere+ (4630) (2016), Roku Streaming Stick (3600) (2016), Roku Ultra (4640) (2016), Roku Express (3900) (2017), Roku Express+ (3910) (2017), Roku Streaming Stick (3800) (2017), Roku Streaming Stick+ (3810) (2017), Roku Ultra (4660) (2017), Roku Premiere (3920) (2018), Roku Premiere+ (3921) (2018), Roku Ultra (4661) (2018), Roku Express+ (3931) (2019), Roku Express, SE, LE (3930) (2019), Roku Ultra (4670) (2019), Roku Ultra LT (4662) (2019), Roku Streambar (9102) (2020), Roku Ultra (4800) (2020), Roku Express 4K (3940) (2021), Roku Express 4K+ (3941) (2021), Roku Streambar Pro (9101) (2021), Roku Streaming Stick 4K (3820) (2021), Roku Streaming Stick 4K+ (3821) (2021), Roku Ultra LT (4801) (2021), Roku Express (3960) (2022), Roku Ultra (4802) (2022), Roku Streambar SE (9104) (2024), Roku Ultra (4850) (2024), Roku Streaming Stick HD (3840) (2025), Roku Streaming Stick Plus (3830) (2025).
 
-### Phase 9: Android phones and tablets (190 machines, 106 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 101 shapes to build)
 
 **Google Nexus** (12 machines, 3 shapes)
 
 Nexus One (2010) *built*, Nexus S (2010) *built*, Galaxy Nexus (2011) *built*, Nexus 10 (2012), Nexus 4 (2012) *built*, Nexus 7 (2012) *built*, Nexus 5 (2013) *built*, Nexus 7 (2013) *built*, Nexus 6 (2014), Nexus 9 (2014) *built*, Nexus 5X (2015), Nexus 6P (2015) *built*.
 
-**Google Pixel** (39 machines, 12 shapes)
+**Google Pixel** (39 machines, 11 shapes)
 
-Pixel (2016) *built*, Pixel XL (2016) *built*, Pixel 2 (2017) *built*, Pixel 2 XL (2017), Pixel 3 (2018), Pixel 3 XL (2018), Pixel 3a (2019) *built*, Pixel 3a XL (2019) *built*, Pixel 4 (2019), Pixel 4 XL (2019), Pixel 4a (2020) *built*, Pixel 4a (5G) (2020), Pixel 5 (2020) *built*, Pixel 5a (2021), Pixel 6 (2021) *built*, Pixel 6 Pro (2021) *built*, Pixel 6a (2022) *built*, Pixel 7 (2022) *built*, Pixel 7 Pro (2022) *built*, Pixel 7a (2023) *built*, Pixel 8 (2023) *built*, Pixel 8 Pro (2023) *built*, Pixel Fold (2023), Pixel Tablet (2023), Pixel 8a (2024) *built*, Pixel 9 (2024) *built*, Pixel 9 Pro (2024) *built*, Pixel 9 Pro Fold (2024), Pixel 9 Pro XL (2024) *built*, Pixel 10 (2025) *built*, Pixel 10 Pro (2025) *built*, Pixel 10 Pro Fold (2025), Pixel 10 Pro XL (2025) *built*, Pixel 9a (2025) *built*, Pixel 10a (2026) *built*, Pixel 11 (2026) *built*, Pixel 11 Pro (2026) *built*, Pixel 11 Pro Fold (2026), Pixel 11 Pro XL (2026) *built*.
+Pixel (2016) *built*, Pixel XL (2016) *built*, Pixel 2 (2017) *built*, Pixel 2 XL (2017), Pixel 3 (2018), Pixel 3 XL (2018), Pixel 3a (2019) *built*, Pixel 3a XL (2019) *built*, Pixel 4 (2019), Pixel 4 XL (2019), Pixel 4a (2020) *built*, Pixel 4a (5G) (2020), Pixel 5 (2020) *built*, Pixel 5a (2021), Pixel 6 (2021) *built*, Pixel 6 Pro (2021) *built*, Pixel 6a (2022) *built*, Pixel 7 (2022) *built*, Pixel 7 Pro (2022) *built*, Pixel 7a (2023) *built*, Pixel 8 (2023) *built*, Pixel 8 Pro (2023) *built*, Pixel Fold (2023) *built*, Pixel Tablet (2023), Pixel 8a (2024) *built*, Pixel 9 (2024) *built*, Pixel 9 Pro (2024) *built*, Pixel 9 Pro Fold (2024), Pixel 9 Pro XL (2024) *built*, Pixel 10 (2025) *built*, Pixel 10 Pro (2025) *built*, Pixel 10 Pro Fold (2025), Pixel 10 Pro XL (2025) *built*, Pixel 9a (2025) *built*, Pixel 10a (2026) *built*, Pixel 11 (2026) *built*, Pixel 11 Pro (2026) *built*, Pixel 11 Pro Fold (2026), Pixel 11 Pro XL (2026) *built*.
 
 **HTC Dream** (1 machines, 1 shapes)
 
@@ -1651,9 +1672,9 @@ Galaxy Tab Pro 10.1 (2014), Galaxy Tab Pro 12.2 (2014), Galaxy Tab Pro 8.4 (2014
 
 Galaxy Tab S 10.5 (2014), Galaxy Tab S 8.4 (2014), Galaxy Tab S2 8.0 (2015), Galaxy Tab S2 9.7 (2015) *built*, Galaxy Tab S2 8.0 (2016), Galaxy Tab S2 9.7 (2016) *built*, Galaxy Tab S3 (2017), Galaxy Tab S4 (2018), Galaxy Tab S5e (2019) *built*, Galaxy Tab S6 (2019), Galaxy Tab S6 Lite (2020) *built*, Galaxy Tab S7 (2020), Galaxy Tab S7+ (2020), Galaxy Tab S7 FE (2021) *built*, Galaxy Tab S6 Lite (2022) *built*, Galaxy Tab S8 (2022), Galaxy Tab S8 Ultra (2022) *built*, Galaxy Tab S8+ (2022), Galaxy Tab S9 (2023), Galaxy Tab S9 FE (2023), Galaxy Tab S9 FE+ (2023), Galaxy Tab S9 Ultra (2023), Galaxy Tab S9+ (2023), Galaxy Tab S10 Ultra (2024), Galaxy Tab S10+ (2024), Galaxy Tab S6 Lite (2024) *built*, Galaxy Tab S10 FE (2025) *built*, Galaxy Tab S10 FE+ (2025), Galaxy Tab S10 Lite (2025), Galaxy Tab S11 (2025), Galaxy Tab S11 Ultra (2025), Galaxy Tab S12 Ultra (2026), Galaxy Tab S12+ (2026).
 
-**Samsung Galaxy Z** (6 machines, 6 shapes)
+**Samsung Galaxy Z** (6 machines, 2 shapes)
 
-Galaxy Fold (2019), Galaxy Z Flip (2020), Galaxy Z Fold2 (2020), Galaxy Z Flip4 (2022), Galaxy Z Fold4 (2022), Galaxy Z Fold7 (2025).
+Galaxy Fold (2019), Galaxy Z Flip (2020), Galaxy Z Fold2 (2020) *built*, Galaxy Z Flip4 (2022) *built*, Galaxy Z Fold4 (2022) *built*, Galaxy Z Fold7 (2025) *built*.
 
 ### Phase 10: Other small boards (58 machines, 58 shapes to build)
 
@@ -1849,7 +1870,7 @@ NeXT Keyboard, NeXT Mouse.
 
 NeXT Laser Printer (1988), NeXT Color Printer.
 
-### Phase 13: Calculators (34 machines, 26 shapes to build)
+### Phase 13: Calculators (34 machines, 18 shapes to build)
 
 **Bowmar Brain** (1 machines, 1 shapes)
 
@@ -1887,29 +1908,29 @@ HP 48GX (1993).
 
 HP 9100A (1968).
 
-**Hewlett-Packard HP-25** (1 machines, 1 shapes)
+**Hewlett-Packard HP-25** (1 machines, 0 shapes)
 
-HP-25 (1975).
+HP-25 (1975) *built*.
 
 **Hewlett-Packard HP-35** (1 machines, 0 shapes)
 
 HP-35 (1972) *built*.
 
-**Hewlett-Packard HP-41** (1 machines, 1 shapes)
+**Hewlett-Packard HP-41** (1 machines, 0 shapes)
 
-HP-41C (1979).
+HP-41C (1979) *built*.
 
-**Hewlett-Packard HP-45** (1 machines, 1 shapes)
+**Hewlett-Packard HP-45** (1 machines, 0 shapes)
 
-HP-45 (1973).
+HP-45 (1973) *built*.
 
-**Hewlett-Packard HP-65** (1 machines, 1 shapes)
+**Hewlett-Packard HP-65** (1 machines, 0 shapes)
 
-HP-65 (1974).
+HP-65 (1974) *built*.
 
-**Hewlett-Packard Voyager** (6 machines, 4 shapes)
+**Hewlett-Packard Voyager** (6 machines, 0 shapes)
 
-HP-11C (1981), HP-12C (1981) *built*, HP-10C (1982), HP-15C (1982) *built*, HP-16C (1982), HP 12c Platinum (2003).
+HP-11C (1981) *built*, HP-12C (1981) *built*, HP-10C (1982) *built*, HP-15C (1982) *built*, HP-16C (1982) *built*, HP 12c Platinum (2003) *built*.
 
 **Sharp EL-8** (1 machines, 1 shapes)
 

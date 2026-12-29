@@ -8,6 +8,7 @@ import type { Material, Vec3 } from "../kit.ts";
 import { type Point, roundRect, shapeOf, sheet, softNormals, solid, type Solid, type SolidOptions } from "../solid.ts";
 import { written } from "./calculator-letters.ts";
 import { seam } from "./parts.ts";
+import { eased } from "./pocket-parts.ts";
 
 type Frame = THREE.Matrix4;
 
@@ -155,6 +156,28 @@ export function keypad(keys: readonly CalculatorKey[], kinds: Readonly<Record<st
   const names = [...sorted(said, ({ says }) => `${says.ink} ${says.thick} ${says.fine ?? false}`)].map(([kind, some]) =>
     together(some[0].says.ink, some.map(({ part }) => part), at, `names-${kind}`, { weight: 0, ...(some[0].says.fine ? { only: "mesh" } : {}) }, some[0].says.thick));
   return [...(well.length ? [solid("hole", mergeGeometries(well), at, { weight: 0, only: "mesh" })] : []), ...caps, ...names];
+}
+
+/** The dark floor is behind the plate. The caps start there so their skirts
+ * still cover the opening at the end of a press. */
+export function insetKeys(keys: readonly CalculatorKey[], kinds: Readonly<Record<string, CapKind>>, mat: Material, outline: Point[], at: Frame): Solid[] {
+  const depth = 0.8;
+  const holes = keys.map(({ x, y, w, h }) => spot(x, y, w + 0.8, h + 0.8, 0.85, 1));
+  const caps = Object.fromEntries(Object.entries(kinds).map(([name, kind]): [string, CapKind] => {
+    const { height, inset: [side, front, back], round } = kind.shape;
+    return [name, {
+      ...kind,
+      well: 0,
+      made: (key, plain) => capGeometry(key.w, key.h, { high: height, side, front, back, round }, plain),
+    }];
+  }));
+  return [
+    sheet("hole", outline, at, { weight: 0, lift: 0.02, only: "mesh" }),
+    solid(mat, eased(outline, 0.03, depth, { holes, front: 0.3, ends: [false, true], steps: 2 }), at, {
+      line: sheet(mat, outline, at, { lift: depth }).mesh, weight: 0.5, tint: true,
+    }),
+    ...keypad(keys, caps, at),
+  ];
 }
 
 /** A flat frame round an opening, `high` out of its face. */

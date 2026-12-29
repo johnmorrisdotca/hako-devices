@@ -1,4 +1,6 @@
+import { appleDesignKeyboard, appleKeyboardAluminium, lisaKeyboard, newtonKeyboard, appleKeyboardII, appleKeyboardM0116, appleKeyboardWhite, appleProKeyboard, appleUsbKeyboard, appleWirelessKeyboard2007, magicKeyboard2015, magicKeyboard2021, magicKeyboardNumeric, desktopBusKeyboard, extendedKeyboard, extendedKeyboardII, macNumericKeypad, macPlusKeyboard } from "./apple-keyboards.ts";
 // The small machines described as solids, by their catalogue keys. Each is made when it is asked for.
+import { desktopBusMouse, desktopBusMouseII, lisaMouse, macintoshMouse, magicMouse1, magicMouse2, magicMouse3, mightyMouse, mouseII, mouseIIe, proMouse } from "./apple-mice.ts";
 import type { Making } from "../doors.ts";
 import { amiga1000, amigaKeyboard, amigaMouse } from "./amiga-1000.ts";
 import { theA500Mini, theC64Mini } from "./retro-minis.ts";
@@ -46,7 +48,7 @@ import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
 import { APPLE_GADGETS } from "./apple.ts";
-import { IBOOK } from "./ibook.ts";
+import { CLAMSHELL_IBOOKS, IBOOK } from "./ibook.ts";
 import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
@@ -73,6 +75,8 @@ import { DISC_CASES } from "./disc-cases.ts";
 import { APPLE_SMALL } from "./apple-small.ts";
 import { BATTERIES } from "./batteries.ts";
 import { CANDYBAR_GADGETS } from "./candybars.ts";
+import { FOLDING_GADGETS } from "./foldings.ts";
+import { adjustableKeyboard } from "./apple-adjustable.ts";
 import { RAM } from "./ram.ts";
 import { REELS } from "./reels.ts";
 import { REMOTES } from "./remotes.ts";
@@ -146,6 +150,36 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "zx-spectrum-16k-48k": zxSpectrum,
   "the-spectrum-2024": theSpectrum,
   "apple-usb-mouse": roundMouse,
+  "macintosh-plus-keyboard": macPlusKeyboard,
+  "macintosh-numeric-keypad": macNumericKeypad,
+  "apple-keyboard-m0116": appleKeyboardM0116,
+  "apple-desktop-bus-keyboard": desktopBusKeyboard,
+  "apple-keyboard-ii": appleKeyboardII,
+  "apple-extended-keyboard": extendedKeyboard,
+  "apple-extended-keyboard-ii": extendedKeyboardII,
+  "apple-usb-keyboard": appleUsbKeyboard,
+  "apple-pro-keyboard": appleProKeyboard,
+  "apple-keyboard-white": appleKeyboardWhite,
+  "apple-keyboard-aluminium": appleKeyboardAluminium,
+  "lisa-keyboard": lisaKeyboard,
+  "apple-adjustable-keyboard": adjustableKeyboard,
+  "appledesign-keyboard": appleDesignKeyboard,
+  "newton-keyboard": newtonKeyboard,
+  "apple-wireless-keyboard-2007": appleWirelessKeyboard2007,
+  "magic-keyboard-2015": magicKeyboard2015,
+  "magic-keyboard-numeric": magicKeyboardNumeric,
+  "magic-keyboard-2021": magicKeyboard2021,
+  "apple-lisa-mouse": lisaMouse,
+  "apple-macintosh-mouse": macintoshMouse,
+  "apple-mouse-ii": mouseII,
+  "apple-mouse-iie": mouseIIe,
+  "apple-desktop-bus-mouse": desktopBusMouse,
+  "apple-desktop-bus-mouse-ii": desktopBusMouseII,
+  "apple-pro-mouse": proMouse,
+  "apple-mighty-mouse": mightyMouse,
+  "apple-magic-mouse-1st-generation": magicMouse1,
+  "apple-magic-mouse-2nd-generation": magicMouse2,
+  "apple-magic-mouse-3rd-generation": magicMouse3,
   "amazon-kindle": kindle,
   "nintendo-entertainment-system-nes-001": nes,
   "family-computer-famicom": famicom,
@@ -264,7 +298,9 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...CALCULATOR_GADGETS,
   ...POCKET_GADGETS,
   ...CANDYBAR_GADGETS,
+  ...FOLDING_GADGETS,
   ...APPLE_GADGETS,
+  ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
   "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),
 };
