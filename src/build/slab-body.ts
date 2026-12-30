@@ -390,10 +390,14 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
 
 function drawWords(add: SlabAdd, body: SlabBody, W: number, H: number, t: number) {
   const at = placer(body, W, H);
-  for (const [face, word, x, y, high, material, turn = 0] of SLAB_WORDS[body.key] ?? []) {
+  for (const [face, word, x, y, high, material, turn = 0, wide] of SLAB_WORDS[body.key] ?? []) {
     const back = face === "back";
-    for (const ink of printed(material, word, high, place(), { turn }))
-      add(material, ink.mesh.clone().applyMatrix4(ink.at), [...at(back ? W - x : x, y), back ? -t - 0.08 : 0.2], [0, back ? 180 : 0, 0]);
+    const framed = word.startsWith("[");
+    const inks = printed(material, framed ? word.slice(1, -1) : word, high, place(), { turn, wide, framed });
+    const [px, py] = at(back ? W - x : x, y);
+    const where: Vec3 = face === "top" ? [px, py + 0.08, -t / 2] : [px, py, back ? -t - 0.08 : 0.2];
+    const facing: Vec3 = face === "top" ? [-90, 0, 0] : [0, back ? 180 : 0, 0];
+    for (const ink of inks) add(material, ink.mesh.clone().applyMatrix4(ink.at), where, facing);
   }
 }
 

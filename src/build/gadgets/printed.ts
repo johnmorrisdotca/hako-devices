@@ -11,13 +11,14 @@ const HEAVY: Readonly<Record<string, readonly Point[]>> = {
   v: [[-0.34, 0.18], [-0.15, 0.18], [0, -0.3], [0.15, 0.18], [0.34, 0.18], [0.09, -0.5], [-0.09, -0.5]],
 };
 
-/** How a word is set: `wide` is its whole width in millimetres, `weight` its stroke as a part of the height, `lean` how far it slopes, `turn` degrees on the face, `heavy` filled letters where there are any. */
+/** How a word is set: `wide` is its whole width in millimetres, `weight` its stroke as a part of the height, `lean` how far it slopes, `turn` degrees on the face, `heavy` filled letters where there are any, `framed` a frame with round corners about it. */
 export interface Setting {
   wide?: number;
   weight?: number;
   lean?: number;
   turn?: number;
   heavy?: boolean;
+  framed?: boolean;
 }
 
 /** The height of a domed face under each point of a word. */
@@ -45,18 +46,27 @@ function drape(ink: Solid, on: Under): void {
   for (const line of ink.pen?.lines ?? []) for (const point of line) point[2] += on(point[0], point[1]);
 }
 
+/** A frame with round corners about a word of that height. */
+function around(flat: readonly (readonly Point[])[], high: number): Point[] {
+  const half = Math.max(...flat.flat().map(([x]) => Math.abs(x))) + high * 0.8;
+  const [up, r] = [high * 1.05, high * 0.45];
+  const corner = (cx: number, cy: number, from: number) => [0, 45, 90].map((turn): Point => [cx + r * Math.cos(((from + turn) * Math.PI) / 180), cy + r * Math.sin(((from + turn) * Math.PI) / 180)]);
+  const out = [...corner(half - r, up - r, 0), ...corner(r - half, up - r, 90), ...corner(r - half, r - up, 180), ...corner(half - r, r - up, 270)];
+  return [...out, out[0]];
+}
+
 /** Smaller capitals than these are in the model only: they are too fine for a line drawing. */
 const DRAWN = 4;
 
 /** A word about the middle of its frame, its capitals `high` tall, lying on the face; `on` is how far a domed face stands out under each of its points. */
-export function printed(mat: Material, word: string, high: number, at: ReturnType<typeof place>, { wide, weight = 0.13, lean, turn = 0, heavy = false, on, ...more }: SolidOptions & Setting & { on?: Under } = {}): Solid[] {
+export function printed(mat: Material, word: string, high: number, at: ReturnType<typeof place>, { wide, weight = 0.13, lean, turn = 0, heavy = false, framed = false, on, ...more }: SolidOptions & Setting & { on?: Under } = {}): Solid[] {
   const face = at.clone().multiply(place(0, 0, 0, 0, 0, turn));
   if (high < DRAWN) more.only ??= "mesh";
   if (!heavy) {
     const flat = lines(word, high, { wide, lean });
     const ink = strokes(mat, on ? flat.map(short) : flat, high * weight, face, more, 0.05);
     if (on) drape(ink, on);
-    return [ink];
+    return framed ? [ink, strokes(mat, [around(flat, high)], high * 0.1, face, more, 0.05)] : [ink];
   }
   const gap = 0.07;
   const sizes = [...word].map((sign) => {

@@ -1,7 +1,8 @@
-// The words printed on the phones, tablets and readers that are rows of numbers, in plain letters. A front word is measured from the left and from the top of the slab; a back word the same as seen from behind.
+// The words printed on the phones, tablets, players and readers that are rows of numbers, in plain letters. A front word is measured from the left and from the top of the slab; a back word the same as seen from behind.
+// A top word lies on the top end, measured from the left as seen from the front. Every word is one read on a photograph of that device; a word in square brackets stands in a rounded frame.
 import type { Material } from "./kit.ts";
 
-export type SlabWord = readonly [face: "front" | "back", word: string, x: number, y: number, high: number, material: Material, turn?: number];
+export type SlabWord = readonly [face: "front" | "back" | "top", word: string, x: number, y: number, high: number, material: Material, turn?: number, wide?: number];
 
 export const SLAB_WORDS: Readonly<Record<string, readonly SlabWord[]>> = {
   "samsung-galaxy-note": [["front", "SAMSUNG", 41.5, 11.2, 2.4, "steel"], ["back", "SAMSUNG", 41.5, 46, 4.2, "steel"]],
@@ -13,5 +14,32 @@ export const SLAB_WORDS: Readonly<Record<string, readonly SlabWord[]>> = {
   "google-nexus-10": [["back", "nexus", 132, 92, 17, "band-grey"]],
   "amazon-kindle-paperwhite": [["front", "kindle", 58.5, 154, 5.4, "band-grey"], ["back", "kindle", 58.5, 80, 13, "plastic-black"]],
   "nook-1st-edition": [["front", "nook", 62, 10, 6.4, "grey-shade"], ["front", "BARNES&NOBLE", 62, 187, 3.4, "grey-shade"]],
+  "iphone-1st-generation": [["back", "iPhone", 30.35, 75, 3.4, "grey-shade"], ["back", "[8GB]", 30.35, 81, 2, "grey-shade"]],
+  "iphone-3g": [["back", "iPhone", 31.05, 77, 3.4, "band-grey"], ["back", "[16GB]", 31.05, 83, 2, "band-grey"], ["back", "Designed by Apple in California  Assembled in China", 31.05, 89, 1, "band-grey", 0, 30]],
+  "iphone-4": [["back", "iPhone", 29.275, 77, 3.4, "band-grey"], ["back", "Designed by Apple in California  Assembled in China", 29.275, 84.5, 1, "band-grey", 0, 28]],
+  "iphone-4s": [["back", "iPhone", 29.275, 77, 3.4, "band-grey"], ["back", "Designed by Apple in California  Assembled in China", 29.275, 84.5, 1, "band-grey", 0, 28]],
+  "iphone-5": [["back", "iPhone", 29.285, 84, 3.4, "band-grey"], ["back", "Designed by Apple in California  Assembled in China  Model A1429", 29.285, 90, 1, "band-grey", 0, 40], ["back", "FCC ID: BCG-E2599A  IC: 579C-E2610A", 29.285, 92, 1, "band-grey", 0, 30]],
+  "iphone-5s": [["back", "iPhone", 29.285, 86.4, 3.4, "band-grey"], ["back", "Designed by Apple in California  Assembled in China", 29.285, 92.4, 1, "band-grey", 0, 28]],
+  "iphone-5c": [["back", "iPhone", 29.59, 91.7, 3.4, "plastic-black"], ["back", "Designed by Apple in California  Assembled in China  Model A1507", 29.59, 98, 1, "plastic-black", 0, 40], ["back", "FCC ID: BCG-E2694B  IC: 579C-E2694B", 29.59, 100, 1, "plastic-black", 0, 30]],
+  "iphone-6": [["back", "iPhone", 33.485, 100, 3.4, "band-grey"], ["back", "Designed by Apple in California  Assembled in China  Model A1586", 33.485, 106, 1, "band-grey", 0, 40], ["back", "FCC ID: BCG-E2816A  IC: 579C-E2816A", 33.485, 108, 1, "band-grey", 0, 30]],
+  "iphone-6-plus": [["back", "iPhone", 38.895, 117, 3.8, "band-grey"], ["back", "Designed by Apple in California  Assembled in China", 38.895, 123.5, 1, "band-grey", 0, 32]],
+  "iphone-6s": [["back", "iPhone", 33.56, 101.8, 3.4, "band-grey"], ["back", "[S]", 33.56, 107.2, 2.4, "band-grey"], ["back", "Designed by Apple in California  Assembled in China", 33.56, 111.5, 1, "band-grey", 0, 29], ["back", "Model A1688  FCC ID: BCG-E2946A  IC: 579C-E2946A", 33.56, 113.4, 1, "band-grey", 0, 38]],
+  "iphone-7": [["back", "iPhone", 33.56, 105, 3.4, "band-grey"], ["back", "Designed by Apple in California  Assembled in China", 33.56, 110.8, 1, "band-grey", 0, 29], ["back", "Model A1778  FCC ID: BCG-E3091A  IC: 579C-E3091A", 33.56, 112.6, 1, "band-grey", 0, 38]],
+  "iphone-8": [["back", "iPhone", 33.635, 104.5, 3.4, "band-grey"]],
+  "iphone-8-plus": [["back", "iPhone", 39.05, 119.6, 3.8, "band-grey"]],
+  "iphone-x": [["back", "iPhone", 35.47, 105, 3.4, "grey-shade"]],
+  "iphone-xs": [["back", "iPhone", 35.47, 108, 3.4, "grey-shade"]],
+  "iphone-xs-max": [["back", "iPhone", 38.71, 118, 3.8, "grey-shade"]],
+  "iphone-xr": [["back", "iPhone", 37.86, 113.8, 3.4, "plastic-black"]],
+  "ipod-5th-generation": [["back", "iPod", 30.9, 51.6, 5.8, "grey-shade"], ["back", "[30GB]", 30.9, 78, 3, "grey-shade"], ["back", "Designed by Apple in California  Assembled in China  Model No.: A1136", 30.9, 85, 1, "grey-shade", 0, 41]],
+  "ipod-classic-2007": [["back", "iPod", 30.9, 51.6, 5.8, "grey-shade"], ["back", "[80GB]", 30.9, 78, 3, "grey-shade"], ["back", "Designed by Apple in California  Assembled in China  Model No.: A1238", 30.9, 85, 1, "grey-shade", 0, 41], ["back", "EMC No.: 2173  Rated 5-30V  1A Max.", 30.9, 87, 1, "grey-shade", 0, 27], ["top", "HOLD", 40.5, 0, 1.6, "grey-shade"]],
+  "ipod-touch-1st-generation": [["back", "iPod", 30.9, 56, 5.6, "grey-shade"], ["back", "[32GB]", 30.9, 88.6, 2.6, "grey-shade"]],
+  "ipod-touch-3rd-generation": [["back", "iPod", 30.95, 60, 5.6, "grey-shade"], ["back", "[32GB]", 30.95, 91.5, 2.4, "grey-shade"], ["back", "Designed by Apple in California  Assembled in China  Model No.: A1318", 30.95, 96, 1, "grey-shade", 0, 41], ["back", "EMC 2310  FCC ID: BCG-2310  IC ID: 579C-2310", 30.95, 97.9, 1, "grey-shade", 0, 36]],
+  "ipod-touch-4th-generation": [["back", "iPod", 29.4, 56.6, 5.4, "grey-shade"], ["back", "[8GB]", 29.4, 87, 2.4, "grey-shade"]],
+  "ipod-touch-5th-generation": [["back", "iPod", 29.285, 66, 5.2, "grey-shade"]],
+  "ipod-touch-6th-generation": [["back", "iPod", 29.285, 66, 5.2, "grey-shade"], ["back", "Designed by Apple in California  Assembled in China", 29.285, 106.5, 1, "grey-shade", 0, 30]],
+  "ipod-nano-3rd-generation": [["back", "iPod", 26.15, 36, 4.6, "grey-shade"], ["back", "[4GB]", 26.15, 51, 2.6, "grey-shade"]],
+  "ipod-nano-5th-generation": [["back", "iPod", 19.35, 46, 4.2, "grey-shade"], ["back", "Designed by Apple in California  Assembled in China", 19.35, 72, 1, "grey-shade", 0, 29], ["back", "Model A1320  EMC No: 2317", 19.35, 74, 1, "grey-shade", 0, 16]],
+  "ipod-nano-7th-generation": [["back", "iPod", 19.79, 40, 4, "grey-shade"]],
   "messagepad-2000": [["front", "Newton", 59.7, 19, 7, "band-grey"], ["front", "MessagePad 2000", 59.7, 190, 4.6, "band-grey"]],
 };
