@@ -4,6 +4,7 @@ import type { Material, Vec3 } from "../kit.ts";
 import { circle, facing, type Piece, place, type Point, type Press, sheet, skin, solid, turned } from "../solid.ts";
 import { arms, button, dpad, facingOut, letter } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
+import { printed } from "./printed.ts";
 import { face, type Pad } from "./xbox-original-shell.ts";
 
 const mesh = { only: "mesh", weight: 0 } as const;
@@ -116,11 +117,18 @@ function keys(pad: Pad, controls: Key[]): Piece[] {
 function window(pad: Pad, z: number, radius: number): Piece[] {
   const y = face(pad, 0, z);
   const at = facing.top(0,y,z);
+  const inner = radius * 0.65;
   return [
     solid(trim, layer(circle(radius+3.5, 36), -2.6, 1.1, [circle(radius+0.6, 32)]), at, { weight: 0.6, plain: true }),
     solid("hole", layer(circle(radius+0.9, 32), -1.8, 0.8), at, mesh),
-    turned(gloss, [[radius,-1],[radius,0.8],[radius-0.6,1.4],[radius*0.65,2.3],[0,3.1]],
+    turned(gloss, [[radius,-1],[radius,0.8],[radius-0.6,1.4],[inner,2.3],[0,3.1]],
       place(0,y,z), { weight: 0.55, plain: true }, 30, 24),
+    ...pad.key === DUKE ? [] : printed("pad-lime-ink", "XBOX", 3.6, facing.top(0,y,z+5.2), {
+      wide: 19.5, only: "mesh", weight: 0.16, on: (x,v) => {
+        const r = Math.hypot(x,5.2-v);
+        return r < inner ? 3.1 - 0.8*r/inner : 2.3 - 0.9*(r-inner)/(radius-0.6-inner);
+      },
+    }),
   ];
 }
 

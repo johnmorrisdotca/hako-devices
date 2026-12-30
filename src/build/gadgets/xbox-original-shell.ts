@@ -10,6 +10,7 @@ import { chain, cut, mended, type Post, posts, type Ring, type Shell, worked } f
 import { facingOut } from "./controllers.ts";
 import { curveAt, ease, part } from "./controllers-gamecube.ts";
 import { crossScrew } from "./pocket-parts.ts";
+import { printed } from "./printed.ts";
 
 type Outline = readonly (readonly [number, number, number])[];
 export interface Pad {
@@ -148,6 +149,10 @@ function mould(pad: Pad) {
   // grip. Sampling the nominal face here leaves gaps across the bevel.
   const moulding = new Mesh(top);
   const ray = new Raycaster(new Vector3(),new Vector3(0,-1,0));
+  const surfaceAt = (x: number, z: number) => {
+    ray.ray.origin.set(x,75,z);
+    return ray.intersectObject(moulding,false)[0]?.point.y ?? over(x,z,depth(x,z));
+  };
   const trim = (side: number): Piece => {
     const path = posts(pad.key === DUKE
       ? [[34,23,66],[40,36,60],[48,49,58],[55,60,56],[61,68,52]]
@@ -155,9 +160,7 @@ function mould(pad: Pad) {
     const follow = (offset: number, lift: number) => path.map(({ at:[x,z],way:[u,v] }): Vec3 => {
       const px = side*(x-offset*u);
       const pz = z-offset*v;
-      ray.ray.origin.set(px,75,pz);
-      const y = ray.intersectObject(moulding,false)[0]?.point.y ?? over(px,pz,depth(px,pz));
-      return [px,y+lift,pz];
+      return [px,surfaceAt(px,pz)+lift,pz];
     });
     const ridge = surface([follow(-0.38*side,0.32),follow(0.38*side,0.32)]);
     return solid("hole",ridge,place(),{ weight:0, pen:{ lines:[follow(0,0.65)], thick:0.55 }, colour:"#8fa1b8" });
@@ -174,6 +177,10 @@ function mould(pad: Pad) {
     solid("console-soot", wells, place(), mesh),
     solid("console-cinder", bottom, place(), draw),
     solid("console-cinder", top, place(), { weight: 1.2, crease: 180, plain: true }),
+    ...pad.key === SMALL ? [
+      ...printed("pad-ash", "BACK", 1.55, facing.top(-63,0,7.2), { wide: 6, on: (x,y) => surfaceAt(x-63,7.2-y) }),
+      ...printed("pad-ash", "START", 1.55, facing.top(-52,0,18.2), { wide: 7, on: (x,y) => surfaceAt(x-52,18.2-y) }),
+    ] : [],
     solid("hole", seam, place(), mesh),
     // Fill the short return on either side of the central housing.
     ...pad.key === SMALL ? sides.map(side => solid("console-cinder", skin([

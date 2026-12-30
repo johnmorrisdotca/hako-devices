@@ -5,7 +5,8 @@ import type { Making } from "../doors.ts";
 import { doorOf, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import { atHeight, bar, circle, facing, type Gadget, inset, type Piece, pushed, rod, place, roundRect, sheet, skin, solid } from "../solid.ts";
-import { dpad, letter } from "./controllers.ts";
+import { dpad } from "./controllers.ts";
+import { badge, gameName, label } from "./game-and-watch-words.ts";
 import { markShape } from "./game-and-watch.ts";
 
 const [W, D] = [115, 75];
@@ -17,7 +18,10 @@ const [BACK, FRONT] = [-31.5, 37.5];
 const base = (u: number, d: number, out = 0) => facing.top(u, TOP + out, BACK + d);
 /** Inside the lid as it lies shut: across, and from the hinge towards the lid's free edge. */
 const lid = (u: number, e: number, out = 0) => facing.bottom(u, UNDER - out, BACK + e);
-const word = (at: ReturnType<typeof base>, text: string, high = 1.9, mat: Material = "plastic-black"): Piece => letter(mat, text, high, high * 0.17, at, { step: high * 0.84 });
+const word = (at: ReturnType<typeof base>, text: string, high = 1.9, mat: Material = "plastic-black"): Piece[] => label(mat, text, high, at);
+
+/** The name in a pale pill is printed in the case's colour. */
+const titleInk = (shell: Material): Material => (shell === "shell-mint" ? "console-scarlet" : shell === "console-green" ? "console-blue" : shell);
 
 function screen(at: (out: number) => ReturnType<typeof base>, frame: Material, art: readonly Mark[], v: number): Piece[] {
   return [
@@ -30,26 +34,26 @@ function screen(at: (out: number) => ReturnType<typeof base>, frame: Material, a
 function keys(multi: Multi): Piece[] {
   const press = (name: string) => ({ weight: 0.8, group: "buttons", press: { names: [name], travel: 0.8 } });
   const other = multi.other ?? multi.button;
-  const round = (name: string, u: number, label: string): Piece[] => [
+  const round = (name: string, u: number, text: string): Piece[] => [
     sheet("hole", circle(5.3, 36), base(u, 46, 0.12), { weight: 0.4 }),
     pushed(other, circle(4.8, 36), 2.2, 0.8, base(u, 46), press(name)),
-    word(base(u, 56, 0.12), label),
+    ...word(base(u, 56, 0.12), text),
   ];
   // a rocker of two keys standing up or lying down, its ends named beside it
   const rocker = (u: number, lies: boolean, names: readonly [string, string]): Piece[] => [
     sheet("hole", lies ? roundRect(18.4, 8, 1.4, 3) : roundRect(8, 18.4, 1.4, 3), base(u, 46, 0.12), { weight: 0.4 }),
     ...[-1, 1].flatMap((s, i): Piece[] => [
       pushed(multi.button, lies ? roundRect(8.6, 6.8, 1, 2) : roundRect(6.8, 8.6, 1, 2), 2.2, 0.8, base(u + (lies ? s * 4.4 : 0), 46 + (lies ? 0 : s * 4.4)), press(names[i])),
-      word(base(u + (lies ? s * 7 : 0), lies ? 54 : 46 + s * 12.5, 0.12), names[i].toUpperCase(), 1.8),
+      ...word(base(u + (lies ? s * 7 : 0), lies ? 54 : 46 + s * 12.5, 0.12), names[i].toUpperCase(), 1.8),
     ]),
   ];
   // two round keys on each side, a word over the upper one and under the lower one
-  const four = (): Piece[] => (multi.words ?? []).flatMap((label, i): Piece[] => {
+  const four = (): Piece[] => (multi.words ?? []).flatMap((text, i): Piece[] => {
     const [u, d] = [i < 2 ? -42 : 42, i % 2 ? 56 : 46];
     return [
       sheet("hole", circle(4.3, 28), base(u, d, 0.12), { weight: 0.4 }),
       pushed(multi.button, circle(3.8, 28), 2.2, 0.8, base(u, d), press(["double-down", "hit", "enter", "stand"][i])),
-      word(base(u, i % 2 ? d + 7 : d - 7, 0.12), label, label.length > 6 ? 1.35 : 1.7),
+      ...word(base(u, i % 2 ? d + 7 : d - 7, 0.12), text, text.length > 6 ? 1.35 : 1.7),
     ];
   });
   const set = (): Piece[] => {
@@ -57,20 +61,21 @@ function keys(multi: Multi): Piece[] {
     if (multi.keys === "four") return four();
     if (multi.keys === "pair") return [...round("left", -42, "LEFT"), ...round("right", 42, "RIGHT")];
     const action = multi.action ?? "JUMP";
-    return [...dpad(multi.button, 15, 5, 2.2, base(-42, 46), { gap: 0.6, travel: 0.8 }), word(base(-42, 57.5, 0.12), "CONTROLLER", 1.6), ...(action ? round("jump", 42, action) : [])];
+    return [...dpad(multi.button, 15, 5, 2.2, base(-42, 46), { gap: 0.6, travel: 0.8 }), ...word(base(-42, 57.5, 0.12), "CONTROLLER", 1.6), ...(action ? round("jump", 42, action) : [])];
   };
   return [
     ...set(),
-    ...(multi.start ? [sheet("plastic-black", roundRect(9, 3.2, 0.6, 2), base(42, 36, 0.12), { holes: [roundRect(8.4, 2.6, 0.4, 2)], weight: 0 }), word(base(42, 36, 0.14), "START", 1.5)] : []),
+    ...(multi.start ? [sheet("plastic-black", roundRect(9, 3.2, 0.6, 2), base(42, 36, 0.12), { holes: [roundRect(8.4, 2.6, 0.4, 2)], weight: 0 }), ...word(base(42, 36, 0.14), "START", 1.5)] : []),
     ...(["game-a", "game-b", "time"] as const).flatMap((name, i): Piece[] => {
       const d = [8.5, 16.5, 24.5][i];
       return [
         sheet("hole", roundRect(7, 4.6, 2.3, 6), base(41, d, 0.12), { weight: 0.3 }),
         pushed(other, roundRect(6.2, 3.8, 1.9, 6), 1.3, 0.5, base(41, d), press(name)),
-        word(base(41, d + 4.1, 0.12), ["GAME A", "GAME B", "TIME"][i], 1.5),
+        ...word(base(41, d + 4.1, 0.12), ["GAME A", "GAME B", "TIME"][i], 1.5),
       ];
     }),
     ...[8.5, 16.5].map((d) => sheet("steel", circle(1, 14), base(50, d, 0.12), { weight: 0.3 })),
+    ...["ALARM", "ACL"].flatMap((text, i) => word(base(50, 11.8 + i * 8, 0.12), text, 1.1)),
   ];
 }
 
@@ -88,10 +93,8 @@ function lower(multi: Multi): Piece[] {
     ...screen((out) => base(0, 30.5, out), multi.face, multi.lower, 1),
     // the name plate under the screen, without its word
     sheet(multi.pill, roundRect(28, 6, 3, 6), base(0, 57.5, 0.1), { weight: 0.5 }),
-    multi.title ? word(base(0, 57.5, 0.16), "NINTENDO", 2.6, "console-scarlet") : sheet("plastic-white", roundRect(17, 1.8, 0.6, 2), base(0, 57.5, 0.14), { weight: 0 }),
-    // the badge, without its words
-    sheet("plastic-black", roundRect(11, 9.5, 1.4, 3), base(-42, 11.5, 0.12), { holes: [roundRect(10, 8.5, 1, 3)], weight: 0.4 }),
-    ...[8.7, 11.5, 14.3].map((d) => sheet("plastic-black", roundRect(7, 1.2, 0.4, 2), base(-42, d, 0.14), { weight: 0 })),
+    ...word(base(0, 57.5, 0.16), "Nintendo", 3, ["plastic-white", "console-cream", "console-silver"].includes(multi.pill) ? "plastic-black" : "plastic-white"),
+    ...badge(base(-42, 11.5, 0.12), 11.5),
     ...keys(multi),
     // the hinge: a barrel at each end and the ribbed spring cover between them
     ...[-1, 1].map((s) => rod(multi.shell, 3.1, 24, place(s * 45, TOP + 0.3, -34.4, 0, 0, 90), { weight: 0.8 }, 24)),
@@ -117,10 +120,12 @@ function upper(multi: Multi): Piece[] {
     bar(multi.shell, 14, 3.6, 2.4, 0.6, place(0, UNDER + 2.6, FRONT + 0.2), { weight: 0.5 }),
     sheet(multi.plate, roundRect(108, 62, 1.6, 3), top(0, 3, 0.05), { weight: 0.8, lift: 0.02 }),
     ...[-13, 3, 19].map((z) => bar(multi.plate, 108, 0.5, 3.4, 0.2, place(0, ROOF + 0.2, z), { weight: 0.4 })),
-    // the game's name as a bar in its pill, the maker's corner and the line along the foot, without their words
+    // the game's name in its pill, the maker's corner and the screen's kind along the foot
     sheet("plastic-black", roundRect(40, 8, 4, 8), top(6, -4, 0.55), { weight: 0.5 }),
-    sheet("plastic-white", roundRect(28, 2.6, 1, 2), top(6, -4, 0.6), { weight: 0 }),
-    sheet("plastic-black", roundRect(11, 9.5, 1.4, 3), top(-45, -20, 0.55), { holes: [roundRect(10, 8.5, 1, 3)], weight: 0.4 }),
+    ...word(top(6, -4, 0.62), multi.title ?? gameName(multi.key), gameName(multi.key).length > 11 ? 3.2 : 4.2, "plastic-white"),
+    ...badge(top(-45, -20, 0.55), 11.5),
+    ...word(top(-45, -12.5, 0.6), "Nintendo", 2.2),
+    ...word(top(32, 25, 0.62), "MULTI SCREEN", 2),
     sheet("plastic-black", roundRect(66, 0.5, 0.2, 1), top(-19, 25, 0.55), { weight: 0 }),
     sheet("plastic-black", roundRect(26, 5, 2.5, 6), top(32, 25, 0.55), { holes: [roundRect(25, 4.2, 2.1, 6)], weight: 0.4 }),
     ...multi.cover.map((mark, i) => sheet(mark[1], markShape(mark), top(mark[2] - 6, 12 - mark[3], 0.62 + i * 0.01), { weight: 0.3 })),
@@ -133,7 +138,7 @@ function upper(multi: Multi): Piece[] {
     ]),
     ...screen((out) => lid(0, 34, out), multi.face, multi.upper2, 1),
     sheet(multi.pill, roundRect(29, 6, 3, 6), lid(0, 60.5, 0.1), { weight: 0.5 }),
-    multi.title ? word(lid(0, 60.5, 0.16), multi.title, multi.title.length > 9 ? 2.4 : 3.2, "console-scarlet") : sheet("plastic-white", roundRect(18, 1.8, 0.6, 2), lid(0, 60.5, 0.14), { weight: 0 }),
+    ...word(lid(0, 60.5, 0.16), multi.title ?? gameName(multi.key), gameName(multi.key).length > 9 ? 2.4 : 3.2, ["plastic-white", "console-cream", "console-silver"].includes(multi.pill) ? titleInk(multi.shell) : "plastic-white"),
   ];
 }
 
@@ -179,13 +184,13 @@ function single(side: Side, at: (x: number, z: number, out?: number) => ReturnTy
     sheet("plastic-white", circle(5.2, 32), at(x, 25.5, 0.1), { weight: 0.5 }),
     sheet("hole", circle(4.5, 32), at(x, 25.5, 0.14), { weight: 0 }),
     pushed(side.button, circle(4.2, 32), 2, 0.7, at(x, 25.5), { weight: 0.8, group: "buttons", press: { names: [name], travel: 0.8 } }),
-    word(at(beside, 25.5, 0.14), side.pad ?? name.toUpperCase(), 2.6),
+    ...word(at(beside, 25.5, 0.14), side.pad ?? name.toUpperCase(), 2.6),
   ];
 }
 
 /** The keys of the left half, which lies in the lid while it is shut. */
 function leftKeys(side: Side): Piece[] {
-  if (side.pad) return [...dpad(side.button, 13, 4.4, 2, folded(-103.5, 25.5), { gap: 0.6, travel: 0.8 }), word(folded(-103.5, 36, 0.14), "CONTROLLER", 1.6)];
+  if (side.pad) return [...dpad(side.button, 13, 4.4, 2, folded(-103.5, 25.5), { gap: 0.6, travel: 0.8 }), ...word(folded(-103.5, 36, 0.14), "CONTROLLER", 1.6)];
   return side.round ? single(side, folded, -103.5, -93, "left") : rocker(side, folded, -109, -101, "left");
 }
 
@@ -202,12 +207,13 @@ const sideBody = (side: Side): Making => (_lay, state) => {
       return [
         sheet("hole", roundRect(5, 7, 2.5, 6), right(x, 19, 0.12), { weight: 0.3 }),
         pushed("plastic-black", roundRect(4.2, 6.2, 2.1, 6), 1.3, 0.5, right(x, 19), { weight: 0.8, group: "buttons", press: { names: [name], travel: 0.8 } }),
-        word(right(x, 26.5, 0.14), ["GAME A", "GAME B", "TIME"][i], 1.55),
+        ...word(right(x, 26.5, 0.14), ["GAME A", "GAME B", "TIME"][i], 1.55),
       ];
     }),
     ...(side.round || side.pad ? single(side, right, 11.5, 23, "right") : rocker(side, right, 14, 22, "right")),
-    // the badge, without its words
-    sheet("plastic-white", roundRect(10, 9, 1.4, 3), right(-28, 37, 0.14), { holes: [roundRect(9, 8, 1, 3)], weight: 0.4 }),
+    ...badge(right(-28, 37, 0.14), 10),
+    ...word(right(-13, 37, 0.14), "Nintendo", 2.8),
+    ...(side.key.includes("mario-bros") ? word(right(29, 35, 0.14), "MARIO", 2.4) : []),
     // the hinge's two barrels
     ...[-1, 1].map((s) => rod(side.shell, 2.6, 22, place(-42.5, 12.6, s * 34, 90, 0, 0), { weight: 0.8 }, 20)),
     bar(side.shell, 1.6, 3, 14, 0.5, place(44.3, 10, 0), { weight: 0.5 }),
@@ -222,11 +228,16 @@ const sideBody = (side: Side): Making => (_lay, state) => {
     sheet(side.plate, roundRect(76, 84, 1.6, 3), top(1.5, 0, 0.05), { weight: 0.8, lift: 0.02 }),
     sheet("plastic-white", roundRect(48, 26, 3, 6), top(1.5, -8, 0.55), { weight: 0.5 }),
     ...side.cover.map((mark, i) => sheet(mark[1], markShape(mark), top(1.5 + mark[2], -8 - mark[3], 0.62 + i * 0.01), { weight: 0.3 })),
-    sheet("plastic-black", roundRect(10, 9, 1.4, 3), top(-28, -34, 0.55), { holes: [roundRect(9, 8, 1, 3)], weight: 0.4 }),
+    ...badge(top(-28, -34, 0.55), 10),
+    ...word(top(1.5, 23, 0.6), gameName(side.key), 5),
+    ...word(top(24, 36, 0.66), "MULTI SCREEN", 1.9),
     sheet("plastic-black", roundRect(76, 0.5, 0.2, 1), top(1.5, 36, 0.55), { weight: 0 }),
     sheet("plastic-black", roundRect(24, 4.4, 2.2, 6), top(24, 36, 0.6), { holes: [roundRect(23, 3.6, 1.8, 6)], weight: 0.4 }),
     ...half(side, folded, -86.5, side.left),
     ...leftKeys(side),
+    ...(side.key.includes("mario-bros") ? word(folded(-99, 40, 0.14), "LUIGI", 2.4) : []),
+    ...word(folded(-78, 39, 0.14), gameName(side.key), 3.4),
+    ...["ACL", "ALARM"].flatMap((text, i) => word(folded(-80 + i * 7, 22.5, 0.14), text, 1.2)),
     ...[-80, -73].map((x) => sheet("steel", circle(1, 14), folded(x, 19, 0.12), { weight: 0.3 })),
   ];
   const prints: Gadget["prints"] = [{ id: "back", at: [0, -0.3, 12], turn: [90, 0, 0], w: 40, h: 8 }];

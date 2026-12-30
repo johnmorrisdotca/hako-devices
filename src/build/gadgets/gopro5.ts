@@ -7,7 +7,8 @@ import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet } from "../solid.ts";
 import { strokes } from "./calculator-parts.ts";
-import { boxMark, detail, fine, hatch, lensAt, loadPack, main, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
+import { printed } from "./printed.ts";
+import { detail, fine, hatch, lensAt, loadPack, main, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { letter } from "./controllers.ts";
 import { GOPRO_PACKS } from "./gopro.ts";
@@ -37,7 +38,7 @@ function shell(skin: Material): Piece[] {
   ];
 }
 
-function front(skin: Material, mark: Material, lit: Material): Piece[] {
+function front(skin: Material, lit: Material): Piece[] {
   const screen = place(-16, 24.6, FRONT);
   const [x, y] = [13.4, 29];
   const cover = plate(-2.5, 13.6, 30.4, 43.8, 5.5, 6);
@@ -50,7 +51,7 @@ function front(skin: Material, mark: Material, lit: Material): Piece[] {
       const a = ((100 + i * 12) * Math.PI) / 180;
       return [-24.6 + 3.6 * Math.cos(a), 37.6 + 3.6 * Math.sin(a)];
     })], 0.9, place(0, 0, FRONT), { weight: 0.3 }, 0.05),
-    boxMark(mark, place(14, 7.4, FRONT + 0.05), 6.4),
+    ...printed("pad-ash", "GoPro", 4.2, place(14, 5.8, FRONT + 0.15), { wide: 14, weight: 0.16 }),
     body(skin, cover, FRONT, up, { front: 0.8, steps: 3 }, place(), main),
     sheet("matte-black", roundRect(29.6, 26.8, 3.8, 5), place(14, 28.7, up), { weight: 0.5, lift: 0.03 }),
     sheet("plastic-charcoal", roundRect(23.4, 21.6, 2, 4), place(x, y, up), { weight: 0.5, lift: 0.08 }),
@@ -99,9 +100,9 @@ function portDoor(skin: Material): Gadget {
   ] };
 }
 
-function hero(key: string, skin: Material, mark: Material, lit: Material = "lcd-dark") {
+function hero(key: string, skin: Material, lit: Material = "lcd-dark") {
   return (_lay?: Lay, state?: DeviceState): Doored => {
-    const model: Doored = { pieces: [...shell(skin), ...front(skin, mark, lit), ...rear(), ...keys(), ...ports(), sheet("hole", circle(0.55, 8), facing.top(-5.6, H, -3), { weight: 0.3, lift: 0.05 })] };
+    const model: Doored = { pieces: [...shell(skin), ...front(skin, lit), ...rear(), ...keys(), ...ports(), sheet("hole", circle(0.55, 8), facing.top(-5.6, H, -3), { weight: 0.3, lift: 0.05 })] };
     hatch(model, key, state, door(skin), false);
     const cover = portDoor(skin);
     if (opens(state, "port-door")) model.doors = [...(model.doors ?? []), doorOf(key, "port-door", state, cover)];
@@ -112,8 +113,8 @@ function hero(key: string, skin: Material, mark: Material, lit: Material = "lcd-
 }
 
 export const GOPROS_5 = {
-  "gopro-hero5-black": hero("gopro-hero5-black", "rubber-ash", "band-grey"),
-  "gopro-hero6-black": hero("gopro-hero6-black", "rubber-ash", "plastic-white"),
-  "gopro-hero7-black": hero("gopro-hero7-black", "console-ash", "plastic-white"),
-  "gopro-hero-2018": hero("gopro-hero-2018", "rubber-ash", "plastic-light-grey"),
+  "gopro-hero5-black": hero("gopro-hero5-black", "rubber-ash"),
+  "gopro-hero6-black": hero("gopro-hero6-black", "rubber-ash"),
+  "gopro-hero7-black": hero("gopro-hero7-black", "console-ash"),
+  "gopro-hero-2018": hero("gopro-hero-2018", "rubber-ash"),
 };

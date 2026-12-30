@@ -1,7 +1,7 @@
 // The white console of 1998: 190 mm wide, 195.8 mm deep and 75.5 mm tall (the size the list already has).
 // No photograph of it is taken straight on, so no outline is followed. Its parts are measured on public domain photographs (Wikimedia Commons, Sega-Dreamcast-Console-FL, -FR, -BL and -BR, by Evan-Amos) and on one given to the public domain that has the lid open (Dreamcast VA0 VA1, by A7N8X); the round of the lid, its tail, the width of the groove round it and the bow of the front are measured on one from above that may only be looked at. How far the lid's tail folds down the back (22 mm) is measured on -BR.
 // How far the top falls towards the front is judged from how far the two round keys lean in those photographs. Nothing shows the underside: it is drawn flat, and its four feet are an estimate.
-// No name, mark or printed word on any side. The three-cornered window at the front of the lid is the lamp's.
+// The three-cornered window at the front of the lid is the lamp's.
 import { own } from "../ports-own.ts";
 import type { DeviceState } from "../../moving.ts";
 import { type Doored, doorOf, opens } from "../doors.ts";
@@ -11,6 +11,7 @@ import { bar, circle, facing, type Piece, type Point, place, pushed, roundRect, 
 import { button } from "./controllers.ts";
 import { ease, part } from "./controllers-gamecube.ts";
 import { slats } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /** Half the width and half the depth. */
 const [W, D] = [95, 97.9];
@@ -156,8 +157,9 @@ const lid = (body: Material): Piece[] => {
   const under = (x: number, z: number) => Math.max(low(), cover(x, z) - 2);
   return [
     solid(body, surface(rings(cover), 40), place(), { weight: 1.4, crease: 50 }),
+    ...printed("plastic-blue-grey", "Dreamcast", 4.2, facing.top(0, cover(0, -20), -20), { wide: 27, weight: 0.11 }),
     solid(body, surface([ring((far) => far, cover), ring((far) => far, low)], 40), place(), { weight: 1.4, crease: 50 }),
-    solid(body, surface([ring((far) => far, low), ring((far) => far - 2, low), ...rings(under, 2).reverse()], 30), place(), { weight: 0.4 }),
+    solid(body, surface([ring((far) => far, low), ring((far) => far - 2, low), ...rings(under, 2).filter((_, i) => [0, 2, 4, 6, 9].includes(i)).reverse()], 30), place(), { weight: 0.4 }),
     wedge("pad-grey", 64, 81.8, cover),
     bar(body, 22, 1.6, 15, 0.4, place(6, cover(6, -22) - 2.8, -22), { weight: 0, only: "mesh" }),
     // the middle of the tail folds down over the back, standing a little out of it; beside the fold the lid's rim is level with the case's wall under it, so the wall reads as one up to the top
@@ -225,13 +227,21 @@ export function dreamcast(_lay?: Lay, state?: DeviceState): Doored {
     wedge("screen-glass", 82.6, 95, roof),
     ...[-1, 1].flatMap((x) => [-25, -13, -1, 11, 23].map((a) => bar(body, 2.3, 1, 2.3, 0.3, place(x * 89.5 * Math.cos(turn(a)), TOP, 89.5 * Math.sin(turn(a))), { weight: 0, only: "mesh" }))),
     // the two round keys, each leaning as the top does under it
-    ...(["power", "open"] as const).flatMap((name) => button(name, 1.5, "pad-grey", 9.6, 2.6, facing.top(KEYS[name][0], seat(74), KEYS[name][1]).multiply(place(0, 0, 0, LEAN, 0, 0)), { dome: 0.5, edge: 0.6 })),
+    ...(["power", "open"] as const).flatMap((name) => {
+      const at = facing.top(KEYS[name][0], seat(74), KEYS[name][1]).multiply(place(0, 0, 0, LEAN));
+      return [
+        ...button(name, 1.5, "pad-grey", 9.6, 2.6, at, { dome: 0.5, edge: 0.6 }),
+        ...printed("pad-ash", name === "power" ? "POWER" : "OPEN", 3.2, at.clone().multiply(place(0, 0, 3.05)), { wide: name === "power" ? 13 : 10, press: { names: [name], travel: 1.5 } }),
+      ];
+    }),
     // the base, set in a little under the seam, and the four feet (an estimate: no photograph has the underside)
     pushed(body, PLAN.map(([x, z]): Point => [x * (1 - 1.5 / W), z * (1 - 1.5 / D)]), SEAM + 0.5 - FOOT, 2, facing.bottom(0, SEAM + 0.5, 0), { weight: 1.4, crease: 180 }, 2),
     ...[-1, 1].flatMap((x) => [-1, 1].map((z) => bar("pad-ash", 16, FOOT + 0.4, 8, 0.8, place(x * 66, (FOOT + 0.4) / 2, z * 80), { weight: 0.4, group: "feet" }))),
     // the grey plate with the four sockets
     bar("pad-grey", PLATE[1] - PLATE[0], PLATE[2] - 2, 12, 0.6, place((PLATE[0] + PLATE[1]) / 2, PLATE[2] / 2 + 1.5, PLATE[3] - 6), { weight: 1 }),
     ...SOCKETS.flatMap(socket),
+    ...SOCKETS.flatMap((x, i) => printed("pad-ash", "ABCD"[i], 3.4, facing.front(x, 35.3, PLATE[3]))),
+    ...printed("pad-ash", "SEGA", 5.6, facing.front(0, 44.4, 0), { wide: 19, weight: 0.17, on: edge }),
     ...side(body),
     ...back(body),
   ];

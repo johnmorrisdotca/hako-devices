@@ -9,6 +9,8 @@ import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet } from "../solid.ts";
 import { strokes } from "./calculator-parts.ts";
+import { DEVICE_WORDS } from "./device-words.ts";
+import { printed } from "./printed.ts";
 import { boxMark, detail, fine, gridOf, hatch, holes, lensAt, loadPack, main, packOf, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { letter } from "./controllers.ts";
@@ -74,7 +76,7 @@ function shell({ body: b, flecks }: Gopro): Piece[] {
   ];
 }
 
-function front({ body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, my], fins }: Gopro): Piece[] {
+function front({ key, body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, my], fins }: Gopro): Piece[] {
   const { front: z, tip, hood: [hx0, hy0, hx1, hy1], lens: [x, y] } = b;
   const at = place((x0 + x1) / 2, (y0 + y1) / 2, z);
   const cover = plate(hx0, hy0, hx1, hy1, 7, 6);
@@ -84,7 +86,8 @@ function front({ body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, my], 
     ...(status
       ? [sheet("hole", roundRect(x1 - x0 + 1.6, y1 - y0 + 1.6, 1.6, 3), at, { weight: 0.5, lift: 0.04 }), sheet("lcd-dark", roundRect(x1 - x0, y1 - y0, 1, 3), at, { weight: 0.3, lift: 0.08 })]
       : screenOff(at, x1 - x0, y1 - y0, 4, 1.1)),
-    boxMark(mark, place(mx, my, z + 0.05), 6.6),
+    // where the name is read, its own letters stand in place of the frame
+    ...(NAMED.has(key) ? printed("pad-ash", "GoPro", 4.2, place(mx, my, z + 0.15), { wide: 14, weight: 0.16 }) : DEVICE_WORDS[key] ? [] : [boxMark(mark, place(mx, my, z + 0.05), 6.6)]),
     sheet("hole", roundRect(4.4, 1.1, 0.55, 3), place((x0 + x1) / 2, b.h - 3.2, z), { weight: 0.3, lift: 0.04 }),
     // the lens cover that screws off, standing proud of the front
     body(face, cover, z, up, { front: 0.9, steps: 3 }, place(), main),
@@ -169,6 +172,9 @@ export const GOPRO_PACKS: Readonly<Record<string, () => Gadget>> = {
   "gopro-enduro-battery": () => packOf("gopro-enduro-battery", "plastic-white", "plastic-grey"),
   "gopro-hero13-battery": () => packOf("gopro-hero13-battery", "matt-black", "switch-turquoise", "plastic-charcoal", 5),
 };
+
+/** The maker's name is read on these fronts, and stands where their mark does: clear of the screen and of the lens block. */
+const NAMED = new Set(["gopro-hero9-black", "gopro-hero10-black", "gopro-hero11-black", "gopro-hero13-black"]);
 
 /** The HERO9 to 13 differ in their mark, the flecks of the 12 and the taller screen and fins of the 13. */
 const later = (key: string, mark: Material, more: Partial<Gopro> = {}) => gopro({ key, body: LATER, mark, screen: [-30.5, 13.9, 1.1, 45.1], at: [-14.6, 8.6], ...more });

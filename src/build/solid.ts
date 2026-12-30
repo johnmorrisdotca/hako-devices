@@ -6,7 +6,6 @@ import { type Label, SPARE_INKS } from "./sticker.ts";
 import { type Curls, type Laid, springGeometry, wireGeometry } from "./wire.ts";
 
 export type Point = readonly [number, number];
-
 export interface Solid {
   is: "solid";
   mat: Material;

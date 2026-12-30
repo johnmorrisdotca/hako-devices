@@ -29,6 +29,7 @@ import * as clients from "./clients.ts";
 import { COVER, deskMesh, type DeskSpec } from "./desk.ts";
 import { DESKS } from "./desks/index.ts";
 import { FROM_ABOVE, GADGETS, OBJECTS } from "./gadgets/index.ts";
+import { withWords } from "./gadgets/worded.ts";
 import { type Glb, toGlb } from "./glb.ts";
 import { Box, extent, moved, rbox, turnY, type Vec3 } from "./kit.ts";
 import { laptop, type LaptopSpec } from "./laptop.ts";
@@ -213,7 +214,7 @@ const BASE_ART: Record<string, BaseArt> = {
   // one with a keyboard is handed its state, so that its keys can go down
   ...Object.fromEntries(Object.entries(DESKS).map(([key, spec]) => [key, spec.pieces.some((piece) => piece.is === "keys") ? deskArt(spec) : plain((m) => deskMesh(m, spec), (d) => deskDrawing(d, spec))])),
   ...Object.fromEntries(Object.entries(SHAPED).map(([key, spec]) => [key, deskArt(spec, SHAPED_LIVE[key])])),
-  ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, { ...gadgetArt(make), seen: FROM_ABOVE.has(key) ? ("above" as const) : undefined }])),
+  ...Object.fromEntries(Object.entries(GADGETS).map(([key, make]) => [key, { ...gadgetArt(withWords(key, make)), seen: FROM_ABOVE.has(key) ? ("above" as const) : undefined }])),
 };
 /** What goes into a place and is not a device of the catalogue yet. */
 const OBJECT_ART: Record<string, BaseArt> = Object.fromEntries(Object.entries(OBJECTS).map(([key, make]) => [key, gadgetArt(make)]));

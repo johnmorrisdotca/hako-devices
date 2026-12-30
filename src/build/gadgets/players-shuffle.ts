@@ -7,6 +7,7 @@ import { flats, words } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { body, eased } from "./pocket-parts.ts";
 import { earphones } from "../bore.ts";
+import { printed } from "./printed.ts";
 
 const mesh = { weight: 0, only: "mesh" } as const;
 
@@ -88,6 +89,7 @@ export function shuffleOne(): Doored {
       pushed("plastic-white", plate(-7.3, -1.7, 7.3, 1.7, 1.7), 0.8, 0.2, back(0, H - 29.6, -D + 0.5), { weight: 0.5, press: { names: ["battery"], travel: 0.3 } }),
       sheet("player-bay", circle(0.55, 10), back(5.6, H - 29.6, -D - 0.3), { ...mesh, lift: 0.04, press: { names: ["battery"], travel: 0.3 } }),
       ...words([{ word: "OFF", x: 0, y: 0, high: 1.6, thick: 0.28, ink: "player-silver" }], back(10, H - 8, -D - 0.03)),
+      ...printed("player-silver-shade", "iPod", 4.4, back(0, 21.5, -D - 0.03)),
       sign(10, H - 14, [plate(-1.3, 0.35, 1.3, 0.75, 0), plate(-1.3, -0.75, 1.3, -0.35, 0), [[0.6, 1.4], [1.7, 0.55], [0.6, -0.1]]]),
       sign(10, H - 20, [plate(-1.5, -0.2, 0.9, 0.2, 0), [[0.6, 0.9], [1.8, 0], [0.6, -0.9]], plate(-1.5, 0.9, -0.3, 1.3, 0)]),
       sign(10, H - 29.6, [plate(-1.3, -0.9, 1.1, -0.55, 0), plate(-1.3, 0.55, 1.1, 0.9, 0), plate(-1.3, -0.55, -0.95, 0.55, 0), plate(0.75, -0.55, 1.1, 0.55, 0), plate(1.1, -0.35, 1.5, 0.35, 0)]),
@@ -113,6 +115,7 @@ export function shuffleTwo(): Doored {
       ...slider("power", 11, 0, mid, -1, 6),
       ...slider("shuffle", -12.4, 0, mid, -1, 6),
       ...clip(W - 1.2, 0.6, H - 0.6, BODY, D, 2, [15.5, H / 2, 4, 20]),
+      ...printed("calc-print", "iPod", 4.4, facing.back(0, 9, -D - 0.03)),
     ],
   };
 }

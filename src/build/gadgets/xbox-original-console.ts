@@ -1,6 +1,7 @@
 // North American 2001 case. The top, front, back, base and side sections
 // follow Evan-Amos's square views, scaled to the dimensions in the manual.
 import type { DeviceState } from "../../moving.ts";
+import { printed } from "./printed.ts";
 import { socketXs } from "../../xbox-original-moving.ts";
 import { type Doored, doorOf } from "../doors.ts";
 import type { Lay } from "../placing.ts";
@@ -42,6 +43,7 @@ function lid(loaded: boolean): Piece[] {
     sheet(dark, loaded ? circle(42.5,10) : centre, facing.top(0,99.1,0), { only: "drawing", weight: 0.6 }),
     turned("calc-leaf", [[33.1,95.6],[33.1,97.4],[32.5,98.7],[30.6,99.4],[0,100]],
       place(), { weight: 0.8, plain: true, tint: true, colour: "#31ae09" }, loaded ? 12 : 32, loaded ? 10 : 24),
+    ...printed("console-white", "XBOX", 8, facing.top(0,100,0), { wide: 49, only: "mesh", on: (x,y) => -Math.hypot(x,y) * 0.6 / 30.6 }),
     ...sides.map(side => solid("console-ash", layer([[0,94],[32,125],[-32,125]], -1, 0),
       facing.top(0,91,0).multiply(place(0,0,0,0,0,side === 1 ? 0 : 180)), mesh)),
   ];

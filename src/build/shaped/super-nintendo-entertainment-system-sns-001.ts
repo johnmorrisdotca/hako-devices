@@ -1,10 +1,11 @@
 // The Super Nintendo Entertainment System of 1991, the North American case (SNS-001): about 200 by 242 by 72 mm (wiki.retrotechcollection.com, "Super Famicom"). Its side outline and the places
-// of its parts were measured on public-domain photographs (Wikimedia Commons, Nintendo-Super-NES-Console-FL, -FR, -BL and -BR, by Evan-Amos) against that size. No name and no word on any side.
+// of its parts were measured on public-domain photographs (Wikimedia Commons, Nintendo-Super-NES-Console-FL, -FR, -BL and -BR, by Evan-Amos) against that size.
 import * as THREE from "three";
 import { type DeviceState, openingsOf, openOf } from "../../moving.ts";
-import { type DeskSpec, onFace, type Piece } from "../desk.ts";
+import { type DeskSpec, LIFT, onFace, type Piece } from "../desk.ts";
 import { turnedOpen } from "../doors.ts";
 import { filleted } from "../forms.ts";
+import { signed } from "../gadgets/printed.ts";
 
 const W = 200;
 const FRONT = 121;
@@ -54,6 +55,7 @@ const side = (x: number): Piece[] => [
   { is: "block", mat: "slider-purple", x, z: 22.5, w: 53, d: 21, r: 2, y0: RAIL - 0.5, y1: RAIL + 4.4, fine: true },
   { is: "block", mat: "slider-purple-light", x, z: 32, w: 53, d: 3, r: 1, y0: RAIL, y1: RAIL + 5.4, fine: true },
   onFace("top", RAIL + 4.4).mark("dark", x, 20.5, 41, 9, { r: 4.5, mat: "slider-purple-dark" }),
+  signed("console-white", x < 0 ? "POWER" : "RESET", 3.1, new THREE.Matrix4().makeTranslation(x, RAIL + 4.4, 27.6), { wide: 15, weight: 0.16 }),
   nose.mark("dark", x, 32, 52, 0.6, { mat: "grey-shade" }),
   nose.mark("shell", x, 22, 44, 14, { r: 7, mat: "plastic-mid-grey" }),
   nose.mark("slot", x - 7, 22, 19, 6, { r: 1.2, over: 1 }),
@@ -77,11 +79,22 @@ const CASE: Piece[] = [
 ];
 const BODY: Piece = { is: "side", mat: "plastic-light-grey", points: caseOver(over), w: W, edge: 5, round: 3, smooth: true };
 
+const ridgeHeight = (z: number) => {
+  const i = over.findIndex(([at]) => at <= z);
+  const [a, y] = over[i - 1];
+  const [b, end] = over[i];
+  return y + ((z - a) * (end - y)) / (b - a);
+};
+
 const DETAILS: Piece[] = [
   ...side(-42.5),
   ...side(42.5),
   // between the raised decks: the grey eject panel, flush with the deck, from the step forward
   deck.mark("panel", 0, 38, 31, 52, { mat: "plastic-mid-grey" }),
+  signed("console-white", "EJECT", 3, new THREE.Matrix4().makeTranslation(0, DECK + LIFT.panel, 58), { wide: 13 }),
+  signed("grey-shade", "Nintendo", 3.6, new THREE.Matrix4().makeTranslation(73, REAR, -103), { wide: 28 }),
+  signed("grey-shade", "SUPER NINTENDO", 6.5, new THREE.Matrix4().makeTranslation(-34, 0, -8), { wide: 50, weight: 0.11, lean: 0.18, fine: true, on: (_, z) => ridgeHeight(z - 8) }),
+  signed("console-white", "ENTERTAINMENT SYSTEM", 2, new THREE.Matrix4().makeTranslation(-34, 0, -2.2), { wide: 50, on: (_, z) => ridgeHeight(z - 2.2) }),
   // the front of the case itself: the seam, and the lamp at the left
   front.mark("dark", -84.5, 32, 29, 0.6, { mat: "grey-shade" }),
   front.mark("dark", 0, 32, 30, 0.6, { mat: "grey-shade" }),

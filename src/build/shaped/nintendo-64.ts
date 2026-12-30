@@ -1,8 +1,9 @@
 // The Nintendo 64 of 1996: 260 by 190 by 73 mm (Wikipedia, "Nintendo 64"). Its outline from above, the heights of its deck and the places of its parts were read off public-domain photographs
-// (Wikimedia Commons, Nintendo-64-Console-FL, -FR, -BL and -BR, by Evan-Amos) against that size: there is no straight view from above or from the side, so nothing is traced. No name, no badge, no word.
+// (Wikimedia Commons, Nintendo-64-Console-FL, -FR, -BL and -BR, by Evan-Amos) against that size: there is no straight view from above or from the side, so nothing is traced.
 import * as THREE from "three";
-import { type DeskSpec, onFace, type Piece } from "../desk.ts";
+import { type DeskSpec, LIFT, onFace, onFront, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
+import { signed } from "../gadgets/printed.ts";
 import { type Height, onRelief } from "../shell.ts";
 
 const BACK = -95;
@@ -85,13 +86,15 @@ export const NINTENDO_64: DeskSpec = {
     ...[-78, -65, -52, -39, -26, -13, 0, 13, 26, 39, 52, 65, 78].map(vent),
     crown.mark("slot", 0, -24, 124, 19, { r: 3 }),
     crown.mark("shell", 0, -23.4, 117, 13, { r: 1, mat: "plastic-light-grey", over: 6 }),
+    signed("grey-shade", "Nintendo", 3.8, new THREE.Matrix4().makeTranslation(0, TOP, -56), { wide: 31 }),
     // the deck: the power switch with its ridge, the door over the memory slot with its catch, and the reset key
     ...pill(-84, 40, 13, 25, true),
     door.mark("dark", 0, 0, 74, 34, { r: 9, line: 0.6, mat: "charcoal-shade" }),
     door.mark("slot", 0, -13.4, 13, 4.4, { r: 1.2, over: 1 }),
     ...pill(84, 44, 15, 25, false),
-    // the front: four sockets either side of the dark window the badge sits in (left blank), and the lamp under it
+    // the front: four sockets either side of the dark window, and the lamp under it
     front(0).mark("panel", 0, 27, 29, 19, { r: 5, mat: "plastic-gloss" }),
+    signed("console-white", "NINTENDO^64", 2.9, onFront(0, 32.8, frontZ(0) + LIFT.panel), { wide: 22, weight: 0.16 }),
     front(0).mark("light", 0, 15.6, 2, 2, { mat: "led-red" }),
     ...[-51, -27.5, 27.5, 51].flatMap(socket),
     // the sides, low down: nine slots each

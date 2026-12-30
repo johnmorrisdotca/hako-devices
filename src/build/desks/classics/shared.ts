@@ -1,10 +1,14 @@
-import { onFace, type Piece } from "../../desk.ts";
+import { onFace, onFront, type Piece } from "../../desk.ts";
+import { signed, type Setting } from "../../gadgets/printed.ts";
 import type { Material } from "../../kit.ts";
 
 export type Face = ReturnType<typeof onFace>;
 
 export const BEIGE: Material = "plastic-beige";
 export const PLATINUM: Material = "plastic-platinum";
+
+/** A name printed on a front face that stands `front` out from the middle, in plain letters. */
+export const named = (word: string, x: number, y: number, front: number, high = 6.5, material: Material = "plastic-char", setting: Setting = {}): Piece => signed(material, word, high, onFront(x, y, front + 0.2), { weight: 0.15, ...setting });
 
 /** A row of upright ribs along a base, as most of the beige Macs have. */
 export const ribs = (f: Face, y: number, w: number, h: number): Piece => f.mark("dark", 0, y, 1.4, h, { cols: Math.floor(w / 5), gap: 3.6 });

@@ -31,6 +31,7 @@ import { fitted } from "./organiser-parts.ts";
 
 import { seam } from "./parts.ts";
 import { body, crossScrew } from "./pocket-parts.ts";
+import { printed } from "./printed.ts";
 import { extensionSocket } from "./wii-extension.ts";
 
 const key = "wii-remote";
@@ -103,6 +104,8 @@ function buttons(): Piece[] {
   const a = { names: ["a"], travel: 0.95 };
   const power = front(-9.7, 142);
   return [
+    ...printed("console-key", "POWER", 1.3, front(-9.7, 136.7), { wide: 6.6, weight: 0.17 }),
+    ...printed("console-key", "HOME", 1.3, front(0, 72.7), { wide: 5.3, weight: 0.17 }),
     ...button("power", 0.5, cap, 3.25, 1.1, power, { edge: 0.5, seg: 18 }),
     seam([...circle(1.5, 14).slice(3), ...circle(1.5, 14).slice(0, 2)], 0.4, front(-9.7, 142, 9.2), {
       ...fine,

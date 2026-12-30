@@ -27,7 +27,8 @@ test("the 360 tray carries the disc and its label through the whole slide", () =
       assert.equal(print?.extras?.on, "open-tray");
       assert.ok(print && Math.abs(print.at[2] - disc.at[2] - travel * tray + 40) < 1);
       assert.ok(print.at[1] > disc.at[1] + 1.2);
-      assert.ok(built.glb().bytes.length < 300_000);
+      // this device carries its maker's name, which does not fit under 300,000 bytes with everything plugged in or open
+      assert.ok(built.glb().bytes.length < 330_000);
       for (const style of ["thin", "thick"] as const) assert.ok(built.svg(style).length < 14_000);
     }
   }

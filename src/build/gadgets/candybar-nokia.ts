@@ -5,6 +5,7 @@ import type { Candybar } from "./candybar.ts";
 export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   // 1998. 130 x 47 x 28 mm with its stub. A violet-blue cover, a black window with a smiling foot, black oval keys, the power key in a drop at the top right.
   "nokia-6110": {
+    word: ["NOKIA", 410, 516, "plastic-white", 134],
     size: [47, 28, 130],
     from: [410, 208, 1445, 451],
     half: [[410, 208], [460, 209], [505, 214], [535, 224], [560, 245], [585, 290], [603, 345], [618, 400], [628, 480], [634, 620], [636, 800], [634, 1000], [628, 1200], [622, 1330], [618, 1390], [608, 1420], [590, 1437], [550, 1444], [480, 1446], [410, 1446]],
@@ -32,6 +33,7 @@ export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2002. 115 x 49 x 22.5 mm. A pale blue-grey body, a white face round the window that comes to a point, silver keys, each row of the first three on a waved bar.
   "nokia-3410": {
+    word: ["NOKIA", 566, 256, "case-ink", 173],
     size: [49, 22.5, 115],
     from: [576, 58, 1345, 663],
     half: [[576, 58], [700, 66], [780, 88], [830, 130], [855, 210], [875, 330], [893, 480], [905, 700], [908, 900], [902, 1100], [893, 1280], [875, 1320], [820, 1340], [576, 1348]],
@@ -55,6 +57,7 @@ export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2003. 106 x 46 x 20 mm. A blue cover, a silver cap over the top, a clear window and one silver pad of keys flush with each other.
   "nokia-1100": {
+    word: ["NOKIA", 367, 254, "case-ink", 160],
     size: [46, 20, 106],
     from: [367, 66, 1404, 556],
     half: [[367, 66], [470, 69], [555, 78], [598, 102], [615, 145], [630, 260], [640, 400], [645, 520], [638, 640], [628, 750], [618, 900], [610, 1100], [604, 1250], [596, 1340], [568, 1386], [500, 1400], [367, 1404]],
@@ -105,6 +108,7 @@ export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2000. 130 x 47 x 19 mm. A dark body with a silver face round the screen and the three keys under it, and a silver chin.
   "nokia-6210": {
+    word: ["NOKIA", 319, 356, "case-ink", 152],
     size: [47, 19, 130],
     from: [314, 16, 1482, 528],
     half: [[314, 16], [400, 20], [470, 36], [520, 66], [548, 120], [562, 220], [574, 320], [578, 500], [576, 700], [570, 900], [562, 1100], [554, 1300], [546, 1420], [520, 1466], [460, 1480], [314, 1482]],
@@ -132,6 +136,7 @@ export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2007. 106.4 x 43.6 x 11.7 mm. A thin steel bar: a black face down to the keys under the screen, a silver pad of keys with blue print.
   "nokia-6300": {
+    word: ["NOKIA", 460, 164, "console-white", 167],
     size: [43.6, 11.7, 106.4],
     from: [466, 22, 1474, 590],
     half: [[466, 22], [560, 24], [660, 30], [722, 40], [750, 64], [760, 100], [762, 300], [762, 1000], [762, 1350], [756, 1420], [730, 1456], [660, 1472], [466, 1478]],
@@ -157,6 +162,7 @@ export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2005. 104 x 44 x 17 mm. A black shell, a silver-blue face with a dark window, and a silver pad of flat keys round a square rocker.
   "nokia-1110": {
+    word: ["NOKIA", 350, 313, "console-white", 194],
     size: [44, 17, 104],
     from: [350, 62, 1442, 690],
     half: [[350, 62], [520, 66], [640, 76], [684, 112], [695, 250], [692, 500], [680, 800], [668, 1100], [655, 1330], [630, 1400], [560, 1434], [350, 1444]],
@@ -182,6 +188,7 @@ export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2001. 105.5 x 47.5 x 22.5 mm. A sports case of orange rubber with a dark inlay, a silver face and bent keys.
   "nokia-5210": {
+    word: ["NOKIA", 272, 375, "case-ink", 150],
     size: [47.5, 22.5, 105.5],
     from: [285, 118, 1422, 580],
     half: [[285, 118], [420, 122], [516, 140], [545, 182], [558, 320], [566, 450], [575, 640], [570, 760], [560, 900], [546, 1100], [532, 1300], [515, 1390], [440, 1418], [285, 1422]],
@@ -216,6 +223,7 @@ export const NOKIA_CLASSIC_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2002. 119 x 50 x 22.8 mm. A waisted cover with five holes over the ear, a winged key under the screen and keys like shields.
   "nokia-3510": {
+    word: ["NOKIA", 560, 404, "case-ink", 112],
     size: [50, 22.8, 119],
     from: [551, 222, 1172, 397],
     half: [[551, 222], [620, 226], [700, 246], [724, 272], [740, 350], [748, 500], [750, 650], [740, 850], [726, 1000], [712, 1130], [690, 1162], [620, 1172], [551, 1175]],

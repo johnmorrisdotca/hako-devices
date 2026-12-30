@@ -1,7 +1,7 @@
 // The compact Macs and the Lisa: the upright box with its picture in a recess.
 import { type DeskSpec, block, onFace, type Piece } from "../../desk.ts";
 import type { Material } from "../../kit.ts";
-import { BEIGE, type Face, PLATINUM, ribs } from "./shared.ts";
+import { BEIGE, type Face, named, PLATINUM, ribs } from "./shared.ts";
 
 interface Compact {
   W: number;
@@ -86,6 +86,7 @@ export const MAC_SE = compact({
     f.mark("dark", 0, 100, 220, 1.2, { rows: 4, gapY: 9 }),
     f.round("dark", 98, 128, 3),
     f.round("dark", 98, 72, 3),
+    named("Macintosh SE", 72, 56, 276.9 / 2, 6.5, "plastic-char", { wide: 52 }),
   ],
   // the power inlet and its switch are read from a photograph of an SE's back (Mac-se-snF850AXNM5010); the row of sockets, left to right, from its board (Apple Macintosh SE Main PCB) and its
   // chassis (Macintosh SE Inside), all on Wikimedia Commons; how high the row stands is judged
@@ -112,7 +113,7 @@ export const MAC_CLASSIC = compact({
   picture: [175, 130],
   y: 232,
   r: 12,
-  front: (f) => [f.mark("slot", 44, 98, 92, 4, { r: 1 }), f.mark("dark", 0, 62, 220, 1.2, { rows: 3, gapY: 9 }), f.round("dark", 100, 98, 3)],
+  front: (f) => [f.mark("slot", 44, 98, 92, 4, { r: 1 }), f.mark("dark", 0, 62, 220, 1.2, { rows: 3, gapY: 9 }), f.round("dark", 100, 98, 3), named("Macintosh Classic", -58, 80, 284.5 / 2, 6.5, "plastic-char", { wide: 66 })],
   // from a photograph of a Classic II's row of sockets, less its microphone's
   back: (b) => [
     b.socket("adb", -76, 30),
@@ -142,6 +143,7 @@ export const MAC_COLOR_CLASSIC: DeskSpec = (() => {
       f.mark("key", -56, 112, 9, 6, { cols: 2, gap: 2 }),
       f.mark("key", -16, 112, 9, 6, { cols: 2, gap: 2 }),
       f.round("light", -84, 112, 3),
+      named("Macintosh", 16, 78, F, 6.5),
       f.round("dark", 0, 16, 2.4, { cols: 14, rows: 3, gap: 4.4 }),
       onFace("top", H - 37).mark("slot", 0, -F + 62, 120, 14, { r: 6 }),
     ],

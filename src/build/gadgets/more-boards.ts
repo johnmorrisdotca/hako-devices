@@ -68,7 +68,7 @@ export function pocketBeagle(): Gadget {
 
 export function rockPro(): Gadget {
   const { at: p, box } = traced(127, 80, [12, 1, 490, 301]);
-  const { pieces, top, back } = pcb("pcb-matte-navy", 127, 80, 3, [p(29, 16), p(475, 16), p(29, 281), p(474, 281), p(183, 44), p(158, 196), p(339, 201)], [[...p(268, 14), 20, 2]]);
+  const { pieces, top, back } = pcb("pcb-matte-petrol", 127, 80, 3, [p(29, 16), p(475, 16), p(29, 281), p(474, 281), p(183, 44), p(158, 196), p(339, 201)], [[...p(268, 14), 20, 2]]);
   pieces.push(
     ...slot(top, "hdmi", ...p(6, 68), -90), ...ethernet(top, ...p(2, 148), -90), ...jack(top, "dc", ...p(4, 238), -90),
     part(top, "plastic-white", box(49, 214, 72, 262), 7, 0, 0.3, detail),
@@ -216,7 +216,7 @@ export function bananaG1(): Gadget {
 
 export function unoQ(): Gadget {
   const { at: p, box } = traced(68.58, 53.34, [259, 81, 836, 529]);
-  const { pieces, top, back } = pcb("pcb-matte-navy", 68.58, 53.34, 1.5, [p(386, 100), p(816, 228), p(816, 465), p(377, 510)], [[...p(415, 154), 5, 2], [...p(805, 294), 2, 3]]);
+  const { pieces, top, back } = pcb("pcb-matte-midnight", 68.58, 53.34, 1.5, [p(386, 100), p(816, 228), p(816, 465), p(377, 510)], [[...p(415, 154), 5, 2], [...p(805, 294), 2, 3]]);
   pieces.push(
     part(top, "plastic-white", box(279, 86, 349, 140), 2.2), solid("lid-silver", layer(circle(1.8, 16), 2.2, 3.4, [], [0, 0.3]), at(top, ...p(306, 112)), { press: { names: ["power"], travel: 0.4 } }),
     ...slot(top, "usb-c", ...p(255, 211), -90),
@@ -237,7 +237,7 @@ export function unoQ(): Gadget {
 }
 
 export function orangeAiPro(): Gadget {
-  const { pieces, top, back } = pcb("pcb-matte-navy", 115, 83, 3, [[4, 4], [111, 4], [4, 79], [111, 79]], [[33, 80, 20, 2]]);
+  const { pieces, top, back } = pcb("pcb-matte-ink", 115, 83, 3, [[4, 4], [111, 4], [4, 79], [111, 79]], [[33, 80, 20, 2]]);
   pieces.push(
     ...slot(top, "usb-c", 7, -2), ...jack(top, "audio", 18, -2, 0), ...slot(top, "usb-c", 29, -2),
     ...usb(at(top, 0, 0, 3.4), 43, -3, 0, true, true), ...slot(top, "usb-c", 43, -2),

@@ -1,11 +1,12 @@
 // The first PlayStation (SCPH-1000, 1994): 270 by 188 by 60 mm (two pages give that size, see its note in data/wishlist.json). The places of the parts on its top were measured on a
 // photograph from the front right (Wikimedia Commons, PlayStation-SCPH-1000-with-Controller, by Evan-Amos) against that size, and the back follows a photograph of three backs
-// (PlayStation-Model-Backs, by the same author); the heights are judged by eye. The underside is plain. No name, no word and no numeral on any side.
+// (PlayStation-Model-Backs, by the same author); the heights are judged by eye. The underside is plain.
 import * as THREE from "three";
 import { type DeviceState, openingsOf, openOf } from "../../moving.ts";
 import type { DeskSpec, Piece } from "../desk.ts";
-import { onFace } from "../desk.ts";
+import { LIFT, onFace, onFront } from "../desk.ts";
 import { filleted } from "../forms.ts";
+import { signed } from "../gadgets/printed.ts";
 
 const HALF = 135;
 /** The side walls stand a little inside the full width: the ribs on them reach it. */
@@ -57,9 +58,11 @@ const key = (x: number, z: number, r: number): Piece[] => [
 ];
 /** The sockets of one player: the slot for a memory card behind its flap, and the socket for a controller in three parts. */
 const player = (x: number): Piece[] => [
+  signed("charcoal-shade", x < 0 ? "1" : "2", 5.4, onFront(x, 47, MIDDLE.front)),
   front.mark("panel", x, 27, 47, 29, { r: 2, mat: "grey-shade" }),
   front.mark("slot", x, 34.5, 41, 6.5),
   front.mark("key", x, 34.5, 39, 4.5, { mat: "plastic-stone-grey" }),
+  signed("charcoal-shade", "MEMORY CARD", 2.1, onFront(x, 34.5, MIDDLE.front + LIFT.key), { wide: 25 }),
   front.mark("dark", x, 21.5, 40.5, 11.5, { r: 3, mat: "rubber-grey" }),
   front.mark("slot", x, 21.5, 11, 7, { cols: 3, gap: 1.6, over: 1, open: { pins: [3] } }),
 ];
@@ -94,6 +97,10 @@ const LID_PIECE: Piece = {
   fine: true,
   rims: [LID.top],
 };
+const lidWords = (frame = new THREE.Matrix4()): Piece[] => [
+  signed("charcoal-shade", "SONY", 5.8, frame.clone().multiply(new THREE.Matrix4().makeTranslation(0, LID.top, LID.z - 48)), { wide: 32, weight: 0.18 }),
+  signed("charcoal-shade", "PlayStation", 3.7, frame.clone().multiply(new THREE.Matrix4().makeTranslation(0, LID.top, LID.z + 40)), { wide: 28 }),
+];
 /** The lip under the lid, which drops into the well. */
 const LIP: Piece = { is: "turned", mat: "plastic-stone-grey", z: LID.z, points: [[77, MIDDLE.top - 1.6], [79.5, MIDDLE.top - 1.6], [79.5, MIDDLE.top], [77, MIDDLE.top]], seg: 64, sides: 40, fine: true };
 /** Everything else on the case. */
@@ -102,6 +109,9 @@ const DETAILS: Piece[] = [
   ...key(-109, 27, 8.5),
   ...key(-99.5, 67, 18),
   ...key(99.5, 67, 18),
+  signed("charcoal-shade", "RESET", 1.9, new THREE.Matrix4().makeTranslation(-109, TOP + 0.9, 27), { wide: 10 }),
+  signed("pad-mint", "POWER", 3.1, new THREE.Matrix4().makeTranslation(-99.5, TOP + 0.9, 67), { wide: 17 }),
+  signed("shell-blue", "OPEN", 3.1, new THREE.Matrix4().makeTranslation(99.5, TOP + 0.9, 67), { wide: 14 }),
   top.mark("slot", -101, 88.6, 2.6, 4.4),
   top.mark("light", -101, 88.6, 1.6, 3.2, { mat: "led-power" }),
   // both sides: thirty upright ribs along the lower two thirds, standing out of a darker wall
@@ -138,6 +148,7 @@ export const PLAYSTATION_SCPH_1000: DeskSpec = {
     { is: "block", mat: "plastic-stone-grey", x: 0, z: (MIDDLE.front + MIDDLE.back) / 2, w: 2 * MIDDLE.half + 2, d: MIDDLE.front - MIDDLE.back, y0: SEAM, y1: MIDDLE.top - 7, fine: true },
     { is: "block", mat: "plastic-stone-grey", x: 0, z: (MIDDLE.front + BACK + 1) / 2, w: 2 * MIDDLE.half + 2, d: MIDDLE.front - BACK - 1, y0: MIDDLE.top - 8, y1: MIDDLE.top, fine: true },
     LID_PIECE,
+    ...lidWords(),
     ...DETAILS,
   ],
 };
@@ -175,6 +186,6 @@ export function playstationLive(state: DeviceState): DeskSpec {
       onFace("top", HUB + 3.2).round("metal", 0, LID.z, 8.4),
       ...DETAILS,
     ],
-    parts: [{ node: "open-lid", at: [...hinge.at], extras: { open: { name: "lid", axis: hinge.axis, angle, at: open, sound: sound ?? null } }, pieces: [{ ...LID_PIECE, frame: about }, { ...LIP, frame: about }], swing: { axis: [...hinge.axis], shut: (-open * angle * Math.PI) / 180, open: ((1 - open) * angle * Math.PI) / 180 } }],
+    parts: [{ node: "open-lid", at: [...hinge.at], extras: { open: { name: "lid", axis: hinge.axis, angle, at: open, sound: sound ?? null } }, pieces: [{ ...LID_PIECE, frame: about }, { ...LIP, frame: about }, ...lidWords(about)], swing: { axis: [...hinge.axis], shut: (-open * angle * Math.PI) / 180, open: ((1 - open) * angle * Math.PI) / 180 } }],
   };
 }

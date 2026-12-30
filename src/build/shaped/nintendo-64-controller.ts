@@ -1,10 +1,11 @@
 // The Nintendo 64's controller (NUS-005, 1996): 160 mm across, 152.6 mm from the cord to the tip of the middle grip and 66.7 mm tall lying on a desk (dimensions.com, Nintendo 64 Controller).
 // Its outline and the places of its keys were traced on a photograph from straight above (Wikimedia Commons, Nintendo-64-Controller-Gray-Flat, by Evan-Amos), in that photograph's pixels;
-// the underside follows a photograph of the back (N64-Controller-Gray-Back, by the same author), and the heights are judged by eye. No name on any side: only the word, the two letters and the arrows that say which key is which, in plain strokes of our own.
+// the underside follows a photograph of the back (N64-Controller-Gray-Back, by the same author), and the heights are judged by eye.
 import * as THREE from "three";
 import { WIRES } from "../../moving.ts";
 import { arrowLines, buttonTop, directionPad, roundButton, thumbStick, wordLines } from "../controls.ts";
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
+import { signed } from "../gadgets/printed.ts";
 import { type Inside, reach, swell } from "../shell.ts";
 import { layWire } from "../wire.ts";
 
@@ -78,6 +79,7 @@ export const NINTENDO_64_CONTROLLER: DeskSpec = {
     beneath(0, -47).mark("dark", 0, -47, 44, 42, { mat: "grey-shade" }),
     beneath(0, -47).mark("metal", 0, -30, 26, 3, { over: 1 }),
     ...([[62, 30], [-62, 30], [57, 4], [-57, 4], [0, 62], [0, 34]] as const).map(([x, z]) => beneath(x, z).round("slot", -x, z, 4.6)),
+    signed("plug-grey", "Nintendo", 3.6, new THREE.Matrix4().makeTranslation(0, FACE, -59.5), { wide: 28, weight: 0.16, on: (x, z) => step(x, z - 59.5) }),
     // the edges of the middle block's step
     ...[-1, 1].map((side) => onFace("top", FACE + STEP).mark("dark", side * 29.1, -50.5, 0.6, 13, { mat: "grey-shade" })),
     // on the left wing the direction pad, and the rim of its shallow dish
@@ -92,6 +94,7 @@ export const NINTENDO_64_CONTROLLER: DeskSpec = {
     roundButton("button-green", 30.6, -27, FACE, 6),
     roundButton("button-blue", 41.7, -15.9, FACE, 6),
     face.round("dark", 53.5, -36.2, 21, { line: 0.6, mat: "grey-shade" }),
+    signed("rubber-grey", "C", 3.2, new THREE.Matrix4().makeTranslation(53.5, FACE, -36.2), { wide: 2.4 }),
     ...YELLOW.map(([x, z]) => roundButton("button-yellow", x, z, FACE, 4.6)),
     // what the keys say: the word on the red one, the letters on the green and the blue, an arrow on each yellow one and on each arm of the direction pad
     {

@@ -9,6 +9,7 @@ import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Lay } from "../placing.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
 import { strokes } from "./calculator-parts.ts";
+import { DEVICE_WORDS } from "./device-words.ts";
 import { boxMark, detail, fine, gridOf, hatch, holes, lensAt, loadPack, main, packOf, ring, squareKey } from "./camera-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { body } from "./pocket-parts.ts";
@@ -87,7 +88,7 @@ function hero(key: string, second: boolean) {
       stud("matte-black", 10.2, 6.8, 0.8, lens, main, 40),
       sheet("plastic-charcoal", circle(9, 32), place(14.5, 28.3, FRONT + 7.2), { weight: 0.4, lift: 0.03 }),
       ...lensAt(14.5, 28.3, FRONT + 6.6, 5.6, 1.4),
-      boxMark("matte-black", place(17, 8, FRONT + 0.55), 7),
+      ...(DEVICE_WORDS[key] ? [] : [boxMark("matte-black", place(17, 8, FRONT + 0.55), 7)]),
       ...shutter(-17, H, -3, 4.6),
       ...sockets(),
       ...back(second),

@@ -18,10 +18,11 @@ import {
   solid,
   turned,
 } from "../solid.ts";
-import { arms, button, dpad, facingOut, letter, roundCross } from "./controllers.ts";
+import { arms, button, buttonCrown, dpad, facingOut, roundCross } from "./controllers.ts";
 import { outlineOf, posts } from "./controller-shell.ts";
 import { layer, plate } from "./flat-shell.ts";
 import { crossScrew } from "./pocket-parts.ts";
+import { printed } from "./printed.ts";
 import { extension } from "./wii-extension.ts";
 import { detail, ivory, thumb, white } from "./wii-pad-parts.ts";
 
@@ -90,6 +91,7 @@ function keys(): Piece[] {
     ["b", 41.5, 0.6],
   ] as const;
   return [
+    ...printed("pad-ash", "Wii", 4.5, near(0, -20.5), { wide: 10.6, weight: 0.18 }),
     ...thumb("l", near(-18.2, 12.1), 7.2, 8.4),
     ...thumb("r", near(18.2, 12.1), 7.2, 8.4),
     ...dpad(ivory, 22.8, 7.2, 2.5, d, { edge: 0.65, gap: 0.8, dimple: 1.1, dip: 0.15, travel: press.travel }),
@@ -108,18 +110,23 @@ function keys(): Piece[] {
     ...actions.flatMap(([name, x, z]) => {
       const action = { names: [name], travel: 0.9 };
       const grey = name === "a" || name === "b";
+      const lift = grey ? (name === "b" ? -1 : 0) : 1.5;
+      const crown = buttonCrown(4.2, 0.28);
       return [
         ...button(name, action.travel, grey ? "clear" : ivory, 5.05, grey ? 2.9 : 2.3, near(x, z), { edge: 0.85, seg: 12, gap: 0.45, dome: 0.28 }).map(
           (p) => (p.is === "solid" ? { ...p, plain: true } : p),
         ),
         ...(grey ? [sheet("frosted", circle(4.7, 16), near(x, z, 1.12), { ...detail, press: action })] : []),
-        letter(grey ? "plastic-char" : "pad-grey", name, 4.3, 0.48, near(x, z, grey ? 1.28 : 2.62), { ...detail, press: action }),
+        ...printed(grey ? "plastic-char" : "pad-ash", name, 4.3, near(x, z - lift, grey ? 1.18 : 2.3), {
+          only: "mesh", weight: 0.12, press: action, on: grey ? undefined : (u, v) => crown(u, v + lift),
+        }),
       ];
     }),
     ...[-1, 0, 1].flatMap((i) => {
       const name = i < 0 ? "minus" : i > 0 ? "plus" : "home";
       const mark = i < 0 ? roundRect(3.1, 0.68, 0.22, 1) : roundCross(3.1, 0.68, 0.12, 1);
       return [
+        ...printed("console-key", i < 0 ? "SELECT" : i > 0 ? "START" : "HOME", 1.4, near(i * 10, -3.7), { wide: i < 0 ? 7.4 : 6.2 }),
         ...button(name, 0.55, ivory, 2.72, 1.1, near(i * 10, -8.8), { seg: 9, edge: 0.45 }).map((p) =>
           p.is === "solid" ? { ...p, plain: true } : p,
         ),

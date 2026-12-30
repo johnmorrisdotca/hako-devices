@@ -5,6 +5,7 @@ import { bar, circle, facing, type Piece, place, type Point, pushed, roundRect, 
 import { flats, words } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
+import { printed } from "./printed.ts";
 import { body, eased } from "./pocket-parts.ts";
 import { earphones } from "../bore.ts";
 
@@ -45,6 +46,10 @@ export function nano2005(): Doored {
     sheet("hole", roundRect(8.9, 2.5, 1.25, 6), facing.top(-11.2, H - 0.25, -4.3), { weight: 0.4, lift: 0.04 }),
     pushed("player-white", roundRect(6.6, 2.1, 1.05, 6), 0.35, 0.1, facing.top(-12.2, H - 0.25, -4.3), { weight: 0.4 }),
     ...words([{ word: "HOLD", high: 1.2, thick: 0.2, ink: "calc-print", x: 0, y: 0 }], facing.top(-3.6, H - 0.21, -4.3)),
+    // on the steel back, as it reads on a photograph of this player
+    ...printed("calc-print", "iPod", 4.6, facing.back(0, 45.3, -D - 0.03)),
+    ...printed("calc-print", "4GB", 2.4, facing.back(0, 20.6, -D - 0.03), { framed: true }),
+    ...printed("calc-print", "Designed by Apple in California  Assembled in China", 1, facing.back(0, 15.8, -D - 0.03), { wide: 30 }),
     // the lower end: a plate with the wide socket and the round one
     bar("player-plate", 35, 5, 0.3, 0.1, facing.bottom(0, 0.12, -3.6), { weight: 0.4 }),
     ...port("dock-30", facing.bottom(-4.6, -0.03, -3.6), "player-white"),
