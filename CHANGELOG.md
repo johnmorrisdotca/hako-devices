@@ -6,14 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-### Changed
-
-- **Browse has one search and filter bar across the whole width.** The search box, Kinds, Filters, how many match and Clear are on one line, and each choice that is on is a small button with an x under it. Every choice shows how many devices it would leave. The main questions are always there, and the others (memory, ports, weight and so on) open one at a time beside "More". The list can be sorted by year or name. The drawing style is now in the Look tab. / 「一覧」の検索と絞り込みを、横幅いっぱいの一つの帯にまとめました。検索欄、「種類」、「絞り込み」、一致する数、「クリア」が一行に並び、選んだ条件はその下に小さなボタンで出ます。×を押すと、その条件だけを外せます。どの選択肢にも、選ぶと残る機器の数が付きます。よく使う条件はいつも出ていて、メモリー、端子、重さなどは「その他の条件」から一つずつ開けます。発売年や名前で並べ替えることもできます。線の太さは「見た目」タブに移りました。
-
 ## [1.17.0] - 2026-12-30
 
 ### Changed
 
+- **Browse has one search and filter bar across the whole width.** The search box, Kinds, Filters, how many match and Clear are on one line, and each choice that is on is a small button with an x under it. Every choice shows how many devices it would leave. The main questions are always there, and the others (memory, ports, weight and so on) open one at a time beside "More". The list can be sorted by year or name. The drawing style is now in the Look tab. / 「一覧」の検索と絞り込みを、横幅いっぱいの一つの帯にまとめました。検索欄、「種類」、「絞り込み」、一致する数、「クリア」が一行に並び、選んだ条件はその下に小さなボタンで出ます。×を押すと、その条件だけを外せます。どの選択肢にも、選ぶと残る機器の数が付きます。よく使う条件はいつも出ていて、メモリー、端子、重さなどは「その他の条件」から一つずつ開けます。発売年や名前で並べ替えることもできます。線の太さは「見た目」タブに移りました。
 - Printed words have new lettering: each letter is one clean shape with round curves, letters no longer touch and neighbouring words no longer run together. / 印刷されている文字を作り直しました。一文字ずつがすっきりした一つの形になり、曲線も丸くなりました。文字どうしが触れたり、隣の単語とくっついたりすることもなくなりました。
 - The Raspberry Pi boards carry the word “Raspberry” in plain lettering, without the berry mark. / Raspberry Pi の基板に、シンプルな文字で「Raspberry」と描きました。ラズベリーの実のマークは描いていません。
 - Storage devices, controllers, small consoles, boards and other accessories carry the names their photographs show, and words that crossed a part were moved to their own place or left off. / ストレージ機器、コントローラー、小型のゲーム機、基板、そのほかの周辺機器に、写真で確認できる名前を描きました。部品に重なっていた文字は、本来の位置に移すか、省きました。
