@@ -43,7 +43,10 @@ export function yearFilter(onChange: () => void): YearFilter {
   node.setAttribute("role", "group");
   node.setAttribute("aria-label", t("Year range"));
   field.setAttribute("aria-label", t("Year for"));
-  node.append(field, from.wrap, to.wrap);
+  const bounds = document.createElement("span");
+  bounds.className = "from-to";
+  bounds.append(from.wrap, to.wrap);
+  node.append(field, bounds);
   const put = (input: HTMLInputElement, year: number | null) => {
     if (document.activeElement === input && readYear(input.value) === year) return;
     input.value = year === null ? "" : String(year);

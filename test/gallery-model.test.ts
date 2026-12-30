@@ -1,7 +1,7 @@
 // The demo's picker, with no page: every machine has one place, the kinds are the list's own and a search finds what the old one found.
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { allItems, countByKind, familiesOf, FEATURED, filtersOn, isNarrowed, itemById, kindOf, KINDS, offeredItems, PARTS_KIND, pickedItems, readPicks, readYear, readYears, YEAR_FIELD, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "../demo/gallery-model.ts";
+import { allItems, countByKind, familiesOf, FEATURED, filtersOn, isNarrowed, itemById, kindOf, KINDS, offeredItems, PARTS_KIND, pickedItems, readPicks, readYear, readYears, sortedItems, YEAR_FIELD, YEAR_FROM, YEAR_TO, yearHints, yearItems, yearsSet } from "../demo/gallery-model.ts";
 import { catalogue, PARTS } from "../src/index.ts";
 import { inYears, tagsOf, yearOf, yearSpan } from "../src/tags.ts";
 
@@ -16,6 +16,19 @@ test("every machine and every loose part is one row, in a kind that exists", () 
   assert.equal(itemById("part:armor")?.part?.id, "armor");
   assert.equal(itemById("pi4")?.entry?.key, "pi4");
   assert.equal(itemById("no such thing"), undefined);
+});
+
+test("sorting leaves the original order alone and puts unknown years last in either direction", () => {
+  const older = itemById("pi4");
+  const newer = itemById("pi5");
+  const part = itemById("part:armor");
+  assert.ok(older && newer && part);
+  const items = [part, newer, older];
+  assert.deepEqual(sortedItems(items, "year"), [older, newer, part]);
+  assert.deepEqual(sortedItems(items, "-year"), [newer, older, part]);
+  assert.deepEqual(sortedItems([newer, older], "name"), [older, newer]);
+  assert.deepEqual(sortedItems(items, "-default"), [older, newer, part]);
+  assert.deepEqual(sortedItems(items, "default"), [part, newer, older]);
 });
 
 test("a machine's kind comes from what it is, whichever list it was written on", () => {

@@ -4,6 +4,7 @@ test("the list can show only the devices that make a sound, and says so in the a
   await page.goto("/hako-devices/");
   const count = page.getByTestId("gallery-count");
   const all = await count.textContent();
+  await page.getByTestId("gallery-filters").click();
   await page.getByTestId("gallery-sound").click();
   await expect(page.getByTestId("gallery-sound")).toHaveAttribute("aria-pressed", "true");
   await expect(count).not.toHaveText(all ?? "");

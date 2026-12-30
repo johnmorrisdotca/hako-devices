@@ -33,7 +33,7 @@ const errors: string[] = [];
 const THUMBNAIL_KEYS = ["macbook-pro-14", "pi4-pitft", "nas-2bay", "macintosh-128k"];
 const stage = async (page: Page, keys: string[], size: number) => {
   await page.goto(url);
-  await page.waitForSelector('[data-testid="gallery-card"]');
+  await page.waitForSelector('[data-testid="tile"]');
   await page.evaluate(
     ({ keys, size }) => {
       const row = document.createElement("div");
@@ -82,7 +82,7 @@ async function shots() {
   });
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(url);
-  await page.waitForSelector('[data-testid="gallery-card"]');
+  await page.waitForSelector('[data-testid="tile"]');
   await page.locator('hako-device#hero[data-view="3d"]').waitFor({ timeout: 60_000 });
   await page.waitForTimeout(1800);
   await page.screenshot({ path: join(out, "hero.jpg"), type: "jpeg", quality: 82 });
@@ -111,23 +111,28 @@ async function shots() {
     });
   await eager();
   await shoot("#gallery", "gallery.jpg");
+  await page.locator("#device-tab-look").click();
   await page.locator('[data-testid="style-thick"]').click();
+  await page.locator("#device-tab-choose").click();
   await eager();
   // the large view changes its style too: wait for it to finish, or the picture catches it half way
   await page.locator('hako-device#hero[data-view="3d"]').waitFor({ timeout: 60_000 });
   await page.waitForTimeout(3000);
   await shoot("#gallery", "gallery-thick.jpg");
+  await page.locator("#device-tab-look").click();
   await page.locator('[data-testid="style-thin"]').click();
+  await page.getByTestId("gallery-filters").click();
   await page.locator('[data-testid="filter-all"]').click();
   await page.waitForTimeout(600);
   await page.locator('[data-testid="filter-planned"]').click();
+  await page.getByTestId("gallery-filters").click();
   await page.waitForTimeout(600);
   await eager();
   await shoot("#gallery", "coming-soon.jpg", 900);
   await page.close();
   const phone = await newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   await phone.goto(url);
-  await phone.waitForSelector('[data-testid="gallery-card"]');
+  await phone.waitForSelector('[data-testid="tile"]');
   await phone.waitForTimeout(1500);
   await phone.screenshot({ path: join(out, "phone.jpg"), type: "jpeg", quality: 82 });
   await phone.close();

@@ -2,7 +2,7 @@
 import { catalogue, type CatalogueEntry, deviceByKey, headingOf, meshOf, PARTS, type Part } from "../src/index.ts";
 import { openingsOf, placesOf, pressingOf } from "../src/moving.ts";
 import { machineSearchText, searchRows } from "../src/machine-search.ts";
-import { FILTER_FACETS, inYears, lineOf, matchesPicks, type FilterFacetId, type Picks, tagsOf, type YearField, type YearRange, yearSpan } from "../src/tags.ts";
+import { FILTER_FACETS, inYears, lineOf, matchesPicks, type FilterFacetId, type Picks, tagsOf, type YearField, type YearRange, yearOf, yearSpan } from "../src/tags.ts";
 
 export type Show = "built" | "planned" | "all";
 
@@ -114,7 +114,7 @@ export const featuredItems = (): readonly Item[] => FEATURED.map((key) => itemBy
 export const anyPick = (picks: Picks): boolean => Object.values(picks).some((values) => (values?.length ?? 0) > 0);
 export const yearsSet = ({ from, to }: YearRange): number => (from == null ? 0 : 1) + (to == null ? 0 : 1);
 export const isNarrowed = (text: string, picks: Picks, years: YearRange = {}): boolean => text.trim() !== "" || anyPick(picks) || yearsSet(years) > 0;
-/** What "Filters: N on" counts: each value picked and each year limit set. */
+/** The number of picked values and individual year limits. */
 export const filtersOn = (picks: Picks, years: YearRange): number => Object.values(picks).reduce((sum, values) => sum + (values?.length ?? 0), 0) + yearsSet(years);
 
 /** What the Built, Coming soon and All choice and the search leave. Filters come after, because their own counts are of this. */
@@ -127,6 +127,23 @@ export const yearItems = (items: readonly Item[], years: YearRange): Item[] => (
 
 /** What the filters leave of those. A loose part has no tags, so any filter leaves it out, and it is never "coming soon". */
 export const pickedItems = (offered: readonly Item[], picks: Picks): Item[] => (anyPick(picks) ? offered.filter((item) => item.part === null && matchesPicks(item.key, picks)) : [...offered]);
+
+const byName = new Intl.Collator("en", { numeric: true });
+
+export function sortedItems(items: readonly Item[], order: string): readonly Item[] {
+  const direction = order.startsWith("-") ? -1 : 1;
+  const field = order.replace(/^-/, "");
+  if (field === "name") return [...items].sort((a, b) => direction * byName.compare(a.name, b.name));
+  if (field === "year") {
+    return [...items].sort((a, b) => {
+      const first = a.part ? null : yearOf(a.key);
+      const second = b.part ? null : yearOf(b.key);
+      if (first === null || second === null) return Number(first === null) - Number(second === null);
+      return direction * (first - second);
+    });
+  }
+  return direction === 1 ? items : [...items].reverse();
+}
 
 export const countByKind = (items: readonly Item[]): Map<string, number> => {
   const counts = new Map<string, number>();

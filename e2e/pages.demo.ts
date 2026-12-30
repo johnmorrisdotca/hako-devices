@@ -6,6 +6,7 @@ import { kindRow, sideways, tileOf, URL, watch } from "./demo-support.ts";
 test("a tile opens one device large beside its facts; a part too", async ({ page }) => {
   const problems = watch(page);
   await page.goto(URL);
+  await page.getByTestId("gallery-kinds").click();
   await kindRow(page, "sbc").click();
   await tileOf(page, "pi4").click();
   const hero = page.locator("hako-device#hero");
@@ -14,6 +15,7 @@ test("a tile opens one device large beside its facts; a part too", async ({ page
   await expect(page.getByTestId("device-facts")).toBeVisible();
   await expect(page.locator('[data-testid="device-facts"]')).toContainText("85 by 56 by 17 mm");
   await page.locator("#device-tab-choose").click();
+  await page.getByTestId("gallery-kinds").click();
   await kindRow(page, "parts").click();
   await page.locator('[data-testid="part-tile"][data-key="armor"]').click();
   await expect(hero).toHaveAttribute("part", "armor");
@@ -27,6 +29,7 @@ test("a tile opens one device large beside its facts; a part too", async ({ page
 test("no sideways scroll at a phone's width", async ({ page }, info) => {
   test.skip(info.project.name === "chromium-desk");
   await page.goto(URL);
+  await page.getByTestId("gallery-kinds").tap();
   await expect(page.locator('[data-testid="gallery-card"]').first()).toBeVisible();
   expect(await sideways(page)).toEqual({ layout: 0, page: 0 });
 });

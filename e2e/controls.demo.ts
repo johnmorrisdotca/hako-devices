@@ -161,6 +161,7 @@ test("a device opened by its old address still opens, and the view in the addres
   await expect.poll(() => bar.evaluate((node) => (node as Bar).state.yaw), { timeout: 30_000 }).toBeCloseTo(30, 0);
   expect(await bar.evaluate((node) => (node as Bar).state.zoom)).toBeCloseTo(2, 1);
   await page.locator("#device-tab-choose").click();
+  await page.getByTestId("gallery-kinds").click();
   await kindRow(page, "start").click();
   await tileOf(page, "pi5").click();
   await expect(hero).toHaveAttribute("key", "pi5");

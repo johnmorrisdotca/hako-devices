@@ -15,7 +15,6 @@ test("the options change the device and the code to copy", async ({ page }) => {
   await page.locator('[data-testid="option-ground-off"]').click();
   await expect(hero).toHaveAttribute("no-ground", "");
   await expect(code).toContainText("no-ground");
-  await page.locator("#device-tab-choose").click();
   await page.locator('[data-testid="style-thick"]').click();
   await expect(hero).toHaveAttribute("drawing-style", "thick");
   await expect(code).toContainText('drawing-style="thick"');

@@ -51,7 +51,7 @@ export function scrollWithin(box: HTMLElement, node: HTMLElement): void {
 
 /** One Tab stop for a whole row of buttons, and the arrows, Home and End to walk it. Returns what to call when its buttons change. */
 export function rove(box: HTMLElement): () => void {
-  const buttons = () => [...box.querySelectorAll<HTMLElement>("button")].filter(inView);
+  const buttons = () => [...box.querySelectorAll<HTMLElement>("button:enabled")].filter(inView);
   const mark = (chosen: HTMLElement | undefined) => {
     for (const button of box.querySelectorAll<HTMLElement>("button")) button.tabIndex = button === chosen ? 0 : -1;
   };

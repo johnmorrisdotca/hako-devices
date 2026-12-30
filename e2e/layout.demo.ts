@@ -97,13 +97,33 @@ test("a saved parts list opens with the drawing and still feeds the builder", as
 test("searching a long filter row keeps the gallery search separate", async ({ page }) => {
   await page.goto(URL);
   await page.getByTestId("gallery-filters").click();
-  await page.locator('[data-testid="gallery-facet"][data-facet="maker"]').click();
-  const search = page.locator(".step-search");
+  const maker = page.locator('[data-testid="gallery-facet"][data-facet="maker"]');
+  const search = maker.locator(".step-search");
+  const all = maker.getByRole("button", { name: /^All \d+$/ });
+  await expect(maker.getByTestId("facet-chip")).toHaveCount(page.viewportSize()?.width === 390 ? 3 : 8);
+  await all.click();
+  expect(await maker.getByTestId("facet-chip").count()).toBeGreaterThan(12);
   await search.fill("Apple");
-  const chips = page.locator('[data-testid="facet-chip"]:visible');
+  const chips = maker.locator('[data-testid="facet-chip"]:visible');
   await expect(chips.filter({ hasText: "Apple" }).first()).toBeVisible();
   await expect(chips.filter({ hasNotText: /Apple/i })).toHaveCount(0);
   await expect(page.getByTestId("gallery-search")).toHaveValue("");
   await search.fill("");
   await expect(chips.nth(1)).toBeVisible();
+});
+
+test("the bar wraps on a phone and both year limits stay together", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(URL);
+  for (const id of ["gallery-kinds", "gallery-filters"]) {
+    await page.getByTestId(id).click();
+    const sizes = await page.locator("#filter-bar button:visible").evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().height));
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
+    expect(await sideways(page)).toEqual({ layout: 0, page: 0 });
+  }
+  const top = (id: string) => page.getByTestId(id).evaluate((node) => node.getBoundingClientRect().top);
+  expect(await top("year-from")).toBe(await top("year-to"));
+  await page.locator('[data-facet="maker"] > div').getByRole("button", { name: /^All \d+$/ }).click();
+  const overflow = await page.locator(".filter-row").evaluateAll((rows) => rows.some((row) => row.scrollWidth > row.clientWidth));
+  expect(overflow).toBe(false);
 });
