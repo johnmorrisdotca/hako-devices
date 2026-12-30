@@ -38,7 +38,7 @@ test("the Commodore 64 has its 66 keys, four of them the wide function keys in t
 });
 
 test("the Nintendo 64 controller's keys say which they are: a word, two letters and eight arrows, as one path in the drawing", () => {
-  const signs = SHAPED["nintendo-64-controller"].pieces.filter((piece) => piece.is === "signs" && !piece.only);
+  const signs = SHAPED["nintendo-64-controller"].pieces.filter((piece) => piece.is === "signs").filter((piece) => !piece.only);
   assert.equal(signs.length, 1);
   const marks = signs[0].marks;
   assert.deepEqual(marks.map((mark) => mark.mat), ["band-red", "button-green-shade", "button-blue-shade", "button-yellow-shade", "button-yellow-shade", "button-yellow-shade", "button-yellow-shade", "plastic-mid-grey"]);
