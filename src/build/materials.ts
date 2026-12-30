@@ -225,6 +225,8 @@ export const MATERIALS = {
   "shell-space-grey": { color: "#4a4b50", metal: 0.9, rough: 0.42 },
   "shell-titanium": { color: "#8c8a85", metal: 0.9, rough: 0.42 },
   "shell-midnight-green": { color: "#3c4a44", metal: 0.85, rough: 0.42 },
+  "shell-olive": { color: "#767a70", metal: 0.3, rough: 0.5 },
+  "shell-sage": { color: "#65716b", metal: 0.3, rough: 0.45 },
   "shell-orange": { color: "#c9652c", metal: 0.85, rough: 0.42 },
   "shell-orange-panel": { color: "#d4835a", metal: 0.1, rough: 0.5 },
   "front-glass": { color: "#030406", metal: 0, rough: 0.2 },

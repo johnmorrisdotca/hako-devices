@@ -1,3 +1,4 @@
+import type { Material } from "./build/kit.ts";
 import type { NasBox, NasRow } from "./nas-rows.ts";
 
 type At = readonly [number, number];
@@ -18,6 +19,10 @@ export interface QnapRow extends NasRow {
   black?: readonly number[];
   red?: readonly number[];
   labels: readonly Label[];
+  /** A body of its own colour, round a front of the finish. */
+  shell?: Material;
+  /** A small glass window on the front. */
+  lcd?: NasBox;
 }
 
 const down = (x: number, ys: number[]): At[] => ys.map((y) => [x, y]);
@@ -63,6 +68,23 @@ const lcd = {
 } as const;
 
 export const QNAP_ROWS: readonly QnapRow[] = [
+  {
+    key: "qnap-ts-251a", name: "TS-251A", year: null, size: [105, 226, 168], kind: "white", style: "trays", finish: "ice", white: true,
+    front: [245, 27, 584, 592], face: 337, trays: columns(344, 2, 97, 92, 163, 548), lights: down(295, [88, 119, 149, 179, 209]),
+    power: [294, 375], copy: [294, 431], usb: [286, 491], rear: [330, 37, 672, 590], panel: [346, 99, 648, 556], fans: [[466, 256, 110]],
+    hdmi: [[604, 280]], lan: [[611, 405], [611, 466]], ports: [[591, 340, 1], [621, 340, 1]], dc: [617, 516], lock: [394, 499], reset: [620, 106],
+    screws: [[452, 76], [456, 120], [359, 156], [565, 156], [359, 359], [565, 359], [384, 456], [454, 552]],
+    labels: [[604, 262, "HDMI"], [611, 387, "1"], [611, 448, "2"], [617, 544, "DC IN"]],
+  },
+  {
+    key: "qnap-ts-453a", name: "TS-453A", year: null, size: [180, 235, 177], kind: "white", variant: "locks", style: "trays", finish: "graphite", shell: "nas-champagne",
+    front: [228, 58, 772, 594], face: 374, trays: columns(383, 4, 87, 77, 232, 560), lcd: [457, 105, 657, 155],
+    power: [285, 433], copy: [285, 514], usb: [288, 527], lights: [[407, 193], [437, 193], [468, 193]],
+    rear: [223, 30, 780, 596], panel: [231, 57, 772, 595], fans: [[454, 392, 175]], lan: [[675, 426], [719, 426], [675, 492], [719, 492]],
+    ports: [[715, 309, 0], [715, 343, 0], [715, 376, 0]], hdmi: [[727, 186], [727, 254]], dc: [722, 551], reset: [726, 95],
+    screws: [[245, 121], [287, 245], [612, 245], [291, 564], [612, 564], [752, 422], [247, 430], [500, 80], [436, 130], [629, 129]],
+    labels: [[727, 165, "HDMI"], [697, 529, "DC IN"]],
+  },
   {
     ...two, key: "qnap-ts-453d", name: "TS-453D", size: [170, 226, 168], finish: "black",
     front: [223, 65, 774, 597], face: 683, trays: columns(236, 4, 110, 105, 105, 563),

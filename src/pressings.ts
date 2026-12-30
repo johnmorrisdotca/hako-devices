@@ -12,6 +12,7 @@ import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
 import { COMPUTER_PRESSINGS } from "./computer-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
+import { HANDHELD_PRESSINGS } from "./handheld-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { PRINTER_PRESSINGS } from "./printer-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
@@ -210,6 +211,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...IBOOK_PRESSINGS,
   ...QUICKTAKE_PRESSINGS,
   ...POCKET_PRESSINGS,
+  ...HANDHELD_PRESSINGS,
   ...VECTREX_PRESSINGS,
   ...CAMERA_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
