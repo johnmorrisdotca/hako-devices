@@ -89,7 +89,7 @@ export function fireTvThird(): Gadget {
 export function pi500Plus(): Gadget {
   const shell = "console-silver";
   const [w, d] = [312, 122];
-  const plan = plate(-w / 2, -d / 2, w / 2, d / 2, 5, 4);
+  const plan = plate(-w / 2, -d / 2, w / 2, d / 2, 5, 3);
   const rear = back(0, 13, -d / 2 - 0.1);
   const rows = [
     "esc f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 pr del pw",
