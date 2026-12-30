@@ -169,7 +169,8 @@ const droid: Model = {
   size: [115.8, 60], deep: 9, thick: 4, from: [366, 250, 586, 648], slide: 33,
   half: [[366, 250], [674, 252], [690, 268], [690, 566], [672, 584], [366, 586]],
   shell: "matte-black", cap: "case-black", ink: "calc-print-white",
-  panel: ["plastic-gloss", [[366, 262], [672, 262], [672, 574], [366, 574]]],
+  // written whole: a half of four corners would be rounded into one bulging curve
+  panel: ["plastic-gloss", [[60, 262], [672, 262], [672, 574], [60, 574]]],
   rows: [
     [447, 84, 512, "q w e r t y u i o p delete"],
     [482, 84, 512, "a s d f g h j k l slash enter"],
