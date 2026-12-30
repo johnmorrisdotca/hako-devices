@@ -2,9 +2,7 @@
 import assert from "node:assert/strict";
 import * as THREE from "three";
 import { test, vi } from "vitest";
-import type { Point, Solid } from "../src/build/solid.ts";
-
-type Line = readonly Point[];
+import type { Solid } from "../src/build/solid.ts";
 
 const seen = vi.hoisted(() => ({
   seams: [] as (readonly (readonly [number, number])[])[],
