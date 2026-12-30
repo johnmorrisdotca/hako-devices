@@ -3,15 +3,19 @@ name: Release
 # the tag against package.json, runs `pnpm check`, tags the commit if the tag is missing, publishes to npm by trusted publishing and attaches the
 # tarball to a GitHub release (its notes are this version's CHANGELOG entry). npm trusts this file by name (npmjs.com → the package → Settings →
 # Trusted Publisher: release.yml), so publishing needs no token and no secret.
+# Where CI has passed on the very commit, the check is not run a second time. With no finished CI run on the commit the release runs `pnpm check` itself,
+# and with a failed one it refuses: so push the tag once CI on main has finished.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: write
   id-token: write
 jobs:
   release:
-    uses: johnmorrisdotca/kazoku-ui/.github/workflows/reusable-release.yml@v0.7.3
+    uses: johnmorrisdotca/kazoku-ui/.github/workflows/reusable-release.yml@v2.4.0
     with:
+      require-ci-workflow: ci.yml
       github-release: true
