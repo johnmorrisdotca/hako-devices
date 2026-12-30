@@ -6,6 +6,23 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-30
+
+### Changed
+
+- Printed words have new lettering: each letter is one clean shape with round curves, letters no longer touch and neighbouring words no longer run together. / 印刷されている文字を作り直しました。一文字ずつがすっきりした一つの形になり、曲線も丸くなりました。文字どうしが触れたり、隣の単語とくっついたりすることもなくなりました。
+- The Raspberry Pi boards carry the word “Raspberry” in plain lettering, without the berry mark. / Raspberry Pi の基板に、シンプルな文字で「Raspberry」と描きました。ラズベリーの実のマークは描いていません。
+- Storage devices, controllers, small consoles, boards and other accessories carry the names their photographs show, and words that crossed a part were moved to their own place or left off. / ストレージ機器、コントローラー、小型のゲーム機、基板、そのほかの周辺機器に、写真で確認できる名前を描きました。部品に重なっていた文字は、本来の位置に移すか、省きました。
+- Action cameras, Palm and Visor handhelds, MessagePads, Apple printers, more telephones and many Galaxy Tab, Nexus and Surface tablets carry the names their photographs show. Where a name is printed, the blank frame that stood for it is gone. No logos are drawn. / アクションカメラ、Palm と Visor の携帯端末、MessagePad、Apple のプリンター、さらに多くの電話機、そして Galaxy Tab、Nexus、Surface の多くのタブレットに、写真で確認できる名前を描きました。名前を描いたところでは、代わりに置いていた空白の枠をなくしました。ロゴは描いていません。
+- Consoles and their controllers carry the words printed on them, where a photograph shows them: the Atari, Sega, Nintendo, PlayStation, Xbox, ColecoVision and Intellivision machines, makers’ and model names included. No logos are drawn. / Atari、セガ、任天堂、PlayStation、Xbox、ColecoVision、Intellivision の本体とコントローラーに、写真で確認できる文字を描きました。メーカー名と機種名も含みます。ロゴは描いていません。
+- The Macintosh desktops carry the names on their fronts, “PowerPC” where it is printed, and the Macintosh Portable and the clamshell iBooks the name by the picture. / デスクトップ型の Macintosh には、前面の機種名を描き、印刷されている機種には「PowerPC」も描きました。Macintosh Portable とクラムシェル型の iBook には、画面のそばに機種名を描いています。
+- The MacBooks, MacBook Airs, MacBook Pros, iBooks and PowerBooks carry their names, where a photograph shows them: under the picture or on the deck, and “PowerPC” above the picture on the PowerBooks that have it. No logos are drawn. / MacBook、MacBook Air、MacBook Pro、iBook、PowerBook に、写真で確認できる機種名を描きました。場所は画面の下か、キーボードのある面です。「PowerPC」と印刷されている PowerBook には、画面の上にその文字も描いています。ロゴは描いていません。
+- The backs of iPhones from the first to the XR and of the iPods carry their printed words, where a photograph of that model shows them: “iPhone” and “iPod”, the capacity, and the maker’s lines of small print. No logos are drawn. / iPod と、初代から XR までの iPhone の背面に、その機種の写真で確認できる文字を描きました。内容は「iPhone」「iPod」の名前、容量、メーカーが入れている細かい文字です。ロゴは描いていません。
+- The Game & Watch games carry the words printed on them: the series’ name in words, each game’s name and the labels by the keys. A printed M or N no longer loses its legs at small sizes. / ゲーム＆ウオッチの本体に印刷されている文字（シリーズ名、各ゲームの名前、ボタンのそばの表示）を描きました。小さく表示すると M や N の縦の線が消えてしまう問題も直しました。
+- Telephones carry the maker’s name where their photographs show it, in our own plain lettering: Samsung Galaxy S and Note, Nokia, BlackBerry and Sony Ericsson. No logos are drawn. / 写真でメーカー名を確認できる携帯電話とスマートフォンに、独自のシンプルな文字でメーカー名を描きました。対象は Samsung の Galaxy S と Note、Nokia、BlackBerry、Sony Ericsson です。ロゴは描いていません。
+- The NES, SNES and Nintendo 64 controllers show their full cords on their own and when plugged in. Use `wire="none"` to hide the cords and plugs. / NES、SNES、Nintendo 64 のコントローラーは、単体でも本体につないだときでもコード全体を表示します。`wire="none"` でコードとプラグを隠せます。
+- The Super Famicom cord is estimated at 900 mm. Both Famicom leads now meet the outlets on the controllers. / スーパーファミコンのコードは推定 900 mm です。ファミコンの 1P と 2P のコードは、どちらもコントローラーの出口から伸びます。
+
 ## [1.16.0] - 2026-12-29
 
 ### Changed

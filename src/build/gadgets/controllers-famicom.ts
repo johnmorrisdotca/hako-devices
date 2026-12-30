@@ -52,7 +52,7 @@ function famicomPad(second: boolean, lay?: Lay): Gadget {
   const away = (x: number, y: number, z: number): Vec3 => [x * end, y, z];
   const pieces: Piece[] = [
     // in its bay the cord is the console's, which has it round its back
-    ...(lay ? [] : trailing([cord("rubber", [away(57.5, 5, -9.8), away(66, 4.6, -9.8), away(76, 3.6, -11.5), away(88, 2.8, -16)], 2.6)])),
+    ...(lay ? [] : trailing([cord("rubber", [away(59.4, 5.4, -9.8), away(66, 4.6, -9.8), away(76, 3.6, -11.5), away(88, 2.8, -16)], 2.6)])),
     // the lower shell with its lip, then the upper one
     solid("famicom-red", skin([[0, 0.8], [0.5, 0], [2.8, 0]].map(at(foot)), 45), place(), { weight: 0.8, line: skin([at(foot)([0, 0.4]), at(foot)([2.8, 0.4])]) }),
     solid("famicom-red", skin([[2.3, 1.2], [2.7, 0.3], [3.4, 0], [4.4, 0.2], [5.1, 1], [5.4, 2.2]].map(at(turned(lip))), 50), place(), { weight: 1.2, line: skin([[2.4, 0], [5, 0.4]].map(at(turned(lip)))) }),

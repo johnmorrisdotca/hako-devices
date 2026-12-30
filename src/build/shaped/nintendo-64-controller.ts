@@ -6,8 +6,9 @@ import { WIRES } from "../../moving.ts";
 import { arrowLines, buttonTop, directionPad, roundButton, thumbStick, wordLines } from "../controls.ts";
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { signed } from "../gadgets/printed.ts";
+import type { Lay } from "../placing.ts";
 import { type Inside, reach, swell } from "../shell.ts";
-import { layWire } from "../wire.ts";
+import { wireToPlug } from "../wire.ts";
 
 /** The photograph: its pixels to a millimetre, and the pixel that is the middle of the controller. */
 const PX = 11.68;
@@ -56,13 +57,21 @@ const ARMS = [[0, -1], [-1, 0], [1, 0], [0, 1]] as const;
 const CORD = WIRES["nintendo-64-controller"];
 /** Where the back of the plug lies, and the way its nose points. */
 const PLUG = { x: 152, z: -34, turn: (24 * Math.PI) / 180 };
-const plugFrame = new THREE.Matrix4().makeTranslation(PLUG.x, 0, PLUG.z).multiply(new THREE.Matrix4().makeRotationY(PLUG.turn));
 /** The plug (Wikimedia Commons, Nintendo-64-Controller-Plug, by Evan-Amos): a grey shell, flat underneath and round on top, and a black nose with three round sockets. Nobody states its size: it is judged by eye against the cord. */
-const plug: Piece[] = [
-  { is: "loft", mat: "plastic-dove-grey", rings: [{ z: 0, w: 12, h: 10, y: 6, r: 5, rb: 2 }, { z: 5, w: 21, h: 15, y: 7.5, r: 7, rb: 2 }, { z: 32, w: 21, h: 15, y: 7.5, r: 7, rb: 2 }], plain: true, frame: plugFrame },
-  { is: "loft", mat: "matt-black", rings: [{ z: 32, w: 16.5, h: 11, y: 7.5, r: 5, rb: 1.5 }, { z: 44, w: 16.5, h: 11, y: 7.5, r: 5, rb: 1.5 }], plain: true, frame: plugFrame },
-  ...[-4.6, 0, 4.6].map((x): Piece => ({ ...onFace("front", 44, plugFrame).round("slot", x, 6.6, 3.2), only: "mesh" })),
-];
+function controllerTrail(lay?: Lay): Piece[] {
+  // The socket meets the shoulder, 32 mm forward of the back and halfway up the grip.
+  const plugFrame = lay?.plug
+    ? lay.plug.clone().multiply(new THREE.Matrix4().makeTranslation(0, -7.5, -32))
+    : new THREE.Matrix4().makeTranslation(PLUG.x, 0, PLUG.z).multiply(new THREE.Matrix4().makeRotationY(PLUG.turn));
+  const wire = wireToPlug(CORD, [0, 34, -83], plugFrame, [0, 6, 0], lay?.coil ?? [118, -118]);
+  const nose = { w: 15, h: 10.4, y: 7.5, r: 0.1, rb: 4.8 };
+  return [
+    { is: "wire", mat: "wire-black", r: CORD.thick / 2, ...wire },
+    { is: "loft", mat: "plastic-dove-grey", rings: [{ z: 0, w: 12, h: 10, y: 6, r: 5, rb: 2 }, { z: 5, w: 21, h: 15, y: 7.5, r: 7, rb: 2 }, { z: 32, w: 21, h: 15, y: 7.5, r: 7, rb: 2 }], plain: true, frame: plugFrame },
+    { is: "loft", mat: "matt-black", rings: [{ z: 32, ...nose }, { z: 44, ...nose }], plain: true, frame: plugFrame },
+    ...[-4.6, 0, 4.6].map((x): Piece => ({ ...onFace("front", 44, plugFrame).round("slot", x, 6.6, 3.2), only: "mesh" })),
+  ];
+}
 
 export const NINTENDO_64_CONTROLLER: DeskSpec = {
   // its keys are on its top, and its grips make it tall: looked at from above, as a flat controller is
@@ -111,5 +120,6 @@ export const NINTENDO_64_CONTROLLER: DeskSpec = {
     // the sleeve the cord leaves through, at the back of the bay
     { is: "tube", mat: "wire-black", points: [[0, 34, -72], [0, 34, -84]], r: 3.7 },
   ],
-  trail: [{ is: "wire", mat: "wire-black", r: CORD.thick / 2, ...layWire({ from: [0, 34, -83], out: [0, -1], to: [PLUG.x, 6, PLUG.z], into: [Math.sin(PLUG.turn), Math.cos(PLUG.turn)], length: CORD.length, thick: CORD.thick, coil: [118, -118] }) }, ...plug],
+  trail: controllerTrail(),
+  trailAt: controllerTrail,
 };

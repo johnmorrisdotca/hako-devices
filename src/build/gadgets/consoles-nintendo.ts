@@ -34,8 +34,8 @@ export function superFamicom(_lay?: Lay, state?: DeviceState): Doored {
   const socket = (side: 1 | -1) => {
     const [w, h] = [37, 11.4];
     const r = h / 2;
-    const end = Array.from({ length: 9 }, (_, k): Point => [side * (w / 2 - r + r * Math.sin((Math.PI * k) / 8)), -r * Math.cos((Math.PI * k) / 8)]);
-    const hole: Point[] = [...end, [-side * (w / 2), r], [-side * (w / 2), -r]];
+    const end = Array.from({ length: 9 }, (_, k): Point => [w / 2 - r + r * Math.sin((Math.PI * k) / 8), -r * Math.cos((Math.PI * k) / 8)]);
+    const hole: Point[] = [...end, [-w / 2, r], [-w / 2, -r]];
     const at = front(side * 33, 21, 0.7);
     return [
       ...own(side > 0 ? hole : [...hole].reverse(), at, { pins: [7], weight: 0.7 }),

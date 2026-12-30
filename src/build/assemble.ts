@@ -131,9 +131,10 @@ const nasArt = (bays: number): BaseArt => ({
 
 /** A device of desk pieces: shown without its wire, it leaves out what trails off it; with a part that opens open or ready to, it is its live form. */
 const deskArt = (plain: DeskSpec, live?: (state: DeviceState) => DeskSpec): BaseArt => {
-  const shown = ({ state }: BaseContext) => {
+  const shown = ({ state, lay }: BaseContext) => {
     const spec = live && (state?.live || state?.open !== undefined) ? live(state) : plain;
-    return state?.wire === "none" && spec.trail ? { ...spec, trail: undefined } : spec;
+    if (state?.wire === "none" && spec.trail) return { ...spec, trail: undefined };
+    return lay?.plug && spec.trailAt ? { ...spec, trail: spec.trailAt(lay) } : spec;
   };
   return { seen: plain.seen, mesh: (m, ctx) => void deskMesh(m, shown(ctx), ctx.state), draw: (d, _m, ctx) => void deskDrawing(d, shown(ctx), ctx.state?.pressed) };
 };
