@@ -233,6 +233,6 @@ export const HANDHELD_BARS: Readonly<Record<string, Candybar>> = {
     holes: [[200, 172, 262, 214, 24], [318, 172, 380, 214, 24], [432, 166, 650, 226, 6], ...Array.from({ length: 17 }, (_, i): readonly [number, number, number, number, number] => [134 + i * 42, 440, 150 + i * 42, 872, 6])],
     word: ["MOTOROLA PAGEBOY", 488, 360, "case-ink", 660],
     keys: { call: { at: [750, 166, 76, 60], r: 0.5, mat: "button-red" } },
-    antenna: [476, 290, 64, "alu"],
+    antenna: [476, 200, 64, "alu"],
   },
 };

@@ -167,9 +167,9 @@ const y2008: Model = { ...lx, size: [120, 57], shell: "satin-lime", lid: ["plast
 // 2009. Motorola's Droid, drawn on its side as it is typed on: the screen slides up off flat square keys and a gold pad.
 const droid: Model = {
   size: [115.8, 60], deep: 9, thick: 4, from: [366, 250, 586, 648], slide: 33,
-  half: [[366, 250], [674, 252], [690, 268], [690, 566], [672, 584], [366, 586]],
+  half: [[366, 250], [520, 250], [640, 251], [674, 252], [686, 258], [690, 268], [690, 290], [690, 417], [690, 544], [690, 566], [684, 578], [672, 584], [640, 585], [520, 586], [366, 586]],
   shell: "matte-black", cap: "case-black", ink: "calc-print-white",
-  panel: ["plastic-gloss", [[366, 262], [672, 262], [672, 574], [366, 574]]],
+  panel: ["plastic-gloss", [[366, 262], [520, 262], [640, 262], [664, 263], [671, 269], [672, 280], [672, 290], [672, 418], [672, 546], [672, 556], [671, 567], [664, 573], [640, 574], [520, 574], [366, 574]]],
   rows: [
     [447, 84, 512, "q w e r t y u i o p delete"],
     [482, 84, 512, "a s d f g h j k l slash enter"],

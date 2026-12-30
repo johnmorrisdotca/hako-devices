@@ -35,17 +35,17 @@ interface Tv {
 const DESIGNED = "Designed by Apple in California  Assembled in China  Model ";
 
 const SECOND: Tv = {
-  size: [98, 98, 23], corner: 21, body: "plastic-gloss", top: "matte-black", ink: "console-silver", word: [21, 10.7, 0, "appletv-gloss"], lamp: [24, 6],
+  size: [98, 98, 23], corner: 21, body: "plastic-gloss", top: "matte-black", ink: "console-silver", word: [21, 10.7, 0, "lid-word-gloss"], lamp: [24, 6],
   back: [["mains", -29.5, 8.5], ["hdmi", -5.2, 12], ["micro", -5, 4.8], ["optical", 15.5, 9.5], ["net", 33, 9.5]],
   labels: [["~", -30, 17.6, 4], ["HDMI", -5.4, 17.6, 2.2], ["usb-sign", 2, 4.8, 3.4], ["Optical Audio", 15.8, 17.6, 2.2], ["<··>", 33.6, 17.6, 2.2]],
-  pad: "appletv-pad", underInk: "black-glass",
+  pad: "tv-box-pad", underInk: "black-glass",
   under: [`${DESIGNED}A1378  EMC 2411  100-240V~ 50-60Hz 0.3A`, "Complies with the Canadian ICES-003 Class B specifications.  FCC ID: BCGA1378  IC: 579C-A1378"],
 };
 // the third is the second outside; no photograph shows its underside's lettering clearly enough to copy it
 const THIRD: Tv = { ...SECOND, under: undefined };
 
 const HD: Tv = {
-  size: [98, 98, 35], corner: 21, body: "plastic-gloss", top: "matte-black", ink: "console-silver", word: [21, 10.7, 0, "appletv-gloss"], lamp: [24, 7],
+  size: [98, 98, 35], corner: 21, body: "plastic-gloss", top: "matte-black", ink: "console-silver", word: [21, 10.7, 0, "lid-word-gloss"], lamp: [24, 7],
   back: [["mains", -24.5, 8.5], ["usb-c", 0.5, 16.5], ["hdmi", 0.5, 8], ["net", 24.5, 10]],
   labels: [["~", -25, 15, 4], ["usb-sign", 0.5, 22, 3.6], ["HDMI", 0.5, 12.4, 2.2], ["<··>", 25, 18.4, 2.2]],
   pad: "rubber-grey", underInk: "console-silver",
@@ -69,10 +69,10 @@ const FOUR_THREE: Tv = {
 
 /** The first Apple TV: a wide aluminium slab with all its picture and sound sockets in a row behind. */
 const FIRST: Tv = {
-  size: [197, 197, 28], corner: 24, body: "appletv-alu", top: "appletv-lid", ink: "plastic-white", word: [38, 20, -5, "plastic-white"], lamp: [82, 9],
+  size: [197, 197, 28], corner: 24, body: "tv-box-alu", top: "tv-box-lid", ink: "plastic-white", word: [38, 20, -5, "plastic-white"], lamp: [82, 9],
   back: [["mains", -75, 13], ["usb", -63.5, 13], ["net", -49.5, 13], ["hdmi", -30, 13], ["rca", -11, 13, "print-red"], ["rca", 6, 13, "plastic-blue"], ["rca", 23.5, 13, "button-green"], ["rca", 42, 13, "plastic-white"], ["rca", 58, 13, "print-red"], ["optical", 75, 13]],
   labels: [["~", -75, 23.5, 4], ["usb-sign", -63.5, 23.5, 3.6], ["<··>", -49.5, 23.5, 2.4], ["screen-sign", -30, 23.5, 3], ["video", 6, 23.5, 2.6], ["left-sign", 40, 23.5, 3], ["audio", 50, 23.5, 2.6], ["right-sign", 60, 23.5, 3], ["optical", 75, 24.6, 2.3], ["audio", 75, 21.6, 2.3]],
-  pad: "appletv-pad", mat: true,
+  pad: "tv-box-pad", mat: true,
 };
 
 function sign(what: string, ink: Material, high: number, at: ReturnType<typeof place>): Piece[] {
