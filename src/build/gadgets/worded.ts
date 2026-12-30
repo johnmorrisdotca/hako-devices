@@ -49,7 +49,7 @@ export function worded(made: Doored, spots: readonly Spot[]): Doored {
     // no height: the letters are as high as the word's width makes them
     const xs = written(word, 1).flat().map(([px]) => px);
     const cap = high ? high * tall : (wide * along) / Math.max(0.6, Math.max(...xs) - Math.min(...xs));
-    const solids = printed(INKS[ink], word, cap, flat.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, depth + 0.35)), {
+    const solids = printed(INKS[ink], word, cap, flat.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, depth + Math.min(0.25, cap * 0.03))), {
       wide: word.length > 1 ? wide * along : undefined,
       weight: 0.15,
       only: fine ? "mesh" : undefined,
