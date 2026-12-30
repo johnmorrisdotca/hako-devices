@@ -18,7 +18,7 @@ export const DEVICE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["front", "ATARI 2600", 0.204, 0.441, 0.107, 0.17, "silver"],
   ],
   "atari-2600-jr": [
-    ["top", "ATARI", 0.507, 0.451, 0.141, 0.066, "grey"],
+    ["top", "ATARI", 0.507, 0.451, 0.141, 0.066, "grey", 0, true],
   ],
   "atari-5200-four-port": [
     ["top", "ATARI 5200", 0.143, 0.602, 0.128, 0.025, "silver"],
@@ -100,7 +100,6 @@ export const DEVICE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["front", "PS4", 0.886, 0.236, 0.115, 0.115, "grey"],
   ],
   "xbox-360-s": [
-    ["front", "XBOX 360", 0.553, 0.145, 0.162, 0.107, "silver", -90],
     ["right", "XBOX 360", 0.553, 0.377, 0.198, 0.025, "grey"],
   ],
   "xbox-one": [
@@ -152,7 +151,6 @@ export const DEVICE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["screen", "START", 0.706, 0.806, 0.054, 0.019, "white"],
   ],
   "xbox-360-original": [
-    ["front", "XBOX 360", 0.573, 0.432, 0.125, 0.082, "silver", -90],
     ["right", "XBOX 360", 0.492, 0.441, 0.328, 0.032, "lightgrey"],
   ],
   "atari-5200-two-port": [
