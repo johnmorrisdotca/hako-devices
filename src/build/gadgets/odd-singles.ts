@@ -3,8 +3,9 @@
 import * as THREE from "three";
 import type { Making } from "../doors.ts";
 import type { Material } from "../kit.ts";
+import { own } from "../ports-own.ts";
 import { circle, facing, type Gadget, lit, moveAll, type Piece, place, roundRect, sheet, stud, wire } from "../solid.ts";
-import { at, back, feet, front, slab, slot, sockets, top, vents } from "./consoles-later.ts";
+import { at, back, feet, front, slab, sockets, top, vents } from "./consoles-later.ts";
 import { plate } from "./flat-shell.ts";
 import { deck } from "./handhelds-pda.ts";
 import { quest2, quest3, quest3s, riftCv1 } from "./headsets.ts";
@@ -23,11 +24,11 @@ export function nintendo64dd(): Gadget {
       ...[-1, 1].flatMap((i) => [-1, 1].map((k): Piece => slab(dark, at(i * 110, k * 76, 40, 40, 18), 0, 34, 3))),
       // the slot for the disks and its eject button
       body("console-pitch", plate(-92, 18, 82, 50, 5, 3), 88, 92, { front: 2, steps: 2 }, place(), {}),
-      sheet("hole", roundRect(150, 14, 3), front(-7, 34, 92), { weight: 0.5, lift: 0.3 }),
+      ...own(roundRect(150, 14, 3), front(-7, 34, 92), { deep: 6, weight: 0.5, lift: 0.3 }),
       stud("console-mist", 9, 6, 2, front(62, 34, 92), { press: { names: ["eject"], travel: 2 } }, 24),
       // the plug that joins the console above, and the two posts that hold it
       slab("console-pitch", at(8, -30, 104, 26, 3), 67, 76, 1.5),
-      slot(8, 76, -30, 88, 8),
+      ...own(at(8, -30, 88, 8, 1), facing.top(0, 76, 0), { pins: [25, 25], deep: 4, weight: 0.5, lift: 0.1 }),
       ...[-1, 1].flatMap((x): Piece[] => [
         stud("console-coal", 9, 4, 1.5, top(x * 98, 68, 34), {}, 24),
         stud("console-pitch", 4.5, 10, 1.5, top(x * 98, 72, 34), {}, 20),

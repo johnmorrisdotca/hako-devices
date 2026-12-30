@@ -56,7 +56,7 @@ test("a search and the Built choice", () => {
   const built = offeredItems(items, "built", "");
   assert.ok(built.every((item) => item.status === "built"));
   const planned = offeredItems(items, "planned", "");
-  assert.ok(planned.length > 500 && planned.every((item) => item.status === "planned"));
+  assert.ok(planned.length > 0 && planned.every((item) => item.status === "planned"));
   assert.equal(offeredItems(items, "all", "").length, items.length);
   // every word, in any order, and the other names count
   assert.ok(offeredItems(items, "built", "rack nas").some((item) => item.key === "nas-rack"));

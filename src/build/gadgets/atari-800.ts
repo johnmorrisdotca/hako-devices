@@ -74,7 +74,8 @@ function rear(): Piece[] {
     pushed("atari-brown", [[-154, 74], [-68, 74], [-68, 94], [-154, 102]], 299, 0.7, facing.left(149.5, 0, 0), fine, 1),
     pushed(cream, filleted([[-159, 43.6, 1], [-68, 36.8], [-68, 75], [-159, 75, 1]], 2), 300, 1, facing.left(150, 0, 0), {}, 2),
   ];
-  const rib = filleted([[-158.8, 75], [-153, 75], [-153, 102], [-68, 94], [-68, 99.2, 0.8], [-158.8, 107.7, 1.2]], 1);
+  // corners left sharp: the bevel softens them, and forty-one rounded ones weigh more than they show
+  const rib: Point[] = [[-158.8, 75], [-153, 75], [-153, 102], [-68, 94], [-68, 99.2], [-158.8, 107.7]];
   for (let i = 0; i < 41; i++) {
     const x = (i - 20) * 7.35;
     pieces.push(pushed(cream, rib, 3.6, 0.55, facing.left(x + 1.8, 0, 0), i % 6 ? fine : { weight: 0.45 }, 1));

@@ -308,6 +308,7 @@ function slider(_lay?: Parameters<Making>[0], state?: DeviceState): Doored {
     dots("hole", 0.37, grille, place(20.5, 94.1, 0.62), { seg: 8 }),
     palmKey("power", "case-ink", roundRect(1.6, 4.6, 0.76, 3), place(-31.3, 93.4, -0.58), 0.4, 1.5),
     stud("case-ink", 2.45, 0.7, 0.32, facing.top(30, 97.5, -8), detail, 16),
+    ...own(roundRect(21, 3.2, 0.9, 3), facing.bottom(0, 0.3, -8.5), { pins: [10], deep: 4, weight: 0.5 }),
   ] };
   fitted(main, place(30, 1, -8), sliderPen(), "stylus", state);
   const foot = bowed(71, 37, 4.3, 0.3, 2.1, 0.1);
@@ -338,6 +339,9 @@ function slider(_lay?: Parameters<Making>[0], state?: DeviceState): Doored {
   return { pieces: main.pieces, doors: [{ ...doorOf("tungsten-t3", "slider", state, { pieces: panel }), pressed: state?.pressed }] };
 }
 
+/** The wider connector in the lower edge of the T5 and the TX, as their manuals draw it. Its size and the number of contacts are estimates. */
+const multiConnector = (): Piece[] => own(roundRect(27, 4.4, 0.8, 3), facing.bottom(0, 0.3, -8.5), { pins: [18], deep: 4.5, weight: 0.5 });
+
 export const PALM_COLOUR_GADGETS: Record<string, Making> = {
   "zire-71": zire71,
   "zire-72": () => ({ pieces: slate({
@@ -353,16 +357,16 @@ export const PALM_COLOUR_GADGETS: Record<string, Making> = {
     keys: [24.5, 9.25, 8.1, 7], nav: [21.2, 14.8, 5.5],
   }) }),
   "tungsten-t3": slider,
-  "tungsten-t5": () => ({ pieces: slate({
+  "tungsten-t5": () => ({ pieces: [...slate({
     ...tungsten, w: 79, h: 121, depth: 15.5, shape: bowed(79, 121, 3.6, 2.6, 4, 0.5),
     shell: "shell-graphite", rim: "case-dusk", glass: [57, 27, 110, 0], row: 12,
     keys: [28.5, 10, 8.2, 6], nav: [18, 12.5, 4.5], names: ["home", "date", "address", "files"], ink: "palm-silver", pad: "palm-silver",
-  }) }),
-  "palm-tx": () => ({ pieces: slate({
+  }), ...multiConnector()] }),
+  "palm-tx": () => ({ pieces: [...slate({
     ...tungsten, w: 78.2, h: 120.9, depth: 15.5, shape: bowed(78.2, 120.9, 3.6, 2.6, 4, 0.5),
     shell: "plastic-charcoal", rim: "case-dusk", glass: [57, 27, 110, 0], row: 12,
     keys: [28.5, 10, 8.2, 6], nav: [18, 12.5, 4.5], names: ["home", "date", "address", "web"], ink: "palm-silver", pad: "palm-silver",
-  }) }),
+  }), ...multiConnector()] }),
   "palm-i705": radio,
   lifedrive: lifeDrive,
 };

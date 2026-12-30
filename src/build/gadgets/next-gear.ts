@@ -1,8 +1,9 @@
 // NeXT's mouse, colour display, colour board and colour printer, drawn from photographs and from the company's own leaflets.
 // Sizes are in millimetres: across from the middle, up from the table, towards the viewer.
 import type { Material } from "../kit.ts";
-import { circle, type Gadget, lit, type Piece, place, roundRect, sheet, stud, turned, wire } from "../solid.ts";
-import { at, front, slab, slot, top, vents } from "./consoles-later.ts";
+import { own } from "../ports-own.ts";
+import { circle, facing, type Gadget, lit, type Piece, place, roundRect, sheet, stud, turned, wire } from "../solid.ts";
+import { at, front, slab, top, vents } from "./consoles-later.ts";
 import { plate } from "./flat-shell.ts";
 import { body } from "./pocket-parts.ts";
 
@@ -83,11 +84,11 @@ export function nextColorPrinter(): Gadget {
       body(BLACK, plate(-w / 2, 0, w / 2, 112, 8, 4), -360, -30, { front: 5, back: 8, steps: 3 }, place(), { plain: true }),
       slab(BLACK, at(0, -275, w, 160, 8), 100, 176, 5),
       slab("plastic-black", at(-20, -190, 300, 150, 6), 108, 142, 4),
-      slot(-20, 142.5, -150, 250, 26),
+      ...own(at(-20, -150, 250, 26, 1), facing.top(0, 142.5, 0), { deep: 6, weight: 0.5, lift: 0.1 }),
       // the tray standing at the back and the one held out in front
       body("plastic-black", plate(-150, -6, 150, 250, 8, 4), -4, 4, { front: 1, back: 1, steps: 1 }, place(-20, 164, -300, -32, 0, 0), {}),
       body("plastic-black", plate(-170, -5, 170, 5, 2, 2), -60, 80, { front: 2, back: 2, steps: 1 }, place(-30, 98, 0, 8, 0, 0), {}),
-      sheet("hole", roundRect(330, 20, 4), front(-30, 62, -30), { weight: 0.5, lift: 0.3 }),
+      ...own(roundRect(330, 20, 4), front(-30, 62, -30), { deep: 8, weight: 0.5, lift: 0.3 }),
       // the small panel with its glass and keys at the front right
       slab("plastic-black", at(188, -82, 118, 104, 8), 108, 122, 3),
       sheet("screen-glass", roundRect(70, 26, 3), top(182, 122.2, -104), { weight: 0.4 }),

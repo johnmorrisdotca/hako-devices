@@ -59,7 +59,7 @@ export function appleRemoteSecond(): Gadget {
 
 export function iSight(): Gadget {
   const alu = "brushed-silver";
-  const [y, r] = [78, 18];
+  const [y, r] = [42, 18];
   const along = (mat: Parameters<typeof stud>[0], radius: number, from: number, long: number, edge = 0.8) => stud(mat, radius, long, edge, front(0, y, from), {}, 56);
   return {
     pieces: [
@@ -71,10 +71,10 @@ export function iSight(): Gadget {
       along("hole", 11.4, 41, 2.6, 0.4), along("calc-gloss", 8, 41, 3.6, 3), along("calc-lcd-black", 3.4, 41, 4.4, 2),
       stud("console-green", 1, 0.6, 0.2, front(10, y + 12.4, 42.6), {}, 10),
       // the clear post on its round foot
-      body("console-white", plate(-8, 10, 8, y - r + 2, 5, 6), -9, 3, { front: 3, back: 3, steps: 3 }, place(), { plain: true }),
-      body("clear-shell", plate(-6, 6, 6, 24, 3, 4), -7, 1, { front: 2, back: 2, steps: 2 }, place(), { plain: true }),
+      body("console-white", plate(-8, 13, 8, y - r + 2, 5, 6), -9, 3, { front: 3, back: 3, steps: 3 }, place(), { plain: true }),
+      body("clear-shell", plate(-6, 6, 6, 15, 3, 4), -7, 1, { front: 2, back: 2, steps: 2 }, place(), { plain: true }),
       stud("clear-shell", 18, 7, 2.4, top(0, 0, -3), {}, 56), stud("console-white", 12, 9, 2, top(0, 0, -3), {}, 36),
-      wire("console-white", [[0, 34, -10], [0, 20, -22], [0, 4, -40], [-12, 3, -70], [-34, 3, -86]], 2.6, { weight: 0.8, trails: true }),
+      wire("console-white", [[0, 28, -10], [0, 17, -22], [0, 4, -40], [-12, 3, -70], [-34, 3, -86]], 2.6, { weight: 0.8, trails: true }),
     ],
   };
 }
