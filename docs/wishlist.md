@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2872 machines. 290 distinct shapes still to build. 2506 entries are already built: the 1626 devices in this package, plus the real models those meshes cover. 2080 entries have a sourced size; the other 792 are `null` on purpose.**
+**2872 machines. 271 distinct shapes still to build. 2528 entries are already built: the 1648 devices in this package, plus the real models those meshes cover. 2102 entries have a sourced size; the other 770 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -169,8 +169,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPhone | 1 | 0 | 0 |
 |  | Generic | 1 | 0 | 0 |
 |  | Compute Module | 1 | 0 | 0 |
-| **7** | **Raspberry Pi** | **19** | **0** | **14** |
-|  | Compute Module | 6 | 0 | 5 |
+| **7** | **Raspberry Pi** | **19** | **0** | **15** |
+|  | Compute Module | 6 | 0 | 6 |
 |  | Model A and B | 4 | 0 | 3 |
 |  | Zero | 4 | 0 | 2 |
 |  | Pico | 4 | 0 | 4 |
@@ -200,18 +200,18 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | 5 series | 1 | 1 | 1 |
 |  | X series | 1 | 0 | 1 |
 |  | Dream | 1 | 0 | 0 |
-| **10** | **Other small boards** | **58** | **19** | **39** |
-|  | Banana Pi | 20 | 5 | 15 |
-|  | Jetson | 10 | 3 | 7 |
-|  | BeagleBoard | 10 | 2 | 8 |
-|  | Orange Pi | 5 | 1 | 4 |
-|  | ODROID | 5 | 5 | 0 |
-|  | Arduino Uno | 4 | 1 | 3 |
-|  | ROCK | 1 | 1 | 0 |
-|  | PINE A64 | 1 | 1 | 0 |
+| **10** | **Other small boards** | **58** | **1** | **57** |
+|  | Banana Pi | 20 | 1 | 19 |
+|  | Jetson | 10 | 0 | 10 |
+|  | BeagleBoard | 10 | 0 | 10 |
+|  | Orange Pi | 5 | 0 | 5 |
+|  | ODROID | 5 | 0 | 5 |
+|  | Arduino Uno | 4 | 0 | 4 |
+|  | ROCK | 1 | 0 | 1 |
+|  | PINE A64 | 1 | 0 | 1 |
 |  | Le Potato | 1 | 0 | 1 |
 |  | Teensy | 1 | 0 | 1 |
-| **11** | **Mini PCs** | **509** | **1** | **384** |
+| **11** | **Mini PCs** | **509** | **0** | **387** |
 |  | NUC 11 | 82 | 0 | 61 |
 |  | NUC 12 | 61 | 0 | 43 |
 |  | NUC 8 | 57 | 0 | 45 |
@@ -237,7 +237,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NUC 13 Rugged | 4 | 0 | 4 |
 |  | NUC 14 Pro AI | 3 | 0 | 3 |
 |  | NUC 16 Pro | 3 | 0 | 3 |
-|  | NUC 7 fanless | 3 | 1 | 0 |
+|  | NUC 7 fanless | 3 | 0 | 3 |
 |  | NUC 14 Pro+ | 2 | 0 | 2 |
 |  | NUC 15 Pro+ | 2 | 0 | 2 |
 |  | NUC 14 Performance | 1 | 0 | 1 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2872** | **290** | **2080** |
+|  | **Total** | **2872** | **271** | **2102** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -1572,7 +1572,7 @@ Five-bay NAS *built*, Four-bay NAS *built*, One-bay NAS *built*, Rack NAS *built
 
 **Compute Module** (6 machines, 0 shapes)
 
-Compute Module 1 (2014) *built*, Compute Module 3 (2017) *built*, Compute Module 3+ (2019) *built*, Compute Module 4 (2020) *built*, Compute Module 5 (2024) *built*, Compute Module 4S.
+Compute Module 1 (2014) *built*, Compute Module 3 (2017) *built*, Compute Module 3+ (2019) *built*, Compute Module 4 (2020) *built*, Compute Module 5 (2024) *built*, Compute Module 4S *built*.
 
 **Keyboard computer** (1 machines, 0 shapes)
 
@@ -1686,49 +1686,49 @@ Galaxy Tab S 10.5 (2014), Galaxy Tab S 8.4 (2014), Galaxy Tab S2 8.0 (2015), Gal
 
 Galaxy Fold (2019) *built*, Galaxy Z Flip (2020) *built*, Galaxy Z Fold2 (2020) *built*, Galaxy Z Flip4 (2022) *built*, Galaxy Z Fold4 (2022) *built*, Galaxy Z Fold7 (2025) *built*.
 
-### Phase 10: Other small boards (58 machines, 19 shapes to build)
+### Phase 10: Other small boards (58 machines, 1 shapes to build)
 
-**Arduino Uno** (4 machines, 1 shapes)
+**Arduino Uno** (4 machines, 0 shapes)
 
-Arduino Uno Q, Arduino Uno R3 *built*, Arduino Uno R4 Minima *built*, Arduino Uno R4 WiFi *built*.
+Arduino Uno Q *built*, Arduino Uno R3 *built*, Arduino Uno R4 Minima *built*, Arduino Uno R4 WiFi *built*.
 
-**Banana Pi** (20 machines, 5 shapes)
+**Banana Pi** (20 machines, 1 shapes)
 
-Banana Pi BPI-D1, Banana Pi BPI-F2, Banana Pi BPI-G1, Banana Pi BPI-M1 *built*, Banana Pi BPI-M2, Banana Pi BPI-M2 Berry *built*, Banana Pi BPI-M2 Magic *built*, Banana Pi BPI-M2 Ultra *built*, Banana Pi BPI-M2 Zero *built*, Banana Pi BPI-M3 *built*, Banana Pi BPI-M4 *built*, Banana Pi BPI-M5 *built*, Banana Pi BPI-M5 Pro, Banana Pi BPI-M6 *built*, Banana Pi BPI-P2 Zero *built*, Banana Pi BPI-R1 *built*, Banana Pi BPI-R2 *built*, Banana Pi BPI-R64 *built*, Banana Pi BPI-S64 core *built*, Banana Pi BPI-W2 *built*.
+Banana Pi BPI-D1 *built*, Banana Pi BPI-F2, Banana Pi BPI-G1 *built*, Banana Pi BPI-M1 *built*, Banana Pi BPI-M2 *built*, Banana Pi BPI-M2 Berry *built*, Banana Pi BPI-M2 Magic *built*, Banana Pi BPI-M2 Ultra *built*, Banana Pi BPI-M2 Zero *built*, Banana Pi BPI-M3 *built*, Banana Pi BPI-M4 *built*, Banana Pi BPI-M5 *built*, Banana Pi BPI-M5 Pro *built*, Banana Pi BPI-M6 *built*, Banana Pi BPI-P2 Zero *built*, Banana Pi BPI-R1 *built*, Banana Pi BPI-R2 *built*, Banana Pi BPI-R64 *built*, Banana Pi BPI-S64 core *built*, Banana Pi BPI-W2 *built*.
 
-**BeagleBoard.org BeagleBoard** (10 machines, 2 shapes)
+**BeagleBoard.org BeagleBoard** (10 machines, 0 shapes)
 
-BeagleBoard (2008) *built*, BeagleBoard-xM (2010) *built*, BeagleBone (2011) *built*, BeagleBone Black (2013) *built*, BeagleBoard-X15 (2016), PocketBeagle (2017), BeagleBone AI (2019) *built*, BeagleBone AI-64 (2022) *built*, BeaglePlay (2023) *built*, BeagleV-Ahead (2023) *built*.
+BeagleBoard (2008) *built*, BeagleBoard-xM (2010) *built*, BeagleBone (2011) *built*, BeagleBone Black (2013) *built*, BeagleBoard-X15 (2016) *built*, PocketBeagle (2017) *built*, BeagleBone AI (2019) *built*, BeagleBone AI-64 (2022) *built*, BeaglePlay (2023) *built*, BeagleV-Ahead (2023) *built*.
 
-**Hardkernel ODROID** (5 machines, 5 shapes)
+**Hardkernel ODROID** (5 machines, 0 shapes)
 
-ODROID-C4, ODROID-H3, ODROID-M1, ODROID-N2+, ODROID-N2L.
+ODROID-C4 *built*, ODROID-H3 *built*, ODROID-M1 *built*, ODROID-N2+ *built*, ODROID-N2L *built*.
 
 **Libre Computer Le Potato** (1 machines, 0 shapes)
 
 Le Potato AML-S905X-CC *built*.
 
-**Nvidia Jetson** (10 machines, 3 shapes)
+**Nvidia Jetson** (10 machines, 0 shapes)
 
-Jetson TK1 (2014) *built*, Jetson TX1 (2015), Jetson TX2 (2017) *built*, Jetson AGX Xavier (2018), Jetson Nano (2019) *built*, Jetson Xavier NX (2020), Jetson AGX Orin (2023) *built*, Jetson Orin NX (2023) *built*, Jetson Orin Nano (2023) *built*, Jetson AGX Thor (2025) *built*.
+Jetson TK1 (2014) *built*, Jetson TX1 (2015) *built*, Jetson TX2 (2017) *built*, Jetson AGX Xavier (2018) *built*, Jetson Nano (2019) *built*, Jetson Xavier NX (2020) *built*, Jetson AGX Orin (2023) *built*, Jetson Orin NX (2023) *built*, Jetson Orin Nano (2023) *built*, Jetson AGX Thor (2025) *built*.
 
-**Orange Pi** (5 machines, 1 shapes)
+**Orange Pi** (5 machines, 0 shapes)
 
-Orange Pi 5 Ultra *built*, Orange Pi AIpro (20T), Orange Pi Prime *built*, Orange Pi R1 *built*, Orange Pi RV *built*.
+Orange Pi 5 Ultra *built*, Orange Pi AIpro (20T) *built*, Orange Pi Prime *built*, Orange Pi R1 *built*, Orange Pi RV *built*.
 
 **PJRC Teensy** (1 machines, 0 shapes)
 
 Teensy 4.1 *built*.
 
-**Pine64 PINE A64** (1 machines, 1 shapes)
+**Pine64 PINE A64** (1 machines, 0 shapes)
 
-PINE A64.
+PINE A64 *built*.
 
-**Pine64 ROCK** (1 machines, 1 shapes)
+**Pine64 ROCK** (1 machines, 0 shapes)
 
-ROCKPro64.
+ROCKPro64 *built*.
 
-### Phase 11: Mini PCs (509 machines, 1 shapes to build)
+### Phase 11: Mini PCs (509 machines, 0 shapes to build)
 
 **NUC 12** (3 machines, 0 shapes)
 
@@ -1854,9 +1854,9 @@ NUC 8 Business Mini PC NUC8i7HNKQC (2018) *built*, NUC 8 Enthusiast Mini PC NUC8
 
 NUC 9 Extreme Compute Element NUC9i5QNB (2020) *built*, NUC 9 Extreme Compute Element NUC9i7QNB (2020) *built*, NUC 9 Extreme Compute Element NUC9i9QNB (2020) *built*, NUC 9 Extreme Kit NUC9i5QNX (2020) *built*, NUC 9 Extreme Kit NUC9i7QNX (2020) *built*, NUC 9 Extreme Kit NUC9i9QNX (2020) *built*, NUC 9 Extreme or Pro (Ghost Canyon, Quartz Canyon) (2020) *built*, NUC 9 Pro Compute Element NUC9V7QNB (2020) *built*, NUC 9 Pro Compute Element NUC9VXQNB (2020) *built*, NUC 9 Pro Kit NUC9V7QNX (2020) *built*, NUC Compute Element, on a card (2020) *built*, NUC 9 Pro Kit NUC9VXQNX *built*.
 
-**NUC 7 fanless** (3 machines, 1 shapes)
+**NUC 7 fanless** (3 machines, 0 shapes)
 
-NUC7i3DNFE fanless (Porcoolpine) (2018), NUC7i5DNFE fanless (Porcoolpine) (2018), NUC7i7DNFE fanless (Porcoolpine) (2018).
+NUC7i3DNFE fanless (Porcoolpine) (2018) *built*, NUC7i5DNFE fanless (Porcoolpine) (2018) *built*, NUC7i7DNFE fanless (Porcoolpine) (2018) *built*.
 
 ### Phase 12: NeXT (14 machines, 0 shapes to build)
 

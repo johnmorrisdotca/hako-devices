@@ -29,7 +29,8 @@ export function fingers(face: Face, centres: number[]) {
   return { ...strip, only: undefined, line: line.mesh, tint: true, weight: 0.3 };
 }
 
-function moduleThree(plus: boolean): Gadget {
+/** The SODIMM-shaped board and its contacts, shared by the modules that go in a memory socket. */
+function moduleEdge(mat: Material) {
   const w = 67.6;
   const key = 16.3;
   const edge = (x: number, side: number): Point[] => [
@@ -42,13 +43,18 @@ function moduleThree(plus: boolean): Gadget {
     [key + 0.9, 0], [w - 0.35, 0], [w, 0.35], ...edge(w, -1),
     [w, 30.6], [w - 0.4, 31], [0.4, 31], [0, 30.6], ...edge(0, 1).reverse(), [0, 0.35],
   ];
-  const { pieces, top, back } = board(plus ? "pcb-leaf" : "pcb-sage", w, 31, 1.2, outline, [
+  const { pieces, top, back } = board(mat, w, 31, 1.2, outline, [
     [3.1, 27.1, 1.3, 2.35], [64.5, 27.1, 1.3, 2.35],
     [1.95, 6, 0.62, 0.95], [65.65, 6, 0.62, 0.95],
   ]);
   const contacts = [...pitch(2.05, 22, 0.6), ...pitch(18.35, 78, 0.6)];
   pieces.push(fingers(top, contacts), fingers(back, contacts.map(x => w - x).reverse()));
 
+  return { pieces, top, back };
+}
+
+function moduleThree(plus: boolean): Gadget {
+  const { pieces, top, back } = moduleEdge(plus ? "pcb-leaf" : "pcb-sage");
   const processor: Part = [38.1, 19.5, 14.7, 14.7];
   pieces.push(
     ...(plus ? lid(top, 38.1, 19.5, 14.7, "lid-silver", 1.75) : chip(top, processor, 1.7, 2)),
@@ -123,6 +129,30 @@ function moduleThree(plus: boolean): Gadget {
 
 export const cmThree = () => moduleThree(false);
 export const cmThreePlus = () => moduleThree(true);
+
+export function cmFourS(): Gadget {
+  const { pieces, top, back } = moduleEdge("pcb-green");
+  pieces.push(
+    ...lid(top, 38.1, 19.5, 14.7, "lid-pearl", 2),
+    ...chip(top, [12, 21.9, 12.3, 13.4], 1.1), ...chip(top, [54, 19.4, 11.6, 14.9], 1.1),
+    part(top, "plastic-white", [46.5, 6.5, 6.8, 6.6], 0.12, 0, 0.3),
+    ...[[64, 18], [61.5, 14.5], [64, 10.5], [55.5, 8], [20, 14]].flatMap(([x, y]) => chip(top, [x, y, 2.2, 2.4], 0.9)),
+    ...marks(top, [["CE", 8.5, 11.5], ["FC", 8.5, 6.5], ["RASPBERRY PI COMPUTE MODULE 4S", 27, 9], ["RPI-CM4S-R2", 25, 7], ["MADE IN THE UK", 25, 5]]),
+    ...passives(top, [
+      ...pitch(20.5, 5, 1.6).map((y): Part => [21, y, 1.05, 0.55]),
+      ...pitch(12, 6, 1.7).map((x): Part => [x, 12.8, 0.9, 0.55]),
+      ...pitch(27, 7, 1.6).map((x): Part => [x, 29, 0.55, 1.05]),
+      ...pitch(48, 5, 1.7).map((x): Part => [x, 28.6, 0.65, 1.1]),
+      ...pitch(9.5, 6, 1.6).map((y): Part => [62.5, y + 13, 1.3, 0.66]),
+    ]),
+    tracks(top, [
+      ...pitch(0, 7, 0.45).map((v): Point[] => [[28 + v, 2.65], [28 + v, 6.4 - v], [33 + v, 11.4 - v], [33 + v, 11.5]]),
+      ...pitch(0, 7, 0.45).map((v): Point[] => [[52 + v, 2.65], [52 + v, 6.5 - v], [46 + v, 12.5 - v], [46 + v, 13]]),
+    ]),
+    ...chip(back, [30, 16, 8, 8], 0.8), ...passives(back, pitch(10, 12, 4).map((x): Part => [x, 22, 1.05, 0.55])),
+  );
+  return { pieces };
+}
 
 function mezzanine(face: Face, x: number): Piece[] {
   const centre = face.clone().multiply(place(x, 20, 0));

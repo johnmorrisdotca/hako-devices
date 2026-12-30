@@ -98,11 +98,16 @@ export function pi500Plus(): Gadget {
     "lshift:2.25 Z X C V B N M cm dt sl rshift:1.75 up end",
     "ctrl:1.25 fn:1.25 rpi:1.25 alt:1.25 space:6.25 ag rc le dn ri",
   ];
+  const words = {
+    esc: "ESC", ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`f${i + 1}`, `F${i + 1}`])), pr: "PRT", del: "DEL", pw: "PWR",
+    mi: "-", eq: "=", bksp: "BKSP", home: "HOME", tab: "TAB", lb: "[", rb: "]", bs: "/", pgup: "PGUP", caps: "CAPS", se: ";", qu: "'", enter: "ENTER", pgdn: "PGDN",
+    lshift: "SHIFT", cm: ",", dt: ".", sl: "/", rshift: "SHIFT", up: "▲", end: "END", ctrl: "CTRL", fn: "FN", rpi: "PI", alt: "ALT", ag: "ALT GR", rc: "CTRL", le: "◀", dn: "▼", ri: "▶",
+  };
   return {
     pieces: [
       slab(shell, plan, 2, 22, 2.5),
       slab("console-ash", at(0, 3, 298, 104, 3), 21, 22.3, 0.4),
-      ...deck("console-white", "console-lead", rows, -148, -36, 18.5, 17, 26, 3.4),
+      ...deck("console-white", "console-ash", rows, -148, -36, 18.5, 17, 26, 3.4, words),
       ...panel(rear, shell, plate(-150, -9, 150, 8, 2, 2), [
         ["card", -118, -4], ["power", -92, -3], ["hdmi", -68, -1], ["hdmi", -48, -1], ["usb", -16, -1], ["usb", 4, -1], ["usb", 24, -1], ["network", 52, -1],
       ], 8, [], plate(-150, -9, 150, 8, 2, 2)),

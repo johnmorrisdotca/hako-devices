@@ -26,7 +26,7 @@ function key(mat: Material, name: string, x: number, y: number, w: number, h: nu
 }
 
 /** Rows of small keys on a flat top: each word is a key, `name:units` a wider one, `_units` a gap. */
-export function deck(mat: Material, ink: Material, rows: readonly string[], left: number, back_: number, unit: number, pitch: number, y: number, high = 1.6): Piece[] {
+export function deck(mat: Material, ink: Material, rows: readonly string[], left: number, back_: number, unit: number, pitch: number, y: number, high = 1.6, words: Readonly<Record<string, string>> = {}): Piece[] {
   return rows.flatMap((row, r) => {
     let from = left;
     const z = back_ + r * pitch;
@@ -41,7 +41,7 @@ export function deck(mat: Material, ink: Material, rows: readonly string[], left
       return [
         body(mat, plate(x - w / 2, -z - d / 2, x + w / 2, -z + d / 2, 1, 2), y - 0.4, y + high, { front: 0.5, back: 0.1, steps: 1 }, top(0, 0, 0), { ...press, only: "mesh" }),
         sheet(mat, soft(x, z, w, d, 0), top(0, y + high, 0), { weight: 0.3, only: "drawing", ...press }),
-        ...(name.length < 2 ? printed(ink, name.toUpperCase(), Math.min(4.2, d * 0.55), top(x, y + high + 0.15, z), { only: "mesh" }) : []),
+        ...(name.length < 2 || words[name] ? printed(ink, words[name] ?? name.toUpperCase(), Math.min(4.2, d * 0.55) * ((words[name]?.length ?? 1) > 1 ? 0.6 : 1), top(x, y + high + 0.15, z), { only: "mesh" }) : []),
       ];
     });
   });
