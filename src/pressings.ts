@@ -27,6 +27,7 @@ import { WII_U_PRESSINGS } from "./wii-u-moving.ts";
 import { XBOX_PRESSINGS } from "./xbox-moving.ts";
 
 import { ORIGINAL_PRESSINGS } from "./xbox-original-moving.ts";
+import { MORE_PRESSINGS } from "./press-more.ts";
 import { SLAB_ROWS } from "./slab-rows.ts";
 
 export interface Pressing {
@@ -165,6 +166,7 @@ const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsun
 const WHEEL: Pressing = { sound: "player-wheel", own: { select: "player-select" }, dial: "scroll-tick" };
 const players = Object.fromEntries(["scroll-wheel", "touch-wheel", "click-wheel", "photo", "mini-1st-generation", "5th-generation", "classic-2007", "nano-3rd-generation", "nano-4th-generation", "nano-5th-generation"].map((key) => [`ipod-${key}`, WHEEL]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...MORE_PRESSINGS,
   "applecolor-high-resolution-rgb-monitor": { sound: "click-key" },
   "macintosh-portrait-display": { sound: "click-key" },
   "two-page-monochrome-display": { sound: "click-key" },

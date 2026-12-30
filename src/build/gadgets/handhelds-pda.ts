@@ -25,8 +25,24 @@ function key(mat: Material, name: string, x: number, y: number, w: number, h: nu
   ];
 }
 
-/** Rows of small keys on a flat top: each word is a key, `name:units` a wider one, `_units` a gap. */
-export function deck(mat: Material, ink: Material, rows: readonly string[], left: number, back_: number, unit: number, pitch: number, y: number, high = 1.6, words: Readonly<Record<string, string>> = {}): Piece[] {
+/** What a key is called, where that is not the word in its row. */
+const CALLED: Readonly<Record<string, string>> = {
+  "-": "minus", "=": "equal", ",": "comma", ".": "period", "/": "slash", ";": "semicolon", "'": "quote", "[": "bracket-left", "]": "bracket-right", grave: "backquote",
+  esc: "escape", back: "backspace", bs: "backspace", rub: "rubout", del: "delete", ins: "insert", caps: "caps-lock", lock: "caps-lock", ctrl: "control", win: "meta", cmd: "meta", ret: "return", ent: "enter", rpt: "repeat", prt: "print", sh: "shift-right",
+  up: "arrow-up", dn: "arrow-down", down: "arrow-down", lt: "arrow-left", left: "arrow-left", rt: "arrow-right", right: "arrow-right", updown: "arrow-up-down", "↑": "arrow-up", "↓": "arrow-down", "←": "arrow-left", "→": "arrow-right",
+};
+const ON_A_PAD: Readonly<Record<string, string>> = { "-": "numpad-subtract", ",": "numpad-comma", ".": "numpad-decimal", ent: "numpad-enter" };
+
+/** Rows of small keys on a flat top: each word is a key, `name:units` a wider one, `_units` a gap. `side` is for a second block: a number pad, or the right half of a keyboard in two. The second key of a name is the right one. */
+export function deck(mat: Material, ink: Material, rows: readonly string[], left: number, back_: number, unit: number, pitch: number, y: number, high = 1.6, words: Readonly<Record<string, string>> = {}, side?: "pad" | "right"): Piece[] {
+  const had = new Set<string>(side === "right" ? ["shift", "alt", "space"] : []);
+  const called = (token: string) => {
+    const small = token.toLowerCase();
+    const plain = (side === "pad" && (ON_A_PAD[small] ?? (/^\d$/.test(small) ? `numpad${small}` : undefined))) || (CALLED[small] ?? small);
+    const name = had.has(plain) ? `${plain}-right` : plain;
+    had.add(name);
+    return name;
+  };
   return rows.flatMap((row, r) => {
     let from = left;
     const z = back_ + r * pitch;
@@ -37,7 +53,7 @@ export function deck(mat: Material, ink: Material, rows: readonly string[], left
       from += units * unit;
       if (name.startsWith("_")) return [];
       const [w, d] = [units * unit - 1.8, pitch - 2];
-      const press = { press: { names: [`${name}-${r}`], travel: 0.6 } };
+      const press = { press: { names: [called(name)], travel: 0.6 } };
       return [
         body(mat, plate(x - w / 2, -z - d / 2, x + w / 2, -z + d / 2, 1, 2), y - 0.4, y + high, { front: 0.5, back: 0.1, steps: 1 }, top(0, 0, 0), { ...press, only: "mesh" }),
         sheet(mat, soft(x, z, w, d, 0), top(0, y + high, 0), { weight: 0.3, only: "drawing", ...press }),

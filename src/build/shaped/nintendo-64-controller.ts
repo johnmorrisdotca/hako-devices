@@ -4,7 +4,8 @@
 import * as THREE from "three";
 import { WIRES } from "../../moving.ts";
 import { arrowLines, buttonTop, directionPad, roundButton, thumbStick, wordLines } from "../controls.ts";
-import { type DeskSpec, onFace, type Piece } from "../desk.ts";
+import type { DeskPress } from "../desk-press.ts";
+import { type DeskSpec, onFace, type Piece, type Sign } from "../desk.ts";
 import { signed } from "../gadgets/printed.ts";
 import type { Lay } from "../placing.ts";
 import { type Inside, reach, swell } from "../shell.ts";
@@ -52,6 +53,18 @@ const shoulder = (side: number): [number, number][] =>
 /** The four yellow keys, each with the way its arrow points, and the four arms of the direction pad. */
 const YELLOW = [[53.3, -45.2, 0, -1], [44.2, -36.3, -1, 0], [62.8, -35.8, 1, 0], [53.6, -27.3, 0, 1]] as const;
 const ARMS = [[0, -1], [-1, 0], [1, 0], [0, 1]] as const;
+const YELLOW_NAMES = ["c-up", "c-left", "c-right", "c-down"] as const;
+/** What goes down: a round key, the direction pad and the stick, which lean. */
+const keyOf = (name: string): DeskPress => ({ names: [name], travel: 1.4 });
+const CROSS: DeskPress = { names: ["up", "down", "left", "right"], travel: 1.6, lean: { at: [-48.4, FACE, -31], reach: 13 } };
+const STICK: DeskPress = { names: ["stick-up", "stick-down", "stick-left", "stick-right"], travel: 1.8, lean: { at: [0, FACE, 4], reach: 8 } };
+const SAYS: readonly (Sign & { press: DeskPress })[] = [
+  { mat: "band-red", lines: wordLines("START", 0, -26, 3.7, { step: 1.85, wide: 0.55 }), y: buttonTop(0, -26, FACE, 6), press: keyOf("start") },
+  { mat: "button-green-shade", lines: wordLines("B", 30.6, -27, 5, { wide: 0.8 }), y: buttonTop(30.6, -27, FACE, 6), press: keyOf("b") },
+  { mat: "button-blue-shade", lines: wordLines("A", 41.7, -15.9, 5, { wide: 0.8 }), y: buttonTop(41.7, -15.9, FACE, 6), press: keyOf("a") },
+  ...YELLOW.map(([x, z, dx, dz], i) => ({ mat: "button-yellow-shade" as const, lines: arrowLines(x, z, dx, dz, 3.6, 4.2), y: buttonTop(x, z, FACE, 4.6), press: keyOf(YELLOW_NAMES[i]) })),
+  { mat: "plastic-mid-grey", lines: ARMS.flatMap(([dx, dz]) => arrowLines(-48.4 + dx * 8.9, -31 + dz * 8.9, dx, dz, 3.4, 4)), y: FACE + 4, press: CROSS },
+];
 
 /** The cord, 1880 mm of it as an owner measured it (its thickness is judged from the photographs): out of the sleeve, down to the table, round a loose coil behind the left grip and into the plug, which lies behind the right one. */
 const CORD = WIRES["nintendo-64-controller"];
@@ -93,30 +106,22 @@ export const NINTENDO_64_CONTROLLER: DeskSpec = {
     ...[-1, 1].map((side) => onFace("top", FACE + STEP).mark("dark", side * 29.1, -50.5, 0.6, 13, { mat: "grey-shade" })),
     // on the left wing the direction pad, and the rim of its shallow dish
     face.round("dark", -48.4, -31, 32, { line: 0.5, mat: "grey-shade" }),
-    ...directionPad("rubber-grey", -48.4, -31, FACE, { span: 26, wide: 8.6, rise: 4 }),
+    ...directionPad("rubber-grey", -48.4, -31, FACE, { span: 26, wide: 8.6, rise: 4 }).map((piece) => ({ ...piece, press: CROSS })),
     // in the middle the start key, and the stick in its eight-sided gate
-    roundButton("button-red", 0, -26, FACE, 6),
+    { ...roundButton("button-red", 0, -26, FACE, 6), press: keyOf("start") },
     face.round("dark", 0, 4, 35, { mat: "rubber-grey" }),
     { is: "turned", mat: "matt-black", x: 0, z: 4, points: [[0, FACE], [12.5, FACE], [11, FACE + 3], [7, FACE + 4], [0, FACE + 4]], seg: 8, sides: 8, fine: true },
-    ...thumbStick(0, 4, FACE + 2, { cap: 8, stem: 4.2, rise: 12, capMat: "plastic-light-grey", stemMat: "rubber-grey" }),
+    ...thumbStick(0, 4, FACE + 2, { cap: 8, stem: 4.2, rise: 12, capMat: "plastic-light-grey", stemMat: "rubber-grey" }).map((piece) => ({ ...piece, press: STICK })),
     // on the right wing the two large keys, and the four small yellow ones in their ring
-    roundButton("button-green", 30.6, -27, FACE, 6),
-    roundButton("button-blue", 41.7, -15.9, FACE, 6),
+    { ...roundButton("button-green", 30.6, -27, FACE, 6), press: keyOf("b") },
+    { ...roundButton("button-blue", 41.7, -15.9, FACE, 6), press: keyOf("a") },
     face.round("dark", 53.5, -36.2, 21, { line: 0.6, mat: "grey-shade" }),
     signed("rubber-grey", "C", 3.2, new THREE.Matrix4().makeTranslation(53.5, FACE, -36.2), { wide: 2.4 }),
-    ...YELLOW.map(([x, z]) => roundButton("button-yellow", x, z, FACE, 4.6)),
+    ...YELLOW.map(([x, z], i) => ({ ...roundButton("button-yellow", x, z, FACE, 4.6), press: keyOf(YELLOW_NAMES[i]) })),
     // what the keys say: the word on the red one, the letters on the green and the blue, an arrow on each yellow one and on each arm of the direction pad
-    {
-      is: "signs",
-      thick: 0.45,
-      marks: [
-        { mat: "band-red", lines: wordLines("START", 0, -26, 3.7, { step: 1.85, wide: 0.55 }), y: buttonTop(0, -26, FACE, 6) },
-        { mat: "button-green-shade", lines: wordLines("B", 30.6, -27, 5, { wide: 0.8 }), y: buttonTop(30.6, -27, FACE, 6) },
-        { mat: "button-blue-shade", lines: wordLines("A", 41.7, -15.9, 5, { wide: 0.8 }), y: buttonTop(41.7, -15.9, FACE, 6) },
-        ...YELLOW.map(([x, z, dx, dz]) => ({ mat: "button-yellow-shade" as const, lines: arrowLines(x, z, dx, dz, 3.6, 4.2), y: buttonTop(x, z, FACE, 4.6) })),
-        { mat: "plastic-mid-grey", lines: ARMS.flatMap(([dx, dz]) => arrowLines(-48.4 + dx * 8.9, -31 + dz * 8.9, dx, dz, 3.4, 4)), y: FACE + 4 },
-      ],
-    },
+    // each goes down with its key; the drawing has them in one piece
+    ...SAYS.map(({ press, ...mark }): Piece => ({ is: "signs", thick: 0.45, marks: [mark], press, only: "mesh" })),
+    { is: "signs", thick: 0.45, marks: SAYS, only: "drawing" },
     // the sleeve the cord leaves through, at the back of the bay
     { is: "tube", mat: "wire-black", points: [[0, 34, -72], [0, 34, -84]], r: 3.7 },
   ],

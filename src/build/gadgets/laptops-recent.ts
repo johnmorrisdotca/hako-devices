@@ -8,7 +8,9 @@ import { deck, soft } from "./handhelds-pda.ts";
 import { body } from "./pocket-parts.ts";
 import { printed } from "./printed.ts";
 
-const FULL = ["esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 del", "grave 1 2 3 4 5 6 7 8 9 0 - = back:2", "tab:1.5 Q W E R T Y U I O P [ ] _1.5", "caps:1.8 A S D F G H J K L ; ' enter:1.2", "shift:2.3 Z X C V B N M , . / shift:1.7", "ctrl:1.3 fn win alt space:5.5 alt ctrl left up right"];
+const FULL = ["esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 del", "grave 1 2 3 4 5 6 7 8 9 0 - = back:2", "tab:1.5 Q W E R T Y U I O P [ ] _1.5", "caps:1.8 A S D F G H J K L ; ' enter:1.2", "shift:2.3 Z X C V B N M , . / shift:1.7", "ctrl:1.3 fn win alt space:4.7 alt ctrl left up down right"];
+/** A Mac's bottom row. */
+const MAC = [...FULL.slice(0, 5), "fn ctrl alt cmd:1.3 space:5.4 cmd:1.3 alt left updown right"];
 
 interface Laptop {
   /** Width, depth and the thickness of the base. */
@@ -172,18 +174,18 @@ export function numericKeypadTwo(): Gadget {
     slab("console-slate", soft(x, z, w - 1.8, d - 1.8, 1.6), 24, 32, 1.4, { press: { names: [name], travel: 2 } }),
     ...printed("console-white", label, label.length > 1 ? 3.4 : 6, top(x, 32.2, z), { only: "mesh" }),
   ];
-  const left = ["ESC", "←", "→", "SPACE"];
-  const right = [["(", ")"], ["-", "÷"], ["+", "×"], ["RET", "PRINT"]];
+  const left = [["escape", "ESC"], ["arrow-left", "←"], ["arrow-right", "→"], ["space", "SPACE"]];
+  const right = [[["paren-left", "("], ["paren-right", ")"]], [["numpad-subtract", "-"], ["numpad-divide", "÷"]], [["numpad-add", "+"], ["numpad-multiply", "×"]], [["return", "RET"], ["print", "PRINT"]]];
   return {
     pieces: [
       slab(shell, soft(0, 0, 196, 112, 12), 0, 24, 4),
       sheet("console-coal", soft(-59, 6, 23, 80, 2), top(0, 24, 0), { weight: 0.4, lift: 0.15 }),
       sheet("console-coal", soft(-6, 6, 62, 80, 2), top(0, 24, 0), { weight: 0.4, lift: 0.15 }),
       sheet("console-coal", soft(52, 6, 42, 80, 2), top(0, 24, 0), { weight: 0.4, lift: 0.15 }),
-      ...left.flatMap((name, i) => cap(-59, -24 + 20 * i, 21, 20, name, name)),
-      ...["7", "8", "9", "4", "5", "6", "1", "2", "3"].flatMap((name, i) => cap(-26 + 20 * (i % 3), -24 + 20 * Math.floor(i / 3), 20, 20, name, name)),
-      ...cap(-16, 36, 40, 20, "0", "0"), ...cap(14, 36, 20, 20, "00", "00"),
-      ...right.flatMap((row, r) => row.flatMap((name, c) => cap(42 + 20 * c, -24 + 20 * r, 20, 20, name, name))),
+      ...left.flatMap(([name, label], i) => cap(-59, -24 + 20 * i, 21, 20, name, label)),
+      ...["7", "8", "9", "4", "5", "6", "1", "2", "3"].flatMap((label, i) => cap(-26 + 20 * (i % 3), -24 + 20 * Math.floor(i / 3), 20, 20, `numpad${label}`, label)),
+      ...cap(-16, 36, 40, 20, "numpad0", "0"), ...cap(14, 36, 20, 20, "double-zero", "00"),
+      ...right.flatMap((row, r) => row.flatMap(([name, label], c) => cap(42 + 20 * c, -24 + 20 * r, 20, 20, name, label))),
     ],
   };
 }
@@ -192,7 +194,7 @@ export function numericKeypadTwo(): Gadget {
 function proLed(size: Laptop["size"], shell: Material, lid: number, glass: Laptop["glass"]): Piece[] {
   const [w, d, t] = size;
   return [
-    ...laptop({ size, shell, key: "console-night", ink: "calc-print-white", well: "case-carbon", pad: [w * 0.42, d * 0.33, shell], lid, glass, round: 11 }),
+    ...laptop({ size, shell, key: "console-night", ink: "calc-print-white", rows: MAC, well: "case-carbon", pad: [w * 0.42, d * 0.33, shell], lid, glass, round: 11 }),
     sheet("hole", soft(0, 0, 9, 9, 4.4), place(0, t + 1.5, -d / 2 + 4, -15, 0, 0).multiply(place(0, lid - 9, 1)), { weight: 0.3, lift: 0.2 }),
   ];
 }

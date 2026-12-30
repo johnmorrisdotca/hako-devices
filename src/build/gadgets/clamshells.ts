@@ -14,6 +14,10 @@ const notched = (points: readonly Point[], seg: number, x0: number, x1: number, 
   return [...points.slice(0, cut), [x0, low], [x0, y], [x1, y], [x1, low], ...points.slice(cut)];
 };
 
+/** The four keys from the back round to the front, the direction pad and the round pad above it. */
+const FOUR = ["x", "y", "a", "b"] as const;
+const ARMS = { names: ["up", "down", "left", "right"], travel: 0.8 };
+const SLIDE = { names: ["pad-up", "pad-down", "pad-left", "pad-right"], travel: 1 };
 /** The first one of 2004, in silver: 148.7 by 84.7 by 28.9 mm shut, opened to its last stop. */
 export function nintendoDs(): Gadget {
   const shell: Material = "case-silver";
@@ -61,13 +65,13 @@ export function nintendoDs(): Gadget {
     sheet("hole", roundRect(63, 47.5, 0.4, 1), top(0, 0, 0.04), { weight: 0.7 }),
     sheet("lcd-dark", roundRect(62, 46.3, 0.3, 1), top(0, -0.3, 0.1), { weight: 0 }),
     ...pad("case-ink", 22, 7.6, wing(-54.3, -4)),
-    ...[[56.6, 5], [48.6, -3.3], [64.4, -3.4], [56.6, -11.4]].flatMap(([x, y]) => key("case-ink", 3.6, wing(x, y), 1.5)),
+    ...[[56.6, 5], [48.6, -3.3], [64.4, -3.4], [56.6, -11.4]].flatMap(([x, y], i) => key(FOUR[i], "case-ink", 3.6, wing(x, y), 1.5)),
     sheet("hole", roundRect(11.8, 5.6, 0.5, 1), wing(-54.3, 18.1), { weight: 0, only: "mesh" }),
-    pushed("case-ink", roundRect(10.8, 4.6, 0.4, 1), 1.2, 0.4, wing(-54.3, 18.1), { weight: 0.6 }),
+    pushed("case-ink", roundRect(10.8, 4.6, 0.4, 1), 1.2, 0.4, wing(-54.3, 18.1), { weight: 0.6, press: { names: ["power"], travel: 0.7 } }),
     ...[-1, 1].flatMap((s) => {
       const [x0, x1] = [-4.3, 4.3];
       const cap = (by: number) => corners(x0 - by, x1 + by, -2.1 - by, 2.1 + by, s < 0 ? [0.4, 2, 2, 0.4] : [2, 0.4, 0.4, 2], 3);
-      return [sheet("hole", cap(0.5), wing(56.7 + s * 5.7, 18.6), { weight: 0, only: "mesh" as const }), pushed("case-ink", cap(0), 1.2, 0.4, wing(56.7 + s * 5.7, 18.6), { weight: 0.6 })];
+      return [sheet("hole", cap(0.5), wing(56.7 + s * 5.7, 18.6), { weight: 0, only: "mesh" as const }), pushed("case-ink", cap(0), 1.2, 0.4, wing(56.7 + s * 5.7, 18.6), { weight: 0.6, press: { names: [s < 0 ? "select" : "start"], travel: 0.7 } })];
     }),
     ...[-31.3, 27.4, 30.9].map((x) => sheet("hole", roundRect(1.3, 4, 0.5, 2), place(x, 15.45, 37.6, -67), { weight: 0.4, lift: 0.15 })),
     // the underside: the battery's door, the label, screws, feet and the bay of the pen
@@ -146,15 +150,15 @@ export function nintendo3ds(): Gadget {
     // the round pad in its ring, the cross, the four keys and the power key
     seam([...circle(11.3, 40), [11.3, 0]], 0.7, top(-48.3, 9.2), { weight: 0.6 }),
     sheet("hole", circle(7.9, 32), top(-48.3, 9.2), { weight: 0, only: "mesh" }),
-    stud("console-silver", 7.1, 2.2, 0.9, top(-48.3, 9.2), { weight: 0.8 }, 32),
-    seam([...circle(5.4, 28), [5.4, 0]], 0.25, top(-48.3, 9.2, 2.2), { weight: 0.3, only: "mesh" }),
+    stud("console-silver", 7.1, 2.2, 0.9, top(-48.3, 9.2), { weight: 0.8, press: SLIDE }, 32),
+    seam([...circle(5.4, 28), [5.4, 0]], 0.25, top(-48.3, 9.2, 2.2), { weight: 0.3, only: "mesh", press: SLIDE }),
     sheet("hole", crossOf(18, 6.8), top(-48.3, -14.7), { weight: 0, only: "mesh" }),
-    pushed(deep, cross, 1.5, 0.6, top(-48.3, -14.7), { weight: 0.7 }),
-    ...[[0, 5.6], [0, -5.6]].map(([x, y]) => sheet("plastic-white", roundRect(0.6, 3.4, 0.1, 1), top(-48.3 + x, -14.7 + y, 1.5), { weight: 0, only: "mesh" })),
-    ...[-5.6, 5.6].map((x) => sheet("plastic-white", roundRect(3.4, 0.6, 0.1, 1), top(-48.3 + x, -14.7, 1.5), { weight: 0, only: "mesh" })),
-    ...[[48.1, 14.8], [40.9, 7.6], [55.4, 7.6], [48.2, 0.3]].flatMap(([x, y]) => key(deep, 3.7, top(x, y), 1.5)),
+    pushed(deep, cross, 1.5, 0.6, top(-48.3, -14.7), { weight: 0.7, press: ARMS }),
+    ...[[0, 5.6], [0, -5.6]].map(([x, y]) => sheet("plastic-white", roundRect(0.6, 3.4, 0.1, 1), top(-48.3 + x, -14.7 + y, 1.5), { weight: 0, only: "mesh", press: ARMS })),
+    ...[-5.6, 5.6].map((x) => sheet("plastic-white", roundRect(3.4, 0.6, 0.1, 1), top(-48.3 + x, -14.7, 1.5), { weight: 0, only: "mesh", press: ARMS })),
+    ...[[48.1, 14.8], [40.9, 7.6], [55.4, 7.6], [48.2, 0.3]].flatMap(([x, y], i) => key(FOUR[i], deep, 3.7, top(x, y), 1.5)),
     sheet("hole", roundRect(6.2, 6.2, 0.9, 2), top(39.9, -25.8), { weight: 0, only: "mesh" }),
-    pushed(deep, roundRect(5.4, 5.4, 0.7, 2), 0.7, 0.3, top(39.9, -25.8), { weight: 0.6 }),
+    pushed(deep, roundRect(5.4, 5.4, 0.7, 2), 0.7, 0.3, top(39.9, -25.8), { weight: 0.6, press: { names: ["power"], travel: 0.5 } }),
     sheet("hole", circle(0.6, 10), top(27.7, -32.2, 0.6), { weight: 0, only: "mesh" }),
     // the front: the socket for the headphones, two lights, two small slots
     stud("plastic-black", 3.3, 1.4, 0.3, facing.front(0, 5.6, 36.3), { weight: 0.6 }, 26),

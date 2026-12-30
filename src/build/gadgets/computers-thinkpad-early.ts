@@ -55,7 +55,7 @@ export function thinkpad701c(): Gadget {
   const z = d / 2;
   const unit = 18.6;
   // the two halves of the keyboard meet on a stair, and each hangs past its side of the case
-  const half = (rows: readonly string[], left: number) => deck("console-coal", "console-white", rows, left, -36, unit, 18.2, h + 2.2);
+  const half = (rows: readonly string[], left: number, side?: "right") => deck("console-coal", "console-white", rows, left, -36, unit, 18.2, h + 2.2, undefined, undefined, side);
   const tray: Point[] = [[-146, 46], [146, 46], [146, -44], [4, -44], [4, -62], [-146, -62]];
   return {
     pieces: [
@@ -64,7 +64,7 @@ export function thinkpad701c(): Gadget {
       // the tray of the keys, stepped where the halves join
       slab("console-pitch", tray, h - 4, h + 2, 1),
       ...half(["esc F1 F2 F3 F4 F5 F6", "grave 1 2 3 4 5 6", "tab:1.4 Q W E R T", "caps:1.7 A S D F G", "shift:2.1 Z X C V B", "ctrl:1.4 fn alt:1.2 space:3.2"], -143),
-      ...half(["F7 F8 F9 F10 F11 F12 ins del", "7 8 9 0 - = back:2", "Y U I O P [ ] backslash:1.4", "H J K L ; ' enter:2.1", "N M , . / shift:2.4", "space:2.6 alt:1.2 left up down right"], -8),
+      ...half(["F7 F8 F9 F10 F11 F12 ins del", "7 8 9 0 - = back:2", "Y U I O P [ ] backslash:1.4", "H J K L ; ' enter:2.1", "N M , . / shift:2.4", "space:2.6 alt:1.2 left up down right"], -8, "right"),
       nub(-8, 1, h + 3.6),
       // the palm rest with its two buttons
       laid("console-coal", soft(0, z - 18, w - 16, 30, 3), h - 1, h + 3, 1),
