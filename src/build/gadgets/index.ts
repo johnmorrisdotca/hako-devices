@@ -172,7 +172,7 @@ import { XSERVE_GADGETS } from "./xserve.ts";
 import { MESSAGEPAD_110_GADGETS } from "./messagepad-110.ts";
 import { SILVER_GADGETS } from "./game-and-watch-silver.ts";
 import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
-import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
+import { APPLE_TV_GADGETS } from "./apple-tv.ts"; import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
@@ -198,7 +198,7 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   ...NAS_GADGETS,
-  ...SQUARE_BOX_GADGETS,
+  ...APPLE_TV_GADGETS, ...SQUARE_BOX_GADGETS,
   ...CAST_PUCK_GADGETS,
   ...GAME_AND_WATCH_GADGETS,
   ...SILVER_GADGETS,

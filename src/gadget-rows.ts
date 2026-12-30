@@ -489,6 +489,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["game-and-watch-climber-dr-106", "Game & Watch Climber (DR-106)", "classics", null, {}],
   ["game-and-watch-super-mario-bros-ym-801", "Game & Watch Super Mario Bros. (YM-801)", "classics", null, {}],
   ["game-and-watch-super-mario-bros-ym-901-s", "Game & Watch Super Mario Bros. (YM-901-S)", "classics", null, {}],
+  ["apple-tv-hd", "Apple TV HD", "classics", [98, 98, 35], { "usb-c": 1, hdmi: 1, ethernet: 1, power: 1 }],
+  ["apple-tv-4k-2nd-generation", "Apple TV 4K (2nd generation)", "classics", [98, 98, 35], { hdmi: 1, ethernet: 1, power: 1 }],
 ];
 
 export { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS } from "./gadget-places.ts";
