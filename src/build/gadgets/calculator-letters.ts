@@ -131,6 +131,17 @@ const glyph = (sign: string): Lines => {
   return lines;
 };
 
+/** A stroke cut where it doubles back, as at the shoulders of an M: in one ribbon its legs thin away to nothing there. */
+const parted = (line: readonly Point[]): Point[][] => {
+  const out: Point[][] = [[line[0]]];
+  for (let i = 1; i < line.length; i++) {
+    const [a, p, b] = [line[i - 1], line[i], line[i + 1]];
+    out[out.length - 1].push(p);
+    if (b && (p[0] - a[0]) * (b[0] - p[0]) + (p[1] - a[1]) * (b[1] - p[1]) < -0.4 * Math.hypot(p[0] - a[0], p[1] - a[1]) * Math.hypot(b[0] - p[0], b[1] - p[1])) out.push([p]);
+  }
+  return out;
+};
+
 /** A word as strokes, `high` tall, about its middle. `^` raises what follows it, and `|` ends that; a root's bar runs over the rest of the word. */
 export function written(word: string, high: number, { gap = 0.2, narrow = 1 }: { gap?: number; narrow?: number } = {}): Point[][] {
   const out: Point[][] = [];
@@ -150,7 +161,7 @@ export function written(word: string, high: number, { gap = 0.2, narrow = 1 }: {
     const [size, lift] = up ? [0.62, 0.3] : [1, 0];
     const all = lines.flat().map(([u]) => u);
     const [low, far] = [Math.min(...all), Math.max(...all)];
-    for (const line of lines) out.push(line.map(([u, v]): Point => [x + (u - low) * size, v * size + lift]));
+    for (const line of lines.flatMap(parted)) out.push(line.map(([u, v]): Point => [x + (u - low) * size, v * size + lift]));
     x += (far - low) * size + (sign === "√" ? 0.02 : gap * size);
     if (sign === "√") root = x;
   }
