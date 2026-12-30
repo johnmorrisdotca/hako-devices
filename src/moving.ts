@@ -3,6 +3,7 @@ import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS } from "./apple-moving.ts"; i
 import { deviceByKey } from "./catalogue.ts"; import { CAMERA_KEYS, CAMERA_OPENINGS, CAMERA_PLACES, CAMERA_PLUGS } from "./camera-moving.ts";
 import { DUALSHOCK_PLACES, DUALSHOCK_PLUGS } from "./dualshock-moving.ts"; import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
+import { nesSocket, nintendo64Sockets } from "./nintendo-late-moving.ts";
 import { NINTENDO_OPENINGS, NINTENDO_PLACES, NINTENDO_PLUGS } from "./nintendo-movement.ts"; import { STEAM_OPENINGS, STEAM_PLACES, STEAM_PLUGS } from "./steam-moving.ts";
 import { SURFACE_OPENINGS } from "./surface-moving.ts"; import { PRINTER_OPENINGS } from "./printer-moving.ts";
 import { PAD_OPENINGS, PAD_PLACES, PAD_PLUGS } from "./nintendo-pads-moving.ts"; import { PLAYSTATION_OPENINGS, PLAYSTATION_PLACES, PLAYSTATION_PLUGS } from "./playstation-moving.ts";
@@ -202,13 +203,18 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   },
   // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
   "super-famicom": {
+    "controller-1": { at: [-33, 21, 121.7], into: [0, 0, -1], up: [0, 1, 0], takes: ["super-famicom-controller"], rest: { at: [-80, 262], turn: 8, coil: [-150, 176] }, sound: "plug" },
+    "controller-2": { at: [33, 21, 121.7], into: [0, 0, -1], up: [0, 1, 0], takes: ["super-famicom-controller"], rest: { at: [80, 262], turn: -8, coil: [150, 176] }, sound: "plug" },
     cartridge: { at: [0, 58.4, -18.2], into: [0, -1, 0], up: [0, 0, 1], takes: ["super-famicom-cartridge"], depth: 24, holds: "door", sound: "cartridge" },
   },
   // here it lies on its back in the bay behind the flap, its label up and its top to the front, and the flap shuts over it
   "nintendo-entertainment-system-nes-001": {
+    "controller-1": nesSocket(66, 25.4, -1),
+    "controller-2": nesSocket(84.6, 25.4, 1),
     cartridge: { at: [-19.5, 67, 69], into: [0, 0, -1], up: [0, 1, 0], takes: ["nes-cartridge"], depth: 114, under: "door", sound: "cartridge" },
   },
   "nintendo-64": {
+    ...nintendo64Sockets,
     cartridge: { at: [0, 72.4, -24], into: [0, -1, 0], up: [0, 0, 1], takes: ["nintendo-64-cartridge"], depth: 22, sound: "cartridge" },
   },
   "family-computer-famicom": {
@@ -382,6 +388,8 @@ const PLUGS: Readonly<Record<string, Plug>> = {
   "visor-battery-door": { at: [0,0,0], into: [0,0,1], up: [0,1,0] },
   "visor-springboard-cover": { at: [0,0,0], into: [0,-1,0], up: [0,0,1] },
   "visor-screen-cover": { at: [0,0,0], into: [0,0,-1], up: [0,1,0] },
+  "nes-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
+  "nintendo-64-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "snes-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   "super-famicom-controller": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },
   ...MINI_PLUGS, ...CLASSIC_PLUGS, "amiga-1000-keyboard": { at: [0, 0, 0], into: [0, 0, 1], up: [0, 1, 0], wired: true },

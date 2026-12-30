@@ -1,6 +1,7 @@
 // The Nintendo 64 of 1996: 260 by 190 by 73 mm (Wikipedia, "Nintendo 64"). Its outline from above, the heights of its deck and the places of its parts were read off public-domain photographs
 // (Wikimedia Commons, Nintendo-64-Console-FL, -FR, -BL and -BR, by Evan-Amos) against that size: there is no straight view from above or from the side, so nothing is traced. No name, no badge, no word.
 import * as THREE from "three";
+import { controllerXs, FOOT, frontTurn, frontZ, JOIN } from "../../nintendo-late-moving.ts";
 import { type DeskSpec, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
 import { type Height, onRelief } from "../shell.ts";
@@ -9,13 +10,6 @@ const BACK = -95;
 const HALF = 130;
 /** Where the glossy tray meets the matte shell. */
 const SEAM = 14;
-/** A front foot from above: a round end at each front corner. */
-const FOOT = { x: 97, z: 62, r: 33 };
-/** Where the foot's round end meets the front edge, which comes forward from there to the middle. */
-const JOIN = 66;
-const WAVE = 3.25;
-const joinZ = FOOT.z + Math.sqrt(FOOT.r ** 2 - (FOOT.x - JOIN) ** 2);
-const frontZ = (x: number) => joinZ + WAVE * (1 + Math.cos((Math.PI * x) / JOIN));
 
 /** The outline from above: the back with its two round corners, the left side, the left foot, the front's wave, the right foot, and the right side. */
 const plan: [number, number][] = [
@@ -54,7 +48,7 @@ const right = onFace("right", HALF);
 const left = onFace("left", -HALF);
 /** The front wall at `x`, turned to face the way the wave faces there. */
 const front = (x: number) =>
-  onFace("front", 0, new THREE.Matrix4().makeTranslation(x, 0, frontZ(x)).multiply(new THREE.Matrix4().makeRotationY(Math.atan(((WAVE * Math.PI) / JOIN) * Math.sin((Math.PI * x) / JOIN)))));
+  onFace("front", 0, new THREE.Matrix4().makeTranslation(x, 0, frontZ(x)).multiply(new THREE.Matrix4().makeRotationY(frontTurn(x))));
 
 /** A socket for a controller: a pale ring, the dark mouth sunk in it, flat above and round below, and its row of pins. */
 const socket = (x: number): Piece[] => [
@@ -91,7 +85,7 @@ export const NINTENDO_64: DeskSpec = {
     // the front: four sockets either side of the dark window the badge sits in (left blank), and the lamp under it
     front(0).mark("panel", 0, 27, 29, 19, { r: 5, mat: "plastic-gloss" }),
     front(0).mark("light", 0, 15.6, 2, 2, { mat: "led-red" }),
-    ...[-51, -27.5, 27.5, 51].flatMap(socket),
+    ...controllerXs.flatMap(socket),
     // the sides, low down: nine slots each
     right.mark("slot", 30, 24, 2.4, 15, { cols: 9, gap: 3.4 }),
     left.mark("slot", -30, 24, 2.4, 15, { cols: 9, gap: 3.4 }),

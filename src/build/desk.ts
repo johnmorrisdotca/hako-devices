@@ -8,6 +8,7 @@ import { perforation } from "./macs.ts";
 import { openings } from "./perf-openings.ts";
 import { type CapShape, type KeyLayout, placeCaps, pressCaps } from "./keys.ts";
 import type { DeviceState } from "../moving.ts";
+import type { Lay } from "./placing.ts";
 import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
 import { type Height, type Inside, padGeometry, reliefGeometry, reliefLoops, seamGeometry, sweptSide } from "./shell.ts";
@@ -119,6 +120,8 @@ export interface DeskSpec {
   pieces: readonly Piece[];
   /** The cord and its plug, which trail off the device: in a node of their own, behind everything in the drawing, and left out of the size and of the view. A device shown without its wire leaves them out. */
   trail?: readonly Piece[];
+  /** The same cord and plug when the plug is in a socket. */
+  trailAt?: (lay: Lay) => readonly Piece[];
   /** "above" for a thing that is looked at from above whatever its height, because its face is its top: a controller whose grips hang down. Left out, a low thing is seen from above and a tall one from the side. */
   seen?: "above";
   /** The parts that move, each a part of its own in the mesh (the node `node`, about the point `at`, with what a view needs to move it), drawn after everything else. Its pieces are given as they stand now; `swing` is the turn about `axis`, in radians, that carries a hinged part from there to shut and to fully open. */

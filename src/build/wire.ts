@@ -3,6 +3,7 @@
 // one side. It is never stretched and never cut: a wire that cannot reach its end says so. Millimetres: x across, y up from the table, z towards the viewer. The same points every time.
 import * as THREE from "three";
 import type { Vec3 } from "../framing.ts";
+import type { WireFacts } from "../wires.ts";
 
 type Flat = readonly [number, number];
 
@@ -189,6 +190,15 @@ function solved(low: number, high: number, wanted: number, measure: (value: numb
     else hi = mid;
   }
   return (lo + hi) / 2;
+}
+
+/** A cord leaving the back of a controller. The plug points along its own +Z, whether loose or in a socket. */
+export function wireToPlug(facts: WireFacts, from: Vec3, plug: THREE.Matrix4, back: Vec3, coil: Flat): Laid {
+  const nose = new THREE.Vector3(0, 0, 1).transformDirection(plug);
+  return layWire({
+    from, out: [0, -1], to: new THREE.Vector3(...back).applyMatrix4(plug).toArray(),
+    into: [nose.x, nose.z], length: facts.length, thick: facts.thick, coil,
+  });
 }
 
 /** A wire laid on the table, as long as `run.length` to a tenth of a millimetre. Throws when the wire is too short to reach its end. */

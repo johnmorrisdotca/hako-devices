@@ -1,11 +1,10 @@
 // The controllers of the Japanese and American consoles of the eighties and the early nineties. Faces are traced from photographs taken straight from above, heights measured from slanted ones.
-import * as THREE from "three";
-import { WIRES } from "../../moving.ts";
+import { type WireFacts, WIRES } from "../../moving.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { atDepth, atHeight, bar, cable, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, trailing, turned } from "../solid.ts";
-import { layWire } from "../wire.ts";
-import { arms, button, cord, dpad, facingOut, letter, roundCross } from "./controllers.ts";
+import { wireToPlug } from "../wire.ts";
+import { arms, button, dpad, facingOut, letter, roundCross } from "./controllers.ts";
 import { seam } from "./parts.ts";
 
 /** The plug of the first American console, its shoulder at z = 0, its nose towards +Z: seven round sockets in a nose with two cut corners, a ribbed grip and a neck. */
@@ -25,7 +24,7 @@ const nesPlug = (at: ReturnType<typeof place>): Piece[] => {
 };
 
 /** The flat brick of 1985: 123.4 by 53.2 by 17.5 mm, a dark plate with four grey stripes, the cross at the left, two red buttons in white squares at the right. */
-export function nesController(): Gadget {
+export function nesController(lay?: Lay): Gadget {
   const [W, D, H, PART] = [123.4, 53.2, 17.5, 6.6];
   const ring = ([y, by]: readonly [number, number]) => atHeight(inset(roundRect(W, D, 2.2, 3), by), y);
   const top = (x: number, y: number, out = 0) => facing.top(x, H + out, -y);
@@ -36,8 +35,11 @@ export function nesController(): Gadget {
   };
   const arrow: Point[] = [[-1.4, 0], [-1.4, 2.2], [-2.6, 2.2], [0, 4.8], [2.6, 2.2], [1.4, 2.2], [1.4, 0], [-1.4, 0]];
   const [px, py] = [-39.9, -4.9];
+  const run = WIRES["nes-controller"];
+  const plugAt = lay?.plug ?? place(64, 10.5, -90, 0, 62, 0);
   const pieces: Piece[] = [
-    ...trailing([...nesPlug(place(-24, 11, -76, 0, 180, 0)), cord("rubber", [[-26.2, 9, -20], [-26.2, 9, -29], [-25.4, 9.6, -35], [-24, 10.9, -42], [-24, 11, -45]], 2.1)]),
+    cable("rubber", wireToPlug(run, [-26.2, 9.2, -D / 2 - 0.3], plugAt, [0, 0, -33], lay?.coil ?? [-43, -103]), run.thick),
+    ...trailing(nesPlug(plugAt)),
     solid("console-silver", skin([[0, 0.9], [0.3, 0.25], [0.9, 0], [PART - 0.15, 0]].map((r) => ring(r as [number, number])), 45), place(), { weight: 1.4, line: skin([ring([0, 0]), ring([PART - 0.15, 0])]) }),
     solid("hole", skin([ring([PART - 0.3, 0.35]), ring([PART + 0.3, 0.35])], 30, [false, false]), place(), { weight: 0, only: "mesh" }),
     solid("console-silver", skin([[PART + 0.15, 0], [H - 1.3, 0], [H - 0.4, 0.4], [H, 1.3]].map((r) => ring(r as [number, number])), 45), place(), { weight: 1.4, line: skin([ring([PART + 0.15, 0]), ring([H, 0])]) }),
@@ -124,12 +126,10 @@ function dogbone(seg = 22): Point[] {
   ];
 }
 
-/** The pad of 1990 and 1991, one body in two sets of colours: 144 by 61.4 mm, 15 mm thick, the cross at the left, four round buttons on a disc at the right and two long buttons on its back edge. Its whole cord lies behind it in a coil with the plug
- * beside it, or runs to where `lay` says the plug is. */
-function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): Gadget {
-  const run = WIRES[cordOf];
+/** The pad of 1990 and 1991, one body in two sets of colours: 144 by 61.4 mm, 15 mm thick, the cross at the left, four round buttons on a disc at the right and two long buttons on its back edge.
+ * Only the American pad has a measured cord. */
+function superPad(colours: PadColours, run: WireFacts | undefined, lay?: Lay): Gadget {
   const plugAt = lay?.plug ?? place(64, 7.8, -90, 0, 62, 0);
-  const nose = new THREE.Vector3(0, 0, 1).transformDirection(plugAt);
   const [H, PART] = [15, 5.6];
   const body: Material = "pad-grey";
   const plan = dogbone();
@@ -160,7 +160,7 @@ function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): G
   const spots = { y: [27.5, 0], x: [41.3, 10.5], b: [41.3, -10.8], a: [55.1, 0] } as const;
   const names = { y: [19.1, -6.1], x: [50.4, 17.4], b: [32.9, -17], a: [64, 6.3] } as const;
   const pieces: Piece[] = [
-    cable("rubber", layWire({ from: [-0.5, 6.8, -33.2], out: [0, -1], to: new THREE.Vector3(0, 0, -33).applyMatrix4(plugAt).toArray(), into: [nose.x, nose.z], length: run.length, thick: run.thick, coil: lay?.coil ?? [-42, -106] }), run.thick),
+    ...(run ? [cable("rubber", wireToPlug(run, [-0.5, 6.8, -33.2], plugAt, [0, 0, -33], lay?.coil ?? [-42, -106]), run.thick)] : []),
     ...trailing(superPlug(plugAt)),
     shoulder(-1),
     shoulder(1),
@@ -201,8 +201,8 @@ function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): G
 
 /** The American pad of 1991: two hollowed buttons in lavender and two domed ones in violet. */
 export const snesController = (lay?: Lay): Gadget =>
-  superPad({ disc: "pad-dove", buttons: { x: "button-lavender", y: "button-lavender", a: "button-violet", b: "button-violet" }, hollow: ["x", "y"], letters: "console-white", words: "pad-dove" }, "snes-controller", lay);
+  superPad({ disc: "pad-dove", buttons: { x: "button-lavender", y: "button-lavender", a: "button-violet", b: "button-violet" }, hollow: ["x", "y"], letters: "console-white", words: "pad-dove" }, WIRES["snes-controller"], lay);
 
 /** The Japanese pad of 1990, the body the American one was made from: four domed buttons in four colours on a grey disc. */
 export const superFamicomController = (lay?: Lay): Gadget =>
-  superPad({ disc: "pad-ash", buttons: { x: "pad-blue", y: "pad-green", a: "button-scarlet", b: "pad-yellow" }, hollow: [], letters: "pad-grey", words: "console-key" }, "super-famicom-controller", lay);
+  superPad({ disc: "pad-ash", buttons: { x: "pad-blue", y: "pad-green", a: "button-scarlet", b: "pad-yellow" }, hollow: [], letters: "pad-grey", words: "console-key" }, undefined, lay);

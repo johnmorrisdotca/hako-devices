@@ -40,7 +40,7 @@ test("a state that says nothing is no state: shut, nothing pressed, nothing in i
 });
 
 // in parts, so that no one test grows with the catalogue
-const RESTING = [...HOSTS, ...Object.keys(WIRES), "macintosh-keyboard", "apple-usb-mouse", "playstation-scph-1000", "nes-controller", "amazon-kindle", "nas-2bay", "pi400"];
+const RESTING = [...HOSTS, ...Object.keys(WIRES), "macintosh-keyboard", "apple-usb-mouse", "playstation-scph-1000", "super-famicom-controller", "amazon-kindle", "nas-2bay", "pi400"];
 const QUARTERS = Array.from({ length: 4 }, (_, quarter) => ({ quarter: quarter + 1, some: RESTING.filter((_, i) => i % 4 === quarter) }));
 
 test.each(QUARTERS)("a device built in its resting state is the device built with no state, byte for byte: its mesh and both drawings ($quarter of 4)", ({ some }) => {
@@ -101,6 +101,73 @@ test("the SNES controller has its whole wire, as long as its data says within 2 
   assert.deepEqual([...both.model.nodes.keys()], ["body", "trail", "trail-2"]);
   const { core, bounds } = extent(both.model);
   assert.ok(core.max.z > 280 && bounds.min.x < core.min.x, "the picture is framed on the console and the controllers, not on their wires");
+});
+
+test("the measured Nintendo cords keep their length from the sleeve to the back of the plug in every socket", () => {
+  for (const { pad, hosts, from, back } of [
+    { pad: "nes-controller", hosts: ["nintendo-entertainment-system-nes-001", "nes-101-top-loader"], from: [-26.2, 9.2, -26.9], back: 33 },
+    { pad: "snes-controller", hosts: [SNES, "super-nes-sns-101"], from: [-0.5, 6.8, -33.2], back: 33 },
+    { pad: "nintendo-64-controller", hosts: ["nintendo-64"], from: [0, 34, -83], back: 32 },
+  ] as const) {
+    const { length, lengthFrom, thick } = WIRES[pad];
+    assert.ok(lengthFrom, pad);
+    const check = (points: Vec3[], start: THREE.Vector3) => {
+      assert.ok(Math.abs(wireLength(points) - length) < 0.1, pad);
+      assert.ok(new THREE.Vector3(...points[0]).distanceTo(start) < 0.01, pad);
+      assert.ok(points.some(([, y]) => Math.abs(y - thick / 2) < 0.01), pad);
+    };
+    const alone = buildDevice(pad);
+    const bare = buildDevice(pad, { wire: "none" });
+    assert.equal(alone.model.wires.length, 1);
+    check(alone.model.wires[0], new THREE.Vector3(...from));
+    for (const style of ["thin", "thick"] as const) {
+      assert.ok(alone.svg(style).includes('<path id="w'), pad);
+      assert.ok(!bare.svg(style).includes('<path id="w'), pad);
+    }
+    for (const host of hosts) {
+      const sockets = Object.entries(placesOf(host)).filter(([, place]) => place.takes.includes(pad));
+      assert.equal(sockets.length, host === "nintendo-64" ? 4 : 2, host);
+      const fitted = { with: Object.fromEntries(sockets.map(([name]) => [name, pad])) };
+      const full = buildDevice(host, fitted);
+      const clean = buildDevice(host, { ...fitted, wire: "none" });
+      assert.equal(full.model.wires.length, sockets.length, host);
+      assert.equal(clean.model.wires.length, 0, host);
+      assert.ok(![...clean.model.nodes.keys()].some((name) => name.startsWith("trail")), host);
+      assert.deepEqual(clean.size, full.size, host);
+      const guests = guestsOf(host, fitted);
+      for (const [i, [name, socket]] of sockets.entries()) {
+        const points = full.model.wires[i];
+        check(points, new THREE.Vector3(...from).applyMatrix4(guests[i].frame));
+        const end = new THREE.Vector3(...socket.at).addScaledVector(new THREE.Vector3(...socket.into), -back);
+        if (host === "nintendo-64") end.y -= 1.5;
+        assert.ok(new THREE.Vector3(...points[points.length - 1]).distanceTo(end) < 0.01, name);
+      }
+      for (const style of ["thin", "thick"] as const) {
+        assert.equal(full.svg(style).match(/<path id="w/g)?.length, sockets.length, host);
+        assert.ok(!clean.svg(style).includes('<path id="w'), host);
+      }
+    }
+  }
+});
+
+test("the Japanese pads have no guessed length and their loose leads and plugs come off with the wire", () => {
+  for (const pad of ["super-famicom-controller", "famicom-controller-1", "famicom-controller-2"]) {
+    assert.equal(WIRES[pad], undefined, pad);
+    const full = buildDevice(pad);
+    const clean = buildDevice(pad, { wire: "none" });
+    assert.ok(full.model.nodes.has("trail"), pad);
+    assert.ok(!clean.model.nodes.has("trail"), pad);
+    assert.deepEqual(clean.size, full.size, pad);
+    for (const style of ["thin", "thick"] as const) assert.ok(full.svg(style).length > clean.svg(style).length, pad);
+  }
+  const withPads = { with: { "controller-1": "super-famicom-controller", "controller-2": "super-famicom-controller" } };
+  const full = buildDevice("super-famicom", withPads);
+  const clean = buildDevice("super-famicom", { ...withPads, wire: "none" });
+  assert.ok(full.model.nodes.has("trail-2"));
+  assert.ok(!clean.model.nodes.has("trail"));
+  assert.deepEqual(clean.size, full.size);
+  assert.ok(clean.size[1] > 400);
+  for (const style of ["thin", "thick"] as const) assert.notEqual(full.svg(style), clean.svg(style));
 });
 
 test("a cartridge stands in the slot, and only what is outside the machine is built", () => {
@@ -275,6 +342,11 @@ test("the cord of a controller that is taken out goes with it, on its own side, 
   assert.deepEqual(cords({ with: { "controller-2": "none" } }), [-1]);
   assert.deepEqual(cords({ with: { "controller-1": "famicom-controller-1" } }), [-1, 1]);
   assert.deepEqual(cords({ wire: "none" }), []);
+  const withPads = { with: { "controller-1": "famicom-controller-1", "controller-2": "famicom-controller-2" } };
+  const full = buildDevice(FAMICOM, withPads);
+  const clean = buildDevice(FAMICOM, { ...withPads, wire: "none" });
+  assert.deepEqual(cords({ ...withPads, wire: "none" }), []);
+  for (const style of ["thin", "thick"] as const) assert.notEqual(full.svg(style), clean.svg(style));
 });
 
 test("the PlayStation takes a controller in each socket, with its whole cord, whose length is an estimate", () => {

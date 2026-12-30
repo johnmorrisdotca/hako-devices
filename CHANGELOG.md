@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The NES, SNES and Nintendo 64 controllers show their full cords on their own and when plugged in. Use `wire="none"` to hide the cords and plugs. / NES、SNES、Nintendo 64 のコントローラーは、単体でも本体につないだときでもコード全体を表示します。`wire="none"` でコードとプラグを隠せます。
+
 ## [1.15.0] - 2026-12-29
 
 ### Added
