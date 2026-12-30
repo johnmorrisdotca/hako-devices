@@ -3,7 +3,7 @@
 import { type Mark, type Watch, WATCHES } from "../../gw-rows.ts";
 import type { Material } from "../kit.ts";
 import { atDepth, bar, circle, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
-import { letter } from "./controllers.ts";
+import { badge, gameName, label, ruled } from "./game-and-watch-words.ts";
 import { seam } from "./parts.ts";
 
 const [W, D, H] = [112, 12, 66];
@@ -15,6 +15,9 @@ export const markShape = ([kind, , , , w, h]: Mark): Point[] => {
   return Array.from({ length: 20 }, (_, i): Point => [(w / 2) * Math.cos((i * Math.PI) / 10), (h / 2) * Math.sin((i * Math.PI) / 10)]);
 };
 
+/** The new wide screens, numbered from 101, carry the maker's name under the screen. */
+const later = (watch: Watch) => Number(watch.key.split("-").at(-1)) >= 100;
+
 function screen(watch: Watch): Piece[] {
   const F = D / 2;
   const on = (u: number, v: number, out: number) => facing.front(u, H / 2 + v, F + out);
@@ -23,9 +26,9 @@ function screen(watch: Watch): Piece[] {
     sheet(watch.trim, roundRect(58, 37, 2, 3), on(0.5, 1, 1.05), { weight: 0.6 }),
     sheet("lcd-grey", roundRect(55, 34, 1, 2), on(0.5, 1, 1.15), { weight: 0.8 }),
     ...watch.art.map((mark, i) => sheet(mark[1], markShape(mark), on(0.5 + mark[2], 1 + mark[3], 1.2 + i * 0.004), { weight: 0.2 })),
-    // the game's name and the line below the screen, as plain bars
-    sheet("plastic-grey", roundRect(14, 1.8, 0.6, 1), on(1, 19.8, 1.05), { weight: 0.3 }),
-    sheet("plastic-grey", roundRect(19, 1.8, 0.6, 1), on(1, -19.8, 1.05), { weight: 0.3 }),
+    // the game's name along the head of the frame, and the line along its foot
+    ...ruled("plastic-black", gameName(watch.key), 1.7, 60, on(1, 20.3, 1.06)),
+    ...ruled("plastic-black", later(watch) ? "Nintendo" : "WIDE SCREEN", 2.3, 60, on(1, -19.6, 1.06)),
   ];
 }
 
@@ -38,29 +41,32 @@ function keys(watch: Watch): Piece[] {
     pushed(watch.button, circle(r, 28), 1.8, 0.6, on(u, v), press(name)),
   ];
   // the pale faces print their words and arrows dark
-  const ink: Material = ["key-sky", "console-yellow", "console-gold"].includes(watch.plate) ? "plastic-black" : "plastic-white";
+  const ink: Material = ["key-sky", "console-yellow", "console-gold", "plate-gold", "brushed-silver", "console-cream"].includes(watch.plate) ? "plastic-black" : "plastic-white";
   const arrow = (u: number, v: number, turn: number): Piece => sheet(ink === "plastic-black" ? ink : "plastic-light-grey", [[-2.4, -1.8], [2.4, 0], [-2.4, 1.8]], on(u, v, 0.1).multiply(place(0, 0, 0, 0, 0, turn)), { weight: 0.3 });
-  const word = (text: string, u: number, v: number): Piece => letter(ink, text, 2, 0.34, on(u, v, 0.1), { step: 1.68 });
+  const word = (text: string, u: number, v: number, high = 2): Piece[] => label(ink, text, high, on(u, v, 0.1));
+  const modes = ["key-sky", "button-jade"].includes(watch.plate) ? ["ALARM", "TIME", "GAME"] : ["GAME A", "GAME B", "TIME"];
   // the one button on the right of a cross or a pair, and the word under it
-  const one = (): Piece[] => [...big(watch.word!.toLowerCase(), 42, -10, 4.8), word(watch.word!, 42, -19)];
+  const one = (): Piece[] => [...big(watch.word!.toLowerCase(), 42, -10, 4.8), ...word(watch.word!, 42, -19)];
   const play: Piece[] =
     watch.keys === "cross"
-      ? [...big("up", -43, -7, 2.7), ...big("down", -43, -18, 2.7), ...big("left", -48.5, -12.5, 2.7), ...big("right", -37.5, -12.5, 2.7), word("CONTROLLER", -42, -25), ...one()]
+      ? [...big("up", -43, -7, 2.7), ...big("down", -43, -18, 2.7), ...big("left", -48.5, -12.5, 2.7), ...big("right", -37.5, -12.5, 2.7), ...word("CONTROLLER", -42, -25), ...one()]
       : watch.keys === "pair"
-        ? [sheet(watch.trim, roundRect(19, 10, 5, 6), on(-42.5, -10, 0.03), { weight: 0.5 }), ...big("left", -47, -10, 3.2), ...big("right", -38, -10, 3.2), word("CONTROL", -42.5, -19), ...one()]
+        ? [sheet(watch.trim, roundRect(19, 10, 5, 6), on(-42.5, -10, 0.03), { weight: 0.5 }), ...big("left", -47, -10, 3.2), ...big("right", -38, -10, 3.2), ...word("CONTROL", -42.5, -19), ...one()]
         : watch.keys === "two"
-      ? [...big("left", -42, -10, 4.8), ...big("right", 42, -10, 4.8), arrow(-46, -20, 180), arrow(46, -20, 0)]
+      ? [...big("left", -42, -10, 4.8), ...big("right", 42, -10, 4.8), arrow(-46, -20, 180), ...word("LEFT", -39.5, -20), arrow(46, -20, 0), ...word("RIGHT", 38.5, -20)]
       : watch.keys === "four"
-        ? [...big("up-left", -42, -6, 3.8), ...big("down-left", -42, -19, 3.8), ...big("up-right", 42, -6, 3.8), ...big("down-right", 42, -19, 3.8), arrow(-49, -1, -35), arrow(-49, -24, 215), arrow(49, -1, -145), arrow(49, -24, 35)]
-        : [...big("hit", -42, -13, 4.8), ...big("up", 42, -6, 3.8), ...big("down", 42, -19, 3.8), arrow(49, -2, 90), arrow(49, -24, -90)];
+        ? [...big("up-left", -42, -6, 3.8), ...big("down-left", -42, -19, 3.8), ...big("up-right", 42, -6, 3.8), ...big("down-right", 42, -19, 3.8), arrow(-49, -1, -35), arrow(-49, -24, 215), arrow(49, -1, -145), arrow(49, -24, 35), ...(watch.key.includes("fire-attack") ? [-1, 1].flatMap((s) => [...word("HIT", s * 43, 0, 1.8), ...word("HIT", s * 43, -25, 1.8)]) : [])]
+        : [...big("hit", -42, -13, 4.8), ...big("up", 42, -6, 3.8), ...big("down", 42, -19, 3.8), arrow(49, -2, 90), arrow(49, -24, -90), ...word("HIT", -42, -20.5), ...word("UP", 41, -0.6, 1.8), ...word("DOWN", 41, -25)];
   return [
     ...play,
     // game A, game B and time, with the two pin holes beside them
     ...[23, 17, 11].flatMap((v, i) => [
       pushed("plastic-mid-grey", roundRect(6.4, 3.6, 1.7, 3), 1.2, 0.4, on(38, v), press(["game-a", "game-b", "time"][i])),
-      sheet("plastic-grey", roundRect(7, 1, 0.3, 1), on(38, v - 3, 0.05), { weight: 0, only: "mesh" }),
+      ...word(modes[i], 38, v - 3, 1.5),
     ]),
     ...[20, 14].map((v) => sheet("hole", circle(1.1, 10), on(45, v, 0.05), { weight: 0.3 })),
+    ...word("ALARM", 46.5, 17.4, 1.1),
+    ...word("ACL", 46.5, 11.4, 1.1),
   ];
 }
 
@@ -94,9 +100,8 @@ const watchBody = (watch: Watch): (() => Gadget) => () => {
       solid(watch.shell, skin([ring(-F, 1), ring(-F + 1, 0), ring(F - 1.2, 0), ring(F, 0.9)], 40), place(), { weight: 1.8 }),
       sheet(watch.plate, roundRect(W - 6, H - 6, 2, 3), front(0, 0), { weight: 0.8, lift: 0.03 }),
       ...(watch.stripes ? [-1, 1].flatMap((s) => [0, 1, 2, 3, 4].map((i) => sheet("console-silver", roundRect(17, 0.6, 0.2, 1), front(s * 43, -8 - i * 3.4, 0.06), { weight: 0.2 }))) : []),
-      // the maker's badge, its words left out
-      sheet("plastic-light-grey", roundRect(13, 11.5, 1.2, 2), front(-40, 20, 0.1), { weight: 0.5 }),
-      ...[23, 20, 17].map((v) => sheet("plastic-char", roundRect(8, 1.8, 0.4, 1), front(-40, v, 0.14), { weight: 0 })),
+      ...badge(front(-40, 20.5, 0.1), 13, watch.plate === "plastic-gloss" && watch.key.includes("fire-attack") ? "console-gold" : "plastic-light-grey"),
+      ...(later(watch) ? [] : label(["plastic-gloss", "console-blue", "console-scarlet"].includes(watch.plate) ? "plastic-white" : "plastic-black", "Nintendo", 2.3, front(-40, 12.2, 0.1))),
       ...screen(watch),
       ...keys(watch),
       ...back(watch),

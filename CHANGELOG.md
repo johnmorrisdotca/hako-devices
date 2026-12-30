@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The Game & Watch games carry the words printed on them: the series’ name in words, each game’s name and the labels by the keys. A printed M or N no longer loses its legs at small sizes. / ゲーム＆ウオッチに、本体に印刷されている文字（シリーズ名、ゲーム名、ボタンの名前）を描きました。小さな文字の M や N の縦の線が消えて見える問題も直しました。
 - Sockets are holes now, not dark paint: controller, power, sound and picture sockets, card slots and the connectors in the foot of a telephone open in their own shape, with contacts, pins or a tongue inside, on telephones, consoles, handhelds, network storage, home computers, keyboards and calculators. The Game Boy and the Galaxy Tab 7.0 gain their headphone socket, and the Macintosh SE the sockets on its back. / 端子を黒い塗りではなく、穴にしました。コントローラー、電源、音声と映像の端子、カードスロット、携帯電話の下の端子が、それぞれの形で開き、中には接点やピン、端子の板があります。対象は携帯電話、ゲーム機、携帯ゲーム機、ネットワークストレージ、パソコン、キーボード、電卓です。ゲームボーイと Galaxy Tab 7.0 にイヤホン端子を、Macintosh SE に背面の端子を足しました。
 - The older home computers, the Apple II, IIGS, eMate 300, Wii U, Panasonic Q and the small set-top boxes have open sockets too, the board edges of the home computers showing their contacts. / 古いホームコンピュータ、Apple II、IIGS、eMate 300、Wii U、パナソニック Q と小さな映像機器も、端子が穴になりました。ホームコンピュータの基板の端には接点が見えます。
 - Devices carry the plain words printed on them: every Apple TV has “tv” on its lid, and the first also “video”, “audio” and “optical audio” over its sockets. / 機器に印刷されている文字を描くようにしました。どの Apple TV もふたに「tv」があり、初代は背面の端子の上に「video」「audio」「optical audio」もあります。

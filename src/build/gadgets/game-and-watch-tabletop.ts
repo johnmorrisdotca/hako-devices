@@ -17,6 +17,7 @@ import {
   solid,
 } from "../solid.ts";
 import { type Action, modeHole, modes, offset, pin, rim, roundKey, scene, withBack } from "./game-and-watch-parts.ts";
+import { gameName, label } from "./game-and-watch-words.ts";
 
 // Seen from the right, the control deck drops towards the player. The two
 // mouldings meet down the middle of the waist and continue around the back.
@@ -32,6 +33,24 @@ function cabinet(mat: Material): Piece[] {
   return [
     ...halves,
     pushed("plastic-char", inset(side, 1.3), 1.4, 0.4, facing.right(-0.7, 0, 0), { only: "mesh" }, 1),
+  ];
+}
+
+/** What the key on the right is called. */
+const ACTION: Readonly<Record<Action, string>> = { jump: "JUMP", punch: "PUNCH", hit: "HIT", open: "OPEN", arms: "HIT" };
+
+/** The game's name over the screen, the maker's under it, and the words of the deck. */
+function words(key: string, action: Action): Piece[] {
+  const name = gameName(key);
+  const flat = (text: string, x: number, y: number, high: number) => label("plastic-white", text, high, deck(x, y).multiply(place(0, 0, 1.12)));
+  return [
+    ...label("plastic-white", name, name.length > 15 ? 4.6 : 7, facing.front(0, 139, 13.1)),
+    ...label("plastic-white", "Nintendo", 4.4, facing.front(0, 73.6, 13.1)),
+    ...flat("TABLE TOP", -29, 13, 3),
+    ...["GAME A", "GAME B", "TIME"].flatMap((text, i) => flat(text, 13 + (i - 1) * 11, 7.6, 1.5)),
+    ...flat("ACL", 0, -5, 1.3),
+    ...flat("ALARM", 0, -14, 1.3),
+    ...flat(ACTION[action], 29, -16.5, 2.4),
   ];
 }
 
@@ -110,7 +129,7 @@ function controls(trim: Material, action: Action): Piece[] {
 
 const tabletop = (key: string, mat: Material, action: Action): Making => (_lay, state) => {
   const trim = action === "jump" ? "watch-cocoa" : "plastic-gloss";
-  const pieces = [...cabinet(mat), ...hood(mat, trim, action), ...controls(trim, action)];
+  const pieces = [...cabinet(mat), ...hood(mat, trim, action), ...controls(trim, action), ...words(key, action)];
   const screws: Point[] = [[-44, 10], [0, 10], [44, 10], [-44, 123], [0, 123], [44, 123]];
   return withBack({ pieces }, key, state, mat, facing.back(0, 0, -55), screws, [0, 42], 58, 32);
 };

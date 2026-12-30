@@ -4,10 +4,11 @@ import type { Making } from "../doors.ts";
 import { doorOf, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import { atHeight, circle, facing, inset, type Piece, place, type Point, pushed, rod, roundRect, sheet, skin, solid } from "../solid.ts";
-import { dpad, letter } from "./controllers.ts";
+import { dpad } from "./controllers.ts";
+import { badge, label } from "./game-and-watch-words.ts";
 
 type At = ReturnType<typeof place>;
-const word = (at: At, text: string, high: number, mat: Material = "plastic-white"): Piece => letter(mat, text, high, high * 0.15, at, { step: high * 0.9 });
+const word = (at: At, text: string, high: number, mat: Material = "plastic-white"): Piece[] => label(mat, text, high, at);
 const press = (name: string, travel = 0.6) => ({ weight: 0.7, group: "buttons", press: { names: [name], travel } });
 
 const [W, D, H] = [122, 47, 9];
@@ -28,8 +29,8 @@ const crystal = (face: Material, name: string): Making => () => {
     // the screen in its silver frame
     sheet("console-silver", roundRect(57, 40, 2.4, 3), on(-1, 0, 0.75), { weight: 0.9 }),
     sheet("black-glass", roundRect(50, 29, 1, 2), on(-1, 0, 0.8), { weight: 0.7, tint: true }),
-    word(on(-1, -17.2, 0.86), "CRYSTAL SCREEN", 2.1, "plastic-black"),
-    word(on(-1, 17.4, 0.86), "NINTENDO", 2.3, "plastic-black"),
+    ...word(on(-1, -17.2, 0.86), "CRYSTAL SCREEN", 2.1, "plastic-black"),
+    ...word(on(-1, 17.4, 0.86), "Nintendo", 2.3, "plastic-black"),
     // alarm and reset, then the two mode keys
     ...[-47, -41].flatMap((x) => [sheet("plastic-white", circle(2.2, 18), on(x, -16, 0.8), { holes: [circle(1.3, 14)], weight: 0.3 })]),
     ...small(-47, -8.5, "time", 1.7),
@@ -39,9 +40,10 @@ const crystal = (face: Material, name: string): Making => () => {
     ...small(-38, 6.5, "right"),
     ...small(-44, 12, "down"),
     ...small(44, 11, "jump", 3.2),
-    word(on(44, 19, 0.85), "JUMP", 1.9),
-    word(on(44, -15, 0.85), "GAME & WATCH", 1.7),
-    word(on(44, -4, 0.85), name, name.length > 8 ? 2 : 3),
+    ...word(on(44, 19, 0.85), "JUMP", 1.9),
+    ...badge(on(44, -15, 0.86), 8.5),
+    ...word(on(44, -4, 0.85), name, name.length > 8 ? 2 : 3),
+    ...([["ACL", -50, -16], ["ALARM", -36.5, -16], ["TIME", -52.5, -8.5], ["GAME", -35.5, -8.5], ["UP", -44, -2.5], ["LEFT", -52, 11], ["RIGHT", -36, 11], ["DOWN", -44, 16.5]] as const).flatMap(([text, x, z]) => word(on(x, z, 0.85), text, 1.4)),
     // the battery door underneath
     sheet("hole", roundRect(30, 18, 1.6, 2), facing.bottom(30, 0, 0), { holes: [roundRect(29, 17, 1.2, 2)], weight: 0.4 }),
   ];
@@ -59,6 +61,8 @@ function controller(x: number, face: Material): Piece[] {
     sheet(face, circle(20, 36), at(0, 0, 0.05), { weight: 0.5 }),
     ...dpad("plastic-white", 11, 3.6, 1.6, at(-9, 0), { gap: 0.4, travel: 0.6 }),
     pushed("plastic-white", circle(3.6, 24), 1.5, 0.5, at(9, 0), press(x < 0 ? "jump-left" : "jump-right", 0.5)),
+    ...word(at(0, -13, 0.08), x < 0 ? "CONTROLLER 1" : "CONTROLLER 2", 2),
+    ...word(at(9, -6.5, 0.08), "JUMP", 1.6),
     rod("plastic-black", 0.9, 14, place(x, 9.6, -30, 90, 0, 0), { weight: 0.4 }, 10),
   ];
 }
@@ -87,9 +91,11 @@ const microVs = (key: string, face: Material, name: string): Making => (_lay, st
     pushed("console-cream", roundRect(96, 44, 7, 6), 0.8, 0.4, top(0, 9), { weight: 1 }),
     sheet("phone-lcd", roundRect(84, 32, 2.4, 3), top(0, 9, 0.9), { weight: 0.8, tint: true }),
     sheet("steel", [[-9, -8], [9, -8], [14, 7], [-14, 7]], top(0, -23, 0.1), { weight: 0.6 }),
-    word(top(0, -23, 0.14), "NINTENDO", 2.2, "plastic-black"),
-    word(top(-37, -24, 0.14), name, name.length > 11 ? 2 : 2.6),
-    word(top(37, -24, 0.14), "MICRO VS. SYSTEM", 1.7),
+    ...word(top(0, -23, 0.14), "Nintendo", 2.6, "plastic-black"),
+    ...[-37, 37].map((u) => sheet("console-silver", roundRect(34, 7, 3, 4), top(u, -24, 0.1), { weight: 0.5 })),
+    ...word(top(-37, -24, 0.14), name, name.length > 11 ? 2.4 : 3, "console-scarlet"),
+    ...word(top(37, -24, 0.14), "MICRO VS. SYSTEM", 2.2, "plastic-black"),
+    ...["GAME A", "GAME B", "TIME"].flatMap((text, i) => word(top(half - 14, 9.5 - i * 8, 0.14), text, 1.3, "plastic-black")),
     ...(["game-a", "game-b", "time"] as const).map((mode, i) => pushed("console-silver", roundRect(7, 4, 2, 5), 1.4, 0.5, top(half - 14, 13 - i * 8), press(mode))),
     // the hinge at the back
     ...[-22, 22].map((x) => rod("console-cream", 3.2, 24, place(x, 11.6, -MD / 2 + 1, 0, 0, 90), { weight: 0.7 }, 18)),
@@ -103,5 +109,5 @@ export const CRYSTAL_GADGETS: Readonly<Record<string, Making>> = {
   "game-and-watch-climber-dr-802": crystal("crystal-coral", "CLIMBER"),
   "game-and-watch-donkey-kong-3-ak-302": microVs("game-and-watch-donkey-kong-3-ak-302", "crystal-teal", "DONKEY KONG 3"),
   "game-and-watch-donkey-kong-hockey-hk-303": microVs("game-and-watch-donkey-kong-hockey-hk-303", "console-blue", "DONKEY KONG HOCKEY"),
-  "game-and-watch-boxing-bx-301": microVs("game-and-watch-boxing-bx-301", "console-scarlet", "PUNCH-OUT"),
+  "game-and-watch-boxing-bx-301": microVs("game-and-watch-boxing-bx-301", "console-scarlet", "PUNCH-OUT!!"),
 };
