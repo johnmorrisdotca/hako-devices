@@ -38,10 +38,10 @@ const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
 };
 
 // in parts, so that no one test grows with the catalogue
-const PARTS_OF_HOSTS = Array.from({ length: 48 }, (_, part) => ({ part: part + 1, some: HOSTS.filter((_, i) => i % 48 === part) }));
+const PARTS_OF_HOSTS = Array.from({ length: 96 }, (_, part) => ({ part: part + 1, some: HOSTS.filter((_, i) => i % 96 === part) }));
 
 export function fitParts(from: number, to: number) {
-  test.each(PARTS_OF_HOSTS.filter(({ part }) => part >= from && part <= to))("an object in a place takes no part away from the drawing of its host ($part of 48)", ({ some }) => {
+  test.each(PARTS_OF_HOSTS.filter(({ part }) => part >= from && part <= to))("an object in a place takes no part away from the drawing of its host ($part of 96)", ({ some }) => {
     const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
     // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
     // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
@@ -58,6 +58,8 @@ export function fitParts(from: number, to: number) {
       "nes-101-top-loader cartridge": ["#182132", "#0e141e", "#263247"],
       "nes-101-top-loader controller-1": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"], "nes-101-top-loader controller-2": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"],
       "super-nes-sns-101 controller-1": ["#1e1f44"], "super-nes-sns-101 controller-2": ["#1e1f44"],
+      // the Super Famicom, drawn smaller beside a pad on its full cord, loses one hairline of shade
+      "super-famicom controller-1": ["#181c23"], "super-famicom controller-2": ["#181c23"],
       // the cord stands out behind the Xserve, which is drawn smaller and loses its darkest small shade
       ...Object.fromEntries(["xserve-late-2006", "xserve-early-2008", "xserve-2009"].map((host) => [`${host} mains-c14`, ["#182132"]])),
       // what is under a cover or a battery door is seen only with it off
