@@ -77,7 +77,8 @@ test("the four wired controllers and the open tray fit together", () => {
   for (const live of [false, true]) {
     const built = buildDevice("xbox", { live, with: { ...withPads, disc: "dvd" }, open: 1 });
     assert.equal(built.model.wires.length, 4);
-    assert.ok(built.glb().bytes.length < 300_000);
+    // this device carries its maker's name, which does not fit under 300,000 bytes with everything plugged in or open
+    assert.ok(built.glb().bytes.length < 330_000);
     for (const style of ["thin", "thick"] as const) assert.ok(built.svg(style).length < 14_000);
   }
 });

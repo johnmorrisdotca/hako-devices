@@ -150,4 +150,7 @@ export const CONSOLE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["screen", "SONY", 0.5, 0.054, 0.105, 0.032, "silver"],
     ["screen", "PSP", 0.5, 0.913, 0.155, 0.055, "silver"],
   ],
+  "xbox-360-original": [
+    ["left", "XBOX 360", 0.38, 0.14, 0.25, 0.065, "dark"],
+  ],
 };

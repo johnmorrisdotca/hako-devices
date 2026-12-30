@@ -44,7 +44,8 @@ test("the Vectrex panel leaves its bay for either port and returns with the same
     storage: "none", "controller-1": pad, "controller-2": pad, cartridge: "vectrex-cartridge",
   }, live: true });
   cable(full, 2);
-  assert.ok(full.glb().bytes.length < 300 * 1024);
+  // its controllers carry their maker's name, which does not fit under 300 KB with everything plugged in
+  assert.ok(full.glb().bytes.length < 330_000);
   for (const style of ["thin", "thick"] as const) assert.ok(full.svg(style).length < 14 * 1024);
 });
 

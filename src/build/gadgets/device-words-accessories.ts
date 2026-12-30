@@ -312,4 +312,7 @@ export const ACCESSORY_WORDS: Readonly<Record<string, readonly Spot[]>> = {
   "xbox-series-s": [
     ["back", "HDMI", 0.57, 0.6, 0.04, 0, "dark"],
   ],
+  "vectrex-controller": [
+    ["top", "Vectrex", 0.7, 0.12, 0.15, 0, "grey", 0, true],
+  ],
 };
