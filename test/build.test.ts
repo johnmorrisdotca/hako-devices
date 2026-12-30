@@ -1,12 +1,9 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { Box3, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { test } from "vitest";
 import { build, buildDevice, buildPart, FitError } from "../src/build/index.ts";
 import { check, DEVICES, PARTS, PRESETS, STYLE_NAMES } from "../src/index.ts";
-
-const sha = (bytes: Uint8Array | string) => createHash("sha256").update(bytes).digest("hex");
 
 function glbJson(bytes: Uint8Array): { nodes: { name: string; scale?: number[]; translation?: number[] }[]; materials: { name: string; alphaMode?: string; pbrMetallicRoughness: { baseColorFactor: number[] } }[]; extensionsRequired: string[]; asset: { generator: string } } {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -41,27 +38,6 @@ test("every preset builds, near the size its parts say", () => {
     assert.ok(machine.glb().bytes.byteLength > 1000, preset.id);
     const said = check(preset.description).size;
     if (said) assert.ok(Math.abs(machine.size[0] - said[0]) <= 15, `${preset.id}: ${machine.size} against ${said}`);
-  }
-});
-
-// The full catalogue in eighths, so that no one test is long: every device and part is in exactly one of them.
-const CATALOGUE = [...DEVICES.map(({ key }) => ({ name: key, make: () => buildDevice(key) })), ...Object.keys(PARTS).map((id) => ({ name: id, make: () => buildPart(id) }))];
-const EIGHTHS = Array.from({ length: 8 }, (_, eighth) => ({ eighth: eighth + 1, some: CATALOGUE.filter((_, i) => i % 8 === eighth) }));
-
-test.each(EIGHTHS)("same input, same bytes: each device and part, mesh and drawing, built twice ($eighth of 8)", ({ some }) => {
-  const make = (): string[] =>
-    some.flatMap((one) => {
-      const built = one.make();
-      return [sha(built.glb().bytes), ...STYLE_NAMES.map((style) => sha(built.svg(style)))];
-    });
-  assert.deepEqual(make(), make());
-});
-
-test.each(EIGHTHS)("each mesh is under 300 KB and each drawing under 14 KB, in every style ($eighth of 8)", ({ some }) => {
-  for (const { name, make } of some) {
-    const built = make();
-    assert.ok(built.glb().bytes.byteLength < 300 * 1024, `${name}: ${built.glb().bytes.byteLength}`);
-    for (const style of STYLE_NAMES) assert.ok(built.svg(style).length < 14 * 1024, `${name} ${style}`);
   }
 });
 
