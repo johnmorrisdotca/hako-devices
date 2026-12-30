@@ -29,6 +29,8 @@ interface Model {
   lid: readonly [mat: Material, w: number, top: number, foot: number];
   // a screen that slides up instead of turning, and how far in mm
   slide?: number;
+  // how thick the screen's half is
+  thick?: number;
   glass: readonly [bezel: number, w: number, top: number, foot: number];
 }
 
@@ -158,7 +160,29 @@ const slider: Model = {
   lid: ["plastic-gloss", 270, 37, 215], glass: [8, 200, 58, 196],
 };
 
-function sidekick(key: keyof typeof SIDEKICK_PIVOTS | "sidekick-slide", m: Model): (lay?: unknown, state?: DeviceState) => Doored {
+// 2007 and 2008. The iD has the 3's half turn in a red case with a white screen half, the 2008 the LX's in lime; both keyboards follow those sisters.
+const id: Model = { ...third, size: [130, 61], shell: "satin-red", lid: ["console-white", 270, 20, 190] };
+const y2008: Model = { ...lx, size: [120, 57], shell: "satin-lime", lid: ["plastic-gloss", 316, 14, 208], thick: 3.8 };
+
+// 2009. Motorola's Droid, drawn on its side as it is typed on: the screen slides up off flat square keys and a gold pad.
+const droid: Model = {
+  size: [115.8, 60], deep: 9, thick: 4, from: [366, 250, 586, 648], slide: 33,
+  half: [[366, 250], [520, 250], [640, 251], [674, 252], [686, 258], [690, 268], [690, 290], [690, 417], [690, 544], [690, 566], [684, 578], [672, 584], [640, 585], [520, 586], [366, 586]],
+  shell: "matte-black", cap: "case-black", ink: "calc-print-white",
+  panel: ["plastic-gloss", [[366, 262], [520, 262], [640, 262], [664, 263], [671, 269], [672, 280], [672, 290], [672, 418], [672, 546], [672, 556], [671, 567], [664, 573], [640, 574], [520, 574], [366, 574]]],
+  rows: [
+    [447, 84, 512, "q w e r t y u i o p delete"],
+    [482, 84, 512, "a s d f g h j k l slash enter"],
+    [517, 84, 512, "shift z x c v b n m comma period shift-right"],
+    [550, 132, 132, "alt"], [550, 174, 174, "sym"], [550, 214, 214, "at"], [550, 300, 300, "space*3"], [550, 385, 385, "slash"], [550, 428, 428, "enter"], [550, 470, 470, "alt"],
+  ],
+  key: [39, 31],
+  sides: { gold: { at: [578, 490, 36, 56], r: 0.15, mat: "button-yellow" } },
+  pad: [578, 490, 74, 94],
+  lid: ["plastic-gloss", 615, 75, 396], glass: [10, 500, 108, 382],
+};
+
+function sidekick(key: keyof typeof SIDEKICK_PIVOTS | "sidekick-slide" | "motorola-droid", m: Model): (lay?: unknown, state?: DeviceState) => Doored {
   return (_lay, state) => {
     const [w, h] = m.size;
     const [, top, foot, wide] = m.from;
@@ -179,15 +203,17 @@ function sidekick(key: keyof typeof SIDEKICK_PIVOTS | "sidekick-slide", m: Model
     const half = (lw * across) / 2;
     const g = (gw * across) / 2;
     const rim = plate(-half, y(lidFoot), half, y(lidTop), 5, 4);
+    const over = face + 1.2 + (m.thick ?? 6.8);
+    const slides = key === "sidekick-slide" || key === "motorola-droid";
     const lid: Piece[] = [
-      body(mat, rim, face + 1.2, face + 8, { front: 1, back: 0.4 }, place(), { weight: 1.1 }),
-      sheet("plastic-gloss", plate(-g - edge * across, y(glassFoot) - edge * up, g + edge * across, y(glassTop) + edge * up, 3, 3), place(0, 0, face + 8.03), { tint: true, weight: 0.4 }),
-      sheet("black-glass", plate(-g, y(glassFoot), g, y(glassTop), 0.6, 2), place(0, 0, face + 8.08), { tint: true, weight: 0.6 }),
+      body(mat, rim, face + 1.2, over, { front: 1, back: 0.4 }, place(), { weight: 1.1 }),
+      sheet("plastic-gloss", plate(-g - edge * across, y(glassFoot) - edge * up, g + edge * across, y(glassTop) + edge * up, 3, 3), place(0, 0, over + 0.03), { tint: true, weight: 0.4 }),
+      sheet("black-glass", plate(-g, y(glassFoot), g, y(glassTop), 0.6, 2), place(0, 0, over + 0.08), { tint: true, weight: 0.6 }),
     ];
     // measured open, built shut: half a turn about the pivot
     // a sliding screen is measured up and built down instead
-    const shut = moveAll(key === "sidekick-slide" ? place(0, -(m.slide ?? 0), 0) : place(0, 2 * SIDEKICK_PIVOTS[key], 0, 0, 0, 180), lid);
-    const part = key === "sidekick-slide" ? "slider" : "lid";
+    const shut = moveAll(slides ? place(0, -(m.slide ?? 0), 0) : place(0, 2 * SIDEKICK_PIVOTS[key], 0, 0, 0, 180), lid);
+    const part = slides ? "slider" : "lid";
     if (!opens(state, part)) return { pieces: [...base.pieces, ...shut] };
     return { pieces: base.pieces, doors: [{ ...doorOf(key, part, state, { pieces: shut }), pressed: state?.pressed }] };
   };
@@ -201,4 +227,7 @@ export const SIDEKICK_GADGETS = {
   "sidekick-lx": sidekick("sidekick-lx", lx),
   "sidekick-lx-2009": sidekick("sidekick-lx-2009", lx2009),
   "sidekick-slide": sidekick("sidekick-slide", slider),
+  "sidekick-id": sidekick("sidekick-id", id),
+  "sidekick-2008": sidekick("sidekick-2008", y2008),
+  "motorola-droid": sidekick("motorola-droid", droid),
 };

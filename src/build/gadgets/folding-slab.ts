@@ -68,6 +68,10 @@ export const SLAB_LOOKS: Readonly<Record<string, SlabLook>> = {
   "samsung-galaxy-z-fold7": { half: 4.2, back: "glass-navy", band: "shell-dark-blue", r: 6, screen: [68.3, 151.7, 0], eye: [20, 6], front: cover(71.5, 158.4, 65, 151.7, 5.5), rear: rear3(["glass-navy", 5, 4, 19, 55, 9, 3], 14.5, [14, 31, 48], 7, [29, 31, 1.7]), keys: KEYS },
   // 2022. A flip: a small screen and two lenses in a black glass strip on the lower part of the shut phone.
   "samsung-galaxy-z-flip4": { half: 6.9, back: "glass-cream", band: "shell-silver", r: 9, screen: [64.4, 78.7, 0], eye: [36, 5], front: { covers: [["front-glass", 0.8, 50, 70.3, 34, 7, 0.2], ["screen-glass", 6, 56, 42.8, 21.7, 4, 0.3]], lenses: [[60, 60, 5.2], [60, 73, 5.2]], flash: [60, 45, 1.4], out: 0.3, sits: 0.3 }, keys: [["volume-up", 22, 9], ["volume-down", 33, 9], ["power", 50, 11]] },
+  // 2025. A square screen outside round its two lenses, over a textured band.
+  "motorola-razr-2025": { half: 7.2, back: "plastic-blue-grey", band: "hub-metal", r: 12, screen: [67.6, 78, 0], eye: [37, 4], front: { covers: [["front-glass", 0.8, 0.8, 72.4, 73, 11, 0.2], ["screen-glass", 4, 4, 66, 66.5, 8, 0.3]], lenses: [[13.5, 13, 5.6], [28, 13, 5.6]], flash: [39, 13, 1.4], out: 0.3, sits: 0.3 }, keys: [["volume-up", 22, 9], ["volume-down", 33, 9], ["power", 52, 11]] },
+  // 2025. The plus: the outer screen covers the whole shut face, the lenses low in it.
+  "motorola-razr-plus-2025": { half: 7, back: "glass-bronze", band: "glass-bronze", r: 12, screen: [67.6, 78, 0], eye: [37, 4], front: { covers: [["front-glass", 0.8, 0.8, 72.4, 86, 11, 0.2], ["screen-glass", 3, 3, 68, 82, 9, 0.3]], lenses: [[49, 74, 6], [63.5, 74, 6]], flash: [37, 74, 1.4], out: 0.3, sits: 0.3 }, keys: [["volume-up", 22, 9], ["volume-down", 33, 9], ["power", 52, 11]] },
 };
 
 /** A quarter of an ellipse from the axis: `a` out from it, `b` to one side. */

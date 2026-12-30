@@ -124,4 +124,6 @@ export const PANORAMA_GADGETS: Record<string, Making> = {
   "game-and-watch-popeye-pg-92": panorama("game-and-watch-popeye-pg-92", "watch-emerald", "punch"),
   "game-and-watch-snoopy-sm-91": panorama("game-and-watch-snoopy-sm-91", "watch-amber", "hit"),
   "game-and-watch-donkey-kong-circus-mk-96": panorama("game-and-watch-donkey-kong-circus-mk-96", "watch-lilac", "arms"),
+  "game-and-watch-mickey-mouse-dc-95": panorama("game-and-watch-mickey-mouse-dc-95", "watch-lilac", "arms"),
+  "game-and-watch-mario-s-bombs-away-tb-94": panorama("game-and-watch-mario-s-bombs-away-tb-94", "console-scarlet", "arms"),
 };

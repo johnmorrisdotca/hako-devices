@@ -84,17 +84,6 @@ function sixteen(): Piece[] {
   ];
 }
 
-/** A square black puck: a top a little inset, a small light on the front and the sockets behind. */
-function puck(): Piece[] {
-  return [
-    pushed("plastic-black", roundRect(93, 93, 19, 8), 31, 4, place(0, 0, 0, -90), { weight: 1.5 }),
-    sheet("plastic-gloss", roundRect(66, 66, 13, 8), place(0, 31, 0, -90), { weight: 0.5, lift: 0.15 }),
-    ...printed("black-glass", "tv", 14, place(0, 31.3, 0, -90), { heavy: true }),
-    sheet("led-white", roundRect(2.4, 1.6, 0.8, 3), place(0, 13, 46.5), { weight: 0.3, lift: 0.2 }),
-    ...([[-20, "mains-c8"], [0, "hdmi"], [20, "ethernet"]] as const).flatMap(([x, kind]) => port(kind, place(x, 14, -46.5, 0, 180))),
-  ];
-}
-
 /** The cube: four buttons pressed into its top and a strip of light along the front of it; the later one is wrapped in cloth. */
 function cube(cloth: boolean): Piece[] {
   const top = (x: number, z: number) => place(x, 77, z, -90);
@@ -110,7 +99,6 @@ function cube(cloth: boolean): Piece[] {
 const model = (pieces: () => Piece[]): Making => () => ({ pieces: pieces() });
 
 export const PLAIN_BOXES: Readonly<Record<string, Making>> = {
-  "apple-tv-4k-3rd-generation": model(puck),
   "amazon-fire-tv-cube-1st-generation": model(() => cube(false)),
   "amazon-fire-tv-cube-3rd-generation": model(() => cube(true)),
   "apple-iigs": model(sixteen),

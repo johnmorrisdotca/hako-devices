@@ -1,5 +1,6 @@
 // Sticks and boxes that play a television's films.
 import { port } from "../ports.ts";
+import { printed } from "./printed.ts";
 import { atDepth, atHeight, bar, dots, type Gadget, facing, inset, patch, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
 
 const { cos, PI, sin, sqrt } = Math;
@@ -75,6 +76,8 @@ export function chromecast(): Gadget {
       sheet("steel", roundRect(0.5, 13.2, 0.2, 1), facing.bottom(27.6, 6 - 2.23, 0), { weight: 0 }),
       // the light lies in the slope
       sheet("led-white", roundRect(4, 1.1, 0.5, 3), place(-32.1, H - 1.06, 0, 0, 0, 17).multiply(place(0, 0, 0, -90, 0, 0)), { weight: 0 }),
+      // the word beside the maker's picture, which is not drawn
+      ...printed("console-silver", "chrome", 6, facing.top(-4, H, 0), { wide: 21.4, weight: 0.13 }),
       ...port("micro-usb", socket),
       patch("hole", 7.6, 4, 1.9, 15, 0.1, button, { weight: 0 }),
       patch("plastic-char", 7, 3.4, 1.6, 15, 0.45, button, { weight: 0.7 }),

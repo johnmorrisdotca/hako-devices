@@ -149,6 +149,30 @@ const t28: Candybar = {
   sides: [["left", "volume-up", 250, 40]],
 };
 
+// The T18's keys are under its flip, laid out as the T28's are.
+const t18: Candybar = {
+  ...t28,
+  size: [49, 21, 84],
+  from: [452, 285, 1105, 477],
+  half: [[452, 285], [640, 290], [684, 308], [690, 420], [688, 800], [682, 1040], [664, 1092], [620, 1105], [452, 1108]],
+  shell: "satin-steel",
+  window: ["plastic-gloss", [262, 494, 642, 612, 8]],
+  lcd: [272, 504, 632, 602, 3],
+  holes: [[356, 376, 368, 388, 6], [378, 368, 390, 380, 6], [400, 362, 412, 374, 6]],
+  word: ["ERICSSON", 440, 470, "calc-print-white", 140],
+  keys: {
+    yes: { at: [300, 690, 130, 52], r: 0.5, turn: -14, word: "YES" },
+    no: { at: [604, 690, 130, 52], r: 0.5, turn: 14, word: "NO" },
+    up: { at: [332, 752, 72, 44], r: 0.5, turn: -20, sign: "left" },
+    clear: { at: [452, 738, 72, 52], r: 0.5, sign: "c" },
+    down: { at: [572, 752, 72, 44], r: 0.5, turn: 20, sign: "right" },
+  },
+  numbers: phoneKeys(812, 66, [305, 452, 599], 90, 46),
+  antenna: [537, 76, 210, "matte-black"],
+  sides: [["left", "volume-up", 470, 70]],
+};
+const t18Flip = (front: number): Piece[] => flip("satin-steel", plate(-23.8, 2.5, 23.8, 48, [3, 6, 6, 3], 4), front, null, [2.5, 30]);
+
 /** The T28's flip: thin, hinged along the foot, shut over the keys with the screen left bare. */
 const t28Flip = (front: number): Piece[] => [
   ...flip("pcb-black-blue", plate(-22.5, 4, 22.5, 50, [6, 3, 3, 6], 4), front, null, [3, 40]),
@@ -288,11 +312,18 @@ const microtacFlip = (front: number): Piece[] => [
   ...printed("calc-print-white", "MOTOROLA", 4.2, place(0, 58, front + 0.16, 180), { weight: 0.15 }),
 ];
 
+/** The Treo 180 is the 270 with a grey screen; the 180g has a writing area where the keyboard is. */
+const treo180: Candybar = { ...treo(16, 109, "satin-gunmetal", "satin-gunmetal"), screen: "palm-lcd" };
+const treo180g: Candybar = { ...treo180, board: undefined, plates: [["case-silver", [[345, 600], [588, 600], [588, 838], [345, 838]], 0.3], ["palm-lcd", [[345, 620], [568, 620], [568, 818], [345, 818]], 0.4]] };
+
 export const LID_BAR_GADGETS: Record<string, Making> = {
+  "treo-180": lidded("treo-180", treo180, treoFlip("satin-gunmetal", true)),
+  "treo-180g": lidded("treo-180g", treo180g, treoFlip("satin-gunmetal", true)),
   "treo-270": lidded("treo-270", treo(18, 104, "satin-gunmetal", "satin-gunmetal"), treoFlip("satin-gunmetal", false)),
   "treo-300": lidded("treo-300", treo(18, 104, "case-silver", "case-silver"), treoFlip("case-silver", false)),
   "treo-90": lidded("treo-90", treo(14, 108, "case-silver", "console-silver", false), treoFlip("case-dusk", true)),
   "kyocera-qcp-6035": lidded("kyocera-qcp-6035", kyocera, kyoceraFlip),
+  "ericsson-t18": lidded("ericsson-t18", t18, t18Flip),
   "ericsson-t28": lidded("ericsson-t28", t28, t28Flip),
   "ericsson-t39": lidded("ericsson-t39", t39, t39Flip),
   "ericsson-r380": lidded("ericsson-r380", r380, r380Flip),

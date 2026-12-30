@@ -5,16 +5,20 @@ import { filleted } from "../forms.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, circle, type Piece, place, type Point, type Press, sheet, skin, solid, type Solid, type SolidOptions, wire } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
-import { STROKES } from "./letters.ts";
+import { written } from "./calculator-letters.ts";
+import { STROKES, strokesFor } from "./letters.ts";
 import { seam } from "./parts.ts";
 
 type Frame = ReturnType<typeof place>;
 
-/** A letter, or a plain word that names a button, `high` tall and its strokes `thick`, lying on a face about its middle. */
+/** A letter, or a plain word that names a button, `high` tall and its strokes `thick`, lying on a face about its middle. A word with a sign that the alphabet of even steps does not have is set as written words are. */
 export function letter(mat: Material, word: string, high: number, thick: number, at: Frame, more: SolidOptions & { step?: number } = {}): Solid {
   const { step = high * 1.02, ...rest } = more;
-  const strokes = [...word].flatMap((name, i) => (STROKES[name] ?? []).map((line) => seam(line.map(([x, y]): Point => [x * high + (i - (word.length - 1) / 2) * step, y * high]), thick, place()).mesh));
-  return solid(mat, mergeGeometries(strokes).translate(0, 0, 0.05), at, { weight: 0, ...rest });
+  const lines = [...word].every((name) => name === " " || STROKES[name])
+    ? [...word].flatMap((name, i) => strokesFor(name).map((line) => line.map(([x, y]): Point => [x * high + (i - (word.length - 1) / 2) * step, y * high])))
+    : written(word, high);
+  const strokes = lines.map((line) => seam(line, thick, place()).mesh);
+  return solid(mat, mergeGeometries(strokes).translate(0, 0, 0.05), at, { weight: 0, ...rest, lettering: true });
 }
 
 /** The outline of a cross with every corner rounded. */
