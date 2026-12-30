@@ -285,7 +285,7 @@ export function ti84Plus(_lay?: Lay, state?: DeviceState): Doored {
   const panel: Point[] = [...foot, [38.7, 144], [37.6, 165], ...edge(2.4), [-37.6, 165], [-38.7, 144]];
   const [SX, SY] = [0, 152.4];
   const window: Point[] = [[-32.1, 132.4], [-16, 131.5], [0, 131.2], [16, 131.5], [32.1, 132.4], [31.2, 153], [29.9, 173.2], [29.2, 173.9], [-29.2, 173.9], [-29.9, 173.2], [-31.2, 153]];
-  const wave = (y: number): Point[] => [-13.6, 0, 13.6].flatMap((x, i) => [-6.4, -4.4, -2.2, 0, 2.2, 4.4, 6.4].map((u): Point => [x + u, y + BOW[i + 1] - 6.2 + (u / 6.4) ** 2 * 2.6]));
+  const wave = (y: number): Point[] => [-13.6, 0, 13.6].flatMap((x, i) => [-6.4, -2.4, 2.4, 6.4].map((u): Point => [x + u, y + BOW[i + 1] - 6.2 + (u / 6.4) ** 2 * 2.6]));
   const door: Point[] = [[29.7, 103.6], [-29.7, 103.6], [-29.4, 24], [-27.4, 19.6], [-22, 15], [-12, 11.4], [0, 10.1], [12, 11.4], [22, 15], [27.4, 19.6], [29.4, 24]];
   return batteryBay("ti-84-plus", {
     pieces: [
@@ -307,15 +307,15 @@ export function ti84Plus(_lay?: Lay, state?: DeviceState): Doored {
       flats("hole", [...well(keys), ...pads.map((key) => inset(beside(key), -0.45).map(([x, y]): Point => [x + key.x, y + key.y])), inset(waisted, -0.45).map(([x, y]): Point => [x + PAD[0], y + PAD[1]])], front(0, 0), { only: "mesh", lift: 0.03 }),
       flats("calc-jet", well(low), front(0, 0, RAISED), { only: "mesh", lift: 0.03 }),
       strokes("calc-coal", figures.map(([y]) => wave(y)), 0.3, front(0, 0, 0.04), { only: "mesh" }),
-      strokes("calc-coal", [Array.from({ length: 9 }, (_, i): Point => [COLS[0] + 0.9 + 6.4 * Math.sin(((i - 4) / 4) * 0.95), 26.6 - 9.4 * Math.cos(((i - 4) / 4) * 0.95)])], 0.7, front(0, 0, 0.04), { only: "mesh" }),
+      strokes("calc-coal", [Array.from({ length: 7 }, (_, i): Point => [COLS[0] + 0.9 + 6.4 * Math.sin(((i - 3) / 3) * 0.95), 26.6 - 9.4 * Math.cos(((i - 3) / 3) * 0.95)])], 0.7, front(0, 0, 0.04), { only: "mesh" }),
       ...keypad([...keys, ...pads], kinds, front(0, 0, 0.05)),
       ...keypad(low, kinds, front(0, 0, RAISED - 0.4)),
       solid("calc-pebble", capOf(waisted, HIGH, 0.7, false), middle, { tint: true, weight: 0.5, crease: 62, inner: 0.35, line: capOf(waisted.filter((_, i) => i % 2 === 0), HIGH, 0, true), ...ways }),
       // on it the sign for the contrast, and an arrow at either end
       strokes("calc-print-leaf", [1, -1].flatMap((s) => [3, 3.8, 4.6].map((y): Point[] => [[-1.3, y * s], [0, (y + 0.5) * s], [1.3, y * s]])), 0.36, middle, { only: "mesh", ...ways }, HIGH),
       strokes("calc-print-white", [1, -1].map((s): Point[] => [[-0.9, 8.9 * s], [0, 9.8 * s], [0.9, 8.9 * s]]), 0.4, middle, { only: "mesh", ...ways }, HIGH),
-      flats("calc-print-azure", [circle(1.2, 14)], middle, { only: "mesh", lift: HIGH + 0.03, ...ways }),
-      flats("calc-print-white", [Array.from({ length: 9 }, (_, i): Point => [Math.cos((Math.PI * i) / 8) * 0.9, 0.1 + Math.sin((Math.PI * i) / 8) * 0.9])], middle, { only: "mesh", lift: HIGH + 0.06, ...ways }),
+      flats("calc-print-azure", [circle(1.2, 10)], middle, { only: "mesh", lift: HIGH + 0.03, ...ways }),
+      flats("calc-print-white", [Array.from({ length: 7 }, (_, i): Point => [Math.cos((Math.PI * i) / 6) * 0.9, 0.1 + Math.sin((Math.PI * i) / 6) * 0.9])], middle, { only: "mesh", lift: HIGH + 0.06, ...ways }),
       // the back: a strip for a name, a plate, two long grooves with a strip between them, the latch and the door of the cells, the rubber foot and the screws
       strokes("hole", [[[-30, 173.4], [30, 173.4], [30, 182.6], [15, 183.8], [0, 184.2], [-15, 183.8], [-30, 182.6]], spot(0, 163.8, 42, 11, 1.2), spot(0, 140.3, 42.4, 4.6, 1.6), [[-23.6, 8.8], [-18, 8.6], [-9, 6.6], [9, 6.6], [18, 8.6], [23.6, 8.8]]].map((points, i): Point[] => (i === 3 ? points : [...points, points[0]]) as Point[]), 0.4, back, { only: "mesh" }),
       flats("hole", [spot(0, 151.1, 43.6, 5.8, 2.8, 5), spot(0, 129.5, 43.6, 5.6, 2.7, 5), spot(0, 110.5, 21.6, 13.4)], back, { only: "mesh" }),
