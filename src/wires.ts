@@ -27,6 +27,8 @@ export const WIRES: Readonly<Record<string, WireFacts>> = {
   "nes-controller": { length: 2273, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.2, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
+  // Owners remember two to three feet, so the length is an estimate.
+  "super-famicom-controller": { length: 900, lengthFrom: null, thick: 4.4, thickFrom: null },
   // nobody states the keyboard cord's length: an estimate, of the wound cord as it lies slack, not pulled straight (a museum's own measures 686 mm as it lies)
   "amiga-1000-keyboard": { length: 760, lengthFrom: null, thick: 4.2, thickFrom: null },
   // 45 inches, in the museum's record of the mouse

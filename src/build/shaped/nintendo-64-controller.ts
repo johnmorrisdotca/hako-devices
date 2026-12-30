@@ -63,10 +63,11 @@ function controllerTrail(lay?: Lay): Piece[] {
     ? lay.plug.clone().multiply(new THREE.Matrix4().makeTranslation(0, -7.5, -32))
     : new THREE.Matrix4().makeTranslation(PLUG.x, 0, PLUG.z).multiply(new THREE.Matrix4().makeRotationY(PLUG.turn));
   const wire = wireToPlug(CORD, [0, 34, -83], plugFrame, [0, 6, 0], lay?.coil ?? [118, -118]);
+  const nose = { w: 15, h: 10.4, y: 7.5, r: 0.1, rb: 4.8 };
   return [
     { is: "wire", mat: "wire-black", r: CORD.thick / 2, ...wire },
     { is: "loft", mat: "plastic-dove-grey", rings: [{ z: 0, w: 12, h: 10, y: 6, r: 5, rb: 2 }, { z: 5, w: 21, h: 15, y: 7.5, r: 7, rb: 2 }, { z: 32, w: 21, h: 15, y: 7.5, r: 7, rb: 2 }], plain: true, frame: plugFrame },
-    { is: "loft", mat: "matt-black", rings: [{ z: 32, w: 16.5, h: 11, y: 7.5, r: 5, rb: 1.5 }, { z: 44, w: 16.5, h: 11, y: 7.5, r: 5, rb: 1.5 }], plain: true, frame: plugFrame },
+    { is: "loft", mat: "matt-black", rings: [{ z: 32, ...nose }, { z: 44, ...nose }], plain: true, frame: plugFrame },
     ...[-4.6, 0, 4.6].map((x): Piece => ({ ...onFace("front", 44, plugFrame).round("slot", x, 6.6, 3.2), only: "mesh" })),
   ];
 }

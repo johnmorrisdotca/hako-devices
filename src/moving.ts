@@ -203,8 +203,8 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   },
   // a cartridge stands in the door of a console with its label to the front, and in the back of a handheld with its label outwards
   "super-famicom": {
-    "controller-1": { at: [-33, 21, 121.7], into: [0, 0, -1], up: [0, 1, 0], takes: ["super-famicom-controller"], rest: { at: [-80, 262], turn: 8, coil: [-150, 176] }, sound: "plug" },
-    "controller-2": { at: [33, 21, 121.7], into: [0, 0, -1], up: [0, 1, 0], takes: ["super-famicom-controller"], rest: { at: [80, 262], turn: -8, coil: [150, 176] }, sound: "plug" },
+    "controller-1": { at: [-33, 23, 121.7], into: [0, 0, -1], up: [0, 1, 0], takes: ["super-famicom-controller"], rest: { at: [-80, 262], turn: 8, coil: [-150, 176] }, sound: "plug" },
+    "controller-2": { at: [33, 23, 121.7], into: [0, 0, -1], up: [0, 1, 0], takes: ["super-famicom-controller"], rest: { at: [80, 262], turn: -8, coil: [150, 176] }, sound: "plug" },
     cartridge: { at: [0, 58.4, -18.2], into: [0, -1, 0], up: [0, 0, 1], takes: ["super-famicom-cartridge"], depth: 24, holds: "door", sound: "cartridge" },
   },
   // here it lies on its back in the bay behind the flap, its label up and its top to the front, and the flap shuts over it

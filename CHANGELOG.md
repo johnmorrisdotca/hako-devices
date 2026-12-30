@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - The NES, SNES and Nintendo 64 controllers show their full cords on their own and when plugged in. Use `wire="none"` to hide the cords and plugs. / NES、SNES、Nintendo 64 のコントローラーは、単体でも本体につないだときでもコード全体を表示します。`wire="none"` でコードとプラグを隠せます。
+- The Super Famicom cord is estimated at 900 mm. Both Famicom leads now meet the outlets on the controllers. / スーパーファミコンのコードは推定 900 mm です。ファミコンの 1P と 2P のコードは、どちらもコントローラーの出口から伸びます。
 
 ## [1.15.0] - 2026-12-29
 
