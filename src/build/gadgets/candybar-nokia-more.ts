@@ -49,6 +49,7 @@ function sixty(shell: Candybar["shell"], trim: Candybar["shell"]): Candybar {
 export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
   // 1997. 136 x 45 x 21 mm. A dark blue bar with a stub, one blue key under a curved window, a slanted arrow key.
   "nokia-3110": {
+    word: ["NOKIA", 532, 334, "plastic-white", 130],
     size: [45, 21, 136],
     from: [531, 170, 1404, 422],
     half: [[531, 170], [620, 174], [692, 190], [724, 216], [737, 262], [742, 400], [742, 700], [736, 900], [730, 1100], [722, 1300], [718, 1386], [690, 1402], [531, 1406]],
@@ -74,6 +75,7 @@ export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
   "nokia-6600": {
     size: [58, 24, 109],
     from: [400, 32, 1482, 735],
+    word: ["NOKIA", 400, 221, "case-ink", 154],
     half: [[400, 32], [520, 40], [640, 70], [700, 102], [722, 180], [746, 320], [757, 500], [757, 700], [752, 900], [722, 1150], [690, 1320], [640, 1420], [520, 1470], [400, 1482]],
     shell: "console-night",
     cap: "console-white",
@@ -107,6 +109,7 @@ export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
   "nokia-3650": {
     size: [57, 26, 130],
     from: [325, 8, 1496, 640],
+    word: ["NOKIA", 325, 157, "calc-print-white", 141],
     half: [[325, 8], [450, 14], [560, 30], [614, 62], [630, 130], [642, 300], [646, 600], [646, 900], [640, 1150], [612, 1300], [552, 1420], [450, 1486], [325, 1496]],
     shell: "button-yellow",
     cap: "console-white",
@@ -145,6 +148,7 @@ export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
     coarse: 2.2,
     size: [57, 10, 114],
     from: [545, -210, 1542, 885],
+    word: ["NOKIA", 545, 0, "calc-print-white", 230],
     half: [[545, -210], [700, -208], [860, -196], [940, -172], [976, -120], [986, 0], [986, 300], [976, 700], [960, 1000], [940, 1300], [920, 1450], [870, 1522], [700, 1540], [545, 1542]],
     shell: "shell-titanium",
     cap: "console-night",
@@ -187,6 +191,7 @@ export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
   "nokia-2110": {
     size: [56, 25, 148],
     from: [440, 250, 1390, 424],
+    word: ["NOKIA", 440, 455, "calc-print-white", 148],
     half: [[440, 250], [560, 255], [620, 272], [648, 312], [652, 500], [650, 900], [648, 1200], [640, 1340], [610, 1380], [560, 1388], [440, 1390]],
     shell: "plastic-char",
     cap: "console-night",
@@ -215,6 +220,7 @@ export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
   "nokia-3330": {
     size: [48, 22, 113],
     from: [600, 100, 1348, 520],
+    word: ["NOKIA", 600, 312, "calc-print-white", 161],
     half: [[600, 100], [700, 104], [780, 130], [816, 182], [836, 300], [855, 500], [862, 700], [860, 900], [856, 1100], [845, 1280], [800, 1336], [700, 1348], [600, 1350]],
     shell: "console-white",
     cap: "console-silver",
@@ -237,6 +243,7 @@ export const NOKIA_MORE_BARS: Readonly<Record<string, Candybar>> = {
   "nokia-6230": {
     size: [44, 20, 103],
     from: [372, 46, 1448, 624],
+    word: ["NOKIA", 372, 228, "calc-print-white", 193],
     half: [[372, 46], [500, 50], [606, 66], [655, 100], [668, 200], [672, 500], [668, 900], [666, 1200], [662, 1400], [620, 1442], [500, 1450], [372, 1450]],
     shell: "plastic-graphite",
     cap: "console-night",

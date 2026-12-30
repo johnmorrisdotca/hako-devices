@@ -6,6 +6,7 @@ export const SONY_ERICSSON_BARS: Readonly<Record<string, Candybar>> = {
   "sony-ericsson-t610": {
     size: [44, 19, 102],
     from: [362, 65, 1444, 600],
+    word: ["Sony Ericsson", 370, 217, "calc-print-white", 321],
     half: [[362, 65], [500, 68], [600, 76], [642, 102], [656, 200], [660, 400], [662, 900], [658, 1200], [650, 1380], [620, 1428], [500, 1440], [362, 1444]],
     shell: "console-silver",
     cap: "console-night",
