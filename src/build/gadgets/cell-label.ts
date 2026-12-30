@@ -3,7 +3,7 @@ import { type BrandedMake, COPPER, type RoundSize } from "../../round-cells.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import type { Point, Solid } from "../solid.ts";
 import { ink, type Letter, type Print } from "./cell-ink.ts";
-import { STROKES } from "./letters.ts";
+import { strokesFor } from "./letters.ts";
 import { ribbons } from "./parts.ts";
 
 // Duracell. The supplied outline, in its own units, with the letters placed on the same baseline.
@@ -103,7 +103,7 @@ function smallPrint(print: Print, mat: Material, text: string, length: number, h
     return [(radius + lift) * Math.sin(angle), start - direction * x * pitch, (radius + lift) * Math.cos(angle)];
   };
   const lines = [...text].flatMap((char, i) => {
-    const glyph: readonly (readonly Point[])[] = char === "." ? [[[-0.06, -0.44], [0.06, -0.44]]] : STROKES[char] ?? [];
+    const glyph: readonly (readonly Point[])[] = char === "." ? [[[-0.06, -0.44], [0.06, -0.44]]] : strokesFor(char);
     return glyph.map((line) => line.flatMap(([x, v], j) => {
       const next = line[j + 1];
       if (!next) return [on(i + 0.5 + x, v)];

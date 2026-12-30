@@ -4,7 +4,7 @@ import * as THREE from "three";
 import type { Material, Vec3 } from "../kit.ts";
 import { bar, facing, type Gadget, moveAll, type Piece, place, type Point, roundRect, sheet, stud, turned } from "../solid.ts";
 import { letter } from "./controllers.ts";
-import { STROKES } from "./letters.ts";
+import { strokesFor } from "./letters.ts";
 import { ribbons, seam } from "./parts.ts";
 
 /** Across and high, in millimetres, with the colours of the wrapper and of its band, and what is written on it. */
@@ -30,7 +30,7 @@ const bent = (line: readonly Point[]): readonly Point[] => line.flatMap((at, i):
 function written(word: string, size: number, r: number, y: number, up = false, step = 0.9): Vec3[][] {
   const out = r + 0.14;
   const on = ([a, b]: Point): Vec3 => [out * Math.sin(a / r), y + b, out * Math.cos(a / r)];
-  return [...word].flatMap((name, i) => (STROKES[name] ?? []).map((line) => {
+  return [...word].flatMap((name, i) => strokesFor(name).map((line) => {
     const along = (i - (word.length - 1) / 2) * size * 0.95;
     const flat = (step < 1 ? bent(bent(line)) : line).map(([x, v]): Point => (up ? [-v * size, along + x * size] : [along + x * size, v * size]));
     return flat.flatMap((from, k) => {

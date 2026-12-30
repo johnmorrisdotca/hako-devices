@@ -56,3 +56,11 @@ export const STROKES: Readonly<Record<string, readonly (readonly Point[])[]>> = 
   8: [[[0, 0.04], [0.22, 0.14], [0.22, 0.4], [0, 0.5], [-0.22, 0.4], [-0.22, 0.14], [0, 0.04], [0.28, -0.12], [0.28, -0.38], [0, -0.5], [-0.28, -0.38], [-0.28, -0.12], [0, 0.04]]],
   9: [[[-0.24, -0.42], [0.02, -0.48], [0.24, -0.24], [0.29, 0.2], [0.16, 0.46], [-0.12, 0.49], [-0.29, 0.28], [-0.22, 0], [0.04, -0.08], [0.28, 0.08]]],
 };
+
+/** The strokes of one sign of a word, none for a space. A sign with no strokes is a mistake, never a letter left out of the word. */
+export function strokesFor(sign: string): readonly (readonly Point[])[] {
+  if (sign === " ") return [];
+  const lines = STROKES[sign];
+  if (!lines) throw new Error(`no strokes for ${sign}`);
+  return lines;
+}
