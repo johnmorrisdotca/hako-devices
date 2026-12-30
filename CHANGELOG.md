@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-29
+
 ### Changed
 
 - Sockets are holes now, not dark paint: controller, power, sound and picture sockets, card slots and the connectors in the foot of a telephone open in their own shape, with contacts, pins or a tongue inside, on telephones, consoles, handhelds, network storage, home computers, keyboards and calculators. The Game Boy and the Galaxy Tab 7.0 gain their headphone socket, and the Macintosh SE the sockets on its back. / 端子を黒い塗りではなく、穴にしました。コントローラー、電源、音声と映像の端子、カードスロット、携帯電話の下部のコネクターが、それぞれの形に開き、中には接点やピン、舌状の板が見えます。対象は携帯電話、ゲーム機、携帯ゲーム機、ネットワークストレージ、ホームコンピューター、キーボード、電卓です。ゲームボーイと Galaxy Tab 7.0 にはイヤホン端子を、Macintosh SE には背面の端子を追加しました。
