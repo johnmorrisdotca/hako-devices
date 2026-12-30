@@ -16,6 +16,8 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- The Palm Tungsten T3, T5 and TX have the connector in their lower edge. The 64DD’s disk slot and top plug and the NeXT Color Printer’s paper slots are openings, not dark paint. / Palm Tungsten T3・T5・TX の下の端にコネクターを加えました。64DD のディスク挿入口と上のコネクター、NeXT Color Printer の用紙の口を、黒い塗りではなく穴にしました。
+- The iSight stands as low as in the photograph, and the Atari 800’s 3D model is under the size limit. / iSight を写真どおりの低いスタンドに直し、Atari 800 の3Dモデルをサイズ上限内にしました。
 - The HotSync connector and headphone sockets on the Palm handhelds' lower edge open with their contacts, and the Tungsten T gains its connector. / Palm の端末の下の端にある HotSync コネクターとイヤホン端子を、接点のある穴にしました。Tungsten T にはコネクターを加えました。
 - Faces turned up no longer wash out: from above, black stays black, red stays red and aluminium keeps its shading. The single lamp overhead is now two, one toward the front and one toward the back, so that dark devices are as readable from the first view as before. / 上を向いた面が白っぽくならないようにしました。真上から見ても、黒は黒、赤は赤のままで、アルミには陰影が残ります。真上の照明1灯を前寄りと奥寄りの2灯に分け、最初の向きでは暗い色の機器もこれまでと同じように見えます。
 - Closer to the photographs: the fronts of the Amiga 2000, 3000 and 4000 and the PCjr, the Neo Geo AES and CDZ, the Duo-RX, Saturn, SC-3000, Disk System, Mega-CD, Super Famicom Jr, Walkman WM-20, PC Engine CD-ROM², and the key colours of the Commodore 65, Color Computer, TRS-80, Falcon and CPC 6128. / 写真に合わせて直しました。Amiga 2000・3000・4000 と PCjr の前面、Neo Geo AES と CDZ、Duo-RX、サターン、SC-3000、ディスクシステム、メガCD、スーパーファミコンジュニア、ウォークマン WM-20、CD-ROM²、そして Commodore 65、Color Computer、TRS-80、Falcon、CPC 6128 のキーの色です。
