@@ -102,7 +102,7 @@ export function pi500Plus(): Gadget {
   const words = {
     esc: "ESC", ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`f${i + 1}`, `F${i + 1}`])), pr: "PRT", del: "DEL", pw: "PWR",
     mi: "-", eq: "=", bksp: "BKSP", home: "HOME", tab: "TAB", lb: "[", rb: "]", bs: "/", pgup: "PGUP", caps: "CAPS", se: ";", qu: "'", enter: "ENTER", pgdn: "PGDN",
-    lshift: "SHIFT", cm: ",", dt: ".", sl: "/", rshift: "SHIFT", up: "▲", end: "END", ctrl: "CTRL", fn: "FN", rpi: "PI", alt: "ALT", ag: "ALT GR", rc: "CTRL", le: "◀", dn: "▼", ri: "▶",
+    lshift: "SHIFT", cm: ",", dt: ".", sl: "/", rshift: "SHIFT", up: "▲", end: "END", ctrl: "CTRL", fn: "FN", rpi: "PI", alt: "ALT", rc: "CTRL", le: "◀", dn: "▼", ri: "▶",
   };
   return {
     pieces: [

@@ -51,7 +51,9 @@ function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2
       steps += `${steps && !dx.startsWith("-") ? " " : ""}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
       [px, py] = [qx, qy];
     }
-    if (steps && following && last) out += `m${short(mx - last[0])} ${short(my - last[1])} ${steps}${closed ? "z" : ""}`;
+    // a stroke that starts where the last one ended (a letter parted at its shoulder for the mesh) goes on without a new move
+    if (steps && !closed && last && mx === last[0] && my === last[1]) out += `${steps.startsWith("-") ? "" : " "}${steps}`;
+    else if (steps && following && last) out += `m${short(mx - last[0])} ${short(my - last[1])} ${steps}${closed ? "z" : ""}`;
     else if (steps) out += `M${short(Math.round(thin[0][0] * 10))} ${short(Math.round(thin[0][1] * 10))}l${steps}${closed ? "z" : ""}`;
     if (steps) last = closed ? [mx, my] : [px, py];
   }
