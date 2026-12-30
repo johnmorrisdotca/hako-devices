@@ -18,7 +18,7 @@ export interface WireFacts {
   thick: number;
   thickFrom: string | null;
 }
-/** The NES, SNES and Nintendo 64 lengths are one owner's approximate measurements. Their thicknesses are judged from photographs. */
+/** The NES, SNES and Nintendo 64 lengths are approximate, measured on one set of controllers. Their thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES, ...EARPHONE_WIRES,
   ...DUALSHOCK_WIRES, ...ORIGINAL_WIRES, ...CABLE_WIRES,
