@@ -16,6 +16,7 @@ import { bayShape, doorShape, ibookAirport, ibookAdapter, ibookBattery, ibookBat
 import { detail, fitted } from "./organiser-parts.ts";
 import { crossScrew, eased } from "./pocket-parts.ts";
 import { earphones } from "../bore.ts";
+import { printed } from "./printed.ts";
 
 const fine = { weight: 0.5, plain: true };
 const rim = { weight: 1.3, plain: true };
@@ -71,6 +72,7 @@ function lidPanel(): Gadget {
     solid("frosted", layer(lid, 26.2, 31.5, [inset(face, 1.1)], [1.1, 0]), top(0, -y, -z), { ...fine, weight: 0 }),
     sheet("plastic-char", roundRect(247, 185.7, 1.6, 2), bottom(0, 3.6, 12 - z), { weight: 0.9 }),
     sheet("screen-glass", picture, screen, { weight: 0.85, tint: true }),
+    ...printed("plastic-char", "iBook", 9, bottom(0, 2.55, 120 - z), { weight: 0.14 }),
     ...[-1, 1].flatMap(side => [
       ...crossScrew(bottom(side * 123, 2.5, -91 - z), 3.8),
       ...crossScrew(top(side * 115, 18.55, -79 - z), 3),

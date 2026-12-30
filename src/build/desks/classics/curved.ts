@@ -1,6 +1,7 @@
 // The curved G3 All-in-One and eMac.
 import * as THREE from "three";
-import { lean, type DeskSpec, onFace, sliced } from "../../desk.ts";
+import { lean, type DeskSpec, onFace, onFront, sliced } from "../../desk.ts";
+import { signed } from "../../gadgets/printed.ts";
 import { PLATINUM } from "./shared.ts";
 
 /** The G3 All-in-One: the tube and the drives in one tall curved shell, a pale front over a teal flash of its colour. */
@@ -33,6 +34,7 @@ export const G3_ALL_IN_ONE: DeskSpec = (() => {
       f.mark("dark", 0, 92, 130, 1, { over: 1 }),
       f.round("dark", -170, 120, 2.2, { cols: 6, rows: 10, gap: 3.6 }),
       f.round("dark", 170, 120, 2.2, { cols: 6, rows: 10, gap: 3.6 }),
+      signed("plastic-char", "Power Macintosh G3", 6.5, lean(degrees, 14, F).multiply(onFront(0, 72, F + 0.3)), { weight: 0.15, wide: 82 }),
     ],
     prints: [{ id: "front", at: [0, 84, F + 0.3], turn: [0, 0, 0], w: 120, h: 12 }],
   };

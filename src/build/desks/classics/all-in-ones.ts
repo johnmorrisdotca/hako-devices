@@ -1,10 +1,10 @@
 // The all-in-ones with a tube: the LC 520 and the Macintosh TV, the 5200 and the 5400.
 import { type DeskSpec, block, onFace } from "../../desk.ts";
 import type { Material } from "../../kit.ts";
-import { cdDoor, PLATINUM, power, slot35 } from "./shared.ts";
+import { cdDoor, named, PLATINUM, power, slot35 } from "./shared.ts";
 
 /** An all-in-one with a tube over a base of drives: the LC 520 and its kin, and in black the Macintosh TV. */
-function allInOne(mat: Material): DeskSpec {
+function allInOne(mat: Material, name: string, ink: Material): DeskSpec {
   const W = 342.9;
   const D = 419.1;
   const H = 454.7;
@@ -30,13 +30,14 @@ function allInOne(mat: Material): DeskSpec {
       ...slot35(f, 76, baseH - 38),
       f.round("dark", 0, 40, 2.2, { cols: 34, rows: 4, gap: 3.8 }),
       ...power(f, 150, 80),
+      named(name, 0, 80, F, 6.5, ink),
     ],
     prints: [{ id: "front", at: [0, 66, F + 0.3], turn: [0, 0, 0], w: 120, h: 14 }],
   };
 }
 
-export const MAC_LC_520 = allInOne(PLATINUM);
-export const MAC_TV = allInOne("plastic-char");
+export const MAC_LC_520 = allInOne(PLATINUM, "Macintosh", "plastic-char");
+export const MAC_TV = allInOne("plastic-char", "Macintosh TV", "band-grey");
 
 /** A CRT over a band of drives between two grilles, from a photograph of a Performa 5260, on a low swivel foot. The 5400s and 5500s are rounder and softer. */
 function slabCrt({ W, D, H, soft }: { W: number; D: number; H: number; soft: boolean }): DeskSpec {

@@ -1,5 +1,6 @@
 // One row for every laptop drawing: its published size, the corners, the lid, the keyboard, the trackpad, the sockets down each side and the picture.
 // A further model is a further row. What each row was traced from is in data/drawn-from.json.
+import { LAPTOP_WORDS, POWERPC_LIDS } from "./laptop-words.ts";
 import type { LaptopSpec, Port } from "./laptop.ts";
 import { PC_LAPTOPS } from "./pc-laptop-models.ts";
 import { POWERBOOKS } from "./powerbook-models.ts";
@@ -118,7 +119,7 @@ const TITANIUM: Row = {
 /** One row for each of the models that share a body. */
 const each = (body: Row, keys: string): Record<string, Row> => Object.fromEntries(keys.split(" ").map((key) => [key, body]));
 
-export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
+const BODIES: Readonly<Record<string, LaptopSpec>> = {
   // the first Surface Laptop has its palm rest in fabric
   "surface-laptop": { ...SURFACE_13, deck: "plastic-mid-grey", left: [["usba", 34], ["minidp", 52], ["jack", 68]] },
   "surface-laptop-3-13-5-inch": SURFACE_13,
@@ -189,3 +190,8 @@ export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   ...PC_LAPTOPS,
   ...POWERBOOKS,
 };
+
+/** The bodies with each model's printed name. */
+export const LAPTOPS: Readonly<Record<string, LaptopSpec>> = Object.fromEntries(
+  Object.entries(BODIES).map(([key, body]) => [key, LAPTOP_WORDS[key] ? { ...body, words: LAPTOP_WORDS[key], top: POWERPC_LIDS.includes(key) ? "PowerPC" : undefined } : body]),
+);
