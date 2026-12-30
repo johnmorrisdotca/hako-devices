@@ -1,6 +1,8 @@
 // The black and white boxes of the last three console generations. Places are read off photographs of all four corners, set against each machine's own published size.
 import { port } from "../ports.ts";
 import { own } from "../ports-own.ts";
+import { CylinderGeometry } from "three";
+import { inside } from "../bore.ts";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { disc } from "../kit.ts";
 import { across, atDepth, atHeight, bar, circle, dots, facing, type Gadget, grid, place, type Point, pushed, roundRect, sheet, skin, solid, stud, surface, turned } from "../solid.ts";
@@ -46,7 +48,9 @@ export function xboxOne(): Gadget {
       sheet("hole", roundRect(220, 17.6, 0.6, 1), back(49.4, 54.4), { weight: 0.7 }),
       slats("plastic-char", 38, 5.7, 2.9, 16, 5, back(49.4, 54.4), { weight: 0 }),
       sheet("plastic-char", roundRect(220, 34, 0.6, 1), back(49.4, 21.6), { weight: 0.7 }),
-      ...mainsSocket(back(130, 21)),
+      // the lead of the power brick: a long mouth with two round barrels in it
+      ...own(roundRect(24, 12, 5.9, 4), back(130, 21), { deep: 9, weight: 0.5, lift: 0.12 }),
+      ...[-5.5, 5.5].map((x) => solid("port-metal", inside(new CylinderGeometry(3.6, 3.6, 8, 14, 1, true).rotateX(Math.PI / 2).translate(x, 0, -5)), back(130, 21), { only: "mesh" })),
       ...hdmiSocket(back(101, 21)),
       ...own(roundRect(12, 13, 1, 1), back(77.6, 21), { pins: [5, 5], weight: 0.5, lift: 0.12 }),
       ...hdmiSocket(back(53, 21)),

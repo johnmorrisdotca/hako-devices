@@ -17,6 +17,8 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- The small mains inlet is a figure of eight in dark plastic with two thin round pins, not a bright oval. The Xserve and the LaserWriters have a three-pin inlet, the Xbox One the two round barrels of its power brick’s lead, and the StyleWriter II, 1200 and Color StyleWriter 1500 a low-voltage jack. / 小型の電源差し込み口を、明るい楕円ではなく、暗い樹脂の8の字の穴と細い丸ピン2本にしました。Xserve と LaserWriter は3ピンの差し込み口、Xbox One は電源アダプター用の丸い差し込み2つ、StyleWriter II・1200・Color StyleWriter 1500 は低電圧の差し込み口です。
+- HDMI, Ethernet, USB and DisplayPort sockets are dark inside, with only a little of their metal showing. / HDMI、Ethernet、USB、DisplayPort の端子の中を暗くし、金属はわずかに見えるだけにしました。
 - The Palm Tungsten T3, T5 and TX have the connector in their lower edge. The 64DD’s disk slot and top plug and the NeXT Color Printer’s paper slots are openings, not dark paint. / Palm Tungsten T3・T5・TX の下の端にコネクターを加えました。64DD のディスク挿入口と上のコネクター、NeXT Color Printer の用紙の口を、黒い塗りではなく穴にしました。
 - The iSight stands as low as in the photograph, and the Atari 800’s 3D model is under the size limit. / iSight を写真どおりの低いスタンドに直し、Atari 800 の3Dモデルをサイズ上限内にしました。
 - The HotSync connector and headphone sockets on the Palm handhelds' lower edge open with their contacts, and the Tungsten T gains its connector. / Palm の端末の下の端にある HotSync コネクターとイヤホン端子を、接点のある穴にしました。Tungsten T にはコネクターを加えました。

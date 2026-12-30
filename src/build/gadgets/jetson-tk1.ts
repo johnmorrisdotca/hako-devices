@@ -26,10 +26,10 @@ function cooler(face: Face): Piece[] {
       line: layer(circle(27, 16), 17.4, 20, [circle(21.6, 16)]),
     }),
     batch("fan-black", blades, face),
-    solid("fan-black", layer(circle(11.2, 16), 4, 19.8, [], [0, 0.54]), face, {
+    solid("fan-black", layer(circle(11.2, 12), 4, 19.8, [], [0, 0.54]), face, {
       line: layer(circle(11.2, 12), 4, 19.8),
     }),
-    solid("matte-black", layer(circle(10.3, 16), 19.8, 20.12, [], [0, 0.12]), face, detail),
+    solid("matte-black", layer(circle(10.3, 14), 19.8, 20.12, [], [0, 0.12]), face, detail),
   ];
   for (const s of [-1, 1]) {
     const mount = at(face, 18 * s, -21 * s);

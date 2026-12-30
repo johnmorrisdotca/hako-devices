@@ -23,8 +23,8 @@ export type Port = readonly [kind: keyof typeof shapes, x: number, y: number, tu
 
 function contacts(face: Face, count: number, width: number, y: number, depth: number) {
   const step = width / count;
-  return batch("contact-gold", pitch((step - width) / 2, count, step).map(x =>
-    sheet("contact-gold", roundRect(step * 0.55, 3, 0), place(x, y, -depth + 3, -90))), face);
+  return batch("port-metal", pitch((step - width) / 2, count, step).map(x =>
+    sheet("port-metal", roundRect(step * 0.55, 3, 0), place(x, y, -depth + 3, -90))), face);
 }
 
 function socket(face: Face, kind: Port[0], depth: number): Piece[] {
@@ -34,7 +34,7 @@ function socket(face: Face, kind: Port[0], depth: number): Piece[] {
   const pieces: Piece[] = [
     sheet("hole", hole, face, { lift: -depth + 0.04, ...detail }),
     // metal only at the mouth: a long metal tube takes the light and reads as open
-    solid(metallic ? "steel" : "plastic-char", layer(rim, -1.4, -0.2, [hole], [0, 0.14]), face, detail),
+    solid(metallic ? "port-metal" : "plastic-char", layer(rim, -1.4, -0.2, [hole], [0, 0.14]), face, detail),
     solid("hole", layer(rim, -depth, -1.4, [hole]), face, detail),
   ];
   if (kind === "barrel" || kind === "mains") {

@@ -147,7 +147,8 @@ export function filling(kind: PortKind, row: Opening, colour: Material, { insert
   } else if (kind === "mains-c13") {
     holed("plastic-black", inset(roundRect(w - 1, h - 1, 1.5, 1), 0.4), 1.5, deep, [], 0, slots(kind, row), add, sides);
   } else if (kind === "mains-c8") {
-    for (const u of [-4.3, 4.3]) add("steel", ringWall(1.2, -deep, -2, 8).translate(u, 0, 0));
+    // two thin round pins
+    for (const u of [-4.3, 4.3]) for (const part of [ringWall(1.15, -deep, -2, 8), new THREE.CircleGeometry(1.15, 8).translate(0, 0, -2).toNonIndexed()]) add("steel", part.translate(u, 0, 0));
   } else if (kind === "mains-c6") {
     for (const [u, v] of [[-5, -2.25], [5, -2.25], [0, 2.25]] as const) add("steel", ringWall(1.3, -deep, -2, 8).translate(u, v, 0));
   } else if (kind === "scart") {

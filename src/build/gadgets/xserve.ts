@@ -7,7 +7,7 @@ import { trays, type XserveRow, XSERVES } from "../../xserve-rows.ts";
 import { type Door, doorOf, type Making, opens } from "../doors.ts";
 import { atHeight, bar, circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood } from "../solid.ts";
 import { letter } from "./controllers.ts";
-import { mainsSocket, netSocket, usbSocket } from "./parts.ts";
+import { netSocket, usbSocket } from "./parts.ts";
 
 /** How wide the case is (the RAID's is narrower), and how wide the front plate with its ears is for a 19 inch rack. */
 const [WIDE, NARROW, PLATE] = [447, 432, 482.6];
@@ -221,7 +221,7 @@ function intelBack(row: XserveRow, at: Behind): Piece[] {
     sheet("hole", circle(17, 36), at(114, 22), { weight: 0.5 }),
     ...[15, 9].map((r) => sheet("steel", circle(r, 32), at(114, 22, 0.2), { holes: [circle(r - 1.4, 32)], weight: 0.3 })),
     sheet("steel", roundRect(34, 1.4, 0.6, 1), at(114, 22, 0.25), { weight: 0 }),
-    ...mainsSocket(at(150, 20)),
+    ...port("mains-c14", at(150, 20, 0.3)),
     sheet("hole", roundRect(48, 40, 1.5, 2), at(198, 22), { holes: [roundRect(47, 39, 1, 2)], weight: 0.6 }),
   ];
 }

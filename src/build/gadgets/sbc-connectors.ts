@@ -13,8 +13,8 @@ export const mouth = (face: Face, x: number, y: number, h: number, turn = 0) =>
 function contacts(face: Face, count: number, span: number, y: number, z: number, length: number) {
   const step = span / count;
   const strip = roundRect(step * 0.55, length, 0);
-  return batch("contact-gold", pitch((step - span) / 2, count, step).map(x =>
-    sheet("contact-gold", strip, place(x, y, z, -90), { lift: 0.01 })), face);
+  return batch("port-metal", pitch((step - span) / 2, count, step).map(x =>
+    sheet("port-metal", strip, place(x, y, z, -90), { lift: 0.01 })), face);
 }
 
 export function microUsb(face: Face, x: number, y: number, turn = 0): Piece[] {

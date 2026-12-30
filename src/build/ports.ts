@@ -10,7 +10,7 @@ export interface Opening {
   w: number;
   h: number;
   deep: number;
-  shape?: "capsule" | "upper" | "lower" | "end" | "corner" | "round" | "step" | "clip" | "d" | "clover" | "wedge";
+  shape?: "capsule" | "upper" | "lower" | "end" | "corner" | "round" | "eight" | "step" | "clip" | "d" | "clover" | "wedge";
   tongue?: readonly [width: number, height: number, offset: number, contacts: number];
   /** Pins or pin holes in each row of the face, top row first. */
   pins?: readonly number[];
@@ -117,7 +117,7 @@ export const PORTS = {
   "memory-stick-duo": { w: 20.2, h: 1.8, deep: 10, back: 10, page: CARDS },
   // mains, named for the inlet; c13 is the outlet that fed a monitor
   "mains-c6": { w: 17.6, h: 14.5, deep: 12, shape: "clover", page: MAINS },
-  "mains-c8": { w: 17.6, h: 9, deep: 12, shape: "capsule", page: MAINS },
+  "mains-c8": { w: 17.6, h: 9, deep: 12, shape: "eight", page: MAINS },
   "mains-c14": { w: 27.4, h: 19.8, deep: 16, shape: "upper", page: MAINS },
   // makers' own, sizes estimated
   "mac-mini-dc": { w: 13, h: 7, deep: 9, shape: "capsule", pins: [4, 4] },
@@ -134,6 +134,14 @@ export function outline({ w, h, shape }: Opening, sides: number): Point[] {
   const cut = h * 0.28;
   switch (shape) {
     case "round": return circle(x, sides);
+    // two round ends and a shallow waist: the right half from the waist's foot, then the left from its head
+    case "eight": return [-1, 1].flatMap((side): Point[] => [
+      [0, side * y * 0.68],
+      ...[0, 45, 90, 135, 180].map((turn): Point => {
+        const a = ((turn - 90 * -side) * Math.PI) / 180;
+        return [-side * (x - y) + y * Math.cos(a), y * Math.sin(a)];
+      }),
+    ]);
     case "capsule": return roundRect(w, h, y, 3).filter((_, i) => i !== 7 && i !== 15);
     case "upper": return [[x, -y], [x, y - cut], [x - cut, y], [cut - x, y], [-x, y - cut], [-x, -y]];
     case "lower": return [[x, cut - y], [x, y], [-x, y], [-x, cut - y], [cut - x, -y], [x - cut, -y]];
@@ -170,6 +178,12 @@ export function port(kind: PortKind, at = place(), colour: Material = "plastic-b
   ));
   fan.computeVertexNormals();
   fan.userData.port = kind;
+  // a small computer socket is a dark hole with only a hint of its metal, and the small mains inlet is plastic inside
+  const shaded = /hdmi|usb|ethernet|rj-11|displayport|mini-dp/.test(kind);
+  fan.userData.lip = kind === "mains-c8" ? "plastic-black" : shaded ? "port-metal" : "steel";
+  // the walls under the rim: matte where the socket is a dark hole in a photograph, so no light shines back out
+  fan.userData.wall = shaded || kind === "mains-c8" ? "hole" : "plastic-gloss";
+  const metal: Material = shaded ? "port-metal" : "gold";
   fan.userData.width = w;
   // a round socket is shaded as round
   if (row.shape === "round") fan.userData.smooth = true;
@@ -248,11 +262,11 @@ export function port(kind: PortKind, at = place(), colour: Material = "plastic-b
     const mesh = new THREE.BufferGeometry();
     mesh.setAttribute("position", new THREE.Float32BufferAttribute(gold, 3));
     mesh.computeVertexNormals();
-    add("gold", mesh);
+    add(metal, mesh);
   }
   // the bent nose of each network spring, which is what shows from the front
   const springs = kind === "ethernet" ? 8 : kind === "rj-11" ? 4 : 0;
-  if (springs) add("gold", mergeGeometries(Array.from({ length: springs }, (_, i) =>
+  if (springs) add(metal, mergeGeometries(Array.from({ length: springs }, (_, i) =>
     new THREE.PlaneGeometry(0.6, 1.1).translate((i - (springs - 1) / 2) * 1.02, h / 2 - 1.75, -1.4))));
   return pieces;
 }

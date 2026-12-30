@@ -25,6 +25,8 @@ export const MATERIALS = {
   "alu-dark": { color: "#5d6168", metal: 1, rough: 0.36 },
   steel: { color: "#a4aab2", metal: 1, rough: 0.26 },
   gold: { color: "#d8ab4e", metal: 1, rough: 0.28 },
+  // inside a socket the shell and the contacts lie in shadow
+  "port-metal": { color: "#6b6150", metal: 0.55, rough: 0.55 },
   hole: { color: "#030405", metal: 0, rough: 0.95 },
   "black-glass": { color: "#040507", metal: 0, rough: 0.05 },
   "plastic-black": { color: "#111317", metal: 0, rough: 0.55 },

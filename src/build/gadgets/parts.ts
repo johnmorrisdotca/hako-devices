@@ -1,5 +1,5 @@
 // Small parts several of these machines share: seams, sockets, jacks and the frames of sloping faces.
-import { port } from "../ports.ts";
+import { outline, port } from "../ports.ts";
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
@@ -52,7 +52,8 @@ export const usbSocket = (at: ReturnType<typeof place>, tongue: Material = "plas
 export const netSocket = (at: ReturnType<typeof place>): Piece[] => port("ethernet", at);
 /** The mains socket of a small machine, a figure of eight lying on its side. */
 export const mainsSocket = (at: ReturnType<typeof place>, sides = 24): Piece[] => [
-  sheet("plastic-grey", roundRect(19, 11.4, 3, 3), at, { weight: 0.6, lift: 0.1 }),
+  // a device near its size limit (`sides` under 24) goes without the moulding round the mouth
+  ...(sides < 24 ? [] : [sheet("plastic-black", outline({ w: 19, h: 10.4, deep: 0, shape: "eight" }, 0), at, { weight: 0.6, lift: 0.1 })]),
   ...port("mains-c8", at.clone().multiply(place(0, 0, 0.2)), "plastic-black", false, sides),
 ];
 

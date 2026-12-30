@@ -208,6 +208,8 @@ test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the draw
     "nes-101-top-loader cartridge": ["#182132", "#0e141e", "#263247"],
     "nes-101-top-loader controller-1": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"], "nes-101-top-loader controller-2": ["#1a1e24", "#182132", "#0e141e", "#263247", "#0b111b"],
     "super-nes-sns-101 controller-1": ["#1e1f44"], "super-nes-sns-101 controller-2": ["#1e1f44"],
+    // the cord stands out behind the Xserve, which is drawn smaller and loses its darkest small shade
+    ...Object.fromEntries(["xserve-late-2006", "xserve-early-2008", "xserve-2009"].map((host) => [`${host} mains-c14`, ["#182132"]])),
     // what is under a cover or a battery door is seen only with it off
     "nokia-3310 front": ["#2e333b"], "nokia-3310 back": ["#2e333b", "#1e2126", "#404650", "#222834"],
     // the shut cover of the m100 and its sisters hides the writing strip and the keys' rims
