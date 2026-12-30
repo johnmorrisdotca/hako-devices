@@ -7,6 +7,7 @@ export const FIRST_BARS: Readonly<Record<string, Candybar>> = {
     coarse: 1.6,
     size: [64, 38, 203],
     from: [603, 142, 1648, 525],
+    word: ["Simon", 482, 1497, "calc-print-white", 236],
     half: [[603, 142], [780, 146], [825, 175], [832, 400], [838, 600], [855, 1100], [866, 1580], [850, 1630], [790, 1646], [603, 1648]],
     shell: "case-black",
     round: [2.5, 5],

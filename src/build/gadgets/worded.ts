@@ -3,6 +3,7 @@ import * as THREE from "three";
 import type { Door, Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import { facing, type Solid } from "../solid.ts";
+import { written } from "./calculator-letters.ts";
 import { DEVICE_WORDS, type Ink, type Spot } from "./device-words.ts";
 import { printed } from "./printed.ts";
 
@@ -45,7 +46,9 @@ export function worded(made: Doored, spots: readonly Spot[]): Doored {
     const depth = 1 - middle.distance;
     // upright lettering runs down the face, so its two sizes are measured the other way
     const [along, tall] = turn % 180 ? [down, across] : [across, down];
-    const cap = high * tall;
+    // no height: the letters are as high as the word's width makes them
+    const xs = written(word, 1).flat().map(([px]) => px);
+    const cap = high ? high * tall : (wide * along) / Math.max(0.6, Math.max(...xs) - Math.min(...xs));
     const solids = printed(INKS[ink], word, cap, flat.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, depth)), {
       wide: word.length > 1 ? wide * along : undefined,
       weight: 0.15,

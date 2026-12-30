@@ -10,7 +10,7 @@ import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
 import { strokes } from "./calculator-parts.ts";
-import { boxMark, detail, fine, gridOf, hatch, holes, lensAt, loadPack, main, packOf, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
+import { detail, fine, gridOf, hatch, holes, lensAt, loadPack, main, packOf, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { STROKES } from "./letters.ts";
 import { body } from "./pocket-parts.ts";
@@ -55,7 +55,6 @@ function front(lens: Material): Piece[] {
   const plateAt = place(19.4, 7, FRONT);
   return [
     ...screenOff(place(-18, 21.6, FRONT + 0.05), 31, 36.6, 2, 2),
-    boxMark("band-grey", place(-27.4, 6.4, FRONT + 0.14), 4.4),
     sheet("led-green", roundRect(1.4, 2.6, 0.6, 3), place(-6, 6.4, FRONT), { weight: 0, lift: 0.14 }),
     stud("matte-black", LR, TIP - FRONT, 0.8, place(LX, LY, FRONT), main, 40),
     strokes("plastic-charcoal", ribs, 0.5, place(LX, LY, TIP), { weight: 0 }, 0.04),
@@ -152,10 +151,8 @@ function first(): Gadget {
     strokes("case-matte", ribs, 0.7, place(x, y, face + 7.5), { weight: 0 }, 0.04),
     sheet("plastic-black", circle(r - 2, 40), place(x, y, face + 7.5), { weight: 0.5, lift: 0.08 }),
     ...lensAt(x, y, face + 7, 6.6, 0.8),
-    // the name plate, left blank, and the microphone's grille under the lens
-    sheet("matte-black", roundRect(21, 3.4, 0.8, 2), place(17, 10.6, face), { weight: 0.5, lift: 0.04 }),
+    // the microphone's grille under the lens
     ...Array.from({ length: 15 }, (_, i) => sheet("hole", roundRect(0.75, 3.8, 0.3, 1), place(7.2 + i * 1.4, 5.8, face), { weight: 0.3, lift: 0.04 })),
-    boxMark("band-grey", place(-24.5, 6.2, face + 0.2), 3.6),
     ...screenOff(facing.back(0, 21, back), 62, 39, 3.4, 4.4),
     sheet("hole", circle(6, 28), shot, { weight: 0.4, lift: 0.03 }),
     stud("case-matte", 5.4, 0.9, 0.35, shot, { ...fine, press }, 28),

@@ -9,6 +9,7 @@ import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet } from "../solid.ts";
 import { strokes } from "./calculator-parts.ts";
+import { DEVICE_WORDS } from "./device-words.ts";
 import { boxMark, detail, fine, gridOf, hatch, holes, lensAt, loadPack, main, packOf, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { letter } from "./controllers.ts";
@@ -74,7 +75,7 @@ function shell({ body: b, flecks }: Gopro): Piece[] {
   ];
 }
 
-function front({ body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, my], fins }: Gopro): Piece[] {
+function front({ key, body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, my], fins }: Gopro): Piece[] {
   const { front: z, tip, hood: [hx0, hy0, hx1, hy1], lens: [x, y] } = b;
   const at = place((x0 + x1) / 2, (y0 + y1) / 2, z);
   const cover = plate(hx0, hy0, hx1, hy1, 7, 6);
@@ -84,7 +85,8 @@ function front({ body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, my], 
     ...(status
       ? [sheet("hole", roundRect(x1 - x0 + 1.6, y1 - y0 + 1.6, 1.6, 3), at, { weight: 0.5, lift: 0.04 }), sheet("lcd-dark", roundRect(x1 - x0, y1 - y0, 1, 3), at, { weight: 0.3, lift: 0.08 })]
       : screenOff(at, x1 - x0, y1 - y0, 4, 1.1)),
-    boxMark(mark, place(mx, my, z + 0.05), 6.6),
+    // where the name is read, its own letters stand in place of the frame
+    ...(DEVICE_WORDS[key] ? [] : [boxMark(mark, place(mx, my, z + 0.05), 6.6)]),
     sheet("hole", roundRect(4.4, 1.1, 0.55, 3), place((x0 + x1) / 2, b.h - 3.2, z), { weight: 0.3, lift: 0.04 }),
     // the lens cover that screws off, standing proud of the front
     body(face, cover, z, up, { front: 0.9, steps: 3 }, place(), main),

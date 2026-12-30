@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- Action cameras, Palm and Visor handhelds, MessagePads, Apple printers, more telephones and many Galaxy Tab, Nexus and Surface tablets carry the names their photographs show. Where a name is printed, the blank frame that stood for it is gone. No logos are drawn. / アクションカメラ、Palm と Visor、MessagePad、Apple のプリンター、さらに多くの電話と Galaxy Tab、Nexus、Surface のタブレットに、写真で読める名前を描きました。名前を描いた場所の空の枠はなくしました。ロゴは描いていません。
 - Consoles and their controllers carry the words printed on them, where a photograph shows them: the Atari, Sega, Nintendo, PlayStation, Xbox, ColecoVision and Intellivision machines, makers’ and model names included. No logos are drawn. / Atari、セガ、任天堂、PlayStation、Xbox、ColecoVision、Intellivision の本体とコントローラーに、写真で確認できる文字を描きました。メーカー名と機種名も含みます。ロゴは描いていません。
 - The Macintosh desktops carry the names on their fronts, “PowerPC” where it is printed, and the Macintosh Portable and the clamshell iBooks the name by the picture. / デスクトップ型の Macintosh の前面に機種名と、印字がある機種には「PowerPC」を描きました。Macintosh Portable と初代の iBook には、画面のそばに機種名があります。
 - The MacBooks, MacBook Airs, MacBook Pros, iBooks and PowerBooks carry their names, where a photograph shows them: under the picture or on the deck, and “PowerPC” above the picture on the PowerBooks that have it. No logos are drawn. / MacBook、MacBook Air、MacBook Pro、iBook、PowerBook に、写真で確認できる機種名を描きました。画面の下や本体の面にあり、一部の PowerBook には画面の上に「PowerPC」もあります。ロゴは描いていません。

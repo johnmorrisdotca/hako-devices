@@ -7,6 +7,7 @@ import type { Doored } from "../doors.ts";
 import type { Lay } from "../placing.ts";
 import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
 import { strokes } from "./calculator-parts.ts";
+import { DEVICE_WORDS } from "./device-words.ts";
 import { boxMark, detail, fine, hatch, lensAt, loadPack, main, packOf, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
 import { letter } from "./controllers.ts";
 import { plate } from "./flat-shell.ts";
@@ -44,7 +45,7 @@ function shell(three: boolean): Piece[] {
   ];
 }
 
-function front(): Piece[] {
+function front(device: string): Piece[] {
   const at = place(0, 0, FRONT + 0.5);
   const press = { names: ["mode"], travel: 0.4 };
   const key = place(-18, 9.6, FRONT + 0.5);
@@ -60,7 +61,7 @@ function front(): Piece[] {
     stud("plastic-charcoal", 11.6, 8.1, 0.6, place(14.6, 25.4, FRONT + 0.4), main, 36),
     sheet("hole", circle(9.4, 32), place(14.6, 25.4, FRONT + 8.5), { weight: 0.4, lift: 0.03 }),
     ...lensAt(14.6, 25.4, FRONT + 8, 5.6, 1),
-    boxMark("matte-black", place(16, 6.6, FRONT + 0.55), 6.4),
+    ...(DEVICE_WORDS[device] ? [] : [boxMark("matte-black", place(16, 6.6, FRONT + 0.55), 6.4)]),
   ];
 }
 
@@ -101,7 +102,7 @@ function door(three: boolean): Gadget {
 
 function hero(key: string, three: boolean, screen = false) {
   return (_lay?: Lay, state?: DeviceState): Doored => {
-    const model: Doored = { pieces: [...shell(three), ...front(), ...rear(three, screen), ...keys(), ...ports()] };
+    const model: Doored = { pieces: [...shell(three), ...front(key), ...rear(three, screen), ...keys(), ...ports()] };
     hatch(model, key, state, door(three), three);
     loadPack(model, key, GOPRO4_PACKS[HATCHES[key].battery](), state);
     return model;

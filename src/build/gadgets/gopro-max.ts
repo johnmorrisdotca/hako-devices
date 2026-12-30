@@ -1,7 +1,7 @@
 // The GoPro MAX, 64 by 69 by 25 mm with a lens standing out on each face: a square microphone cover beside each lens, the screen under the lens on the back, the shutter on top, the power and mode key and the
 // speaker's holes on the right and the battery's door on the left. Places follow two photographs of a MAX. The door does not open yet. Travel is an estimate.
-import { bar, circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
-import { boxMark, detail, fine, gridOf, holes, lensAt, main, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
+import { bar, circle, facing, type Gadget, type Piece, place, roundRect, sheet, stud } from "../solid.ts";
+import { detail, fine, gridOf, holes, main, powerSign, ring, screenOff, squareKey } from "./camera-parts.ts";
 import { strokes } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
 import { body } from "./pocket-parts.ts";
@@ -37,7 +37,6 @@ function max(): Gadget {
     body("case-matte", plate(-W / 2, 0, W / 2, H, R, 8), BACK, FRONT, { back: 2.4, front: 2.4, steps: 3 }, place(), main),
     ...eye(front),
     ...eye(back),
-    boxMark("band-grey", front(0.1).multiply(place(-8, -20, 0)), 10),
     ...screenOff(back(0.05).multiply(place(0, -12, 0)), 55, 36, 4, 1.6),
     // the shutter on top, with its red ring
     sheet("hole", circle(6, 28), top, { weight: 0.4, lift: 0.03 }),
