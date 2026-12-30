@@ -8,6 +8,7 @@ import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Lay } from "../placing.ts";
 import { fascia } from "./cartridge-shell.ts";
 import { seam, usbSocket } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /**
  * Japan's 16-bit console: 200 by 242 by 72 mm. A grey case that bulges round its sides and falls towards the front, a paler lid with a darker panel let into it, a sliding switch, a wide eject key and
@@ -64,8 +65,10 @@ export function superFamicom(_lay?: Lay, state?: DeviceState): Doored {
       ...(down > 0.5 ? [sheet("console-slate", roundRect(SLOT.w - 5, 5, 0.6, 1), deck(0, SLOT.z - SLOT.d / 2 + 3.4, 0.42), { weight: 0.4, only: "drawing" })] : []),
     ];
   };
+  const warning = (z: number, out: number, lift: number) => printed("console-white", "USE CASSETTE WITH SUPER FAMICOM MARK ONLY", 1.9, deck(0, z, out).multiply(place(0, 3.5, lift)), { wide: 89 });
   const flap = (): Piece[] => moveAll(place(0, 2, 0), [
     pushed("console-slate", mouth(SLOT.z).map(([x, y]): Point => [x * 0.996, y * 0.976]), 1.6, 0.4, deck(0, SLOT.z, -1.1), { weight: 0.8, ...(openOf(state, "door") > 0.5 ? { only: "mesh" } : {}) }, 1),
+    ...warning(SLOT.z, -1.1, 1.6),
     ...[-57.6, 57.6].map((x) => seam([[x, -7], [x, 7]], 1, deck(0, SLOT.z, 0.5), openOf(state, "door") > 0.5 ? { only: "mesh" } : {})),
   ]);
   return {
@@ -79,6 +82,7 @@ export function superFamicom(_lay?: Lay, state?: DeviceState): Doored {
       ...(live ? well() : [
         sheet("console-stone", roundRect(164, 156, 9, 4), deck(0, -2.5), { weight: 0.9, lift: 0.3 }),
         sheet("console-slate", roundRect(137, 17, 4.6, 4), deck(0, -16, 0.4), { weight: 0.8 }),
+        ...warning(-16, 0.4, 0.06),
         seam([[-66, 0], [66, 0]], 0.5, deck(0, -16, 0.5), { only: "mesh" }),
         ...[-57.6, 57.6].map((x) => seam([[x, -6], [x, 6]], 1, deck(0, -16, 0.5))),
       ]),
@@ -91,10 +95,20 @@ export function superFamicom(_lay?: Lay, state?: DeviceState): Doored {
       sheet("hole", roundRect(62.6, 27.4, 5.4, 4), deck(0, 51, 0.36), { weight: 0 }),
       solid("console-lead", skin([atDepth(roundRect(61, 26, 5, 4), 0), atDepth(roundRect(61, 26, 5, 4), 2.2), atDepth(roundRect(58, 23, 5, 4), 3.8), atDepth(roundRect(50, 15, 4, 4), 4.6)], 50), deck(0, 51, 0.3), { weight: 0.9, line: skin([atDepth(roundRect(61, 26, 5, 4), 0), atDepth(roundRect(61, 26, 5, 4), 2.2), atDepth(roundRect(56, 21, 5, 4), 4.4)], 30) }),
       sheet("led-red", roundRect(7, 2.6, 0.9, 2), deck(59, 98, 0.1), { weight: 0.5 }),
+      ...printed("pad-grey", "ON", 1.9, deck(-76, 42, 0.3), { wide: 4 }),
+      ...printed("pad-grey", "OFF", 1.9, deck(-76, 46, 0.3), { wide: 6 }),
+      ...printed("console-white", "POWER", 3, deck(-52, 53, 0.51), { wide: 17, weight: 0.15 }),
+      ...printed("console-white", "RESET", 3, deck(52, 46.5, 0.4).multiply(place(0, -5, 1.2)), { wide: 16, weight: 0.15 }),
+      ...printed("console-white", "EJECT", 3.2, deck(0, 51, 0.3).multiply(place(0, -4.5, 4.6)), { wide: 15 }),
+      ...printed("pad-dove", "POWER", 1.9, deck(59, 91), { wide: 11 }),
+      ...printed("plastic-charcoal", "Nintendo", 6.9, deck(-44, 90), { wide: 43, weight: 0.17 }),
+      ...printed("plastic-charcoal", "SUPER FAMICOM", 4.5, deck(-33, 98), { wide: 65, weight: 0.16 }),
       // the front: a round-ended plate with the two sockets
       pushed("console-mist", roundRect(146, 27, 13.4, 6), 2.6, 0.8, front(0, 21, -2), { weight: 0.8, plain: true }),
       ...socket(-1),
       ...socket(1),
+      ...printed("console-grey", "1", 4.7, front(-63, 21, 0.6)),
+      ...printed("console-grey", "2", 4.7, front(63, 21, 0.6)),
       // the back: vents that run over the edge, and the bay with the sockets
       ...Array.from({ length: 20 }, (_, i) => solid("hole", vent((i - 9.5) * 6.7), place(), { weight: 0, group: "vents" })),
       sheet("console-stone", roundRect(82, 10, 1, 1), back(-38, 19), { weight: 0.6 }),
@@ -155,9 +169,15 @@ export function wii(): Gadget {
       sheet("hole", roundRect(6.6, 130, 3.2, 6), front(10.6, 78.5), { weight: 0.5, lift: 0.12 }),
       ...([[-20.5, -7.4, 7, 139.5], [-20.5, -7.8, 6.4, 125], [-20.5, -7.6, 61, 79], [-20.5, -8, 6.6, 16.2]] as const).flatMap(([a, b, high, y]) => [gap(a, b, high, y), plate(a, b, high, y)]),
       sheet("led-power", circle(0.9, 12), front(-18.6, 139.5, 0.9), { weight: 0 }),
+      ...printed("plastic-grey", "POWER", 1.7, front(-13.5, 133.8), { wide: 8.5 }),
+      ...printed("plastic-grey", "RESET", 1.7, front(-13.5, 119.8), { wide: 7.3 }),
+      ...printed("plastic-grey", "EJECT", 1.7, front(-13.5, 21.8), { wide: 7.3 }),
+      ...printed("plastic-grey", "Wii", 5.2, front(0, 7), { wide: 12, weight: 0.17 }),
       // the sides: a panel let into each, and the doors along the top's edge
       seam([[10, 1], [10, 156]], 0.4, right(0, 0), { weight: 0.5 }),
       seam([[10, 152.5], [192, 152.5], [192, 38]], 0.4, right(0, 0), { weight: 0.4 }),
+      ...printed("pad-ash", "ATI", 3.6, right(-22, 144), { wide: 8 }),
+      ...printed("pad-grey", "Nintendo", 2.8, right(-173, 142), { wide: 20 }),
       seam([[-10, 0.5], [-10, 156]], 0.4, left(0, 0), { weight: 0.4 }),
       seam([[-10, 152.5], [-190, 152.5], [-190, 0.5]], 0.4, left(0, 0), { weight: 0.4 }),
       ...[-60, -150].map((z) => sheet("console-silver", roundRect(18, 1.6, 0.6, 1), right(z, 153.4), { weight: 0 })),

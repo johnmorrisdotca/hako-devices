@@ -3,6 +3,7 @@ import { port } from "../ports.ts";
 import { own } from "../ports-own.ts";
 import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, grid, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
 import { hdmiSocket, mainsSocket, netSocket, seam, slats } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /** A box between two corners seen from above, from one height to another, its upper edge eased by `ease`. */
 const slab = (outline: readonly Point[], y0: number, y1: number) => skin([atHeight(outline, y0), atHeight(outline, y1)], 30);
@@ -35,6 +36,8 @@ export function ps2(): Gadget {
   };
   const card = (x: number) => [
     pushed("console-cinder", roundRect(42.6, 9.4, 0.5, 1), 2, 0.3, front(x, 61.6, -5), { weight: 0.5, plain: true }),
+    ...printed("pad-grey", "MEMORY CARD", 2.1, front(x, 60, -3), { wide: 22 }),
+    ...printed("pad-grey", x < -80 ? "1" : "2", 2.7, front(x, top(1) - THICK / 2)),
     ...own(roundRect(40, 2.6, 0.4, 1), front(x, 64, -2.9), { pins: [8], weight: 0, only: "mesh" }),
   ];
   const pads = (x: number) =>
@@ -65,11 +68,15 @@ export function ps2(): Gadget {
       ...card(-56),
       ...plate(2, [[-130.4, -86.6], [-78, -34], [-6.8, -6.2], [122.8, 123.4]]),
       ...plate(1, [[129.2, 140.4]]),
+      ...printed("pad-grey", "MagicGate", 1.8, front(-82.2, top(1) - THICK / 2), { wide: 18 }),
+      ...[..."SONY"].flatMap((letter, i) => printed("console-white", letter, 4, front(145, top(i + 1) - THICK / 2), { wide: 2.8, turn: -90, weight: 0.15 })),
+      ...printed("pad-mint", "RESET", 1.5, front(134.8, 65.4, 1.4), { wide: 7.5 }),
       ...([[68.6, "pcb-green"], [46.8, "pcb-blue"]] as const).flatMap(([y, ink]) => [
         pushed("console-soot", roundRect(10.6, 10.4, 0.4, 1), 10, 0.3, front(134.8, y, -8.6), { weight: 0.6, plain: true }),
         sheet(ink, circle(1.5, 14), front(134.8, y, 1.5), { weight: 0 }),
       ]),
       solid("console-slab", skin([atHeight(roundRect(2 * w, 2 * F, 0.5, 1), H - THICK), atHeight(roundRect(2 * w, 2 * F, 0.5, 1), H - 0.5), atHeight(roundRect(2 * w - 1, 2 * F - 1, 0.4, 1), H)], 20), place(), { weight: 1.4, line: slab(rect(-w, w, BACK, F), H - THICK, H) }),
+      ...printed("rubber-grey", "PlayStation 2", 6.2, facing.top(-5, H, -7), { wide: 61, turn: -90 }),
       // four pads to stand it on its left side, and the line between the two halves
       ...[-74, 57.6].flatMap((z) => [9, 64].map((y) => pushed("rubber", roundRect(7, 11.4, 2.4, 3), 1.6, 0.4, facing.left(-w, y, z), { weight: 0.5 }))),
       seam([[-F, 37.4], [WALL, 37.4]], 0.5, facing.left(-w, 0, 0), { weight: 0.4 }),

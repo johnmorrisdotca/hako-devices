@@ -33,6 +33,8 @@ export const dpad = (mat: Material, w: number, arm: number, high: number, at: Fr
   return [sheet("hole", crossOf(w + 2 * gap, arm + 2 * gap), at, { weight: 0.4, lift: 0.08 }), solid(mat, crossPad(w, arm, high, shape), at, { weight: 0.7, press: arms(travel), line: skin([atDepth(crossOf(w, arm), 0), atDepth(crossOf(w, arm), high)]) })];
 };
 
+export const buttonCrown = (radius: number, dome: number) => (x: number, y: number) => dome * (1 - (x * x + y * y) / (radius * radius));
+
 /** A round button in its well: its name, and how far it goes down. */
 export const button = (name: string, travel: number, mat: Material, r: number, high: number, at: Frame, more: Parameters<typeof roundButton>[2] & { gap?: number; group?: string } = {}): Piece[] => {
   const { gap = 0.35, group, ...shape } = more;

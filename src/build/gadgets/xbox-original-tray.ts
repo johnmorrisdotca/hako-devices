@@ -8,6 +8,7 @@ import { bar, circle, facing, type Gadget, moveAll, type Piece, place, type Poin
 import { stuck } from "../sticker.ts";
 import { DISCS } from "./discs.ts";
 import { layer, plate } from "./flat-shell.ts";
+import { printed } from "./printed.ts";
 
 const mesh = { only: "mesh", weight: 0 } as const;
 const well = facing.top(trayX, trayY, discZ);
@@ -69,6 +70,7 @@ export function tray(loaded: boolean, state?: DeviceState): Gadget {
       ...[-1,1].map(side => bar("plug-grey", 2.2, 2.5, 149, 0, place(trayX+side*68.1,trayY-3,53.5), mesh)),
       pushed("console-cinder", plate(-74,-8.75,65,8.75,loaded ? 0 : 1,2), 6, loaded ? 0 : 0.5,
         facing.front(trayX, trayY, 123), { weight: 0.85, plain: true }, 1),
+      ...printed("console-white", "XBOX", 7.3, facing.front(trayX - 40, trayY, 129), { wide: 45 }),
       ...media.pieces,
     ], prints: media.prints,
   };

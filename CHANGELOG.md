@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- Consoles and their controllers carry the words printed on them, where a photograph shows them: the Atari, Sega, Nintendo, PlayStation, Xbox, ColecoVision and Intellivision machines, makers’ and model names included. No logos are drawn. / Atari、セガ、任天堂、PlayStation、Xbox、ColecoVision、Intellivision の本体とコントローラーに、写真で確認できる文字を描きました。メーカー名と機種名も含みます。ロゴは描いていません。
 - The Macintosh desktops carry the names on their fronts, “PowerPC” where it is printed, and the Macintosh Portable and the clamshell iBooks the name by the picture. / デスクトップ型の Macintosh の前面に機種名と、印字がある機種には「PowerPC」を描きました。Macintosh Portable と初代の iBook には、画面のそばに機種名があります。
 - The MacBooks, MacBook Airs, MacBook Pros, iBooks and PowerBooks carry their names, where a photograph shows them: under the picture or on the deck, and “PowerPC” above the picture on the PowerBooks that have it. No logos are drawn. / MacBook、MacBook Air、MacBook Pro、iBook、PowerBook に、写真で確認できる機種名を描きました。画面の下や本体の面にあり、一部の PowerBook には画面の上に「PowerPC」もあります。ロゴは描いていません。
 - The backs of iPhones from the first to the XR and of the iPods carry their printed words, where a photograph of that model shows them: “iPhone” and “iPod”, the capacity, and the maker’s lines of small print. No logos are drawn. / 初代から XR までの iPhone と iPod の背面に、その機種の写真で読める文字を描きました。「iPhone」「iPod」、容量、小さな文字の表示です。ロゴは描いていません。

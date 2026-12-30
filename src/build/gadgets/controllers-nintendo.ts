@@ -7,6 +7,7 @@ import { atDepth, atHeight, bar, cable, circle, dots, facing, type Gadget, inset
 import { layWire } from "../wire.ts";
 import { arms, button, cord, dpad, facingOut, letter, roundCross } from "./controllers.ts";
 import { seam } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /** The plug of the first American console, its shoulder at z = 0, its nose towards +Z: seven round sockets in a nose with two cut corners, a ribbed grip and a neck. */
 const nesPlug = (at: ReturnType<typeof place>): Piece[] => {
@@ -171,6 +172,13 @@ function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): G
     seam([...circle(17.05, 40), [17.05, 0]], 0.35, top(-41.7, -0.2), { mat: "pad-dove", weight: 0.2 }),
     ...dpad("plug-grey", 23.6, 8, 2.8, top(-41.8, -0.2), { dimple: 2.3, dip: 0.8, gap: 0.75 }),
     ...[0, 90, 180, 270].map((a) => seam([[-1.9, 0], [1.9, 0], [0, 3.6], [-1.9, 0]], 0.25, top(-41.8, -0.2, 3.2).multiply(place(0, 0, 0, 0, 0, a)).multiply(place(0, 6.2, 0)), { mat: "console-ash", weight: 0, only: "mesh", press: arms() })),
+    ...(cordOf === "snes-controller" ? [
+      ...printed("console-key", "SUPER NINTENDO", 5.6, top(-5.9, 21.2), { wide: 33.3, weight: 0.09, lean: 0.18, only: "mesh" }),
+      ...printed("console-key", "ENTERTAINMENT SYSTEM", 1.5, top(-5.9, 16.5), { wide: 33.5, lean: 0.18 }),
+    ] : [
+      ...printed(colours.words, "Nintendo", 3.7, top(-9.6, 23), { wide: 22.7, weight: 0.19 }),
+      ...printed(colours.words, "SUPER FAMICOM", 2.5, top(-3.9, 18.6), { wide: 34, weight: 0.17 }),
+    ]),
     // select and start
     ...[-13.6, 2.1].flatMap((x, i) => [
       sheet("hole", lozenge(8.5, 2.05), tilt(x, -4.6, 38), { weight: 0.3, lift: 0.08 }),

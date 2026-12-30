@@ -9,6 +9,7 @@ import { atDepth, bar, cable, circle, facing, type Gadget, inset, moveAll, type 
 import { layWire } from "../wire.ts";
 import { button, letter, roundCross } from "./controllers.ts";
 import { seam } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 type Frame = ReturnType<typeof place>;
 
@@ -122,6 +123,10 @@ const pad = (p: Pad, lay?: Lay): Gadget => {
   const dark: Material = "plastic-charcoal";
   const [LOBE, R, MID] = [p.lobe, p.r, -2.5];
   const [deep, at] = p.middle;
+  const dual = p.wire === "dualshock";
+  const ink = dual ? "shell-navy" : dark;
+  const makerZ = dual ? -11.5 : -9.7;
+  const flatFrom = at - deep / 2 + 4;
   const [out, high, back, upper, lower] = p.shoulder;
   // the pad is described with its face level at height 0 and the player towards +z, and then leant as it lies on a table
   const lean = place(0, p.lift, 0, -8.5, 0, 0);
@@ -144,7 +149,7 @@ const pad = (p: Pad, lay?: Lay): Gadget => {
         sheet("hole", roundRect(23, 11.5, 3, 3), facing.back(side * out, y, back), { weight: 0, lift: 0.08, only: "mesh" }),
         pushed(dark, roundRect(22, 10.5, 2.6, 3), 2.2, 0.8, facing.back(side * out, y, back + 0.2), { weight: 0.5, press: { names: [`${side < 0 ? "l" : "r"}${i + 1}`], travel: 1.5 } }, 2),
       ]),
-      { ...letter("stone-shade", side < 0 ? "L" : "R", 2.6, 0.45, top(side * out, back + 9.5, -1.5)), only: "mesh" },
+      ...printed("plug-grey", side < 0 ? "L" : "R", 2.35, top(side * out, back + 2.7, -1.5), { weight: 0.16 }),
       // the lobe's body with its grip, and the lobe's face with its sharp rim
       solid(body, grip(side, LOBE, R, p.grip), place(), { weight: 1.5, crease: 180, line: grip(side, LOBE, R, p.grip, p.plain ? 5 : 5) }),
       turned(body, [[R, -1.3], [R - 0.3, -0.45], [R - 1.2, 0]], place(side * LOBE, 0, 0), { only: "mesh" }, 44),
@@ -155,7 +160,10 @@ const pad = (p: Pad, lay?: Lay): Gadget => {
     ...arrowKeys(dark, top(-LOBE, 0), 2.6, p.plain ? 180 : 30),
     ...[0, 90, 180, 270].map((a) => seam([[-1.6, 0], [0, 1.5], [1.6, 0]], 0.3, top(-LOBE, 0, 0.06).multiply(place(0, 0, 0, 0, 0, a)).multiply(place(0, 15.6, 0)), { mat: "rubber-grey", weight: 0, only: "mesh" })),
     ...shapeKeys(dark, top(LOBE, 0), p.keys[0], p.keys[1], 2.4, p.plain),
-    // select, start and the two plain words
+    ...printed(ink, "SONY", dual ? 4.3 : 3.8, top(0, makerZ, MID), {
+      wide: 26, weight: 0.19, on: (_, y) => Math.sqrt(16 - Math.max(0, flatFrom - makerZ + y) ** 2) - 4,
+    }),
+    ...printed(ink, "PlayStation", 2.25, top(0, dual ? 0.5 : 3.7, MID), { wide: 15, weight: 0.14 }),
     pushed(dark, roundRect(7.4, 4.4, 0.9, 2), 1.3, 0.4, top(p.select[0], p.select[1], MID), { weight: 0.5, crease: p.plain ? 180 : 30, press: { names: ["select"], travel: 1 } }, 2),
     pushed(dark, start, 1.3, 0.4, top(p.start[0], p.start[1], MID), { weight: 0.5, crease: p.plain ? 180 : 30, press: { names: ["start"], travel: 1 } }, 2),
     { ...letter(dark, "SELECT", 2.1, 0.4, top(p.select[0], p.select[1] + 6, MID), { step: 1.9 }), only: "mesh" },

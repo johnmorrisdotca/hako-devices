@@ -66,8 +66,8 @@ const promo: Making = () => {
     ...dpad("button-magenta", 17, 5.2, 1.4, on(-27, 24, 0.8), { gap: 0.6, travel: 0.6 }),
     pushed("button-magenta", circle(5, 28), 1.6, 0.6, on(28, 24, 0.8), press("jump")),
     pill(-13, "game-a"), pill(-2.5, "time"), dot(7), dot(15),
-    dark(-13, 19, "GAME", 1.6), dark(-2.5, 19, "TIME", 1.6), dark(7, 19, "ALARM", 1.6), dark(15, 19, "ACL", 1.6),
-    dark(-27, 36.5, "CONTROLLER"), dark(28, 33, "JUMP"), dark(1, 30, "SUPER MARIO BROS.", 2.3), dark(27, 38, "NINTENDO"),
+    ...dark(-13, 19, "GAME", 1.6), ...dark(-2.5, 19, "TIME", 1.6), ...dark(7, 19, "ALARM", 1.6), ...dark(15, 19, "ACL", 1.6),
+    ...dark(-27, 36.5, "CONTROLLER"), ...dark(28, 33, "JUMP"), ...dark(1, 30, "SUPER MARIO BROS.", 2.3), ...dark(27, 38, "NINTENDO"),
   ];
   return { pieces };
 };
