@@ -2,7 +2,7 @@ import { filleted, type Corner } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { type Gadget, type Piece, place, roundRect, sheet } from "../solid.ts";
 import { at, type Face } from "./sbc-connectors.ts";
-import { batch, board, can, detail, part, type Part, passives, pitch, printBox, silk } from "./sbc-parts.ts";
+import { batch, board, can, chip, detail, part, type Part, passives, pitch, printBox, silk } from "./sbc-parts.ts";
 
 function fingers(face: Face, w: number, split: number, wide: boolean, reverse: boolean) {
   const step = wide ? 0.4 : 0.5;
@@ -143,3 +143,43 @@ function orinModule(nx: boolean): Gadget {
 
 export const jetsonOrinNano = () => orinModule(false);
 export const jetsonOrinNx = () => orinModule(true);
+
+export function jetsonTxOne(): Gadget {
+  const { pieces, top } = moduleBoard(true, false);
+  pieces.push(
+    ...processor(top, 41, 25, 20, 12, 12, "pcb-kit-graphite"),
+    ...memory(top, [39, 41.5, 12, 9]), ...memory(top, [52.5, 41.5, 12, 9]),
+    ...memory(top, [11.5, 24, 12, 9]), ...memory(top, [21, 9.5, 9, 9]),
+    part(top, "plastic-white", [13.5, 39, 17, 15], 2.2, 0, 0.6),
+    ...can(top, [62, 36, 6, 6], 2.4, "coil-grey"), ...can(top, [62, 28, 6, 6], 2.4, "coil-grey"),
+    ...can(top, [71.5, 25, 7, 7], 3, "coil-pearl"), ...can(top, [71.5, 14, 7, 7], 3, "coil-pearl"),
+    part(top, "plastic-white", [49, 8.5, 17, 5.5], 0.15, 0, 0.3),
+    ...passives(top, [
+      ...bank(6, 17, 9, true), ...bank(24, 17.5, 12), ...bank(27, 34.5, 10), ...bank(55, 17, 9, true),
+      ...bank(79, 20, 11, true), ...bank(63, 44, 9), ...bank(8, 8, 8), ...bank(30, 14.5, 10),
+      ...bank(59, 13, 7, true), ...bank(77, 9, 6),
+    ]),
+    ...marks(top, [["NVIDIA", 30, 26], ["ROHS", 35, 9]]),
+  );
+  return { pieces };
+}
+
+export function jetsonXavierNx(): Gadget {
+  const { pieces, top } = moduleBoard(false, true);
+  pieces.push(
+    part(top, "pcb-kit-lagoon", [34.8, 25, 34, 33], 0.9, 0, 0.4),
+    printBox(top, [34.8, 25, 34.6, 33.6]),
+    part(top, "alu-dark", [34.8, 25, 18, 16], 0.5, 0.9, 0.6, detail),
+    part(top, "alu", [34.8, 25, 17, 15], 0.8, 1.4, 0.6),
+    ...marks(top, [["NVIDIA", 34.8, 22], ["NVIDIA CORP", 24, 4.5], ["SANTA CLARA", 46, 4.5]]),
+    ...passives(top, [
+      ...bank(21, 12, 8, true), ...bank(48.5, 12, 8, true), ...bank(24, 43, 12),
+      ...bank(5, 22, 6, true), ...bank(64, 22, 6, true),
+    ]),
+  );
+  for (const x of [8.5, 61]) {
+    pieces.push(...chip(top, [x, 29.5, 10, 12], 1.1), ...can(top, [x, 16.5, 7.5, 7.5], 3.2, "coil-grey"),
+      ...can(top, [x, 8, 4.5, 4], 1.8, "coil-grey"));
+  }
+  return { pieces };
+}
