@@ -52,6 +52,29 @@ test("the family's view controls turn, tip, zoom and move the device, and anothe
   expect(problems).toEqual([]);
 });
 
+// Test machines have no graphics card, so the full light would never be drawn on them: the second half of this says there is one.
+test("the 3D view is lit in full on a graphics card, and more lightly without one", async ({ page, browserName }, info) => {
+  test.skip(!is3d(browserName) || info.project.name !== "chromium-desk");
+  const problems = watch(page);
+  const hero = page.locator("hako-device#hero");
+  const canvas = (name: string) => hero.evaluate((node, n) => node.shadowRoot?.querySelector("canvas")?.dataset[n] ?? "", name);
+  await page.goto(URL);
+  await expect(hero).toHaveAttribute("data-view", "3d", { timeout: 90_000 });
+  expect(await canvas("light")).toBe("plain");
+  await page.addInitScript(() => {
+    const real = WebGL2RenderingContext.prototype.getParameter;
+    WebGL2RenderingContext.prototype.getParameter = function (name: number) {
+      // 0x9246 is where a browser keeps the graphics card's own name
+      return name === 0x9246 ? "a graphics card" : real.call(this, name);
+    };
+  });
+  await page.reload();
+  await expect(hero).toHaveAttribute("data-view", "3d", { timeout: 90_000 });
+  expect(await canvas("light")).toBe("full");
+  await expect.poll(() => canvas("frames"), { timeout: 60_000 }).not.toBe("");
+  expect(problems).toEqual([]);
+});
+
 test("the bar shows one true zoom number, and More holds tilt, Front and moving it", async ({ page }) => {
   const problems = watch(page);
   await page.goto(URL);

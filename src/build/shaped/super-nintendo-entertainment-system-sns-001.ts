@@ -98,11 +98,11 @@ const DETAILS: Piece[] = [
   back.mark("slot", 0, 47, 3, 20, { cols: 15, gap: 5.5 }),
   back.mark("dark", -52, 32, 90, 0.6, { mat: "grey-shade" }),
   back.mark("panel", 47, 21.5, 100, 20, { r: 1.5, mat: "grey-shade" }),
-  back.mark("slot", 14, 22, 26, 9, { r: 1.5 }),
+  back.mark("slot", 14, 22, 26, 9, { r: 1.5, open: { tongue: [20, 2, 0, 12] } }),
   back.round("metal", 42, 20, 8),
-  back.round("slot", 42, 20, 3.6, { over: 1 }),
+  back.round("slot", 42, 20, 3.6, { over: 1, open: {} }),
   back.mark("slot", 56, 19, 6, 3),
-  back.round("slot", 80, 19, 8),
+  back.round("slot", 80, 19, 8, { open: { pins: [1] } }),
 ];
 
 /** The two short lines across the door near its ends. */

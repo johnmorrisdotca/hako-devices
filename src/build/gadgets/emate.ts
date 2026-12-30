@@ -77,8 +77,9 @@ function lower(open: boolean): Piece[] {
     body("hole", keyboardWell, 16, 16.8, { front: 0.35 }, horizontal, detail),
     body("case-ink", tray, 16, 17.3, { front: 0.55 }, horizontal, detail),
     ...keyboard(open),
-    stud("school-rim", 6.3, 1.4, 0.55, facing.top(-135, 24.7, -1), { weight: 0.5 }, 18),
-    sheet("hole", circle(4.1, 16), facing.top(-135, 26.1, -1), detail),
+    // the pen's holder: a collar round a pit, open for the pen to stand in
+    body("school-rim", circle(6.3, 18), -0.1, 1.3, { front: 0.55, holes: [circle(3.6, 16)] }, facing.top(-135, 24.8, -1), detail),
+    body("hole", circle(4, 16, -135, 1), 17.1, 17.5, {}, horizontal, detail),
     body("school-rim", circle(6.2, 18), -1.3, 1.1, { front: 0.65, holes: [circle(3.6, 16)] }, jack, detail),
     sheet("hole", circle(3.6, 16), jack, detail),
     ...[-1, 1].map((s) => rod("school-rim", 5.9, 18, place(s * 108, 27, -65, 0, 0, 90), detail, 16)),

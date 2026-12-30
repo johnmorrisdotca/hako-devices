@@ -1,5 +1,6 @@
 // CECHA01, the 60 GB launch console. The continuous arch and the vents on
 // the right end are visible in Evan-Amos's four corner views. Dimensions in mm.
+import { own } from "../ports-own.ts";
 import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import { PLAYSTATION_PLACES } from "../../playstation-moving.ts";
@@ -83,7 +84,7 @@ function cardReader(): Piece[] {
     const face = facing.front(x, y, z);
     return [
       sheet("console-slate", roundRect(width + 3, height + 2, 0.7, 1), face, { weight: 0.45 }),
-      ...(name === "sd-card" ? port("sd", facing.front(x, y, z + 0.1)) : [cardSlot(facing.front(x, y, z + 0.1), width, height)]),
+      ...(name === "sd-card" ? port("sd", facing.front(x, y, z + 0.1)) : cardSlot(facing.front(x, y, z + 0.1), width, height)),
       sheet("console-mist", circle(0.9, 10), facing.front(x - width / 2 + 3, y - 5, z), mesh),
     ];
   };
@@ -153,13 +154,11 @@ function rear(): Piece[] {
   return [
     ...grille(55), ...grille(-53),
     ...hdmiSocket(at(-15, 32)), ...netSocket(at(-39, 32)),
-    sheet("hole", roundRect(11, 10, 1.5, 2), at(-60, 32), { weight: 0.5 }),
-    sheet("console-slate", roundRect(8, 7, 0.8, 1), at(-60, 32, 0.1), mesh),
+    ...port("toslink", at(-60, 32)),
     sheet("steel", roundRect(24, 8, 0.7, 1), at(-82, 32), { weight: 0.5 }),
-    sheet("hole", roundRect(22, 6, 0.5, 1), at(-82, 32, 0.1), mesh),
+    ...own(roundRect(22, 6, 0.5, 1), at(-82, 32, 0.1), { pins: [12], ...mesh }),
     ...rocker(-140),
-    sheet("hole", [[-12, 7], [12, 7], [12, -4], [9, -7], [-9, -7], [-12, -4]], at(-140, 15), { weight: 0.7 }),
-    ...[[-6, 0], [6, 0], [0, 3]].map(([x, y]) => bar("steel", 1.7, 4, 1, 0, place(-140 + x, 15 + y, back - 0.8), mesh)),
+    ...port("mains-c14", at(-140, 15)),
   ];
 }
 

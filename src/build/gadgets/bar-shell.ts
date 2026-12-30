@@ -1,4 +1,5 @@
 import type { Material } from "../kit.ts";
+import { own } from "../ports-own.ts";
 import { circle, facing, inset, type Piece, place, type Point, roundRect, sheet, solid } from "../solid.ts";
 import { body, eased } from "./pocket-parts.ts";
 import type { Candybar } from "./candybar.ts";
@@ -13,7 +14,7 @@ export interface Mould {
   travel?: number;
   vents?: readonly Point[][];
   /** A socket on the foot, or a contact strip with a row of pins. */
-  ports?: readonly (readonly [x: number, z: number, width: number, height?: number, pins?: number])[];
+  ports?: readonly (readonly [x: number, z: number, width: number, height?: number, pins?: number, up?: number])[];
 }
 
 export const faceOf = (row: Candybar) => row.size[1] / 2 - (row.mould?.rise ?? 1.15);
@@ -59,18 +60,15 @@ export function barShell(
     }));
     for (const hole of holes) pieces.push(sheet("hole", hole, place(0, 0, base), { lift: 0, only: "mesh" }));
   }
-  for (const [x, z, width, height, pins] of row.mould?.ports ?? []) {
-    const at = facing.bottom(x, 0, z);
+  // `up` is how high a bowed foot stands there
+  for (const [x, z, width, height, pins, up = 0] of row.mould?.ports ?? []) {
+    const at = facing.bottom(x, up, z);
     if (!height) {
-      pieces.push(sheet("hole", circle(width / 2, 16), at, { weight: 0.45 }));
+      pieces.push(...own(circle(width / 2, 16), at, { pins: [1], weight: 0.45 }));
       continue;
     }
     const mouth = roundRect(width, height, Math.min(0.65, height * 0.35), 3);
-    pieces.push(sheet("hole", mouth, at, { weight: 0.45 }));
-    if (pins) for (let i = 0; i < pins; i++) {
-      const dx = (i - (pins - 1) / 2) * (width - 2) / pins;
-      pieces.push(sheet("gold", roundRect(0.42, height * 0.54, 0.09, 1), facing.bottom(x + dx, -0.09, z), { only: "mesh" }));
-    }
+    pieces.push(...own(mouth, at, { pins: pins ? [pins] : [], deep: 4, weight: 0.45 }));
   }
   return pieces;
 }

@@ -1,4 +1,5 @@
 import type { DeviceState } from "../../moving.ts";
+import { port as socketPort } from "../ports.ts";
 import { type Door, doorOf, type Making, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
@@ -66,7 +67,7 @@ export function rear(p: Piece[], x: number, y: number, z: number, port: "serial"
   if (port === "serial") p.push(...dSub(base.clone().multiply(place(-19)), false));
   else {
     const socket = base.clone().multiply(place(-17));
-    p.push(sheet("steel", circle(6.8, 16), socket), sheet("hole", circle(4.6, 16), socket, { lift: 0.12 }));
+    p.push(sheet("steel", circle(6.8, 16), socket), ...socketPort("mini-din-8", socket.clone().multiply(place(0, 0, 0.12))));
   }
   const supply = base.clone().multiply(place(wide / 2 - 20));
   p.push(...(port === "power" ? pinJack("plastic-grey", 5, 1.5, supply) : mainsSocket(supply)));

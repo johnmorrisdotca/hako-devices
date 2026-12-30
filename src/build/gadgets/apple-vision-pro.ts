@@ -14,6 +14,7 @@ import { flats, spot } from "./calculator-parts.ts";
 import { detail, fitted } from "./organiser-parts.ts";
 import { body, eased } from "./pocket-parts.ts";
 import { socketC } from "./usb-parts.ts";
+import { own } from "../ports-own.ts";
 import { crown, perforations, topButton } from "./wearable-parts.ts";
 
 const host = "apple-vision-pro";
@@ -239,7 +240,7 @@ export function visionBattery(): Gadget {
   return { pieces: [
     body("shell-silver", roundRect(69, 144, 19, 5), 0, 19, { front: 8.8, back: 8.8, steps: 3 }, facing.top(0, 0, 0), { weight: 1.6, plain: true }),
     ...socketC(facing.front(-17.5, 9.5, 72)),
-    sheet("hole", roundRect(13.2, 6.6, 3.2, 4), end, { weight: 0.5, lift: 0.1 }),
+    ...own(roundRect(13.2, 6.6, 3.2, 4), end, { deep: 11, pins: [12], weight: 0.5, lift: 0.1 }),
     sheet("hole", circle(0.7, 12, 10.5, 0), end, { weight: 0.4, lift: 0.1 }),
     sheet("console-slate", circle(0.55, 12, -10, 0), end, { weight: 0.4, lift: 0.1 }),
   ] };

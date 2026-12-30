@@ -170,7 +170,7 @@ function sockets(): Piece[] {
     body(shell, plate(-7.3, 4, 6.3, 33, 0.35, 2), 0, 5.5, { holes: mouths }, facing.right(39, 0, -9.7), detail),
     sheet("hole", circle(5.6, 24), serial, { ...detail, lift: 0.02 }),
     body("alu-dark", circle(5.6, 24), 0, 5, { holes: [circle(4.75, 24)] }, serial, detail),
-    sheet("hole", circle(4.75, 24), serial, { ...detail, lift: 0.6 }),
+    ...port("mini-din-8", serial.clone().multiply(place(0, 0, 0.6))),
     flats("steel", [[-2.3, 1.7], [0, 2.5], [2.3, 1.7], [-2.3, -0.4], [0, -0.4], [2.3, -0.4], [-1.2, -2.2], [1.2, -2.2]].map(([x, y]) => circle(0.39, 8, x, y)), serial, { ...detail, lift: 0.67 }),
     ...port("barrel", power),
   ];

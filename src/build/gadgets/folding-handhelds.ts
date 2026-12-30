@@ -1,4 +1,5 @@
 // The folding handhelds of the 3DS family, built from a row (handheld-rows.ts): a lower half with its keys and a lid with a screen, drawn shut; the lid opens about its hinge.
+import { own } from "../ports-own.ts";
 import { CARD_HIGH, type Fold, FOLDS, type Spot } from "../../handheld-rows.ts";
 import type { Making } from "../doors.ts";
 import { doorOf, opens } from "../doors.ts";
@@ -98,13 +99,13 @@ function edges(m: Fold): Piece[] {
   const under = (x: number, z: number, out = 0) => facing.bottom(x, -out, z);
   const half = m.w / 2;
   return [
-    hole(slot, 36, 4.2, 0.6),
+    ...own(roundRect(36, 4.2, 0.6, 2), slot, { pins: [17], weight: 0.4, lift: 0.08 }),
     sheet("hole", circle(1.8, 20), front(m.jack), { weight: 0.5, lift: 0.08 }),
     seam([...circle(2.9, 24), [2.9, 0]], 0.5, front(m.jack, 0.08), { mat: "console-grey", weight: 0.4 }),
     ...(m.pen === undefined ? [] : [hole(front(m.pen), 6.4, 5.4, 2.2), pushed(m.shell, roundRect(5.2, 4.2, 1.8, 4), 1, 0.4, front(m.pen), { weight: 0.5 })]),
     ...("front" in m.power ? [hole(front(m.power.front), 7, 4.4, 2), pushed("console-mist", roundRect(5.8, 3.4, 1.6, 4), 0.8, 0.3, front(m.power.front), press("power", 0.5))] : []),
     // behind: the socket to charge it, its two contacts, the light link and the strap's two holes
-    hole(rear(0), 7.6, 4.6, 0.8),
+    ...own(roundRect(7.6, 4.6, 0.8, 2), rear(0), { pins: [6], weight: 0.4, lift: 0.08 }),
     ...[-6.4, 6.4].map((x) => sheet("pad-gold", roundRect(2.6, 4.2, 0.6, 2), rear(x, 0.06), { weight: 0.4 })),
     hole(rear(-24.4), 11, 3.8, 1.2),
     ...[22, 27.4].map((x) => hole(rear(x), 2.8, 2.8, 0.8)),

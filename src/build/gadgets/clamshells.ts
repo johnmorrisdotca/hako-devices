@@ -1,4 +1,5 @@
 // Handhelds that open like a book, lying open on the table: the half with the keys flat, the lid leaning back on its hinge.
+import { own } from "../ports-own.ts";
 import type { Material } from "../kit.ts";
 import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, rod, roundRect, sheet, skin, solid, stood, stud } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
@@ -42,10 +43,10 @@ export function nintendoDs(): Gadget {
     // the black half below: open in front for the wide slot, with a step behind for the sockets
     bar("case-ink", 84, 6.6, 8, 1, place(-3, 3.6, -37), { weight: 0.6 }),
     stood("case-ink", belly, 7, 2, place(), { weight: 1 }),
-    sheet("hole", roundRect(58, 5.4, 0.4, 1), facing.front(0, 3.7, 32), { weight: 0.4 }),
+    ...own(roundRect(58, 5.4, 0.4, 1), facing.front(0, 3.7, 32), { pins: [24], deep: 8, weight: 0.4 }),
     sheet("hole", roundRect(11, 2.6, 0.5, 1), facing.front(-45, 4.4, 39.6), { weight: 0.4 }),
     pushed("plastic-grey", roundRect(3.4, 1.8, 0.4, 1), 1, 0.3, facing.front(-44, 4.4, 39.6), { weight: 0.4 }),
-    sheet("hole", roundRect(5, 3.4, 0.4, 1), facing.front(44.4, 4.2, 39.6), { weight: 0.4 }),
+    ...own(roundRect(5, 3.4, 0.4, 1), facing.front(44.4, 4.2, 39.6), { pins: [4], weight: 0.4 }),
     earphones(sheet("hole", circle(1.8, 18), facing.front(51.4, 4.2, 39.6), { weight: 0.4 })),
     // the silver half with its keys
     bar(shell, 66, 10, 8, 1.2, place(-0.7, 11.8, -37.4), { weight: 0.6 }),
@@ -76,8 +77,8 @@ export function nintendoDs(): Gadget {
     ...[[-46, 34.6], [43, 34.6], [-54, -15], [53, -15]].map(([x, z]) => pushed("rubber", roundRect(3.4, 3.4, 0.6, 1), 0.4, 0.1, facing.bottom(x, 0.1, z), { weight: 0.4 })),
     sheet("hole", roundRect(5, 26, 2.4, 4), facing.bottom(36, 0, -25), { weight: 0.5 }),
     // the sockets behind
-    sheet("hole", roundRect(34, 4, 0.5, 1), facing.back(-0.7, 3.7, -41), { weight: 0.5 }),
-    sheet("hole", roundRect(9.4, 4.4, 0.6, 1), facing.back(-30, 3.7, -41), { weight: 0.5 }),
+    ...own(roundRect(34, 4, 0.5, 1), facing.back(-0.7, 3.7, -41), { pins: [12], weight: 0.5 }),
+    ...own(roundRect(9.4, 4.4, 0.6, 1), facing.back(-30, 3.7, -41), { pins: [4], weight: 0.5 }),
     sheet("hole", roundRect(3, 2.6, 0.4, 1), facing.back(25, 3.9, -41), { weight: 0.4 }),
     stud("plastic-grey", 1.9, 0.8, 0.3, facing.back(33, 3.7, -41), { weight: 0.4 }, 18),
     ...moveAll(place(0, AXIS, REAR, -65), cover),
@@ -130,8 +131,8 @@ export function nintendo3ds(): Gadget {
     // behind: a grey strip with the sockets, the slot in its middle, and a key at each corner
     bar("console-mist", 89.6, 8.8, 6, 0.6, place(0, 4.9, -34.2), { weight: 0.6 }),
     ...[1, -1].map((s) => stood(pale, s > 0 ? corner : corner.map(([x, y]): Point => [-x, y]).reverse(), 8.4, 1, place(0, 0.8, 0), { weight: 0.8 })),
-    sheet("hole", roundRect(34, 5, 0.6, 1), facing.back(0, 4.6, -37.2), { weight: 0.5 }),
-    sheet("hole", roundRect(8, 4, 0.8, 1), facing.back(30, 4.6, -37.2), { weight: 0.5 }),
+    ...own(roundRect(34, 5, 0.6, 1), facing.back(0, 4.6, -37.2), { pins: [12], weight: 0.5 }),
+    ...own(roundRect(8, 4, 0.8, 1), facing.back(30, 4.6, -37.2), { pins: [4], weight: 0.5 }),
     ...[36.4, 23.8, 41.4, -41.6].map((x) => sheet("hole", roundRect(2.4, 2.4, 0.4, 1), facing.back(x, 4.6, -37.2), { weight: 0.4 })),
     sheet("hole", roundRect(4, 8, 1.2, 2), facing.back(-24.4, 5, -37.2), { weight: 0.4 }),
     sheet("bezel", roundRect(10, 5, 0.6, 1), facing.back(-33.6, 4.8, -37.2), { weight: 0.4 }),

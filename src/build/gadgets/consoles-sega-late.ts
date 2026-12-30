@@ -1,4 +1,5 @@
 // The smaller Mega Drive / Genesis bodies of 1993 and 1998. No page states their sizes: they are judged from photographs against the 118 mm cartridge.
+import { port } from "../ports.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { atHeight, bar, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood } from "../solid.ts";
@@ -8,8 +9,7 @@ const BODY: Material = "console-coal";
 const press = (name: string, travel: number) => ({ weight: 0.7, group: "buttons", press: { names: [name], travel } });
 const ninePin = (at: ReturnType<typeof place>): Piece[] => [
   sheet("plastic-gloss", [[-12, 5.8], [12, 5.8], [10, -5.8], [-10, -5.8]], at, { weight: 0.5, lift: 0.1 }),
-  sheet("hole", [[-9.4, 4.4], [9.4, 4.4], [7.6, -4.4], [-7.6, -4.4]], at, { weight: 0.5, lift: 0.2 }),
-  dots("steel", 0.55, [[-5.4, -2.7, 0, 2.7, 5.4].map((u): Point => [u, 1.5]), [-4.1, -1.4, 1.4, 4.1].map((u): Point => [u, -1.5])], at.clone().multiply(place(0, 0, 0.4)), { only: "mesh" }),
+  ...port("de-9", at, "plastic-black", true),
 ];
 const jack = (at: ReturnType<typeof place>): Piece[] => [sheet("plastic-gloss", circle(6.4, 24), at, { weight: 0.5, lift: 0.2 }), sheet("hole", circle(4.2, 20), at, { weight: 0.3, lift: 0.3 }), sheet("steel", circle(1.2, 10), at, { weight: 0, lift: 0.4 })];
 const oval = (a: number, b: number, n: number, seg = 56, x = 0, v = 0): Point[] => Array.from({ length: seg }, (_, k): Point => {

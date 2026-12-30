@@ -57,7 +57,24 @@ export const MAC_QUADRA_800 = tower({
   plinth: 10,
   // no photograph of it was opened: its front follows the 9500's order of bays
   front: (f) => [...cdDoor(f, -6, 318, 150), f.mark("dark", 0, 298, 186, 1.2), ...slot35(f, -6, 276), f.mark("dark", 0, 254, 186, 1.2), ...power(f, 84, 24)],
-  back: plainBack,
+  // measured off a photograph of a Power Macintosh 8100's back, the same case: the sockets in a column, two power sockets over the vent, four slot covers below
+  back: (b) => [
+    b.socket("db-25", -65, 232, true),
+    b.socket("aaui", -65, 183, true),
+    b.socket("da-15", -65, 139, true),
+    b.socket("adb", -65, 103),
+    b.socket("mini-din-8", -65, 81),
+    b.socket("mini-din-8", -65, 58),
+    b.jack(-65, 42, 7),
+    b.jack(-65, 29, 7),
+    b.round("key", -65, 271, 9),
+    b.socket("mains-c14", 22, 266),
+    b.socket("mains-c13", 54, 266),
+    b.mark("shell", 22, 315, 135, 50, { r: 2, mat: "console-white" }),
+    b.mark("dark", 24, 188, 130, 2.8, { rows: 12, gapY: 7 }),
+    // the edges of the four slot covers
+    ...[117, 96, 92, 71, 68, 47, 45, 24].map((y) => b.mark("dark", -1, y, 80, 1.1)),
+  ],
 });
 
 export const MAC_9500 = tower({

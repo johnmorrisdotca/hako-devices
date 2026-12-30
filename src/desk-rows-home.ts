@@ -51,7 +51,7 @@ export const HOME_DESK_ROWS: typeof GADGET_ROWS = [
   ["network-server-500-132", "Network Server 500/132", "classics", [419, 457, 622], {}],
   ["network-server-700-150", "Network Server 700/150", "classics", [419, 457, 622], {}],
   ["apple-isight-external", "iSight (external)", "classics", [35, 92, 60], {}],
-  ["apple-remote-2nd-generation", "Apple Remote (2nd generation)", "classics", [32, 119, 9], {}],
+  ["apple-remote-2nd-generation", "Apple Remote (2nd generation)", "classics", [32, 9, 119], {}],
   ["apple-iigs", "Apple IIGS", "classics", [279, 343, 117], { power: 1 }],
   ["apple-tv-4k-3rd-generation", "Apple TV 4K (3rd generation)", "classics", [93, 93, 31], { hdmi: 1, ethernet: 1, power: 1 }],
   ["amazon-fire-tv-cube-1st-generation", "Fire TV Cube (1st generation)", "classics", [86, 86, 77], { hdmi: 1, "usb-micro": 1, power: 1 }],

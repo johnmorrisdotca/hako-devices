@@ -15,8 +15,7 @@ const BODY: Material = "console-coal";
 const press = (name: string, travel: number) => ({ weight: 0.7, group: "buttons", press: { names: [name], travel } });
 const ninePin = (at: ReturnType<typeof place>): Piece[] => [
   sheet("plastic-gloss", [[-12, 5.8], [12, 5.8], [10, -5.8], [-10, -5.8]], at, { weight: 0.5, lift: 0.1 }),
-  sheet("hole", [[-9.4, 4.4], [9.4, 4.4], [7.6, -4.4], [-7.6, -4.4]], at, { weight: 0.5, lift: 0.2 }),
-  dots("steel", 0.55, [[-5.4, -2.7, 0, 2.7, 5.4].map((u): Point => [u, 1.5]), [-4.1, -1.4, 1.4, 4.1].map((u): Point => [u, -1.5])], at.clone().multiply(place(0, 0, 0.4)), { only: "mesh" }),
+  ...port("de-9", at, "plastic-black", true),
 ];
 /** A round socket in its plastic ring, with a pin in its middle unless it is the one for the ears. */
 const jack = (at: ReturnType<typeof place>, r = 5.6, ear = false): Piece[] => {

@@ -54,13 +54,13 @@ function screw(at: THREE.Matrix4, r: number): Piece[] {
 
 function shell(): Piece[] {
   const pieces: Piece[] = [
-    turned("case-black", [
+    turned("plastic-gloss", [
       [23, 0.55], [24, 0.55], [24.6, 0], [25.6, 0], [26.2, 0.8], [26.2, 13.7],
       [25.55, 14.3], [23.8, 14.3], [22.6, 15.7], [22.6, 50.8], [22.6, 63.2],
     ], place(), { weight: 1.15, crease: 75 }, 48, 26),
     grip(1.1, 26.5, 12.6, 50, 5),
-    turned("case-black", [[22.6, 50.6], [23.5, 50.8], [23.5, 62.8], [22.8, 63]], place(), fine, 36, 16),
-    turned("case-black", [[20.5, 62], [20.5, 70]], place(), { ...fine, only: "mesh" }, 28, 12),
+    turned("plastic-gloss", [[22.6, 50.6], [23.5, 50.8], [23.5, 62.8], [22.8, 63]], place(), fine, 36, 16),
+    turned("plastic-gloss", [[20.5, 62], [20.5, 70]], place(), { ...fine, only: "mesh" }, 28, 12),
     ...screw(facing.bottom(0, 0.55, 19.4), 2),
     ...screw(facing.bottom(0, 0.55, -19.4), 2),
     strokes("silk", [[[0, -3.5], [0, 3.5]], [[-0.8, 1.3], [0, 3.5], [0.8, 1.3]]], 0.28, side(70, 57.2, 23.6)),
@@ -109,7 +109,7 @@ function pin(angle: number, y: number): Piece[] {
 
 function carriage(): Piece[] {
   const pieces: Piece[] = [
-    solid("case-black", ring([[20, 63.2], [23.5, 63.2], [26.18, 65.3], [26.18, 77.6], [25.6, 78.4], [20, 78.4]], 48), place(), { weight: 1.15, crease: 70, line: ring([[20, 63.2], [23.5, 63.2], [26.2, 65.3], [26.2, 77.6], [25.6, 78.4], [20, 78.4]], 24) }),
+    solid("plastic-gloss", ring([[20, 63.2], [23.5, 63.2], [26.18, 65.3], [26.18, 77.6], [25.6, 78.4], [20, 78.4]], 48), place(), { weight: 1.15, crease: 70, line: ring([[20, 63.2], [23.5, 63.2], [26.2, 65.3], [26.2, 77.6], [25.6, 78.4], [20, 78.4]], 24) }),
     grip(65.5, 26.5, 12, 50, 5),
     sheet("alu", arch(0, 0, 20.4, 25.1, -110, 10, 18), facing.top(0, 78.48, 0), { weight: 0, tint: true, plain: true }),
     turned("plastic-gloss", [[8.5, 76], [19.8, 76], [20.5, 79.6], [19.6, 80.6], [18.5, 80.8], [17.3, 82.7], [8.5, 82.7]], place(), { weight: 0.5, crease: 80 }, 32, 20),

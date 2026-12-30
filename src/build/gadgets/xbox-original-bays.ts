@@ -1,4 +1,5 @@
 import { bays, cardDepth, DUKE } from "../../xbox-original-moving.ts";
+import { own } from "../ports-own.ts";
 import { bar, facing, type Piece, place, type Point, roundRect, sheet, solid, turned } from "../solid.ts";
 import { layer } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
@@ -68,7 +69,7 @@ export function sockets(key: keyof typeof bays): Piece[] {
         sheet("hole", cardMouth(), back, { ...mesh, lift: 0.15 }),
         sheet("hole", cardMouth(), facing.back(0,y,edge-0.55), { only:"drawing", weight:0.45 }),
         bar("plastic-black", 18.6, 6.3, 2.2, 0, back, mesh),
-        sheet("hole", roundRect(16, 3.4, 0.9, 2), back, { ...mesh, lift: 2.26 }),
+        ...own(roundRect(16, 3.4, 0.9, 2), back, { pins: [8], ...mesh, lift: 2.26 }),
         ...[-1, 1].map(side => bar("console-cinder", 1.5, 1.9, cardDepth - 4.5, 0,
           facing.back(side * 15.8, y - 4.95, edge + cardDepth), mesh)),
       ];

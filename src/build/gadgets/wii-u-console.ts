@@ -1,4 +1,5 @@
 import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
 import type { DeviceState } from "../../moving.ts";
 import { placesOf, plugOf } from "../../moving.ts";
 import { type Doored, doorOf, opens } from "../doors.ts";
@@ -106,8 +107,7 @@ export function powerSocket(at: ReturnType<typeof place>): Piece[] {
   const outer: Point[] = [[-8, -4], [-6, -5.6], [8, -5.6], [8, 5.6], [-6, 5.6], [-8, 4]];
   return [
     sheet("pad-gold", outer, at, { weight: 0.4 }),
-    sheet("hole", inset(outer, 1), at, { ...fine, lift: 0.13 }),
-    ...[-3.5, 3.5].map(x => sheet("steel", circle(1.25, 12, x), at, { ...fine, lift: 0.22 })),
+    ...own([[-6.4, -4.6], [7, -4.6], [7, 4.6], [-6.4, 4.6]], at, { ...fine, lift: 0.13, pins: [2] }),
   ];
 }
 
@@ -116,10 +116,9 @@ function rear(): Piece[] {
   return [
     ...powerSocket(back(65, 12)),
     sheet(black, roundRect(26, 12, 1, 2), back(37, 12), fine),
-    sheet("hole", [[-10, -4], [10, -4], [10, 2], [7, 4], [-7, 4], [-10, 2]], back(37, 12), { ...fine, lift: 0.16 }),
-    ...Array.from({ length: 6 }, (_, i) => sheet("steel", roundRect(1, 2, 0.2, 1), back(29 + i * 3, 12), { ...fine, lift: 0.24 })),
+    ...own([[-10, -4], [10, -4], [10, 2], [7, 4], [-7, 4], [-10, 2]], back(37, 12), { ...fine, lift: 0.16, pins: [6] }),
     sheet("wire-red", roundRect(10, 7, 0.9, 2), back(37, 28), fine),
-    sheet("hole", roundRect(7.2, 4.4, 0.5, 2), back(37, 28), { ...fine, lift: 0.15 }),
+    ...own(roundRect(7.2, 4.4, 0.5, 2), back(37, 28), { ...fine, lift: 0.15, pins: [2] }),
     ...hdmiSocket(back(10, 12)),
     ...[15, 24].flatMap(y => usbSocket(back(-66, y))),
     sheet("hole", roundRect(42, 39, 1, 2), air, { weight: 0.55 }),

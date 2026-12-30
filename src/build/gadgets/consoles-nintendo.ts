@@ -1,6 +1,8 @@
 // Home consoles with rounded cases whose tops slope to the front. Places are read off photographs of all four corners, set against each machine's own published size.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
 import type { Vec3 } from "../kit.ts";
-import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, type Solid, solid, stud, surface } from "../solid.ts";
+import { atDepth, atHeight, bar, circle, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, type Solid, solid, stud, surface } from "../solid.ts";
 import { type DeviceState, openOf } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Lay } from "../placing.ts";
@@ -34,12 +36,8 @@ export function superFamicom(_lay?: Lay, state?: DeviceState): Doored {
     const end = Array.from({ length: 9 }, (_, k): Point => [side * (w / 2 - r + r * Math.sin((Math.PI * k) / 8)), -r * Math.cos((Math.PI * k) / 8)]);
     const hole: Point[] = [...end, [-side * (w / 2), r], [-side * (w / 2), -r]];
     const at = front(side * 33, 21, 0.7);
-    const pins = [-15, -10.8, -6.6, -2.4, 4.4, 8.6, 12.8].map((x): Point => [side * x, 0]);
     return [
-      sheet("hole", side > 0 ? hole : [...hole].reverse(), at, { weight: 0.7 }),
-      pushed("console-stone", roundRect(17, 6.6, 0.8, 1), 0.7, 0, at.clone().multiply(place(-side * 8.7, 0, 0)), { weight: 0.5, plain: true }),
-      pushed("console-stone", roundRect(13.4, 6.6, 3, 3), 0.7, 0, at.clone().multiply(place(side * 8.6, 0, 0)), { weight: 0.5, plain: true }),
-      dots("hole", 1.15, [pins], at.clone().multiply(place(0, 0, 0.72)), { seg: 10 }),
+      ...own(side > 0 ? hole : [...hole].reverse(), at, { pins: [7], weight: 0.7 }),
     ];
   };
   const vent = (x: number) => {
@@ -100,11 +98,10 @@ export function superFamicom(_lay?: Lay, state?: DeviceState): Doored {
       // the back: vents that run over the edge, and the bay with the sockets
       ...Array.from({ length: 20 }, (_, i) => solid("hole", vent((i - 9.5) * 6.7), place(), { weight: 0, group: "vents" })),
       sheet("console-stone", roundRect(82, 10, 1, 1), back(-38, 19), { weight: 0.6 }),
-      sheet("hole", roundRect(21, 5.4, 0.6, 1), back(-12, 19), { weight: 0.5, lift: 0.12 }),
-      sheet("hole", circle(3.4, 20), back(-40, 19), { weight: 0.5, lift: 0.12 }),
-      sheet("steel", circle(1.4, 12), back(-40, 19), { weight: 0, lift: 0.2 }),
+      ...own(roundRect(21, 5.4, 0.6, 1), back(-12, 19), { pins: [12], weight: 0.5, lift: 0.12 }),
+      ...port("rca", back(-40, 19)),
       sheet("hole", roundRect(9, 3.4, 0.4, 1), back(-55, 19), { weight: 0.5, lift: 0.12 }),
-      sheet("hole", circle(4, 20), back(-70, 19), { weight: 0.5, lift: 0.12 }),
+      ...port("barrel", back(-70, 19)),
       ...[[-74, 96], [74, 96], [-74, -96], [74, -96]].map(([x, z]) => stud("rubber", 7, 2, 0.4, facing.bottom(x, 0, z), { only: "mesh" })),
       // the underside: the door of the expansion socket
       sheet("hole", roundRect(92, 24, 2, 2), facing.bottom(0, 0, -30), { weight: 0, only: "mesh" }),
@@ -169,11 +166,9 @@ export function wii(): Gadget {
       ...[-13, -4].flatMap((x) => usbSocket(back(x, 128.6).multiply(place(0, 0, 0, 0, 0, 90)))),
       ...Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => sheet("hole", roundRect(5.4, 5.4, 0, 1), back((i - 2) * 7, 81.4 + (j - 2) * 7), { weight: 0.3 }))).flat(),
       sheet("lid-red", [[-3.2, -4.4], [3.2, -4.4], [3.2, 4.4], [-1.4, 4.4], [-3.2, 2.6]], back(2.3, 41), { weight: 0.5 }),
-      sheet("hole", roundRect(3, 4.6, 0.3, 1), back(2.8, 41), { weight: 0, lift: 0.12 }),
-      sheet("hole", [[-5.4, -9], [-2.6, -12], [5.4, -12], [5.4, 12], [-2.6, 12], [-5.4, 9]], back(-13, 41), { weight: 0.5 }),
-      sheet("plastic-char", roundRect(3.4, 17, 0.3, 1), back(-12, 41), { weight: 0, lift: 0.12 }),
-      sheet("plastic-black", [[-7.5, -2.4], [-4.8, -5.2], [7.5, -5.2], [7.5, 5.2], [-4.8, 5.2], [-7.5, 2.4]], back(-10.4, 17), { weight: 0.5 }),
-      ...[-3.4, 3.4].map((x) => sheet("steel", circle(1.2, 10, x), back(-10, 17), { weight: 0, lift: 0.12 })),
+      ...own(roundRect(3, 4.6, 0.3, 1), back(2.8, 41), { pins: [2], weight: 0, lift: 0.12 }),
+      ...own([[-5.4, -9], [-2.6, -12], [5.4, -12], [5.4, 12], [-2.6, 12], [-5.4, 9]], back(-13, 41), { pins: [2], weight: 0.5 }),
+      ...own([[-7.5, -2.4], [-4.8, -5.2], [7.5, -5.2], [7.5, 5.2], [-4.8, 5.2], [-7.5, 2.4]], back(-10.4, 17), { pins: [6], weight: 0.5 }),
     ],
     prints: [{ id: "side", at: [w + 0.2, 130, 0], turn: [0, 90, 0], w: 110, h: 30 }],
   };

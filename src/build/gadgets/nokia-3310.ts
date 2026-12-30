@@ -1,6 +1,7 @@
 // The 2000 monochrome handset. H × W × D is 113 × 48 × 22 mm.
 // Proportions from the blue front and the six grey views. The cover
 // thicknesses, press travel, and battery dimensions are estimates.
+import { own } from "../ports-own.ts";
 import * as THREE from "three";
 import { type DeviceState, openOf, placesOf } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
@@ -302,7 +303,7 @@ function ends(): Piece[] {
     pushed("console-pale", roundRect(31.4, 9.5, 2.3, 3), 0.47, 0.16, sockets, fine, 2),
     ...[[-7.4, 2.4], [2.3, 1.75], [7.8, 0.85]].flatMap(([x, r]) => [
       sheet("case-silver", circle(r + 0.34, 14), facing.bottom(x, 0, -1.8), fine),
-      sheet("hole", circle(r, 14), facing.bottom(x, -0.08, -1.8), { weight: 0 }),
+      ...(r > 1 ? own(circle(r, 14), facing.bottom(x, -0.08, -1.8), { pins: [1], deep: 4, weight: 0 }) : [sheet("hole", circle(r, 14), facing.bottom(x, -0.08, -1.8), { weight: 0 })]),
     ]),
     ...[-4, -1.6].map(x => bar("gold", 1.35, 5.2, 0.4, 0, facing.bottom(x, -0.17, -1.8), hidden)),
     ...sides(),

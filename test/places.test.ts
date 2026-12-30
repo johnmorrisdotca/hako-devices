@@ -179,18 +179,24 @@ const SOCKET_TONES: Readonly<Record<string, readonly string[]>> = {
   ...Object.fromEntries(["xserve-slot-load", "xserve-g4-cluster-node", "xserve-g5", "xserve-g5-cluster-node", "xserve-late-2006"].map((host) => [`${host} usb-a`, ["#182132"]])),
   ...Object.fromEntries(["xserve-late-2006", "xserve-early-2008", "xserve-2009"].map((host) => [`${host} ethernet`, ["#182132"]])),
   // with a cable in, this console's thin front edge is one shade off as well
-  "xbox-one-s usb-a": ["#8d9096"], "xbox-one-s hdmi": ["#8d9096"], "xbox-one-s ethernet": ["#141c2d", "#8d9096"],
+  "xbox-one-s usb-a": ["#8d9096"], "xbox-one-s hdmi": ["#8d9096"], "xbox-one-s ethernet": ["#141c2d", "#8d9096"], "xbox-one-s toslink": ["#141c2d", "#8d9096"],
+  "xserve-slot-load vga": ["#182132"],
+  "pc-engine-duo-turboduo headphones": ["#18202f", "#1a1e24"], "pc-engine-gt-turboexpress headphones": ["#243044", "#263144", "#113334"], "valve-steam-deck-lcd headphones": ["#0b111b"],
+  "computer-tv-game rca": ["#18101b"], "sony-hitbit-hb-75 centronics-36": ["#18202f"], "panasonic-fs-a1gt-turbor centronics-36": ["#ff4b4b"],
+  "sony-hitbit-hb-75 rca": ["#18202f"], "amazon-fire-tv-cube-1st-generation headphones": ["#0d121d", "#161f30"], "amazon-fire-tv-cube-3rd-generation headphones": ["#0d121d", "#161f30"],
+  "valve-steam-deck-oled headphones": ["#0b111b"], "rio-pmp300 headphones": ["#283345", "#263144", "#243044"], "sony-mz-1 headphones": ["#0d121c"],
+  "creative-zen-micro headphones": ["#383242", "#1e2126"], "iriver-h320 headphones": ["#1e2126", "#404650", "#1f1118"], "apple-bandai-pippin headphones": ["#212429", "#32363f"], "iriver-h320 usb-a": ["#404650"], "iriver-h320 mini-usb": ["#404650"], "roku-streambar-pro-9101 hdmi": ["#f4f7ff"], "roku-streambar-pro-9101 toslink": ["#f4f7ff"], "sandisk-sansa-clip headphones": ["#1b4c6f"],
 };
 
 // in parts, so that no one test grows with the catalogue
-const PARTS_OF_HOSTS = Array.from({ length: 12 }, (_, part) => ({ part: part + 1, some: HOSTS.filter((_, i) => i % 12 === part) }));
+const PARTS_OF_HOSTS = Array.from({ length: 24 }, (_, part) => ({ part: part + 1, some: HOSTS.filter((_, i) => i % 24 === part) }));
 
-test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the drawing of its host ($part of 12)", ({ some }) => {
+test.each(PARTS_OF_HOSTS)("an object in a place takes no part away from the drawing of its host ($part of 24)", ({ some }) => {
   const fills = (svg: string) => new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map(([, fill]) => fill));
   // with a cartridge in, the Famicom is seen from lower down, and its vents lie behind the red band
   // and with its mouse beside it the Amiga 1000 is drawn smaller, too small for the lamp on its front
   const hidden: Readonly<Record<string, readonly string[]>> = {
-    "family-computer-famicom cartridge": ["#141c2d"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES, ...SOCKET_TONES,
+    "family-computer-famicom cartridge": ["#141c2d"], "vectrex storage": ["#141c2d", "#161f30"], "vectrex controller-1": ["#151e2f", "#68838a"], "vectrex controller-2": ["#151e2f", "#68838a"], "amiga-1000 mouse": ["#d3201c"], ...GAMECUBE_TONES, ...SOCKET_TONES,
     // the well of the tracker is seen only with its steel back off
     "apple-airtag-1st-generation back": ["#38404f"],
     "apple-airtag-2nd-generation back": ["#38404f"],

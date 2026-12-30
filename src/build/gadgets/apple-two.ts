@@ -2,6 +2,7 @@
 // the published ones; the places of the keys, the slits and the sockets are read off photographs or estimated. No logos.
 import type { Making } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
+import { port } from "../ports.ts";
 import { printed } from "./printed.ts";
 import { bar, type Piece, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
 
@@ -66,7 +67,7 @@ function second(m: Wedge, word: string): Piece[] {
     ...printed("console-silver", word, 8, place(-110, 85, 55, -31.3).multiply(place(0, 0, 0.55))),
     // the back: the slots the cards' cables leave by
     ...[-112, -56, 0, 56, 112].map((x) => sheet("hole", roundRect(36, 13, 2, 3), place(x, 62, -228, 0, 180), { weight: 0.6, lift: 0.2 })),
-    sheet("hole", roundRect(26, 20, 3, 3), place(-150, 28, -228, 0, 180), { weight: 0.6, lift: 0.2 }),
+    ...port("mains-c14", place(-150, 28, -228, 0, 180)),
   ];
 }
 

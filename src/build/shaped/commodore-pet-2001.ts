@@ -93,7 +93,7 @@ export const COMMODORE_PET_2001: DeskSpec = {
     back.mark("shell", 0, 156.5, 12, 3.4, { cols: 14, gap: 15, mat: "plastic-grey", over: 1 }),
     back.round("metal", 0, 176, 4.4, { cols: 5, gap: 86, over: 1, seg: 8 }),
     // the back, as seen from behind: three slots with the edges of the board in them, two plain plates, the lead's grommet, the fuse and the switch over its plate
-    ...([[-170, 53], [-94.5, 79], [-6, 78]] as const).flatMap(([x, w]) => [back.mark("slot", x, 14.5, w, 9.5, { over: 1 }), back.mark("metal", x, 14, w - 18, 2.4, { over: 2 })]),
+    ...([[-170, 53], [-94.5, 79], [-6, 78]] as const).flatMap(([x, w]) => [back.mark("slot", x, 14.5, w, 9.5, { over: 1, open: { deep: 8, tongue: [w - 18, 2.4, -0.5, 12] } }), back.mark("metal", x, 14, w - 18, 2.4, { over: 2 })]),
     back.mark("shell", 97.5, 74, 49, 35, { mat: "console-silver", over: 1 }),
     back.mark("shell", 152, 68, 58, 28, { mat: "plastic-white", over: 1 }),
     back.round("shell", 121, 31, 17, { mat: "plastic-char", over: 1 }),

@@ -209,6 +209,24 @@ export const MAC_630 = beigeBox({
   ],
 });
 
+// Measured off a photograph of a Power Macintosh 7500's back: the vent, the power outlet over the inlet, three slot covers and the row of sockets along the foot.
+const outriggerBack = (b: Face): Piece[] => [
+  b.mark("dark", -92, 96, 139, 3.4, { rows: 8, gapY: 8 }),
+  b.socket("mains-c14", 14, 118),
+  b.socket("mains-c13", 14, 88),
+  b.round("key", 14, 66, 7),
+  ...[117, 135, 153].map((x) => b.mark("shell", x, 78, 15, 98, { r: 1, mat: "alu" })),
+  b.mark("shell", 140, 138, 58, 22, { r: 1, mat: "console-white" }),
+  b.socket("db-25", -83, 28),
+  b.socket("ethernet", -13, 28),
+  b.socket("mini-din-8", 13, 39),
+  b.socket("mini-din-8", 13, 25),
+  b.socket("da-15", 42, 28),
+  b.socket("adb", 71, 28),
+  b.jack(87, 37, 7),
+  b.jack(87, 26, 7),
+];
+
 export const MAC_7200 = beigeBox({
   W: 365,
   D: 430,
@@ -221,7 +239,14 @@ export const MAC_7200 = beigeBox({
   runners: true,
   // from a photograph of a 7200: the slot over the disc door on the right, a blank door beside it, a speaker to the left, the power button under that
   front: (f, base) => [...slot35(f, 93, 128), ...cdDoor(f, 93, 88, 140), f.mark("shell", -30, 80, 96, 42, { r: 2 }), f.round("dark", -130, 80, 2.2, { cols: 10, rows: 8, gap: 3.6 }), ...power(f, -140, base - 8), f.mark("dark", 0, base + 2, 355, 1.2)],
-  back: plainBack,
+  // the 7500 and 7600 add the network connector of the older kind and the picture and sound sockets in a column of their own
+  back: (b) => [
+    ...outriggerBack(b),
+    b.socket("aaui", -39, 26),
+    ...[109, 94].flatMap((y) => [b.socket("rca", 69, y), b.socket("rca", 84, y)]),
+    b.socket("rca", 69, 77),
+    b.socket("s-video", 69, 59),
+  ],
 });
 
 export const MAC_4400 = beigeBox({
@@ -269,5 +294,6 @@ export const MAC_G3_DESKTOP = beigeBox({
     ...power(f, -130, base - 2),
     f.mark("dark", 0, base + 8, 356, 1.2),
   ],
-  back: plainBack,
+  // the same case as the 7500, photographed from behind
+  back: outriggerBack,
 });

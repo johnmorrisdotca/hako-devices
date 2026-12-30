@@ -1,5 +1,7 @@
 // The Amiga 1000 of 1985 and the two things that came with it: the case on its two walls, the keyboard that slides into the room under it, and the mouse. Three objects, each drawn on every side.
 // The keyboard's face and underside are traced from photographs taken straight on (public domain); the case and the mouse are measured from slanted ones, and the case's back and sides from photographs that were only looked at.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { WIRES } from "../../moving.ts";
@@ -15,7 +17,7 @@ type Frame = ReturnType<typeof place>;
 /** A socket with a row of pins in a metal shell, `wide` across its plate, on a face. */
 const shellSocket = (wide: number, at: Frame, plate = true): Piece[] => [
   ...(plate ? [sheet("steel", roundRect(wide, 12.6, 1.4, 2), at, { weight: 0.4 })] : []),
-  sheet("plastic-char", [[-(wide - 14) / 2, 4.2], [(wide - 14) / 2, 4.2], [(wide - 17) / 2, -4.2], [-(wide - 17) / 2, -4.2]], at, { weight: plate ? 0 : 0.4, lift: 0.14 }),
+  ...own([[-(wide - 14) / 2, 4.2], [(wide - 14) / 2, 4.2], [(wide - 17) / 2, -4.2], [-(wide - 17) / 2, -4.2]], at, { pins: [Math.round((wide - 17) / 2.77) + 1, Math.round((wide - 17) / 2.77)], weight: plate ? 0 : 0.4, lift: 0.14 }),
   ...(plate ? [-1, 1].map((side) => stud("steel", 2.3, 1.6, 0.3, at.clone().multiply(place((side * (wide - 6.4)) / 2, 0, 0)), { weight: 0, only: "mesh" }, 6)) : []),
 ];
 
@@ -78,7 +80,7 @@ export function amiga1000(): Gadget {
       // the back: the panel with its sockets, left to right as seen from behind: keyboard, printer, disk drive, serial, two for sound, monitor, the round one for a television, video
       line(box(339, 66), back(51.5, 69)),
       sheet("plastic-char", roundRect(10.5, 9, 0.6, 1), back(210.8, 55), { weight: 0.4 }),
-      sheet("hole", [[-3.8, -3.2], [3.8, -3.2], [3.8, 1.6], [1.6, 1.6], [1.6, 3.2], [-1.6, 3.2], [-1.6, 1.6], [-3.8, 1.6]], back(210.8, 55, 0.1), { weight: 0, only: "mesh" }),
+      ...port("rj-11", back(210.8, 55, 0.1)),
       ...shellSocket(53, back(174, 55)),
       ...shellSocket(51, back(117, 55)),
       ...shellSocket(54, back(59.5, 55)),
@@ -86,7 +88,7 @@ export function amiga1000(): Gadget {
       ...pinJack("plastic-white", 4.3, 5, back(-0.5, 55)),
       ...shellSocket(51, back(-39, 55)),
       stud("plastic-char", 7.6, 1.2, 0.3, back(-84.5, 55), { weight: 0.5 }, 24),
-      sheet("hole", circle(5.6, 20), back(-84.5, 55, 1.3), { weight: 0, only: "mesh" }),
+      ...port("din-8", back(-84.5, 55, 1.3)),
       ...pinJack("console-yellow", 4.3, 5, back(-111.5, 55)),
       sheet("hole", roundRect(94, 100, 1, 1), back(-167, 54), { weight: 0.5 }),
       solid("console-cream", bars, back(-167, 54, 0.1), { weight: 0, crease: 180, group: "grille" }),

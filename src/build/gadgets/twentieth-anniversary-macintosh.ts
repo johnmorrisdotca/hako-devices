@@ -13,6 +13,7 @@ import { flats, spot } from "./calculator-parts.ts";
 import { detail, fitted } from "./organiser-parts.ts";
 import { body, crossScrew } from "./pocket-parts.ts";
 import { dSub } from "./usb-parts.ts";
+import { own } from "../ports-own.ts";
 
 const host = "twentieth-anniversary-macintosh";
 const panel = place(0, 32, 101, -TAM_TILT);
@@ -181,10 +182,10 @@ function rearShell(): Piece[] {
     ...dSub(rear(0, 62, -92), false),
     stud(silver, 6, 2, 0.6, rear(107, 62, -92), { weight: 0.6, press: { names: ["power"], travel: 0.85 } }, 14),
     stud("rubber", 10, 7, 1.3, rear(86, 62, -92), { weight: 0.7, plain: true }, 16),
-    ...[43, 61].map(x => sheet("hole", circle(4, 12), rear(x, 62, -92), { weight: 0.45, lift: 0.12 })),
+    ...[43, 61].flatMap(x => own(circle(4, 8), rear(x, 62, -92), { deep: 8, pins: [1], weight: 0.45, lift: 0.12 })),
     ...[-43, -62].flatMap(x => [
       stud("steel", 6, 8, 0, rear(x, 62, -92), { weight: 0.5, plain: true }, 14),
-      sheet("hole", circle(4, 10), rear(x, 62, -100), { weight: 0.35, lift: 0.05 }),
+      ...own(circle(4, 8), rear(x, 62, -100), { deep: 7, pins: [1], weight: 0.35, lift: 0.05 }),
     ]),
     stud(silver, 9, 5, 0.7, rear(-97, 62, -92), { weight: 0.5, plain: true }, 14),
     sheet("hole", roundRect(3, 8, 1, 2), rear(-97, 62, -97), detail),

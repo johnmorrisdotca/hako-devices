@@ -1,4 +1,5 @@
 // Small hand remotes, standing on their lower edge with the keys to the viewer. Every key stands out of its face and goes down when pressed.
+import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, type Making, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
@@ -101,7 +102,7 @@ export function siriRemote1(): Gadget {
       ...key("play", circle(6.3, 32, -8.5, 46.2), z, "card-coal", "plastic-white", moved(-8.5, 46.2, PLAY)),
       ...key("volume-up", plate(2.4, 54.4, 14.5, 68.9, [0.1, 6, 6, 0.1]), z, "card-coal", "plastic-white", moved(8.45, 62.6, PLUS)),
       ...key("volume-down", plate(2.4, 39.7, 14.5, 54.2, [6, 0.1, 0.1, 6]), z, "card-coal", "plastic-white", moved(8.45, 46.2, MINUS)),
-      sheet("hole", roundRect(8, 2, 0.9, 3), facing.bottom(0, 0, 0), { weight: 0.3, lift: 0.03 }),
+      ...port("lightning", facing.bottom(0, 0, 0)),
     ],
   };
 }
@@ -128,7 +129,7 @@ export function siriRemote2(): Gadget {
       ...key("volume-down", plate(1.4, 50.1, 13.5, 63.6, [6, 0.1, 0.1, 6]), z, "card-coal", "plastic-white", moved(7.45, 56.4, MINUS)),
       // the Siri key on the right side
       solid("alu", layer(plate(-2.2, 102.8, 2.2, 117, 2), 0, 0.6, [], [0, 0.2]), facing.right(W / 2 - 0.1, 0, 0), { weight: 0.5, press: { names: ["siri"], travel: 0.35 } }),
-      sheet("hole", roundRect(8, 2.6, 1.2, 3), facing.bottom(0, 0, 0), { weight: 0.3, lift: 0.03 }),
+      ...port("lightning", facing.bottom(0, 0, 0)),
     ],
   };
 }

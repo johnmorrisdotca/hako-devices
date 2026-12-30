@@ -63,13 +63,13 @@ function box(): Piece[] {
   const socket = (x: number, y: number): Piece[] => [
     back.mark("shell", x, y, 20, 11, { r: 3, mat: "umber-shade", over: 1 }),
     back.mark("metal", x, y, 17, 8.4, { r: 2.6, over: 2 }),
-    back.mark("slot", x, y, 15.4, 7, { r: 2.2, over: 3 }),
+    back.mark("slot", x, y, 15.4, 7, { r: 2.2, over: 3, open: { pins: [5, 4] } }),
     back.round("metal", x, y + 1.4, 1.1, { cols: 5, gap: 1.6, over: 6, seg: 6 }),
     back.round("metal", x, y - 1.4, 1.1, { cols: 4, gap: 1.6, over: 6, seg: 6 }),
   ];
   const round = (x: number, y: number): Piece[] => [
     back.round("shell", x, y, 18, { mat: "umber-shade", over: 1 }),
-    back.round("slot", x, y, 14, { over: 2 }),
+    back.round("slot", x, y, 14, { over: 2, open: { pins: [3, 2] } }),
     ...[-60, -20, 20, 60, 100, 180, 260].map((degrees) => back.round("metal", x + 4 * Math.cos((degrees * Math.PI) / 180), y + 4 * Math.sin((degrees * Math.PI) / 180), 1.3, { over: 3, seg: 6 })),
   ];
   /** One arm of the handle and the blue disc on its hinge. */
@@ -93,10 +93,10 @@ function box(): Piece[] {
     ...socket(-98, 107),
     ...round(-71, 111),
     ...round(-51, 111),
-    back.mark("slot", 14.5, 99, 81, 18, { over: 1 }),
+    back.mark("slot", 14.5, 99, 81, 18, { over: 1, open: { deep: 8, tongue: [54, 2, 2, 12] } }),
     back.mark("shell", 15, 101, 54, 1.6, { mat: "pcb-green", over: 2 }),
     back.mark("metal", 15, 100, 2.6, 3, { cols: 12, gap: 1.4, over: 3 }),
-    back.mark("slot", 86.5, 107.5, 30, 22.5, { r: 2, over: 1 }),
+    back.mark("slot", 86.5, 107.5, 30, 22.5, { r: 2, over: 1, open: { pins: [3] } }),
     back.mark("metal", 86.5, 107, 1.6, 5, { cols: 3, gap: 5.4, over: 2 }),
     back.round("dark", 123, 102, 19, { mat: "umber-shade", over: 1 }),
     back.round("shell", 123, 102, 13, { mat: "plastic-umber", over: 2 }),

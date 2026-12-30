@@ -2,6 +2,7 @@
 import { CABLE_ROWS } from "./cables-moving.ts";
 import { CELL_ROWS } from "./round-cells.ts";
 import { COMPUTER_ROWS } from "./computer-rows.ts";
+import { CONSOLE_ROWS } from "./console-rows.ts";
 import { POCKET_TV_ROWS } from "./pocket-tv-rows.ts";
 export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
@@ -464,6 +465,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["ericsson-ga628", "Ericsson GA628", "classics", [49, 23, 130], { power: 1 }],
   ["ericsson-a1018", "Ericsson A1018", "classics", [49, 23, 130], { power: 1 }],
   ["ericsson-r320", "Ericsson R320", "classics", [50, 17, 132], { power: 1 }],
+  ...CONSOLE_ROWS,
   ["game-and-watch-mickey-and-donald-dm-53", "Game & Watch Mickey & Donald (DM-53)", "classics", null, {}],
   ["game-and-watch-pinball-pb-59", "Game & Watch Pinball (PB-59)", "classics", null, {}],
   ["game-and-watch-black-jack-bj-60", "Game & Watch Black Jack (BJ-60)", "classics", null, {}],
@@ -487,6 +489,8 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["game-and-watch-climber-dr-106", "Game & Watch Climber (DR-106)", "classics", null, {}],
   ["game-and-watch-super-mario-bros-ym-801", "Game & Watch Super Mario Bros. (YM-801)", "classics", null, {}],
   ["game-and-watch-super-mario-bros-ym-901-s", "Game & Watch Super Mario Bros. (YM-901-S)", "classics", null, {}],
+  ["apple-tv-hd", "Apple TV HD", "classics", [98, 98, 35], { "usb-c": 1, hdmi: 1, ethernet: 1, power: 1 }],
+  ["apple-tv-4k-2nd-generation", "Apple TV 4K (2nd generation)", "classics", [98, 98, 35], { hdmi: 1, ethernet: 1, power: 1 }],
 ];
 
 export { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS } from "./gadget-places.ts";

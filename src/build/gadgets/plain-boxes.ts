@@ -1,9 +1,9 @@
-// Plainer boxes and sticks: the Apple IIGS, the Network Server towers of 1996, the iSight camera, the aluminium remote of 2009, the Apple TV 4K of 2022 and the cube-shaped
+// Plainer boxes and sticks: the Apple IIGS, the Network Server towers of 1996, the Apple TV 4K of 2022 and the cube-shaped
 // streaming boxes. Where no size is published it is an estimate, and so are the places of bays, buttons and sockets.
 import type { Making } from "../doors.ts";
 import { port, type PortKind } from "../ports.ts";
 import { printed } from "./printed.ts";
-import { bar, lit, type Piece, place, pushed, roundRect, sheet, stud, turned } from "../solid.ts";
+import { bar, lit, type Piece, place, pushed, roundRect, sheet, stud } from "../solid.ts";
 
 function server(bays: number): Piece[] {
   const w = 419;
@@ -78,43 +78,9 @@ function sixteen(): Piece[] {
     sheet("plastic-char", roundRect(2.6, 11, 1.3, 3), place(100, 12.5, 171.5), { weight: 0.5, lift: 0.3 }),
     ...[-1, 1].flatMap((s) => Array.from({ length: 14 }, (_, i) => sheet("grey-shade", roundRect(62, 3.4, 1.7, 2), place(s * 92, 117, -158 + i * 8.6, -90), { weight: 0.35, lift: 0.3 }))),
     ...printed("plastic-char", "Apple IIGS", 8, place(-86, 62, 153.8)),
-    ...[-108, -80, -52, -24, 4, 32, 60].map((x) => sheet("hole", roundRect(17, 9, 2, 3), back(x, 48), { weight: 0.5, lift: 0.2 })),
-    sheet("hole", roundRect(26, 19, 3, 3), back(106, 48), { weight: 0.6, lift: 0.2 }),
-  ];
-}
-
-/** The camera: an aluminium barrel with a pierced face, the lens in its middle, standing on a little clip. */
-function camera(): Piece[] {
-  const lie = place(0, 40, -44, 90);
-  return [
-    turned("alu", [[0, 0], [16, 0], [17.5, 2], [17.5, 84], [16.5, 86]], lie, { weight: 1.4 }, 40, 24),
-    turned("plastic-black", [[16.5, 85.8], [13, 87.6], [8, 88], [0, 88]], lie, { weight: 0.8 }, 40, 24),
-    stud("black-glass", 6.5, 2.4, 1, place(0, 40, 43), { weight: 0.6 }),
-    sheet("led-power", roundRect(2.4, 2.4, 1.2, 4), place(0, 51.5, 44.4), { weight: 0.3 }),
-    bar("frosted", 12, 24, 8, 3, place(0, 14, -6), { weight: 0.9 }),
-    bar("frosted", 34, 6, 30, 3, place(0, 3, -6), { weight: 1 }),
-  ];
-}
-
-function remote(): Piece[] {
-  const top = (x: number, z: number, lift = 0) => place(x, 8.2 + lift, z, -90);
-  return [
-    bar("alu", 32, 8, 119, 3.6, place(0, 4, 0), { weight: 1.4 }),
-    stud("plastic-black", 12.5, 1, 0.4, top(0, -34), { weight: 0.8 }),
-    stud("alu", 5.6, 1.4, 0.4, top(0, -34), { weight: 0.6 }),
-    stud("plastic-black", 6.6, 1, 0.4, top(-7.4, -10), { weight: 0.7 }),
-    stud("plastic-black", 6.6, 1, 0.4, top(7.4, -10), { weight: 0.7 }),
-  ];
-}
-
-/** A square black puck: a top a little inset, a small light on the front and the sockets behind. */
-function puck(): Piece[] {
-  return [
-    pushed("plastic-black", roundRect(93, 93, 19, 8), 31, 4, place(0, 0, 0, -90), { weight: 1.5 }),
-    sheet("plastic-gloss", roundRect(66, 66, 13, 8), place(0, 31, 0, -90), { weight: 0.5, lift: 0.15 }),
-    ...printed("black-glass", "tv", 14, place(0, 31.3, 0, -90), { heavy: true }),
-    sheet("led-white", roundRect(2.4, 1.6, 0.8, 3), place(0, 13, 46.5), { weight: 0.3, lift: 0.2 }),
-    ...([[-20, 10, 9], [0, 15, 6], [20, 16, 12]] as const).map(([x, w, h]) => sheet("hole", roundRect(w, h, 1.5, 3), place(x, 14, -46.5, 0, 180), { weight: 0.5, lift: 0.2 })),
+    // game pad, disk drive, modem, printer, colour monitor, composite picture, keyboard and sound; two rows of pins' worth of room, so no screw posts
+    ...([[-111, "de-9-female"], [-80, "db-19"], [-50, "mini-din-8"], [-33, "mini-din-8"], [-6, "da-15"], [23, "rca"], [43, "adb"], [62, "phones"]] as const).flatMap(([x, kind]) => port(kind, back(x, 48), undefined, true)),
+    ...port("mains-c14", back(106, 48)),
   ];
 }
 
@@ -126,19 +92,16 @@ function cube(cloth: boolean): Piece[] {
     ...(cloth ? [sheet("plastic-gloss", roundRect(68, 68, 12, 8), top(0, 0), { weight: 0.5, lift: 0.15 })] : []),
     ...([[0, -18], [-18, 0], [18, 0], [0, 18]] as const).map(([x, z]) => stud("plastic-black", 5.5, 0.9, 0.4, top(x, z), { weight: 0.6 })),
     bar("led-blue", cloth ? 40 : 58, 1.6, 1.4, 0.6, place(0, cloth ? 70 : 76, 43), { weight: 0.4 }),
-    ...([[-24, 8, 8], [-6, 15, 6], [12, 8, 4], [26, 8, 8]] as const).map(([x, w, h]) => sheet("hole", roundRect(w, h, 1.5, 3), place(x, 16, -43, 0, 180), { weight: 0.5, lift: 0.2 })),
+    ...([[-24, "barrel"], [-6, "hdmi"], [12, "micro-usb"], [26, "phones"]] as const).flatMap(([x, kind]) => port(kind, place(x, 16, -43, 0, 180))),
   ];
 }
 
 const model = (pieces: () => Piece[]): Making => () => ({ pieces: pieces() });
 
 export const PLAIN_BOXES: Readonly<Record<string, Making>> = {
-  "apple-tv-4k-3rd-generation": model(puck),
   "amazon-fire-tv-cube-1st-generation": model(() => cube(false)),
   "amazon-fire-tv-cube-3rd-generation": model(() => cube(true)),
   "apple-iigs": model(sixteen),
   "network-server-500-132": model(() => server(5)),
   "network-server-700-150": model(() => server(7)),
-  "apple-isight-external": model(camera),
-  "apple-remote-2nd-generation": model(remote),
 };

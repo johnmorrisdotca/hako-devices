@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { onFace, type Piece } from "../desk.ts";
 import type { CapShape, KeyLayout, KeyRow } from "../keys.ts";
 import type { Material } from "../kit.ts";
+import type { PortKind } from "../ports.ts";
 
 /** A plane lying on a slope: x across, z down the slope from the point it starts at, y out of it. */
 export const slope = (from: { z: number; y: number; fall: number }) => new THREE.Matrix4().makeTranslation(0, from.y, from.z).multiply(new THREE.Matrix4().makeRotationX((from.fall * Math.PI) / 180));
@@ -52,11 +53,13 @@ const dee = (by: number): [number, number][] => [[-8.6, -5.1], [8.6, -5.1], [7.4
 export function rightSide(at: number) {
   const right = onFace("right", at);
   /** A thin plate lying on the right side at (x, y): its outline is [along the side, down], out of the face by `out`. */
-  const plate = (mat: Material, x: number, y: number, plan: readonly (readonly [number, number])[], out: number): Piece => ({ is: "plate", mat, plan, y0: 0, y1: out, fine: true, frame: new THREE.Matrix4().makeTranslation(at, y, -x).multiply(new THREE.Matrix4().makeRotationZ(-Math.PI / 2)).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)) });
+  const plate = (mat: Material, x: number, y: number, plan: readonly (readonly [number, number])[], out: number, hole?: readonly (readonly [number, number])[]): Piece => ({ is: "plate", mat, plan, hole, y0: 0, y1: out, fine: true, frame: new THREE.Matrix4().makeTranslation(at, y, -x).multiply(new THREE.Matrix4().makeRotationZ(-Math.PI / 2)).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)) });
   /** A nine-pin socket for a joystick: its shell, the dark inside, five pins over four. */
   const stick = (x: number, y: number, mat: Material = "plastic-grey"): Piece[] => [
     plate(mat, x, y, dee(0), 0.8),
     plate("hole", x, y, dee(1), 0.9),
+    // the shell stands out from the case, open towards the plug, with the pins inside it
+    { ...plate(mat, x, y, dee(0), 3.2, dee(1)), only: "mesh" },
     right.round("metal", x, y + 1.4, 1, { cols: 5, gap: 1.7, over: 12, seg: 6 }),
     right.round("metal", x, y - 1.4, 1, { cols: 4, gap: 1.7, over: 12, seg: 6 }),
   ];
@@ -68,7 +71,7 @@ export function backSide(at: number) {
   const back = onFace("back", at);
   const din = (x: number, y: number, mat: Material, shape: Partial<{ w: number; h: number; r: number }> = {}): Piece[] => [
     back.mark("shell", x, y + 0.2, shape.w ?? 17, shape.h ?? 15.4, { r: shape.r ?? 6, mat, over: 1 }),
-    back.round("slot", x, y, 12.6, { over: 2 }),
+    back.round("slot", x, y, 12.6, { over: 2, open: { pins: [3] } }),
     ...[-60, -20, 20, 60, 100, 180, 260].map((degrees) => back.round("metal", x + 3.6 * Math.cos((degrees * Math.PI) / 180), y + 3.6 * Math.sin((degrees * Math.PI) / 180), 1.1, { over: 3, seg: 6 })),
   ];
   return { back, din };
@@ -76,8 +79,8 @@ export function backSide(at: number) {
 
 /** The new sockets of the machines made again, in the opening where the user port was, 78 mm wide with its middle at `x` and its top edge at `y`: HDMI, network, and two USB. Each has its standard size, and they stand evenly. */
 export const newSockets = (face: ReturnType<typeof onFace>, x: number, y: number): Piece[] => {
-  const framed = (at: number, w: number, h: number, r = 0.6): Piece[] => [face.mark("metal", x + at, y - h / 2, w, h, { r, over: 2 }), face.mark("slot", x + at, y - h / 2, w - 1.6, h - 1.6, { r: r * 0.7, over: 3 })];
-  return [...framed(-27.9, 15, 5.5, 1.4), ...framed(-8.8, 16, 9.4), face.mark("light", x - 14.3, y - 0.7, 2.6, 1, { mat: "led-green", over: 3 }), ...framed(10.1, 14.5, 6), ...framed(28.2, 14.5, 6)];
+  const framed = (socket: PortKind, at: number, w: number, h: number, r = 0.6): Piece[] => [face.mark("metal", x + at, y - h / 2, w, h, { r, over: 2 }), face.mark("slot", x + at, y - h / 2, w - 1.6, h - 1.6, { r: r * 0.7, over: 3, socket })];
+  return [...framed("hdmi", -27.9, 15, 5.5, 1.4), ...framed("ethernet", -8.8, 16, 9.4), face.mark("light", x - 14.3, y - 0.7, 2.6, 1, { mat: "led-green", over: 3 }), ...framed("usb-a", 10.1, 14.5, 6), ...framed("usb-a", 28.2, 14.5, 6)];
 };
 /** What the machines made again have on their right side beside the joystick sockets: a square switch and a barrel socket. */
 export const newPower = (right: ReturnType<typeof onFace>, x: number, y: number): Piece[] => [
@@ -85,5 +88,5 @@ export const newPower = (right: ReturnType<typeof onFace>, x: number, y: number)
   right.mark("slot", x, y, 10.5, 11, { over: 2 }),
   right.mark("dark", x, y + 2.4, 9.4, 5, { mat: "plastic-char", over: 3 }),
   right.mark("shell", x + 16.5, y, 9, 11, { mat: "plastic-grey", over: 1 }),
-  right.round("slot", x + 16.5, y + 0.6, 6.6, { over: 2 }),
+  right.round("slot", x + 16.5, y + 0.6, 6.6, { over: 2, socket: "barrel" }),
 ];

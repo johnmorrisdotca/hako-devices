@@ -1,4 +1,5 @@
 import { type DeviceState, openOf } from "../../moving.ts";
+import { own } from "../ports-own.ts";
 import { roundButton } from "../buttons.ts";
 import type { Doored } from "../doors.ts";
 import { filleted } from "../forms.ts";
@@ -104,10 +105,9 @@ function sockets(): Piece[] {
     bar("pad-dove", 16.8, 1.5, 0.9, 0, rear.clone().multiply(place(0, 0.3, 0.15)), detail),
     ...button("sync", 0.7, white, 2.2, 1.2, facing.back(-15.5, 33, -42.8), { seg: 14, edge: 0.35 }),
     bar("plug-grey", 19.5, 5.2, 1.25, 1.3, front, { ...detail }),
-    sheet("hole", circle(1.45, 14), front, { ...detail, lift: 1.32 }),
+    ...own(circle(1.45, 14), front, { pins: [1], ...detail, lift: 1.32 }),
     ...sides.flatMap(side => [
-      sheet("hole", roundRect(5, 2.7, 0.8, 2), facing.front(side * 5.2, 22.4, 19.9), { ...detail, lift: 0.07 }),
-      ...[-1, 1].map(i => sheet("pad-gold", circle(0.45, 8), facing.front(side * 5.2 + i, 22.4, 19.9), { ...detail, lift: 0.12 })),
+      ...own(roundRect(5, 2.7, 0.8, 2), facing.front(side * 5.2, 22.4, 19.9), { pins: [2], ...detail, lift: 0.07 }),
     ]),
   ];
 }

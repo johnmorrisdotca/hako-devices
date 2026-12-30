@@ -2,6 +2,7 @@ import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, type Making, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
+import { own } from "../ports-own.ts";
 import { circle, dots, facing, grid, inset, type Piece, place, type Point, pushed, roundRect, sheet, stud } from "../solid.ts";
 import { flats, spot, strokes } from "./calculator-parts.ts";
 import { arms } from "./controllers.ts";
@@ -36,7 +37,7 @@ export function jackAt(x: number, z: number, radius: number): Piece[] {
   const bore = circle(radius, 16);
   return [
     body("alu-dark", circle(radius + 0.85, 16), -0.9, 0.65, { front: 0.38, holes: [bore] }, facing.bottom(x, 0, z), { weight: 0.45 }),
-    sheet("hole", bore, facing.bottom(x, 0, z), { weight: 0.45 }),
+    ...own(bore, facing.bottom(x, 0, z), { pins: [1], deep: 4, weight: 0.45 }),
   ];
 }
 
@@ -251,7 +252,7 @@ function lifeDrive(_lay?: Parameters<Making>[0], state?: DeviceState): Doored {
     ...keys, ...navigator(19.1, 20.6, 16.3, 8, "alu-dark", "palm-silver"),
     ...jackAt(-21, -8.5, 1.85),
     body("alu-dark", inset(port, -0.75), -0.6, 0.62, { front: 0.32, holes: [port] }, facing.bottom(3, 0, -9), { weight: 0.45 }),
-    sheet("hole", port, facing.bottom(3, 0, -9), { weight: 0.5 }),
+    ...own(port, facing.bottom(3, 0, -9), { pins: [10], deep: 4, weight: 0.5 }),
     sheet("case-ink", roundRect(4, 1.7, 0.6, 2), facing.top(0, 121, -1.9), { weight: 0.45 }),
     stud("case-ink", 2.7, 0.7, 0.3, facing.top(32, 120, -11), detail, 16),
   ] };

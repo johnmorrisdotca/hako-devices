@@ -29,8 +29,8 @@ export interface PlannedDevice {
  * @example
  * ```ts
  * import { COVERED, type CoveredDevice } from "@johnmorrisdotca/hako-devices";
- * const hd: CoveredDevice | undefined = COVERED.find((machine) => machine.key === "apple-tv-hd");
- * console.log(hd?.mesh); // apple-tv-4k-1st-generation
+ * const newton: CoveredDevice | undefined = COVERED.find((machine) => machine.key === "messagepad-2100");
+ * console.log(newton?.mesh); // messagepad-2000
  * ```
  */
 export interface CoveredDevice {

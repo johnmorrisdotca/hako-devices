@@ -10,6 +10,7 @@ import {
   DirectionalLight,
   SrcColorFactor,
   type Group,
+  MathUtils,
   Mesh,
   MeshBasicMaterial,
   type MeshStandardMaterial,
@@ -27,7 +28,7 @@ import {
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 
-/** A photographer's studio: pale walls and floor, a wide lamp overhead, a tall one on each side and a low one in front. */
+/** A photographer's studio: pale walls and floor, two wide lamps high up, one toward the front and one toward the back, a tall one on each side and a low one in front. None hangs straight overhead, or a face turned up would mirror it and a black one would look grey. */
 export function studio(): Scene {
   const scene = new Scene();
   const box = new BoxGeometry();
@@ -47,7 +48,8 @@ export function studio(): Scene {
     mesh.position.set(x, y, z);
     scene.add(mesh);
   };
-  lamp(9, 0.1, 6, 0, 5.8, 1.5, 8.5);
+  lamp(9, 0.1, 3.5, 0, 5.8, 4.2, 6);
+  lamp(9, 0.1, 2.5, 0, 5.8, -3, 6.5);
   lamp(0.1, 7, 3, -9.5, 1.5, 3, 12);
   lamp(0.1, 6, 1.6, 9.5, 1.5, 4, 8.5);
   lamp(5, 3, 0.1, 3, 2.5, 9.6, 5);
@@ -67,9 +69,9 @@ function keyLight(device: Object3D, scene: Scene): void {
   light.position.copy(centre).add(new Vector3(0.55, 1.25, 0.75).normalize().multiplyScalar(reach * 3));
   light.target.position.copy(centre);
   light.castShadow = true;
-  light.shadow.mapSize.set(2048, 2048);
-  light.shadow.radius = 9;
-  light.shadow.blurSamples = 20;
+  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.radius = 4.5;
+  light.shadow.blurSamples = 8;
   Object.assign(light.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: reach, far: reach * 5 });
   light.shadow.normalBias = reach * 0.0012;
   light.shadow.bias = -0.0004;
@@ -145,6 +147,14 @@ function grain(material: MeshStandardMaterial, room: Room): void {
   material.needsUpdate = true;
 }
 
+/** Without the grain's shader, a dark moulded surface still gives back less of the studio, or black would look grey. */
+function dim(material: MeshStandardMaterial, scene: Scene): void {
+  if (material.metalness > 0.5 || material.roughness < 0.2 || material.name.startsWith("screen") || material.name.startsWith("led-")) return;
+  const { r, g, b } = material.color;
+  material.envMap = scene.environment;
+  material.envMapIntensity = scene.environmentIntensity * (0.4 + 0.6 * MathUtils.smoothstep(Math.max(r, g, b), 0, 0.3));
+}
+
 /** The dark in gaps and corners, drawn over the finished picture. */
 export class Gaps {
   private pass: GTAOPass;
@@ -198,17 +208,32 @@ export class Gaps {
   }
 }
 
-/** Dresses a device that has just been loaded: its grain, its shadows, the lamp, and the dark in its gaps. `unlit` are the things about it that throw no shadow and are not solid. */
-export function dress(scene: Scene, camera: PerspectiveCamera, device: Object3D, unlit: readonly Object3D[]): Gaps {
+/** Whether there is no graphics hardware, so the processor works out every pixel. */
+function drawnByProcessor(gl: WebGLRenderingContext | WebGL2RenderingContext): boolean {
+  let name = String(gl.getParameter(gl.RENDERER));
+  // some browsers give the same word for every machine there, and keep the real name behind an extension
+  if (name === "WebKit WebGL") name = String(gl.getParameter(gl.getExtension("WEBGL_debug_renderer_info")?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER));
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
+
+/**
+ * Dresses a device that has just been loaded: its grain, its shadows, the lamp, and the dark in its gaps. `unlit` are the things about it that throw no shadow and are not solid.
+ * Without graphics hardware the lamp throws no shadow, and the grain and the dark in the gaps are left out: they cost seconds there. The canvas says which in `data-light`.
+ */
+export function dress(renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera, device: Object3D, unlit: readonly Object3D[]): Gaps | null {
+  const fine = !drawnByProcessor(renderer.getContext());
+  renderer.shadowMap.enabled = fine;
+  renderer.domElement.dataset.light = fine ? "full" : "plain";
   const room = roomOf(device);
   const clear: Object3D[] = [...unlit];
   device.traverse((node) => {
     if (!(node instanceof Mesh)) return;
     const material = node.material as MeshStandardMaterial;
-    grain(material, room);
+    if (fine) grain(material, room);
+    else dim(material, scene);
     node.castShadow = node.receiveShadow = !material.transparent;
     if (material.transparent) clear.push(node);
   });
   keyLight(device, scene);
-  return new Gaps(scene, camera, new Box3().setFromObject(device).getSize(new Vector3()).length(), clear);
+  return fine ? new Gaps(scene, camera, new Box3().setFromObject(device).getSize(new Vector3()).length(), clear) : null;
 }

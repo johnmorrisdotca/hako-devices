@@ -1,5 +1,6 @@
 import type { Making } from "../doors.ts";
 import { filleted } from "../forms.ts";
+import { own } from "../ports-own.ts";
 import { circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, stud } from "../solid.ts";
 import { flats, spot } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
@@ -120,7 +121,7 @@ function centroBand(): Piece[] {
     for (const t of [-1, 1]) {
       const app = s < 0 ? (t > 0 ? "phone" : "calendar") : (t > 0 ? "home" : "mail");
       keys.push({
-        name: app, outline: spot(s * 14.4, 37.4 + t * 3.65, 9.7, 6.9, 1.1, 2),
+        name: app, outline: spot(s * 14.4, 37.4 + t * 3.65, 9.7, 6.9, 1.1, 1),
         mat: "palm-silver", ink: "palm-writing",
         says: [{ lines: t < 0 ? [
           [[-1.6, 1], [1.6, 1], [1.6, -1], [-1.6, -1], [-1.6, 1]],
@@ -162,7 +163,7 @@ function centro(): Piece[] {
     body("palm-gunmetal", roundRect(24, 5.8, 1.3, 3), -0.8, 0.65, {
       front: 0.38, holes: [roundRect(21.4, 3.5, 0.65, 3)],
     }, plug),
-    sheet("hole", roundRect(21.4, 3.5, 0.65, 3), facing.bottom(3, 0.65, -8.5), detail),
+    ...own(roundRect(21.4, 3.5, 0.65, 3), facing.bottom(3, 0.65, -8.5), { pins: [10], deep: 4, ...detail }),
     ...jackAt(-13, -8.5, 1.45),
   ];
 }

@@ -1,4 +1,5 @@
 // The first home consoles with cartridges. Places are read off photographs of all four corners, set against each machine's own published size.
+import { own } from "../ports-own.ts";
 import { printed } from "./printed.ts";
 import { port } from "../ports.ts";
 import type * as THREE from "three";
@@ -27,7 +28,7 @@ export function nes(_lay?: Lay, state?: DeviceState): Doored {
     const hole: Point[] = [[-5, -8.4], [1.6, -8.4], [5.2, -4.8], [5.2, 3.6], [0.4, 8.4], [-5, 8.4]];
     return [
       sheet("plastic-grey", roundRect(15.4, 21.4, 2, 2), at, { weight: 0.5 }),
-      sheet("hole", hole, at, { weight: 0.5, lift: 0.12 }),
+      ...own(hole, at, { pins: [4, 3], weight: 0.5, lift: 0.12 }),
       dots("plastic-grey", 1.25, [...[-5.4, -1.8, 1.8, 5.4].map((y): Point[] => [[-2.4, y]]), ...[-3.6, 0, 3.6].map((y): Point[] => [[2, y]])], at.clone().multiply(place(0, 0, 0.12)), { seg: 10 }),
     ];
   };

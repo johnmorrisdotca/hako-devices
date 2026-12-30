@@ -6,6 +6,7 @@ import { band, outlineOfRing, type Ring, wedge } from "./calculator-body.ts";
 import { digits } from "./calculator-letters.ts";
 import { type CalculatorKey, type CapKind, flats, framed, keypad, type Says, spot, strokes, words } from "./calculator-parts.ts";
 import { seam } from "./parts.ts";
+import { own } from "../ports-own.ts";
 
 /**
  * The TI-30 of 1976: 148 by 78 by 36 mm (Datamath Calculator Museum). A black wedge, thick behind the display and thin at the foot, its face a little smaller than its middle; the red pane leans
@@ -78,7 +79,7 @@ export function ti30(): Gadget {
       ...words(print, front(0, 0, 0.62)),
       ...keypad(keys, kinds, front(0, 0, 0.62)),
       // the socket for the charger on the right side
-      sheet("hole", spot(0, 0, 5, 9, 0.6, 1), facing.right(38.75, 82, -13.4), { weight: 0.4, lift: 0.16 }),
+      ...own(spot(0, 0, 5, 9, 0.6, 1), facing.right(38.75, 82, -13.4), { pins: [1], weight: 0.4, lift: 0.16 }),
       // the back: the door of the battery, under where the maker's words are on the real one; its place and size are estimates
       seam([...spot(0, 0, 52, 40, 2, 2), [26, 18]], 0.5, rear(0, 62), { weight: 0.6 }),
       ...[-1.6, 0, 1.6].map((y) => bar("calc-case", 14, 0.7, 0.8, 0.2, rear(0, 78).multiply(place(0, y, 0.2)), { weight: 0.3 })),
@@ -165,8 +166,8 @@ export function hp35(): Gadget {
       seam([...spot(0, 0, 50, 62, 2, 2), [25, 29]], 0.5, rear(0, 72), { weight: 0.6 }),
       ...[-1.6, 0, 1.6].map((y) => bar("calc-soot", 14, 0.7, 0.8, 0.2, rear(0, 98).multiply(place(0, y, 0.2)), { weight: 0.3 })),
       ...[[-29, 13], [29, 13], [-29, 134], [29, 134]].map(([x, y]) => stud("rubber", 4, 0.9, 0.3, rear(x, y), { weight: 0.5 }, 18)),
-      sheet("hole", spot(0, 0, 15, 5.4, 1), facing.top(-20, 149.4, -20), { weight: 0.5, lift: 0.3 }),
-      ...[-4.4, 0, 4.4].map((x) => stud("gold", 0.8, 1, 0.2, facing.top(-20 + x, 148.7, -20), { weight: 0 }, 10)),
+      ...own(spot(0, 0, 15, 5.4, 1), facing.top(-20, 149.4, -20), { pins: [3], weight: 0.5, lift: 0.3 }),
+      ...[-4.4, 0, 4.4].map((x) => stud("gold", 0.8, 1, 0.2, facing.top(-20 + x, 148.7, -20), { weight: 0, only: "drawing" }, 10)),
     ],
   };
 }

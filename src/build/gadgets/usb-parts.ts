@@ -1,4 +1,5 @@
 // What sticks and adapters for USB share: the two plugs, the sockets and slots of a card reader, and a short cable that comes round beside the device with its plug.
+import { own } from "../ports-own.ts";
 import { port } from "../ports.ts";
 import type * as THREE from "three";
 import type { Material, Vec3 } from "../kit.ts";
@@ -60,7 +61,7 @@ export function plugC(at: Frame, long = 6.6, size?: readonly [number, number]): 
 /** The socket for that plug. */
 export const socketC = (at: Frame): Piece[] => port("usb-c", at);
 /** A slot for a card: `wide` and `high`, its corners round. */
-export const cardSlot = (at: Frame, wide: number, high: number, more: Partial<Solid> = {}): Piece => sheet("hole", roundRect(wide, high, Math.min(0.4, high / 3), 2), at, { weight: 0.4, lift: 0.05, ...more });
+export const cardSlot = (at: Frame, wide: number, high: number, more: Partial<Solid> = {}): Piece[] => own(roundRect(wide, high, Math.min(0.4, high / 3), 2), at, { pins: [9], deep: 10, weight: 0.4, lift: 0.05, ...more });
 
 /** The middle line of a short cable that leaves the left end of a device, turns round towards the viewer and runs along the device's front: `length` long, from `from` to where the plug's sleeve begins, `ahead` in front and `high` up. */
 export function comesRound(from: Vec3, ahead: number, high: number, length: number, straight = 5): Vec3[] {

@@ -1,4 +1,6 @@
 // Home consoles in matt black. Places are read off photographs of all four corners, set against each machine's own published size.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
 import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, grid, place, type Point, pushed, roundRect, sheet, skin, solid } from "../solid.ts";
 import { hdmiSocket, mainsSocket, netSocket, seam, slats } from "./parts.ts";
 
@@ -33,7 +35,7 @@ export function ps2(): Gadget {
   };
   const card = (x: number) => [
     pushed("console-cinder", roundRect(42.6, 9.4, 0.5, 1), 2, 0.3, front(x, 61.6, -5), { weight: 0.5, plain: true }),
-    sheet("hole", roundRect(40, 2.6, 0.4, 1), front(x, 64, -2.9), { weight: 0, only: "mesh" }),
+    ...own(roundRect(40, 2.6, 0.4, 1), front(x, 64, -2.9), { pins: [8], weight: 0, only: "mesh" }),
   ];
   const pads = (x: number) =>
     [-12.4, 0, 12.4].flatMap((dx) => [
@@ -47,9 +49,9 @@ export function ps2(): Gadget {
       sheet("console-blue", roundRect(38, 24, 0.8, 1), low(-127, 15.4), { weight: 0.7 }),
       ...[23.4, 14].flatMap((y) => [
         sheet("steel", roundRect(14, 5.8, 0.5, 1), low(-135, y), { weight: 0.5, lift: 0.1 }),
-        sheet("hole", roundRect(12.8, 4.6, 0.3, 1), low(-135, y), { weight: 0, lift: 0.16 }),
+        ...port("usb-a", low(-135, y)),
       ]),
-      sheet("hole", roundRect(7.4, 5, 0.6, 1), low(-118.4, 21.4), { weight: 0.5, lift: 0.1 }),
+      ...own(roundRect(7.4, 5, 0.6, 1), low(-118.4, 21.4), { pins: [4], weight: 0.5, lift: 0.1 }),
       ...Array.from({ length: 4 }, (_, j) => slats("hole", 14, 13.7, 12.6, 2.6, 0, low(1, 8 + j * 4.1), { group: "grille", weight: 0 })),
       // the slab: its core, then its plates from the lowest up
       solid("hole", slab([[-w, -WALL], [-145, -WALL], [-145, -84], [143, -84], [143, F], [-w, F]], 38.6, H - 2), place(), { weight: 0.8, only: "mesh" }),
@@ -84,10 +86,8 @@ export function ps2(): Gadget {
       solid("console-cinder", skin([atDepth(roundRect(18.6, 12.4, 0.4, 1), 0), [[9.3, -6.2, 0.6], [9.3, 6.2, 0.6], [-9.3, 6.2, 2.4], [-9.3, -6.2, 2.4]].flatMap(([x, y, z]) => [[x, y, z], [x, y, z]] as [number, number, number][])]), back(-114, 63.6, 0.2), { weight: 0.4, only: "mesh" }),
       ...mainsSocket(back(-112.4, 47.6, 0.16)),
       sheet("steel", roundRect(23, 10.6, 1, 2), back(-125.4, 12.8), { weight: 0.5 }),
-      sheet("hole", roundRect(20.6, 8.2, 0.6, 2), back(-125.4, 12.8), { weight: 0, lift: 0.12 }),
-      sheet("plastic-grey", roundRect(16, 2.4, 0.2, 1), back(-125.4, 13.4), { weight: 0, lift: 0.18 }),
-      sheet("hole", roundRect(10.4, 11, 0.8, 2), back(-96, 14.6), { weight: 0.5 }),
-      sheet("console-cinder", roundRect(7.4, 8, 0.6, 2), back(-96, 14.6), { weight: 0, lift: 0.12 }),
+      ...own(roundRect(20.6, 8.2, 0.6, 2), back(-125.4, 12.8), { pins: [12], weight: 0, lift: 0.12 }),
+      ...port("toslink", back(-96, 14.6).multiply(place(0, 0, 0.14))),
       sheet("hole", circle(1.6, 14), back(-109.7, 25.2), { weight: 0.3 }),
       ...grid(2, 2, 220, 140).flatMap((row) => row.map(([x, z]) => sheet("rubber", circle(6, 16), facing.bottom(x - 14, 0, z - 9), { weight: 0, only: "mesh" as const }))),
     ],
@@ -124,7 +124,7 @@ export function ps4(): Gadget {
       sheet("plastic-char", roundRect(118, 1.6, 0.6, 1), facing.front(-60, 25.6, 115), { weight: 0.3 }),
       ...[27, 53].flatMap((x) => [
         sheet("steel", roundRect(14.4, 6, 0.4, 1), facing.front(x, 26.8, 115), { weight: 0.4, lift: 0.08 }),
-        sheet("hole", roundRect(13, 4.6, 0.3, 1), facing.front(x, 26.8, 115), { weight: 0, lift: 0.14 }),
+        ...port("usb-a", facing.front(x, 26.8, 115)),
       ]),
       solid("plastic-gloss", block(-w, SLIT - 1, HIGH, 53.1), place(), { weight: 1.2 }),
       solid("console-coal", block(SLIT + 1, w, HIGH, 53.1), place(), { weight: 1.2 }),
@@ -141,7 +141,7 @@ export function ps4(): Gadget {
       ...hdmiSocket(back(56.4, UP).multiply(place(0, 0, 0.1))),
       ...netSocket(back(30, UP).multiply(place(0, 0, 0.1))),
       sheet("steel", roundRect(13, 9.6, 1, 2), back(4.6, UP), { weight: 0.3, lift: 0.12, only: "mesh" }),
-      sheet("hole", roundRect(11.4, 8, 0.8, 2), back(4.6, UP), { weight: 0, lift: 0.18, only: "mesh" }),
+      ...own(roundRect(11.4, 8, 0.8, 2), back(4.6, UP), { pins: [6], weight: 0, lift: 0.18, only: "mesh" }),
       ...mainsSocket(back(118.4, DOWN).multiply(place(0, 0, 0.1))),
       ...[-110, 110].flatMap((x) => [-80, 100].map((z) => sheet("rubber", circle(8, 18), facing.bottom(x, 0, z), { weight: 0, only: "mesh" as const }))),
     ],

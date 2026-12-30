@@ -95,7 +95,7 @@ export function statusOf(key: string): "built" | "planned" | null {
  * @example
  * ```ts
  * import { meshOf } from "@johnmorrisdotca/hako-devices";
- * console.log(meshOf("apple-tv-hd")); // apple-tv-4k-1st-generation
+ * console.log(meshOf("messagepad-2100")); // messagepad-2000
  * console.log(meshOf("messagepad-110")); // null
  * ```
  */

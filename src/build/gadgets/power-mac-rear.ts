@@ -4,7 +4,6 @@ import type { Material } from "../kit.ts";
 import { bar, circle, dots, facing, grid, type Piece, place, type Point, pushed, roundRect, sheet, stud } from "../solid.ts";
 import { plate } from "./flat-shell.ts";
 import { BACK, type Case, mesh, plain, screw } from "./power-mac-frame.ts";
-import { cardSlot } from "./usb-parts.ts";
 
 // Coordinates on the rear are read as seen from behind. The stepped seam
 // runs below the supply and around the four card brackets.
@@ -108,7 +107,7 @@ export function mirrorPorts(c: Case): Piece[] {
     ...s.pieces,
     ...screw(back(-17, 235)), ...screw(back(-17, 69)),
     stud(c.trim, 10, 0.8, 0, back(0, 54), plain, 12),
-    cardSlot(back(0, 54, 1), 8, 2.6),
+    sheet("hole", roundRect(8, 2.6, 0.4, 2), back(0, 54, 1), { weight: 0.4, lift: 0.05 }),
   ];
 }
 
@@ -130,7 +129,7 @@ export function supply(c: Case): Piece[] {
     ...screw(back(1, 365)), ...screw(back(64, 222)),
     dots("hole", 2.8, grid(10, 17, 7.6, 7.6, { stagger: true, keep: (x, y) => x > -12 || y > 52 || x + y > 28 }), back(50, 136, 0.4), { seg: 4, only: "mesh" }),
     stud(c.trim, 10, 0.8, 0, back(0, 58), plain, 16),
-    cardSlot(back(0, 58, 1), 8, 2.6),
+    sheet("hole", roundRect(8, 2.6, 0.4, 2), back(0, 58, 1), { weight: 0.4, lift: 0.05 }),
     pushed(c.panel, roundRect(34, 10, 4, 2), 2.5, 0, back(-46, 365), plain, 1),
   ];
 }

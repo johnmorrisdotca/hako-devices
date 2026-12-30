@@ -1,5 +1,7 @@
 // The PS one (SCPH-100) and the slim PlayStation 2. Outlines and places follow photographs from the front and back corners,
 // scaled to the published sizes. Heights, travels and what no photograph shows are estimated.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
 import type { DeviceState } from "../../moving.ts";
 import { type Doored, doorOf } from "../doors.ts";
 import { filleted } from "../forms.ts";
@@ -137,13 +139,12 @@ export function ps2Slim(_lay?: Lay, state?: DeviceState): Doored {
       // the front: two sockets for pads with a memory card slot over each, two USB sockets, the vents and the window for a remote
       ...[-85, -42].flatMap((x) => [
         ...padSocket(front(x, 5.4, -1.2), "console-night", 0.76),
-        sheet("hole", roundRect(34, 3.4, 1, 2), lip(x, 14.2), { weight: 0.45 }),
+        ...own(roundRect(34, 3.4, 1, 2), lip(x, 14.2), { pins: [8], weight: 0.45 }),
         sheet("console-slate", roundRect(28, 1.2, 0.4, 1), lip(x, 13.4, 0.05), { weight: 0, only: "mesh" }),
       ]),
       ...[-3, 18].flatMap((x) => [
         sheet("steel", roundRect(14.4, 6.4, 0.6, 1), front(x, 5, 0.1), { weight: 0.4 }),
-        sheet("hole", roundRect(13, 5.1, 0.3, 1), front(x, 5, 0.18), { weight: 0.3 }),
-        sheet("console-night", roundRect(11.4, 1.8, 0.2, 1), front(x, 5.9, 0.24), { weight: 0, only: "mesh" }),
+        ...port("usb-a", front(x, 5, 0.18)),
       ]),
       ...[46, 57, 68, 79].flatMap((x) => slot(x, 4.8, 8, 4.6, front)),
       sheet("black-glass", roundRect(9, 6.4, 1.4, 2), front(98, 5, 0.1), { weight: 0.45 }),
@@ -156,15 +157,14 @@ export function ps2Slim(_lay?: Lay, state?: DeviceState): Doored {
       seam([[-2.6, 0], [2.6, 0]], 0.7, lip(-4, 13.4, 0.96), { mat: "console-blue", weight: 0, press: { names: ["eject"], travel: 0.6 } }),
       sheet("console-blue", [[-2, 0], [2, 0], [0, 2]], lip(-4, 14.1, 0.96), { weight: 0, press: { names: ["eject"], travel: 0.6 } }),
       // the back, from the low voltage socket to the network socket, and the vents beside them
-      sheet("button-yellow", circle(4.6, 28), back(-97, 5.6, 0.1), { weight: 0.45 }),
-      sheet("hole", circle(2.9, 22), back(-97, 5.6, 0.2), { weight: 0.3 }),
+      ...port("barrel", back(-97, 5.6, 0.2)),
       stud("steel", 0.9, 0.8, 0.3, back(-97, 5.6, -0.4), { weight: 0 }, 12),
       sheet("steel", roundRect(24, 7.6, 1, 2), back(-70, 5.6, 0.1), { weight: 0.4 }),
-      sheet("hole", roundRect(21.6, 5.4, 0.6, 2), back(-70, 5.6, 0.18), { weight: 0.35 }),
+      ...own(roundRect(21.6, 5.4, 0.6, 2), back(-70, 5.6, 0.18), { pins: [12], weight: 0.35 }),
       sheet("console-slate", roundRect(10.6, 8.6, 1, 2), back(-46, 5.6, 0.1), { weight: 0.45 }),
-      sheet("hole", circle(2.2, 16), back(-46, 5.6, 0.18), { weight: 0.3 }),
+      ...port("toslink", back(-46, 5.6, 0.18)),
       sheet("steel", roundRect(14, 9, 0.6, 1), back(-24, 5.4, 0.1), { weight: 0.4 }),
-      sheet("hole", [[-5.6, 3.4], [-5.6, -1.6], [-2.8, -1.6], [-2.8, -3.6], [2.8, -3.6], [2.8, -1.6], [5.6, -1.6], [5.6, 3.4]], back(-24, 5.4, 0.18), { weight: 0.3 }),
+      ...port("ethernet", back(-24, 5.4, 0.18)),
       ...[-90, -72, -54].flatMap((x) => [0, 1].flatMap((j) => slot(x, 21.6 + j * 3.6, 14, 2, (u, v, out = 0) => facing.back(u, v, -76 - out)))),
       ...[55, 69, 83, 97].flatMap((x) => slot(x, 5.4, 11, 4, back)),
       ...[18, 106].map((x) => sheet("hole", circle(2.2, 16), back(x, 5.4, 0.1), { weight: 0.3 })),
