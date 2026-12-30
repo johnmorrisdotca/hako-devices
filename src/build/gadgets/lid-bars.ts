@@ -152,7 +152,7 @@ const t28: Candybar = {
 // The T18's keys are under its flip, laid out as the T28's are.
 const t18: Candybar = {
   ...t28,
-  size: [49, 20, 84],
+  size: [49, 21, 84],
   from: [452, 285, 1105, 477],
   half: [[452, 285], [640, 290], [684, 308], [690, 420], [688, 800], [682, 1040], [664, 1092], [620, 1105], [452, 1108]],
   shell: "satin-steel",
@@ -313,7 +313,7 @@ const microtacFlip = (front: number): Piece[] => [
 ];
 
 /** The Treo 180 is the 270 with a grey screen; the 180g has a writing area where the keyboard is. */
-const treo180: Candybar = { ...treo(18, 109, "satin-gunmetal", "satin-gunmetal"), screen: "palm-lcd" };
+const treo180: Candybar = { ...treo(16, 109, "satin-gunmetal", "satin-gunmetal"), screen: "palm-lcd" };
 const treo180g: Candybar = { ...treo180, board: undefined, plates: [["case-silver", [[345, 600], [588, 600], [588, 838], [345, 838]], 0.3], ["palm-lcd", [[345, 620], [568, 620], [568, 818], [345, 818]], 0.4]] };
 
 export const LID_BAR_GADGETS: Record<string, Making> = {

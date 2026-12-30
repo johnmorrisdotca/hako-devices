@@ -20,6 +20,7 @@ import { COLOUR_PRINTERS } from "./printers-colour.ts";
 import { nokia3210 } from "./nokia-3210.ts";
 import { nokia5110, nokia5110Battery } from "./nokia-5110.ts";
 import { nokia3310, nokiaBack, nokiaBattery, nokiaFront } from "./nokia-3310.ts";
+import { egg, eggChain, eggDoor, lr44 } from "./tamagotchi.ts";
 
 export const POCKET_OBJECTS: Readonly<Record<string, Making>> = {
   ...PALM_M_PARTS,
@@ -62,6 +63,10 @@ export const POCKET_GADGETS: Readonly<Record<string, Making>> = {
   ...TUNGSTEN_T_GADGETS,
   ...PALM_KEYS_GADGETS,
   ...EMATE_GADGETS,
+  "bandai-tamagotchi": egg,
+  "tamagotchi-chain": eggChain,
+  "tamagotchi-battery-door": eggDoor,
+  "tamagotchi-lr44": lr44,
   "messagepad-original-model": messagePad,
   "palm-iii": palmIII,
   "pilot-1000": pilot1000,

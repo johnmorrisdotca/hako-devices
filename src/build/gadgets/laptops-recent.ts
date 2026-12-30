@@ -188,7 +188,40 @@ export function numericKeypadTwo(): Gadget {
   };
 }
 
+// The thin MacBook Pro of late 2026: black keys, and a small camera opening in the glass at the top.
+function proLed(size: Laptop["size"], shell: Material, lid: number, glass: Laptop["glass"]): Piece[] {
+  const [w, d, t] = size;
+  return [
+    ...laptop({ size, shell, key: "console-night", ink: "calc-print-white", well: "case-carbon", pad: [w * 0.42, d * 0.33, shell], lid, glass, round: 11 }),
+    sheet("hole", soft(0, 0, 9, 9, 4.4), place(0, t + 1.5, -d / 2 + 4, -15, 0, 0).multiply(place(0, lid - 9, 1)), { weight: 0.3, lift: 0.2 }),
+  ];
+}
+
+export const macbookProLed14 = (): Gadget => ({ pieces: proLed([310.9, 216.4, 8], "shell-space-grey", 206, [296, 193]) });
+export const macbookProLed16 = (): Gadget => ({ pieces: proLed([355.6, 244.3, 9], "case-silver", 234, [341, 221]) });
+
+// Announced in 2019 and never sold: two thin screens on two small hinges, set up like a little laptop.
+export function surfaceNeo(): Gadget {
+  const shell = "console-white";
+  const up = place(0, 8, -70, -18, 0, 0);
+  return {
+    pieces: [
+      slab(shell, soft(0, 0, 203, 140, 9), 0, 5.8, 2),
+      sheet("black-glass", soft(0, 0, 198, 135, 7), top(0, 5.8, 0), { weight: 0.5, lift: 0.15 }),
+      lit(183, 122, top(0, 6.4, 0), { radius: 3 }),
+      body(shell, plate(-101.5, 0, 101.5, 140, 9, 6), -5.8, 0, { front: 0.8, back: 2, steps: 3 }, up, { plain: true }),
+      sheet("black-glass", plate(-99, 2.5, 99, 137.5, 7, 4), up, { weight: 0.5, lift: 0.15 }),
+      lit(183, 122, up.clone().multiply(place(0, 70, 0.5)), { radius: 3 }),
+      stud("lens-grey", 1.1, 0.4, 0.1, up.clone().multiply(place(0, 134, 0)), { only: "mesh" }, 10),
+      ...[-66, 66].map((x) => wire("alu", [[x - 13, 7, -70.5], [x + 13, 7, -70.5]], 3.6, {}, 4, 16)),
+    ],
+  };
+}
+
 export const RECENT_LAPTOPS = {
+  "macbook-pro-with-proled-xdr-display-14-inch": macbookProLed14,
+  "macbook-pro-with-proled-xdr-display-16-inch": macbookProLed16,
+  "surface-neo": surfaceNeo,
   "surface-laptop-13-inch": surfaceLaptop13,
   "surface-laptop-8th-edition-13-inch": surfaceLaptop8th13,
   "surface-laptop-8th-edition-13-8-inch": surfaceLaptop8th138,

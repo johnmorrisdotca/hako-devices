@@ -1,3 +1,4 @@
+import { inside } from "../bore.ts";
 import { circle, type Piece, place, type Point, roundRect, sheet, solid } from "../solid.ts";
 import { layer } from "./flat-shell.ts";
 import { batch, detail, part, pitch, socket } from "./sbc-parts.ts";
@@ -93,11 +94,13 @@ export function slot(face: Face, kind: Slot, x: number, y: number, turn = 0, upr
     [-a + 0.9, -b], [a - 0.9, -b], [a, -b + 0.9], [a, b - 0.25], [a - 0.25, b],
     [-a + 0.25, b], [-a, b - 0.25], [-a, -b + 0.9],
   ] : roundRect(gap, high, kind === "usb-c" ? 1.23 : 0.18, 2);
+  const floor = sheet("hole", opening, port, { lift: -depth + 0.02, ...detail });
+  inside(floor.mesh);
   const pieces: Piece[] = [
     solid(mat, layer(roundRect(w, h, kind === "usb-c" ? 1.65 : 0.4, 2), -depth, 0, [opening], [0, 0.13]), port, {
       line: layer(roundRect(w, h, 0), -depth, 0, [hdmi ? opening : roundRect(gap, high, 0)]),
     }),
-    sheet("hole", opening, port, { lift: -depth + 0.02, ...detail }),
+    floor,
   ];
   if (card) {
     pieces.push(contacts(port, kind === "sd" ? 9 : 8, gap - 2, -b, -depth + 1.8, 3));

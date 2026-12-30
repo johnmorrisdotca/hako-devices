@@ -1,4 +1,5 @@
 // The phones with keys that are one bar, by their catalogue keys, gathered from their rows.
+import { motorolaV70 } from "./v70.ts";
 import { doorOf, type Making } from "../doors.ts";
 import { lateBar } from "./bar-details.ts";
 import { type Candybar, candybar } from "./candybar.ts";
@@ -25,7 +26,7 @@ export const CANDYBARS: Readonly<Record<string, Candybar>> = {
   ...LATE_BARS, ...NOKIA_CAMERA_BARS, ...SHAPED_BARS, ...GAME_BARS, ...SONY_ERICSSON_CAMERA_BARS, ...MOTOROLA_BARS, ...ERICSSON_BARS,
 };
 
-export const CANDYBAR_GADGETS: Readonly<Record<string, Making>> = Object.fromEntries(
+export const CANDYBAR_GADGETS: Readonly<Record<string, Making>> = { v70: motorolaV70, ...Object.fromEntries(
   Object.entries(CANDYBARS).map(([key, row]): [string, Making] => [key, (_, state) => {
     if (row.mould) return lateBar(key, row, state);
     const phone = candybar(row);
@@ -33,4 +34,4 @@ export const CANDYBAR_GADGETS: Readonly<Record<string, Making>> = Object.fromEnt
     const shutter = doorOf(key, "shutter", state, { pieces: row.shutter(-row.size[1] / 2 + (row.rearRise ?? 0)) });
     return { ...phone, doors: [{ ...shutter, behind: true }] };
   }]),
-);
+) };

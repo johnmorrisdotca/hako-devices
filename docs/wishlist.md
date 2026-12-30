@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2869 machines. 64 distinct shapes still to build. 2800 entries are already built: the 1866 devices in this package, plus the real models those meshes cover. 2119 entries have a sourced size; the other 750 are `null` on purpose.**
+**2872 machines. 3 distinct shapes still to build. 2867 entries are already built: the 1933 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 721 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -10,12 +10,12 @@ The shape count is the real work: a group of machines that share a body is one m
 
 | Phase | Group | Machines | Shapes to build | With a sourced size |
 |---|---|---:|---:|---:|
-| **1** | **Retro phones and PDAs** | **237** | **2** | **156** |
+| **1** | **Retro phones and PDAs** | **237** | **1** | **156** |
 |  | Nokia | 59 | 0 | 54 |
 |  | Palm | 48 | 0 | 21 |
 |  | BlackBerry | 32 | 0 | 26 |
 |  | Sony Ericsson | 17 | 0 | 17 |
-|  | Motorola | 16 | 1 | 7 |
+|  | Motorola | 16 | 0 | 7 |
 |  | Handspring | 13 | 0 | 6 |
 |  | Siemens | 11 | 0 | 6 |
 |  | Danger | 9 | 0 | 4 |
@@ -31,8 +31,8 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 0 | 0 |
-| **2** | **Game consoles** | **499** | **2** | **303** |
-|  | Nintendo | 165 | 2 | 78 |
+| **2** | **Game consoles** | **499** | **0** | **303** |
+|  | Nintendo | 165 | 0 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 0 | 41 |
 |  | Sega | 32 | 0 | 15 |
@@ -99,10 +99,10 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Radio Shack | 1 | 0 | 0 |
 |  | Non-Linear Systems | 1 | 0 | 0 |
 |  | Timex | 1 | 0 | 0 |
-| **4** | **Apple** | **908** | **3** | **831** |
+| **4** | **Apple** | **908** | **1** | **831** |
 |  | Power Mac | 94 | 0 | 91 |
 |  | Performa | 71 | 0 | 71 |
-|  | MacBook Pro | 69 | 2 | 65 |
+|  | MacBook Pro | 69 | 0 | 65 |
 |  | iMac | 68 | 0 | 66 |
 |  | PowerBook | 61 | 0 | 61 |
 |  | iPhone | 55 | 0 | 55 |
@@ -142,7 +142,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Remote | 2 | 0 | 1 |
 |  | Earbuds | 1 | 0 | 0 |
 |  | Scanner | 1 | 0 | 0 |
-| **5** | **Microsoft** | **78** | **1** | **57** |
+| **5** | **Microsoft** | **78** | **0** | **57** |
 |  | Surface Laptop | 17 | 0 | 7 |
 |  | Surface Pro | 16 | 0 | 14 |
 |  | Zune | 9 | 0 | 9 |
@@ -157,7 +157,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Surface Laptop Studio | 2 | 0 | 2 |
 |  | Surface table | 2 | 0 | 0 |
 |  | Surface Laptop SE | 1 | 0 | 0 |
-|  | Surface Neo | 1 | 1 | 0 |
+|  | Surface Neo | 1 | 0 | 0 |
 | **6** | **What is built today** | **58** | **0** | **16** |
 |  | Raspberry Pi | 20 | 0 | 0 |
 |  | Clients | 8 | 0 | 0 |
@@ -169,29 +169,29 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | iPhone | 1 | 0 | 0 |
 |  | Generic | 1 | 0 | 0 |
 |  | Compute Module | 1 | 0 | 0 |
-| **7** | **Raspberry Pi** | **19** | **1** | **14** |
-|  | Compute Module | 6 | 0 | 5 |
+| **7** | **Raspberry Pi** | **19** | **0** | **15** |
+|  | Compute Module | 6 | 0 | 6 |
 |  | Model A and B | 4 | 0 | 3 |
 |  | Zero | 4 | 0 | 2 |
 |  | Pico | 4 | 0 | 4 |
-|  | Keyboard computer | 1 | 1 | 0 |
-| **8** | **TV sticks and boxes** | **78** | **3** | **22** |
+|  | Keyboard computer | 1 | 0 | 0 |
+| **8** | **TV sticks and boxes** | **78** | **0** | **22** |
 |  | Roku players | 54 | 0 | 16 |
-|  | Fire TV | 12 | 1 | 0 |
+|  | Fire TV | 12 | 0 | 0 |
 |  | Chromecast | 7 | 0 | 3 |
-|  | Shield TV | 5 | 2 | 3 |
-| **9** | **Android phones and tablets** | **190** | **18** | **177** |
+|  | Shield TV | 5 | 0 | 3 |
+| **9** | **Android phones and tablets** | **190** | **0** | **185** |
 |  | Pixel | 39 | 0 | 37 |
 |  | Galaxy Tab S | 33 | 0 | 33 |
 |  | Galaxy S | 25 | 0 | 25 |
-|  | Galaxy Tab A | 21 | 6 | 20 |
-|  | Galaxy Tab | 19 | 2 | 17 |
+|  | Galaxy Tab A | 21 | 0 | 21 |
+|  | Galaxy Tab | 19 | 0 | 19 |
 |  | Nexus | 12 | 0 | 12 |
-|  | Galaxy Tab Active | 7 | 7 | 5 |
+|  | Galaxy Tab Active | 7 | 0 | 7 |
 |  | Galaxy Z | 6 | 0 | 4 |
 |  | Galaxy Note | 5 | 0 | 5 |
 |  | Galaxy Tab Pro | 4 | 0 | 4 |
-|  | Galaxy Tab E | 4 | 3 | 1 |
+|  | Galaxy Tab E | 4 | 0 | 4 |
 |  | G series | 4 | 0 | 4 |
 |  | C series | 3 | 0 | 3 |
 |  | razr | 2 | 0 | 2 |
@@ -200,18 +200,18 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | 5 series | 1 | 0 | 1 |
 |  | X series | 1 | 0 | 1 |
 |  | Dream | 1 | 0 | 0 |
-| **10** | **Other small boards** | **58** | **19** | **39** |
-|  | Banana Pi | 20 | 5 | 15 |
-|  | Jetson | 10 | 3 | 7 |
-|  | BeagleBoard | 10 | 2 | 8 |
-|  | Orange Pi | 5 | 1 | 4 |
-|  | ODROID | 5 | 5 | 0 |
-|  | Arduino Uno | 4 | 1 | 3 |
-|  | ROCK | 1 | 1 | 0 |
-|  | PINE A64 | 1 | 1 | 0 |
+| **10** | **Other small boards** | **58** | **1** | **57** |
+|  | Banana Pi | 20 | 1 | 19 |
+|  | Jetson | 10 | 0 | 10 |
+|  | BeagleBoard | 10 | 0 | 10 |
+|  | Orange Pi | 5 | 0 | 5 |
+|  | ODROID | 5 | 0 | 5 |
+|  | Arduino Uno | 4 | 0 | 4 |
+|  | ROCK | 1 | 0 | 1 |
+|  | PINE A64 | 1 | 0 | 1 |
 |  | Le Potato | 1 | 0 | 1 |
 |  | Teensy | 1 | 0 | 1 |
-| **11** | **Mini PCs** | **509** | **1** | **384** |
+| **11** | **Mini PCs** | **509** | **0** | **387** |
 |  | NUC 11 | 82 | 0 | 61 |
 |  | NUC 12 | 61 | 0 | 43 |
 |  | NUC 8 | 57 | 0 | 45 |
@@ -237,17 +237,17 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | NUC 13 Rugged | 4 | 0 | 4 |
 |  | NUC 14 Pro AI | 3 | 0 | 3 |
 |  | NUC 16 Pro | 3 | 0 | 3 |
-|  | NUC 7 fanless | 3 | 1 | 0 |
+|  | NUC 7 fanless | 3 | 0 | 3 |
 |  | NUC 14 Pro+ | 2 | 0 | 2 |
 |  | NUC 15 Pro+ | 2 | 0 | 2 |
 |  | NUC 14 Performance | 1 | 0 | 1 |
 |  | NUC 15 Performance | 1 | 0 | 1 |
-| **12** | **NeXT** | **14** | **4** | **8** |
+| **12** | **NeXT** | **14** | **0** | **8** |
 |  | NeXT | 7 | 0 | 7 |
-|  | NeXT Displays | 2 | 1 | 1 |
-|  | NeXT Printers | 2 | 1 | 0 |
-|  | NeXT Keyboards | 2 | 1 | 0 |
-|  | NeXT Boards | 1 | 1 | 0 |
+|  | NeXT Displays | 2 | 0 | 1 |
+|  | NeXT Printers | 2 | 0 | 0 |
+|  | NeXT Keyboards | 2 | 0 | 0 |
+|  | NeXT Boards | 1 | 0 | 0 |
 | **13** | **Calculators** | **34** | **0** | **19** |
 |  | Voyager | 6 | 0 | 6 |
 |  | TI-83 | 3 | 0 | 3 |
@@ -291,24 +291,24 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | XPS | 1 | 0 | 0 |
 |  | Pixelbook | 1 | 0 | 1 |
 |  | Chromebook Pixel | 1 | 0 | 1 |
-| **16** | **Headsets** | **4** | **4** | **0** |
-|  | Quest | 3 | 3 | 0 |
-|  | Rift | 1 | 1 | 0 |
-| **17** | **Other gadgets** | **24** | **1** | **1** |
+| **16** | **Headsets** | **4** | **0** | **0** |
+|  | Quest | 3 | 0 | 0 |
+|  | Rift | 1 | 0 | 0 |
+| **17** | **Other gadgets** | **27** | **0** | **3** |
 |  | Cables | 22 | 0 | 0 |
-|  | Tamagotchi | 1 | 1 | 0 |
+|  | Tamagotchi | 4 | 0 | 2 |
 |  | Echo | 1 | 0 | 1 |
-| **18** | **E-readers** | **8** | **2** | **5** |
-|  | Kindle | 5 | 2 | 3 |
+| **18** | **E-readers** | **8** | **0** | **5** |
+|  | Kindle | 5 | 0 | 3 |
 |  | Nook | 2 | 0 | 2 |
 |  | eReader | 1 | 0 | 0 |
-| **19** | **NAS** | **54** | **3** | **52** |
-|  | TS series | 25 | 2 | 23 |
+| **19** | **NAS** | **54** | **0** | **52** |
+|  | TS series | 25 | 0 | 23 |
 |  | DiskStation | 24 | 0 | 24 |
 |  | TVS series | 3 | 0 | 3 |
-|  | Drobo | 1 | 1 | 1 |
+|  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2869** | **64** | **2119** |
+|  | **Total** | **2872** | **3** | **2151** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -360,7 +360,7 @@ No open dataset of outer dimensions for consoles or old phones was found. One se
 
 ## The machines
 
-### Phase 1: Retro phones and PDAs (237 machines, 2 shapes to build)
+### Phase 1: Retro phones and PDAs (237 machines, 1 shapes to build)
 
 **Apple Newton** (8 machines, 0 shapes)
 
@@ -522,9 +522,9 @@ StarTAC (1996) *built*.
 
 Timeport L7089 (1999) *built*.
 
-**Motorola V series** (1 machines, 1 shapes)
+**Motorola V series** (1 machines, 0 shapes)
 
-V70 (2002).
+V70 (2002) *built*.
 
 **Nokia Candybar** (28 machines, 0 shapes)
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008) *built*, Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011) *built*.
 
-### Phase 2: Game consoles (499 machines, 2 shapes to build)
+### Phase 2: Game consoles (499 machines, 0 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 0 shapes)
 
@@ -980,9 +980,9 @@ GameCube Memory Card (2001) *built*.
 
 Famicom cartridge (1983) *built*, Famicom controller I (1983) *built*, Famicom controller II (1983) *built*, Family Computer (Famicom) (1983) *built*, NES cartridge (1985) *built*, NES controller (1985) *built*, Nintendo Entertainment System (NES-001) (1985) *built*, Famicom Disk System (1986) *built*, AV Famicom (HVC-101) (1993) *built*, NES-101 (top loader) (1993) *built*.
 
-**Nintendo 64** (4 machines, 1 shapes)
+**Nintendo 64** (4 machines, 0 shapes)
 
-Nintendo 64 (1996) *built*, Nintendo 64 cartridge (1996) *built*, Nintendo 64 controller (1996) *built*, Nintendo 64DD (1999).
+Nintendo 64 (1996) *built*, Nintendo 64 cartridge (1996) *built*, Nintendo 64 controller (1996) *built*, Nintendo 64DD (1999) *built*.
 
 **Nintendo Other handheld** (1 machines, 0 shapes)
 
@@ -992,9 +992,9 @@ Pokémon Mini (2001) *built*.
 
 Super Famicom (1990) *built*, Super Famicom cartridge (1990) *built*, Super Famicom controller (1990) *built*, SNES cartridge (1991) *built*, SNES controller (1991) *built*, Super Nintendo Entertainment System (SNS-001) (1991) *built*, Satellaview (1995) *built*, Super NES (SNS-101) (1997) *built*, Super Famicom Jr. (SHVC-101) (1998) *built*.
 
-**Nintendo Switch** (12 machines, 1 shapes)
+**Nintendo Switch** (12 machines, 0 shapes)
 
-Joy-Con (L) (2017) *built*, Joy-Con (R) (2017) *built*, Joy-Con grip (2017) *built*, Joy-Con pair (2017) *built*, Nintendo Switch (2017) *built*, Switch Pro Controller (2017) *built*, Switch Pro Controller battery (2017) *built*, Switch Pro Controller left grip (2017) *built*, Switch Pro Controller rear cover (2017) *built*, Switch Pro Controller right grip (2017) *built*, Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021).
+Joy-Con (L) (2017) *built*, Joy-Con (R) (2017) *built*, Joy-Con grip (2017) *built*, Joy-Con pair (2017) *built*, Nintendo Switch (2017) *built*, Switch Pro Controller (2017) *built*, Switch Pro Controller battery (2017) *built*, Switch Pro Controller left grip (2017) *built*, Switch Pro Controller rear cover (2017) *built*, Switch Pro Controller right grip (2017) *built*, Nintendo Switch Lite (2019) *built*, Nintendo Switch OLED Model (2021) *built*.
 
 **Nintendo Switch 2** (1 machines, 0 shapes)
 
@@ -1286,7 +1286,7 @@ Timex Sinclair 1000 (1982) *built*.
 
 Yamaha CX5M (1984) *built*.
 
-### Phase 4: Apple (908 machines, 3 shapes to build)
+### Phase 4: Apple (908 machines, 1 shapes to build)
 
 **AirPods** (14 machines, 0 shapes)
 
@@ -1356,9 +1356,9 @@ MacBook (13-inch, Late 2006) *built*, MacBook (13-inch, Mid 2006) *built*, MacBo
 
 MacBook Air (Early 2008) *built*, MacBook Air (Late 2008) *built*, MacBook Air (Mid 2009) *built*, MacBook Air (11-inch, Late 2010) *built*, MacBook Air (13-inch, Late 2010) *built*, MacBook Air (11-inch, Mid 2011) *built*, MacBook Air (13-inch, Mid 2011) *built*, MacBook Air (11-inch, Mid 2012) *built*, MacBook Air (13-inch, Mid 2012) *built*, MacBook Air (11-inch, Mid 2013) *built*, MacBook Air (13-inch, Mid 2013) *built*, MacBook Air (11-inch, Early 2014) *built*, MacBook Air (13-inch, Early 2014) *built*, MacBook Air (11-inch, Early 2015) *built*, MacBook Air (13-inch, Early 2015) *built*, MacBook Air (13-inch, 2017) *built*, MacBook Air (Retina, 13-inch, 2018) *built*, MacBook Air (Retina, 13-inch, 2019) *built*, MacBook Air (M1, 2020) *built*, MacBook Air (Retina, 13-inch, 2020) *built*, MacBook Air (M2, 2022) *built*, MacBook Air (15-inch, M2, 2023) *built*, MacBook Air (13-inch, M3, 2024) *built*, MacBook Air (15-inch, M3, 2024) *built*, MacBook Air (13-inch, M4, 2025) *built*, MacBook Air (15-inch, M4, 2025) *built*, MacBook Air (13-inch, M5) (2026) *built*, MacBook Air (15-inch, M5) (2026) *built*.
 
-**MacBook Pro** (69 machines, 2 shapes)
+**MacBook Pro** (69 machines, 0 shapes)
 
-MacBook Pro (15-inch Glossy) (2006) *built*, MacBook Pro (17-inch) (2006) *built*, MacBook Pro (Late 2006) (15-inch) *built*, MacBook Pro (Late 2006) (17-inch) *built*, MacBook Pro (original) (2006) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (15-inch, Late 2008) *built*, MacBook Pro (Early 2008, 15-inch) *built*, MacBook Pro (Early 2008, 17-inch) *built*, MacBook Pro (13-inch, Mid 2009) *built*, MacBook Pro (15-inch, Mid 2009) and (15-inch, 2.53 GHz, Mid 2009) *built*, MacBook Pro (17-inch, Early 2009) *built*, MacBook Pro (17-inch, Mid 2009) *built*, MacBook Pro (13-inch, Mid 2010) *built*, MacBook Pro (15-inch, Mid 2010) *built*, MacBook Pro (17-inch, Mid 2010) *built*, MacBook Pro (13-inch, Early 2011) *built*, MacBook Pro (13-inch, Late 2011) *built*, MacBook Pro (15-inch, Early 2011) *built*, MacBook Pro (15-inch, Late 2011) *built*, MacBook Pro (17-inch, Early 2011) *built*, MacBook Pro (17-inch, Late 2011) *built*, MacBook Pro (13-inch, Mid 2012) *built*, MacBook Pro (15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Late 2012) *built*, MacBook Pro (Retina, 15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Early 2013) *built*, MacBook Pro (Retina, 13-inch, Late 2013) *built*, MacBook Pro (Retina, 15-inch, Early 2013) *built*, MacBook Pro (Retina, 15-inch, Late 2013) *built*, MacBook Pro (Retina, 13-inch, Mid 2014) *built*, MacBook Pro (Retina, 15-inch, Mid 2014) *built*, MacBook Pro (Retina, 13-inch, Early 2015) *built*, MacBook Pro (Retina, 15-inch, Mid 2015) *built*, MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2016) *built*, MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2017) *built*, MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2018) *built*, MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2019) *built*, MacBook Pro (16-inch, 2019) *built*, MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, M1, 2020) *built*, MacBook Pro (14-inch, 2021) *built*, MacBook Pro (16-inch, 2021) *built*, MacBook Pro (13-inch, M2, 2022) *built*, MacBook Pro (14-inch, 2023) *built*, MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) *built*, MacBook Pro (14-inch, M3, Nov 2023) *built*, MacBook Pro (16-inch, 2023) *built*, MacBook Pro (16-inch, Nov 2023) *built*, MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) *built*, MacBook Pro (14-inch, M4, 2024) *built*, MacBook Pro (16-inch, 2024) *built*, MacBook Pro (14-inch, M5) (2025) *built*, MacBook Pro (14-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro (14-inch, M6) (2026) *built*, MacBook Pro (16-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro with PROLED XDR Display (14-inch) (2026), MacBook Pro with PROLED XDR Display (16-inch) (2026).
+MacBook Pro (15-inch Glossy) (2006) *built*, MacBook Pro (17-inch) (2006) *built*, MacBook Pro (Late 2006) (15-inch) *built*, MacBook Pro (Late 2006) (17-inch) *built*, MacBook Pro (original) (2006) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Late 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (15-inch) *built*, MacBook Pro (Mid 2007, 2.4/2.2GHz) (17-inch) *built*, MacBook Pro (15-inch, Late 2008) *built*, MacBook Pro (Early 2008, 15-inch) *built*, MacBook Pro (Early 2008, 17-inch) *built*, MacBook Pro (13-inch, Mid 2009) *built*, MacBook Pro (15-inch, Mid 2009) and (15-inch, 2.53 GHz, Mid 2009) *built*, MacBook Pro (17-inch, Early 2009) *built*, MacBook Pro (17-inch, Mid 2009) *built*, MacBook Pro (13-inch, Mid 2010) *built*, MacBook Pro (15-inch, Mid 2010) *built*, MacBook Pro (17-inch, Mid 2010) *built*, MacBook Pro (13-inch, Early 2011) *built*, MacBook Pro (13-inch, Late 2011) *built*, MacBook Pro (15-inch, Early 2011) *built*, MacBook Pro (15-inch, Late 2011) *built*, MacBook Pro (17-inch, Early 2011) *built*, MacBook Pro (17-inch, Late 2011) *built*, MacBook Pro (13-inch, Mid 2012) *built*, MacBook Pro (15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Late 2012) *built*, MacBook Pro (Retina, 15-inch, Mid 2012) *built*, MacBook Pro (Retina, 13-inch, Early 2013) *built*, MacBook Pro (Retina, 13-inch, Late 2013) *built*, MacBook Pro (Retina, 15-inch, Early 2013) *built*, MacBook Pro (Retina, 15-inch, Late 2013) *built*, MacBook Pro (Retina, 13-inch, Mid 2014) *built*, MacBook Pro (Retina, 15-inch, Mid 2014) *built*, MacBook Pro (Retina, 13-inch, Early 2015) *built*, MacBook Pro (Retina, 15-inch, Mid 2015) *built*, MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2016) *built*, MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2017) *built*, MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2018) *built*, MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports) *built*, MacBook Pro (15-inch, 2019) *built*, MacBook Pro (16-inch, 2019) *built*, MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports) *built*, MacBook Pro (13-inch, M1, 2020) *built*, MacBook Pro (14-inch, 2021) *built*, MacBook Pro (16-inch, 2021) *built*, MacBook Pro (13-inch, M2, 2022) *built*, MacBook Pro (14-inch, 2023) *built*, MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) *built*, MacBook Pro (14-inch, M3, Nov 2023) *built*, MacBook Pro (16-inch, 2023) *built*, MacBook Pro (16-inch, Nov 2023) *built*, MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) *built*, MacBook Pro (14-inch, M4, 2024) *built*, MacBook Pro (16-inch, 2024) *built*, MacBook Pro (14-inch, M5) (2025) *built*, MacBook Pro (14-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro (14-inch, M6) (2026) *built*, MacBook Pro (16-inch, M5 Pro or M5 Max) (2026) *built*, MacBook Pro with PROLED XDR Display (14-inch) (2026) *built*, MacBook Pro with PROLED XDR Display (16-inch) (2026) *built*.
 
 **Macintosh II** (8 machines, 0 shapes)
 
@@ -1456,7 +1456,7 @@ iPod (Scroll Wheel) (2001) *built*, iPod (Touch Wheel) (2002) *built*, iPod (Doc
 
 Wired earphones / 有線イヤホン *built*.
 
-### Phase 5: Microsoft (78 machines, 1 shapes to build)
+### Phase 5: Microsoft (78 machines, 0 shapes to build)
 
 **ThinkPad** (5 machines, 0 shapes)
 
@@ -1498,9 +1498,9 @@ Surface Laptop SE (2022) *built*.
 
 Surface Laptop Studio (2021) *built*, Surface Laptop Studio 2 (2023) *built*.
 
-**Surface Neo** (1 machines, 1 shapes)
+**Surface Neo** (1 machines, 0 shapes)
 
-Surface Neo (2019).
+Surface Neo (2019) *built*.
 
 **Surface Pro** (16 machines, 0 shapes)
 
@@ -1568,15 +1568,15 @@ Raspberry Pi 1 B+ (2014) *built*, Raspberry Pi 2 B (2015) *built*, Raspberry Pi 
 
 Five-bay NAS *built*, Four-bay NAS *built*, One-bay NAS *built*, Rack NAS *built*, Two-bay NAS *built*.
 
-### Phase 7: Raspberry Pi (19 machines, 1 shapes to build)
+### Phase 7: Raspberry Pi (19 machines, 0 shapes to build)
 
 **Compute Module** (6 machines, 0 shapes)
 
-Compute Module 1 (2014) *built*, Compute Module 3 (2017) *built*, Compute Module 3+ (2019) *built*, Compute Module 4 (2020) *built*, Compute Module 5 (2024) *built*, Compute Module 4S.
+Compute Module 1 (2014) *built*, Compute Module 3 (2017) *built*, Compute Module 3+ (2019) *built*, Compute Module 4 (2020) *built*, Compute Module 5 (2024) *built*, Compute Module 4S *built*.
 
-**Keyboard computer** (1 machines, 1 shapes)
+**Keyboard computer** (1 machines, 0 shapes)
 
-Raspberry Pi 500+ (2025).
+Raspberry Pi 500+ (2025) *built*.
 
 **Model A and B** (4 machines, 0 shapes)
 
@@ -1590,25 +1590,25 @@ Raspberry Pi Pico (2021) *built*, Raspberry Pi Pico W (2022) *built*, Raspberry 
 
 Raspberry Pi Zero (2015) *built*, Raspberry Pi Zero v1.3 (2016) *built*, Raspberry Pi Zero WH (2018) *built*, Raspberry Pi Zero 2 WH *built*.
 
-### Phase 8: TV sticks and boxes (78 machines, 3 shapes to build)
+### Phase 8: TV sticks and boxes (78 machines, 0 shapes to build)
 
-**Amazon Fire TV** (12 machines, 1 shapes)
+**Amazon Fire TV** (12 machines, 0 shapes)
 
-Fire TV (1st generation) (2014) *built*, Fire TV Stick (1st generation) (2014) *built*, Fire TV (2nd generation) (2015) *built*, Fire TV Stick (2nd generation) (2016) *built*, Fire TV (3rd generation) (2017), Fire TV Cube (1st generation) (2018) *built*, Fire TV Stick 4K (2018) *built*, Fire TV Cube (2nd generation) (2019) *built*, Fire TV Stick (3rd generation) (2020) *built*, Fire TV Stick Lite (2020) *built*, Fire TV Stick 4K Max (2021) *built*, Fire TV Cube (3rd generation) (2022) *built*.
+Fire TV (1st generation) (2014) *built*, Fire TV Stick (1st generation) (2014) *built*, Fire TV (2nd generation) (2015) *built*, Fire TV Stick (2nd generation) (2016) *built*, Fire TV (3rd generation) (2017) *built*, Fire TV Cube (1st generation) (2018) *built*, Fire TV Stick 4K (2018) *built*, Fire TV Cube (2nd generation) (2019) *built*, Fire TV Stick (3rd generation) (2020) *built*, Fire TV Stick Lite (2020) *built*, Fire TV Stick 4K Max (2021) *built*, Fire TV Cube (3rd generation) (2022) *built*.
 
 **Google Chromecast** (7 machines, 0 shapes)
 
 Chromecast (1st generation) (2013) *built*, Chromecast (2nd generation) (2015) *built*, Chromecast Audio (2015) *built*, Chromecast Ultra (2016) *built*, Chromecast (3rd generation) (2018) *built*, Chromecast with Google TV (4K) (4th generation) (2020) *built*, Chromecast with Google TV (HD) (4th generation) (2022) *built*.
 
-**Nvidia Shield TV** (5 machines, 2 shapes)
+**Nvidia Shield TV** (5 machines, 0 shapes)
 
-Shield TV (2015), Shield TV Pro (2015), Shield TV (2017) *built*, Shield TV (2019) *built*, Shield TV Pro (2019) *built*.
+Shield TV (2015) *built*, Shield TV Pro (2015) *built*, Shield TV (2017) *built*, Shield TV (2019) *built*, Shield TV Pro (2019) *built*.
 
 **Roku players** (54 machines, 0 shapes)
 
 Roku DVP (N1000) (2008) *built*, Roku HD (N1100) (2009) *built*, Roku HD-XR (N1101) (2009) *built*, Roku SD (N1050) (2009) *built*, Roku HD (2000) (2010) *built*, Roku XD (2050) (2010) *built*, Roku XDS (2100) (2010) *built*, Roku 2 HD (3000) (2011) *built*, Roku 2 XD (3050) (2011) *built*, Roku 2 XS (3100) (2011) *built*, Roku LT (2400) (2011) *built*, Roku HD (2500) (2012) *built*, Roku LT (2450) (2012) *built*, Roku Streaming Stick, MHL (3400, 3420) (2012) *built*, Roku 1, SE (2710) (2013) *built*, Roku 2 (2720) (2013) *built*, Roku 3 (4200) (2013) *built*, Roku LT (2700) (2013) *built*, Roku Streaming Stick, HDMI (3500) (2014) *built*, Roku 2 (4210) (2015) *built*, Roku 3 (4230) (2015) *built*, Roku 4 (4400) (2015) *built*, Roku Express (3700) (2016) *built*, Roku Express+ (3710) (2016) *built*, Roku Premiere (4620) (2016) *built*, Roku Premiere+ (4630) (2016) *built*, Roku Streaming Stick (3600) (2016) *built*, Roku Ultra (4640) (2016) *built*, Roku Express (3900) (2017) *built*, Roku Express+ (3910) (2017) *built*, Roku Streaming Stick (3800) (2017) *built*, Roku Streaming Stick+ (3810) (2017) *built*, Roku Ultra (4660) (2017) *built*, Roku Premiere (3920) (2018) *built*, Roku Premiere+ (3921) (2018) *built*, Roku Ultra (4661) (2018) *built*, Roku Express+ (3931) (2019) *built*, Roku Express, SE, LE (3930) (2019) *built*, Roku Ultra (4670) (2019) *built*, Roku Ultra LT (4662) (2019) *built*, Roku Streambar (9102) (2020) *built*, Roku Ultra (4800) (2020) *built*, Roku Express 4K (3940) (2021) *built*, Roku Express 4K+ (3941) (2021) *built*, Roku Streambar Pro (9101) (2021) *built*, Roku Streaming Stick 4K (3820) (2021) *built*, Roku Streaming Stick 4K+ (3821) (2021) *built*, Roku Ultra LT (4801) (2021) *built*, Roku Express (3960) (2022) *built*, Roku Ultra (4802) (2022) *built*, Roku Streambar SE (9104) (2024) *built*, Roku Ultra (4850) (2024) *built*, Roku Streaming Stick HD (3840) (2025) *built*, Roku Streaming Stick Plus (3830) (2025) *built*.
 
-### Phase 9: Android phones and tablets (190 machines, 18 shapes to build)
+### Phase 9: Android phones and tablets (190 machines, 0 shapes to build)
 
 **Google Nexus** (12 machines, 0 shapes)
 
@@ -1658,21 +1658,21 @@ Galaxy Note (2011) *built*, Galaxy Note II (2012) *built*, Galaxy Note 4 (2014) 
 
 Galaxy S II (2011) *built*, Galaxy S III (2012) *built*, Galaxy S4 (2013) *built*, Galaxy S5 (2014) *built*, Galaxy S6 (2015) *built*, Galaxy S7 (2016) *built*, Galaxy S8 (2017) *built*, Galaxy S9 (2018) *built*, Galaxy S10 (2019) *built*, Galaxy S20 (2020) *built*, Galaxy S21 (2021) *built*, Galaxy S22 (2022) *built*, Galaxy S23 (2023) *built*, Galaxy S24 (2024) *built*, Galaxy S24 Ultra (2024) *built*, Galaxy S24+ (2024) *built*, Galaxy S25 (2025) *built*, Galaxy S25 Edge (2025) *built*, Galaxy S25 FE (2025) *built*, Galaxy S25 Ultra (2025) *built*, Galaxy S25+ (2025) *built*, Galaxy S26 (2026) *built*, Galaxy S26 Ultra (2026) *built*, Galaxy S26+ (2026) *built*, Galaxy S *built*.
 
-**Samsung Galaxy Tab** (19 machines, 2 shapes)
+**Samsung Galaxy Tab** (19 machines, 0 shapes)
 
-Galaxy Tab 7.0 (2010) *built*, Galaxy Tab 10.1 (2011) *built*, Galaxy Tab 10.1N (2011), Galaxy Tab 10.1v (2011) *built*, Galaxy Tab 7.0 Plus (2011) *built*, Galaxy Tab 7.7 (2011) *built*, Galaxy Tab 8.9 (2011) *built*, Galaxy Tab 2 10.1 (2012) *built*, Galaxy Tab 2 7.0 (2012) *built*, Galaxy Tab 3 10.1 (2013) *built*, Galaxy Tab 3 7.0 (2013) *built*, Galaxy Tab 3 8.0 (2013) *built*, Galaxy Tab 3 Lite 7.0 (2014) *built*, Galaxy Tab 4 10.1/Tab 4 Education (2014) *built*, Galaxy Tab 4 7.0 (2014) *built*, Galaxy Tab 4 8.0 (2014) *built*, Galaxy Tab Q (2014), Galaxy Tab 3 V (2015) *built*, Galaxy Tab 3 VE (2015) *built*.
+Galaxy Tab 7.0 (2010) *built*, Galaxy Tab 10.1 (2011) *built*, Galaxy Tab 10.1N (2011) *built*, Galaxy Tab 10.1v (2011) *built*, Galaxy Tab 7.0 Plus (2011) *built*, Galaxy Tab 7.7 (2011) *built*, Galaxy Tab 8.9 (2011) *built*, Galaxy Tab 2 10.1 (2012) *built*, Galaxy Tab 2 7.0 (2012) *built*, Galaxy Tab 3 10.1 (2013) *built*, Galaxy Tab 3 7.0 (2013) *built*, Galaxy Tab 3 8.0 (2013) *built*, Galaxy Tab 3 Lite 7.0 (2014) *built*, Galaxy Tab 4 10.1/Tab 4 Education (2014) *built*, Galaxy Tab 4 7.0 (2014) *built*, Galaxy Tab 4 8.0 (2014) *built*, Galaxy Tab Q (2014) *built*, Galaxy Tab 3 V (2015) *built*, Galaxy Tab 3 VE (2015) *built*.
 
-**Samsung Galaxy Tab A** (21 machines, 6 shapes)
+**Samsung Galaxy Tab A** (21 machines, 0 shapes)
 
-Galaxy Tab A 8.0 (2015) *built*, Galaxy Tab A 8.0 with S Pen (2015) *built*, Galaxy Tab A 9.7 (2015) *built*, Galaxy Tab A 9.7 with S Pen (2015) *built*, Galaxy Tab A 10.1 (2016) *built*, Galaxy Tab A 10.1 with S Pen (2016) *built*, Galaxy Tab A 7.0 (2016) *built*, Galaxy Tab A 8.0 (2017), Galaxy Tab A 10.5 (2018), Galaxy Tab A 8.0 (2018), Galaxy Tab A 10.1 (2019) *built*, Galaxy Tab A 8.0 (2019), Galaxy Tab A 8.0 with S Pen (2019), Galaxy Tab A 8.4 (2020), Galaxy Tab A7 (2020) *built*, Galaxy Tab A7 Lite (2021) *built*, Galaxy Tab A8 (2022) *built*, Galaxy Tab A9 (2023) *built*, Galaxy Tab A9+ (2023) *built*, Galaxy Tab A11 (2025) *built*, Galaxy Tab A11+ (2025) *built*.
+Galaxy Tab A 8.0 (2015) *built*, Galaxy Tab A 8.0 with S Pen (2015) *built*, Galaxy Tab A 9.7 (2015) *built*, Galaxy Tab A 9.7 with S Pen (2015) *built*, Galaxy Tab A 10.1 (2016) *built*, Galaxy Tab A 10.1 with S Pen (2016) *built*, Galaxy Tab A 7.0 (2016) *built*, Galaxy Tab A 8.0 (2017) *built*, Galaxy Tab A 10.5 (2018) *built*, Galaxy Tab A 8.0 (2018) *built*, Galaxy Tab A 10.1 (2019) *built*, Galaxy Tab A 8.0 (2019) *built*, Galaxy Tab A 8.0 with S Pen (2019) *built*, Galaxy Tab A 8.4 (2020) *built*, Galaxy Tab A7 (2020) *built*, Galaxy Tab A7 Lite (2021) *built*, Galaxy Tab A8 (2022) *built*, Galaxy Tab A9 (2023) *built*, Galaxy Tab A9+ (2023) *built*, Galaxy Tab A11 (2025) *built*, Galaxy Tab A11+ (2025) *built*.
 
-**Samsung Galaxy Tab Active** (7 machines, 7 shapes)
+**Samsung Galaxy Tab Active** (7 machines, 0 shapes)
 
-Galaxy Tab Active (2014), Galaxy Tab Active 2 (2017), Galaxy Tab Active Pro (2019), Galaxy Tab Active 3 (2020), Galaxy Tab Active 4 Pro (2022), Galaxy Tab Active 5 (2024), Galaxy Tab Active 5 Pro (2025).
+Galaxy Tab Active (2014) *built*, Galaxy Tab Active 2 (2017) *built*, Galaxy Tab Active Pro (2019) *built*, Galaxy Tab Active 3 (2020) *built*, Galaxy Tab Active 4 Pro (2022) *built*, Galaxy Tab Active 5 (2024) *built*, Galaxy Tab Active 5 Pro (2025) *built*.
 
-**Samsung Galaxy Tab E** (4 machines, 3 shapes)
+**Samsung Galaxy Tab E** (4 machines, 0 shapes)
 
-Galaxy Tab E 9.6 (2015), Galaxy Tab E Lite 7.0 (2015) *built*, Galaxy Tab E 8.0 (2016), Galaxy Tab E 8 32GB (2017).
+Galaxy Tab E 9.6 (2015) *built*, Galaxy Tab E Lite 7.0 (2015) *built*, Galaxy Tab E 8.0 (2016) *built*, Galaxy Tab E 8 32GB (2017) *built*.
 
 **Samsung Galaxy Tab Pro** (4 machines, 0 shapes)
 
@@ -1686,49 +1686,49 @@ Galaxy Tab S 10.5 (2014) *built*, Galaxy Tab S 8.4 (2014) *built*, Galaxy Tab S2
 
 Galaxy Fold (2019) *built*, Galaxy Z Flip (2020) *built*, Galaxy Z Fold2 (2020) *built*, Galaxy Z Flip4 (2022) *built*, Galaxy Z Fold4 (2022) *built*, Galaxy Z Fold7 (2025) *built*.
 
-### Phase 10: Other small boards (58 machines, 19 shapes to build)
+### Phase 10: Other small boards (58 machines, 1 shapes to build)
 
-**Arduino Uno** (4 machines, 1 shapes)
+**Arduino Uno** (4 machines, 0 shapes)
 
-Arduino Uno Q, Arduino Uno R3 *built*, Arduino Uno R4 Minima *built*, Arduino Uno R4 WiFi *built*.
+Arduino Uno Q *built*, Arduino Uno R3 *built*, Arduino Uno R4 Minima *built*, Arduino Uno R4 WiFi *built*.
 
-**Banana Pi** (20 machines, 5 shapes)
+**Banana Pi** (20 machines, 1 shapes)
 
-Banana Pi BPI-D1, Banana Pi BPI-F2, Banana Pi BPI-G1, Banana Pi BPI-M1 *built*, Banana Pi BPI-M2, Banana Pi BPI-M2 Berry *built*, Banana Pi BPI-M2 Magic *built*, Banana Pi BPI-M2 Ultra *built*, Banana Pi BPI-M2 Zero *built*, Banana Pi BPI-M3 *built*, Banana Pi BPI-M4 *built*, Banana Pi BPI-M5 *built*, Banana Pi BPI-M5 Pro, Banana Pi BPI-M6 *built*, Banana Pi BPI-P2 Zero *built*, Banana Pi BPI-R1 *built*, Banana Pi BPI-R2 *built*, Banana Pi BPI-R64 *built*, Banana Pi BPI-S64 core *built*, Banana Pi BPI-W2 *built*.
+Banana Pi BPI-D1 *built*, Banana Pi BPI-F2, Banana Pi BPI-G1 *built*, Banana Pi BPI-M1 *built*, Banana Pi BPI-M2 *built*, Banana Pi BPI-M2 Berry *built*, Banana Pi BPI-M2 Magic *built*, Banana Pi BPI-M2 Ultra *built*, Banana Pi BPI-M2 Zero *built*, Banana Pi BPI-M3 *built*, Banana Pi BPI-M4 *built*, Banana Pi BPI-M5 *built*, Banana Pi BPI-M5 Pro *built*, Banana Pi BPI-M6 *built*, Banana Pi BPI-P2 Zero *built*, Banana Pi BPI-R1 *built*, Banana Pi BPI-R2 *built*, Banana Pi BPI-R64 *built*, Banana Pi BPI-S64 core *built*, Banana Pi BPI-W2 *built*.
 
-**BeagleBoard.org BeagleBoard** (10 machines, 2 shapes)
+**BeagleBoard.org BeagleBoard** (10 machines, 0 shapes)
 
-BeagleBoard (2008) *built*, BeagleBoard-xM (2010) *built*, BeagleBone (2011) *built*, BeagleBone Black (2013) *built*, BeagleBoard-X15 (2016), PocketBeagle (2017), BeagleBone AI (2019) *built*, BeagleBone AI-64 (2022) *built*, BeaglePlay (2023) *built*, BeagleV-Ahead (2023) *built*.
+BeagleBoard (2008) *built*, BeagleBoard-xM (2010) *built*, BeagleBone (2011) *built*, BeagleBone Black (2013) *built*, BeagleBoard-X15 (2016) *built*, PocketBeagle (2017) *built*, BeagleBone AI (2019) *built*, BeagleBone AI-64 (2022) *built*, BeaglePlay (2023) *built*, BeagleV-Ahead (2023) *built*.
 
-**Hardkernel ODROID** (5 machines, 5 shapes)
+**Hardkernel ODROID** (5 machines, 0 shapes)
 
-ODROID-C4, ODROID-H3, ODROID-M1, ODROID-N2+, ODROID-N2L.
+ODROID-C4 *built*, ODROID-H3 *built*, ODROID-M1 *built*, ODROID-N2+ *built*, ODROID-N2L *built*.
 
 **Libre Computer Le Potato** (1 machines, 0 shapes)
 
 Le Potato AML-S905X-CC *built*.
 
-**Nvidia Jetson** (10 machines, 3 shapes)
+**Nvidia Jetson** (10 machines, 0 shapes)
 
-Jetson TK1 (2014) *built*, Jetson TX1 (2015), Jetson TX2 (2017) *built*, Jetson AGX Xavier (2018), Jetson Nano (2019) *built*, Jetson Xavier NX (2020), Jetson AGX Orin (2023) *built*, Jetson Orin NX (2023) *built*, Jetson Orin Nano (2023) *built*, Jetson AGX Thor (2025) *built*.
+Jetson TK1 (2014) *built*, Jetson TX1 (2015) *built*, Jetson TX2 (2017) *built*, Jetson AGX Xavier (2018) *built*, Jetson Nano (2019) *built*, Jetson Xavier NX (2020) *built*, Jetson AGX Orin (2023) *built*, Jetson Orin NX (2023) *built*, Jetson Orin Nano (2023) *built*, Jetson AGX Thor (2025) *built*.
 
-**Orange Pi** (5 machines, 1 shapes)
+**Orange Pi** (5 machines, 0 shapes)
 
-Orange Pi 5 Ultra *built*, Orange Pi AIpro (20T), Orange Pi Prime *built*, Orange Pi R1 *built*, Orange Pi RV *built*.
+Orange Pi 5 Ultra *built*, Orange Pi AIpro (20T) *built*, Orange Pi Prime *built*, Orange Pi R1 *built*, Orange Pi RV *built*.
 
 **PJRC Teensy** (1 machines, 0 shapes)
 
 Teensy 4.1 *built*.
 
-**Pine64 PINE A64** (1 machines, 1 shapes)
+**Pine64 PINE A64** (1 machines, 0 shapes)
 
-PINE A64.
+PINE A64 *built*.
 
-**Pine64 ROCK** (1 machines, 1 shapes)
+**Pine64 ROCK** (1 machines, 0 shapes)
 
-ROCKPro64.
+ROCKPro64 *built*.
 
-### Phase 11: Mini PCs (509 machines, 1 shapes to build)
+### Phase 11: Mini PCs (509 machines, 0 shapes to build)
 
 **NUC 12** (3 machines, 0 shapes)
 
@@ -1854,31 +1854,31 @@ NUC 8 Business Mini PC NUC8i7HNKQC (2018) *built*, NUC 8 Enthusiast Mini PC NUC8
 
 NUC 9 Extreme Compute Element NUC9i5QNB (2020) *built*, NUC 9 Extreme Compute Element NUC9i7QNB (2020) *built*, NUC 9 Extreme Compute Element NUC9i9QNB (2020) *built*, NUC 9 Extreme Kit NUC9i5QNX (2020) *built*, NUC 9 Extreme Kit NUC9i7QNX (2020) *built*, NUC 9 Extreme Kit NUC9i9QNX (2020) *built*, NUC 9 Extreme or Pro (Ghost Canyon, Quartz Canyon) (2020) *built*, NUC 9 Pro Compute Element NUC9V7QNB (2020) *built*, NUC 9 Pro Compute Element NUC9VXQNB (2020) *built*, NUC 9 Pro Kit NUC9V7QNX (2020) *built*, NUC Compute Element, on a card (2020) *built*, NUC 9 Pro Kit NUC9VXQNX *built*.
 
-**NUC 7 fanless** (3 machines, 1 shapes)
+**NUC 7 fanless** (3 machines, 0 shapes)
 
-NUC7i3DNFE fanless (Porcoolpine) (2018), NUC7i5DNFE fanless (Porcoolpine) (2018), NUC7i7DNFE fanless (Porcoolpine) (2018).
+NUC7i3DNFE fanless (Porcoolpine) (2018) *built*, NUC7i5DNFE fanless (Porcoolpine) (2018) *built*, NUC7i7DNFE fanless (Porcoolpine) (2018) *built*.
 
-### Phase 12: NeXT (14 machines, 4 shapes to build)
+### Phase 12: NeXT (14 machines, 0 shapes to build)
 
 **NeXT** (7 machines, 0 shapes)
 
 NeXT Computer (1988) *built*, NeXTcube (1990) *built*, NeXTstation (1990) *built*, NeXTstation Color (1990) *built*, NeXTcube Turbo (1992) *built*, NeXTstation Turbo *built*, NeXTstation Turbo Color *built*.
 
-**NeXT Boards** (1 machines, 1 shapes)
+**NeXT Boards** (1 machines, 0 shapes)
 
-NeXTdimension (1991).
+NeXTdimension (1991) *built*.
 
-**NeXT Displays** (2 machines, 1 shapes)
+**NeXT Displays** (2 machines, 0 shapes)
 
-NeXT MegaPixel Display (1988) *built*, NeXT MegaPixel Color Display.
+NeXT MegaPixel Display (1988) *built*, NeXT MegaPixel Color Display *built*.
 
-**NeXT Keyboards** (2 machines, 1 shapes)
+**NeXT Keyboards** (2 machines, 0 shapes)
 
-NeXT Keyboard *built*, NeXT Mouse.
+NeXT Keyboard *built*, NeXT Mouse *built*.
 
-**NeXT Printers** (2 machines, 1 shapes)
+**NeXT Printers** (2 machines, 0 shapes)
 
-NeXT Laser Printer (1988) *built*, NeXT Color Printer.
+NeXT Laser Printer (1988) *built*, NeXT Color Printer *built*.
 
 ### Phase 13: Calculators (34 machines, 0 shapes to build)
 
@@ -2050,39 +2050,39 @@ Sony VAIO PCG-505 (1997) *built*.
 
 Toshiba T1100 (1985) *built*.
 
-### Phase 16: Headsets (4 machines, 4 shapes to build)
+### Phase 16: Headsets (4 machines, 0 shapes to build)
 
-**Meta Quest** (2 machines, 2 shapes)
+**Meta Quest** (2 machines, 0 shapes)
 
-Quest 3 (2023), Quest 3S (2024).
+Quest 3 (2023) *built*, Quest 3S (2024) *built*.
 
-**Oculus VR Rift** (1 machines, 1 shapes)
+**Oculus VR Rift** (1 machines, 0 shapes)
 
-Oculus Rift CV1 (2016).
+Oculus Rift CV1 (2016) *built*.
 
-**Oculus Quest** (1 machines, 1 shapes)
+**Oculus Quest** (1 machines, 0 shapes)
 
-Quest 2 (2020).
+Quest 2 (2020) *built*.
 
-### Phase 17: Other gadgets (24 machines, 1 shapes to build)
+### Phase 17: Other gadgets (27 machines, 0 shapes to build)
 
 **Amazon Echo** (1 machines, 0 shapes)
 
 Amazon Echo (1st generation) (2014) *built*.
 
-**Bandai Tamagotchi** (1 machines, 1 shapes)
+**Bandai Tamagotchi** (4 machines, 0 shapes)
 
-Tamagotchi (1996).
+Tamagotchi (1996) *built*, Tamagotchi LR44 cell (1996) *built*, Tamagotchi ball chain (1996) *built*, Tamagotchi battery door (1996) *built*.
 
 **Generic Cables** (22 machines, 0 shapes)
 
 ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I cable / DVI-Iケーブル *built*, Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, Monitor mains cord / モニター用の電源コード *built*, Optical digital cable / 光デジタルケーブル *built*, PS/2 cable / PS/2ケーブル *built*, Parallel printer cable / パラレルのプリンターケーブル *built*, RCA cable / RCAケーブル *built*, Round 8-pin serial cable / 丸型8ピンのシリアルケーブル *built*, S-Video cable / Sビデオケーブル *built*, SCART cable / SCARTケーブル *built*, SCSI cable / SCSIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*, VGA cable / VGAケーブル *built*.
 
-### Phase 18: E-readers (8 machines, 2 shapes to build)
+### Phase 18: E-readers (8 machines, 0 shapes to build)
 
-**Amazon Kindle** (5 machines, 2 shapes)
+**Amazon Kindle** (5 machines, 0 shapes)
 
-Kindle (1st generation) (2007) *built*, Kindle (1st generation) battery (2007) *built*, Kindle Paperwhite (2012) *built*, Kindle Oasis (2017), Kindle Scribe (1st generation) (2022).
+Kindle (1st generation) (2007) *built*, Kindle (1st generation) battery (2007) *built*, Kindle Paperwhite (2012) *built*, Kindle Oasis (2017) *built*, Kindle Scribe (1st generation) (2022) *built*.
 
 **Barnes & Noble Nook** (2 machines, 0 shapes)
 
@@ -2092,19 +2092,19 @@ Nook 1st Edition (2009) *built*, Nook 1st Edition Wi-Fi (2010) *built*.
 
 Kobo eReader (2010) *built*.
 
-### Phase 19: NAS (54 machines, 3 shapes to build)
+### Phase 19: NAS (54 machines, 0 shapes to build)
 
-**Drobo** (1 machines, 1 shapes)
+**Drobo** (1 machines, 0 shapes)
 
-Drobo 5N.
+Drobo 5N *built*.
 
 **QNAP TBS series** (1 machines, 0 shapes)
 
 TBS-464 *built*.
 
-**QNAP TS series** (25 machines, 2 shapes)
+**QNAP TS series** (25 machines, 0 shapes)
 
-TS-133 *built*, TS-216G *built*, TS-230 *built*, TS-231K *built*, TS-233 *built*, TS-251A, TS-251D *built*, TS-253D *built*, TS-262 *built*, TS-264 *built*, TS-364 *built*, TS-410E *built*, TS-431K *built*, TS-431P3 *built*, TS-451D2 *built*, TS-453A, TS-453D *built*, TS-462 *built*, TS-464 *built*, TS-473A *built*, TS-664 *built*, TS-673A *built*, TS-873A *built*, TS-932PX *built*, TS-h973AX *built*.
+TS-133 *built*, TS-216G *built*, TS-230 *built*, TS-231K *built*, TS-233 *built*, TS-251A *built*, TS-251D *built*, TS-253D *built*, TS-262 *built*, TS-264 *built*, TS-364 *built*, TS-410E *built*, TS-431K *built*, TS-431P3 *built*, TS-451D2 *built*, TS-453A *built*, TS-453D *built*, TS-462 *built*, TS-464 *built*, TS-473A *built*, TS-664 *built*, TS-673A *built*, TS-873A *built*, TS-932PX *built*, TS-h973AX *built*.
 
 **QNAP TVS series** (3 machines, 0 shapes)
 

@@ -38,7 +38,7 @@ test("Mac Studio lists the chips Apple lists, and no others", () => {
 
 test("NeXT is on the list, every machine of it drawn by one of three bodies, with its keyboard and printer", () => {
   const next = list().filter((entry) => entry.brand === "NeXT" && entry.status === "built");
-  assert.deepEqual(next.map((entry) => entry.key).sort(), ["next-computer", "next-keyboard", "next-laser-printer", "next-megapixel-display", "nextcube", "nextcube-turbo", "nextstation", "nextstation-color", "nextstation-turbo", "nextstation-turbo-color"]);
+  assert.deepEqual(next.map((entry) => entry.key).sort(), ["next-color-printer", "next-computer", "next-keyboard", "next-laser-printer", "next-megapixel-color-display", "next-megapixel-display", "next-mouse", "nextcube", "nextcube-turbo", "nextdimension", "nextstation", "nextstation-color", "nextstation-turbo", "nextstation-turbo-color"]);
   assert.equal(deviceByKey("nextcube")?.size?.[0], 305);
 });
 

@@ -70,4 +70,5 @@ export const PALM_ROWS: typeof GADGET_ROWS = [
   ["treo-180g", "Treo 180g", "classics", [69, 18, 109], {}],
   ["palm-viix", "Palm VIIx", "classics", [82.5, 19, 133.3], {}],
   ["ericsson-t18", "Ericsson T18", "classics", [49, 24, 105], {}],
+  ["v70", "V70", "classics", [38, 18, 94], {}],
 ];

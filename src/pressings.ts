@@ -12,6 +12,7 @@ import { PAD_PRESSINGS } from "./nintendo-pads-moving.ts";
 import { COMPUTER_PRESSINGS } from "./computer-moving.ts";
 import { PLAYSTATION_PRESSINGS } from "./playstation-moving.ts";
 import { POCKET_PRESSINGS } from "./pocket-moving.ts";
+import { HANDHELD_PRESSINGS } from "./handheld-moving.ts";
 import { POWER_MAC_PRESSINGS } from "./power-mac-moving.ts";
 import { PRINTER_PRESSINGS } from "./printer-moving.ts";
 import { MINI_PRESSINGS } from "./retro-minis-moving.ts";
@@ -129,7 +130,7 @@ const phones = {
   ...Object.fromEntries(Object.keys(COMMUNICATORS).map((key) => [key, { sound: "thumb-key" as const, typed: COMMUNICATOR_KEYS }])),
   ...Object.fromEntries([
     "nokia-1011", "nokia-8210", "nokia-8250", "nokia-7610", "nokia-7600",
-    "n-gage", "n-gage-qd", "nokia-n70", "nokia-n73", "nokia-n82",
+    "n-gage", "n-gage-qd", "nokia-n70", "nokia-n73", "nokia-n82", "v70",
   ].map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   "nokia-7280": { sound: "phone-key" as const, typed: { Enter: "navi", ArrowLeft: "soft-left", ArrowRight: "soft-right", Home: "send", End: "end" } },
   ...Object.fromEntries(["sony-ericsson-k700", "sony-ericsson-k750", "sony-ericsson-w800", "sony-ericsson-k800", "sony-ericsson-w810"].map((key) => [key, { sound: "phone-key" as const, typed: { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Escape: "back" } }])),
@@ -210,6 +211,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...IBOOK_PRESSINGS,
   ...QUICKTAKE_PRESSINGS,
   ...POCKET_PRESSINGS,
+  ...HANDHELD_PRESSINGS,
   ...VECTREX_PRESSINGS,
   ...CAMERA_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
@@ -327,6 +329,21 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "banana-pi-bpi-m3": { sound: "click-key" },
   "banana-pi-bpi-m4": { sound: "click-key" },
   "banana-pi-bpi-m5": { sound: "click-key" },
+  "odroid-c4": { sound: "click-key" },
+  "odroid-h3": { sound: "click-key" },
+  "odroid-m1": { sound: "click-key" },
+  "banana-pi-bpi-d1": { sound: "click-key" },
+  "banana-pi-bpi-g1": { sound: "click-key" },
+  "banana-pi-bpi-m2": { sound: "click-key" },
+  "banana-pi-bpi-m5-pro": { sound: "click-key" },
+  "beagleboard-org-beagleboard-x15": { sound: "click-key" },
+  "beagleboard-org-pocketbeagle": { sound: "click-key" },
+  "orange-pi-aipro-20t": { sound: "click-key" },
+  "pine64-rockpro64": { sound: "click-key" },
+  "arduino-uno-q": { sound: "click-key" },
+  "simplynuc-nuc7i3dnfe": { sound: "click-key" },
+  "simplynuc-nuc7i5dnfe": { sound: "click-key" },
+  "simplynuc-nuc7i7dnfe": { sound: "click-key" },
   "banana-pi-bpi-m6": { sound: "click-key" },
   "banana-pi-bpi-p2-zero": { sound: "click-key" },
   "banana-pi-bpi-r1": { sound: "click-key" },
