@@ -43,10 +43,6 @@ export const DEVICE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["top", "CARD INPUT", 0.86, 0.94, 0.079, 0.019, "white"],
   ],
   "master-system-ii": [
-    ["top", "SEGA", 0.485, 0.152, 0.17, 0.064, "white"],
-    ["top", "Master System", 0.459, 0.241, 0.376, 0.082, "red"],
-    ["top", "II", 0.673, 0.241, 0.043, 0.082, "white"],
-    ["top", "CARTRIDGE INPUT", 0.5, 0.431, 0.149, 0.025, "grey"],
     ["top", "PAUSE", 0.159, 0.386, 0.039, 0.014, "red"],
     ["top", "POWER", 0.12, 0.642, 0.049, 0.015, "white"],
     ["top", "ON", 0.135, 0.741, 0.019, 0.014, "white"],
@@ -71,9 +67,9 @@ export const DEVICE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["top", "RESET", 0.697, 0.8, 0.061, 0.016, "grey"],
   ],
   "genesis-3": [
-    ["top", "SEGA", 0.5, 0.272, 0.151, 0.042, "silver"],
+    ["top", "SEGA", 0.5, 0.315, 0.1, 0.026, "silver"],
     ["top", "GENESIS", 0.5, 0.424, 0.411, 0.062, "silver"],
-    ["top", "3", 0.5, 0.505, 0.08, 0.085, "silver"],
+    ["top", "3", 0.5, 0.54, 0.08, 0.085, "silver"],
     ["top", "POWER", 0.158, 0.525, 0.068, 0.021, "grey"],
     ["top", "RESET", 0.842, 0.525, 0.065, 0.021, "grey"],
   ],
@@ -163,36 +159,16 @@ export const DEVICE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
   ],
   "gopro-hero9-black": [
     ["back", "GoPro", 0.11, 0.7, 0.23, 0, "grey", -90],
-    ["front", "GoPro", 0.32, 0.58, 0.26, 0, "white"],
     ["right", "9", 0.93, 0.32, 0.08, 0, "grey"],
   ],
-  "gopro-hero10-black": [
-    ["front", "GoPro", 0.33, 0.59, 0.19, 0, "white"],
-  ],
   "gopro-hero11-black": [
-    ["front", "GoPro", 0.23, 0.71, 0.22, 0, "grey"],
     ["right", "11", 0.94, 0.27, 0.06, 0, "white"],
-  ],
-  "gopro-hero13-black": [
-    ["front", "GoPro", 0.31, 0.77, 0.26, 0, "grey"],
-  ],
-  "gopro-hero5-black": [
-    ["front", "GoPro", 0.71, 0.79, 0.23, 0, "grey"],
-  ],
-  "gopro-hero6-black": [
-    ["front", "GoPro", 0.5, 0.56, 0.23, 0, "white"],
-  ],
-  "gopro-hero7-black": [
-    ["front", "GoPro", 0.76, 0.68, 0.25, 0, "white"],
-  ],
-  "gopro-hero-2018": [
-    ["front", "GoPro", 0.64, 0.76, 0.21, 0, "grey"],
   ],
   "gopro-hero8-black": [
     ["left", "8", 0.15, 0.62, 0.09, 0, "white"],
   ],
   "gopro-hero4-black": [
-    ["front", "HERO4", 0.68, 0.85, 0.36, 0, "dark"],
+    ["front", "HERO4", 0.68, 0.875, 0.3, 0, "dark"],
   ],
   "dji-osmo-action-3": [
     ["front", "dji", 0.14, 0.82, 0.09, 0, "grey"],
@@ -201,8 +177,8 @@ export const DEVICE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
   ],
   "dji-osmo-action-4": [
     ["front", "dji", 0.24, 0.76, 0.1, 0, "white"],
-    ["front", "ACTION", 0.68, 0.75, 0.22, 0, "grey"],
-    ["front", "4", 0.89, 0.75, 0.04, 0, "grey"],
+    ["front", "ACTION", 0.68, 0.8, 0.19, 0, "grey"],
+    ["front", "4", 0.87, 0.8, 0.04, 0, "grey"],
   ],
   "insta360-x3": [
     ["front", "Insta360", 0.56, 0.82, 0.23, 0, "white"],
@@ -219,8 +195,6 @@ export const DEVICE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
   ],
   "dji-osmo-action": [
     ["front", "dji", 0.09, 0.83, 0.07, 0, "grey"],
-    ["front", "OSMO", 0.62, 0.89, 0.12, 0, "white"],
-    ["front", "ACTION", 0.78, 0.89, 0.16, 0, "white"],
   ],
   "amazon-echo": [
     ["front", "amazon", 0.62, 0.95, 0.32, 0, "grey"],
