@@ -8,7 +8,9 @@ test("a tile opens one device large beside its facts; a part too", async ({ page
   await page.goto(URL);
   await page.getByTestId("gallery-kinds").click();
   await kindRow(page, "sbc").click();
+  await page.getByTestId("gallery-search").fill("Raspberry Pi 4");
   await tileOf(page, "pi4").click();
+  await page.getByTestId("gallery-search").fill("");
   const hero = page.locator("hako-device#hero");
   await expect(hero).toHaveAttribute("key", "pi4");
   await page.locator("#device-tab-facts").click();
