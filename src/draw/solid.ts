@@ -34,13 +34,13 @@ function clearness(mat: Material): number | undefined {
 // ------------------------------------------------------------------------------------------------------------------- writing
 
 /** Runs of points as one path, each step from the last in tenths of a pixel. */
-function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2, following = false): string {
+function pathOf(runs: readonly (readonly Flat[])[], closed: boolean, slack = 0.2, following = false, least = 0.25): string {
   const short = (tenths: number) => (tenths / 10).toString().replace(/^(-?)0\./, "$1.");
   let out = "";
   let last: Flat | null = null;
   for (const run of runs) {
     const thin = closed ? thinnedLoop(run, slack) : thinned(run, slack);
-    if (closed && Math.abs(areaOf(thin)) < 0.25) continue;
+    if (closed && Math.abs(areaOf(thin)) < least) continue;
     let [px, py] = [Math.round(thin[0][0] * 10), Math.round(thin[0][1] * 10)];
     const [mx, my] = [px, py];
     let steps = "";
@@ -88,7 +88,7 @@ function solidUnit(d: Drawing, solids: readonly Solid[]): Unit {
       const main = TONES.reduce((best, tone) => (area(tone) > area(best) ? tone : best));
       // small caps in their own colour with fine lines inside: each is written from the last, which is shorter
       const caps = tint === true && inner !== undefined;
-      const whole = pathOf(outlines.flatMap((o) => o.whole), true, 0.2, caps);
+      const whole = pathOf(outlines.flatMap((o) => o.whole), true, 0.2, caps, solids[0].lettering ? 0.02 : 0.25);
       if (!whole) return;
       const parts: string[] = [];
       // a small part's outline goes with its fill, which saves writing it twice
@@ -311,9 +311,16 @@ export function gadgetDrawing(d: Drawing, gadget: Gadget): Drawing {
   const shown = new Map<number, number>();
   for (const i of owner) if (i >= 0) shown.set(i, (shown.get(i) ?? 0) + 1);
   order.forEach((i, at) => {
-    if (units[i].cover && ((shown.get(i) ?? 0) > 1 || isSeeThrough(drawn[i]))) units[i].draw(at);
+    const { cover } = units[i];
+    // a single thin stroke of writing may pass between the points that are looked at
+    if (cover && ((shown.get(i) ?? 0) > 1 || isSeeThrough(drawn[i]) || (isWriting(drawn[i]) && cover.near.filter((near) => near > 0).length < 2))) units[i].draw(at);
   });
   return d;
+}
+
+function isWriting(piece: Exclude<Piece, Cable> | Solid[]): boolean {
+  const first = Array.isArray(piece) ? piece[0] : piece.is === "solid" ? piece : null;
+  return Boolean(first?.pen ?? first?.lettering);
 }
 
 function isSeeThrough(piece: Exclude<Piece, Cable> | Solid[]): boolean {
