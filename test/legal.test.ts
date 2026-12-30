@@ -22,9 +22,9 @@ const walk = (folder: string): string[] =>
 
 // in parts, so that no one test grows with the catalogue
 const EVERYTHING = [...DEVICES.map(({ key }) => ({ name: key, build: () => buildDevice(key) })), ...Object.keys(PARTS).map((id) => ({ name: id, build: () => buildPart(id) }))];
-const QUARTERS = Array.from({ length: 4 }, (_, quarter) => ({ quarter: quarter + 1, some: EVERYTHING.filter((_, i) => i % 4 === quarter) }));
+const SHARES = Array.from({ length: 12 }, (_, share) => ({ share: share + 1, some: EVERYTHING.filter((_, i) => i % 12 === share) }));
 
-test.each(QUARTERS)("only the eight named cell meshes may carry their makers’ names, in any style ($quarter of 4)", ({ some }) => {
+test.each(SHARES)("only the eight named cell meshes may carry their makers’ names, in any style ($share of 12)", ({ some }) => {
   const each = (name: string, built: ReturnType<typeof buildPart>) => {
     const { bytes } = built.glb();
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);

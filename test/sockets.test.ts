@@ -2,17 +2,28 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Vector3 } from "three";
 import { test } from "vitest";
-import { socketText } from "../scripts/make-sockets.ts";
+import { SOCKET_HEAD, socketLine } from "../scripts/make-sockets.ts";
 import { buildDevice } from "../src/build/index.ts";
 import { guestsOf, socketRows } from "../src/build/placing.ts";
 import { wireLength } from "../src/build/wire.ts";
+import { DEVICES } from "../src/catalogue.ts";
 import { movesBetween } from "../src/element/moves.ts";
 import { HOSTS, placesOf, WIRES } from "../src/moving.ts";
 import { SLEEVE_LENGTH } from "../src/socket-places.ts";
 import { SOCKETS } from "../src/sockets.data.ts";
 
-test("the socket table matches the openings in every built device", () => {
-  assert.equal(readFileSync("src/sockets.data.ts", "utf8"), socketText(), "Run node scripts/make-sockets.ts");
+const table = readFileSync("src/sockets.data.ts", "utf8").split("\n");
+const lineOf = new Map(table.filter((line) => line.startsWith('  "')).map((line) => [line.slice(3, line.indexOf('"', 3)), line]));
+
+test("the socket table is its heading and then one line for a device, in the catalogue's order", () => {
+  assert.deepEqual(table, [...SOCKET_HEAD, ...DEVICES.flatMap(({ key }) => lineOf.get(key) ?? []), "};", ""], "Run node scripts/make-sockets.ts");
+});
+
+// in shares, so that no one test grows long with the catalogue
+const SHARES = Array.from({ length: 8 }, (_, share) => ({ share: share + 1, some: DEVICES.filter((_, i) => i % 8 === share) }));
+
+test.each(SHARES)("the socket table matches the openings in every built device ($share of 8)", ({ some }) => {
+  for (const { key } of some) assert.equal(lineOf.get(key) ?? null, socketLine(key), `${key}: run node scripts/make-sockets.ts`);
 });
 
 const fitted = { with: { headphones: "wired-earphones" } };

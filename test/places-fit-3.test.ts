@@ -1,3 +1,3 @@
 import { fitParts } from "./places-fit-parts.ts";
 
-fitParts(17, 24);
+fitParts(33, 48);

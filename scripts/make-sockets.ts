@@ -7,17 +7,21 @@ import { DEVICES } from "../src/catalogue.ts";
 
 const round = (mm: number) => Math.round(mm * 10) / 10;
 
+export const SOCKET_HEAD: readonly string[] = [
+  'import type { SocketRow } from "./socket-places.ts";',
+  "",
+  "export const SOCKETS: Readonly<Record<string, readonly SocketRow[]>> = {",
+];
+
+/** A device's line in the table, or null when it has no socket. */
+export function socketLine(key: string): string | null {
+  const rows = socketRows(buildDevice(key).model).map(([kind, ...values]) => [kind, ...(values as number[]).map(round)]);
+  return rows.length ? `  ${JSON.stringify(key)}: ${JSON.stringify(rows)},` : null;
+}
+
 export function socketText(): string {
-  const lines = [
-    'import type { SocketRow } from "./socket-places.ts";',
-    "",
-    "export const SOCKETS: Readonly<Record<string, readonly SocketRow[]>> = {",
-  ];
-  for (const { key } of DEVICES) {
-    const rows = socketRows(buildDevice(key).model).map(([kind, ...values]) => [kind, ...(values as number[]).map(round)]);
-    if (rows.length) lines.push(`  ${JSON.stringify(key)}: ${JSON.stringify(rows)},`);
-  }
-  return [...lines, "};", ""].join("\n");
+  const lines = DEVICES.map(({ key }) => socketLine(key)).filter((line) => line !== null);
+  return [...SOCKET_HEAD, ...lines, "};", ""].join("\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

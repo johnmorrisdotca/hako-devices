@@ -1,3 +1,3 @@
 import { sameBytes } from "./build-bytes-parts.ts";
 
-sameBytes(1, 4);
+sameBytes(1, 12);

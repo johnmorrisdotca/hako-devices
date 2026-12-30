@@ -7,7 +7,8 @@ import { existsSync } from "node:fs";
 const NAMED: Readonly<Record<string, readonly string[]>> = {
   "fit-a": ["test/places-fit-1.test.ts", "test/places-fit-2.test.ts"],
   "fit-b": ["test/places-fit-3.test.ts", "test/places-resting.test.ts"],
-  catalogue: ["test/build-bytes-1.test.ts", "test/build-bytes-2.test.ts", "test/build-sizes.test.ts", "test/legal.test.ts"],
+  bytes: ["test/build-bytes-1.test.ts", "test/build-bytes-2.test.ts"],
+  catalogue: ["test/build-sizes.test.ts", "test/legal.test.ts"],
 };
 const REST = "rest";
 
