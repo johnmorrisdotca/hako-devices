@@ -130,7 +130,7 @@ const phones = {
   ...Object.fromEntries(Object.keys(COMMUNICATORS).map((key) => [key, { sound: "thumb-key" as const, typed: COMMUNICATOR_KEYS }])),
   ...Object.fromEntries([
     "nokia-1011", "nokia-8210", "nokia-8250", "nokia-7610", "nokia-7600",
-    "n-gage", "n-gage-qd", "nokia-n70", "nokia-n73", "nokia-n82",
+    "n-gage", "n-gage-qd", "nokia-n70", "nokia-n73", "nokia-n82", "v70",
   ].map((key) => [key, { sound: "phone-key" as const, typed: BAR_KEYS }])),
   "nokia-7280": { sound: "phone-key" as const, typed: { Enter: "navi", ArrowLeft: "soft-left", ArrowRight: "soft-right", Home: "send", End: "end" } },
   ...Object.fromEntries(["sony-ericsson-k700", "sony-ericsson-k750", "sony-ericsson-w800", "sony-ericsson-k800", "sony-ericsson-w810"].map((key) => [key, { sound: "phone-key" as const, typed: { ...PHONE_KEYS, ArrowLeft: "left", ArrowRight: "right", Escape: "back" } }])),

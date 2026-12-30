@@ -156,6 +156,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "slvr-l7": TAG_SETS[2],
   "startac": TAG_SETS[2],
   "timeport-l7089": TAG_SETS[2],
+  "v70": TAG_SETS[2],
   "nokia-1011": TAG_SETS[2],
   "nokia-2110": TAG_SETS[2],
   "nokia-3110": TAG_SETS[2],
@@ -2950,7 +2951,6 @@ export const COVERED: readonly CoveredDevice[] = [
  * ```
  */
 export const PLANNED: readonly PlannedDevice[] = [
-  {"key":"v70","name":"V70","family":"V series","shelf":"phones","maker":"Motorola","status":"planned","tagIds":TAG_SETS[2]},
   {"key":"qualcomm-pdq-800","name":"Qualcomm pdQ 800","family":"pdQ","shelf":"phones","maker":"Qualcomm","status":"planned","tagIds":TAG_SETS[2]},
   {"key":"game-and-watch-tetris-jr-tr-66","name":"Game & Watch Tetris Jr. (TR-66)","family":"Game & Watch","shelf":"consoles","maker":"Nintendo","status":"planned","tagIds":TAG_SETS[7]},
   {"key":"color-stylewriter-pro","name":"Color StyleWriter Pro","family":"Printer","shelf":"apple","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},

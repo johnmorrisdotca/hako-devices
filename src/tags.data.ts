@@ -5744,6 +5744,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "slvr-l7": "SLVR",
   "startac": "StarTAC",
   "timeport-l7089": "Timeport",
+  "v70": "V series",
   "nokia-1011": "Candybar",
   "nokia-2110": "Candybar",
   "nokia-3110": "Candybar",
