@@ -20,8 +20,8 @@ All notable changes to this project are written here. The format follows
 - The backs of iPhones from the first to the XR and of the iPods carry their printed words, where a photograph of that model shows them: “iPhone” and “iPod”, the capacity, and the maker’s lines of small print. No logos are drawn. / iPod と、初代から XR までの iPhone の背面に、その機種の写真で確認できる文字を描きました。内容は「iPhone」「iPod」の名前、容量、メーカーが入れている細かい文字です。ロゴは描いていません。
 - The Game & Watch games carry the words printed on them: the series’ name in words, each game’s name and the labels by the keys. A printed M or N no longer loses its legs at small sizes. / ゲーム＆ウオッチの本体に印刷されている文字（シリーズ名、各ゲームの名前、ボタンのそばの表示）を描きました。小さく表示すると M や N の縦の線が消えてしまう問題も直しました。
 - Telephones carry the maker’s name where their photographs show it, in our own plain lettering: Samsung Galaxy S and Note, Nokia, BlackBerry and Sony Ericsson. No logos are drawn. / 写真でメーカー名を確認できる携帯電話とスマートフォンに、独自のシンプルな文字でメーカー名を描きました。対象は Samsung の Galaxy S と Note、Nokia、BlackBerry、Sony Ericsson です。ロゴは描いていません。
-- The NES, SNES and Nintendo 64 controllers show their full cords on their own and when plugged in. Use `wire="none"` to hide the cords and plugs. / NES、SNES、Nintendo 64 のコントローラーは、単体でも本体につないだときでもコード全体を表示します。`wire="none"` でコードとプラグを隠せます。
-- The Super Famicom cord is estimated at 900 mm. Both Famicom leads now meet the outlets on the controllers. / スーパーファミコンのコードは推定 900 mm です。ファミコンの 1P と 2P のコードは、どちらもコントローラーの出口から伸びます。
+- The NES, SNES and Nintendo 64 controllers show their full cords on their own and when plugged in. Use `wire="none"` to hide the cords and plugs. / NES、SNES、Nintendo 64 のコントローラーに、コード全体を描きました。単体でも、本体につないだ状態でも表示されます。`wire="none"` でコードとプラグを非表示にできます。
+- The Super Famicom cord is estimated at 900 mm. Both Famicom leads now meet the outlets on the controllers. / スーパーファミコンのコードの長さは、推定で 900 mm です。ファミコンの 1P と 2P のコードは、どちらもコントローラー側の付け根につながるようになりました。
 
 ## [1.16.0] - 2026-12-29
 
