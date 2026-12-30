@@ -234,7 +234,7 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
   }
   if (body.sensorDome) {
     for (const [x, y, r] of lenses) drawSensor(add, ...fromBehind(x, y), face, r, rise ?? 0.45);
-    return;
+    return undefined;
   }
   const surface = drawCamera(add, body.back, body.shell, -t, fromBehind, body.landscape, body.edge ?? Math.min(1, t / 3));
   for (const [x, y, w, h, r, material = "hole"] of slots ?? []) {
@@ -253,7 +253,7 @@ function drawBack(add: SlabAdd, body: SlabBody, W: number, H: number, t: number)
     add("alu-dark", disc(r, 16), [cx, cy, surface(x, y) - 0.06], [0, 180, 0]);
     add("steel", disc(r * 0.7, 16), [cx, cy, surface(x, y) - 0.07], [0, 180, 0]);
   }
-
+  return surface;
 }
 
 const BUTTON_OUT = 0.45;
@@ -388,12 +388,12 @@ function drawEdges(add: SlabAdd, body: SlabBody, W: number, H: number, t: number
   holes("bottom", body.bottomHoles);
 }
 
-function drawWords(add: SlabAdd, body: SlabBody, W: number, H: number, t: number) {
+function drawWords(add: SlabAdd, body: SlabBody, W: number, H: number, t: number, surface?: ReturnType<typeof drawCamera>) {
   const at = placer(body, W, H);
   for (const [face, word, x, y, high, material, turn = 0] of SLAB_WORDS[body.key] ?? []) {
     const back = face === "back";
     for (const ink of printed(material, word, high, place(), { turn }))
-      add(material, ink.mesh.clone().applyMatrix4(ink.at), [...at(back ? W - x : x, y), back ? -t - 0.08 : 0.2], [0, back ? 180 : 0, 0]);
+      add(material, ink.mesh.clone().applyMatrix4(ink.at), [...at(back ? W - x : x, y), back ? (surface?.(x, y) ?? -t) - 0.08 : 0.2], [0, back ? 180 : 0, 0]);
   }
 }
 
@@ -423,9 +423,9 @@ export function slabOptions(body: SlabBody, standing: readonly [number, number, 
       const written: Record<string, unknown>[] = [];
       const moving = keys && state && (state.live || state.pressed) ? { m, frame, state, node: m.node("press", [0, 0, 0], { extras: { press: written } }), written } : undefined;
       if (!body.kickstand) drawFront(add, body, W, H, moving);
-      drawBack(add, body, W, H, t);
+      const surface = drawBack(add, body, W, H, t);
       drawEdges(add, body, W, H, t, moving);
-      drawWords(add, body, W, H, t);
+      drawWords(add, body, W, H, t, surface);
       if (!body.kickstand) m.printFace("back", [0, sh / 2, -t - 0.05], [0, 180, 0], sw * 0.5, sw * 0.1, frame);
     },
   };
