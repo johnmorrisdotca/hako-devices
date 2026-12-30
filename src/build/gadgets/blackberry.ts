@@ -1,4 +1,5 @@
 import { doorOf, type Doored, type Making, opens } from "../doors.ts";
+import { own } from "../ports-own.ts";
 import type { Material } from "../kit.ts";
 import {
   bar, circle, dots, facing, grid, inset, type Piece, place, type Point,
@@ -66,8 +67,7 @@ function sides({ kind, size: [w, , h] }: Handset): Piece[] {
     parts.push(
       sheet("hole", circle(1.78, 18), facing.left(-x, h - 19.2, 0), { weight: 0.45 }),
       body("player-black", inset(slot, -0.52), 0, 0.56, { front: 0.31, holes: [slot] }, port, { weight: 0.48 }),
-      sheet("hole", slot, port, { lift: 0.02, ...fine }),
-      bar("player-key-shade", 0.65, 5.85, 0.4, 0.18, facing.left(-x - 0.24, h - 30, 0), fine),
+      ...own(slot, port, { tongue: [0.65, 5.85, 0, 1], lift: 0.02, ...fine }),
     );
     key(-1, 57, 10.5, "side");
     if (kind === "bar") {

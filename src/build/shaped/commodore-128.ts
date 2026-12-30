@@ -2,7 +2,8 @@
 // photograph from above (Wikimedia Commons, Commodore 128.png); its heights, its side outline, its underside and its sockets were measured on share-alike ones (Commodore-128 and
 // Commodore-128-Computer-BL-Low by Evan-Amos, C128 - Porte lato, - Porte dietro and - Sotto by Bultro), four of them solved together. No badge's words and no mark on any key.
 import * as THREE from "three";
-import { type DeskSpec, onFace, type Piece } from "../desk.ts";
+import { type DeskSpec, type Mark, onFace, type Piece } from "../desk.ts";
+import { clear } from "./commodore-64.ts";
 import { filleted } from "../forms.ts";
 import { backSide, cap, FOURTH_NAMES, type KeyPlace, ones, PITCH, rightSide, row, SECOND_NAMES, slope, THIRD_NAMES, TOP_NAMES } from "./commodore-parts.ts";
 
@@ -64,7 +65,7 @@ const well = (left: number, units: number, from: number, rows: number): Piece =>
 const at = (left: number, down: number): KeyPlace => ({ left, down, bar: 0, functions: 0 });
 const main = at(MAIN, ROWS);
 const pad = at(PAD, ROWS);
-const opening = (x: number, w: number, y0: number, y1: number): Piece => back.mark("slot", x, (y0 + y1) / 2, w, y1 - y0);
+const opening = (x: number, w: number, y0: number, y1: number, open?: Mark["open"]): Piece => back.mark("slot", x, (y0 + y1) / 2, w, y1 - y0, { open: clear(w, y0, y1, open) });
 
 export const COMMODORE_128: DeskSpec = {
   packed: true,
@@ -118,13 +119,13 @@ export const COMMODORE_128: DeskSpec = {
     right.mark("slot", 98.4, 17.5, 13.7, 14.4, { over: 1 }),
     right.mark("dark", 98.4, 20.8, 12.4, 5.6, { mat: "plastic-char", over: 3 }),
     right.mark("shell", 119, 20.4, 18.6, 17.4, { mat: "plastic-beige", over: 1 }),
-    right.mark("slot", 119, 21, 14.8, 14.6, { over: 2 }),
+    right.mark("slot", 119, 21, 14.8, 14.6, { over: 2, open: { pins: [2] } }),
     right.round("metal", 119, 21, 1.6, { cols: 2, rows: 2, gap: 4.6, gapY: 4.6, over: 4, seg: 6 }),
     // the back, as seen from behind, left to right: the wide slot for cartridges, the tape deck's opening, two round sockets, the channel switch, the aerial socket, the monitor's nine-pin socket and the opening for the user's own things
-    opening(-114, 71, 6, 26.5),
+    opening(-114, 71, 6, 26.5, { deep: 10, tongue: [56, 5, -1.25, 6] }),
     back.mark("shell", -110, 15, 56, 8, { mat: "plastic-char", over: 2 }),
     back.mark("metal", -110, 15, 1.2, 5.4, { cols: 22, gap: 1.35, over: 2 }),
-    opening(-45.6, 51.6, 3.4, 16.4),
+    opening(-45.6, 51.6, 3.4, 16.4, { deep: 8, tongue: [40, 1.4, 1.1, 4] }),
     back.mark("shell", -45.6, 11, 40, 1.4, { mat: "pcb-green", over: 2 }),
     back.mark("metal", -45.6, 9, 2.4, 3, { cols: 6, gap: 1.56, mat: "plastic-beige", over: 2 }),
     ...din(-8, 20.4, "plastic-grey", { w: 17, h: 17, r: 8.5 }),
@@ -133,17 +134,17 @@ export const COMMODORE_128: DeskSpec = {
     back.mark("key", 41.8, 19, 4.4, 6, { mat: "plastic-char", over: 2 }),
     back.round("slot", 65.1, 22.4, 12, { over: 1 }),
     back.round("metal", 65.1, 22.4, 8.6, { over: 2 }),
-    back.round("slot", 65.1, 22.4, 3.4, { over: 3 }),
+    back.round("slot", 65.1, 22.4, 3.4, { over: 3, open: {} }),
     opening(98.2, 32.4, 8, 24.4),
     back.mark("metal", 97, 17.4, 30, 12, { mat: "alu-dark", over: 1 }),
-    back.mark("slot", 97, 17.4, 16.6, 8, { r: 2.6, over: 3 }),
+    back.mark("slot", 97, 17.4, 16.6, 8, { r: 2.6, over: 3, open: { pins: [5] } }),
     back.round("metal", 97, 17.4, 5, { cols: 2, gap: 20, over: 3, seg: 6 }),
     back.round("metal", 97, 18.9, 1, { cols: 5, gap: 1.8, over: 6, seg: 6 }),
     back.round("metal", 97, 15.9, 1, { cols: 4, gap: 1.8, over: 6, seg: 6 }),
-    opening(156, 76.4, 3.2, 19.4),
+    opening(156, 76.4, 3.2, 19.4, { deep: 8, tongue: [60, 1.4, 2.1, 5] }),
     back.mark("shell", 156, 13.4, 60, 1.4, { mat: "pcb-green", over: 2 }),
     back.mark("metal", 156, 11.4, 2.4, 3, { cols: 12, gap: 1.56, mat: "plastic-beige", over: 2 }),
     // the underside: six groups of seventeen slots
-    ...[-134, 0, 134].flatMap((x) => [108, -107.5].map((y) => under.mark("slot", x, y, 2.4, 36.5, { r: 1.2, cols: 17, gap: 3.7 }))),
+    ...[-134, 0, 134].flatMap((x) => [108, -107.5].map((y) => under.mark("slot", x, y, 2.4, 36.5, { cols: 17, gap: 3.7 }))),
   ],
 };

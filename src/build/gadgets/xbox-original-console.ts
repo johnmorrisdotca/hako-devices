@@ -181,7 +181,7 @@ function connections(loaded: boolean): Piece[] {
       const at = i * (loaded ? 2 : 1);
       return bar("console-ash", at < 4 ? 75 : 238, 3, 5.2, 0, rear(at<4 ? 40 : 0, 12+at*8, -124), mesh);
     }),
-    ...mainsSocket(rear(101,24)), ...netSocket(port),
+    ...mainsSocket(rear(101,24), loaded ? 16 : 24), ...netSocket(port),
     sheet("hole", roundRect(31, 10.6, 1.25, 2), av, mesh),
     sheet("plastic-grey", roundRect(25.6, 4.1, 0.5, 1), av, { ...mesh, lift: 0.3 }),
     ...loaded ? [] : [slats("pad-gold", 12, 1.92, 0.7, 2.5, 0, rear(-28,25,-121.4), mesh)],

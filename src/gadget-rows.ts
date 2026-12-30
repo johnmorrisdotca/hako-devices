@@ -2,6 +2,7 @@
 import { CABLE_ROWS } from "./cables-moving.ts";
 import { CELL_ROWS } from "./round-cells.ts";
 import { COMPUTER_ROWS } from "./computer-rows.ts";
+import { CONSOLE_ROWS } from "./console-rows.ts";
 import { POCKET_TV_ROWS } from "./pocket-tv-rows.ts";
 export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
@@ -23,6 +24,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["surface-duo", "Surface Duo", "tablets-phones", [93.3, 9.9, 145.2], { "usb-c": 1 }],
   ["surface-duo-2", "Surface Duo 2", "tablets-phones", [92.1, 11, 145.2], { "usb-c": 1 }],
   ["google-pixel-fold", "Pixel Fold", "tablets-phones", [79.5, 12.1, 139.7], { "usb-c": 1 }],
+  ["google-pixel-9-pro-fold", "Pixel 9 Pro Fold", "tablets-phones", [77.1, 10.5, 155.2], { "usb-c": 1 }],
   ["samsung-galaxy-z-fold2", "Galaxy Z Fold2", "tablets-phones", [68, 16.8, 159.2], { "usb-c": 1 }],
   ["samsung-galaxy-z-fold4", "Galaxy Z Fold4", "tablets-phones", [67.1, 15.8, 155.1], { "usb-c": 1 }],
   ["samsung-galaxy-z-fold7", "Galaxy Z Fold7", "tablets-phones", [72.8, 8.9, 158.4], { "usb-c": 1 }],
@@ -457,6 +459,38 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["wired-earphones", "Wired earphones / 有線イヤホン", "classics", null, {}],
   ...POCKET_TV_ROWS,
   ...COMPUTER_ROWS,
+  ["siemens-s25", "Siemens S25", "classics", [47, 23, 117], { power: 1 }],
+  ["siemens-s45", "Siemens S45", "classics", [46, 19, 105], { power: 1 }],
+  ["ericsson-gh337", "Ericsson GH337", "classics", [49, 24, 130], { power: 1 }],
+  ["ericsson-ga628", "Ericsson GA628", "classics", [49, 23, 130], { power: 1 }],
+  ["ericsson-a1018", "Ericsson A1018", "classics", [49, 23, 130], { power: 1 }],
+  ["ericsson-r320", "Ericsson R320", "classics", [50, 17, 132], { power: 1 }],
+  ...CONSOLE_ROWS,
+  ["game-and-watch-mickey-and-donald-dm-53", "Game & Watch Mickey & Donald (DM-53)", "classics", null, {}],
+  ["game-and-watch-pinball-pb-59", "Game & Watch Pinball (PB-59)", "classics", null, {}],
+  ["game-and-watch-black-jack-bj-60", "Game & Watch Black Jack (BJ-60)", "classics", null, {}],
+  ["game-and-watch-squish-mg-61", "Game & Watch Squish (MG-61)", "classics", null, {}],
+  ["game-and-watch-bomb-sweeper-bd-62", "Game & Watch Bomb Sweeper (BD-62)", "classics", null, {}],
+  ["game-and-watch-safebuster-jb-63", "Game & Watch Safebuster (JB-63)", "classics", null, {}],
+  ["game-and-watch-gold-cliff-mv-64", "Game & Watch Gold Cliff (MV-64)", "classics", null, {}],
+  ["game-and-watch-rain-shower-lp-57", "Game & Watch Rain Shower (LP-57)", "classics", null, {}],
+  ["game-and-watch-lion-ln-08", "Game & Watch Lion (LN-08)", "classics", null, {}],
+  ["game-and-watch-mario-s-cement-factory-cm-72", "Game & Watch Mario's Cement Factory (CM-72)", "classics", null, {}],
+  ["game-and-watch-donkey-kong-circus-mk-96", "Game & Watch Donkey Kong Circus (MK-96)", "classics", null, {}],
+  ["game-and-watch-balloon-fight-bf-803", "Game & Watch Balloon Fight (BF-803)", "classics", null, {}],
+  ["game-and-watch-climber-dr-802", "Game & Watch Climber (DR-802)", "classics", null, {}],
+  ["game-and-watch-donkey-kong-3-ak-302", "Game & Watch Donkey Kong 3 (AK-302)", "classics", null, {}],
+  ["game-and-watch-donkey-kong-hockey-hk-303", "Game & Watch Donkey Kong Hockey (HK-303)", "classics", null, {}],
+  ["game-and-watch-boxing-bx-301", "Game & Watch Boxing (BX-301)", "classics", null, {}],
+  ["motorola-razr-2025", "motorola razr 2025", "tablets-phones", [73.99, 15.85, 88.08], { "usb-c": 1 }],
+  ["motorola-razr-plus-2025", "motorola razr+ 2025", "tablets-phones", [73.99, 15.32, 88.09], { "usb-c": 1 }],
+  ["game-and-watch-mickey-mouse-dc-95", "Game & Watch Mickey Mouse (DC-95)", "classics", null, {}],
+  ["game-and-watch-mario-s-bombs-away-tb-94", "Game & Watch Mario's Bombs Away (TB-94)", "classics", null, {}],
+  ["game-and-watch-climber-dr-106", "Game & Watch Climber (DR-106)", "classics", null, {}],
+  ["game-and-watch-super-mario-bros-ym-801", "Game & Watch Super Mario Bros. (YM-801)", "classics", null, {}],
+  ["game-and-watch-super-mario-bros-ym-901-s", "Game & Watch Super Mario Bros. (YM-901-S)", "classics", null, {}],
+  ["apple-tv-hd", "Apple TV HD", "classics", [98, 98, 35], { "usb-c": 1, hdmi: 1, ethernet: 1, power: 1 }],
+  ["apple-tv-4k-2nd-generation", "Apple TV 4K (2nd generation)", "classics", [98, 98, 35], { hdmi: 1, ethernet: 1, power: 1 }],
 ];
 
 export { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS } from "./gadget-places.ts";

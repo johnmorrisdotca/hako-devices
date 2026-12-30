@@ -1,5 +1,6 @@
 // Original 1989 handheld. Dimensions from HandheldShapes. The frontal layout and the
 // rear openings are from Evan-Amos's five views. Travel and internal depths are estimates.
+import { printed } from "./printed.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Vec3 } from "../kit.ts";
@@ -64,6 +65,8 @@ function display(): Piece[] {
     pushed("console-iron", plate, 2.1, 0.4, front(0, 0, 12.1), { weight: 0.9 }, 1),
     sheet("plastic-gloss", roundRect(82.4, 68.6, 0.5, 1), front(4.5, 54, 14.2), { weight: 0.6 }),
     sheet("console-slab", roundRect(74.2, 47.8, 0.4, 1), front(4.5, 54, 14.32), { weight: 0.5 }),
+    ...printed("shell-orange", "LYNX", 6, front(4.5, 83.2, 14.36), { wide: 34, lean: 0.3, weight: 0.2 }),
+    ...printed("plastic-white", "ATARI", 2.8, front(4.5, 25, 14.36), { wide: 13, weight: 0.17 }),
     ...[-46, 55].flatMap((x) => [12, 96].map((y) => sheet("hole", circle(1.3, 12), front(x, y, 12.2), { weight: 0.3 }))),
   ];
 }

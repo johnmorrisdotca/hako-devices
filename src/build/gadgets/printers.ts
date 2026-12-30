@@ -1,4 +1,5 @@
 import type { DeviceState } from "../../moving.ts";
+import { port as socketPort } from "../ports.ts";
 import { type Door, doorOf, type Making, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
@@ -19,7 +20,7 @@ const signs = [-1, 1];
 type Frame = ReturnType<typeof place>;
 type Part = (name: string, pieces: Piece[], on?: Door) => Door;
 
-function panel(mat: Material, w: number, h: number, depth: number, at: Frame, holes: Point[][], edge = 1) {
+export function panel(mat: Material, w: number, h: number, depth: number, at: Frame, holes: Point[][], edge = 1) {
   const face = roundRect(w, h, 1.8, 2);
   return solid(mat, layer(face, -depth, 0, holes, [0.4, edge]), at, { weight: 1.1 });
 }
@@ -53,11 +54,11 @@ function key(at: Frame, word: string, w: number, h: number, mat: Material = shel
   ];
 }
 
-function light(at: Frame, w: number, mat: Material = "led-power") {
+export function light(at: Frame, w: number, mat: Material = "led-power") {
   return pushed(mat, roundRect(w, 2.4, 0.7, 1), 0.8, 0.3, at, { ...plain, tint: true }, 1);
 }
 
-function rear(p: Piece[], x: number, y: number, z: number, port: "serial" | "round" | "power", mat: Material) {
+export function rear(p: Piece[], x: number, y: number, z: number, port: "serial" | "round" | "power", mat: Material, earthed = false) {
   const at = facing.back(x, y, z);
   const wide = port === "serial" ? 110 : 76;
   const opening = roundRect(wide - 10, 23, 2, 2);
@@ -66,14 +67,14 @@ function rear(p: Piece[], x: number, y: number, z: number, port: "serial" | "rou
   if (port === "serial") p.push(...dSub(base.clone().multiply(place(-19)), false));
   else {
     const socket = base.clone().multiply(place(-17));
-    p.push(sheet("steel", circle(6.8, 16), socket), sheet("hole", circle(4.6, 16), socket, { lift: 0.12 }));
+    p.push(sheet("steel", circle(6.8, 16), socket), ...socketPort("mini-din-8", socket.clone().multiply(place(0, 0, 0.12))));
   }
   const supply = base.clone().multiply(place(wide / 2 - 20));
-  p.push(...(port === "power" ? pinJack("plastic-grey", 5, 1.5, supply) : mainsSocket(supply)));
+  p.push(...(port === "power" ? pinJack("plastic-grey", 5, 1.5, supply) : earthed ? socketPort("mains-c14", supply.clone().multiply(place(0, 0, 0.2))) : mainsSocket(supply)));
   for (const s of signs) p.push(...crossScrew(at.clone().multiply(place(s * (wide / 2 - 5), 13))));
 }
 
-function feet(p: Piece[], x: number, z: number, h = 5) {
+export function feet(p: Piece[], x: number, z: number, h = 5) {
   for (const s of signs) for (const t of signs) {
     p.push(bar(dark, 23, h, 15, 1.4, place(s * x, h / 2, t * z), fine, 1));
   }
@@ -220,7 +221,7 @@ function laser(p: Piece[], part: Part) {
       p.push(bar(mat, 20, 28, 62.75, 1.3, place(x, 113, z), plain, 1));
     }
   }
-  rear(p, 54, 48, -front, "serial", mat);
+  rear(p, 54, 48, -front, "serial", mat, true);
   const fascia = facing.front(11.5, 144, front);
   p.push(panel(mat, 290, 89, 3, fascia, [
     plate(-119, -23, -92, 12, 2, 2), plate(-6, -7, 22, -1, 1, 1),
@@ -276,7 +277,7 @@ function laserII(p: Piece[], part: Part) {
   for (const z of [-200.25, 203.75]) {
     p.push(bar(shell, 120, 22, z < 0 ? 56.5 : 63.5, 1, place(76, 81, z), plain, 1));
   }
-  rear(p, 43, 68, -front, "serial", shell);
+  rear(p, 43, 68, -front, "serial", shell, true);
   for (let i = 0; i < 4; i++) {
     p.push(light(facing.front(70 + 16 * i, 92, front - 2), 11, i === 0 ? "led-power" : trim));
   }
@@ -382,7 +383,7 @@ function upright(p: Piece[], part: Part, first: boolean, extended: boolean) {
     p.push(bar(mat, half - inner / 2, lip - 1, fascia - back - 1, 1.8,
       place(s * (half + inner / 2) / 2, (lip + 1) / 2, (back + fascia - 1) / 2), plain, 1));
   }
-  rear(p, -79, first ? 28 : 23, back - 9, first ? "power" : "round", mat);
+  rear(p, -79, first ? 28 : 23, back - 9, "power", mat);
   if (!first) {
     p.push(...grille(mat, facing.back(74, 61, back - 2.5), 20, 5, 38, 1.7));
     for (const s of signs) p.push(bar(mat, 14, 19, 21, 1.7, place(s * 124, 27, 81), plain, 1));
@@ -436,7 +437,7 @@ function upright(p: Piece[], part: Part, first: boolean, extended: boolean) {
   }
 }
 
-type Printer = (pieces: Piece[], part: Part) => void;
+export type Printer = (pieces: Piece[], part: Part) => void;
 const rows: Record<string, Printer> = {
   imagewriter: (p, part) => impact(p, part, 411.5, 299.7, 121.9, "first"),
   "imagewriter-ii": (p, part) => impact(p, part, 431.8, 304.8, 127, "second"),
@@ -451,10 +452,11 @@ const rows: Record<string, Printer> = {
   stylewriter: (p, part) => upright(p, part, true, false),
   "stylewriter-ii": (p, part) => upright(p, part, false, false),
   "stylewriter-1200": (p, part) => upright(p, part, false, true),
+  "color-stylewriter-1500": (p, part) => upright(p, part, false, true),
   "portable-stylewriter": portable,
 };
 
-function printer(key: string, draw: Printer, state?: DeviceState) {
+export function printer(key: string, draw: Printer, state?: DeviceState) {
   const pieces: Piece[] = [];
   const doors: Door[] = [];
   draw(pieces, (name, moving, on) => {

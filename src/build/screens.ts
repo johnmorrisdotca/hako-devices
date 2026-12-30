@@ -27,7 +27,7 @@ export interface LitOptions {
 
 /** The node "screen-..." with a face on it. */
 export function litScreen(m: Box, at: Vec3, turn: Vec3, w: number, h: number, { radius = 0, kind = "desktop", frame, point = [0, 0, 0], pixels, face }: LitOptions = {}): void {
-  const across = kind === "phone" ? 390 : 1600;
+  const across = kind === "phone" ? 390 : kind === "paper" ? 600 : 1600;
   const [pw, ph] = pixels ?? [across, Math.round((across * h) / w)];
   const node = m.node(`screen-${kind}-${pw}x${ph}`, point, { uv: true });
   m.add("screen-face", face ?? pictureFace(w, h, radius), at, turn, { node, frame });

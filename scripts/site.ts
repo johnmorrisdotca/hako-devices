@@ -16,7 +16,7 @@ mkdirSync(site, { recursive: true });
 // The demo's page, with the family's card in its <head> (og:image, twitter:image, the icon), published beside it.
 const ALT = "Hako Devices: a laptop, a Raspberry Pi with its touch screen, a two-bay NAS and an early compact Mac, in 3D.";
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-writeFileSync(join(site, "index.html"), renderIndex().replace("  </head>", `    ${thumbnailHead(pkg, { alt: ALT })}\n  </head>`));
+writeFileSync(join(site, "index.html"), renderIndex().replace("  </head>", `    ${thumbnailHead(pkg, { alt: ALT })}\n    <link rel="icon" type="image/png" href="icon.png" />\n  </head>`));
 writeFileSync(join(site, "family-boot.js"), familyBoot());
 publishThumbnails(root, site);
 writeFileSync(join(site, "embed.html"), renderEmbed());

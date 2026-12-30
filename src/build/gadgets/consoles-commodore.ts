@@ -1,5 +1,6 @@
 // Commodore's console with a disc under its lid. Measured on public-domain photographs (Evan-Amos, on Wikimedia Commons), solved together on the size in Commodore's own service papers of July 1993: 311 by
 // 212 by 81 mm. Plain geometry: no name, no mark and no printed word.
+import { port } from "../ports.ts";
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Material, Vec3 } from "../kit.ts";
@@ -163,8 +164,7 @@ export function amigaCd32(): Gadget {
       sheet("hole", roundRect(23, 12.6, 2, 3), side(z, 14.4), { weight: 0, only: "mesh", lift: 0.5 }),
       sheet("alu", roundRect(22, 11.4, 2, 3), side(z, 14.4), { weight: 0, only: "mesh", lift: 0.56 }),
       pushed("steel", dee(18.6, 9.4), 2.4, 0.4, side(z, 14.6), { weight: 0, only: "mesh" }, 1),
-      sheet("hole", dee(16.6, 7.4), side(z, 14.6, 2.45), { weight: 0, only: "mesh" }),
-      dots("console-gold", 0.75, [Array.from({ length: 5 }, (_, i): Point => [(i - 2) * 2.76, 1.4]), Array.from({ length: 4 }, (_, i): Point => [(i - 1.5) * 2.76, -1.4])], side(z, 14.6, 2.55), { only: "mesh" }),
+      ...port("de-9", side(z, 14.6, 2.45), "plastic-black", true),
     ]),
     sheet("hole", roundRect(12, 13, 5, 5), side(0, 14.2), { weight: 0, only: "mesh", lift: 0.5 }),
     turned("steel", [[5.6, 0], [5.6, 0.9], [4.7, 0.9]], side(0, 14.8).multiply(place(0, 0, 0, 90, 0, 0)), { weight: 0, only: "mesh" }, 20),

@@ -2,6 +2,7 @@
 // Its parts are measured on public domain photographs (Wikimedia Commons, Nintendo-GameCube-Console-FL, -BR and -FL-Open, by Evan-Amos): no view is straight on, so no outline is followed.
 // The case alone comes out 140 mm deep on them, which leaves 21 mm for the handle. The underside is measured on a fourth one (Nintendo-GameCube-Console-Bottom-FR). The back's sockets and slits are placed by eye.
 // No name, mark or printed word on any side: the plates and stickers that carry words are drawn blank.
+import { own } from "../ports-own.ts";
 import * as THREE from "three";
 import type { DeviceState } from "../../moving.ts";
 import { type Doored, doorOf, opens } from "../doors.ts";
@@ -153,7 +154,7 @@ export function gamecube(_lay?: Lay, state?: DeviceState): Doored {
     pushed("pad-grey", filleted([[-59, 24, 13], [56, 24, 3], [56, 85, 3], [-59, 85, 13]], 5), 1.5, 0.5, front(0, 0), { weight: 1, crease: 180 }, 2),
     ...SOCKETS.flatMap((x, i): Piece[] => [
       sheet("pad-ash", circle(8.7, 24), front(x, 61.5, 1.5), { weight: 0.4, lift: 0.05 }),
-      sheet("hole", circle(6.5, 20), front(x, 61.5, 1.5), { weight: 0.3, lift: 0.1 }),
+      ...own(circle(6.5, 20), front(x, 61.5, 1.5), { pins: [3, 3], weight: 0.3, lift: 0.1 }),
       ...Array.from({ length: i + 1 }, (_, k) => sheet("pad-ash", circle(0.7, 8), front(x + (k - i / 2) * 2.4, 76, 1.5), { weight: 0, lift: 0.05, only: "mesh" })),
     ]),
     ...SLOTS.flatMap((x): Piece[] => [
@@ -166,9 +167,9 @@ export function gamecube(_lay?: Lay, state?: DeviceState): Doored {
     ...[27, 98].map((y) => bar(body, 137, 3, 1.6, 0.4, place(0, y, BACK - 0.8), { weight: 0.4 })),
     ...[-1, 1].map((x) => bar(body, 3, 74, 1.6, 0.4, place(x * 67, 62.5, BACK - 0.8), { weight: 0.4 })),
     slats("hole", 9, 3, 1.4, 14, 0, back(-50, 13, -0.4), { weight: 0, group: "slits" }),
-    sheet("hole", roundRect(17, 9, 2, 2), back(-27, 14, -0.4), { weight: 0.3, lift: 0.05 }),
-    sheet("hole", roundRect(15, 9, 2, 2), back(-7, 14, -0.4), { weight: 0.3, lift: 0.05 }),
-    sheet("hole", circle(3.4, 12), back(16, 14, -0.4), { weight: 0.3, lift: 0.05 }),
+    ...own(roundRect(17, 9, 2, 2), back(-27, 14, -0.4), { pins: [6], weight: 0.3, lift: 0.05 }),
+    ...own(roundRect(15, 9, 2, 2), back(-7, 14, -0.4), { pins: [6], weight: 0.3, lift: 0.05 }),
+    ...own(circle(3.4, 12), back(16, 14, -0.4), { pins: [2], weight: 0.3, lift: 0.05 }),
     ...handle(),
   ];
   return live ? { pieces, doors: [doorOf("nintendo-gamecube", "lid", state, { pieces: lid(), prints })] } : { pieces, prints };

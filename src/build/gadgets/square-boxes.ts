@@ -1,13 +1,14 @@
-// The flat square boxes that sit by a router or a television: AirPort base stations, Time Capsules and the second and third Apple TV. One row each: size, corner, colour, the split of its lid and what is on its faces.
+// The flat square boxes that sit by a router or a television: AirPort base stations and Time Capsules. One row each: size, corner, colour, the split of its lid and what is on its faces.
 import { port } from "../ports.ts";
 import type { Material } from "../kit.ts";
-import { atHeight, circle, facing, inset, type Gadget, type Piece, place, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
+import { atHeight, circle, facing, inset, type Gadget, type Piece, place, type Point, roundRect, sheet, skin, solid, torusRing } from "../solid.ts";
 import { hdmiSocket, mainsSocket, netSocket, seam, usbSocket } from "./parts.ts";
 import { earphones } from "../bore.ts";
+import { printed } from "./printed.ts";
 
-type Socket = "barrel" | "mains" | "usb" | "usb-up" | "net" | "hdmi" | "micro" | "optical" | "jack" | "reset" | "lock" | "lamp";
+type Socket = "usb-c" | "barrel" | "mains" | "usb" | "usb-up" | "net" | "hdmi" | "micro" | "optical" | "jack" | "reset" | "lock" | "lamp" | "rca";
 /** A socket or light on a face: its kind, how far right of the face's middle as one looks at it, and how high from the foot, in millimetres. */
-type Part = readonly [Socket, number, number];
+export type Part = readonly [Socket, number, number, Material?];
 interface Box {
   size: readonly [number, number, number];
   corner: number;
@@ -20,12 +21,12 @@ interface Box {
   front: readonly Part[];
   back: readonly Part[];
   right?: readonly Part[];
+  /** the word on the lid: how tall its capitals are and how far right of the middle it stands */
+  word?: readonly [string, number, number, Material];
+  /** the words over the back's sockets: each word, how far right of the middle and how high */
+  says?: readonly (readonly [string, number, number])[];
 }
 
-const APPLE_TV: Box = {
-  size: [98, 98, 23], corner: 21, body: "matte-black", top: "plastic-gloss", front: [],
-  back: [["mains", -29, 10], ["hdmi", -6, 14], ["micro", -6, 6], ["optical", 13, 11], ["net", 31, 11]],
-};
 const EXPRESS: Box = {
   size: [98, 98, 23], corner: 19, body: "plastic-light-grey", top: "plastic-white", front: [["lamp", 28, 9]],
   back: [["mains", -30, 11], ["net", -9, 11], ["net", 8, 11], ["usb-up", 23, 11], ["reset", 34, 15], ["jack", 34, 8]],
@@ -45,13 +46,15 @@ const PLUG: Box = {
   back: [["lamp", 9, 14]],
 };
 
-function socket([kind]: Part, at: ReturnType<typeof place>): Piece[] {
+export function socket([kind, , , ring]: Part, at: ReturnType<typeof place>): Piece[] {
+  if (kind === "rca") return [...port("rca", at), solid(ring ?? "plastic-white", torusRing(4.6, 0.8, 20), at.clone().multiply(place(0, 0, 0.3, 90)), { weight: 0.4 })];
   if (kind === "net") return netSocket(at);
   if (kind === "usb") return usbSocket(at, "plastic-white");
   if (kind === "usb-up") return usbSocket(at.multiply(place(0, 0, 0, 0, 0, 90)), "plastic-white");
   if (kind === "hdmi") return hdmiSocket(at);
   if (kind === "mains") return mainsSocket(at);
   if (kind === "micro") return port("micro-usb", at);
+  if (kind === "usb-c") return port("usb-c", at);
   if (kind === "optical") return [sheet("plastic-char", roundRect(9.6, 9.6, 1, 2), at, { weight: 0.5, lift: 0.1 }), ...port("toslink", at.clone().multiply(place(0, 0, 0.2)))];
   if (kind === "jack") return [sheet("steel", circle(3.1, 18), at, { weight: 0.4, lift: 0.1 }), earphones(sheet("hole", circle(1.8, 14), at, { weight: 0, lift: 0.16 }))];
   if (kind === "barrel") return port("barrel", at);
@@ -62,6 +65,7 @@ function socket([kind]: Part, at: ReturnType<typeof place>): Piece[] {
 
 const squareBox = (box: Box): (() => Gadget) => () => {
   const [w, d, h] = box.size;
+  const [word, high, right, ink] = box.word ?? ["", 0, 0, "hole" as const];
   const outline = roundRect(w, d, box.corner, 8);
   const ring = (y: number, by = 0) => atHeight(inset(outline, by), y);
   const groove = box.split === undefined ? [] : [ring(box.split - 0.7), ring(box.split - 0.5, 0.9), ring(box.split + 0.5, 0.9), ring(box.split + 0.7)];
@@ -83,16 +87,17 @@ const squareBox = (box: Box): (() => Gadget) => () => {
       solid(box.body, skin(rings, 40), place(), { weight: 1.8 }),
       sheet(box.top, inset(outline, 2.1), facing.top(0, h, 0), { weight: 0.7 }),
       ...(box.pad ? [sheet("plastic-light-grey", inset(outline, 9), facing.bottom(0, 0, 0), { weight: 0.6 })] : []),
+      ...(word ? printed(ink, word, high, facing.top(right, h, 0), { heavy: true }) : []),
+      ...(box.says ?? []).flatMap(([text, x, y]) => printed("plastic-char", text, 3, facing.back(0, 0, -d / 2).multiply(place(x, y, 0)), { only: "mesh" })),
       ...sides,
       ...plug,
     ],
-    prints: [{ id: "top", at: [0, h + 0.1, 0], turn: [-90, 0, 0], w: w * 0.4, h: d * 0.18 }],
+    prints: [{ id: "top", at: [0, h + 0.1, word ? d * 0.27 : 0], turn: [-90, 0, 0], w: w * 0.4, h: d * 0.18 }],
   };
 };
 
 const each = (box: Box, keys: readonly string[]) => keys.map((key) => [key, squareBox(box)] as const);
 export const SQUARE_BOX_GADGETS: Readonly<Record<string, () => Gadget>> = Object.fromEntries([
-  ...each(APPLE_TV, ["apple-tv-2nd-generation", "apple-tv-3rd-generation"]),
   ...each(PLUG, ["airport-express", "airport-express-802-11n-1st-generation"]),
   ...each(EXPRESS, ["airport-express-802-11n-2nd-generation"]),
   ...each(EXTREME, ["1st", "2nd", "3rd", "4th", "5th"].map((n) => `airport-extreme-802-11n-${n}-generation`)),

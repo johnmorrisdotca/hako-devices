@@ -1,4 +1,5 @@
 // The DiskStation boxes, built from a row (nas-rows.ts): the body and its feet, the face of its kind with trays, lights and keys, and behind it the fans and sockets where the row has them.
+import { own } from "../ports-own.ts";
 import { port } from "../ports.ts";
 import { type DeviceState } from "../../moving.ts";
 import { NAS_ROWS, type NasRow } from "../../nas-rows.ts";
@@ -157,18 +158,17 @@ function back(row: NasRow, look: Skin): Piece[] {
     ...row.fans.flatMap(([px, py, r]) => fan(row, look, s.x(px), s.y(py), s.wide(r))),
     ...row.lan.flatMap((p) => netSocket(at(p, 0.1))),
     ...row.ports.flatMap(([px, py, upright]) => usbSocket(at([px, py], 0.1).multiply(place(0, 0, 0, 0, 0, upright ? 90 : 0)), row.usbBlack ? black : "usb-blue")),
-    ...(row.esata ?? []).flatMap((p) => [sheet("steel", roundRect(16, 6, 1, 2), at(p, 0.1), { weight: 0.5, lift: 0.1 }), sheet("band-red", roundRect(12, 2.6, 0.4, 1), at(p, 0.1), { weight: 0, lift: 0.2 })]),
-    ...(row.expansion ?? []).flatMap((p) => [sheet("steel", roundRect(22, 7, 1, 2), at(p, 0.1), { weight: 0.5, lift: 0.1 }), sheet("hole", roundRect(19, 4.6, 0.6, 1), at(p, 0.1), { weight: 0, lift: 0.18 })]),
+    ...(row.esata ?? []).flatMap((p) => [sheet("steel", roundRect(16, 6, 1, 2), at(p, 0.1), { weight: 0.5, lift: 0.1 }), ...port("esata", at(p, 0.3), "band-red")]),
+    ...(row.expansion ?? []).flatMap((p) => [sheet("steel", roundRect(22, 7, 1, 2), at(p, 0.1), { weight: 0.5, lift: 0.1 }), ...own(roundRect(19, 4.6, 0.6, 1), at(p, 0.1), { pins: [10], weight: 0, lift: 0.18 })]),
     ...(row.dc ? port("barrel", at(row.dc, 0.2)) : []),
     ...(row.mains
       ? [
           sheet(black, roundRect(32, 25, 3, 3), at(row.mains, 0.2), { weight: 0.8 }),
-          sheet("hole", [[-13, -9], [13, -9], [13, 4], [8, 9], [-8, 9], [-13, 4]], at(row.mains, 0.3), { weight: 0.5 }),
-          ...[[-6, -2], [0, 2.6], [6, -2]].map(([u, v]) => sheet("steel", roundRect(2.2, 5, 0.6, 1), at(row.mains as readonly [number, number], 0.4).multiply(place(u, v, 0)), { weight: 0 })),
+          ...port("mains-c14", at(row.mains, 0.3)),
         ]
       : []),
-    ...(row.serial ? [sheet("usb-blue", roundRect(10, 24, 3, 3), at(row.serial, 0.2), { weight: 0.6 }), dots("steel", 0.7, [[-7, -3.5, 0, 3.5, 7].map((v): Point => [1.6, v]), [-5.2, -1.7, 1.7, 5.2].map((v): Point => [-1.6, v])], at(row.serial, 0.3), { only: "mesh" })] : []),
-    ...(row.lock ? [sheet("hole", roundRect(3.6, 8, 1, 2), at(row.lock, 0.3), { weight: 0.5 })] : []),
+    ...(row.serial ? [sheet("usb-blue", roundRect(10, 24, 3, 3), at(row.serial, 0.2), { weight: 0.6 }), ...port("de-9", at(row.serial, 0.3).multiply(place(0, 0, 0, 0, 0, 90)), "usb-blue", true)] : []),
+    ...(row.lock ? port("kensington", at(row.lock, 0.3).multiply(place(0, 0, 0, 0, 0, 90))) : []),
     ...(row.reset ? [sheet("hole", circle(1.2, 10), at(row.reset, 0.3), { weight: 0.3 })] : []),
   ];
 }

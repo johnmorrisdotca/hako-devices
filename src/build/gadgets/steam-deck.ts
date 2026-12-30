@@ -11,7 +11,7 @@ import { actions, fine, menu, sides, thumb } from "./steam-controls.ts";
 import { port } from "../ports.ts";
 import { earphones } from "../bore.ts";
 
-const black = "matte-black";
+const black = "plastic-charcoal";
 const face = (x: number, y: number) => facing.front(x, y, 36.4);
 const rear = (x: number, y: number) => facing.back(x, y, 14.8);
 const edge = (x: number, h: number) => facing.top(x, 58.5, h);
@@ -77,7 +77,7 @@ function display(): Piece[] {
   const height = width * 10 / 16;
   return [
     pushed("black-glass", roundRect(176, 107, 2.1, 4), 0.4, 0.18, face(0, 0), { weight: 0.85 }, 1),
-    sheet("screen-glass", roundRect(width, height, 0.45, 1), facing.front(0, 0, 36.8), { weight: 0.65 }),
+    sheet("front-glass", roundRect(width, height, 0.45, 1), facing.front(0, 0, 36.8), { weight: 0.65 }),
     ...sides.map(s => sheet("hole", circle(0.65, 10), face(48 * s, 54.4), fine)),
   ];
 }

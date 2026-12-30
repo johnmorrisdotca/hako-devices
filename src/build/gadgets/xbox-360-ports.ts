@@ -1,4 +1,5 @@
 import { type DeviceState, openOf } from "../../moving.ts";
+import { own } from "../ports-own.ts";
 import { bar, circle, dots, facing, type Gadget, grid, type Piece, place, type Point, pushed, roundRect, sheet, solid } from "../solid.ts";
 import { button } from "./controllers.ts";
 import { layer, plate } from "./flat-shell.ts";
@@ -79,8 +80,7 @@ export function rearPanel(): Piece[] {
     ...netSocket(back(-119, 23, 0.3)).map(p => ({ ...p, only: "mesh" as const })),
     ...usbSocket(back(-119, 35, 0.3)).map(p => ({ ...p, only: "mesh" as const })),
     sheet("unit-shade", roundRect(43, 18, 3, 3), video, { ...mesh, lift: 0.1 }),
-    sheet("hole", av, video, { ...mesh, lift: 0.2 }),
-    dots("pad-gold", 0.65, grid(12, 2, 2, 2.7), video.clone().multiply(place(0, 0, 0.3)), { ...mesh, seg: 5 }),
+    ...own(av, video, { pins: [12], ...mesh, lift: 0.2 }),
     ...[-132, -61].map(x => sheet("hole", roundRect(3.6, 10, 1.6, 2), back(x, 56), mesh)),
     ...[-129, -125].map(x => sheet("hole", circle(1.6, 10), back(x, 60), mesh)),
     bar("unit-shade", 279, 0.6, 0.3, 0, back(8.9, 42.5), mesh),

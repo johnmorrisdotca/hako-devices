@@ -31,7 +31,7 @@ const SLOTS: [number, number][] = [[190, 9], [144.6, 2], [121, 2], [106, 5], [76
 
 /** The case with its keys and the front of its drive, but for the left side, the back and the underside. `mouth` is what is seen in the slot for a disk. */
 export const case1200 = (mouth?: Material): Piece[] => [
-  ...[-203.5, 207.5].flatMap((x) => [-92.5, 74].map((z): Piece => ({ is: "turned", mat: "rubber-ash", x, z, points: [[0, 0], [5, 0], [5.8, 0.8], [5.8, 3.6], [0, 3.6]], seg: 18, sides: 6, fine: true }))),
+  ...[-203.5, 207.5].flatMap((x) => [-92.5, 74].map((z): Piece => ({ is: "turned", mat: "rubber-ash", x, z, points: [[0, 0], [5, 0], [5.8, 0.8], [5.8, 3.6], [0, 3.6]], seg: 12, sides: 6, fine: true }))),
   { is: "side", mat: "console-cream", points: tray, w: 451, edge: 2, round: 2, smooth: true },
   ...[-1, 1].map((side): Piece => ({ is: "side", mat: "console-cream", points: cheek, x: side * 230, w: 10, edge: 0.6, fine: true })),
   { is: "side", mat: "console-cream", points: block, w: W, edge: 2, round: 3, smooth: true, sharp: 4 },
@@ -104,7 +104,7 @@ export const AMIGA_1200: DeskSpec = {
   pieces: [
     ...case1200(),
     // the left side: the long slot for a card, in the tray under the deck
-    left.mark("slot", -42, -26.6, 56, 6.4),
+    left.mark("slot", -42, -26.6, 56, 6.4, { open: { deep: 10, pins: [11] } }),
     // the back, as seen from behind, left to right: the lid over the drive's bay, two nine-pin sockets, the serial one, the printer's and the second drive's, two for sound, the monitor's, the picture's, the aerial's and the square one for the current
     back.mark("dark", -192.5, 12.4, 59, 20.6, { line: 0.6, mat: "stone-groove" }),
     back.mark("slot", -218, 12.4, 3, 7),
@@ -121,12 +121,13 @@ export const AMIGA_1200: DeskSpec = {
     ...phono(167, "console-yellow"),
     back.mark("slot", 189.3, 14.5, 22, 12.4, { r: 6 }),
     back.round("metal", 194.6, 14.5, 9, { mat: "plastic-char", over: 2 }),
-    back.mark("slot", 212, 14.8, 13, 14.6),
+    back.mark("slot", 212, 14.8, 13, 14.6, { open: { pins: [3, 2] } }),
+    { ...back.round("slot", 194.6, 14.5, 4, { over: 6, open: { deep: 8, pins: [1] } }), only: "mesh" },
     // the underside: the door over the works, the place of its label, the slots and the catches between them
     under.mark("dark", 116.6, -35.4, 159, 81, { line: 0.6, mat: "stone-groove" }),
     under.mark("slot", 194, -35.6, 4, 20),
     under.mark("shell", 7.4, 46, 51, 40, { mat: "console-silver", r: 1 }),
-    ...SLOTS.map(([x, cols]) => under.mark("slot", x - ((cols - 1) * 4.6) / 2, -97, 2.7, 10.4, { r: 1.3, cols, gap: 1.9 })),
+    ...SLOTS.map(([x, cols]) => under.mark("slot", x - ((cols - 1) * 4.6) / 2, -97, 2.7, 10.4, { r: 1.3, seg: 1, cols, gap: 1.9 })),
     under.mark("slot", 130.6, -97, 9.6, 10, {}),
     ...[62.2, -49.6, -120.6].map((x) => under.mark("slot", x, -97, 9.6, 10)),
   ],

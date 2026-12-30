@@ -1,6 +1,8 @@
 // The slim PlayStation 3 and the one after it: a thin shell arched from front to back, its two flat ends leaning in, over
 // a narrower base. The shapes follow photographs from the front and back corners, scaled to the published sizes; the
 // heights of the arch, the notch and the places of keys and sockets are measured by eye and are estimates.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
 import type { DeviceState } from "../../moving.ts";
 import { type Doored, doorOf } from "../doors.ts";
 import type { Material, Vec3 } from "../kit.ts";
@@ -118,9 +120,9 @@ export function ps3Slim(): { pieces: Piece[] } {
       ...netSocket(back(8, 6.8)),
       ...hdmiSocket(back(-20, 7)),
       sheet("plastic-char", roundRect(9, 9, 1.2, 2), back(-42, 7), { weight: 0.45, lift: 0.1 }),
-      sheet("hole", roundRect(5, 5, 1.3, 2), back(-42, 7), { weight: 0.25, lift: 0.18 }),
+      ...port("toslink", back(-42, 7)),
       sheet("steel", roundRect(24, 7.6, 1, 2), back(-71, 7), { weight: 0.4, lift: 0.1 }),
-      sheet("hole", roundRect(21.6, 5.4, 0.6, 2), back(-71, 7), { weight: 0.3, lift: 0.18 }),
+      ...own(roundRect(21.6, 5.4, 0.6, 2), back(-71, 7), { pins: [12], weight: 0.3, lift: 0.18 }),
       ...mainsSocket(back(-113, 7.4)),
       ...[52, 64, 76, 88, 100, 112].map((x) => sheet("hole", roundRect(9, 2.2, 0.8, 2), back(x, 11.4, 0.06), { weight: 0.25 })),
       sheet("console-silver", roundRect(72, 5.4, 0.8, 2), back(80, 5), { weight: 0.4, lift: 0.1 }),
@@ -173,9 +175,9 @@ export function ps3SuperSlim(_lay?: Lay, state?: DeviceState): Doored {
       ...netSocket(back(22, 8)),
       ...hdmiSocket(back(-6, 8)),
       sheet("plastic-char", roundRect(8, 8, 1.2, 2), back(-30, 8), { weight: 0.45, lift: 0.1 }),
-      sheet("hole", roundRect(4.4, 4.4, 1.2, 2), back(-30, 8), { weight: 0.25, lift: 0.18 }),
+      ...port("toslink", back(-30, 8)),
       sheet("steel", roundRect(24, 7.2, 1, 2), back(-58, 8), { weight: 0.4, lift: 0.1 }),
-      sheet("hole", roundRect(21.6, 5, 0.6, 2), back(-58, 8), { weight: 0.3, lift: 0.18 }),
+      ...own(roundRect(21.6, 5, 0.6, 2), back(-58, 8), { pins: [12], weight: 0.3, lift: 0.18 }),
       ...mainsSocket(back(-100, 8.6)),
       sheet("console-silver", roundRect(58, 5, 0.8, 2), back(78, 6.4), { weight: 0.4, lift: 0.1 }),
       ...[-105, 105].flatMap((x) => [-75, 75].map((z) => stud("rubber", 7, 0.8, 0.3, facing.bottom(x, 0.8, z), { weight: 0.3 }, 20))),

@@ -75,6 +75,9 @@ export const APPLE_PLACES: Readonly<Record<string, Readonly<Record<string, Place
 };
 
 export const APPLE_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  "performa-display": {
+    stand: { hinge: { at: [0, 49, 108.3], axis: [1, 0, 0] }, angle: 39, angleFrom: null, sound: "lid" },
+  },
   // the two halves swing apart about the back, 30 degrees between them
   "apple-adjustable-keyboard": {
     "left-half": { hinge: { at: [0, 10, -58], axis: [0, 1, 0] }, angle: -15, angleFrom: null, sound: "lid" },

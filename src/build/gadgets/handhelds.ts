@@ -1,4 +1,6 @@
 // Handheld consoles of the nineties, standing up. Faces are traced from straight-on photographs of the machine or of its open case, backs measured from slanted ones.
+import { own } from "../ports-own.ts";
+import { printed } from "./printed.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, type SolidOptions, stud } from "../solid.ts";
 import { crossOf } from "./consoles-early.ts";
@@ -62,6 +64,14 @@ export function gameBoyPocket(): Gadget {
       sheet("console-white", corners(-35.4, 35.3, 59.4, 120.8, [2, 2, 2, 6.5]), face(0, 0), { weight: 0.8 }),
       sheet("hole", roundRect(53.4, 47.8, 0.6, 1), face(0.4, 91.2, 0.1), { weight: 0.5 }),
       sheet("lcd-pale", roundRect(52.6, 47, 0.3, 1), face(0.4, 91.2, 0.2), { weight: 0 }),
+      ...printed("case-ink", "GAME BOY", 3.4, face(-13.5, 63.6, 0.1), { wide: 20 }),
+      sheet("case-ink", roundRect(12.4, 4.6, 0.6, 2), face(5.4, 63.3, 0.1), { weight: 0.3 }),
+      ...printed("case-silver", "pocket", 3.4, face(5.4, 63.6, 0.2), { wide: 10 }),
+      ...printed("plastic-mid-grey", "Nintendo", 3.6, face(0, 53.6, 0.1), { wide: 19, weight: 0.17 }),
+      ...printed("case-ink", "SELECT", 2.3, face(-7.6, 13.6)),
+      ...printed("case-ink", "START", 2.3, face(7, 13.6)),
+      ...printed("case-ink", "B", 2.8, face(13.5, 31)),
+      ...printed("case-ink", "A", 2.8, face(27.4, 35.4)),
       ...pad("case-ink", 20.6, 7, face(-22.5, 40.7)),
       ...key("case-ink", 4.9, face(27.4, 43.1)),
       ...key("case-ink", 4.9, face(13.5, 38.6)),
@@ -71,17 +81,19 @@ export function gameBoyPocket(): Gadget {
       // the wheels and sockets of the two long edges, the switch on top and the two sockets below
       ...([[1, 90, 16, "case-ink"], [-1, 93, 12, "steel"], [-1, 80, 10, "case-ink"]] as const).flatMap(([s, y, long, mat]) => {
         const at = s > 0 ? facing.right(w, y, 3.4) : facing.left(-w, y, 3.4);
+        // the steel one is the socket for the link cable; the other two are wheels
+        if (mat === "steel") return own(roundRect(long, 6.4, 0.8, 1), at.clone().multiply(place(0, 0, 0, 0, 0, 90)), { pins: [3, 3], weight: 0.5 });
         return [sheet("hole", roundRect(6.4, long, 0.8, 1), at, { weight: 0.5 }), pushed(mat, roundRect(4.4, long - 3, 0.6, 1), 0.7, 0.2, at, { weight: 0.4 })];
       }),
       sheet("hole", roundRect(9, 3, 0.6, 1), facing.top(-26, H, 5), { weight: 0.4 }),
       pushed("case-ink", roundRect(4, 2.4, 0.5, 1), 1.1, 0.3, facing.top(-27.4, H, 5), { weight: 0.5 }),
       earphones(sheet("hole", circle(2.4, 20), facing.bottom(4.5, 0, 4.4), { weight: 0.4 })),
-      sheet("hole", circle(1.7, 18), facing.bottom(-5.8, 0, 4.4), { weight: 0.4 }),
+      ...own(circle(1.7, 18), facing.bottom(-5.8, 0, 4.4), { pins: [1], weight: 0.4 }),
       // the back: the cartridge's plate with its two grooves, the slot, the label, the battery door
       seam([[-29.4, 109], [-29.4, H - 1]], 0.4, plate(0, 0), { weight: 0.4 }),
       seam([[29.4, 109], [29.4, H - 1]], 0.4, plate(0, 0), { weight: 0.4 }),
       ...[-14, 14].map((x) => sheet("console-mist", roundRect(1.2, 13, 0.5, 2), plate(x, 117.6), { weight: 0.3 })),
-      sheet("hole", roundRect(57, 8.6, 0.4, 1), facing.top(0, 109, -7.4), { weight: 0.5 }),
+      ...own(roundRect(57, 8.6, 0.4, 1), facing.top(0, 109, -7.4), { pins: [32], deep: 10, weight: 0.5 }),
       sheet("console-white", roundRect(54, 39, 1.6, 3), rear(0, 76.6), { weight: 0.4 }),
       seam([...corners(-29.4, 29.4, 24.3, 52.6, [1.4, 1.4, 1.4, 1.4], 2), [29.4, 51.2]], 0.5, rear(0, 0), { weight: 0.6 }),
       sheet("console-mist", roundRect(12, 9, 0.8, 2), rear(0, 20.6), { weight: 0.4 }),
@@ -118,6 +130,10 @@ export function gameBoyColor(): Gadget {
       sheet("hole", roundRect(46.6, 40.6, 0.5, 1), face(0, 98.6, 0.1), { weight: 0.5 }),
       sheet("lcd-pale", roundRect(45.8, 39.8, 0.3, 1), face(0, 98.6, 0.2), { weight: 0 }),
       sheet("lid-red", circle(0.9, 14), face(-31.6, 106.6, 0.1), { weight: 0 }),
+      ...printed("console-mist", "POWER", 1.7, face(-29.8, 102.6, 0.1)),
+      ...printed("console-mist", "GAME BOY", 3.5, face(-9, 73.8, 0.1), { wide: 22, weight: 0.17 }),
+      ...([["C", "button-red"], ["O", "button-blue"], ["L", "console-green"], ["O", "shell-orange"], ["R", "pcb-cyan"]] as const).flatMap(([sign, ink], i) => printed(ink, sign, 4.2, face(6.4 + i * 3.6, 73.8, 0.1), { weight: 0.2 })),
+      ...printed("console-mist", "Nintendo", 3.8, face(0, 59.5, 0.1), { wide: 21, weight: 0.17 }),
       ...pad("case-ink", 19.2, 7, face(-23.1, 43.7)),
       ...key("case-ink", 4.7, face(28, 45.9), 1.4),
       ...key("case-ink", 4.7, face(13.8, 41.4), 1.4),
@@ -128,11 +144,14 @@ export function gameBoyColor(): Gadget {
       sheet("bezel", roundRect(13.4, 6, 0.6, 1), facing.top(-23, H, 5), { weight: 0.5 }),
       sheet("hole", roundRect(5, 18, 0.8, 1), facing.right(w, 96, 5), { weight: 0.5 }),
       pushed("case-ink", roundRect(3.6, 8, 0.6, 1), 1, 0.3, facing.right(w, 92.4, 5), { weight: 0.5 }),
-      ...([[96, 11, "steel"], [83, 9, "case-ink"]] as const).flatMap(([y, long, mat]) => [sheet("hole", roundRect(6.4, long, 0.8, 1), facing.left(-w, y, 4.6), { weight: 0.5 }), pushed(mat, roundRect(4.4, long - 3, 0.6, 1), 0.7, 0.2, facing.left(-w, y, 4.6), { weight: 0.4 })]),
+      // the link socket and, below it, the wheel
+      ...own(roundRect(11, 6.4, 0.8, 1), facing.left(-w, 96, 4.6).multiply(place(0, 0, 0, 0, 0, 90)), { pins: [3, 3], weight: 0.5 }),
+      sheet("hole", roundRect(6.4, 9, 0.8, 1), facing.left(-w, 83, 4.6), { weight: 0.5 }),
+      pushed("case-ink", roundRect(4.4, 6, 0.6, 1), 0.7, 0.2, facing.left(-w, 83, 4.6), { weight: 0.4 }),
       earphones(sheet("hole", circle(2.4, 20), facing.bottom(5.6, 0.1, 5), { weight: 0.4 })),
-      sheet("hole", circle(1.7, 18), facing.bottom(-5.6, 0.1, 5), { weight: 0.4 }),
+      ...own(circle(1.7, 18), facing.bottom(-5.6, 0.1, 5), { pins: [1], weight: 0.4 }),
       // the back
-      sheet("hole", roundRect(57, 8.6, 0.4, 1), facing.top(0, 110, -8.4), { weight: 0.5 }),
+      ...own(roundRect(57, 8.6, 0.4, 1), facing.top(0, 110, -8.4), { pins: [32], deep: 10, weight: 0.5 }),
       seam([...corners(-28.4, 28.4, 17, 52, [3.4, 3.4, 5, 5], 3), [28.4, 48.6]], 0.5, rear(0, 0), { weight: 0.6 }),
       seam([...roundRect(30, 9, 0.6, 1), [15, 3.9]], 0.3, rear(0, 40), { weight: 0.3 }),
       pushed("case-grape", roundRect(9, 3.4, 0.6, 1), 0.7, 0.2, rear(0, 20.4), { weight: 0.4 }),

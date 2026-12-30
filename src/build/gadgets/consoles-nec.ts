@@ -1,4 +1,5 @@
 // Two home consoles that take the same thin cards, so the bay for the card, the arch over it and the grooves beside it are one piece of code. Places from a photograph straight from above and from slanted ones.
+import { printed } from "./printed.ts";
 import { port } from "../ports.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, atHeight, bar, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, roundRect, sheet, skin, solid, type Solid, type SolidOptions, stud, surface } from "../solid.ts";
@@ -110,7 +111,7 @@ const grooves = (shell: Material, mat: Material, deck: Deck, side: number, x0: n
 };
 
 /** The white one of 1987, hardly wider than two hands: 140 by 135 by 40 mm. Its two later forms keep the case in other colours, with a round picture and sound socket where the aerial's was (`av`). */
-export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: readonly [Material, Material, boolean] = ["console-white", "console-silver", false]): Gadget {
+export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: readonly [Material, Material, boolean] = ["console-bone", "console-silver", false]): Gadget {
   const deck: Deck = { right: 66, left: 66, back: -63, r: 6, rim: 30.6, floor: 24.7, mid: -19 };
   const plan = (by: number, r = 8.5) => corners(-70 + by, 70 - by, -FRONT + (by ? by - 0.4 : 0), 67.5 - by, [r, r, 1.4, 1.4], 6);
   const U = (by: number, r: number): Point[] => [[31 + by, -FRONT], [70 - by, -FRONT], ...corners(-70 + by, 70 - by, -60, 67.5 - by, [r, r, 0.1, 0.1], 6).slice(0, 14), [-70 + by, -FRONT], [-31 - by, -FRONT], [-31 - by, -7 + by], [31 + by, -7 + by]];
@@ -148,7 +149,7 @@ export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: re
     dots("hole", 0.7, [[[-1.8, 3], [1.8, 3]], [[-3.4, 0.4], [0, 0.4], [3.4, 0.4]], [[-2.6, -2.6], [0, -3.2], [2.6, -2.6]]], front(45.4, 13.4, 1.26), { only: "mesh" }),
     // the right side: the aerial's jack and the channel switch, or the later ones' round socket; the left side: the power socket
     ...(av
-      ? [stud("console-slate", 7.6, 0.8, 0.3, facing.right(70, 17, -26), { weight: 0.6 }, 28), sheet("hole", circle(5.4, 24), facing.right(70.8, 17, -26), { weight: 0.4, lift: 0.08 }), dots("steel", 0.6, [[[-2.6, 0.6], [2.6, 0.6]], [[-1.8, -2], [1.8, -2]], [[0, 2.4]]], facing.right(70.9, 17, -26), { only: "mesh" })]
+      ? [stud("console-slate", 7.6, 0.8, 0.3, facing.right(70, 17, -26), { weight: 0.6 }, 28), ...port("din-8", facing.right(70.8, 17, -26))]
       : [sheet("hole", circle(7.4, 24), facing.right(70, 18, -26), { weight: 0.5, lift: 0.1 }), stud("console-slate", 5.4, 1, 0.3, facing.right(70, 18, -26), { weight: 0.4, only: "mesh" }, 24), stud("console-red", 2.6, 0.2, 0, facing.right(71, 18, -26), { weight: 0, only: "mesh" }, 16)]),
     ...(av ? [] : [seam([[14, 30.4], [14, 13], [3.4, 13], [3.4, 30.4]], 0.4, facing.right(70, 0, 0), { mat: line, weight: 0.3 }), sheet("hole", roundRect(8, 3, 0.2, 1), facing.right(70, 15.4, -8.7), { weight: 0.4 })]),
     sheet("console-coal", roundRect(8.4, 13, 0.3, 1), facing.left(-70, 14, -26.6), { weight: 0.5, lift: 0.12 }),
@@ -162,8 +163,12 @@ export function pcEngine(_lay?: unknown, _state?: unknown, [shell, line, av]: re
     sheet("hole", roundRect(74, 14, 0.4, 1), facing.back(0, 16, -67.5), { weight: 0.6, lift: 0.1 }),
     ...[-34, 34].map((x) => bar("console-slate", 4.4, 5, 0.5, 0.4, facing.back(x, 15.6, -67.6), { weight: 0.3 })),
     bar("console-mist", 72, 1, 0.4, 0, facing.back(0, 11.6, -67.7), { weight: 0.3 }),
-    dots("gold", 0.5, [18.4, 15.4].map((y) => Array.from({ length: 22 }, (_, i): Point => [(i - 10.5) * 2.7, y])), facing.back(0, 0, -67.6), { only: "mesh" }),
+    dots("gold", 0.5, [18.4, 15.4].map((y) => Array.from({ length: 22 }, (_, i): Point => [(i - 10.5) * 2.7, y])), facing.back(0, 0, -67.6), { only: "mesh", seg: 6 }),
   ];
+  // the name lies on the arch behind the bay
+  const name = (word: string, x: number, back: number, setting: Parameters<typeof printed>[4]) =>
+    printed("shell-orange", word, 9, top(0.15).multiply(place(x, back, 0)), { ...setting, on: (dx, dy) => arch(Math.max(0, fromArch(deck, x + dx, -back - dy)), -back - dy) });
+  if (shell === "console-bone") pieces.push(...name("PC", -3, 49, { lean: 0.3, weight: 0.2 }), ...name("Engine", 1, 39.5, { wide: 36, lean: 0.3, weight: 0.17 }));
   return { pieces, prints: [{ id: "front", at: [0, 40.5, -20], turn: [-90, 0, 0], w: 50, h: 16 }] };
 }
 
@@ -209,6 +214,9 @@ export function turboGrafx(): Gadget {
     ...moveAll(bay, [solid(shell, deckTop(deck), place(), { weight: 1.4, line: deckTop(deck, 0.5) }), ...grooves(shell, "hole", deck, 1, 41.5, 28.2, 4.2), ...grooves(shell, "hole", deck, -1, 43.6, 28.2, 4.2)]),
     // the plate for the name, and the marks with a yellow spot that point at the sockets
     sheet("console-coal", roundRect(67, 15.4, 1, 2), over(0).multiply(place(-61, -29.6, 0)), { weight: 0.5 }),
+    ...printed("calc-print-orange", "TURBOGRAFX", 7, over(0.15).multiply(place(-66, -29.6, 0)), { wide: 49, weight: 0.17, lean: 0.15 }),
+    sheet("shell-orange", circle(4.4, 16), over(0.12).multiply(place(-34.5, -29.6, 0)), { weight: 0.3 }),
+    ...printed("plastic-white", "16", 4, over(0.25).multiply(place(-34.5, -29.6, 0)), { weight: 0.18 }),
     tab([[-17, -70], [-15.6, -68.4], [2, -68.4], [4.4, -70.4], [4.4, -82]]), tab([[137, -70], [135.6, -68.4], [119.4, -68.4], [117, -70.4], [117, -82]]),
     ...[14, -3].map((up) => tab([[-147, up], [-144, up + 1.4], [-127, up + 1.4], [-125.6, up]])),
     ...[[4.4, -83.4], [117, -83.4], [-148, 14], [-148, -3]].map(([x, up]) => sheet("console-yellow", circle(1, 12), over().multiply(place(x, up, 0)), { weight: 0, lift: 0.2 })),

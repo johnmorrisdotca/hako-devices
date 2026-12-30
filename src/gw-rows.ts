@@ -55,6 +55,7 @@ export const WATCHES: readonly Watch[] = [
   { key: "game-and-watch-super-mario-bros-ym-105", shell: "console-cream", plate: "key-sky", mount: "console-cream", trim: "console-cream", button: "button-red", keys: "cross", word: "JUMP", art: [["box", "console-green", 0, -14, 50, 3], ...row(4, (i) => ["box", "console-brown", -6 + i * 4, -2, 3.6, 3.6]), ["box", "console-green", 18, -9, 7, 8], ["round", "lcd-dark", -16, -7, 4, 4], ["box", "lcd-dark", -16, -11, 3, 4], ["round", "console-scarlet", 8, 8, 4, 4]] },
   { key: "game-and-watch-balloon-fight-bf-107", shell: "console-cream", plate: "button-jade", mount: "console-white", trim: "console-cream", button: "button-magenta", keys: "cross", word: "EJECT", art: [["box", "console-blue", 0, -14, 52, 2.4], ["round", "button-magenta", -8, 7, 4.4, 5.4], ["round", "button-magenta", -4, 8, 4.4, 5.4], ["box", "lcd-dark", -6, 0, 3, 7], ["box", "lcd-dark", 14, 4, 6, 2], ["round", "console-blue", 17, 9, 5, 6], ["round", "lcd-dark", -18, -5, 3, 3]] },
   { key: "game-and-watch-mario-the-juggler-mb-108", shell: "console-cream", plate: "console-yellow", mount: "console-white", trim: "console-cream", button: "button-red", keys: "two", art: [["box", "console-green", 0, -14, 52, 4], ["round", "console-scarlet", -1, 0, 8, 7], ["box", "console-blue", -1, -7, 7, 7], ["round", "lcd-dark", -11, 6, 3.4, 3.4], ["round", "lcd-dark", 0, 10, 3.4, 3.4], ["round", "lcd-dark", 10, 6, 3.4, 3.4], ["box", "console-green", 20, -9, 6, 8]] },
+  { key: "game-and-watch-climber-dr-106", shell: "console-cream", plate: "promo-salmon", mount: "console-white", trim: "console-cream", button: "button-magenta", keys: "cross", word: "JUMP", art: [["box", "lcd-dark", 0, -14, 52, 1.2], ["box", "lcd-dark", -17, 6, 16, 1.2], ["box", "lcd-dark", 18, 6, 8, 1.2], ["box", "lcd-dark", -5, -4, 8, 1.2], ["round", "console-blue", -16, 11, 9, 4], ["round", "console-blue", 9, 10, 10, 4], ["round", "lcd-dark", -2, -8, 4, 4], ["box", "lcd-dark", -2, -11, 3, 4]] },
 ];
 
 const figure = (x: number, y: number): Mark[] => [["round", "lcd-dark", x, y + 3, 3.6, 3.6], ["box", "lcd-dark", x, y - 1, 3, 5], ["box", "lcd-dark", x - 1.6, y - 5.5, 1.2, 4], ["box", "lcd-dark", x + 1.6, y - 5.5, 1.2, 4]];
@@ -81,9 +82,14 @@ export interface Multi {
   other?: Material;
   /** the metal face of the lid */
   plate: Material;
-  keys: "pad" | "pair";
-  /** the word under the one key beside a direction pad */
+  /** a direction pad and one key; two round keys; an upright rocker and a lying one; two round keys each side */
+  keys: "pad" | "pair" | "rockers" | "four";
+  /** the word under the one key beside a direction pad; empty for a pad on its own */
   action?: string;
+  /** the words under four keys: the left two, then the right two */
+  words?: readonly [string, string, string, string];
+  /** the game's name as printed over the upper screen */
+  title?: string;
   start?: boolean;
   lower: readonly Mark[];
   upper2: readonly Mark[];
@@ -125,6 +131,49 @@ export const MULTIS: readonly Multi[] = [
     upper2: [["box", "console-brown", 0, -2, 22, 14], ...row(3, (i) => ["box", "console-brown", -9 + i * 9, 7, 5, 4]), ["round", "lcd-dark", 0, -5, 7, 9], ...row(2, (i) => ["peak", "console-green", -20 + i * 40, -6, 8, 12])],
     cover: [["peak", "console-green", -10, 1, 16, 14], ["peak", "console-green", 10, 1, 16, 14], ["peak", "console-green", 0, 9, 14, 12], ["box", "console-brown", 0, -9, 36, 1.4]],
   },
+  // the later multi screens: read from photographs of each one lying open
+  {
+    key: "game-and-watch-mickey-and-donald-dm-53", title: "MICKEY & DONALD", shell: "console-scarlet", face: "console-cream", upper: "console-cream", keyPlate: "console-silver", pill: "console-cream", button: "button-red", other: "plastic-black", plate: "plate-gold", keys: "rockers",
+    lower: [["box", "console-scarlet", 17, -6, 9, 7], ["round", "lcd-dark", 14, -12, 4, 4], ["round", "lcd-dark", 21, -12, 4, 4], ...ladder(-8, -2, 22), ...figure(-19, -4), ledge(-13, 0, 50)],
+    upper2: [["box", "console-brown", 4, 2, 22, 22], ...row(3, (i) => ["box", "lcd-pale", 4, -5 + i * 7, 16, 3]), ...figure(-15, -4), ["box", "console-blue", 17, -9, 8, 3]],
+    cover: [["round", "lcd-dark", -10, 1, 9, 10], ["round", "console-blue", 10, 1, 9, 10], ["box", "console-brown", 0, -9, 36, 1.4]],
+  },
+  {
+    key: "game-and-watch-pinball-pb-59", title: "PINBALL", shell: "plastic-black", face: "console-cream", upper: "plastic-black", keyPlate: "plastic-black", pill: "plastic-black", button: "plastic-black", plate: "plate-gold", keys: "pair",
+    lower: [...[-1, 1].flatMap((s): Mark[] => [["box", "console-blue", s * 10, -9, 13, 1.6], ["peak", "console-scarlet", s * 18, -3, 7, 8]]), ["round", "lcd-dark", 0, 4, 4, 4], ["round", "console-scarlet", -8, 9, 7, 7], ["round", "console-scarlet", 8, 9, 7, 7]],
+    upper2: [...row(3, (i) => ["round", "console-scarlet", -13 + i * 13, 5, 9, 9]), ...row(3, (i) => ["round", "lcd-pale", -13 + i * 13, 5, 4, 4]), ["box", "console-blue", 0, -8, 40, 2], ["round", "lcd-dark", 6, -1, 3, 3]],
+    cover: [["round", "console-scarlet", 0, 1, 14, 14], ["round", "lcd-pale", 0, 1, 6, 6], ["box", "console-brown", 0, -10, 36, 1.4]],
+  },
+  {
+    key: "game-and-watch-black-jack-bj-60", title: "BLACK JACK", shell: "console-red", face: "console-cream", upper: "console-scarlet", keyPlate: "console-cream", pill: "console-scarlet", button: "button-red", other: "console-silver", plate: "plate-gold", keys: "four", words: ["DOUBLE DOWN", "BET x10 / HIT", "ENTER", "BET x1 / STAND"],
+    lower: [...row(5, (i) => ["box", "lcd-pale", -20 + i * 10, -3, 8, 12]), ["box", "console-green", 0, 9, 48, 6], ["round", "lcd-dark", -10, 12, 3, 3]],
+    upper2: [...row(5, (i) => ["box", "lcd-pale", -20 + i * 10, -7, 8, 11]), ["box", "console-scarlet", -10, 6, 24, 7], ["round", "button-magenta", 14, 8, 6, 8], ["round", "console-green", -22, 10, 5, 5]],
+    cover: [["box", "console-cream", -6, 1, 10, 15], ["box", "lcd-pale", 7, -1, 10, 15], ["round", "console-scarlet", -6, 1, 4, 5], ["round", "lcd-dark", 7, -1, 4, 5]],
+  },
+  {
+    key: "game-and-watch-squish-mg-61", title: "SQUISH", shell: "shell-mint", face: "console-cream", upper: "console-cream", keyPlate: "console-cream", pill: "console-cream", button: "button-red", other: "plastic-black", plate: "plate-gold", keys: "rockers",
+    lower: [...[-1, 1].flatMap((s): Mark[] => [["box", "console-aqua", s * 21, 0, 8, 22], ["box", "console-brown", 0, s * 14, 32, 1.2]]), ...figure(0, -1)],
+    upper2: [["box", "console-aqua", -18, 11, 13, 7], ["box", "console-aqua", 18, 11, 13, 7], ["box", "console-brown", 0, 12, 10, 8], ["box", "console-brown", -19, -2, 9, 8], ["box", "console-brown", 19, -2, 9, 8], ["box", "console-blue", 0, -11, 11, 9], ...figure(-4, 0)],
+    cover: [["box", "console-aqua", 0, 1, 18, 14], ["round", "lcd-dark", -4, 3, 3, 3], ["round", "lcd-dark", 4, 3, 3, 3], ["box", "lcd-dark", 0, -3, 10, 1.4]],
+  },
+  {
+    key: "game-and-watch-bomb-sweeper-bd-62", title: "BOMB SWEEPER", shell: "console-green", face: "console-cream", upper: "console-cream", keyPlate: "console-cream", pill: "console-cream", button: "button-red", other: "plastic-black", plate: "plate-gold", keys: "pad", action: "",
+    lower: [...row(20, (i) => ["box", "console-brown", -18 + (i % 5) * 9, -9 + Math.floor(i / 5) * 6, 6, 3.6]), ...figure(-21, 5)],
+    upper2: [["box", "console-scarlet", -4, 2, 30, 1.4], ["round", "console-scarlet", -15, -6, 10, 10], ["round", "console-scarlet", 8, -6, 10, 10], ["box", "console-scarlet", -4, 10, 14, 1.4], ["round", "lcd-dark", 18, 6, 5, 5]],
+    cover: [["round", "lcd-dark", -2, -1, 13, 13], ["box", "console-brown", 5, 6, 8, 2], ["peak", "console-scarlet", 10, 9, 6, 6]],
+  },
+  {
+    key: "game-and-watch-safebuster-jb-63", title: "SAFEBUSTER", shell: "console-scarlet", face: "console-cream", upper: "console-cream", keyPlate: "console-cream", pill: "console-cream", button: "button-red", other: "plastic-black", plate: "plate-gold", keys: "pair",
+    lower: [["box", "console-brown", 0, -12, 46, 1.4], ["box", "console-blue", -17, 2, 8, 18], ["box", "console-blue", 17, 2, 8, 18], ...figure(0, -4), ["round", "lcd-dark", -7, 9, 4, 4]],
+    upper2: [["box", "console-brown", 8, 0, 20, 20], ["round", "console-silver", 8, 0, 9, 9], ...figure(-15, -5), ["box", "console-blue", 0, 12, 46, 1]],
+    cover: [["box", "console-brown", 0, 0, 18, 16], ["round", "console-silver", 0, 0, 8, 8], ["box", "lcd-dark", 0, 0, 1, 7]],
+  },
+  {
+    key: "game-and-watch-gold-cliff-mv-64", title: "GOLD CLIFF", shell: "console-blue", face: "console-cream", upper: "console-cream", keyPlate: "console-cream", pill: "console-cream", button: "button-red", other: "plastic-black", plate: "plate-gold", keys: "pad", action: "JUMP",
+    lower: [ledge(-12, 0, 50), ledge(-2, -10, 24), ledge(8, 8, 28), ...ladder(10, -5, 13), ...figure(-12, -6), ["round", "lcd-dark", 17, 12, 5, 5]],
+    upper2: [ledge(-10, 6, 30), ledge(2, -8, 30), ledge(12, 4, 36), ["box", "console-green", -21, -3, 5, 20], ["peak", "plate-gold", 18, -5, 9, 8], ...figure(2, -4)],
+    cover: [["peak", "plate-gold", -6, -1, 20, 14], ["peak", "plate-gold", 9, -4, 14, 9], ["box", "console-brown", 0, -10, 36, 1.4]],
+  },
 ];
 
 /** A multi screen with its two screens side by side: a rocker of two keys on each half, or one round key, and the mode keys on the right one. */
@@ -138,6 +187,8 @@ export interface Side {
   plate: Material;
   /** one round key on each half, left and right, in place of the two rockers */
   round?: boolean;
+  /** a direction pad on the left half and one round key on the right, with the word under it */
+  pad?: string;
   left: readonly Mark[];
   right: readonly Mark[];
   cover: readonly Mark[];
@@ -157,6 +208,12 @@ export const SIDES: readonly Side[] = [
     left: [...sea, ["box", "console-cream", 12, -3, 24, 9], ["box", "console-scarlet", 16, 5, 4, 7], ["round", "lcd-dark", 16, 12, 6, 5], ...palm(-20)],
     right: [...sea, ["box", "console-cream", -12, -3, 24, 9], ["box", "console-scarlet", -16, 5, 4, 7], ["round", "lcd-dark", -4, 10, 8, 10], ["box", "console-brown", 21, -4, 8, 18], ["peak", "console-green", 21, 10, 8, 5]],
     cover: [["box", "console-cream", 0, -1, 26, 8], ["peak", "console-scarlet", 0, 6, 10, 7], ["box", "console-blue", 0, -8, 40, 2]],
+  },
+  {
+    key: "game-and-watch-rain-shower-lp-57", shell: "shell-navy", face: "console-cream", panel: "shell-navy", button: "button-red", plate: "plate-gold", pad: "MOVE",
+    left: [["box", "console-brown", 0, -3, 46, 0.6], ["box", "console-brown", 0, 6, 46, 0.6], ["box", "console-scarlet", 14, -6, 13, 12], ["box", "console-green", -20, 4, 7, 14], ...figure(3, 0)],
+    right: [["box", "console-brown", 0, -3, 46, 0.6], ["box", "console-brown", 0, 6, 46, 0.6], ["box", "console-scarlet", -14, -6, 13, 12], ["box", "console-blue", 8, -2, 1.2, 22], ["box", "console-green", 21, 4, 7, 14], ...figure(-2, 9)],
+    cover: [["round", "console-blue", -8, 2, 7, 9], ["round", "console-blue", 2, -3, 7, 9], ["round", "console-blue", 12, 3, 7, 9]],
   },
 ];
 

@@ -96,11 +96,10 @@ export const AMIGA_600: DeskSpec = {
     drive.mark("key", 187, -40, 15.4, 5, { mat: "console-cream", over: 3 }),
     // and the two sockets for a mouse or a joystick, in the tray under the deck
     ...[60.5, 93].flatMap((x): Piece[] => [
-      right.mark("slot", x, -x * 0.249 - 24, 20.5, 12),
-      ...[0, 1].map((low): Piece => ({ ...right.round("metal", x, -x * 0.249 - 22.6 - low * 2.8, 1, { cols: 5 - low, gap: 1.76, over: 12, seg: 6 }), only: "mesh" })),
+      right.mark("slot", x, -x * 0.249 - 24, 20.5, 12, { open: { outline: [[-8.6, 4.2], [-6.8, -4.2], [6.8, -4.2], [8.6, 4.2]], pins: [5, 4] } }),
     ]),
     // the left side: the long slot for a card
-    left.mark("slot", -74, -39, 55, 6),
+    left.mark("slot", -74, -39, 55, 6, { open: { deep: 10, pins: [34] } }),
     // the back, as seen from behind, left to right: the second drive's socket, the serial one and the printer's, two for sound, the monitor's, the picture's, the aerial's and the square one for the current
     ...dsub(-125, 50.4, 12),
     ...dsub(-69.5, 53, 13),
@@ -113,7 +112,8 @@ export const AMIGA_600: DeskSpec = {
     ...phono(98, "console-yellow"),
     back.mark("slot", 119, 14.5, 23, 12.4, { r: 6 }),
     back.round("metal", 124, 14.5, 9, { mat: "plastic-char", over: 2 }),
-    back.mark("slot", 142, 15.4, 13.4, 15),
+    back.mark("slot", 142, 15.4, 13.4, 15, { open: { pins: [3, 2] } }),
+    { ...back.round("slot", 124, 14.5, 4, { over: 6, open: { deep: 8, pins: [1] } }), only: "mesh" },
     // the underside: the door over the works and two rows of slots
     under.mark("dark", 63, -43.5, 108, 67, { line: 0.6, mat: "stone-groove" }),
     ...[-73.5, 77.5].map((x) => under.mark("slot", x, -89, 2.8, 9, { r: 1.4, cols: 27, gap: 2.07 })),

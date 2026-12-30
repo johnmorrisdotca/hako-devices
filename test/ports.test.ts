@@ -115,7 +115,8 @@ for (const kind of Object.keys(PORTS) as PortKind[]) {
     assert.ok(through(0.01, 0.02));
     assert.ok(!through(w / 2 + 0.1, 0));
     assert.ok(Math.abs(Math.min(...opened.get("hole")!.map((g) => bounds(g).min.z)) + deep) < 0.001);
-    assert.ok(opened.has("steel") && opened.has("plastic-gloss"));
+    const shaded = /hdmi|usb|ethernet|rj-11|displayport|mini-dp/.test(kind);
+    assert.ok(opened.has(kind === "mains-c8" ? "plastic-black" : shaded ? "port-metal" : "steel") && opened.has(shaded || kind === "mains-c8" ? "hole" : "plastic-gloss"));
     assert.equal(sockets.length, 1);
     assert.equal(sockets[0].kind, kind);
     assert.ok(sockets[0].at.length() < 0.001);
@@ -126,7 +127,8 @@ for (const kind of Object.keys(PORTS) as PortKind[]) {
       const pin = opened.get("steel")!.find((g) => bounds(g).max.z < -0.5)!;
       assert.ok(Math.abs(bounds(pin).getSize(new THREE.Vector3()).x - 2.1) < 0.001);
     } else {
-      assert.ok((opened.get("gold") ?? []).every((g) => g.userData.inside && bounds(g).max.z < 0));
+      // (the rim of a shaded socket is of the same dim metal as its contacts, and starts at the face)
+      assert.ok((opened.get(shaded ? "port-metal" : "gold") ?? []).every((g) => g.userData.inside && bounds(g).max.z < (shaded ? 0.001 : 0)));
       if ("tongue" in PORTS[kind]) assert.ok(opened.get("plastic-black")![0].userData.inside);
     }
   });
@@ -142,7 +144,7 @@ test("the clip and the step cut only the part of the face they occupy", () => {
 });
 
 test("contacts follow the tongue or the wall", () => {
-  const pins = (kind: PortKind) => cut(kind).opened.get("gold")![0].getAttribute("position").count / 6;
+  const pins = (kind: PortKind) => (cut(kind).opened.get("port-metal") ?? cut(kind).opened.get("gold"))![0].getAttribute("position").count / 6;
   assert.equal(pins("usb-a"), 4);
   assert.equal(pins("usb-c"), 24);
   assert.equal(pins("firewire-400"), 6);
@@ -155,7 +157,7 @@ test("contacts follow the tongue or the wall", () => {
   assert.ok(!cut("lightning").opened.has("plastic-black"));
   const blue = port("usb-a", undefined, "usb-blue");
   assert.ok(blue.some((part) => part.mat === "usb-blue"));
-  assert.equal(blue.find((part) => part.mat === "gold")!.mesh.getAttribute("position").count / 6, 9);
+  assert.equal(blue.find((part) => part.mat === "port-metal")!.mesh.getAttribute("position").count / 6, 9);
 });
 
 test("the slim magnetic socket keeps its five pins and reports the smaller width", () => {

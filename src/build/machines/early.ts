@@ -40,12 +40,6 @@ export const EARLY: Readonly<Record<string, MachineSpec>> = {
     corner: 9,
     marks: [front("dark", 0, 30, 52, 0.6), front("light", 0, 18, 2, 2, { round: true })],
   },
-  "apple-tv-4k-1st-generation": {
-    size: [98, 98, 35],
-    body: "plastic-black",
-    corner: 12,
-    marks: [front("light", 40, 12, 2, 2, { round: true })],
-  },
   dreamcast: {
     size: [190, 195.8, 75.5],
     body: "plastic-white",

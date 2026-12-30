@@ -3,7 +3,7 @@
 // (Commodore-64-Computer-FL, -FR, -BL and -BR, by Evan-Amos), solved together to one camera each, give the same heights and slopes, and the places of its keys, grooves and sockets.
 // The keys are at the standard pitch of 19.05 mm. No badge, no word and no mark on any key.
 import * as THREE from "three";
-import { type DeskSpec, onFace, type Piece } from "../desk.ts";
+import { type DeskSpec, type Mark, onFace, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { backSide, cap, keyboard, PITCH, rightSide, slope } from "./commodore-parts.ts";
@@ -69,16 +69,23 @@ export { back, din, right, stick };
 /** A well the keys stand in: from x0 to x1, and from one depth to another. */
 const well = (x0: number, x1: number, z0: number, z1: number): Piece => top.mark("slot", (x0 + x1) / 2, (down(z0) + down(z1)) / 2, x1 - x0, down(z1) - down(z0), { r: 1.2 });
 
+/** The mesh cuts an opening only where the case stands under it, so its mouth stops short of the rounded foot and of the seam. */
+export const clear = (w: number, y0: number, y1: number, open: Mark["open"]): Mark["open"] => {
+  if (!open) return open;
+  const [mid, from, to] = [(y0 + y1) / 2, Math.max(y0, 8), Math.min(y1, SEAM - 0.9)];
+  const tongue = open.tongue && ([open.tongue[0], open.tongue[1], open.tongue[2] + mid - (from + to) / 2, open.tongue[3]] as const);
+  return { ...open, tongue, outline: [[-w / 2, from - mid], [w / 2, from - mid], [w / 2, to - mid], [-w / 2, to - mid]] };
+};
 /** An opening in the tray, from one height to another. */
-export const opening = (x: number, w: number, y0: number, y1: number): Piece => trayBack.mark("slot", x, (y0 + y1) / 2, w, y1 - y0, { r: 0.8 });
+export const opening = (x: number, w: number, y0: number, y1: number, open?: Mark["open"]): Piece => trayBack.mark("slot", x, (y0 + y1) / 2, w, y1 - y0, { r: 0.8, open: clear(w, y0, y1, open) });
 /** An opening with the edge of the board in it, and the board's fingers. */
 export const edge = (x: number, w: number, fingers: number, pitch: number): Piece[] => [
-  opening(x, w, 3.9, 19.6),
+  opening(x, w, 3.9, 19.6, { deep: 8, tongue: [w - 10, 1.6, 2.65, fingers] }),
   trayBack.mark("shell", x, 14.4, w - 10, 1.6, { mat: "pcb-green", over: 1 }),
   trayBack.mark("metal", x, 12.2, pitch * 0.6, 3, { cols: fingers, gap: pitch * 0.4, mat: "plastic-beige", over: 2 }),
 ];
 /** The cartridge slot, with the sprung fingers behind it, and the switch and the round socket beside it. */
-export const CARTRIDGE: Piece[] = [opening(-119.4, 73, 6, SEAM), trayBack.mark("metal", -119.4, 19, 1.5, 11, { cols: 12, gap: 4.1, over: 1 })];
+export const CARTRIDGE: Piece[] = [opening(-119.4, 73, 6, SEAM, { deep: 10, pins: [22] }), trayBack.mark("metal", -119.4, 19, 1.5, 11, { cols: 12, gap: 4.1, over: 1 })];
 
 /** The plain pill in the grooves at the left, with the five stripes. No word on it. */
 export const pill = (mat: Material): Piece[] => [
@@ -131,7 +138,7 @@ export const POWER = (x: number): Piece[] => [
   right.mark("slot", x, 20, 10.6, 11.6, { over: 2 }),
   right.mark("dark", x, 22.6, 9.4, 4.4, { mat: "plastic-char", over: 3 }),
   right.round("shell", 72.8, 22.1, 18, { mat: "plastic-grey", over: 1 }),
-  right.round("slot", 72.8, 22.1, 14.6, { over: 2 }),
+  right.round("slot", 72.8, 22.1, 14.6, { over: 2, open: { pins: [4, 3] } }),
 ];
 
 export const COMMODORE_64: DeskSpec = {
@@ -147,7 +154,7 @@ export const COMMODORE_64: DeskSpec = {
     back.mark("slot", -60.3, 24.4, 8.6, 10, { r: 0.6, over: 1 }),
     back.round("slot", -35, 24.6, 12.4, { over: 1 }),
     back.round("metal", -35, 24.6, 8, { over: 2 }),
-    back.round("slot", -35, 24.6, 3.6, { over: 3 }),
+    back.round("slot", -35, 24.6, 3.6, { over: 3, open: {} }),
     ...din(0.4, 22.7, "plastic-char", { w: 18, h: 17 }),
     ...din(29.6, 22.7, "plastic-char", { w: 18, h: 17 }),
     ...edge(74.1, 50.7, 6, 3.96),

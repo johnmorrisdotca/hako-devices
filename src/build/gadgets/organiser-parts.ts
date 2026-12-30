@@ -1,4 +1,5 @@
 // Palm-style digitizers, keys and pockets. Dimensions of the openings, travel and pen lengths are estimates.
+import { own } from "../ports-own.ts";
 import { type DeviceState, placesOf } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Material } from "../kit.ts";
@@ -98,8 +99,7 @@ export function cells(x: number, y: number, back: number, wide: number, tall: nu
 export function contacts(at: Frame, count: number, pitch: number, height: number): Piece[] {
   const wide = count * pitch;
   return [
-    sheet("hole", roundRect(wide + 6, height + 0.8, 0.5, 2), at, { weight: 0.45 }),
-    flats("gold", Array.from({ length: count }, (_, i) => spot((i - (count - 1) / 2) * pitch, 0, pitch * 0.68, height, 0.15, 1)), at, { ...detail, lift: 0.12 }),
+    ...own(roundRect(wide + 6, height + 0.8, 0.5, 2), at, { tongue: [wide, height * 0.4, 0, count], deep: 3, weight: 0.45 }),
     ...[-1, 1].map((s) => body("case-ink", spot(s * (wide / 2 + 1.6), 0, 2.4, height, 0.3, 1), 0, 0.65, {}, at, detail)),
   ];
 }

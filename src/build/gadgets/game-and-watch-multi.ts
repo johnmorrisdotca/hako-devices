@@ -35,10 +35,32 @@ function keys(multi: Multi): Piece[] {
     pushed(other, circle(4.8, 36), 2.2, 0.8, base(u, 46), press(name)),
     word(base(u, 56, 0.12), label),
   ];
+  // a rocker of two keys standing up or lying down, its ends named beside it
+  const rocker = (u: number, lies: boolean, names: readonly [string, string]): Piece[] => [
+    sheet("hole", lies ? roundRect(18.4, 8, 1.4, 3) : roundRect(8, 18.4, 1.4, 3), base(u, 46, 0.12), { weight: 0.4 }),
+    ...[-1, 1].flatMap((s, i): Piece[] => [
+      pushed(multi.button, lies ? roundRect(8.6, 6.8, 1, 2) : roundRect(6.8, 8.6, 1, 2), 2.2, 0.8, base(u + (lies ? s * 4.4 : 0), 46 + (lies ? 0 : s * 4.4)), press(names[i])),
+      word(base(u + (lies ? s * 7 : 0), lies ? 54 : 46 + s * 12.5, 0.12), names[i].toUpperCase(), 1.8),
+    ]),
+  ];
+  // two round keys on each side, a word over the upper one and under the lower one
+  const four = (): Piece[] => (multi.words ?? []).flatMap((label, i): Piece[] => {
+    const [u, d] = [i < 2 ? -42 : 42, i % 2 ? 56 : 46];
+    return [
+      sheet("hole", circle(4.3, 28), base(u, d, 0.12), { weight: 0.4 }),
+      pushed(multi.button, circle(3.8, 28), 2.2, 0.8, base(u, d), press(["double-down", "hit", "enter", "stand"][i])),
+      word(base(u, i % 2 ? d + 7 : d - 7, 0.12), label, label.length > 6 ? 1.35 : 1.7),
+    ];
+  });
+  const set = (): Piece[] => {
+    if (multi.keys === "rockers") return [...rocker(-42, false, ["up", "down"]), ...rocker(42, true, ["left", "right"])];
+    if (multi.keys === "four") return four();
+    if (multi.keys === "pair") return [...round("left", -42, "LEFT"), ...round("right", 42, "RIGHT")];
+    const action = multi.action ?? "JUMP";
+    return [...dpad(multi.button, 15, 5, 2.2, base(-42, 46), { gap: 0.6, travel: 0.8 }), word(base(-42, 57.5, 0.12), "CONTROLLER", 1.6), ...(action ? round("jump", 42, action) : [])];
+  };
   return [
-    ...(multi.keys === "pad"
-      ? [...dpad(multi.button, 15, 5, 2.2, base(-42, 46), { gap: 0.6, travel: 0.8 }), word(base(-42, 57.5, 0.12), "CONTROLLER", 1.6), ...round("jump", 42, multi.action ?? "JUMP")]
-      : [...round("left", -42, "LEFT"), ...round("right", 42, "RIGHT")]),
+    ...set(),
     ...(multi.start ? [sheet("plastic-black", roundRect(9, 3.2, 0.6, 2), base(42, 36, 0.12), { holes: [roundRect(8.4, 2.6, 0.4, 2)], weight: 0 }), word(base(42, 36, 0.14), "START", 1.5)] : []),
     ...(["game-a", "game-b", "time"] as const).flatMap((name, i): Piece[] => {
       const d = [8.5, 16.5, 24.5][i];
@@ -66,7 +88,7 @@ function lower(multi: Multi): Piece[] {
     ...screen((out) => base(0, 30.5, out), multi.face, multi.lower, 1),
     // the name plate under the screen, without its word
     sheet(multi.pill, roundRect(28, 6, 3, 6), base(0, 57.5, 0.1), { weight: 0.5 }),
-    sheet("plastic-white", roundRect(17, 1.8, 0.6, 2), base(0, 57.5, 0.14), { weight: 0 }),
+    multi.title ? word(base(0, 57.5, 0.16), "NINTENDO", 2.6, "console-scarlet") : sheet("plastic-white", roundRect(17, 1.8, 0.6, 2), base(0, 57.5, 0.14), { weight: 0 }),
     // the badge, without its words
     sheet("plastic-black", roundRect(11, 9.5, 1.4, 3), base(-42, 11.5, 0.12), { holes: [roundRect(10, 8.5, 1, 3)], weight: 0.4 }),
     ...[8.7, 11.5, 14.3].map((d) => sheet("plastic-black", roundRect(7, 1.2, 0.4, 2), base(-42, d, 0.14), { weight: 0 })),
@@ -111,7 +133,7 @@ function upper(multi: Multi): Piece[] {
     ]),
     ...screen((out) => lid(0, 34, out), multi.face, multi.upper2, 1),
     sheet(multi.pill, roundRect(29, 6, 3, 6), lid(0, 60.5, 0.1), { weight: 0.5 }),
-    sheet("plastic-white", roundRect(18, 1.8, 0.6, 2), lid(0, 60.5, 0.14), { weight: 0 }),
+    multi.title ? word(lid(0, 60.5, 0.16), multi.title, multi.title.length > 9 ? 2.4 : 3.2, "console-scarlet") : sheet("plastic-white", roundRect(18, 1.8, 0.6, 2), lid(0, 60.5, 0.14), { weight: 0 }),
   ];
 }
 
@@ -157,8 +179,14 @@ function single(side: Side, at: (x: number, z: number, out?: number) => ReturnTy
     sheet("plastic-white", circle(5.2, 32), at(x, 25.5, 0.1), { weight: 0.5 }),
     sheet("hole", circle(4.5, 32), at(x, 25.5, 0.14), { weight: 0 }),
     pushed(side.button, circle(4.2, 32), 2, 0.7, at(x, 25.5), { weight: 0.8, group: "buttons", press: { names: [name], travel: 0.8 } }),
-    word(at(beside, 25.5, 0.14), name.toUpperCase(), 2.6),
+    word(at(beside, 25.5, 0.14), side.pad ?? name.toUpperCase(), 2.6),
   ];
+}
+
+/** The keys of the left half, which lies in the lid while it is shut. */
+function leftKeys(side: Side): Piece[] {
+  if (side.pad) return [...dpad(side.button, 13, 4.4, 2, folded(-103.5, 25.5), { gap: 0.6, travel: 0.8 }), word(folded(-103.5, 36, 0.14), "CONTROLLER", 1.6)];
+  return side.round ? single(side, folded, -103.5, -93, "left") : rocker(side, folded, -109, -101, "left");
 }
 
 const sideBody = (side: Side): Making => (_lay, state) => {
@@ -177,7 +205,7 @@ const sideBody = (side: Side): Making => (_lay, state) => {
         word(right(x, 26.5, 0.14), ["GAME A", "GAME B", "TIME"][i], 1.55),
       ];
     }),
-    ...(side.round ? single(side, right, 11.5, 23, "right") : rocker(side, right, 14, 22, "right")),
+    ...(side.round || side.pad ? single(side, right, 11.5, 23, "right") : rocker(side, right, 14, 22, "right")),
     // the badge, without its words
     sheet("plastic-white", roundRect(10, 9, 1.4, 3), right(-28, 37, 0.14), { holes: [roundRect(9, 8, 1, 3)], weight: 0.4 }),
     // the hinge's two barrels
@@ -198,7 +226,7 @@ const sideBody = (side: Side): Making => (_lay, state) => {
     sheet("plastic-black", roundRect(76, 0.5, 0.2, 1), top(1.5, 36, 0.55), { weight: 0 }),
     sheet("plastic-black", roundRect(24, 4.4, 2.2, 6), top(24, 36, 0.6), { holes: [roundRect(23, 3.6, 1.8, 6)], weight: 0.4 }),
     ...half(side, folded, -86.5, side.left),
-    ...(side.round ? single(side, folded, -103.5, -93, "left") : rocker(side, folded, -109, -101, "left")),
+    ...leftKeys(side),
     ...[-80, -73].map((x) => sheet("steel", circle(1, 14), folded(x, 19, 0.12), { weight: 0.3 })),
   ];
   const prints: Gadget["prints"] = [{ id: "back", at: [0, -0.3, 12], turn: [90, 0, 0], w: 40, h: 8 }];

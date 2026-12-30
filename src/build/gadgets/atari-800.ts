@@ -3,7 +3,7 @@ import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import { filleted } from "../forms.ts";
 import type { Lay } from "../placing.ts";
-import { bar, facing, type Piece, place, type Point, pushed, roundRect, stud, wire } from "../solid.ts";
+import { bar, facing, type Piece, place, type Point, pushed, roundRect, stud, turned, wire } from "../solid.ts";
 import { fine, offset, ports, slope } from "./atari-case.ts";
 import { spot } from "./calculator-parts.ts";
 import { cap, legend, tall } from "./classic-keys.ts";
@@ -74,14 +74,18 @@ function rear(): Piece[] {
     pushed("atari-brown", [[-154, 74], [-68, 74], [-68, 94], [-154, 102]], 299, 0.7, facing.left(149.5, 0, 0), fine, 1),
     pushed(cream, filleted([[-159, 43.6, 1], [-68, 36.8], [-68, 75], [-159, 75, 1]], 2), 300, 1, facing.left(150, 0, 0), {}, 2),
   ];
-  const rib = filleted([[-158.8, 75], [-153, 75], [-153, 102], [-68, 94], [-68, 99.2, 0.8], [-158.8, 107.7, 1.2]], 1);
+  // corners left sharp: the bevel softens them, and forty-one rounded ones weigh more than they show
+  const rib: Point[] = [[-158.8, 75], [-153, 75], [-153, 102], [-68, 94], [-68, 99.2], [-158.8, 107.7]];
   for (let i = 0; i < 41; i++) {
     const x = (i - 20) * 7.35;
     pieces.push(pushed(cream, rib, 3.6, 0.55, facing.left(x + 1.8, 0, 0), i % 6 ? fine : { weight: 0.45 }, 1));
   }
   pieces.push(
-    stud("atari-brown", 4.5, 2.2, 0.6, facing.back(0, 43, -157), fine, 14),
-    { ...wire("rubber", [[0, 43, -158], [0, 42, -166], [2, 33, -176], [5, 4, -193]], 2, { weight: 0.6 }, 8), trails: true },
+    stud("atari-brown", 4.5, 2.2, 0.6, facing.back(0, 43, -157), fine, 10),
+    // the television lead is fixed to the back: it lies on the table and ends in its phono plug
+    { ...wire("rubber", [[0, 43, -158], [0, 40, -170], [4, 12, -190], [20, 2.5, -218], [56, 2.5, -237], [104, 4, -238]], 2, { weight: 0.6 }, 7, 4), trails: true },
+    turned("rubber", [[0, 0], [4.4, 1], [4.4, 17]], place(101, 4.4, -238, 0, 0, -90), { ...fine, trails: true }, 4, 4),
+    turned("steel", [[4.4, 0], [4.4, 11], [0, 11]], place(118, 4.4, -238, 0, 0, -90), { ...fine, trails: true }, 4, 4),
   );
   return pieces;
 }
@@ -104,7 +108,7 @@ function caseParts(): Piece[] {
     body("atari-panel", roundRect(298, 59, 1.5, 2), -25, 0, { holes: slots, front: 0.9, steps: 2 }, facing.top(0, 67, -35)),
     ...slots.map((slot) => pushed("hole", slot, 1, 0.35, facing.top(0, 42, -35), fine, 1)),
     bar(cream, 298, 19, 4, 1, place(0, 51, -3)),
-    ...[-1, 1].map((s) => stud("atari-brown", 2.7, 7, 0.5, facing.left(s * 150 + 3.5, 97, hinge), fine, 12)),
+    ...[-1, 1].map((s) => stud("atari-brown", 2.7, 7, 0.5, facing.left(s * 150 + 3.5, 97, hinge), fine, 8)),
     ...rear(),
     ...deckParts(),
   ];

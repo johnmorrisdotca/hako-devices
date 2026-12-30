@@ -59,6 +59,8 @@ function drawPad(d: Drawing, pad: readonly PadKey[], face: number, layer: number
 function drawFace(d: Drawing, marks: readonly Mark[], thick: number, yShift: number) {
   for (const mark of marks) {
     if (mark.face !== "front" && mark.face !== "back") continue;
+    // the thin lines etched into a keypad sheet are left to the outlines of its keys
+    if (mark.material === "rainbow-blue" && !mark.cols) continue;
     const sign = mark.face === "front" ? 1 : -1;
     const style = paintOf(mark);
     eachMark(mark, (x, y) => {
@@ -74,7 +76,8 @@ function drawFace(d: Drawing, marks: readonly Mark[], thick: number, yShift: num
 }
 
 function drawFlip(d: Drawing, spec: MachineSpec, pressed: readonly string[]) {
-  const [w, depth, h] = spec.size;
+  const [size, depth, h] = spec.size;
+  const w = spec.halves ?? size;
   const hinge = spec.hinge ?? h * 0.55;
   const lean = ((spec.lean ?? 20) * Math.PI) / 180;
   const gap = 1.4;
@@ -83,7 +86,8 @@ function drawFlip(d: Drawing, spec: MachineSpec, pressed: readonly string[]) {
   const radius = Math.min(spec.corner, w / 2 - 0.4, (hinge - gap) / 2 - 0.2);
   const style = spec.body === "shell-silver" || spec.body === "brushed-silver" ? METAL : undefined;
   d.rounded(0, 0, w, lowerT, radius, 0, hinge - gap, style, 4);
-  if (spec.chin) d.rounded(0, 0.5, w * 0.94, lowerT + 2.4, Math.min(3, spec.chin / 2 - 0.3), 0, spec.chin, style, 3);
+  const [lipW, lipD, lipR] = spec.lip ?? [w * 0.94, 2.4, 3];
+  if (spec.chin) d.rounded(0, 0.5, lipW, lowerT + lipD, Math.min(lipR, spec.chin / 2 - 0.3), 0, spec.chin, style, 3);
   d.cylinder(0, 0, Math.min(lowerT, lidT) * 0.42, hinge - 1.1, hinge + 1.1, style, 12);
   if (spec.antenna) d.cylinder(w / 2 + 0.8, -1, 1.1, hinge - spec.antenna / 2 - 1, hinge + spec.antenna / 2 - 1, undefined, 8);
   const lid = spec.marks.filter((mark) => mark.y - mark.h / 2 >= hinge - 1);

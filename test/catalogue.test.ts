@@ -39,10 +39,13 @@ test("every preset goes together and builds", () => {
   assert.ok(PRESETS.some((preset) => preset.description.board === "pi-zero-2w" && preset.description.case === "unipi"));
 });
 
-test("each mesh is near the device's published width and height or depth", () => {
-  // the stick's entry is the stick; its mesh has the remote beside it. The Wii's is the console; its mesh stands on the clear round plate.
-  const notTheSame = new Set(["client-firetv", "wii-rvl-001"]);
-  for (const device of DEVICES) {
+// in shares, so that no one test grows long with the catalogue
+const SHARES = Array.from({ length: 4 }, (_, share) => ({ share: share + 1, some: DEVICES.filter((_, i) => i % 4 === share) }));
+
+test.each(SHARES)("each mesh is near the device's published width and height or depth ($share of 4)", ({ some }) => {
+  // the stick's entry is the stick; its mesh has the remote beside it. The Wii's is the console; its mesh stands on the clear round plate. The SK65 is drawn with its keyboard swung out.
+  const notTheSame = new Set(["client-firetv", "wii-rvl-001", "siemens-sk65"]);
+  for (const device of some) {
     if (!device.size || notTheSame.has(device.key)) continue;
     const { size } = buildDevice(device.key);
     const allowed = Math.max(10, device.size[0] * 0.12);

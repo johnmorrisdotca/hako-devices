@@ -126,7 +126,7 @@ export const AMIGA_500: DeskSpec = {
       ...dsub(-20.2, 50.4, 12),
       ...dsub(36, 53, 13),
       ...dsub(95.2, 53, 13),
-      back.mark("slot", 133.8, 14.8, 13, 15.4),
+      back.mark("slot", 133.8, 14.8, 13, 15.4, { open: { pins: [3, 2] } }),
       ...dsub(173.1, 50.4, 12),
       ...phono(205.7, "console-yellow"),
     ]),

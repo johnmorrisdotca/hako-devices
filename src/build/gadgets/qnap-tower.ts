@@ -100,17 +100,27 @@ function shell(row: QnapRow, outline: Point[], foot: number, body: Material): Pi
   return pieces;
 }
 
+function window(row: QnapRow): Piece[] {
+  if (!row.lcd) return [];
+  const s = face(row, false, facing.front(0, 0, row.size[1] / 2));
+  const [left, top, right, bottom] = row.lcd;
+  const at = s.at([(left + right) / 2, (top + bottom) / 2], 0.35);
+  const [w, h] = [s.x(right) - s.x(left), Math.abs(s.y(top) - s.y(bottom))];
+  return [sheet("black-glass", roundRect(w + 18, h + 7, 2, 3), at, { weight: 0.6 }), sheet("nas-lcd", roundRect(w, h, 1.2, 2), at, { weight: 0.4, lift: 0.2 })];
+}
+
 export const qnapTower = (row: QnapRow): Making => (_lay, state) => {
   if (row.kind === "fanless") return fanless(row);
   const [w, d, h] = row.size;
-  const [body, column, cover] = finish(row);
+  const [own, column, cover] = finish(row);
+  const body = row.shell ?? own;
   const foot = row.variant === "champagne" ? 1 : row.kind === "ribs" ? 1.6 : row.kind === "wide" ? 6 : row.kind === "hybrid" ? 4 : row.kind === "book" || row.kind === "slim" ? 1.5 : 2.7;
   const radius = row.kind === "ribs" ? 8 : row.kind === "rounded" ? 13.7 : row.kind === "hybrid" || row.kind === "white" ? 5.5 : row.kind === "book" ? 3 : 1.8;
   const outline = plate(-w / 2, foot, w / 2, h, radius, 5);
   const f = front(row, face(row, false, facing.front(0, 0, d / 2)), foot, radius, body, column, cover, state);
   const back = rear(row, face(row, true, facing.back(0, 0, -d / 2)), outline, body);
   return {
-    pieces: [...shell(row, outline, foot, body), ...f.pieces, ...back],
+    pieces: [...shell(row, outline, foot, body), ...f.pieces, ...window(row), ...back],
     ...(f.doors.length ? { doors: f.doors } : {}),
     prints: [{ id: "top", at: [0, h + 0.1, 0], turn: [-90, 0, 0], w: w * 0.7, h: Math.min(40, d * 0.2) }],
   };

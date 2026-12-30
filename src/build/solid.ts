@@ -40,8 +40,8 @@ export interface Solid {
   /** A cord round the device itself, of what is in the place it names: left out when that is taken out, and in a device shown without its wire. */
   cordOf?: string;
   held?: { key?: string; under?: string }; // of a battery cell: drawn, but not in the mesh; the piece with a key marks where the cell's own model goes, and takes its room
-  /** Printed: one flat shape in its material's own colour in the drawing. */
-  tint?: boolean;
+  tint?: boolean; // printed: one flat shape in its material's own colour in the drawing
+  lettering?: boolean; // a printed word made of filled strokes: the drawing keeps even its smallest ones
   pen?: { lines: readonly (readonly Vec3[])[]; thick: number; from?: Vec3 }; // writing: strokes drawn as lines in the material's colour, not as outlines of the mesh; `line` is then the room it takes; `from` is the middle of a round body they lie on, whose far side they are left off
   /** A colour in place of the material's own, as #rrggbb. */
   colour?: string;
@@ -131,7 +131,7 @@ export const facing = {
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
 
-export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "writing" | "trails" | "split" | "tint" | "pen" | "colour" | "cordOf">>;
+export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "writing" | "trails" | "split" | "tint" | "pen" | "lettering" | "colour" | "cordOf">>;
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
 /** The cord and the plug of a device: they trail off it. */
 export const trailing = (pieces: readonly Piece[]): Piece[] => pieces.map((piece) => (piece.is === "lit" ? piece : { ...piece, trails: true }));

@@ -12,8 +12,50 @@ function boardCard(at: Place["at"], into: Place["into"], up: Place["up"], full =
   return { [name]: { at, into, up, takes: [name], depth: full ? 19.5 : 13, bare: true, behind: up[1] < 0, sound: "card-click" } };
 }
 
+function discDrive(at: Place["at"], dvd = false): Record<string, Place> {
+  return {
+    disc: {
+      at, into: [0, -1, 0], up: [0, 0, 1], takes: dvd ? ["compact-disc", "cd-r", "dvd"] : ["compact-disc", "cd-r"],
+      under: "tray", carried: true, sound: "disc",
+    },
+  };
+}
+
+function pocketSlot(height: number, z: number): Record<string, Place> {
+  return {
+    cartridge: {
+      at: [0, height, z], into: [0, -1, 0], up: [0, 0, -1], takes: ["neo-geo-pocket-cartridge"],
+      depth: 33.4, behind: true, sound: "cartridge",
+    },
+  };
+}
+
 export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
+  "xbox-360-s": discDrive([-54, 41, 54], true),
+  "xbox-360-e": discDrive([-55, 41, 51.5], true),
+  "3do-panasonic-fz-1": discDrive([0, 54, 43]),
+  "3do-panasonic-fz-10": {
+    disc: { at: [-40, 32, -10], into: [0, -1, 0], up: [0, 0, 1], takes: ["compact-disc", "cd-r"], under: "lid", sound: "disc" },
+  },
+  "neo-geo-pocket": {
+    ...pocketSlot(74, -8.4),
+    "cell-1": {
+      at: [38.5, 39, -5], into: [0, 0, 1], up: [0, 1, 0], takes: ["aaa-battery"],
+      own: true, refit: true, under: "battery", behind: true, sound: "plug",
+    },
+    "cell-2": {
+      at: [49.5, 39, -5], into: [0, 0, 1], up: [0, -1, 0], takes: ["aaa-battery"],
+      own: true, refit: true, under: "battery", behind: true, sound: "plug",
+    },
+    backup: {
+      at: [-43, 22, -6], into: [0, 0, 1], up: [0, 1, 0], takes: ["cr2032-battery"],
+      own: true, refit: true, under: "coin", behind: true, sound: "plug",
+    },
+  },
+  "neo-geo-pocket-color": pocketSlot(80, -11.4),
   "beagleboard-org-beagleboard": boardCard([-39.87, 2.4, 15.9], [1, 0, 0], [0, 1, 0], true),
+  "beagleboard-org-beaglebone-ai-64": boardCard([50.8, -1.725, -20.65], [-1, 0, 0], [0, -1, 0]),
+  "nvidia-jetson-tk1": boardCard([-64.5, 2.45, 35.5], [1, 0, 0], [0, 1, 0], true),
   "nvidia-jetson-agx-orin": boardCard([-55, -14.7, 31], [1, 0, 0], [0, 1, 0]),
   "nvidia-shield-tv-2019": boardCard([79.1, -11.4, 0], [-1, 0, 0], [0, 1, 0]),
   "teensy-4-1": boardCard([-30.5, 1.7, 0], [1, 0, 0], [0, 1, 0]),
@@ -49,6 +91,10 @@ export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
   "banana-pi-bpi-m5": boardCard([-38, -1.7, 0], [1, 0, 0], [0, -1, 0]),
   "banana-pi-bpi-m6": boardCard([42, -1.7, 0], [-1, 0, 0], [0, -1, 0]),
   "banana-pi-bpi-p2-zero": boardCard([15, -1.7, 21.75], [0, 0, -1], [0, -1, 0]),
+  "banana-pi-bpi-r1": boardCard([-76.5, -1.725, -36.5], [1, 0, 0], [0, -1, 0]),
+  "banana-pi-bpi-r2": boardCard([75, -1.725, 4.25], [-1, 0, 0], [0, -1, 0]),
+  "banana-pi-bpi-r64": boardCard([40, 1.725, 51.25], [0, 0, -1], [0, 1, 0]),
+  "banana-pi-bpi-w2": boardCard([75, 1.725, -28.75], [-1, 0, 0], [0, 1, 0]),
   "orange-pi-r1": {
     "microsd-card": { at: [27.4, -1.7, -4.1], into: [-1, 0, 0], up: [0, -1, 0], takes: ["microsd-card"], depth: 11, bare: true, sound: "card-click" },
   },
@@ -81,7 +127,36 @@ export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
   },
 };
 
+function tray(at: Place["at"]): Opening {
+  return { hinge: { at, axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, 145], sound: "tray" };
+}
+
 export const COMPUTER_OPENINGS: Record<string, Record<string, Opening>> = {
+  "xbox-360-s": {
+    tray: tray([-54, 41, 130]),
+    usb: { hinge: { at: [117.5, 17, 130], axis: [0, 1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
+  },
+  "xbox-360-e": {
+    tray: tray([-55, 41, 127.5]),
+    usb: { hinge: { at: [116, 16, 127.5], axis: [0, 1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
+  },
+  "3do-panasonic-fz-1": { tray: tray([0, 54, 119]) },
+  "3do-panasonic-fz-10": {
+    lid: { hinge: { at: [-40, 37, -87], axis: [-1, 0, 0] }, angle: 75, angleFrom: null, sound: "lid" },
+  },
+  "neo-geo-pocket": {
+    battery: {
+      hinge: { at: [44, 39, -12], axis: [1, 0, 0] }, angle: 0, angleFrom: null,
+      slide: [0, -4, 0], lift: [0, -8, -22], release: "release", sound: "battery-door",
+    },
+    coin: { hinge: { at: [-43, 22, -12], axis: [0, 0, 1] }, angle: 0, angleFrom: null, slide: [0, 0, -15], sound: "battery-door" },
+    "cell-1": { hinge: { at: [38.5, 39, -5], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -25], after: "battery", sound: "plug" },
+    "cell-2": { hinge: { at: [49.5, 39, -5], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -25], after: "battery", sound: "plug" },
+    backup: { hinge: { at: [-43, 22, -6], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -25], after: "coin", sound: "plug" },
+  },
+  "wonderswan-color": {
+    battery: { hinge: { at: [0, 17, -12.15], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -28, 0], sound: "battery-door" },
+  },
   pocketstation: {
     cover: { hinge: { at: [0, 35, 3.2], axis: [-1, 0, 0] }, angle: 115, angleFrom: null, sound: "flip" },
   },
@@ -163,6 +238,7 @@ for (const key of ["ti-81", "ti-83-plus", "ti-83-plus-silver-edition", "ti-89"])
 }
 
 export const COMPUTER_PLUGS: Record<string, Plug> = {
+  "neo-geo-pocket-cartridge": { at: [0, 33.4, 0], into: [0, -1, 0], up: [0, 0, 1] },
   minidisc: { at: [0, 34, 0], into: [0, 0, -1], up: [0, -1, 0] },
   "mini-cd": { at: [0, 40, 0], into: [0, 0, -1], up: [0, -1, 0] },
 };

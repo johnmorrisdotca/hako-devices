@@ -1,4 +1,8 @@
 // The black and white boxes of the last three console generations. Places are read off photographs of all four corners, set against each machine's own published size.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
+import { CylinderGeometry } from "three";
+import { inside } from "../bore.ts";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { disc } from "../kit.ts";
 import { across, atDepth, atHeight, bar, circle, dots, facing, type Gadget, grid, place, type Point, pushed, roundRect, sheet, skin, solid, stud, surface, turned } from "../solid.ts";
@@ -37,24 +41,25 @@ export function xboxOne(): Gadget {
       sheet("hole", [[-130, -34], [122, -34], [134, -26], [134, 36], [-130, 36]], left(0, 39), { weight: 0.7 }),
       slats("plastic-char", 42, 6.16, 3.3, 68, 17, left(0, 40), { weight: 0, cut: corner(1) }),
       sheet("plastic-black", roundRect(21, 34, 1, 1), left(106, 23), { weight: 0.6, lift: 0.18 }),
-      sheet("hole", roundRect(15, 25, 0.6, 1), left(106, 23), { weight: 0.5, lift: 0.24 }),
+      ...usbSocket(left(106, 23).multiply(place(0, 0, 0.24, 0, 0, 90))),
       bar("shell-silver", 14, 12, 1.4, 0.4, left(128.6, 44.6, 0.3), { weight: 0.6 }),
       // the back: a band of slats, the bay with the sockets, the slot for a lock
       seam([[-w, 42], [w, 42]], 0.6, back(0, 0)),
       sheet("hole", roundRect(220, 17.6, 0.6, 1), back(49.4, 54.4), { weight: 0.7 }),
       slats("plastic-char", 38, 5.7, 2.9, 16, 5, back(49.4, 54.4), { weight: 0 }),
       sheet("plastic-char", roundRect(220, 34, 0.6, 1), back(49.4, 21.6), { weight: 0.7 }),
-      ...mainsSocket(back(130, 21)),
+      // the lead of the power brick: a long mouth with two round barrels in it
+      ...own(roundRect(24, 12, 5.9, 4), back(130, 21), { deep: 9, weight: 0.5, lift: 0.12 }),
+      ...[-5.5, 5.5].map((x) => solid("port-metal", inside(new CylinderGeometry(3.6, 3.6, 8, 14, 1, true).rotateX(Math.PI / 2).translate(x, 0, -5)), back(130, 21), { only: "mesh" })),
       ...hdmiSocket(back(101, 21)),
-      sheet("hole", roundRect(12, 13, 1, 1), back(77.6, 21), { weight: 0.5, lift: 0.12 }),
-      sheet("plastic-grey", circle(3.6, 18), back(77.6, 21), { weight: 0.4, lift: 0.18 }),
+      ...own(roundRect(12, 13, 1, 1), back(77.6, 21), { pins: [5, 5], weight: 0.5, lift: 0.12 }),
       ...hdmiSocket(back(53, 21)),
       ...usbSocket(back(29, 27)),
       ...usbSocket(back(29, 14.6)),
       ...usbSocket(back(5, 21)),
-      sheet("hole", roundRect(8, 8, 0.6, 1), back(-23.6, 21), { weight: 0.5, lift: 0.12 }),
+      ...port("toslink", back(-23.6, 21)),
       ...netSocket(back(-46, 21)),
-      sheet("hole", roundRect(2.6, 7, 0.9, 2), back(-114, 20), { weight: 0.5 }),
+      ...port("kensington", back(-114, 20).multiply(place(0, 0, 0, 0, 0, 90))),
       ...[[-140, 100], [140, 100], [-140, -110], [140, -110]].map(([x, z]) => sheet("rubber", circle(9, 20), facing.bottom(x, 0, z), { only: "mesh" })),
     ],
     prints: [{ id: "front", at: [-84, 60, d + 0.2], turn: [0, 0, 0], w: 100, h: 12 }],
@@ -117,7 +122,7 @@ export function xboxTower(): Gadget {
       ...usbSocket(upright(back(7, column[1]))),
       ...netSocket(upright(back(7, column[2]))),
       ...mainsSocket(upright(back(7, column[3]))),
-      sheet("hole", roundRect(6, 32, 0.6, 2), back(-7, (column[1] + column[2]) / 2), { weight: 0.5, lift: 0.12 }),
+      ...own(roundRect(6, 32, 0.6, 2), back(-7, (column[1] + column[2]) / 2), { pins: [10], deep: 8, weight: 0.5, lift: 0.12 }),
       ...hdmiSocket(upright(back(-7, column[3]))),
       sheet("hole", roundRect(20, 6.4, 3.2, 3), back(0, 12), { weight: 0.5, lift: 0.12 }),
       sheet("plastic-char", roundRect(138, 24, 1, 2), back(0, 128), { weight: 0.4, lift: 0.1 }),
@@ -169,10 +174,10 @@ export function xboxSlab(): Gadget {
       ...usbSocket(socket(1)),
       ...usbSocket(socket(2)),
       ...hdmiSocket(socket(3)),
-      sheet("hole", roundRect(32, 6, 0.6, 2), socket(4), { weight: 0.5, lift: 0.12 }),
+      ...own(roundRect(32, 6, 0.6, 2), socket(4), { pins: [10], weight: 0.5, lift: 0.12 }),
       dots("hole", 0.8, grid(8, 2, 2.6, 2.6), socket(4).multiply(place(0, -8.4, 0.1))),
       ...mainsSocket(socket(5)),
-      sheet("hole", roundRect(7, 3, 1.2, 2), socket(6), { weight: 0.5, lift: 0.12 }),
+      ...port("kensington", socket(6)),
       sheet("console-silver", roundRect(22, 96, 1, 2), back(15, 222), { weight: 0.3, lift: 0.08 }),
       // the top end: a field of round holes
       dots("hole", 2.2, grid(19, 7, 7.2, 7.2), facing.top(0, H + 0.06, 0)),

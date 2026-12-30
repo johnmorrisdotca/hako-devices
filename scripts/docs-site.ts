@@ -42,6 +42,7 @@ export function renderDocs(root: string, site: string) {
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'none'" />
   <link rel="stylesheet" href="${prefix}family.css" />
   <link rel="stylesheet" href="${prefix}docs/docs.css" />
+  <link rel="icon" type="image/png" href="${prefix}icon.png" />
 </head>
 <body>
   <a class="docs-skip" href="#content">${DOCS_WORDS[lang].skip}</a>

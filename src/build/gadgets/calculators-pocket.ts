@@ -1,9 +1,10 @@
 import type { Material } from "../kit.ts";
-import { bar, facing, type Gadget, type Piece, place, type Point, pushed, sheet, stud } from "../solid.ts";
+import { bar, facing, type Gadget, type Piece, place, type Point, pushed, stud } from "../solid.ts";
 import { band, type Ring, wedge } from "./calculator-body.ts";
 import { digits } from "./calculator-letters.ts";
 import { type CalculatorKey, type CapKind, framed, insetKeys, type Says, spot, strokes, words } from "./calculator-parts.ts";
 import { seam } from "./parts.ts";
+import { own } from "../ports-own.ts";
 import { body, crossScrew } from "./pocket-parts.ts";
 
 type Key = readonly [name: string, word: string, above?: string, below?: string, kind?: string];
@@ -169,8 +170,7 @@ function pocket(model: Pocket): Gadget {
   );
   if (!lcd) {
     pieces.push(
-      sheet("hole", spot(0, 0, 15, 5.4, 1), facing.top(-half / 2, height, -depth * 0.62), { lift: 0.05 }),
-      ...[-4.4, 0, 4.4].map((dx) => stud("gold", 0.8, 1, 0.2, facing.top(dx - half / 2, height - 1, -depth * 0.62), { only: "mesh" }, 10)),
+      ...own(spot(0, 0, 15, 5.4, 1), facing.top(-half / 2, height, -depth * 0.62), { pins: [3], lift: 0.05 }),
     );
   }
   return { pieces };

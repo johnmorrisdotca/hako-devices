@@ -47,7 +47,9 @@ test("the gallery opens on a few machines beside the kinds, one click from any k
   const first = PLANNED.find((entry) => entry.shelf === "consoles" && entry.family === "DS") ?? PLANNED[0];
   const item = itemById(first.key);
   await kindRow(page, item?.kind ?? "").click();
-  await page.locator(`[data-testid="gallery-family"][data-family="${item?.family}"]`).click();
+  // a kind has a row of families only where there are two or more to choose between
+  const families = new Set(PLANNED.map((entry) => itemById(entry.key)).filter((other) => other?.kind === item?.kind).map((other) => other?.family).filter(Boolean));
+  if (families.size > 1) await page.locator(`[data-testid="gallery-family"][data-family="${item?.family}"]`).click();
   await expect(tileOf(page, first.key)).toContainText(first.name);
   await expect(tileOf(page, first.key)).toContainText("Coming soon");
   // one picture for every machine still to come

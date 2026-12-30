@@ -28,7 +28,7 @@ const pill: Piece[] = [
 /** A USB socket: its steel edge, the dark inside and the white tongue. */
 const usb = (face: ReturnType<typeof onFace>, x: number, y: number): Piece[] => [
   face.mark("metal", x, y, 14, 6.4, { over: 2 }),
-  face.mark("slot", x, y, 12.6, 5, { over: 3 }),
+  face.mark("slot", x, y, 12.6, 5, { over: 3, socket: "usb-a" }),
   face.mark("dark", x, y - 0.9, 11.4, 1.9, { mat: "plastic-white", over: 5 }),
 ];
 
@@ -42,9 +42,9 @@ export const THEC64: DeskSpec = {
     right.round("key", 68.5, 25, 11, { mat: "console-rib", over: 2 }),
     // the back, as seen from behind, left to right, on the seam: the current, the picture and a USB socket
     back.mark("metal", -124, SEAM, 8.6, 3, { r: 0.8, over: 1 }),
-    back.mark("slot", -124, SEAM, 7.6, 2, { r: 0.6, over: 3 }),
+    back.mark("slot", -124, SEAM, 7.6, 2, { r: 0.6, over: 3, socket: "micro-usb" }),
     back.mark("metal", -103.6, SEAM - 2, 15.4, 5.8, { r: 1.4, over: 1 }),
-    back.mark("slot", -103.6, SEAM - 2, 14.2, 4.6, { r: 1, over: 3 }),
+    back.mark("slot", -103.6, SEAM - 2, 14.2, 4.6, { r: 1, over: 3, socket: "hdmi" }),
     back.mark("dark", -103.6, SEAM - 1.6, 11, 1.4, { mat: "plastic-grey", over: 5 }),
     ...usb(back, -81.5, SEAM - 1.9),
   ],

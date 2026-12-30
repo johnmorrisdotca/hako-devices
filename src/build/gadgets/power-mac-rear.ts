@@ -4,7 +4,6 @@ import type { Material } from "../kit.ts";
 import { bar, circle, dots, facing, grid, type Piece, place, type Point, pushed, roundRect, sheet, stud } from "../solid.ts";
 import { plate } from "./flat-shell.ts";
 import { BACK, type Case, mesh, plain, screw } from "./power-mac-frame.ts";
-import { cardSlot } from "./usb-parts.ts";
 
 // Coordinates on the rear are read as seen from behind. The stepped seam
 // runs below the supply and around the four card brackets.
@@ -76,7 +75,7 @@ export function mirrorSupply(c: Case): Piece[] {
     sheet("plastic-char", roundRect(25, 31, 5, 3), back(61, 255), { holes: s.on(61, 255, 25, 31), lift: 2, plain: true }),
     ...s.pieces,
     ...[310, 334, 358, 286].map((y) => dots("hole", 7.5, grid(3, 1, 22, 20), back(61, y, 0.4), { seg: 7, only: "mesh" })),
-    dots("hole", 7.5, grid(3, 8, 22, 23), back(61, 149, 0.4), { seg: 7, only: "mesh" }),
+    dots("hole", 7.5, grid(3, 8, 22, 23), back(61, 149, 0.4), { seg: 6, only: "mesh" }),
     pushed(c.panel, roundRect(33, 9, 4, 2), 2, 0, back(-43, 374), plain),
   ];
 }
@@ -104,11 +103,11 @@ export function mirrorPorts(c: Case): Piece[] {
     ...[341, 322, 303, 284].map((y) => bar("steel", 89, 15, 2, 0, back(-41, y, 1), plain)),
     bracket(s, 265, 2, 89),
     ...[341, 322, 303, 284].map((y) => dots("hole", 2.2, grid(14, 2, 5.6, 5.6, { stagger: true }), back(-42, y, 2.2), { seg: 4, only: "mesh" })),
-    dots("hole", 7.5, grid(3, 8, 20, 23), vent, { seg: 7, only: "mesh" }),
+    dots("hole", 7.5, grid(3, 8, 20, 23), vent, { seg: 6, only: "mesh" }),
     ...s.pieces,
     ...screw(back(-17, 235)), ...screw(back(-17, 69)),
     stud(c.trim, 10, 0.8, 0, back(0, 54), plain, 12),
-    cardSlot(back(0, 54, 1), 8, 2.6),
+    sheet("hole", roundRect(8, 2.6, 0.4, 2), back(0, 54, 1), { weight: 0.4, lift: 0.05 }),
   ];
 }
 
@@ -130,7 +129,7 @@ export function supply(c: Case): Piece[] {
     ...screw(back(1, 365)), ...screw(back(64, 222)),
     dots("hole", 2.8, grid(10, 17, 7.6, 7.6, { stagger: true, keep: (x, y) => x > -12 || y > 52 || x + y > 28 }), back(50, 136, 0.4), { seg: 4, only: "mesh" }),
     stud(c.trim, 10, 0.8, 0, back(0, 58), plain, 16),
-    cardSlot(back(0, 58, 1), 8, 2.6),
+    sheet("hole", roundRect(8, 2.6, 0.4, 2), back(0, 58, 1), { weight: 0.4, lift: 0.05 }),
     pushed(c.panel, roundRect(34, 10, 4, 2), 2.5, 0, back(-46, 365), plain, 1),
   ];
 }

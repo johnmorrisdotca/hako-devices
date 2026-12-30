@@ -58,7 +58,7 @@ test("a cartridge in its console keeps its label", () => {
 });
 
 /** Hosts whose slots take a card whole or nearly so, its label with it. */
-const WHOLE: readonly string[] = ["usb-c-hub", "usb-card-reader", "nintendo-ds-ntr-001", "nintendo-3ds-ctr-001", "nintendo-gamecube", "nintendo-switch", "nintendo-switch-lite", "nintendo-switch-2", "nintendo-ds-lite-usg-001", "nintendo-dsi-twl-001", "nintendo-dsi-xl-utl-001", "valve-steam-deck-lcd", "wii-family-edition-rvl-101", "nintendo-3ds-xl-spr-001", "nintendo-2ds-ftr-001", "new-nintendo-3ds-ktr-001", "new-nintendo-3ds-xl-red-001", "new-nintendo-2ds-xl-jan-001"];
+const WHOLE: readonly string[] = ["usb-c-hub", "usb-card-reader", "neo-geo-pocket", "neo-geo-pocket-color", "nintendo-ds-ntr-001", "nintendo-3ds-ctr-001", "nintendo-gamecube", "nintendo-switch", "nintendo-switch-lite", "nintendo-switch-2", "nintendo-ds-lite-usg-001", "nintendo-dsi-twl-001", "nintendo-dsi-xl-utl-001", "valve-steam-deck-lcd", "wii-family-edition-rvl-101", "nintendo-3ds-xl-spr-001", "nintendo-2ds-ftr-001", "new-nintendo-3ds-ktr-001", "new-nintendo-3ds-xl-red-001", "new-nintendo-2ds-xl-jan-001"];
 
 test("a label in its console lies in front of its cartridge's face, and nothing of it is under the edge of the slot", () => {
   const places = HOSTS.flatMap((host) => Object.entries(placesOf(host)).flatMap(([name, place]) =>

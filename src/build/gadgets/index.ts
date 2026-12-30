@@ -78,12 +78,14 @@ import { gamecubeController } from "./controllers-gamecube.ts";
 import { NINTENDO_PADS, SWITCH_PRO_DRAFTS, WII_DRAFTS } from "./nintendo-pads.ts";
 import { nesController, snesController, superFamicomController } from "./controllers-nintendo.ts";
 import { dualshock, playstationController } from "./controllers-sony.ts";
+import { HOME_DESK_GADGETS } from "./home-desk.ts";
 import { APPLE_GADGETS } from "./apple.ts";
 import { CLAMSHELL_IBOOKS, IBOOK } from "./ibook.ts";
 import { wiredEarphones } from "./wired-earphones.ts";
 import { QUICKTAKE } from "./quicktake.ts";
 import { POCKET_GADGETS, POCKET_OBJECTS } from "./pockets.ts";
 import { FLAT_CONSOLES } from "./flat-consoles.ts";
+import { LATER_CONSOLES } from "./consoles-later.ts"; import { SNK_NEC_CONSOLES } from "./consoles-snk-nec.ts"; import { RETRO_COMPUTERS } from "./computers-retro.ts"; import { KEYBOARD_COMPUTERS } from "./computers-keyboards.ts"; import { MSX_COMPUTERS } from "./computers-msx.ts"; import { ADDON_CONSOLES } from "./consoles-addons.ts"; import { IBM_COMPUTERS } from "./computers-ibm.ts"; import { MSX_TWO_COMPUTERS } from "./computers-msx-two.ts"; import { BOX_COMPUTERS } from "./computers-boxes.ts"; import { SLATE_CALCULATORS } from "./calculators-slates.ts"; import { EIGHT_CONSOLES } from "./consoles-eight.ts"; import { NINE_CONSOLES } from "./consoles-nine.ts"; import { PDA_HANDHELDS } from "./handhelds-pda.ts"; import { DESK_PERIPHERALS } from "./desk-peripherals.ts"; import { EARLY_THINKPADS } from "./computers-thinkpad-early.ts"; import { FIRST_COMPUTERS } from "./computers-first.ts"; import { SHELF_CONSOLES } from "./consoles-shelf.ts"; import { WOOD_CONSOLES } from "./consoles-wood.ts"; import { RECENT_HANDHELDS } from "./handhelds-recent.ts"; import { MORE_POCKET_CALCULATORS } from "./calculators-pocket-two.ts"; import { DESK_CALCULATORS } from "./calculators-desk.ts"; import { FIRST_PLAYERS } from "./players-first.ts"; import { FIRST_ODDMENTS } from "./oddments-first.ts"; import { NSERIES_PHONES } from "./phones-nseries.ts"; import { LATER_PHONES } from "./phones-later.ts"; import { RECENT_LAPTOPS } from "./laptops-recent.ts"; import { LARGE_THINGS } from "./large-things.ts"; import { ODD_SINGLES } from "./odd-singles.ts";
 import { PACKS } from "../../laptop-moving.ts";
 import { laptopBattery } from "../laptop-battery.ts";
 import { DISC_SHELLS } from "./disc-shells.ts";
@@ -102,7 +104,7 @@ import { deckAdapter } from "./steam-power.ts";
 import { steamController } from "./steam-controller.ts";
 import { batteryCover } from "./steam-batteries.ts";
 import { aaCell, controllerCable, extension, receiver } from "./steam-accessories.ts";
-import { BOARDS } from "./boards.ts";
+import { BOARDS } from "./boards.ts"; import { LATER_FROM_ABOVE, LATER_GADGETS } from "./drawn-later.ts";
 import { picoTwo } from "./pico-2.ts";
 import { picoWireless } from "./pico-w.ts";
 import { piOneA, piOneB, piOnePlus } from "./pi-one.ts";
@@ -167,11 +169,10 @@ import { SLAB_2DS_GADGETS } from "./nintendo-2ds.ts";
 import { GAME_AND_WATCH_GADGETS } from "./game-and-watch.ts";
 import { MULTI_GADGETS, SIDE_GADGETS } from "./game-and-watch-multi.ts";
 import { XSERVE_GADGETS } from "./xserve.ts";
-import { DISPLAY_GADGETS } from "./apple-displays.ts";
 import { MESSAGEPAD_110_GADGETS } from "./messagepad-110.ts";
 import { SILVER_GADGETS } from "./game-and-watch-silver.ts";
 import { CAST_PUCK_GADGETS } from "./cast-pucks.ts";
-import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
+import { APPLE_TV_GADGETS } from "./apple-tv.ts"; import { SQUARE_BOX_GADGETS } from "./square-boxes.ts";
 
 /** The machines looked at from above whatever their height, because their face is their top: a pad whose grips hang down and whose sticks stand up. */
 export const FROM_ABOVE: ReadonlySet<string> = new Set([
@@ -192,12 +193,12 @@ export const FROM_ABOVE: ReadonlySet<string> = new Set([
   "wii-u-pro-controller", "wii-u-gamepad",
   "wii-remote", "wii-remote-battery-door", "wii-remote-strap", "wii-classic-controller",
   "vectrex-controller",
-  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse", "sg-1000-joystick", "intellivision-hand-controller",
+  "thec64-mini-joystick", "thea500-mini-gamepad", "thea500-mini-mouse", "sg-1000-joystick", "intellivision-hand-controller", ...LATER_FROM_ABOVE,
 ]);
 
 export const GADGETS: Readonly<Record<string, Making>> = {
   ...NAS_GADGETS,
-  ...SQUARE_BOX_GADGETS,
+  ...APPLE_TV_GADGETS, ...SQUARE_BOX_GADGETS,
   ...CAST_PUCK_GADGETS,
   ...GAME_AND_WATCH_GADGETS,
   ...SILVER_GADGETS,
@@ -218,7 +219,6 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...SLAB_2DS_GADGETS,
   ...MULTI_GADGETS,
   ...XSERVE_GADGETS,
-  ...DISPLAY_GADGETS,
   ...MESSAGEPAD_110_GADGETS,
   ...SIDE_GADGETS,
   ...PRINTERS,
@@ -394,7 +394,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...MEMORY_CARDS,
   ...MEDIA_CARDS,
   ...DISC_CASES,
-  ...BOARDS,
+  ...BOARDS, ...LATER_GADGETS,
   "rpi-pico-2": picoTwo,
   "rpi-cm3": cmThree,
   "rpi-cm3-plus": cmThreePlus,
@@ -460,18 +460,16 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   "ti-89": graphing("ti-89"),
   ...POCKET_GADGETS,
   ...FLAT_CONSOLES,
+  ...LATER_CONSOLES, ...SNK_NEC_CONSOLES, ...RETRO_COMPUTERS, ...KEYBOARD_COMPUTERS, ...MSX_COMPUTERS, ...ADDON_CONSOLES, ...IBM_COMPUTERS, ...MSX_TWO_COMPUTERS, ...BOX_COMPUTERS, ...SLATE_CALCULATORS, ...EIGHT_CONSOLES, ...NINE_CONSOLES, ...PDA_HANDHELDS, ...DESK_PERIPHERALS, ...EARLY_THINKPADS, ...FIRST_COMPUTERS, ...SHELF_CONSOLES, ...WOOD_CONSOLES, ...RECENT_HANDHELDS, ...MORE_POCKET_CALCULATORS, ...DESK_CALCULATORS, ...FIRST_PLAYERS, ...FIRST_ODDMENTS, ...NSERIES_PHONES, ...LATER_PHONES, ...RECENT_LAPTOPS, ...LARGE_THINGS, ...ODD_SINGLES,
   ...CANDYBAR_GADGETS,
   ...BLACKBERRY_GADGETS,
   ...FOLDING_GADGETS,
   ...NOKIA_MOVING,
   ...APPLE_GADGETS,
+  ...HOME_DESK_GADGETS,
   ...CLAMSHELL_IBOOKS,
   "lenovo-thinkpad-x220-battery": () => laptopBattery(PACKS["lenovo-thinkpad-x220"]),
   "lenovo-thinkpad-t440p-battery": () => laptopBattery(PACKS["lenovo-thinkpad-t440p"]),
-};
-
-/** Standalone drawings awaiting review. The controllers and door also fit their consoles. */
-export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   ...IBOOK,
   ...QUICKTAKE,
   "steam-controller-usb-cable": controllerCable,
@@ -491,6 +489,8 @@ export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {
   "nintendo-switch-joy-con": joyPair,
   "nintendo-switch-joy-con-grip": joyGrip,
 };
+
+export const DRAFT_GADGETS: Readonly<Record<string, Making>> = {}; // standalone drawings awaiting review
 
 /** What goes into a place of a device and has no drawing of its own in the catalogue yet: built only where it is put. */
 export const OBJECTS: Readonly<Record<string, Making>> = {

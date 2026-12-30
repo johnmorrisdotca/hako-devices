@@ -1,4 +1,5 @@
 // Keyboards and mice.
+import { port } from "../ports.ts";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Vec3 } from "../kit.ts";
 import { type CapLayout, caps } from "../caps.ts";
@@ -62,7 +63,7 @@ export function macKeyboard(): Gadget {
       bar("case-beige", 78, 15, 15, 2.5, place(-69, 17.5, -59), { weight: 1 }),
       sheet("hole", roundRect(36, 6.6, 0.4, 1), back(-54, 17)),
       sheet("plastic-char", roundRect(13.4, 12.4, 0.6, 1), back(-94, 18.4)),
-      sheet("hole", [[4.8, -4.6], [4.8, 3.6], [-4.8, 3.6], [-4.8, -4.6], [-2, -4.6], [-2, -5.8], [2, -5.8], [2, -4.6]], back(-94, 18.6, -66.7)),
+      ...port("rj-11", back(-94, 18.6, -66.7)),
       ...[[-134, 40], [134, 40], [-134, -42], [134, -42]].map(([x, z]) => stud("plastic-grey", 7.4, 1.2, 0.3, facing.bottom(x, 0.2, z), {}, 20)),
       ...[-84, -52, -20, 22, 54, 86].map((x) => sheet("hole", roundRect(21, 2, 0.6, 1), facing.bottom(x, 0, 48.5), { weight: 0, only: "mesh" })),
     ],

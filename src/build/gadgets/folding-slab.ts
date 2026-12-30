@@ -58,6 +58,8 @@ export const SLAB_LOOKS: Readonly<Record<string, SlabLook>> = {
   "surface-duo-2": { half: 5.5, back: "black-glass", band: "matt-black", r: 11, screen: [86, 120.2, 1.2], eye: [28, 6], rear: rear3(["black-glass", 12, 9, 24, 53, 9, 2.4], 24, [21, 36, 51], 4.6, [40, 21, 2]), keys: KEYS, pins: true },
   // 2023. A camera bar across the back, a 5.8-inch screen outside and a 7.6-inch one inside.
   "google-pixel-fold": { half: 5.8, back: "shell-graphite", band: "hub-metal", r: 9, screen: [74.2, 123.6, 0], eye: [9, 4.5], front: cover(79.3, 139.7, 67.6, 130.9, 8), rear: { bump: [["hub-metal", 5, 9, 72, 22, 7, 2.6], ["black-glass", 24, 14, 30, 12, 6, 2.75]], lenses: [[31, 20, 3.6], [45, 20, 3.6], [63, 20, 4.4]], flash: [12, 20, 2], out: 2.6 }, keys: [["power", 40, 13], ["volume-up", 58, 11], ["volume-down", 70, 11]] },
+  // 2024. A square camera block with its two lenses and light high on the back, an 8-inch screen inside.
+  "google-pixel-9-pro-fold": { half: 5.1, back: "plastic-char", band: "shell-graphite", r: 10, screen: [70.6, 147, 0], eye: [10, 9.5], front: cover(77.1, 155.2, 66, 147, 9), rear: { bump: [["shell-graphite", 4.1, 4.1, 47.4, 35.3, 10, 2.4], ["black-glass", 6.6, 6.6, 28.5, 30.4, 7, 2.55]], lenses: [[27, 13.7, 3.4], [14.5, 29.9, 3.4], [27, 29.9, 3.4]], flash: [42.3, 13.7, 2.4], out: 2.4 }, keys: [["power", 53, 13], ["volume-up", 75, 10], ["volume-down", 86, 10]] },
   // 2020. A 6.2-inch screen outside, a 7.6-inch one inside, three lenses in an upright bump.
   "samsung-galaxy-z-fold2": { half: 6.9, back: "glass-bronze", band: "glass-bronze", r: 9, screen: [60.3, 150.6, 0], eye: [14, 5], front: cover(64, 159.2, 53.5, 148.2, 8), rear: rear3(["glass-bronze", 9, 8, 20, 43, 6, 2], 16, [16.5, 29.5, 42.5], 4.2, [27.5, 16.5, 1.7]), keys: KEYS },
   // 2022. Three ringed lenses in a narrow upright bump.
@@ -66,6 +68,10 @@ export const SLAB_LOOKS: Readonly<Record<string, SlabLook>> = {
   "samsung-galaxy-z-fold7": { half: 4.2, back: "glass-navy", band: "shell-dark-blue", r: 6, screen: [68.3, 151.7, 0], eye: [20, 6], front: cover(71.5, 158.4, 65, 151.7, 5.5), rear: rear3(["glass-navy", 5, 4, 19, 55, 9, 3], 14.5, [14, 31, 48], 7, [29, 31, 1.7]), keys: KEYS },
   // 2022. A flip: a small screen and two lenses in a black glass strip on the lower part of the shut phone.
   "samsung-galaxy-z-flip4": { half: 6.9, back: "glass-cream", band: "shell-silver", r: 9, screen: [64.4, 78.7, 0], eye: [36, 5], front: { covers: [["front-glass", 0.8, 50, 70.3, 34, 7, 0.2], ["screen-glass", 6, 56, 42.8, 21.7, 4, 0.3]], lenses: [[60, 60, 5.2], [60, 73, 5.2]], flash: [60, 45, 1.4], out: 0.3, sits: 0.3 }, keys: [["volume-up", 22, 9], ["volume-down", 33, 9], ["power", 50, 11]] },
+  // 2025. A square screen outside round its two lenses, over a textured band.
+  "motorola-razr-2025": { half: 7.2, back: "plastic-blue-grey", band: "hub-metal", r: 12, screen: [67.6, 78, 0], eye: [37, 4], front: { covers: [["front-glass", 0.8, 0.8, 72.4, 73, 11, 0.2], ["screen-glass", 4, 4, 66, 66.5, 8, 0.3]], lenses: [[13.5, 13, 5.6], [28, 13, 5.6]], flash: [39, 13, 1.4], out: 0.3, sits: 0.3 }, keys: [["volume-up", 22, 9], ["volume-down", 33, 9], ["power", 52, 11]] },
+  // 2025. The plus: the outer screen covers the whole shut face, the lenses low in it.
+  "motorola-razr-plus-2025": { half: 7, back: "glass-bronze", band: "glass-bronze", r: 12, screen: [67.6, 78, 0], eye: [37, 4], front: { covers: [["front-glass", 0.8, 0.8, 72.4, 86, 11, 0.2], ["screen-glass", 3, 3, 68, 82, 9, 0.3]], lenses: [[49, 74, 6], [63.5, 74, 6]], flash: [37, 74, 1.4], out: 0.3, sits: 0.3 }, keys: [["volume-up", 22, 9], ["volume-down", 33, 9], ["power", 52, 11]] },
 };
 
 /** A quarter of an ellipse from the axis: `a` out from it, `b` to one side. */

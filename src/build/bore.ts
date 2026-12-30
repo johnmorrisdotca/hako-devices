@@ -73,7 +73,7 @@ function mouthOf(g: THREE.BufferGeometry): Mouth | null {
   if (g.userData.inside) return null;
   const count = g.getAttribute("position").count;
   const marked = g.userData.mouth as number | undefined;
-  if ((count < 18 && !g.userData.port) || count > 600) return null;
+  if ((count < 18 && marked === undefined && !g.userData.port) || count > 600) return null;
   const [a, b, c] = [at(g, 0), at(g, 1), at(g, 2)];
   const out = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
   if (out.lengthSq() < 0.5) return null;
@@ -299,7 +299,8 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     // a socket whose face was drawn with its hole already is as deep as asked, with nothing to find or cut
     const given = !!port || !!mouthAt.source.userData.open;
     const split = port === "ethernet" || port === "rj-11" ? 4 : port === "micro-usb-3" ? 3 : 0;
-    const cuts = split ? [outline.slice(0, 4), outline.slice(split)] : [outline];
+    // a clip, a step and the waist of a figure of eight are each cut as two shapes that bulge all round
+    const cuts = port === "mains-c8" ? [outline.slice(0, 7), [...outline.slice(6), outline[0]]] : split ? [outline.slice(0, 4), outline.slice(split)] : [outline];
     const back = frame.clone().invert();
     const near: Near[] = [];
     const reach = Math.max(...outline.map(([u, v]) => Math.hypot(u, v)));
@@ -399,8 +400,8 @@ export function bored(parts: Parts, sockets?: (socket: Socket) => void): Parts {
     // a metal lip round a sound socket and round every socket of another shape, and dark walls below it
     if (!round || (kind && bore >= JACK[0])) {
       const lip = Math.max(base + 0.1, Math.min(...from.map((p) => p.z)) - (round ? 1 : 0.5));
-      add("steel", wall(from, ring(bore, lip), !!port && !mouthAt.source.userData.smooth));
-      add("plastic-gloss", wall(ring(bore, lip), ring(bore, base)));
+      add((mouthAt.source.userData.lip as Material | undefined) ?? "steel", wall(from, ring(bore, lip), !!port && !mouthAt.source.userData.smooth));
+      add((mouthAt.source.userData.wall as Material | undefined) ?? "plastic-gloss", wall(ring(bore, lip), ring(bore, base)));
       // the springs that close on the plug's sleeve and tip, just in sight
       if (kind) add("steel", ...[0, 1].map((side) => spring(bore, lip, side)));
       if (port || kind) sockets?.({ at: new THREE.Vector3(0, 0, under?.z ?? 0).applyMatrix4(frame), into: new THREE.Vector3(0, 0, -1).transformDirection(frame), r, kind: port ?? kind, ...(port ? { up: upOf(mouthAt.source) } : {}) });

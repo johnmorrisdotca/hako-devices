@@ -1,5 +1,6 @@
 // The Nokia 3210 of 1999, followed on a straight photograph of its front (1230 by 3024 pixels) and a photograph of its back cover. H × W × D is 123.8 × 50.5 × 22.5 mm.
 // The bulge of the back, the travel of the keys and the raised parts' heights are estimates.
+import { own } from "../ports-own.ts";
 import { facing, type Gadget, type Piece, type Point, place, pushed, roundRect, sheet } from "../solid.ts";
 import { band, mirrored, numbered, oval, type PhoneKey, phoneKeys, PHONE_SIGNS, plateOn, smooth, traced } from "./phone-parts.ts";
 import { body } from "./pocket-parts.ts";
@@ -103,9 +104,8 @@ function rear(): Piece[] {
 /** The plug for the charger and the connector in the foot. */
 function foot(): Piece[] {
   return [
-    sheet("hole", circle(1.6), facing.bottom(-9, -0.02, -1), { weight: 0.4 }),
-    sheet("hole", roundRect(11, 3.2, 1.2, 3), facing.bottom(3, -0.02, -1), { weight: 0.4 }),
-    ...[-2, 0, 2, 4, 6, 8].map((x) => sheet("gold", roundRect(0.8, 2, 0.2, 2), facing.bottom(x, -0.06, -1), { weight: 0, only: "mesh" })),
+    ...own(circle(1.6), facing.bottom(-9, -0.02, -1), { pins: [1], weight: 0.4 }),
+    ...own(roundRect(11, 3.2, 1.2, 3), facing.bottom(3, -0.02, -1), { pins: [6], deep: 4, weight: 0.4 }),
   ];
 }
 const circle = (r: number) => oval(0, 0, r, r, 16);

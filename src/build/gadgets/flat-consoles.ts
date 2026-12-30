@@ -1,4 +1,5 @@
 import type { Material } from "../kit.ts";
+import { port } from "../ports.ts";
 import { bar, circle, dots, facing, type Gadget, grid, inset, type Piece, type Point, type Press, roundRect, sheet, stud } from "../solid.ts";
 import { flats, spot, strokes } from "./calculator-parts.ts";
 import { plate } from "./flat-shell.ts";
@@ -39,9 +40,9 @@ function sockets(z: number, y: number): Piece[] {
     ...hdmiSocket(back(62)),
     ...usbSocket(back(33, 5)),
     ...usbSocket(back(33, -5)),
-    sheet("hole", roundRect(8, 8, 0.6, 1), back(9)),
+    ...port("toslink", back(9)),
     ...netSocket(back(-15)),
-    sheet("hole", roundRect(7, 3.2, 0.6, 2), back(-119)),
+    ...port("kensington", back(-119)),
   ];
 }
 

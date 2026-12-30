@@ -2,6 +2,7 @@ import type { Making } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import { atDepth, bar, circle, dots, facing, grid, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud, surface } from "../solid.ts";
 import { layer } from "./flat-shell.ts";
+import { printed } from "./printed.ts";
 
 const mesh = { only: "mesh", weight: 0 } as const;
 const drawing = { only: "drawing", weight: 0.5 } as const;
@@ -86,7 +87,8 @@ const microUsb: Socket = {
   fittings: [bar("steel", 6, 0.6, 2.9, 0.3, place(0, 0.5, -1.94), mesh, 1)],
 };
 
-function stick(length: number, width: number, height: number, radius: number, face: Material): Making {
+/** `maker` prints the maker's name on the top, where a photograph shows it; the arrow under it is a picture and is left out. */
+function stick(length: number, width: number, height: number, radius: number, face: Material, maker = false): Making {
   return () => {
     const end = length / 2;
     const half = height / 2;
@@ -114,6 +116,7 @@ function stick(length: number, width: number, height: number, radius: number, fa
             pushed(face, section, 1, 0.4, cap.clone().multiply(place(0, 0, 0.35)), mesh, 2),
           ];
         }),
+        ...(maker ? printed("grey-shade", "amazon", 6, facing.top(0, height, 0), { wide: 25, weight: 0.16 }) : []),
         ...hdmiPlug(nose),
       ],
     };
@@ -168,7 +171,7 @@ const usb: Socket = {
 };
 const card: Socket = { x: 19, y: 0, mouth: roundRect(12, 2.2, 0.55, 2), fittings: [] };
 
-function box(ports: readonly Socket[]): Making {
+function box(ports: readonly Socket[], maker = false): Making {
   return () => {
     const width = 115;
     const height = 18;
@@ -186,6 +189,7 @@ function box(ports: readonly Socket[]): Making {
         }),
         stood("plastic-black", plan, lid, 0.55, place(0, height - lid, 0), mesh, 2),
         ...sockets(facing.back(0, base + band / 2, -width / 2), width - 3, band, ports),
+        ...(maker ? printed("grey-shade", "amazon", 9, facing.top(0, height, 0), { wide: 36, weight: 0.15 }) : []),
         sheet("bezel", roundRect(6, 0.65, 0.3, 2), facing.front(0, 4, width / 2), { weight: 0.3, lift: 0.02 }),
       ],
     };
@@ -196,12 +200,12 @@ const third = stick(76.5, 30, 13, 1.8, "plastic-black");
 const fourK = stick(89.5, 30, 14, 1.8, "plastic-black");
 
 export const FIRE_TV_GADGETS: Record<string, Making> = {
-  "amazon-fire-tv-stick-1st-generation": stick(75.5, 25.4, 11.8, 1.6, "plastic-char"),
-  "amazon-fire-tv-stick-2nd-generation": stick(76.5, 30, 12.6, 1.7, "plastic-char"),
+  "amazon-fire-tv-stick-1st-generation": stick(75.5, 25.4, 11.8, 1.6, "plastic-char", true),
+  "amazon-fire-tv-stick-2nd-generation": stick(76.5, 30, 12.6, 1.7, "plastic-char", true),
   "amazon-fire-tv-stick-3rd-generation": third,
   "amazon-fire-tv-stick-lite": third,
   "amazon-fire-tv-stick-4k": fourK,
   "amazon-fire-tv-stick-4k-max": fourK,
-  "amazon-fire-tv-1st-generation": box([power, hdmi, optical, ethernet, usb]),
+  "amazon-fire-tv-1st-generation": box([power, hdmi, optical, ethernet, usb], true),
   "amazon-fire-tv-2nd-generation": box([power, hdmi, { ...ethernet, x: -1 }, card, usb]),
 };

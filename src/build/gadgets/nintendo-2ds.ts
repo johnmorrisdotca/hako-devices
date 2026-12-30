@@ -1,5 +1,6 @@
 // The 2DS of 2013: one slab that does not fold, both screens in its black face, blue sides and blue L and R keys round its back corners.
 // The face is traced from a photograph of it, corrected by the four corners of the upper screen; the edges and the underside follow close photographs. The wedge of its profile is left flat.
+import { own } from "../ports-own.ts";
 import type { Making } from "../doors.ts";
 import { atHeight, circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood } from "../solid.ts";
 import { facingOut } from "./controllers.ts";
@@ -79,9 +80,9 @@ function edges(): Piece[] {
     pushed("console-blue", roundRect(5, 4.6, 2, 4), 0.8, 0.3, side(1, 34, 9, 0.3), { weight: 0.4 }),
     ...[45.5, 49].map((z) => hole(side(1, z, 9, 0.52), 2, 4, 0.8)),
     // the back edge: the game card's slot, the light link and the socket to charge it
-    hole(rear(-14), 37, 4.6),
+    ...own(roundRect(37, 4.6, 0.6, 2), rear(-14), { pins: [17], weight: 0.4, lift: 0.08 }),
     hole(rear(-14, 15), 12, 2.4, 0.8),
-    hole(rear(22), 7.6, 4.6, 0.8),
+    ...own(roundRect(7.6, 4.6, 0.8, 2), rear(22), { pins: [6], weight: 0.4, lift: 0.08 }),
     ...[15.6, 28.4].map((x) => sheet("pad-gold", roundRect(2.6, 4.2, 0.6, 2), rear(x, 9, 0.06), { weight: 0.4 })),
     // the front edge: the headphone socket and the switch that sends it to sleep
     sheet("hole", circle(1.9, 20), front(-54.5), { weight: 0.5, lift: 0.08 }),

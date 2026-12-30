@@ -1,6 +1,7 @@
 // US Robotics Pilot 1000, 1996. 80 × 18 × 120 mm (Pilot 1000, Wikipedia).
 // The two removable doors and the pen have their own places. The depths, cap
 // travel, and the travel of the battery and memory doors are estimates.
+import { own } from "../ports-own.ts";
 import { loadCells } from "./bays.ts";
 import { type DeviceState, placesOf } from "../../moving.ts";
 import type { Doored } from "../doors.ts";
@@ -126,8 +127,7 @@ function rear(): Piece[] {
     sheet("hole", circle(0.95, 14), facing.back(-3, 68.5, back), detail),
     stud("plastic-grey", 7.3, 0.7, 0.32, facing.back(12, 59, back), detail, 22),
     ...[-1, 1].map((s) => bar(shell, 3.5, 7.5, 1.2, 0.45, place(s * 34, 15, back), detail, 1)),
-    sheet("hole", roundRect(24, 6, 0.6, 2), facing.back(0, 3.2, back), detail),
-    flats("plate-gold", Array.from({ length: 10 }, (_, i) => spot((i - 4.5) * 1.85, 0, 1.2, 4.8)), facing.back(0, 3.2, back - 0.1), detail),
+    ...own(roundRect(24, 6, 0.6, 2), facing.back(0, 3.2, back), { tongue: [19, 1.6, 0, 10], deep: 4, ...detail }),
     sheet("hole", roundRect(5, 12, 1, 2), facing.left(-40, 56, -8.3), { weight: 0.3 }),
     bar("console-slate", 3.6, 9.4, 1.7, 0.4, facing.left(-40, 56, -8.3), { weight: 0.4 }, 1),
   ];

@@ -110,9 +110,9 @@ export function housing(m: Housing): Piece[] {
   ];
   const sides = [
     [facing.back(0, 0, -end), -half + back, half - back, m.rear],
-    [facing.left(-half, 0, 0), -end + front, end - back, m.left],
+    [facing.left(-half, 0, 0), -end + back, end - front, m.left],
     [facing.front(0, 0, end), -half + front, half - lowerRight, m.nose],
-    [facing.right(half, 0, 0), -end + back, end - lowerRight, m.right],
+    [facing.right(half, 0, 0), -end + lowerRight, end - back, m.right],
   ] as const;
   const count = steps + 1;
   const side = (i: number) => {

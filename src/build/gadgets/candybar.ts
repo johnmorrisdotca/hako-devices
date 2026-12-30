@@ -1,12 +1,14 @@
 // The telephones with keys that are one bar: one body, a window and its keys, read from a row for each model (candybar-*.ts). A row is measured in the pixels of one
 // straight photograph of the front, and the published height and width turn the pixels into millimetres. Heights of raised parts, the travel of the keys and the rounding of
 // the back are estimates. No marks: what was a maker's name is left blank.
+import { printed } from "./printed.ts";
 import * as THREE from "three";
 import { circle, facing, type Gadget, lit, type Piece, type Point, place, pushed, roundRect, sheet, solid, turned } from "../solid.ts";
 import type { Material } from "../kit.ts";
 import { rbox } from "../kit.ts";
 import { middle, mirrored, numbered, oval, type PhoneKey, phoneKeys, PHONE_SIGNS, plateOn, type Says, traced, traceShape } from "./phone-parts.ts";
 import { body } from "./pocket-parts.ts";
+import { own } from "../ports-own.ts";
 import { barShell, faceOf, glassOf } from "./bar-shell.ts";
 import { strokes } from "./calculator-parts.ts";
 import type { Board, Box4, Candybar, Cap, Sign } from "./candybar-types.ts";
@@ -399,6 +401,7 @@ export function candybar(row: Candybar): Gadget {
         ? body(mat, points, face - 0.2, face + high, { front: Math.min(0.3, high), steps: 2 }, place(), { weight: 0.5, plain: true, tint: true })
         : plateOn(mat, points, face - 0.2, face + high, Math.min(0.3, high), 0.7)),
       ...screen(),
+      ...(row.word ? printed(row.word[3], row.word[0], (row.word[4] * across * 1.2) / row.word[0].length, place(...one(row.word[1], row.word[2]), stand(...one(row.word[1], row.word[2])) + 0.08), { wide: row.word[4] * across }) : []),
       ...(row.holes ?? []).map((box) => sheet("hole", boxed(box, 3), place(0, 0, stand(...middleOf(box)) + 0.06), { weight: 0.35, tint: true, lift: 0.04 })),
       ...(row.marks ?? []).map(([mat, box]) => sheet(mat, boxed(box, 3), place(0, 0, stand(...middleOf(box)) + 0.03), { weight: 0.3, tint: true, lift: 0.04 })),
       ...press(named),
@@ -411,7 +414,7 @@ export function candybar(row: Candybar): Gadget {
       ...behind(),
       ...(row.fittings?.(rear) ?? []),
       // the plug of the charger and the connector in the foot
-      ...(row.blind ? [] : [sheet("hole", oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { weight: 0.4 }), sheet("hole", roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { weight: 0.4 })]),
+      ...(row.blind ? [] : [...own(oval(0, 0, 1.6, 1.6, 14), facing.bottom(-width * 0.17, -0.03, 0), { pins: [1], weight: 0.4 }), ...own(roundRect(width * 0.22, 2.4, 0.9, 3), facing.bottom(width * 0.1, -0.03, 0), { pins: [10], deep: 4, weight: 0.4 })]),
     ],
   };
 }

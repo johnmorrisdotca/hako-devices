@@ -1,4 +1,5 @@
 // Pocket cassette players, standing up with their face on z = 0 and their back behind it. The door is a part of its own, and in the bay behind it are the two hubs a cassette turns on.
+import { printed } from "./printed.ts";
 import { port } from "../ports.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
@@ -316,5 +317,10 @@ export function wm2(_lay?: Lay, state?: DeviceState): Doored {
     sheet("player-black", roundRect(26, 9, 0.5, 1), facing.bottom(16, 0, -9), { ...mesh, lift: 0.03 }),
     stud("hole", 1.1, 0.05, 0, facing.bottom(-2, 0, -9), mesh, 12),
   ];
+  pieces.push(
+    ...printed("console-mist", "SONY", 6, front(-10, 99, 0.05), { wide: 24, weight: 0.18 }),
+    ...printed("plastic-white", "STEREO", 3.4, front(-11, 20, 0.05)),
+    ...printed("plastic-white", "WALKMAN II", 7.4, front(5, 11.6, 0.05), { wide: 50, weight: 0.14 }),
+  );
   return live ? { pieces, doors: [doorOf("sony-wm-2", "door", state, { pieces: door })] } : { pieces: [...pieces, ...door] };
 }

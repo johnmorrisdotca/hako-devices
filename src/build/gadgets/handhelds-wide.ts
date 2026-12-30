@@ -1,4 +1,7 @@
 // Handheld consoles held with both hands, wider than they are tall, standing up.
+import { port } from "../ports.ts";
+import { own } from "../ports-own.ts";
+import { printed } from "./printed.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { atDepth, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood, stud } from "../solid.ts";
 import { corners, key } from "./handhelds.ts";
@@ -68,6 +71,12 @@ export function gameGear(): Gadget {
     solid("plastic-char", skin([frame(0, 0, 1.6), frame(0, 1.5, 1.6), frame(0.6, 1.9, 1.3), frame(5.4, 0.3, 0.6)], 25), place(), { weight: 0.7 }),
     sheet("lcd-dark", roundRect(66.8, 49.6, 0.5, 2), face(0, 72.6, 1.1), { weight: 0.6 }),
     sheet("lid-red", circle(1.1, 14), face(-49, 80.4, 0.8), { weight: 0.3 }),
+    ...printed("plastic-white", "GAME", 4.4, face(-50.5, 96, 0.9), { lean: 0.2, weight: 0.22 }),
+    ...printed("plastic-white", "GEAR", 4.4, face(-49.5, 90.4, 0.9), { lean: 0.2, weight: 0.22 }),
+    ...printed("plastic-white", "POWER", 1.7, face(-49, 76.6, 0.9)),
+    ...printed("plastic-white", "SEGA", 5, face(50, 91, 0.9), { wide: 16, lean: 0.2, weight: 0.2 }),
+    ...["PORTABLE", "VIDEO GAME", "SYSTEM"].flatMap((word, i) => printed("pcb-cyan", word, 1.7, face(49.5 - i * 0.7, 85.4 - i * 2.8, 0.9))),
+    ...printed("plastic-white", "START", 2.6, sunk(85, 91.5).multiply(place(0, 0, 0.1))),
     // the round pad with its four arms, the blue key half under the plate, the two black keys, the speaker
     sheet("hole", circle(13.9, 36), sunk(-78.5, 69), { weight: 0, lift: 0.3, only: "mesh" }),
     stud("plastic-gloss", 13.1, 3, 1.2, sunk(-78.5, 69), { weight: 0.8 }, 36),
@@ -80,9 +89,9 @@ export function gameGear(): Gadget {
     // along the top: the red switch, the sockets and the wheel; along the bottom: the eyes for a strap
     sheet("hole", roundRect(9, 4.4, 0.4, 1), facing.top(86, 110.3, -8), { weight: 0.4 }),
     pushed("wire-red", roundRect(4, 3.6, 0.4, 1), 1.6, 0.4, facing.top(86, 110.3, -8), { weight: 0.5 }),
-    sheet("hole", circle(2.6, 18), facing.top(70, 111.4, -8), { weight: 0.4 }),
+    ...port("barrel", facing.top(70, 111.4, -8)),
     sheet("steel", roundRect(15, 5, 0.4, 1), facing.top(-46, 112.1, -8), { weight: 0.4 }),
-    sheet("hole", roundRect(13.4, 3.4, 0.3, 1), facing.top(-46, 112.1, -8), { weight: 0, lift: 0.12 }),
+    ...own(roundRect(13.4, 3.4, 0.3, 1), facing.top(-46, 112.1, -8), { pins: [10], weight: 0, lift: 0.12 }),
     sheet("steel", circle(2.9, 20), facing.top(-67, 111.6, -8), { weight: 0.4, lift: 0.3 }),
     earphones(sheet("hole", circle(1.9, 16), facing.top(-67, 111.6, -8), { weight: 0, lift: 0.36 })),
     pushed("plastic-grey", roundRect(11, 3.6, 0.4, 1), 1, 0.4, facing.top(-84, 110.4, -8), { weight: 0.4 }),

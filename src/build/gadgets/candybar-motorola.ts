@@ -1,4 +1,5 @@
 import { bar, circle, dots, facing, grid, type Piece, place, type Point, pushed, roundRect, sheet, stud } from "../solid.ts";
+import { own } from "../ports-own.ts";
 import type { Candybar, Numbers } from "./candybar.ts";
 import { band } from "./phone-parts.ts";
 
@@ -137,8 +138,7 @@ function sidePort(rear: number): Piece[] {
   return [
     ...crown(109.5, 5.15, 9.1, 4.2),
     pushed("alu-dark", roundRect(11.7, 5.3, 1, 2), 0.62, 0.28, port, { plain: true }, 2),
-    sheet("hole", hole, port.clone().multiply(place(0, 0, 0.62)), detail),
-    bar("steel", 7.6, 0.65, 0.47, 0.2, port.clone().multiply(place(0, -0.55, 0.69)), detail, 1),
+    ...own(hole, port.clone().multiply(place(0, 0, 0.62)), { tongue: [7.6, 0.65, -0.55, 8], ...detail }),
     bar("plastic-grey", 4, 19, 0.61, 0.26, facing.left(-31.9, 79.5, 0), detail, 1),
     bar("plastic-black", 1.1, 16.5, 0.3, 0.14, facing.left(-32.15, 79.5, 0), detail, 1),
     bar("plastic-black", 23, 2.1, 0.6, 0.24, facing.back(0, 14, rear), detail, 1),

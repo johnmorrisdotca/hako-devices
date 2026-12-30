@@ -80,10 +80,11 @@ export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
   },
   // 2003. 113 x 74 x 20 mm. A wide blue body with a silver face round a grey screen, a wheel on the right edge and oval keys that lean.
   "blackberry-7230": {
+    word: ["BLACKBERRY", 670, 240, "plastic-char", 220],
     size: [74, 20, 113],
     from: [670, 52, 1372, 862],
     half: [[670, 52], [800, 57], [950, 78], [1040, 112], [1078, 172], [1098, 300], [1102, 600], [1098, 950], [1080, 1150], [1042, 1260], [990, 1316], [850, 1354], [670, 1374]],
-    shell: "stripe-blue",
+    shell: "shell-navy",
     cap: "console-white",
     ink: "case-ink",
     plates: [["console-silver", [[670, 108], [760, 124], [830, 170], [950, 186], [1068, 214], [1076, 300], [1062, 786], [900, 776], [670, 770]], 0.4]],
@@ -105,7 +106,7 @@ export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
       ],
     },
     sides: [["right", "wheel", 420, 130], ["right", "back", 560, 70]],
-    back: { seam: 0.2, plates: [["stripe-blue", 0.1, 0.22, 0.9, 0.92, 10]] },
+    back: { seam: 0.2, plates: [["shell-navy", 0.1, 0.22, 0.9, 0.92, 10]] },
   },
   // 2009. 109 x 60 x 14 mm. A glossy black body with a chrome rim, a square trackpad and curved rows of keys with metal bars between them.
   "blackberry-bold-9700": {

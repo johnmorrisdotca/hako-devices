@@ -1,5 +1,6 @@
 // The Game Boy of 1989 (DMG-01), standing upright: 90 by 148 by 32 mm (Wikipedia, "Game Boy"). Its face was traced from a straight-on public-domain photograph (Wikimedia Commons,
-// Game-Boy-Original, by Evan-Amos) scaled to that size; the back and the two sides were measured on Game-Boy-BL and -BR by the same hand. No name, no word and no letter on any side.
+// Game-Boy-Original, by Evan-Amos) scaled to that size; the back and the two sides were measured on Game-Boy-BL and -BR by the same hand. The words on its face are printed in our own plain letters.
+import { signed } from "../gadgets/printed.ts";
 import * as THREE from "three";
 import { type DeskSpec, onFace, onFront, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
@@ -53,6 +54,8 @@ const back = onFace("back", BACK);
 const right = onFace("right", W / 2);
 const left = onFace("left", -W / 2);
 const top = onFace("top", H);
+/** The bottom: a top face turned over, so that across runs the other way. */
+const under = onFace("top", 0, new THREE.Matrix4().makeRotationZ(Math.PI));
 
 /** A round button standing out of the face. */
 const button = (x: number, y: number): Piece => ({
@@ -110,6 +113,14 @@ export const GAME_BOY_DMG_01: DeskSpec = {
     glass.mark("dark", 31.2, 126.8, 8.9, 0.6, { mat: "stripe-blue" }),
     glass.mark("lcd", 0.2, 102.3, 48, 44.5, { mat: "lcd-olive" }),
     glass.round("light", -33, 111, 2.6, { mat: "led-red" }),
+    signed("console-white", "DOT MATRIX WITH STEREO SOUND", 1.9, onFront(5.6, 126, FRONT + 0.8), { wide: 38 }),
+    signed("console-white", "BATTERY", 1.7, onFront(-32, 106, FRONT + 0.8)),
+    signed("stripe-blue", "Nintendo", 3.9, onFront(-29, 65.8, FRONT), { wide: 18, weight: 0.15 }),
+    signed("stripe-blue", "GAME BOY", 5.2, onFront(-4, 66, FRONT), { wide: 29, weight: 0.14 }),
+    signed("stripe-blue", "SELECT", 2.4, onFront(-10.6, 19.6, FRONT, 25)),
+    signed("stripe-blue", "START", 2.4, onFront(5.2, 19.6, FRONT, 25)),
+    signed("stripe-blue", "B", 2.8, onFront(22.2, 33.4, FRONT, 25), { weight: 0.18 }),
+    signed("stripe-blue", "A", 2.8, onFront(37.4, 38.6, FRONT, 25), { weight: 0.18 }),
     // the cross, in its shallow dish
     front.round("dark", -26.7, 47, 26, { line: 0.5, mat: "grey-shade" }),
     { is: "block", mat: "plastic-black", w: 22.4, d: 7.6, y0: 0, y1: 2.4, fine: true, frame: onFront(-26.7, 47, FRONT) },
@@ -120,17 +131,19 @@ export const GAME_BOY_DMG_01: DeskSpec = {
     ...pill(-12.7, 25.4),
     ...pill(3, 25.4),
     ...[0, 1, 2, 3, 4, 5].map(speaker),
+    // underneath: the earphones' socket, left of the middle (read from Nintendo_Game_Boy_DMG-01-0242, Wikimedia Commons; how far it lies towards the face is judged)
+    under.jack(2.4, 4, 3.5, "phones"),
     // the top: the power switch in its slot
     top.mark("slot", -28, 10, 13, 3.6, { r: 1 }),
     { is: "block", mat: "grey-shade", x: -30.5, z: 10, w: 5, d: 3, y0: H - 0.5, y1: H + 1.3, fine: true },
     // the right side: the socket for a cable under its frame, the volume wheel, and the ribs of the grip
     right.mark("shell", 0, 114.7, 9, 12.5, { r: 1.2, mat: "grey-shade" }),
-    right.mark("slot", 0, 114.7, 5.5, 9, { r: 0.8, over: 1 }),
+    right.mark("slot", 0, 114.7, 5.5, 9, { r: 0.8, over: 1, open: { tongue: [1.6, 6.4, 0, 0] } }),
     right.mark("slot", 0, 94.4, 4.4, 9.6, { r: 1 }),
     right.mark("dark", 2, 44, 23, 1, { rows: 17, gapY: 2.4, mat: "grey-shade" }),
     // the left side: the power socket, the contrast wheel, and the same ribs
     left.round("shell", 0, 116, 7.6, { mat: "grey-shade" }),
-    left.round("slot", 0, 116, 4.6, { over: 1 }),
+    left.round("slot", 0, 116, 4.6, { over: 1, open: { pins: [1] } }),
     left.mark("slot", 0, 94.4, 4.4, 9.6, { r: 1 }),
     left.mark("dark", -2, 44, 23, 1, { rows: 17, gapY: 2.4, mat: "grey-shade" }),
     // the back, as seen from behind: four screws, the plate the maker's words are moulded in (left blank), the ribs, and the battery door with its catch

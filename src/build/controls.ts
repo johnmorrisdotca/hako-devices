@@ -2,7 +2,7 @@
 // leaning face give the face's `frame`, and x, y and z are then that frame's.
 import type * as THREE from "three";
 import { onFace, type Piece } from "./desk.ts";
-import { STROKES } from "./gadgets/letters.ts";
+import { strokesFor } from "./gadgets/letters.ts";
 import type { Material, Vec3 } from "./kit.ts";
 import type { Height } from "./shell.ts";
 
@@ -38,7 +38,7 @@ export const buttonTop = (x: number, z: number, y: number, r: number, { rise = 2
 
 /** The lines of a letter or a plain word that names a key, about (x, z) on a top: `high` tall, its letters `step` apart and `wide` of their own width. */
 export const wordLines = (word: string, x: number, z: number, high: number, { step = high * 1.02, wide = 1 }: { step?: number; wide?: number } = {}): [number, number][][] =>
-  [...word].flatMap((name, i) => (STROKES[name] ?? []).map((line) => line.map(([lx, ly]): [number, number] => [x + lx * high * wide + (i - (word.length - 1) / 2) * step, z - ly * high])));
+  [...word].flatMap((name, i) => strokesFor(name).map((line) => line.map(([lx, ly]): [number, number] => [x + lx * high * wide + (i - (word.length - 1) / 2) * step, z - ly * high])));
 
 /** The lines of an arrow on a key: a triangle about (x, z), `long` from its base to its tip and `wide` across its base, pointing along (dx, dz). */
 export const arrowLines = (x: number, z: number, dx: number, dz: number, long: number, wide: number): [number, number][][] => {
