@@ -126,4 +126,5 @@ export const LAPTOP_ROWS: readonly (readonly [string, string, Size, Partial<Reco
   ["powerbook-g3-series", "PowerBook G3 Series", [323, 264, 51], { serial: 1, vga: 1, audio: 2, ethernet: 1, power: 1 }],
   ["powerbook-firewire", "PowerBook (FireWire)", [323, 264, 43], { "usb-a": 2, vga: 1, audio: 1, ethernet: 1, power: 1 }],
   ["surface-laptop-studio", "Surface Laptop Studio", [323, 228, 19], { "usb-c": 2, audio: 1, power: 1 }],
+  ["surface-laptop-studio-2", "Surface Laptop Studio 2", [323, 230, 22], { "usb-c": 2, "usb-a": 1, "sd-card": 1, audio: 1, power: 1 }],
 ];

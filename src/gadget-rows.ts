@@ -482,6 +482,13 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["game-and-watch-donkey-kong-3-ak-302", "Game & Watch Donkey Kong 3 (AK-302)", "classics", null, {}],
   ["game-and-watch-donkey-kong-hockey-hk-303", "Game & Watch Donkey Kong Hockey (HK-303)", "classics", null, {}],
   ["game-and-watch-boxing-bx-301", "Game & Watch Boxing (BX-301)", "classics", null, {}],
+  ["motorola-razr-2025", "motorola razr 2025", "tablets-phones", [73.99, 15.85, 88.08], { "usb-c": 1 }],
+  ["motorola-razr-plus-2025", "motorola razr+ 2025", "tablets-phones", [73.99, 15.32, 88.09], { "usb-c": 1 }],
+  ["game-and-watch-mickey-mouse-dc-95", "Game & Watch Mickey Mouse (DC-95)", "classics", null, {}],
+  ["game-and-watch-mario-s-bombs-away-tb-94", "Game & Watch Mario's Bombs Away (TB-94)", "classics", null, {}],
+  ["game-and-watch-climber-dr-106", "Game & Watch Climber (DR-106)", "classics", null, {}],
+  ["game-and-watch-super-mario-bros-ym-801", "Game & Watch Super Mario Bros. (YM-801)", "classics", null, {}],
+  ["game-and-watch-super-mario-bros-ym-901-s", "Game & Watch Super Mario Bros. (YM-901-S)", "classics", null, {}],
 ];
 
 export { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS } from "./gadget-places.ts";

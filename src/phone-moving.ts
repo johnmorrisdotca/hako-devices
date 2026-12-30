@@ -78,6 +78,8 @@ export const SLAB_FOLDS: Readonly<Record<string, SlabFold>> = {
   "samsung-galaxy-z-fold4": { wide: 67.1, d: 15.8, h: 155.1, open: 130.1 },
   "samsung-galaxy-z-fold7": { wide: 72.8, d: 8.9, h: 158.4, open: 143.2 },
   "samsung-galaxy-z-flip4": { wide: 71.9, d: 17.1, h: 84.9, open: 165.2, flip: true },
+  "motorola-razr-2025": { wide: 74, d: 15.85, h: 88.1, open: 171.3, flip: true },
+  "motorola-razr-plus-2025": { wide: 74, d: 15.3, h: 88.1, open: 171.4, flip: true },
 };
 /** How far the hinge stands beyond one half, and the middle of its axis. */
 export function slabHinge({ wide, h, open, flip }: SlabFold): { spine: number; at: [number, number, number] } {

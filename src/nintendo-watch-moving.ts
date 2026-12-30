@@ -36,6 +36,8 @@ export const OPENINGS: Record<string, Record<string, Opening>> = {
   "game-and-watch-popeye-pg-92": panorama,
   "game-and-watch-snoopy-sm-91": panorama,
   "game-and-watch-donkey-kong-circus-mk-96": panorama,
+  "game-and-watch-mickey-mouse-dc-95": panorama,
+  "game-and-watch-mario-s-bombs-away-tb-94": panorama,
   "game-and-watch-spitball-sparky-bu-201": upright,
   "game-and-watch-crab-grab-ud-202": upright,
 };
@@ -47,5 +49,5 @@ for (const game of ["donkey-kong-3-ak-302", "donkey-kong-hockey-hk-303", "boxing
 export const PLACES: Record<string, Record<string, Place>> = {};
 
 export const PRESSINGS: Record<string, Pressing> = Object.fromEntries(
-  [...Object.keys(OPENINGS), "game-and-watch-balloon-fight-bf-803", "game-and-watch-climber-dr-802"].map((key) => [key, { sound: "click-key" as const }]),
+  [...Object.keys(OPENINGS), "game-and-watch-balloon-fight-bf-803", "game-and-watch-climber-dr-802", "game-and-watch-super-mario-bros-ym-801", "game-and-watch-super-mario-bros-ym-901-s"].map((key) => [key, { sound: "click-key" as const }]),
 );

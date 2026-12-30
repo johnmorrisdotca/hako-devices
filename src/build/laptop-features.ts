@@ -8,7 +8,7 @@ import { mouth, phones } from "./bore.ts";
 import { PORTS, drawPort, type PortKind as SocketKind } from "./ports.ts";
 import { roundRect } from "./solid.ts";
 
-export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "expresscard" | "pccard" | "dvi" | "minidvi" | "microdvi" | "minivga" | "vga" | "firewire" | "ethernet" | "modem" | "minidp" | "displayport" | "floppy" | "optical" | "lock" | "connect" | "power" | "vent" | "switch";
+export type PortKind = "magsafe" | "usbc" | "usba" | "jack" | "hdmi" | "sd" | "microsd" | "expresscard" | "pccard" | "dvi" | "minidvi" | "microdvi" | "minivga" | "vga" | "firewire" | "ethernet" | "modem" | "minidp" | "displayport" | "floppy" | "optical" | "lock" | "connect" | "power" | "vent" | "switch";
 
 export interface PortDetail {
   /** The height of its middle above the desk; left out: half way up the side. */
@@ -38,6 +38,7 @@ const SOCKETS: Record<Exclude<PortKind, keyof typeof MOUTHS | "jack" | "vent" | 
   usba: "usb-a",
   hdmi: "hdmi",
   sd: "sd",
+  microsd: "microsd",
   firewire: "firewire-800",
   ethernet: "ethernet",
   minidp: "mini-dp",

@@ -82,6 +82,8 @@ export interface LaptopSpec {
   latch?: boolean;
   /** The back of the lid, where it is not the shell's own material. */
   lidTop?: Material;
+  /** A hinge across the middle of the screen's back: how far up the lid it is, as a share of its height. */
+  lidSeam?: number;
   /** The bar of the hinge, where it is not black. */
   bar?: Material;
   /** The button at the front that lets the lid go, in place of the dip for a finger: its middle and length. */
@@ -261,6 +263,7 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   const high = sz + sh / 2;
   if (s.notch) m.add("bezel", rbox(s.notch, 0.4, 6.4, 2.6, 2), [0, -1, high - 2.6], [0, 0, 0], { frame });
   if (s.lidTop) m.add(s.lidTop, rbox(lw - 5, 0.06, L - 5, 0.03, 1), [0, lid, L / 2], [0, 0, 0], { frame });
+  if (s.lidSeam) m.add("case-black", rbox(lw - 3, 0.1, 1.6, 0.04, 1), [0, lid + 0.02, L * s.lidSeam], [0, 0, 0], { frame });
   if (s.latch) {
     m.add("hole", rbox(14, 0.4, 2.4, 0.2, 1), [0, -0.5, L - 3.4], [0, 0, 0], { frame });
     // inside the corner's curve, however wide it is
