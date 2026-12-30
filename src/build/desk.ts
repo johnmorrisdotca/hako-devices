@@ -1,9 +1,8 @@
 // Desktop machines described as data: one list of pieces for a machine's mesh and for its drawing (draw/desk.ts), so the two can never disagree. A piece is plain geometry placed in
 // millimetres: x across, y up from the desk, z towards the viewer. A mark on a back face gives x as seen from behind, as a picture of the back is measured. No mark or logo.
 import * as THREE from "three";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { sideGeometry } from "./desk-side.ts";
-import { seam } from "./gadgets/parts.ts";
+import { ink } from "./gadgets/ink.ts";
 import { perforation } from "./macs.ts";
 import { openings } from "./perf-openings.ts";
 import { type CapShape, type KeyLayout, placeCaps, pressCaps } from "./keys.ts";
@@ -364,27 +363,16 @@ function wrapStrip(w: number, d: number, r: number, half: number, y0: number, y1
   return creased(g);
 }
 
-/** The lines of a sign as flat ribbons, a hair over the top they lie on: a point every millimetre, so a ribbon follows a dome. */
+/** The lines of a sign as flat ink, a hair over the top they lie on, cut fine enough to follow a dome. */
 function signGeometry(sign: Sign, thick: number): THREE.BufferGeometry {
-  const ribbons = sign.lines.map((line) => {
-    const fine = line.flatMap(([x, z], i) => {
-      if (i === 0) return [[x, -z] as const];
-      const [px, pz] = line[i - 1];
-      const steps = Math.max(1, Math.ceil(Math.hypot(x - px, z - pz)));
-      return Array.from({ length: steps }, (_, k) => [px + ((x - px) * (k + 1)) / steps, -(pz + ((z - pz) * (k + 1)) / steps)] as const);
-    });
-    const g = seam(fine, thick, new THREE.Matrix4()).mesh.toNonIndexed();
-    const at = g.getAttribute("position");
-    for (let i = 0; i < at.count; i++) {
-      const [x, z] = [at.getX(i), -at.getY(i)];
-      at.setXYZ(i, x, (typeof sign.y === "number" ? sign.y : sign.y(x, z)) + 0.1, z);
-    }
-    g.deleteAttribute("normal");
-    return g;
-  });
-  const all = mergeGeometries(ribbons);
-  all.computeVertexNormals();
-  return all;
+  const g = ink(sign.lines.map((line) => line.map(([x, z]) => [x, -z] as const)), thick, { longest: typeof sign.y === "number" ? undefined : 2 }).toNonIndexed();
+  const at = g.getAttribute("position");
+  for (let i = 0; i < at.count; i++) {
+    const [x, z] = [at.getX(i), -at.getY(i)];
+    at.setXYZ(i, x, (typeof sign.y === "number" ? sign.y : sign.y(x, z)) + 0.1, z);
+  }
+  g.computeVertexNormals();
+  return g;
 }
 
 function markMesh(m: Box, mark: Mark, sockets: readonly Mark[] = []) {

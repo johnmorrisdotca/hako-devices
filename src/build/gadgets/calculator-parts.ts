@@ -7,7 +7,7 @@ import { type CapShape, capTop, type PlacedKey, tallCap } from "../keys.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { type Point, roundRect, shapeOf, sheet, softNormals, solid, type Solid, type SolidOptions } from "../solid.ts";
 import { written } from "./calculator-letters.ts";
-import { seam } from "./parts.ts";
+import { ink } from "./ink.ts";
 import { eased } from "./pocket-parts.ts";
 
 type Frame = THREE.Matrix4;
@@ -89,20 +89,20 @@ function together(mat: Material, parts: readonly Part[], at: Frame, group: strin
 }
 
 /** Strokes lying on a face, as a part. */
-function strokePart(strokes: readonly (readonly Point[])[], thick: number, face: Frame): Part {
+function strokePart(strokes: readonly (readonly Point[])[], thick: number, face: Frame, longest?: number): Part {
   const all = strokes.flat();
   const [x0, x1, y0, y1] = [Math.min(...all.map((p) => p[0])), Math.max(...all.map((p) => p[0])), Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))];
   const out = 0.05;
   const room = new THREE.PlaneGeometry(x1 - x0 + 0.5, y1 - y0 + 0.5).toNonIndexed().translate((x0 + x1) / 2, (y0 + y1) / 2, out);
   room.deleteAttribute("uv");
-  const mesh = mergeGeometries(strokes.map((line) => seam(line, thick, new THREE.Matrix4()).mesh));
+  const mesh = ink(strokes, thick, { longest }).translate(0, 0, 0.06);
   return { mesh: mesh.applyMatrix4(face), line: room.applyMatrix4(face), strokes: strokes.map((line) => line.map(([x, y]) => new THREE.Vector3(x, y, out).applyMatrix4(face).toArray() as Vec3)) };
 }
 
 const wordPart = (says: Says, face: Frame) => strokePart(strokesOf(says), says.thick, face);
 
 /** Strokes of one ink on a face, such as the digits on a display, or `high` over it. */
-export const strokes = (mat: Material, lines: readonly (readonly Point[])[], thick: number, at: Frame, more: SolidOptions = {}, high = 0): Solid => together(mat, [strokePart(lines, thick, new THREE.Matrix4().makeTranslation(0, 0, high))], at, "strokes", { weight: 0, ...more }, thick);
+export const strokes = (mat: Material, lines: readonly (readonly Point[])[], thick: number, at: Frame, more: SolidOptions = {}, high = 0, longest?: number): Solid => together(mat, [strokePart(lines, thick, new THREE.Matrix4().makeTranslation(0, 0, high), longest)], at, "strokes", { weight: 0, ...more }, thick);
 
 /** Parts sorted by a word that says which belong together, in the order they come. */
 function sorted<T>(list: readonly T[], by: (item: T) => string): Map<string, T[]> {

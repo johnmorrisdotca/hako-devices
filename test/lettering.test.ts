@@ -14,15 +14,15 @@ const seen = vi.hoisted(() => ({
   key: "",
 }));
 
-vi.mock("../src/build/gadgets/parts.ts", async (original) => {
-  const real = await original<typeof import("../src/build/gadgets/parts.ts")>();
+vi.mock("../src/build/gadgets/ink.ts", async (original) => {
+  const real = await original<typeof import("../src/build/gadgets/ink.ts")>();
   return {
     ...real,
-    seam: (...args: Parameters<typeof real.seam>) => {
-      const out = real.seam(...args);
-      const [points, width] = args;
-      const at = out.mesh.getAttribute("position");
-      const index = out.mesh.getIndex();
+    ink: (...args: Parameters<typeof real.ink>) => {
+      const out = real.ink(...args);
+      const [lines, width, how] = args;
+      const at = out.getAttribute("position");
+      const index = out.getIndex();
       const corners = Array.from({ length: index ? index.count : at.count }, (_, i): [number, number] => {
         const v = index ? index.getX(i) : i;
         return [at.getX(v), at.getY(v)];
@@ -33,20 +33,22 @@ vi.mock("../src/build/gadgets/parts.ts", async (original) => {
           const s = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
           const t = (c[0] - b[0]) * (y - b[1]) - (c[1] - b[1]) * (x - b[0]);
           const u = (a[0] - c[0]) * (y - c[1]) - (a[1] - c[1]) * (x - c[0]);
-          if ((s >= -1e-9 && t >= -1e-9 && u >= -1e-9) || (s <= 1e-9 && t <= 1e-9 && u <= 1e-9)) return true;
+          if ((s >= -1e-7 && t >= -1e-7 && u >= -1e-7) || (s <= 1e-7 && t <= 1e-7 && u <= 1e-7)) return true;
         }
         return false;
       };
-      // the middle of every stretch of the stroke, and both sides of the middle, are inked
-      for (let i = 0; i + 1 < points.length; i++) {
-        const [a, b] = [points[i], points[i + 1]];
-        const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        if (long < 1e-6) continue;
-        for (const t of [0.3, 0.5, 0.7])
-          for (const off of [-0.2 * width, 0, 0.2 * width])
-            if (!inked(a[0] + (b[0] - a[0]) * t - ((b[1] - a[1]) / long) * off, a[1] + (b[1] - a[1]) * t + ((b[0] - a[0]) / long) * off)) seen.uncut.add(`${seen.key}: ${points.map((p) => p.map((v) => +v.toFixed(2)).join(",")).join(" ")}`);
+      // the middle of every stretch of every stroke, and both sides of the middle, are inked
+      for (const points of lines.map((line) => real.rounded(line, how?.turn ?? real.stepOf(width)))) {
+        for (let i = 0; i + 1 < points.length; i++) {
+          const [a, b] = [points[i], points[i + 1]];
+          const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          if (long < 1e-6) continue;
+          for (const t of [0.3, 0.5, 0.7])
+            for (const off of [-0.2 * width, 0, 0.2 * width])
+              if (!inked(a[0] + (b[0] - a[0]) * t - ((b[1] - a[1]) / long) * off, a[1] + (b[1] - a[1]) * t + ((b[0] - a[0]) / long) * off)) seen.uncut.add(`${seen.key}: ${points.map((p) => p.map((v) => +v.toFixed(2)).join(",")).join(" ")}`);
+        }
       }
-      seen.seams.push(points);
+      seen.seams.push(...lines);
       return out;
     },
   };

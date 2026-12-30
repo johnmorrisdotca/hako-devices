@@ -1,5 +1,4 @@
 // What game controllers share: their round buttons and direction pads, the letters that name a button, the cord and its plug. Every one stands on z = 0 of its frame and faces +Z.
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { crossPad, roundButton } from "../buttons.ts";
 import { filleted } from "../forms.ts";
 import type { Material, Vec3 } from "../kit.ts";
@@ -7,18 +6,25 @@ import { atDepth, circle, type Piece, place, type Point, type Press, sheet, skin
 import { crossOf } from "./consoles-early.ts";
 import { written } from "./calculator-letters.ts";
 import { STROKES, strokesFor } from "./letters.ts";
-import { seam } from "./parts.ts";
+import { ink } from "./ink.ts";
 
 type Frame = ReturnType<typeof place>;
 
-/** A letter, or a plain word that names a button, `high` tall and its strokes `thick`, lying on a face about its middle. A word with a sign that the alphabet of even steps does not have is set as written words are. */
-export function letter(mat: Material, word: string, high: number, thick: number, at: Frame, more: SolidOptions & { step?: number } = {}): Solid {
-  const { step = high * 1.02, ...rest } = more;
-  const lines = [...word].every((name) => name === " " || STROKES[name])
+/** A letter, or a plain word that names a button, `high` tall and its strokes `thick`, lying on a face about its middle; `wide` is the most room it has. A word with a sign that the alphabet of even steps does not have is set as written words are. */
+export function letter(mat: Material, word: string, high: number, thick: number, at: Frame, more: SolidOptions & { step?: number; wide?: number } = {}): Solid {
+  const { step = high * 1.02, wide, ...rest } = more;
+  const even = [...word].every((name) => name === " " || STROKES[name]);
+  const spans = even ? [...word].map((name) => (name === " " ? 0 : Math.max(...strokesFor(name).flat().map(([x]) => Math.abs(x))) * 2 * high)) : [];
+  const set = even
     ? [...word].flatMap((name, i) => strokesFor(name).map((line) => line.map(([x, y]): Point => [x * high + (i - (word.length - 1) / 2) * step, y * high])))
     : written(word, high);
-  const strokes = lines.map((line) => seam(line, thick, place()).mesh);
-  return solid(mat, mergeGeometries(strokes).translate(0, 0, 0.05), at, { weight: 0, ...rest, lettering: true });
+  const xs = set.flat().map(([x]) => x);
+  const room = wide ? Math.min(1, wide / (Math.max(...xs) - Math.min(...xs))) : 1;
+  const lines = set.map((line) => line.map(([x, y]): Point => [x * room, y]));
+  // strokes no heavier than leaves air between the two letters that stand closest
+  const air = spans.slice(1).map((span, i) => (span && spans[i] ? step - (span + spans[i]) / 2 : Infinity));
+  const fine = Math.min(thick, room * Math.max(0.08 * high, 0.75 * Math.min(Infinity, ...air)), even ? thick : room * 0.14 * high);
+  return solid(mat, ink(lines, word.length > 1 ? fine : thick).translate(0, 0, 0.11), at, { weight: 0, ...rest, lettering: true });
 }
 
 /** The outline of a cross with every corner rounded. */

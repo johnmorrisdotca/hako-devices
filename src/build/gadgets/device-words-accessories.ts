@@ -181,13 +181,8 @@ export const ACCESSORY_WORDS: Readonly<Record<string, readonly Spot[]>> = {
   ],
   "xbox-memory-unit": [
     ["back", "Memory", 0.41, 0.63, 0.27, 0, "dark"],
-    ["back", "1235748", 0.54, 0.76, 0.21, 0, "dark"],
-    ["back", "Malaysia", 0.61, 0.83, 0.2, 0, "dark"],
     ["back", "Xbox", 0.5, 0.58, 0.17, 0, "dark"],
     ["back", "Unit", 0.64, 0.63, 0.16, 0, "dark"],
-    ["back", "Made", 0.36, 0.83, 0.12, 0, "dark"],
-    ["back", "Part", 0.32, 0.68, 0.1, 0, "dark"],
-    ["back", "No.", 0.42, 0.68, 0.07, 0, "dark"],
   ],
   "nvidia-jetson-nano": [
     ["front", "NVIDIA", 0.37, 0.57, 0.09, 0, "grey"],
@@ -196,6 +191,7 @@ export const ACCESSORY_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["front", "NVIDIA", 0.44, 0.52, 0.09, 0, "dark"],
   ],
   "rpi-pico": [
+    ["front", "Raspberry", 0.19, 0.2, 0.2, 0, "white"],
     ["front", "BOOTSEL", 0.75, 0.2, 0.11, 0, "white"],
     ["front", "2020", 0.52, 0.2, 0.09, 0, "white"],
     ["front", "Pico", 0.4, 0.2, 0.08, 0, "white"],
@@ -258,18 +254,21 @@ export const ACCESSORY_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["front", "NOKIA", 0.49, 0.21, 0.29, 0, "white"],
   ],
   "rpi-cm3-plus": [
+    ["top", "Raspberry", 0.29, 0.08, 0.11, 0, "white"],
     ["top", "BROADCOM", 0.56, 0.33, 0.13, 0, "dark"],
     ["top", "Compute", 0.42, 0.08, 0.08, 0, "white"],
     ["top", "Module", 0.51, 0.08, 0.07, 0, "white"],
     ["top", "Pi", 0.36, 0.08, 0.02, 0, "white"],
   ],
   "rpi-cm4": [
+    ["top", "Raspberry", 0.2, 0.85, 0.13, 0, "white"],
     ["top", "Compute", 0.38, 0.85, 0.1, 0, "white"],
     ["top", "Module", 0.49, 0.85, 0.09, 0, "white"],
     ["top", "SEC", 0.52, 0.1, 0.05, 0, "grey"],
     ["top", "Pi", 0.3, 0.85, 0.03, 0, "white"],
   ],
   "rpi-cm5": [
+    ["top", "Raspberry", 0.53, 0.71, 0.22, 0, "white"],
     ["top", "Compute", 0.54, 0.78, 0.19, 0, "white"],
     ["top", "Module", 0.7, 0.69, 0.15, 0, "white"],
     ["top", "Pi", 0.67, 0.64, 0.04, 0, "white"],
@@ -285,9 +284,6 @@ export const ACCESSORY_WORDS: Readonly<Record<string, readonly Spot[]>> = {
   ],
   "thea500-mini-gamepad": [
     ["front", "A500", 0.42, 0.62, 0.14, 0, "grey"],
-  ],
-  "vectrex-controller": [
-    ["top", "Vectrex", 0.7, 0.5, 0.15, 0, "grey"],
   ],
   "wii-u-coin-cell": [
     ["top", "BATTERY", 0.7, 0.51, 0.43, 0, "white"],

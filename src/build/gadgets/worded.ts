@@ -4,6 +4,7 @@ import type { Door, Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import { facing, type Solid } from "../solid.ts";
 import { written } from "./calculator-letters.ts";
+import { apart, lettered } from "./ink.ts";
 import { DEVICE_WORDS, type Ink, type Spot } from "./device-words.ts";
 import { printed } from "./printed.ts";
 
@@ -26,10 +27,21 @@ export function worded(made: Doored, spots: readonly Spot[]): Doored {
   const size = box.getSize(new THREE.Vector3());
   const ray = new THREE.Raycaster();
   const added = new Map<number, Solid[]>();
-  for (const [seen, word, u, v, wide, high, ink, turn = 0, fine] of spots) {
+  const set = spots.map(([seen, word, u, v, wide, high, ink, turn = 0, fine]) => {
     const face = seen !== "screen" ? seen : size.x * size.y > size.x * size.z ? "front" : "top";
     const across = face === "left" || face === "right" ? size.z : size.x;
     const down = face === "top" || face === "bottom" ? size.z : size.y;
+    // upright lettering runs down the face, so its two sizes are measured the other way
+    const [along, tall] = turn % 180 ? [down, across] : [across, down];
+    // no height: the letters are as high as the word's width makes them
+    const xs = written(word, 1).flat().map(([px]) => px);
+    const cap = high ? high * tall : (wide * along) / Math.max(0.6, Math.max(...xs) - Math.min(...xs));
+    return { seen, word, u, v, ink, turn, fine, face, across, x: u * across, y: v * down, long: wide * along, high: cap, down: turn % 180 !== 0 };
+  });
+  apart(set);
+  for (const { word, ink, turn, fine, face, across, x: a, y: b, high: cap, long } of set) {
+    const down = face === "top" || face === "bottom" ? size.z : size.y;
+    const [u, v] = [a / across, b / down];
     const x = face === "back" ? box.max.x - u * across : face === "left" ? box.min.x : face === "right" ? box.max.x : box.min.x + u * across;
     const y = face === "top" ? box.max.y : face === "bottom" ? box.min.y : box.max.y - v * down;
     const z = face === "front" ? box.max.z : face === "back" ? box.min.z
@@ -44,13 +56,8 @@ export function worded(made: Doored, spots: readonly Spot[]): Doored {
     const middle = under(0, 0);
     if (!middle) continue;
     const depth = 1 - middle.distance;
-    // upright lettering runs down the face, so its two sizes are measured the other way
-    const [along, tall] = turn % 180 ? [down, across] : [across, down];
-    // no height: the letters are as high as the word's width makes them
-    const xs = written(word, 1).flat().map(([px]) => px);
-    const cap = high ? high * tall : (wide * along) / Math.max(0.6, Math.max(...xs) - Math.min(...xs));
-    const solids = printed(INKS[ink], word, cap, flat.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, depth + Math.min(0.25, cap * 0.03))), {
-      wide: word.length > 1 ? wide * along : undefined,
+    const solids = printed(INKS[ink], word, cap, flat.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, depth + Math.min(0.12, cap * 0.03))), {
+      wide: word.length > 1 ? long : undefined,
       weight: 0.15,
       only: fine ? "mesh" : undefined,
       on: (px, py) => {
@@ -72,5 +79,5 @@ export function worded(made: Doored, spots: readonly Spot[]): Doored {
 /** A builder whose device also carries the words read for it. */
 export function withWords<T extends (...args: never[]) => Doored>(key: string, make: T): T {
   const spots = DEVICE_WORDS[key];
-  return spots ? (((...args: Parameters<T>) => worded(make(...args), spots)) as T) : make;
+  return ((...args: Parameters<T>) => lettered(key, () => (spots ? worded(make(...args), spots) : make(...args)))) as T;
 }

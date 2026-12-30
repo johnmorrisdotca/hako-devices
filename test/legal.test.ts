@@ -50,7 +50,7 @@ test("no material is named for a product or a mark", () => {
 });
 
 test("only the cell label file may draw the two additional marks", () => {
-  const banned = /appleMark|appleShapes|appleDot|raspberryMark|printedBerry|flower|(?<!black|bpi-m2-)berry|"logo"|paintPrint\([^)]*true/;
+  const banned = /appleMark|appleShapes|appleDot|raspberryMark|printedBerry|flower|(?<!black|bpi-m2-|[Rr]asp)berry|"logo"|paintPrint\([^)]*true/;
   for (const file of [...walk("src/build"), ...walk("src/draw"), ...walk("src/element")]) {
     const text = readFileSync(file, "utf8");
     if (file !== join("src", "build", "gadgets", "cell-label.ts")) assert.doesNotMatch(text, CELL_NAMES, file);

@@ -142,9 +142,6 @@ export const CONSOLE_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["screen", "MODE", 0.635, 0.807, 0.052, 0.019, "white"],
     ["screen", "START", 0.706, 0.806, 0.054, 0.019, "white"],
   ],
-  "xbox-360-original": [
-    ["right", "XBOX 360", 0.492, 0.441, 0.328, 0.032, "lightgrey"],
-  ],
   "atari-5200-two-port": [
     ["top", "ATARI 5200", 0.151, 0.607, 0.133, 0.025, "silver"],
     ["top", "POWER ON/OFF", 0.928, 0.715, 0.065, 0.012, "red"],

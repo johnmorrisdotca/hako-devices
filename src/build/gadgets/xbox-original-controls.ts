@@ -2,7 +2,7 @@ import { DUKE } from "../../xbox-original-moving.ts";
 import { roundButton } from "../buttons.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import { circle, facing, type Piece, place, type Point, type Press, sheet, skin, solid, turned } from "../solid.ts";
-import { arms, button, buttonCrown, dpad, facingOut, letter } from "./controllers.ts";
+import { arms, button, dpad, facingOut, letter } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
 import { printed } from "./printed.ts";
 import { face, type Pad } from "./xbox-original-shell.ts";
@@ -108,11 +108,8 @@ function keys(pad: Pad, controls: Key[]): Piece[] {
       ...button(name, travel, mat, r, height, at, { dome, edge: 1.15, gap: 0.55, seg: 12 }),
       // A skirt in the well supports the moving cap on a sloping shoulder.
       ...Math.abs(x) >= 48 ? [turned("hole", [[r+0.15,-4.5],[r+0.15,0],[0,0.08]], place(x, face(pad,x,z)-0.5, z), mesh, 10)] : [],
-      ...!ink ? [] : pad.key === DUKE ? [letter(ink, name.toUpperCase(), 5.7, 0.92,
-        at.clone().multiply(place(0,0,height+dome)), { ...mesh, press: { names: [name], travel } })]
-        : printed(ink, name.toUpperCase(), 5.7, at.clone().multiply(place(0,0,height)), {
-          only: "mesh", weight: 0.16, on: buttonCrown(r - 1.15, dome), press: { names: [name], travel },
-        }),
+      ...ink ? [letter(ink, name.toUpperCase(), 5.7, 0.92,
+        at.clone().multiply(place(0,0,height+dome)), { ...mesh, press: { names: [name], travel } })] : [],
     ];
   });
 }
@@ -126,12 +123,6 @@ function window(pad: Pad, z: number, radius: number): Piece[] {
     solid("hole", layer(circle(radius+0.9, 32), -1.8, 0.8), at, mesh),
     turned(gloss, [[radius,-1],[radius,0.8],[radius-0.6,1.4],[inner,2.3],[0,3.1]],
       place(0,y,z), { weight: 0.55, plain: true }, 30, 24),
-    ...pad.key === DUKE ? [] : printed("pad-lime-ink", "XBOX", 3.6, facing.top(0,y,z+5.2), {
-      wide: 19.5, weight: 0.16, on: (x,v) => {
-        const r = Math.hypot(x,5.2-v);
-        return r < inner ? 3.1 - 0.8*r/inner : 2.3 - 0.9*(r-inner)/(radius-0.6-inner);
-      },
-    }),
   ];
 }
 

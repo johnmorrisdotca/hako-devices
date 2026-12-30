@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- Printed words have new lettering: each letter is one clean shape with round curves, letters no longer touch and neighbouring words no longer run together. / 印字の文字を作り直しました。一文字ずつがすき間や重なりのない一つの形になり、曲線が丸くなりました。文字どうしが触れず、隣の単語ともくっつきません。
+- The Raspberry Pi boards carry the word “Raspberry” in plain lettering, without the berry mark. / Raspberry Pi の基板に「Raspberry」の文字を描きました。実のマークは描いていません。
 - Storage devices, controllers, small consoles, boards and other accessories carry the names their photographs show, and words that crossed a part were moved to their own place or left off. / ストレージ機器、コントローラー、小型のゲーム機、基板、周辺機器に、写真で読める名前を描きました。部品に重なっていた文字は、本来の位置に移すか、外しました。
 - Action cameras, Palm and Visor handhelds, MessagePads, Apple printers, more telephones and many Galaxy Tab, Nexus and Surface tablets carry the names their photographs show. Where a name is printed, the blank frame that stood for it is gone. No logos are drawn. / アクションカメラ、Palm と Visor、MessagePad、Apple のプリンター、さらに多くの電話と Galaxy Tab、Nexus、Surface のタブレットに、写真で読める名前を描きました。名前を描いた場所の空の枠はなくしました。ロゴは描いていません。
 - Consoles and their controllers carry the words printed on them, where a photograph shows them: the Atari, Sega, Nintendo, PlayStation, Xbox, ColecoVision and Intellivision machines, makers’ and model names included. No logos are drawn. / Atari、セガ、任天堂、PlayStation、Xbox、ColecoVision、Intellivision の本体とコントローラーに、写真で確認できる文字を描きました。メーカー名と機種名も含みます。ロゴは描いていません。
