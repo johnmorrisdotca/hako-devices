@@ -11,3 +11,4 @@ playwright-report/
 coverage/
 .env*
 !.env.example
+.vitest-reports/
