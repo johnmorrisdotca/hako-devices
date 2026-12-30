@@ -106,8 +106,8 @@ function toggle(name: string, x: number): Piece[] {
 
 /** The words over and beside the switches, and the name of the system over the mouth. */
 function words(model: Model, switches: readonly (readonly [string, number])[]): Piece[] {
-  const say = (mat: "rainbow-orange" | "rainbow-red" | "console-white", text: string, x: number, y: number, high = 3.7) =>
-    letter(mat, text, high, high * 0.21, onPanel(x, y, 0.3), { step: high * 0.9, only: "mesh" });
+  const say = (mat: "rainbow-orange" | "rainbow-red" | "console-white", text: string, x: number, y: number, high = 3.7, wide?: number) =>
+    letter(mat, text, high, high * 0.21, onPanel(x, y, 0.3), { step: high * 0.9, wide, only: "mesh" });
   const six = sixer(model);
   const above: Record<string, readonly string[]> = { power: ["POWER"], colour: ["TV TYPE"], select: ["GAME", "SELECT"], reset: ["GAME", "RESET"], "left-difficulty": ["LEFT", "DIFFICULTY"], "right-difficulty": ["RIGHT", "DIFFICULTY"] };
   const beside: Record<string, readonly string[]> = { power: ["ON", "OFF"], colour: ["COLOR", "B W"], "left-difficulty": ["A", "B"], "right-difficulty": ["A", "B"] };
@@ -117,7 +117,7 @@ function words(model: Model, switches: readonly (readonly [string, number])[]): 
       const mat = name === "power" ? "rainbow-red" : "rainbow-orange";
       const side = six ? 12.5 : -13.5;
       return [
-        ...above[name].map((text, i) => say(mat, text, x, 11 + (above[name].length - 1 - i) * 4.8)),
+        ...above[name].map((text, i) => say(mat, text, x, 11 + (above[name].length - 1 - i) * 4.8, 3.7, 24)),
         ...(beside[name] ?? []).map((text, i) => say(mat, text, x + side, i ? -14 : -1, 3.3)),
       ];
     }),

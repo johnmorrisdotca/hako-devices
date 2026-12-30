@@ -2,6 +2,7 @@ import type { Making } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import { atDepth, circle, facing, inset, type Piece, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
 import { modeHole, modes, offset, pin, rim, rocker, roundKey, withBack } from "./game-and-watch-parts.ts";
+import { badge, gameName, label } from "./game-and-watch-words.ts";
 
 const chrome = "watch-chrome";
 const panel = "watch-satin";
@@ -104,6 +105,15 @@ const upright = (key: string, vertical: boolean): Making => (_lay, state) => {
     ...modes("console-silver", chrome, at(4, 7), 8.4),
     ...pin("reset", chrome, at(-11, 7), 1),
     ...pin("alarm", chrome, at(19, 7), 1),
+    ...badge(at(-16.5, 112, 0.9), 8.5),
+    ...label("plastic-white", "Nintendo", 3.4, at(10, 113.6, 0.92)),
+    ...label("plastic-white", "SUPER COLOR", 2.4, at(8, 108.6, 0.92)),
+    ...label("plastic-black", gameName(key), 2.8, at(0, 101.3, 1.06)),
+    ...label("plastic-black", vertical ? "LEFT RIGHT" : "LEFT  RIGHT", 1.5, at(-14, 12.4, 1.06)),
+    ...label("plastic-black", vertical ? "UP DOWN" : "SHOOTER", 1.5, at(14, 12.4, 1.06)),
+    ...["GAME A", "GAME B", "TIME"].flatMap((text, i) => label("plastic-black", text, 1.1, at(4 + (i - 1) * 8.4, 3.2, 1.06))),
+    ...label("plastic-black", "ACL", 1.1, at(-11, 3.2, 1.06)),
+    ...label("plastic-black", "ALARM", 1.1, at(19, 3.2, 1.06)),
   ];
   const screws: Point[] = [[-19, 52], [0, 52], [19, 52], [-19, -52], [0, -52], [19, -52]];
   return withBack({ pieces }, key, state, "plastic-dove-grey", facing.back(0, 60.5, -6.5), screws, [11, 28], 22, 31);

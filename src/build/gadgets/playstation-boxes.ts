@@ -11,6 +11,7 @@ import { circle, facing, inset, type Piece, place, type Point, pushed, roundRect
 import { letter } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /** A flat part of a top deck: an outline seen from above ([x, away from the viewer]) from one height to another, its upper edge rounded. */
 const deck = (mat: Material, outline: readonly Point[], y0: number, y1: number, edge: number, holes: readonly (readonly Point[])[] = [], weight = 1.2) =>
@@ -76,8 +77,10 @@ export function psOne(_lay?: Lay, state?: DeviceState): Doored {
       // the front: two sockets for pads, and over each the flap of a memory card
       ...[-36, 36].flatMap((x) => [
         ...padSocket(front(x, 13, -0.9), "plastic-light-grey"),
+        ...printed("band-grey", x < 0 ? "1" : "2", 3.6, top(x, 63)),
         sheet("grey-shade", roundRect(50, 8.6, 1.4, 2), front(x, 24.6, -0.1), { weight: 0.4 }),
         pushed("plastic-light-grey", roundRect(48.4, 7.2, 1, 2), 0.8, 0.3, front(x, 24.6, -0.3), { weight: 0.45 }, 1),
+        ...printed("plastic-grey", "MEMORY CARD", 2.1, front(x, 24.6, 0.5), { wide: 25 }),
       ]),
       // the back: the picture and sound socket, the low voltage socket and two screws
       pushed("plastic-light-grey", roundRect(28, 13, 1, 2), 0.8, 0.3, back(16, 16, -0.5), { weight: 0.55 }, 1),
@@ -93,6 +96,8 @@ export function psOne(_lay?: Lay, state?: DeviceState): Doored {
     doors: [doorOf("ps-one-scph-100", "lid", state, {
       pieces: [
         deck(ONE_WHITE, LID, 34, 38, 2.6, [], 0.9),
+        ...printed("plastic-dove-grey", "SONY", 4.4, facing.top(0, 38, -35), { wide: 24, weight: 0.17 }),
+        ...printed("plastic-dove-grey", "PS one", 3.3, facing.top(0, 38, 42), { wide: 14 }),
         stood("plastic-light-grey", roundRect(76, 3.4, 1.2, 2), 2.6, 1, place(0, 34.6, -70), { weight: 0.5 }, 2),
         // inside the lid: the raised rim that shuts over the disc, its ribs and the clamp over the spindle
         sheet("grey-shade", circle(58, 48), facing.bottom(0, 34, 4), { weight: 0.3, lift: 0.04, only: "mesh" }),

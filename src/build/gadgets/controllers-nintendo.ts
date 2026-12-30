@@ -1,16 +1,16 @@
 // The controllers of the Japanese and American consoles of the eighties and the early nineties. Faces are traced from photographs taken straight from above, heights measured from slanted ones.
-import * as THREE from "three";
 import { WIRES } from "../../moving.ts";
 import type { Material, Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { atDepth, atHeight, bar, cable, circle, dots, facing, type Gadget, inset, moveAll, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, trailing, turned } from "../solid.ts";
-import { layWire } from "../wire.ts";
-import { arms, button, cord, dpad, facingOut, letter, roundCross } from "./controllers.ts";
+import { wireToPlug } from "../wire.ts";
+import { arms, button, dpad, facingOut, letter, roundCross } from "./controllers.ts";
 import { seam } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /** The plug of the first American console, its shoulder at z = 0, its nose towards +Z: seven round sockets in a nose with two cut corners, a ribbed grip and a neck. */
 const nesPlug = (at: ReturnType<typeof place>): Piece[] => {
-  const nose: Point[] = [[4.8, -8.2], [4.8, 8.2], [-1.4, 8.2], [-5, 4.6], [-5, -4.6], [-1.4, -8.2]];
+  const nose: Point[] = [[4.8, -8.2], [4.8, 8.2], [-0.4, 8.2], [-5, 3.6], [-5, -4.6], [-1.4, -8.2]];
   const rib = (side: number, i: number) => bar("rubber", 11.6, 0.8, 1.3, 0, place(0, side * 10.5, -3.6 - i * 2.2), { weight: 0.2, group: `ribs${side}`, only: side > 0 ? undefined : "mesh" });
   return moveAll(at, [
     solid("rubber", skin([atDepth(roundRect(10.4, 12, 1.4, 2), -32), atDepth(roundRect(10.4, 12, 1.4, 2), -19), atDepth(roundRect(14.6, 21, 1.6, 2), -15.4), atDepth(roundRect(14.6, 21, 1.6, 2), -0.6), atDepth(roundRect(13.4, 19.8, 1.2, 2), 0)], 30), place(), { weight: 0.9 }),
@@ -25,7 +25,7 @@ const nesPlug = (at: ReturnType<typeof place>): Piece[] => {
 };
 
 /** The flat brick of 1985: 123.4 by 53.2 by 17.5 mm, a dark plate with four grey stripes, the cross at the left, two red buttons in white squares at the right. */
-export function nesController(): Gadget {
+export function nesController(lay?: Lay): Gadget {
   const [W, D, H, PART] = [123.4, 53.2, 17.5, 6.6];
   const ring = ([y, by]: readonly [number, number]) => atHeight(inset(roundRect(W, D, 2.2, 3), by), y);
   const top = (x: number, y: number, out = 0) => facing.top(x, H + out, -y);
@@ -36,8 +36,11 @@ export function nesController(): Gadget {
   };
   const arrow: Point[] = [[-1.4, 0], [-1.4, 2.2], [-2.6, 2.2], [0, 4.8], [2.6, 2.2], [1.4, 2.2], [1.4, 0], [-1.4, 0]];
   const [px, py] = [-39.9, -4.9];
+  const run = WIRES["nes-controller"];
+  const plugAt = lay?.plug ?? place(64, 10.9, -90, 0, 62, 0);
   const pieces: Piece[] = [
-    ...trailing([...nesPlug(place(-24, 11, -76, 0, 180, 0)), cord("rubber", [[-26.2, 9, -20], [-26.2, 9, -29], [-25.4, 9.6, -35], [-24, 10.9, -42], [-24, 11, -45]], 2.1)]),
+    cable("rubber", wireToPlug(run, [-26.2, 9.2, -D / 2 - 0.3], plugAt, [0, 0, -33], lay?.coil ?? [-43, -103]), run.thick),
+    ...trailing(nesPlug(plugAt)),
     solid("console-silver", skin([[0, 0.9], [0.3, 0.25], [0.9, 0], [PART - 0.15, 0]].map((r) => ring(r as [number, number])), 45), place(), { weight: 1.4, line: skin([ring([0, 0]), ring([PART - 0.15, 0])]) }),
     solid("hole", skin([ring([PART - 0.3, 0.35]), ring([PART + 0.3, 0.35])], 30, [false, false]), place(), { weight: 0, only: "mesh" }),
     solid("console-silver", skin([[PART + 0.15, 0], [H - 1.3, 0], [H - 0.4, 0.4], [H, 1.3]].map((r) => ring(r as [number, number])), 45), place(), { weight: 1.4, line: skin([ring([PART + 0.15, 0]), ring([H, 0])]) }),
@@ -129,7 +132,6 @@ function dogbone(seg = 22): Point[] {
 function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): Gadget {
   const run = WIRES[cordOf];
   const plugAt = lay?.plug ?? place(64, 7.8, -90, 0, 62, 0);
-  const nose = new THREE.Vector3(0, 0, 1).transformDirection(plugAt);
   const [H, PART] = [15, 5.6];
   const body: Material = "pad-grey";
   const plan = dogbone();
@@ -160,7 +162,7 @@ function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): G
   const spots = { y: [27.5, 0], x: [41.3, 10.5], b: [41.3, -10.8], a: [55.1, 0] } as const;
   const names = { y: [19.1, -6.1], x: [50.4, 17.4], b: [32.9, -17], a: [64, 6.3] } as const;
   const pieces: Piece[] = [
-    cable("rubber", layWire({ from: [-0.5, 6.8, -33.2], out: [0, -1], to: new THREE.Vector3(0, 0, -33).applyMatrix4(plugAt).toArray(), into: [nose.x, nose.z], length: run.length, thick: run.thick, coil: lay?.coil ?? [-42, -106] }), run.thick),
+    cable("rubber", wireToPlug(run, [-0.5, 6.8, -33.2], plugAt, [0, 0, -33], lay?.coil ?? [-42, -106]), run.thick),
     ...trailing(superPlug(plugAt)),
     shoulder(-1),
     shoulder(1),
@@ -171,6 +173,13 @@ function superPad(colours: PadColours, cordOf: keyof typeof WIRES, lay?: Lay): G
     seam([...circle(17.05, 40), [17.05, 0]], 0.35, top(-41.7, -0.2), { mat: "pad-dove", weight: 0.2 }),
     ...dpad("plug-grey", 23.6, 8, 2.8, top(-41.8, -0.2), { dimple: 2.3, dip: 0.8, gap: 0.75 }),
     ...[0, 90, 180, 270].map((a) => seam([[-1.9, 0], [1.9, 0], [0, 3.6], [-1.9, 0]], 0.25, top(-41.8, -0.2, 3.2).multiply(place(0, 0, 0, 0, 0, a)).multiply(place(0, 6.2, 0)), { mat: "console-ash", weight: 0, only: "mesh", press: arms() })),
+    ...(cordOf === "snes-controller" ? [
+      ...printed("console-key", "SUPER NINTENDO", 5.6, top(-5.9, 21.2), { wide: 33.3, weight: 0.09, lean: 0.18, only: "mesh" }),
+      ...printed("console-key", "ENTERTAINMENT SYSTEM", 1.5, top(-5.9, 16.5), { wide: 33.5, lean: 0.18 }),
+    ] : [
+      ...printed(colours.words, "Nintendo", 3.7, top(-9.6, 23), { wide: 22.7, weight: 0.19 }),
+      ...printed(colours.words, "SUPER FAMICOM", 2.5, top(-3.9, 18.6), { wide: 34, weight: 0.17 }),
+    ]),
     // select and start
     ...[-13.6, 2.1].flatMap((x, i) => [
       sheet("hole", lozenge(8.5, 2.05), tilt(x, -4.6, 38), { weight: 0.3, lift: 0.08 }),

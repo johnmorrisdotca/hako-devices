@@ -1,6 +1,6 @@
 // The controller of the cube-shaped console of 2001 (DOL-003): 139.7 mm across and 101.6 mm long, and 63.5 mm tall as it lies (the Computer History Museum's record, in inches).
 // Its outline and the places of its keys are followed on a public domain photograph taken straight at its face (Wikimedia Commons, Gamecube-controller-breakdown, by Evan-Amos), in that photograph's pixels, and
-// its heights on the view from the side in the same picture. No name on any side: only the letters that say which key is which, in plain strokes of our own.
+// its heights on the view from the side in the same picture.
 import * as THREE from "three";
 import { WIRES } from "../../moving.ts";
 import { stick } from "./controller-stick.ts";
@@ -10,8 +10,9 @@ import { type Inside, padGeometry, reach, swell } from "../shell.ts";
 import { cable, circle, facing, type Gadget, inset, moveAll, type Piece, type Point, type Press, place, pushed, roundRect, sheet, skin, solid, stud, trailing, turned } from "../solid.ts";
 import { layWire } from "../wire.ts";
 import { crossOf } from "./consoles-early.ts";
-import { arms, button, dpad, letter } from "./controllers.ts";
+import { arms, button, buttonCrown, dpad } from "./controllers.ts";
 import { seam } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /** The photograph: its pixels to a millimetre, and the pixel that is the middle of the controller. */
 const PX = 7.91;
@@ -142,14 +143,14 @@ const roundPlug = (at: Frame): Piece[] =>
 export function gamecubeController(lay?: Lay): Gadget {
   const run = WIRES["nintendo-gamecube-controller"];
   const [body, key]: Material[] = ["plastic-indigo", "pad-grey"];
-  const sign = (word: string, mat: Material, x: number, z: number, y: number, name: string, travel: number) => letter(mat, word, 4.2, 0.6, top(x, z, y), { only: "mesh", press: { names: [name], travel } });
+  const panel = (z: number) => (x: number, y: number) => over(x, z - y, reach(PLAN, x, z - y));
   const beans = (["y", "x"] as const).flatMap((name, i): Piece[] => {
     const shape = bean(i ? 68 : -33, i ? 90 : -3);
     const middle = ((i ? 79 : -18) * Math.PI) / 180;
     return [
       sheet("hole", inset(shape, -0.4), top(A[0], A[1]), { weight: 0, lift: 0.08, only: "mesh" }),
       pushed(key, shape, 3, 1, top(A[0], A[1]), { weight: 0.6, crease: 180, press: { names: [name], travel: 1.2 } }, 2),
-      sign(name.toUpperCase(), "pad-ash", A[0] + 15 * Math.sin(middle), A[1] - 15 * Math.cos(middle), FACE + 3, name, 1.2),
+      ...printed("console-key", name.toUpperCase(), 4.2, top(A[0] + 15 * Math.sin(middle), A[1] - 15 * Math.cos(middle), FACE + 3), { weight: 0.14, only: "mesh", press: { names: [name], travel: 1.2 } }),
     ];
   });
   const press = (side: 1 | -1): Press => ({ names: [side < 0 ? "l" : "r"], travel: 5 });
@@ -160,6 +161,8 @@ export function gamecubeController(lay?: Lay): Gadget {
     // the sleeve the cord leaves through, in the middle of the far edge
     stud("rubber", 3.2, 4.5, 0.6, facing.back(0, 38, -50), { weight: 0.3, plain: true }, 14),
     solid(body, padGeometry(PLAN, over, cut, 2.5), place(), { weight: 1.5, crease: 180, line: padGeometry(PLAN, over, under, 9) }),
+    ...printed("console-white", "NINTENDO", 2.4, top(0, -42.3, 0), { wide: 31.5, weight: 0.2, on: panel(-42.3) }),
+    ...printed("console-white", "GAMECUBE", 3, top(0, -38.4, 0), { wide: 33, weight: 0.2, on: panel(-38.4) }),
     ...([-1, 1] as const).flatMap((side) => [chin(side), lip(side)].map((shape) => solid(body, shape, place(), { weight: 0, only: "mesh" }))),
     // the two drums before the grips, and for the drawing their faces and those of the two upper lobes; the dish round the stick
     ...[-1, 1].map((side) => turned(body, [[17.2, 35.5], [18.3, 36.8], [18.3, DRUM - 1.2], [17.1, DRUM]], place(side * PAD[0], 0, PAD[1]), { weight: 1.2, crease: 180 }, 44, 18)),
@@ -178,11 +181,15 @@ export function gamecubeController(lay?: Lay): Gadget {
     // the cross's underside, which shows under the arm that comes up when it leans
     sheet(key, crossOf(17.9, 6.4), top(PAD[0], PAD[1], DRUM).multiply(place(0, 0, 0, 180, 0, 0)), { weight: 0, lift: 0, only: "mesh", press: arms() }),
     ...stick("c", "pad-yellow", top(-PAD[0], PAD[1], DRUM), 10.8, [9.6, 3.6, 5.6, 8.2], false),
+    ...printed("button-yellow-shade", "C", 3.9, top(-PAD[0], PAD[1], DRUM + 8.2), {
+      wide: 2.4, on: buttonCrown(4.6, 0.6), press: { names: ["c-up", "c-down", "c-left", "c-right"], travel: 2.2 },
+    }),
+    ...printed("pad-grey", "START/PAUSE", 2.1, top(-0.4, -23.6, PANEL), { wide: 15.6, weight: 0.12 }),
     ...button("start", 0.8, key, 3.2, 1.6, top(-0.4, -16.9, PANEL), { dome: 0.4 }),
     ...button("a", 1.5, "button-jade", 8.2, 3, top(A[0], A[1]), { dome: 0.8, edge: 0.9 }),
-    sign("A", "jade-shade", A[0], A[1], FACE + 3.8, "a", 1.5),
+    ...printed("jade-shade", "A", 4.2, top(A[0], A[1], FACE + 3), { weight: 0.14, on: buttonCrown(7.3, 0.8), only: "mesh", press: { names: ["a"], travel: 1.5 } }),
     ...button("b", 1.2, "button-scarlet", 5.2, 2.6, top(26.4, -9.7), { dome: 0.6, edge: 0.8 }),
-    sign("B", "red-shade", 26.4, -9.7, FACE + 3.2, "b", 1.2),
+    ...printed("red-shade", "B", 4.2, top(26.4, -9.7, FACE + 2.6), { weight: 0.14, on: buttonCrown(4.4, 0.6), only: "mesh", press: { names: ["b"], travel: 1.2 } }),
     ...beans,
     // the blue key on the right shoulder, before the trigger
     pushed("pad-blue", roundRect(24, 5, 2.4, 3), 2.6, 1, place(46.3, 44.6, -40.9, 0, -24, 0).multiply(place(0, 0, 0, -135, 0, 0)), { weight: 0.6, crease: 180, press: { names: ["z"], travel: 1 } }, 2),

@@ -1,5 +1,6 @@
 // The smaller Mega Drive / Genesis bodies of 1993 and 1998. No page states their sizes: they are judged from photographs against the 118 mm cartridge.
 import { port } from "../ports.ts";
+import { printed } from "./printed.ts";
 import { filleted } from "../forms.ts";
 import type { Material } from "../kit.ts";
 import { atHeight, bar, circle, dots, facing, type Gadget, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stood } from "../solid.ts";
@@ -118,11 +119,11 @@ export function masterSystemTwo(): Gadget {
     pieces: [
       solid("plastic-black", skin([atHeight(inset(plan, 4), 0), atHeight(inset(plan, 1), 4), atHeight(plan, 24)], 30), place(), { weight: 1.4 }),
       solid("plastic-grey", skin([atHeight(plan, 24), atHeight(inset(plan, 1.6), 40), atHeight(inset(plan, 6), 49), atHeight(inset(plan, 15), deck)], 30), place(), { weight: 1.6 }),
-      // the drum at the back, its black face and the maker's words as two bars
+      // the drum at the back, its black face and the two names on it
       solid("plastic-grey", skin(drum(72), 30), place(), { weight: 1.1 }),
       solid("plastic-gloss", skin(drum(64).map((ring, i) => ring.map(([x, y, z]): [number, number, number] => [x + (i ? 0.4 : -0.4), y + 0.8, z])), 30), place(), { weight: 0.8 }),
-      sheet("console-white", roundRect(40, 6, 1, 1), facing.top(0, deck + 15.2, -38), { weight: 0.3 }),
-      sheet("console-scarlet", roundRect(82, 6, 1, 1), facing.top(0, deck + 15.2, -27), { weight: 0.3 }),
+      ...printed("console-white", "SEGA", 6, facing.top(0, deck + 15.1, -34.5), { wide: 34, weight: 0.2 }),
+      ...printed("print-red", "Master System II", 4.4, facing.top(0, deck + 15.1, -27), { wide: 72, weight: 0.15 }),
       // the way in, seen as a slot behind the drum
       sheet("hole", roundRect(122, 14, 3, 3), facing.top(0, deck + 15.1, -45), { weight: 0.8 }),
       // the white key that halts the game, and the power switch

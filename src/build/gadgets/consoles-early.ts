@@ -243,7 +243,7 @@ export function famicom(_lay?: Lay, state?: DeviceState): Doored {
       ...pinJack("steel", 4.4, 5, facing.back(-32, 7.4, -109.6)),
       ...mirrored((s) => [
         solid("rubber-ash", skin([atDepth(circle(7, 20), 0), atDepth(circle(5.4, 20), 5)], 30), facing.back(s * 60, 17, -108), { weight: 0.7, plain: true }),
-        wire("rubber", [[s * 70, 27, -78], [s * 70, 29, -92], [s * 70, 30, -108], [s * 69, 27, -124], [s * 65, 20, -124], [s * 60, 17, -110]], 2.4, { weight: 0.9, cordOf: s > 0 ? "controller-2" : "controller-1" }),
+        wire("rubber", [[s * 67.4, 43.8, -78.4], [s * 67.4, 43.8, -87], [s * 70, 37, -108], [s * 69, 27, -124], [s * 65, 20, -124], [s * 60, 17, -120], [s * 60, 17, -113]], 2.6, { weight: 0.9, cordOf: s > 0 ? "controller-2" : "controller-1" }),
       ]),
       ...[[-60, 94], [60, 94], [-60, -94], [60, -94]].map(([x, z]) => sheet("rubber", circle(6, 18), facing.bottom(x, 0, z), { only: "mesh" })),
     ],

@@ -1,6 +1,7 @@
 import type { Making } from "../doors.ts";
 import { atDepth, circle, facing, inset, type Piece, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
 import { modeHole, modes, offset, pin, rim, roundKey, withBack } from "./game-and-watch-parts.ts";
+import { badge, gameName, label } from "./game-and-watch-words.ts";
 
 const gold = "watch-champagne";
 const shell = "watch-wine";
@@ -99,6 +100,11 @@ const goldBody = (key: string, four: boolean, lion = false): Making => (_lay, st
     ...controls.flatMap(({ x, y, name }) => roundKey(name, "watch-crimson", shell, radius, front(x, y))),
     ...modes("plastic-beige", shell, front(12.5, 10), 10.5),
     ...pins.flatMap((x, i) => pin(i === 0 ? "reset" : "alarm", shell, front(x, 10), 0.9)),
+    ...badge(front(-36.5, 51.5, 0.95), 11.5),
+    ...label("plastic-black", gameName(key), 2.8, front(35.5, 54.5, 0.95)),
+    ...["GAME A", "GAME B", "TIME"].flatMap((word, i) => label("plastic-black", word, 1.5, front(2 + i * 10.5, 13.9, 0.95))),
+    ...["ACL", "ALARM"].flatMap((word, i) => label("plastic-black", word, 1.4, front(pins[i], 13.4, 0.95))),
+    ...(four ? [] : ["LEFT", "RIGHT"].flatMap((word, i) => label("plastic-black", word, 2, front(i ? 36 : -36, 26.5, 0.95)))),
   ];
   const back = facing.back(0, 31.5, -5.75);
   const screws: Point[] = [[-40, 25], [0, 25], [40, 25], [-40, -24], [0, -24], [40, -24]];

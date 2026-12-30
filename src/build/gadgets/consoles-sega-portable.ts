@@ -54,8 +54,6 @@ export function nomad(): Doored {
     ...(["A", "B", "C"] as const).map((name, i) => letter("console-pale", name, 4, 0.7, face(50 + i * 14, 34 + i * 3.6, 0.1))),
     sheet("console-scarlet", circle(1.8, 14), face(54, 85), { weight: 0.4, lift: 0.2 }),
     ...(["mode", "start"] as const).map((name, i) => pushed("plastic-char", roundRect(12, 5.4, 2.7, 4), 2.6, 0.8, face(16 + i * 17, 11 + i * 2.6, -0.6).multiply(place(0, 0, 0, 0, 0, 22)), press(name, 0.8))),
-    // the maker's words, as plain bars
-    sheet("console-silver", roundRect(34, 5, 1, 1), face(-34, 12), { weight: 0.3, lift: 0.2 }),
     // on top: the cartridge's way in, the adapter's jack and the red power switch
     sheet("hole", roundRect(124, 17, 3, 3), facing.top(0, H, -4), { weight: 0.9, lift: 0.2 }),
     sheet("plastic-char", roundRect(116, 8, 2, 2), facing.top(0, H, -4), { weight: 0.4, lift: 0.3 }),

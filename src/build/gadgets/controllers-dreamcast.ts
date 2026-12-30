@@ -2,7 +2,6 @@
 // Its outline and the places of its keys are taken from a public domain photograph taken at its face (Wikimedia Commons, Sega-Dreamcast-Cont-n-VMU, by Evan-Amos): the two halves of that outline are laid over each other,
 // because the photograph looks a little from the right, and a few smooth curves are fitted to their mean. The body is built along those curves, so its edge, its silhouette and the light on it run smoothly.
 // The open end with its two slots and the triggers are measured on photographs that may only be looked at. Heights are estimates.
-// No name and no mark on any side: only the letters that say which key is which, in plain strokes of our own.
 import * as THREE from "three";
 import { WIRES } from "../../moving.ts";
 import { roundButton } from "../buttons.ts";
@@ -14,10 +13,11 @@ import { cable, circle, facing, type Gadget, inset, moveAll, type Piece, type Po
 import { layWire } from "../wire.ts";
 import { crossOf } from "./consoles-early.ts";
 import { chain, cut, mended, outlineOf, type Post, posts, type Ring, type Shell, type Strip, worked } from "./controller-shell.ts";
-import { arms, button, dpad, letter } from "./controllers.ts";
+import { arms, button, buttonCrown, dpad } from "./controllers.ts";
 import { curveAt, ease, part } from "./controllers-gamecube.ts";
 import { layer } from "./flat-shell.ts";
 import { seam } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /** The round middle part: its middle, the radius of the line round it on the face, and the radius of its far edge, which is the outline there. */
 const DISC = [-18.5, 50, 54.8] as const;
@@ -244,7 +244,7 @@ export function dreamcastController(lay?: Lay): Gadget {
   const [body, deck, key]: Material[] = ["unit-white", "unit-shade", "pad-grey"];
   const round4 = (name: string, mat: Material, shade: Material, x: number, z: number): Piece[] => [
     ...button(name, 1.2, mat, 5.4, 3, top(x, z), { dome: 0.8, edge: 0.9 }),
-    letter(shade, name.toUpperCase(), 4.2, 0.6, top(x, z, 3.8), { only: "mesh", press: { names: [name], travel: 1.2 } }),
+    ...printed(shade, name.toUpperCase(), 4.2, top(x, z, 3), { weight: 0.14, on: buttonCrown(4.5, 0.8), only: "mesh", press: { names: [name], travel: 1.2 } }),
   ];
   const start = filleted([[0, 8, 1.4], [-7.5, -4.5, 1.4], [7.5, -4.5, 1.4]], 3);
   const trigger = (side: 1 | -1): Piece =>
@@ -273,6 +273,7 @@ export function dreamcastController(lay?: Lay): Gadget {
     // the raised part: the wall it stands on, and its top with the window
     solid(deck, wedge(layer(above(WALL), -15, 0)), facing.top(0, DECK, 0), { weight: 0, only: "mesh" }),
     solid(deck, wedge(layer(above(ISLAND), 0, 2.5, [WINDOW], [0, 0.8])), facing.top(0, DECK, 0), { weight: 1, line: wedge(layer(above(ISLAND), 0, 2.5, [WINDOW])) }),
+    ...printed("plug-grey", "Dreamcast", 2.9, facing.top(0, DECK + 2.5, -56.5), { wide: 18.5, on: (_, y) => 0.06 * (56.5 + y) }),
     ((line) => ({ ...line, mesh: wedge(line.mesh) }))(seam([...roundRect(34.4, 31.9, 3.5, 3), roundRect(34.4, 31.9, 3.5, 3)[0]].map(([x, y]): Point => [x, y + 34]), 0.4, facing.top(0, DECK + 2.54, 0), { mat: "usb-white-shade", weight: 0, only: "mesh" })),
     // the line round the middle part, from the corner beside the right wing round the player's side to the corner beside the left wing
     solid("unit-shade", lineOn(ROUND, 0.7), place(), { weight: 0.4, line: lineOn(ROUND, 0.16) }),
@@ -285,6 +286,7 @@ export function dreamcastController(lay?: Lay): Gadget {
     ...round4("a", "button-scarlet", "red-shade", 45.8, -2.2),
     sheet("hole", inset(start, -0.5), top(0, 33), { weight: 0, lift: 0.08, only: "mesh" }),
     pushed(key, start, 2.6, 0.8, top(0, 33), { weight: 0.6, crease: 180, press: { names: ["start"], travel: 0.8 } }, 2),
+    ...printed("console-stone", "START", 2.1, facing.top(0, 0, 40.4), { wide: 8.6, on: (x, y) => over(x, 40.4 - y) }),
     // the ribbed sleeve the cord leaves through, in the middle of the arch at the player's end
     turned("pad-grey", [[4.6, 0], [4.6, 3], [4, 3.4], [4, 5], [4.4, 5.4], [4.4, 7], [3.8, 7.4], [3.8, 9], [4.2, 9.4], [4.2, 11], [3.4, 13], [2.6, 18]], place(0, 52, 44.3, 90, 0, 0), { weight: 0, plain: true, only: "mesh" }, 16, 10),
     turned("pad-grey", [[4.6, 0], [4.2, 11], [3.4, 13], [2.6, 18]], place(0, 52, 44.3, 90, 0, 0), { weight: 0.4, crease: 180, plain: true, only: "drawing" }, 16, 10),

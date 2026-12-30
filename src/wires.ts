@@ -18,15 +18,16 @@ export interface WireFacts {
   thick: number;
   thickFrom: string | null;
 }
-/** The cords of the wired devices, by key. The first two lengths are one person's own measurements of his own controllers, which he calls approximate (6 ft 2 in and 7 ft 6.75 in); the thicknesses are judged from photographs. */
+/** The NES, SNES and Nintendo 64 lengths are approximate, measured on one set of controllers. Their thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES, ...EARPHONE_WIRES,
   ...DUALSHOCK_WIRES, ...ORIGINAL_WIRES, ...CABLE_WIRES,
   ...Object.fromEntries(Object.entries({ ...WII_U_WIRES, ...IBOOK_WIRES, ...STEAM_WIRES, ...MINI_WIRES, ...CLASSIC_WIRES }).filter(([key]) => deviceByKey(key))),
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
+  "nes-controller": { length: 2273, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.2, thickFrom: null },
   "nintendo-64-controller": { length: 1880, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4, thickFrom: null },
   "snes-controller": { length: 2305, lengthFrom: "https://tasvideos.org/Forum/Posts/326288", thick: 4.4, thickFrom: null },
-  // nobody states the Japanese pad's: people who had one remember two to three feet, so this is an estimate
+  // Owners remember two to three feet, so the length is an estimate.
   "super-famicom-controller": { length: 900, lengthFrom: null, thick: 4.4, thickFrom: null },
   // nobody states the keyboard cord's length: an estimate, of the wound cord as it lies slack, not pulled straight (a museum's own measures 686 mm as it lies)
   "amiga-1000-keyboard": { length: 760, lengthFrom: null, thick: 4.2, thickFrom: null },

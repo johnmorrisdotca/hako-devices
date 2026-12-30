@@ -1,7 +1,6 @@
 // The cube-shaped console of 2001 (DOL-001): 150 mm wide, 161 mm deep with its handle and 110 mm tall (the size the list already has).
 // Its parts are measured on public domain photographs (Wikimedia Commons, Nintendo-GameCube-Console-FL, -BR and -FL-Open, by Evan-Amos): no view is straight on, so no outline is followed.
 // The case alone comes out 140 mm deep on them, which leaves 21 mm for the handle. The underside is measured on a fourth one (Nintendo-GameCube-Console-Bottom-FR). The back's sockets and slits are placed by eye.
-// No name, mark or printed word on any side: the plates and stickers that carry words are drawn blank.
 import { own } from "../ports-own.ts";
 import * as THREE from "three";
 import type { DeviceState } from "../../moving.ts";
@@ -12,6 +11,7 @@ import type { Lay } from "../placing.ts";
 import { bar, circle, facing, inset, type Piece, type Point, place, pushed, roundRect, sheet, skin, softNormals, solid, stud, turned } from "../solid.ts";
 import { button } from "./controllers.ts";
 import { seam, slats } from "./parts.ts";
+import { printed } from "./printed.ts";
 
 /** The case from the back wall to the front wall, and its middle; the front plate stands 1.5 mm before it and the handle 21 mm behind. */
 const [BACK, FRONT] = [-59.5, 79];
@@ -61,6 +61,11 @@ const lid = (): Piece[] => {
     pushed("plastic-indigo", inset(flat(LID), 0.4), 2.4, 0.6, top(0, 0, TOP - 2.4), { weight: 1, crease: 180 }, 2),
     solid("plastic-indigo", faces([ring(outer, TOP - 2.4), ring(outer, DECK + 0.4), ring(inner, DECK + 0.4), ring(inner, TOP - 2.4)], true), place(), { weight: 0.5 }),
     stud("console-soot", 38, 0.7, 0.3, top(0, 5.5), { weight: 0.7 }, 40),
+    ...printed("pad-grey", "NINTENDO", 2.7, top(0, 3, TOP + 0.7), { wide: 37 }),
+    ...printed("console-white", "GAMECUBE", 3.8, top(0, 7.4, TOP + 0.7), { wide: 37, weight: 0.18 }),
+    ...printed("glass-purple", "POWER", 2.4, top(-41.5, -30), { wide: 13, turn: -55 }),
+    ...printed("glass-purple", "RESET", 2.4, top(-47, 45), { wide: 14, turn: -45 }),
+    ...printed("glass-purple", "OPEN", 2.4, top(47, 45), { wide: 11, turn: 45 }),
     turned("plastic-indigo", [[5, TOP - 4], [5, TOP - 6.4], [13, TOP - 6.4], [15, TOP - 5.2], [15, TOP - 2.4]], place(0, 0, 5.5), { weight: 0.5, crease: 180 }, 28, 14),
     stud("disc-silver", 5, 0.4, 0.1, facing.bottom(0, TOP - 4, 5.5), { weight: 0, only: "mesh" }, 14),
     turned("plastic-indigo", [[40, TOP - 2.4], [40, TOP - 4], [42, TOP - 4], [42, TOP - 2.4]], place(0, 0, 5.5), { weight: 0, only: "mesh" }, 40),
@@ -142,6 +147,7 @@ export function gamecube(_lay?: Lay, state?: DeviceState): Doored {
     solid(body, faces([ring(LID, TOP), ring(LID, DECK)], false), place(), { weight: 0, only: live ? undefined : "mesh" }),
     ...(live ? drive() : []),
     ...(live ? [] : lid()),
+    ...printed("indigo-shade", "Nintendo", 3.2, top(34, -51), { wide: 27, weight: 0.16 }),
     seam([...flat(LID), flat(LID)[0]], 0.5, top(0, 0, TOP + 0.03), { mat: "indigo-shade", weight: 0, only: "mesh" }),
     // the three round keys in their rings
     ...(["reset", "power", "open"] as const).flatMap((name): Piece[] => [
@@ -157,9 +163,10 @@ export function gamecube(_lay?: Lay, state?: DeviceState): Doored {
       ...own(circle(6.5, 20), front(x, 61.5, 1.5), { pins: [3, 3], weight: 0.3, lift: 0.1 }),
       ...Array.from({ length: i + 1 }, (_, k) => sheet("pad-ash", circle(0.7, 8), front(x + (k - i / 2) * 2.4, 76, 1.5), { weight: 0, lift: 0.05, only: "mesh" })),
     ]),
-    ...SLOTS.flatMap((x): Piece[] => [
+    ...SLOTS.flatMap((x, i): Piece[] => [
       sheet("pad-ash", roundRect(38, 14, 1.5, 2), front(x, 35.5, 1.5), { weight: 0.4, lift: 0.05 }),
       pushed("pad-grey", roundRect(35.5, 7.5, 0.8, 2), 0.7, 0.2, front(x, 33, 1.5), { weight: 0.3, crease: 180 }, 1),
+      ...printed("pad-ash", i === 0 ? "SLOT A" : "SLOT B", 1.8, front(x, 26.3, 1.5), { wide: 11 }),
     ]),
     ...grille(1),
     ...grille(-1),

@@ -1,7 +1,7 @@
 // The beige towers: the Quadras, the 9500 and 9600, the 6400 and the beige G3 tower.
 import { type DeskSpec, block, onFace, type Piece } from "../../desk.ts";
 import type { Material } from "../../kit.ts";
-import { cdDoor, type Face, plainBack, PLATINUM, power, slot35 } from "./shared.ts";
+import { cdDoor, type Face, named, plainBack, PLATINUM, power, slot35 } from "./shared.ts";
 
 interface Upright {
   W: number;
@@ -56,7 +56,7 @@ export const MAC_QUADRA_800 = tower({
   H: 355.6,
   plinth: 10,
   // no photograph of it was opened: its front follows the 9500's order of bays
-  front: (f) => [...cdDoor(f, -6, 318, 150), f.mark("dark", 0, 298, 186, 1.2), ...slot35(f, -6, 276), f.mark("dark", 0, 254, 186, 1.2), ...power(f, 84, 24)],
+  front: (f) => [...cdDoor(f, -6, 318, 150), f.mark("dark", 0, 298, 186, 1.2), ...slot35(f, -6, 276), f.mark("dark", 0, 254, 186, 1.2), ...power(f, 84, 24), named("Macintosh", -8, 49, 200), named("Quadra 800", -8, 37, 200)],
   // measured off a photograph of a Power Macintosh 8100's back, the same case: the sockets in a column, two power sockets over the vent, four slot covers below
   back: (b) => [
     b.socket("db-25", -65, 232, true),
@@ -83,7 +83,7 @@ export const MAC_9500 = tower({
   H: 429.3,
   plinth: 10,
   sideVent: true,
-  front: (f) => [...cdDoor(f, -10, 392, 150), f.mark("dark", -10, 372, 164, 1.2), ...slot35(f, -10, 348), f.mark("dark", -10, 322, 164, 1.2), f.mark("dark", -10, 278, 164, 1.2), f.mark("dark", 74, 216, 1.2, 412), ...power(f, 84, 34), f.round("light", 84, 56, 2)],
+  front: (f) => [named("PowerPC", -10, 250, 200, 7, "plastic-char", { lean: 0.22 }), named("Power Macintosh", -10, 43, 200), named("9500", -10, 31, 200), ...cdDoor(f, -10, 392, 150), f.mark("dark", -10, 372, 164, 1.2), ...slot35(f, -10, 348), f.mark("dark", -10, 322, 164, 1.2), f.mark("dark", -10, 278, 164, 1.2), f.mark("dark", 74, 216, 1.2, 412), ...power(f, 84, 34), f.round("light", 84, 56, 2)],
   // measured off a photograph of the back: the sockets in a column on the left, two power sockets over the vent, the cards below
   back: (b) => [
     b.socket("db-25", -74, 351, true),
@@ -113,7 +113,12 @@ export const MAC_9600 = tower({
   H: 439.4,
   plinth: 12,
   sideVent: true,
-  front: (f, base) => bayTower(f, 246.4, 439.4, base),
+  front: (f, base) => [
+    ...bayTower(f, 246.4, 439.4, base),
+    named("Power Macintosh", -26, 113, 439.4 / 2),
+    named("8600", -26, 101, 439.4 / 2),
+    named("PowerPC", 97, 320, 439.4 / 2, 7, "plastic-char", { lean: 0.22 }),
+  ],
   back: plainBack,
 });
 
@@ -123,7 +128,7 @@ export const MAC_6400 = tower({
   H: 406.4,
   plinth: 18,
   // from a photograph of a 6500: a slot high up, the disc door, the floppy slot, the button, a band of slits and the foot
-  front: (f) => [f.mark("slot", 0, 372, 110, 5, { r: 1 }), f.mark("dark", 0, 350, 188, 1.2), ...cdDoor(f, 0, 320, 150), f.mark("slot", 0, 276, 92, 4, { r: 1 }), f.round("key", 0, 238, 9), f.mark("dark", 0, 110, 120, 2, { rows: 5, gapY: 2 })],
+  front: (f) => [named("PowerPC", 0, 298, 429.3 / 2, 7, "plastic-char", { lean: 0.22 }), named("Macintosh Performa", 0, 42, 429.3 / 2, 6.5, "plastic-char", { wide: 80 }), named("6400", 0, 30, 429.3 / 2), f.mark("slot", 0, 372, 110, 5, { r: 1 }), f.mark("dark", 0, 350, 188, 1.2), ...cdDoor(f, 0, 320, 150), f.mark("slot", 0, 276, 92, 4, { r: 1 }), f.round("key", 0, 238, 9), f.mark("dark", 0, 110, 120, 2, { rows: 5, gapY: 2 })],
   // measured off a photograph of a 6500's back: the sockets down one side, the power outlet and inlet under the vent
   back: (b) => [
     b.socket("da-15", -53, 388),
@@ -146,7 +151,7 @@ export const MAC_G3_TOWER = tower({
   D: 452.1,
   H: 386.1,
   plinth: 14,
-  front: (f, base) => bayTower(f, 243.8, 386.1, base),
+  front: (f, base) => [...bayTower(f, 243.8, 386.1, base), named("Power Macintosh G3", -26, 90, 452.1 / 2, 6.5, "plastic-char", { wide: 82 }), named("PowerPC", 96, 274, 452.1 / 2, 7, "plastic-char", { lean: 0.22 })],
   back: plainBack,
 });
 
@@ -157,6 +162,8 @@ export const MAC_QUADRA_900 = tower({
   H: 472.4,
   plinth: 8,
   front: (f) => [
+    named("Macintosh", -38, 296, 523.2 / 2, 7),
+    named("Quadra 900", -38, 283, 523.2 / 2, 7),
     f.mark("dark", -74, 240, 1.4, 460),
     f.mark("dark", 20, 362, 180, 1.4),
     ...slot35(f, 26, 410),

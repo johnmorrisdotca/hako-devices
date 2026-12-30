@@ -113,6 +113,8 @@ export interface LaptopSpec {
   notch?: number;
   /** Words printed on it in plain letters: on the deck (measured from the back edge), on the outside of the lid or under the picture (measured up from the hinge), across from the middle. Under the picture, 0 is the middle of the margin. */
   words?: readonly (readonly [on: "deck" | "lid" | "chin", word: string, x: number, at: number, high: number, material: Material, turn?: number])[];
+  /** A word in the middle of the frame over the picture. */
+  top?: string;
   /** The front of the lid around the picture: black glass, or the shell's own frame on the older ones. */
   frame?: Material;
 }
@@ -294,11 +296,16 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
       m.add("plastic-stone-grey", box(1.4, 0.5, L - 14 - from), [x, lid + 0.15, (from + L - 14) / 2], [0, 0, 0], { frame });
     }
   }
-  for (const [on, word, x, at, high, material, turn = 0] of s.words ?? [])
+  const over: NonNullable<LaptopSpec["words"]> = s.top ? [["chin", s.top, 0, (sz + sh / 2 + L) / 2, 3, "plastic-white"]] : [];
+  for (const [on, word, x, at, high, material, turn = 0] of [...(s.words ?? []), ...over])
     for (const ink of printed(material, word, high, place(), { turn })) {
       const geometry = ink.mesh.clone().applyMatrix4(ink.at);
       if (on === "deck") m.add(material, geometry, [x, top + 0.14, -d / 2 + at], [-90, 0, 0]);
-      else m.add(material, geometry, [x, on === "lid" ? lid + 0.05 : -0.85, at || (sz - sh / 2) / 2], on === "lid" ? [90, 180, 0] : [90, 0, 0], { frame });
+      else {
+        // a name on a plate under the picture stands on the plate's own face
+        const under = on === "chin" ? s.lidPlates?.find((plate) => Math.abs(x - plate.x) <= plate.w / 2 && Math.abs(at - plate.z) <= plate.d / 2) : undefined;
+        m.add(material, geometry, [x, on === "lid" ? lid + 0.05 : under ? -0.55 - under.h : -0.85, at || (sz - sh / 2) / 2], on === "lid" ? [90, 180, 0] : [90, 0, 0], { frame });
+      }
     }
   return m;
 }

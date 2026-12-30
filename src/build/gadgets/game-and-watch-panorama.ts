@@ -3,10 +3,30 @@ import type { Material } from "../kit.ts";
 import { bar, circle, facing, type Piece, place, type Point, rod, roundRect, sheet, stood } from "../solid.ts";
 import { dpad, roundCross } from "./controllers.ts";
 import { type Action, modes, offset, pin, rim, rocker, roundKey, scene, screw, withBack } from "./game-and-watch-parts.ts";
+import { badge, gameName, label } from "./game-and-watch-words.ts";
 
 const deck = (x: number, z: number, up = 0) => facing.top(x, 14 + up, z);
 const black = "plastic-gloss";
 const hinge = -70.5;
+
+/** What the key on the right is called. */
+const ACTION: Readonly<Record<Action, string>> = { jump: "JUMP", punch: "PUNCH", hit: "HIT", open: "OPEN", arms: "RIGHT" };
+
+/** The words of the panel: the screen's kind, the keys' names and the maker's corner. */
+function words(key: string, action: Action): Piece[] {
+  const on = (text: string, x: number, z: number, high: number, up = 1.22, ink: Material = "plastic-black") => label(ink, text, high, deck(x, z, up));
+  return [
+    ...on("PANORAMA SCREEN", 0, 16, 2.6),
+    ...on(action === "arms" ? "LEFT" : "CONTROLLER", -30, 22, 2, 1.24, "plastic-white"),
+    ...on(ACTION[action], 30, 22, 2.2, 1.24, "plastic-white"),
+    ...on(gameName(key), 0, 42, 2.2, 1.3, "plastic-white"),
+    ...["GAME A", "GAME B", "TIME"].flatMap((text, i) => on(text, 18 + (i - 1) * 11.8, 49.5, 1.5)),
+    ...on("ACL", 12, 69.5, 1.4),
+    ...on("ALARM", 24, 69.5, 1.4),
+    ...badge(deck(-35, 64, 1.22), 10),
+    ...on("Nintendo", -19, 65, 3),
+  ];
+}
 
 function controls(mat: Material, action: Action): Piece[] {
   // the Circus has a round key each side; the others a stick's work on the left and one key on the right
@@ -89,6 +109,7 @@ const panorama = (key: string, mat: Material, action: Action): Making => (_lay, 
       rod("steel", 2.15, 0.55, place((i - 12) * 2.5, 16, hinge, 0, 0, 90), { only: "mesh" }, 10),
     ),
     ...controls(mat, action),
+    ...words(key, action),
   ];
   const cover = lid(mat, action);
   const screws: Point[] = [[-44, -65], [0, -65], [44, -65], [-44, 65], [0, 65], [44, 65]];

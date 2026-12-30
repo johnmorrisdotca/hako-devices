@@ -45,6 +45,12 @@ gallery = createGallery({
   },
   onStyle: () => stage.onStyle(),
 });
+const choose = () => openDeviceTab(byId("device-tab-choose"));
+byId("gallery-search").addEventListener("input", choose);
+byId("filter-bar").addEventListener("click", (event) => {
+  if ((event.target as Element).closest("button")) choose();
+});
+byId("year-row").addEventListener("input", choose);
 
 // ------------------------------------------------------------- the builder
 const builder = createBuilder();

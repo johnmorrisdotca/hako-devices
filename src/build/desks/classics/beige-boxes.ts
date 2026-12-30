@@ -1,7 +1,7 @@
 // The beige desktop Macs from 1987 to 1998, from the Macintosh II to the beige G3.
 import { type DeskSpec, block, onFace, type Piece } from "../../desk.ts";
 import type { Material } from "../../kit.ts";
-import { BEIGE, cdDoor, type Face, plainBack, PLATINUM, power, ribs, slot35 } from "./shared.ts";
+import { BEIGE, cdDoor, type Face, named, plainBack, PLATINUM, power, ribs, slot35 } from "./shared.ts";
 
 interface Box3 {
   W: number;
@@ -60,6 +60,7 @@ export const MAC_II = beigeBox({
     ...slot35(f, 54, 110),
     ...slot35(f, 170, 110),
     f.mark("dark", -170, 100, 10, 2),
+    named("Macintosh II", -135, 40, 365.8 / 2, 7),
   ],
   back: (b) => [
     // measured off photographs of its back: the vent, five blank slots and one with the video card, the power outlet over the inlet, and the row just over the plinth
@@ -87,7 +88,7 @@ export const MAC_IICX = beigeBox({
   inset: 3,
   topRibs: 20,
   sideVents: 6,
-  front: (f) => [f.mark("dark", 0, 104, 296, 1.4), f.mark("dark", 0, 86, 296, 1.4), ...slot35(f, 58, 112), f.mark("dark", -130, 96, 8, 2), ...power(f, 128, 50)],
+  front: (f) => [f.mark("dark", 0, 104, 296, 1.4), f.mark("dark", 0, 86, 296, 1.4), ...slot35(f, 58, 112), f.mark("dark", -130, 96, 8, 2), ...power(f, 128, 50), named("Macintosh IIcx", -86, 36, 365.8 / 2, 7)],
   back: (b) => [
     // measured off photographs of its back: the power outlet and inlet, the vent, three card slots with the video card in one, and the row of sockets along the foot
     b.socket("mains-c13", -110, 96),
@@ -116,7 +117,7 @@ export const MAC_IISI = beigeBox({
   inset: 3,
   topRibs: 30,
   sideVents: 4,
-  front: (f) => [f.mark("dark", 0, 62, 308, 1.4), ...slot35(f, 60, 74), f.mark("dark", -134, 72, 8, 2), ...power(f, 134, 34)],
+  front: (f) => [f.mark("dark", 0, 62, 308, 1.4), ...slot35(f, 60, 74), f.mark("dark", -134, 72, 8, 2), ...power(f, 134, 34), named("Macintosh IIsi", -80, 32, 378.5 / 2, 7)],
   back: plainBack,
 });
 
@@ -192,7 +193,7 @@ export const MAC_630 = beigeBox({
   topRibs: 12,
   sideVents: 5,
   runners: true,
-  front: (f, base) => [...cdDoor(f, -62, 72, 120), ...slot35(f, 62, 78), f.mark("key", 138, 62, 7, 5, { cols: 2, gap: 1 }), f.mark("panel", 138, 84, 18, 10), ...power(f, 138, 44), f.round("dark", 40, base + 4, 2, { cols: 18, gap: 2 })],
+  front: (f, base) => [...cdDoor(f, -62, 72, 120), ...slot35(f, 62, 78), f.mark("key", 138, 62, 7, 5, { cols: 2, gap: 1 }), f.mark("panel", 138, 84, 18, 10), ...power(f, 138, 44), named("Macintosh", -100, 45, 419.1 / 2, 7), named("LC 630", -100, 33, 419.1 / 2), f.round("dark", 40, base + 4, 2, { cols: 18, gap: 2 })],
   // measured off photographs of its back
   back: (b) => [
     b.mark("dark", -43, 68, 2, 18, { cols: 9, gap: 4 }),
@@ -238,7 +239,7 @@ export const MAC_7200 = beigeBox({
   sideVents: 6,
   runners: true,
   // from a photograph of a 7200: the slot over the disc door on the right, a blank door beside it, a speaker to the left, the power button under that
-  front: (f, base) => [...slot35(f, 93, 128), ...cdDoor(f, 93, 88, 140), f.mark("shell", -30, 80, 96, 42, { r: 2 }), f.round("dark", -130, 80, 2.2, { cols: 10, rows: 8, gap: 3.6 }), ...power(f, -140, base - 8), f.mark("dark", 0, base + 2, 355, 1.2)],
+  front: (f, base) => [...slot35(f, 93, 128), ...cdDoor(f, 93, 88, 140), f.mark("shell", -30, 80, 96, 42, { r: 2 }), f.round("dark", -130, 80, 2.2, { cols: 10, rows: 8, gap: 3.6 }), ...power(f, -140, base - 8), f.mark("dark", 0, base + 2, 355, 1.2), named("Power Macintosh", -135, 118, 215, 6.5, "plastic-char", { wide: 66 }), named("7200", -135, 107, 215), named("PowerPC", 18, 128, 215, 7, "plastic-char", { lean: 0.22 })],
   // the 7500 and 7600 add the network connector of the older kind and the picture and sound sockets in a column of their own
   back: (b) => [
     ...outriggerBack(b),
@@ -257,7 +258,7 @@ export const MAC_4400 = beigeBox({
   inset: 2,
   r: 3,
   topRibs: 8,
-  front: (f) => [...cdDoor(f, -60, 86), ...slot35(f, 90, 92), f.round("dark", -150, 60, 2, { cols: 10, rows: 5, gap: 3.4 }), ...power(f, 170, 40), f.mark("dark", 0, 22, 370, 1.2)],
+  front: (f) => [...cdDoor(f, -60, 86), ...slot35(f, 90, 92), f.round("dark", -150, 60, 2, { cols: 10, rows: 5, gap: 3.4 }), ...power(f, 170, 40), f.mark("dark", 0, 22, 370, 1.2), named("Power Macintosh", 0, 40, 441.2 / 2), named("4400", 0, 29, 441.2 / 2), named("PowerPC", -168, 92, 441.2 / 2, 7, "plastic-char", { lean: 0.22 })],
   // measured off a photograph of a Power Macintosh 7220's back, the same machine under its other name
   back: (b) => [
     b.round("dark", -135, 82, 36),

@@ -6,7 +6,7 @@ import { HOSTS, WIRES } from "../src/moving.ts";
 const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((byte, i) => byte === b[i]);
 
 // in parts, so that no one test grows with the catalogue
-const RESTING = [...HOSTS, ...Object.keys(WIRES), "macintosh-keyboard", "apple-usb-mouse", "playstation-scph-1000", "nes-controller", "amazon-kindle", "nas-2bay", "pi400"];
+const RESTING = [...HOSTS, ...Object.keys(WIRES), "macintosh-keyboard", "apple-usb-mouse", "playstation-scph-1000", "amazon-kindle", "nas-2bay", "pi400"];
 const SHARES = Array.from({ length: 12 }, (_, share) => ({ share: share + 1, some: RESTING.filter((_, i) => i % 12 === share) }));
 
 test.each(SHARES)("a device built in its resting state is the device built with no state, byte for byte: its mesh and both drawings ($share of 12)", ({ some }) => {

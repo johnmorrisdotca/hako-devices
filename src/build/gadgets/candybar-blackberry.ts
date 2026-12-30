@@ -7,6 +7,7 @@ export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
     coarse: 1.7,
     size: [66, 15, 114],
     from: [552, 176, 1482, 778],
+    word: ["BlackBerry", 552, 333, "calc-print-white", 163],
     half: [[552, 176], [700, 181], [820, 196], [880, 232], [906, 300], [914, 500], [922, 800], [936, 1100], [940, 1300], [916, 1400], [842, 1452], [700, 1478], [552, 1482]],
     shell: "case-silver",
     rear: "console-night",
@@ -45,6 +46,7 @@ export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
     coarse: 1.7,
     size: [60, 13.5, 109],
     from: [448, 72, 1450, 778],
+    word: ["BlackBerry", 456, 237, "console-silver", 179],
     half: [[448, 72], [600, 77], [760, 91], [810, 112], [824, 200], [834, 400], [838, 600], [834, 900], [826, 1150], [816, 1300], [760, 1382], [640, 1432], [448, 1450]],
     shell: "case-silver",
     rear: "console-night",
@@ -150,6 +152,7 @@ export const BLACKBERRY_BARS: Readonly<Record<string, Candybar>> = {
   "blackberry-curve-8310": {
     size: [60, 15.5, 107],
     from: [466, 37, 1465, 767],
+    word: ["BlackBerry", 474, 151, "calc-print-white", 222],
     half: [[466, 37], [600, 42], [720, 55], [800, 75], [828, 130], [835, 300], [838, 600], [845, 900], [849, 1150], [846, 1280], [824, 1390], [750, 1440], [600, 1462], [466, 1466]],
     shell: "plastic-graphite",
     cap: "console-silver",

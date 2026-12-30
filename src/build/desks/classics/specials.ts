@@ -1,6 +1,7 @@
 // The one-off Macs: the Portable, the Twentieth Anniversary Macintosh and the G4 Cube.
 import * as THREE from "three";
-import { lean, type DeskSpec, block, onFace } from "../../desk.ts";
+import { lean, type DeskSpec, block, onFace, onFront } from "../../desk.ts";
+import { signed } from "../../gadgets/printed.ts";
 import type { KeyRow } from "../../keys.ts";
 import { slope } from "../../shaped/commodore-parts.ts";
 import type { Material } from "../../kit.ts";
@@ -47,6 +48,7 @@ export const MAC_PORTABLE: DeskSpec = (() => {
       { is: "screen", frame: hinge, at: [0, hingeY + 120, hingeZ + 0.3], w: 244, h: 160, kind: "panel" },
       f.mark("shell", -158, hingeY + 150, 34, 40, { mat: "beige-shade" }),
       f.mark("shell", 158, hingeY + 150, 34, 40, { mat: "beige-shade" }),
+      signed("plastic-char", "Macintosh Portable", 7, hinge.clone().multiply(onFront(108, hingeY + 18, hingeZ + 0.3)), { weight: 0.15 }),
       top.mark("slot", 0, 28, 1.6, 52, { cols: 34, gap: 8.4, mat: "beige-shade" }),
       // the tray the keys and the ball's plate stand in
       { ...block("beige-shade", -44, 46, 286, 94, -0.2, 0.4, { r: 2, frame: onSlope(64) }) },
