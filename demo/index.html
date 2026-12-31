@@ -2,10 +2,12 @@
 <html lang="en">
   <head>
     <!--family:head-->
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'" />
+    <script src="family-boot.js" data-demo></script>
     <link rel="stylesheet" href="family.css" />
     <link rel="stylesheet" href="demo.css" />
+    <!--skins-->
   </head>
   <body>
     <main>
@@ -13,43 +15,66 @@
         <!--family:header-->
         <!--family:tabs-->
         <!--tab:browse-->
-        <span hidden id="device-address"></span>
         <section class="view view-gallery" id="gallery" aria-labelledby="gallery-title">
-          <div id="filter-bar">
-            <h2 id="gallery-title" class="sr-only" data-say="navGallery">Gallery</h2>
-            <div class="search-row">
-              <input type="search" id="gallery-search" placeholder="Name, model or kind, e.g. MacBook" data-say-placeholder="searchHint" autocomplete="off" aria-label="Search" data-say-label="search" data-testid="gallery-search" />
-              <button type="button" class="fam-button" id="gallery-kinds" data-testid="gallery-kinds" data-say="kinds" aria-controls="gallery-rail" aria-expanded="false">Kinds</button>
-              <button type="button" class="fam-button" id="filters" data-testid="gallery-filters" aria-controls="filter-panel" aria-expanded="false">Filters</button>
-              <p id="gallery-count" role="status" data-testid="gallery-count"></p>
-              <button type="button" class="fam-button" id="clear-filters" data-testid="facet-clear" data-say="clear">Clear</button>
-            </div>
-            <div id="active-filters" hidden></div>
-            <div id="gallery-rail" role="group" aria-label="Kinds of machine" data-say-label="kindsOf" hidden></div>
-            <div id="filter-panel" hidden>
-              <div class="filter-row" id="gallery-filter"></div>
-              <div class="filter-row" id="sound-filter"></div>
-              <div class="filter-row" id="year-row"></div>
-              <div class="filter-row" id="gallery-steps" hidden></div>
-              <div id="gallery-facets" data-testid="gallery-facets"></div>
-              <div class="filter-row" id="sort"></div>
-            </div>
-          </div>
           <section class="hero panel" aria-labelledby="device-name">
-            <div class="device-head">
-              <!-- biome-ignore lint/a11y/useHeadingContent: The stage sets the heading to the selected device name. -->
-              <h2 id="device-name" data-testid="device-name"></h2>
-              <span class="tag" id="device-status" data-testid="device-status" hidden></span>
-              <button type="button" class="fam-button large-toggle" id="device-large" data-testid="device-large" aria-pressed="false">Large view</button>
-            </div>
             <div class="hero-view">
               <div class="hero-picture">
-                <hako-device id="hero" key="pi4-pitft" fireflies data-testid="hero-device"></hako-device>
+                <div class="item-stamp"><span data-say="itemNumber">Item</span> <b id="device-number"></b></div>
+                <div class="picture-actions">
+                  <button type="button" class="fam-button large-toggle" id="device-large" data-testid="device-large" aria-label="Large view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="open" d="M14 3h7v7M10 21H3v-7M21 3l-8 8M3 21l8-8"/><path class="close" d="m5 5 14 14M19 5 5 19"/></svg></button>
+                  <button type="button" id="previous-device" data-say-label="previousDevice" aria-label="Previous device"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+                  <button type="button" id="next-device" data-say-label="nextDevice" aria-label="Next device"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+                </div>
+                <hako-device id="hero" key="game-boy-dmg-01" data-testid="hero-device"></hako-device>
               </div>
-              <kazoku-view-controls id="view-bar" data-testid="view-bar" for="hero" layout="horizontal" address autoplay autoplay-for="60" speed="2" theme="dark"></kazoku-view-controls>
+              <kazoku-view-controls id="view-bar" data-testid="view-bar" for="hero" layout="horizontal" address autoplay autoplay-for="60" speed="2" theme="light"></kazoku-view-controls>
+            </div>
+            <div class="device-details">
+              <div class="device-head">
+                <!-- biome-ignore lint/a11y/useHeadingContent: The stage sets the heading to the selected device name. -->
+                <h2 id="device-name" data-testid="device-name"></h2>
+                <span class="tag" id="device-status" data-testid="device-status" hidden></span>
+                <div class="code-space"><!--device-code--></div>
+              </div>
+              <dl class="summary">
+                <div><dt data-say="deviceMaker">Maker</dt><dd id="device-maker"></dd></div>
+                <div><dt data-say="deviceYear">Year</dt><dd id="device-year"></dd></div>
+                <div><dt data-say="deviceSize">Size (mm)</dt><dd id="device-size"></dd></div>
+              </dl>
+              <button type="button" id="use-drawing" aria-controls="device-page-code">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 14v7h18v-7"/></svg>
+                <span data-say="useDrawing">Use this drawing</span>
+              </button>
             </div>
           </section>
           <aside class="side panel" aria-label="This device's options" data-say-label="deviceOptions" data-testid="device-panel">
+            <div id="filter-bar">
+              <div class="search-row">
+                <div>
+                  <h2 id="gallery-title" data-say="catalogueTitle">Catalogue</h2>
+                  <p id="gallery-count" role="status" data-testid="gallery-count"></p>
+                </div>
+                <div class="search-field">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+                  <input type="search" id="gallery-search" placeholder="Search devices" data-say-placeholder="findDevice" autocomplete="off" aria-label="Search" data-say-label="search" data-testid="gallery-search" />
+                </div>
+                <button type="button" class="fam-button" id="clear-filters" data-testid="facet-clear" data-say="clear">Clear</button>
+              </div>
+              <div id="kind-shortcuts">
+                <button type="button" class="fam-button" id="gallery-kinds" data-testid="gallery-kinds" data-say="kinds" aria-controls="gallery-rail" aria-expanded="false">Kinds</button>
+                <button type="button" class="fam-button" id="filters" data-testid="gallery-filters" aria-controls="filter-panel" aria-expanded="false">Filters</button>
+              </div>
+              <div id="active-filters" hidden></div>
+              <div id="gallery-rail" role="group" aria-label="Kinds of machine" data-say-label="kindsOf" hidden></div>
+              <div id="filter-panel" hidden>
+                <div class="filter-row" id="gallery-filter"></div>
+                <div class="filter-row" id="sound-filter"></div>
+                <div class="filter-row" id="year-row"></div>
+                <div class="filter-row" id="gallery-steps" hidden></div>
+                <div id="gallery-facets" data-testid="gallery-facets"></div>
+                <div class="filter-row" id="sort"></div>
+              </div>
+            </div>
             <div class="fam-tabs" id="device-tabs" role="tablist" aria-label="This device's options" data-say-label="deviceOptions">
               <button type="button" role="tab" id="device-tab-choose" aria-controls="device-page-choose" aria-selected="true" tabindex="0" data-say="tabChoose">Choose</button>
               <button type="button" role="tab" id="device-tab-look" aria-controls="device-page-look" aria-selected="false" tabindex="-1" data-say="tabLook">Look</button>
@@ -78,7 +103,7 @@
             <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The panel scrolls and needs keyboard focus. -->
             <div class="embed" role="tabpanel" id="device-page-code" aria-labelledby="device-tab-code" tabindex="0" hidden>
               <h3 id="embed-title" data-say="embedTitle">Put this on your site</h3>
-              <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="element iframe module svg data" no-size no-preview open-href="embed.html" docs-href="docs/" theme="dark"></kazoku-embed-panel>
+              <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="element iframe module svg data" no-size no-preview open-href="embed.html" docs-href="docs/" theme="light"></kazoku-embed-panel>
             </div>
           </aside>
         </section>

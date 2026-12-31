@@ -4,17 +4,18 @@ import { deviceToParams, EMBED_KINDS, embedCode, type DeviceOptions, type EmbedK
 import { HakoDevice } from "../src/element.ts";
 import { hasSticker, openingsOf, placesOf, pressingOf, WIRES } from "../src/moving.ts";
 import { hasRoundCells } from "../src/round-cells.ts";
-import { datesOf, FACETS, tagsOf } from "../src/tags.ts";
+import { datesOf, FACETS, tagsOf, yearOf } from "../src/tags.ts";
+import { qrMatrix } from "@johnmorrisdotca/kazoku-ui/print";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import type { EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
 import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
 import { colourRow } from "./colour-row.ts";
-import { byId, el } from "./dom.ts";
+import { byId, el, siteRoot } from "./dom.ts";
 import { japanese, t } from "./words.ts";
-import { type Item, YEAR_LABELS } from "./gallery-model.ts";
+import { type Item, itemPath, realSize, YEAR_LABELS } from "./gallery-model.ts";
 
-const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off", wire: "on", cells: "duracell", sticker: "art", large: "off" } });
+const address = createAddressState({ defaults: { look: "3d", fireflies: "off", ground: "on", turned: "off", wire: "on", cells: "duracell", sticker: "art", large: "off" } });
 /** The tags already said by the size, ports and parts rows. */
 const SAID = new Set<string>(["ports", "parts"]);
 
@@ -39,7 +40,7 @@ export function createStage(startStyle: () => string) {
   function applyLarge() {
     section.classList.toggle("is-large", large());
     largeButton.setAttribute("aria-pressed", String(large()));
-    largeButton.textContent = t(large() ? "Close" : "Large view");
+    largeButton.title = largeButton.ariaLabel = t(large() ? "Close" : "Large view");
   }
   const setLarge = (on: boolean) => {
     address.set("large", on ? "on" : "off");
@@ -92,13 +93,14 @@ export function createStage(startStyle: () => string) {
     panel.note = t("Copy the code for the machine on the screen. The embed page is for a site that cannot run script.");
   };
   labelPanel();
+  panel.docsHref = new URL("docs/", siteRoot).href;
   panel.generate = ({ kind }) => {
     const one = asKind(kind);
     return embedCode(optionsNow(one === "svg" || one === "data" || one === "module"), one);
   };
   function drawEmbed() {
     const query = deviceToParams(optionsNow(false)).toString();
-    panel.openHref = `embed.html${query === "" ? "" : `?${query}`}`;
+    panel.openHref = new URL(`embed.html?${query}`, siteRoot).href;
     panel.update();
   }
 
@@ -226,7 +228,34 @@ export function createStage(startStyle: () => string) {
     if (!item.part) hero.setAttribute("key", item.key);
     coloursRow.replaceChildren(...(item.part ? [] : [colourRow(hero, item.key, colourNow, pickColour)]));
   }
+  const code = byId<HTMLAnchorElement>("device-code");
+  function drawCode(item: Item) {
+    const url = new URL(itemPath(item), siteRoot).href;
+    code.setAttribute("aria-label", t(`The permanent page of ${t(item.name)}`));
+    if (code.href === url) return;
+    const matrix = qrMatrix(url);
+    const side = matrix.length + 8;
+    let path = "";
+    matrix.forEach((row, y) => {
+      row.forEach((dark, x) => {
+        if (dark) path += `M${x} ${y}h1v1h-1z`;
+      });
+    });
+    code.innerHTML = `<svg viewBox="-4 -4 ${side} ${side}" aria-hidden="true" shape-rendering="crispEdges"><path d="${path}"/></svg>`;
+    code.href = url;
+    code.hidden = false;
+  }
   function drawFacts(item: Item) {
+    drawCode(item);
+    const name = t(item.name);
+    const model = / \([^()]{1,12}\)$/.exec(name)?.[0] ?? "";
+    nameNode.title = name;
+    nameNode.replaceChildren(name.slice(0, name.length - model.length), model && el("small", { textContent: model }));
+    nameNode.classList.toggle("long", name.length - model.length > 26);
+    const maker = item.part ? null : tagsOf(item.key).maker?.[0];
+    byId("device-maker").textContent = maker && maker !== "Generic" ? t(maker) : "—";
+    byId("device-year").textContent = String(item.part ? "—" : yearOf(item.key) ?? "—");
+    byId("device-size").textContent = realSize(item)?.join(" × ") ?? "—";
     facts.replaceChildren();
     const fact = (term: string, value: string) => {
       const dt = el("dt", { textContent: t(term) });
@@ -271,7 +300,6 @@ export function createStage(startStyle: () => string) {
         hero.removeAttribute("key");
         hero.setAttribute("part", item.part.id);
       } else hero.removeAttribute("part");
-      nameNode.title = nameNode.textContent = t(item.name);
       statusNode.textContent = item.status === "planned" ? t("Coming soon") : "";
       statusNode.hidden = item.status !== "planned";
       viewNote.hidden = item.status === "planned";

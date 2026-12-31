@@ -1,4 +1,4 @@
-// The family's view controls on the demo: turning, zoom, the bar, the flat drawing and old addresses.
+// The family's view controls on the demo: turning, zoom, the bar, the flat drawing and permanent addresses.
 import { expect, test } from "@playwright/test";
 import { is3d, kindRow, tileOf, URL, watch } from "./demo-support.ts";
 
@@ -139,7 +139,7 @@ test("the flat drawing, with no WebGL, still zooms and moves", async ({ page }) 
   expect(problems).toEqual([]);
 });
 
-test("a device opened by its old address still opens, and the view in the address is read beside it", async ({ page, browserName }, info) => {
+test("a permanent address opens the device and keeps the view in the query", async ({ page, browserName }, info) => {
   test.skip(!is3d(browserName) || info.project.name !== "chromium-desk");
   test.setTimeout(240_000);
   // the bar turns by itself unless motion is reduced, and a slow run would read it already turned from the address's angle
@@ -147,9 +147,9 @@ test("a device opened by its old address still opens, and the view in the addres
   const problems = watch(page);
   const hero = page.locator("hako-device#hero");
   for (const [address, attribute, value] of [
-    ["#pi4", "key", "pi4"],
-    ["#part:armor", "part", "armor"],
-    ["?yaw=30&tilt=8&zoom=2#pi4", "key", "pi4"],
+    ["device/pi4/", "key", "pi4"],
+    ["part/armor/", "part", "armor"],
+    ["device/pi4/?yaw=30&tilt=8&zoom=2", "key", "pi4"],
   ] as const) {
     await page.goto(`${URL}${address}`, { waitUntil: "domcontentloaded" });
     await expect(hero).toHaveAttribute(attribute, value, { timeout: 60_000 });

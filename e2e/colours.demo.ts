@@ -4,7 +4,7 @@ import { tileOf, URL, watch } from "./demo-support.ts";
 
 test("a machine's colours: a drawn colour switches, one with none says so and tints the body or does nothing", async ({ page }) => {
   const problems = watch(page);
-  await page.goto(`${URL}#macbook-pro-14`);
+  await page.goto(`${URL}device/macbook-pro-14/`);
   const hero = page.getByTestId("hero-device");
   const row = page.getByTestId("device-colours").getByTestId("colour-row");
   const chip = (name: string) => row.locator(`[data-colour="${name}"]`);
@@ -27,11 +27,11 @@ test("a machine's colours: a drawn colour switches, one with none says so and ti
   await expect(row.getByTestId("colour-note")).toContainText("not the maker's paint");
 
   // another machine starts plain, and one nobody has checked says so
-  await page.goto(`${URL}#pi5`);
+  await page.goto(`${URL}device/pi5/`);
   await expect(hero).not.toHaveAttribute("body-colour");
   await expect(page.getByTestId("device-colours").getByTestId("colour-note")).toContainText("nobody has checked");
   // a part has no row at all
-  await page.goto(`${URL}#part:armor`);
+  await page.goto(`${URL}part/armor/`);
   await expect(hero).toHaveAttribute("part", "armor");
   await expect(page.getByTestId("device-colours")).toBeHidden();
   expect(problems).toEqual([]);
@@ -39,13 +39,13 @@ test("a machine's colours: a drawn colour switches, one with none says so and ti
 
 test("the address keeps a chosen colour: reload and Back do what you expect", async ({ page }) => {
   const problems = watch(page);
-  await page.goto(`${URL}#macbook-pro-14`);
+  await page.goto(`${URL}device/macbook-pro-14/`);
   const hero = page.getByTestId("hero-device");
   const chip = (name: string) => page.getByTestId("device-colours").locator(`[data-colour="${name}"]`);
   const pressed = (name: string) => expect(chip(name)).toHaveAttribute("aria-pressed", "true");
   await pressed("Space Black");
   await chip("Silver").click();
-  await expect(page).toHaveURL(/colour=Silver.*#macbook-pro-14$/);
+  await expect(page).toHaveURL(/\/device\/macbook-pro-14\/\?.*colour=Silver/);
   await page.reload();
   await expect(hero).toHaveAttribute("key", "macbook-pro-14-silver");
   await pressed("Silver");
@@ -80,7 +80,7 @@ test("the address keeps a chosen colour: reload and Back do what you expect", as
   await expect(hero).toHaveAttribute("key", "macbook-pro-14-silver");
   await pressed("Silver");
   // a colour this machine does not have is no colour, and a machine with its plain colour stays plain
-  await page.goto(`${URL}?colour=Nothing#macbook-pro-14`);
+  await page.goto(`${URL}device/macbook-pro-14/?colour=Nothing`);
   await expect(hero).toHaveAttribute("key", "macbook-pro-14");
   await pressed("Space Black");
   expect(problems).toEqual([]);
@@ -88,7 +88,7 @@ test("the address keeps a chosen colour: reload and Back do what you expect", as
 
 test("a colour with no value says only its name, and a covered machine switches to its finish's mesh", async ({ page }) => {
   const problems = watch(page);
-  await page.goto(`${URL}#macbook-air-m2-2022`);
+  await page.goto(`${URL}device/macbook-air-m2-2022/`);
   const box = page.getByTestId("device-colours");
   await expect(box.locator('[data-colour="Midnight"]')).toHaveAttribute("aria-pressed", "true");
   await box.locator('[data-colour="Starlight"]').click();
@@ -101,7 +101,7 @@ test("a colour with no value says only its name, and a covered machine switches 
 
 test("the colours stay in the side panel, one row of them, with no scroll of the page", async ({ page }, info) => {
   test.skip(info.project.name !== "chromium-desk");
-  await page.goto(`${URL}#macbook-pro-14`);
+  await page.goto(`${URL}device/macbook-pro-14/`);
   await expect(page.getByTestId("colour-row")).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
 });

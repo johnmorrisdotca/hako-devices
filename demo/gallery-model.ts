@@ -7,7 +7,7 @@ import { FILTER_FACETS, inYears, lineOf, matchesPicks, type FilterFacetId, type 
 export type Show = "built" | "planned" | "all";
 
 export interface Item {
-  /** What the address holds for it: a key, or `part:` and a part's id. */
+  /** The gallery's internal id: a key, or `part:` and a part's id. */
   id: string;
   key: string;
   name: string;
@@ -33,7 +33,7 @@ export interface Kind {
 /** The first row of the kinds: a few to start from when nothing is narrowed, everything that matches when something is. */
 export const START = "start";
 /** The machines the first row opens on. */
-export const FEATURED = ["pi4-pitft", "pi3b-oled", "pi-zero", "pi4-armor", "pi5", "mac-studio", "macbook-pro-14", "ipad-pro-11", "nas-2bay", "mini-pc"] as const;
+export const FEATURED = ["game-boy-dmg-01", "commodore-64", "nintendo-64-controller", "game-gear", "iphone", "apple-ii", "playstation-2-fat", "pi5", "macintosh-powerbook-100", "game-boy-color-cgb-001", "apple-wireless-keyboard-2007", "nas-2bay", "nintendo-ds-ntr-001", "zx-spectrum-16k-48k", "ipad-mini", "famicom-controller-1", "mac-mini", "ipod-touch-1st-generation"] as const;
 export const PARTS_KIND = "parts";
 
 /**
@@ -87,6 +87,10 @@ function lineHeading(entry: CatalogueEntry): string {
 
 const partWord = (part: Part) => `${part.kind[0].toUpperCase()}${part.kind.slice(1)}s`;
 
+function partItem(part: Part): Item {
+  return { id: `part:${part.id}`, key: part.id, name: part.name, status: "built", kind: PARTS_KIND, family: partWord(part), entry: null, part, ...machineSearchText(part.name, part.id) };
+}
+
 function listItems(): readonly Item[] {
   const rows = [...catalogue()]
     .map((entry) => ({ entry, kind: kindOf(entry.key), line: lineHeading(entry) }))
@@ -94,19 +98,31 @@ function listItems(): readonly Item[] {
   // a kind under one heading has no step to take, like a kind of few machines
   const lines = new Map<string, Set<string>>();
   for (const { kind, line } of rows) lines.set(kind, (lines.get(kind) ?? new Set()).add(line));
-  const parts = Object.values(PARTS).filter((part) => part.kind !== "board");
   return [
     ...rows.map(({ entry, kind, line }): Item => ({ id: entry.key, key: entry.key, name: entry.name, status: "shelf" in entry ? entry.status : "built", kind, family: lines.get(kind)?.size === 1 ? null : line, entry, part: null, ...machineSearchText(entry.name, entry.key, entry.tagIds) })),
-    ...parts.map((part): Item => ({ id: `part:${part.id}`, key: part.id, name: part.name, status: "built", kind: PARTS_KIND, family: partWord(part), entry: null, part, ...machineSearchText(part.name, part.id) })),
+    ...Object.values(PARTS).filter((part) => part.kind !== "board").map(partItem),
   ];
 }
 
 let cached: readonly Item[] | null = null;
 let index: Map<string, Item> | null = null;
 export const allItems = (): readonly Item[] => (cached ??= listItems());
+
+/** Boards appear as machines in the gallery, but also have addresses as parts. */
+export function pageItems(): readonly Item[] {
+  return [...allItems(), ...Object.values(PARTS).filter((part) => part.kind === "board").map(partItem)];
+}
+
+export const itemPath = (item: Item) => `${item.part ? "part" : "device"}/${encodeURIComponent(item.key)}/`;
+
+export function itemAtPath(path: string): Item | undefined {
+  const match = /^(device|part)\/([^/]+)\/$/.exec(path);
+  return match ? itemById((match[1] === "part" ? "part:" : "") + match[2]) : undefined;
+}
+
 /** The row an address names, or undefined. */
 export function itemById(id: string): Item | undefined {
-  index ??= new Map(allItems().map((item) => [item.id, item]));
+  index ??= new Map(pageItems().map((item) => [item.id, item]));
   return index.get(id);
 }
 export const featuredItems = (): readonly Item[] => FEATURED.map((key) => itemById(key)).filter((item): item is Item => item !== undefined);

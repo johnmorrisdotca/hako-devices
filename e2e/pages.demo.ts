@@ -3,6 +3,35 @@ import { expect, test } from "@playwright/test";
 import { COVERED, PLANNED } from "../src/index.ts";
 import { kindRow, sideways, tileOf, URL, watch } from "./demo-support.ts";
 
+test("a permanent page survives a choice, Back and reload", async ({ page }) => {
+  const problems = watch(page);
+  const path = `${URL}device/pi4/`;
+  await page.goto(path);
+  const hero = page.getByTestId("hero-device");
+  const code = page.locator("#device-code");
+  const permanent = new globalThis.URL(path, page.url()).href;
+  await expect(hero).toHaveAttribute("key", "pi4");
+  await expect(page.getByTestId("device-name")).toHaveText("Raspberry Pi 4");
+  await expect(code).toHaveAttribute("href", permanent);
+  await expect(code.locator("svg path")).toHaveCount(1);
+  const original = await hero.elementHandle();
+  await page.locator("#device-tab-choose").click();
+  await page.getByTestId("gallery-kinds").click();
+  await kindRow(page, "start").click();
+  await tileOf(page, "pi5").click();
+  await expect(page).toHaveURL(/\/device\/pi5\/\?.*kind=start/);
+  await expect(hero).toHaveAttribute("key", "pi5");
+  expect(await original.evaluate((node) => node.isConnected)).toBe(true);
+  await expect(code).toHaveAttribute("href", new globalThis.URL(`${URL}device/pi5/`, permanent).href);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/device\/pi4\/\?.*kind=start/);
+  await expect(hero).toHaveAttribute("key", "pi4");
+  await page.reload();
+  await expect(hero).toHaveAttribute("key", "pi4");
+  await expect(code).toHaveAttribute("href", permanent);
+  expect(problems).toEqual([]);
+});
+
 test("a tile opens one device large beside its facts; a part too", async ({ page }) => {
   const problems = watch(page);
   await page.goto(URL);
@@ -24,7 +53,7 @@ test("a tile opens one device large beside its facts; a part too", async ({ page
   await expect(hero).not.toHaveAttribute("key", /./);
   await page.locator("#device-tab-code").click();
   await expect(page.locator('#embed-panel [part="code"]')).toContainText('part="armor"');
-  await expect(page).toHaveURL(/#part%3Aarmor$/);
+  await expect(page).toHaveURL(/\/part\/armor\/(?:\?|$)/);
   expect(problems).toEqual([]);
 });
 
@@ -72,13 +101,13 @@ test("the copy panel matches the device on screen, and the embed page draws its 
   await page.goto(URL);
   const code = page.locator('#embed-panel [part="code"]');
   await expect(code).toContainText("hako-device");
-  await expect(code).toContainText('key="pi4-pitft"');
+  await expect(code).toContainText('key="game-boy-dmg-01"');
   await page.locator('[data-testid="tile"]').nth(2).click();
-  await expect(code).toContainText('key="pi-zero"');
+  await expect(code).toContainText('key="nintendo-64-controller"');
   await page.locator("#device-tab-code").click();
   await page.locator('#embed-panel button[data-kind="iframe"]').click();
   await expect(code).toContainText("embed.html");
-  await expect(code).toContainText("pi-zero");
+  await expect(code).toContainText("nintendo-64-controller");
   await page.locator('#embed-panel [part="copy"]').click();
   await expect(page.locator("#embed-panel .status")).toHaveText("Copied");
   await page.goto(`${URL}embed.html?key=mac-studio&drawing-style=thick&spin=off`);

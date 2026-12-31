@@ -6,6 +6,7 @@ const embed = `${URL}embed.html?key=mac-studio&mode=drawing`;
 const views = ["gallery", "builder", "lineup", "screen"] as const;
 const pages = [
   ...views.map((name) => ({ name, address: `${URL}#${name}`, ready: `body[data-view="${name}"]` })),
+  ...["museum", "box"].flatMap((skin) => views.map((name) => ({ name: `${name} in the ${skin} skin`, address: `${URL}?skin=${skin}#${name}`, ready: `body[data-view="${name}"]` }))),
   { name: "embed", address: embed, ready: 'html[data-ready="true"]' },
   { name: "docs", address: `${URL}docs/index.html`, ready: "h1" },
 ];
@@ -14,6 +15,8 @@ for (const { name, address, ready } of pages) {
   test(`${name} passes the accessibility scan`, async ({ page }, info) => {
     await page.goto(address);
     await expect(page.locator(ready).first()).toBeVisible();
+    // A button still fading to its colour has the contrast of neither.
+    await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((one) => one instanceof CSSTransition).map((one) => one.finished)));
     const { violations } = await new AxeBuilder({ page }).analyze();
     if (violations.length) await info.attach("axe violations", { body: JSON.stringify(violations, null, 2), contentType: "application/json" });
     expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }))).toEqual([]);

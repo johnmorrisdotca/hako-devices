@@ -29,6 +29,7 @@ const keys = (items: readonly Item[]) => items.filter((item) => item.part === nu
 
 type Changes = Record<string, string | null>;
 interface State {
+  named: boolean;
   kind: string;
   family: string | null;
   show: Show;
@@ -162,6 +163,7 @@ export function createFilters(render: () => void, go: (changes: Changes) => void
   let totals: ReturnType<typeof facetCounts> | undefined;
 
   let linked: Changes = {};
+  let named = false;
   function change(changes: Changes) {
     address.setMany("pane" in changes ? changes : { ...linked, ...changes });
     render();
@@ -176,7 +178,7 @@ export function createFilters(render: () => void, go: (changes: Changes) => void
     familyRow.reset();
     for (const { controls } of facets) controls.reset();
     change({
-      q: null, kind: location.hash ? START : null, family: null, show: "built", sounding: "off", facet: null, sort: "default",
+      q: null, kind: named ? START : null, family: null, show: "built", sounding: "off", facet: null, sort: "default",
       [YEAR_FIELD]: null, [YEAR_FROM]: null, [YEAR_TO]: null,
       ...Object.fromEntries(FILTER_FACETS.map(({ id }) => [facetParam(id), null])),
     });
@@ -208,7 +210,8 @@ export function createFilters(render: () => void, go: (changes: Changes) => void
   function update(state: State, found: readonly Item[], inKind: readonly Item[]) {
     const { kind, family, show, sounding, query, picks, limits } = state;
     const selected = KINDS.find((entry) => entry.id === kind);
-    linked = location.hash && !address.get("kind") ? { kind, family } : {};
+    named = state.named;
+    linked = named && !address.get("kind") ? { kind, family } : {};
     const pane = address.get("pane");
     kinds.setAttribute("aria-expanded", String(pane === "kinds"));
     filters.setAttribute("aria-expanded", String(pane === "filters"));
@@ -222,7 +225,7 @@ export function createFilters(render: () => void, go: (changes: Changes) => void
     };
     active.replaceChildren();
     if (query.trim()) chip(query.trim(), () => change({ q: null }));
-    if (selected) chip(t(selected.title), () => go({ kind: location.hash ? START : null, family: null }));
+    if (selected) chip(t(selected.title), () => go({ kind: named ? START : null, family: null }));
     if (family) chip(t(family), () => go({ kind, family: null }));
     if (show !== "built") chip(t(show === "all" ? "All" : "Coming soon"), () => change({ show: "built" }));
     if (sounding) chip(t("With sound"), () => change({ sounding: "off" }));

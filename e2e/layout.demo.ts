@@ -13,9 +13,9 @@ for (const width of [1600, 1280, 1024, 768, 390]) {
     });
     const header = await bounds("main header");
     if (width === 1600) {
-      expect(header.width).toBe(1100);
-      expect(header.left).toBe(250);
-      expect((await bounds("main")).width).toBe(1132);
+      expect(header.width).toBe(1504);
+      expect(header.left).toBe(48);
+      expect((await bounds("main")).width).toBe(1600);
     }
     const site = await bounds(".fam-site");
     expect(site.left).toBe(header.left);
@@ -25,8 +25,8 @@ for (const width of [1600, 1280, 1024, 768, 390]) {
       await expect(page.locator(`#${name}`)).toBeVisible();
       for (const selector of [".fam-site > .fam-tabs", `#${name}`]) {
         const panel = await bounds(selector);
-        expect(panel.left, name).toBe(header.left + 1);
-        expect(panel.right, name).toBe(header.right - 1);
+        expect(panel.left, name).toBe(header.left);
+        expect(panel.right, name).toBe(header.right);
       }
       expect(await sideways(page), name).toEqual({ layout: 0, page: 0 });
     }
@@ -34,8 +34,8 @@ for (const width of [1600, 1280, 1024, 768, 390]) {
     const drawing = await bounds(".hero");
     const side = await bounds(".side");
     if (width === 1280) {
-      expect(drawing.width).toBe(620);
-      expect(side.width).toBe(400);
+      expect(drawing.width).toBeCloseTo(header.width * .43, 1);
+      expect(side.width).toBeCloseTo(header.width * .57 - width * .021, 1);
       expect(drawing.bottom).toBeLessThanOrEqual(900);
       expect(side.bottom).toBeLessThanOrEqual(900);
     }
@@ -48,8 +48,9 @@ for (const width of [1600, 1280, 1024, 768, 390]) {
     const cards = page.getByTestId("tile");
     await expect(cards.nth(3)).toBeVisible();
     const tops = await cards.evaluateAll((nodes) => nodes.slice(0, 4).map((card) => card.getBoundingClientRect().top));
-    expect(tops.slice(0, 3)).toEqual([tops[0], tops[0], tops[0]]);
-    expect(tops[3]).toBeGreaterThan(tops[0]);
+    const columns = width === 390 ? 2 : 3;
+    expect(tops.slice(0, columns)).toEqual(Array(columns).fill(tops[0]));
+    expect(tops[columns]).toBeGreaterThan(tops[0]);
     if (width === 390) {
       for (const tab of ["choose", "look", "facts", "code"]) {
         await page.locator(`#device-tab-${tab}`).click();
@@ -62,7 +63,7 @@ for (const width of [1600, 1280, 1024, 768, 390]) {
 }
 
 test("the device tabs move focus and show one panel without changing the address", async ({ page }) => {
-  await page.goto(`${URL}#pi4`);
+  await page.goto(`${URL}device/pi4/`);
   const tabs = page.locator("#device-tabs");
   const selected = (name: string) => page.locator(`#device-tab-${name}`);
   await expect(selected("look")).toHaveAttribute("aria-selected", "true");
@@ -76,10 +77,10 @@ test("the device tabs move focus and show one panel without changing the address
     // only the device's own panels: the code tab holds an embed panel with tabs and a panel of its own
     await expect(page.locator(".side > [role=tabpanel]:visible")).toHaveCount(1);
     await expect(page.locator(`#device-page-${name}`)).toBeVisible();
-    await expect(page).toHaveURL(/#pi4$/);
+    await expect(page).toHaveURL(/\/device\/pi4\/(?:\?|$)/);
   }
   await expect(page.getByTestId("gallery-search")).toBeVisible();
-  await page.goto(`${URL}#part:armor`);
+  await page.goto(`${URL}part/armor/`);
   await expect(page.getByTestId("device-facts")).toBeVisible();
   await expect(page.getByTestId("hero-device")).toHaveAttribute("part", "armor");
 });

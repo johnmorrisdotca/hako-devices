@@ -1,6 +1,6 @@
 // The demo's gallery in a real browser: it loads clean, the kinds and families, the address, the keyboard and a phone's width.
 import { expect, type Page, test } from "@playwright/test";
-import { allItems, drawingKey, itemById } from "../demo/gallery-model.ts";
+import { allItems, drawingKey, FEATURED, itemById } from "../demo/gallery-model.ts";
 import { catalogueCounts, PLANNED } from "../src/index.ts";
 import { count, kindRow, sideways, tileOf, URL, watch } from "./demo-support.ts";
 
@@ -34,7 +34,7 @@ test("the gallery opens on a few machines and a button to choose a kind", async 
   const counts = catalogueCounts();
   expect(counts.total).toBeGreaterThan(1000);
   await expect(count(page)).toHaveText(`${counts.built} of ${counts.total} built`);
-  await expect(page.locator('[data-testid="tile"]')).toHaveCount(10);
+  await expect(page.locator('[data-testid="tile"]')).toHaveCount(FEATURED.length);
   for (const family of ["sbc", "mini-pcs", "desktops", "laptops", "tablets", "phones", "wearables", "audio", "tv", "consoles", "nas", "peripherals", "parts"]) await expect(kindRow(page, family)).toBeAttached();
   expect(await kindRow(page, "sbc").locator("img").count()).toBeGreaterThan(1);
   await page.getByTestId("gallery-kinds").click();
@@ -81,7 +81,7 @@ test("the gallery opens on a few machines and a button to choose a kind", async 
   await expect(page.locator('[data-testid="tile"]')).toHaveCount(0);
   await expect(count(page)).toHaveText("Nothing matches.");
   await page.getByTestId("facet-clear").click();
-  await expect(page.getByTestId("tile")).toHaveCount(10);
+  await expect(page.getByTestId("tile")).toHaveCount(FEATURED.length);
   expect(problems).toEqual([]);
 });
 
@@ -134,7 +134,7 @@ test("an address from before the kinds were kinds of device opens on the first r
   const problems = watch(page);
   await page.goto(`${URL}?kind=apple&family=iMac`);
   await expect(kindRow(page, "start")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[data-testid="tile"]')).toHaveCount(10);
+  await expect(page.locator('[data-testid="tile"]')).toHaveCount(FEATURED.length);
   expect(problems).toEqual([]);
 });
 
@@ -291,7 +291,7 @@ test("the address keeps the choice: reload and Back do what you expect", async (
   await pickFamily(page, PC.family);
   const key = PC.key;
   await page.locator(`[data-testid="tile"][data-key="${key}"]`).click();
-  await expect(page).toHaveURL(new RegExp(`kind=mini-pcs.*family=.*#${key}$`));
+  await expect(page).toHaveURL(new RegExp(`device/${key}/[?].*kind=mini-pcs.*family=`));
   const pressed = (node: string) => expect(page.locator(node)).toHaveAttribute("aria-pressed", "true");
   const hero = page.locator("hako-device#hero");
   await page.reload();
@@ -318,7 +318,7 @@ test("the address keeps the choice: reload and Back do what you expect", async (
   await page.goForward();
   await pressed('[data-testid="gallery-card"][data-group="mini-pcs"]');
   // a machine's own address finds its kind and family by itself
-  await page.goto(`${URL}#macbook-pro-14`);
+  await page.goto(`${URL}device/macbook-pro-14/`);
   await pressed('[data-testid="gallery-card"][data-group="laptops"]');
   await pressed('[data-testid="tile"][data-key="macbook-pro-14"]');
   // a search, the filters and the styles stay too, without an entry for each: the address is written a moment after the last change
@@ -403,15 +403,16 @@ test("a finger reaches a machine, and nothing scrolls the page sideways", async 
   await expect(page.locator("hako-device#hero")).toHaveAttribute("key", "macbook-pro-14");
   await expect(page.locator("hako-device#hero")).toBeInViewport();
   // the longest rows there are, each in turn
-  for (const address of ["", "?kind=phones&show=all", "?kind=apple", "?pane=filters&facet=cpu", "#macbook-pro-14", "#builder", "#lineup", "#screen"]) {
+  for (const address of ["", "?kind=phones&show=all", "?kind=apple", "?pane=filters&facet=cpu", "device/macbook-pro-14/", "#builder", "#lineup", "#screen"]) {
     await page.goto(`${URL}${address}`);
     await expect(page.locator("[data-family-tabs] > [role=tablist]")).toBeVisible();
     await page.waitForTimeout(300);
     expect(await sideways(page), address).toEqual({ layout: 0, page: 0 });
   }
-  // Once past the header, the drawing, search, kinds and first machines share the screen.
+  // The drawing comes first, followed by the search, kinds and first machines.
   await page.goto(URL);
+  await expect(page.getByTestId("hero-device")).toBeInViewport();
   await page.locator("#filter-bar").evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
-  for (const part of ['[data-testid="hero-device"]', '[data-testid="gallery-search"]', '[data-testid="gallery-kinds"]', '[data-testid="tile"]']) await expect(page.locator(part).first()).toBeInViewport();
+  for (const part of ['[data-testid="gallery-search"]', '[data-testid="gallery-kinds"]', '[data-testid="tile"]']) await expect(page.locator(part).first()).toBeInViewport();
   expect(problems).toEqual([]);
 });
