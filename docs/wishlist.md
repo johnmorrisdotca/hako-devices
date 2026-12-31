@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2890 machines. 3 distinct shapes still to build. 2885 entries are already built: the 1951 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 739 are `null` on purpose.**
+**2923 machines. 3 distinct shapes still to build. 2918 entries are already built: the 1984 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 772 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -294,10 +294,11 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **0** | **0** |
 |  | Quest | 3 | 0 | 0 |
 |  | Rift | 1 | 0 | 0 |
-| **17** | **Other gadgets** | **45** | **0** | **3** |
+| **17** | **Other gadgets** | **78** | **0** | **3** |
 |  | Cables | 22 | 0 | 0 |
-|  | Clocks | 8 | 0 | 0 |
-|  | Home machines | 8 | 0 | 0 |
+|  | Clocks | 20 | 0 | 0 |
+|  | Desk gear | 18 | 0 | 0 |
+|  | Home machines | 11 | 0 | 0 |
 |  | Tamagotchi | 4 | 0 | 2 |
 |  | Invented | 2 | 0 | 0 |
 |  | Echo | 1 | 0 | 1 |
@@ -311,7 +312,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2890** | **3** | **2151** |
+|  | **Total** | **2923** | **3** | **2151** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -2067,7 +2068,7 @@ Oculus Rift CV1 (2016) *built*.
 
 Quest 2 (2020) *built*.
 
-### Phase 17: Other gadgets (45 machines, 0 shapes to build)
+### Phase 17: Other gadgets (78 machines, 0 shapes to build)
 
 **Amazon Echo** (1 machines, 0 shapes)
 
@@ -2081,13 +2082,17 @@ Tamagotchi (1996) *built*, Tamagotchi LR44 cell (1996) *built*, Tamagotchi ball 
 
 ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I cable / DVI-Iケーブル *built*, Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, Monitor mains cord / モニター用の電源コード *built*, Optical digital cable / 光デジタルケーブル *built*, PS/2 cable / PS/2ケーブル *built*, Parallel printer cable / パラレルのプリンターケーブル *built*, RCA cable / RCAケーブル *built*, Round 8-pin serial cable / 丸型8ピンのシリアルケーブル *built*, S-Video cable / Sビデオケーブル *built*, SCART cable / SCARTケーブル *built*, SCSI cable / SCSIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*, VGA cable / VGAケーブル *built*.
 
-**Generic Clocks** (8 machines, 0 shapes)
+**Generic Clocks** (20 machines, 0 shapes)
 
-Flip clock radio / パタパタ時計つきラジオ *built*, LCD desk clock / 液晶の置き時計 *built*, LED clock radio / LEDクロックラジオ *built*, Nixie clock / ニキシー管時計 *built*, School wall clock / 学校の掛け時計 *built*, Ship’s clock / 船舶時計 *built*, Tambour mantel clock / タンブール型の置き時計 *built*, Twin bell alarm clock / ツインベルの目覚まし時計 *built*.
+Carriage clock / キャリッジクロック *built*, Cat clock with moving eyes / 目が動く猫の時計 *built*, Cuckoo clock / 鳩時計 *built*, Flip clock radio / パタパタ時計つきラジオ *built*, Fluorescent desk clock / 蛍光表示管の置き時計 *built*, Kitchen timer with a clock / 時計つきキッチンタイマー *built*, LCD desk clock / 液晶の置き時計 *built*, LED clock radio / LEDクロックラジオ *built*, Nixie clock / ニキシー管時計 *built*, Pendulum wall clock / 振り子の掛け時計 *built*, Projection alarm clock / 投影式の目覚まし時計 *built*, School wall clock / 学校の掛け時計 *built*, Ship’s clock / 船舶時計 *built*, Station clock / 駅の時計 *built*, Sunburst wall clock / サンバースト掛け時計 *built*, Tambour mantel clock / タンブール型の置き時計 *built*, Travel alarm clock / 携帯用の目覚まし時計 *built*, Twin bell alarm clock / ツインベルの目覚まし時計 *built*, Wooden LED clock / 木目のLED時計 *built*, Word clock / 文字で読む時計 *built*.
 
-**Generic Home machines** (8 machines, 0 shapes)
+**Generic Desk gear** (18 machines, 0 shapes)
 
-16 mm film projector / 16ミリ映写機 *built*, Coin laundry washing machine / コインランドリーの洗濯機 *built*, Home cinema projector / ホームシアター用プロジェクター *built*, Overhead projector / オーバーヘッドプロジェクター（OHP） *built*, Pocket projector / 小型プロジェクター *built*, Slide projector with a round tray / 丸型トレーのスライド映写機 *built*, Upright arcade cabinet / アップライト型ゲーム筐体 *built*, Water cooler with a bottle / ボトル式ウォーターサーバー *built*.
+Beige office keyboard / ベージュのオフィス用キーボード *built*, Beige office mouse / ベージュのオフィス用マウス *built*, Beige picture tube monitor, 14 in / 14型ブラウン管モニター *built*, Curved gaming monitor, 32 in / 32型ゲーミング曲面モニター *built*, Curved ultrawide monitor, 38 in / 38型ウルトラワイド曲面モニター *built*, Desk speaker / デスクトップスピーカー *built*, Dial-up modem / ダイヤルアップモデム *built*, Flat monitor, 27 in / 27型モニター *built*, Gaming tower with a glass side / ガラスパネルのゲーミングPC *built*, Headphones on a stand / スタンドに掛けたヘッドホン *built*, Mechanical keyboard, compact / メカニカルキーボード（コンパクト） *built*, Mechanical keyboard, full size / メカニカルキーボード（フルサイズ） *built*, Monitor arm / モニターアーム *built*, Monitor arm for two / 2画面用モニターアーム *built*, Monitor light bar / モニター用ライトバー *built*, Monitor stand for five / 5画面用モニタースタンド *built*, Rack of servers and switches / サーバーとスイッチのラック *built*, Wireless gaming mouse / ワイヤレスゲーミングマウス *built*.
+
+**Generic Home machines** (11 machines, 0 shapes)
+
+16 mm film projector / 16ミリ映写機 *built*, Coin laundry washing machine / コインランドリーの洗濯機 *built*, Console television with a round tube / 丸型ブラウン管のコンソールテレビ *built*, Drawing toy with two knobs / つまみ2つのお絵描きボード *built*, Home cinema projector / ホームシアター用プロジェクター *built*, Overhead projector / オーバーヘッドプロジェクター（OHP） *built*, Pocket projector / 小型プロジェクター *built*, Pocket television, 1980s / 1980年代のポケットテレビ *built*, Slide projector with a round tray / 丸型トレーのスライド映写機 *built*, Upright arcade cabinet / アップライト型ゲーム筐体 *built*, Water cooler with a bottle / ボトル式ウォーターサーバー *built*.
 
 **Generic Invented** (2 machines, 0 shapes)
 
