@@ -1,4 +1,5 @@
 import { catalogueCounts, deviceByKey, groupLayout, groupSample, meshOf, STYLE_NAMES, type StyleName } from "../src/index.ts";
+import { yearOf } from "../src/tags.ts";
 import { applyParams } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { japanese, t } from "./words.ts";
 import { byId, el, rove, scrollWithin } from "./dom.ts";
@@ -121,6 +122,12 @@ export function createGallery(hooks: GalleryHooks) {
     }
     rowsStyle = artStyle();
   }
+  const shortcuts = [[START, "Start here"], ["consoles", "Consoles"], ["laptops", "Laptops"], ["phones", "Phones"]].map(([id, title]) => {
+    const button = el("button", { type: "button", className: "fam-button" });
+    button.addEventListener("click", () => go({ kind: id, family: null, pane: null }));
+    byId("kind-shortcuts").insertBefore(button, byId("gallery-kinds"));
+    return { id, title, button };
+  });
   function renderKinds(shown: readonly Item[], everything: boolean, now: string) {
     if (rowsStyle !== artStyle()) buildRows();
     const counts = countByKind(shown);
@@ -139,11 +146,27 @@ export function createGallery(hooks: GalleryHooks) {
       (node.querySelector(".tile-size") as HTMLElement).textContent = String(count);
       node.setAttribute("aria-pressed", String(now === kind.id));
     }
+    for (const { id, title, button } of shortcuts) {
+      button.textContent = t(id === START && everything ? "Everything" : title);
+      button.disabled = rows.get(id)?.disabled ?? true;
+      button.setAttribute("aria-pressed", String(now === id));
+    }
     refreshRail();
   }
 
   // ----------------------------------------------------------- the machines
-  function tile(item: Item): HTMLElement {
+  const serial = (index: number) => String(index + 1).padStart(2, "0");
+  function chooseItem(item: Item) {
+    go({ kind: scroller.dataset.kind ?? START, family: scroller.dataset.family || null, colour: null }, `#${encodeURIComponent(item.id)}`);
+    hooks.onChoose();
+  }
+  const previous = byId<HTMLButtonElement>("previous-device");
+  const next = byId<HTMLButtonElement>("next-device");
+  let position = -1;
+  previous.addEventListener("click", () => chooseItem(list[position <= 0 ? list.length - 1 : position - 1]));
+  next.addEventListener("click", () => chooseItem(list[(position + 1) % list.length]));
+
+  function tile(item: Item, index: number): HTMLElement {
     const built = item.status === "built";
     const mesh = drawingKey(item);
     const folder = item.part ? "parts/" : "";
@@ -165,11 +188,10 @@ export function createGallery(hooks: GalleryHooks) {
     node.dataset.key = item.key;
     node.dataset.status = item.status;
     node.setAttribute("aria-pressed", String(item.id === currentId));
-    node.addEventListener("click", () => {
-      // a colour belongs to the machine it was picked on
-      go({ kind: scroller.dataset.kind ?? START, family: scroller.dataset.family || null, colour: null }, `#${encodeURIComponent(item.id)}`);
-      hooks.onChoose();
-    });
+    node.dataset.number = serial(drawn + index);
+    node.dataset.kind = item.kind;
+    if (!item.part) node.dataset.year = String(yearOf(item.key) ?? "");
+    node.addEventListener("click", () => chooseItem(item));
     tileNodes.set(item.id, node);
     return node;
   }
@@ -203,16 +225,18 @@ export function createGallery(hooks: GalleryHooks) {
   }
   /** Marks the machine on show, drawing as far as it if it is further down this list. */
   function markCurrent() {
+    position = list.findIndex((item) => item.id === currentId);
+    byId("device-number").textContent = position < 0 ? "—" : serial(position);
+    previous.disabled = next.disabled = !list.length || (position === 0 && list.length === 1);
     for (const [id, node] of tileNodes) node.setAttribute("aria-pressed", String(id === currentId));
     if (!currentId || (!namedId && grid.dataset.start !== "true")) {
       refreshTiles();
       return;
     }
-    const at = list.findIndex((item) => item.id === currentId);
-    while (at >= drawn) drawMore();
+    while (position >= drawn) drawMore();
     refreshTiles();
     const node = tileNodes.get(currentId);
-    if (at >= 0 && node && !grid.contains(document.activeElement)) scrollWithin(scroller, node);
+    if (position >= 0 && node && !grid.contains(document.activeElement)) scrollWithin(scroller, node);
   }
 
   // ----------------------------------------------------------- all of it

@@ -6,6 +6,7 @@ const embed = `${URL}embed.html?key=mac-studio&mode=drawing`;
 const views = ["gallery", "builder", "lineup", "screen"] as const;
 const pages = [
   ...views.map((name) => ({ name, address: `${URL}#${name}`, ready: `body[data-view="${name}"]` })),
+  ...["museum", "box"].flatMap((skin) => views.map((name) => ({ name: `${name} in the ${skin} skin`, address: `${URL}?skin=${skin}#${name}`, ready: `body[data-view="${name}"]` }))),
   { name: "embed", address: embed, ready: 'html[data-ready="true"]' },
   { name: "docs", address: `${URL}docs/index.html`, ready: "h1" },
 ];

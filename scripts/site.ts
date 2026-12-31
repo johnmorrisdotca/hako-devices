@@ -21,6 +21,7 @@ writeFileSync(join(site, "family-boot.js"), familyBoot());
 publishThumbnails(root, site);
 writeFileSync(join(site, "embed.html"), renderEmbed());
 cpSync(join(root, "demo", "cards"), join(site, "cards"), { recursive: true });
+cpSync(join(root, "demo", "skins"), join(site, "skins"), { recursive: true });
 cpSync(join(root, "demo", "demo.css"), join(site, "demo.css"));
 cpSync(join(root, "dist", "assets"), join(site, "assets"), { recursive: true });
 cpSync(join(root, "dist", "machines.json"), join(site, "machines.json"));

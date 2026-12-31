@@ -409,9 +409,10 @@ test("a finger reaches a machine, and nothing scrolls the page sideways", async 
     await page.waitForTimeout(300);
     expect(await sideways(page), address).toEqual({ layout: 0, page: 0 });
   }
-  // Once past the header, the drawing, search, kinds and first machines share the screen.
+  // The drawing comes first, followed by the search, kinds and first machines.
   await page.goto(URL);
+  await expect(page.getByTestId("hero-device")).toBeInViewport();
   await page.locator("#filter-bar").evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
-  for (const part of ['[data-testid="hero-device"]', '[data-testid="gallery-search"]', '[data-testid="gallery-kinds"]', '[data-testid="tile"]']) await expect(page.locator(part).first()).toBeInViewport();
+  for (const part of ['[data-testid="gallery-search"]', '[data-testid="gallery-kinds"]', '[data-testid="tile"]']) await expect(page.locator(part).first()).toBeInViewport();
   expect(problems).toEqual([]);
 });

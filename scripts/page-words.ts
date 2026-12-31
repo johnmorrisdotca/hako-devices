@@ -1,8 +1,25 @@
 // The demo's words for the shared header and footer, in English and Japanese. The family's chooser fills every element with data-say="key" from WORDS[language][key] as text, never as HTML.
 // The Japanese awaits a native reader. The line under the header says so when Japanese is showing.
 
+export const SKINS = [
+  { id: "catalogue", en: "Catalogue", ja: "カタログ" },
+  { id: "museum", en: "Museum", ja: "ミュージアム" },
+  { id: "box", en: "Box", ja: "箱" },
+];
+
 export const WORDS = {
   en: {
+    skin: "Skin",
+    catalogueTitle: "Catalogue",
+    itemNumber: "Item",
+    previousDevice: "Previous device",
+    nextDevice: "Next device",
+    deviceMaker: "Maker",
+    deviceYear: "Year",
+    deviceSize: "Size (mm)",
+    useDrawing: "Use this drawing",
+    findDevice: "Search devices",
+    shortPitch: "A free library of scale drawings and 3D views of real devices.",
     pageName: "Hako Devices 箱",
     pageWhat: "computers drawn from published sizes",
     embedCredit: "Drawn by Hako Devices (MIT)",
@@ -64,6 +81,17 @@ export const WORDS = {
     paintCanvas: "Paint a canvas instead",
   },
   ja: {
+    skin: "着せ替え",
+    catalogueTitle: "カタログ",
+    itemNumber: "番号",
+    previousDevice: "前の機器",
+    nextDevice: "次の機器",
+    deviceMaker: "メーカー",
+    deviceYear: "発売年",
+    deviceSize: "サイズ（mm）",
+    useDrawing: "この線画を使う",
+    findDevice: "機器を検索",
+    shortPitch: "実物の寸法で描いた、機器の線画と3Dビュー。無料です。",
     pageName: "箱 Hako Devices",
     pageWhat: "公開されている寸法で描いたコンピューター",
     embedCredit: "描画：Hako Devices（MIT）",

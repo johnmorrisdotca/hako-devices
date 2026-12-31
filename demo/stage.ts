@@ -4,7 +4,7 @@ import { deviceToParams, EMBED_KINDS, embedCode, type DeviceOptions, type EmbedK
 import { HakoDevice } from "../src/element.ts";
 import { hasSticker, openingsOf, placesOf, pressingOf, WIRES } from "../src/moving.ts";
 import { hasRoundCells } from "../src/round-cells.ts";
-import { datesOf, FACETS, tagsOf } from "../src/tags.ts";
+import { datesOf, FACETS, tagsOf, yearOf } from "../src/tags.ts";
 import { applyParams, createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import type { EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
@@ -12,9 +12,9 @@ import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-contro
 import { colourRow } from "./colour-row.ts";
 import { byId, el } from "./dom.ts";
 import { japanese, t } from "./words.ts";
-import { type Item, YEAR_LABELS } from "./gallery-model.ts";
+import { type Item, realSize, YEAR_LABELS } from "./gallery-model.ts";
 
-const address = createAddressState({ defaults: { look: "3d", fireflies: "on", ground: "on", turned: "off", wire: "on", cells: "duracell", sticker: "art", large: "off" } });
+const address = createAddressState({ defaults: { look: "3d", fireflies: "off", ground: "on", turned: "off", wire: "on", cells: "duracell", sticker: "art", large: "off" } });
 /** The tags already said by the size, ports and parts rows. */
 const SAID = new Set<string>(["ports", "parts"]);
 
@@ -227,6 +227,12 @@ export function createStage(startStyle: () => string) {
     coloursRow.replaceChildren(...(item.part ? [] : [colourRow(hero, item.key, colourNow, pickColour)]));
   }
   function drawFacts(item: Item) {
+    nameNode.title = nameNode.textContent = t(item.name);
+    nameNode.classList.toggle("long", nameNode.textContent.length > 26);
+    const maker = item.part ? null : tagsOf(item.key).maker?.[0];
+    byId("device-maker").textContent = maker && maker !== "Generic" ? t(maker) : "—";
+    byId("device-year").textContent = String(item.part ? "—" : yearOf(item.key) ?? "—");
+    byId("device-size").textContent = realSize(item)?.join(" × ") ?? "—";
     facts.replaceChildren();
     const fact = (term: string, value: string) => {
       const dt = el("dt", { textContent: t(term) });
@@ -271,7 +277,6 @@ export function createStage(startStyle: () => string) {
         hero.removeAttribute("key");
         hero.setAttribute("part", item.part.id);
       } else hero.removeAttribute("part");
-      nameNode.title = nameNode.textContent = t(item.name);
       statusNode.textContent = item.status === "planned" ? t("Coming soon") : "";
       statusNode.hidden = item.status !== "planned";
       viewNote.hidden = item.status === "planned";

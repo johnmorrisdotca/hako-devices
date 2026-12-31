@@ -26,6 +26,12 @@ function openDeviceTab(tab: HTMLButtonElement) {
   }
   if (tab.id === "device-tab-choose") gallery?.reveal();
 }
+byId("use-drawing").addEventListener("click", () => {
+  const code = byId<HTMLButtonElement>("device-tab-code");
+  openDeviceTab(code);
+  code.focus();
+  byId("device-page-code").scrollIntoView({ block: "nearest" });
+});
 deviceTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => openDeviceTab(tab));
   tab.addEventListener("keydown", (event) => {
