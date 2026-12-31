@@ -121,11 +121,11 @@ async function shots() {
   await shoot("#gallery", "gallery-thick.jpg");
   await page.locator("#device-tab-look").click();
   await page.locator('[data-testid="style-thin"]').click();
-  await page.getByTestId("gallery-filters").click();
-  await page.locator('[data-testid="filter-all"]').click();
+  await page.locator("#filters .f-open").click();
+  await page.locator('#filters [data-group="show"] [data-value="all"]').click();
   await page.waitForTimeout(600);
-  await page.locator('[data-testid="filter-planned"]').click();
-  await page.getByTestId("gallery-filters").click();
+  await page.locator('#filters [data-group="show"] [data-value="planned"]').click();
+  await page.locator("#filters .f-open").click();
   await page.waitForTimeout(600);
   await eager();
   await shoot("#gallery", "coming-soon.jpg", 900);

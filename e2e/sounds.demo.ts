@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
+import { opener, option } from "./demo-support.ts";
 
 test("the list can show only the devices that make a sound, and says so in the address", async ({ page }) => {
   await page.goto("/hako-devices/");
   const count = page.getByTestId("gallery-count");
   const all = await count.textContent();
-  await page.getByTestId("gallery-filters").click();
-  await page.getByTestId("gallery-sound").click();
-  await expect(page.getByTestId("gallery-sound")).toHaveAttribute("aria-pressed", "true");
+  await opener(page).click();
+  await option(page, "sounding", "on").click();
+  await expect(option(page, "sounding", "on")).toHaveAttribute("aria-pressed", "true");
   await expect(count).not.toHaveText(all ?? "");
   await expect(page).toHaveURL(/sounding=on/);
 });

@@ -10,6 +10,10 @@ All notable changes to this project are written here. The format follows
 
 - A link to a device's page, sent in a message, shows that device's picture. / 機器の専用ページのリンクをメッセージで送ると、その機器の絵が表示されます。
 
+### Changed
+
+- The catalogue's filters use the panel shared by the family's sites, with one line for the search, Filters and Clear. A long list has a box to find a choice, and the less used filters open from the last row, More filters. / カタログの絞り込みを、ファミリーのサイト共通のパネルにしました。検索欄、「絞り込み」、「すべて解除」が1行に並びます。長い一覧には選択肢を探す検索欄があり、あまり使わない条件は、最後の行「その他の条件」から開けます。
+
 ## [1.19.0] - 2026-12-30
 
 ### Changed

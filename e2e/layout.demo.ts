@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { sideways, URL } from "./demo-support.ts";
+import { group, opener, option, sideways, URL, year } from "./demo-support.ts";
 
 for (const width of [1600, 1280, 1024, 768, 390]) {
   test(`the header and all six pages share a column at ${width}px`, async ({ page }, info) => {
@@ -95,36 +95,33 @@ test("a saved parts list opens with the drawing and still feeds the builder", as
   await expect(page.getByTestId("builder-code")).toContainText('"board":"pi4"');
 });
 
-test("searching a long filter row keeps the gallery search separate", async ({ page }) => {
+test("finding a brand in the filters keeps the gallery search separate", async ({ page }) => {
   await page.goto(URL);
-  await page.getByTestId("gallery-filters").click();
-  const maker = page.locator('[data-testid="gallery-facet"][data-facet="maker"]');
-  const search = maker.locator(".step-search");
-  const all = maker.getByRole("button", { name: /^All \d+$/ });
-  await expect(maker.getByTestId("facet-chip")).toHaveCount(page.viewportSize()?.width === 390 ? 3 : 8);
-  await all.click();
-  expect(await maker.getByTestId("facet-chip").count()).toBeGreaterThan(12);
-  await search.fill("Apple");
-  const chips = maker.locator('[data-testid="facet-chip"]:visible');
-  await expect(chips.filter({ hasText: "Apple" }).first()).toBeVisible();
-  await expect(chips.filter({ hasNotText: /Apple/i })).toHaveCount(0);
+  await opener(page).click();
+  const brands = group(page, "f-maker").locator(".f-option:visible");
+  await expect(brands).toHaveCount(8);
+  await group(page, "f-maker").locator(".f-more").click();
+  expect(await brands.count()).toBeGreaterThan(12);
+  await group(page, "f-maker").locator(".f-find").fill("Apple");
+  await expect(option(page, "f-maker", "Apple")).toBeVisible();
+  await expect(brands.filter({ hasNotText: /Apple/i })).toHaveCount(0);
   await expect(page.getByTestId("gallery-search")).toHaveValue("");
-  await search.fill("");
-  await expect(chips.nth(1)).toBeVisible();
+  await group(page, "f-maker").locator(".f-find").fill("");
+  await expect(brands.nth(1)).toBeVisible();
 });
 
 test("the bar wraps on a phone and both year limits stay together", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(URL);
-  for (const id of ["gallery-kinds", "gallery-filters"]) {
-    await page.getByTestId(id).click();
+  for (const button of [page.getByTestId("gallery-kinds"), opener(page)]) {
+    await button.click();
     const sizes = await page.locator("#filter-bar button:visible").evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().height));
     expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
     expect(await sideways(page)).toEqual({ layout: 0, page: 0 });
   }
-  const top = (id: string) => page.getByTestId(id).evaluate((node) => node.getBoundingClientRect().top);
-  expect(await top("year-from")).toBe(await top("year-to"));
-  await page.locator('[data-facet="maker"] > div').getByRole("button", { name: /^All \d+$/ }).click();
-  const overflow = await page.locator(".filter-row").evaluateAll((rows) => rows.some((row) => row.scrollWidth > row.clientWidth));
+  const top = (end: "from" | "to") => year(page, end).evaluate((node) => node.getBoundingClientRect().top);
+  expect(await top("from")).toBe(await top("to"));
+  await group(page, "f-maker").locator(".f-more").click();
+  const overflow = await page.locator("#filters .f-row:visible").evaluateAll((rows) => rows.some((row) => row.scrollWidth > row.clientWidth));
   expect(overflow).toBe(false);
 });

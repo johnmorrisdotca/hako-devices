@@ -10,7 +10,7 @@ const japanese = /[\u3040-\u30ff\u3400-\u9fff]/;
 
 describe("the demo in Japanese", () => {
   it("names each date and the year picker", () => {
-    for (const word of [...Object.values(YEAR_LABELS), "Year for", "Year range"]) expect(toJapanese(word)).toMatch(japanese);
+    for (const word of [...Object.values(YEAR_LABELS), "Year for"]) expect(toJapanese(word)).toMatch(japanese);
   });
 
   it("says every kind, part, preset and type of machine", () => {
