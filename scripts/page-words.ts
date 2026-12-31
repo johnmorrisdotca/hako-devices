@@ -89,7 +89,7 @@ export const WORDS = {
     previousDevice: "前の機器",
     nextDevice: "次の機器",
     itemDrawing: "実物の寸法で描いた線画と3Dビュー",
-    itemPlanned: "絵は準備中です",
+    itemPlanned: "線画は準備中です",
     deviceMaker: "メーカー",
     deviceYear: "発売年",
     deviceSize: "サイズ（mm）",

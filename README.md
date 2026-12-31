@@ -46,7 +46,7 @@ That is all a page needs with a bundler. The drawing shows at once; when the ele
 
 Each device and part has a permanent page, such as [Raspberry Pi 4](https://johnmorrisdotca.github.io/hako-devices/device/pi4/) or [the Armor case](https://johnmorrisdotca.github.io/hako-devices/part/armor/). The QR code opens that page without your filters or view settings.
 
-機器や部品には、それぞれ専用のページがあります。たとえば、[Raspberry Pi 4](https://johnmorrisdotca.github.io/hako-devices/device/pi4/) や [Armor ケース](https://johnmorrisdotca.github.io/hako-devices/part/armor/) です。QR コードで開くと、絞り込みや表示の設定は引き継ぎません。
+機器や部品には、それぞれ専用のページがあります。たとえば、[Raspberry Pi 4](https://johnmorrisdotca.github.io/hako-devices/device/pi4/) や [Armor ケース](https://johnmorrisdotca.github.io/hako-devices/part/armor/) です。QR コードから開くと、絞り込みや表示の設定は引き継がれません。
 
 These drawings are yours to use on a page of your own. The demo copies the code for the machine on the screen: the element, an iframe of the embed page when a site cannot run script, a module, the SVG, and a data address for an image. [docs/embed.md](docs/embed.md) has each one.
 

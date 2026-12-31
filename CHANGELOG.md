@@ -10,7 +10,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
-- The site has a new look: a bright mail-order catalogue, with the chosen device large beside numbered, coloured tiles. Two more skins, Museum and Box, are in the Menu under Skin. The choice is remembered, and `?skin=museum` opens the page with it. / サイトの見た目を一新し、明るい通販カタログ風にしました。選んだ機器を大きく見せ、その横に番号と色のついた一覧が並びます。メニューの「着せ替え」で、ミュージアムと箱の二つにも切り替えられます。選んだ見た目は次に開いたときも残り、`?skin=museum` を付けたアドレスでも開けます。
+- The site has a new look: a bright mail-order catalogue, with the chosen device large beside numbered, coloured tiles. Two more skins, Museum and Box, are in the Menu under Skin. The choice is remembered, and `?skin=museum` opens the page with it. / サイトの見た目を一新し、明るい通販カタログ風にしました。選んだ機器を大きく表示し、その横に番号と色の付いたタイルが並びます。メニューの「着せ替え」で、「ミュージアム」と「箱」の2種類にも切り替えられます。選んだ見た目は、次に開いたときもそのままです。アドレスに `?skin=museum` を付けると、ミュージアムの見た目で開きます。
 
 ### Added
 
