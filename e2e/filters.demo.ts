@@ -105,6 +105,7 @@ test("the same year boxes can look for an end to sales or the last update", asyn
   await to.fill("2019");
   await expect(ipad).toBeVisible();
   await expect(page).toHaveURL(/year-field=lastUpdate/);
+  await expect(page).toHaveURL(/year-to=2019/);
   await page.reload();
   await expect(fold(page, "year-field")).toHaveText("Year for: Last update");
   await expect(from).toHaveValue("2014");
