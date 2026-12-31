@@ -1,6 +1,7 @@
 // The demo's small helpers: find a node, make a node, and let the arrow keys walk a row of buttons.
 
-export const siteRoot = new URL(".", document.baseURI);
+/** The site's folder: a device's own page is two folders down and says so. */
+export const siteRoot = new URL(document.documentElement.dataset.root ?? ".", location.href);
 
 export const byId = <T extends HTMLElement>(id: string): T => {
   const node = document.getElementById(id);

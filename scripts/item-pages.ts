@@ -8,6 +8,9 @@ import { tagsOf, yearOf } from "../src/tags.ts";
 import { homeTitle, renderIndex } from "./page.ts";
 import { WORDS } from "./page-words.ts";
 
+/** The same markup for a page two folders down. */
+const fromItem = (html: string) => html.replace(/(\s(?:src|href|open-href|docs-href)=")(?![a-z]+:|[#/.?])/g, "$1../../");
+
 function itemPage(item: Item, url: URL, template: string, card: string) {
   const maker = item.part ? null : tagsOf(item.key).maker?.[0];
   const brand = maker === "Generic" ? null : maker;
@@ -29,8 +32,7 @@ function itemPage(item: Item, url: URL, template: string, card: string) {
         <dt>${words.deviceSize}</dt><dd>${size ?? "—"}</dd>
       </dl>`;
   };
-  return template.replace("<!--item-head-->", () => `${head}
-    <base href="../../">
+  return fromItem(template.replace("<!--item-head-->", () => `${head}
     ${card}
     <link rel="icon" type="image/png" href="icon.png" />
     <link rel="canonical" href="${url}" />
@@ -41,7 +43,7 @@ function itemPage(item: Item, url: URL, template: string, card: string) {
       <noscript><section lang="ja">${summary("ja")}</section></noscript>
     </main>
     <script src="catalogue.js"></script>
-    <script src="family-boot.js" data-demo></script>`);
+    <script src="family-boot.js" data-demo></script>`));
 }
 
 export function writeItemPages(site: string, home: string, card: string) {
@@ -50,10 +52,11 @@ export function writeItemPages(site: string, home: string, card: string) {
   const end = index.indexOf("</main>") + "</main>".length;
   if (start < 0 || end <= start) throw new Error("Missing catalogue markup");
   const main = index.slice(start, end).replace("<main>", `<main data-home-title="${escapeHtml(homeTitle)}">`);
-  const shared = `document.getElementById("item-preview").outerHTML = ${JSON.stringify(main)};\n`;
+  const shared = `document.getElementById("item-preview").outerHTML = ${JSON.stringify(fromItem(main))};\n`;
   writeFileSync(join(site, "catalogue.js"), shared);
-  const template = index.slice(0, start).replace('    <script src="family-boot.js" data-demo></script>\n', "") +
+  const template = index.slice(0, start).replace('<html lang="en">', '<html lang="en" data-root="../../">').replace('    <script src="family-boot.js" data-demo></script>\n', "") +
     "<!--item-body-->" + index.slice(end);
+  if (!template.includes('data-root="../../"')) throw new Error("Missing the page's root");
   const locations = [home];
   let bytes = Buffer.byteLength(shared);
   for (const item of pageItems()) {

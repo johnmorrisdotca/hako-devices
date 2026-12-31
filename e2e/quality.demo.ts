@@ -15,6 +15,8 @@ for (const { name, address, ready } of pages) {
   test(`${name} passes the accessibility scan`, async ({ page }, info) => {
     await page.goto(address);
     await expect(page.locator(ready).first()).toBeVisible();
+    // A button still fading to its colour has the contrast of neither.
+    await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((one) => one instanceof CSSTransition).map((one) => one.finished)));
     const { violations } = await new AxeBuilder({ page }).analyze();
     if (violations.length) await info.attach("axe violations", { body: JSON.stringify(violations, null, 2), contentType: "application/json" });
     expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }))).toEqual([]);

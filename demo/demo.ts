@@ -9,19 +9,17 @@ import { FEATURED, itemAtPath, itemById, itemPath } from "./gallery-model.ts";
 import { createStage } from "./stage.ts";
 import { t } from "./words.ts";
 
-// Keep assets rooted at the site as history moves. With no base, inline SVG fragments
-// (including gradients, clips and <use>) always refer to the current document.
+// The address changes without a reload, so links and pictures are made absolute once.
 setAssetBase(new URL("assets/", siteRoot).href);
+const guides = document.querySelectorAll('a[href^="docs/"], a[href^="../../docs/"]');
+const guideLinks = new Set<Element>(guides);
 for (const node of document.querySelectorAll('link[href], a[href]:not([href^="#"]), img[src], script[src]')) {
+  if (guideLinks.has(node)) continue;
   const attr = node.hasAttribute("href") ? "href" : "src";
   const path = node.getAttribute(attr)!;
-  if (!path.startsWith("docs/")) {
-    const url = new URL(path, siteRoot);
-    if (url.href !== path) node.setAttribute(attr, url.href);
-  }
+  const url = new URL(path, location.href);
+  if (url.href !== path) node.setAttribute(attr, url.href);
 }
-const guides = document.querySelectorAll('a[href^="docs/"]');
-document.querySelector("base")?.remove();
 
 // ------------------------------------------------------------- the gallery and the device on show
 let gallery: ReturnType<typeof createGallery> | null = null;
