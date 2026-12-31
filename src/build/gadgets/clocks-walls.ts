@@ -89,7 +89,7 @@ export const carriageClock: Making = (_lay, state) => {
         hour: (at) => [cut("hand-black", spade(14.6, 4.6, 1), [circle(1.1, 10, 0, 10.4)], 0.4, at, HAND), stud("hand-black", 1.9, 0.5, 0.1, at, HAND, 14)],
         minute: (at) => [cut("hand-black", spade(23.4, 3.6, 0.9), [circle(0.9, 10, 0, 16.6)], 0.4, at, HAND), stud("hand-black", 1.7, 0.5, 0.1, at, HAND, 14)],
       }, stud("clock-brass", 1, 3.6, 0.3, on(face, 0, 0, -3), { weight: 0.3 }, 12)),
-      // engraved flowers about the dial, kept to a few leaves
+      // engraved blossoms about the dial, kept to a few leaves
       ...[-1, 1].flatMap((i) => [[24, 31, 40], [24, 48, 130]].map(([x, y, turn]) => chip("clock-brass", leaf(11, 6), 0.6, 0.2, place(i * x, y - 6 + 6, d / 2 - 9, 0, 0, i * -turn), { weight: 0.3 }))),
       // the movement seen through the sides: two plates on pillars, the wheels between them and the platform on top
       ...[14, -18].map((z) => bar("clock-brass", 56, 66, 2, 0.4, place(0, 62, z), { weight: 0.6 })), ...[-1, 1].flatMap((i) => [-1, 1].map((k) => rod("clock-steel", 2, 32, place(i * 23, 62 + k * 27, -2, 90, 0, 0), { only: "mesh" }, 10))), many("clock-brass-old", [...wheel(17, -8, 48, -8), ...wheel(12, 13, 66, -4), ...wheel(9, -6, 80, 3), ...wheel(15, 6, 46, 6)]), rod("clock-steel", 1.4, 30, place(-8, 48, -2, 90, 0, 0), { only: "mesh" }, 8), bar("clock-steel", 40, 2, 30, 0.4, place(0, 99, -4), { weight: 0.5 }), solid("clock-brass", new THREE.TorusGeometry(8, 0.9, 6, 32).rotateX(Math.PI / 2).toNonIndexed(), place(0, 104, -4), { weight: 0.4 }), many("clock-brass", [new THREE.BoxGeometry(16, 0.8, 1.2), new THREE.BoxGeometry(1.2, 0.8, 16)], place(0, 104, -4)),
