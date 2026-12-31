@@ -150,7 +150,7 @@ const BODIES: Readonly<Record<string, LaptopSpec>> = {
   "macbook-pro-14": PRO_14,
   "macbook-pro-14-silver": { ...PRO_14, shell: "alu" },
   "macbook-pro-16": PRO_16,
-  "macbook-pro-16-black": { ...PRO_16, shell: "shell-graphite" },
+  "macbook-pro-16-black": { ...PRO_16, shell: "shell-graphite", folds: true },
   // the 17-inch of 2006 to 2008: silver keys close together, a trackpad with a button, a silver frame round the picture
   "macbook-pro-17-inch": {
     size: [392, 265, 25.9], radius: 8, shell: "alu", lid: 8, open: 108,

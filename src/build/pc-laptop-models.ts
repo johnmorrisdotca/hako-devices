@@ -88,7 +88,7 @@ export const PC_LAPTOPS: Readonly<Record<string, LaptopSpec>> = {
   "lenovo-thinkpad-x220": X220,
   "lenovo-thinkpad-x230": X230,
   "lenovo-thinkpad-t440p": T440P,
-  "lenovo-thinkpad-t480": T480,
+  "lenovo-thinkpad-t480": { ...T480, folds: true },
   "lenovo-thinkpad-x1-carbon-1st-gen": X1_CARBON,
   "google-chromebook-pixel": CHROMEBOOK_PIXEL,
   "google-pixelbook": PIXELBOOK,

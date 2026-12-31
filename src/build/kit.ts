@@ -62,6 +62,8 @@ export class Box {
   /** What a device's drawing reads for the same numbers as its mesh. */
   lidFrame?: THREE.Matrix4;
   lidLength?: number;
+  /** The node of a lid that folds: what is placed by the lid's frame goes there. */
+  lidNode?: string;
   lidScreen?: { w: number; h: number; z: number };
   panelFrame?: THREE.Matrix4;
   panelSize?: { W: number; H: number; T: number; chin: number };
@@ -98,7 +100,9 @@ export class Box {
 
   /** Adds a shape of one material, moved to `at` and turned by `turn` (degrees, X then Y then Z). */
   add(material: Material, geometry: THREE.BufferGeometry, at: Vec3 = [0, 0, 0], turn: Vec3 = [0, 0, 0], options: AddOptions = {}): this {
-    const { node = "body", scale, frame } = options;
+    const { scale, frame } = options;
+    const lid = !options.node && frame !== undefined && frame === this.lidFrame ? this.lidNode : undefined;
+    const node = options.node ?? lid ?? "body";
     const holder = this.nodes.get(node);
     if (!holder) throw new Error(`no node ${node}`);
     const g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
@@ -112,6 +116,7 @@ export class Box {
     );
     g.applyMatrix4(m);
     if (frame) g.applyMatrix4(frame);
+    if (lid && frame) g.applyMatrix4(new THREE.Matrix4().setPosition(new THREE.Vector3().setFromMatrixPosition(frame).negate()));
     g.applyMatrix4(node === "body" ? this.frame : holder.linear);
     const bucket = holder.parts;
     const list = bucket.get(material);

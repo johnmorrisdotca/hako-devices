@@ -4,7 +4,7 @@ import * as THREE from "three";
 import type { DeviceState } from "../moving.ts";
 import type { Pack } from "../laptop-moving.ts";
 import { placeKeys } from "./key-caps.ts";
-import { box, type Box, cyl, disc, holes, lathe, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
+import { box, type Box, type Vec3, cyl, disc, holes, lathe, type Material, plane, rbox, roundedSquare, slab } from "./kit.ts";
 import { printed } from "./gadgets/printed.ts";
 import { place } from "./solid.ts";
 import { bayShape, type Hinges, hinges, type Plate, type Port, type RearPort, rearPorts, sidePorts, stick, stickAt } from "./laptop-features.ts";
@@ -31,6 +31,8 @@ export interface LaptopSpec {
   deck?: Material;
   /** A wedge: how thick the base is at its front edge, where it thins towards the reader. */
   taper?: number;
+  /** The lid is a part of its own in the file, on its hinge, for `foldLid` (src/turning.ts). */
+  folds?: boolean;
   /** How thick the lid is, and how far it stands open from shut, in degrees. */
   lid?: number;
   open?: number;
@@ -250,6 +252,7 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
   // the lid, drawn closed and turned open about the hinge
   m.lidFrame = frame;
   m.lidLength = L;
+  if (s.folds) m.lidNode = m.node("lid", new THREE.Vector3().setFromMatrixPosition(frame).toArray() as Vec3);
   const lw = s.lidWidth ?? w;
   const lidShape = (grow: number, r: number) => (s.outline ? outlineShape(s.outline.lid, lw - grow, L - grow) : roundedSquare(lw - grow, L - grow, r, 8));
   m.add(s.shell, slab(lidShape(0, s.radius), lid, Math.min(1.5, lid / 3), { curve: 8, bevelSeg: 3 }), [0, 0, L / 2], [0, 0, 0], { frame });
@@ -307,5 +310,17 @@ export function laptop(m: Box, s: LaptopSpec, state?: DeviceState) {
         m.add(material, geometry, [x, on === "lid" ? lid + 0.05 : under ? -0.55 - under.h : -0.85, at || (sz - sh / 2) / 2], on === "lid" ? [90, 180, 0] : [90, 0, 0], { frame });
       }
     }
+  if (s.folds) hinged(m, s.open ?? 112);
   return m;
+}
+
+/** Writes beside the lid, its picture and its print how they turn together about the hinge. */
+function hinged(m: Box, open: number) {
+  const pivot = m.nodes.get("lid")?.at ?? [0, 0, 0];
+  const axis = m.turned([1, 0, 0]);
+  for (const [name, node] of m.nodes) {
+    if (name !== "lid" && name !== "print-lid" && !name.startsWith("screen-")) continue;
+    const arm = node.at.map((each, i) => Math.round((each - pivot[i]) * 1000) / 1e6);
+    node.extras = { ...node.extras, turn: { name: "lid", axis, arm, shut: Math.round(((open * Math.PI) / 180) * 1e6) / 1e6 } };
+  }
 }

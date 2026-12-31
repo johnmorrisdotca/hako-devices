@@ -198,12 +198,28 @@ In a three.js scene of your own, `turnPart` turns a part of a device's `.glb` by
 | `film-projector-16mm` | `reel-feed`, `reel-take-up`, `sprocket-upper`, `sprocket-lower` |
 | `slide-projector` | `tray`: one slide is an eightieth of a turn |
 | `coin-laundry-washer` | `drum` |
+| `gaming-tower` | `fan-1`, `fan-2`, `fan-3`, `fan-back`, `fan-cooler` |
+| `gaming-mouse` | `wheel` |
+| `round-tube-television` | `knob-volume`, `knob-channel`, `knob-contrast`, `knob-brightness` |
+| `pocket-tube-television` | `dial-volume`, `dial-tuning` |
+| `two-knob-drawing-toy` | `knob-left`, `knob-right` |
+
+A `desk-speaker` has its `cone` as a part of its own too, to be moved a little along its axis with the sound.
 
 ```js
 import { turnPart } from "@johnmorrisdotca/hako-devices";
 
 const model = { children: [] }; // the loader's `gltf.scene`
 turnPart(model, "tray", (2 * Math.PI) / 80); // the next slide
+```
+
+`macbook-pro-16-black` and `lenovo-thinkpad-t480` have a lid that folds. `foldLid` shuts it and opens it with the picture still in it: 0 is shut and 1 is as it stands in the file.
+
+```js
+import { foldLid } from "@johnmorrisdotca/hako-devices";
+
+const laptop = { children: [] }; // the loader's `gltf.scene`
+foldLid(laptop, 0); // shut
 ```
 
 ## Sound
