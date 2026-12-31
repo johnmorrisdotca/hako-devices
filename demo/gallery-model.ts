@@ -204,7 +204,10 @@ export const YEAR_LABELS: Record<YearField, string> = {
 export const readYear = (raw: string | null): number | null => (raw !== null && /^\d{4}$/.test(raw.trim()) ? Number(raw) : null);
 export function readYears(read: (name: string) => string | null): YearLimits {
   const field = read(YEAR_FIELD);
-  const limits = { from: readYear(read(YEAR_FROM)), to: readYear(read(YEAR_TO)) };
+  const from = readYear(read(YEAR_FROM));
+  const to = readYear(read(YEAR_TO));
+  // A range that starts after it ends is not used.
+  const limits = from !== null && to !== null && from > to ? { from: null, to: null } : { from, to };
   if (!field || field === "released" || !Object.hasOwn(YEAR_LABELS, field)) return limits;
   const id = field as YearField;
   return yearHints(id) ? { ...limits, field: id } : limits;

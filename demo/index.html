@@ -49,31 +49,18 @@
           </section>
           <aside class="side panel" aria-label="This device's options" data-say-label="deviceOptions" data-testid="device-panel">
             <div id="filter-bar">
-              <div class="search-row">
-                <div>
-                  <h2 id="gallery-title" data-say="catalogueTitle">Catalogue</h2>
-                  <p id="gallery-count" role="status" data-testid="gallery-count"></p>
-                </div>
-                <div class="search-field">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
-                  <input type="search" id="gallery-search" placeholder="Search devices" data-say-placeholder="findDevice" autocomplete="off" aria-label="Search" data-say-label="search" data-testid="gallery-search" />
-                </div>
-                <button type="button" class="fam-button" id="clear-filters" data-testid="facet-clear" data-say="clear">Clear</button>
+              <div class="catalogue-head">
+                <h2 id="gallery-title" data-say="catalogueTitle">Catalogue</h2>
+                <p id="gallery-count" role="status" data-testid="gallery-count"></p>
               </div>
               <div id="kind-shortcuts">
                 <button type="button" class="fam-button" id="gallery-kinds" data-testid="gallery-kinds" data-say="kinds" aria-controls="gallery-rail" aria-expanded="false">Kinds</button>
-                <button type="button" class="fam-button" id="filters" data-testid="gallery-filters" aria-controls="filter-panel" aria-expanded="false">Filters</button>
               </div>
-              <div id="active-filters" hidden></div>
               <div id="gallery-rail" role="group" aria-label="Kinds of machine" data-say-label="kindsOf" hidden></div>
-              <div id="filter-panel" hidden>
-                <div class="filter-row" id="gallery-filter"></div>
-                <div class="filter-row" id="sound-filter"></div>
-                <div class="filter-row" id="year-row"></div>
-                <div class="filter-row" id="gallery-steps" hidden></div>
-                <div id="gallery-facets" data-testid="gallery-facets"></div>
-                <div class="filter-row" id="sort"></div>
-              </div>
+              <kazoku-filter-bar id="filters" layout="panel" data-testid="filters">
+                <input slot="search" type="search" id="gallery-search" placeholder="Search devices" data-say-placeholder="findDevice" autocomplete="off" aria-label="Search" data-say-label="search" data-testid="gallery-search" />
+                <div slot="panel" class="filter-row" id="sort"></div>
+              </kazoku-filter-bar>
             </div>
             <div class="fam-tabs" id="device-tabs" role="tablist" aria-label="This device's options" data-say-label="deviceOptions">
               <button type="button" role="tab" id="device-tab-choose" aria-controls="device-page-choose" aria-selected="true" tabindex="0" data-say="tabChoose">Choose</button>

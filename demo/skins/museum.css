@@ -57,8 +57,6 @@
   :root[data-skin="museum"] .device-details { grid-template-columns: minmax(0, 1fr) auto; }
   :root[data-skin="museum"] #use-drawing { grid-area: 1 / 2 / 3 / 3; }
   :root[data-skin="museum"] .demo #device-name:not(.long) { font-size: min(2.8vw, 44px); }
-  :root[data-skin="museum"] .search-row { grid-template-columns: minmax(0, 1fr) auto; }
-  :root[data-skin="museum"] .search-row > div:first-child { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
   :root[data-skin="museum"] #gallery-count { font: .75rem var(--mono); }
 }
 @media (min-width: 960px) and (max-width: 1150px) {

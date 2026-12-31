@@ -50,7 +50,7 @@ export function createGallery(hooks: GalleryHooks) {
   const countNode = byId("gallery-count");
   const styleRow = byId("gallery-style");
   const refreshRail = rove(railBox);
-  const filters = createFilters(render, go, (items) => marksOf(items, "sound"));
+  const filters = createFilters(render, go);
   const refreshTiles = rove(grid);
 
   /** The machine on show, and the one the address names: a first visit shows one and names none. */
@@ -304,7 +304,6 @@ export function createGallery(hooks: GalleryHooks) {
     /** Writes everything again in the page's language. */
     relabel() {
       for (const button of styleRow.querySelectorAll("button")) button.textContent = t(button.dataset.label as string);
-      filters.relabel();
       rowsStyle = "";
       listKey = "";
       render();
