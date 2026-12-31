@@ -16,6 +16,7 @@ All notable changes to this project are written here. The format follows
 - Twelve more clocks: a cuckoo clock, a carriage clock, a pendulum wall clock, a two-sided station clock, a sunburst, a cat whose eyes follow its tail, digits behind wood, a projection alarm, a kitchen timer, a folding travel alarm, a 1970s fluorescent pod and a clock that tells the time in words. / 時計をさらに12種類追加しました。鳩時計、キャリッジクロック、振り子の掛け時計、両面の駅の時計、サンバースト、しっぽと一緒に目が動く猫の時計、木目のLED時計、投影式の目覚まし、キッチンタイマー、折りたたみの携帯用目覚まし、1970年代風の蛍光表示管の時計、文字で時刻を読む時計です。
 - A console television of about 1950 with a round picture tube, a pocket television of the early 1980s and a drawing toy with two knobs, all with knobs that `turnPart` turns. / 1950年ごろの丸型ブラウン管のコンソールテレビ、1980年代初めのポケットテレビ、つまみ2つのお絵描きボードを追加しました。つまみは `turnPart` で回せます。
 - `foldLid(model, open)` shuts and opens the lid of the black 16-inch MacBook Pro and the ThinkPad T480 in a three.js scene, with the picture still in it. / `foldLid(model, open)` で、three.jsのシーンに置いた16インチMacBook Pro（黒）とThinkPad T480のふたを、画面を映したまま開け閉めできます。
+- A Japanese drinks vending machine in white and in red, with thirty buttons and a flap, and an air conditioner's outdoor unit with a fan that turns. / 飲み物の自動販売機（白と赤、ボタン30個と取り出し口のふた付き）と、ファンが回るエアコンの室外機を追加しました。
 - A link to a device's page, sent in a message, shows that device's picture. / 機器の専用ページのリンクをメッセージで送ると、その機器の絵が表示されます。
 
 ## [1.19.0] - 2026-12-30

@@ -11,6 +11,8 @@ const PARTS = {
   "coin-laundry-washer": ["drum"],
   "gaming-tower": ["fan-1", "fan-2", "fan-3", "fan-back", "fan-cooler"],
   "gaming-mouse": ["wheel"],
+  "drinks-machine-white": ["flap"],
+  "air-conditioner-outdoor-unit": ["fan"],
   "round-tube-television": ["knob-volume", "knob-channel", "knob-contrast", "knob-brightness"],
 } as const;
 

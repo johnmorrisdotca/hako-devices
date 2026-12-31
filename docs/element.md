@@ -203,6 +203,8 @@ In a three.js scene of your own, `turnPart` turns a part of a device's `.glb` by
 | `round-tube-television` | `knob-volume`, `knob-channel`, `knob-contrast`, `knob-brightness` |
 | `pocket-tube-television` | `dial-volume`, `dial-tuning` |
 | `two-knob-drawing-toy` | `knob-left`, `knob-right` |
+| `drinks-machine-white`, `drinks-machine-red` | `flap` |
+| `air-conditioner-outdoor-unit` | `fan` |
 
 A `desk-speaker` has its `cone` as a part of its own too, to be moved a little along its axis with the sound.
 
