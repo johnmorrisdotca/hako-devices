@@ -1,6 +1,7 @@
 // Every material a device may use, for the kit (build/kit.ts hands them on): a colour, how much of a metal it is and how rough.
 import { CALCULATOR_MATERIALS } from "./calculator-materials.ts";
 import { CLOCK_MATERIALS } from "./clock-materials.ts";
+import { DESK_GEAR_MATERIALS } from "./desk-gear-materials.ts";
 import { HOME_MATERIALS } from "./home-materials.ts";
 import { PLAY_MATERIALS } from "./play-materials.ts";
 import { PLAYER_MATERIALS } from "./player-materials.ts";
@@ -369,6 +370,7 @@ export const MATERIALS = {
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
   ...CLOCK_MATERIALS,
   ...HOME_MATERIALS,
+  ...DESK_GEAR_MATERIALS,
   ...PLAY_MATERIALS,
   "slim-case": { color: "#242324", metal: 0, rough: 0.45 },
   "slim-front": { color: "#1b1a1b", metal: 0, rough: 0.29 },

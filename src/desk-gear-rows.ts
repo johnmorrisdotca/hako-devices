@@ -1,0 +1,21 @@
+// The catalogue's rows for what stands on a computer desk (build/gadgets/desk-gear.ts). They are our own designs of ordinary kinds, so no size is claimed from a page.
+export const DESK_GEAR_ROWS = [
+  ["curved-ultrawide-monitor", "Curved ultrawide monitor, 38 in / 38型ウルトラワイド曲面モニター", "classics", null, { hdmi: 2, displayport: 1, "usb-a": 2 }],
+  ["curved-gaming-monitor", "Curved gaming monitor, 32 in / 32型ゲーミング曲面モニター", "classics", null, { hdmi: 2, displayport: 1, "usb-a": 2 }],
+  ["flat-monitor-27", "Flat monitor, 27 in / 27型モニター", "classics", null, { hdmi: 2, displayport: 1, "usb-a": 2 }],
+  ["monitor-arm", "Monitor arm / モニターアーム", "classics", null, {}],
+  ["monitor-arm-dual", "Monitor arm for two / 2画面用モニターアーム", "classics", null, {}],
+  ["monitor-stand-five", "Monitor stand for five / 5画面用モニタースタンド", "classics", null, {}],
+  ["beige-tube-monitor", "Beige picture tube monitor, 14 in / 14型ブラウン管モニター", "classics", null, {}],
+  ["monitor-light-bar", "Monitor light bar / モニター用ライトバー", "classics", null, {}],
+  ["mechanical-keyboard", "Mechanical keyboard, full size / メカニカルキーボード（フルサイズ）", "classics", null, {}],
+  ["mechanical-keyboard-compact", "Mechanical keyboard, compact / メカニカルキーボード（コンパクト）", "classics", null, {}],
+  ["beige-office-keyboard", "Beige office keyboard / ベージュのオフィス用キーボード", "classics", null, {}],
+  ["gaming-mouse", "Wireless gaming mouse / ワイヤレスゲーミングマウス", "classics", null, {}],
+  ["beige-office-mouse", "Beige office mouse / ベージュのオフィス用マウス", "classics", null, {}],
+  ["desk-speaker", "Desk speaker / デスクトップスピーカー", "classics", null, {}],
+  ["headphone-stand", "Headphones on a stand / スタンドに掛けたヘッドホン", "classics", null, {}],
+  ["dial-up-modem", "Dial-up modem / ダイヤルアップモデム", "classics", null, {}],
+  ["desk-server-rack", "Rack of servers and switches / サーバーとスイッチのラック", "classics", null, {}],
+  ["gaming-tower", "Gaming tower with a glass side / ガラスパネルのゲーミングPC", "classics", null, {}],
+] as const;
