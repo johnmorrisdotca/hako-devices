@@ -108,7 +108,7 @@ import { BOARDS } from "./boards.ts"; import { LATER_FROM_ABOVE, LATER_GADGETS }
 import { picoTwo } from "./pico-2.ts";
 import { picoWireless } from "./pico-w.ts";
 import { piOneA, piOneB, piOnePlus } from "./pi-one.ts";
-import { CLOCKS } from "./clocks.ts"; import { cmFive, cmOne } from "./compute-ends.ts";
+import { CLOCKS } from "./clocks.ts"; import { HOME } from "./home.ts"; import { cmFive, cmOne } from "./compute-ends.ts";
 import { lePotato } from "./le-potato.ts";
 import { teensyFour } from "./teensy.ts";
 import { unoMinima, unoR3, unoWifi } from "./uno.ts";
@@ -450,7 +450,7 @@ export const GADGETS: Readonly<Record<string, Making>> = {
   ...USB_STICKS,
   ...USB_ADAPTERS,
   ...CABLES,
-  ...CALCULATOR_GADGETS, ...CLOCKS,
+  ...CALCULATOR_GADGETS, ...CLOCKS, ...HOME,
   "ti-81": graphing("ti-81"),
   "ti-99-4a": ti994a,
   "sony-d-50": sonyD50,

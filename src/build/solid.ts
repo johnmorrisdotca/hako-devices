@@ -1,7 +1,7 @@
 // Mesh and drawing share the same plain solids. Millimetres: x across, y up from the desk, z towards the viewer.
 import * as THREE from "three";
-import { type ClockMove, clockSolid } from "./clock-nodes.ts";
 import { type Box, cyl, disc, type Material, rbox, torus, tube, type Vec3 } from "./kit.ts";
+import { type MovingNode, movingSolid } from "./moving-nodes.ts";
 import { type LitOptions, litScreen, type ScreenKind } from "./screens.ts";
 import { type Label, SPARE_INKS } from "./sticker.ts";
 import { type Curls, type Laid, springGeometry, wireGeometry } from "./wire.ts";
@@ -45,7 +45,7 @@ export interface Solid {
   pen?: { lines: readonly (readonly Vec3[])[]; thick: number; from?: Vec3 }; // writing: strokes drawn as lines in the material's colour, not as outlines of the mesh; `line` is then the room it takes; `from` is the middle of a round body they lie on, whose far side they are left off
   /** A colour in place of the material's own, as #rrggbb. */
   colour?: string;
-  clock?: ClockMove; // a hand, a digit or a pendulum of a clock: a node of its own in the mesh, which the time moves
+  node?: MovingNode; // a hand or a digit of a clock, a reel, a drum: a node of its own in the mesh, which moves
   /** The same solid as the keys it is made of, each on its own with its name, placed by `at`: taken in its place in a device built to move. */
   split?: (at: THREE.Matrix4) => readonly Solid[];
   /** In a device built to move, a part that is pressed: where it stands when it is up, where it is now (`at` is where the drawing has it), how it goes down, and which of its names are down as it is built. */
@@ -465,7 +465,7 @@ export function gadgetMesh(m: Box, gadget: Gadget): Box {
   const plug = keyNode("trail", keys.filter((piece) => piece.trails));
   for (const piece of gadget.pieces) {
     if (piece.is !== "lit" && piece.only === "drawing") continue;
-    if (piece.is === "solid" && piece.clock) { clockSolid(m, piece, piece.clock); continue; }
+    if (piece.is === "solid" && piece.node) { movingSolid(m, piece, piece.node); continue; }
     if (piece.is === "solid" && piece.held) { if (piece.held.key) m.hold(piece.held.key, piece.held.under, piece.at, piece.mesh); continue; }
     if (piece.is === "solid" && piece.rest) {
       for (const { mat, mesh } of [piece, ...(piece.writing ? [piece.writing] : [])]) m.add(mat, mesh, [0, 0, 0], [0, 0, 0], { node: piece.trails ? plug : press, frame: piece.rest.to });

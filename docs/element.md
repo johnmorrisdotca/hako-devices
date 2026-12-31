@@ -189,6 +189,23 @@ const model = { children: [] }; // the loader's `gltf.scene`
 setClock(model, new Date());
 ```
 
+## A part that goes round
+
+In a three.js scene of your own, `turnPart` turns a part of a device's `.glb` by its name, as far round as you say, in radians from where the file has it. It returns how many parts it turned (0 when there is none of that name).
+
+| Device | Parts |
+| --- | --- |
+| `film-projector-16mm` | `reel-feed`, `reel-take-up`, `sprocket-upper`, `sprocket-lower` |
+| `slide-projector` | `tray`: one slide is an eightieth of a turn |
+| `coin-laundry-washer` | `drum` |
+
+```js
+import { turnPart } from "@johnmorrisdotca/hako-devices";
+
+const model = { children: [] }; // the loader's `gltf.scene`
+turnPart(model, "tray", (2 * Math.PI) / 80); // the next slide
+```
+
 ## Sound
 
 The package is silent. With `sound`, the element plays a small sound for each `hako-move` that has one: a key going down and, lighter, coming up, a mouse button, a controller button, a lid, a thing going into a place.

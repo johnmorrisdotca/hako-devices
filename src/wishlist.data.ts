@@ -58,6 +58,9 @@ const TAG_SETS: readonly (readonly MachineTagId[])[] = [
   ["game-console","tabletop"],
   ["toy"],
   ["clock"],
+  ["projector"],
+  ["arcade-machine"],
+  ["appliance"],
 ];
 
 export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = {
@@ -2002,6 +2005,16 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "tambour-mantel-clock": TAG_SETS[53],
   "school-wall-clock": TAG_SETS[53],
   "ships-clock": TAG_SETS[53],
+  "home-cinema-projector": TAG_SETS[54],
+  "film-projector-16mm": TAG_SETS[54],
+  "slide-projector": TAG_SETS[54],
+  "overhead-projector": TAG_SETS[54],
+  "pocket-projector": TAG_SETS[54],
+  "arcade-cabinet": TAG_SETS[55],
+  "coin-laundry-washer": TAG_SETS[56],
+  "water-cooler": TAG_SETS[56],
+  "palm-hologram-projector": TAG_SETS[54],
+  "hologram-table": TAG_SETS[54],
 };
 
 /**

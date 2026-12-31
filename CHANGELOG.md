@@ -10,6 +10,8 @@ All notable changes to this project are written here. The format follows
 
 - Eight clocks that tell the time: an LED clock radio, a flip clock radio, a nixie clock, an LCD desk clock, a twin bell alarm clock, a tambour mantel clock, a school wall clock and a ship’s clock. / 時刻を表示できる時計を8種類追加しました。LEDクロックラジオ、パタパタ時計つきラジオ、ニキシー管時計、液晶の置き時計、ツインベルの目覚まし時計、タンブール型の置き時計、学校の掛け時計、船舶時計です。
 - `setClock(model, when)` sets the hands and digits of a clock's .glb in any three.js scene. On the element, `time="21:05"` shows a time and `time="now"` keeps the reader's own. / `setClock(model, when)` で、three.jsのシーンに置いた時計の針や数字を好きな時刻に合わせられます。要素では `time="21:05"` で時刻を指定でき、`time="now"` で見ている人の現在時刻を表示します。
+- Projectors for a home cinema, 16 mm film, slides, a classroom and a pocket; an upright arcade cabinet, a coin laundry’s washing machine and an office water cooler; and two inventions, a hologram projector for the palm and a hologram game table. / ホームシアター用、16ミリフィルム、スライド、教室用のOHP、小型の5種類のプロジェクター、アップライト型ゲーム筐体、コインランドリーの洗濯機、ボトル式ウォーターサーバー、そして空想の機械として手のひらホログラム投影機とホログラムゲーム台を追加しました。
+- `turnPart(model, name, radians)` turns a part of a device's .glb in any three.js scene: a film projector's `reel-feed` and `reel-take-up`, a slide projector's `tray`, a washing machine's `drum`. / `turnPart(model, name, radians)` で、three.jsのシーンに置いた機器の部品を回せます。映写機の `reel-feed` と `reel-take-up`、スライド映写機の `tray`、洗濯機の `drum` などです。
 - A link to a device's page, sent in a message, shows that device's picture. / 機器の専用ページのリンクをメッセージで送ると、その機器の絵が表示されます。
 
 ## [1.19.0] - 2026-12-30

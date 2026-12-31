@@ -1,9 +1,9 @@
 // What clocks are made of: dials, hands and digits that know the time, wood with a grain, and glass. Millimetres, each on the frame of its dial: x across, y up, z towards the reader.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { type ClockHand, type ClockTime, clockTime, type ClockUnit, digitShows, handTurn, SHOWN_TIME } from "../../clock.ts";
+import { type ClockHand, type ClockPart, type ClockTime, clockTime, type ClockUnit, digitShows, handTurn, SHOWN_TIME } from "../../clock.ts";
 import type { DeviceState } from "../../moving.ts";
-import type { ClockMove } from "../clock-nodes.ts";
+import type { MovingNode } from "../moving-nodes.ts";
 import { type Material, seeded } from "../kit.ts";
 import { circle, place, type Point, shapeOf, sheet, type Solid, type SolidOptions, solid, surface } from "../solid.ts";
 import { type Hand, inked, write } from "./figures.ts";
@@ -19,14 +19,14 @@ const degrees = (radians: number) => (radians * 180) / Math.PI;
 /** A hand on its arbor: `made` draws it pointing at twelve, and it is placed at the time. */
 export function hand(which: ClockHand, time: ClockTime, arbor: Frame, made: (at: Frame) => readonly Solid[]): Solid[] {
   const built = handTurn(which, time);
-  const clock: ClockMove = { name: `hand-${which === "sweep" ? "second" : which}`, frame: arbor, part: (axis) => ({ hand: which, axis, built }) };
-  return made(on(arbor, 0, 0, 0, -degrees(built))).map((piece) => ({ ...piece, clock }));
+  const node: MovingNode = { name: `hand-${which === "sweep" ? "second" : which}`, frame: arbor, extras: (axis) => ({ clock: { hand: which, axis, built } satisfies ClockPart }) };
+  return made(on(arbor, 0, 0, 0, -degrees(built))).map((piece) => ({ ...piece, node }));
 }
 
 /** A pendulum hanging from `pivot`, swinging `swing` degrees to each side. */
 export function pendulum(swing: number, period: number, pivot: Frame, pieces: readonly Solid[]): Solid[] {
-  const clock: ClockMove = { name: "pendulum", frame: pivot, part: (axis) => ({ swing: (swing * Math.PI) / 180, period, axis }) };
-  return pieces.map((piece) => ({ ...piece, clock }));
+  const node: MovingNode = { name: "pendulum", frame: pivot, extras: (axis) => ({ clock: { swing: (swing * Math.PI) / 180, period, axis } satisfies ClockPart }) };
+  return pieces.map((piece) => ({ ...piece, node }));
 }
 
 /** One place for a digit, a card or a word: a node for each of its values, the one of the time in sight and the others `away`, where the case hides them. */
@@ -34,9 +34,9 @@ export function digits(unit: ClockUnit, values: readonly (number | readonly numb
   return values.flatMap((value) => {
     const is = typeof value === "number" ? [value] : value;
     const shown = digitShows(unit, is, time);
-    const clock: ClockMove = { name: `${unit}-${is[0]}`, frame: place(), part: () => ({ unit, is, away: [away[0] / 1000, away[1] / 1000, away[2] / 1000], shown }) };
+    const node: MovingNode = { name: `${unit}-${is[0]}`, frame: place(), extras: () => ({ clock: { unit, is, away: [away[0] / 1000, away[1] / 1000, away[2] / 1000], shown } satisfies ClockPart }) };
     const gone = place(...away);
-    return made(is[0]).map((piece): Solid => (shown ? { ...piece, clock } : { ...piece, clock, only: "mesh", at: gone.clone().multiply(piece.at) }));
+    return made(is[0]).map((piece): Solid => (shown ? { ...piece, node } : { ...piece, node, only: "mesh", at: gone.clone().multiply(piece.at) }));
   });
 }
 export const upTo = (n: number): number[] => Array.from({ length: n }, (_, k) => k);

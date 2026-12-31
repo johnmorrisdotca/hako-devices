@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2880 machines. 3 distinct shapes still to build. 2875 entries are already built: the 1941 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 729 are `null` on purpose.**
+**2890 machines. 3 distinct shapes still to build. 2885 entries are already built: the 1951 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 739 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -294,10 +294,12 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **0** | **0** |
 |  | Quest | 3 | 0 | 0 |
 |  | Rift | 1 | 0 | 0 |
-| **17** | **Other gadgets** | **35** | **0** | **3** |
+| **17** | **Other gadgets** | **45** | **0** | **3** |
 |  | Cables | 22 | 0 | 0 |
 |  | Clocks | 8 | 0 | 0 |
+|  | Home machines | 8 | 0 | 0 |
 |  | Tamagotchi | 4 | 0 | 2 |
+|  | Invented | 2 | 0 | 0 |
 |  | Echo | 1 | 0 | 1 |
 | **18** | **E-readers** | **8** | **0** | **5** |
 |  | Kindle | 5 | 0 | 3 |
@@ -309,7 +311,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2880** | **3** | **2151** |
+|  | **Total** | **2890** | **3** | **2151** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -2065,7 +2067,7 @@ Oculus Rift CV1 (2016) *built*.
 
 Quest 2 (2020) *built*.
 
-### Phase 17: Other gadgets (35 machines, 0 shapes to build)
+### Phase 17: Other gadgets (45 machines, 0 shapes to build)
 
 **Amazon Echo** (1 machines, 0 shapes)
 
@@ -2082,6 +2084,14 @@ ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I 
 **Generic Clocks** (8 machines, 0 shapes)
 
 Flip clock radio / パタパタ時計つきラジオ *built*, LCD desk clock / 液晶の置き時計 *built*, LED clock radio / LEDクロックラジオ *built*, Nixie clock / ニキシー管時計 *built*, School wall clock / 学校の掛け時計 *built*, Ship’s clock / 船舶時計 *built*, Tambour mantel clock / タンブール型の置き時計 *built*, Twin bell alarm clock / ツインベルの目覚まし時計 *built*.
+
+**Generic Home machines** (8 machines, 0 shapes)
+
+16 mm film projector / 16ミリ映写機 *built*, Coin laundry washing machine / コインランドリーの洗濯機 *built*, Home cinema projector / ホームシアター用プロジェクター *built*, Overhead projector / オーバーヘッドプロジェクター（OHP） *built*, Pocket projector / 小型プロジェクター *built*, Slide projector with a round tray / 丸型トレーのスライド映写機 *built*, Upright arcade cabinet / アップライト型ゲーム筐体 *built*, Water cooler with a bottle / ボトル式ウォーターサーバー *built*.
+
+**Generic Invented** (2 machines, 0 shapes)
+
+Hologram game table / ホログラムゲーム台 *built*, Palm hologram projector / 手のひらホログラム投影機 *built*.
 
 ### Phase 18: E-readers (8 machines, 0 shapes to build)
 

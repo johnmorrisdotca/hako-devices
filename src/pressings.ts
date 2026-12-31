@@ -1,6 +1,7 @@
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
 import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { CLOCK_PRESSINGS } from "./clock-moving.ts";
+import { HOME_PRESSINGS } from "./home-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
 import { COMMUNICATORS, FOLDS, SLAB_FOLDS, SLIDERS } from "./phone-moving.ts";
 import { IBOOK_PRESSINGS } from "./ibook-moving.ts";
@@ -218,6 +219,7 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   ...VECTREX_PRESSINGS,
   ...CAMERA_PRESSINGS,
   ...CLOCK_PRESSINGS,
+  ...HOME_PRESSINGS,
   "messagepad-original-model": { sound: "slide-switch" },
   "palm-iii": { sound: "pad-button" },
   "pilot-1000": { sound: "click-key" },

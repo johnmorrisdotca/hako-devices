@@ -2880,6 +2880,16 @@ export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, r
   "tambour-mantel-clock": {"maker":["Generic"],"type":["Clock"]},
   "school-wall-clock": {"maker":["Generic"],"type":["Clock"]},
   "ships-clock": {"maker":["Generic"],"type":["Clock"]},
+  "home-cinema-projector": {"maker":["Generic"],"type":["Projector"]},
+  "film-projector-16mm": {"maker":["Generic"],"type":["Projector"]},
+  "slide-projector": {"maker":["Generic"],"type":["Projector"]},
+  "overhead-projector": {"maker":["Generic"],"type":["Projector"]},
+  "pocket-projector": {"maker":["Generic"],"type":["Projector"]},
+  "arcade-cabinet": {"maker":["Generic"],"type":["Arcade machine"]},
+  "coin-laundry-washer": {"maker":["Generic"],"type":["Appliance"]},
+  "water-cooler": {"maker":["Generic"],"type":["Appliance"]},
+  "palm-hologram-projector": {"maker":["Generic"],"type":["Projector"]},
+  "hologram-table": {"maker":["Generic"],"type":["Projector"]},
 };
 
 /** The year each machine came out. A machine with no sure year is not here. */
@@ -7597,4 +7607,14 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "tambour-mantel-clock": "Clocks",
   "school-wall-clock": "Clocks",
   "ships-clock": "Clocks",
+  "home-cinema-projector": "Home machines",
+  "film-projector-16mm": "Home machines",
+  "slide-projector": "Home machines",
+  "overhead-projector": "Home machines",
+  "pocket-projector": "Home machines",
+  "arcade-cabinet": "Home machines",
+  "coin-laundry-washer": "Home machines",
+  "water-cooler": "Home machines",
+  "palm-hologram-projector": "Invented",
+  "hologram-table": "Invented",
 };

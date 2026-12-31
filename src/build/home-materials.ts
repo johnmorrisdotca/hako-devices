@@ -1,0 +1,60 @@
+// The paints, glasses and lights of projectors, an arcade cabinet, a washing machine, a water cooler and the invented hologram projectors, for the kit's table of materials.
+import type { MaterialSpec } from "./materials.ts";
+
+export const HOME_MATERIALS = {
+  // a projector's lens: the light deep in it, the coated glass before that, and the mirror over a stage
+  "lens-light": { color: "#3a4c66", metal: 0, rough: 0.4, glow: "#cfe2ff", strength: 1.9 },
+  "lens-warm": { color: "#5a4526", metal: 0, rough: 0.4, glow: "#ffdf9e", strength: 1.9 },
+  "lens-coat": { color: "#24305c", metal: 0.2, rough: 0.02, alpha: 0.34 },
+  "mirror-glass": { color: "#eef2f5", metal: 1, rough: 0.02 },
+  "stage-light": { color: "#d8d4c4", metal: 0, rough: 0.35, glow: "#fff3d2", strength: 0.75 },
+  "stage-lines": { color: "#c6c0aa", metal: 0, rough: 0.5 },
+  "lamp-slit": { color: "#59330d", metal: 0, rough: 0.6, glow: "#ffb044", strength: 1.6 },
+  "projector-shell": { color: "#25272b", metal: 0.15, rough: 0.42 },
+  "projector-white": { color: "#dcdad4", metal: 0, rough: 0.4 },
+  "projector-grey": { color: "#4d5055", metal: 0.1, rough: 0.55 },
+  // the hammered paint of a school's film projector, its reels and the film
+  "film-paint": { color: "#4e554f", metal: 0.35, rough: 0.5 },
+  "film-paint-dark": { color: "#2b2f2d", metal: 0.35, rough: 0.5 },
+  "film-reel": { color: "#9ba0a5", metal: 0.9, rough: 0.36 },
+  "film-strip": { color: "#1a100b", metal: 0, rough: 0.2 },
+  "film-wound": { color: "#241812", metal: 0.1, rough: 0.36 },
+  "slide-tray": { color: "#8b9096", metal: 0, rough: 0.3 },
+  "slide-mount": { color: "#efece2", metal: 0, rough: 0.62 },
+  "pocket-shell": { color: "#a9adb3", metal: 0.9, rough: 0.34 },
+  // the arcade cabinet
+  "arcade-side": { color: "#15161f", metal: 0, rough: 0.42 },
+  "arcade-board": { color: "#101116", metal: 0, rough: 0.6 },
+  "arcade-trim": { color: "#d9a514", metal: 0, rough: 0.38 },
+  "arcade-orange": { color: "#e0541a", metal: 0, rough: 0.4 },
+  "arcade-red": { color: "#c21f2b", metal: 0, rough: 0.28 },
+  "arcade-teal": { color: "#1595a0", metal: 0, rough: 0.4 },
+  "arcade-cream": { color: "#f1e3bd", metal: 0, rough: 0.45 },
+  "arcade-sign": { color: "#7a2412", metal: 0, rough: 0.35, glow: "#e8481c", strength: 0.45 },
+  "arcade-sign-gold": { color: "#8f6a16", metal: 0, rough: 0.35, glow: "#ffb020", strength: 0.55 },
+  "arcade-sign-word": { color: "#c9bf9e", metal: 0, rough: 0.35, glow: "#fff2cc", strength: 1.1 },
+  "arcade-coin": { color: "#7a0d0d", metal: 0, rough: 0.35, glow: "#ff3018", strength: 1.2 },
+  // the washing machine
+  "washer-steel": { color: "#c3c6c9", metal: 1, rough: 0.31, brush: "line" },
+  "washer-panel": { color: "#5b6067", metal: 0.4, rough: 0.42 },
+  "washer-drum": { color: "#aeb2b6", metal: 1, rough: 0.3 },
+  "washer-drum-dark": { color: "#5e6266", metal: 0.9, rough: 0.42 },
+  "washer-glass": { color: "#8fa3ad", metal: 0, rough: 0.03, alpha: 0.1 },
+  "washer-screen": { color: "#071238", metal: 0, rough: 0.15, glow: "#0b2a9c", strength: 0.5 },
+  "washer-digits": { color: "#bcd4ff", metal: 0, rough: 0.4, glow: "#cfe2ff", strength: 1.3 },
+  // the water cooler
+  "cooler-white": { color: "#e6e7e5", metal: 0, rough: 0.34 },
+  "cooler-grey": { color: "#787d82", metal: 0, rough: 0.5 },
+  "cooler-bottle": { color: "#2f86dc", metal: 0, rough: 0.06, alpha: 0.4 },
+  "cooler-water": { color: "#3f9ce6", metal: 0, rough: 0.03, alpha: 0.32 },
+  "cooler-bubble": { color: "#e8f6ff", metal: 0, rough: 0.05, alpha: 0.5 },
+  "cooler-hot": { color: "#c8202a", metal: 0, rough: 0.35 },
+  "cooler-cold": { color: "#1f62c4", metal: 0, rough: 0.35 },
+  // the hologram projectors
+  "holo-metal": { color: "#3c4148", metal: 0.95, rough: 0.32 },
+  "holo-dark": { color: "#0e1116", metal: 0.4, rough: 0.35 },
+  "holo-light": { color: "#0d4a63", metal: 0, rough: 0.4, glow: "#38cfff", strength: 1.9 },
+  "holo-core": { color: "#7fdfff", metal: 0, rough: 0.2, glow: "#a8ecff", strength: 2.2 },
+  "holo-tile": { color: "#0a2c3d", metal: 0, rough: 0.25, glow: "#1683ab", strength: 0.6 },
+  "holo-glass": { color: "#0a141c", metal: 0, rough: 0.04 },
+} as const satisfies Record<string, MaterialSpec>;
