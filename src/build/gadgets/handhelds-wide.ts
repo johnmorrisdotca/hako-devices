@@ -29,6 +29,8 @@ export const eased = (points: readonly Point[]): Point[] =>
     return [[x * 0.75 + u * 0.25, y * 0.75 + v * 0.25], [x * 0.25 + u * 0.75, y * 0.25 + v * 0.75]];
   });
 
+/** The round pad and the arms moulded on it lean together. */
+const ARMS = { names: ["up", "down", "left", "right"], travel: 1.6 };
 /** The black one of 1990: 210 by 113 by 38 mm, its face a thick roll that sinks round the pad and the two keys. */
 export function gameGear(): Gadget {
   const shell: Material = "case-dusk";
@@ -79,16 +81,16 @@ export function gameGear(): Gadget {
     ...printed("plastic-white", "START", 2.6, sunk(85, 91.5).multiply(place(0, 0, 0.1))),
     // the round pad with its four arms, the blue key half under the plate, the two black keys, the speaker
     sheet("hole", circle(13.9, 36), sunk(-78.5, 69), { weight: 0, lift: 0.3, only: "mesh" }),
-    stud("plastic-gloss", 13.1, 3, 1.2, sunk(-78.5, 69), { weight: 0.8 }, 36),
-    ...[0, 90, 180, 270].map((a) => pushed("plastic-gloss", [[-3.8, 6.2], [0, 2.2], [3.8, 6.2], [3.8, 11.4], [-3.8, 11.4]], 0.7, 0.3, sunk(-78.5, 69).multiply(place(0, 0, 3, 0, 0, a)), { weight: 0.5 })),
-    ...key("plastic-gloss", 6.8, sunk(70.8, 61.4), 2.8),
-    ...key("plastic-gloss", 6.8, sunk(86, 73.6), 2.8),
-    pushed("console-blue", Array.from({ length: 15 }, (_, i): Point => [6.4 * Math.sin((Math.PI * (i + 0.5)) / 15) - 0.6, -6.4 * Math.cos((Math.PI * (i + 0.5)) / 15)]).concat([[0.6, 6.2], [-3.4, -6]]), 2.6, 0.8, sunk(71.6, 91), { weight: 0.7 }),
+    stud("plastic-gloss", 13.1, 3, 1.2, sunk(-78.5, 69), { weight: 0.8, press: ARMS }, 36),
+    ...[0, 90, 180, 270].map((a) => pushed("plastic-gloss", [[-3.8, 6.2], [0, 2.2], [3.8, 6.2], [3.8, 11.4], [-3.8, 11.4]], 0.7, 0.3, sunk(-78.5, 69).multiply(place(0, 0, 3, 0, 0, a)), { weight: 0.5, press: ARMS })),
+    ...key("1", "plastic-gloss", 6.8, sunk(70.8, 61.4), 2.8),
+    ...key("2", "plastic-gloss", 6.8, sunk(86, 73.6), 2.8),
+    pushed("console-blue", Array.from({ length: 15 }, (_, i): Point => [6.4 * Math.sin((Math.PI * (i + 0.5)) / 15) - 0.6, -6.4 * Math.cos((Math.PI * (i + 0.5)) / 15)]).concat([[0.6, 6.2], [-3.4, -6]]), 2.6, 0.8, sunk(71.6, 91), { weight: 0.7, press: { names: ["start"], travel: 1.6 } }),
     dots("hole", 0.95, holes, sunk(-72, 26.4).multiply(place(0, 0, 0.06)), { seg: 10, only: "mesh" }),
     dots("hole", 0.7, [6, 0, -6].map((y) => [-8.4, -2.8, 2.8, 8.4].map((x): Point => [x, y])), sunk(-72, 26.4).multiply(place(0, 0, 0.06)), { only: "drawing" }),
     // along the top: the red switch, the sockets and the wheel; along the bottom: the eyes for a strap
     sheet("hole", roundRect(9, 4.4, 0.4, 1), facing.top(86, 110.3, -8), { weight: 0.4 }),
-    pushed("wire-red", roundRect(4, 3.6, 0.4, 1), 1.6, 0.4, facing.top(86, 110.3, -8), { weight: 0.5 }),
+    pushed("wire-red", roundRect(4, 3.6, 0.4, 1), 1.6, 0.4, facing.top(86, 110.3, -8), { weight: 0.5, press: { names: ["power"], travel: 0.8 } }),
     ...port("barrel", facing.top(70, 111.4, -8)),
     sheet("steel", roundRect(15, 5, 0.4, 1), facing.top(-46, 112.1, -8), { weight: 0.4 }),
     ...own(roundRect(13.4, 3.4, 0.3, 1), facing.top(-46, 112.1, -8), { pins: [10], weight: 0, lift: 0.12 }),

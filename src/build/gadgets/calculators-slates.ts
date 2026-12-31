@@ -62,7 +62,7 @@ export function sinclairExecutive(): Gadget {
           const [wide, x, y] = [name === "K" ? 24 : 11.6, name === "K" ? 12.4 : -18.6 + i * 12.4, 82 - j * 11.6];
           return [
             panel("console-slate", x, y, 0, wide, 11, 1, 0.3), sheet("console-ash", plate(x - wide / 2 + 0.8, y - 4.7, x + wide / 2 - 0.8, y + 4.7, 0.8, 2), front(0, 0, 0), { weight: 0.3, lift: 0.45, only: "mesh" }),
-            stud("console-coal", 1.9, 2.2, 0.8, front(x, y - 1.6, 0.3), { press: { names: [`key-${name}`], travel: 0.8 } }),
+            stud("console-coal", 1.9, 2.2, 0.8, front(x, y - 1.6, 0.3), { press: { names: [name], travel: 0.8 } }),
             ...word("console-white", name, 2.8, name === "K" ? x - 6 : x, y + 3, 0.7),
           ];
         }),

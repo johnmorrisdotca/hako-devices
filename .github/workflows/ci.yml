@@ -4,9 +4,19 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+# A newer push to a pull request ends the older run. Runs on main never end each other.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
+  # When the pull request already passed with exactly these files, main does not test them again.
+  tested:
+    uses: johnmorrisdotca/kazoku-ui/.github/workflows/tested.yml@67791a72962f350622fc230677a8b77c7850c412
+    permissions: { actions: read, contents: read }
   # `pnpm check` is check:static and test:coverage. Here the two run side by side, and the tests in groups (scripts/test-group.ts), because one after the other they take an hour.
   check:
+    needs: tested
+    if: needs.tested.outputs.same != 'yes'
     name: check (${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
@@ -22,6 +32,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:static
   test:
+    needs: tested
+    if: needs.tested.outputs.same != 'yes'
     name: test (${{ matrix.node }} ${{ matrix.group }})
     runs-on: ubuntu-latest
     strategy:
@@ -68,6 +80,8 @@ jobs:
       # every group's tests and coverage as one run, held to the floors in vitest.config.ts
       - run: pnpm exec vitest run --merge-reports=.vitest-reports --coverage
   demo:
+    needs: tested
+    if: needs.tested.outputs.same != 'yes'
     name: demo (${{ matrix.project }} ${{ matrix.part }})
     runs-on: ubuntu-latest
     # One test at a time takes an hour in one job: a job for each project, in two halves, and the walk through every device in 3D in three jobs of its own.
@@ -99,6 +113,8 @@ jobs:
       - name: The demo, played in Chromium and WebKit at a phone's width and a desk's
         run: pnpm site && pnpm exec playwright test --project=${{ matrix.project }} ${{ matrix.only }}
   usage:
+    needs: tested
+    if: needs.tested.outputs.same != 'yes'
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.64.0-noble
@@ -114,6 +130,8 @@ jobs:
       - name: Every way to use it, from the package as npm packs it
         run: pnpm test:usage
   package:
+    needs: tested
+    if: needs.tested.outputs.same != 'yes'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -131,6 +149,8 @@ jobs:
       - name: The package as npm packs it installs and imports, by ESM and by require
         run: pnpm test:package
   readme:
+    needs: tested
+    if: needs.tested.outputs.same != 'yes'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

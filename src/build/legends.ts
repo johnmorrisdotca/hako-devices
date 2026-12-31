@@ -122,6 +122,8 @@ const COMPACT: Words = {
   ...DESK, escape: stack("esc"), power: one("@power", 3.4), eject: one("@eject", 3.4),
   esc: stack("Esc"), tab: stack("Tab"), "caps-lock": stack("Caps", "Lock"), shift: stack("Shift"), "shift-right": stack("Shift"), control: stack("Control"), option: stack("Option"), "option-right": stack("Option"),
   command: one("@command", 4), return: stack("Return"), enter: stack("Enter"), delete: stack("Delete"), backspace: stack("Backspace"),
+  ...{ reset: stack("Reset"), repeat: stack("Rept"), colon: pair("@asterisk", ":"), at: one("@at"), underscore: one("@underscore"), caret: one("∧", 3.4), "shift-lock": stack("Shift", "Lock"), break: stack("Break"), copy: stack("Copy"), newline: stack("New", "Line"), "numpad-hash": one("#"), "numpad-delete": stack("Delete") },
+  ...{ "true-video": stack("True", "Video"), "inverse-video": stack("Inv", "Video"), graph: stack("Graph"), extend: stack("Extend", "Mode"), edit: stack("Edit"), "caps-shift": stack("Caps", "Shift"), "caps-shift-right": stack("Caps", "Shift"), "symbol-shift": stack("Symbol", "Shift"), "symbol-shift-right": stack("Symbol", "Shift") },
 };
 const IBOOK: Words = { ...MAC, backspace: [low("delete", 1)], left: one("@left", 2.4), right: one("@right", 2.4), up: one("@up", 2.4), down: one("@down", 2.4), command: one("@command", 4), option: [low("option", -1)], control: [low("ctrl", -1)] };
 const COMMODORE: Words = {

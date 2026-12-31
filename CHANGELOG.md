@@ -6,6 +6,18 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-30
+
+### Added
+
+- The BBC Micro and Master, Acorn Electron, ZX80, ZX81, ZX Spectrum+ and 128, Commodore 16, and the Apple II, IIe, IIc and IIc Plus have separate keys with their letters on them. / BBC Micro と Master、Acorn Electron、ZX80、ZX81、ZX Spectrum+ と 128、Commodore 16、Apple II、IIe、IIc、IIc Plus のキーを一つずつ描き、文字も入れました。
+
+### Fixed
+
+- Every key and button that moves can now be pressed in 3D, with its sound. Before, 323 devices, among them the Apple Wireless Keyboard, the iPad keyboards, Numeric Keypad II and the NeXT keyboard, had keys that did nothing when clicked. / 動くように作ったキーとボタンを、3D ですべて押せるようにしました。押すと音も鳴ります。これまでは、Apple Wireless Keyboard、iPad 用キーボード、Numeric Keypad II、NeXT キーボードなど 323 機種で、クリックしても反応しませんでした。
+- The buttons of the Game Boy, Game Gear, Nintendo DS, Nintendo 3DS and the Nintendo 64 controller go down when pressed. / ゲームボーイ、ゲームギア、ニンテンドー DS、ニンテンドー 3DS、NINTENDO 64 コントローラーのボタンが、押すと沈むようになりました。
+- The recent MacBooks have their down arrow key. / 最近の MacBook に、抜けていた下矢印キーを描きました。
+
 ## [1.17.0] - 2026-12-30
 
 ### Changed

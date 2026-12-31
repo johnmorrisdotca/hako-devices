@@ -2,10 +2,10 @@
 
 <h1 align="center">Hako Devices <sub>箱</sub></h1>
 
-<p align="center"><strong>Line drawings and 3D views of computers, that you drop into a page and assemble from parts.</strong><br>
+<p align="center"><strong>Line drawings and 3D views of computers, phones, consoles and NAS boxes, from published sizes, that you drop into a page and assemble from parts.</strong><br>
 Boards, hats, cases, NAS boxes, desktops, laptops, tablets, game consoles, old phones and more: a <code>.svg</code> and a <code>.glb</code> for each, a web component that shows the drawing first and crossfades to 3D, and a typed model that checks whether a machine really goes together.</p>
 
-<p align="center" lang="ja"><strong>ページに置いたり、部品から組み立てたりできるコンピューターの線画と3Dビューです。</strong><br>
+<p align="center" lang="ja"><strong>公開された寸法から、コンピューター、スマートフォン、ゲーム機、NASの線画と3Dビューを描きます。ページに置いたり、部品から組み立てたりできます。</strong><br>
 基板、HAT、ケース、NAS、デスクトップパソコン、ノートパソコン、タブレット、ゲーム機、昔の携帯電話など、それぞれに <code>.svg</code> と <code>.glb</code> があります。ウェブコンポーネントは線画を先に表示し、徐々に3Dビューに切り替えます。型付きモデルで、機器が実際に組み立てられるかも確認できます。</p>
 
 <p align="center">

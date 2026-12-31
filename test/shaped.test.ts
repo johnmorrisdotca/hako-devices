@@ -38,9 +38,13 @@ test("the Commodore 64 has its 66 keys, four of them the wide function keys in t
 });
 
 test("the Nintendo 64 controller's keys say which they are: a word, two letters and eight arrows, as one path in the drawing", () => {
-  const signs = SHAPED["nintendo-64-controller"].pieces.filter((piece) => piece.is === "signs").filter((piece) => !piece.only);
-  assert.equal(signs.length, 1);
-  const marks = signs[0].marks;
+  const signs = SHAPED["nintendo-64-controller"].pieces.filter((piece) => piece.is === "signs");
+  const drawn = signs.filter((piece) => piece.only === "drawing");
+  assert.equal(drawn.length, 1);
+  const marks = drawn[0].marks;
+  // in the mesh each goes down with its own key
+  const own = signs.filter((piece) => piece.only === "mesh" && piece.press);
+  assert.deepEqual(own.map((piece) => piece.marks.map((mark) => mark.lines)), marks.map((mark) => [mark.lines]));
   assert.deepEqual(marks.map((mark) => mark.mat), ["band-red", "button-green-shade", "button-blue-shade", "button-yellow-shade", "button-yellow-shade", "button-yellow-shade", "button-yellow-shade", "plastic-mid-grey"]);
   // an arrow is a closed triangle: the four of the direction pad are in one mark
   assert.deepEqual(marks.slice(3).map((mark) => mark.lines.map((line) => line.length)), [[4], [4], [4], [4], [4, 4, 4, 4]]);

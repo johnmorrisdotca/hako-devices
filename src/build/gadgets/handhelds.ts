@@ -26,12 +26,13 @@ const slab = (mat: Material, outline: readonly Point[], back: number, front: num
   });
 
 /** A cross pad and round keys, standing on the face. */
+const ARMS = { names: ["up", "down", "left", "right"], travel: 0.9 };
 export const pad = (mat: Material, wide: number, arm: number, at: ReturnType<typeof place>, high = 1.6): Piece[] => [
   sheet("hole", crossOf(wide + 1.6, arm + 1.6), at, { weight: 0.4 }),
-  pushed(mat, crossOf(wide, arm), high, 0.7, at, { weight: 0.7 }),
-  sheet("hole", circle(arm * 0.28, 16), at.clone().multiply(place(0, 0, high)), { weight: 0, lift: 0.05, only: "mesh" }),
+  pushed(mat, crossOf(wide, arm), high, 0.7, at, { weight: 0.7, press: ARMS }),
+  sheet("hole", circle(arm * 0.28, 16), at.clone().multiply(place(0, 0, high)), { weight: 0, lift: 0.05, only: "mesh", press: ARMS }),
 ];
-export const key = (mat: Material, r: number, at: ReturnType<typeof place>, high = 1.2): Piece[] => [sheet("hole", circle(r + 0.5, 28), at, { weight: 0, only: "mesh" }), stud(mat, r, high, 0.6, at, { weight: 0.7 }, 28)];
+export const key = (name: string, mat: Material, r: number, at: ReturnType<typeof place>, high = 1.2): Piece[] => [sheet("hole", circle(r + 0.5, 28), at, { weight: 0, only: "mesh" }), stud(mat, r, high, 0.6, at, { weight: 0.7, press: { names: [name], travel: high * 0.7 } }, 28)];
 
 /** Holes sorted into the rows they stand in, which is how a drawing sets them. */
 export const rowsOf = (points: readonly Point[]): Point[][] => [...new Set(points.map(([, y]) => y))].map((y) => points.filter((p) => p[1] === y));
@@ -73,9 +74,9 @@ export function gameBoyPocket(): Gadget {
       ...printed("case-ink", "B", 2.8, face(13.5, 31)),
       ...printed("case-ink", "A", 2.8, face(27.4, 35.4)),
       ...pad("case-ink", 20.6, 7, face(-22.5, 40.7)),
-      ...key("case-ink", 4.9, face(27.4, 43.1)),
-      ...key("case-ink", 4.9, face(13.5, 38.6)),
-      ...[5.7, -5.75].flatMap((x) => [sheet("hole", roundRect(9.8, 4.6, 2.2, 4), face(x, 18.8), { weight: 0, only: "mesh" as const }), pushed("case-ink", roundRect(9, 3.8, 1.8, 4), 1, 0.5, face(x, 18.8), { weight: 0.6 })]),
+      ...key("a", "case-ink", 4.9, face(27.4, 43.1)),
+      ...key("b", "case-ink", 4.9, face(13.5, 38.6)),
+      ...[5.7, -5.75].flatMap((x) => [sheet("hole", roundRect(9.8, 4.6, 2.2, 4), face(x, 18.8), { weight: 0, only: "mesh" as const }), pushed("case-ink", roundRect(9, 3.8, 1.8, 4), 1, 0.5, face(x, 18.8), { weight: 0.6, press: { names: [x > 0 ? "start" : "select"], travel: 0.6 } })]),
       dots("hole", 0.62, rowsOf(holes), face(0, 0, 0.05), { seg: 10 }),
       dots("console-mist", 0.55, [dimples], face(0, 0, 0.05), { seg: 10, only: "mesh" }),
       // the wheels and sockets of the two long edges, the switch on top and the two sockets below
@@ -86,7 +87,7 @@ export function gameBoyPocket(): Gadget {
         return [sheet("hole", roundRect(6.4, long, 0.8, 1), at, { weight: 0.5 }), pushed(mat, roundRect(4.4, long - 3, 0.6, 1), 0.7, 0.2, at, { weight: 0.4 })];
       }),
       sheet("hole", roundRect(9, 3, 0.6, 1), facing.top(-26, H, 5), { weight: 0.4 }),
-      pushed("case-ink", roundRect(4, 2.4, 0.5, 1), 1.1, 0.3, facing.top(-27.4, H, 5), { weight: 0.5 }),
+      pushed("case-ink", roundRect(4, 2.4, 0.5, 1), 1.1, 0.3, facing.top(-27.4, H, 5), { weight: 0.5, press: { names: ["power"], travel: 0.6 } }),
       earphones(sheet("hole", circle(2.4, 20), facing.bottom(4.5, 0, 4.4), { weight: 0.4 })),
       ...own(circle(1.7, 18), facing.bottom(-5.8, 0, 4.4), { pins: [1], weight: 0.4 }),
       // the back: the cartridge's plate with its two grooves, the slot, the label, the battery door
@@ -135,15 +136,15 @@ export function gameBoyColor(): Gadget {
       ...([["C", "button-red"], ["O", "button-blue"], ["L", "console-green"], ["O", "shell-orange"], ["R", "pcb-cyan"]] as const).flatMap(([sign, ink], i) => printed(ink, sign, 4.2, face(6.4 + i * 3.6, 73.8, 0.1), { weight: 0.2 })),
       ...printed("console-mist", "Nintendo", 3.8, face(0, 59.5, 0.1), { wide: 21, weight: 0.17 }),
       ...pad("case-ink", 19.2, 7, face(-23.1, 43.7)),
-      ...key("case-ink", 4.7, face(28, 45.9), 1.4),
-      ...key("case-ink", 4.7, face(13.8, 41.4), 1.4),
-      ...[5.9, -5.7].flatMap((x) => [seam([...roundRect(11, 7, 3.2, 3), [5.5, -0.3]], 0.4, face(x, 22.3), { weight: 0.4 }), pushed("case-ink", roundRect(7.4, 3.4, 1.6, 4), 1, 0.4, face(x, 22.3), { weight: 0.6 })]),
+      ...key("a", "case-ink", 4.7, face(28, 45.9), 1.4),
+      ...key("b", "case-ink", 4.7, face(13.8, 41.4), 1.4),
+      ...[5.9, -5.7].flatMap((x) => [seam([...roundRect(11, 7, 3.2, 3), [5.5, -0.3]], 0.4, face(x, 22.3), { weight: 0.4 }), pushed("case-ink", roundRect(7.4, 3.4, 1.6, 4), 1, 0.4, face(x, 22.3), { weight: 0.6, press: { names: [x > 0 ? "start" : "select"], travel: 0.6 } })]),
       dots("hole", 0.62, [rings], face(25.7, 16, 0.05), { seg: 10, only: "mesh" }),
       dots("hole", 0.45, [-1.5, -0.5, 0.5, 1.5].map((j) => [-1.5, -0.5, 0.5, 1.5].map((i): Point => [i * 5.4, j * 5.4]).filter(([x, y]) => Math.hypot(x, y) < 10)), face(25.7, 16, 0.05), { only: "drawing" }),
       // the dark window of the light link on top, the switch on the right, the link socket and the wheel on the left
       sheet("bezel", roundRect(13.4, 6, 0.6, 1), facing.top(-23, H, 5), { weight: 0.5 }),
       sheet("hole", roundRect(5, 18, 0.8, 1), facing.right(w, 96, 5), { weight: 0.5 }),
-      pushed("case-ink", roundRect(3.6, 8, 0.6, 1), 1, 0.3, facing.right(w, 92.4, 5), { weight: 0.5 }),
+      pushed("case-ink", roundRect(3.6, 8, 0.6, 1), 1, 0.3, facing.right(w, 92.4, 5), { weight: 0.5, press: { names: ["power"], travel: 0.6 } }),
       // the link socket and, below it, the wheel
       ...own(roundRect(11, 6.4, 0.8, 1), facing.left(-w, 96, 4.6).multiply(place(0, 0, 0, 0, 0, 90)), { pins: [3, 3], weight: 0.5 }),
       sheet("hole", roundRect(6.4, 9, 0.8, 1), facing.left(-w, 83, 4.6), { weight: 0.5 }),

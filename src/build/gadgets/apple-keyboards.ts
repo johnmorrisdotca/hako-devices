@@ -47,7 +47,7 @@ const LOW: CapShape = { high: 5.6, side: 1.8, front: 2, back: 1.2, dish: 0.5, ro
 const FLAT: CapShape = { high: 1.6, side: 0.5, front: 0.5, back: 0.5, round: 2 };
 
 /** A block's rows as the layouts the caps are built from. */
-export function layoutOf(board: Board, block: Block): CapLayout[] {
+export function layoutOf(board: Pick<Board, "unit" | "gap" | "caps" | "shape" | "travel" | "legends">, block: Omit<Block, "x" | "z">): CapLayout[] {
   const unit = board.unit ?? U;
   const rows: CapRow[] = [];
   const bare: CapRow[] = [];

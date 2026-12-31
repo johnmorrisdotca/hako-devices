@@ -2,6 +2,7 @@
 // Game-Boy-Original, by Evan-Amos) scaled to that size; the back and the two sides were measured on Game-Boy-BL and -BR by the same hand. The words on its face are printed in our own plain letters.
 import { signed } from "../gadgets/printed.ts";
 import * as THREE from "three";
+import type { DeskPress } from "../desk-press.ts";
 import { type DeskSpec, onFace, onFront, type Piece } from "../desk.ts";
 import { filleted } from "../forms.ts";
 
@@ -57,8 +58,11 @@ const top = onFace("top", H);
 /** The bottom: a top face turned over, so that across runs the other way. */
 const under = onFace("top", 0, new THREE.Matrix4().makeRotationZ(Math.PI));
 
+/** The cross leans towards the arm that is pressed. */
+const CROSS: DeskPress = { names: ["up", "down", "left", "right"], travel: 1.3, lean: { at: [0, 0, 0], reach: 11.2 } };
 /** A round button standing out of the face. */
-const button = (x: number, y: number): Piece => ({
+const button = (name: string, x: number, y: number): Piece => ({
+  press: { names: [name], travel: 1.2 },
   is: "turned",
   mat: "button-magenta",
   points: [
@@ -74,9 +78,9 @@ const button = (x: number, y: number): Piece => ({
   frame: onFront(x, y, FRONT),
 });
 /** A small rubber key lying at a slant in its hollow. */
-const pill = (x: number, y: number): Piece[] => [
+const pill = (name: string, x: number, y: number): Piece[] => [
   onFace("front", FRONT, new THREE.Matrix4().makeTranslation(x, y, 0).multiply(new THREE.Matrix4().makeRotationZ((25 * Math.PI) / 180))).mark("dark", 0, 0, 13.4, 5.6, { r: 2.8, mat: "grey-shade" }),
-  { is: "block", mat: "rubber-grey", w: 10.6, d: 3.4, r: 1.7, y0: 0, y1: 1.3, fine: true, frame: onFront(x, y, FRONT, 25) },
+  { is: "block", mat: "rubber-grey", w: 10.6, d: 3.4, r: 1.7, y0: 0, y1: 1.3, fine: true, frame: onFront(x, y, FRONT, 25), press: { names: [name], travel: 0.9 } },
 ];
 /** One slot of the speaker: six of them lean over the round corner. */
 const speaker = (i: number): Piece =>
@@ -123,13 +127,13 @@ export const GAME_BOY_DMG_01: DeskSpec = {
     signed("stripe-blue", "A", 2.8, onFront(37.4, 38.6, FRONT, 25), { weight: 0.18 }),
     // the cross, in its shallow dish
     front.round("dark", -26.7, 47, 26, { line: 0.5, mat: "grey-shade" }),
-    { is: "block", mat: "plastic-black", w: 22.4, d: 7.6, y0: 0, y1: 2.4, fine: true, frame: onFront(-26.7, 47, FRONT) },
-    { is: "block", mat: "plastic-black", w: 7.6, d: 22.4, y0: 0, y1: 2.4, fine: true, frame: onFront(-26.7, 47, FRONT) },
+    { is: "block", mat: "plastic-black", w: 22.4, d: 7.6, y0: 0, y1: 2.4, fine: true, frame: onFront(-26.7, 47, FRONT), press: CROSS },
+    { is: "block", mat: "plastic-black", w: 7.6, d: 22.4, y0: 0, y1: 2.4, fine: true, frame: onFront(-26.7, 47, FRONT), press: CROSS },
     // the two round buttons and the two small keys
-    button(33.6, 47.2),
-    button(18.5, 42),
-    ...pill(-12.7, 25.4),
-    ...pill(3, 25.4),
+    button("a", 33.6, 47.2),
+    button("b", 18.5, 42),
+    ...pill("select", -12.7, 25.4),
+    ...pill("start", 3, 25.4),
     ...[0, 1, 2, 3, 4, 5].map(speaker),
     // underneath: the earphones' socket, left of the middle (read from Nintendo_Game_Boy_DMG-01-0242, Wikimedia Commons; how far it lies towards the face is judged)
     under.jack(2.4, 4, 3.5, "phones"),

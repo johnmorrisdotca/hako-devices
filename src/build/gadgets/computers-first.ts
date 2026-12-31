@@ -120,7 +120,7 @@ export function osborne(): Gadget {
       slab(tan, soft(0, 108, w, 196, 22), 0, 30, 5),
       on(face, soft(0, 108, w - 40, 158, 12), 30, 0.3),
       ...deck("key-taupe", "console-night", ["ESC TAB 1 2 3 4 5 6 7 8 9 0 - =", "_0.5 CTRL Q W E R T Y U I O P [ ]", "_0.8 LOCK A S D F G H J K L ; ' RET:1.6", "_0.3 SHIFT:2 Z X C V B N M , . / SHIFT:2", "_3.5 SPACE:8"], -196, 66, 19.4, 19.4, 30.4, 9),
-      ...deck("key-taupe", "console-night", ["7 8 9", "4 5 6", "1 2 3", "0:2 ."], 142, 66, 20, 19.4, 30.4, 9),
+      ...deck("key-taupe", "console-night", ["7 8 9", "4 5 6", "1 2 3", "0:2 ."], 142, 66, 20, 19.4, 30.4, 9, {}, "pad"),
       wire("console-night", [[-200, 46, 4], [-214, 36, 22], [-196, 34, 34], [-170, 32, 24], [-150, 31, 34]], 4.4, { weight: 0.8 }),
       // the handle behind and the clasps
       body("console-night", plate(-90, h - 4, 90, h + 16, 8, 5), -d / 2 - 14, -d / 2 + 14, { front: 4, back: 4 }, place(), { plain: true }),
@@ -147,7 +147,7 @@ export function kaypro(): Gadget {
       slab(steel, soft(0, 112, 440, 184, 6), 0, 30, 3),
       ...[-1, 1].map((i) => slab(blue, soft(i * 214, 112, 22, 190, 4), 0, 40, 4)),
       ...deck("console-night", "console-white", ["ESC 1 2 3 4 5 6 7 8 9 0 - = BACK:1.5", "TAB:1.5 Q W E R T Y U I O P [ ] LF", "CTRL:1.8 A S D F G H J K L ; ' RETURN:1.7", "SHIFT:2.3 Z X C V B N M , . / SHIFT:2.2", "_3 SPACE:9"], -188, 62, 18.6, 19, 30.4, 9),
-      ...deck("console-blue", "console-white", ["UP DN LT RT", "7 8 9 -", "4 5 6 ,", "1 2 3 ENT", "0:2 . _1"], 118, 62, 20.4, 19, 30.4, 9),
+      ...deck("console-blue", "console-white", ["UP DN LT RT", "7 8 9 -", "4 5 6 ,", "1 2 3 ENT", "0:2 . _1"], 118, 62, 20.4, 19, 30.4, 9, {}, "pad"),
       wire("console-night", [[180, 36, 2], [196, 30, 14], [186, 26, 22]], 3.6, { weight: 0.8 }),
       ...sockets("db-25", [back(-100, 60, -d - 0.2)]),
       ...sockets("centronics-36", [back(10, 60, -d - 0.2)]),
@@ -172,7 +172,7 @@ export function compaqPortable(): Gadget {
       // the keyboard in front with its coiled lead
       slab(grey, soft(0, 108, 470, 170, 8), 0, 26, 5),
       ...deck("console-silver", "console-night", ["F1 F2 _0.3 ESC 1 2 3 4 5 6 7 8 9 0 - = BACK:1.4", "F3 F4 _0.3 TAB:1.5 Q W E R T Y U I O P [ ]", "F5 F6 _0.3 CTRL:1.8 A S D F G H J K L ; ' ENTER:1.6", "F7 F8 _0.3 SHIFT:2.3 Z X C V B N M , . / SHIFT:2", "F9 F10 _0.3 ALT:2 SPACE:9 LOCK:2"], -212, 52, 19, 19, 26.4, 9),
-      ...deck("console-silver", "console-night", ["NUM SCR", "7 8 9", "4 5 6", "1 2 3", "0:2 ."], 150, 52, 20, 19, 26.4, 9),
+      ...deck("console-silver", "console-night", ["NUM SCR", "7 8 9", "4 5 6", "1 2 3", "0:2 ."], 150, 52, 20, 19, 26.4, 9, {}, "pad"),
       wire("console-night", [[-190, 40, 2], [-210, 26, 16], [-196, 24, 24]], 4, { weight: 0.8 }),
       // the handle on the left end and the sockets
       body("console-night", plate(-46, -12, 46, 12, 10, 5), -8, 8, { front: 4, back: 4 }, place(-w / 2 - 14, h / 2, -d / 2, 0, -90, 0), { plain: true }),

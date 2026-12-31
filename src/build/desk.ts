@@ -7,6 +7,7 @@ import { perforation } from "./macs.ts";
 import { openings } from "./perf-openings.ts";
 import { type CapShape, type KeyLayout, placeCaps, pressCaps } from "./keys.ts";
 import type { DeviceState } from "../moving.ts";
+import { type DeskPress, pressPiece } from "./desk-press.ts";
 import type { Lay } from "./placing.ts";
 import { type Box, Box as KitBox, disc, type Material, roundedSquare, slab, tube, type Vec3 } from "./kit.ts";
 import { litScreen, type ScreenKind } from "./screens.ts";
@@ -78,6 +79,8 @@ export interface Mark {
 export type Piece = Shape & {
   /** In the mesh only, when it is too fine for a drawing, or in the drawing only. */
   only?: "mesh" | "drawing";
+  /** A button, which goes down in a device built to move. */
+  press?: DeskPress;
 };
 
 type Shape =
@@ -440,6 +443,10 @@ export function deskMesh(m: Box, spec: DeskSpec, state?: DeviceState) {
     if (piece.only === "drawing") continue;
     if (moving && piece.is === "keys") {
       pressCaps(m, piece, state?.pressed ?? [], keys);
+      continue;
+    }
+    if (moving && piece.press) {
+      pressPiece(m, piece.press, piece.frame ?? flat, state?.pressed ?? [], keys, (own) => deskMesh(own, { pieces: [{ ...piece, press: undefined }] }));
       continue;
     }
     m.within(piece.frame ?? flat, () => {

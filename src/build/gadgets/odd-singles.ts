@@ -92,17 +92,17 @@ export function pi500Plus(): Gadget {
   const plan = plate(-w / 2, -d / 2, w / 2, d / 2, 5, 3);
   const rear = back(0, 13, -d / 2 - 0.1);
   const rows = [
-    "esc f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 pr del pw",
-    "gr 1 2 3 4 5 6 7 8 9 0 mi eq bksp:2 home",
-    "tab:1.5 Q W E R T Y U I O P lb rb bs:1.5 pgup",
-    "caps:1.75 A S D F G H J K L se qu enter:2.25 pgdn",
-    "lshift:2.25 Z X C V B N M cm dt sl rshift:1.75 up end",
-    "ctrl:1.25 fn:1.25 rpi:1.25 alt:1.25 space:6.25 ag rc le dn ri",
+    "escape f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 print delete power",
+    "backquote 1 2 3 4 5 6 7 8 9 0 minus equal backspace:2 home",
+    "tab:1.5 Q W E R T Y U I O P bracket-left bracket-right backslash:1.5 page-up",
+    "caps-lock:1.75 A S D F G H J K L semicolon quote enter:2.25 page-down",
+    "shift:2.25 Z X C V B N M comma period slash shift-right:1.75 arrow-up end",
+    "control:1.25 fn:1.25 pi:1.25 alt:1.25 space:6.25 alt-right control-right arrow-left arrow-down arrow-right",
   ];
   const words = {
-    esc: "ESC", ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`f${i + 1}`, `F${i + 1}`])), pr: "PRT", del: "DEL", pw: "PWR",
-    mi: "-", eq: "=", bksp: "BKSP", home: "HOME", tab: "TAB", lb: "[", rb: "]", bs: "/", pgup: "PGUP", caps: "CAPS", se: ";", qu: "'", enter: "ENTER", pgdn: "PGDN",
-    lshift: "SHIFT", cm: ",", dt: ".", sl: "/", rshift: "SHIFT", up: "▲", end: "END", ctrl: "CTRL", fn: "FN", rpi: "PI", alt: "ALT", ag: "ALT GR", rc: "CTRL", le: "◀", dn: "▼", ri: "▶",
+    escape: "ESC", ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`f${i + 1}`, `F${i + 1}`])), print: "PRT", delete: "DEL", power: "PWR",
+    minus: "-", equal: "=", backspace: "BKSP", home: "HOME", tab: "TAB", "bracket-left": "[", "bracket-right": "]", backslash: "/", "page-up": "PGUP", "caps-lock": "CAPS", semicolon: ";", quote: "'", enter: "ENTER", "page-down": "PGDN",
+    shift: "SHIFT", comma: ",", period: ".", slash: "/", "shift-right": "SHIFT", "arrow-up": "▲", end: "END", control: "CTRL", fn: "FN", pi: "PI", alt: "ALT", "alt-right": "ALT GR", "control-right": "CTRL", "arrow-left": "◀", "arrow-down": "▼", "arrow-right": "▶",
   };
   return {
     pieces: [
