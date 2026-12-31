@@ -45,7 +45,8 @@ test.describe("demo snapshots", () => {
           return image.decode();
         }));
       });
-      await expect(page).toHaveScreenshot(`${view}.png`, { animations: "disabled" });
+      // The QR code holds the address of the page, so its squares change with the port of the test server.
+      await expect(page).toHaveScreenshot(`${view}.png`, { animations: "disabled", mask: [page.locator("#device-code svg")] });
     });
   }
 
