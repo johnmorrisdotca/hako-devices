@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A link to a device's page, sent in a message, shows that device's picture. / 機器の専用ページのリンクをメッセージで送ると、その機器の絵が表示されます。
+
 ## [1.19.0] - 2026-12-30
 
 ### Changed

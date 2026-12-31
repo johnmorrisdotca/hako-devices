@@ -5,13 +5,21 @@ import { familyHead } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { drawingKey, type Item, itemPath, pageItems, realSize } from "../demo/gallery-model.ts";
 import { toJapanese } from "../demo/words.ts";
 import { tagsOf, yearOf } from "../src/tags.ts";
+import { LINK_HEIGHT, LINK_WIDTH } from "./link-pictures.ts";
 import { homeTitle, renderIndex } from "./page.ts";
 import { WORDS } from "./page-words.ts";
 
 /** The same markup for a page two folders down. */
 const fromItem = (html: string) => html.replace(/(\s(?:src|href|open-href|docs-href)=")(?![a-z]+:|[#/.?])/g, "$1../../");
 
-function itemPage(item: Item, url: URL, template: string, card: string) {
+/** The package's card with the item's own picture in its place. */
+export const linkCard = (card: string, picture: URL, name: string) => card
+  .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*/g, (_, start: string) => `${start}${picture}`)
+  .replace(/(property="og:image:width" content=")\d+/, `$1${LINK_WIDTH}`)
+  .replace(/(property="og:image:height" content=")\d+/, `$1${LINK_HEIGHT}`)
+  .replace(/(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*/g, (_, start: string) => `${start}${escapeHtml(name)}`);
+
+function itemPage(item: Item, url: URL, template: string, card: string, home: string) {
   const maker = item.part ? null : tagsOf(item.key).maker?.[0];
   const brand = maker === "Generic" ? null : maker;
   const year = item.part ? null : yearOf(item.key);
@@ -33,7 +41,7 @@ function itemPage(item: Item, url: URL, template: string, card: string) {
       </dl>`;
   };
   return fromItem(template.replace("<!--item-head-->", () => `${head}
-    ${card}
+    ${mesh ? linkCard(card, new URL(`link/${mesh}.png`, home), item.name) : card}
     <link rel="icon" type="image/png" href="icon.png" />
     <link rel="canonical" href="${url}" />
     <meta property="og:url" content="${url}" />`).replace("<!--item-body-->", () => `<main id="item-preview">
@@ -62,7 +70,7 @@ export function writeItemPages(site: string, home: string, card: string) {
   for (const item of pageItems()) {
     const path = itemPath(item);
     const url = new URL(path, home);
-    const html = itemPage(item, url, template, card);
+    const html = itemPage(item, url, template, card, home);
     const length = Buffer.byteLength(html);
     if (length > 15_000) throw new Error(`${path} is ${length} bytes`);
     bytes += length;
