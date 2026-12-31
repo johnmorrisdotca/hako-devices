@@ -1,7 +1,7 @@
 // The catalogue's rows for the machines described as solids (build/gadgets/): key, name, family, size in millimetres (width, depth, height) and sockets. Pure data, and no three.js.
 import { CABLE_ROWS } from "./cables-moving.ts";
 import { CLOCK_ROWS } from "./clock-rows.ts";
-import { HOME_ROWS } from "./home-rows.ts"; import { DESK_GEAR_ROWS } from "./desk-gear-rows.ts";
+import { HOME_ROWS } from "./home-rows.ts"; import { DESK_GEAR_ROWS } from "./desk-gear-rows.ts"; import { RETRO_HOME_ROWS } from "./retro-home-rows.ts";
 import { CELL_ROWS } from "./round-cells.ts";
 import { COMPUTER_ROWS } from "./computer-rows.ts";
 import { CONSOLE_ROWS } from "./console-rows.ts";
@@ -493,7 +493,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["game-and-watch-super-mario-bros-ym-901-s", "Game & Watch Super Mario Bros. (YM-901-S)", "classics", null, {}],
   ["apple-tv-hd", "Apple TV HD", "classics", [98, 98, 35], { "usb-c": 1, hdmi: 1, ethernet: 1, power: 1 }],
   ["apple-tv-4k-2nd-generation", "Apple TV 4K (2nd generation)", "classics", [98, 98, 35], { hdmi: 1, ethernet: 1, power: 1 }],
-  ...CLOCK_ROWS, ...HOME_ROWS, ...DESK_GEAR_ROWS,
+  ...CLOCK_ROWS, ...HOME_ROWS, ...DESK_GEAR_ROWS, ...RETRO_HOME_ROWS,
 ];
 
 export { GADGET_LIDS, GADGET_PLACES, GADGET_PLUGS } from "./gadget-places.ts";

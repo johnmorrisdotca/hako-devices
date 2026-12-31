@@ -2,6 +2,7 @@
 import { CALCULATOR_MATERIALS } from "./calculator-materials.ts";
 import { CLOCK_MATERIALS } from "./clock-materials.ts";
 import { DESK_GEAR_MATERIALS } from "./desk-gear-materials.ts";
+import { RETRO_HOME_MATERIALS } from "./retro-home-materials.ts";
 import { HOME_MATERIALS } from "./home-materials.ts";
 import { PLAY_MATERIALS } from "./play-materials.ts";
 import { PLAYER_MATERIALS } from "./player-materials.ts";
@@ -370,6 +371,7 @@ export const MATERIALS = {
   "plate-gold": { color: "#8f7b58", metal: 0.45, rough: 0.42 },
   ...CLOCK_MATERIALS,
   ...HOME_MATERIALS,
+  ...RETRO_HOME_MATERIALS,
   ...DESK_GEAR_MATERIALS,
   ...PLAY_MATERIALS,
   "slim-case": { color: "#242324", metal: 0, rough: 0.45 },
