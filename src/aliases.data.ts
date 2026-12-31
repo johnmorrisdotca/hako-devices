@@ -1946,4 +1946,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "round-tube-television": ["console-television"],
   "pocket-tube-television": ["pocket-television"],
   "two-knob-drawing-toy": ["drawing-toy"],
+  "drinks-machine-white": ["vending-machine","drinks-machine"],
+  "drinks-machine-red": ["red-vending-machine"],
+  "air-conditioner-outdoor-unit": ["outdoor-unit","air-conditioner"],
 };

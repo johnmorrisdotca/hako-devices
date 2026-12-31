@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2923 machines. 3 distinct shapes still to build. 2918 entries are already built: the 1984 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 772 are `null` on purpose.**
+**2926 machines. 3 distinct shapes still to build. 2921 entries are already built: the 1987 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 775 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -294,11 +294,11 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **0** | **0** |
 |  | Quest | 3 | 0 | 0 |
 |  | Rift | 1 | 0 | 0 |
-| **17** | **Other gadgets** | **78** | **0** | **3** |
+| **17** | **Other gadgets** | **81** | **0** | **3** |
 |  | Cables | 22 | 0 | 0 |
 |  | Clocks | 20 | 0 | 0 |
 |  | Desk gear | 18 | 0 | 0 |
-|  | Home machines | 11 | 0 | 0 |
+|  | Home machines | 14 | 0 | 0 |
 |  | Tamagotchi | 4 | 0 | 2 |
 |  | Invented | 2 | 0 | 0 |
 |  | Echo | 1 | 0 | 1 |
@@ -312,7 +312,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2923** | **3** | **2151** |
+|  | **Total** | **2926** | **3** | **2151** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -2068,7 +2068,7 @@ Oculus Rift CV1 (2016) *built*.
 
 Quest 2 (2020) *built*.
 
-### Phase 17: Other gadgets (78 machines, 0 shapes to build)
+### Phase 17: Other gadgets (81 machines, 0 shapes to build)
 
 **Amazon Echo** (1 machines, 0 shapes)
 
@@ -2090,9 +2090,9 @@ Carriage clock / キャリッジクロック *built*, Cat clock with moving eyes
 
 Beige office keyboard / ベージュのオフィス用キーボード *built*, Beige office mouse / ベージュのオフィス用マウス *built*, Beige picture tube monitor, 14 in / 14型ブラウン管モニター *built*, Curved gaming monitor, 32 in / 32型ゲーミング曲面モニター *built*, Curved ultrawide monitor, 38 in / 38型ウルトラワイド曲面モニター *built*, Desk speaker / デスクトップスピーカー *built*, Dial-up modem / ダイヤルアップモデム *built*, Flat monitor, 27 in / 27型モニター *built*, Gaming tower with a glass side / ガラスパネルのゲーミングPC *built*, Headphones on a stand / スタンドに掛けたヘッドホン *built*, Mechanical keyboard, compact / メカニカルキーボード（コンパクト） *built*, Mechanical keyboard, full size / メカニカルキーボード（フルサイズ） *built*, Monitor arm / モニターアーム *built*, Monitor arm for two / 2画面用モニターアーム *built*, Monitor light bar / モニター用ライトバー *built*, Monitor stand for five / 5画面用モニタースタンド *built*, Rack of servers and switches / サーバーとスイッチのラック *built*, Wireless gaming mouse / ワイヤレスゲーミングマウス *built*.
 
-**Generic Home machines** (11 machines, 0 shapes)
+**Generic Home machines** (14 machines, 0 shapes)
 
-16 mm film projector / 16ミリ映写機 *built*, Coin laundry washing machine / コインランドリーの洗濯機 *built*, Console television with a round tube / 丸型ブラウン管のコンソールテレビ *built*, Drawing toy with two knobs / つまみ2つのお絵描きボード *built*, Home cinema projector / ホームシアター用プロジェクター *built*, Overhead projector / オーバーヘッドプロジェクター（OHP） *built*, Pocket projector / 小型プロジェクター *built*, Pocket television, 1980s / 1980年代のポケットテレビ *built*, Slide projector with a round tray / 丸型トレーのスライド映写機 *built*, Upright arcade cabinet / アップライト型ゲーム筐体 *built*, Water cooler with a bottle / ボトル式ウォーターサーバー *built*.
+16 mm film projector / 16ミリ映写機 *built*, Air conditioner's outdoor unit / エアコンの室外機 *built*, Coin laundry washing machine / コインランドリーの洗濯機 *built*, Console television with a round tube / 丸型ブラウン管のコンソールテレビ *built*, Drawing toy with two knobs / つまみ2つのお絵描きボード *built*, Drinks vending machine, red / 飲み物の自動販売機（赤） *built*, Drinks vending machine, white / 飲み物の自動販売機（白） *built*, Home cinema projector / ホームシアター用プロジェクター *built*, Overhead projector / オーバーヘッドプロジェクター（OHP） *built*, Pocket projector / 小型プロジェクター *built*, Pocket television, 1980s / 1980年代のポケットテレビ *built*, Slide projector with a round tray / 丸型トレーのスライド映写機 *built*, Upright arcade cabinet / アップライト型ゲーム筐体 *built*, Water cooler with a bottle / ボトル式ウォーターサーバー *built*.
 
 **Generic Invented** (2 machines, 0 shapes)
 

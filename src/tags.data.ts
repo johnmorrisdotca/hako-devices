@@ -2923,6 +2923,9 @@ export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, r
   "round-tube-television": {"maker":["Generic"],"type":["Display"]},
   "pocket-tube-television": {"maker":["Generic"],"type":["Display"]},
   "two-knob-drawing-toy": {"maker":["Generic"],"type":["Toy"]},
+  "drinks-machine-white": {"maker":["Generic"],"type":["Appliance"]},
+  "drinks-machine-red": {"maker":["Generic"],"type":["Appliance"]},
+  "air-conditioner-outdoor-unit": {"maker":["Generic"],"type":["Appliance"]},
 };
 
 /** The year each machine came out. A machine with no sure year is not here. */
@@ -7683,4 +7686,7 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "round-tube-television": "Home machines",
   "pocket-tube-television": "Home machines",
   "two-knob-drawing-toy": "Home machines",
+  "drinks-machine-white": "Home machines",
+  "drinks-machine-red": "Home machines",
+  "air-conditioner-outdoor-unit": "Home machines",
 };
