@@ -110,6 +110,8 @@ export const TAGS = [
     search: { en: ["e-readers", "ebook reader", "ereader"], ja: ["電子書籍端末"], fr: ["liseuses", "lecteur de livres numériques"] } },
   { id: "calculator", en: "Calculator", ja: "電卓", fr: "Calculatrice", reading: "でんたく",
     search: { en: ["calculators", "calculating machine"], ja: ["計算機"], fr: ["calculatrices", "machine à calculer"] } },
+  { id: "clock", en: "Clock", ja: "時計", fr: "Horloge", reading: "とけい",
+    search: { en: ["clocks", "alarm clock", "wall clock"], ja: ["置き時計", "目覚まし時計", "掛け時計"], fr: ["horloges", "réveil", "pendule"] } },
   { id: "wearable", en: "Wearable", ja: "ウェアラブル端末", fr: "Appareil à porter", reading: "うぇあらぶるたんまつ",
     search: { en: ["wearables", "wearable devices"], ja: ["身につける機器"], fr: ["appareils à porter", "objet connecté à porter"] } },
   { id: "speaker", en: "Speaker", ja: "スピーカー", fr: "Enceinte", reading: "すぴーかー",

@@ -7,6 +7,7 @@ const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
   Board: ["expansion-board"], // The NeXTdimension board in data/wishlist.json.
   Calculator: ["calculator"],
   Camera: ["peripheral"],
+  Clock: ["clock"],
   "Compute module": ["compute-module"],
   Computer: ["computer"],
   Desktop: ["desktop"],

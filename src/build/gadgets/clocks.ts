@@ -1,0 +1,15 @@
+// Every clock, by its key.
+import type { Making } from "../doors.ts";
+import { schoolClock, shipClock, tambourClock, twinBell } from "./clocks-hands.ts";
+import { flipRadio, lcdClock, ledRadio, nixieClock } from "./clocks-lit.ts";
+
+export const CLOCKS: Readonly<Record<string, Making>> = {
+  "led-clock-radio": ledRadio,
+  "flip-clock-radio": flipRadio,
+  "nixie-clock": nixieClock,
+  "lcd-desk-clock": lcdClock,
+  "twin-bell-alarm-clock": twinBell,
+  "tambour-mantel-clock": tambourClock,
+  "school-wall-clock": schoolClock,
+  "ships-clock": shipClock,
+};

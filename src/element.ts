@@ -38,7 +38,7 @@ export function setAssetBase(url: string): void {
 const defaultBase = () => assetBase ?? new URL("./assets/", import.meta.url).href;
 
 export class HakoDevice extends HTMLBase {
-  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "cells", "wire", "sticker", "open", "pressed"];
+  static readonly observedAttributes = ["key", "device", "part", "build", "style", "drawing-style", "mode", "assets", "spin", "way", "label", "print", "scale", "unit", "ruler", "fireflies", "no-ground", "flipped", "body-colour", "with", "cells", "wire", "sticker", "open", "pressed", "time"];
 
   /** A machine built from parts, as a property: the same as the `build` attribute's JSON. */
   private descriptionValue: Description | null = null;
@@ -362,6 +362,11 @@ export class HakoDevice extends HTMLBase {
           parts.set(stateFrom(this), true);
           const typed = pressingOf(key)?.typed;
           if (typed) this.cleanups.push(typing(typed, (name, down) => this.parts === parts && parts.has(name) && (!down || this.viewer?.visible) && press(name, down)));
+        }
+        if (this.getAttribute("time") === "now") {
+          const { keepTime } = await import("./element/ticking.ts");
+          if (generation !== this.generation) return;
+          this.cleanups.push(keepTime(made));
         }
         made.setFlipped(this.hasAttribute("flipped"));
         made.setBodyColour(bodyColourValue(this.getAttribute("body-colour")));

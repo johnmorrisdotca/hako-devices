@@ -57,6 +57,7 @@ const TAG_SETS: readonly (readonly MachineTagId[])[] = [
   ["e-reader"],
   ["game-console","tabletop"],
   ["toy"],
+  ["clock"],
 ];
 
 export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = {
@@ -1993,6 +1994,14 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "lenovo-thinkpad-x220-battery": TAG_SETS[0],
   "lenovo-thinkpad-t440p": TAG_SETS[34],
   "lenovo-thinkpad-t440p-battery": TAG_SETS[0],
+  "led-clock-radio": TAG_SETS[53],
+  "flip-clock-radio": TAG_SETS[53],
+  "nixie-clock": TAG_SETS[53],
+  "lcd-desk-clock": TAG_SETS[53],
+  "twin-bell-alarm-clock": TAG_SETS[53],
+  "tambour-mantel-clock": TAG_SETS[53],
+  "school-wall-clock": TAG_SETS[53],
+  "ships-clock": TAG_SETS[53],
 };
 
 /**

@@ -36,6 +36,7 @@ Importing the module defines `<hako-device>` and `<hako-lineup>`, and it imports
 | `sticker` | The label of a cartridge: `art` is its picture and the default, `plain` an empty one, `plain: #2f6fb0` an empty one in a colour, `none` takes it off (see [Its label](#its-label)) |
 | `open` | How far what opens is open, from 0 to 1: `1`, or `lid: 1` by name (see [What opens](#what-opens)) |
 | `pressed` | The keys and buttons that are held down, by name: `shift, a` (see [What is pressed](#what-is-pressed)) |
+| `time` | What a clock shows: `21:05`, `21:05:30`, or `now` to keep the reader's own time (see [A clock's time](#a-clocks-time)) |
 | `sound` | The small sounds of its moving parts; silent without it (see [Sound](#sound)) |
 | `body-colour` | `#rrggbb`: the body of the mesh in this colour, in the 3D view. A tint, not a drawing of that colour: [what colours a machine came in](assets.md#what-colours-a-machine-came-in) |
 
@@ -170,6 +171,23 @@ With `pressed` set, even to nothing, the device is built in the page with its ke
 An iPod's wheel answers a finger that slides round it. With `pressed` set, each step of a slide sends `hako-move` with the kind `turn` and the name `clockwise` or `counter-clockwise`, 24 steps to a turn, and the sound `scroll-tick`. A tap on the edge of the wheel, or a finger that rests there, presses `menu`, `play`, `previous` or `next`, and the key in the middle is `select`; the edge and the middle each have a click of their own (`player-wheel`, `player-select`). On the first two iPods the four keys are a ring outside the wheel, and on the third they are a row above it that only feels a touch, so there the wheel itself only turns. A slide on a wheel neither turns the device nor scrolls the page.
 
 Whenever a part starts to move, the element sends one event, `hako-move`, which bubbles: `detail.kind` is `open`, `shut`, `in`, `out`, `press`, `release` or `turn`, `detail.name` is the part or the place (`lid`, `disc`), and `detail.sound` is the kind of sound that part makes (`lid`, `disc`, `cartridge`, `plug`), or null. It is sent for a reader's press and for a change the page makes to `open` or `with`, and not when the device first shows.
+
+## A clock's time
+
+A clock shows nine minutes past ten until it is told a time. `time="21:05"` shows that time in the drawing and in the 3D view; `time="21:05:30"` sets the seconds too. `time="now"` keeps the reader's own time: in the 3D view the clock is set once a second while it is in sight, and the drawing shows the time at which it was made.
+
+```html
+<hako-device key="twin-bell-alarm-clock" time="now"></hako-device>
+```
+
+In a three.js scene of your own, load the clock's `.glb` and give what the loader made of it to `setClock`, with a `Date` or a time as text. It turns the hands, or brings the right digits into sight, and returns how many parts it set (0 for a device that is no clock). Call it once a second. Each moving part is a node with what it shows in its `extras.clock`.
+
+```js
+import { setClock } from "@johnmorrisdotca/hako-devices";
+
+const model = { children: [] }; // the loader's `gltf.scene`
+setClock(model, new Date());
+```
 
 ## Sound
 

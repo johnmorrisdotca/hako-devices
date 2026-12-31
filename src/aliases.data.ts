@@ -1895,4 +1895,12 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "motorola-edge-2025": ["edge-2025"],
   "motorola-razr-2025": ["razr-2025"],
   "motorola-razr-plus-2025": ["razr-plus-2025"],
+  "led-clock-radio": ["clock-radio","alarm-clock-radio"],
+  "flip-clock-radio": ["flip-clock"],
+  "nixie-clock": ["nixie-tube-clock"],
+  "lcd-desk-clock": ["digital-desk-clock"],
+  "twin-bell-alarm-clock": ["bell-alarm-clock"],
+  "tambour-mantel-clock": ["mantel-clock","napoleon-hat-clock"],
+  "school-wall-clock": ["classroom-clock"],
+  "ships-clock": ["ship-clock"],
 };

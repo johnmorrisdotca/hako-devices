@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2872 machines. 3 distinct shapes still to build. 2867 entries are already built: the 1933 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 721 are `null` on purpose.**
+**2880 machines. 3 distinct shapes still to build. 2875 entries are already built: the 1941 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 729 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -294,8 +294,9 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **0** | **0** |
 |  | Quest | 3 | 0 | 0 |
 |  | Rift | 1 | 0 | 0 |
-| **17** | **Other gadgets** | **27** | **0** | **3** |
+| **17** | **Other gadgets** | **35** | **0** | **3** |
 |  | Cables | 22 | 0 | 0 |
+|  | Clocks | 8 | 0 | 0 |
 |  | Tamagotchi | 4 | 0 | 2 |
 |  | Echo | 1 | 0 | 1 |
 | **18** | **E-readers** | **8** | **0** | **5** |
@@ -308,7 +309,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2872** | **3** | **2151** |
+|  | **Total** | **2880** | **3** | **2151** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -2064,7 +2065,7 @@ Oculus Rift CV1 (2016) *built*.
 
 Quest 2 (2020) *built*.
 
-### Phase 17: Other gadgets (27 machines, 0 shapes to build)
+### Phase 17: Other gadgets (35 machines, 0 shapes to build)
 
 **Amazon Echo** (1 machines, 0 shapes)
 
@@ -2077,6 +2078,10 @@ Tamagotchi (1996) *built*, Tamagotchi LR44 cell (1996) *built*, Tamagotchi ball 
 **Generic Cables** (22 machines, 0 shapes)
 
 ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I cable / DVI-Iケーブル *built*, Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, Monitor mains cord / モニター用の電源コード *built*, Optical digital cable / 光デジタルケーブル *built*, PS/2 cable / PS/2ケーブル *built*, Parallel printer cable / パラレルのプリンターケーブル *built*, RCA cable / RCAケーブル *built*, Round 8-pin serial cable / 丸型8ピンのシリアルケーブル *built*, S-Video cable / Sビデオケーブル *built*, SCART cable / SCARTケーブル *built*, SCSI cable / SCSIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*, VGA cable / VGAケーブル *built*.
+
+**Generic Clocks** (8 machines, 0 shapes)
+
+Flip clock radio / パタパタ時計つきラジオ *built*, LCD desk clock / 液晶の置き時計 *built*, LED clock radio / LEDクロックラジオ *built*, Nixie clock / ニキシー管時計 *built*, School wall clock / 学校の掛け時計 *built*, Ship’s clock / 船舶時計 *built*, Tambour mantel clock / タンブール型の置き時計 *built*, Twin bell alarm clock / ツインベルの目覚まし時計 *built*.
 
 ### Phase 18: E-readers (8 machines, 0 shapes to build)
 

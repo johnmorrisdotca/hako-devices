@@ -1,6 +1,6 @@
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
 import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS } from "./apple-moving.ts"; import { IBOOK_OPENINGS, IBOOK_PLACES, IBOOK_PLUGS } from "./ibook-moving.ts"; import { QUICKTAKE_OPENINGS, QUICKTAKE_PLACES, QUICKTAKE_PLUGS } from "./quicktake-moving.ts"; import { CABLE_PLUGS } from "./cables-moving.ts";
-import { deviceByKey } from "./catalogue.ts"; import { CAMERA_KEYS, CAMERA_OPENINGS, CAMERA_PLACES, CAMERA_PLUGS } from "./camera-moving.ts";
+import { deviceByKey } from "./catalogue.ts"; import { clockTime } from "./clock.ts"; import { CAMERA_KEYS, CAMERA_OPENINGS, CAMERA_PLACES, CAMERA_PLUGS } from "./camera-moving.ts";
 import { DUALSHOCK_PLACES, DUALSHOCK_PLUGS } from "./dualshock-moving.ts"; import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
 import type { MachineTagId } from "./machine-tags.ts";
 import { nesSocket, nintendo64Sockets } from "./nintendo-late-moving.ts";
@@ -46,6 +46,8 @@ export interface DeviceState {
   sticker?: Sticker;
   /** The colour of a plain label, as #rrggbb. */
   stickerColour?: string;
+  /** The time a clock shows, "21:05" or "21:05:30" (src/clock.ts). */
+  time?: string;
   /** Built with every part that moves as a part of its own and its inside drawn, even while it is shut and nothing is pressed, so that a view can move them without building it again. */
   live?: boolean;
 }
@@ -65,6 +67,7 @@ export function stateOf(state: DeviceState | null | undefined): DeviceState | un
   if (state.wire === "none") out.wire = "none";
   if (state.sticker === "plain" || state.sticker === "none") out.sticker = state.sticker;
   if (state.sticker === "plain" && state.stickerColour) out.stickerColour = state.stickerColour;
+  if (state.time && clockTime(state.time)) out.time = state.time;
   if (state.live) out.live = true;
   return Object.keys(out).length ? out : undefined;
 }

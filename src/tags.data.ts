@@ -2872,6 +2872,14 @@ export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, r
   "lenovo-thinkpad-x220-battery": {"maker":["Lenovo"],"type":["Peripheral"],"decade":["2010s"]},
   "lenovo-thinkpad-t440p": {"maker":["Lenovo"],"type":["Laptop"],"decade":["2010s"]},
   "lenovo-thinkpad-t440p-battery": {"maker":["Lenovo"],"type":["Peripheral"],"decade":["2010s"]},
+  "led-clock-radio": {"maker":["Generic"],"type":["Clock"]},
+  "flip-clock-radio": {"maker":["Generic"],"type":["Clock"]},
+  "nixie-clock": {"maker":["Generic"],"type":["Clock"]},
+  "lcd-desk-clock": {"maker":["Generic"],"type":["Clock"]},
+  "twin-bell-alarm-clock": {"maker":["Generic"],"type":["Clock"]},
+  "tambour-mantel-clock": {"maker":["Generic"],"type":["Clock"]},
+  "school-wall-clock": {"maker":["Generic"],"type":["Clock"]},
+  "ships-clock": {"maker":["Generic"],"type":["Clock"]},
 };
 
 /** The year each machine came out. A machine with no sure year is not here. */
@@ -7581,4 +7589,12 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "lenovo-thinkpad-x220-battery": "ThinkPad",
   "lenovo-thinkpad-t440p": "ThinkPad",
   "lenovo-thinkpad-t440p-battery": "ThinkPad",
+  "led-clock-radio": "Clocks",
+  "flip-clock-radio": "Clocks",
+  "nixie-clock": "Clocks",
+  "lcd-desk-clock": "Clocks",
+  "twin-bell-alarm-clock": "Clocks",
+  "tambour-mantel-clock": "Clocks",
+  "school-wall-clock": "Clocks",
+  "ships-clock": "Clocks",
 };
