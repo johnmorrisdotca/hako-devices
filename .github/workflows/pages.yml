@@ -13,6 +13,20 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  # The pull request has passed on these files, so the site does not wait for the long check: the two run side by side.
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
   deploy:
     runs-on: ubuntu-latest
     environment:
@@ -26,7 +40,6 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check
       - run: pnpm site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
