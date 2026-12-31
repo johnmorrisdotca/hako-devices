@@ -15,18 +15,17 @@
         <!--family:header-->
         <!--family:tabs-->
         <!--tab:browse-->
-        <span hidden id="device-address"></span>
         <section class="view view-gallery" id="gallery" aria-labelledby="gallery-title">
           <section class="hero panel" aria-labelledby="device-name">
             <div class="hero-view">
               <div class="hero-picture">
                 <div class="item-stamp"><span data-say="itemNumber">Item</span> <b id="device-number"></b></div>
                 <div class="picture-actions">
-                  <button type="button" class="fam-button large-toggle" id="device-large" data-testid="device-large" aria-pressed="false">Large view</button>
+                  <button type="button" class="fam-button large-toggle" id="device-large" data-testid="device-large" aria-label="Large view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="open" d="M14 3h7v7M10 21H3v-7M21 3l-8 8M3 21l8-8"/><path class="close" d="m5 5 14 14M19 5 5 19"/></svg></button>
                   <button type="button" id="previous-device" data-say-label="previousDevice" aria-label="Previous device"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
                   <button type="button" id="next-device" data-say-label="nextDevice" aria-label="Next device"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
                 </div>
-                <hako-device id="hero" key="pi4-pitft" data-testid="hero-device"></hako-device>
+                <hako-device id="hero" key="game-boy-dmg-01" data-testid="hero-device"></hako-device>
               </div>
               <kazoku-view-controls id="view-bar" data-testid="view-bar" for="hero" layout="horizontal" address autoplay autoplay-for="60" speed="2" theme="light"></kazoku-view-controls>
             </div>

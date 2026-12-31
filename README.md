@@ -19,7 +19,7 @@ Boards, hats, cases, NAS boxes, desktops, laptops, tablets, game consoles, old p
 
 <p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/hako-devices/"><strong>デモを開く →</strong></a> · <a href="./docs/parts.md">部品から組み立てる</a> · <a href="./docs/element.md">カスタム要素</a> · <a href="./docs/embed.md">自分のサイトに埋め込む</a> · <a href="./docs/scale.md">実寸表示</a> · <a href="./docs/styles.md">スタイル</a></p>
 
-<p align="center"><img alt="The gallery on a night-blue page: a list of kinds beside line drawings of machines, and one machine large in 3D with its options, its facts and the code to copy." src="https://raw.githubusercontent.com/johnmorrisdotca/hako-devices/main/docs/images/gallery.jpg" width="820"></p>
+<p align="center"><img alt="The site, a bright catalogue: a Game Boy turns large in 3D on yellow, with its maker, year and size, beside numbered, coloured tiles of other devices." src="https://raw.githubusercontent.com/johnmorrisdotca/hako-devices/main/docs/images/hero.jpg" width="820"></p>
 
 <p align="center"><img alt="The part builder: a small computer in a finned case with a touch screen hat, in 3D, beside its choices and the code to copy." src="https://raw.githubusercontent.com/johnmorrisdotca/hako-devices/main/docs/images/builder.jpg" width="820"></p>
 
@@ -43,6 +43,10 @@ That is all a page needs with a bundler. The drawing shows at once; when the ele
 バンドラーを使うなら、ページに必要なのはこれだけです。線画はすぐに表示されます。要素が画面に入り、ブラウザーが WebGL で描画できる場合は、なめらかに3Dビューに切り替わります。ドラッグするか矢印キーを押すと回せます。[ファミリー共通の表示操作](docs/element.md#the-familys-view-controls)を使うと、傾けたり、拡大・縮小したり、表示位置を動かしたりできます。WebGL が使えない場合、Save-Data が有効な場合、または処理に失敗した場合は、線画がそのまま残ります。
 
 ## Put one on your own site / 自分のサイトに埋め込む
+
+Each device and part has a permanent page, such as [Raspberry Pi 4](https://johnmorrisdotca.github.io/hako-devices/device/pi4/) or [the Armor case](https://johnmorrisdotca.github.io/hako-devices/part/armor/). The QR code opens that page without your filters or view settings.
+
+機器や部品には、それぞれ専用のページがあります。たとえば、[Raspberry Pi 4](https://johnmorrisdotca.github.io/hako-devices/device/pi4/) や [Armor ケース](https://johnmorrisdotca.github.io/hako-devices/part/armor/) です。QR コードで開くと、絞り込みや表示の設定は引き継ぎません。
 
 These drawings are yours to use on a page of your own. The demo copies the code for the machine on the screen: the element, an iframe of the embed page when a site cannot run script, a module, the SVG, and a data address for an image. [docs/embed.md](docs/embed.md) has each one.
 

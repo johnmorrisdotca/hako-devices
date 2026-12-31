@@ -12,7 +12,7 @@ test("the list can show only the devices that make a sound, and says so in the a
 });
 
 test("the large view keeps the whole device on the screen and Escape closes it", async ({ page }) => {
-  await page.goto("/hako-devices/?large=on#nokia-3310");
+  await page.goto("/hako-devices/device/nokia-3310/?large=on");
   const button = page.getByTestId("device-large");
   await expect(button).toHaveAttribute("aria-pressed", "true");
   const box = await page.getByTestId("hero-device").boundingBox();

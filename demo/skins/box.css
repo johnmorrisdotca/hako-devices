@@ -105,5 +105,4 @@
 @media (max-width: 700px) {
   :root[data-skin="box"] .demo header .intro h1 { font-size: 5.1vw; }
   :root[data-skin="box"] .device-details { padding-inline: 16px 9px; }
-  :root[data-skin="box"] .picture-actions .large-toggle { font-size: .75rem; }
 }

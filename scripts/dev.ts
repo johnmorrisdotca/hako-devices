@@ -13,6 +13,7 @@ const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".svg": "image/svg+xml",
   ".json": "application/json",
   ".glb": "model/gltf-binary",
@@ -26,9 +27,9 @@ createServer(async (request, response) => {
     response.writeHead(302, { location: base }).end();
     return;
   }
-  const rel = normalize(path.slice(base.length) || "index.html").replace(/^([/\\])+/, "");
+  const rel = normalize(path.slice(base.length) + (path.endsWith("/") ? "index.html" : "")).replace(/^([/\\])+/, "");
   const file = join(root, rel);
-  if (!file.startsWith(root)) {
+  if (!file.startsWith(`${root}/`)) {
     response.writeHead(403).end("no");
     return;
   }

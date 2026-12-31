@@ -91,7 +91,7 @@ test("choosing a year with empty boxes keeps the kind and family", async ({ page
 
 test("the same year boxes can look for an end to sales or the last update", async ({ page }) => {
   const problems = watch(page);
-  await page.goto(`${URL}?pane=filters&q=ipad-2&year-from=2014&year-to=2014#ipad-2`);
+  await page.goto(`${URL}device/ipad-2/?pane=filters&q=ipad-2&year-from=2014&year-to=2014`);
   const field = page.locator('[data-testid="year-field"]');
   const from = page.locator('[data-testid="year-from"]');
   const to = page.locator('[data-testid="year-to"]');

@@ -3,7 +3,7 @@
 import { BOARDS, CHOICE_SLOTS, type ChoiceChange, type ChoiceSlot, type Description, fillNeeded, nearestWorking, PRESETS, whatFits } from "../src/index.ts";
 import { HakoDevice } from "../src/element.ts";
 import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
-import { byId, el, rove } from "./dom.ts";
+import { byId, el, rove, siteRoot } from "./dom.ts";
 import { t } from "./words.ts";
 
 type Way = "working" | "fits";
@@ -58,7 +58,7 @@ export function createBuilder() {
   // ----------------------------------------------------------- the rows
   function partChip(slot: ChoiceSlot, id: string | null, name: string, fits: boolean, why: string | null) {
     const art = el("span", { className: "part-art" });
-    if (id !== null) art.append(el("img", { src: `assets/parts/${id}.svg`, alt: "", loading: "lazy", decoding: "async", width: 320, height: 220 }));
+    if (id !== null) art.append(el("img", { src: new URL(`assets/parts/${id}.svg`, siteRoot).href, alt: "", loading: "lazy", decoding: "async", width: 320, height: 220 }));
     const node = el("button", { type: "button", className: "fam-chip part-chip", title: t(why ?? name) }, art, el("span", { className: "part-name", textContent: t(name).replace(/^Raspberry /, "") }));
     node.dataset.testid = "pick-option";
     node.dataset.slot = slot;

@@ -305,6 +305,7 @@ const PATTERNS: readonly [RegExp, (...found: string[]) => string][] = [
   [/^(\d{4})s$/, (year) => `${year}年代`],
   [/^([\d.]+)-inch$/, (n) => `${n}インチ`],
   [/^(.+) series$/, (name) => `${name}シリーズ`],
+  [/^The permanent page of (.+)$/, (name) => `${name}のページ`],
   [/^Drawn as (.+)$/, (name) => `${name}の絵を使用`],
   [/^([\d.]+) by ([\d.]+) by ([\d.]+) mm$/, (w, d, h) => `${w}×${d}×${h} mm`],
   [/^About ([\d.]+) by ([\d.]+) by ([\d.]+) mm$/, (w, d, h) => `約${w}×${d}×${h} mm`],

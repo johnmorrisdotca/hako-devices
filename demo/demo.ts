@@ -1,16 +1,27 @@
-// The demo page: one screen at a time. The gallery (pick a device in a few clicks and see it large with its options), the part builder, a lineup to scale and a live screen. The address's
-// hash says which, or which device: `#pi4`, `#part:armor`, `#builder`. Everything comes from the package's own entries.
+// The gallery uses permanent paths for devices and parts. The other views use the shared tabs.
 import { deviceByKey } from "../src/index.ts";
 import { HakoDevice, setAssetBase } from "../src/element.ts";
 import "@johnmorrisdotca/kazoku-ui/view-controls/define";
 import { createBuilder } from "./builder.ts";
-import { byId, el } from "./dom.ts";
+import { byId, el, siteRoot } from "./dom.ts";
 import { createGallery } from "./gallery.ts";
-import { FEATURED, itemById } from "./gallery-model.ts";
+import { FEATURED, itemAtPath, itemById, itemPath } from "./gallery-model.ts";
 import { createStage } from "./stage.ts";
 import { t } from "./words.ts";
 
-setAssetBase(new URL("assets/", document.baseURI).href);
+// Keep assets rooted at the site as history moves. With no base, inline SVG fragments
+// (including gradients, clips and <use>) always refer to the current document.
+setAssetBase(new URL("assets/", siteRoot).href);
+for (const node of document.querySelectorAll('link[href], a[href]:not([href^="#"]), img[src], script[src]')) {
+  const attr = node.hasAttribute("href") ? "href" : "src";
+  const path = node.getAttribute(attr)!;
+  if (!path.startsWith("docs/")) {
+    const url = new URL(path, siteRoot);
+    if (url.href !== path) node.setAttribute(attr, url.href);
+  }
+}
+const guides = document.querySelectorAll('a[href^="docs/"]');
+document.querySelector("base")?.remove();
 
 // ------------------------------------------------------------- the gallery and the device on show
 let gallery: ReturnType<typeof createGallery> | null = null;
@@ -114,31 +125,25 @@ byId<HTMLFormElement>("screen-form").addEventListener("submit", (event) => event
 
 // ------------------------------------------------------------- which view, which device
 const tabs = document.querySelector<HTMLElement>("[data-family-tabs] > [role=tablist]")!;
-const deviceAddress = byId("device-address");
 let shown = "";
 let chosen = "";
-
-// Give the shared tabs a target inside Browse for old device links, including Back and Forward.
-function nameDevice() {
-  const asked = decodeURIComponent(location.hash.slice(1));
-  const item = itemById(asked);
-  deviceAddress.id = item?.id ?? "device-address";
-  return item;
+const homeTitle = document.querySelector("main")!.dataset.homeTitle ?? document.title;
+const tabLinks = tabs.querySelectorAll<HTMLAnchorElement>('[role="tab"]');
+function linkTab(tab: HTMLAnchorElement) {
+  const panel = tab.getAttribute("aria-controls");
+  const path = panel === "browse" ? chosen : "";
+  const url = new URL(path, siteRoot);
+  url.search = location.search;
+  if (!path && panel) url.hash = panel;
+  tab.href = url.href;
 }
-window.addEventListener("hashchange", nameDevice, true);
-window.addEventListener("popstate", nameDevice, true);
-
-// Keep filters, language and the chosen device when the shared tabs write their address.
 tabs.addEventListener("click", (event) => {
   const tab = (event.target as Element).closest<HTMLAnchorElement>('[role="tab"]');
-  if (!tab) return;
-  const panel = tab.getAttribute("aria-controls");
-  const hash = panel === "browse" && chosen ? encodeURIComponent(chosen) : panel;
-  tab.setAttribute("href", `${location.search}#${hash}`);
+  if (tab) linkTab(tab);
 }, true);
 
 function sync(fromPicker = false) {
-  const item = nameDevice();
+  const item = itemAtPath(location.pathname.slice(siteRoot.pathname.length));
   const panel = tabs.querySelector('[aria-selected="true"]')?.getAttribute("aria-controls") ?? "browse";
   const view = panel === "browse" ? "gallery" : panel;
   document.body.dataset.view = view;
@@ -152,8 +157,8 @@ function sync(fromPicker = false) {
       if (!fromPicker) openDeviceTab(byId(choosing() ? "device-tab-choose" : item.part || item.status === "planned" ? "device-tab-facts" : "device-tab-look"));
     }
     shown = item.id;
-    chosen = item.id;
-  } else if (!shown || location.hash === "") {
+    chosen = itemPath(item);
+  } else if (!shown || view === "gallery") {
     // an address that names nothing is the page as it opens, so Back to it shows what it showed
     const first = itemById(FEATURED[0]);
     if (first && shown !== first.id) stage.show(first);
@@ -161,6 +166,13 @@ function sync(fromPicker = false) {
     chosen = "";
     openDeviceTab(byId(linkedParts && !location.hash ? "device-tab-look" : "device-tab-choose"));
   }
+  for (const tab of tabLinks) linkTab(tab);
+  // The family's language picker switches relative guide links between docs/ and docs/ja/.
+  for (const link of guides) {
+    const path = link.getAttribute("href")!.replace("../../", "");
+    link.setAttribute("href", item ? `../../${path}` : path);
+  }
+  document.title = item ? `${item.name} · Hako Devices 箱` : homeTitle;
   stage.sync();
   gallery?.sync(shown, item ? item.id : null);
 }

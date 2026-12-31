@@ -2,9 +2,9 @@ import { catalogueCounts, deviceByKey, groupLayout, groupSample, meshOf, STYLE_N
 import { yearOf } from "../src/tags.ts";
 import { applyParams } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { japanese, t } from "./words.ts";
-import { byId, el, rove, scrollWithin } from "./dom.ts";
+import { byId, el, rove, scrollWithin, siteRoot } from "./dom.ts";
 import { address, createFilters } from "./gallery-filters.ts";
-import { allItems, countByKind, type Does, doesOf, drawingKey, featuredItems, type Item, isNarrowed, itemById, KINDS, offeredItems, pickedItems, readPicks, readYears, realSize, type Show, sortedItems, soundItems, START, yearItems } from "./gallery-model.ts";
+import { allItems, countByKind, type Does, doesOf, drawingKey, featuredItems, type Item, isNarrowed, itemById, itemPath, KINDS, offeredItems, pickedItems, readPicks, readYears, realSize, type Show, sortedItems, soundItems, START, yearItems } from "./gallery-model.ts";
 
 const MARKS: readonly (readonly [keyof Does, string, string])[] = [
   ["sound", "Has sound", "M3 9.5v5h3.5L11 18V6L6.5 9.5zM14 9a4 4 0 0 1 0 6M16.5 6.5a7.5 7.5 0 0 1 0 11"],
@@ -34,7 +34,8 @@ export interface GalleryHooks {
   onStyle(style: GalleryStyle): void;
 }
 
-const fileOf = (key: string, style: StyleName, folder = "") => `assets/${folder}${key}${style === "thin" ? "" : `.${style}`}.svg`;
+const assets = new URL("assets/", siteRoot).href;
+const fileOf = (key: string, style: StyleName, folder = "") => `${assets}${folder}${key}${style === "thin" ? "" : `.${style}`}.svg`;
 function drawingImg(key: string, style: StyleName, label: string, folder = "") {
   const img = el("img", { src: fileOf(key, style, folder), alt: label, loading: "lazy", decoding: "async", width: 320, height: 220 });
   img.dataset.style = style;
@@ -72,9 +73,11 @@ export function createGallery(hooks: GalleryHooks) {
     return { kind, family };
   }
   /** A step along the row is a step for Back: it gets a history entry, where a search or a filter only changes the address. */
-  function go(changes: Record<string, string | null>, hash = location.hash) {
+  function go(changes: Record<string, string | null>, item?: Item) {
     address.flush();
-    history.pushState(history.state, "", `${location.pathname}${applyParams(location.search, changes)}${hash}`);
+    const url = item ? new URL(itemPath(item), siteRoot) : new URL(location.href);
+    url.search = applyParams(location.search, changes);
+    history.pushState(history.state, "", url);
     render();
   }
 
@@ -91,7 +94,7 @@ export function createGallery(hooks: GalleryHooks) {
   }
   const picturesOf = (items: readonly Item[]) => {
     const drawings = items.map((item) => (item.part ? fileOf(item.key, artStyle(), "parts/") : drawingKey(item) ? fileOf(drawingKey(item) as string, artStyle()) : null)).filter((file): file is string => file !== null);
-    return drawings.length ? drawings : ["assets/coming-soon.svg"];
+    return drawings.length ? drawings : [`${assets}coming-soon.svg`];
   };
   function kindRow(id: string, title: string, pictures: readonly string[]) {
     const count = el("span", { className: "tile-size" });
@@ -157,7 +160,7 @@ export function createGallery(hooks: GalleryHooks) {
   // ----------------------------------------------------------- the machines
   const serial = (index: number) => String(index + 1).padStart(2, "0");
   function chooseItem(item: Item) {
-    go({ kind: scroller.dataset.kind ?? START, family: scroller.dataset.family || null, colour: null }, `#${encodeURIComponent(item.id)}`);
+    go({ kind: scroller.dataset.kind ?? START, family: scroller.dataset.family || null, colour: null }, item);
     hooks.onChoose();
   }
   const previous = byId<HTMLButtonElement>("previous-device");
@@ -171,7 +174,7 @@ export function createGallery(hooks: GalleryHooks) {
     const mesh = drawingKey(item);
     const folder = item.part ? "parts/" : "";
     const art = el("span", { className: "tile-art" });
-    if (!built || !mesh) art.append(el("img", { src: "assets/coming-soon.svg", alt: "", loading: "lazy", decoding: "async", width: 320, height: 220 }));
+    if (!built || !mesh) art.append(el("img", { src: `${assets}coming-soon.svg`, alt: "", loading: "lazy", decoding: "async", width: 320, height: 220 }));
     else if (style() === "both") {
       art.dataset.both = "";
       for (const one of STYLE_NAMES) art.append(drawingImg(mesh, one, `${item.name}, ${japanese() ? t(one[0].toUpperCase() + one.slice(1)) : one}`, folder));
@@ -226,7 +229,9 @@ export function createGallery(hooks: GalleryHooks) {
   /** Marks the machine on show, drawing as far as it if it is further down this list. */
   function markCurrent() {
     position = list.findIndex((item) => item.id === currentId);
-    byId("device-number").textContent = position < 0 ? "—" : serial(position);
+    const number = byId("device-number");
+    number.textContent = position < 0 ? "" : serial(position);
+    number.parentElement!.hidden = position < 0;
     previous.disabled = next.disabled = !list.length || (position === 0 && list.length === 1);
     for (const [id, node] of tileNodes) node.setAttribute("aria-pressed", String(id === currentId));
     if (!currentId || (!namedId && grid.dataset.start !== "true")) {
@@ -258,7 +263,7 @@ export function createGallery(hooks: GalleryHooks) {
     const start = kind === START && !everything && family === null;
     const counts = catalogueCounts();
     countNode.textContent = t(start ? `${counts.built} of ${counts.total} built` : matches.length ? `${matches.length} of ${allItems().length} items` : "Nothing matches.");
-    filters.update({ kind, family, show: status, sounding, query, picks, limits }, found, inKind);
+    filters.update({ named: namedId !== null, kind, family, show: status, sounding, query, picks, limits }, found, inKind);
     renderKinds(shown, everything, kind);
     for (const button of styleRow.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.value === style()));
 

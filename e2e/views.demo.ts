@@ -6,7 +6,7 @@ import { is3d, URL, watch } from "./demo-support.ts";
 
 test("the options change the device and the code to copy", async ({ page }) => {
   const problems = watch(page);
-  await page.goto(`${URL}#pi5`);
+  await page.goto(`${URL}device/pi5/`);
   const hero = page.locator("hako-device#hero");
   const code = page.locator('#embed-panel [part="code"]');
   await page.locator('[data-testid="option-look-drawing"]').click();
@@ -19,7 +19,7 @@ test("the options change the device and the code to copy", async ({ page }) => {
   await expect(hero).toHaveAttribute("drawing-style", "thick");
   await expect(code).toContainText('drawing-style="thick"');
   // a covered machine's drawing is its mesh's
-  await page.goto(`${URL}#${COVERED[0].key}`);
+  await page.goto(`${URL}device/${COVERED[0].key}/`);
   await page.locator("#device-tab-code").click();
   await page.locator('#embed-panel button[data-kind="svg"]').click();
   await expect(code).toContainText("<svg");
@@ -66,8 +66,8 @@ test("the drawing stays when there is no WebGL", async ({ page }) => {
   await expect(hero).toHaveAttribute("data-view", "fallback");
   await expect(hero).toHaveAttribute("data-why", "no-webgl");
   expect(await page.evaluate(() => document.getElementById("hero")?.shadowRoot?.querySelector("canvas") ?? null)).toBeNull();
-  const width = await page.evaluate(() => (document.getElementById("hero")?.shadowRoot?.querySelector("img") as HTMLImageElement | null)?.naturalWidth ?? 0);
-  expect(width).toBeGreaterThan(0);
+  // A drawing whose keys move is inline; any other is a picture.
+  await expect.poll(() => hero.locator("[part=drawing]").evaluate((node) => (node instanceof HTMLImageElement ? node.naturalWidth : node.querySelectorAll("svg path").length))).toBeGreaterThan(0);
   expect(problems).toEqual([]);
 });
 

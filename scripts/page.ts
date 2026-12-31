@@ -29,12 +29,14 @@ export function familyFrame(prefix = "", links = LINKS) {
   };
 }
 
+export const homeTitle = pageTitle({ name: WORDS.en.pageName, what: WORDS.en.pageWhat });
+
 /** The page's text with the family's blocks put in where its comments say. */
-export function renderIndex(): string {
+export function renderIndex(head = familyHead({ id, title: homeTitle, description: WORDS.en.pitch })): string {
   const html = readFileSync(new URL("../demo/index.html", import.meta.url), "utf8");
   const { header, footer, note } = familyFrame();
   const page = html
-    .replace("<!--family:head-->", familyHead({ id, title: pageTitle({ name: WORDS.en.pageName, what: WORDS.en.pageWhat }), description: WORDS.en.pitch }))
+    .replace("<!--family:head-->", head)
     .replace("<!--family:header-->", header
       .replace('data-say="pitch"', 'data-say="shortPitch"')
       // A skin sets its own colours, so this page has no light and dark.

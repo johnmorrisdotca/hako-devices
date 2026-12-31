@@ -1,5 +1,7 @@
 // The demo's small helpers: find a node, make a node, and let the arrow keys walk a row of buttons.
 
+export const siteRoot = new URL(".", document.baseURI);
+
 export const byId = <T extends HTMLElement>(id: string): T => {
   const node = document.getElementById(id);
   if (!node) throw new Error(`no #${id}`);

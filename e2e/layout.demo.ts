@@ -63,7 +63,7 @@ for (const width of [1600, 1280, 1024, 768, 390]) {
 }
 
 test("the device tabs move focus and show one panel without changing the address", async ({ page }) => {
-  await page.goto(`${URL}#pi4`);
+  await page.goto(`${URL}device/pi4/`);
   const tabs = page.locator("#device-tabs");
   const selected = (name: string) => page.locator(`#device-tab-${name}`);
   await expect(selected("look")).toHaveAttribute("aria-selected", "true");
@@ -77,10 +77,10 @@ test("the device tabs move focus and show one panel without changing the address
     // only the device's own panels: the code tab holds an embed panel with tabs and a panel of its own
     await expect(page.locator(".side > [role=tabpanel]:visible")).toHaveCount(1);
     await expect(page.locator(`#device-page-${name}`)).toBeVisible();
-    await expect(page).toHaveURL(/#pi4$/);
+    await expect(page).toHaveURL(/\/device\/pi4\/(?:\?|$)/);
   }
   await expect(page.getByTestId("gallery-search")).toBeVisible();
-  await page.goto(`${URL}#part:armor`);
+  await page.goto(`${URL}part/armor/`);
   await expect(page.getByTestId("device-facts")).toBeVisible();
   await expect(page.getByTestId("hero-device")).toHaveAttribute("part", "armor");
 });

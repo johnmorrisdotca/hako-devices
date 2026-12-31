@@ -36,7 +36,7 @@ test("the skin of the address is set before the page's own scripts run, and an u
 
 test("long names are shown in full and nothing scrolls sideways in any skin", async ({ page }) => {
   for (const skin of ["catalogue", "museum", "box"]) {
-    await page.goto(`${URL}?skin=${skin}#pi4-pitft`);
+    await page.goto(`${URL}device/pi4-pitft/?skin=${skin}`);
     const name = page.getByTestId("device-name");
     await expect(name).toContainText("2.8-inch");
     // Less than half a line is hidden, so no line is cut off.
