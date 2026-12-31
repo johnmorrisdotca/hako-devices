@@ -10,7 +10,7 @@ import { atHeight, bar, circle, dots, facing, grid, type Piece, place, type Poin
 import { printed } from "./printed.ts";
 
 /** The way out of sight for a digit on `face`: straight back into the case. */
-const into = (face: Frame, depth: number): Vec3 => new THREE.Vector3(0, 0, -depth).transformDirection(face).multiplyScalar(depth).toArray() as Vec3;
+export const into = (face: Frame, depth: number): Vec3 => new THREE.Vector3(0, 0, -depth).transformDirection(face).multiplyScalar(depth).toArray() as Vec3;
 /** Four figures of seven bars, hours and minutes, each at its x on the face. */
 const HOURS_MINUTES = [["hour-tens", [1]], ["hour-ones", upTo(10)], ["minute-tens", upTo(6)], ["minute-ones", upTo(10)]] as const;
 interface Bars {
@@ -21,13 +21,13 @@ interface Bars {
   t: number;
   depth: number;
 }
-const barClock = (time: ClockTime, face: Frame, { ink, xs, w, h, t, depth }: Bars): Piece[] =>
+export const barClock = (time: ClockTime, face: Frame, { ink, xs, w, h, t, depth }: Bars): Piece[] =>
   HOURS_MINUTES.flatMap(([unit, values], i) => digits(unit, values, time, into(face, depth), (value) => [sevenBar(ink, value, w, h, t, on(face, xs[i]), { lift: 0.3 })]));
 /** A plan standing at a height: w across, from z `back` to `front`. */
 const plan = (w: number, back: number, front: number, r: number, y: number): Vec3[] => atHeight(roundRect(w, front - back, r, 8).map(([x, z]): Point => [x, z - (front + back) / 2]), y);
-const press = (name: string, travel = 1.2) => ({ press: { names: [name], travel } });
+export const press = (name: string, travel = 1.2) => ({ press: { names: [name], travel } });
 /** Where a mains cord leaves the back of a case. */
-const sleeve = (x: number, y: number, z: number): Piece => turned("rubber", [[0.1, 0], [4, 0], [4, 5], [2.6, 14], [0.1, 14]], place(x, y, z, -90, 0, 0), { weight: 0.6 }, 16, 12);
+export const sleeve = (x: number, y: number, z: number): Piece => turned("rubber", [[0.1, 0], [4, 0], [4, 5], [2.6, 14], [0.1, 14]], place(x, y, z, -90, 0, 0), { weight: 0.6 }, 16, 12);
 
 export const ledRadio: Making = (_lay, state) => {
   const time = timeOf(state);

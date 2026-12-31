@@ -9,23 +9,23 @@ import { circle, facing, type Piece, place, type Point, pushed, rod, sheet, soli
 import { printed } from "./printed.ts";
 
 /** The frame of a dial `y` up and `z` forward, facing the reader. */
-const dialAt = (y: number, z: number): Frame => place(0, y, z);
+export const dialAt = (y: number, z: number): Frame => place(0, y, z);
 /** A turned body whose axis runs towards the reader: its profile is [radius, how far forward]. */
 const lying = (mat: Material, profile: readonly Point[], at: Frame, weight = 1.6, seg = 64): Solid => turned(mat, profile, at.clone().multiply(place(0, 0, 0, 90, 0, 0)), { weight, crease: 50 }, seg, 28);
 /** A straight tapering hand from `tail` behind the arbor to `tip`, `wide` at its foot. */
-const taper = (tail: number, tip: number, wide: number, end: number): Point[] => [[-wide / 2, -tail], [wide / 2, -tail], [wide / 2, 0], [end / 2, tip], [-end / 2, tip], [-wide / 2, 0]];
+export const taper = (tail: number, tip: number, wide: number, end: number): Point[] => [[-wide / 2, -tail], [wide / 2, -tail], [wide / 2, 0], [end / 2, tip], [-end / 2, tip], [-wide / 2, 0]];
 /** A spade hand: a slim stem that swells to a leaf and ends in a point. */
-const spade = (long: number, wide: number, stem: number): Point[] => {
+export const spade = (long: number, wide: number, stem: number): Point[] => {
   const side: Point[] = [[stem / 2, 0], [stem / 2, long * 0.56], [stem * 0.9, long * 0.6], [wide * 0.42, long * 0.65], [wide / 2, long * 0.71], [wide * 0.4, long * 0.78], [stem * 0.7, long * 0.85], [stem * 0.35, long * 0.93], [0.12, long]];
   return [...side, ...[...side].reverse().map(([x, y]): Point => [-x, y])];
 };
-const HAND = { weight: 0.4, plain: true } as const;
+export const HAND = { weight: 0.4, plain: true } as const;
 
 /** Three hands on one arbor over a dial. */
-function hands(time: ClockTime, face: Frame, z: number, made: { hour: (at: Frame) => readonly Solid[]; minute: (at: Frame) => readonly Solid[]; second?: (at: Frame) => readonly Solid[]; sweep?: boolean }, cap: Solid): Piece[] {
+export function hands(time: ClockTime, face: Frame, z: number, made: { hour: (at: Frame) => readonly Solid[]; minute: (at: Frame) => readonly Solid[]; second?: (at: Frame) => readonly Solid[]; sweep?: boolean }, cap: Solid, side = ""): Piece[] {
   return [
-    ...hand("hour", time, on(face, 0, 0, z), made.hour), ...hand("minute", time, on(face, 0, 0, z + 1.4), made.minute),
-    ...(made.second ? hand(made.sweep ? "sweep" : "second", time, on(face, 0, 0, z + 2.8), made.second) : []), cap,
+    ...hand("hour", time, on(face, 0, 0, z), made.hour, side), ...hand("minute", time, on(face, 0, 0, z + 1.4), made.minute, side),
+    ...(made.second ? hand(made.sweep ? "sweep" : "second", time, on(face, 0, 0, z + 2.8), made.second, side) : []), cap,
   ];
 }
 

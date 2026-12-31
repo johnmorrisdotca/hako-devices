@@ -16,16 +16,16 @@ export const timeOf = (state?: DeviceState): ClockTime => clockTime(state?.time)
 
 const degrees = (radians: number) => (radians * 180) / Math.PI;
 
-/** A hand on its arbor: `made` draws it pointing at twelve, and it is placed at the time. */
-export function hand(which: ClockHand, time: ClockTime, arbor: Frame, made: (at: Frame) => readonly Solid[]): Solid[] {
+/** A hand on its arbor: `made` draws it pointing at twelve, and it is placed at the time. A clock with a second dial names its hands apart with `side`. */
+export function hand(which: ClockHand, time: ClockTime, arbor: Frame, made: (at: Frame) => readonly Solid[], side = ""): Solid[] {
   const built = handTurn(which, time);
-  const node: MovingNode = { name: `hand-${which === "sweep" ? "second" : which}`, frame: arbor, extras: (axis) => ({ clock: { hand: which, axis, built } satisfies ClockPart }) };
+  const node: MovingNode = { name: `hand-${which === "sweep" ? "second" : which}${side}`, frame: arbor, extras: (axis) => ({ clock: { hand: which, axis, built } satisfies ClockPart }) };
   return made(on(arbor, 0, 0, 0, -degrees(built))).map((piece) => ({ ...piece, node }));
 }
 
-/** A pendulum hanging from `pivot`, swinging `swing` degrees to each side. */
-export function pendulum(swing: number, period: number, pivot: Frame, pieces: readonly Solid[]): Solid[] {
-  const node: MovingNode = { name: "pendulum", frame: pivot, extras: (axis) => ({ clock: { swing: (swing * Math.PI) / 180, period, axis } satisfies ClockPart }) };
+/** A pendulum hanging from `pivot`, swinging `swing` degrees to each side about the frame's +Z, or anything else that does, by its `name`. */
+export function pendulum(swing: number, period: number, pivot: Frame, pieces: readonly Solid[], name = "pendulum"): Solid[] {
+  const node: MovingNode = { name, frame: pivot, extras: (axis) => ({ clock: { swing: (swing * Math.PI) / 180, period, axis } satisfies ClockPart }) };
   return pieces.map((piece) => ({ ...piece, node }));
 }
 
