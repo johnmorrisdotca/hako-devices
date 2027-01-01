@@ -1,23 +1,11 @@
-import { bar, facing, type Gadget, moveAll, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
+import { bar, facing, type Gadget, moveAll, type Piece, place, roundRect, sheet, stud } from "../solid.ts";
 import { body } from "./pocket-parts.ts";
-import { button, coinSlot, tube } from "./arcade.ts";
+import { button, coinSlot, tube, veneer } from "./arcade.ts";
 
 const metal = "brushed-silver";
 const black = "plastic-black";
 const fine = { weight: 0.6, plain: true };
 const mesh = { only: "mesh" } as const;
-
-// Vertical lengths of grain on the four veneered faces, narrowing to a point at each end.
-function veneer(width: number): Piece[] {
-  const grain: Piece[] = [];
-  for (let x = -width / 2 + 8; x < width / 2 - 6; x += 7 + Math.abs(Math.sin(x)) * 10) {
-    const bend = 4 * Math.cos(x);
-    const y = 47 * Math.sin(2 * x);
-    const streak: Point[] = [[x, -82], [x + bend, y], [x, 82], [x + bend - 1.4 - Math.cos(x), y + 6]];
-    grain.push(sheet("wood-rose", streak, place(), mesh));
-  }
-  return grain;
-}
 
 function controls(second: boolean): Piece[] {
   const key = (name: string) => second ? `p2-${name}` : name;

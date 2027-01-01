@@ -1,6 +1,7 @@
 // Paints the faces of a 3D view on canvases, in the browser: a screen, a printed word, the dots of a perforated panel, a soft glow. Canvases only: no image is loaded, so a page's
 // content security policy needs nothing for them.
-import { type Bitmap, type DrawStep } from "../screen/picture.ts";
+import type { ArcadeLine } from "../screen/arcade.ts";
+import type { Bitmap, DrawStep } from "../screen/picture.ts";
 
 const SANS = '"DejaVu Sans", Verdana, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
@@ -23,14 +24,21 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, size: number, min:
 }
 
 /** Draws the steps of a screen at `scale` canvas pixels per screen pixel. */
-export function paintSteps(steps: readonly DrawStep[], w: number, h: number, scale: number): HTMLCanvasElement {
+export function paintSteps(steps: readonly (DrawStep | ArcadeLine)[], w: number, h: number, scale: number): HTMLCanvasElement {
   const c = canvas(w * scale, h * scale);
   const ctx = c.getContext("2d");
   if (!ctx) return c;
   ctx.scale(scale, scale);
   ctx.textBaseline = "middle";
   for (const step of steps) {
-    if (step.kind === "rect") {
+    if (step.kind === "line") {
+      ctx.beginPath();
+      for (const [x, y] of step.points) ctx.lineTo(x, y);
+      ctx.lineWidth = step.width;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = step.stroke;
+      ctx.stroke();
+    } else if (step.kind === "rect") {
       ctx.beginPath();
       ctx.roundRect(step.box[0], step.box[1], step.box[2], step.box[3], step.radius ?? 0);
       if (step.fill) {

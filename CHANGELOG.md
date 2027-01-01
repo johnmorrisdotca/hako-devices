@@ -8,7 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- Computer Space and the Space Invaders table. / 「コンピュータースペース」とテーブル型の「スペースインベーダー」を追加しました。
+- Added Computer Space, the Space Invaders table and the upright Pong and Asteroids cabinets. / 「コンピュータースペース」、テーブル型の「スペースインベーダー」、立って遊ぶ「ポン」と「アステロイド」を追加しました。
 
 ## [1.20.0] - 2027-01-01
 

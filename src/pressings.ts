@@ -237,6 +237,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "the-spectrum-2024": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
   "nutting-computer-space": { sound: "pad-button" },
   "taito-space-invaders-table": { sound: "pad-button" },
+  "atari-pong-arcade": { sound: "pad-button" },
+  "atari-asteroids-arcade": { sound: "pad-button" },
   "snes-controller": { sound: "pad-button" },
   "apple-remote-1st-generation": { sound: "pad-button" },
   "siri-remote-1st-generation": { sound: "pad-button" },

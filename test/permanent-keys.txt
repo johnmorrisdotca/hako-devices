@@ -280,6 +280,7 @@ atari-7800
 atari-7800-cartridge
 atari-800
 atari-800xl
+atari-asteroids-arcade
 atari-falcon030
 atari-home-pong
 atari-jaguar
@@ -287,6 +288,7 @@ atari-jaguar-cartridge
 atari-jaguar-cd
 atari-lynx
 atari-lynx-ii
+atari-pong-arcade
 atari-portfolio
 atari-xegs
 av-famicom-hvc-101
