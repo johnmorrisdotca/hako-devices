@@ -6,6 +6,7 @@ import type { Material } from "../kit.ts";
 import { own } from "../ports-own.ts";
 import { circle, facing, type Gadget, lit, moveAll, type Piece, place, roundRect, sheet, stud, wire } from "../solid.ts";
 import { at, back, feet, front, slab, sockets, top, vents } from "./consoles-later.ts";
+import { liteBrite } from "./lite-brite.ts";
 import { plate } from "./flat-shell.ts";
 import { deck } from "./handhelds-pda.ts";
 import { quest2, quest3, quest3s, riftCv1 } from "./headsets.ts";
@@ -183,6 +184,7 @@ export function drobo5n(): Gadget {
 export const shieldTvFirst = (): Gadget => ({ pieces: moveAll(new THREE.Matrix4().makeScale(1.32, 1.06, 1.32), shieldTvPro().pieces) });
 
 export const ODD_SINGLES: Readonly<Record<string, Making>> = {
+  "hasbro-lite-brite": liteBrite,
   "next-mouse": nextMouse,
   "next-megapixel-color-display": megapixelColorDisplay,
   nextdimension: nextDimension,
