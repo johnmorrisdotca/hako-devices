@@ -57,6 +57,7 @@ const TAG_SETS: readonly (readonly MachineTagId[])[] = [
   ["e-reader"],
   ["game-console","tabletop"],
   ["toy"],
+  ["arcade-machine"],
 ];
 
 export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = {
@@ -1914,6 +1915,8 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "meta-quest-3": TAG_SETS[31],
   "meta-quest-3s": TAG_SETS[31],
   "bandai-tamagotchi": TAG_SETS[52],
+  "nutting-computer-space": TAG_SETS[53],
+  "taito-space-invaders-table": TAG_SETS[53],
   "hasbro-lite-brite": TAG_SETS[52],
   "tamagotchi-chain": TAG_SETS[0],
   "tamagotchi-battery-door": TAG_SETS[0],

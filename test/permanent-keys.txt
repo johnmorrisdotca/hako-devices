@@ -1954,6 +1954,7 @@ nuc-wall-street-canyon-lan
 nuc-wilson-canyon-slim
 nuc-wilson-canyon-tall
 numeric-keypad-ii
+nutting-computer-space
 nvidia-jetson-agx-orin
 nvidia-jetson-agx-thor
 nvidia-jetson-agx-xavier
@@ -2683,6 +2684,7 @@ synology-ds620slim
 synology-ds718-plus
 synology-ds720-plus
 synology-ds920-plus
+taito-space-invaders-table
 tam-bass-unit
 tam-speaker-grille
 tamagotchi-battery-door

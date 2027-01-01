@@ -19,6 +19,10 @@ export interface MaterialSpec {
 
 /** Every material a device may use. The viewer reads the `led-` names. */
 export const MATERIALS = {
+  "shell-candy-red": { color: "#930e13", metal: 0.46, rough: 0.21 },
+  "silver-flake": { color: "#fff4da", metal: 0.65, rough: 0.16, glow: "#e4d0ad", strength: 0.34 },
+  "smoked-glass": { color: "#15232b", metal: 0.08, rough: 0.08, alpha: 0.26 },
+  "walnut-veneer": { color: "#72391c", metal: 0, rough: 0.43 },
   "lite-brite-mint": { color: "#548e71", metal: 0, rough: 0.55 },
   "lite-brite-board": { color: "#030405", metal: 0, rough: 0.95 },
   "lite-brite-blue": { color: "#0a2c9a", metal: 0, rough: 0.22, glow: "#1240ff", strength: 1.25, alpha: 0.94 },

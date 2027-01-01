@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { MATERIALS, type Material, type Vec3 } from "../build/kit.ts";
 import type { Cable, Dots, Gadget, Lit, Piece, Solid } from "../build/solid.ts";
+import { arcadePicture, sizes } from "../screen/arcade.ts";
 import { curled, springLine } from "../build/wire.ts";
 import { type Drawing, H, W } from "./drawing.ts";
 import { areaOf, type Cover, coverOf, type Flat, inFront, outlineOf, PH, PW, type Seen, thinned, thinnedLoop, type Tone } from "./outline.ts";
@@ -209,6 +210,21 @@ function litUnit(d: Drawing, piece: Lit): Unit {
       [a, c, e],
     ]),
     draw: (layer) => {
+      if (piece.kind === "stars" || piece.kind === "blocks") {
+        const [pw, ph] = sizes[piece.kind];
+        const pixel = (u: number, v: number): Flat => {
+          const [x, y] = see(w * (u / pw - 0.5), h * (0.5 - v / ph));
+          return [x, y];
+        };
+        const paths = new Map<string, Flat[][]>();
+        for (const { box: [x, y, dx, dy], fill } of arcadePicture(piece.kind, true)) {
+          const runs = paths.get(fill) ?? [];
+          runs.push([pixel(x, y), pixel(x + dx, y), pixel(x + dx, y + dy), pixel(x, y + dy)]);
+          paths.set(fill, runs);
+        }
+        d.ink([...paths].map(([fill, runs]) => `<path d="${pathOf(runs, true, 0.03, true, 0.01)}" fill="${fill}"/>`).join(""), layer);
+        return;
+      }
       if (piece.kind === "paper") {
         // a page of plain lines, on the grey of the paper
         const run = (points: readonly Seen[]) => pathOf([points.map(([x, y]): Flat => [x, y])], true);

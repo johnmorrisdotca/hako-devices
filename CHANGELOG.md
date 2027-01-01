@@ -4,6 +4,12 @@ All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Computer Space and the Space Invaders table. / 「コンピュータースペース」とテーブル型の「スペースインベーダー」を追加しました。
+
 ## [1.20.0] - 2027-01-01
 
 ### Added

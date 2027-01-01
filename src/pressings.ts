@@ -235,6 +235,8 @@ const PRESSINGS: Readonly<Record<string, Pressing>> = {
   "apple-magic-mouse-3rd-generation": { sound: "quiet-mouse" },
   "zx-spectrum-16k-48k": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
   "the-spectrum-2024": { sound: "rubber-key", typed: { ShiftLeft: "shift", ShiftRight: "symbol-shift", ControlLeft: "symbol-shift", ControlRight: "symbol-shift" } },
+  "nutting-computer-space": { sound: "pad-button" },
+  "taito-space-invaders-table": { sound: "pad-button" },
   "snes-controller": { sound: "pad-button" },
   "apple-remote-1st-generation": { sound: "pad-button" },
   "siri-remote-1st-generation": { sound: "pad-button" },

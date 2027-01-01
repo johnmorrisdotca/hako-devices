@@ -1,9 +1,10 @@
 // The lit faces of the devices with a screen: a node named screen-<kind>-<width>x<height>, its texture coordinates 0 to 1 across the face, so a caller's canvas fills it
 // unstretched when it has those pixels. The viewer paints each kind's own picture on it (screen/picture.ts) until a caller paints their own.
+import type { ArcadePicture } from "../screen/arcade.ts";
 import * as THREE from "three";
 import { type Box, roundedSquare, type Vec3 } from "./kit.ts";
 
-export type ScreenKind = "desktop" | "phone" | "paper" | "panel" | "oled";
+export type ScreenKind = "desktop" | "phone" | "paper" | "panel" | "oled" | ArcadePicture;
 
 /** A flat face `w` by `h` looking along +Z, corners of radius `radius`. Its top is +Y. */
 export function pictureFace(w: number, h: number, radius = 0): THREE.BufferGeometry {
