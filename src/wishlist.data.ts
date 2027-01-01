@@ -2954,6 +2954,7 @@ export const COVERED: readonly CoveredDevice[] = [
 export const PLANNED: readonly PlannedDevice[] = [
   {"key":"qualcomm-pdq-800","name":"Qualcomm pdQ 800","family":"pdQ","shelf":"phones","maker":"Qualcomm","status":"planned","tagIds":TAG_SETS[2]},
   {"key":"game-and-watch-tetris-jr-tr-66","name":"Game & Watch Tetris Jr. (TR-66)","family":"Game & Watch","shelf":"consoles","maker":"Nintendo","status":"planned","tagIds":TAG_SETS[7]},
+  {"key":"bandai-zaxxon-lcd","name":"Zaxxon (LCD Double Panel)","family":"Double Panel","shelf":"consoles","maker":"Bandai","status":"planned","tagIds":TAG_SETS[7]},
   {"key":"color-stylewriter-pro","name":"Color StyleWriter Pro","family":"Printer","shelf":"apple","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
   {"key":"color-stylewriter-6500","name":"Color StyleWriter 6500","family":"Printer","shelf":"apple","maker":"Apple","status":"planned","tagIds":TAG_SETS[0]},
   {"key":"banana-pi-bpi-f2","name":"Banana Pi BPI-F2","family":"Banana Pi","shelf":"boards","maker":"Banana Pi","status":"planned","tagIds":TAG_SETS[43]},

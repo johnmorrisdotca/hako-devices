@@ -237,6 +237,7 @@ export const ALIAS_DATA: Readonly<Record<string, readonly string[]>> = {
   "game-and-watch-climber-dr-106": ["nintendo-game-and-watch-climber-dr-106"],
   "game-and-watch-tetris-jr-tr-66": ["nintendo-game-and-watch-tetris-jr-tr-66"],
   "game-and-watch-zelda-zl-65": ["nintendo-game-and-watch-zelda-zl-65"],
+  "bandai-zaxxon-lcd": ["zaxxon-lcd","zaxxon-double-panel","bandai-electronics-zaxxon","lcd-game-digital-zaxxon"],
   "game-boy-dmg-01": ["gameboy","original-game-boy","dmg","dmg-01","game-boy","nintendo-game-boy-dmg-01","nintendo-game-boy"],
   "game-boy-pocket-mgb-001": ["gameboy-pocket","mgb-001","game-boy-pocket","nintendo-game-boy-pocket-mgb-001","nintendo-game-boy-pocket"],
   "game-boy-cartridge": ["dmg-cartridge","game-boy-game-pak"],
