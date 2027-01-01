@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { type Box, roundedSquare, type Vec3 } from "./kit.ts";
 
-export type ScreenKind = "desktop" | "phone" | "paper" | "panel" | "oled";
+export type ScreenKind = "desktop" | "phone" | "paper" | "panel" | "oled" | "recording" | "status" | "finder";
 
 /** A flat face `w` by `h` looking along +Z, corners of radius `radius`. Its top is +Y. */
 export function pictureFace(w: number, h: number, radius = 0): THREE.BufferGeometry {

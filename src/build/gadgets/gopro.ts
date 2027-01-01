@@ -1,6 +1,7 @@
 // The GoPro body with folding fingers: the HERO8 Black (66.3 by 28.4 by 48.6 mm) and the HERO9 to 13 Black (71.8 by 33.6 by 50.8 mm). A screen beside a square lens cover in front, a large screen behind, a red-ringed
 // shutter on top, the mode key on the right side and the battery door on the left. Outlines follow straight photographs of a HERO9 (front, back, both sides, top), of an open HERO10 and of a HERO8 beside a HERO11.
-// The door's swing and the key travel are estimates. No maker's logo, name or model number is drawn.
+// The door's swing and the key travel are estimates.
+import { black } from "./action-gopro.ts";
 import { port } from "../ports.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
@@ -45,8 +46,6 @@ interface Gopro {
   /** Where the mark stands, and the middle of the speaker's holes. */
   at: Point;
   flecks?: boolean;
-  /** Fins under the lens and three pins underneath, as on the HERO13. */
-  fins?: boolean;
 }
 
 /** Where the middle band begins and ends between the two plates, and the battery's room in its left side. */
@@ -76,7 +75,7 @@ function shell({ body: b, flecks }: Gopro): Piece[] {
   ];
 }
 
-function front({ key, body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, my], fins }: Gopro): Piece[] {
+function front({ key, body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, my] }: Gopro): Piece[] {
   const { front: z, tip, hood: [hx0, hy0, hx1, hy1], lens: [x, y] } = b;
   const at = place((x0 + x1) / 2, (y0 + y1) / 2, z);
   const cover = plate(hx0, hy0, hx1, hy1, 7, 6);
@@ -94,9 +93,7 @@ function front({ key, body: b, mark, screen: [x0, y0, x1, y1], status, at: [mx, 
     sheet("matte-black", roundRect(wide - 3.6, high - 3.5, 5, 5), place((hx0 + hx1) / 2, (hy0 + hy1) / 2, up), { weight: 0.5, lift: 0.03 }),
     sheet(face, roundRect(wide - 9.2, high - 9.5, 2.4, 4), place(x, y, up), { weight: 0.5, lift: 0.08 }),
     ...lensAt(x, y, up + 0.1, 6, 0.6),
-    ...(fins
-      ? Array.from({ length: 8 }, (_, i) => bar("case-matte", 1.5, 11, 0.7, 0.3, place(8.4 + i * 3.25, 10.4, z + 0.1), fine, 1))
-      : holes(place(x, b.w > 70 ? 11.4 : 8, z), gridOf(3, 3, 2.1), 0.55)),
+    ...holes(place(x, b.w > 70 ? 11.4 : 8, z), gridOf(3, 3, 2.1), 0.55),
   ];
 }
 
@@ -123,8 +120,8 @@ function keys({ body: { w, h } }: Gopro): Piece[] {
   ];
 }
 
-/** The two fingers that fold into the bottom, each with its screw hole, and the HERO13's pins. */
-function foot({ fins }: Gopro): Piece[] {
+/** The two fingers that fold into the bottom, each with its screw hole, as seen folded. */
+function foot(): Piece[] {
   const at = facing.bottom(0, 0, -3);
   return [
     sheet("hole", roundRect(44, 12.4, 6.2, 8), at, { ...detail, lift: 0.04 }),
@@ -133,7 +130,6 @@ function foot({ fins }: Gopro): Piece[] {
       sheet("hole", circle(2.5, 16, s * 16, 0), at, { ...detail, lift: 0.14 }),
     ]),
     sheet(side, [[-2.6, -1.4], [-1.2, -1.4], [-1.2, -5], [1.6, -5], [1.6, -1.4], [3, -1.4], [3, 1.6], [1.2, 1.6], [1.2, 5], [-1.6, 5], [-1.6, 1.6], [-2.6, 1.6]], at, { ...detail, lift: 0.12 }),
-    ...(fins ? [-4, 0, 4].map((x) => sheet("pad-gold", circle(1.1, 10, x, -9), at, { ...detail, lift: 0.06 })) : []),
   ];
 }
 
@@ -158,7 +154,7 @@ function door({ body: b }: Gopro): Gadget {
 
 function gopro(maker: Gopro) {
   return (_lay?: Lay, state?: DeviceState): Doored => {
-    const model: Doored = { pieces: [...shell(maker), ...front(maker), ...rear(maker), ...keys(maker), ...foot(maker)] };
+    const model: Doored = { pieces: [...shell(maker), ...front(maker), ...rear(maker), ...keys(maker), ...foot()] };
     hatch(model, maker.key, state, door(maker), true);
     loadPack(model, maker.key, GOPRO_PACKS[HATCHES[maker.key].battery](), state);
     return model;
@@ -174,17 +170,17 @@ export const GOPRO_PACKS: Readonly<Record<string, () => Gadget>> = {
 };
 
 /** The maker's name is read on these fronts, and stands where their mark does: clear of the screen and of the lens block. */
-const NAMED = new Set(["gopro-hero9-black", "gopro-hero10-black", "gopro-hero11-black", "gopro-hero13-black"]);
+const NAMED = new Set(["gopro-hero9-black", "gopro-hero10-black"]);
 
-/** The HERO9 to 13 differ in their mark, the flecks of the 12 and the taller screen and fins of the 13. */
+/** The HERO9, 10 and 12 share the same layout. */
 const later = (key: string, mark: Material, more: Partial<Gopro> = {}) => gopro({ key, body: LATER, mark, screen: [-30.5, 13.9, 1.1, 45.1], at: [-14.6, 8.6], ...more });
 
 export const GOPROS = {
   "gopro-hero8-black": gopro({ key: "gopro-hero8-black", body: HERO8, mark: "band-grey", screen: [-26.4, 19.4, -10.4, 35.4], status: true, at: [-19, 11.6] }),
   "gopro-hero9-black": later("gopro-hero9-black", "band-grey"),
   "gopro-hero10-black": later("gopro-hero10-black", "switch-turquoise"),
-  "gopro-hero11-black": later("gopro-hero11-black", "button-blue"),
+  "gopro-hero11-black": black(11, GOPRO_PACKS),
   "gopro-hero12-black": later("gopro-hero12-black", "switch-turquoise", { flecks: true }),
-  "gopro-hero13-black": later("gopro-hero13-black", "button-blue", { screen: [-30.5, 4.6, 1.1, 45.1], at: [-14.6, 9.4], fins: true }),
+  "gopro-hero13-black": black(13, GOPRO_PACKS),
   ...GOPRO_PACKS,
 };

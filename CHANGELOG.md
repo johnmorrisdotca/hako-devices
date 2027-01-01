@@ -6,6 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Redrew four action cameras with lit screens and removable batteries. / アクションカメラ4機種を描き直しました。画面がつき、電池を取り出せます。
 - The batteries come out of nine more handhelds: Atari Lynx, Game Boy Pocket, Game Boy Color, Neo Geo Pocket Color, WonderSwan, WonderSwan Color, SwanCrystal, and the Game & Watch Crab Grab and Spitball Sparky. / 携帯ゲーム機9種類で、電池を取り出せるようになりました。Atari Lynx、ゲームボーイポケット、ゲームボーイカラー、ネオジオポケットカラー、ワンダースワン、ワンダースワンカラー、スワンクリスタル、ゲーム&ウオッチの「クラブグラブ」と「スピットボールスパーキー」です。
 
 ## [1.20.0] - 2027-01-01

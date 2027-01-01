@@ -217,6 +217,21 @@ function litUnit(d: Drawing, piece: Lit): Unit {
         d.ink(`<path d="${run([a, b, c, e])}" fill="#7c8580"/><path d="${lines}" fill="#3b4341"/>`, layer);
         return;
       }
+      if (piece.kind === "recording" || piece.kind === "finder" || piece.kind === "status") {
+        const panel = (top: number, bottom: number, fill: string) => {
+          const path = pathOf([[[0, top], [1, top], [1, bottom], [0, bottom]].map(([u, v]): Flat => {
+            const [x, y] = see((u - 0.5) * w, (0.5 - v) * h);
+            return [x, y];
+          })], true);
+          d.ink(`<path d="${path}" fill="${fill}"/>`, layer);
+        };
+        panel(0, 1, piece.kind === "status" ? "#a0afa5" : "#0c1926");
+        if (piece.kind === "finder") {
+          panel(0.16, 0.5, "#82b3ce");
+          panel(0.5, 0.84, "#206689");
+        }
+        return;
+      }
       const picture = piece.kind === "phone" ? phonePicture : homePicture;
       picture(d, (u, v) => point(-w / 2 + u * w, h / 2 - v * h), normal, layer);
     },

@@ -43,6 +43,8 @@ export const MATERIALS = {
   // inside a socket the shell and the contacts lie in shadow
   "port-metal": { color: "#6b6150", metal: 0.55, rough: 0.55 },
   hole: { color: "#030405", metal: 0, rough: 0.95 },
+  "lens-cover": { color: "#152039", metal: 0, rough: 0.04, alpha: 0.17 },
+  "lens-coating": { color: "#344756", metal: 0.22, rough: 0.08 },
   "black-glass": { color: "#040507", metal: 0, rough: 0.05 },
   "plastic-black": { color: "#111317", metal: 0, rough: 0.55 },
   "plastic-char": { color: "#1d2026", metal: 0, rough: 0.62 },

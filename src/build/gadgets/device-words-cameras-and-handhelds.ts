@@ -6,19 +6,11 @@ export const CAMERA_WORDS: Readonly<Record<string, readonly Spot[]>> = {
     ["back", "GoPro", 0.11, 0.7, 0.23, 0, "grey", -90],
     ["right", "9", 0.93, 0.32, 0.08, 0, "grey"],
   ],
-  "gopro-hero11-black": [
-    ["right", "11", 0.94, 0.27, 0.06, 0, "white"],
-  ],
   "gopro-hero8-black": [
     ["left", "8", 0.15, 0.62, 0.09, 0, "white"],
   ],
   "gopro-hero4-black": [
     ["front", "HERO4", 0.68, 0.875, 0.3, 0, "dark"],
-  ],
-  "dji-osmo-action-3": [
-    ["front", "dji", 0.14, 0.82, 0.09, 0, "grey"],
-    ["front", "ACTION", 0.71, 0.85, 0.24, 0, "grey"],
-    ["front", "3", 0.9, 0.85, 0.04, 0, "white"],
   ],
   "dji-osmo-action-4": [
     ["front", "dji", 0.24, 0.76, 0.1, 0, "white"],

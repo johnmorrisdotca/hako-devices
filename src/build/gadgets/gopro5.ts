@@ -1,5 +1,6 @@
 // The GoPro body of the HERO5, 6 and 7 Black and the HERO of 2018, about 62 by 33 by 45 mm, without folding fingers: a small status screen beside a tall square lens cover in front, a large screen behind, the shutter
 // on top, the mode key on the left, the sockets behind a small door on the right and the battery behind a door in the bottom. Outlines follow photographs of a HERO5 and of an open HERO6. Travel and swings are estimates.
+import { black } from "./action-gopro.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
@@ -113,7 +114,7 @@ function hero(key: string, skin: Material, lit: Material = "lcd-dark") {
 }
 
 export const GOPROS_5 = {
-  "gopro-hero5-black": hero("gopro-hero5-black", "rubber-ash"),
+  "gopro-hero5-black": black(5, GOPRO_PACKS),
   "gopro-hero6-black": hero("gopro-hero6-black", "rubber-ash"),
   "gopro-hero7-black": hero("gopro-hero7-black", "console-ash"),
   "gopro-hero-2018": hero("gopro-hero-2018", "rubber-ash"),

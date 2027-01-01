@@ -354,3 +354,38 @@ export function paperPicture(c: ScreenContent, w = 500, h = 244): DrawStep[] {
   });
   return steps;
 }
+
+/** The front counter and the rear view share a clock and a mode. The early LCD has dark ink. */
+export function cameraPicture(kind: "recording" | "finder" | "status", w: number, h: number, words: ScreenContent = {}): DrawStep[] {
+  const rear = kind === "finder";
+  const mono = kind === "status";
+  const ink = mono ? "#22302d" : "#f4fbff";
+  const ground = mono ? "#a0afa5" : "#0c1926";
+  const steps: DrawStep[] = [];
+  const rect = (x: number, y: number, width: number, height: number, fill: string) =>
+    steps.push({ kind: "rect", box: [x * w, y * h, width * w, height * h], fill });
+  rect(0, 0, 1, 1, ground);
+  if (rear) {
+    // A low sun, the horizon and broken reflections on the water.
+    const bands = ["#568cb2", "#75a7c5", "#9ac1ce", "#e8d2ae", "#185275", "#206689", "#1a5a7a", "#11435f"];
+    for (const [i, colour] of bands.entries()) rect(0, i / 8, 1, 0.126, colour);
+    steps.push({ kind: "dot", x: w * 0.69, y: h * 0.38, r: h * 0.084, fill: "#fff1bf" });
+    for (let i = 0; i < 31; i++) {
+      const x = ((37 * i) % 97) / 100;
+      rect(x, 0.51 + ((i * 17) % 45) / 100, 0.035 + (i % 4) * 0.015, 0.006, Math.abs(x - 0.66) < 0.1 ? "#ffd696" : "#488ba1");
+    }
+    rect(0, 0, 1, 0.16, ground);
+    rect(0, 0.84, 1, 0.16, ground);
+  } else rect(0.08, 0.65, 0.84, 0.009, ink);
+  const text = (label: string, y: number, size: number) =>
+    steps.push({ kind: "text", text: label, box: [0.07 * w, (y - size * 0.65) * h, 0.86 * w, size * 1.3 * h], size: size * h, colour: ink, align: "center", bold: true });
+  steps.push({ kind: "dot", x: w * 0.12, y: h * (rear ? 0.08 : 0.14), r: h * 0.04, fill: mono ? ink : "#ff4741" });
+  const y = rear ? 0.04 : 0.1;
+  rect(0.73, y, 0.16, 0.08, ink);
+  rect(0.89, y + 0.02, 0.016, 0.04, ink);
+  rect(0.74, y + 0.012, 0.14, 0.056, ground);
+  rect(0.751, y + 0.021, 0.092, 0.038, ink);
+  text(words.clock ?? "00:18", rear ? 0.08 : 0.42, rear ? 0.1 : 0.24);
+  text(words.title ?? "4K 30", rear ? 0.92 : 0.81, rear ? 0.1 : 0.14);
+  return steps;
+}
