@@ -49,6 +49,7 @@ export class Box {
   seen?: "above";
   /** A loose cable is itself the subject, including the coil and both ends. */
   frameWire?: boolean;
+  compactNormals?: boolean;
   /** The room the parts that swing take, shut and fully open. The view is framed on both, and its side is decided on the shut device, so that nothing turns or jumps while a part moves. */
   readonly swung = { shut: new THREE.Box3(), open: new THREE.Box3() };
   /** The room the parts that are pressed take while they are up: the view is framed on it too, so that a key going down moves nothing else. */

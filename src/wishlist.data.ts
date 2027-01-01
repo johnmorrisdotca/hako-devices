@@ -1914,6 +1914,7 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "meta-quest-3": TAG_SETS[31],
   "meta-quest-3s": TAG_SETS[31],
   "bandai-tamagotchi": TAG_SETS[52],
+  "hasbro-lite-brite": TAG_SETS[52],
   "tamagotchi-chain": TAG_SETS[0],
   "tamagotchi-battery-door": TAG_SETS[0],
   "tamagotchi-lr44": TAG_SETS[0],

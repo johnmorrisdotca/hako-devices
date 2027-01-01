@@ -76,11 +76,12 @@ export interface Dots {
   rows: readonly (readonly Point[])[];
   at: THREE.Matrix4;
   seg: number;
+  /** Keep the projected dot diameter across drawing styles. */
+  fixed?: boolean;
   only?: "mesh" | "drawing";
   trails?: boolean;
   gives?: string;
 }
-
 /** A lit face the viewer paints. */
 export interface Lit extends Pick<LitOptions, "pixels" | "face"> {
   is: "lit";
@@ -90,7 +91,6 @@ export interface Lit extends Pick<LitOptions, "pixels" | "face"> {
   kind: ScreenKind;
   at: THREE.Matrix4;
 }
-
 /** A device's whole cord, lying on the table as build/wire.ts laid it: a small tube in the mesh and one line in the drawing, behind everything else. It trails off the device. */
 export interface Cable {
   is: "cable";
@@ -105,12 +105,12 @@ export interface Cable {
   only?: "mesh" | "drawing";
   trails: true;
 }
-
 export type Piece = Solid | Dots | Lit | Cable;
-
 export interface Gadget {
   pieces: readonly Piece[];
   frameWire?: boolean;
+  /** Use signed bytes for normals on densely repeated, small details. */
+  compactNormals?: boolean;
   /** Its label, which can be plain or left off. */
   sticker?: Label;
   /** Where the caller's own words can go: its first is the main one. */
@@ -129,7 +129,6 @@ export const facing = {
   top: (x: number, y: number, z: number) => place(x, y, z, -90, 0, 0),
   bottom: (x: number, y: number, z: number) => place(x, y, z, 90, 0, 0),
 };
-
 export type SolidOptions = Partial<Pick<Solid, "weight" | "crease" | "group" | "inner" | "tops" | "plain" | "only" | "line" | "press" | "writing" | "trails" | "split" | "tint" | "pen" | "lettering" | "colour" | "cordOf">>;
 export const solid = (mat: Material, mesh: THREE.BufferGeometry, at: THREE.Matrix4 = place(), more: SolidOptions = {}): Solid => ({ is: "solid", mat, mesh, at, weight: 0.8, crease: 30, ...more });
 /** The cord and the plug of a device: they trail off it. */
@@ -376,7 +375,7 @@ export const rod = (mat: Material, r: number, length: number, at: THREE.Matrix4 
 /** A wire through points, `r` thick. */
 export const wire = (mat: Material, points: readonly Vec3[], r: number, more: SolidOptions = {}, seg = points.length * 5, sides = 8): Solid =>
   solid(mat, tube([...points] as Vec3[], r, seg, sides), place(), { line: tube([...points] as Vec3[], r, Math.min(seg, 24), 5), crease: 80, plain: true, ...more });
-export const dots = (mat: Material, r: number, rows: Dots["rows"], at: THREE.Matrix4, more: { seg?: number; only?: "mesh" | "drawing" } = {}): Dots => ({ is: "dots", mat, r, rows, at, seg: 10, ...more });
+export const dots = (mat: Material, r: number, rows: Dots["rows"], at: THREE.Matrix4, more: Partial<Pick<Dots, "seg" | "only" | "fixed">> = {}): Dots => ({ is: "dots", mat, r, rows, at, seg: 10, ...more });
 /** Rows of points over a w by h field, `keep` choosing among them. */
 export function grid(cols: number, rows: number, px: number, py: number, { stagger = false, keep = () => true }: { stagger?: boolean; keep?: (x: number, y: number) => boolean } = {}): Point[][] {
   return Array.from({ length: rows }, (_, j) => Array.from({ length: cols }, (_, i) => [(i - (cols - 1) / 2) * px + (stagger && j % 2 ? px / 2 : 0), ((rows - 1) / 2 - j) * py] as Point).filter(([x, y]) => keep(x, y))).filter((row) => row.length > 0);
@@ -444,6 +443,7 @@ export function moving(gadget: Gadget, pressed: readonly string[] = []): Gadget 
 /** One machine's mesh from its solids. In a device built to move, what is pressed is one node, `press`, and beside it is written which of its triangles are which key and how each goes down. */
 export function gadgetMesh(m: Box, gadget: Gadget): Box {
   if (gadget.frameWire) m.frameWire = true;
+  if (gadget.compactNormals) m.compactNormals = true;
   const trail = gadget.pieces.some((piece) => piece.is !== "lit" && piece.trails) ? m.node("trail", [0, 0, 0]) : "body";
   const label = gadget.pieces.some((piece) => piece.is === "solid" && piece.sticker) ? m.node("sticker", [0, 0, 0]) : "body";
   const keys = gadget.pieces.filter((piece): piece is Solid => piece.is === "solid" && piece.rest !== undefined && piece.only !== "drawing");

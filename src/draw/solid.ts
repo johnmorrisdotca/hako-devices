@@ -185,7 +185,8 @@ function dotsUnit(d: Drawing, dots: Dots): Unit {
         const key = gap === 0 ? "" : (Math.round(gap * 100) / 100).toString();
         byGap.set(key, `${byGap.get(key) ?? ""}M${n(from[0])} ${n(from[1])}L${n(to[0])} ${n(gap === 0 ? to[1] + 0.1 : to[1])}`);
       }
-      d.ink([...byGap].map(([gap, path]) => `<path d="${path}" stroke="${fill}" stroke-width="${width}"${gap ? ` stroke-dasharray="0 ${gap}"` : ""}/>`).join(""), layer);
+      const diameter = dots.fixed ? `${width}px` : width;
+      d.ink([...byGap].map(([gap, path]) => `<path d="${path}" stroke="${fill}" stroke-width="${diameter}"${gap ? ` stroke-dasharray="0 ${gap}"` : ""}/>`).join(""), layer);
     },
   };
 }
