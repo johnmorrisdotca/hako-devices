@@ -172,20 +172,21 @@ export function withBack(
   centre: Point,
   w: number,
   h: number,
+  recessed = false,
 ): Doored {
-  const at = back.clone().multiply(place(centre[0], centre[1]));
+  const at = back.clone().multiply(place(centre[0], centre[1], recessed ? -1.3 : 0));
   const outline = roundRect(w, h, 2, 2);
   const inside = roundRect(w - 2, h - 2, 1.2, 2);
   const pieces = [
     ...machine.pieces,
     ...screws.flatMap(([x, y]) => screw(back.clone().multiply(place(x, y)))),
     rim(mat, outline, inside, 1.3, at),
-    sheet("hole", inside, at, { weight: 0.4 }),
-    ...[-1, 1].map((s) =>
-      bar("steel", 4, 2.2, 0.45, 0.2, at.clone().multiply(place(0, s * (h / 2 - 4), 0.23)), {
-        weight: 0.4,
-      }, 1),
-    ),
+    ...(recessed ? [] : [
+      sheet("hole", inside, at, { weight: 0.4 }),
+      ...[-1, 1].map((s) =>
+        bar("steel", 4, 2.2, 0.45, 0.2, at.clone().multiply(place(0, s * (h / 2 - 4), 0.23)), { weight: 0.4 }, 1),
+      ),
+    ]),
   ];
   const cover: Gadget = {
     pieces: [

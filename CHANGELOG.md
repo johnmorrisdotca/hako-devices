@@ -4,6 +4,10 @@ All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- The batteries come out of nine more handhelds: Atari Lynx, Game Boy Pocket, Game Boy Color, Neo Geo Pocket Color, WonderSwan, WonderSwan Color, SwanCrystal, and the Game & Watch Crab Grab and Spitball Sparky. / 携帯ゲーム機9種類で、電池を取り出せるようになりました。Atari Lynx、ゲームボーイポケット、ゲームボーイカラー、ネオジオポケットカラー、ワンダースワン、ワンダースワンカラー、スワンクリスタル、ゲーム&ウオッチの「クラブグラブ」と「スピットボールスパーキー」です。
+
 ## [1.20.0] - 2027-01-01
 
 ### Added

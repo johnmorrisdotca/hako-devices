@@ -5,7 +5,7 @@ import { cellMake, ROUND_SIZES, roundSize } from "../../round-cells.ts";
 import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Vec3 } from "../kit.ts";
 import { seated } from "../placing.ts";
-import { type Gadget, moveAll, type Piece, place } from "../solid.ts";
+import { type Gadget, moveAll, type Piece, place, turned } from "../solid.ts";
 import { BUTTON, buttonCell, roundCell } from "./batteries.ts";
 import { brandedCell } from "./branded-cells.ts";
 
@@ -18,8 +18,7 @@ export function heldCell(pieces: readonly Piece[], key: string, frame: THREE.Mat
   ];
 }
 
-/** The coin cell that keeps a calculator's memory, standing on z = 0 behind the cover `under`. */
-export function backupCell(kind: "cr2032" | "cr1616" | "sr44sw", under: string, state?: DeviceState): Gadget {
+export function backupCell(kind: keyof typeof BUTTON, under: string, state?: DeviceState): Gadget {
   const { across, high } = BUTTON[kind];
   return { pieces: heldCell(unseen(buttonCell(kind, 16).pieces, under, state), `${kind}-battery`, place(), across, high, under) };
 }
@@ -28,6 +27,20 @@ export function backupCell(kind: "cr2032" | "cr1616" | "sr44sw", under: string, 
 export function unseen(pieces: readonly Piece[], under: string | undefined, state?: DeviceState): Piece[] {
   if (under === undefined || openOf(state, under) > 0 || state?.with?.[under] === "none") return [...pieces];
   return pieces.map((piece): Piece => (piece.is === "solid" ? { ...piece, only: "mesh" } : piece));
+}
+
+export function cellContacts(key: string, depth: number): Piece[] {
+  const fine = { only: "mesh", weight: 0 } as const;
+  return Object.values(placesOf(key)).flatMap(({ at: [x, y, z], up: [u, v], takes }) => {
+    const size = roundSize(takes[0]);
+    if (!size) return [];
+    const { high, button } = ROUND_SIZES[size];
+    const end = (s: number) => place(x + s * u * high / 2, y + s * v * high / 2, z, 0, 0, Math.atan2(-s * u, s * v) * 180 / Math.PI);
+    return [
+      turned("steel", [[button / 2, 0], [3.4, 0.4], [3.4, depth]], end(1), fine, 10, 10),
+      turned("steel", [[1.7, 0], [1.7, 0.3], [1, 0.4], [2.5, depth / 2], [1.6, depth / 2 + 0.2], [3.4, depth]], end(-1), fine, 10, 10),
+    ];
+  });
 }
 
 export function loadCells(model: Doored, key: string, state?: DeviceState, offset?: Vec3): void {

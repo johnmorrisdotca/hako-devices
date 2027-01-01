@@ -1,6 +1,11 @@
+import { placesOf, plugOf } from "../../moving.ts";
+import { seated } from "../placing.ts";
+import { backupCell } from "./bays.ts";
+import { layer } from "./flat-shell.ts";
+import { fitted } from "./organiser-parts.ts";
 import type { Making } from "../doors.ts";
 import type { Material } from "../kit.ts";
-import { atDepth, circle, facing, inset, type Piece, type Point, roundRect, sheet, skin, solid } from "../solid.ts";
+import { atDepth, bar, circle, facing, inset, type Piece, place, type Point, roundRect, sheet, skin, solid, stud } from "../solid.ts";
 import { modeHole, modes, offset, pin, rim, rocker, roundKey, withBack } from "./game-and-watch-parts.ts";
 import { badge, gameName, label } from "./game-and-watch-words.ts";
 
@@ -75,7 +80,7 @@ const upright = (key: string, vertical: boolean): Making => (_lay, state) => {
     level(4, 0.35),
     level(5.2, 1.95),
     level(5.5, 2.45),
-  ], 42);
+  ], 42, [false, true]);
   const cap = roundRect(46.8, 12.8, 1.2, 2);
   const plate = roundRect(45.8, 101.6, 1.2, 2);
   const y = 54;
@@ -116,7 +121,27 @@ const upright = (key: string, vertical: boolean): Making => (_lay, state) => {
     ...label("plastic-black", "ALARM", 1.1, at(19, 3.2, 1.06)),
   ];
   const screws: Point[] = [[-19, 52], [0, 52], [19, 52], [-19, -52], [0, -52], [19, -52]];
-  return withBack({ pieces }, key, state, "plastic-dove-grey", facing.back(0, 60.5, -6.5), screws, [11, 28], 22, 31);
+  const bay = offset(roundRect(22, 31, 2, 2), -11, 28);
+  const slots = placesOf(key);
+  const cells = [slots["cell-1"], slots["cell-2"]];
+  const wells = cells.map(({ at: [x, y] }) => circle(6.1, 16, x, y - 60.5));
+  const fine = { only: "mesh", weight: 0 } as const;
+  pieces.push(
+    solid(chrome, layer(inset(shell, 1.4), -6.5, -5.2, [bay]), place(0, 60.5), fine),
+    solid("plastic-dove-grey", layer(bay, -5.2, 0.5, wells), place(0, 60.5), fine),
+    bar("hole", 21, 30, 0.4, 0, place(-11, 88.5, 0.7), fine),
+  );
+  for (const { at: [x, y] } of cells) {
+    pieces.push(stud("steel", 3.8, 0.6, 0.1, facing.back(x, y, 0.5), fine, 12),
+      bar("steel", 0.4, 2.4, 3, 0.1, place(x + 6, y, -3.2), fine, 1));
+  }
+  const model = withBack({ pieces }, key, state, "plastic-dove-grey", facing.back(0, 60.5, -6.5), screws, [11, 28], 22, 31, true);
+  const plug = plugOf("lr44-battery");
+  if (plug) {
+    const cell = backupCell("lr44", "battery", state);
+    for (const name of ["cell-1", "cell-2"]) fitted(model, seated(slots[name], plug), cell, name, state, key);
+  }
+  return model;
 };
 
 export const UPRIGHT_WATCH_GADGETS: Record<string, Making> = {
