@@ -663,6 +663,7 @@ gopro-hero8-black
 gopro-hero9-battery
 gopro-hero9-black
 gopro-max
+hasbro-lite-brite
 hd-dvd
 hdmi-cable
 homepod-1st-generation

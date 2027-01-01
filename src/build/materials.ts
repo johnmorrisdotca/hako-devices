@@ -19,6 +19,21 @@ export interface MaterialSpec {
 
 /** Every material a device may use. The viewer reads the `led-` names. */
 export const MATERIALS = {
+  "lite-brite-mint": { color: "#548e71", metal: 0, rough: 0.55 },
+  "lite-brite-board": { color: "#030405", metal: 0, rough: 0.95 },
+  "lite-brite-blue": { color: "#0a2c9a", metal: 0, rough: 0.22, glow: "#1240ff", strength: 1.25, alpha: 0.94 },
+  "lite-brite-green": { color: "#04702c", metal: 0, rough: 0.22, glow: "#00c83c", strength: 0.85, alpha: 0.94 },
+  "lite-brite-violet": { color: "#4d1670", metal: 0, rough: 0.22, glow: "#8a1cff", strength: 1.1, alpha: 0.94 },
+  "lite-brite-red": { color: "#8a0a12", metal: 0, rough: 0.22, glow: "#ff0a14", strength: 1.1, alpha: 0.94 },
+  "lite-brite-orange": { color: "#a84000", metal: 0, rough: 0.22, glow: "#ff5200", strength: 1.0, alpha: 0.94 },
+  "lite-brite-pink": { color: "#a8385f", metal: 0, rough: 0.22, glow: "#ff2f88", strength: 0.95, alpha: 0.94 },
+  "lite-brite-yellow": { color: "#a88200", metal: 0, rough: 0.22, glow: "#ffc400", strength: 0.95, alpha: 0.94 },
+  "lite-brite-clear": { color: "#c9c3b2", metal: 0, rough: 0.22, glow: "#fff8ed", strength: 1.3, alpha: 0.94 },
+  "lite-brite-edge": { color: "#100b07", metal: 0, rough: 0.9, glow: "#ffad56", strength: 0.45 },
+  "lite-brite-shade": { color: "#100b07", metal: 0, rough: 0.9, glow: "#ffbc70", strength: 0.8 },
+  "lite-brite-light": { color: "#100b07", metal: 0, rough: 0.9, glow: "#ffd18f", strength: 1.15 },
+  "lite-brite-warm": { color: "#100b07", metal: 0, rough: 0.9, glow: "#ffe2af", strength: 1.6 },
+  "lite-brite-centre": { color: "#100b07", metal: 0, rough: 0.9, glow: "#fff1d6", strength: 2.5 },
   alu: { color: "#c9cdd3", metal: 1, rough: 0.3 },
   // a keyboard's plate, a touch darker than the case metal so that white keys stand out
   "alu-board": { color: "#8f959c", metal: 1, rough: 0.46 },

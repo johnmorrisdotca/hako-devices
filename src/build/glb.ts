@@ -1,11 +1,12 @@
 // The writer: a finished Box into one small .glb, in Node or a browser, with nothing but three's vertex merge. One mesh per moving part, one primitive per
-// material, positions and normals packed into 16 bits (KHR_mesh_quantization). The same Box always gives the same bytes: no clock, no random, a fixed order.
+// material, packed positions and normals (KHR_mesh_quantization). The same Box always gives the same bytes: no clock, no random, a fixed order.
 import * as THREE from "three";
 import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { type Box, extent, MATERIALS, type Material, type Vec3 } from "./kit.ts";
 import { bored } from "./bore.ts";
 
 const MM = 0.001;
+const BYTE = 5120;
 const SHORT = 5122;
 const USHORT = 5123;
 const UINT = 5125;
@@ -124,7 +125,8 @@ export function toGlb(model: Box): Glb {
       const uv = g.getAttribute("uv");
       const count = pos.count;
       const position = new Int16Array(count * 4);
-      const normal = new Int16Array(count * 4);
+      const normal = model.compactNormals ? new Int8Array(count * 4) : new Int16Array(count * 4);
+      const scale = model.compactNormals ? 127 : 32767;
       const min = [32767, 32767, 32767];
       const max = [-32767, -32767, -32767];
       const v = new THREE.Vector3();
@@ -137,13 +139,13 @@ export function toGlb(model: Box): Glb {
           if (packed > max[c]) max[c] = packed;
         }
         v.fromBufferAttribute(nor, i).normalize();
-        normal[i * 4] = Math.round(v.x * 32767);
-        normal[i * 4 + 1] = Math.round(v.y * 32767);
-        normal[i * 4 + 2] = Math.round(v.z * 32767);
+        normal[i * 4] = Math.round(v.x * scale);
+        normal[i * 4 + 1] = Math.round(v.y * scale);
+        normal[i * 4 + 2] = Math.round(v.z * scale);
       }
       const attributes: Record<string, number> = {
         POSITION: accessor({ bufferView: put(new Uint8Array(position.buffer), ARRAY_BUFFER, 8), componentType: SHORT, count, type: "VEC3", normalized: true, min, max }),
-        NORMAL: accessor({ bufferView: put(new Uint8Array(normal.buffer), ARRAY_BUFFER, 8), componentType: SHORT, count, type: "VEC3", normalized: true }),
+        NORMAL: accessor({ bufferView: put(new Uint8Array(normal.buffer), ARRAY_BUFFER, model.compactNormals ? 4 : 8), componentType: model.compactNormals ? BYTE : SHORT, count, type: "VEC3", normalized: true }),
       };
       if (uv) {
         const packed = new Uint16Array(count * 2);

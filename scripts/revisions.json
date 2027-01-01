@@ -557,6 +557,7 @@
   "gopro-hero9-battery": [{"revision":1,"version":"1.14.0","hash":"bc90cbe9edc05c55"}],
   "gopro-hero9-black": [{"revision":1,"version":"1.14.0","hash":"4569af1c9e3687ab"},{"revision":2,"version":"1.15.0","hash":"ee6a7c3f8def2315"},{"revision":3,"version":"1.17.0","hash":"0eb948477ca5954d"}],
   "gopro-max": [{"revision":1,"version":"1.14.0","hash":"a6bacdcd12856701"},{"revision":2,"version":"1.17.0","hash":"35c0a1dec8eee28b"}],
+  "hasbro-lite-brite": [{"revision":1,"version":"next","hash":"729707cfa108e2da"}],
   "hd-dvd": [{"revision":1,"version":"1.12.0","hash":"456de68ce1f52b6e"}],
   "hdmi-cable": [{"revision":1,"version":"1.15.0","hash":"178e3db30176af3c"}],
   "homepod-1st-generation": [{"revision":1,"version":"1.16.0","hash":"9f9c3e4b3d1af5f9"}],

@@ -21,6 +21,7 @@ export interface WireFacts {
 /** The NES, SNES and Nintendo 64 lengths are approximate, measured on one set of controllers. Their thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
   ...APPLE_WIRES, ...EARPHONE_WIRES,
+  "hasbro-lite-brite": { length: 1200, lengthFrom: null, thick: 4, thickFrom: null },
   ...DUALSHOCK_WIRES, ...ORIGINAL_WIRES, ...CABLE_WIRES,
   ...Object.fromEntries(Object.entries({ ...WII_U_WIRES, ...IBOOK_WIRES, ...STEAM_WIRES, ...MINI_WIRES, ...CLASSIC_WIRES }).filter(([key]) => deviceByKey(key))),
   "wii-classic-controller": { length: 900, lengthFrom: "https://support.nintendo.com/jp/manual/wiiu/accessories/pdf/RVL-A-R-JPN.pdf#page=6", thick: 3.5, thickFrom: null },
