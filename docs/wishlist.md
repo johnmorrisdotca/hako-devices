@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2872 machines. 3 distinct shapes still to build. 2867 entries are already built: the 1933 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 721 are `null` on purpose.**
+**2873 machines. 4 distinct shapes still to build. 2867 entries are already built: the 1933 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 722 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -31,7 +31,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Atari | 1 | 0 | 1 |
 |  | Hewlett-Packard | 1 | 0 | 1 |
 |  | Casio | 1 | 0 | 0 |
-| **2** | **Game consoles** | **499** | **0** | **303** |
+| **2** | **Game consoles** | **500** | **1** | **303** |
 |  | Nintendo | 165 | 0 | 78 |
 |  | Generic | 68 | 0 | 68 |
 |  | Sony | 46 | 0 | 41 |
@@ -47,12 +47,12 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | Insta360 | 8 | 0 | 4 |
 |  | Magnavox | 5 | 0 | 2 |
 |  | DJI | 5 | 0 | 4 |
+|  | Bandai | 4 | 1 | 3 |
 |  | Mattel | 4 | 0 | 0 |
 |  | Commodore | 4 | 0 | 3 |
 |  | Apple | 4 | 0 | 2 |
 |  | Duracell | 4 | 0 | 4 |
 |  | Energizer | 4 | 0 | 4 |
-|  | Bandai | 3 | 0 | 3 |
 |  | Coleco | 3 | 0 | 1 |
 |  | Panasonic | 3 | 0 | 2 |
 |  | Sharp | 3 | 0 | 0 |
@@ -308,7 +308,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2872** | **3** | **2151** |
+|  | **Total** | **2873** | **4** | **2151** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -706,7 +706,7 @@ Sony Ericsson W800 (2005) *built*, Sony Ericsson W810 (2006) *built*.
 
 Sony Ericsson Xperia X1 (2008) *built*, Sony Ericsson Xperia X10 (2010) *built*, Sony Ericsson Xperia Play (2011) *built*.
 
-### Phase 2: Game consoles (499 machines, 0 shapes to build)
+### Phase 2: Game consoles (500 machines, 1 shapes to build)
 
 **ASUS ROG Ally** (2 machines, 0 shapes)
 
@@ -759,6 +759,10 @@ Bally Astrocade (1978) *built*.
 **Bandai / Apple Pippin** (1 machines, 0 shapes)
 
 Apple Bandai Pippin (1996) *built*.
+
+**Bandai Double Panel** (1 machines, 1 shapes)
+
+Zaxxon (LCD Double Panel) (1982).
 
 **Bandai WonderSwan** (3 machines, 0 shapes)
 
