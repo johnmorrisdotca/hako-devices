@@ -8,7 +8,7 @@ import { HOSTS, placesOf, settled } from "../src/moving.ts";
 const GAMECUBE_TONES: Readonly<Record<string, readonly string[]>> = { "nintendo-gamecube controller-1": ["#0d121c", "#1e2127"] };
 
 // a plug fills its socket, and a loose cord makes the drawing smaller: what goes is the dark inside of the socket and the smallest shades
-const EARPHONES = [["game-gear", ["#222f43", "#401d2b", "#1e2636"]], ["nintendo-3ds-ctr-001", ["#32363f", "#0d121d"]], ["nomad", ["#444c58"]], ["sony-wm-2", ["#172030"]], ["ipod-shuffle-1st-generation", ["#484e57"]], ["playstation-vita-pch-2000", ["#323b4b", "#0c111c"]], ["neo-geo-pocket", ["#232f44"]], ["neo-geo-pocket-color", ["#232f44"]], ["psp-go-psp-n1000", ["#323842"]]] as const;
+const EARPHONES = [["game-gear", ["#222f43", "#401d2b", "#1e2636"]], ["nintendo-3ds-ctr-001", ["#32363f", "#0d121d"]], ["nomad", ["#444c58"]], ["sony-wm-2", ["#172030"]], ["ipod-shuffle-1st-generation", ["#484e57"]], ["playstation-vita-pch-2000", ["#323b4b", "#0c111c"]], ["neo-geo-pocket", ["#232f44"]], ["game-boy-color-cgb-001", ["#273349"]], ["psp-go-psp-n1000", ["#323842"]]] as const;
 const DARK = ["#222f43"];
 const DEEP = ["#0c111c", "#222f43"];
 const NAS: readonly (readonly [key: string, usb: readonly string[], ethernet: readonly string[]])[] = [
