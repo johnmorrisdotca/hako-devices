@@ -4,6 +4,12 @@ All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- A 3D model can reuse one mesh at several named positions. Each part can move on its own. / 3Dモデルの中で、同じ形を名前のついた複数の場所に置けるようになりました。各部品は別々に動かせます。
+
 ## [1.20.0] - 2027-01-01
 
 ### Added

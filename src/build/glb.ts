@@ -1,4 +1,4 @@
-// The writer: a finished Box into one small .glb, in Node or a browser, with nothing but three's vertex merge. One mesh per moving part, one primitive per
+// The writer: a finished Box into one small .glb, in Node or a browser, with nothing but three's vertex merge. One mesh per set of parts, one primitive per
 // material, packed positions and normals (KHR_mesh_quantization). The same Box always gives the same bytes: no clock, no random, a fixed order.
 import * as THREE from "three";
 import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
@@ -99,16 +99,11 @@ export function toGlb(model: Box): Glb {
     }));
     return holds.length ? { holds } : undefined;
   };
-  for (const [nodeName, node] of model.nodes) {
-    const holds = holdsOn(nodeName, node.at);
-    const extras = node.extras || holds ? { extras: { ...node.extras, ...holds } } : {};
-    if (node.parts.size === 0) {
-      if (holds) nodes.push({ name: nodeName, translation: toFile(node.at), ...extras });
-      continue;
-    }
+  const pack = (nodeName: string, parts: Map<Material, THREE.BufferGeometry[]>) => {
+    let faces = 0;
     const merged: [Material, THREE.BufferGeometry][] = [];
     const span = new THREE.Box3();
-    for (const [matName, list] of bored(node.parts)) {
+    for (const [matName, list] of bored(parts)) {
       const g = mergeVertices(mergeGeometries(list), 1e-4);
       g.computeBoundingBox();
       if (g.boundingBox) span.union(g.boundingBox);
@@ -159,17 +154,31 @@ export function toGlb(model: Box): Glb {
       if (!index) throw new Error("a merged geometry has no index");
       const wide = count >= 65536;
       const list = wide ? Uint32Array.from(index.array) : Uint16Array.from(index.array);
-      triangles += list.length / 3;
+      faces += list.length / 3;
       const indices = accessor({ bufferView: put(new Uint8Array(list.buffer), ELEMENT_BUFFER), componentType: wide ? UINT : USHORT, count: list.length, type: "SCALAR" });
       primitives.push({ attributes, indices, material: indexMaterial(matName) });
     }
     meshes.push({ name: nodeName, primitives });
-    const at = body ? [0, 0, 0] : node.at;
+    return { mesh: meshes.length - 1, q, scale: round6(half * MM), faces };
+  };
+  const packed = new Map<Map<Material, THREE.BufferGeometry[]>, ReturnType<typeof pack>>();
+  for (const [nodeName, node] of model.nodes) {
+    const holds = holdsOn(nodeName, node.at);
+    const extras = node.extras || holds ? { extras: { ...node.extras, ...holds } } : {};
+    if (node.parts.size === 0) {
+      if (holds) nodes.push({ name: nodeName, translation: toFile(node.at), ...extras });
+      continue;
+    }
+    const shape = packed.get(node.parts) ?? pack(nodeName, node.parts);
+    packed.set(node.parts, shape);
+    const { mesh, q, scale, faces } = shape;
+    triangles += faces;
+    const at = nodeName === "body" ? [0, 0, 0] : node.at;
     nodes.push({
       name: nodeName,
-      mesh: meshes.length - 1,
+      mesh,
       translation: [0, 1, 2].map((i) => round6((at[i] + q.getComponent(i) - centre.getComponent(i)) * MM)),
-      scale: [round6(half * MM), round6(half * MM), round6(half * MM)],
+      scale: [scale, scale, scale],
       ...extras,
     });
   }

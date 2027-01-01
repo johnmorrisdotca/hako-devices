@@ -1,7 +1,7 @@
 // The parts of a device that move in its 3D view: a lid turns about its hinge, a key goes down. Loaded only for a device that is doing something. A part is a node of its own in the file,
 // with what moves it written beside it (build/kit.ts, `extras`); it follows the state in a short movement inside the view's own frames, or at once for a reader who asks for less motion.
 // A press on a part is reported, and what the device does about it is the element's business.
-import { type BufferAttribute, type Camera, type Intersection, type Mesh, type Object3D, Raycaster, Vector2, Vector3 } from "three";
+import { type BufferAttribute, type BufferGeometry, type Camera, type Intersection, Mesh, type Object3D, Raycaster, Vector2, Vector3 } from "three";
 import { type Dial, dialsOf, dialling } from "./dial.ts";
 import { coverTravel, type DeviceState, openingTravel, openOf, type Pressing } from "../moving.ts";
 import { foldingLead } from "./vectrex.ts";
@@ -131,6 +131,14 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
   const keys: Key[] = [];
   const riders: Object3D[] = [];
   const dials: Dial[] = [];
+  // A lid moves its node, but keys and the folding lead edit vertices. Give only those edits their own buffers.
+  const seen = new Set<BufferGeometry>();
+  const shared = new Set<BufferGeometry>();
+  stage.device?.traverse((node) => {
+    if (!(node instanceof Mesh)) return;
+    if (seen.has(node.geometry)) shared.add(node.geometry);
+    seen.add(node.geometry);
+  });
   stage.device?.traverse((node) => {
     const open = node.userData.open as { name: string; axis: [number, number, number]; angle: number; slide?: [number, number, number]; lift?: [number, number, number]; release?: string; after?: string; at: number } | undefined;
     if (open) lids.push({
@@ -139,6 +147,9 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
       rest: node.position.clone(), angle: (open.angle * Math.PI) / 180, built: open.at, now: open.at, goal: open.at,
     });
     if (node.userData.press) {
+      node.traverse((part) => {
+        if (part instanceof Mesh && shared.has(part.geometry)) part.geometry = part.geometry.clone();
+      });
       keys.push(...keysOf(node));
       dials.push(...dialsOf(node));
     }
@@ -155,7 +166,7 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     carried.slide?.divide(host.scale);
     carried.lift?.divide(host.scale);
   }
-  const lead = lids.some((lid) => lid.name === "storage") ? foldingLead(stage.device) : undefined;
+  const lead = lids.some((lid) => lid.name === "storage") ? foldingLead(stage.device, shared) : undefined;
   const place = (lid: Lid) => {
     if (lid.name === "storage") lead?.(lid.now);
     if (lid.slide && lid.lift) {

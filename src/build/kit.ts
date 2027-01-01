@@ -17,6 +17,7 @@ interface BoxNode {
   linear: THREE.Matrix4;
   uv: boolean;
   parts: Map<Material, THREE.BufferGeometry[]>;
+  mesh?: string;
   /** What a view needs to know to move the node: written into the file with it. */
   extras?: Readonly<Record<string, unknown>>;
 }
@@ -87,13 +88,15 @@ export class Box {
     }
   }
 
-  /** A node of its own, placed at `at`; parts added with { node } are drawn around that point. Returns its name, made unique. */
-  node(name: string, at: Vec3, { uv = false, extras }: { uv?: boolean; extras?: Readonly<Record<string, unknown>> } = {}): string {
+  /** A node of its own, placed at `at`. Add parts around that point, or name an earlier node in `mesh` to reuse its whole shape and materials in the same orientation. Returns the unique node name. */
+  node(name: string, at: Vec3, { uv = false, extras, mesh }: { uv?: boolean; extras?: Readonly<Record<string, unknown>>; mesh?: string } = {}): string {
     let id = name;
     for (let n = 2; this.nodes.has(id); n++) id = `${name}-${n}`;
     const point = new THREE.Vector3(...at).applyMatrix4(this.frame);
     const linear = new THREE.Matrix4().extractRotation(this.frame);
-    this.nodes.set(id, { at: [point.x, point.y, point.z], linear, uv, parts: new Map(), ...(extras ? { extras } : {}) });
+    const source = mesh === undefined ? undefined : this.nodes.get(mesh);
+    if (mesh !== undefined && (!source || mesh === "body" || !source.linear.equals(linear))) throw new Error(`no matching node mesh ${mesh}`);
+    this.nodes.set(id, { at: [point.x, point.y, point.z], linear, uv, parts: source?.parts ?? new Map(), mesh, ...(extras ? { extras } : {}) });
     return id;
   }
 
@@ -102,6 +105,7 @@ export class Box {
     const { node = "body", scale, frame } = options;
     const holder = this.nodes.get(node);
     if (!holder) throw new Error(`no node ${node}`);
+    if (holder.mesh !== undefined) throw new Error(`${node} reuses the mesh of ${holder.mesh}`);
     const g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
     g.userData = { ...geometry.userData };
     for (const name of Object.keys(g.attributes))

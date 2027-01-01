@@ -1,14 +1,15 @@
-import { BufferAttribute, Mesh, type Object3D } from "three";
+import { BufferAttribute, type BufferGeometry, Mesh, type Object3D } from "three";
 import { storedCable } from "../build/gadgets/vectrex-wire.ts";
 import { springGeometry } from "../build/wire.ts";
 
 /** Only the coiled lead of the folding panel bends. The elbow stays at
  * the socket while the sleeve follows the hinge. The cable is the one
  * rubber primitive on the trail node, in the node's own millimetres. */
-export function foldingLead(device: Object3D | null) {
+export function foldingLead(device: Object3D | null, shared: ReadonlySet<BufferGeometry>) {
   const trail = device?.getObjectByName("trail");
   const lead = trail?.children.find((p): p is Mesh => p instanceof Mesh && !Array.isArray(p.material) && p.material.name === "rubber");
   if (!lead || !trail) return;
+  if (shared.has(lead.geometry)) lead.geometry = lead.geometry.clone();
   const mesh = lead.geometry;
   const size = trail.scale.x * 1000;
   // The straight tails take a few more or fewer samples as the coil bends.
