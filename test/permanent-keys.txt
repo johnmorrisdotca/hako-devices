@@ -280,6 +280,7 @@ atari-7800
 atari-7800-cartridge
 atari-800
 atari-800xl
+atari-asteroids-arcade
 atari-falcon030
 atari-home-pong
 atari-jaguar
@@ -287,6 +288,7 @@ atari-jaguar-cartridge
 atari-jaguar-cd
 atari-lynx
 atari-lynx-ii
+atari-pong-arcade
 atari-portfolio
 atari-xegs
 av-famicom-hvc-101
@@ -1954,6 +1956,7 @@ nuc-wall-street-canyon-lan
 nuc-wilson-canyon-slim
 nuc-wilson-canyon-tall
 numeric-keypad-ii
+nutting-computer-space
 nvidia-jetson-agx-orin
 nvidia-jetson-agx-thor
 nvidia-jetson-agx-xavier
@@ -2683,6 +2686,7 @@ synology-ds620slim
 synology-ds718-plus
 synology-ds720-plus
 synology-ds920-plus
+taito-space-invaders-table
 tam-bass-unit
 tam-speaker-grille
 tamagotchi-battery-door

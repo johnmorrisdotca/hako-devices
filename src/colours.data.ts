@@ -481,6 +481,7 @@ export const COLOUR_PAGES: readonly string[] = [
   "https://en.wikipedia.org/wiki/Xbox_One",
   "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S",
   "https://en.wikipedia.org/wiki/Zune",
+  "https://en.wikipedia.org/wiki/Computer_Space",
 ];
 
 export const COLOUR_DATA: Readonly<Record<string, readonly { name: string; pages: readonly number[]; swatch?: string; swatchPage?: number; drawing?: string }[]>> = {
@@ -892,4 +893,5 @@ export const COLOUR_DATA: Readonly<Record<string, readonly { name: string; pages
   "zune-hd-16": [{"name":"Black","pages":[480]},{"name":"Platinum","pages":[480]},{"name":"Red","pages":[480]},{"name":"Blue","pages":[480]},{"name":"Green","pages":[480]},{"name":"Purple","pages":[480]},{"name":"Magenta","pages":[480]}],
   "zune-hd-32": [{"name":"Black","pages":[480]},{"name":"Platinum","pages":[480]},{"name":"Red","pages":[480]},{"name":"Blue","pages":[480]},{"name":"Green","pages":[480]},{"name":"Purple","pages":[480]},{"name":"Magenta","pages":[480]}],
   "zune-hd-64": [{"name":"Black","pages":[480]},{"name":"Platinum","pages":[480]},{"name":"Red","pages":[480]},{"name":"Blue","pages":[480]},{"name":"Green","pages":[480]},{"name":"Purple","pages":[480]},{"name":"Magenta","pages":[480]}],
+  "nutting-computer-space": [{"name":"Red","pages":[481],"swatch":"#930e13","drawing":"nutting-computer-space"},{"name":"Blue","pages":[481]},{"name":"Green","pages":[481]}],
 };

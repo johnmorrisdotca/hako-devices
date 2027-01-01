@@ -4,6 +4,7 @@
 import { type MachineTag, type MachineTagId, TAGS } from "../src/machine-tags.ts";
 
 const byType: Readonly<Record<string, readonly MachineTagId[]>> = {
+  "Arcade machine": ["arcade-machine"],
   Board: ["expansion-board"], // The NeXTdimension board in data/wishlist.json.
   Calculator: ["calculator"],
   Camera: ["peripheral"],

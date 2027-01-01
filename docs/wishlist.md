@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2872 machines. 3 distinct shapes still to build. 2867 entries are already built: the 1933 devices in this package, plus the real models those meshes cover. 2151 entries have a sourced size; the other 721 are `null` on purpose.**
+**2877 machines. 3 distinct shapes still to build. 2872 entries are already built: the 1938 devices in this package, plus the real models those meshes cover. 2156 entries have a sourced size; the other 721 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -294,9 +294,14 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **0** | **0** |
 |  | Quest | 3 | 0 | 0 |
 |  | Rift | 1 | 0 | 0 |
-| **17** | **Other gadgets** | **27** | **0** | **3** |
+| **17** | **Other gadgets** | **32** | **0** | **8** |
 |  | Cables | 22 | 0 | 0 |
 |  | Tamagotchi | 4 | 0 | 2 |
+|  | Computer Space | 1 | 0 | 1 |
+|  | Space Invaders | 1 | 0 | 1 |
+|  | Pong | 1 | 0 | 1 |
+|  | Asteroids | 1 | 0 | 1 |
+|  | Lite-Brite | 1 | 0 | 1 |
 |  | Echo | 1 | 0 | 1 |
 | **18** | **E-readers** | **8** | **0** | **5** |
 |  | Kindle | 5 | 0 | 3 |
@@ -308,7 +313,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2872** | **3** | **2151** |
+|  | **Total** | **2877** | **3** | **2156** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -2064,11 +2069,19 @@ Oculus Rift CV1 (2016) *built*.
 
 Quest 2 (2020) *built*.
 
-### Phase 17: Other gadgets (27 machines, 0 shapes to build)
+### Phase 17: Other gadgets (32 machines, 0 shapes to build)
 
 **Amazon Echo** (1 machines, 0 shapes)
 
 Amazon Echo (1st generation) (2014) *built*.
+
+**Atari Asteroids** (1 machines, 0 shapes)
+
+Asteroids (1979) *built*.
+
+**Atari Pong** (1 machines, 0 shapes)
+
+Pong (1972) *built*.
 
 **Bandai Tamagotchi** (4 machines, 0 shapes)
 
@@ -2077,6 +2090,18 @@ Tamagotchi (1996) *built*, Tamagotchi LR44 cell (1996) *built*, Tamagotchi ball 
 **Generic Cables** (22 machines, 0 shapes)
 
 ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I cable / DVI-Iケーブル *built*, Ethernet cable / LANケーブル *built*, FireWire 400 cable / FireWire 400ケーブル *built*, HDMI cable / HDMIケーブル *built*, Monitor mains cord / モニター用の電源コード *built*, Optical digital cable / 光デジタルケーブル *built*, PS/2 cable / PS/2ケーブル *built*, Parallel printer cable / パラレルのプリンターケーブル *built*, RCA cable / RCAケーブル *built*, Round 8-pin serial cable / 丸型8ピンのシリアルケーブル *built*, S-Video cable / Sビデオケーブル *built*, SCART cable / SCARTケーブル *built*, SCSI cable / SCSIケーブル *built*, USB-A to 30-pin dock cable / USB-A・30ピンのドックケーブル *built*, USB-A to Lightning cable / USB-A・Lightningケーブル *built*, USB-A to Micro-USB B cable / USB-A・Micro-USB Bケーブル *built*, USB-A to Mini-USB B cable / USB-A・Mini-USB Bケーブル *built*, USB-A to USB-B cable / USB-A・USB-Bケーブル *built*, USB-C to USB-C cable / 両端がUSB-Cのケーブル *built*, VGA cable / VGAケーブル *built*.
+
+**Hasbro Lite-Brite** (1 machines, 0 shapes)
+
+Lite-Brite (1967) *built*.
+
+**Nutting Associates Computer Space** (1 machines, 0 shapes)
+
+Computer Space (1971) *built*.
+
+**Taito Space Invaders** (1 machines, 0 shapes)
+
+Space Invaders table (1978) *built*.
 
 ### Phase 18: E-readers (8 machines, 0 shapes to build)
 
