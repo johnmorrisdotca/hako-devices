@@ -1,84 +1,14 @@
-// A Japanese drinks machine in white and in red, and the outside half of an air conditioner. Our own designs of ordinary kinds, with no maker's name and no real drink.
+// The outside half of an air conditioner. Our own design of an ordinary kind, with no maker's name.
 // Millimetres: x across from the middle, y up from the ground, z towards the reader.
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import * as THREE from "three";
-import { cut, type Frame, on, sevenBar, upTo } from "../clock/parts.ts";
+import { cut, on, upTo } from "../clock/parts.ts";
 import type { Making } from "../doors.ts";
-import type { Material } from "../kit.ts";
 import { turning } from "../moving-nodes.ts";
-import { bar, circle, facing, type Piece, place, type Point, rod, roundRect, sheet, solid, stud, surface, turned, wire } from "../solid.ts";
-import { printed } from "./printed.ts";
+import { bar, circle, facing, place, rod, roundRect, sheet, solid, stud, surface, wire } from "../solid.ts";
 import { chip, hoop, louvres, lying, quiet } from "./projector-parts.ts";
 
 const flat = (list: readonly THREE.BufferGeometry[]) => mergeGeometries(list.map((g) => { const one = g.index ? g.toNonIndexed() : g; one.deleteAttribute("uv"); return one; }));
-
-/** What stands on the shelves: a tall or a small can, or a bottle, in the colour of its label. */
-const SHELF: readonly (readonly ["can" | "small" | "bottle", Material])[] = [
-  ["bottle", "drink-tea"], ["bottle", "drink-tea"], ["bottle", "drink-water"], ["bottle", "drink-water"], ["bottle", "drink-amber"], ["bottle", "drink-orange"], ["bottle", "drinks-sea"], ["bottle", "drinks-hot"], ["bottle", "drinks-ice"], ["bottle", "drink-tea"],
-  ["can", "drinks-hot"], ["can", "drinks-sea"], ["can", "drink-orange"], ["can", "drink-tea"], ["can", "drinks-ice"], ["bottle", "drink-amber"], ["bottle", "drink-water"], ["can", "drinks-dark"], ["can", "drink-orange"], ["can", "drinks-hot"],
-  ["small", "drink-amber"], ["small", "drinks-dark"], ["small", "drink-amber"], ["small", "drinks-hot"], ["small", "drinks-sea"], ["small", "drink-can"], ["small", "drink-tea"], ["small", "drink-orange"], ["small", "drinks-dark"], ["small", "drink-amber"],
-];
-function sample([kind, label]: (typeof SHELF)[number], at: Frame, group: string): Piece[] {
-  const mesh = { only: "mesh" } as const;
-  const [r, h] = kind === "bottle" ? [31, 196] : kind === "can" ? [32, 122] : [26, 104];
-  const outline: readonly Point[] = kind === "bottle" ? [[-r, 0], [r, 0], [r, 128], [14, 170], [14, h], [-14, h], [-14, 170], [-r, 128]] : [[-r, 0], [r, 0], [r, h], [-r, h]];
-  const drawn = sheet(label, outline, on(at, 0, 0, 0), { only: "drawing", weight: 0.3, group, tint: true });
-  if (kind !== "bottle") return [turned("drink-can", [[r * 0.96, 0], [r * 0.96, h - 6], [r * 0.82, h], [0.1, h - 2]], at, mesh, 10), turned(label, [[r, 7], [r, h - 9]], at, mesh, 10), sheet("drinks-white", circle(r * 0.42, 6), on(at, 0, h * 0.56, r + 0.4), mesh), drawn];
-  return [turned(label === "drink-water" || label === "drinks-ice" ? "drink-water" : label, [[r * 0.96, 0], [r * 0.96, 122], [r * 0.68, 152], [13, 178]], at, mesh, 10), turned("drinks-white", [[r, 44], [r, 104]], at, mesh, 10), turned(label, [[r + 0.5, 58], [r + 0.5, 84]], at, mesh, 10), turned("drinks-white", [[15, 178], [15, h], [0.1, h]], at, mesh, 8), drawn];
-}
-
-const drinks = (shell: Material, ink: Material): Making => () => {
-  const [w, top, front] = [1060, 1830, 360];
-  const mid = (60 + top) / 2;
-  const door = place(0, mid, front - 72);
-  const [ww, wh, wy] = [944, 770, 1322];
-  const [fx, fy] = [-150, 262];
-  const money = place(356, 720, front);
-  const flap = place(fx, fy + 66, front - 14);
-  return {
-    pieces: quiet([
-      // the feet, the plinth with its slots, the case and the door with its two openings
-      ...[-1, 1].flatMap((i) => [-1, 1].map((k) => stud("clock-steel", 26, 34, 0, facing.top(i * 440, 0, k * 280), { weight: 0.5 }, 12))), bar("drinks-dark", w - 40, 56, 640, 0, place(0, 60, -8), { weight: 1 }),
-      bar(shell, w, top - 80, 640, 8, place(0, 80 + (top - 80) / 2, -40), { weight: 2 }), cut(shell, roundRect(w, top - 80, 12, 4), [roundRect(ww, wh, 10, 3).map(([x, y]): Point => [x, y + wy - mid - 10]), roundRect(560, 150, 10, 3).map(([x, y]): Point => [x + fx, y + fy - mid - 10])], 70, on(door, 0, 10, 0), { weight: 1.6 }),
-      // the lit case: its white back, three shelves, what stands on them, the pane
-      sheet("drinks-light", roundRect(ww, wh, 4, 2), place(0, wy, front - 79), { weight: 0.5, tint: true }), bar("drinks-light", ww - 40, 14, 20, 0, place(0, wy + wh / 2 - 12, front - 26), { weight: 0.5 }),
-      ...upTo(3).flatMap((row): Piece[] => {
-        const y = 1002 + 250 * (2 - row);
-        return [
-          bar("drinks-white", ww - 4, 6, 70, 0, place(0, y - 3, front - 42), { weight: 0.4, plain: true }), chip("drinks-white", roundRect(ww - 4, 46, 2, 1), 8, 1, place(0, y - 24, front - 16), { weight: 0.6 }),
-          ...upTo(10).flatMap((k): Piece[] => {
-            const [x, n] = [-414 + 92 * k, row * 10 + k];
-            const hot = row === 2 && k > 5;
-            const tag = place(x, y - 24, front - 8);
-            return [
-              ...sample(SHELF[n]!, place(x, y, front - 44), `row-${row}`), sheet(hot ? "drinks-hot" : "drinks-cold", roundRect(78, 10, 1, 1), on(tag, 0, 15, 0.2), { weight: 0.2, tint: true, group: `tag-${row}` }),
-              ...[1, [6, 3, 2][row]!, 0].map((n, i) => sevenBar("dial-ink", n, 7, 13, 1.8, on(tag, -32 + 11 * i, -5, 0.2), { only: "mesh", lean: 0 })), bar(hot ? "drinks-hot" : "drinks-cold", 34, 18, 5, 0, on(tag, 20, -6, 2.5), { weight: 0.35, press: { names: [`drink-${n + 1}`], travel: 2.5 }, group: `button-${row}` }),
-            ];
-          }),
-        ];
-      }),
-      sheet("clock-glass", roundRect(ww, wh, 10, 3), place(0, wy, front - 5), { only: "mesh" }), cut("clock-steel", roundRect(ww + 16, wh + 16, 14, 3), [roundRect(ww - 2, wh - 2, 9, 3)], 4, place(0, wy, front - 2), { weight: 0.8 }),
-      // the words above
-      ...printed(ink, "COLD & HOT DRINKS", 46, place(0, 1764, front - 1.6), { weight: 0.17 }),
-      // the picture on the door: a wave, ice, a cold can
-      chip("drinks-ice", roundRect(620, 440, 10, 3), 2, 0.4, place(-170, 640, front - 2), { weight: 0.8 }), sheet("drinks-sea", [[-306, -216], [306, -216], [306, 20], [240, 64], [170, 52], [90, 0], [10, -34], [-80, -20], [-170, 34], [-250, 48], [-306, 20]], place(-170, 640, front + 0.2), { weight: 0.4, tint: true }), sheet("drinks-cold", [[-306, -216], [306, -216], [306, -70], [220, -30], [120, -50], [20, -110], [-90, -120], [-200, -70], [-306, -60]], place(-170, 640, front + 0.5), { weight: 0.3, tint: true }),
-      ...([[-250, 130, 16], [-216, 176, 9], [-120, 150, 22], [20, 176, 12], [70, 120, 18], [-190, 86, 10]] as const).map(([x, y, r]) => sheet("drinks-white", circle(r, 12), place(-170 + x, 640 + y, front + 0.4), { holes: [circle(r * 0.78, 12)], weight: 0.2, tint: true })), ...printed("drinks-white", "ICE COLD", 58, place(-250, 520, front + 0.9), { weight: 0.18, lean: 0.18 }),
-      ...((at: Frame): Piece[] => [chip("drink-can", roundRect(110, 214, 12, 3), 3, 1, at, { weight: 0.5 }), sheet("drinks-hot", roundRect(110, 170, 2, 1), on(at, 0, 0, 3.2), { weight: 0.3, tint: true }), sheet("drinks-white", circle(34, 18), on(at, 0, 4, 3.5), { weight: 0.3, tint: true }), sheet("drink-orange", circle(22, 16), on(at, 0, 4, 3.8), { weight: 0.2, tint: true })])(place(54, 660, front)),
-      // where the money goes: the note slot, the number, the coin slot, its lever, the cup for the change
-      chip("drinks-dark", roundRect(240, 400, 10, 3), 5, 1.4, on(money, 0, 0, -2), { weight: 1 }), ...((at: Frame): Piece[] => [chip("hole", roundRect(120, 44, 4, 2), 1, 0.2, at, { weight: 0.5 }), ...[1, 3, 0].map((n, i) => sevenBar("drinks-digits", n, 18, 28, 4, on(at, -28 + 28 * i, 0, 1.4)))])(on(money, 0, 158, 3)),
-      chip("clock-steel", roundRect(130, 62, 6, 3), 12, 3, on(money, 0, 74, 3), { weight: 0.8 }), sheet("hole", roundRect(92, 7, 2, 1), on(money, 0, 76, 15.2), { weight: 0.4 }), chip("led-green", roundRect(92, 5, 2, 1), 1, 0.2, on(money, 0, 62, 15), { weight: 0.2 }),
-      lying("clock-chrome", [[27, 0], [27, 5], [23, 8], [0.1, 8]], on(money, 52, -8, 3), { weight: 0.7 }, 22, 18), sheet("hole", roundRect(5, 32, 1.5, 1), on(money, 52, -8, 11.4), { weight: 0.4 }), chip("clock-steel", roundRect(52, 22, 8, 3), 12, 4, on(money, -46, -8, 3), { weight: 0.6 }), ...printed("drinks-white", "COINS", 7, on(money, 52, -46, 3.2)),
-      chip("clock-steel", roundRect(130, 76, 8, 3), 6, 2, on(money, 0, -138, 3), { weight: 0.7 }), sheet("hole", roundRect(108, 56, 6, 3), on(money, 0, -138, 9.2), { weight: 0.4 }), chip("clock-glass", roundRect(104, 34, 4, 2), 2, 0.5, on(money, 0, -128, 9.4), { weight: 0.4 }),
-      // the way out below, behind a flap hung from its upper edge
-      bar("drinks-dark", 566, 156, 4, 0, place(fx, fy, front - 70), { weight: 0.3 }), cut("drinks-dark", roundRect(610, 200, 16, 4), [roundRect(548, 138, 8, 3)], 12, place(fx, fy, front - 4), { weight: 1 }),
-      ...turning("flap", flap.clone().multiply(place(0, 0, 0, 0, 90, 0)), [chip("plastic-char", roundRect(540, 128, 6, 3), 6, 2, on(flap, 0, -66, 0), { weight: 0.8 }), ...printed("drinks-white", "PUSH", 22, on(flap, 0, -70, 6.1), { weight: 0.16 })]),
-      // the lock, a plate of small print, the hinges, the grille and the cord behind
-      lying("clock-chrome", [[17, 0], [17, 5], [13, 8], [0.1, 8]], place(476, 440, front - 2), { weight: 0.5 }, 16, 14), chip("clock-steel", roundRect(90, 60, 3, 1), 1, 0.3, place(356, 330, front - 2), { weight: 0.4 }), ...upTo(5).map((k) => sheet("dial-ink", roundRect(k ? 70 : 44, 2.4, 0, 1), place(356 - (k ? 0 : 13), 350 - 9 * k, front - 0.8), { only: "mesh" })),
-      ...[180, 1730].map((y) => bar("clock-steel", 10, 90, 26, 0, place(-w / 2 - 2, y, front - 74), { weight: 0.5 })), ...louvres("drinks-dark", 760, 300, 6, facing.back(0, 290, -front), { out: 6 }), wire("plastic-char", [[400, 130, -front], [410, 110, -front - 26], [420, 30, -front - 30], [440, 6, -front - 34], [380, 6, -front - 50]], 6, { weight: 0.6 }, 10, 5),
-      ...louvres("hole", 700, 24, 3, place(0, 66, 312), { out: 2 }),
-    ], 0.95, 0.35),
-  };
-};
 
 /** One blade about +Z, swept forward and pitched, seen from both sides. */
 function blade(turn: number): THREE.BufferGeometry {
@@ -126,4 +56,4 @@ export const outdoorUnit: Making = () => {
   };
 };
 
-export const STREET: Readonly<Record<string, Making>> = { "drinks-machine-white": drinks("drinks-white", "drinks-cold"), "drinks-machine-red": drinks("drinks-red", "drinks-white"), "air-conditioner-outdoor-unit": outdoorUnit };
+export const STREET: Readonly<Record<string, Making>> = { "air-conditioner-outdoor-unit": outdoorUnit };

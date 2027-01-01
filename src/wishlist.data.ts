@@ -2048,8 +2048,6 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "round-tube-television": TAG_SETS[27],
   "pocket-tube-television": TAG_SETS[27],
   "two-knob-drawing-toy": TAG_SETS[52],
-  "drinks-machine-white": TAG_SETS[56],
-  "drinks-machine-red": TAG_SETS[56],
   "air-conditioner-outdoor-unit": TAG_SETS[56],
 };
 
