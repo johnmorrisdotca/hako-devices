@@ -178,6 +178,7 @@ export function toGlb(model: Box): Glb {
       name: nodeName,
       mesh,
       translation: [0, 1, 2].map((i) => round6((at[i] + q.getComponent(i) - centre.getComponent(i)) * MM)),
+      ...(node.rotation ? { rotation: new THREE.Quaternion().setFromRotationMatrix(node.rotation).toArray().map(round6) } : {}),
       scale: [scale, scale, scale],
       ...extras,
     });

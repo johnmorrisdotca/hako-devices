@@ -47,7 +47,7 @@ function word(text: string, high: number, y: number): Point[][] {
 }
 
 // One narrow strip per stroke. On a bottle, x measures distance around its side.
-function ink(mat: Material, lines: Lines, width: number, radius = 0): Solid {
+function ink(mat: Material, lines: Lines, width: number, radius = 0, span = 4.5): Solid {
   const point = (x: number, y: number): Vec3 => radius
     ? [radius * Math.sin(x / radius), y, radius * Math.cos(x / radius)]
     : [x, y, 0];
@@ -67,7 +67,7 @@ function ink(mat: Material, lines: Lines, width: number, radius = 0): Solid {
         d -= x/2;
       }
       // Bound the span of the whole triangle, including the width of a sloping stroke.
-      const count = radius ? Math.max(1, Math.ceil(Math.abs(c-a) / 4.5)) : 1;
+      const count = radius ? Math.max(1, Math.ceil(Math.abs(c-a) / span)) : 1;
       let p = point(a-x,b-y);
       let s = point(a+x,b+y);
       for (let j = 1; j <= count; j++) {
@@ -115,7 +115,7 @@ const art: Record<Design, { name: string; english: string; paper: Material; prin
     lines: [[[6,11],[-2,11],[-9,6],[-11,-2],[-6,-9],[2,-11],[10,-6],[3,-5],[-2,0],[-1,6],[6,11]]] },
   sky: { name: "そら", english: "SKY", paper: "drink-sky", print: "drink-light",
     lines: [[[-16,-5],[-15,0],[-10,3],[-6,2],[-2,9],[5,9],[9,3],[14,2],[16,-3],[13,-6],[-13,-6],[-16,-5]]] },
-  flower: { name: "はな", english: "FLOWER", paper: "drink-flower", print: "drink-cream",
+  bloom: { name: "はな", english: "FLOWER", paper: "drink-bloom", print: "drink-cream",
     lines: [[[0,4],[-6,11],[-10,6],[-6,0],[-12,-4],[-6,-9],[0,-4],[6,-9],[12,-4],[6,0],[10,6],[6,11],[0,4]],[[0,-1],[0,1]]] },
   rain: { name: "あめ", english: "RAIN", paper: "drink-rain", print: "drink-light",
     lines: [[[-16,0],[-10,8],[0,12],[10,8],[16,0],[8,2],[0,0],[-8,2],[-16,0]],[[0,12],[0,-9],[-3,-12],[-6,-9]]] },
@@ -129,17 +129,27 @@ export function label(key: Design, radius: number, height: number, segments: num
   const band = (mat: Material, low: number, high: number) => {
     const edge = (y: number) => Array.from({ length: segments + 1 }, (_, i): Vec3 => {
       const a = i * Math.PI * 2 / segments;
-      return [radius * Math.sin(a), y, radius * Math.cos(a)];
+      // Leave the painted face a paper thickness clear of the cylinder.
+      const wrap = radius + 0.04;
+      return [wrap * Math.sin(a), y, wrap * Math.cos(a)];
     });
     return solid(mat, surface([edge(low),edge(high)]), place(), { tint: true, plain: true });
   };
-  const r = radius + 0.26;
+  const fitted = segments <= 20;
+  const r = radius + (fitted ? 0.48 : 0.26);
+  const step = fitted ? 6 : 4.5;
   const span = radius * 1.68;
   return [
     band(paper, -height/2, height/2),
     band(print, -height/2 - 2, -height/2),
-    ink(print, word(name, Math.min(13, span / (1.12 * name.length)), height * 0.25), 1.05, r),
-    ink(print, word(english, Math.min(8, span / (0.82 * english.length)), height * 0.06), 0.8, r),
-    ink(print, lines.map(line => line.map(([x,y]): Point => [x,y-height * 0.23])), 2.1, r),
+    ink(print, word(name, Math.min(13, span / (1.12 * name.length)), height * 0.25), 1.05, r, step),
+    ink(print, word(english, Math.min(8, span / (0.82 * english.length)), height * 0.06), 0.8, r, step),
+    ink(print, lines.map(line => line.map(([x,y]): Point => [x,y-height * 0.23])), 2.1, r, step),
+    // Fold the back seam through the paper to the bottle wall.
+    solid(print, surface([
+      [[0.26,-height/2,-r],[-0.26,-height/2,-r]],
+      [[0.26,height/2,-r],[-0.26,height/2,-r]],
+      [[0.26,height/2,0.05-radius],[-0.26,height/2,0.05-radius]],
+    ]), place(), { only: "mesh" }),
   ];
 }

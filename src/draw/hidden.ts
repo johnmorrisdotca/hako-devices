@@ -8,6 +8,7 @@ import { areaOf, type Cover, coverOf, type Flat, loopsOf, PH, PW, type Seen, thi
 /** A shape of a mesh and the point its node stands at. */
 export interface Placed {
   shape: THREE.BufferGeometry;
+  rotation?: THREE.Matrix4;
   at: readonly [number, number, number];
   /** Of a material one sees through. */
   clear: boolean;
@@ -24,22 +25,23 @@ export function hiddenPrint(d: Drawing, model: Box, id: string): Flat[][] {
 }
 
 /** Every shape of a mesh, but for the caller's clear print. */
-export const shapesOf = (model: Box): Placed[] => [...model.nodes].flatMap(([, node]) => [...node.parts].flatMap(([mat, shapes]) => (mat === "print" ? [] : shapes.map((shape) => ({ shape, at: node.at, clear: ((MATERIALS[mat] as { alpha?: number }).alpha ?? 1) < 0.7 })))));
+export const shapesOf = (model: Box): Placed[] => [...model.nodes].flatMap(([, node]) => [...node.parts].flatMap(([mat, shapes]) => (mat === "print" ? [] : shapes.map((shape) => ({ shape, at: node.at, rotation: node.rotation, clear: ((MATERIALS[mat] as { alpha?: number }).alpha ?? 1) < 0.7 })))));
 
 /** The shapes' depth over the whole picture. */
 function depthOf(d: Drawing, placed: readonly Placed[]): Cover | null {
   const [v, view] = [new THREE.Vector3(), new THREE.Vector3()];
-  const see = (p: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, i: number, at: Placed["at"]): Seen => {
+  const see = (p: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, i: number, at: Placed["at"], rotation?: THREE.Matrix4): Seen => {
     v.fromBufferAttribute(p, i);
+    if (rotation) v.applyMatrix4(rotation);
     v.set(v.x + at[0], v.y + at[1], v.z + at[2]);
     view.copy(v).applyMatrix4(d.camera.matrixWorldInverse);
     v.project(d.camera);
     return [((v.x + 1) / 2) * W, ((1 - v.y) / 2) * H, 1 / -view.z];
   };
   return coverOf(
-    placed.flatMap(({ shape, at }) => {
+    placed.flatMap(({ shape, at, rotation }) => {
       const p = shape.getAttribute("position");
-      return Array.from({ length: p.count / 3 }, (_, i): [Seen, Seen, Seen] => [see(p, i * 3, at), see(p, i * 3 + 1, at), see(p, i * 3 + 2, at)]);
+      return Array.from({ length: p.count / 3 }, (_, i): [Seen, Seen, Seen] => [see(p, i * 3, at, rotation), see(p, i * 3 + 1, at, rotation), see(p, i * 3 + 2, at, rotation)]);
     }),
   );
 }

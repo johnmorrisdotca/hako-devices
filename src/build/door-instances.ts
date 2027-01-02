@@ -4,7 +4,6 @@ import { gadgetMesh, moving, type Solid } from "./solid.ts";
 
 export interface DoorInstance {
   name: string;
-  // Copies of a shape must have the same orientation on the panel.
   shape: string;
   at: Matrix4;
   pieces: readonly Solid[];
@@ -26,7 +25,7 @@ export function placeInstances(m: Box, panel: string, instances: readonly DoorIn
       Object.assign(part, controls.nodes.get("press")?.extras);
       if (pressed.includes(key.names[0])) frame.multiply(new Matrix4().makeTranslation(0, 0, -key.travel));
     }
-    const node = m.within(frame, () => m.node(name, [0, 0, 0], { mesh, extras: part }));
+    const node = m.within(frame, () => m.node(name, [0, 0, 0], { mesh, rotate: true, extras: part }));
     if (!mesh) {
       shapes.set(shape, node);
       for (const piece of pieces) {
@@ -37,6 +36,7 @@ export function placeInstances(m: Box, panel: string, instances: readonly DoorIn
     if (!holder) throw new Error(`Missing instance ${node}`);
     const home = new Vector3().setFromMatrixPosition(at);
     const here = new Matrix4().makeTranslation(...holder.at);
+    if (holder.rotation) here.multiply(holder.rotation);
     const toHome = pose.clone().invert().multiply(here);
     toHome.setPosition(home);
     m.roams([...holder.parts.values()].flat(), toHome, open.clone().multiply(toHome));

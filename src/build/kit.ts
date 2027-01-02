@@ -15,6 +15,8 @@ interface BoxNode {
   at: Vec3;
   /** The turn of the frame the node was made in, which its parts take too. */
   linear: THREE.Matrix4;
+  /** Turn from the shared mesh's frame to this copy's frame. */
+  rotation?: THREE.Matrix4;
   uv: boolean;
   parts: Map<Material, THREE.BufferGeometry[]>;
   mesh?: string;
@@ -88,15 +90,16 @@ export class Box {
     }
   }
 
-  /** A node of its own, placed at `at`. Add parts around that point, or name an earlier node in `mesh` to reuse its whole shape and materials in the same orientation. Returns the unique node name. */
-  node(name: string, at: Vec3, { uv = false, extras, mesh }: { uv?: boolean; extras?: Readonly<Record<string, unknown>>; mesh?: string } = {}): string {
+  /** A node of its own, placed at `at`. Add parts around that point, or name an earlier node in `mesh` to reuse its whole shape and materials. A different orientation needs `rotate`. Returns the unique node name. */
+  node(name: string, at: Vec3, { uv = false, extras, mesh, rotate }: { uv?: boolean; extras?: Readonly<Record<string, unknown>>; mesh?: string; rotate?: boolean } = {}): string {
     let id = name;
     for (let n = 2; this.nodes.has(id); n++) id = `${name}-${n}`;
     const point = new THREE.Vector3(...at).applyMatrix4(this.frame);
     const linear = new THREE.Matrix4().extractRotation(this.frame);
     const source = mesh === undefined ? undefined : this.nodes.get(mesh);
-    if (mesh !== undefined && (!source || mesh === "body" || !source.linear.equals(linear))) throw new Error(`no matching node mesh ${mesh}`);
-    this.nodes.set(id, { at: [point.x, point.y, point.z], linear, uv, parts: source?.parts ?? new Map(), mesh, ...(extras ? { extras } : {}) });
+    if (mesh !== undefined && (!source || mesh === "body" || (!rotate && !source.linear.equals(linear)))) throw new Error(`no matching node mesh ${mesh}`);
+    const rotation = source && !source.linear.equals(linear) ? linear.clone().multiply(source.linear.clone().invert()) : undefined;
+    this.nodes.set(id, { ...(rotation ? { rotation } : {}), at: [point.x, point.y, point.z], linear, uv, parts: source?.parts ?? new Map(), mesh, ...(extras ? { extras } : {}) });
     return id;
   }
 
@@ -195,7 +198,7 @@ export const tube = (points: Vec3[], r: number, seg = 18, sides = 5) =>
   new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))), seg, r, sides, false);
 export const torus = (r: number, tubeR: number, seg = 32, sides = 6) => new THREE.TorusGeometry(r, tubeR, sides, seg);
 /** A profile of [radius, height] revolved round the upright axis. */
-export function lathe(profile: readonly [number, number][], seg = 20): THREE.BufferGeometry {
+export function lathe(profile: readonly (readonly [number, number])[], seg = 20): THREE.BufferGeometry {
   const g = new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(Math.max(0, r), y)), seg);
   g.deleteAttribute("uv");
   g.computeVertexNormals();
@@ -392,6 +395,7 @@ export function extent(model: Box): Extent {
         for (const list of node.parts.values())
           for (const g of list) {
             const c = g.clone();
+            if (node.rotation) c.applyMatrix4(node.rotation);
             c.translate(...node.at);
             c.computeBoundingBox();
             if (c.boundingBox) bounds.union(c.boundingBox);

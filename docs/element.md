@@ -80,6 +80,12 @@ A device with named places can be shown with objects in them. `with` is a list o
 | `atari-2600-four-switch`, `atari-7800` | `cartridge` | `atari-2600-cartridge`: its picture faces the back, and the strip on its end is read from the front |
 | `vinyl-single-7-inch` | `adapter` | `record-adapter-45-rpm`, in the large hole of the record |
 
+The drinks machines start with every sample in place. The 30-choice machine has `sample-1` to `sample-30` in three rows of ten. The slim machine has `sample-1` to `sample-12` in two rows of six. Count from the left, starting with the top row. The `chute` starts empty. Each place takes `drink-can-250`, `drink-can-350`, `drink-aluminium-500`, `drink-pet-500` or `drink-pet-280`. Changing a sample sets its price and cold lamp. Use `none` to leave a place empty. To clear the display, give every sample place the value `none`.
+
+```html
+<hako-device key="drinks-machine-slim" with="sample-1: none, sample-2: drink-can-250, chute: drink-pet-500" open="flap: 1" pressed="drink-2"></hako-device>
+```
+
 A wired device has its whole cord at its real length, lying in a coil behind it with its plug (the lengths and where they are from: `WIRES` in `src/moving.ts`). `wire="none"` shows it clean: no cord and no plug, only the sleeve the cord leaves through, alone or beside its console.
 
 ```html
@@ -121,6 +127,7 @@ A part that opens on the real device opens here, with its inside drawn. `open` s
 | `nintendo-entertainment-system-nes-001` | `door`: the flap turns up about its top back edge, by about 100 degrees | the bay and the mouth of the tray | `cartridge` |
 | `super-famicom` | `door`: the strip over the slot goes down into it about its back edge, by about 82 degrees | the well with its connector | `cartridge`, which holds the door open |
 | `super-nintendo-entertainment-system-sns-001` | `door`: the strip over the slot goes down into it about its front edge, by about 88 degrees | the well with its connector | `cartridge`, which holds the door open |
+| `drinks-machine-30`, `drinks-machine-slim` and their white and blue versions | `door` swings left by 100 degrees. `flap` swings in about its top edge by 58 degrees. Both angles are estimates | Stock bays, the delivery ramp and service fittings | A drink in `chute` travels with the door |
 
 How far a console's door goes is an estimate: nobody states it. The Famicom's and the NES's doors are drawn from photographs of open ones; which edge the Super Famicom's and the SNES's turn about, and how deep their wells are, is judged from the shut machine.
 
@@ -162,6 +169,7 @@ A key, a button or a direction pad goes down when it is pressed. `pressed` names
 | `nokia-xr20`, `sony-ericsson-xperia-x10` | `power`, `volume-up`, `volume-down` and `assistant` on the XR20; `volume-up`, `volume-down` and `camera` on the X10 | 0.35 mm (an estimate) | 0.35 mm (an estimate) |
 | `palm-v` | `calendar`, `address`, `todo`, `memo`, `up`, `down`, `power` | 0.6 mm (estimate) |
 | `amiga-1000` | `eject`, the key of the disk drive | 3 mm (an estimate) |
+| `drinks-machine-30`, `drinks-machine-slim` and their white and blue versions | `drink-1` to `drink-30` on the large machine, `drink-1` to `drink-12` on the slim one. Each button matches the sample with the same number. The return lever is `return` | Each button travels 2.5 mm. The lever slides down 12 mm. Both are estimates |
 
 With `pressed` set, even to nothing, the device is built in the page with its keys as parts that move. In the 3D view a key is down for as long as the reader holds it with the pointer, and the device does not turn under that press. A keyboard's keys also go down with the reader's own keys while it is in view (typing A presses A), though not while the reader writes in a field of the page. The element changes its own `pressed` attribute, so a page can read it. A key goes down in a twentieth of a second, inside the frames the view draws anyway; a reader who asks for less motion sees it in its new place at once. All keys of one material are one mesh, and a key is a run of its triangles, so a keyboard is drawn in one call however many keys it has. In the drawing a pressed key is lower by its travel and its foot stays in the well. The direction the device is seen from and the box it is framed on are the same whatever is down.
 

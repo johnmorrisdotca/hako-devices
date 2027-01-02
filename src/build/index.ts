@@ -16,4 +16,5 @@ export { Box, MATERIALS } from "./kit.ts";
 export type { Material, MaterialSpec, PrintFace, Vec3 } from "./kit.ts";
 export { toGlb } from "./glb.ts";
 export type { Glb } from "./glb.ts";
+export { batchDrinkDoor } from "../element/drink-door.ts";
 export { Drawing } from "../draw/drawing.ts";

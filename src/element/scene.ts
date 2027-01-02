@@ -27,6 +27,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { FOV_DEG, frameFor, type ViewChoice } from "../framing.ts";
 import { lowestView } from "../moving.ts";
 import { pixelRatioFor } from "../pixels.ts";
+import { batchDrinkDoor } from "./drink-door.ts";
 import { addGlow, type Firefly, lightScene } from "./lights.ts";
 import { dress, type Gaps, shadowGround } from "./realism.ts";
 import { type LitScreen, type Painter, paintScreens } from "./screens.ts";
@@ -145,7 +146,6 @@ export class DeviceViewer {
     this.resize.observe(holder);
     this.fit();
   }
-
   /** Loads the device from an address or a .glb's bytes, and frames it once `fill` has put into it what it holds. */
   async load(source: string | ArrayBuffer, fill?: (device: Object3D) => Promise<void>): Promise<void> {
     const loader = new GLTFLoader();
@@ -153,6 +153,7 @@ export class DeviceViewer {
     await fill?.(gltf.scene);
     if (this.disposed) return;
     const device = gltf.scene;
+    batchDrinkDoor(device);
     this.device = device;
     device.traverse((node) => {
       if (/^spin-y/.test(node.name)) this.spinners.push({ node, axis: "y" });
@@ -491,7 +492,6 @@ export class DeviceViewer {
     move();
     this.wake();
   }
-
   private zoom(factor: number): void {
     const offset = this.camera.position.clone().sub(this.controls.target);
     const length = MathUtils.clamp(offset.length() * factor, this.controls.minDistance, this.controls.maxDistance);

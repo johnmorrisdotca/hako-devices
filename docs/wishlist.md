@@ -2,7 +2,7 @@
 
 Every machine hako-devices wants to draw, in build order. The data is in [`data/wishlist.json`](../data/wishlist.json), one entry per machine. Names are descriptive only: no logos, no trademarks in the drawings. Checked on 2026-10-31.
 
-**2881 machines. 3 distinct shapes still to build. 2876 entries are already built: the 1942 devices in this package, plus the real models those meshes cover. 2155 entries have a sourced size; the other 726 are `null` on purpose.**
+**2884 machines. 3 distinct shapes still to build. 2879 entries are already built: the 1945 devices in this package, plus the real models those meshes cover. 2155 entries have a sourced size; the other 729 are `null` on purpose.**
 
 The shape count is the real work: a group of machines that share a body is one mesh. It counts each `formFactorGroup` that has a planned machine and no built mesh.
 
@@ -294,11 +294,11 @@ The shape count is the real work: a group of machines that share a body is one m
 | **16** | **Headsets** | **4** | **0** | **0** |
 |  | Quest | 3 | 0 | 0 |
 |  | Rift | 1 | 0 | 0 |
-| **17** | **Other gadgets** | **36** | **0** | **7** |
+| **17** | **Other gadgets** | **39** | **0** | **7** |
 |  | Cables | 22 | 0 | 0 |
+|  | Drinks machines | 6 | 0 | 3 |
 |  | Drinks | 5 | 0 | 0 |
 |  | Tamagotchi | 4 | 0 | 2 |
-|  | Drinks machines | 3 | 0 | 3 |
 |  | Lite-Brite | 1 | 0 | 1 |
 |  | Echo | 1 | 0 | 1 |
 | **18** | **E-readers** | **8** | **0** | **5** |
@@ -311,7 +311,7 @@ The shape count is the real work: a group of machines that share a body is one m
 |  | TVS series | 3 | 0 | 3 |
 |  | Drobo | 1 | 0 | 1 |
 |  | TBS series | 1 | 0 | 1 |
-|  | **Total** | **2881** | **3** | **2155** |
+|  | **Total** | **2884** | **3** | **2155** |
 
 A shape shared across two rows is counted in each row, so a column of sub-rows can add up to more than its phase. Phase and total rows count each shape once.
 
@@ -2067,7 +2067,7 @@ Oculus Rift CV1 (2016) *built*.
 
 Quest 2 (2020) *built*.
 
-### Phase 17: Other gadgets (36 machines, 0 shapes to build)
+### Phase 17: Other gadgets (39 machines, 0 shapes to build)
 
 **Amazon Echo** (1 machines, 0 shapes)
 
@@ -2085,9 +2085,9 @@ ADB cable / ADBケーブル *built*, DVI cable / DVIケーブル *built*, DVI-I 
 
 Aluminium bottle (500 ml) / アルミボトル（500 ml） *built*, Can (350 ml) / 缶（350 ml） *built*, PET bottle (280 ml) / ペットボトル（280 ml） *built*, PET bottle (500 ml) / ペットボトル（500 ml） *built*, Slim can (250 ml) / 細缶（250 ml） *built*.
 
-**Generic Drinks machines** (3 machines, 0 shapes)
+**Generic Drinks machines** (6 machines, 0 shapes)
 
-30-choice drinks machine (blue) / 自動販売機 30種類（青） *built*, 30-choice drinks machine (red) / 自動販売機 30種類（赤） *built*, 30-choice drinks machine (white) / 自動販売機 30種類（白） *built*.
+30-choice drinks machine (blue) / 自動販売機 30種類（青） *built*, 30-choice drinks machine (red) / 自動販売機 30種類（赤） *built*, 30-choice drinks machine (white) / 自動販売機 30種類（白） *built*, Slim drinks machine (blue) / 小型自動販売機（青） *built*, Slim drinks machine (red) / 小型自動販売機（赤） *built*, Slim drinks machine (white) / 小型自動販売機（白） *built*.
 
 **Hasbro Lite-Brite** (1 machines, 0 shapes)
 

@@ -5,7 +5,7 @@ import type { Drawing } from "../draw/drawing.ts";
 import { coverTravel, type DeviceState, type Opening, openingsOf, openingTravel, openOf } from "../moving.ts";
 import { hiddenBy, shapesOf } from "../draw/hidden.ts";
 import { COVER } from "./desk.ts";
-import { Box, type Vec3 } from "./kit.ts";
+import { Box } from "./kit.ts";
 import type { Lay } from "./placing.ts";
 import { type Gadget, gadgetMesh, moveAll, moving } from "./solid.ts";
 import { type DoorInstance, placeInstances } from "./door-instances.ts";
@@ -18,6 +18,8 @@ export interface Door extends Gadget {
   opening: Opening;
   /** A part carried by another moving part, such as a crank on a sliding shaft. */
   on?: Door;
+  /** The hinge is fixed to the carrier and follows its built pose. */
+  hingeOnCarrier?: boolean;
   /** Keys built to move with the panel, in its current position. */
   pressed?: readonly string[];
   /** A rear cover seen behind the machine from the drawing's camera. */
@@ -75,23 +77,28 @@ function panel(door: Door): Gadget {
 export function doorMesh(m: Box, doors: readonly Door[]): void {
   for (const door of doors) {
     const { opening, open } = door;
-    // a part that turns twice under one name: its second axis goes round with the first turn
-    const at = door.on?.name === door.name ? new THREE.Vector3(...opening.hinge.at).applyMatrix4(position(door.on)).toArray() as Vec3 : [...opening.hinge.at] as Vec3;
-    const axis = [...opening.hinge.axis] as Vec3;
+    const at = new THREE.Vector3(...opening.hinge.at);
+    const axis = new THREE.Vector3(...opening.hinge.axis);
+    // A second turn under the same name shares the first turn's axis.
+    if (door.on && (door.hingeOnCarrier || door.on.name === door.name)) {
+      const carrier = position(door.on);
+      at.applyMatrix4(carrier);
+      if (door.hingeOnCarrier) axis.transformDirection(carrier);
+    }
     const on = door.on ? { on: `open-${door.on.name}` } : {};
     const motion = {
-      name: door.name, axis, angle: opening.angle,
+      name: door.name, axis: axis.toArray(), angle: opening.angle,
       ...(opening.slide ? { slide: m.turned([...opening.slide]) } : {}),
       at: open, sound: opening.sound ?? null,
       ...(opening.lift ? { lift: m.turned([...opening.lift]) } : {}),
       ...(opening.release ? { release: opening.release } : {}),
       ...(opening.after ? { after: opening.after } : {}),
     };
-    const node = m.node(`open-${door.name}`, at, { extras: { ...on, open: motion } });
+    const node = m.node(`open-${door.name}`, at.toArray(), { extras: { ...on, open: motion } });
     if (door.instances) placeInstances(m, node, door.instances, position(door), position(door, 1), door.pressed);
     const own = gadgetMesh(new Box("door"), panel(door));
     const parts = [...(own.nodes.get("body")?.parts ?? [])];
-    for (const [mat, shapes] of parts) for (const shape of shapes) m.add(mat, shape, [-at[0], -at[1], -at[2]], [0, 0, 0], { node });
+    for (const [mat, shapes] of parts) for (const shape of shapes) m.add(mat, shape, [-at.x, -at.y, -at.z], [0, 0, 0], { node });
     // A label carried by the panel keeps its inks and its own node.
     const sticker = own.nodes.get("sticker");
     if (sticker) {

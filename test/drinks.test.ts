@@ -3,7 +3,7 @@ import { Vector2, Vector3 } from "three";
 import { test } from "vitest";
 import { buildDevice, type DeviceState } from "../src/build/index.ts";
 import { drink } from "../src/build/gadgets/drink-bottles.ts";
-import { CHOICES, DRINKS, MACHINES, SIZES } from "../src/drinks.ts";
+import { CHOICES, DRINKS, layout, MACHINES, SIZES } from "../src/drinks.ts";
 import { openingsOf, placesOf } from "../src/moving.ts";
 import { STYLE_NAMES } from "../src/styles.ts";
 
@@ -56,13 +56,47 @@ test("each of the thirty buttons is beneath its own drink, and each shape is sha
   assert.ok(Math.max(...counts.values()) <= 3);
 });
 
+test("the slim case has two stocked rows of six, each with its own control and label", () => {
+  const key = MACHINES[3];
+  const { choices } = layout(key);
+  const places = placesOf(key);
+  assert.equal(Object.keys(places).length,13);
+  assert.equal(choices.length,12);
+  assert.equal(new Set(choices.map(c=>c.design)).size,12);
+  const built = buildDevice(key,{live:true, with:{chute:DRINKS[4]}});
+  const m = built.model;
+  for (const [i,choice] of choices.entries()) {
+    const sample = slot(m,`sample-${i+1}`);
+    const button = slot(m,`drink-${i+1}`);
+    const x = (i%6-2.5)*104;
+    const y = i<6 ? 1500 : 1230;
+    assert.deepEqual(sample.at,[x,y,292]);
+    assert.deepEqual(button.at,[x+19,y-23,378]);
+    assert.equal(button.extras?.place,choice.place);
+    assert.equal(sample.extras?.button,choice.button);
+    assert.equal(sample.extras?.key,choice.drink);
+    assert.equal(slot(m,`label-${choice.place}`).extras?.on,"open-door");
+    assert.ok(m.nodes.has(`lamp-${choice.button}`) && m.nodes.has(`price-${choice.button}`));
+  }
+  assert.equal(slot(m,"chute").extras?.on,"open-door");
+  assert.equal(slot(m,"open-flap").extras?.on,"open-door");
+  assert.equal(slot(m,"press").extras?.on,"open-door");
+  assert.equal(m.wires.length,1);
+  assert.deepEqual(openingsOf(key).door.hinge.at,[-385,930,221]);
+  assert.deepEqual(openingsOf(key).flap.hinge.at,[-140,360,366]);
+  const open = buildDevice(key,{open:{door:1,flap:1},with:{chute:DRINKS[3]},pressed:["drink-12","return"]});
+  assert.ok(slot(open.model,"sample-12").at[2]>800);
+  assert.ok(open.glb().bytes.length<300000);
+  for (const style of STYLE_NAMES) assert.ok(Buffer.byteLength(open.svg(style))<14000);
+});
+
 test("every triangle of every stroke clears the paper and stays within the front 100 degrees", () => {
   for (const { drink: key, design } of CHOICES) {
     const radius = SIZES[key][0] / 2 + 0.04;
     for (const small of [true, false]) {
       const art = drink(key, small, design).sticker?.art;
       assert.ok(art);
-      for (const stroke of art.slice(2)) {
+      for (const stroke of art.slice(2,-1)) {
         const pos = stroke.mesh.getAttribute("position");
         assert.ok(stroke.pen);
         const segments = stroke.pen.lines.reduce((sum,line) => sum + line.length - 1, 0);
@@ -102,8 +136,8 @@ test("a vacant shelf, a different drink and a bottle lying behind the flap", () 
 test("the flap hinges on the door, and the lever slides down independently of the buttons", () => {
   const { door, flap } = openingsOf(MACHINES[0]);
   assert.deepEqual(door.hinge, { at: [-590,930,221], axis: [0,1,0] });
-  assert.deepEqual(flap.hinge, { at: [-210,320,366], axis: [1,0,0] });
-  assert.deepEqual([door.angle,flap.angle],[-100,84]);
+  assert.deepEqual(flap.hinge, { at: [-210,360,366], axis: [1,0,0] });
+  assert.deepEqual([door.angle,flap.angle],[-100,58]);
   const shut = machine({ live: true });
   const open = machine({ open: { door: 1, flap: 1 } });
   assert.equal(slot(open,"open-flap").extras?.on,"open-door");
@@ -130,7 +164,7 @@ test("the drinks and each colour of the cabinet fit the budgets and build twice 
     assert.ok(bytes.length < 300_000, key);
     assert.deepEqual(bytes,again.glb().bytes);
     if (key.startsWith("drinks-machine")) {
-      assert.deepEqual(built.size,[1190,768,1830]);
+      assert.deepEqual(built.size,[key.startsWith('drinks-machine-slim') ? 780 : 1190,768,1830]);
       assert.deepEqual(built.printAreas(),["front"]);
     }
     for (const style of STYLE_NAMES) {

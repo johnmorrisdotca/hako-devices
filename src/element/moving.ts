@@ -163,6 +163,8 @@ export function moveParts(stage: Stage, reduced: boolean, pressed: (kind: "open"
     const carried = lids.find((lid) => lid.node === rider);
     if (!carried) continue;
     carried.rest.copy(rider.position);
+    // The file gives the hinge direction in the built pose, before attachment.
+    carried.axis.applyQuaternion(host.quaternion.clone().invert());
     carried.slide?.divide(host.scale);
     carried.lift?.divide(host.scale);
   }
