@@ -38,6 +38,7 @@ Be careful with other sites' files even for reference. "Creative Commons" comes 
 - **Letters and simple shapes on keys and buttons** (A, B, X, Y, L, R, a triangle, a cross), and the plain words that name a button (SELECT, START, PLAY, EJECT, POWER). They say which button it is. Draw them as outlines in plain lettering of our own, never as text and never in the maker's lettering. A keyboard is not finished without them: every key has its letter, digit, sign or word (`src/build/legends.ts`), in the place and the colour of the real one.
 - **Words printed on the real device:** a model name, a maker’s name, “tv” on a lid, “HDMI” by a port. Put each in its real place, size and colour, drawn as outlines in plain lettering of our own (`src/build/gadgets/printed.ts`). Draw only words you can see in a photograph.
 - **Label art of our own** on cartridges, discs, tapes, cards and cases: a tribute to the kind of game, film or music and to its time, drawn here from scratch in flat shapes. Different art on each one.
+- Drinks may carry our own label art and invented names in Japanese and English.
 - **Exception:** the eight Duracell and Energizer round cells carry their makers’ labels, including when fitted.
 - **Not:** a maker's picture logo or badge, a copy of a maker's own lettering, the picture on a home button, a copy or tracing of a real label, box or title screen, or a named character. This package is free for anybody to use again, so what is in it has to be ours to give. When a tribute comes close to a real one, ask before you send it.
 
