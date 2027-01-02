@@ -316,7 +316,7 @@ export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "
   ["gopro-hero9-battery", "GoPro HERO9 battery", "classics", null, {}],
   ["gopro-enduro-battery", "GoPro Enduro battery (HERO9 to 12)", "classics", null, {}],
   ["gopro-hero13-battery", "GoPro HERO13 battery", "classics", null, {}],
-  ["gopro-hero5-black", "GoPro HERO5 Black", "classics", [62, 33, 45], {}],
+  ["gopro-hero5-black", "GoPro HERO5 Black", "classics", [62, 33, 44.6], {}],
   ["gopro-hero6-black", "GoPro HERO6 Black", "classics", [65, 35, 45], {}],
   ["gopro-hero7-black", "GoPro HERO7 Black", "classics", [62.3, 33, 44.9], {}],
   ["gopro-hero-2018", "GoPro HERO (2018)", "classics", null, {}],

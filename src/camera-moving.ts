@@ -30,6 +30,16 @@ const SESSIONS = ["gopro-hero4-session", "gopro-hero5-session"];
 /** The GoPro body of the HERO9 to 13: the door is the left side, hinged along its top. */
 const gopro9 = (battery: string): Hatch => ({ battery, hinge: { at: [-34.6, 50, -3.85], axis: [0, 0, -1] }, swing: 112, end: [4.9, 29, -5.8], into: [1, 0, 0], up: [0, 0, 1], out: [-44, 0, 0], behind: true });
 
+/** The two folding tabs turn in opposite directions. Pivot positions and travel are estimates. */
+const folding = (battery: string): Hatch => ({
+  ...gopro9(battery),
+  hinge: { at: [-35.8, 46.8, -3.85], axis: [0, 0, -1] },
+  more: {
+    "finger-left": { hinge: { at: [-3.4, 1.65, -3.85], axis: [0, 0, 1] }, angle: 90, angleFrom: null, sound: "lid" },
+    "finger-right": { hinge: { at: [3.4, 1.65, -3.85], axis: [0, 0, -1] }, angle: 90, angleFrom: null, sound: "lid" },
+  },
+});
+
 /** The HERO8: the same door on a smaller body. */
 const gopro8: Hatch = { battery: "gopro-hero5-battery", hinge: { at: [-31.9, 47.8, -2.7], axis: [0, 0, -1] }, swing: 112, end: [7.7, 27, -3.1], into: [1, 0, 0], up: [0, 0, 1], out: [-43, 0, 0], behind: true };
 /** The HERO5 to 7: the door is in the bottom and the battery drops out of it; a small door on the right covers the sockets. */
@@ -71,7 +81,7 @@ const x4: Hatch = {
 };
 
 export const HATCHES: Readonly<Record<string, Hatch>> = {
-  "dji-osmo-action-3": osmo,
+  "dji-osmo-action-3": { ...osmo, end: [2.6, 22.2, -3.5] },
   "dji-osmo-action-4": osmo,
   "dji-osmo-action-5-pro": osmo,
   "gopro-hd-hero": goproHd,
@@ -87,9 +97,9 @@ export const HATCHES: Readonly<Record<string, Hatch>> = {
   "gopro-hero8-black": gopro8,
   "gopro-hero9-black": gopro9("gopro-hero9-battery"),
   "gopro-hero10-black": gopro9("gopro-hero9-battery"),
-  "gopro-hero11-black": gopro9("gopro-enduro-battery"),
+  "gopro-hero11-black": folding("gopro-enduro-battery"),
   "gopro-hero12-black": gopro9("gopro-enduro-battery"),
-  "gopro-hero13-black": gopro9("gopro-hero13-battery"),
+  "gopro-hero13-black": folding("gopro-hero13-battery"),
   "insta360-x3": x3,
   "insta360-one-x2": x2,
   "insta360-one-x": oneX,

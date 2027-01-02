@@ -12,7 +12,7 @@ const KNOWN: Readonly<Record<number, string>> = {
     amazon-fire-tv-1st-generation amazon-fire-tv-2nd-generation amiga-600 atari-2600-jr
     beagleboard-org-beagleplay blackberry-857 blackberry-957 commodore-64c commodore-64c-ultimate commodore-pet-2001 curta-type-i dat-cassette
     dynatac-8000x family-computer-famicom game-boy-light-mgb-101 game-boy-micro-oxy-001 google-chromecast-1st-generation google-nexus-one gopro-enduro-battery gopro-hero-2018
-    gopro-hero5-black gopro-hero6-black gopro-hero7-black gopro-hero9-battery ipad-2 ipad-3rd-generation ipad-4th-generation iphone-13 iphone-13-pro-max iphone-14 iphone-14-plus
+    gopro-hero6-black gopro-hero7-black gopro-hero9-battery ipad-2 ipad-3rd-generation ipad-4th-generation iphone-13 iphone-13-pro-max iphone-14 iphone-14-plus
     iphone-16e iphone-5 iphone-5c iphone-5s iphone-6 iphone-6-plus iphone-6s iphone-6s-plus iphone-7 iphone-8 neo-geo-pocket-color nintendo-2ds-ftr-001 nintendo-ds-lite-usg-001
     nintendo-entertainment-system-nes-001 nintendo-gamecube-controller nintendo-switch-2 nokia-1011 orange-pi-5-ultra orange-pi-rv power-mac-g4-agp-graphics
     power-mac-g4-mirrored-drive-doors power-mac-g4-quicksilver power-macintosh-g3-blue-and-white samsung-galaxy-note-4 samsung-galaxy-note-ii samsung-galaxy-s samsung-galaxy-s-iii

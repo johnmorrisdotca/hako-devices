@@ -225,9 +225,6 @@ export const ACCESSORY_WORDS: Readonly<Record<string, readonly Spot[]>> = {
   "dualshock-4": [
     ["back", "SONY", 0.52, 0.43, 0.07, 0, "grey"],
   ],
-  "gopro-hero13-battery": [
-    ["front", "GoPro", 0.47, 0.24, 0.34, 0, "white"],
-  ],
   "intv-super-pro-system-intellivision-iii": [
     ["top", "INTV", 0.17, 0.38, 0.09, 0, "dark"],
   ],

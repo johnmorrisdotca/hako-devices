@@ -6,6 +6,10 @@ import type { Material } from "../kit.ts";
 import { own } from "../ports-own.ts";
 import { circle, facing, type Gadget, lit, moveAll, type Piece, place, roundRect, sheet, stud, wire } from "../solid.ts";
 import { at, back, feet, front, slab, sockets, top, vents } from "./consoles-later.ts";
+import { computerSpace } from "./computer-space.ts";
+import { invadersTable } from "./invaders-table.ts";
+import { pong } from "./pong.ts";
+import { asteroids } from "./asteroids.ts";
 import { liteBrite } from "./lite-brite.ts";
 import { plate } from "./flat-shell.ts";
 import { deck } from "./handhelds-pda.ts";
@@ -185,6 +189,10 @@ export const shieldTvFirst = (): Gadget => ({ pieces: moveAll(new THREE.Matrix4(
 
 export const ODD_SINGLES: Readonly<Record<string, Making>> = {
   "hasbro-lite-brite": liteBrite,
+  "nutting-computer-space": computerSpace,
+  "taito-space-invaders-table": invadersTable,
+  "atari-pong-arcade": pong,
+  "atari-asteroids-arcade": asteroids,
   "next-mouse": nextMouse,
   "next-megapixel-color-display": megapixelColorDisplay,
   nextdimension: nextDimension,

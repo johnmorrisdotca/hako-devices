@@ -65,6 +65,12 @@ const voyagerDoors: Record<string, Opening> = {
 };
 
 export const CELL_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  "game-boy-pocket-mgb-001": {
+    battery: { hinge: { at: [0, 52.6, -12.65], axis: [1, 0, 0] }, angle: 22, angleFrom: null, slide: [0, -43, -16], sound: "battery-door" },
+  },
+  "game-boy-color-cgb-001": {
+    battery: { hinge: { at: [0, 52, -14], axis: [1, 0, 0] }, angle: 22, angleFrom: null, slide: [0, -47, -16], sound: "battery-door" },
+  },
   "hp-12c": voyagerDoors,
   "hp-15c": voyagerDoors,
   "amazon-kindle": {
@@ -87,7 +93,7 @@ export const CELL_OPENINGS: Readonly<Record<string, Readonly<Record<string, Open
 interface Bay {
   cell: "aa-battery" | "aaa-battery";
   into: Place["into"];
-  cells: readonly { at: Place["at"]; up: Place["up"]; out: Place["at"] }[];
+  cells: readonly { at: Place["at"]; up: Place["up"]; out: Place["at"]; after?: string }[];
 }
 
 const half = { "aa-battery": 25.25, "aaa-battery": 22.25 } as const;
@@ -106,7 +112,29 @@ const four = (z: number): Bay => ({
   cells: [-17.25, -5.75, 5.75, 17.25].map((x, i) => ({ at: [x, 48, z], up: [0, i % 2 ? -1 : 1, 0], out: [0, 0, -30] })),
 });
 
+const swan = (y: number): Bay => ({
+  cell: "aa-battery", into: [0, 0, -1],
+  cells: [{ at: [0, y, -3.5], up: [1, 0, 0], out: [0, 0, 22] }],
+});
+
 const BAYS: Readonly<Record<string, Bay>> = {
+  "atari-lynx": {
+    cell: "aa-battery", into: [0, 0, 1],
+    cells: Array.from({ length: 6 }, (_, i) => ({
+      at: [-26, 38 + (i % 3) * 16, i < 3 ? -11.5 : 3.3],
+      up: [i % 2 ? 1 : -1, 0, 0], out: [0, 0, i < 3 ? -48 : -39],
+      after: i < 3 ? "battery" : `cell-${i - 2}`,
+    })),
+  },
+  "game-boy-pocket-mgb-001": pair("aaa-battery", 0, [32.4, 44.4], -6, [-1, 1], [0, 0, -26]),
+  "game-boy-color-cgb-001": pair("aa-battery", 0, [28.4, 43.6], -5.3, [-1, 1], [0, 0, -30]),
+  wonderswan: swan(18),
+  "wonderswan-color": swan(17),
+  swancrystal: swan(18),
+  "neo-geo-pocket-color": {
+    cell: "aa-battery", into: [0, 0, 1],
+    cells: [38.4, 53.6].map((x, i) => ({ at: [x, 40, -5.8], up: [0, i ? -1 : 1, 0], out: [0, 0, -33] })),
+  },
   "ti-83": four(-11.6),
   "ti-84-plus": four(-12.7),
   "game-boy-advance-agb-001": pair("aa-battery", 0, [13.5, 30.3], -9.2, [-1, 1], [0, -34, -24]),
@@ -122,5 +150,5 @@ export const BAY_PLACES: Readonly<Record<string, Readonly<Record<string, Place>>
 ]));
 
 export const BAY_OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = Object.fromEntries(Object.entries(BAYS).map(([key, bay]) => [key,
-  Object.fromEntries(bay.cells.map(({ at, out }, i): [string, Opening] => [`cell-${i + 1}`, { hinge: { at, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: out, after: "battery", sound: "plug" }])),
+  Object.fromEntries(bay.cells.map(({ at, out, after = "battery" }, i): [string, Opening] => [`cell-${i + 1}`, { hinge: { at, axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: out, after, sound: "plug" }])),
 ]));

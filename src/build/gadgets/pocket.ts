@@ -5,7 +5,7 @@ import { doorOf, type Doored } from "../doors.ts";
 import { type Lay, seated } from "../placing.ts";
 import { port } from "../ports.ts";
 import { bar, circle, facing, type Piece, place, type Point, pushed, roundRect, sheet, solid, stud, turned } from "../solid.ts";
-import { backupCell, loadCells } from "./bays.ts";
+import { backupCell, cellContacts, loadCells } from "./bays.ts";
 import { fine, socket } from "./console-wells.ts";
 import { facingOut, letter } from "./controllers.ts";
 import { layer, plate } from "./flat-shell.ts";
@@ -108,7 +108,7 @@ function back(state: DeviceState | undefined): Doored {
     pieces.push(head);
   }
   const door = facing.back(44, 39, -10.4);
-  const rear: Doored = {
+  return {
     pieces,
     doors: [
       doorOf(key, "battery", state, {
@@ -123,8 +123,6 @@ function back(state: DeviceState | undefined): Doored {
       }),
     ],
   };
-  loadCells(rear, key, state);
-  return rear;
 }
 
 function pocket(colour: boolean, state?: DeviceState): Doored {
@@ -137,7 +135,7 @@ function pocket(colour: boolean, state?: DeviceState): Doored {
   const sy = colour ? 45 : 43;
   const bezel = well(0, sy, colour ? 64 : 59, colour ? 63 : 56, 1.6);
   const glass = well(0, sy - (colour ? 2 : 0), 49, 46.5, 0.6);
-  const bay = colour ? [] : [well(44, 39, 26, 55, 1.1), circle(14, 24, -43, 22)];
+  const bay = colour ? [well(46, 40, 31.6, 55, 1.4), circle(14, 24, -45, 24)] : [well(44, 39, 26, 55, 1.1), circle(14, 24, -43, 22)];
   const channel: Point[] = [
     ...outline.slice(0, 12),
     [26.5, h], [26.5, h - 33.4], [-26.5, h - 33.4], [-26.5, h],
@@ -148,17 +146,18 @@ function pocket(colour: boolean, state?: DeviceState): Doored {
   const rear = colour ? { pieces: [] } : back(state);
   const main = facing.front(0, 0, 0);
   const entry = -z + 7.2;
+  const bed = colour ? 1.7 : 0.5;
   const front = facing.front(0, 0, z);
   const floor = facing.front(0, 0, z - 1.5);
   pieces.push(
-    solid(mat, layer(outline, 0.5, z - 1.5, [], [0, 0.4]), main, {
+    solid(mat, layer(outline, bed, z - 1.5, [], [0, 0.4]), main, {
       plain: true, line: layer(outline, -z, z),
     }),
-    solid(mat, layer(outline, entry, 0.5, bay, [0.4, 0]), main, fine),
+    solid(mat, layer(outline, entry, bed, bay, [0.4, 0]), main, fine),
     solid(mat, layer(channel, -z, entry, bay, [1.2, 0]), main, fine),
     sheet("hole", plate(-26.5, h - 33.4, 26.5, h, 0.6, 1), facing.back(0, 0, entry), fine),
     pushed(mat, roundRect(53, 18, 0.7, 2), 0.9, 0.35, facing.back(0, h - 24.4, -z + 0.9), fine, 1),
-    ...bay.map(points => sheet("hole", points, facing.back(0, 0, 0.5), fine)),
+    sheet("hole", roundRect(colour ? 31.6 : 26, 55, 1.1, 2), facing.back(colour ? 46 : 44, colour ? 40 : 39, bed), fine),
     stipple(z, h),
     face(mat, outline, 1.5, [bezel, ...cuts], front, 0.65),
     sheet("hole", outline, floor, { ...fine, lift: 0.04 }),
@@ -182,26 +181,37 @@ function pocket(colour: boolean, state?: DeviceState): Doored {
     pieces.push(...socket(facing.bottom(x, 0, 3), roundRect(10, 4, 0.5, 2), 4),
       stud(black, 4.3, 2.6, 0.35, facing.front(x, 2.8, 1.7), fine, 16));
   }
+  const key = colour ? "neo-geo-pocket-color" : "neo-geo-pocket";
+  const model: Doored = { pieces, doors: rear.doors };
   if (colour) {
-    pieces.push(sheet("hole", roundRect(27, 56, 1.4, 2), facing.back(46, 40, -z - 0.02), fine),
-      pushed(mat, roundRect(25, 54, 1, 2), 0.5, 0.3, facing.back(46, 40, -z), fine, 1),
-      sheet("hole", circle(14.5, 24), facing.back(-45, 24, -z - 0.02), fine),
-      stud(mat, 13.4, 0.5, 0.3, facing.back(-45, 24, -z), fine, 24),
-      sheet("hole", roundRect(12, 1.8, 0.45, 2), facing.back(-45, 24, -z - 0.55), fine),
+    const cover = facing.back(46, 40, -13.4);
+    const coin = facing.back(-45, 24, -13.4);
+    model.doors = [
+      { ...doorOf(key, "battery", state, { pieces: [
+        pushed(mat, roundRect(31, 54.4, 1.2, 2), 1.6, 0.45, cover, { plain: true }, 1),
+        ...[16, 18, 20].map(y => bar(mat, 12, 0.7, 0.5, 0.2, place(46, y, -15.1), fine, 1)),
+      ] }), behind: true },
+      { ...doorOf(key, "coin", state, { pieces: [
+        stud(mat, 13.4, 1.6, 0.45, coin, { plain: true }, 24),
+        sheet("hole", roundRect(12, 1.8, 0.45, 2), facing.back(-45, 24, -15), fine),
+      ] }), behind: true },
+    ];
+    pieces.push(...cellContacts(key, 2.25),
+      bar(mat, 0.6, 55, 13, 0.15, place(46, 40, -4.8), fine, 1),
+      stud(mat, 14, 10.8, 0, facing.back(-45, 24, bed), fine, 24),
+      stud("steel", 6, 0.6, 0.1, facing.back(-45, 24, -9.1), fine, 16),
+      solid(mat, layer(circle(14, 24), -13.3, -9.1, [circle(10.2, 24)]), place(-45, 24), fine),
+      bar("steel", 0.3, 3, 2.2, 0, place(-55.15, 24, -11.8), fine),
       pushed("plastic-mid-grey", roundRect(50, 23, 1.2, 2), 0.4, 0.15, facing.back(0, 30, -z), fine, 1));
     for (const [x, y] of [[32, 9], [-32, 9], [-56, 40], [-33, 68]]) {
       pieces.push(...socket(facing.back(x, y, -z), circle(2.9, 12), 3));
     }
   }
-  const model: Doored = { pieces, doors: rear.doors };
-  if (!colour) {
-    const key = "neo-geo-pocket";
-    loadCells(model, key, state);
-    const plug = plugOf("cr2032-battery");
-    if (plug) fitted(model, seated(placesOf(key).backup, plug), backupCell("cr2032", "coin", state), "backup", state, key);
-  }
+  loadCells(model, key, state);
+  const plug = plugOf("cr2032-battery");
+  if (plug) fitted(model, seated(placesOf(key).backup, plug), backupCell("cr2032", "coin", state), "backup", state, key);
   return model;
 }
 
 export const neoPocket = (_lay?: Lay, state?: DeviceState) => pocket(false, state);
-export const neoPocketColour = () => pocket(true);
+export const neoPocketColour = (_lay?: Lay, state?: DeviceState) => pocket(true, state);

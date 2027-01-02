@@ -2,6 +2,7 @@
 // the cable's door on the right and the battery door on the left. Outlines follow photographs of an Action 3 and a 5 Pro and the drawings in the Action 3's manual. The three differ as photographs of each show:
 // the Action 3 is dark grey with orange rings and two slots on top, the Action 4 black with a red shutter ring, a thin gold ring round the lens and eight holes on top, the 5 Pro black with red rings and four slots.
 // Travel and swings are estimates.
+import { actionThree } from "./action-dji.ts";
 import { port } from "../ports.ts";
 import { HATCHES } from "../../camera-moving.ts";
 import type { DeviceState } from "../../moving.ts";
@@ -176,7 +177,7 @@ export const OSMO_PACKS: Readonly<Record<string, () => Gadget>> = {
 
 export const OSMOS = {
   "dji-osmo-action": first,
-  "dji-osmo-action-3": action("dji-osmo-action-3", { skin: "console-ash", lens: "player-orange", shutter: "player-orange", mics: () => slots([20, 24], 6, -3) }),
+  "dji-osmo-action-3": actionThree(OSMO_PACKS),
   "dji-osmo-action-4": action("dji-osmo-action-4", { skin: "case-matte", lens: "pad-gold", shutter: "button-red", mics: () => holes(facing.top(22, H, -5), gridOf(4, 2, 2.4), 0.6) }),
   "dji-osmo-action-5-pro": action("dji-osmo-action-5-pro", { skin: "case-matte", lens: "button-red", shutter: "button-red", mics: () => slots([17.8, 20.6, 23.4, 26.2], 3.2, -7.4) }),
   ...OSMO_PACKS,

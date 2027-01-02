@@ -54,6 +54,8 @@ export const TAGS = [
     search: { en: ["PDAs", "personal digital assistant"], ja: ["電子手帳"], fr: ["assistants personnels", "agenda électronique"] } },
   { id: "pager", en: "Pager", ja: "ポケットベル", fr: "Téléavertisseur", reading: "ぽけっとべる",
     search: { en: ["pagers", "beeper"], ja: ["ポケベル"], fr: ["téléavertisseurs", "récepteur de radiomessagerie"] } },
+  { id: "arcade-machine", en: "Arcade machine", ja: "アーケードゲーム機", fr: "borne d'arcade", reading: "あーけーどげーむき",
+    search: { en: ["arcade machines", "arcade cabinet"], ja: ["アーケードゲーム"], fr: ["bornes d'arcade"] } },
   { id: "game-console", en: "Game console", ja: "ゲーム機", fr: "Console de jeux", reading: "げーむき",
     search: { en: ["game consoles", "video game console"], ja: ["ビデオゲーム機"], fr: ["consoles de jeux", "console de jeu vidéo"] } },
   { id: "handheld-console", en: "Handheld console", ja: "携帯ゲーム機", fr: "Console portable", reading: "けいたいげーむき", parent: "game-console",

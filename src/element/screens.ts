@@ -1,6 +1,7 @@
 // What a device's screens show: the picture for each kind of screen, drawn as a lit display on its mesh.
 import { AdditiveBlending, type CanvasTexture, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3 } from "three";
-import { desktopPicture, oledPicture, panelPicture, paperPicture, phonePicture, type ScreenContent } from "../screen/picture.ts";
+import { arcadePicture, isArcade } from "../screen/arcade.ts";
+import { cameraPicture, desktopPicture, oledPicture, panelPicture, paperPicture, phonePicture, type ScreenContent } from "../screen/picture.ts";
 import { canvas, paintBitmap, paintHalo, paintPanel, paintSteps } from "./paint.ts";
 
 /**
@@ -41,6 +42,8 @@ function pictureFor(painter: Painter | null, label: string, kind: string, [w, h]
     if (ctx) painter(ctx, w, h);
     return c;
   }
+  if (kind === "recording" || kind === "finder" || kind === "status") return paintSteps(cameraPicture(kind, w, h, painter ?? {}), w, h, 1);
+  if (!painter && isArcade(kind)) return paintSteps(arcadePicture(kind), w, h, 3);
   const words: ScreenContent = painter ?? sampleWords(label);
   if (kind === "oled") return paintBitmap(oledPicture(words));
   if (kind === "panel") return paintPanel(paintSteps(panelPicture(words, w, h), w, h, 1));

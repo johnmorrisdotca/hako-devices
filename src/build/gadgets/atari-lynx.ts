@@ -6,6 +6,7 @@ import { doorOf, type Doored, opens } from "../doors.ts";
 import type { Vec3 } from "../kit.ts";
 import type { Lay } from "../placing.ts";
 import { atDepth, bar, circle, dots, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, skin, solid, stud, turned } from "../solid.ts";
+import { cellContacts, loadCells } from "./bays.ts";
 import { button, dpad, facingOut } from "./controllers.ts";
 import { layer } from "./flat-shell.ts";
 import { both } from "./handhelds-wide.ts";
@@ -16,7 +17,7 @@ const shell = "console-iron-deep";
 const trim = "case-dusk";
 const fine = { weight: 0, only: "mesh" } as const;
 const front = (x: number, y: number, z = 11.4) => facing.front(x, y, z);
-const back = (x: number, y: number, z = -17.6) => facing.back(x, y, z);
+const back = (x: number, y: number, z = -20) => facing.back(x, y, z);
 
 // The ends turn in towards the middle, and the grip rolls over the edge into the back.
 const outline = both([
@@ -32,7 +33,7 @@ function casing(): Piece[] {
   const lip = (z: number, by: number): Vec3[] => atDepth(inset(outline, by), z);
   const frontRings = [lip(-1.5, 0.4), lip(-0.8, 0.1), lip(7.8, 0), lip(9.6, 0.4), lip(10.5, 1.2), lip(11.4, 2.8)];
   const backRings = [lip(-9, 1.6), lip(-5, 0.4), lip(-2, 0.1)];
-  const solidFront = skin(frontRings, 50);
+  const solidFront = skin(frontRings, 50, [false, true]);
   const grip = (shape: Point[]) => {
     const ring = (z: number, by: number) => atDepth(inset(shape, by), z);
     const outside = skin([ring(-21, 7), ring(-20, 6), ring(-17, 3), ring(-12, 1), ring(-7, 0)], 46);
@@ -42,13 +43,14 @@ function casing(): Piece[] {
   const cap = corners(-130, -78, 3.5, 27, [5, 9, 12, 5], 5);
   return [
     solid(shell, solidFront, place(), { weight: 1.4, line: skin([lip(-9, 1.6), lip(-1.5, 0), lip(8, 0), lip(11.4, 2.8)]) }),
-    solid("hole", skin([lip(-2.4, 0.7), lip(-1, 0.7)]), place(), fine),
-    solid(trim, skin(backRings, 42), place(), { weight: 0.6, plain: true, only: "mesh" }),
+    solid("hole", skin([lip(-2.4, 0.7), lip(-1, 0.7)], 35, [false, false]), place(), fine),
+    solid(trim, skin(backRings, 42, [false, false]), place(), { weight: 0.6, plain: true, only: "mesh" }),
+    solid(trim, layer(inset(outline, 1.6), -9, -8.8, [batteryBay]), place(), fine),
     grip(right),
     grip(cap),
     grip(cap.map(([x, y]): Point => [x, 108 - y]).reverse()),
     // The back rolls off at the long sides, with the cell compartment recessed in its middle.
-    solid(shell, layer(corners(-96, 96, 9, 99, [11, 11, 11, 11], 4), -17.6, -8.8, [batteryBay], [3, 0]), place(), { weight: 0.8, plain: true }),
+    solid(shell, layer(corners(-96, 96, 9, 99, [11, 11, 11, 11], 4), -20, -8.8, [batteryBay], [3, 0]), place(), { weight: 0.8, plain: true }),
     solid(trim, layer(corners(-135, -87, 6, 102, [6, 19, 19, 6], 5), -15.5, -8.8, [slot]), place(), { weight: 0.7, plain: true }),
     ...[-1, 1].flatMap((s) => [20, 88].map((y) => sheet("hole", circle(3.4, 16), back(s * 99, y, -21), fine))),
   ];
@@ -116,13 +118,10 @@ function edges(): Piece[] {
 
 function battery(): Piece[] {
   return [
-    ...[36, 72].flatMap((y) => [
-      bar("hole", 58, 15.6, 3, 0.8, place(-26, y, -9.7), fine, 1),
-      ...[-54, 2].map((x) => stud("steel", 3.3, 1.4, 0.3, (x < 0 ? facing.right : facing.left)(x, y, -12), fine, 12)),
-    ]),
-    bar("console-slab", 58, 20, 7, 0.7, place(-26, 54, -12.4), fine, 1),
-    sheet("hole", roundRect(8, 10, 0.6, 2), back(-51, 54, -16), fine),
-    ...[36, 72].map((y) => sheet("hole", roundRect(57, 15, 1.4, 2), back(-26, y, -16), { weight: 0.5, only: "drawing" })),
+    solid("console-slab", layer(corners(-57, 5, 27, 81, [1, 1, 1, 1], 2), -8.8, 10.8, [batteryBay]), place(), fine),
+    bar("hole", 60, 52, 0.4, 0, place(-26, 54, 11), fine),
+    ...[46, 62].map((y) => bar(trim, 60, 1, 29.4, 0.2, place(-26, y, -4), fine, 1)),
+    ...cellContacts("atari-lynx", 4.75),
   ];
 }
 
@@ -139,9 +138,9 @@ function bay(): Piece[] {
 
 export function atariLynx(_lay?: Lay, state?: DeviceState): Doored {
   const batteryDoor = [
-    pushed(trim, roundRect(59.5, 51.5, 0.8, 2), 1.6, 0.3, back(-26, 54, -16), { weight: 0.8 }, 1),
+    pushed(trim, roundRect(59.5, 51.5, 0.8, 2), 1.1, 0.3, back(-26, 54, -18.9), { weight: 0.8 }, 1),
     sheet("hole", roundRect(7, 12, 0.5, 1), back(-51.5, 54), fine),
-    bar("console-slab", 2, 10, 2, 0.4, place(-54, 54, -17.6), fine, 1),
+    bar("console-slab", 2, 10, 1, 0.4, place(-54, 54, -20), fine, 1),
   ];
   const cardDoor = [
     solid(trim, skin([[-94, -15.5], [-94, -18], [-111, -21], [-123, -20], [-130, -16], [-134, -10], [-135, -6]].map(([x, z]) => [[x, 25, z], [x, 83, z], [x, 83, z + 2], [x, 25, z + 2]]), 46), place(), { weight: 0.9, plain: true }),
@@ -153,5 +152,7 @@ export function atariLynx(_lay?: Lay, state?: DeviceState): Doored {
     if (opens(state, name)) doors.push(doorOf("atari-lynx", name, state, { pieces: cover }));
     else pieces.push(...cover);
   }
-  return { pieces, doors };
+  const model = { pieces, doors };
+  loadCells(model, "atari-lynx", state);
+  return model;
 }

@@ -1,4 +1,5 @@
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
+import { ARCADE_OPENINGS } from "./arcade-moving.ts";
 import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS } from "./apple-moving.ts"; import { IBOOK_OPENINGS, IBOOK_PLACES, IBOOK_PLUGS } from "./ibook-moving.ts"; import { QUICKTAKE_OPENINGS, QUICKTAKE_PLACES, QUICKTAKE_PLUGS } from "./quicktake-moving.ts"; import { CABLE_PLUGS } from "./cables-moving.ts";
 import { deviceByKey } from "./catalogue.ts"; import { CAMERA_KEYS, CAMERA_OPENINGS, CAMERA_PLACES, CAMERA_PLUGS } from "./camera-moving.ts";
 import { DUALSHOCK_PLACES, DUALSHOCK_PLUGS } from "./dualshock-moving.ts"; import { GADGET_PLACES, GADGET_PLUGS } from "./gadget-rows.ts";
@@ -313,13 +314,13 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   },
 };
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
-  ...PRINTER_OPENINGS,
+  ...PRINTER_OPENINGS, ...ARCADE_OPENINGS,
   ...NINTENDO_OPENINGS, ...PAD_OPENINGS, ...WII_U_OPENINGS, ...STEAM_OPENINGS, ...PLAYSTATION_OPENINGS, ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS,
   ...IBOOK_OPENINGS, ...QUICKTAKE_OPENINGS, ...POCKET_OPENINGS, ...HANDHELD_OPENINGS, ...VECTREX_OPENINGS, ...MEDIA_OPENINGS, ...CELL_OPENINGS, ...CLASSIC_OPENINGS, ...CAMERA_OPENINGS, ...NAS_OPENINGS, ...PACK_OPENINGS, ...SURFACE_OPENINGS, ...PHONE_OPENINGS, ...COMPUTER_OPENINGS, ...PALM_OPENINGS, ...PALM_T_OPENINGS, ...SIDEKICK_OPENINGS,
   "hp-200lx": { lid: { hinge: { at: [0, 13, -38.2], axis: [1, 0, 0] }, angle: -140, angleFrom: null, sound: "laptop-lid" } },
   // The first Lynx has a sliding battery cover and a hinged card door at the left end. Travel estimated.
   "atari-lynx": {
-    battery: { hinge: { at: [-26, 54, -17], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [61, 0, 0], sound: "battery-door" },
+    battery: { hinge: { at: [-26, 54, -20], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -1.3], lift: [61, 0, 0], sound: "battery-door" },
     card: { hinge: { at: [-94, 54, -17], axis: [0, -1, 0] }, angle: 88, angleFrom: null, sound: "lid" },
   },
   // The travel of the removable panels and the hinge stops on these four handhelds are estimates.

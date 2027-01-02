@@ -7,6 +7,7 @@ import { seated } from "../placing.ts";
 import { circle, facing, type Gadget, type Piece, place, type Point, roundRect, sheet, stud } from "../solid.ts";
 import { strokes } from "./calculator-parts.ts";
 import { fitted } from "./organiser-parts.ts";
+import { printed } from "./printed.ts";
 import { body } from "./pocket-parts.ts";
 
 export type Frame = ReturnType<typeof place>;
@@ -77,13 +78,19 @@ export function hatch(model: Doored, key: string, state: DeviceState | undefined
 export function packOf(key: string, shell: Material, band: Material, tab: Material = "plastic-grey", contacts = 4): Gadget {
   const [long, thick, wide] = PACKS[key];
   const top = facing.top(0, thick, 0);
+  const labelled = ["gopro-hero5-battery", "gopro-enduro-battery", "gopro-hero13-battery", "dji-osmo-action-battery"].includes(key);
   return { pieces: [
     body(shell, roundRect(long, thick, 1.6, 4), -wide / 2, wide / 2, { front: 0.7, back: 0.7, steps: 2 }, place(0, thick / 2, 0), main),
     sheet(band, roundRect(long * 0.42, wide - 2.4, 1, 3), top, { weight: 0.6, lift: 0.05 }),
-    sheet("plastic-white", roundRect(long * 0.04, wide - 9, 0.3, 2), top, { weight: 0, lift: 0.1 }),
+    ...(labelled ? [
+      sheet("plastic-white", roundRect(long * 0.68, wide - 10, 1, 3), top, { weight: 0.4, lift: 0.11 }),
+      ...printed("case-matte", "LI-ION", 2.8, top.clone().multiply(place(0, 3, 0.13)), { wide: 17, only: "mesh" }),
+      ...printed("case-matte", "1 CELL", 1.8, top.clone().multiply(place(0, -2, 0.13)), { only: "mesh" }),
+      ...printed("case-matte", "-    +", 2, top.clone().multiply(place(0, -6, 0.13)), { wide: 16, only: "mesh" }),
+    ] : [sheet("plastic-white", roundRect(long * 0.04, wide - 9, 0.3, 2), top, { weight: 0, lift: 0.1 })]),
     sheet("hole", roundRect(wide - 8, thick - 6, 0.6, 2), facing.right(long / 2, thick / 2, 0), { weight: 0.5, lift: 0.03 }),
     ...Array.from({ length: contacts }, (_, i) => (i - (contacts - 1) / 2) * 5 * (4 / contacts)).map((z) => sheet("pad-gold", roundRect(2.6, thick - 7.4, 0.3, 1), facing.right(long / 2, thick / 2, z), { weight: 0.35, lift: 0.08 })),
-    body(tab, roundRect(8, 1.4, 0.6, 3), 0, 2.2, { front: 0.4, steps: 1 }, facing.left(-long / 2, thick - 3, 0), fine),
+    body(tab, roundRect(8, 1.4, 0.6, 3), 0, labelled ? 1.1 : 2.2, { front: 0.4, steps: 1 }, facing.left(-long / 2, thick - 3, 0), fine),
   ] };
 }
 

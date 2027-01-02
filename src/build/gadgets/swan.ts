@@ -3,10 +3,11 @@ import { printed } from "./printed.ts";
 import { doorOf, type Doored } from "../doors.ts";
 import type { Material } from "../kit.ts";
 import type { Lay } from "../placing.ts";
-import { bar, circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, solid, stud, turned } from "../solid.ts";
+import { bar, circle, facing, inset, type Piece, place, type Point, pushed, roundRect, sheet, solid, stud } from "../solid.ts";
+import { cellContacts, loadCells } from "./bays.ts";
 import { fine, socket } from "./console-wells.ts";
 import { letter } from "./controllers.ts";
-import { layer, plate } from "./flat-shell.ts";
+import { layer } from "./flat-shell.ts";
 import { face, well } from "./playstation-faces.ts";
 
 type Kind = "wonderswan" | "wonderswan-color" | "swancrystal";
@@ -102,8 +103,7 @@ function speaker(crystal: boolean): { holes: Point[][]; pieces: Piece[] } {
   return { holes, pieces };
 }
 
-function rear(state: DeviceState | undefined): Doored {
-  const key = "wonderswan-color";
+function rear(): Piece[] {
   const pieces: Piece[] = [
     pushed("swan-board", roundRect(64, 28, 1, 2), 0.7, 0.25, facing.back(0, 58, -5.5), fine, 1),
     pushed("plastic-char", roundRect(13, 13, 0.6, 2), 1.1, 0.3, facing.back(0, 55, -6.2), fine, 1),
@@ -118,24 +118,11 @@ function rear(state: DeviceState | undefined): Doored {
       pieces.push(bar("steel", 0.5, 2.6, 0.45, 0.15, place(x * (1.1 + i * 1.15), 70, -6.5), fine, 1));
     }
   }
-  const pack: Piece[] = [
-    solid("swan-pack", layer(roundRect(80, 20, 2, 2), -6.5, 0, [roundRect(53, 16, 4, 2)], [0.5, 0.8]),
-      facing.back(0, 17, -12.15), { plain: true }),
-    turned(blackCell, [[6.8, 0], [7.1, 0.6], [7.1, 36], [6.8, 36.5]], place(-25, 17, -5.3, 0, 0, -90), fine, 16),
-    turned("swan-copper", [[6.8, 0], [7.1, 0.4], [7.1, 13], [6.8, 13.5]], place(11.5, 17, -5.3, 0, 0, -90), fine, 16),
-    ...[-35, 35].map(x => bar(dark, 5, 16, 5, 0.5, place(x, 17, -8), fine, 1)),
-  ];
-  return { pieces, doors: [doorOf(key, "battery", state, { pieces: pack })] };
+  return pieces;
 }
 
-const blackCell = "plastic-black";
-
-// The battery cover, the label and the screws of the two monochrome backs.
-function closed(mat: Material): Piece[] {
+function rearLabel(): Piece[] {
   const pieces: Piece[] = [
-    sheet("hole", roundRect(84, 23, 3, 2), facing.back(0, 18, -12.17), fine),
-    pushed(mat, roundRect(82, 21, 2.5, 2), 0.5, 0.3, facing.back(0, 18, -12.15), fine, 1),
-    sheet("hole", roundRect(14, 2, 0.8, 2), facing.back(0, 25, -12.7), fine),
     pushed("plastic-mid-grey", roundRect(70, 13, 1, 2), 0.4, 0.2, facing.back(0, 43, -12.15), fine, 1),
   ];
   for (const x of [-1, 1]) {
@@ -157,8 +144,11 @@ function swan(kind: Kind, state?: DeviceState): Doored {
   const keys = buttons(kind, silver, ink);
   const vent = speaker(crystal);
   const cuts = [...keys.holes, ...vent.holes, screen];
+  const y = colour ? 17 : 18;
+  const bay = well(0, y, colour ? 81 : 83, colour ? 21 : 22, 2.2);
   const pieces: Piece[] = [
-    solid(mat, layer(edge, -5.5, 10.5, [], [0.7, 0.8]), place(), {
+    solid(mat, layer(edge, -5.5, 4.5, [bay], [0.7, 0]), place(), fine),
+    solid(mat, layer(edge, 4.5, 10.5, [], [0, 0.8]), place(), {
       line: layer(edge, -12.15, 12.15), plain: true,
     }),
     face(mat, edge, 1.65, cuts, facing.front(0, 0, 12.15), 0.65),
@@ -177,17 +167,26 @@ function swan(kind: Kind, state?: DeviceState): Doored {
         { press: { names: ["power"], travel: 0.5 } }, 1));
   }
   const rearShell = crystal ? silver : colour ? "swan-pack" : dark;
-  const bay = colour ? [well(0, 17, 81, 21, 2.2)] : [];
   const rearEdge: Point[] = colour ? [
     ...edge.slice(0, 15), [32.5, 74.3], [32.5, 43.5], [-32.5, 43.5], [-32.5, 74.3],
     ...edge.slice(-14),
   ] : edge;
-  pieces.push(solid(rearShell, layer(rearEdge, -12.15, -5.5, bay, [1.6, 0.5]), place(), fine));
-  if (!colour) return { pieces: [...pieces, ...closed(rearShell)] };
-  const pack = rear(state);
-  return { pieces: [...pieces, ...pack.pieces], doors: pack.doors };
+  pieces.push(solid(rearShell, layer(rearEdge, -12.15, -5.5, [bay], [1.6, 0.5]), place(), fine),
+    ...(colour ? rear() : rearLabel()),
+    ...[-34, 34].map(x => bar("steel", 5, 3, 0.6, 0.1, place(x, y, 4.2), fine, 1)));
+  const rim = inset(bay, 0.35);
+  const holder: Doored = { pieces: [
+    solid(rearShell, layer(rim, -12.15, -11, [], [0.5, 0]), place(), { plain: true }),
+    solid(rearShell, layer(rim, -11, 3.5, [well(0, y, 55, 16, 2)], [0, 0.7]), place(), fine),
+    sheet("hole", roundRect(14, 2, 0.8, 2), facing.back(0, y + 7, -12.15), fine),
+    ...[-34, 34].map(x => bar("steel", 5, 3, 0.4, 0.1, place(x, y, 3.7), fine, 1)),
+    ...cellContacts(kind, 2.25),
+  ] };
+  loadCells(holder, kind, state);
+  const door = { ...doorOf(kind, "battery", state, { pieces: holder.pieces }), behind: true };
+  return { pieces, doors: [door, ...(holder.doors ?? []).map(cell => ({ ...cell, on: door }))] };
 }
 
-export const wonderSwan = () => swan("wonderswan");
+export const wonderSwan = (_lay?: Lay, state?: DeviceState) => swan("wonderswan", state);
 export const wonderSwanColour = (_lay?: Lay, state?: DeviceState) => swan("wonderswan-color", state);
-export const swanCrystal = () => swan("swancrystal");
+export const swanCrystal = (_lay?: Lay, state?: DeviceState) => swan("swancrystal", state);

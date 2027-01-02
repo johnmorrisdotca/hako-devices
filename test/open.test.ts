@@ -3,13 +3,14 @@ import { test } from "vitest";
 import { buildDevice } from "../src/build/index.ts";
 import { assembleBase } from "../src/build/assemble.ts";
 import { turnedOpen } from "../src/build/doors.ts";
-import { Vector3 } from "three";
+import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "three";
+import { GADGETS } from "../src/build/gadgets/index.ts";
 import { extent } from "../src/build/kit.ts";
 import { stateFrom } from "../src/element/attributes.ts";
 import { frameFor } from "../src/framing.ts";
 import { movesBetween, openWords } from "../src/element/moves.ts";
 import { openingsOf, openOf, placesOf, settled, stateOf } from "../src/moving.ts";
-import { cellKeys } from "../src/round-cells.ts";
+import { cellKeys, ROUND_SIZES } from "../src/round-cells.ts";
 
 const PLAYSTATION = "playstation-scph-1000";
 const jsonOf = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true))));
@@ -28,6 +29,9 @@ test("a battery opens its cover, goes out and fits back in the same place with a
   for (const [key, name, part] of [
     ["psp-psp-1000", "pack", "psp-1000-battery"],
     ["amazon-kindle", "pack", "amazon-kindle-battery"],
+    ["neo-geo-pocket-color", "backup", "cr2032-battery"],
+    ["game-and-watch-spitball-sparky-bu-201", "cell-1", "lr44-battery"],
+    ["game-and-watch-crab-grab-ud-202", "cell-2", "lr44-battery"],
     ["hp-12c", "cell-1", "lr44-battery"],
     ["hp-15c", "cell-3", "lr44-battery"],
     ["ti-83", "backup", "cr1616-battery"],
@@ -49,6 +53,71 @@ test("a battery opens its cover, goes out and fits back in the same place with a
     assert.deepEqual(buildDevice(key, { ...state, ...back }).model.nodes.get(node)?.extras?.open, motion, key);
     assert.deepEqual(movesBetween(key, undefined, empty), [{ name, kind: "out", sound: "plug" }], key);
     assert.deepEqual(movesBetween(key, empty, back), [{ name, kind: "in", sound: "plug" }], key);
+  }
+});
+
+test("handheld cells clear the open bay and meet both contacts", () => {
+  const material = new MeshBasicMaterial({ side: DoubleSide });
+  for (const [key, size, directions] of [
+    ["atari-lynx", "aa", [-1, 1, -1, 1, -1, 1]],
+    ["game-boy-pocket-mgb-001", "aaa", [-1, 1]],
+    ["game-boy-color-cgb-001", "aa", [-1, 1]],
+    ["neo-geo-pocket-color", "aa", [1, -1]],
+    ["wonderswan", "aa", [1]],
+    ["wonderswan-color", "aa", [1]],
+    ["swancrystal", "aa", [1]],
+  ] as const) {
+    const cells = Object.entries(placesOf(key)).filter(([name]) => name.startsWith("cell-"));
+    const { high, across } = ROUND_SIZES[size];
+    assert.deepEqual(cells.map(([, slot]) => slot.up[key === "neo-geo-pocket-color" ? 1 : 0]), directions, key);
+    const model = GADGETS[key](undefined, { live: true });
+    const cover = model.doors?.find(door => door.name === "battery");
+    assert.ok(cover, key);
+    const carrier = directions.length === 1;
+    const meshes = (carrier ? cover : model).pieces.flatMap(piece => {
+      if (piece.is !== "solid" || piece.only === "drawing" || piece.held) return [];
+      const mesh = new Mesh(piece.mesh, material);
+      mesh.name = piece.mat;
+      mesh.applyMatrix4(piece.at);
+      mesh.updateMatrixWorld();
+      return [mesh];
+    });
+    for (const [name, slot] of cells) {
+      assert.deepEqual(slot.takes, cellKeys(size), key);
+      assert.equal(openOf(settled(key, { open: { [name]: 1 } }), "battery"), 1, key);
+      const cell = model.doors?.find(door => door.name === name);
+      assert.ok(cell && cell.on === (carrier ? cover : undefined), key);
+      const middle = new Vector3(...slot.at);
+      const into = new Vector3(...slot.into);
+      const floor = new Raycaster(middle.clone().addScaledVector(into, -50), into).intersectObjects(meshes)[0];
+      assert.ok(floor && floor.distance >= 50 + across / 2, key);
+      for (const sign of [-1, 1]) {
+        const hit = new Raycaster(middle, new Vector3(...slot.up).multiplyScalar(sign)).intersectObjects(meshes)[0];
+        assert.equal(hit?.object.name, "steel", key);
+        assert.ok(Math.abs(hit.distance - high / 2) < 0.01, key);
+      }
+    }
+  }
+});
+
+test("the inner Lynx cells wait for the cell above them, unless it has been taken out", () => {
+  const key = "atari-lynx";
+  const first = settled(key, { open: 1 / 3 });
+  const second = settled(key, { open: 2 / 3 });
+  assert.equal(openOf(first, "battery"), 1);
+  for (let i = 1; i <= 3; i++) {
+    const outer = `cell-${i}`;
+    const inner = `cell-${i + 3}`;
+    assert.equal(openOf(first, outer), 0);
+    assert.equal(openOf(second, outer), 1);
+    assert.equal(openOf(second, inner), 0);
+    const open = { [inner]: 1 };
+    const one = settled(key, { open });
+    assert.equal(openOf(one, outer), 1);
+    assert.equal(openOf(one, `cell-${i % 3 + 1}`), 0);
+    const missing = settled(key, { open, with: { [outer]: "none" } });
+    assert.equal(openOf(missing, "battery"), 1);
+    assert.equal(openOf(missing, outer), 0);
   }
 });
 

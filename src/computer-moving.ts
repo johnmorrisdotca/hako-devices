@@ -52,7 +52,13 @@ export const COMPUTER_PLACES: Record<string, Record<string, Place>> = {
       own: true, refit: true, under: "coin", behind: true, sound: "plug",
     },
   },
-  "neo-geo-pocket-color": pocketSlot(80, -11.4),
+  "neo-geo-pocket-color": {
+    ...pocketSlot(80, -11.4),
+    backup: {
+      at: [-45, 24, -9.7], into: [0, 0, 1], up: [0, 1, 0], takes: ["cr2032-battery"],
+      own: true, refit: true, under: "coin", behind: true, sound: "plug",
+    },
+  },
   "beagleboard-org-beagleboard": boardCard([-39.87, 2.4, 15.9], [1, 0, 0], [0, 1, 0], true),
   "beagleboard-org-beaglebone-ai-64": boardCard([50.8, -1.725, -20.65], [-1, 0, 0], [0, -1, 0]),
   "nvidia-jetson-tk1": boardCard([-64.5, 2.45, 35.5], [1, 0, 0], [0, 1, 0], true),
@@ -131,6 +137,10 @@ function tray(at: Place["at"]): Opening {
   return { hinge: { at, axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, 145], sound: "tray" };
 }
 
+const swan = (y: number): Record<string, Opening> => ({
+  battery: { hinge: { at: [0, y, -12.15], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -17], lift: [0, -39, 0], sound: "battery-door" },
+});
+
 export const COMPUTER_OPENINGS: Record<string, Record<string, Opening>> = {
   "xbox-360-s": {
     tray: tray([-54, 41, 130]),
@@ -154,9 +164,14 @@ export const COMPUTER_OPENINGS: Record<string, Record<string, Opening>> = {
     "cell-2": { hinge: { at: [49.5, 39, -5], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -25], after: "battery", sound: "plug" },
     backup: { hinge: { at: [-43, 22, -6], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -25], after: "coin", sound: "plug" },
   },
-  "wonderswan-color": {
-    battery: { hinge: { at: [0, 17, -12.15], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -28, 0], sound: "battery-door" },
+  "neo-geo-pocket-color": {
+    battery: { hinge: { at: [46, 40, -15], axis: [1, 0, 0] }, angle: 0, angleFrom: null, slide: [0, -0.25, -1.7], lift: [0, -61, -6], sound: "battery-door" },
+    coin: { hinge: { at: [-45, 24, -15], axis: [0, 0, 1] }, angle: 45, angleFrom: null, slide: [0, 0, -40], sound: "battery-door" },
+    backup: { hinge: { at: [-45, 24, -9.7], axis: [0, 1, 0] }, angle: 0, angleFrom: null, slide: [0, 0, -25], after: "coin", sound: "plug" },
   },
+  wonderswan: swan(18),
+  "wonderswan-color": swan(17),
+  swancrystal: swan(18),
   pocketstation: {
     cover: { hinge: { at: [0, 35, 3.2], axis: [-1, 0, 0] }, angle: 115, angleFrom: null, sound: "flip" },
   },

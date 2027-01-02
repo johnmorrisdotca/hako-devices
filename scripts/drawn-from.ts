@@ -18,6 +18,8 @@ export interface DrawnRecord {
   traced?: string[];
   /** The page of each photograph used, never the photograph itself. */
   photos: string[];
+  /** Photographer and licence in the same order as the pages. */
+  credits?: string[];
 }
 
 export const DRAWN_FROM = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "drawn-from.json");
