@@ -1,3 +1,4 @@
+import { DRINK_GADGETS } from "./drinks.ts";
 // Single board computers, game consoles, trackpads and round speakers, with the later sisters of boxes drawn before.
 import type { Making } from "../doors.ts";
 import { bananaR1, bananaR2, bananaR64, bananaW2 } from "./banana-routers.ts";
@@ -29,6 +30,7 @@ export const LATER_FROM_ABOVE: readonly string[] = [
 ];
 
 export const LATER_GADGETS: Readonly<Record<string, Making>> = {
+  ...DRINK_GADGETS,
   "nvidia-jetson-tk1": jetsonTk1,
   "beagleboard-org-beaglev-ahead": beagleAhead,
   "beagleboard-org-beaglebone-ai-64": beagleBoneAi64,

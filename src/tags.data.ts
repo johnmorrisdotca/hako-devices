@@ -2873,6 +2873,14 @@ export const TAG_DATA: Readonly<Record<string, Readonly<Partial<Record<string, r
   "lenovo-thinkpad-x220-battery": {"maker":["Lenovo"],"type":["Peripheral"],"decade":["2010s"]},
   "lenovo-thinkpad-t440p": {"maker":["Lenovo"],"type":["Laptop"],"decade":["2010s"]},
   "lenovo-thinkpad-t440p-battery": {"maker":["Lenovo"],"type":["Peripheral"],"decade":["2010s"]},
+  "drinks-machine-30": {"maker":["Generic"],"type":["Other"]},
+  "drinks-machine-30-white": {"maker":["Generic"],"type":["Other"]},
+  "drinks-machine-30-blue": {"maker":["Generic"],"type":["Other"]},
+  "drink-can-250": {"maker":["Generic"],"type":["Other"]},
+  "drink-can-350": {"maker":["Generic"],"type":["Other"]},
+  "drink-aluminium-500": {"maker":["Generic"],"type":["Other"]},
+  "drink-pet-500": {"maker":["Generic"],"type":["Other"]},
+  "drink-pet-280": {"maker":["Generic"],"type":["Other"]},
 };
 
 /** The year each machine came out. A machine with no sure year is not here. */
@@ -7584,4 +7592,12 @@ export const LINE_DATA: Readonly<Record<string, string>> = {
   "lenovo-thinkpad-x220-battery": "ThinkPad",
   "lenovo-thinkpad-t440p": "ThinkPad",
   "lenovo-thinkpad-t440p-battery": "ThinkPad",
+  "drinks-machine-30": "Drinks machines",
+  "drinks-machine-30-white": "Drinks machines",
+  "drinks-machine-30-blue": "Drinks machines",
+  "drink-can-250": "Drinks",
+  "drink-can-350": "Drinks",
+  "drink-aluminium-500": "Drinks",
+  "drink-pet-500": "Drinks",
+  "drink-pet-280": "Drinks",
 };

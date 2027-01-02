@@ -1,3 +1,4 @@
+import { DRINK_MATERIALS } from "./drink-materials.ts";
 // Every material a device may use, for the kit (build/kit.ts hands them on): a colour, how much of a metal it is and how rough.
 import { CALCULATOR_MATERIALS } from "./calculator-materials.ts";
 import { PLAY_MATERIALS } from "./play-materials.ts";
@@ -19,6 +20,7 @@ export interface MaterialSpec {
 
 /** Every material a device may use. The viewer reads the `led-` names. */
 export const MATERIALS = {
+  ...DRINK_MATERIALS,
   "lite-brite-mint": { color: "#548e71", metal: 0, rough: 0.55 },
   "lite-brite-board": { color: "#030405", metal: 0, rough: 0.95 },
   "lite-brite-blue": { color: "#0a2c9a", metal: 0, rough: 0.22, glow: "#1240ff", strength: 1.25, alpha: 0.94 },

@@ -1994,6 +1994,14 @@ export const DRAWN_TAG_IDS: Readonly<Record<string, readonly MachineTagId[]>> = 
   "lenovo-thinkpad-x220-battery": TAG_SETS[0],
   "lenovo-thinkpad-t440p": TAG_SETS[34],
   "lenovo-thinkpad-t440p-battery": TAG_SETS[0],
+  "drinks-machine-30": TAG_SETS[36],
+  "drinks-machine-30-white": TAG_SETS[36],
+  "drinks-machine-30-blue": TAG_SETS[36],
+  "drink-can-250": TAG_SETS[36],
+  "drink-can-350": TAG_SETS[36],
+  "drink-aluminium-500": TAG_SETS[36],
+  "drink-pet-500": TAG_SETS[36],
+  "drink-pet-280": TAG_SETS[36],
 };
 
 /**

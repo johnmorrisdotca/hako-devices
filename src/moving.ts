@@ -1,3 +1,4 @@
+import { DRINKS, DRINK_PLACES, DRINK_PLUGS, DRINK_OPENINGS } from "./drinks.ts";
 // What a device does besides standing there: it is picked up, things go into it, it opens, its keys go down. Data beside each device, with no three.js, for the build and for the element.
 import { APPLE_OPENINGS, APPLE_PLACES, APPLE_PLUGS } from "./apple-moving.ts"; import { IBOOK_OPENINGS, IBOOK_PLACES, IBOOK_PLUGS } from "./ibook-moving.ts"; import { QUICKTAKE_OPENINGS, QUICKTAKE_PLACES, QUICKTAKE_PLUGS } from "./quicktake-moving.ts"; import { CABLE_PLUGS } from "./cables-moving.ts";
 import { deviceByKey } from "./catalogue.ts"; import { CAMERA_KEYS, CAMERA_OPENINGS, CAMERA_PLACES, CAMERA_PLUGS } from "./camera-moving.ts";
@@ -29,7 +30,7 @@ export { type WireFacts, WIRES } from "./wires.ts";
 export const STICKERS = ["art", "plain", "none"] as const;
 export type Sticker = (typeof STICKERS)[number];
 /** The things with a label that comes off. */
-export const STICKERED: readonly string[] = ["super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "wii-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "xbox-memory-unit", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge", "intellivision-cartridge", "sg-1000-cartridge", "neo-geo-aes-cartridge", "neo-geo-pocket-cartridge", "virtual-boy-cartridge", "atari-5200-cartridge", "atari-7800-cartridge", "atari-jaguar-cartridge", "colecovision-cartridge", "vectrex-cartridge", "odyssey-2-cartridge", "channel-f-videocart", "commodore-64-cartridge", "playstation-vita-game-card", "compact-cassette", "vhs-cassette", "betamax-cassette", "video8-cassette", "minidv-cassette", "dat-cassette", "microcassette", "digital-compact-cassette", "elcaset", "eight-track-cartridge", "dimm-ddr4", "so-dimm-ddr4", "simm-30-pin", "simm-72-pin", "dimm-sdram", "dimm-ddr", "dimm-ddr2", "dimm-ddr3", "dimm-ddr5", "so-dimm-ddr5", "rimm-rdram", "dimm-heat-spreader", "m-2-ssd-2280", "m-2-ssd-2230", "ssd-2-5-inch", "xd-picture-card"];
+export const STICKERED: readonly string[] = [...DRINKS, "super-famicom-cartridge", "game-boy-cartridge", "famicom-cartridge", "nes-cartridge", "snes-cartridge", "nintendo-64-cartridge", "mega-drive-cartridge", "master-system-cartridge", "game-gear-cartridge", "atari-2600-cartridge", "game-boy-advance-cartridge", "compact-disc", "cd-r", "mini-cd", "video-cd", "dvd", "hd-dvd", "blu-ray-disc", "laserdisc", "gd-rom", "gamecube-game-disc", "wii-u-optical-disc", "wii-optical-disc", "vinyl-lp", "vinyl-single-7-inch", "shellac-78-rpm", "floppy-disk-3-5-inch", "floppy-disk-5-25-inch", "floppy-disk-8-inch", "famicom-disk-card", "zip-disk", "compact-floppy-3-inch", "playstation-memory-card", "playstation-2-memory-card", "gamecube-memory-card", "xbox-memory-unit", "sd-card", "microsd-card", "compactflash-card", "smartmedia-card", "memory-stick", "parallel-port-dongle", "minidisc", "umd", "hucard", "nintendo-ds-game-card", "nintendo-3ds-game-card", "nintendo-switch-game-card", "game-boy-color-cartridge", "intellivision-cartridge", "sg-1000-cartridge", "neo-geo-aes-cartridge", "neo-geo-pocket-cartridge", "virtual-boy-cartridge", "atari-5200-cartridge", "atari-7800-cartridge", "atari-jaguar-cartridge", "colecovision-cartridge", "vectrex-cartridge", "odyssey-2-cartridge", "channel-f-videocart", "commodore-64-cartridge", "playstation-vita-game-card", "compact-cassette", "vhs-cassette", "betamax-cassette", "video8-cassette", "minidv-cassette", "dat-cassette", "microcassette", "digital-compact-cassette", "elcaset", "eight-track-cartridge", "dimm-ddr4", "so-dimm-ddr4", "simm-30-pin", "simm-72-pin", "dimm-sdram", "dimm-ddr", "dimm-ddr2", "dimm-ddr3", "dimm-ddr5", "so-dimm-ddr5", "rimm-rdram", "dimm-heat-spreader", "m-2-ssd-2280", "m-2-ssd-2230", "ssd-2-5-inch", "xd-picture-card"];
 export const hasSticker = (key: string): boolean => STICKERED.includes(key);
 /** What a device is doing, besides standing there shut and empty with its wire on. Everything left out is as it is when nothing is said. */
 export interface DeviceState {
@@ -139,6 +140,7 @@ export interface Plug extends Join {
   wired?: boolean;
 }
 const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
+  ...DRINK_PLACES,
   ...NINTENDO_PLACES, ...PAD_PLACES, ...WII_U_PLACES, ...STEAM_PLACES,
   ...PLAYSTATION_PLACES, ...COMPUTER_PLACES,
   ...DUALSHOCK_PLACES,
@@ -313,6 +315,7 @@ const PLACES: Readonly<Record<string, Readonly<Record<string, Place>>>> = {
   },
 };
 const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
+  ...DRINK_OPENINGS,
   ...PRINTER_OPENINGS,
   ...NINTENDO_OPENINGS, ...PAD_OPENINGS, ...WII_U_OPENINGS, ...STEAM_OPENINGS, ...PLAYSTATION_OPENINGS, ...POWER_MAC_OPENINGS, ...XBOX_OPENINGS, ...ORIGINAL_OPENINGS, ...APPLE_OPENINGS,
   ...IBOOK_OPENINGS, ...QUICKTAKE_OPENINGS, ...POCKET_OPENINGS, ...HANDHELD_OPENINGS, ...VECTREX_OPENINGS, ...MEDIA_OPENINGS, ...CELL_OPENINGS, ...CLASSIC_OPENINGS, ...CAMERA_OPENINGS, ...NAS_OPENINGS, ...PACK_OPENINGS, ...SURFACE_OPENINGS, ...PHONE_OPENINGS, ...COMPUTER_OPENINGS, ...PALM_OPENINGS, ...PALM_T_OPENINGS, ...SIDEKICK_OPENINGS,
@@ -369,6 +372,7 @@ const OPENINGS: Readonly<Record<string, Readonly<Record<string, Opening>>>> = {
   "dat-cassette": { lid: { hinge: { at: [0, 48.85, 0], axis: [1, 0, 0] }, angle: 90, angleFrom: null, sound: "lid" } },
 };
 const PLUGS: Readonly<Record<string, Plug>> = {
+  ...DRINK_PLUGS,
   ...CELL_PLUGS, ...PACK_PLUGS, ...NINTENDO_PLUGS, ...PAD_PLUGS, ...WII_U_PLUGS, ...STEAM_PLUGS, ...ROUND_PLUGS, ...CAMERA_PLUGS, ...EARPHONE_PLUGS,
   ...PLAYSTATION_PLUGS,
   ...DUALSHOCK_PLUGS, ...CABLE_PLUGS,

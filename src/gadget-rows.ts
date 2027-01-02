@@ -1,3 +1,4 @@
+import { DRINK_ROWS } from "./drinks.ts";
 // The catalogue's rows for the machines described as solids (build/gadgets/): key, name, family, size in millimetres (width, depth, height) and sockets. Pure data, and no three.js.
 import { CABLE_ROWS } from "./cables-moving.ts";
 import { CELL_ROWS } from "./round-cells.ts";
@@ -5,6 +6,7 @@ import { COMPUTER_ROWS } from "./computer-rows.ts";
 import { CONSOLE_ROWS } from "./console-rows.ts";
 import { POCKET_TV_ROWS } from "./pocket-tv-rows.ts";
 export const GADGET_ROWS: readonly (readonly [string, string, "classic-macs" | "classics" | "tablets-phones", readonly [number, number, number] | null, Readonly<Record<string, number>>])[] = [
+  ...DRINK_ROWS,
   ["google-chromecast-1st-generation", "Chromecast (1st generation)", "classics", [72, 35, 12], { hdmi: 1, "usb-micro": 1 }],
   ["macintosh-keyboard", "Macintosh Keyboard", "classics", [340, 146, 64], {}],
   ["vision-pro-solo-knit-band", "Vision Pro Solo Knit Band (S)", "classics", null, {}],

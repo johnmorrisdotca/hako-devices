@@ -8,9 +8,12 @@ import { COVER } from "./desk.ts";
 import { Box, type Vec3 } from "./kit.ts";
 import type { Lay } from "./placing.ts";
 import { type Gadget, gadgetMesh, moveAll, moving } from "./solid.ts";
+import { type DoorInstance, placeInstances } from "./door-instances.ts";
 
 /** What of a machine turns with one of its doors: its pieces and its places for print as they stand while it is shut. */
 export interface Door extends Gadget {
+  /** Named copies of a local shape, carried by this panel. */
+  instances?: readonly DoorInstance[];
   name: string;
   opening: Opening;
   /** A part carried by another moving part, such as a crank on a sliding shaft. */
@@ -85,6 +88,7 @@ export function doorMesh(m: Box, doors: readonly Door[]): void {
       ...(opening.after ? { after: opening.after } : {}),
     };
     const node = m.node(`open-${door.name}`, at, { extras: { ...on, open: motion } });
+    if (door.instances) placeInstances(m, node, door.instances, position(door), position(door, 1), door.pressed);
     const own = gadgetMesh(new Box("door"), panel(door));
     const parts = [...(own.nodes.get("body")?.parts ?? [])];
     for (const [mat, shapes] of parts) for (const shape of shapes) m.add(mat, shape, [-at[0], -at[1], -at[2]], [0, 0, 0], { node });
@@ -128,7 +132,7 @@ export function doorDrawing(d: Drawing, m: Box, doors: readonly Door[]): void {
   }
   const front = doors.filter(door => !door.behind);
   if (!front.length) return;
-  const own = new Set([...m.nodes].filter(([name, node]) => name.startsWith("open-") || ((name.startsWith("press") || name.startsWith("screen-")) && node.extras?.on)).flatMap(([, node]) => [...node.parts.values()].flat()));
+  const own = new Set([...m.nodes].filter(([name, node]) => name.startsWith("open-") || node.extras?.on).flatMap(([, node]) => [...node.parts.values()].flat()));
   const [mine, rest] = [true, false].map((is) => shapesOf(m).filter(({ shape }) => own.has(shape) === is));
   d.over(COVER, () => d.without(hiddenBy(d, mine, rest), () => void gadgetDrawing(d, { pieces: front.flatMap((door) => panel(door).pieces) })));
 }

@@ -1,3 +1,4 @@
+import { DRINK_PRESSINGS } from "./drinks.ts";
 import { APPLE_PRESSINGS } from "./apple-moving.ts";
 import { CAMERA_PRESSINGS } from "./camera-moving.ts";
 import { LAPTOPS } from "./build/laptop-models.ts";
@@ -166,6 +167,7 @@ const slabKeys = Object.fromEntries(SLAB_ROWS.filter(([key]) => /^(google|samsun
 const WHEEL: Pressing = { sound: "player-wheel", own: { select: "player-select" }, dial: "scroll-tick" };
 const players = Object.fromEntries(["scroll-wheel", "touch-wheel", "click-wheel", "photo", "mini-1st-generation", "5th-generation", "classic-2007", "nano-3rd-generation", "nano-4th-generation", "nano-5th-generation"].map((key) => [`ipod-${key}`, WHEEL]));
 const PRESSINGS: Readonly<Record<string, Pressing>> = {
+  ...DRINK_PRESSINGS,
   ...MORE_PRESSINGS,
   "applecolor-high-resolution-rgb-monitor": { sound: "click-key" },
   "macintosh-portrait-display": { sound: "click-key" },

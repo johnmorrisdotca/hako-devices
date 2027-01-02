@@ -1,3 +1,4 @@
+import { DRINK_WIRES } from "./drinks.ts";
 // The cords of the wired devices: how long and how thick, and who says so. Pure data, and no three.js.
 import { deviceByKey } from "./catalogue.ts";
 import { APPLE_WIRES } from "./apple-moving.ts";
@@ -20,6 +21,7 @@ export interface WireFacts {
 }
 /** The NES, SNES and Nintendo 64 lengths are approximate, measured on one set of controllers. Their thicknesses are judged from photographs. */
 export const WIRES: Readonly<Record<string, WireFacts>> = {
+  ...DRINK_WIRES,
   ...APPLE_WIRES, ...EARPHONE_WIRES,
   "hasbro-lite-brite": { length: 1200, lengthFrom: null, thick: 4, thickFrom: null },
   ...DUALSHOCK_WIRES, ...ORIGINAL_WIRES, ...CABLE_WIRES,

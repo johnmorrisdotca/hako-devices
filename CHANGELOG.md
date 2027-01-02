@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- A 30-choice drinks machine in red, white and blue, with five removable cans and bottles. / 30種類の飲料を選べる赤・白・青の自動販売機と、取り出せる缶・ボトル5種類を追加しました。
+
 - A 3D model can reuse one mesh at several named positions. Each part can move on its own. / 3Dモデルの中で、同じ形を名前のついた複数の場所に置けるようになりました。各部品は別々に動かせます。
 
 ## [1.20.0] - 2027-01-01
